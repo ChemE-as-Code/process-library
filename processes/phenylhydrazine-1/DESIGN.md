@@ -6,11 +6,15 @@ hydrochloride, S(IV) sulfur in the +IV state (sulfite and bisulfite together), A
 without a source. Figures marked * are calculated in section 7 from the sources' own charges.
 
 **Two cases, not one set of numbers.** No source read says what becomes of the 13.3 % of aniline that leaves
-no isolated crystal, and that unknown moves every sulfur and neutralisation figure here. Where it matters,
-both bounds are given: **L**, the limiting case that charges the whole sulfite excess to the sulfur-dioxide
+no isolated crystal, and that unknown moves every sulfur and neutralisation figure here. The figures carried
+through the brief are **L**, the limiting case that charges the whole sulfite excess to the sulfur-dioxide
 vent and nothing to the product dissolved in the mother liquor, and **R**, which counts the ~10 % of formed
-product that stays dissolved (S4, S13/S14) as having consumed its sulfite. L is the upper bound on SO2 and
-the lower bound on sulfate and neutralisation caustic; neither is a plant balance. Section 5 states the cases,
+product that stays dissolved (S4, S13/S14) as having consumed its sulfite. **L and R are not a bracket on the
+plant**: both lie on one side of it. The sulfate and the neutralisation caustic rise, and the SO2 falls,
+monotonically with the share of the charged aniline that passes the reduction, so L (isolated product only) is
+the extreme at one end and **F**, the full-conversion case in which the whole 13.3 % also passed the reduction,
+is the extreme at the other; R sits between them. Only L and F bound the conversion axis, and not even F bounds
+the vent, because the stripping of the remaining S(IV) is incomplete (S14). Section 5 states the cases,
 section 7 derives them.
 
 No value, table, figure or sentence of a licensed source is reproduced here. The Ullmann's chapters named in
@@ -29,7 +33,7 @@ against each supplier's committed rate.
 | aniline-1 | Supplier, aniline from nitrobenzene hydrogenation | 25 t/h, 210 kt/a at 8400 h/a | 2228 t/a*, **1.1 %** |
 | sodium-nitrite-1 | Supplier, dried NaNO2 99.0 wt% | 20 kt/a | 1662 t/a*, **8.3 %**. It sells the dry salt; the 40 wt% solution the route needs is made on site |
 | hydrogen-chloride-1 | Supplier, hydrochloric acid | 26.4 kt/a HCl (100 %), as 33 wt% acid | 3247 t/a* HCl, **12.3 %**. The sources dose 30 wt%; 33 wt% would have to be diluted or the charges restated |
-| chlor-alkali-1 | Supplier, 50 wt% caustic soda | 113 kt/a NaOH at 8000 h/a | 1050 t/a* into the reducing liquor and 1843 t/a* (case L) to 2212 t/a* (case R) to neutralise the mother liquor: **2.6 % to 2.9 %** together |
+| chlor-alkali-1 | Supplier, 50 wt% caustic soda | 113 kt/a NaOH at 8000 h/a | 1050 t/a* into the reducing liquor and 1843 t/a* (case L) to 2351 t/a* (case F) to neutralise the mother liquor, 2212 t/a* in case R: **2.6 % to 3.0 %** together |
 | sodium-sulfite-1 | Nearest supplier of the reductant | 8 kt/a anhydrous Na2SO3 | The route buys **sodium bisulfite** (5710 t/a*); as Na2SO3 the same S(IV) is 6917 t/a*, **86 %** of that plant. Not the same product: **a gap** |
 | (sodium chloride) | Salted into the crystalliser, D-004 | chlor-alkali-1 consumes salt, no process sells it | 2387 t/a*, purchased: **a gap** |
 | hydrazine-1 | Different chemistry (ketazine), different product | 16 kt/a hydrazine hydrate | None |
@@ -87,8 +91,8 @@ compared.
 | Conditions | Diazotisation 3-5 °C (S1), or 70 °C for 2 s in a flow tube (S1 Example 5); reduction at 80 °C, 30 min, mixing in 30 min (S1), or 80-85 °C at pH 5.5-5.8 (S2), or 25 °C then 80 °C for 5 min (S3); hydrolysis 100-104 °C, 30 min (S1) | As A; distillation at 10-30 mmHg and 125-135 °C over at least 5 theoretical plates, with 0.1-5 wt% of a glycol added (S5) | 20-60 bar H2, 30-80 °C, about 10 min, 0.5-2.5 wt% Pt on carbon (S6) |
 | S(IV) per mol aniline | 2.29 (S1), 2.19 (S2), 3.99 (S3), 2.14 with zinc dust (S4)* | 2.50 (S5)* | 1 in principle (only the sulfonate group); S6 states no charge for its in-situ example |
 | Yield on aniline | 87 % (S1 Ex 1), 88 % (S1 Ex 2), 85 % continuous (S1 Ex 5), 90.8 %* (S4 Ex 3, with zinc dust), 93-94 % (S3), 72.8 %* in the one plant-scale balance read (S13/S14) | 94.4 %* (S5 Ex 3), at laboratory scale | 89 % to PHH (S6 Ex 2), on the diazosulfonate, not on aniline |
-| Salt per t of product* | 4091 kg (2126 NaCl + 1965 Na2SO4) in case L and 4309 kg (2126 + 2183) in case R on the design basis; 3295 and 3513 kg without the salting-out salt (section 5) | 4248 kg per t of free base at the stoichiometric minimum | 3109 kg (L) to 3218 kg (R) per t of PHH on the design basis: the sulfate halves, to 982 or 1091 kg |
-| Other burden | 187 kg/t (R) to 286 kg/t (L) SO2 from the sulfite excess*; an acidic mother liquor at about pH 0.5 (S14) carrying about a tenth of the product | The same, plus a vacuum still and a solvent loop on a carcinogen | 14 kg/t hydrogen*, a precious-metal catalyst, a 40 bar hydrogen system next to a diazonium plant |
+| Salt per t of product* | 4091 kg (2126 NaCl + 1965 Na2SO4) in case L to 4392 kg (2126 + 2266) in case F on the design basis, 4309 kg in case R; 3295 to 3596 kg without the salting-out salt (section 5) | 4248 kg per t of free base at the stoichiometric minimum | 3109 kg (L) to 3259 kg (F) per t of PHH on the design basis: the sulfate halves, to 982-1133 kg |
+| Other burden | 150 kg/t (F) to 286 kg/t (L) SO2, 187 kg/t in R, from the sulfite excess*; an acidic mother liquor at about pH 0.5 (S14) carrying about a tenth of the product | The same, plus a vacuum still and a solvent loop on a carcinogen | 14 kg/t hydrogen*, a precious-metal catalyst, a 40 bar hydrogen system next to a diazonium plant |
 | Industrial evidence | S1, S2, S3, S4, S13 and S14 all describe it as the running process; S13/S14 give plant-scale charges and effluent | S5 is a process patent; no plant balance was read | S6 is a process patent only. **No open source read shows a plant** |
 
 Two further variants were read and are not selected: **continuous flow in a four-zone reactor** (S8:
@@ -116,9 +120,9 @@ own comparative runs at 60 and 70 °C gave no isolable product at all).
 
 ### D-002 Reduction with sodium sulfite/bisulfite, not catalytic hydrogenation
 
-Route C is the one that reduces the salt load, and by our arithmetic it does so by 982 kg (case L) to 1091 kg
-(case R) of sodium sulfate per tonne of product (section 5): one of the two S(IV) moles is replaced by 14 kg of
-hydrogen. It is not selected
+Route C is the one that reduces the salt load, and by our arithmetic it does so by 982 kg (case L) to 1133 kg
+(case F) of sodium sulfate per tonne of product, 1091 kg in case R (section 5): one of the two S(IV) moles is
+replaced by 14 kg of hydrogen. It is not selected
 because
 
 - S6 is the only open source read for it, and its examples start from an **isolated** sodium phenyldiazosulfonate
@@ -128,7 +132,7 @@ because
   that no source read states, in a plant that otherwise runs at atmospheric pressure;
 - hydrogenating in the presence of a residual diazonium salt is a hazard that no source read has screened.
 
-It stays a **named variant**. The next deliverable should keep its 982-1091 kg/t saving in view when the brine
+It stays a **named variant**. The next deliverable should keep its 982-1133 kg/t saving in view when the brine
 outlet is priced (open point 3).
 
 ### D-003 Continuous diazotisation, batch reduction and isolation
@@ -197,7 +201,7 @@ makes the effluent an ammonia problem as well as a salt problem. **ASSUMED**: th
 **Effluents at the boundary**: the neutralised mother liquor (sodium chloride and sulfate brine with the lost
 product and tarry organics); sulfur dioxide from the hot hydrolysis; nitrogen oxides from the diazotisation vent;
 wash water; dryer vent with product dust. **The quantities of the sulfur dioxide, of the sulfate in the brine and
-of the caustic that neutralises the liquor are bracketed, not single-valued** (cases L and R of section 5),
+of the caustic that neutralises the liquor are a range, not single values** (cases L, R and F of section 5),
 because the dissolved product that leaves with the liquor also consumed sulfite.
 
 **Boundary**, gate to gate. Inside: making the nitrite solution, diazotisation, reduction, hydrolysis,
@@ -265,24 +269,34 @@ NaHSO4 120.054, H2O 18.015, H2 2.016, SO2 64.058. Each mass is mol × M / 144.60
 
 **On the design basis** (S1 Example 1 at 87 %, section 7), per tonne of product. The charges are fixed by the
 example; the **sulfur and neutralisation figures are not**, because they depend on what becomes of the 13.3 %
-of aniline that leaves no isolated crystal, and S1 does not say. Two cases are therefore carried side by side
-throughout this brief, and section 7 derives both:
+of aniline that leaves no isolated crystal, and S1 does not say. The figures are therefore a range: two cases
+are carried side by side through the brief, with a third, **F**, bounding it at the far end. Section 7 derives
+all three.
 
 - **L, the limiting case** (what this brief originally reported): every mole of S(IV) above the 2 mol per mole
-  of *isolated* product is assumed to leave as sulfur dioxide. It is the **upper bound on SO2** and the **lower
-  bound on sulfate and on neutralisation caustic**. It is a limiting case, not an estimate: it implies the
-  13.3 % of aniline that is not isolated consumed no sulfite at all, which the chemistry contradicts for the
-  part of it that is dissolved product — that product reached the liquor *through* R2 to R4. It also assumes
-  that all of the remaining S(IV) is stripped, while S14's plant still has sulfite in its liquor to oxidise
-  downstream, so the true vent is lower again.
+  of *isolated* product is assumed to leave as sulfur dioxide. On the conversion axis it is the **upper bound on
+  SO2** and the **lower bound on sulfate and on neutralisation caustic**. It is a limiting case, not an
+  estimate: it implies the 13.3 % of aniline that is not isolated consumed no sulfite at all, which the
+  chemistry contradicts for the part of it that is dissolved product — that product reached the liquor
+  *through* R2 to R4. It also assumes that all of the remaining S(IV) is stripped, while S14's plant still has
+  sulfite in its liquor to oxidise downstream, so the true vent is lower than L even at L's own conversion.
 - **R, the dissolved-product case**: the ~10 % of formed product that salting out leaves dissolved (S4; S13/S14
   measure about 1.2 wt% in 10.3 kg of liquor per kg of product, 0.12 kg/kg, the same order) is counted as
   having consumed its 2 mol of S(IV) like any other. The remaining ~3.6 % of aniline (tar, nitrogen gas,
-  unconverted aniline) is still assumed to consume none, so **R is itself a bound, not a balance**: if that
-  residue also passed the reduction, the sulfate rises to 2265 kg/t, the SO2 falls to 150 kg/t and the
-  neutralisation caustic rises to 784 kg/t.
+  unconverted aniline) is still assumed to consume none, so **R is an estimate inside the range, not its other
+  end**.
 
-| Per t of PHH | kg, case L | kg, case R | Note |
+**L and R do not bracket the plant.** Sulfate and neutralisation caustic rise, and SO2 falls, monotonically
+with the share of the charged aniline that passed the reduction, and R assumes a share the plant may exceed:
+of the 13.3 % that is not isolated, R counts only the dissolved product and charges the remaining 3.6 % no
+sulfite. The other end of that axis is **F, the full-conversion case**, in which the whole 13.3 % also passed
+R2 to R4: sulfate 2265.5 kg/t, SO2 150.1 kg/t, neutralisation caustic 783.7 kg/t (section 7). **L and F bound
+the sulfur and neutralisation figures; R lies between them**, and R is the case this brief considers most
+likely, because the tar and the nitrogen gas in the residue plainly did not all pass the reduction. Even F is
+only an upper bound on the vent, since incomplete stripping (S14) lowers the SO2 at any conversion. Where one
+figure must be chosen, take L for the SO2 absorber and F for the brine outlet and the neutralisation.
+
+| Per t of PHH | kg, case L | kg, case R | Note (case F, the far bound, in the note) |
 |---|---|---|---|
 | Aniline | 742.7 | 742.7 | 1.15 times the minimum: the 13 % that does not become isolated product |
 | Sodium nitrite (100 %) | 553.8 | 553.8 | 1.007 mol per mol aniline |
@@ -290,22 +304,24 @@ throughout this brief, and section 7 derives both:
 | Sodium bisulfite (100 %) | 1903.4 | 1903.4 | 2.29 mol S(IV) per mol aniline, 15 % above the 2 mol the chemistry needs |
 | Caustic soda (100 %), into the reducing liquor | 350.1 | 350.1 | 1.10 mol per mol aniline |
 | Sodium chloride, salted into the crystalliser | 795.8 | 795.8 | D-004 |
-| Caustic soda (100 %), to neutralise the mother liquor | 614.2 | **737.2** | From the sodium shortfall of section 7, not from a source. R needs more because more of the sulfur ends as sulfate |
-| **Out: sodium chloride in the brine** | **2126.4** | **2126.4** | 36.4 kmol of chloride per t. **Case-independent**: the chloride of the dissolved product is freed when the liquor is neutralised, so it is sodium chloride in either case |
-| **Out: sodium sulfate in the brine** | **1964.5** | **2182.8** | 13.83 kmol/t in L, 15.37 in R |
-| **Brine salts together** | **4090.9** | **4309.1** | 3295.1 and 3513.3 without the salting-out salt |
-| Out: sulfur dioxide | 285.8 | **187.4** | The S(IV) charged above 2 mol per mole of isolated (L) or of formed (R) product |
-| Out: phenylhydrazine hydrochloride dissolved in the liquor | (111.1) | **111.1** | 0.77 kmol/t, 11.1 % of the isolated product. It leaves the plant in both cases — L simply charges it no sulfite, which is why L is a bound. Recovery is outside the boundary (D-004, open point 2) |
+| Caustic soda (100 %), to neutralise the mother liquor | 614.2 | **737.2** | From the sodium shortfall of section 7, not from a source; 783.7 in F. The later cases need more because more of the sulfur ends as sulfate |
+| **Out: sodium chloride in the brine** | **2126.4** | **2126.4** | 36.4 kmol of chloride per t. **Case-independent**, and it **already contains the chloride of the dissolved product**: that product is dissolved as the hydrochloride, and the neutralising caustic frees the base and leaves its chloride here as sodium chloride (section 7) |
+| **Out: sodium sulfate in the brine** | **1964.5** | **2182.8** | 13.83 kmol/t in L, 15.37 in R; 15.95 kmol/t (2265.5 kg) in F |
+| **Brine salts together** | **4090.9** | **4309.1** | 3295.1 and 3513.3 without the salting-out salt; 4391.9 (3596.1) in F |
+| Out: sulfur dioxide | 285.8 | **187.4** | The S(IV) charged above 2 mol per mole of isolated (L) or of formed (R) product; 150.1 in F |
+| Out: phenylhydrazine **as free base** in the neutralised liquor | (83.1) | **83.1** | 0.77 kmol/t, equal to 111.1 kg/t of the dissolved **hydrochloride** before the liquor is neutralised (11.1 % of the isolated product) less the 28.0 kg/t of HCl that the neutralisation strips from it. **Only one of the two figures may be counted**: the chloride of that 111.1 kg/t is in the 2126.4 kg/t of sodium chloride above, so the organic leaving the boundary is the 83.1 kg/t of free base, not 111.1 kg/t of salt. It leaves the plant in both cases — L simply charges it no sulfite, which is why L is a bound. Recovery is outside the boundary (D-004, open point 2) |
 
 At 3 kt/a that is 2228 t/a of aniline, 1662 t/a of sodium nitrite, 3247 t/a of HCl, 5710 t/a of bisulfite,
-**2893 t/a of caustic in L and 3262 t/a in R**, and **12.3 kt/a (L) to 12.9 kt/a (R) of brine salts** —
-four tonnes of salt per tonne of product either way. The product dissolved in the liquor, 333 t/a in R, is
-not an effluent the brief prices: it is the recovery duty of open point 2.
+**2893 t/a of caustic in L, 3262 t/a in R and 3401 t/a in F**, and **12.3 kt/a (L) to 13.2 kt/a (F) of brine
+salts**, 12.9 kt/a in R — four tonnes of salt per tonne of product in every case. The product leaving in the
+liquor, 249 t/a of free base in R (333 t/a if counted as the hydrochloride before neutralisation, which would
+count its chloride twice), is not an effluent the brief prices: it is the recovery duty of open point 2.
 
 **Against the one plant-scale balance** (S13, S14; an ammonium-bisulfite plant, so its salts are ammonium): by
 our arithmetic its effluent carries 3.28 kg of salt per kg of product as weighed, which is 3.82 kg/kg if each
-ammonium salt is replaced by its sodium analogue (section 7). Our 4.09 (L) to 4.31 (R) kg/kg with the
-salting-out salt, 3.30 to 3.51 without it, brackets that figure. It is agreement in order of magnitude only:
+ammonium salt is replaced by its sodium analogue (section 7). Our figures straddle it: 4.09 (L) to 4.39 (F)
+kg/kg with the salting-out salt and 3.30 to 3.60 without it, so that plant's 3.82 falls between the two of
+ours rather than inside either. It is agreement in order of magnitude only:
 the two plants differ in base, in crystallisation and in yield.
 
 ## 6. Links, utilities and wastes
@@ -315,12 +331,12 @@ the two plants differ in base, in crystallisation and in yield.
 | Aniline | aniline-1 | 2228 t/a, 1.1 % of it |
 | Sodium nitrite | sodium-nitrite-1 (dry salt; dissolved on site) | 1662 t/a, 8.3 % |
 | Hydrochloric acid | hydrogen-chloride-1 (33 wt%, to be diluted) | 3247 t/a HCl, 12.3 % |
-| Caustic soda | chlor-alkali-1 | 2893 t/a NaOH (L) to 3262 t/a (R), 2.6-2.9 % |
+| Caustic soda | chlor-alkali-1 | 2893 t/a NaOH (L) to 3401 t/a (F), 3262 t/a in R: 2.6-3.0 % |
 | Sodium bisulfite | **None in the library**, purchased | 5710 t/a: a gap. As sulfite it would take 86 % of sodium-sulfite-1 |
 | Sodium chloride | **None in the library**, purchased | 2387 t/a: a gap (D-004) |
-| Sulfur dioxide | Absorption in caustic or soda, back into the reducing liquor, or a scrubber | 562 t/a* (R) to 858 t/a* (L); the absorber must be sized on L. No source read states how the running plants handle it |
-| Mother liquor | Neutralisation, then an outlet for 12.3 kt/a (L) to 12.9 kt/a (R) of mixed brine. No chlor-alkali plant can take a sulfate-laden brine without purification | S14: the raw liquor is about pH 0.5 and carries about 1.2 wt% of dissolved product; S13 puts the loss at about 10 t of liquor per t of product |
-| Dissolved product | Recovery by neutralisation and extraction (S4, S13, S14) at 90-99 % | 111 kg/t, 333 t/a in case R; not in the boundary; D-004 and open point 2. It is this stream that makes case L a bound rather than a balance |
+| Sulfur dioxide | Absorption in caustic or soda, back into the reducing liquor, or a scrubber | 450 t/a* (F) to 858 t/a* (L), 562 t/a* in R; the absorber must be sized on L, which bounds the vent from above. No source read states how the running plants handle it |
+| Mother liquor | Neutralisation, then an outlet for 12.3 kt/a (L) to 13.2 kt/a (F) of mixed brine, 12.9 kt/a in R. No chlor-alkali plant can take a sulfate-laden brine without purification | S14: the raw liquor is about pH 0.5 and carries about 1.2 wt% of dissolved product; S13 puts the loss at about 10 t of liquor per t of product |
+| Dissolved product | Recovery by neutralisation and extraction (S4, S13, S14) at 90-99 % | 111 kg/t as the dissolved hydrochloride in the raw liquor, 83 kg/t (249 t/a in case R) as free base once the liquor is neutralised — the chloride of the difference is already counted in the brine's sodium chloride (section 5); not in the boundary; D-004 and open point 2. It is this stream that makes case L a bound rather than a balance |
 | Wastewater | utility-wwtp only after the product is recovered and the sulfite oxidised | S14 oxidises sulfite with air at 60-75 °C and neutralises with lime to pH 9-9.5, making gypsum. **No COD figure is given in either paper** |
 | Vent gases | Nitrogen oxides from the diazotisation, SO2 from the hydrolysis, dust from the dryer | No open figure read |
 
@@ -361,21 +377,32 @@ All from the sources' own charges, recomputed here. "Parts" in S1 and S5 are par
 - **Brine of the design basis, case R (dissolved product).** S4 says the conventional salting-out leaves about
   10 % of the product in the mother liquor, and S13/S14's liquor at 1.2 wt% over 10.33 kg/kg carries 0.124 kg
   of product per kg isolated, the same order. Take 10 % of *formed* product as dissolved: formed =
-  6.9155 / 0.9 = **7.684 kmol/t**, of which 6.916 is isolated and **0.768 kmol/t (111.1 kg/t, 11.1 % of the
-  isolated product)** stays dissolved; the balance of the aniline, 7.975 − 7.684 = 0.291 kmol/t (3.6 %), is
+  6.9155 / 0.9 = **7.684 kmol/t**, of which 6.916 is isolated and **0.768 kmol/t stays dissolved — 111.1 kg/t
+  as the hydrochloride in the acidic liquor (11.1 % of the isolated product) and 83.1 kg/t as the free base
+  after the liquor is neutralised**, the difference being the 0.768 kmol/t (28.0 kg/t) of HCl that the
+  neutralisation takes off it and that appears in the brine's sodium chloride. The two figures are the same
+  stream in two states, so an inventory may carry one or the other and **never both**; the balance of the
+  aniline, 7.975 − 7.684 = 0.291 kmol/t (3.6 %), is
   tar, nitrogen gas and unconverted aniline and is still charged no sulfite. Then the sulfate is
   2 × 7.684 = **15.37 kmol/t = 2182.8 kg/t**, the sulfur dioxide 18.29 − 15.37 = 2.92 kmol/t = **187.4 kg/t**,
   and the neutralisation takes 36.39 + 2 × 15.37 = 67.13 kmol/t of sodium, a shortfall of 18.44 kmol/t =
   **737.2 kg/t of caustic**. **The chloride is unchanged at 36.39 kmol/t**: the dissolved product holds
   0.768 kmol/t of it as the hydrazinium salt before neutralisation, and the caustic that frees the base
   (C6H5NHNH2·HCl + NaOH → C6H5NHNH2 + NaCl + H2O) is already inside the 18.44 kmol/t shortfall, so the same
-  2126.4 kg of NaCl leaves either way. Brine **4309.1 kg/t**. If the 0.291 kmol/t residue had also passed the
-  reduction, the figures would be 2265.5 kg of sulfate, 150.1 kg of SO2 and 783.7 kg of caustic: R and L
-  together bracket the plant.
+  2126.4 kg of NaCl leaves either way. Brine **4309.1 kg/t**.
+- **Brine of the design basis, case F (full conversion), the other end of the range.** R is **not** the far
+  bound: sulfate and neutralisation caustic grow, and SO2 falls, with every further kmol of aniline that passed
+  R2 to R4, and R still charges the 0.291 kmol/t residue no sulfite. Charging it too — all 7.975 kmol/t of
+  aniline through the reduction — gives sulfate 2 × 7.975 = 15.95 kmol/t = **2265.5 kg/t**, sulfur dioxide
+  18.29 − 15.95 = 2.34 kmol/t = **150.1 kg/t**, sodium demand 36.39 + 2 × 15.95 = 68.29 kmol/t against 48.69
+  charged, a shortfall of 19.60 kmol/t = **783.7 kg/t of caustic**, and a brine of 2126.4 + 2265.5 =
+  **4391.9 kg/t**. **L and F are the two bounds; R lies between them**, nearer F than L. F is physically a
+  limiting case too, since the tar and the nitrogen gas in the residue did not all pass the reduction, and even
+  F's 150.1 kg/t overstates the vent, because the remaining S(IV) is not fully stripped (S14).
 - **Why no single figure is given.** Closing the gap needs one number no source read provides: the solubility
   of the hydrochloride in the mother liquor (section 9), and with it the split of the 13.3 % between dissolved
-  product and tar. Until it exists, L and R are reported together and **every sulfur, neutralisation-caustic
-  and brine figure in this brief carries both**.
+  product and tar. Until it exists, L and R are reported side by side with F as the far bound, and **every
+  sulfur, neutralisation-caustic and brine figure in this brief is a range, not a value**.
 - **Nitrogen closure of the design basis:** 7.98 kmol/t of aniline and 8.03 of nitrite go in, 13.83 kmol/t of
   nitrogen leaves in the isolated product; 2.17 kmol/t is unaccounted for in case L. In case R the dissolved
   product takes a further 1.54 kmol/t, leaving **0.63 kmol/t** for unconverted aniline, nitrogen gas and tar —
@@ -399,7 +426,8 @@ All from the sources' own charges, recomputed here. "Parts" in S1 and S5 are par
   4.2 wt% sodium chloride that is 3.28 kg of salt per kg of product, or **3.82 kg/kg** when each ammonium salt
   is replaced mole for mole by its sodium analogue (NH4HSO4 → Na2SO4, NH4Cl → NaCl, NH4HSO3 → Na2SO3).
 - **Route C's hydrogen**: 1 mol per mol of product = 6.916 kmol/t × 2.016 = **13.9 kg/t**, and the sulfate falls
-  from 2 to 1 mol per mol: 1964.5 → 982.3 kg/t in case L, 2182.8 → 1091.4 kg/t in case R. The saving is half
+  from 2 to 1 mol per mol: 1964.5 → 982.3 kg/t in case L, 2182.8 → 1091.4 kg/t in case R and
+  2265.5 → 1132.8 kg/t in case F. The saving is half
   the sulfate in either case, so the choice of case does not change the argument of D-002, only its size.
 - **S1 Example 5**, the continuous diazotisation: 420 parts/h of aniline = 4.510 mol/h against 562 parts/h of
   product = 3.887 mol/h: **86.2 %**, against the 85 % stated. Its reducing liquor is given as "1120 parts" —
@@ -407,7 +435,8 @@ All from the sources' own charges, recomputed here. "Parts" in S1 and S5 are par
   is per third of an hour or it is a misprint for 3360; **the example does not say**, so only its yield,
   residence time and temperatures are used (open point 6).
 - **Supplier shares** at 3 kt/a: aniline 2228 / 210 000; nitrite 1662 / 20 000; HCl 3247 / 26 400; caustic
-  2893 / 113 000 in case L and 3262 / 113 000 in case R; sulfite-equivalent 6917 / 8000 t/a.
+  2893 / 113 000 in case L, 3262 / 113 000 in case R and 3401 / 113 000 in case F; sulfite-equivalent
+  6917 / 8000 t/a.
 
 ## 8. Hazards to carry forward
 
@@ -419,7 +448,7 @@ All from the sources' own charges, recomputed here. "Parts" in S1 and S5 are par
 | **Phenylhydrazine toxicity** | S12, S18, S19: acutely toxic by all three routes, a skin sensitiser, haemolytic with delayed symptoms, EU Carc. 1B and Muta. 2, ACGIH TLV 0.1 ppm with a skin notation, NIOSH ceiling 0.14 ppm and IDLH 15 ppm, oral LD50 80-250 mg/kg in four species. California lists the free base **and its salts** as carcinogens (S19) | Closed handling from the hydrolyser to the drum, no manual sampling of the hot liquor, local extraction at the centrifuge and dryer, no dusting. The decision not to isolate the free base (D-001) is part of the answer |
 | **Phenylhydrazine as a fire and decomposition risk** | S12: flash point 88 °C closed cup, autoignition 174 °C, lower explosive limit 1.1 vol%, decomposition at 243.5 °C, reacts violently with lead dioxide and with strong oxidants; S17: the hydrochloride can sublime in a fire and burns to NOx and HCl | The hydrolyser runs at 100-104 °C, above the flash point of any free base present: inert the vapour space. Keep oxidants out of the building |
 | **Aquatic toxicity** | S11: 96 h LC50 of 0.16-0.25 mg/L for zebrafish, an early-life-stage no-effect value of 0.49 µg/L, and a derived no-effect concentration of 0.049 µg/L; it reports a plant whose own discharge monitoring could not detect the substance at 500 µg/L, which is four orders of magnitude above that value | The brine may not go to a receiving water on a salt specification alone. Product recovery (D-004) is an environmental control, not only a yield measure |
-| **Sulfur dioxide** | Set free in the hydrolysis, 187 kg/t* (R) to 286 kg/t* (L) | Closed transfer to an absorber, sized on the upper bound; the hydrolyser and the absorber must run in step |
+| **Sulfur dioxide** | Set free in the hydrolysis, 150 kg/t* (F) to 286 kg/t* (L), 187 kg/t* in R | Closed transfer to an absorber, sized on L, the upper bound; the hydrolyser and the absorber must run in step |
 | **Nitrous fumes** | Excess nitrite at the diazotisation | A scrubber, and destruction of the excess nitrite — S10 uses sulphamic acid for exactly this |
 
 ### The diazotisation window is bounded on both sides
@@ -462,8 +491,8 @@ Na2SO3, Na2SO4, NaHSO4, NaCl, SO2, water. Missing from the open sources read:
   S15's 65-175 kJ/mol for other salts;
 - the solubility of phenylhydrazine hydrochloride in the mother liquor as a function of temperature and of
   sodium chloride content — the number that decides the yield, the 10 % loss S4 reports and, through it, the
-  split between cases L and R of section 5: it is the one missing measurement that would collapse the sulfur
-  and neutralisation brackets of this brief to single values. **No open quantitative solubility for the
+  split between cases L, R and F of section 5: it is the one missing measurement that would collapse the sulfur
+  and neutralisation ranges of this brief to single values. **No open quantitative solubility for the
   hydrochloride was found at all**: NOAA's sheet says only "very soluble" (S17);
 - rates of the reduction and of the hydrolysis, and the side reaction that makes the tar S7's solvent-free runs
   end in;
@@ -483,10 +512,10 @@ ammonium-based plant. No open energy figure and no LCI dataset for phenylhydrazi
 1. Accept or change the product form (D-001), the capacity, the geography and the route; decide whether a free-base
    variant is also wanted.
 2. Price an extraction step against the 10 % of product the salting-out leaves in the liquor (D-004), and decide
-   whether product recovery is inside the boundary. The same work closes the L/R bracket of section 5: measure
+   whether product recovery is inside the boundary. The same work closes the L-to-F range of section 5: measure
    or estimate the dissolved product and the tar, and the sulfate, the sulfur dioxide and the neutralisation
    caustic become single numbers instead of bounds.
-3. Find an outlet for 12.3-12.9 kt/a of mixed sodium chloride and sulfate brine, or a separation that makes two
+3. Find an outlet for 12.3-13.2 kt/a of mixed sodium chloride and sulfate brine, or a separation that makes two
    saleable salts; this is the number that decides whether the hydrogenation variant (D-002) is worth its 40 bar.
 4. A DSC and ARC screening of this plant's own benzenediazonium chloride liquor, and from it **both** bounds of
    the diazotiser's safe window — the decomposition onset and 24 h self-heat limit above, and the temperature
@@ -508,7 +537,7 @@ ammonium-based plant. No open energy figure and no LCI dataset for phenylhydrazi
 
 **Next bounded deliverable (recommended):** a BFD with a balanced component material balance of route A on the
 S1 Example 1 basis, including the mother liquor and the SO2, without energy figures. That balance must close
-the sulfur on a single assumption about the dissolved product rather than carry the L/R bracket of this brief
+the sulfur on a single assumption about the dissolved product rather than carry the L-to-F range of this brief
 (point 2). Points 1, 3 and 4 come first; point 4 is a prerequisite for any design of the diazotiser.
 
 ## 11. Status against #1582
@@ -520,5 +549,5 @@ the sulfur on a single assumption about the dissolved product rather than carry 
 | Compare industrial route alternatives, reusable operations and utilities | Sections 3 and 6 |
 | Capacity, basis, feeds, product specification, geography, boundary | Section 4, unknowns marked |
 | Next bounded deliverable, benchmarks and model gaps | Sections 9 and 10 |
-| Simulation basis | Partly: feeds, reactions, conditions, wastes and hazards, with the sulfur, neutralisation and brine figures as a bracket (cases L and R of section 5) and not as a closed balance. Energy, kinetics, solubility, materials and the property method are open |
+| Simulation basis | Partly: feeds, reactions, conditions, wastes and hazards, with the sulfur, neutralisation and brine figures as a range bounded by cases L and F, with R between them (section 5), and not as a closed balance. Energy, kinetics, solubility, materials and the property method are open |
 | Review and accept the brief, update Project fields | **Open: needs a person** |
