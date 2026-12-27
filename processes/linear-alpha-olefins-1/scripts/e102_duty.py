@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-018 (E-102 duty)
 # /// script
 # dependencies = ["thermo==0.6.1", "pyyaml"]
 # ///

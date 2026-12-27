@@ -204,7 +204,9 @@ Peng-Robinson gives 601 kW and the Soave-Redlich-Kwong check reported in
 #1956 gives 611 kW. All three duties agree within 2 %.
 
 DWSIM's 2 563 kW implies a mean heat capacity of 10.5 kJ/(kg K) against
-about 2.5 from both equations of state. Reject this duty as a simulator
+about 2.5 from both equations of state. The excess E-102 duty (about 1 959 kW)
+nearly matches DWSIM's M-104 energy imbalance (1 956 kW, D-011).
+Reject this duty as a simulator
 error. ADR 0113 selects the more demanding of usable results, as in
 cyclohexanone-1 D-013 for C-204. Keep E-102 in DWSIM to determine S7.
 A given Q4 preserves the Aspen value on simulation refill. The internal
