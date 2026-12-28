@@ -20,7 +20,7 @@ Why CdTe:
 Three findings matter most:
 
 1. **Glass and frame set the mass; the semiconductor sets the supply risk.** Glass is 84% of the mass and CdTe 0.15% (*calculated*).
-2. **Tellurium limits scale.** At the inventory's intensity, all tellurium now used in solar cells would supply only about 10 GW per year (*calculated*). That is about half the capacity reported for 2025, so the intensity is probably out of date.
+2. **Tellurium limits scale.** At the inventory's intensity, all tellurium now used in solar cells would supply only about 10 GW per year (*calculated*). That is about half the capacity expected for 2025, so either the lines run well below capacity or the intensity is out of date.
 3. **Electricity is known for the whole factory only.** No source read splits it by step.
 
 ## Boundary and basis
@@ -94,7 +94,7 @@ From A, Table 26a, p. 45, US column for the later module series, rounded. The pe
 
 ## Critical materials and emissions
 
-**Tellurium.** CdTe is 53.2 wt% tellurium, so the reference module needs 12.2 g/m², or 68 t/GW (*calculated*). The assumed plant would use 237 t/y. World refinery output was about 1,000 t in 2025, 70% of tellurium use was in solar cells, and China made 80% of the output [H]. Seventy per cent of 1,000 t covers 10.3 GW per year at 68 t/GW (*calculated*). Thinner films, better use of the powder or recycled tellurium must explain the higher capacity; which one is **OPEN**.
+**Tellurium.** CdTe is 53.2 wt% tellurium, so the reference module needs 12.2 g/m², or 68 t/GW (*calculated*). The assumed plant would use 237 t/y. World refinery output was about 1,000 t in 2025, 70% of tellurium use was in solar cells, and China made 80% of the output [H]. Seventy per cent of 1,000 t covers 10.3 GW per year at 68 t/GW (*calculated*). Production below capacity, thinner films, better use of the powder, stocks or recycled tellurium could explain the higher capacity; which one is **OPEN**.
 
 **Cadmium.** The module holds or loses 10.7 g/m² as CdTe feed, 209 t/y for the plant (*calculated*). World output is far larger than that of tellurium; cadmium is mainly a hazard question here.
 
