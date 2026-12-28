@@ -18,9 +18,11 @@ figure is reproduced.
 **1-phenyl-3-methyl-5-pyrazolone**, C10H10N2O, CAS 89-25-8, molar mass 174.1992 g/mol (9).
 It is the phenyl member named in #1679 and is chosen as the single reference product because:
 
-- It is the only member of the family for which this brief found process data under an open
-  licence: a 1935 US patent with charges, solvent, temperature window and isolated yield
-  (1, col. 2, ll. 16–39).
+- It is the member of the family with the fullest openly licensed process data found here: a
+  1935 US patent giving charges, solvent, temperature window and isolated yield for it
+  (1, col. 2, ll. 16–39). The same patent gives isolated yields, but no charges, for three
+  ring-substituted aryl variants (1, col. 3, ll. 1–14), and an open-access laboratory
+  preparation gives a flask-scale yield for the ester route to it (2, §3.2.1).
 - It is a crystalline solid with a sharp identity check, melting at 126–128 °C in that patent
   (1, col. 2, ll. 37–39) and 127–130 °C in a recent open-access laboratory preparation
   (2, §3.2.1).
@@ -32,8 +34,9 @@ It is the phenyl member named in #1679 and is chosen as the single reference pro
 
 | Variant in scope of #1679 | What changes | Status here |
 | --- | --- | --- |
-| Sulfonated, e.g. the 1-(4-sulfophenyl) compound for Tartrazine | Arylhydrazine carries a sulfonic group, so the product is water-soluble and is salted out or spray-dried rather than filtered from water | Named only. No arylhydrazine sulfonic acid supplier in the library, and no openly licensed route data collected |
+| Sulfonated | Arylhydrazine carries a sulfonic group, so the product is water-soluble and is salted out or spray-dried rather than filtered from water | Named only. No arylhydrazine sulfonic acid supplier in the library, and no openly licensed route data collected |
 | 3-carboxy and 3-carbethoxy | The acetoacetyl feed is replaced by a dialkyl oxaloacetate, or an azo intermediate from a diazonium salt and an acetylsuccinate ester rearranges before ring closure (#1679) | Named only. One lead found (8) is a CN patent whose text this library does not use for numbers, so its conditions stay **OPEN** |
+| Both at once: the Tartrazine precursor, 1-(4-sulfophenyl)-3-carboxy-5-pyrazolone | Sulfonated arylhydrazine *and* a 3-carboxy group, so both changes above apply together: a 4-hydrazinobenzenesulfonic acid feed with an oxaloacetate or azo-rearrangement route, and a water-soluble product | Named only. It is neither of the two rows above on its own, and no openly licensed route data for the combination were collected |
 | Ring-substituted aryl (tolyl, dinitrophenyl) | Same chemistry with another arylhydrazine. Isolated yields of 80% (2,4-dinitrophenyl), 73–74% (m-tolyl) and 57–58% (p-tolyl) on the diketene route show how far the variant moves the yield (1, col. 3, ll. 1–14) | Evidence only, as a spread |
 | Fluorinated, for crop-protection actives | β-ketoester carries the fluoroalkyl group; an open-access paper makes such pyrazolones in one pot without solvent (6) | Named only |
 | Amino-substituted aryl | Arylhydrazine bearing a free amino group condensed with acetoacetamide (3). The amino group stays on the aryl ring; the acetoacetamide supplies the 3-methyl substituent | Named only |
@@ -50,7 +53,7 @@ one vessel and the intermediate is not isolated.
 | Route | Evidence collected | Decision |
 | --- | --- | --- |
 | **Condensation with an acetoacetic ester** | Named as the established prior art in 1935, with the two leaving molecules stated and the yields called low (1, col. 1, ll. 20–28). A current open-access laboratory preparation refluxes 17 mmol of ethyl acetoacetate with 14 mmol of phenylhydrazine, a ratio of 1.21 (*calculated*), in 5 mL of glacial acetic acid for 6 h and isolates 41% after column chromatography (2, §3.2.1) | **Reference boundary.** Chosen for the feed logistics and hazard reasons below, although its industrial conditions and yield are **OPEN** |
-| Condensation with diketene | 0.5 mol of phenylhydrazine in 300 cm³ of benzene, 0.5 mol of diketene added over ½ h at the boil with continuous removal of the benzene–water mixture, cooled to 60 °C and crystallised: 71 g, 82% isolated (1, col. 2, ll. 16–39). Up to 85% is claimed with work-up of the mother liquor (1, col. 2, ll. 9–13). Toluene works under reduced pressure at no more than 85 °C for the same yield (1, col. 2, ll. 41–50). Best results at 80–85 °C; 110 °C has been used; below 80 °C the reaction is slow and at 40 °C no appreciable pyrazolone forms (1, col. 3, ll. 15–26) | **The only quantified route.** Kept as the modelling fallback: if no openly licensed ester data are found before the block flow diagram, model this one instead and say so |
+| Condensation with diketene | 0.5 mol of phenylhydrazine in 300 cm³ of benzene, 0.5 mol of diketene added over ½ h at the boil with continuous removal of the benzene–water mixture, cooled to 60 °C and crystallised: 71 g, 82% isolated (1, col. 2, ll. 16–39). Up to 85% is claimed with work-up of the mother liquor (1, col. 2, ll. 9–13). Toluene works under reduced pressure at no more than 85 °C for the same yield (1, col. 2, ll. 41–50). Best results at 80–85 °C; 110 °C has been used; below 80 °C the reaction is slow and at 40 °C no appreciable pyrazolone forms (1, col. 3, ll. 15–26) | **The only route with scalable charges and conditions.** Its yield is not the only measured one here — the ester route has a flask yield (2, §3.2.1) — but it is the only route for which a full charge, solvent, temperature window and isolated yield come from the same preparative example. Kept as the modelling fallback: if no openly licensed ester data are found before the block flow diagram, model this one instead and say so |
 | Condensation with acetoacetamide (diketene plus ammonia) | A 1953 process patent makes the amide from diketene and ammonia and condenses it with amino-substituted arylhydrazines in aqueous or aqueous-alcoholic medium, near neutral to weakly acid, reported as fast at low temperature (3). No charges or yields were read from it for the unsubstituted phenyl compound | Not selected. It adds an ammonia step and its evidence covers the amino variants |
 | Dialkyl oxaloacetate, or diazonium coupling with an acetylsuccinate ester | The routes #1679 names for the carboxy and carbethoxy variants. No openly licensed quantitative source found | Out of the reference boundary; carried as variants |
 | Telescoped from the arylamine (diazotisation, reduction, condensation in one train) | #1679 reports this as industrial practice. `phenylhydrazine-1` already models the diazotisation and bisulfite reduction up to the isolated hydrochloride | Not selected as the boundary, see below |
@@ -61,18 +64,31 @@ subsidiary flammable hazard, UN 2521 (4); neither acetoacetic ester appears in t
 The library's `diketene-1` brief does not sell diketene either: its product is liquid methyl
 acetoacetate, made from captive diketene at the producing site. A boundary that buys the
 ester therefore has one acutely toxic feed instead of two, and connects to an existing library
-product. The cost is accepted openly: the only yield and temperature data in this brief are for
-the diketene route, and the 1935 patent calls the ester route the low-yielding one
-(1, col. 1, ll. 20–28).
+product. The cost is accepted openly: the only charge-and-temperature data at preparative scale
+in this brief are for the diketene route, the ester route is quantified here only by a 14 mmol
+flask run at 41% after chromatography (2, §3.2.1), and the 1935 patent calls the ester route the
+low-yielding one (1, col. 1, ll. 20–28).
 
 **Why from the isolated hydrazine salt and not from aniline.** `phenylhydrazine-1` already
 covers diazotisation and reduction to phenylhydrazine hydrochloride, so telescoping would model
 the same chemistry twice and make the two briefs hard to review against each other. The brief
-therefore starts at the purchased or transferred hydrochloride. The limitation is real and must
-be stated in any later comparison: a telescoped plant does not crystallise, centrifuge and dry
-the hydrazine salt, and does not redissolve it, so this boundary carries a crystallisation duty
-and a sodium chloride load that the industrial sequence avoids. `processes/phenylhydrazine-1` is
-a brief-only folder and is not modified by this work.
+therefore starts at the purchased or transferred hydrochloride, which is received as a dried
+solid. Two things follow for any later comparison, and they are easy to confuse:
+
+- The crystallisation, centrifuging and drying of the hydrazine salt sit **upstream of this
+  battery limit**, inside `phenylhydrazine-1`. This boundary does not carry their duty; it
+  carries only the dissolution and the alkali liberation of step 1, and it inherits the salt as
+  a purchased feed with a purity it does not control. A telescoped plant would delete those
+  upstream operations, but it would delete them from the other brief, not from this one.
+- Whether telescoping saves sodium chloride overall is **OPEN** and is not claimed here. The
+  liberation in step 1 releases the chloride that the upstream acidification put on, and the
+  diazotisation and bisulfite reduction upstream carry their own acid, alkali and salt loads
+  that a telescoped train still has to carry in some form. No source in the register balances
+  the two arrangements against each other, so the 335 kg/t of sodium chloride in the mass
+  balance below is a figure for *this* boundary and must not be read as a penalty against the
+  industrial sequence.
+
+`processes/phenylhydrazine-1` is a brief-only folder and is not modified by this work.
 
 ## Boundary and basis
 
@@ -152,7 +168,8 @@ External mass closes at the precision shown. Three comparisons follow from the s
   other rows do not change and the totals become 1,726.27 kg/t.
 - **Diketene route, from the free base.** 620.79 kg/t of phenylhydrazine and 482.63 kg/t of
   diketene give 1,000 kg of product and 103.42 kg of water, with no alcohol and no salt. It is
-  the lightest balance of the three and the only one with a measured yield behind it.
+  the lightest balance of the three and the only one whose yield comes from a preparative-scale
+  example rather than from a flask run.
 - **Yield.** At the 82% isolated yield of the diketene example (1, col. 2, ll. 35–36), applied
   to the reference route as an **ASSUMED** placeholder, the feeds rise to 1,012 kg/t of
   hydrochloride and 911 kg/t of ethyl acetoacetate, and 220 kg/t of product-equivalent leaves
@@ -174,7 +191,8 @@ states that the pyrazolone and indole steps consuming arylhydrazines are not cov
 brief opens new ground rather than duplicating an entry. No pyrazolone appears in the
 `processes/` folders or in the other discovery briefs. No coverage entry and no child issue are
 proposed here: both should wait until a reviewer accepts the reference product and the boundary,
-because the sulfonated variant would most likely belong with the dye candidates (#863, #1209)
+because the sulfonated and 3-carboxylated Tartrazine precursor would most likely belong with the
+dye candidates (#863, #1209)
 rather than with this one.
 
 ## Hazards
@@ -199,8 +217,9 @@ rather than with this one.
 
 ## Weakest numbers
 
-1. Every condition of the reference route. Temperature, time, molar ratio, medium and the
-   isolated yield are **OPEN**; only the stoichiometry is certain.
+1. Every plant condition of the reference route. Temperature, time, molar ratio, medium and the
+   achievable yield are **OPEN** at scale; only the stoichiometry, and the single flask result in
+   item 2, are fixed.
 2. The 41% of the open-access preparation (2, §3.2.1). It is a 14 mmol flask run in glacial
    acetic acid, purified by column chromatography, so it bounds nothing industrial.
 3. The 82% carried over from the diketene example (1). It belongs to a different acetoacetyl
@@ -215,8 +234,9 @@ rather than with this one.
 1. Accept 1-phenyl-3-methyl-5-pyrazolone as the single reference product, with the sulfonated
    and carboxy variants named only?
 2. Accept the boundary starting at the isolated hydrazine salt, knowing that industrial plants
-   telescope from the arylamine and that this adds a crystallisation and a salt load the real
-   plant does not have?
+   telescope from the arylamine, so the salt crystallisation sits upstream in
+   `phenylhydrazine-1` and a like-for-like salt comparison between the two arrangements is
+   **OPEN**?
 3. Ethyl or methyl acetoacetate? The methyl ester has a library supplier; the ethyl ester is the
    one the open literature uses.
 4. Is the fallback rule acceptable, that the model switches to the diketene route if no openly
