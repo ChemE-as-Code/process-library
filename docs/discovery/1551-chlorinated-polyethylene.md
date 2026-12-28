@@ -48,15 +48,35 @@ Du Pont states that chlorosulfonated polymers cannot be made in aqueous suspensi
 ## Selected process
 
 1. **Charge.** Suspend HDPE powder in water with sodium polymethacrylate as dispersant, a polyether emulsifier and benzoyl peroxide as initiator [L].
-2. **Stage 1, below the crystallite melting point.** Feed chlorine from a start at 70–90 °C [H2]. This stage puts enough chlorine on the particles to stop them sticking later [S].
-3. **Stage 2, near or above the melting point.** Finish at 110–140 °C [H2]. Chlorine may flow while the temperature rises, or stop during heating [H2]. L ends at 132 °C with 3 h of chlorination. D rises from 99 to about 138 °C.
+2. **Stage 1, below the crystallite melting point.** This stage puts enough chlorine on the particles to stop them sticking later [S, col. 5, l. 29–34]. Temperature and hold time: **OPEN**.
+3. **Stage 2, near or above the melting point.** Chlorine may flow while the temperature rises, or stop during heating [H2, col. 4, l. 48–58]. Temperature and hold time: **OPEN**.
 4. **Degas.** Cool, release pressure and strip dissolved chlorine to the scrubber.
 5. **Remove acid.** Drain the first liquor, then wash. Acid also sits inside the particles and is hard to wash out [R].
-6. **Neutralise and wash again.** L uses NaOH or Na2CO3 for 4 h and then running water for 4 h.
-7. **Dewater and dry.** Centrifuge, then dry in a fluidised bed [G]. L dries at 120 °C.
-8. **Finish.** Screen, add an anti-caking agent and pack. H2 reports caking in storage, especially above 15 °C.
+6. **Neutralise and wash again.** L neutralises with NaOH or Na2CO3 and then washes with running water. Times: **OPEN**.
+7. **Dewater and dry.** Centrifuge, then dry in a fluidised bed [G]. Drying temperature and time: **OPEN**.
+8. **Finish.** Screen, add an anti-caking agent and pack. H2 reports caking in storage, especially above 15 °C [H2, col. 5, l. 43–48].
 
-**The second-stage temperature is contested.** S and H2 finish above the melting point to remove crystallinity. Dow's sequential process stays at least 2 °C below it to avoid lumps [Q]. The melting point also depends on the feed: S quotes 107–120 °C for HDPE, while the powder in A melts at 136 °C and is chlorinated at 125–137 °C. The model should state both stages relative to the measured melting point of its own feed. The chlorine split between the stages is **OPEN**.
+### Temperature and time evidence
+
+No temperature or time is selected as a design value. The table gives what the sources report, with the place in the printed patent. It bounds the open inputs and does not close them.
+
+| Quantity | Reported value | Place |
+| --- | --- | --- |
+| Stage 1, start | 20–100 °C, more preferably 70–90 °C | H2, col. 4, l. 48–50 |
+| Stage 1, dry chlorination | 25–105 °C, preferably 75–100 °C | S, col. 6, l. 54–58 |
+| Stage 2, rising temperature | ends at 110–140 °C | H2, col. 4, l. 50–52 |
+| Stage 2, chlorine stopped during heating | 120–140 °C | H2, col. 4, l. 52–57 |
+| Stage 2, dry chlorination | 110–150 °C, preferably 135–150 °C | S, col. 6, l. 58–62 |
+| Stage 2, below the melting point | 121–129 °C for a polyethylene melting at 133 °C | Q, col. 4, l. 42–46 |
+| Acid charge, one batch | chlorine starts at 75 °C, then 125–137 °C; feed melts at 136 °C | A, description p. 3/4, paras. 0020–0022 |
+| Water charge, one batch | final temperature 132 °C, chlorination for 3 h | L, col. 31, l. 16–18 |
+| Neutralisation, then washing | 4 h, then 4 h | L, col. 31, l. 18–20 |
+| Drying | 120 °C, no time given | L, col. 31, l. 20–21 |
+| Melting point of HDPE | 107–120 °C | S, col. 2, l. 63–64 |
+
+**Stage times are OPEN.** L gives one chlorination time and does not divide it between stages. S states that the length of the first stage, or the chlorine content reached in it, cannot be given in general and must be found by experiment [S, col. 5, l. 15–28].
+
+**The second-stage temperature is contested.** S finishes above the melting point, and H2 prefers to be at least partly above it [H2, col. 4, l. 43–47]. Dow's sequential process stays at least about 2 °C below it [Q, col. 3, l. 27–30] to avoid lumps. The melting point also depends on the feed, as the table shows. The model should state both stages relative to the measured melting point of its own feed. The chlorine split between the stages is **OPEN**; Q puts 2–23 wt% chlorine on the polymer in the first stage [Q, col. 3, l. 23–27].
 
 ## Balance per tonne of CM
 
@@ -121,18 +141,40 @@ Neutralising all the acid is the fallback, not the reference. It would take abou
 
 ## CSM variants
 
-**Balance.** *Calculated* for 35 wt% total chlorine and 1.1 wt% sulfur:
+**Balance.** *Calculated* for a product with exactly 35.00 wt% total chlorine and 1.10 wt% sulfur:
 
 - –CH2– + Cl2 + SO2 → –CH(SO2Cl)– + HCl
 
-| Per tonne of CSM | From polyethylene | From 35% CM powder |
-| --- | ---: | ---: |
-| Polymer feed, kg | 638.0 | 966.2 |
-| Chlorine reacted, kg | 700.0 | 24.3 |
-| SO2 reacted, kg | 22.0 | 22.0 |
-| HCl released, kg | 360.0 | 12.5 |
+**ASSUMED:** all sulfur is in sulfonyl chloride groups, and in the CM route every chlorine molecule that reacts makes one such group. No extra chlorine goes onto the chain. Unreacted gas is left out. The atomic weights are those above, with S 32.06 and O 15.999.
 
-Both columns close: 1,360.0 kg and 1,012.5 kg in and out. The polymer binds little SO2, but the feed gas needs an excess. F1 prefers 1–4 mol of SO2 per mol of chlorine. At 4:1 about 88 kg of SO2 is fed per tonne even if all the chlorine reacts, so about 66 kg must be recovered or scrubbed.
+The sulfonyl chloride groups bring chlorine of their own, 12.16 kg per tonne. The CM feed must therefore hold slightly less than 35 wt%:
+
+- Chlorine needed in the CM feed: 350.00 − 12.16 = 337.84 kg
+- CM feed: 966.20 kg, so its chlorine content is **34.97 wt%**
+
+| Per tonne of CSM | From polyethylene | From CM powder, 34.97 wt% Cl |
+| --- | ---: | ---: |
+| Polymer feed, kg | 637.97 | 966.20 |
+| Chlorine reacted, kg | 700.00 | 24.33 |
+| SO2 reacted, kg | 21.98 | 21.98 |
+| **Total in, kg** | **1359.95** | **1012.51** |
+| CSM, kg | 1000.00 | 1000.00 |
+| HCl released, kg | 359.95 | 12.51 |
+| **Total out, kg** | **1359.95** | **1012.51** |
+
+Element balance for the CM route, kg per tonne of CSM:
+
+| Element | CM feed | Cl2 | SO2 | Total in | CSM | HCl | Total out |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C | 546.28 | – | – | 546.28 | 546.28 | – | 546.28 |
+| H | 82.09 | – | – | 82.09 | 81.74 | 0.35 | 82.09 |
+| Cl | 337.84 | 24.33 | – | 362.16 | 350.00 | 12.16 | 362.16 |
+| S | – | – | 11.00 | 11.00 | 11.00 | – | 11.00 |
+| O | – | – | 10.98 | 10.98 | 10.98 | – | 10.98 |
+
+Entries are rounded separately, so a sum can differ by 0.01 kg. The CSM column gives 35.00 wt% chlorine and 1.10 wt% sulfur, as specified. Feeding the reference CM at exactly 35.00 wt% would give CSM with 35.03 wt% chlorine at the same sulfur content. That is well inside the preferred range of T.
+
+The polymer binds little SO2, but the feed gas needs an excess. F1 prefers an SO2 to chlorine ratio of 1:1 to 4:1; it is read here as molar, because the passage does not state the basis. At 4:1 about 88 kg of SO2 is fed per tonne even if all the chlorine reacts, so about 66 kg must be recovered or scrubbed.
 
 **Solution route.** P1 feeds a 2–12 wt% polymer solution, which means at least 7 kg of solvent per kg of polyethylene. The product can be recovered on heated drums, a method P3 describes from an earlier patent. Spray drying and hot-water precipitation are named in #1551; no source was read for them.
 
@@ -145,7 +187,7 @@ Both columns close: 1,360.0 kg and 1,012.5 kg in and out. The polymer binds litt
 
 No solvent is selected here. Carbon tetrachloride should not be a default for a new design.
 
-**Fluidised-bed route.** F1 fluidises 36% chlorine CM with SO2 and chlorine at 30 °C under a sunlamp for 2 h, after a nitrogen purge. It avoids the solvent, but the evidence stops at 450 g. UV energy, lamp fouling and scale-up are **OPEN**.
+**Fluidised-bed route.** F1 fluidises 36% chlorine CM with SO2 and chlorine at 30 °C under a sunlamp for 2 h, after a nitrogen purge [F1, col. 7, l. 43–68]. It prefers 25–35 °C and 15–35 min [F1, col. 4, l. 33–34; col. 5, l. 1–5]. These are laboratory values; design temperature and time are **OPEN**. The route avoids the solvent, but the evidence stops at 450 g. UV energy, lamp fouling and scale-up are **OPEN**.
 
 ## Overlap and supply in this library
 
@@ -184,7 +226,7 @@ Statements without a source key are our engineering judgement for a later hazard
 
 ## Open inputs for the simulation
 
-- Chlorine split, hold times and heating rate for the two stages. L gives total times only.
+- Temperature, hold time, chlorine split and heating rate for the two stages; neutralisation and washing times; drying temperature and time. The [evidence table](#temperature-and-time-evidence) gives reported values only.
 - Rate data for chlorination in water, chlorine solubility in hot acid, and the reaction enthalpy.
 - Reactor pressure for the water charge. Only the acid charge has a range [A].
 - Feed powder: melting point, particle size, porosity and melt index.
@@ -199,13 +241,13 @@ One block flow diagram of the water-charged CM route: chlorination in two stages
 
 ## Source register
 
-Patents were read as Google Patents text, which has no reliable page numbers, so sections and examples are cited.
+Temperatures and times are cited by column and line of the printed US patents, or by page and paragraph of the CN patent, and were checked against the page scans. Line numbers follow the printed margin count and are approximate to a line or two. Other statements were read in the Google Patents text and are cited by section or example.
 
 | Key | Source | Read status and use |
 | --- | --- | --- |
-| L | [US 12,006,378 B2](https://patents.google.com/patent/US12006378B2/en), LG Chem | Chlorination section and Experimental Example 3 read. Charge, additives, 132 °C, times, drying. |
+| L | [US 12,006,378 B2](https://patents.google.com/patent/US12006378B2/en), LG Chem | Chlorination section and Experimental Example 3 read. Charge, additives, temperatures and times (col. 31). |
 | A | [CN 102260361 A](https://patents.google.com/patent/CN102260361A/en), Hangzhou Xinyuan | Machine translation; description and Embodiment 1 read. Acid charge, HCl gas, chlorine fed, acid and water per tonne. |
-| D | [CA 1251600 A](https://patents.google.com/patent/CA1251600A/en), Dow | Description and Experiments 1–2 read (scanned text with errors). Temperature rise, 36% chlorine. |
+| D | [CA 1251600 A](https://patents.google.com/patent/CA1251600A/en), Dow | Description and Experiments 1–2 read (scanned text with errors; no page scan available). 36% chlorine only. Its temperatures and time are not used, because they could not be checked on the page. |
 | H1 | [US 4,440,925](https://patents.google.com/patent/US4440925A/en), Hoechst | Description and Examples 1–3 read. 20% acid charge, 34.5% chlorine. |
 | H2 | [US 4,263,200](https://patents.google.com/patent/US4263200A/en), Hoechst | Description read in part. Stage temperatures, caking. |
 | S | [US 4,197,386](https://patents.google.com/patent/US4197386A/en), Stamicarbon | Background and description read in part. Two-stage principle, crystallinity, dry chlorination. |
