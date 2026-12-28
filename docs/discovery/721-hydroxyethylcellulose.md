@@ -61,7 +61,7 @@ A search of `coverage.yaml`, `chemicals/`, `lci/` and `processes/` for hydroxyet
 | --- | --- |
 | `ethylene-oxide-1` | **Feed.** 99.998 wt% ethylene oxide, chilled to 283 K |
 | `chlor-alkali-1` | **Feed.** 50 wt% caustic soda |
-| `tert-butanol-1` | **Feed.** Solvent make-up at 99.96 wt%. Its near-azeotrope with water, 88.9 wt% alcohol, is used below |
+| `tert-butanol-1` | **Feed.** Solvent make-up at 99.96 wt%. Its records cite the azeotrope with water at 88.24 wt% alcohol, the value used below. The 88.9 wt% of its recycle is an ASSUMED column overhead, not the azeotrope |
 | `acetic-acid-1` | **Feed.** Neutralising acid |
 | `pulp-dissolving` in `lci/open/pulp-paper.yaml` | **Feed for a first inventory.** An ASSUMED multiple of `kraft-pulp-1`, not a modelled process |
 | `kraft-pulp-1` | **Comparison.** Paper-grade pulp with 76% cellulose in its dataset; not a direct feed |
@@ -88,7 +88,7 @@ The step order follows (5, col. 8 l. 13–31): neutralise, centrifuge, wash with
 
 | Stream | Where it goes |
 | --- | --- |
-| Aqueous tert-butanol, near the azeotrope | Column overhead, **recycled inside** the gate to the reactor and, diluted with water, to the wash |
+| Aqueous tert-butanol, at best the azeotrope | Column overhead, **recycled inside** the gate to the wash, diluted with water, and to the reactor. The reactor share may need drying; see [Open points](#open-points) |
 | Sodium acetate, polyglycols, dissolved polymer, water | Column bottoms, **leave** as effluent. High-boiling and non-volatile compounds stay in the residue (8, col. 1 l. 59–66) |
 | Ethylene glycol | **ASSUMED** to leave with the bottoms. One source lists it with the distilled low boilers (8, col. 5 l. 29–38), so the split must be checked |
 | Unreacted ethylene oxide, solvent vapour | Vent treatment **inside** the gate; the treated vent leaves |
@@ -180,11 +180,23 @@ The 65% may be optimistic: the one recipe at exactly MS 2.5 gives only about 52%
 
 **Wash ratio.** Example 1 of (3) uses 59.5 kg of 80% tert-butanol per kg of cellulose, or 35 kg per kg of product (calculated), and still leaves 4.1% ash. It is a batch wash with fresh solvent each time. A counter-current wash should need much less, but salt solubility, cake liquor content, swelling and stage efficiency are missing.
 
-**Distillation duty.** Boiling up the alcohol of that wash as azeotrope takes about 24 MJ per kg of product, with **ASSUMED** latent heats of 0.53 MJ/kg for tert-butanol and 2.4 MJ/kg for water, without reflux or slurry solvent. The batch wash is therefore no design basis. No measured steam, power or cooling use was found.
+**Distillation duty.** Boiling up the alcohol of that wash as azeotrope (88.24 wt% alcohol) takes about 24 MJ per kg of product, with **ASSUMED** latent heats of 0.53 MJ/kg for tert-butanol and 2.4 MJ/kg for water, without reflux or slurry solvent. The batch wash is therefore no design basis. No measured steam, power or cooling use was found.
 
 **Solvent losses.** Slurry (9.8 kg per kg cellulose) and batch wash together circulate about 34 kg of tert-butanol per kg of product. Each percent lost per pass would be about 340 kg/t. No recovery figure with open reuse terms was found.
 
-**Water balance of the loop.** Recycled azeotrope (88.9 wt% alcohol, `tert-butanol-1`), 50 wt% caustic and pulp with an **ASSUMED** 7% moisture bring about 1.6 kg of water per kg of cellulose at the slurry ratio of (1), the amount in its recipe. At the ratio of (3) they bring 1.9 kg against 1.6. So the azeotrope may be recycled without drying, but only at a low slurry ratio. Confirm this with a vapour–liquid model that includes sodium acetate (**ASSUMED** starting point: electrolyte NRTL).
+**Water balance of the loop.** The azeotrope, 88.24 wt% alcohol (12), carries 0.133 kg of water per kg of alcohol. The table assumes that all reactor solvent is recycled at this composition, with 50 wt% caustic and pulp with an **ASSUMED** 7% moisture. All figures are calculated, in kg per kg of cellulose.
+
+| Water to the reactor | Slurry ratio of (1), 9.75 kg alcohol | Slurry ratio of (3), 12.1 kg alcohol |
+| --- | ---: | ---: |
+| With the recycled azeotrope | 1.30 | 1.61 |
+| With 50 wt% caustic | 0.34 | 0.30 |
+| With the pulp | 0.08 | 0.07 |
+| **Total** | **1.72** | **1.98** |
+| Water in the recipe | 1.60 | 1.60 |
+| Excess | 0.11 (7%) | 0.38 (24%) |
+| Alcohol content of the recycle that would match the recipe | 89.1 wt% | 90.8 wt% |
+
+Azeotrope recycle therefore overshoots the water of both recipes. It would match that of (1) only below about 8.9 kg of alcohol per kg of cellulose, less than either recipe uses. The 88.9 wt% overhead of `tert-butanol-1` is no way out: its column feed holds less water than the azeotrope, while spent wash at 80% alcohol or less holds more, so simple distillation here gives the azeotrope at best. **It is not shown that solvent drying can be avoided.** It could be if tests at MS 2.5 accept the extra water without losing too much ethylene oxide to glycols, or if a leaner slurry, stronger caustic or drier pulp works. Otherwise part of the recycle must be dried or replaced by dry alcohol. Until then, carry a drying step as an option; its energy is not in the duty above. Confirm the balance with a vapour–liquid model that includes sodium acetate (**ASSUMED** starting point: electrolyte NRTL).
 
 **Effluent.** Water volume, glycol recovery, biodegradability in the salt load and discharge limits are open. No credit is assumed for glycol or acetate.
 
@@ -226,7 +238,7 @@ Patent note: the [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-webs
 
 **Library records**
 
-12. `coverage.yaml`, `lci/open/chemicals-organics-b3.yaml`, `lci/open/pulp-paper.yaml` and the process folders named above, at the time of writing. Data under CC BY 4.0. Feed strengths and the azeotrope composition are quoted from these.
+12. `coverage.yaml`, `lci/open/chemicals-organics-b3.yaml`, `lci/open/pulp-paper.yaml` and the process folders named above, at the time of writing. Data under CC BY 4.0. Feed strengths are quoted from these. The azeotrope composition, 11.76 wt% water, is the value `tert-butanol-1` (D-007) takes from `potassium-tert-butoxide-1`, which cites Hüls, [US 5,053,560](https://patents.google.com/patent/US5053560A/en), 1991.
 
 **Scope pointers, not used for values**
 
