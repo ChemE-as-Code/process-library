@@ -4,11 +4,13 @@
 
 ## Route decision
 
-**Direct substitution.** US 5023371 A [1] describes commercial aqueous monochloroacetic acid (MCA) conversion with sodium hydrosulfide, acidification, extraction and distillation. Its own continuous tubular experiment uses mixed chloroacids. Claim 1 requires at least 2.1 mol NaHS per mol free MCA and 3.1 per mol dichloroacetic acid under at least 250 psig H₂S. The description suggests ambient to 60 °C and about 20–40 min as a screening range. Flash gas is rich in H₂S. The authors report typically over 90% reactor yield and assay both thiodiglycolic acid (TDGA, sulfide bridge) and dithiodiglycolic acid (DTDGA, disulfide bridge). They propose methyl isobutyl ketone (MIBK) extraction followed by distillation. Isolated yield remains unknown.
+**Direct substitution.** US 5023371 A [1] describes commercial aqueous monochloroacetic acid (MCA) conversion with sodium hydrosulfide, acidification, extraction and distillation. Its own continuous tubular experiment uses mixed chloroacids. Claim 1 requires at least 2.1 mol NaHS per mol free MCA and 3.1 per mol dichloroacetic acid under at least 250 psig H₂S. The description suggests ambient to 60 °C and about 20–40 min as a screening range. Flash gas is rich in H₂S. The authors assay both thiodiglycolic acid (TDGA, sulfide bridge) and dithiodiglycolic acid (DTDGA, disulfide bridge). They propose methyl isobutyl ketone (MIBK) extraction followed by distillation. Isolated yield remains unknown.
 
-**Bunte salt.** In [2], Example I charges about 2.65 kg technical crystalline sodium thiosulfate per kg active sodium chloroacetate (2275 / (1340 × 0.80)). The substitution consumes one mole of thiosulfate per mole of chloroacetate theoretically. The aqueous charge starts at 50 °C. Sulfuric hydrolysis at 80–85 °C takes about two hours. Zinc reduces the disulfide before ether extraction. Reduced-pressure fractionation can recover free acid instead of transferring it to ammonia solution. TDGA formation is unquantified here. Carry it as an analytical check alongside DTDGA. Chloride, sulfate and zinc residues complicate disposal.
+**Pressure and selectivity.** At 25 °C, Table II of [1] shows that raising H₂S pressure from 0 to 150 psig increased TGA yield from 57% to 88% in 70 min. At 40 min, yields reached 92% at 250 psig and 95% at 400 psig. In a separate series at 400 psig and 40 min across 25–80 °C, Table I reports 87–91% TGA and 4.5–8.6% TDGA. Recycling TDGA in Example III improved overall yield by about 3.5–5%. The initial balance takes no recycle credit.
 
-**Recommend aqueous NaHS with pre-neutralised MCA** for the first comparison basis. It uses the library feed and avoids the Bunte hydrolysis and zinc waste. Screen the pressurised variant separately if selectivity warrants gas recycle. Stop at free acid because ammonium and ethanolammonium salts require separate neutralisation specifications and isooctyl ester production adds alcohol recovery and water removal. These downstream grades need independent demand and purity bases.
+**Bunte salt.** In [2], Example I charges about 2.12 kg technical crystalline sodium thiosulfate per kg active sodium chloroacetate (2275 / (1340 × 0.80)). The substitution consumes one mole of thiosulfate per mole of chloroacetate theoretically. If the crystals are sodium thiosulfate pentahydrate, the charge matches this ratio at about 1.0 mol/mol. Dissolution takes place at 50 °C. The Bunte-salt reaction then proceeds at 70–75 °C for at least 1 h. Sulfuric hydrolysis at 80–85 °C takes about two hours. Zinc reduces the disulfide before ether extraction. Reduced-pressure fractionation can recover free acid instead of transferring it to ammonia solution. The patent claims TGA yields rarely fall below 90% and are typically around 95%. TDGA formation is unquantified here. Carry it as an analytical check alongside DTDGA. Chloride, sulfate and zinc residues complicate disposal.
+
+**Recommend aqueous NaHS with pre-neutralised MCA under at least 250 psig H₂S** for the first comparison basis. It uses the library feed and avoids the Bunte hydrolysis and zinc waste. The pressure basis follows the higher yields in Table II. The patents do not establish a yield advantage over the Bunte route. Stop at free acid because ammonium and ethanolammonium salts require separate neutralisation specifications and isooctyl ester production adds alcohol recovery and water removal. These downstream grades need independent demand and purity bases.
 
 ## Proposed basis and boundary
 
@@ -23,6 +25,8 @@
 | Battery limits | Feed receipt, neutralisation, substitution, acidification, gas collection, MIBK extraction and solvent recovery, vacuum finishing, dilution and waste segregation. External gas and waste treatment excluded | **ASSUMED**, adapted from [1, 2] |
 
 HCl replaces the sulfuric acid of [1] for a chloride-only salt screen. No catalyst is specified for substitution. Solvent purity, makeup and purge are open.
+
+For MCA supplied as sodium chloroacetate, [1] specifies at least 1.1 mol NaHS per mol MCA. At that minimum, the excess over the ideal balance below is 0.10 × 8.6843 ≈ 0.87 kmol, or about 49 kg active NaHS per tonne of 80% product. If all the excess reaches acidification, it can release up to about 30 kg H₂S in addition to the reactor flash gas.
 
 ## Ideal mass check per tonne
 
@@ -55,13 +59,13 @@ Contain thiol stench and corrosive acid streams [4]. Review metallurgy in wet ch
 
 No open per-tonne steam, cooling, fuel or electricity figures were found in [1, 2]. Estimate reboiler steam, condenser cooling, agitation, pumping and vacuum power after measuring solvent circulation and water carryover. The short encyclopedia pointer [6] supplies no design numbers here. Conditions and the reactor benchmark come from patents, feed strength from [3].
 
-**Next deliverable after review** is a block flow diagram with separate gas, brine, solids and solvent loops. Weakest inputs are selectivity and recovery. Obtain neutralised-feed kinetics, pressure and residence data, per-pass conversion, overall yield, product limits for diacids and residual solvent, and salt-dependent partition data. Screen electrolyte NRTL for aqueous speciation and precipitation, then validate liquid equilibria and vacuum VLE for water, MIBK (C₆H₁₂O), TGA (C₂H₄O₂S), TDGA (C₄H₆O₄S) and DTDGA (C₄H₆O₄S₂). No equipment design or 3D progression is proposed.
+**Next deliverable after review** is a block flow diagram with separate gas, brine, solids and solvent loops. The largest uncertainties are how well the mixed-feed selectivity data apply to pre-neutralised MCA and how much TGA survives isolation. Measure per-pass conversion and both diacid yields on the salt feed at 250 and 400 psig H₂S, initially at 25 °C and 40 min. Obtain neutralised-feed kinetics, overall isolated yield, product limits for diacids and residual solvent, and salt-dependent partition data. Screen electrolyte NRTL for aqueous speciation and precipitation, then validate liquid equilibria and vacuum VLE for water, MIBK (C₆H₁₂O), TGA (C₂H₄O₂S), TDGA (C₄H₆O₄S) and DTDGA (C₄H₆O₄S₂). No equipment design or 3D progression is proposed.
 
 ## Source register
 
 Public sources below are used for facts and original calculations only. No third-party text or graphics are reproduced.
 
-1. [US 5023371 A](https://patents.google.com/patent/US5023371A/en), background, reaction conditions and recovery, tubular experiment and claim 1. Public patent text read in relevant parts.
+1. [US 5023371 A](https://patents.google.com/patent/US5023371A/en), background, reaction conditions and recovery, Tables I and II, Example III and claim 1. Public patent text read in relevant parts.
 2. [US 2594030 A](https://patents.google.com/patent/US2594030A/en), description steps (a)–(e) and Example I steps 1–4. Public patent transcription read in part. Check scan before using detailed charges.
 3. [Library coverage register](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml), local entries named above inspected for interfaces only.
 4. [ILO/WHO ICSC 0915](https://www.ilo.org/dyn/icsc/showcard.display?p_card_id=0915&p_lang=en&p_version=2), November 1998, acute hazards and physical properties. Public index excerpt only.
