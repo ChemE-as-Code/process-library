@@ -92,7 +92,7 @@ The natural ratio agrees with other sources: about 2% [6, col. 1, ll. 17–19], 
 | | | Hf lost with the distillate | 34.9 |
 | **Total** | **2,868.2** | **Total** | **2,868.2** |
 
-These two tables close by construction, because chlorine, carbon and CO₂ are solved from the elements. Closure is no evidence for the assumed losses.
+These two tables close by construction, because chlorine, carbon and CO₂ are solved from the elements. Closure is no evidence for the assumed losses. Rows are rounded, so they add up to the totals within 0.2 t and 0.1 kg.
 
 **The open residual is in the separation.** Of 1,486 kg Hf fed, 1,121 kg reaches the oxide. Zirconium at its 100 ppm limit carries away only 7 kg. The other **358 kg, or 24%, has no sourced outlet**. The handbook blames losses in the separations [1, p. 42] without naming the stream. The water, acid and ammonia of this section are not balanced either.
 
