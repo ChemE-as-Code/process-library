@@ -466,6 +466,36 @@ def test_tetrabutylammonium_bromide_closes_its_balance_and_replaces_the_generic_
     assert mappings["technosphere"]["tetrabutylammonium-bromide"]["open"]["activity"] == open_id
 
 
+def test_methyl_isobutyl_carbinol_closes_its_balance_and_is_mapped(gwp) -> None:
+    """#1744: 2 acetone + H2 -> MIBK + water, MIBK + H2 -> MIBC, 90 % yield each, the losses burnt; the mapping names it."""
+    open_id = "methyl-isobutyl-carbinol-from-acetone"
+    activities = _load_open()
+
+    def inputs(code: str) -> dict[str, float]:
+        return {i.get("dataset", {}).get("product", i.get("use")): i["amount"] for i in activities[(code, "GLO")]["inputs"]}
+
+    amounts = inputs(open_id)
+    acetone, h2, water, mibk, mibc = 58.080, 2.016, 18.015, 100.161, 102.177
+    ketone_yield, carbinol_yield = 0.90, 0.90
+    ketone = mibk / mibc / carbinol_yield  # kg MIBK per kg MIBC
+    h2_second = h2 / mibc / carbinol_yield
+    assert amounts["product:ACETONE"] == pytest.approx(2 * acetone / mibc / ketone_yield / carbinol_yield, rel=1e-4)
+    assert amounts["hydrogen"] == pytest.approx(h2 / mibc / ketone_yield / carbinol_yield + h2_second, rel=1e-3)
+    # the MIBK step is the library's own MIBK entry, scaled: a change of one must reach the other
+    ketone_entry = inputs("methyl-isobutyl-ketone-acetone")
+    assert amounts["product:ACETONE"] == pytest.approx(ketone * ketone_entry["product:ACETONE"], rel=1e-3)
+    assert amounts["hydrogen"] == pytest.approx(ketone * ketone_entry["hydrogen"] + h2_second, rel=1e-3)
+    assert amounts["electricity"] == pytest.approx(ketone * ketone_entry["electricity"] + 0.1, abs=0.005)
+    assert amounts["steam-heat"] == pytest.approx(ketone * ketone_entry["steam-heat"] + 0.5, abs=0.005)
+    # in = product + reaction water + the losses of the two steps
+    loss = (1 / ketone_yield - 1) * ketone * (mibk + water) / mibk + (1 / carbinol_yield - 1)
+    assert amounts["product:ACETONE"] + amounts["hydrogen"] == pytest.approx(1 + ketone * water / mibk + loss, rel=1e-4)
+    co2 = (1 / (ketone_yield * carbinol_yield) - 1) * 6 * 44.009 / mibc
+    assert _score(open_id, "GLO") == pytest.approx(co2 + amounts["electricity"] * _score("electricity-mv", SITE), rel=1e-4)  # feeds, steam: Atlas
+    mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))
+    assert mappings["technosphere"]["methyl-isobutyl-carbinol"]["open"]["activity"] == open_id
+
+
 def test_batch_1811_7_plastics_recycling_and_conversion_by_hand(gwp) -> None:
     """Batch 7: the recycled-pellet activities (closed chains of grid, steam, gas and water) against hand sums of
     their stated inputs, and the DOE Btu per lb conversions and BREF per-tonne figures of the polymer activities."""
