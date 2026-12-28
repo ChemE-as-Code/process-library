@@ -127,9 +127,15 @@ Reaction water is 97 kg.
 - The wastewater holds about 4 wt% sodium chloride.
 - In the Example III case it also holds 8.5 kg of hydrazine per tonne of product, about 1.0 g/kg,
   counting the part bound as salt. That is the number to beat by assay and by a treatment step.
-- Trim acid is left out: this case ends slightly acidic by its own charge balance. The patent's
-  pH 10 end point suggests less hydrolysis than assumed. The pilot batch lists 30 lb of
-  hydrochloric acid (about 36% grade) for 5.1 lb-mol of chloride.
+- **Trim acid is left out as a balance assumption** (**ASSUMED** zero in both cases), not because
+  the balance shows that none is needed. The charge balance only fixes how the leftover hydrazine
+  splits in the Example III case: 0.036 kmol free and 0.230 kmol protonated per tonne. With an
+  **ASSUMED** pKa of 8.1 for the hydrazinium ion (25 °C, ideal solution), that ratio suggests about
+  pH 7.3 (*calculated*), so near neutral and not acidic. TSH's own acidity is ignored.
+- **The actual end point and the trim-acid demand are unresolved.** The patent reports about pH 10
+  before trimming, which does not match this case and may mean less hydrolysis than assumed. Its
+  pilot batch lists 30 lb of hydrochloric acid (about 36% grade) for 5.1 lb-mol of chloride. Any
+  acid added would raise the chloride load above the table's value.
 - The o-isomer and other impurities in the TsCl are ignored. At the library's modelled 99.7 wt%,
   the Example III feed is 1077.8 kg.
 
@@ -224,6 +230,7 @@ found in the sources read.
 - What is the largest dry inventory and longest hold that those data allow?
 - Which assay, particle size and residual hydrazine do buyers specify?
 - How does yield split between dissolved product, sulfonate and unreacted chloride?
+- What is the pH at the end of the reaction, and how much trim acid does the chosen filtration pH need?
 - Which treatment removes hydrazine, and can the 4 wt% brine be discharged at the chosen site?
 - Can the mother liquor be recycled to cut water before salt builds up in the cake?
 - What are current production volumes and producers? None was sourced.
