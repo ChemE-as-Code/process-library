@@ -6,7 +6,7 @@ Unreviewed discovery brief. No process ID is reserved. Calculation maturity and 
 **not assessed**.
 
 **Recommendation: model sorbic acid as the reference product and potassium sorbate as a
-neutralisation-and-drying block on the same train.** Ketene and crotonaldehyde add to a
+neutralisation, crystallisation and drying block on the same train.** Ketene and crotonaldehyde add to a
 polyester, hydrochloric acid cleaves it to crude sorbic acid, and the crude is crystallised
 from water. One kilogram of sorbic acid then needs about 0.404 kg of ketene and 0.735 kg of
 crotonaldehyde, and about 49 kg of hot dissolution water. One kilogram of potassium sorbate
@@ -36,7 +36,7 @@ sorbate 150.218, water 18.015, hydrogen chloride 36.458, potassium chloride 74.5
 | Where the acid product gate sits | **Choice** — after crystallisation from water, filtration and drying. A plant that sells both products takes the dried acid to the salt section as a **feed**, so the salt dataset is a second process that consumes the first. The split between sold acid and converted acid is a design input, not a yield. |
 | Where the salt gate sits | **Choice** — after spray drying, with granulation and sifting named but not modelled (the producer's own flow chart ends in drying, classifying and packaging for both grades, powder and granules [9]). |
 | Inside the acid boundary | **Choice** — ketene absorption in catalysed crotonaldehyde, vacuum recovery and recycle of unreacted crotonaldehyde, hydrochloric-acid cleavage, the acid recirculation loop, centrifuge and water rinse, dissolution and neutralisation of the residual acid, crystallisation, filtration, drying. |
-| Inside the salt boundary | **Choice** — dissolution of the acid in aqueous potassium hydroxide, carbon treatment and filtration, spray drying. |
+| Inside the salt boundary | **Choice** — dissolution of the acid in aqueous potassium hydroxide, carbon treatment and filtration, then **crystallisation of the potassium sorbate in the spray drier**, where evaporation of the droplets both crystallises and dries the salt ([see below](#how-the-salt-crystallises)). No separate salt crystalliser, centrifuge or salt mother liquor. |
 | Outside both | **Choice** — ketene generation, crotonaldehyde manufacture, potassium hydroxide manufacture, hydrochloric acid make-up manufacture, effluent treatment, granulation binders, packaging. Ketene generation is the first candidate to pull inside (see [overlap](#overlap-with-the-library)); nothing in this brief is sized for it. |
 | Scale | **ASSUMED**, for arithmetic only — 10 kt/a of sorbic acid at 8 000 h/a (1.25 t/h). **OPEN** — real capacity, campaign or continuous operation, and the acid/salt split. The producer named in the issue states neither capacity nor lot rate; its lot size is defined as the filling of one or two silo trucks [9]. |
 
@@ -45,7 +45,7 @@ sorbate 150.218, water 18.015, hydrogen chloride 36.458, potassium chloride 74.5
 | Route | Evidence | Verdict |
 | --- | --- | --- |
 | **Ketene + crotonaldehyde → polyester → hydrochloric-acid cleavage** | A continuous worked example with every stream rate per hour and a stated yield of 92.8 % on ketene [1, col. 6 l. 18 – col. 7 l. 20]; three later patents of another producer give the same sequence batchwise with crude-acid analyses [3, 4, 5]; a third producer's patent repeats it with its own charges [8]; the producer named in the issue states that its sorbic acid is made from ketene and crotonaldehyde [9]. | **Selected.** The only route for which an open source gives a closed set of stream rates. |
-| Ketene + crotonaldehyde → polyester → **thermal cleavage in a high-boiling solvent**, distillation, crystallisation, mother-liquor recycle | Batch examples: 420 g ketene into 800 g crotonaldehyde with 1 200 g of a 220–250 °C petroleum fraction and 10 g zinc isobutyrate at 25–38 °C; the polyester split with caustic soda at 170–180 °C and distilled under vacuum, giving 890 g of sorbic acid melting at 133–134 °C, and "an average yield of about 90 %" when the acid-bearing mother liquor is recycled as the reaction medium [2, col. 2 l. 55 – col. 3 l. 3]. | **Variant, not selected.** *Calculated* from its own masses, the single pass gives 890/112.128 = 7.937 mol against 420/42.037 = 9.991 mol of ketene, i.e. **79.4 % on ketene** and 86.9 % on the 640 g of crotonaldehyde consumed; the "about 90 %" is the average over repeated recycles, not one pass. It carries a petroleum-fraction inventory (4.2 kg per kg of acid in the example) through a food plant and a 170–300 °C cracking duty, and no source read here gives its solvent make-up or residue rate. |
+| Ketene + crotonaldehyde → polyester → **thermal cleavage in a high-boiling solvent**, distillation, crystallisation, mother-liquor recycle | Batch examples: 420 g ketene into 800 g crotonaldehyde with 1 200 g of a 220–250 °C petroleum fraction **that already holds about 5 wt% hexadienoic acids** and 10 g zinc isobutyrate at 25–38 °C; the polyester heated with caustic soda at 170–180 °C, another 3 000 g of the petroleum fraction added and the mixture distilled under vacuum, giving 890 g of sorbic acid melting at 133–134 °C, and "an average yield of about 90 %" when the acid-bearing mother liquor is recycled as the reaction medium [2, col. 2 l. 55 – col. 3 l. 3]. | **Variant, not selected.** *Calculated* from its own masses, the isolated product is 890/112.128 = 7.937 mol against 420/42.037 = 9.991 mol of ketene, i.e. an **apparent 79.4 % on ketene** and 86.9 % on the 640 g of crotonaldehyde consumed. Neither is a single-pass reaction yield, because the solvent brings hexadienoic acids in and the filtrate takes some out ([see below](#why-the-thermal-route-yield-is-only-apparent)); the "about 90 %" is the average over repeated recycles. It carries a petroleum-fraction inventory of 1 200 + 3 000 = 4 200 g per batch, **4.72 kg per kg of isolated acid** (a circulating charge, not a consumption), through a food plant, and a 170–300 °C cracking duty, and no source read here gives its solvent make-up or residue rate. |
 | Alkaline saponification of the polyester | Named as prior art, with the warning that the yield depends on which catalyst made the polyester: an acid or zinc-carboxylate catalyst gives high yields on acid cleavage and low ones on alkaline cleavage [1, col. 1 l. 27–48]. | **Rejected** for the reference case; it would also tie the acid and salt sections together, which is the opposite of the split this issue asks for. |
 | Isomerisation of the skipped-diene isomer; oxidation of the dienal; condensation of crotonaldehyde with malonic acid | Named only in the Ullmann cross-reference recorded on the issue (historical or non-commercial; the dienal route was dropped because of isomeric acids that are hard to remove). That article was **not read for this brief** and no value from it appears here. | **Rejected**, no open process data. |
 | **Salt: sorbic acid + aqueous KOH, then spray drying** | 200 parts of 30 % potassium hydroxide with 119.5 parts of crystalline sorbic acid give a ~50 % solution at pH 9.7 (measured after dilution to 20 %); carbon, filter press, atomisation at 7 atm gauge in a 12 m tower, 86 kg/h of solution against 1 700 m³(NTP)/h of air at 155 °C in and 95 °C out, product water below 0.1 % [7, col. 3 l. 22–60]. The storage rule is explicit: the solution must be above the equivalence point (about pH 9.2 at 20 % strength; use 9.5–9.8 at 20 %, 10.0–10.5 at 50 %), and the dried salt must hold less than 0.2 % water, or it discolours and smells within weeks [7, col. 1 l. 45–60; col. 2 l. 8–22; comparative examples col. 3 l. 61 – col. 4 l. 36]. | **Selected.** One reagent, no second solvent, and a drying rule tied to a measurable product property. |
@@ -72,6 +72,26 @@ supply ratio of crotonaldehyde to ketene at 1–3 mol/mol, preferably 1.3–2.5,
 crotonaldehyde recycled [5, col. 3 l. 54–58]. *Calculated* from that set: the best case
 is 0.77 × 0.847 = **65.2 % overall on ketene**, against the selected example's 92.8 % — the two
 bracket the feed demand, and the brief reports both.
+
+### Why the thermal-route yield is only apparent
+
+The 890 g of Example 1 [2] is a gross isolated mass. *Calculated* against the 420 g of ketene, whose
+theoretical product is 1 120.3 g:
+
+- **Acids charged with the solvent.** At about 5 wt%, the first 1 200 g holds about 60 g of
+  hexadienoic acids. If the further 3 000 g of "the above-mentioned" fraction has the same
+  composition, which the text does not settle, the total is about 210 g. That is 5.4 % or 18.7 % of
+  the theoretical product. The petroleum itself is then 4 140 or 3 990 g, 4.65 or 4.48 kg per kg of
+  isolated acid, against 4.72 for the fraction as charged.
+- **Effect on the yield.** If all the charged acid ended up in the 890 g, new product would be only
+  830 or 680 g, **74.1 % or 60.7 %** on ketene. Acid left in the filtrate works the other way, and
+  Example 1 does not give that amount. The charged acids are also a mixture of isomers, not all
+  sorbic acid. The net single-pass yield of Example 1 is therefore **OPEN**.
+- **Example 2 shows the size of the correction.** There 420 g of ketene gives 880 g (apparent
+  78.6 %) in 3 000 g of a 6 % sorbic acid solution in a glycol ether, and the filtrate holds 8–10 %
+  of sorbic and other hexadienoic acids [2, col. 3 l. 4–24]. **ASSUMED** that all 2 820 g of ether
+  returns in the filtrate, 180 g of acid goes in and 245–313 g comes out, so the net make is
+  945–1 013 g, or 84–90 % on ketene as **total hexadienoic acids**, not as sorbic acid.
 
 ## Stoichiometry and theoretical demand
 
@@ -117,6 +137,12 @@ than the components, which round to 52.7817.
 | Crystalliser mother liquor and resins out | 10 306.41 | 262.3 + 10 250 + 2.11 − 208 | 49.5500 |
 | **Total out** | **10 978.61** | | **52.7818** |
 
+**Activated and spent carbon: excluded from this table.** Example 1 of [1] uses no carbon; its
+resins leave with the mother liquor. If a plant adds a carbon treatment before crystallisation, the
+0.033 kg/kg dose of [13] would add 0.033 kg/kg of carbon in and the same dry mass of spent carbon out,
+plus the resins it adsorbs, which would move out of the mother-liquor line. That case is not balanced
+here.
+
 **Closure.** The table closes to 0.000 kg/kg because two streams are differences. The one
 independent check is the polyester section, where the patent states both sides: in 191.0 parts
 of the crotonaldehyde/catalyst mixture plus 84 parts of ketene = 275.0, out 36 parts of
@@ -138,8 +164,8 @@ crotonaldehyde-derived residue.
 
 - *Acid rinsate*, 2.23 kg/kg. It takes the hydrochloric acid that the cake does not keep:
   of the 5.625 parts of HCl in the make-up acid, the rinsed cake holds 262.3 × 0.25 % = 0.656
-  parts, so **4.97 parts (0.0239 kg/kg)** leave with the rinse water, i.e. a dilute ~0.2 wt%
-  hydrochloric acid, plus the tar it washes off the cake. **OPEN** — its organic load; the
+  parts, so **4.97 parts (0.0239 kg/kg)** leave with the rinse water, i.e. a dilute hydrochloric
+  acid of 4.97/463.7 = **about 1.07 wt% HCl**, plus the tar it washes off the cake. **OPEN** — its organic load; the
   closest open figure is the comparable batch crude, whose dried tar content falls from 4 % to
   3 % on rinsing with twice its weight of water [3, col. 5 l. 24–34].
 - *Crystalliser mother liquor*, 49.6 kg/kg, which is where the purification loss sits.
@@ -185,7 +211,7 @@ also the design problem, see the next section.
 | Evaporating water in the salt drier | *Calculated* from the salt balance below | **1.014 kg of water per kg of potassium sorbate** |
 | Spray-drier heat, salt | *Calculated* from the example [7, col. 3 l. 36–42]: 1 700 m³(NTP)/h of air, **ASSUMED** 1.293 kg/m³ and cp 1.01 kJ/kg·K, heated from an **ASSUMED** 20 °C to the stated 155 °C, against 43.1 kg/h of potassium sorbate in the 86 kg/h of ~50 % solution | **7.0 MJ per kg of potassium sorbate** at the heater |
 | … consistency of that example | *Calculated*: the air gives 2 198 × 1.01 × (155 − 95) = 133 MJ/h between tower inlet and outlet, against 42.9 kg/h of water at an **ASSUMED** 2.26 MJ/kg = 97 MJ/h of latent heat — the air carries 37 % more than evaporation needs, which covers heating the solids and the losses down to the 76 °C measured before the fan. The example is self-consistent | — |
-| Carbon consumption | 0.5 kg of active carbon per 15 kg of sorbic acid in a continuous sliding bed at equilibrium [13, col. 5 l. 22–24] = **0.033 kg/kg**; batch figures agree in order: 6 parts per 125 of crude [3, col. 5 l. 35–38] and 55 parts per 1 000 of crude [8, col. 5 l. 29–30] | 0.033–0.055 kg/kg |
+| Carbon consumption, treating crude acid (not in the acid balance; the salt balance uses the lower dose of an example whose acid is not called crude) | 0.5 kg of active carbon per 15 kg of sorbic acid in a continuous sliding bed at equilibrium [13, col. 5 l. 22–24] = **0.033 kg/kg**; batch figures agree in order: 6 parts per 125 of crude [3, col. 5 l. 35–38] and 55 parts per 1 000 of crude [8, col. 5 l. 29–30] | 0.033–0.055 kg/kg |
 
 At the **ASSUMED** 10 kt/a and 8 000 h/a, the dissolution water alone is 61.6 t/h. Any Tier 1
 dataset will stand or fall on whether that water is recirculated.
@@ -204,17 +230,29 @@ equivalence point), fed as a 30 wt% solution as in that example.
 | Sorbic acid in | (1/0.981) × 112.128/150.218 | 0.7609 |
 | Potassium hydroxide in, 100 % basis | 1.0035 × (1/0.981) × 56.105/150.218 | 0.3821 |
 | — water with it, as a 30 wt% solution | 0.3821 × 0.70/0.30 | 0.8915 |
-| **Total in** | | **2.0344** |
+| Activated carbon in, dry | 0.016 × 0.7609, **ASSUMED** dose, see below | 0.0122 |
+| **Total in** | | **2.0466** |
 | Potassium sorbate out (product) | basis | 1.0000 |
 | Potassium sorbate lost with fines and filter residue, dry | 1/0.981 − 1 | 0.0194 |
 | Free potassium hydroxide reporting to the product | 0.0035 × (1/0.981) × 56.105/150.218 | 0.0013 |
 | Water evaporated in the drier (solution water 0.8915 + water of reaction 0.1222) | 1.0194 × 18.015/150.218 + 0.8915 | 1.0137 |
-| **Total out** | | **2.0344** |
+| Spent carbon out, dry and without what it holds | equal to the carbon in | 0.0122 |
+| **Total out** | | **2.0466** |
 
-Closure: exact, 0.000 kg/kg; the step has one reaction, one reagent and one vapour stream, and
-the yield is the only fitted number. The free alkali is 0.13 % of the product, inside the
+Closure: exact, 0.000 kg/kg; the step has one reaction, one reagent and one vapour stream. The
+yield is taken from an example and the carbon dose is assumed; the carbon passes through unchanged, so
+it cannot affect the closure. The free alkali is 0.13 % of the product, inside the
 E 202 limit of about 1.0 % as sorbic acid or K₂CO₃ [10] — but **OPEN**: that limit also has to
 cover carbonate picked up from air, and no source read here measures it.
+
+**Activated and spent carbon.** The selected salt example adds only "a small amount" of carbon
+[7, Example 1], so the dose is **ASSUMED** from another example that treats a potassium sorbate
+solution: 20 kg per 1 250 kg of sorbic acid, 0.016 kg/kg [8, Contrast Embodiment 1, col. 8
+l. 17–27]. The 0.055 kg/kg used on *crude* acid in the same patent would make it 0.0418 kg per kg of
+salt, in and out. The spent-carbon line is the dry carbon alone. Potassium sorbate held in the
+filter cake is already inside the 0.0194 kg/kg loss line and is not counted twice. **OPEN** — the
+adsorbed organics, the cake moisture (which would lower the drier's evaporation by the same amount)
+and whether the carbon is regenerated, incinerated or landfilled.
 
 Two notes on the drier feed. First, the solution going to the drier is ~50 wt% in this
 arrangement (*Calculated* from [7, col. 3 l. 24–30]: 160.1 parts of salt in 319.5 parts of
@@ -226,6 +264,34 @@ the caustic strength.
 
 Per kg of potassium sorbate, carrying the acid balance through: **0.307 kg of ketene, 0.559 kg
 of crotonaldehyde and 37.5 kg of dissolution water**.
+
+### How the salt crystallises
+
+The salt is crystallised by evaporation, inside the spray drier. Neutralisation and filtration
+leave a clear, slightly alkaline solution with no solid salt in it. Atomised into hot air, each
+droplet loses water until it passes saturation, crystallises, and dries to a crystalline powder
+below 0.2 % water, which is what the patent claims [7, col. 1 l. 30–35; claims 1 and 3].
+
+*Calculated* per kg of product, using the ~56 % room-temperature solubility [7, col. 1 l. 65–69]:
+
+| Step in the droplet | Calculation | Water evaporated, kg/kg |
+| --- | --- | ---: |
+| Feed (~50 %) concentrated to saturation | 1.0137 − 0.8009 | 0.2128 |
+| Crystallisation and drying, from saturation to dry salt | 1.0194 × 0.44/0.56 | 0.8009 |
+| **Total**, as in the balance | | **1.0137** |
+
+About 79 % of the evaporation therefore happens while the salt crystallises. The split is
+approximate: the droplet is warmer than room temperature, and no solubility at drier temperature
+was sourced. **OPEN** — that solubility curve, the heat of crystallisation and the particle size.
+
+- **No salt mother liquor.** All dissolved solids leave with the powder, so this crystallisation
+  does not purify. Impurities have to be removed before it, by the acid crystallisation and the
+  carbon treatment, and the excess potassium hydroxide stays in the product.
+- **Alternatives not selected.** Evaporating the bulk aqueous solution to crystals is reported to
+  give a salt that discolours in storage, and precipitation with an organic solvent, with or
+  without azeotropic water removal, to be costly and complicated [7, col. 1 l. 21–29]. The heptane
+  route in the table above [11] is of the second kind. A separate crystalliser would add a mother
+  liquor, a purge and a centrifuge that this balance does not contain.
 
 ## Upstream, and what it would cost to pull ketene inside
 
@@ -268,7 +334,7 @@ nothing here should be read as an assurance. What the sources do give:
   94.5 % against 91.2 % after six months, for slurries held under 0 % and 5 % oxygen
   [6, col. 6 l. 6–36]. The dried salt must hold under 0.2 %
   water or it lumps, yellows and smells within weeks [7, comparative examples].
-- **OPEN**: wastewater load (the rinsate's COD, the mother liquor's organics), the fate of the
+- **OPEN**: the spent carbon's loading and disposal, wastewater load (the rinsate's COD, the mother liquor's organics), the fate of the
   resinous residue (0.067 kg per kg of acid), vented crotonaldehyde and ketene, and whether the
   mother liquor is recycled or discharged.
 
@@ -308,6 +374,10 @@ is exactly what a dataset cannot be.
   but the design needs **water** and **salt-liquor** solubility curves, which that set does not
   cover; the only aqueous points used here are 1.56 g/L at 20 °C [12] and about 3 % at 100 °C
   [13].
+- **The salt's crystallisation data**: potassium sorbate solubility in water against temperature, heat
+  of crystallisation and particle size from the drier.
+- **The carbon step**: a sourced dose for purified acid, the spent carbon's loading and moisture, and
+  its fate.
 - **Drying duties** for the acid cake, and a measured drier exhaust for the salt.
 - **Effluent characterisation** and the fate of the resin residue.
 - **Property model**: a water/electrolyte system with a sparingly soluble organic acid and its
@@ -326,7 +396,8 @@ figure or passage is reproduced.
    *Reuse:* USPTO terms — US patent text and drawings are typically not under copyright.
 2. [US 3 499 029 A, H. Fernholz and H. Neu (Farbwerke Hoechst), filed 1965-01-28, issued
    1970-03-03, "Process for the manufacture of sorbic acid"](https://patents.google.com/patent/US3499029A/en).
-   Full text and scan read. **Used for numbers:** Examples 1 and 2 (thermolysis variant) and the
+   Full text and scan read. **Used for numbers:** Examples 1 and 2 (thermolysis variant, including the acid content of the
+   solvent and filtrate) and the
    reaction windows. *Reuse:* as [1].
 3. [US 6 437 182 B1, M. Kouno and A. Yamashita (Daicel), issued 2002-08-20, "Process for the
    preparation of sorbic acid"](https://patents.google.com/patent/US6437182B1/en). Full text and
@@ -355,7 +426,7 @@ figure or passage is reproduced.
 8. [US 10 016 734 B2, H. Wang et al. (Ningbo Wanglong Tech), filed 2016-09-12, issued
    2018-07-10, "Method of producing potassium sorbate particles"](https://patents.google.com/patent/US10016734B2/en).
    Full text and scan read. **Used for numbers:** Embodiments 1 and 6 (col. 3 l. 53 – col. 5
-   l. 55) as a present-day comparison, and the granulation and fluid-bed conditions. Its
+   l. 55) as a present-day comparison, Contrast Embodiment 1 (col. 8 l. 17–27) for the carbon dose, and the granulation and fluid-bed conditions. Its
    Chinese priority document was not used. *Reuse:* as [1] (US publication).
 9. [Celanese / Nutrinova, "Nutrinova® Sorbates — Quality Information Pack", version March 2020](https://www.celanese.com/-/media/Food-Ingredients/Files/Brochures/Sorbates-Food-and-Pharma-Quality-information-pack.pdf),
    read through the Internet Archive copy (the live file was not served to an automated
