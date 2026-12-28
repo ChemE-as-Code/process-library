@@ -42,11 +42,24 @@ This separation matters for use of the data. In the 1980s EPA put about 80% of b
 | Bertrandite, sulfuric acid leach and solvent extraction | Delta mill, Utah, running since 1969 (2, p. 12). It treated about 95,000 short tons of bertrandite ore in 1985 (4, p. 3641). | **Reference.** Public flowsheet, feed grade, recovery and wastewater flows. |
 | Beryl, melting, quenching and acid treatment | Same mill, about 2,200 short tons of beryl in 1985 (4, p. 3641) | Variant. Melting at about 1,625 °C needs rich ore, on average 11% BeO (2, p. 13). It joins the reference route at solvent extraction. |
 | Beryl, fluoride roasting | Commercial in the past, above 90% extraction (2, p. 13). A present site is **OPEN**. | Not selected |
-| Secondary scrap | USGS says recycling may supply 20–25% of US consumption. The leading producer recovers about 40% of the beryllium in alloy scrap (1). EPA describes low-grade residues dissolved in sulfuric acid and precipitated with caustic soda, and clean metal chips acid-washed and remelted (3, PDF pp. 12–13; 4, p. 3644). | Variant. It joins at the hydroxide or at vacuum melting. |
+| Secondary scrap | One 1980s plant recovered scrap by both routes below, and Elmore, Ohio, is a named recycling site. Present operation of either route at a named site is **OPEN**. See [scrap evidence](#secondary-scrap-evidence). | Variant. It joins at the hydroxide or at vacuum melting. |
 
 At 80% recovery, one tonne of beryllium needs about 32 t of beryl with 11% BeO, against 565 t of bertrandite ore (*calculated*). Beryl saves tailings but needs a melting furnace. No open metered fuel figure was found for it in this search.
 
 The plant blends both feeds. **The reference case is therefore pure bertrandite, not the plant's average feed.** The present beryl share is OPEN.
+
+### Secondary scrap evidence
+
+| Question | Evidence | Status |
+| --- | --- | --- |
+| Was scrap processed at an industrial plant? | EPA's plant 1111 reported 230 m³ of wastewater per tonne of Be in hydroxide made from scrap and residues, and 7.75 m³ per tonne of metal chips treated (4, pp. 3664–3665). | Sourced, 1980s |
+| By which routes? | Low-grade material was dissolved in sulfuric acid and precipitated with caustic soda. Clean metal chips were washed in nitric acid and vacuum cast with pebbles (4, pp. 3660–3661). | Sourced, 1980s |
+| Which site? | EPA does not name plant 1111. It is probably Elmore, Ohio: the code also covers pebbles and oxide, and USGS places metal, oxide and alloy making at Elmore (16, p. P7). | Our inference |
+| Is there evidence that names a site? | A US health agency reported that Elmore had stopped smelting pure beryllium because it was recycling stockpiled metal (15, PDF p. 4). USGS adds that fabricators returned clean scrap to Brush Wellman, the operator, and that new alloy scrap is charged when master alloy is remelted (16, pp. P3 and P7). | Sourced, 2000s. The process used for the stockpiled metal is not given. |
+| How much? | EPA called the customer-scrap share of plant output very small (4, p. 3644). USGS now says recycling may supply 20–25% of US consumption, and that the leading producer recovers about 40% of the beryllium in alloy scrap (1). | National or company figures, not site data |
+| Which routes run today, where, and with what throughput, yield and reagents? | No source found in this search | **OPEN** |
+
+Remelting alloy scrap belongs to the copper-alloy chain, outside both sections.
 
 ## Unit steps and reactions
 
@@ -121,7 +134,7 @@ The residual is zero **by construction**, because the assumed splits fill the ga
 
 ### Checks
 
-- **Liquor flow.** EPA's regulatory flow for bertrandite raffinate is 2,246 m³ per tonne of Be (4, p. 3758). At 0.5–0.6 g/L, that volume of feed liquor carries 1,120–1,350 kg Be. Our dissolved 1,187.5 kg lies inside this range (*calculated*, taking feed and raffinate volumes as equal). This is consistent with a loss of this size after leaching, but does not prove it.
+- **Extraction feed.** The feed holds the dissolved beryllium less the washing loss: 1,187.5 − 112.5 = **1,075 kg Be**. At 0.5–0.6 g/L (4, p. 3642) this is 1,790–2,150 m³ of liquor. EPA's raffinate flow is 2,246 m³ per tonne of Be in precipitated carbonate (4, p. 3758), which is 4–25% more. At that flow, the feed would hold only 0.48 g/L, just below the reported range (*calculated*, taking feed and raffinate volumes as equal and 1,000 kg Be in the carbonate). **The check misses narrowly and does not support the assumed split.** At 0.5 g/L the feed would carry 1,123 kg Be, so the washing loss would be at most 64.5 kg, and the raffinate would have to carry more. Recycled cake liquor or added water could also explain the gap.
 - **Washing.** With tailings at 35% solids, the 112.5 kg would mean about 107 mg/L Be in 1,049 t of liquor (*calculated*). This is a target for a washing model.
 - **Newer recovery.** The company's 2021 mine plan lists 350,000 lb/a of total Be and 311,150 lb/a sold, a ratio of 88.9% (8, Appendix A). The second column is headed BeO. The first agrees with contained Be in the reserves, so the ratio is a recovery only if that heading is a slip. At 88.9%, ore demand falls to 508 t. This is a cross-check and is not used in the balance.
 
@@ -130,22 +143,22 @@ The residual is zero **by construction**, because the assumed splits fill the ga
 | Item | Per 1,000 kg Be | Basis |
 | --- | ---: | --- |
 | Sulfuric acid, leaching | **170 t** (127–226 t) | *Calculated* from 600 lb per short ton of ore, or 300 kg/t (6). Low: 900 lb for 4,000 lb of ore in a pilot run (9, Example I). High: 800 lb/ton, also tested in (6). |
-| Sulfuric acid, organic regeneration | up to 21.8 t | *Calculated*, 2 mol per mol Be. Free acid in the leach liquor may cover part of it (5). |
-| Ammonia make-up | at least 7.6 t | *Calculated*, 4 mol per mol Be, see below |
+| Sulfuric acid, organic regeneration | 22.3 t | *Calculated*, 2 mol per mol of Be **stripped**, which is 1,025 kg (feed 1,075 kg less raffinate 50 kg), not the 1,000 kg of product. It covers beryllium only: iron, aluminium and recycled cake liquor add to it. Free acid in the leach liquor may replace part of it (5). |
+| Ammonia make-up | at least 7.7 t | *Calculated*, 4 mol per mol of Be stripped (1,025 kg), see below |
 | Flocculant | 57–226 kg | *Calculated* from 0.2–0.8 lb per ton of ore (6). The rate depends on the acid dose. |
 | Heat for the leach slurry | 390–610 GJ | *Calculated* from 15 to 95 °C at 35% and 25% solids, with 4.19 and **ASSUMED** 0.9 kJ/kg·K for water and ore. No heat recovery and no credit for acid dilution. |
-| Heat for the strip liquor | about 66 GJ | *Calculated* for 225 m³ from 25 to 95 °C, without evaporation |
+| Heat for the strip liquor | about 67 GJ | *Calculated* for 228 m³ (1,025 kg Be at 4.5 g/L) from 25 to 95 °C, without evaporation |
 | Raffinate | 2,246 m³ | (4, p. 3758) |
 | Carbonate filtrate | 214.5 m³ | (4, p. 3758) |
 | Hydroxide filtrate | 136 m³ | (4, p. 3759) |
 | Extractant and kerosene losses | **OPEN** | |
 | Electricity, autoclave steam, fresh water | **OPEN** | |
 
-**Ammonia is not fully recycled.** Stripping moves four ammonium ions onto the organic phase for each beryllium. Regeneration turns them into 29 t of ammonium sulfate per tonne of Be. Only ammonia supplied above this amount can return from the off-gas. Iron and aluminium on the organic phase raise the demand further.
+**Ammonia is not fully recycled.** Stripping moves four ammonium ions onto the organic phase for each beryllium. Regeneration turns them into 30 t of ammonium sulfate per tonne of Be. Only ammonia supplied above this amount can return from the off-gas. Iron and aluminium on the organic phase raise the demand further.
 
 **The slurry sets the heat demand.** Leach slurries thicker than about 35% solids could not be mixed properly in the laboratory (6). Heat exchange between leached and fresh slurry is therefore an important design choice. Whether the plant does this is OPEN.
 
-The three wastewater flows are regulatory rates from the 1980s, not current measurements.
+The three wastewater flows are regulatory rates from the 1980s, not current measurements. EPA states the first two per tonne of Be in precipitated carbonate. They are applied here to 1,000 kg, which understates them by at most 1.3% if all the filtrate loss occurs after precipitation.
 
 ## Screening balance, section B
 
@@ -159,7 +172,8 @@ The three wastewater flows are regulatory rates from the 1980s, not current meas
 
 *Calculated*, per 1,000 kg of cast Be:
 
-- Pebbles: 1,000 / 0.97 = 1,030.9 kg Be
+- Pebbles: 1,000 / 0.97 = 1,030.9 kg of contained Be
+- Gross pebble mass at about 97% Be (3, PDF p. 7): 1,030.9 / 0.97 = **1,062.8 kg**. The two factors of 0.97 are separate: one is the assumed melting yield, the other the pebble purity.
 - Reduced: 1,030.9 / 0.98 = 1,052.0 kg Be
 - Charged as BeF₂: 1,052.0 / 0.7 = 1,502.8 kg Be, of which 450.8 kg circulates
 - Hydroxide feed: 1,052.0 / 0.99 = **1,062.6 kg Be**
@@ -181,7 +195,7 @@ The residual of 0.1 kg is rounding. Through both sections, recovery is 0.80 / 1.
 | BeF₂ charged, including recycle | 7.84 t | *Calculated* |
 | Magnesium fluoride waste | 7.27 t | *Calculated* |
 | Fluorine make-up, as HF | at least 4.7 t | *Calculated*, 2 mol per mol of reduced Be, because this fluorine leaves as MgF₂ |
-| Process water discharge | about 180 m³ | *Calculated* from 174.8 m³ per tonne of pebbles (4, p. 3760), taking the pebbles as 1,031 kg |
+| Process water discharge | about 186 m³ | *Calculated* from 174.8 m³ per tonne of pebbles produced (4, p. 3760) and the gross pebble mass of 1,062.8 kg |
 | Electricity and evaporator steam | **OPEN** | |
 
 **Checks:**
@@ -226,6 +240,7 @@ The residual of 0.1 kg is rounding. Through both sections, recovery is 0.80 / 1.
 7. **For section B:** furnace electricity, evaporator steam, and measured losses in each step.
 8. **A distribution model** for Be, Al and Fe between sulfate liquor and extractant, and a property basis for the ammonium carbonate liquor.
 9. **Evidence for a second site**, to test how specific this case is to Utah. The issue names Ulba in Kazakhstan, but no process data were found.
+10. **For the scrap variant:** a named site running today, its route, throughput, yield and reagent use.
 
 **Next bounded deliverable:** a block flow diagram and stream table for section A at 200 t/a of contained Be (**ASSUMED** capacity), with items 1 to 3 settled first. Start section B only when item 7 has sources.
 
@@ -238,7 +253,7 @@ All sources were accessed on 2026-12-28. Facts are restated in our own form. No 
 | 1 | [USGS, Mineral Commodity Summaries 2026, Beryllium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf) | Full, 2 pages | US government public domain |
 | 2 | [Soja and Sabin, Beryllium Availability: Market Economy Countries, Bureau of Mines IC 9100](https://stacks.cdc.gov/view/cdc/235664), 1986 | Printed pp. 10–15 in part, machine-read text of a scan | US government work |
 | 3 | [US EPA, Mineral Processing Sectors and Waste Streams, Beryllium](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/id4-ber.pdf), undated, 1990s data | Full, 14 PDF pages. It quotes Kirk-Othmer for several operating conditions. | US government work, facts only |
-| 4 | [US EPA, Development Document, Nonferrous Metals Manufacturing, Vol. VII](https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/nfmm_dd_1989_vol_7.pdf), 1989, Primary Beryllium | Printed pp. 3641–3645, 3658–3662 and 3757–3761, machine-read text of a scan | US government work |
+| 4 | [US EPA, Development Document, Nonferrous Metals Manufacturing, Vol. VII](https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/nfmm_dd_1989_vol_7.pdf), 1989, Primary Beryllium | Printed pp. 3641–3645, 3653, 3658–3665 and 3757–3761, machine-read text of a scan | US government work |
 | 5 | [Rosenbaum, George and May, Metallurgical Application of Solvent Extraction, Part 2, Bureau of Mines IC 8502](https://stacks.cdc.gov/view/cdc/206236), 1971 | Beryllium passages, pp. 2–3, and its chemistry section | US government work |
 | 6 | [Crocker, Dannenberg and Bridges, Acid Leaching of Beryllium Ore from Spor Mountain, Utah](https://www.osti.gov/biblio/4161015), Bureau of Mines, 1963 | **Abstract only** | US government work |
 | 7 | [US 3,259,456, high-purity basic beryllium material](https://patents.google.com/patent/US3259456A/en), Example, Table II. Feed liquor from beryl. | Description and Example | Public patent disclosure, facts only |
@@ -249,5 +264,7 @@ All sources were accessed on 2026-12-28. Facts are restated in our own form. No 
 | 12 | [US 2,982,644](https://patents.google.com/patent/US2982644A/en), Example, reduction with sodium fluoride | Description and Example | Public patent disclosure, facts only |
 | 13 | [OSHA, 29 CFR 1910.1024](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1024), paragraph (c) | Exposure limits | US government work |
 | 14 | [40 CFR 61.32](https://www.law.cornell.edu/cfr/text/40/61.32) | Paragraphs (a) and (b), in the Cornell copy | US regulation, facts only |
+| 15 | [ATSDR, Health Consultation, Brush Wellman, Elmore, Ohio](https://www.atsdr.cdc.gov/HAC/PHA/brush_wellman/BrushWellmanHCRevised120106.pdf), 2002, revised 2006 | Background section, PDF p. 4 | US government work |
+| 16 | [USGS, Beryllium Recycling in the United States in 2000, Circular 1196-P](https://pubs.usgs.gov/circ/c1196p/c1196p.pdf) | Printed pp. P3 and P7 | US government work |
 
 **Leads not used.** Bureau of Mines RI 6469 covers a larger solvent extraction trial on this ore; its page could not be opened. Ullmann's [beryllium chapter](https://doi.org/10.1002/14356007.a04_011.pub3), cited in the issue, was not read for this brief and supplies no data.
