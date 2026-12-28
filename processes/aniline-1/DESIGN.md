@@ -184,6 +184,9 @@ engineering); alkaline treatment against phenol (phenol not modelled).
 Assumptions: ASSUMED pressures, reflux, splits and margins; stages not sized. Since D-015 the
 C-102 condenser has a vent for ammonia, and since D-016 the residue carries the diphenylamine of
 the organic phase only (45.62 kg/h, 45.67 before).
+Correction 2026-12-28: the 50 ppm(wt) is a mass fraction of the bottoms S23 themselves, after the
+overhead has left and with the ammonia and diphenylamine they keep. The hand balance had taken it
+of the water and ammonia in the C-102 feed, which gave about 59 ppm in S23.
 
 ## D-009 Utilities and heat recovery (2026-10-28)
 Decision: E-103 raises saturated steam at 1500 kPa(a) (23.5 MW); it feeds the C-201 and C-202

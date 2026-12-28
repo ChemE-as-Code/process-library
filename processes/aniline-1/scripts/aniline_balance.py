@@ -227,12 +227,19 @@ for it in range(200):
         new201 = {c: 0.0 for c in IDS}
         new201.update({"H2O": w_top, "ANL": w_top * ya201 / (1 - ya201)})
         # C-102: aniline overhead down to ANL_WW_PPM in the bottoms, water at the azeotrope; the
-        # vent S24 is what of the overhead does not condense, the condensate S22 is the rest
-        bot_mass_guess = aq["H2O"] * MW["H2O"] + (aq["NH3"] - vent["NH3"]) * MW["NH3"]
-        anl_bot = ANL_WW_PPM * 1e-6 * bot_mass_guess / MW["ANL"]
+        # vent S24 is what of the overhead does not condense, the condensate S22 is the rest.
+        # ANL_WW_PPM is of the bottoms mass S23, after the overhead has left and with the NH3 and
+        # DPA it keeps. That is linear in the bottoms aniline n (kmol/h):
+        #   n*MW_ANL = w_anl * (n*MW_ANL + water left*MW_H2O + NH3 left*MW_NH3 + DPA*MW_DPA),
+        #   water left = aq water - (aq aniline - n) * r102, r102 = overhead water per aniline
+        w_anl = ANL_WW_PPM * 1e-6
+        r102 = (1 - ya102) / ya102
+        rest = ((aq["H2O"] - aq["ANL"] * r102) * MW["H2O"] + (aq["NH3"] - vent["NH3"]) * MW["NH3"]
+                + aq["DPA"] * MW["DPA"])
+        anl_bot = w_anl * rest / ((1 - w_anl) * MW["ANL"] - w_anl * r102 * MW["H2O"])
         a_top = aq["ANL"] - anl_bot
         new102 = {c: 0.0 for c in IDS}
-        new102.update({"ANL": a_top - vent["ANL"], "H2O": a_top * (1 - ya102) / ya102 - vent["H2O"]})
+        new102.update({"ANL": a_top - vent["ANL"], "H2O": a_top * r102 - vent["H2O"]})
         diff = sum(abs(new201[c] - top201[c]) + abs(new102[c] - top102[c]) for c in IDS)
         top201, top102 = new201, new102
         if diff < 1e-10:

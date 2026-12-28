@@ -5,6 +5,7 @@
 - while it is open, the stripped water carries all the ammonia the reactor makes;
 - the decanter sends the script's DPA_TO_ORG of the diphenylamine to the organic phase, and the
   residue and the stripped water carry the two parts;
+- the stripped water S23 holds 50 ppm(wt) aniline, the specification of D-008;
 - the product stays at the 25 000 kg/h of the design basis.
 """
 
@@ -35,14 +36,14 @@ def molar_mass() -> dict[str, float]:
 
 @pytest.fixture(scope="module")
 def constants() -> dict[str, object]:
-    """The balance script's module constants DPA_TO_ORG and C102_VENT."""
+    """The balance script's module constants DPA_TO_ORG, C102_VENT and ANL_WW_PPM."""
     tree = ast.parse((PROCESS / "scripts/aniline_balance.py").read_text(encoding="utf-8"))
     return {
         node.targets[0].id: ast.literal_eval(node.value)
         for node in tree.body
         if isinstance(node, ast.Assign)
         and isinstance(node.targets[0], ast.Name)
-        and node.targets[0].id in ("DPA_TO_ORG", "C102_VENT")
+        and node.targets[0].id in ("DPA_TO_ORG", "C102_VENT", "ANL_WW_PPM")
     }
 
 
@@ -81,6 +82,14 @@ def test_the_diphenylamine_split_reaches_the_residue_and_the_wastewater(
         assert _kg(streams[sid], "DPA", molar_mass) == pytest.approx(split * made, rel=5e-4)
     for sid in ("S16", "S23"):
         assert _kg(streams[sid], "DPA", molar_mass) == pytest.approx((1 - split) * made, rel=0.02)
+
+
+def test_the_stripped_water_meets_the_aniline_specification(streams, constants, molar_mass):
+    # D-008: 50 ppm by mass of the bottoms S23 itself, not of the C-102 feed (that gave 59 ppm)
+    aniline = _kg(streams["S23"], "ANL", molar_mass)
+    fraction = aniline / streams["S23"]["state"]["design"]["flow"]["value"]
+    assert constants["ANL_WW_PPM"] == 50.0
+    assert fraction == pytest.approx(50e-6, rel=1e-3)
 
 
 def test_the_product_is_the_design_basis_figure(streams):
