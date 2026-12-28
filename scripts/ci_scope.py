@@ -108,6 +108,7 @@ TOOLING_SCRIPTS = (
     "open_steam",
     "publication",
     "reactions",
+    "readme_counts",
     "reference_impacts",
     "regions",
     "registry",
