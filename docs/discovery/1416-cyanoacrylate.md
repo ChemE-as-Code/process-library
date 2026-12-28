@@ -21,10 +21,10 @@ requires an assay and an impurity balance before use. Aqueous formalin from
 Confirm ester assay, acidity and moisture in both feeds.
 
 Until a supplier model exists, flag purchased ethyl cyanoacetate as a background
-inventory gap. A future entry would replace that purchase proxy with production
-from chloroacetate (#911) via cyanation, acid recovery and esterification with
-ethanol. Investigate `sodium-cyanide-1` (#936) separately from the potassium
-route cited below. Cyanide waste treatment belongs upstream.
+inventory gap. The [upstream brief for #1648](1648-cyanoacetic-acid-and-cyanoacetates.md)
+covers cyanation of chloroacetate from `chloroacetic-acid-1` (#911) with
+sodium cyanide (`sodium-cyanide-1`, #936), recovery of cyanoacetic acid and
+follow-on esterification with ethanol. Cyanide waste treatment belongs upstream.
 
 End at purified, stabilised liquid monomer sealed in its shipping container.
 Include dry transfer, moisture exclusion during storage and filling, packaging,
@@ -61,19 +61,36 @@ condenser, still, lines and storage remain unknown.
 ## Route and evidence
 
 [US 2013/0331598 A1](https://patents.google.com/patent/US20130331598A1/en),
-Preparation Example 1 and stabiliser discussion, read in open HTML, provides a
-laboratory comparison. A stirred toluene batch with piperidine receives ester
+Preparation Example 1, reports the following laboratory procedure. A stirred toluene batch with piperidine receives ester
 at 80–90 °C over one hour. Reflux removes condensation water azeotropically
-over roughly six hours. Strip solvent before cracking the oligomer under vacuum.
-The example uses 150–200 °C at 0.6 kPa and deliberately prolongs cracking to
-study colour. Crude mass from this test cannot establish isolated yield.
+over roughly six hours. After stripping the solvent,
+charge 40 g of phosphorus pentoxide and 12 g of hydroquinone before cracking
+the oligomer at 150–200 °C and 0.6 kPa. The authors deliberately prolonged
+cracking to study colour. They collected 1,400 g of crude from 1,356 g of
+ethyl cyanoacetate. The theoretical monomer mass is 1,356 × 125.127 / 113.116
+≈ 1,500 g. Without a crude assay, 1,400 / 1,500 ≈ 93% is an upper bound on
+monomer yield.
+
+The [same patent](https://patents.google.com/patent/US20130331598A1/en)
+reports these **laboratory values only**. Plant design values remain open.
+Each still charge included 0.5 g of hydroquinone and 0.1 g of phosphorus
+pentoxide per 100 g of crude.
+
+| Patent run | Distillation pressure | Main cut at 99% purity per 100 g crude |
+| --- | ---: | ---: |
+| Comparative Example 1 | 1 kPa | 82 g |
+| Example 1 | 0.3 kPa | 70 g |
+| Example 4 | 0.3 kPa | 85 g |
+
+In Comparative Example 1, the authors added 0.0008 g of fluoroboric acid
+and 0.08 g of hydroquinone to 80 g of purified monomer, about 10 ppm and
+0.1 wt% respectively in the product. Distillation temperature remains open.
 
 Compare batch cracking on a dedicated train under proposed
 [ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md) with continuous
 withdrawal to limit hot residence time. Obtain viscosity, fouling and cleaning
 data before choosing a mode or recipe. Condense crude vapour and screen inhibited
-vacuum distillation for finishing. Distillation pressure, temperature, cut
-recoveries and storage inhibitor doses are unset. Consider chromatography or
+vacuum distillation for finishing. Consider chromatography or
 crystallisation only if distillation misses an impurity limit. Carbonylation
 remains a literature pointer without a comparable balance.
 
@@ -85,8 +102,8 @@ with independent open evidence required for model inputs.
   pub4, 21 pp., 2-Cyanoacrylates, pp. 16–17. Ester family, route and finishing options.
 - [Chloroacetic Acids](https://doi.org/10.1002/14356007.a06_537.pub3),
   pub3, 17 pp., §2.2 p. 3 and §2.6.3 p. 7. Potassium cyanide route to
-  cyanoacetic acid and separate chloroacetate chemistry. Ethyl cyanoacetate
-  production still needs its own reference.
+  cyanoacetic acid and separate chloroacetate chemistry. See #1648 for
+  the ethyl ester evidence.
 
 Reuse only cited facts and original calculations and wording. No reproduction
 of source illustrations, tables or proprietary data.
@@ -95,13 +112,15 @@ of source illustrations, tables or proprietary data.
 
 After scope acceptance, request a block flow diagram with a stream register.
 Show solvent recovery and purge, aqueous condensate treatment, vent capture,
-still bottoms and polymer waste. Check reuse of decanting, vacuum and
+cracking residue, still bottoms and polymer waste. Track phosphorus pentoxide
+and hydroquinone from both charges through residues and waste treatment. Check reuse of decanting, vacuum and
 condensation services. Quantify steam or hot oil, fuel, cooling, dry gas and
 electricity per tonne once duties are known.
 
 Seek normal-run conversion and selectivity per pass and overall, catalyst fate
 and life, side reactions, cracking kinetics and a plant recovery benchmark.
 Screen NRTL against measured water–toluene phase splits and vacuum VLE for
-the ester and monomer. Check materials compatibility, polymerisation heat
+the ester and monomer. Check materials compatibility with
+phosphorus pentoxide and hydroquinone in both vessels. Assess polymerisation heat
 release and plugging before equipment selection. Project updates and acceptance
 remain with maintainers. No model or 3D work is authorised by this brief.
