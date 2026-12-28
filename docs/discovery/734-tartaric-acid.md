@@ -38,8 +38,8 @@ tartrate as products. They belong to #735. Potassium bitartrate appears here onl
 main tartrate in the feed.
 
 **Other residues.** Argols (tartar crusts) and marc (pressed skins) use the same chemistry.
-Argols can be suspended and limed directly [4, p. 2]; [3, col. 3]
-also names the liquor from leached grape skins as a possible feed.
+Argols can be suspended and limed directly [4, p. 2]. For marc, [3, col. 3]
+names the liquor from leached grape skins as a possible feed.
 Their tartrate contents are **OPEN**, so neither is the first feed.
 
 ## Chemistry of the selected route
@@ -155,7 +155,9 @@ covers reacting species only. Dregs solids, dilution water and wash water pass o
 - **Liquor:** [2], Example III, processed about 6,000 L/h for 75 h for 70 t of dregs
   [col. 6 l. 41–48], or about 69 m³ per tonne of product here, before further dilution. At the
   solubilities above, that volume alone can hold 28–139 kg of calcium tartrate, 1.5–7.6 % of
-  the amount made. Precipitation temperature and liquor recycle therefore matter for yield.
+  the amount made. The regulation gives a lower
+  solubility for the dihydrate, about 0.01 g per 100 mL at 20 °C [8], so the loss is **OPEN**.
+  Precipitation temperature and liquor recycle matter for yield.
 - **Evaporation:** a 40 % liquor carries 1.58 t of water for the 1,053 kg of acid in it. At
   2,358 kJ/kg, the latent heat of water at 60 °C [15], boiling all of it off takes 3.7 GJ
   in a single effect. This excludes sensible heat, boiling-point rise, recrystallisation and
@@ -234,8 +236,7 @@ Older patents, including [14], write "d-tartaric" for *dextrorotatory*: that is 
 
 E 334 limits from Regulation (EU) No 231/2012 [8]: loss on drying at most 0.5 %, sulphated
 ash 1,000 mg/kg, lead 2 mg/kg, mercury 1 mg/kg, and oxalates 100 mg/kg as oxalic acid.
-Rotation is measured at 20 °C on a 20 % w/v aqueous solution. The consolidated text of
-23 April 2024 was read. Later amendments, pharmacopoeia limits and a sulfate limit are **OPEN**.
+Rotation is measured at 20 °C on a 20 % w/v aqueous solution. Later amendments, pharmacopoeia limits and a sulfate limit are **OPEN**.
 
 EFSA's panel considered that acid from the chemical and microbiological route may carry
 different impurities and needs its own specification, with limits for catalyst metals [9].
@@ -265,7 +266,7 @@ its salts. This brief changes neither file.
 - **Residue:** composition and tartrate content of current lees, argols and marc, with season
   and storage losses. The only analysis used here comes from a 1963 patent.
 - **Recovery:** plant yields for sections A and B, wash losses, purge split.
-- **Solubility:** tartaric acid, bitartrate and calcium tartrate against temperature, pH and
+- **Solubility:** the two calcium tartrate values above disagree. Also needed: tartaric acid, bitartrate and calcium tartrate against temperature, pH and
   potassium sulfate. Needed before either crystalliser is modelled.
 - **Gypsum:** hydrate formed at the chosen acid strength and temperature, residual tartrate,
   colour, reuse in section A, and an outlet or landfill class.
@@ -288,12 +289,12 @@ of the cited passages were read. Patent facts are restated in our own words.
 
 1. SGS Italia, [certificate IT24/00001413 for Caviro Extra](https://caviroextra.it/wp-content/uploads/2025/03/2025_SGS_Certificate-for-Tartaric-Acid-of-Agricultural-Origin-Rev.-0-eng.pdf), 2024. All rights reserved: raw materials and sites cited as facts, no process numbers.
 2. I. Dabul, [US 3,114,770](https://patents.google.com/patent/US3114770A/en), calcium tartrate from wine dregs, 1963. US patent.
-3. E. Petricli, [US 2,870,202](https://patents.google.com/patent/US2870202A/en), calcium tartrate without prior decantation, 1959. US patent.
+3. E. Petrich, [US 2,870,202](https://patents.google.com/patent/US2870202A/en), calcium tartrate without prior decantation, 1959. US patent.
 4. G. Braun, [US 2,303,602](https://patents.google.com/patent/US2303602A/en), calcium tartrate from argols with potassium chloride recovery, 1942. US patent.
 5. G. Braun, [US 2,303,603](https://patents.google.com/patent/US2303603A/en), concentrated tartaric acid from calcium tartrate, 1942. US patent.
 6. G. Braun, [US 2,303,607](https://patents.google.com/patent/US2303607A/en), purification of the acid liquor, 1942. US patent.
 7. D. Stein et al., [US 7,311,837 B2](https://patents.google.com/patent/US7311837B2/en), bitartrate crystallisation and cation exchange, 2007. US patent; description only.
-8. [Commission Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entries E 334 and E 354. Reuse permitted with acknowledgement. The dihydrate of E 354 is as restated in [9].
+8. [Commission Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entries E 334 and E 354. Consolidated text of 23 April 2024 read. Reuse permitted with acknowledgement.
 9. EFSA FAF Panel, [re-evaluation of tartaric acid and tartrates](https://doi.org/10.2903/j.efsa.2020.6030), *EFSA Journal* 18(3), 6030, 2020. Manufacturing process section. CC BY-ND 4.0: facts in our own words, no process numbers.
 10. H. Wagner, F. Schäfer, [US 3,769,339](https://patents.google.com/patent/US3769339A/en), calcium tartrate from calcium maleate, 1973. US patent.
 11. Bosch et al., [US 5,087,746](https://patents.google.com/patent/US5087746A/en), hydrolysis of epoxysuccinate, 1992. US patent; Table I is in relative weight percent.
