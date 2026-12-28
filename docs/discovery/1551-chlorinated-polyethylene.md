@@ -31,7 +31,9 @@ At 35 wt% chlorine, about 21 of every 100 chain carbon atoms carry a chlorine at
 | CM, water charge | 550 kg HDPE in 5,000 L water [L]; described as the common Chinese practice [G] | **Selected** |
 | CM, 18–25% hydrochloric acid charge | 20 kg HDPE example with HCl drawn off as gas [A]; 2 kg example in 20% acid [H1] | First alternative |
 | CM, dry chlorination | Laboratory example; overheating, lumps and discoloration are the stated risks [S] | Variant |
-| CSM in solution | Chlorine and SO2 in a chlorinated solvent [P1], or sulfuryl chloride [T] | Variant, solvent status open |
+| CSM in solution, chlorine and SO2, **UV-initiated** | Polyethylene dissolved in an inert chlorinated solvent; summary of U in #1551 only, no open source read | Named variant (the classic route), solvent status open |
+| CSM in solution, chlorine and SO2, chemical initiator | Peroxide, persalt or azo initiator in a chlorinated solvent [P1] | Variant, solvent status open |
+| CSM in solution, sulfuryl chloride | Radical initiator and an amine in a halogenated solvent [T] | Variant, solvent status open |
 | CSM from CM powder, fluidised bed, UV | 30 g and 450 g apparatus [F1] | Variant, laboratory evidence only |
 | CSM from polyethylene powder, gas phase | Chlorine and SO2 with a titanium compound as bed additive [F2] | Variant |
 
@@ -93,12 +95,24 @@ Half of the reacted chlorine therefore leaves as HCl, whatever the chlorine cont
 | HDPE | 659.95 | CM, 35 wt% Cl | 1000.00 |
 | Chlorine | 777.78 | Hydrogen chloride | 359.95 |
 | Charge water | 5999.55 | Unreacted chlorine | 77.78 |
-| | | Water in liquor | 5999.55 |
+| | | Water in acid liquor | 5999.55 |
 | **Total** | **7437.28** | **Total** | **7437.28** |
+
+This table is the reactor outlet, before draining. The hydrogen chloride and water are not yet split between drained liquor and wet polymer.
+
+**Split at the drain (reference case).** 20 kg of HCl per tonne of CM stays with the polymer after draining (**ASSUMED**). The liquid held by the polymer is taken to have the same strength as the drained liquor, 5.66 wt% HCl (**ASSUMED**), so 333.35 kg of water stays with it.
+
+| Per tonne of CM | HCl, kg | Water, kg | Total liquor, kg |
+| --- | ---: | ---: | ---: |
+| Reactor outlet | 359.95 | 5999.55 | 6359.50 |
+| Drained first liquor, to the HCl sink | 339.95 | 5666.20 | 6006.15 |
+| Held by the wet polymer, to neutralisation | 20.00 | 333.35 | 353.35 |
+
+The drained liquor carries 94.4% of the HCl. The held liquid is 26 wt% of the wet polymer. This moisture follows from the two assumptions and is not a measured value. If a wash comes before neutralisation, the held acid leaves in that wash water and needs the same caustic there.
 
 **Checks against sources**
 
-- The liquor holds 5.7 wt% HCl. A states about 7 t of roughly 5% acid per tonne, which is 350 kg of HCl, against 360 kg here.
+- The liquor holds 5.7 wt% HCl. A states about 7 t of roughly 5% acid per tonne, which is 350 kg of HCl. Here 360 kg is made and 340 kg is drained.
 - N reports about 8% acid. That would need about 6.3 kg of water per kg of HDPE, a thicker slurry than in L.
 - Reacted chlorine is 106 parts per 100 parts of HDPE. L prefers a feed of 100–150 parts.
 - A fed 24 kg of chlorine to 20 kg of HDPE and reached 35.4 wt% chlorine. That needs 21.6 kg, so about 90% reacted. This one example is the basis of the assumption above.
@@ -122,7 +136,7 @@ A also claims chlorine use above 98%, but it counts the recovered HCl gas as use
 
 Utilisation does not change the HCl made, because the chlorine content fixes that. It changes the scrubber load: Cl2 + 2 NaOH → NaOCl + NaCl + H2O. Returning unreacted chlorine to the next batch would avoid most of it, but no source read shows this.
 
-**Acid left in the polymer.** Neutralising 20 kg of HCl per tonne of CM (**ASSUMED**) takes 21.9 kg of NaOH and makes 32.1 kg of NaCl. At 50 kg, the upper bound in a claim of R for its feed suspension, this becomes 54.9 kg and 80.1 kg. Good draining before neutralisation therefore saves caustic and salt.
+**Acid left in the polymer.** Neutralising the 20 kg of HCl held in the reference case takes 21.9 kg of NaOH and makes 32.1 kg of NaCl. At 50 kg, the upper bound in a claim of R for its feed suspension, this becomes 54.9 kg and 80.1 kg. This acid is lost to the HCl sink. Good draining before neutralisation therefore saves caustic and salt.
 
 **Water.** Sources disagree on the total: N implies about 20 t of wastewater per tonne of CM, A gives 30 t for conventional plants, and G at least 30 t of water for acid removal. All three are background statements in patents that promote something else. The design value is **OPEN**.
 
@@ -130,14 +144,23 @@ Utilisation does not change the HCl made, because the chlorine content fixes tha
 
 **Reference sink: `hydrogen-chloride-1`, as part of its absorption water.** Its 33 wt% product needs about 2.03 kg of water per kg of HCl. The first liquor brings water and some HCl, so it can replace demineralised water without being evaporated.
 
-- To raise the liquor of one tonne of CM to 33 wt%, the burner must add about 2,595 kg of HCl (*calculated*).
-- `hydrogen-chloride-1` makes 26.4 kt/a of HCl. It can take the liquor of at most about 10,200 t/y of CM. This sets the capacity assumed above.
+`hydrogen-chloride-1` makes 26.4 kt/a of HCl. The table shows how much of it is needed to raise the drained liquor to 33 wt% (*calculated*), and so how much CM the sink can serve.
+
+| Case, per tonne of CM | HCl drained, kg | Water drained, kg | HCl from the burner, kg | Largest CM output, t/y |
+| --- | ---: | ---: | ---: | ---: |
+| **Reference:** 20 kg HCl held, with 333 kg water | 339.95 | 5666.20 | 2,451 | 10,770 |
+| 20 kg HCl held, with no water | 339.95 | 5999.55 | 2,615 | 10,100 |
+| 50 kg HCl held, with 833 kg water | 309.95 | 5166.16 | 2,235 | 11,810 |
+| *Idealised sizing case:* full drainage, nothing held | 359.95 | 5999.55 | 2,595 | 10,170 |
+
+- **Balance and caustic use follow the reference case.** At 10,000 t/y it sends 3,400 t/y of HCl to the sink and takes up 93% of the burner's HCl. Full drainage is a separate limit and is not used for any other number.
+- The second case covers acid held inside the particles with little water. It gives the lowest limit in the table, and the ASSUMED 10,000 t/y then fits with a margin of only about 1%. With 50 kg held and no water the limit would be about 9,980 t/y, just too small. The held acid and water should therefore be measured before the capacity is fixed.
 - The liquor carries dispersant, emulsifier, fine polymer and dissolved chlorine. Whether the acid stays saleable is **OPEN**. The absorber was not designed for this feed, and its tail gas scrubber now uses clean water.
 - Only the first liquor qualifies. Wash and neutralisation water goes to treatment as salty wastewater. Biological treatment does not remove chloride, so a discharge limit is needed.
 
-**Above that capacity, use the acid charge.** With 18–25% acid in the reactor, HCl leaves as gas through a graphite condenser at 0.4–0.6 MPa [A]. `chlorine-from-hcl-1` could then return it as chlorine. At full recovery and conversion this is up to 350 kg per tonne of CM, half of the reacted chlorine. That process takes anhydrous gas at 150 kPa(a) with 14 ppm of o-dichlorobenzene, so drying and removal of chlorine and organics would be needed first. G warns that the acid charge costs more in equipment and needs about 1,000 kWh/t for grinding.
+**Above that capacity, use the acid charge.** With 18–25% acid in the reactor, HCl leaves as gas through a graphite condenser at 0.4–0.6 MPa [A]. `chlorine-from-hcl-1` could then return it as chlorine. As an idealised limit, with no acid held by the polymer and full conversion, this is 350 kg per tonne of CM, half of the reacted chlorine. With 20 kg of HCl held it is about 331 kg. Polymer drained from 18–25% acid may hold more. That process takes anhydrous gas at 150 kPa(a) with 14 ppm of o-dichlorobenzene, so drying and removal of chlorine and organics would be needed first. G warns that the acid charge costs more in equipment and needs about 1,000 kWh/t for grinding.
 
-Neutralising all the acid is the fallback, not the reference. It would take about 395 kg of NaOH and make 577 kg of NaCl per tonne.
+Neutralising all 359.95 kg of HCl, drained and held, is the fallback, not the reference. It would take about 395 kg of NaOH and make 577 kg of NaCl per tonne.
 
 ## CSM variants
 
@@ -176,7 +199,9 @@ Entries are rounded separately, so a sum can differ by 0.01 kg. The CSM column g
 
 The polymer binds little SO2, but the feed gas needs an excess. F1 prefers an SO2 to chlorine ratio of 1:1 to 4:1; it is read here as molar, because the passage does not state the basis. At 4:1 about 88 kg of SO2 is fed per tonne even if all the chlorine reacts, so about 66 kg must be recovered or scrubbed.
 
-**Solution route.** P1 feeds a 2–12 wt% polymer solution, which means at least 7 kg of solvent per kg of polyethylene. The product can be recovered on heated drums, a method P3 describes from an earlier patent. Spray drying and hot-water precipitation are named in #1551; no source was read for them.
+**UV-initiated solution route (named variant).** LDPE or HDPE is dissolved in an inert chlorinated solvent and treated with a mixture of chlorine and SO2 under UV light. Chlorine atoms and sulfonyl chloride groups are added in one step, and the product is isolated on heated drum dryers. This description comes from the summary in [#1551](https://github.com/ChemE-as-Code/process-library/issues/1551) of U, Section 2.2, pp. 718–719; U itself was not accessed. The polyethylene column of the balance above applies, because the initiator does not change the overall stoichiometry. No open source for the UV step was read, so the wavelength, lamp power, UV energy per tonne, temperature, time and polymer concentration are all **OPEN**.
+
+**Chemically initiated solution route.** P1 uses the same gases but starts the reaction with a peroxide, persalt or azo compound, not with UV. Its data must not be used as evidence for the UV route. P1 feeds a 2–12 wt% polymer solution, which means at least 7 kg of solvent per kg of polyethylene. The product can be recovered on heated drums, a method P3 describes from an earlier patent. Spray drying and hot-water precipitation are named in #1551; no source was read for them.
 
 **Solvent: current-practice check.**
 
@@ -219,7 +244,7 @@ Statements without a source key are our engineering judgement for a later hazard
 ## Weakest numbers
 
 1. **Chlorine utilisation, 90%.** Derived from one 20 kg example in acid, not in water.
-2. **Residual acid, 20 kg/t.** A placeholder for a value that sets caustic use and salt load.
+2. **Residual acid, 20 kg/t, and the water held with it.** Placeholders that set caustic use, salt load and the split between the HCl sink and wastewater.
 3. **Water ratio.** Taken from one 550 kg batch. It fixes the acid strength and so the size of the HCl sink.
 4. **Wash water.** Three patents give 20–30 t/t as background only.
 5. **Capacity.** Set by a library link, not by plant data.
@@ -233,11 +258,12 @@ Statements without a source key are our engineering judgement for a later hazard
 - Cake moisture after the centrifuge, drying duty, air rate, steam, power and cooling demand.
 - Additive use and its fate in liquor and product.
 - A property method. An electrolyte NRTL model for HCl and water with Henry's law for chlorine is a suggestion; the polymer can be an inert solid with a stated composition.
-- CSM: solvent, solvent loss, UV energy and SO2 recycle.
+- Acid and water held by the polymer after draining.
+- CSM: solvent, solvent loss, UV wavelength and energy for the solution and fluidised-bed routes, and SO2 recycle.
 
 ## Next deliverable
 
-One block flow diagram of the water-charged CM route: chlorination in two stages, degassing, draining, neutralisation, washing, centrifugation, drying and vent scrubbing, with the balance above as its stream table. First confirm the 35% grade, the capacity and the HCl sink. No benchmark plant data were found. Acceptance of this brief and Project updates remain with the maintainers. No automatic progression to 3D.
+One block flow diagram of the water-charged CM route: chlorination in two stages, degassing, draining, neutralisation, washing, centrifugation, drying and vent scrubbing, with the balance and the reference drain split above as its stream table. First confirm the 35% grade, the capacity and the HCl sink. No benchmark plant data were found. Acceptance of this brief and Project updates remain with the maintainers. No automatic progression to 3D.
 
 ## Source register
 
@@ -258,13 +284,13 @@ Temperatures and times are cited by column and line of the printed US patents, o
 | F1 | [US 4,584,351](https://patents.google.com/patent/US4584351A/en), Dow | Description, Example 1 and Table V read. CSM from CM powder. |
 | F2 | [US 4,452,953](https://patents.google.com/patent/US4452953A/en), BF Goodrich | Abstract and description read in part. Gas-phase CSM. |
 | T | [US 4,663,396](https://patents.google.com/patent/US4663396A/en), Toyo Soda | Description read in part. CSM composition, sulfuryl chloride route. |
-| P1 | [US 3,296,222](https://patents.google.com/patent/US3296222A/en), Du Pont | Description read in part (scanned text). Continuous solution route. |
+| P1 | [US 3,296,222](https://patents.google.com/patent/US3296222A/en), Du Pont | Description read in part (scanned text). Continuous solution route with a chemical initiator, not UV. |
 | P2 | [US 5,242,987](https://patents.google.com/patent/US5242987A/en), Du Pont | Background read. Limits of solution and aqueous processes. |
 | P3 | [US 3,110,550](https://patents.google.com/patent/US3110550A/en), Du Pont | Background passage on drum drying read. |
 | M1 | [Decision XXXI/6, Tables A and B](https://ozone.unep.org/node/3858), Montreal Protocol, 2019 | CSM row read. Later amendment not checked. |
 | M2 | [2022 MCTOC Assessment Report](https://ozone.unep.org/system/files/documents/MCTOC-Assessment-Report-2022.pdf) | Tables on pp. 103 and 111 read for the CSM rows. Not reproduced. |
 | M3 | [TEAP Progress Report, May 2026, Volume 1](https://ozone.unep.org/system/files/documents/TEAP-May2026-Progress-Report-vol1.pdf) | Section 5.4, p. 57 read; rest text-searched for CSM. |
-| U | [Ullmann's, Rubber, 8. Synthesis by Polymer Modification](https://doi.org/10.1002/14356007.o23_o05), original edition, Sections 2.1–2.3, pp. 717–719 | Not accessed for this brief. Known only through the summary in #1551, which records that Table 4 (producers and capacities, p. 719) was read there. Nothing from it is reproduced. |
+| U | [Ullmann's, Rubber, 8. Synthesis by Polymer Modification](https://doi.org/10.1002/14356007.o23_o05), original edition, Sections 2.1–2.3, pp. 717–719 | Not accessed for this brief. Known only through the summary in #1551, which is the sole basis here for the UV-initiated solution route (Section 2.2, pp. 718–719) and records that Table 4 (producers and capacities, p. 719) was read there. Nothing from it is reproduced. |
 
 Library facts come from the `process.yaml` files of the named processes and the `DESIGN.md` files of `hydrogen-chloride-1` and `chlorine-from-hcl-1`.
 
