@@ -18,7 +18,7 @@
 | Functional unit | **1 kg of indium contained in 99.99% ingot**, so 1.0001 kg of ingot at the grade limit (*calculated*) |
 | Inside | Oxide leach, indium–iron precipitation, releach, iron reduction, zinc cementation, two-stage cement leach, reprecipitation, solvent extraction, aluminium cementation, caustic melting, casting |
 | Outside | Mining, roasting, neutral leach, Waelz kiln, zinc purification and electrowinning, lead smelting of the residues, electrorefining, 5N and purer grades, indium compounds |
-| Scale | 40 t/a, **ASSUMED**. This equals the 2025 estimates for Canada and is above the 21 t for France (S3, p. 99) |
+| Scale | **15 t/a, ASSUMED.** This is the S1 flow (Attachment 2) at an **ASSUMED** 8,000 h/a. For comparison, S3 (p. 99) estimates 21 t for France and 40 t for Canada in 2025 |
 
 **Other elements in the feed.** S1 gives only the indium assay. The BREF gives a typical range for Waelz oxide from zinc leach residue: 45–52% Zn, 15–21% Pb, 2–5% Fe, 0.6–1.2% Cd and 0.15–0.25% As (S4, Table 6.36, p. 677). It describes the Polish plant ZGH Bolesław and lists no indium. Combining the two assays is **ASSUMED**. One matched assay is needed.
 
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | **Trail, Canada** (Teck) | Lead smelter fume with 0.05–0.2% "In or Ge" is leached. Ferric iron and more fume then precipitate the indium. The precipitate is releached and goes to solvent extraction. About 36 t/a at 99.998% and 99.9999% (S5, §3.4.2, p. 19) | **Same sequence, different fume.** Germanium is recovered too |
 | **Kidd Creek, Canada** (Falconbridge) | Indium from the zinc plant leachate by solvent extraction, sent to the United States for refining (S5, p. 19). 20–24 t/a in 1997–2001 (S5, Table 4, p. 27) | Supports solvent extraction, and a gate at crude product. Historical |
-| **Auby, France** (Nyrstar) | Roast–leach–electrolysis zinc plant. It sold a 25% indium concentrate before it began making 99.998% metal in 2012 (S6, p. 35.3). Capacity 70 t/a, output 29.8 t in 2017 (S7, Indium section) | Confirms integration in a zinc plant. Its indium flowsheet is not published |
+| **Auby, France** (Nyrstar) | Roast–leach–electrolysis zinc plant (S10). It sold a 25% indium concentrate before it began making 99.998% metal in 2012 (S6, p. 35.3). Capacity 70 t/a, output 29.8 t in 2017 (S7, Indium section) | Confirms integration in a zinc plant. Its indium flowsheet is not published |
 | **Hoboken, Belgium** (Umicore) | Indium from dusts and residues of the lead refinery (S6, p. 35.3) | A lead–copper host, so a separate case |
 
 S1 is a patent application by Votorantim, a zinc producer. It calls Attachment 2 a simulation of the industrial flow for October 2006. Whether a plant ran this flowsheet is **OPEN**. The BREF confirms that such units exist and that many are commercially confidential (S4, §6.1.4.3, p. 633).
@@ -133,7 +133,9 @@ A secondary estimate puts recovery at about 50% from concentrate to impure indiu
 | Cadmium | 23–47 |
 | Arsenic | 6–10 |
 
-At 40 t/a of indium this is about 156 kt/a of oxide with 76 kt/a of zinc. A zinc plant of ordinary size must therefore stand behind the unit. For comparison, Auby made 149 kt of zinc in 2016 (S10).
+**Size of the host.** At 15 t/a of indium this is about 59 kt/a of oxide with 28 kt/a of zinc. At ZGH Bolesław about 90% of the zinc already dissolves in the neutral leach, and the kiln recovers 85–87% of the zinc fed to it (S4, pp. 676–677). On those figures the host would treat about 330 kt/a of zinc (*calculated*, 28 / (0.10 × 0.86)).
+
+That is twice the size of Auby, which made 155 kt of zinc and an estimated 40 t of indium in 2018 (S7, Table 1). Auby therefore had more indium per tonne of zinc than this feed. **The 0.04% assay is a lean case**, and a scale of 40 t/a would need a richer feed or several hosts.
 
 ## Reagents, residues and utilities
 
@@ -156,7 +158,7 @@ Solids are scaled from S1, Attachment 2, per kg In in ingot.
 
 **Solvent extraction check (*calculated*).** Example 1 pairs a 1.85 g/L feed with a 93 g/L strip liquor ([0061], [0062]), a concentration factor of 50. The stated phase ratios give only 7.5 × 3 = 22.5, or 42 g/L. The strip acid may be recirculated, but S1 does not say so. The HCl range covers both cases: 10.3 L of 6 M acid per kg In at 97 g/L, or 24.0 L at the stated ratios. The organic would carry 13.9 g/L In. In S8, 20% D2EHPA held at most 11.9 g/L (col. 4, Example 2), so loading at 25% needs an isotherm test.
 
-**Electrorefining option.** S1 gives 0.02–0.03 A/m² ([0054]). Indium needs 700 Ah/kg, so at 5 kg/h that means over 100,000 m² of cathode (*calculated*). The unit is probably wrong. Another patent gives 15–25 A/m² at 0.12–0.18 V (S11), which means 140–230 m² and 0.08–0.13 kWh/kg at 100% current efficiency. Rectifier losses, pumping and real efficiency are **OPEN**.
+**Electrorefining option.** S1 gives 0.02–0.03 A/m² ([0054]). Indium needs 700 Ah/kg, so the reference 1.88 kg/h would need over 40,000 m² of cathode (*calculated*). The unit is probably wrong. Another patent gives 15–25 A/m² at 0.12–0.18 V (S11), which means 53–88 m² and 0.08–0.13 kWh/kg at 100% current efficiency. Rectifier losses, pumping and real efficiency are **OPEN**.
 
 ## Hazards
 
@@ -221,7 +223,7 @@ Registry slugs present: `sulfuric-acid`, `hydrogen-chloride`, `sodium-hydroxide`
 ## Open points
 
 1. A measured plant balance for indium, first around the cement leach where the source loses most.
-2. One matched assay of the oxide with In, Zn, Pb, Fe, Cd, As, Sn, Tl, Ge, Cl and F.
+2. One matched assay of the oxide, preferably from a plant with more indium, giving In, Zn, Pb, Fe, Cd, As, Sn, Tl, Ge, Cl and F.
 3. Confirmation that a plant runs, or ran, the S1 flowsheet, and with what output.
 4. Outlets of As, Cd, Sn and Tl, and the arsine risk.
 5. Extraction isotherm, strip recycle, iron build-up and organic losses.
@@ -240,13 +242,13 @@ All sources were accessed on 2026-12-28. Only facts restated in our own words ar
 | S1 | [US 2010/0167077 A1](https://patentimages.storage.googleapis.com/pdfs/US20100167077.pdf), Votorantim Metais Zinco, 2010 | Full text. Attachments 1 and 2 (pp. 4–5) read on the page scan | US patent text, typically free of copyright (USPTO terms) |
 | S2 | [US 7,811,357 B2](https://patentimages.storage.googleapis.com/pdfs/US7811357.pdf), Outotec, 2010 | Background and Example 1 | As S1 |
 | S3 | [USGS, Mineral Commodity Summaries 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=102) | Indium pp. 98–99, price lines of lead p. 114 and zinc p. 212. For 2025 the indium chapter gives 370 USD/kg in its table, and 350 and 390 in its text | US public domain |
-| S4 | [European Commission JRC, Non-Ferrous Metals BREF, 2017](https://publications.jrc.ec.europa.eu/repository/handle/JRC107041) | §6.1.1.3.6, §6.1.4.3 and §6.3.1.2.8.1, in the [archived PDF](https://web.archive.org/web/20210525024410/https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf) | EU document, reuse with acknowledgement. Table 6.36 credits the International Zinc Association |
+| S4 | [European Commission JRC, Non-Ferrous Metals BREF, 2017](https://publications.jrc.ec.europa.eu/repository/handle/JRC107041) | §6.1.4.3 and §6.3.1.2.8.1, in the [archived PDF](https://web.archive.org/web/20210525024410/https://publications.jrc.ec.europa.eu/repository/bitstream/JRC107041/kjna28648enn.pdf) | EU document, reuse with acknowledgement. Table 6.36 credits the International Zinc Association |
 | S5 | [Fthenakis, Kim and Wang, BNL-77919-2007](https://www.osti.gov/servlets/purl/909957), Brookhaven National Laboratory | §2.1, §3.4.2 and Table 4. The generic scheme in §3.4 comes from Ullmann's and is **not used** | US Department of Energy report. Facts only |
 | S6 | [USGS Minerals Yearbook 2013, Indium](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/indium/myb1-2013-indiu.pdf) | World review | US public domain |
-| S7 | [USGS Minerals Yearbook 2017–2018, France](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/atoms/files/myb3-2017-18-fr.pdf) | Indium section and production table | US public domain |
+| S7 | [USGS Minerals Yearbook 2017–2018, France](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/atoms/files/myb3-2017-18-fr.pdf) | Indium section and Table 1 | US public domain |
 | S8 | [US 4,372,922](https://patentimages.storage.googleapis.com/pdfs/US4372922.pdf), Fossi and Sambarino, 1983 | Cols. 1–4, column 4 on the page scan | As S1 |
 | S9 | [Lokanc, Eggert and Redlinger, NREL/SR-6A20-62409, 2015](https://docs.nlr.gov/docs/fy16osti/62409.pdf) | §3.5. Its Figure 9 follows S5 and Ullmann's and is **not used** | US Department of Energy report. Facts only |
-| S10 | [Nyrstar, Auby site page](https://www.nyrstar.com/operations/metals-processing/nyrstar-auby) and its 2016 [fact sheet](https://www.nyrstar.com/resource-center/fact-sheets) | Read | No open licence. Zinc output used for scale comparison only |
+| S10 | [Nyrstar, Auby site page](https://www.nyrstar.com/operations/metals-processing/nyrstar-auby) | Read | No open licence. Qualitative plant evidence only |
 | S11 | [CN 101892495 A](https://patents.google.com/patent/CN101892495A/en), Huludao Zinc Industry, 2010 | Abstract and description, machine translation | No open licence established. Electrorefining option only, no reference value depends on it |
 | S12 | [SCRREEN2 indium factsheet](https://scrreen.eu/wp-content/uploads/2023/12/SCRREEN2_factsheets_INDIUM-update-.pdf), EU Horizon 2020, 2023 | pp. 18–22 | Reuse terms not found. Qualitative use only |
 | – | [Ullmann's, Indium and Indium Compounds](https://doi.org/10.1002/14356007.a14_157) | **Not read.** Known only through the scope note in #793 | Discovery pointer, no data used |
