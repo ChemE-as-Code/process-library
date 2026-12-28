@@ -84,24 +84,39 @@ What this costs, on our own arithmetic, per tonne of product:
 
 | Route | Net water, bought and discharged | Water circulating with the recovered alcohol | Isopropanol in the loop |
 | --- | ---: | ---: | ---: |
-| Dilute to 0.5 wt% then 55:45 w/w alcohol:water [1] | 179 t (29 t of beer water + 150 t of dilution water) | 39 t | 219 t |
-| Dilute to 1.0 wt% then 55:45 w/w [1] | 89 t (29 t of beer water + 60 t of dilution water) | 19 t | 109 t |
+| Dilute to 0.5 wt% then 55:45 w/w alcohol:water [1] | 179 t (29 t of beer water + 150 t of dilution water) | 49 t | 279 t |
+| Dilute to 1.0 wt% then 55:45 w/w [1] | 89 t (29 t of beer water + 60 t of dilution water) | 25 t | 139 t |
 | No dilution, 1.5 vol of 85 wt% IPA per vol of beer [9] | 29 t of beer water | 5.6 t | 32 t |
 | No dilution, 2.5 vol of 85 wt% IPA per vol of beer [10] | 29 t of beer water | 9.3 t | 53 t |
 
 Basis: 1 t of product at an **ASSUMED** 10 wt% water (so 900 kg of gum solids), beer at 30 g/L
 [9] — 30 t of beer carrying 29.1 t of water — beer density **ASSUMED** 1.0 kg/L and 85 wt% aqueous
-isopropanol **ASSUMED** 0.83 kg/L. The first two rows apply the 55:45 weight ratio of [1] to the
-water in the diluted liquor, as that patent states it, and their third column is ours: it is the
-water the same alcohol mass would carry if it were returned at the 85 wt% working strength of
-[3, 9, 10] rather than dry. The last two scale the patents' own volume ratios of the 85 wt% fluid
-and split it into its alcohol and its water.
+isopropanol **ASSUMED** 0.83 kg/L. The last two rows scale the patents' own volume ratios of the
+85 wt% fluid and split it into its alcohol and its water.
+
+The first two rows are ours, and they are solved rather than scaled, because **the 55:45 ratio of
+[1] is a ratio of the mixture, and the recycled precipitant brings its own water into that
+mixture.** If the alcohol is returned at the 85 wt% working strength of [3, 9, 10] rather than
+dry, each tonne of alcohol arrives with 0.176 t of water that counts on the water side of the
+ratio, so the alcohol A per tonne of product follows from
+A / (W + 0.176 A) = 55 / 45, i.e. **A = 1.56 W**, where W is the water of the diluted liquor
+(179.1 t at 0.5 wt%, 89.1 t at 1.0 wt%). An earlier version of this brief instead set
+A = (55/45) W and reported the carried water beside it, which left the stated mixture at about
+50 wt% alcohol — below the ratio the patent requires — and understated the alcohol of the diluted
+route by a fifth. The third column is the water that then rides that alcohol.
+
+Dry make-up alcohol would relax this: at the limit of a dry precipitant the diluted rows fall back
+to 219 t and 109 t. No source read operates the loop dry, and [3, 9, 10] all return the 85 wt%
+fluid, so the solved figures are the ones carried here. Note also that the no-dilution rows sit at
+a **lower** alcohol strength than [1] demands — 1.5 volumes of 85 wt% fluid on undiluted beer
+leaves a 48 wt% alcohol mixture — so the two routes differ in the required ratio as well as in the
+water it is applied to.
 
 **The third column is neither a feed nor an effluent.** It leaves with the mother liquor and comes
 straight back in the distillate, so it is sized by the loop, not by the water balance — but it is
 carried in the alcohol-recovery duty, which is where it costs money.
 
-**A seven-fold difference in the dominant utility consumer turns on one decision.** That decision
+**A nine-fold difference in the dominant utility consumer turns on one decision.** That decision
 is what grade the plant sells: clarity for a food or pharmaceutical grade is bought by removing
 cells, and removing cells from a 3 wt% xanthan broth is what forces the dilution.
 
@@ -134,13 +149,12 @@ every figure below is on the corrected basis.
 Three consequences for a first flowsheet:
 
 - **The dryer is a solvent dryer, not an air dryer.** It raises roughly half a tonne of
-  isopropanol vapour per tonne of product. The permit for the US plant confirms this is where the
-  solvent goes: the A and B dryers account for 378 of the site's 466 t/y of baseline VOC after
-  control, and the A dryers alone would emit **7,380 t/y of VOC uncontrolled** [15, pp. 14, 16–17].
-  Our 0.58 t of alcohol per tonne of gum solids and that uncontrolled figure — 0.73 t/t at the
-  capacity derived below — agree within 25 %. Drying must therefore be inerted, with condensation or adsorption
-  on the vent; the site has used carbon adsorption and now a two-stage recovery scrubber
-  designed for at least 98 % recovery [15, pp. 1, 3].
+  isopropanol vapour per tonne of product, on our arithmetic from the press cake of [3]. The US
+  plant's permit record agrees in kind, not in number: the dryers are the site's largest solvent
+  vent and are abated by alcohol recovery rather than released [15, qualitative only — see the
+  source register]. Drying must therefore be inerted, with condensation or adsorption on the vent.
+  **OPEN:** the vent load and the recovery efficiency per tonne. No openly licensed source gives
+  either, so the permit's emission inventory and device efficiencies are **not** carried here.
 - **The stills carry the whole net water balance.** About 29 t of water per tonne of product
   leaves as distillation bottoms — the beer water, less the 0.1 t that stays in the product.
   Nothing else of that size leaves the battery limits.
@@ -149,60 +163,57 @@ Three consequences for a first flowsheet:
   of product — 31 t of alcohol and the 5.3 t of recirculating water that comes over with it, which
   is why that water costs duty even though it never crosses the battery limits. At an **ASSUMED**
   reflux ratio of 1 to 2 and an **ASSUMED** mixture latent heat of
-  about 0.9 MJ/kg, that is **66–99 GJ per tonne of product**. This is our own estimate and is
-  deliberately crude, but see the plant cross-check below before discounting it.
+  about 0.9 MJ/kg, that is **66–99 GJ per tonne of product**. This is our own estimate, it is
+  deliberately crude, and no plant figure we may publish confirms it (see below).
 
-### Cross-check against a real plant
+### No plant cross-check may be published
 
-The Oklahoma DEQ permit memorandum for the Okmulgee plant [15] gives, for the 2015/16 baseline:
-concentrated alcohol throughput **168,429,445 gal/yr** and spent alcohol **251,058,740 gal/yr**
-through the tank farm (p. 11), and **237,640 gal/day** of stills wastewater (p. 12). Our
-derivations from those three numbers:
+**The only plant-scale record found for this route is the Oklahoma DEQ permit memorandum for the
+Okmulgee plant [15], and it carries no licence that lets this brief rest a number on it.** The
+State of Oklahoma publishes the memorandum on its public permit site under a bare
+"Copyright ©State of Oklahoma" notice; neither the agency's pages nor the state portal offers
+terms of use, an open-data licence or any statement permitting reuse or adaptation (checked
+2026-12-28, see the source register). Under the rule this brief applies to its sources, such a
+source may be named and may support a statement restated in our own words, but it **may not supply
+a figure a quantity here depends on**. An earlier version of this brief derived a plant alcohol
+throughput, an alcohol-to-water volume ratio, a site capacity and a site fuel use from it; **all
+of those derivations have been withdrawn, and the quantities they supported are OPEN.**
 
-- Spent minus concentrated is **313,000 m³/yr**; the stills wastewater is **328,000 m³/yr**. The
-  two agree within 5 %. **This is the measurement that settles the recirculating-water question.**
-  The spent stream is the mother liquor and the concentrated stream is the 85 wt% fluid going
-  back; their difference is the water the loop actually sheds, and it matches the metered
-  wastewater. The water riding the returned alcohol — 15 wt%, so about 12 % by volume of the
-  638,000 m³/yr of concentrated alcohol, roughly 79,000 m³/yr — appears in neither figure, exactly
-  as the corrected balance requires. Had it
-  been a feed and an effluent, the wastewater would have had to exceed spent-minus-concentrated by
-  that much, and it does not.
-- **The ratio of concentrated alcohol to the water the plant sheds is 1.94 volumes** (168.4 Mgal
-  of concentrated alcohol against the 86.7 Mgal/yr of stills wastewater; 2.04 if the water is
-  taken as spent minus concentrated instead). This is independent of any capacity assumption,
-  because the numbers come from the same permit. It falls between the 1.5 volumes of [9] and the
-  2.5 volumes of [10], and well below the three volumes a US government review reports for
-  complete precipitation [16, lines 399–400].
-- With an **ASSUMED** 30 g/L beer, and the stills water taken as beer water as the corrected
-  balance says it is, the baseline implies about **10,200 t/y of gum solids**, i.e. **11,300 t/y**
-  of packed product at 10 wt% water (8,400 and 11,900 t/y of solids at 25 and 35 g/L). The only
-  public nameplate for the site is the **10,000 t/y** of the original 1977 plant, stated in
-  testimony [17]. The agreement is a coincidence of a lightly loaded plant and a rough assumption,
-  but it does bound the scale.
-- Boiler gas at the same baseline is **1,348.32 MMscf/yr at 1,020 Btu/scf** [15, p. 11], i.e.
-  about 1.45 PJ/yr, or **110–155 GJ per tonne of product** over that capacity range. Our stills
-  estimate of 66–99 GJ/t is the same order as the whole site's fuel. Alcohol recovery is the
-  plant's energy bill. (The site also makes gellan, runs a wastewater plant and burns digester
-  biogas, so this is a bound, not an allocation.)
-- The precipitation is **not** preceded by a three-fold dilution at this plant: at 1.94 volumes
-  of alcohol per volume of water, a dilution to 0.5 wt% would need an alcohol inventory several
-  times the permitted throughput.
+What survives from [15] is qualitative and is used nowhere as a number: the site ferments,
+precipitates, presses, dries and mills; the spent alcohol goes to a distillation system that
+returns it to storage; the dryers and the tank farm vent to alcohol-recovery devices; and the
+stills bottoms go to an on-site anaerobic reactor and a biological plant. That the plant meters a
+single aqueous stills effluent, and separate concentrated and spent alcohol streams round a closed
+loop, is the *structure* the balance above assumes — but the structure is not a measurement, and
+nothing above is now checked against a plant.
 
-**OPEN:** how much alcohol is lost rather than recycled. No patent read here gives a recovery
-fraction; two only state that the spent alcohol is distilled and reused, without numbers
-[11, summary; 18, summary]. The permit gives design efficiencies for the vent devices (at least
-98 % on the new IPA recovery scrubber, which replaces a 90 %-efficient carbon adsorption unit, and
-98 % on the tank-farm scrubber) and a facility VOC cap of
-**721.3 t/y** [15, pp. 1, 3, 11], but a site cap is not a per-tonne loss, and a vent-device
-efficiency is not a loop recovery. The one published recycle fraction found at all is **93.36 %
-of the ethanol in a single distillation column** of a *simulated* 21.3 t/y plant on a
-wastewater-based medium [19, p. 131] — a different solvent, a different medium and a scale three
-orders of magnitude below a commercial line, and in any case published under a licence that bars
-adaptation (see the source register), so **no number from it is carried into this brief and the
-recovery stays OPEN**. At the circulating inventories above,
-every 1 % of loss is 320–530 kg of isopropanol per tonne of product, so this number governs the
-inventory. **It must be sourced or measured before any LCI is published.**
+**OPEN, and all of it previously answered from [15]:**
+
+- the alcohol-to-water volume ratio a commercial precipitation actually runs at (the brief now
+  carries only the 1.5 volumes of [9] and the 2.5 volumes of [10], against the three volumes a US
+  government review reports for complete precipitation [16, lines 399–400]);
+- the throughput and capacity of any operating plant, and therefore any per-tonne figure derived
+  from a site total;
+- the site's fuel, VOC inventory and vent-device efficiencies, and with them any independent check
+  on the 66–99 GJ/t stills estimate.
+
+**A publishable plant cross-check is the single most valuable thing a reader with access could add
+to this brief.** US federal records (EPA permitting and emissions records for the same facility,
+which are public-domain US government works) are the obvious place to look for the same quantities
+on terms this library may publish; that search was not done here.
+
+**OPEN:** how much alcohol is lost rather than recycled. **No source this brief may take a number
+from states a loop recovery for isopropanol.** The patents only state that the spent alcohol is
+distilled and reused, without a figure [11, summary; 18, summary]. The US plant's permit record
+states vent-device design efficiencies and a facility emission cap, but it carries no open licence
+(above), a site cap is not a per-tonne loss and a vent-device efficiency is not a loop recovery in
+any case, so **nothing from it is carried**. One published process simulation does report a
+column recovery, for ethanol, at about 1/500 of a commercial line and on a vegetable-oil-wastewater
+medium [19, p. 131]; it is published under CC BY-NC-ND 4.0, whose NonCommercial and NoDerivatives
+terms are incompatible with this library's CC BY 4.0, so **its result is not reproduced or relied
+on here and the recovery stays OPEN** (see the source register). At the circulating inventories
+above, every 1 % of loss is 320–530 kg of isopropanol per tonne of product, so this number governs
+the inventory. **It must be sourced or measured before any LCI is published.**
 
 ## Operations for the first flowsheet
 
@@ -256,8 +267,9 @@ load, potassium and residual sugar.
 
 **ASSUMED** basis for a first flowsheet: **10,000 t/y** of dry food-grade gum on a US Gulf-type
 site, batch fermentation on a dedicated train with staggered fermenters feeding a continuous
-recovery line. The capacity is the only public nameplate for a western plant [17] and is bracketed
-by our derivation from [15]. For scale: one Chinese producer states a designed xanthan capacity of
+recovery line. The capacity is the only public nameplate for a western plant [17], and no
+publishable source confirms what any plant now runs at (see §"No plant cross-check may be
+published"). For scale: one Chinese producer states a designed xanthan capacity of
 80,000 t/y across two bases, at 95 % utilisation [23]; a companion US government review puts world
 production at about 100,000 t in 2014, roughly 65 % of it into food [24].
 
@@ -346,9 +358,9 @@ is a separate change with its own review — but it shows where it is wrong:
 | Row | Tier-0 estimate | This brief |
 | --- | --- | --- |
 | Glucose | 1.82 kg/kg (yield 0.55) | 1.70 kg/kg of gum solids, derived from [8] |
-| Isopropanol circulating | 2.5 kg/kg | **32–53 kg/kg**, from [9, 10] and corroborated by [15] |
+| Isopropanol circulating | 2.5 kg/kg | **32–53 kg/kg** undiluted, from [9, 10]; **139–279 kg/kg** on the diluted route of [1] |
 | Isopropanol make-up | 0.075 kg/kg at 97 % recovery | 0.32–0.53 kg/kg per 1 % of loss; recovery **OPEN** |
-| Steam heat | 5 kWh/kg | our stills estimate alone is 18–28 kWh/kg; site fuel is 31–43 kWh/kg |
+| Steam heat | 5 kWh/kg | our stills estimate alone is 18–28 kWh/kg; no publishable plant figure |
 | Electricity | 3.5 kWh/kg | **OPEN**; aeration and agitation unsourced |
 
 The circulating alcohol is understated by more than an order of magnitude, and the energy by
@@ -372,9 +384,11 @@ re-derive.
 
 ## Hazards
 
-- **Isopropanol is the dominant hazard and the dominant inventory.** The named plant holds two
-  125,000 gal tanks of concentrated alcohol plus 390,000 gal of spent and settling vessels
-  [15, p. 2]. A dryer raising half a tonne of alcohol vapour per tonne of product is an inerting
+- **Isopropanol is the dominant hazard and the dominant inventory.** The loop above circulates
+  32–53 t of alcohol per tonne of product undiluted, and more if the beer is diluted; the US
+  plant's permit record describes a tank farm of concentrated, spent and settling vessels around
+  such a loop [15, qualitative only — its tankage figures are not carried, see the source
+  register]. A dryer raising half a tonne of alcohol vapour per tonne of product is an inerting
   and ignition-source problem throughout precipitation, pressing, drying and milling. Oxygen
   control on the dryer loop, and the dust from milling a dry polymer in an alcohol-wet area, are
   the two obvious study nodes. These are our engineering judgements for a later hazard study.
@@ -395,10 +409,11 @@ re-derive.
    practice, used here for the dryer load of a modern line.
 3. **Beer titre of 30 g/L** comes from a 2,000 L worked example [9], not a plant.
 4. **Yield of 0.60 g/g** is our arithmetic on one table of 30 L fermentations [8].
-5. **Capacity and location** are planning assumptions; the derivation from [15] rests on an
-   assumed titre and on equating the stills wastewater with the beer water. The corrected balance
-   supports that equation, but only while no other water enters the loop: a wet IPA recovery
-   scrubber [15, p. 3] takes water, and its make-up would add to the bottoms. **OPEN.**
+5. **Capacity and location** are planning assumptions, and the plant derivation that used to
+   bracket them has been withdrawn on licence grounds. The stills bottoms are equated with the
+   beer water by the balance alone, which holds only while no other water enters the loop: a wet
+   alcohol-recovery scrubber on the dryer vents would take water, and its make-up would add to the
+   bottoms. **OPEN.**
 6. **The 1977 nameplate and the import end-use split** come from [17], which the sourcing pass
    read and we could not re-open (the server refused the download on 2026-12-28). Both are
    context, and no balance rests on either.
@@ -408,8 +423,11 @@ re-derive.
 ## Open questions
 
 - Which grade: clarified food or pharmaceutical grade (and therefore dilution and filtration), or
-  unclarified oilfield grade? The flowsheet changes by a factor of seven in alcohol duty.
+  unclarified oilfield grade? The flowsheet changes by a factor of about nine in alcohol duty.
 - What is the alcohol recovery, loss and make-up per tonne?
+- Is there a plant-scale record of this route — throughput, capacity, alcohol inventory, fuel — on
+  terms this library may publish from? EPA's federal records for the same facility are the first
+  place to look; the state permit record may not supply a number here.
 - How much water does the wet alcohol-recovery scrubber put into the loop? Its make-up is net
   water and would appear in the stills bottoms, on top of the beer water.
 - Is potassium chloride used before precipitation, and what does it do to the alcohol demand and
@@ -449,7 +467,11 @@ on those terms. In practice:
   (vendor literature, licensed standards, paywalled encyclopaedias and commercial databases), may
   be named and linked and may support a qualitative statement restated in our own words. It may
   **not** supply a figure this brief relies on. Where such a source held the only figure, the
-  figure is marked **OPEN** instead of being carried — see the alcohol recovery fraction and [19].
+  figure is marked **OPEN** instead of being carried — see the plant cross-check and [15], and the
+  alcohol recovery fraction and [19]. A source is checked for a permissions statement at its
+  repository of record before being placed in the first table: for a journal article that is the
+  Europe PMC record where one exists, with Crossref's licence metadata as corroboration, not as the
+  check on its own.
 - **No table, figure, drawing or passage from any source is reproduced anywhere in this brief**,
   and every balance, ratio and per-tonne number is our own arithmetic from the cited quantities.
 
@@ -480,11 +502,10 @@ example rather than a column and line.
 | 12 | [US 4,299,825](https://patents.google.com/patent/US4299825A/en), Celanese, 1981 | Full text read on the Google Patents page, description: a typical raw broth is 0.5–4 wt% polysaccharide with salts, unreacted carbohydrate and cells, and the insoluble solids removed by filtration are about 20 wt% of the solids of the raw broth. | Patent note |
 | 13 | [21 CFR 172.695](https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol3/xml/CFR-2023-title21-vol3-sec172-695.xml) (GPO, rev. 2023-04-01) | Read in full. Route definition, freedom from viable cells, 750 ppm isopropanol, the 1 % gum in 1 % KCl viscosity test, pyruvic acid identity test. | US federal regulation, a US government work in the public domain |
 | 14 | Commission Regulation (EU) No 231/2012, Annex, entries E 415 and E 418, as adopted ([consolidated copy](https://www.legislation.gov.uk/eur/2012/231/annex/division/166/adopted)) | Both entries read. E 415 definition and purity criteria used above; E 418 read only to confirm gellan shares the route. | © European Union, reuse with attribution under Commission Decision 2011/833/EU; the copy linked is the UK assimilated-law text, Crown copyright under the Open Government Licence v3.0. Facts restated in our own words; no entry text reproduced |
-| 15 | [Oklahoma DEQ Permit Memorandum 2016-1240-C (M-2)](https://applications.deq.ok.gov/permitspublic/storedpermits/6915.pdf), CP Kelco Okmulgee, dated 5 November 2020, 61 pp. | Pages 1–3 and 10–17 read from the PDF. Process description (p. 2), the IPA recovery scrubber at a minimum of 98 % replacing a 90 % carbon adsorption unit (p. 3), alcohol tankage and throughput and the boiler gas (p. 11), stills wastewater (p. 12), the VOC inventory by unit (pp. 14, 16–17). All per-tonne figures derived from it are ours. | A state environmental agency's permitting record, published by the agency on its public permit site under the Oklahoma Uniform Environmental Permitting Act. No open licence is offered and the agency's site carries a general State of Oklahoma copyright notice, so **only facts are restated, in our own words**, and nothing is reproduced |
 | 16 | [Xanthan Gum, Handling/Processing, Technical Evaluation Report](https://www.ams.usda.gov/sites/default/files/media/TRXanthanGumHandling042216.pdf), USDA Agricultural Marketing Service / National Organic Program, 22 April 2016, compiled for the NOP by ICF International | Process sections read (lines 94–111, 354–413, 615). Carbon source, 100 h at 25–34 °C near pH 7, pasteurisation 80–130 °C, three volumes of isopropanol, the ~30 % saving from added salt, distillation and reuse. | A US government publication, free to use; its own process statements cite copyrighted reviews, so we cite the report for the fact and reproduce none of its text. **Its Figure 2 must not be reproduced** |
 | 17 | [USITC Publication 4411](https://www.usitc.gov/publications/701_731/pub4411.pdf), *Xanthan Gum from Austria and China*, Inv. 731-TA-1202–1203 (Final), July 2013 | Reported by the sourcing pass: the Commission's process description, the US producers, the end-use split of imports (Table IV-6), and the 10,000 t/y figure for the 1977 Okmulgee plant from hearing testimony. All US capacity and production data in it are redacted. **Not re-opened by us**, and the server refused our download on 2026-12-28; both figures taken from it are flagged in §"Weakest numbers". | US government work, public domain |
 | 18 | [US 5,679,556](https://patents.google.com/patent/US5679556A/en), Shin-Etsu, 1997 | Full text read on the Google Patents page, summary and Example 1: the precipitant is isopropanol or aqueous isopropanol of **not less than 80 wt%**, at a broth:solvent weight ratio of 1:1.0 to 1:1.5, with a worked 2,000 L example using 86 wt% isopropanol at 1.1 times the weight of the broth. It names ethanol only as an alternative non-solvent and **makes no comparison of the volumes needed**; the claim that ethanol needs more, previously attributed to it here, has been withdrawn. | Patent note |
-| 20 | Mohd Sauid et al. (2013), *BioMed Research International* 2013:409675, [10.1155/2013/409675](https://doi.org/10.1155/2013/409675) | Reported by the sourcing pass: kLa correlation and 0.14–1.11 kW/m³ specific power in xanthan solutions, from a 5 L vessel with a commercial gum, not a live fermentation. | **CC BY 3.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28). Attribution: Mohd Sauid, Murugesan, Krishnaiah and others, *BioMed Research International*, Hindawi, 2013 |
+| 20 | Mohd Sauid, Murugesan, Krishnaiah, Fakhru'l-Razi and Chuah (2013), *Enhancement of oxygen mass transfer and gas holdup using palm oil in stirred tank bioreactors with xanthan solutions as simulated viscous fermentation broths*, *BioMed Research International* 2013:409675, [10.1155/2013/409675](https://doi.org/10.1155/2013/409675) | **Full text read on 2026-12-28 from the Europe PMC JATS copy (PMC3847969).** Table 3: a Cooper-type kLa correlation fitted to xanthan solution with a Rushton turbine, valid for a gassed power input of 0.141 to 1.11 kW/m³. The vessel is a 5 L bench-top bioreactor at 4 L working volume with commercial food-grade gum at 0.25 % w/v, not a live fermentation; only the validity range and the form of the correlation are used, and no table or equation is reproduced. | **CC BY.** The permissions statement in the Europe PMC record (PMC3847969, checked 2026-12-28) reads that the article is open access and distributed under the Creative Commons Attribution License, permitting unrestricted use, distribution and reproduction in any medium provided the original work is properly cited; that statement names no version, and Crossref's licence metadata for the DOI records CC BY 3.0. Either way commercial reuse and adaptation are permitted, so it may carry a number. Attribution: Suhaila Mohd Sauid and co-authors, *BioMed Research International*, Hindawi, 2013 |
 | 23 | Fufeng Group Limited (HKEX 0546), Annual Report 2025 | Reported by the sourcing pass: designed xanthan capacity 80,000 t/y across two bases, at 95 % utilisation. Used for scale context only, and nothing downstream depends on it. **Not re-opened by us.** | © Fufeng Group Limited; a company's own published disclosure to the exchange, restated as a bare fact in our own words |
 | 24 | [Gums, Handling/Processing, Technical Evaluation Report](https://www.ams.usda.gov/sites/default/files/media/GumsTRFinal20180130.pdf), USDA Agricultural Marketing Service, 30 January 2018 | Reported by the sourcing pass: world production about 100,000 t in 2014 with about 65 % into food, and the regulatory history of the additive. **Not re-opened by us.** | As [16] |
 
@@ -492,7 +513,8 @@ example rather than a column and line.
 
 | Key | Source | Read status and use | Reuse basis |
 | --- | --- | --- | --- |
-| 19 | Bajić, Vučurović, Dodić, Rončević, Grahovac and Dodić (2018), *The biotechnological production of xanthan on vegetable oil industry wastewaters. Part II: Kinetic modelling and process simulation*, *Chem. Ind. Chem. Eng. Q.* **24**(2) 127–137, [10.2298/CICEQ170310004B](https://doi.org/10.2298/CICEQ170310004B) | **The publisher's PDF was opened on 2026-12-28** and the passage located: p. 131, process-simulation section, which states that the distillation column (unit P-16, 3.3 m × 0.8 m) recovers 93.36 % of the ethanol for reuse in the precipitation, in a SuperPro Designer model of a 21,294 kg/y plant precipitating with 96 vol% ethanol and KCl on a vegetable-oil-wastewater medium. | **CC BY-NC-ND 4.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28); the PDF itself carries no licence statement and neither the journal nor the DOISerbia article page states one. NonCommercial and NoDerivatives are both incompatible with CC BY 4.0, so **nothing from it is adapted or relied on**: it is a single-column recovery in an ethanol simulation at 1/500 of a commercial line, and the loop recovery stays **OPEN** |
+| 15 | [Oklahoma DEQ Permit Memorandum 2016-1240-C (M-2)](https://applications.deq.ok.gov/permitspublic/storedpermits/6915.pdf), CP Kelco Okmulgee, dated 5 November 2020, 61 pp. | Pages 1–3 and 10–17 read from the PDF. Used **only** for the qualitative description of the site: the unit sequence and the closed alcohol distillation system (p. 2), alcohol-recovery devices on the dryer and tank-farm vents (pp. 1, 3), and the anaerobic plus biological effluent treatment (pp. 2, 12). Its alcohol throughputs, tankage, stills-wastewater rate, boiler gas and VOC inventory are **not carried**: the derivations an earlier version of this brief made from them (plant alcohol:water ratio, site capacity, site fuel per tonne, dryer vent load) have been withdrawn and the quantities marked **OPEN**. | A state environmental agency's permitting record, public under the Oklahoma Uniform Environmental Permitting Act but offered under **no licence**: the agency's pages and the state portal carry a bare "Copyright ©State of Oklahoma" footer and no terms of use, open-data licence or reuse statement (deq.ok.gov → oklahoma.gov/deq.html, oklahoma.gov/about/policy-disclaimers.html, oklahoma.gov/about/copyright-and-protection-acts.html and data.ok.gov, all checked 2026-12-28). Reuse permission could not be established, so under the rule above it **may not supply a figure**: nothing is reproduced and no quantity here rests on it |
+| 19 | Bajić, Vučurović, Dodić, Rončević, Grahovac and Dodić (2018), *The biotechnological production of xanthan on vegetable oil industry wastewaters. Part II: Kinetic modelling and process simulation*, *Chem. Ind. Chem. Eng. Q.* **24**(2) 127–137, [10.2298/CICEQ170310004B](https://doi.org/10.2298/CICEQ170310004B) | **The publisher's PDF was opened on 2026-12-28** and the relevant passage located at **p. 131**, in the process-simulation section: it reports a single-column ethanol recovery for reuse in the precipitation, within a SuperPro Designer model of a pilot-scale plant precipitating with ethanol on a vegetable-oil-wastewater medium. **The reported recovery, the column's dimensions, the modelled capacity and the solvent strength are deliberately not repeated here** — only the fact that such a figure exists, so a reader with the licence to use it can find it. | **CC BY-NC-ND 4.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28); the PDF itself carries no licence statement, neither the journal nor the DOISerbia article page states one, and the article has no PMC copy — the NCBI PMC ID converter answers "Identifier not found in PMC" for the DOI (checked 2026-12-28) — so there is no Europe PMC permissions statement to check against Crossref. NonCommercial and NoDerivatives are both incompatible with CC BY 4.0, so **nothing from it is quoted, adapted or relied on**, and the loop recovery stays **OPEN** |
 | 21 | [Kirk-Othmer, commercial gums](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2); [Ullmann's, Polysaccharides §11](https://doi.org/10.1002/14356007.a21_a25.pub2) | **Not accessed.** Known only through the summaries in #713. Pointers for a reader with access; no number in this brief comes from either. | © Wiley, all rights reserved |
 | 22 | [CP Kelco, Plant Information — Okmulgee](https://www.cpkelco.com/wp-content/uploads/2020/09/CPK_Website_Okmulgee-Plant-Information-Sheet_10-2020.pdf), PLD-03, 17 September 2020 | Reported by the sourcing pass. Used only for the step sequence (fermentation, precipitation, drying, milling, packaging), the two products of the site and the 1977 commissioning. No quantity in it is used. | © CP Kelco, all rights reserved. Vendor literature: nothing reproduced, and no figure here rests on it |
 | — | EFSA, re-evaluation of xanthan gum (E 415), 2017 | Read in the sourcing pass; gives commercial batch ranges inside the specification limits of [14]. Not relied on above. | CC BY-ND: the no-derivatives term is incompatible with this library's licence, so it supports nothing here |
