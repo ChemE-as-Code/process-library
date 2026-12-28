@@ -20,6 +20,19 @@ def test_core_pinned_to_one_commit():
     assert len(refs) == 1, f"core pinned to different commits: {refs}"
 
 
+def test_plant_job_installs_props_and_units():
+    """Without the units extra, cheme validate refuses the Watt duties of an Aspen mapping (#1787);
+    without props, the phase and density rules find nothing."""
+    import yaml
+
+    jobs = yaml.safe_load((WORKFLOWS / "validate.yml").read_text())["jobs"]
+    for name in ("validate", "validate-2"):
+        installs = [s["run"] for s in jobs[name]["steps"] if "uv tool install" in s.get("run", "")]
+        assert len(installs) == 1, name
+        extras = re.search(r"cheme-as-code\[([^\]]+)\]", installs[0])
+        assert extras and {"props", "units"} <= set(extras.group(1).split(",")), installs[0]
+
+
 def test_uv_pinned_to_one_version():
     """setup-uv without a version asks the GitHub API for the latest uv in every job; an outage
     of that API failed eight validate jobs of one run (#1701)."""
