@@ -13,13 +13,13 @@ ASSUMED marks screening choices. No plant capacity or grade agreed.
 
 | Route | Feed to gate product | Reason for treatment |
 | --- | --- | --- |
-| Synthetic, reference | Absorb residual NO and NO2 in aqueous soda ash, invert dissolved nitrite with nitric acid, neutralise, evaporate, crystallise, centrifuge, wash and dry. | A separate nitrate product train can use the host's gas. Output depends on gas availability even with ample acid and soda. |
+| Synthetic, reference | Partially oxidise tail-gas NO, absorb NO and NO2 in aqueous soda ash, invert dissolved nitrite with nitric acid, neutralise, evaporate, crystallise, centrifuge, wash and dry. | A separate nitrate product train can use the host's gas. Output depends on gas availability even with ample acid and soda. |
 | Chilean caliche, variant | Mine and prepare ore, leach with circulating mother liquor, separate solids, chill and crystallise, then melt and prill for the prilled case. | Ore composition controls salt recovery, residue and refrigeration. A tonne of dry nitrate content allows comparison across finishes. Keep historical hot leaching outside this case. |
 
 **Synthetic product and supply.** Treat nitrate as the intended product of the
 recovery unit. Tail gas is a secondary feed from the host. Include no dedicated
 ammonia burner and assume no avoided emissions credit. ASSUMED generic integrated
-site, country and utility mix open. Take gas after acid absorption before catalytic
+site, country and utility mix open. Take S25 after acid absorption before catalytic
 treatment and import aqueous acid at the battery limit. Use the proposed 60 wt%
 HNO3 of `nitric-acid-1` (DESIGN D-002) for a first dilution check. Import solid
 Na2CO3 from `soda-ash-1` and dissolve on site. Acid and soda manufacture, final
@@ -45,7 +45,7 @@ split and common operations are known. No allocation rule selected.
 ## Overlap and exchanges
 
 The coverage register lists `sodium-nitrite-1` (#168), which makes saleable nitrate
-from a mother-liquor purge (DESIGN D-009 and LCA D-013). Reuse its absorber,
+from a mother-liquor purge (`sodium-nitrite-1` DESIGN D-009 and LCA D-013). Reuse its absorber,
 inversion and crystallisation balances as checks. Here all absorbed salt goes to
 nitrate with no nitrite harvest. The chemical registry identifies `sodium-nitrate`
 (CAS 7631-99-4). A future entry would supply a route-specific foreground inventory
@@ -57,13 +57,16 @@ Reconcile the raw gas withdrawal and residual gas return with `nitric-acid-1`
 (D-008/D-009) and [#1554](https://github.com/ChemE-as-Code/process-library/issues/1554)
 (`nox-n2o-abatement-1`, brief only). Pass remaining NOx, N2O, carrier gas and
 water to treatment. Recalculate treatment load and pressure drop before retaining
-any host stack estimate. Route inversion NO separately to host oxidation upstream
-of acid absorption and reconcile recovered acid once.
+any host stack estimate. Following #1652, this brief routes inversion NO
+to host oxidation upstream of acid absorption. Confirm host acceptance and
+count recovered acid once. The alternative is to recycle NO to the soda
+absorber, as `sodium-nitrite-1` DESIGN D-009 does at C201. That recycle would
+change the fresh NOx requirement.
 
 ## Reactive balance per tonne of dry crystalline NaNO3
 
 ASSUMED ideal equimolar NO and NO2 capture [2], complete inversion, no excess
-carbonate and full crystal recovery. This tests chemistry only. Actual gas ratio,
+carbonate and full crystal recovery. This tests chemistry only. The gas ratio after oxidation,
 capture, nitrate selectivity, pass and overall yields remain unknown.
 
 - Absorption A · NO + NO2 + Na2CO3 → 2 NaNO2 + CO2
@@ -94,6 +97,30 @@ species require separate balances. Gross demand is 6 × 1000/510 = 11.76 kmol
 captured NOx per tonne. Divide measured capture in kmol/h by this factor for
 the screening rate in t/h, checking the host recycle at the same operating point.
 
+## S25 feasibility screen (ASSUMED basis)
+
+`nitric-acid-1` DESIGN D-008 assumes 500 ppmv NOx in S25, all NO and no NO2,
+with 3.0 mol% O2. To supply the equimolar mixture for reaction A, provide
+residence volume before soda absorption for gas-phase oxidation
+(2 NO + O2 → 2 NO2). The target is 50 % NO conversion. Achievable conversion
+and required residence time at this dilution are unknown.
+
+Using the full S25 flow from `nitric-acid-1` (`process/simulation-run.json`),
+oxidation of half the NO, complete capture and ideal crystal recovery gives
+an upper bound for the case with NO returned to the host.
+
+- Gas flow ≈ 169784 kg/h ÷ 28.1 kg/kmol ≈ 6040 kmol/h.
+- Available NOx ≈ 6040 × 500/1000000 ≈ 3.0 kmol/h.
+- Maximum dry NaNO3 ≈ 3.0 ÷ 11.76 ≈ 0.26 t/h, or about 2000 t/a at an
+  assumed 8000 h/a using the unrounded rate.
+
+Keep S25 as the first check because it leaves the host acid absorber feed
+intact. Even the full stream supports only small tail-gas by-product volumes.
+Before sizing a dedicated train with nitrate as its intended product, compare
+the target output with this ceiling and verify actual capture. For higher
+output, evaluate a richer, partly oxidised side stream upstream of or within
+acid absorption and quantify the loss of host acid production.
+
 ## Evidence and next decision
 
 1. [Ullmann’s, Nitrates and Nitrites](https://doi.org/10.1002/14356007.a17_265),
@@ -106,7 +133,8 @@ the screening rate in t/h, checking the host recycle at the same operating point
 3. [US 2013984 A](https://patents.google.com/patent/US2013984A/en),
    Description, opening discussion of residual gas recovery and oxygen-assisted
    oxidation apparatus. Public text reviewed. Its oxygen-fed alternative would
-   change the NO balance. The return case above follows the issue and D-009.
+   change the NO balance. The conventional route returns nitrogen
+   oxides to the absorption plant. It does not specify a host acid plant.
 
 Facts and citations only. Calculations are original. No plant performance
 benchmark verified. Next after review, draw a **block flow diagram** with host
