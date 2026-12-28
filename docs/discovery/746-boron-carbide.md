@@ -5,6 +5,7 @@
 ## What the sources settle, and what they do not
 
 - **Furnace electricity:** 36 kWh per kg of B₄C, measured on a bench furnace making 12 kg per batch (1, Table 5, p. 138). No open figure for an industrial furnace was found: **OPEN**.
+- **Furnace charge:** 0.538 kg of carbon per kg of B₂O₃ equivalent in the fresh charge (*calculated* from the 3.3 kg of boric acid per kg of carbon selected in 1, p. 137). The equation needs 0.604; see [Reaction and charge](#reaction-and-charge).
 - **Carbon monoxide:** 3.04 kg per kg of B₄C from the reaction alone, or 4.78 kg of CO₂ once burned (*calculated*). The carbon is fossil when the reductant is petroleum coke.
 - **Yield to a stated size grade:** **OPEN**. The sources give furnace conversion, not the loss in crushing, leaching and classification.
 
@@ -61,10 +62,24 @@ In: 5.998 kg. Out: 5.998 kg with the product.
 
 **Charge ratio.** Boron evaporates, so the charge holds more boron than the equation needs.
 
-- The stoichiometric ratios are 2.94 kg H₃BO₃ or 1.66 kg B₂O₃ per kg of carbon (*calculated*). Source 1 calls 3.07 stoichiometric (Table 3, p. 136). Part of the gap could be fixed carbon or moisture; the source does not say.
-- For the resistance furnace, **3.3 kg H₃BO₃ per kg of coke** was judged best for yield and quality (1, p. 137). That is 12% more acid than our stoichiometric ratio.
+- The stoichiometric ratios are 2.94 kg H₃BO₃ or 1.66 kg B₂O₃ per kg of carbon (*calculated*). Source 1 calls 3.07 stoichiometric (Table 3, p. 136). The source does not explain the gap. The ash in its coke would lower the ratio, not raise it.
+- For the resistance furnace, **3.3 kg H₃BO₃ per kg of carbon** was judged best for yield and quality (1, p. 137 and Table 3). That is 12% more acid than our stoichiometric ratio.
 - The pilot study in 7 also had its best yield at 3.3 (p. 122). It used 11 to 18% excess acid (p. 118).
 - The arc furnace patent allows up to 65% excess boron (2, col. 3 l. 49–58). Example I charges 41.5% returned mix, 41.5% B₂O₃ glass and 17% coke (2, col. 6 l. 13–15).
+
+**Selected charge as carbon to B₂O₃ equivalent: 0.538 kg/kg** (*calculated*).
+
+| Step | Calculation | Result |
+| --- | --- | ---: |
+| B₂O₃ equivalent of boric acid (2 H₃BO₃ → B₂O₃ + 3 H₂O) | 69.617 / (2 × 61.831) | 0.5630 kg/kg H₃BO₃ |
+| B₂O₃ equivalent per kg of carbon | 3.3 × 0.5630 | 1.858 kg |
+| **Carbon to B₂O₃ equivalent, selected charge** | 1 / 1.858 | **0.538 kg/kg** |
+| Same ratio from the equation | 7 × 12.011 / (2 × 69.617) | 0.604 kg/kg |
+
+- **Feed basis:** boric acid at 99.9% H₃BO₃ (the table marks this as a maximum) and calcined petroleum coke at over 99% fixed carbon (1, Table 1, p. 135). The B₂O₃ is an equivalent: the feed is acid, not oxide.
+- **Carbon basis:** source 1 states the ratio to "carbon" and does not say whether it means coke or fixed carbon. The result takes both feeds as pure. If the 3.3 is per kg of coke, 99% fixed carbon and 99.9% acid give 0.533 kg of fixed carbon per kg (*calculated*), about 1% lower.
+- **Carbon supply:** the charge holds 89% of the carbon that the equation needs for its boron (*calculated*). Source 1 lists 93% for the same run, counted from its own 3.07 (Table 3).
+- **Fresh charge only:** the returned charge and the graphite core are left out, because the composition of the returned charge is not reported.
 
 **Acid or oxide?** The sources disagree. The pilot study found 40.0% efficiency with B₂O₃ against 92.7% for its best acid run, and blames a glassy skin that traps CO (7, Table 2 and p. 120). The Norton patent warns that undried acid melts and carries oxide away as fume (3, p. 2 l. 26–31). The first model uses acid, because the yield data do. A separate dehydration step is the case to test.
 
@@ -79,7 +94,7 @@ In: 5.998 kg. Out: 5.998 kg with the product.
 
 *Calculated* from the first three rows, read as shares of the boron charged:
 
-- Gross charge: 6.39 kg H₃BO₃ and, at the ratio of 3.3, 1.94 kg of coke per kg of B₄C.
+- Gross charge: 6.39 kg H₃BO₃ and, at the ratio of 3.3, 1.94 kg of carbon, supplied as coke, per kg of B₄C.
 - Net acid if all returned charge is usable: 4.80 kg/kg. This is a best case.
 - Net coke: **OPEN**. The carbon content of the returned charge is not reported.
 
@@ -98,7 +113,8 @@ The 92.7% run is not a design value. It used 1.5% salt, and returned charge was 
 | Industrial furnace, either type | **OPEN** | No open absolute figure found |
 | Crushing, milling, classification, drying, fans, gas cleaning | **OPEN** | No open figure found |
 
-- The 36 kWh/kg is about three times the minimum, so heat loss dominates at this scale. A plant value may be much lower.
+- The 36 kWh/kg is about 3.3 times the minimum from boric acid (*calculated*). The other 25 kWh/kg is **not broken down**: neither 1 nor 7 reports a heat balance. It may include heat left in the product, gas and unconverted charge, evaporation of boron oxides, heat lost through the walls and cooling water, and electrical losses. Burning coke or CO may also add heat that the meter does not show. The share of each is **OPEN**, so no single loss is named as the largest.
+- Whether an industrial furnace uses less per kg is **OPEN**.
 - The figure covers furnace electricity per kg of furnace product. Loss in finishing raises it: at a finishing yield *y*, it becomes 36 / *y* per kg of graded powder.
 - Source 7 (p. 118) gives the reaction heat as 16,800 kJ/mol and as 9.1 kWh/kg. These do not agree. The second matches our check; the first is about nine times too high and should not be used.
 
