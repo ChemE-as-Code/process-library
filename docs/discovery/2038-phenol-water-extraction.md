@@ -110,7 +110,7 @@ No entry in `coverage.yaml`, `processes/` or `lci/mappings.yaml` recovers phenol
 | `anaerobic-wastewater-pretreatment-1`, `utility-wwtp`, `wwtp-*` | Biological treatment. Possible destinations for the raffinate, with phenol tolerance to be checked |
 | #1350 (MIBK), #1143 (phenolic resins), #823 (separation operations) | Solvent supply, another source of phenolic water, and the parent topic |
 
-`chemicals/chemicals.yaml` already holds MIBK and DIPE. `lci/mappings.yaml` has no MIBK supply entry, so the make-up would be a gap until #1350 is resolved.
+`chemicals/chemicals.yaml` already holds MIBK and DIPE. `lci/mappings.yaml` has no MIBK supply entry. The open background has a Tier-0 estimate, `methyl-isobutyl-ketone-acetone` in `lci/open/chemicals-organics-b3.yaml`, which a mapping for the make-up could use until #1350 provides a process.
 
 ## Hazards and residues
 
