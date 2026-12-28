@@ -30,7 +30,8 @@ Crystalline lactulose is therefore **Variant A** below, taking a purified concen
 | Sodium aluminate, 0.5–2 mol/mol lactose, 25–50 °C, 6–16 h, agent calcined back | Alternative | Conversion 55–65 % at 83–85 % selectivity, or 90–95 % at 68–75 % (5) col 2, l. 20–23 and l. 59–62. Al(OH)₃ must be filtered and calcined at 750–900 °C; the earlier version (4) neutralised with sulfuric acid and made sodium sulfate, which (5) col 1, l. 46–50 calls the reason it changed to CO₂ |
 | Boric acid 1:1 on lactose with a tertiary amine, pH 11 | Alternative | 83 % lactulose at 40 °C in 96 h, 87 % at 70 °C in 4 h, with under 5 % monosaccharides (9) Tables 1 and 2. Boric acid is a reprotoxic 1B substance of very high concern (22, 23); it must be taken down to 1–5 ppm in the syrup (10) col 4, l. 46–47 |
 | Borax with the sodium recycled by electrodialysis or ion exchange | Alternative | 54.7 % conversion at 95 °C in 3 h, calculated from the charge in (11) col 2, l. 60–65. Avoids the aluminium solid but keeps boron in the circuit |
-| Enzymatic isomerisation | **Out of scope** | No industrial evidence was collected. Revisit if an open source shows a plant |
+| Cellobiose 2-epimerase on lactose, no alkali | **Watch, not yet modelled** | The thermodynamic equilibrium is about 30.5 % lactose, 55 % lactulose and 14.5 % epilactose on total sugars; an engineered enzyme reaches 64 % lactulose with only 4.6 % epilactose from 400 g/L lactose in 1 h at 80 °C, at 256 g L⁻¹ h⁻¹ (30). The same paper, from authors at a lactulose maker, says the common industrial process is still high-temperature alkaline isomerisation, and that the enzyme route is a first step. **No operating plant is named in any source read** |
+| β-Galactosidase transgalactosylation from lactose and fructose | **Out of scope** | Galacto-oligosaccharides compete: 46 g/L of them against 28 g/L of lactulose at the best condition reported (31). The product would not be a pharmacopoeial concentrate |
 
 **One entry or several?** Model the concentrate first. Add the crystals as a second case of the same entry, since they share the reactor and the first purification. Give the aluminate and borate routes their own design cases only if a reviewer wants the comparison — they change the effluent, not the product.
 
@@ -64,15 +65,18 @@ Crystalline lactulose is therefore **Variant A** below, taking a purified concen
 | --- | --- | --- |
 | Functional unit | 1 t of lactulose concentrate at 69 % dry substance, holding 552 kg of lactulose | Dry substance and composition from (1) Example 1; the unit itself is an **ASSUMED** choice |
 | Product composition, on dry substance | lactulose 80.0 %, galactose 12.0 %, other 8.0 % | (1) col 5, l. 28–31 |
-| Split of the 8 % "other" | lactose 4.0 %, epilactose 2.0 %, other monosaccharides 2.0 % | **ASSUMED**; (1) does not resolve it |
-| Related-sugar check | galactose 15.0 % and lactose 5.0 % on lactulose, against the 16 % and 12 % of the label | Calculated against (7) |
-| Epilactose, tagatose and 3-deoxy limits | **OPEN** | Ph. Eur. 01230 and 00924 and the USP monographs set them, but their texts are paywalled (21) and no number is taken from them |
-| Capacity | 5 kt/a of concentrate, about 2.8 kt/a of contained lactulose | **ASSUMED**, for scale only. No plant capacity with open terms was found; patents name no tonnage |
+| Split of the 8 % "other" | lactose 4.0 %, epilactose 2.0 %, other monosaccharides 2.0 % | **ASSUMED** — (1) does not resolve it — but see the check below |
+| Related-sugar check | galactose 15.0 %, lactose 5.0 % and epilactose 2.5 % on lactulose, against limits of 16 %, 12 % and 8 % | Calculated against (7) and the monograph limits restated in (30) |
+| Capacity | 5 kt/a of concentrate, about 2.8 kt/a of contained lactulose | **ASSUMED**, for scale only. (30) puts world output at "multi-thousand tons per year"; no plant capacity with open terms was found, and no tariff code separates lactulose from other chemically pure sugars |
 | Operation | continuous reaction, batch crystallisation, 330 d/a | **ASSUMED**, after the plate-pasteuriser reactor of (1) col 6, l. 7–22 |
 | Site | Europe, unspecified | **ASSUMED**. The FDA establishment file (6) does list an API site for lactulose at Linz, Austria |
 | Feed | α-lactose monohydrate, at least 99 %, purchased dry | Purity from (13) col 3, l. 28–32; the monohydrate form is **ASSUMED** |
 | Caustic | 50 wt% purchased, diluted on site to at most 10 wt% before dosing | Strength of `chlor-alkali-1`; the 10 wt% ceiling from (1) col 4, l. 19–24 |
 | Reactor | 30 wt% lactose, 90 °C, about 5 min, 0.54 % NaOH on lactose | **ASSUMED** point inside the windows of (1) |
+
+**The assumed product composition is confirmed by measurement, except in galactose.** Three named commercial syrups analysed by HPLC (32) hold, on lactulose, 4.9–5.7 % lactose, 1.9–2.6 % epilactose and 0.7–0.9 % fructose. The split assumed above gives 5.0 % lactose and 2.5 % epilactose — inside both ranges, which is a real check on a figure that had to be guessed. The galactose is the exception: the measured syrups carry 9.3–10.6 %, against the 15.0 % of this case. Commercial practice therefore sits nearer the 0.27 % caustic dose of (1), which gives G/L 0.10, than the 0.54 % taken here. **The reference case is at the aggressive end of the route, and the consequence is quantified below.**
+
+**Specification limits, restated from (30)**, which is itself an open-access paper and not the monograph: on lactulose, lactose at most 12 %, galactose 16 %, epilactose 8 %, tagatose 4 % and fructose 1 %. These agree with the label limits of (7). The monographs themselves (21) are paywalled and no number is taken from them.
 
 **Inside the boundary:** lactose dissolution, caustic dilution and dosing, the isomerisation reactor and its cooler, evaporation, the lactose crystalliser, centrifuge and redissolution recycle, the cation and anion exchange beds and their regeneration, the final evaporator, and filling. For Variant A also the purification to above 95 % lactulose, the crystalliser, the centrifuge and the dryer.
 
@@ -127,6 +131,8 @@ Mass and all five elements close to 0.00 kg on unrounded values. Closure confirm
 ## What the balance shows
 
 - **The galactose limit, not the yield, sets the caustic dose.** The label allows 16 g of galactose per 100 g of lactulose (7). At 0.54 % NaOH the route makes 15 g, which leaves almost no margin; at 1.0 % NaOH (1) Table II gains only four points of yield, and at 10 % NaOH the ratio is 0.60 (13), four times the limit. That is the whole reason the hard-caustic route needs a chromatograph and the mild one does not — and the reason a complexing agent is attractive: it buys conversion without buying galactose.
+- **Tightening the galactose costs evaporation, not yield.** Dropping to the 0.27 % dose would bring the syrup to the measured commercial G/L of 0.10, but the per-pass lactulose yield falls to 14.3 % (1) Table I, the reactor throughput rises from 2577 to 3860 kg and the **evaporation rises by half, from 4.9 to 7.4 t of water per tonne of concentrate**. The overall yield on fresh lactose barely moves, because the lactose is recycled either way. This is the central trade-off of the route and it should be a design case, not a fixed choice.
+- **The separation works because the two sugars differ twelvefold in solubility.** At 30 °C lactose dissolves to 0.25 g per g of water (33) while lactulose reaches 76 wt% of the solution, about 3.2 g per g of water (34) — a ratio of 12.8. That is what lets a simple cooling crystallisation pull the lactose out and leave the lactulose behind, and it is why no distillation or extraction is needed anywhere in this plant.
 - **The recycle, not the reaction, is the plant.** The lactose crystalliser and centrifuge handle 1922 kg of crystals for every 790 kg of lactose bought, and the reactor sees 2577 kg of lactose per tonne of product. Low per-pass conversion is a deliberate choice, and it is paid for in equipment size, not in yield: 73.5 % overall on fresh lactose.
 - **Evaporation dominates the energy.** 4.9 t of water per tonne of concentrate must leave the circuit each pass. At an **ASSUMED** 2.4 MJ/kg that is 11.8 GJ/t in a single effect and **3.9 GJ/t of concentrate, 7.1 GJ per tonne of contained lactulose**, in a triple effect. Returning the condensate to redissolve the recycled lactose saves water but **no steam**: the water still has to leave the circuit on every pass. Multiple effect or mechanical vapour recompression is the first thing to study, and the 40–50 °C vacuum of (5) col 4, l. 13–15 is a constraint on how it can be done, because hot alkaline sugar browns.
 - **The effluent is organic, not saline.** 69 kg of degradation acids per tonne of concentrate leave as their sodium salts, about **74 kg of COD per tonne of concentrate, 133 kg per tonne of contained lactulose** at the 1.067 g O₂/g of a hexose. Against that the inorganic load is small: 41 kg of sodium chloride. The acids are sugar fragments and should be readily biodegradable, which makes `anaerobic-wastewater-pretreatment-1` a better first partner than `utility-wwtp` alone.
@@ -188,13 +194,15 @@ Lactulose is **not** a novel food in the EU: the catalogue records it as not nov
 ## Weakest numbers
 
 1. **Galactose is half of the C₆ made.** ASSUMED. It sets the acid load, the COD and the carbon that the balance does not put in the product. No patent resolves the split.
-2. **The split of the 8 % "other" in the product.** ASSUMED. It decides whether the syrup meets the 12 % lactose limit and how deep the third crystallisation must go.
+2. **The caustic dose, 0.54 % on lactose.** The galactose it makes is at the top of the allowed range, and measured commercial syrups sit lower. The 0.27 % case is as defensible and costs half as much again in evaporation. The split of the remaining 8 % of the solids is ASSUMED, but it agrees with measured syrups (32).
 3. **The regenerant assumptions, 2.0 equivalents and 4 % effluent.** ASSUMED. Together they fix the single largest stream in the balance, the 3.1 t of water.
 4. **2.4 MJ/kg of evaporation and the number of effects.** ASSUMED. The energy result scales directly with both.
 5. **Capacity, 5 kt/a.** ASSUMED. No plant size from a source with open terms was found; the patents name no tonnage and no tariff code separates lactulose from other chemically pure sugars.
 6. **Everything about the crystal variant's purification step.** No yield, no effluent, no utility figure was found for the bromine or chromatographic upgrade.
 
-**Property model.** Start with specified splits and a reaction set on stated yields; there is no vapour-liquid problem here but a solid-liquid one. The library has no sugar solubility data, and **no open source for the solubility of lactose and lactulose against temperature, for the heat of crystallisation, or for the viscosity of 70 % sugar syrups was collected for this brief**. The lactose crystalliser, which is the heart of the plant, therefore cannot be modelled yet. An electrolyte model is needed only for the regeneration side.
+**Property model.** Start with specified splits and a reaction set on stated yields; there is no vapour-liquid problem here but a solid-liquid one, and the data for it exist under an open licence. The lactose crystalliser can be built on the saturation correlation of (33), *c*(g lactose per g water) = exp(2.389 + 0.028·*T*[°C])/100, together with its mutarotation equilibrium and its density fit, and on the seeded growth and nucleation rates of (35). Lactulose solubility is available only as two points, 76.4 wt% at 30 °C rising to 86 wt% at 90 °C (34), which is enough to show that lactulose stays dissolved but not enough to design the Variant A crystalliser. An electrolyte model is needed only for the regeneration side.
+
+**The crystalliser assumption checks out against the correlation.** At the final crystallisation of (1), 73 % dry substance and 10 °C, the 690 kg of product solids carry 255 kg of water, in which (33) allows 36.8 kg of dissolved lactose. The case leaves 27.6 kg, three-quarters of saturation — so the ASSUMED 4 % lactose on dry substance is reachable, and the three successive crystallisations of (1) are what it takes to reach it. The same water would hold about 830 kg of lactulose at the 30 °C solubility, against the 552 kg present, which is why the concentrate does not set solid and also why Variant A needs only a modest further concentration and a seed to make it do so.
 
 ## Open questions
 
@@ -205,11 +213,12 @@ Lactulose is **not** a novel food in the EU: the catalogue records it as not nov
 5. Can the lactose crystalliser really run without a purge, or do the neutral sugars build up until one is needed?
 6. Is the degradation-acid effluent sent to anaerobic treatment, and is its biogas worth counting?
 7. Should the aluminate or borate route be modelled at all, given that both trade a cleaner reaction for a metal or boron loop?
-8. Does the brief need the epilactose and tagatose limits? They are in the pharmacopoeial monographs, which are paywalled, so they are left OPEN here.
+8. Which caustic dose is the reference, 0.27 % or 0.54 % on lactose? The brief takes the higher one and quantifies the cost of the lower; a reviewer should decide which is the base case.
+9. Is the enzymatic route worth a design case now, given that its best reported result (30) already beats the alkaline route on selectivity but no plant is named?
 
 ## Next deliverable
 
-A block flow diagram and component balance of the concentrate case, with the lactose recycle shown explicitly and the evaporator drawn as a multiple-effect train. Agree the product form, the capacity and the feed grade first. The two things to source before a balanced PFD are **the ion-exchange regenerant and rinse demand** and **lactose solubility against temperature**; without the second the crystalliser is a specification, not a model. There is **no benchmark for energy or effluent** for this product. No 3D work is proposed.
+A block flow diagram and component balance of the concentrate case, with the lactose recycle shown explicitly and the evaporator drawn as a multiple-effect train. Agree the product form, the capacity and the feed grade first. The one thing still to source before a balanced PFD is **the ion-exchange regenerant and rinse demand**, which is the largest stream in the balance and the only one with no evidence behind it at all; lactose solubility, mutarotation and crystal growth are available under an open licence (33, 35), so the crystalliser can be modelled rather than specified. There is **no techno-economic or life-cycle study of lactulose manufacture in any source read, open or paywalled**, so there is no benchmark for energy or effluent for this product. No 3D work is proposed.
 
 ## Source register
 
@@ -240,6 +249,12 @@ A block flow diagram and component balance of the concentrate case, with the lac
 | 25 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, `chemicals.elements.periodic_table` | Atomic masses | [MIT](https://github.com/CalebBell/chemicals/blob/master/LICENSE.txt) |
 | 26 | U.S. Government, [eCFR search service](https://www.ecfr.gov/api/search/v1/count?query=lactulose) and [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101) | That lactulose appears nowhere in the CFR and lactose is not a listed hazardous material | U.S. federal regulation, public domain |
 | 29 | European Commission, [Regulation (EU) No 432/2012](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02012R0432-20210517), Annex | The authorised claim and its 10 g portion | © European Union, reuse with attribution |
+| 30 | A. Toplak, H. J. Wijma and others, *Engineering cellobiose 2-epimerase for selective lactulose production*, Bioresource Technology 447:134241, 2026, [doi:10.1016/j.biortech.2026.134241](https://doi.org/10.1016/j.biortech.2026.134241). Introduction, Tables 1 and 3 | The enzymatic equilibrium and the best engineered result; the monograph limits restated; the standing of the alkaline route and the order of world output | CC BY 4.0 |
+| 31 | M. de Sousa and others, Bioprocess and Biosystems Engineering 49(6):1651, 2026, [doi:10.1007/s00449-026-03349-z](https://doi.org/10.1007/s00449-026-03349-z), section 3 | Transgalactosylation yields and the competing oligosaccharides | CC BY 4.0 |
+| 32 | A. Nelofar and others, Indian Journal of Pharmaceutical Sciences 72(2), 2010, [doi:10.4103/0250-474x.65027](https://doi.org/10.4103/0250-474x.65027), Table 4 | Measured related-sugar content of three commercial syrups | CC BY |
+| 33 | S. Trespi and M. Mazzotti, Crystal Growth & Design 26(3):1315, 2026, [doi:10.1021/acs.cgd.5c01487](https://doi.org/10.1021/acs.cgd.5c01487), equations 5, 15 and 16 | Lactose solubility, mutarotation equilibrium and solution density | CC BY 4.0 |
+| 34 | V. Vičič, R. Pandel Mikuš and B. Ferjančič, Journal of Food Science and Technology 61(11):2036, 2024, [doi:10.1007/s13197-024-05997-z](https://doi.org/10.1007/s13197-024-05997-z), properties section | Lactulose solubility and melting point | CC BY 4.0 |
+| 35 | R. Halfwerk and others, Journal of Food Engineering 345:111412, 2023, [doi:10.1016/j.jfoodeng.2023.111412](https://doi.org/10.1016/j.jfoodeng.2023.111412), equations 19–21 and Tables 2–3 | Seeded growth and nucleation rates of α-lactose monohydrate | CC BY 4.0 |
 
 **Qualitative sources and pointers (no numerical value taken)**
 
