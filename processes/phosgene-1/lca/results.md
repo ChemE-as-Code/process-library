@@ -99,7 +99,6 @@ The inventory above excludes:
 | rule | level | ids | where |
 |---|---|---|---|
 | cheme.boundary-utility-unassigned | warning | X301 | process/flowsheet.yaml:190 |
-| cheme.boundary-adiabatic-unread | warning | X301 | process/simulation.yaml:22 |
 
 ## Limitations
 
