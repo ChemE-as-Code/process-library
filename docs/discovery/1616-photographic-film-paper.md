@@ -45,7 +45,7 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 | --- | --- | --- |
 | 1 Solution make-up | Separate kettles for silver nitrate, halide and gelatin, (3) col 1, l. 18–25 | Nitrate solution near 50 wt%: 31.104 kg AgNO₃ in 30.6 kg water at 58.9 °C, (5) col 17, l. 28–32 |
 | 2 Precipitation | Silver nitrate and halide jets meet in gelatin solution. The driver is potential control, not heat | 71.1 °C, 36 min, 21.205 kg KBr and 0.778 kg KI on the nitrate above, (5) col 17, l. 19–36 |
-| 3 Desalting | Potassium nitrate leaves in the permeate; gelatin and grains stay | Cooled to 37.8 °C, 20 000 molecular-weight membrane, (5) col 17, l. 49–54. Washing typically ends at 95 % salt removal, (9) col 9, l. 26–29 |
+| 3 Desalting | Most of the potassium nitrate leaves in the permeate; gelatin, grains and the residual salt stay | Cooled to 37.8 °C, 20 000 molecular-weight membrane, (5) col 17, l. 49–54. Washing typically ends at 95 % salt removal, (9) col 9, l. 26–29 |
 | 4 Sensitisation | Dyes, then gold and sulfur compounds, in milligram amounts per mole of silver, then a timed hold | Dyes added near 43 °C, 15 min at 60 °C, cooled to 40 °C and 35 °C, chill set, (1) col 32, l. 62 to col 33, l. 17 |
 | 5 Remelt and conditioning | Melt, add coupler dispersions, extra gelatin and coating aids; hardener is added late | Hardener 1.8 % of total gelatin, (1) col 33, l. 56–58 |
 | 6 Coating | Many wet layers laid at once | Seven layers, 86 cm³/m² in total, at 355 cm/s (213 m/min) on resin-coated paper, (6) col 10, l. 53 to col 11, l. 20 |
@@ -72,7 +72,7 @@ The first multilayer example of (1), col 34, l. 1 to col 35, l. 7, summed here b
 | Hardener, 1.8 % of gelatin | 0.305 | col 33, l. 56–58 |
 | **Total silver** | **7.469** | inside the 5–8 g/m² of (2) |
 
-The silver-weighted mean iodide content is 4.15 mol%, so the halide is AgBr₀.₉₅₈₅I₀.₀₄₁₅ and weighs 12.873 g/m². The dry coating is **35.28 g/m², of which 21.2 % is silver**.
+The silver-weighted mean iodide content is 4.15 mol%, so the halide is AgBr₀.₉₅₈₅I₀.₀₄₁₅ and weighs 12.873 g/m². The recipe adds up to a dry coating of **35.28 g/m², of which 21.2 % is silver**. The balance below adds 0.34 g/m² of residual potassium nitrate, which the recipe does not list, and reaches **35.62 g/m² at 21.0 % silver**.
 
 **ASSUMED:** the emulsion laydowns are grams of silver. The passage says only grams of component per square metre. Read as grams of silver halide, total silver would be 4.31 g/m², below the 5–8 g/m² of (2), so the silver reading is the consistent one. Coupler solvents, surfactants and matting agents are added in the example without amounts and are missing from this total.
 
@@ -80,7 +80,7 @@ The silver-weighted mean iodide content is 4.15 mol%, so the halide is AgBr₀.�
 
 Precipitation, with x the iodide fraction: AgNO₃ + (1−x) KBr + x KI → AgBr₁₋ₓIₓ + KNO₃.
 
-**ASSUMED:** 10 % of the coated area is lost in coating starts, edges and converting, so 1111 m² is coated; 1 % of emulsion silver stays in kettles, pipes and membranes and is rinsed out; halide is charged at stoichiometry; emulsions carry 78.6 g of gelatin per mole of silver, calculated from (5) col 17, l. 26–55; 98 % of the silver in rinse water and scrap reaches the concentrate; colloidal silver is bought as a dispersion. Atomic masses are from (12). Water, the support and the recovery reagents are kept out of this table.
+**ASSUMED:** 10 % of the coated area is lost in coating starts, edges and converting, so 1111 m² is coated; 1 % of emulsion silver stays in kettles, pipes and membranes and is rinsed out; halide is charged at stoichiometry; washing removes 95 % of the potassium nitrate formed, the typical end point in (9) col 9, l. 26–29, and the other 5 % follows the emulsion, 1 % of it into rinse water and the rest into the coating; emulsions carry 78.6 g of gelatin per mole of silver, calculated from (5) col 17, l. 26–55; 98 % of the silver in rinse water and scrap reaches the concentrate; colloidal silver is bought as a dispersion. Atomic masses are from (12). Water, the support and the recovery reagents are kept out of this table.
 
 | Component | In, kg | Out, kg |
 | --- | ---: | ---: |
@@ -91,14 +91,28 @@ Precipitation, with x the iodide fraction: AgNO₃ + (1−x) KBr + x KI → AgBr
 | Gelatin | 18.909 | |
 | Couplers and other organics | 5.544 | |
 | Hardener | 0.339 | |
-| Dry coating on finished film | | 35.282 |
-| Dry coating on scrap | | 3.920 |
-| Potassium nitrate in the permeate | | 7.699 |
+| Dry coating on finished film, with 0.343 kg KNO₃ | | 35.625 |
+| Dry coating on scrap, with 0.038 kg KNO₃ | | 3.958 |
+| Potassium nitrate in the permeate | | 7.314 |
+| Potassium nitrate in rinse water | | 0.004 |
 | Silver halide in rinse water | | 0.144 |
 | Gelatin in rinse water | | 0.060 |
 | **Total** | **47.106** | **47.105** |
 
 The totals agree to rounding. This confirms the arithmetic, not plant performance.
+
+### Potassium nitrate
+
+| Stream | kg KNO₃ | kg N |
+| --- | ---: | ---: |
+| Formed in precipitation | 7.699 | 1.067 |
+| Permeate, 95 % | 7.314 | 1.013 |
+| Retentate, 5 % | 0.385 | 0.053 |
+| of which to rinse water | 0.004 | 0.001 |
+| of which in the coating on finished film | 0.343 | 0.048 |
+| of which in the coating on scrap | 0.038 | 0.005 |
+
+The coated salt is a consequence of the 95 % end point, not a measured film composition. Whether a colour negative film tolerates 0.34 g/m² is **OPEN**. Washing to 99 % would take ln 100 = 4.6 volumes, or 246 kg of water instead of 161 kg, and would cut the retained salt to 0.077 kg.
 
 ### Silver
 
@@ -120,11 +134,11 @@ The totals agree to rounding. This confirms the arithmetic, not plant performanc
 | Diafiltration water | 161 kg | 95 % salt removal at constant volume needs ln 20 = 3.0 volumes; the kettle volume is **ASSUMED** equal to the precipitation water |
 | Rinse water to silver recovery | about 0.63 t | 0.082 kg Ag at the 130 ppm of (4) |
 | Wet coating | 236 kg | **ASSUMED** 8 wt% gelatin; (7) col 4, l. 51–54 gives 3–10 wt% for the protective layer |
-| **Water evaporated** | **196 kg** | 149 kg at 10 wt% gelatin, 338 kg at 5 wt% |
+| **Water evaporated** | **196 kg** | wet coating less dry coating with its salt; 149 kg at 10 wt% gelatin, 337 kg at 5 wt% |
 | Support used | 181 kg, 18 kg of it in scrap | 125 µm at 1300 kg/m³, both **ASSUMED**; (7) col 7, l. 37 used 135 µm |
 | Drying air | about 59 t | inlet at 35 °C dry bulb and 19 °C wet bulb, (10) col 7, Table 1, leaving half-way to saturation (**ASSUMED**): 3.3 g of water per kg of air |
 
-**Scale.** 5 million m² a year is **ASSUMED**. That charges 42 t of silver a year and discharges 5.3 t of nitrate nitrogen. For comparison, the USGS figures of 1030 million colour rolls at 0.041 m² each put US use in 2000 at about 42 million m² (2) p. N4. No current plant capacity with open terms was found.
+**Scale.** 5 million m² a year is **ASSUMED**. That charges 42 t of silver a year and discharges 5.1 t of nitrate nitrogen in the permeate and rinse water. For comparison, the USGS figures of 1030 million colour rolls at 0.041 m² each put US use in 2000 at about 42 million m² (2) p. N4. No current plant capacity with open terms was found.
 
 ## What the balance shows
 
@@ -132,7 +146,7 @@ The totals agree to rounding. This confirms the arithmetic, not plant performanc
 - **The recovery yield matters more than the waste rate.** Dropping it from 98 % to 90 % raises the silver lost from 18 to 91 g, five times. It is the first silver number to source.
 - **Scrap, not wash water, carries the recoverable silver**: ten times as much under these assumptions. The rinse stream matters for its permit instead. Untreated it holds 82 g of silver; centrifuging at 77 % would leave 19 g and the enzyme route under 1 g.
 - **The 1 % hold-up is a guess about size, not about place.** Three tests on one emulsion found 1485–1710 g of silver missing per batch, and about half of it was in one side of the ultrafiltration unit, (3) col 8, l. 17–52. The batch size is not stated, so no percentage follows. The same patent says yields are typically close to 100 %, col 2, l. 28–31.
-- **The permeate is a nitrate stream, not a silver stream.** Every mole of silver releases one mole of nitrate: 7.7 kg of KNO₃, or 1.07 kg of nitrogen. No recovery step in this boundary removes it.
+- **The permeate is a nitrate stream, not a silver stream.** Every mole of silver releases one mole of nitrate, 7.70 kg of KNO₃ in all. At 95 % removal 7.31 kg of it, or 1.01 kg of nitrogen, leaves in the permeate, and no recovery step in this boundary removes it. The other 0.38 kg stays with the emulsion and ends up almost entirely in the coating.
 - **Drying is an air-conditioning problem.** Evaporation needs only 0.48 GJ. Recirculating 59 t of air, cooling it from 27 °C to its 9 °C dew point and reheating it to 35 °C takes about 1.6 GJ of cooling and 1.6 GJ of heating before any heat recovery. The wet-bulb limit causes this, because hotter and wetter air would melt the gel. A desiccant or heat-pump loop is the first energy option to study.
 - **Gelatin concentration is the main energy lever.** Going from 5 to 10 wt% more than halves the water to evaporate. Viscosity at the coating die sets the limit.
 - **The dryer limits the line.** Example 3 of (7) removes about 73 g/m² in 4.8 min on triacetate. At that average rate this film needs about 12 min, or 1.2 km of web path at an **ASSUMED** 100 m/min. Real lines must use faster impingement drying or several passes; the split is **OPEN**.
@@ -172,7 +186,7 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | Demineralised water | at least 0.4 t, plus rinse | `demineralised-water-1` |
 | Cooling at or below 9 °C | about 1.6 GJ | `utility-chiller`, `utility-ice-water` |
 | Reheat | about 1.6 GJ before recovery | `utility-steam-ng-boiler` |
-| Desilvered effluent and permeate | 1.07 kg N | `utility-wwtp`; check its nitrogen removal and its silver tolerance |
+| Desilvered effluent and permeate | 1.01 kg of nitrate N | `utility-wwtp`; check its nitrogen removal and its silver tolerance |
 | Scrap and sludge burning | 22 kg of coated scrap | `waste-incineration-1` is the nearest; it does not keep a silver-rich ash separate |
 
 **Reusable operations the library lacks:** double-jet precipitation, diafiltration of a colloid, multilayer web coating, chill setting, and a web dryer with conditioned recirculating air. The last two would serve other coated webs too.
@@ -202,6 +216,7 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | Emulsion hold-up, 1 % | **ASSUMED**; the location is sourced, the size is not | A batch size for (3) |
 | Gelatin in the coating liquid, 8 wt% | **ASSUMED** inside a range given for one layer only | Wet laydowns of a full film recipe |
 | Drying-air approach, 50 % | **ASSUMED**; the air flow scales with it | A dryer zone balance |
+| Salt removal, 95 % | A typical end point from one patent, applied to all the salt formed; it sets the nitrate split and the salt in the film | A residual-salt or conductivity specification for a coated emulsion |
 | Recipe | One patent example, chosen for completeness; not a commercial formula | A second full recipe |
 
 ## Open questions
@@ -216,7 +231,7 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 
 ## Next deliverable
 
-A block flow diagram with a component balance on silver, gelatin and water, with the silver concentrate and the nitrate permeate shown as separate outlets. Agree the reference product, the support boundary and the capacity first. A balanced PFD should wait for a sourced dryer basis and a web yield. No 3D step follows from this brief.
+A block flow diagram with a component balance on silver, gelatin, nitrate and water, with the silver concentrate and the nitrate permeate shown as separate outlets. Agree the reference product, the support boundary and the capacity first. A balanced PFD should wait for a sourced dryer basis and a web yield. No 3D step follows from this brief.
 
 ## Source register
 
