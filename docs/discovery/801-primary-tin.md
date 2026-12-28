@@ -20,6 +20,20 @@ gas cleaning and electrolyte management. Stop at exported residues. This is
 a historical industrial route assembled from engineering literature. Current
 capacity of this exact combination is unverified.
 
+**Primary alternatives** — Minsur uses Ausmelt top-submerged-lance (TSL)
+smelting at Pisco, Peru [T]. In 2025 the site processed 87,527 t of
+concentrate and produced 32,981 t of refined tin [P]. Electric arc
+reduction uses about 1,000–1,300 kWh/t Sn plus electrode carbon [E, p. 57].
+For suitable crude tin, thermal refining by liquation and poling removes
+iron and other impurities [E, p. 57]. A reported fire-refined grade is
+up to 99.85 wt% Sn [R]. High Ag, Bi, Pb or Sb favours electrorefining,
+which gives at least 99.98 wt% Sn in the sulfide process [E, pp. 57–58].
+
+Keep the historical reverberatory and sulfide electrorefining base case
+because [E] quantifies both furnace stages together, slime losses and
+cell power at the target grade. Pisco throughput alone cannot establish
+TSL fuel, oxygen or recycle requirements for this feed.
+
 **Secondary variant** — Aurubis documents commercial operation at Beerse
 with Berango supplying intermediate material [A, pp. 1–3]. Draw a separate
 gate at recovered Pb–Sn solder alloy and suitable scrap. Exclude upstream
@@ -66,9 +80,42 @@ of concentrate at fixed other losses. Gross mass closure needs Fe, ash,
 gas, water and residue assays. Check measured hardhead returns and stock
 changes before interpreting first-pass yield as plant performance.
 
+### Gross slag check and sensitivity
+
+At 10–25 wt% Sn [F, §2], 113.937 kg Sn requires **456–1,139 kg rich slag**.
+Yet if all feed Sn enters as SnO₂, only
+1469.19 − 1028.436 × 150.71/118.71 ≈ 164 kg of other material is available.
+Count all of it in the first slag, plus 113.937 × 134.71/118.71 ≈ 129 kg
+SnO. For illustration, ASSUME 10 kg first-stage coal ash and 10–60 kg
+recycled hardhead Fe oxidised to FeO (× 71.85/55.85). This gives roughly
+**315–380 kg rich slag at 30–36 wt% Sn** before second-stage lime addition.
+Thus the 90% first-pass yield on circulating Sn and 70% Sn feed cannot
+reproduce the cited assay under these assumptions. Even 25% Sn needs
+about 76 kg more slag at the upper mass estimate. Verify first-pass yield,
+iron circulation and additional fluxes before using this balance for sizing.
+
+For discard slag, recycled Fe returns in hardhead. The ASSUMED 200 kg
+allows about 135 kg retained gangue, 12 kg total ash, 50 kg lime and
+3.4 kg SnO. This requires roughly 29 kg of the original 164 kg to leave
+the slag phase during retreatment (e.g. oxygen to gas and metals to crude
+via hardhead). Full gangue retention would raise the estimate to about
+229 kg. Test 180–250 kg to allow for varying retention and lime dose.
+For discard mass M and Sn mass fraction x, fresh Sn is 1025.436 + M × x.
+Divide by 0.70 for dry feed and divide 999.8 by fresh Sn for recovery.
+
+| ASSUMED discard (kg) | Sn (wt%) [F, §2] | Dry concentrate (kg) | Fresh Sn recovery |
+|---:|---:|---:|---:|
+| 180 | 1 | 1467.48 | 97.33% |
+| 180 | 2 | 1470.05 | 97.16% |
+| 250 | 1 | 1468.48 | 97.26% |
+| 250 | 2 | 1472.05 | 97.03% |
+
 ## Energy and carbon
 
-Apply [E, p. 57] combined ore and slag furnace figures to contained crude
+UNIDO reports 3.5 to about 20 GJ/t Sn for reverberatory furnaces depending
+on size, fuel and heat recovery [E, p. 56]. Its combined ore and slag
+firing figure of 8–9 GJ/t Sn is a “normal” value for 70 wt% Sn feed
+[E, p. 57] and does not bound furnace consumption. Apply it to contained crude
 Sn (ASSUMED denominator). Multiplying 1.025436 t by 220 kg reduction coal/t
 and 8–9 GJ firing fuel/t gives **225.6 kg coal and 8.20–9.23 GJ fuel**.
 Do not add another slag furnace duty. At ASSUMED 90% elemental carbon
@@ -114,6 +161,9 @@ stack measurements and utility meters before sizing or claiming grade.
 | Key and locator | Licence and use |
 |---|---|
 | U — [USGS, Mineral Commodity Summaries, Tin](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf), first page | US federal public domain, supply statistics |
-| E — [UNIDO archive, Study on Energy Aspects of Selected Industrial Sectors](https://downloads.unido.org/ot/48/10/4810607/10001-15000_14015.pdf#page=68), §2.3.4, printed pp. 56–58 | Copyright retained, no open licence assumed, engineering facts only |
+| E — [UNIDO archive, July 1984, Study on Energy Aspects of Selected Industrial Sectors](https://downloads.unido.org/ot/48/10/4810607/10001-15000_14015.pdf#page=68), §2.3.4, printed pp. 56–58 | Copyright retained, no open licence assumed, engineering facts only |
 | F — [Fosu et al., Insight into the Extractive Metallurgy of Tin from Cassiterite](https://pmc.ncbi.nlm.nih.gov/articles/PMC11243683/), §2 | CC BY 4.0, slag and recycle facts |
 | A — [Aurubis, Life Cycle Assessment of Aurubis Tin](https://www.aurubis.com/dam/jcr:f736b931-bf29-4a6b-a5ca-85c38f278ce0/Aurubis_LCA%20Report%20Tin%202023.pdf), pp. 1–3 | Corporate copyright, no open licence assumed, product and process facts only |
+| T — [Metso, Ausmelt TSL furnaces around the world](https://www.metso.com/globalassets/qbank/brochure-ausmelt-process-5326-10-26-en.pdf#page=6), p. 6 | Corporate copyright, furnace identification only |
+| P — [Minsur, 2025 operational performance](https://stportalwebminsurprd.blob.core.windows.net/documentos/FileIngles_29935f54-df9f-44f0-80f6-fa0b98802622#page=32), §3.2, Pisco | Corporate copyright, annual production figures only |
+| R — [Tin processing](https://universalium.en-academic.com/290623/tin_processing), Refining | No open licence assumed, fire-refined grade only |
