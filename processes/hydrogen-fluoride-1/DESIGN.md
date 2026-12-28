@@ -208,8 +208,9 @@ outside the boundary (D-011).
   natural gas (by mass, as burnt, D-009), steam heat, inert landfill and waste water to shared
   entries. The combustion air is free and
   the furnace losses (Q10) leave without a burden.
-- Gaps: fluorspar (no library producer, no shared entry), refrigeration, electricity in
-  `cheme assess lca` (the Atlas build links it through the shared entry).
+- Gaps in `cheme assess lca`: fluorspar, refrigeration and electricity. The Atlas build links
+  refrigeration to the -15 degC brine utility (ADR 0049), fluorspar and electricity to shared
+  entries (no library producer of fluorspar).
 - Emissions: the flue gas S35 carries the combustion CO2 (246.6 g per kg of HF). Its NO, NO2 and
   CO are estimated (emission_estimates kiln-flue-gas) at SRC-1 Table 6.6's figures of one German
   plant, 0.325, 0.056 and 0.054 kg/t, ASSUMED to be its kiln's flue gas and to apply here. The
@@ -257,7 +258,7 @@ outside the boundary (D-011).
 | L-1 | No kinetic model of a gas-solid-liquid reaction in a rotary kiln: the conversion reactor applies given conversions; core's furnace model (`cheme process furnace`) covers lime calcination only. | The kiln's conversions are set to the patent's residues (D-006), not predicted from the wall temperature profile or the residence time; the zones are not modelled. |
 | L-2 | No property package for HF (vapour association, HF-H2O azeotrope), sulfuric acid or solids: no flash, no column model, no absorption model; a conversion step's duty needs liquid heat capacities core does not have for solids. | Scrubbers, condenser and columns are ASSUMED component splits; every duty is a hand balance with SRC-4 values (D-009); the kiln's side reactions (+13.9 kW) and the HF association (up to 747 kW in Q4) are left out with their size, the heats of absorption and dilution without one (D-009). |
 | L-3 | Lumped spar and products: one stand-in each for the oxides and the fatty acids, no MgCO3, BaSO4, sulfides or phosphates, no dust; the oleum is its free SO3; the silica stays in the fluorosilicic acid. | Minor SO2, H2S and sulfur and the dust emissions are missing; the fatty acids' biogenic CO2 is booked fossil (D-005, D-011). |
-| L-4 | The LCA background for fluorspar and refrigeration does not exist in the library. | Two gaps; the Atlas dataset is preliminary (ADR 0026). |
+| L-4 | No library process produces fluorspar. | It takes a shared background entry in the Atlas build (refrigeration links the brine utility since #1781, ADR 0049); the Atlas dataset is preliminary (ADR 0026). |
 
 ## Open items
 

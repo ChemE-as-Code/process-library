@@ -8,8 +8,8 @@
 # activity it should connect to, never zero, and no values from licensed databases. In the Atlas
 # LCI (scripts/build_lci.py) lca/mappings.yaml links the toluene to btx-1, the chlorine to
 # chlor-alkali-1, the LP steam as heat and the absorber water to deionised water; the shared
-# lci/mappings.yaml links electricity and cooling water through its proxies; the brine
-# refrigeration and the tail gas's treatment stay gaps.
+# lci/mappings.yaml links electricity and cooling water through its proxies; the brine links
+# to the -30 degC utility. The tail gas links to the shared thermal-oxidation entry (ADR 0054).
 #
 # Three outputs leave with a use: the benzyl chloride (the reference product), the crude benzal
 # chloride (heavies) and the 32 wt% hydrochloric acid. D-009 decides: both are co-products, the
@@ -76,7 +76,7 @@ flows:
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q1 (R-101, from cheme process propagate), Q3 (the absorber), Q5 and Q7 (the column condensers and the product cooler), 0.839 kWh/kg (D-008)"
   - key: product:BRINE
-    missing: "not mapped (an Atlas gap: the shared vocabulary has no refrigeration entry), D-010; connect to: refrigeration at 253 K by a site brine chiller, per kWh of heat removed (its electricity at a coefficient of performance of about 2)"
+    missing: "Atlas links this heat output (kWh) through the shared chilled-water entry to -30 degC brine for the 253.15 K supply (process.yaml, ADR 0049). Refrigeration power belongs to the utility."
     source: "flowsheet energy stream Q2, the vent condenser E-101, 0.011 kWh/kg (D-005, D-008)"
   # --- wastes to treatment
   - key: product:VENT
