@@ -70,7 +70,7 @@ The recovery is 0.897 × 0.963 = **86.4%** from concentrate to flake. The demand
 | CO₂ from soda ash | 953 | All carbonate decomposes (ASSUMED) |
 | Ammonia released | 187 | 2 mol per mol V₂O₅, before scrubbing or burning |
 | Water from metavanadate | 99 | 1 mol per mol V₂O₅ |
-| SO₂ from the kiln | 274 | 120 g/s [1, Table 20-8, p. 418] over 7,500 h |
+| SO₂ from the kiln | 274 | 120 g/s [1, Table 20-8, p. 418] over 7,500 h/a; hours ASSUMED to apply, see [operating hours](#operating-hours) |
 | V₂O₅ lost in the chemical plant | 38 | Stage table |
 | **Total** | **39,508** | |
 | **Residual, in − out** | **374** | **0.9% of the input** |
@@ -79,8 +79,28 @@ The residual has to hold the silica cake and the sodium sulfate and chloride pur
 
 - **Residue.** The plant's cake holds 60% Fe and 10% moisture [1, p. 351]. The concentrate assay is ASSUMED at 62.8% Fe, from a sample of the neighbouring Gulçari A Norte deposit with 3.25% V₂O₅ [1, Table 13-25, p. 220]. Iron then gives 35,295 × 0.628 / 0.60 = 36,942 kg dry, or 41.0 t wet. It carries 0.32% V₂O₅ (*Calculated*).
 - **Soda ash.** Forming NaVO₃ needs only 605 kg. The rest reacts with silica and other gangue, or leaves as salt.
-- **SO₂.** The rate comes from a 2015 emission model and the tonnage from 2020, so the value shows the order of magnitude only.
+- **SO₂.** The rate comes from a 2015 emission model, the hours and tonnage from 2020. We ASSUMED the kiln emits at that rate in every operating hour. The value shows the order of magnitude only.
 - **Sulfur does not close.** The three sulfur-bearing reagents bring in 338 kg of sulfur. The kiln SO₂ takes out 137 kg. The other 200 kg equals 888 kg of sodium sulfate, more than twice the whole mass residual. Fuel sulfur would widen the gap. Either ammonium sulfate make-up is lower than stoichiometric, or salt leaves in the residue. This is the first thing to resolve.
+
+### Leach water
+
+This is a screening basis for the leach and wash circuit, not a measured water balance. All volumes are *Calculated*, in m³ per tonne of V₂O₅. One m³ of liquor is counted as one m³ of water (ASSUMED), which overstates its water content because of the dissolved salts.
+
+| Quantity | m³/t V₂O₅ | Basis |
+| --- | ---: | --- |
+| **1. Pregnant liquor** leaving the circuit | **9.4** | 1,038.4 kg V₂O₅ at about 110 g/L [1, p. 351] |
+| 2. Water leaving in the washed residue | 4.1 | 10% moisture [1, p. 351] in 41.0 t of wet cake |
+| **3. Total water the circuit needs** | **13.5** | 1 + 2; hot-leach evaporation neglected (ASSUMED) |
+| 4. Wash water, part of 3 | 4.1 | One displacement of the cake moisture (ASSUMED); real wash ratio **OPEN** |
+| 5. Recycled condensate, upper bound | 7.4 | 1, less 1.8 in the salt purge and 0.2 in the metavanadate cake |
+| **6. Fresh water to the circuit** | **6.2–13.5** | 3 − 5 with full condensate return, or 3 with none |
+
+- **Liquor volume is not fresh water use.** The liquor passes on to the chemical plant, where evaporation recovers water from the spent liquor [1, p. 352]. How much returns to leaching is **OPEN**.
+- **Washing is not an extra demand.** We ASSUMED that wash filtrate returns to the leach, as Vametco reports [2, printed p. 121]. Its water then leaves as liquor or cake moisture and is already in line 3. More washing would dilute the liquor or replace leach water.
+- **Full recycle still needs fresh water.** The 6.2 m³ replaces what leaves in residue, purge and metavanadate cake. Returned drainage from the residue stack would lower it; that flow is **OPEN**.
+- **Purge and cake inputs.** The purge is 2.9 m³/h [1, p. 414] over 7,500 h/a and 2020 output; we ASSUMED both apply to it. The metavanadate cake is read as 15% moisture [1, p. 353].
+- **Check on the liquor.** The plant pumps 17 m³/h to precipitation [1, p. 352]. Over 7,500 h/a this is 10.8 m³/t, 14% above line 1. The flow may be a design value.
+- **Sensitivity.** Vametco targets 30 g/L [2, printed p. 121] without saying whether this means V or V₂O₅. At that strength line 1 would be 19 or 35 m³/t. Liquor strength sets both the water and the evaporation load.
 
 ### Check against Vametco
 
@@ -98,18 +118,28 @@ Vametco's product is a nitride, so its values are per tonne of V₂O₅ equivale
 
 ## Energy
 
+### Operating hours
+
+**All annual rates here use 7,500 h/a.** This is the plant operating time in the 2020 column of the Maracás design criteria [1, Table 17-1, p. 348]. It is not a metered run time for the kiln, the motors or the stacks. Applying it to each of them is **ASSUMED**.
+
+Hourly rates scale in direct proportion to it. The 87% availability in the same table would give 7,621 h/a and raise the results by 1.6%. Continuous running, 8,760 h/a, would raise them by 17%. This affects motor power, SO₂, ammonia and salt purge. It does not affect the vanadium balance, reagents or kiln fuel, which come from ratios per tonne.
+
+### Use by step
+
 | Use | Rate in the source | Per t V₂O₅ (*Calculated*) | Measurement point |
 | --- | --- | ---: | --- |
 | Kiln fuel, heavy oil and diesel | 34 kg/t concentrate [1, p. 351] | 1,200 kg, about 48.5 GJ | Fuel at the kiln |
-| Power, roasting to flake | 8,264 metric hp installed [1, Table 18-1, p. 359] | **at most 3,855 kWh** | All listed motors at full load for 7,500 h; not metered |
-| Power, whole site | 21,308 metric hp installed [1, p. 359] | at most 9,940 kWh | As above, with crushing and milling |
+| Power, roasting to flake | 8,264 metric hp installed [1, Table 18-1, p. 359] | **3,855 kWh**, high estimate | Listed equipment at full load for 7,500 h/a (both ASSUMED); not metered |
+| Power, whole site | 21,308 metric hp installed [1, p. 359] | 9,940 kWh, high estimate | As above, with crushing and milling |
 | Steam, dryer, ammonia removal and fusion | – | **OPEN** | Two oil-fired boilers of 5,200 kg/h are installed [1, p. 358] |
 
 The heating value of 40.4 MJ/kg and 87% carbon in the oil are ASSUMED. Oil then gives 3.83 t of CO₂ and soda ash 0.95 t. **Direct CO₂ is about 4.8 t/t V₂O₅**, without boilers, dryers, electricity or mining.
 
+**Electricity is a full-load estimate, not a consumption figure.** Real loads are below nameplate, which lowers it. Longer running raises it, to 4,503 kWh for roasting to flake at 8,760 h/a. The list does not say whether it includes the heating of the electric ammonia-removal kiln, so the value is not a strict ceiling.
+
 **Two warnings.** Vametco buys 17,400 kWh per tonne of V₂O₅ equivalent, but this includes the mine, the mills and the nitriding furnaces. The Australian Vanadium study plans 5.33 TJ/d of gas for 11,200 t/a of V₂O₅ [6, pp. 1 and 33], or 174 GJ/t. That includes its power plant and a concentrate of only about 1.4% V₂O₅. Neither figure is a benchmark for the kiln.
 
-**Water.** The Maracás ore plant received 46,575 m³ of treated water per month in 2021 [1, p. 356]. Over 2020 output this is 47 m³/t V₂O₅, with ore milling included. The share of the chemical plant is **OPEN**.
+**Site water.** This is a different quantity from the [leach water](#leach-water) above. The Maracás ore plant received 46,575 m³ of treated water per month in 2021 [1, p. 356]. Over 2020 output this is 47 m³/t V₂O₅, with ore milling included. The share that goes to leaching and washing is **OPEN**, so it neither confirms nor replaces the 6.2–13.5 m³/t.
 
 ## Ferrovanadium: a separate basis
 
@@ -173,7 +203,7 @@ The registry has no vanadium compounds yet. Proposed slugs are `vanadium-pentoxi
 - **V₂O₅ dust and fume.** The EU classes it as presumed carcinogenic (category 1B), suspected mutagenic and toxic to reproduction (category 2), and fatal if inhaled [11]. US ceiling limits, as V₂O₅, are 0.5 mg/m³ for respirable dust and 0.1 mg/m³ for fume [12]. Drying, fusion, flaking and packing are the exposed steps.
 - **Leach residue.** The Maracás report calls it Class I (dangerous) because soluble vanadium and sodium salts remain [1, p. 414].
 - **Kiln gas.** The model lists 120 g/s SO₂ and 23.1 g/s NOₓ [1, p. 418]. Vametco uses a lime scrubber [2, printed p. 120].
-- **Ammonia.** The same table gives 19.7 g/s from ammonia removal. That is 45 kg/t V₂O₅, or 24% of the ammonia released (*Calculated*, with the 2020 tonnage).
+- **Ammonia.** The same table gives 19.7 g/s from ammonia removal. That is 45 kg/t V₂O₅, or 24% of the ammonia released (*Calculated*, with the 2020 tonnage and 7,500 h/a of steady emission, both ASSUMED to apply to the 2015 rates).
 - **US waste codes.** Discarded V₂O₅ and ammonium vanadate are listed as P120 and P119 [13].
 - **Chromium.** Oxidising soda roasts can form soluble Cr(VI). The chromium content of this concentrate and liquor is **OPEN**.
 - **Ferrovanadium.** The aluminium reduction of V₂O₅ is strongly exothermic [7, printed p. 5]. Aluminium powder and hot metal near water need their own hazard study.
@@ -185,8 +215,9 @@ The registry has no vanadium compounds yet. Proposed slugs are `vanadium-pentoxi
 | Ammonium sulfate make-up and sodium sulfate recycle | Sulfur does not close without them |
 | Purge and silica cake mass with V, Na, Cl and Cr | The outlets now hidden in the 0.9% residual |
 | Assay of the concentrate now fed at Maracás | Residue mass rests on another deposit's sample |
-| Metered power, steam, dryer and fusion energy | Only an upper bound for motors exists |
-| Stack tests in the same year as production | SO₂ and NH₃ mix 2015 rates with 2020 output |
+| Metered power, steam, dryer and fusion energy | Only a full-load estimate at ASSUMED hours exists |
+| Stack tests in the same year as production | SO₂ and NH₃ mix 2015 rates with 2020 output and ASSUMED hours |
+| Metered liquor, wash, condensate and fresh water flows | Fresh water spans a factor of two |
 | Why reported ore recovery is 81.5% and not 85.3% | Needed for the mine entry |
 | Industrial slag-route plant data | The slag route dominates supply |
 | Plant data for V₂O₅-fed ferrovanadium | Only the V₂O₃ route has a plant balance |
@@ -203,6 +234,7 @@ V, O, Na, C, S, N, H, Al, Si, Fe = 50.942, 15.999, 22.990, 12.011, 32.06, 14.007
 V2O5, V2O3 = 2*V + 5*O, 2*V + 3*O
 soda, amsul, nh3 = 2*Na + C + 3*O, 2*(N + 4*H) + S + 4*O, N + 3*H
 alum, acid, so2 = 2*Al + 3*(S + 4*O), 2*H + S + 4*O, S + 2*O
+HRS = 7500                                    # h/a, Table 17-1; ASSUMED for each hourly rate
 CV, LB = 0.7355, 2204.62                      # kW per metric horsepower, lb per tonne
 # A. Vanadium by stage, kg V2O5 per 1,000 kg V2O5 in flake (Maracas, 2020)
 leach, chem, grade, t2020 = 0.897, 0.963, 0.0328, 11825
@@ -214,7 +246,7 @@ print("  check t/a", 1296084*0.32, made, made/t2020 - 1, "conc/t", 1296084*0.32/
 sod, ams, ac, al = 0.065*conc, 1000*amsul/V2O5, 398.0, 111.0
 fe = 0.628*conc; cake = fe/0.60
 o2 = fe*O/(6*Fe)                              # 2 Fe3O4 + 1/2 O2 -> 3 Fe2O3
-so2e, nh3e = (x*3.6*7500/t2020 for x in (120, 19.7))   # g/s to kg/t
+so2e, nh3e = (x*3.6*HRS/t2020 for x in (120, 19.7))   # g/s to kg/t
 rows_in = dict(conc=conc, soda=sod, amsul=ams, acid=ac, alum=al, o2=o2)
 rows_out = dict(flake=1000/0.985, cake=cake, co2=sod*(C + 2*O)/soda, nh3=2000*nh3/V2O5, h2o=1000*(2*H + O)/V2O5, v=liquor - 1000, so2=so2e)
 i, o = sum(rows_in.values()), sum(rows_out.values())
@@ -222,10 +254,15 @@ print("B", rows_in, i); print("  ", rows_out, o, "residual", i - o, (i - o)/i)
 print("  soda for NaVO3", 1000*soda/V2O5/chem, "cake wet", cake/0.9, "V2O5 in cake %", 100*(feed - liquor)/cake, "NH3 emitted", nh3e, nh3e/rows_out["nh3"])
 sin = ams*S/amsul + ac*S/acid + al*3*S/alum; sout = so2e*S/so2
 print("  S in", sin, "S as SO2", sout, "rest as Na2SO4", (sin - sout)*(2*Na + S + 4*O)/S)
+# W. Leach water, m3 per t V2O5; liquor counted as water
+liq, moist, purge, cakew = liquor/110, cake/0.9*0.1/1000, 2.9*HRS/t2020, 2000*(N + 4*H + V + 3*O)/V2O5*0.15/0.85/1000
+need, cond = liq + moist, liq - purge - cakew
+print("W liquor", liq, "cake", moist, "need", need, "purge", purge, "AMV cake", cakew, "condensate max", cond, "fresh", need - cond, need)
+print("  17 m3/h", 17*HRS/t2020, 17*HRS/t2020/liq, "30 g/L as V, V2O5", liquor/30*2*V/V2O5, liquor/30)
 # C. Energy
 oil = 0.034*conc; co2f = 0.87*oil*(C + 2*O)/C
-kwh = lambda cv: cv*CV*7500/t2020
-print("C oil", oil, "GJ", oil*40.4/1000, "CO2", co2f, "CO2 total", co2f + rows_out["co2"], "kWh", kwh(2344 + 2382 + 3538), kwh(21308))
+kwh = lambda cv: cv*CV*HRS/t2020
+print("C oil", oil, "GJ", oil*40.4/1000, "CO2", co2f, "CO2 total", co2f + rows_out["co2"], "kWh", kwh(2344 + 2382 + 3538), kwh(21308), "at 8760 h", kwh(8264)*8760/HRS, "hours", 0.87*8760, 0.87*8760/HRS, 8760/HRS)
 print("  AVL GJ/t", 5.33e3*365/11200, "water m3/t", 46575*12/t2020)
 # D. Vametco, monthly quantities over the vanadium output behind the cost columns
 vm = 8488981/34.74/1000; f = 2*V/V2O5; kiln = vm/(3443/4672)/0.0113
