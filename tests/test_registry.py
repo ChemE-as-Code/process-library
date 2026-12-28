@@ -165,9 +165,12 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: gives CID 14817 (P4S10, CYQAYERJWZKYML-UHFFFAOYSA-N) the trade product's CAS 1314-80-3 (PUG REST,
 #: 2026-12-24); the package resolves that CAS to the empirical P2S5 (HWVAJUNEPOKXLF-UHFFFAOYSA-N,
 #: CID 16136710) and holds P4S10 under CAS 12066-62-5 (chemicals 1.5.2).
+#: 1-naphthol-1 (#1497) added tetralin hydroperoxide: the package recognises its CAS 771-29-9 as valid
+#: but holds no record for it (chemicals 1.5.2). The CAS, the formula C10H12O2 and the InChIKey
+#: YWBMNCRJFZGXJY-UHFFFAOYSA-N are those of PubChem CID 69866 (PUG REST, 2026-12-27).
 # Paraformaldehyde is a chain distribution, recorded per CH2O repeat (ICSC 0767).
 # chemicals 1.5.2 lacks CAS 6869-07-4. Check the PubChem CID 96416 identity directly below.
-CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydrazodiisobutyronitrile", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-12", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydrazodiisobutyronitrile", "hydroxylammonium-sulfate", "phosphorus-pentasulfide", "paraformaldehyde", "polyamide-12", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyester-polyol", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tetralin-hydroperoxide", "tromethamine-hydrochloride"}
 
 
 def test_aibn_intermediate_identity() -> None:
