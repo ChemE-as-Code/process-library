@@ -2,7 +2,9 @@
 
 Discovery brief for [#1690](https://github.com/ChemE-as-Code/process-library/issues/1690), under #306 and #174. P3 candidate. Unreviewed, maturity not assessed, no process ID reserved. Sources S1–S12 are listed at the end.
 
-**Recommendation: do not open a process entry now.** The route is real and ran at a named plant until recently, but this brief could not confirm a plant running it today. The metal is made in tonnes per year, as a side stream of lead, zinc and cadmium metallurgy. Record thallium instead as an outlet of the lead (#1063) and cadmium (#773) scopes, with a thallium sulfate gate as described below. Reopen the question if one of the conditions under [Next decision](#next-decision) is met.
+**Recommendation: do not open a process entry now.** Thallium recovery at lead and zinc works is documented historically: a 2002 review, citing a 1990 paper, describes it at the Harima works in Japan (S4), and Kazzinc's own product page describes a thallium line at Ust-Kamenogorsk, Kazakhstan (S2). Recent operation is unconfirmed, and so is cessation. The Kazzinc page gives no dated output, its later removal came without a statement that production stopped (S2), and the 2025 emission inventory lists the thallium equipment without showing whether it runs (S3). This brief therefore cannot say when either plant last produced thallium, or whether one still does.
+
+The recommendation rests on that gap and on scale. The metal is made in tonnes per year, as a side stream of lead, zinc and cadmium metallurgy. Record thallium instead as an outlet of the lead (#1063) and cadmium (#773) scopes, with a thallium sulfate gate as described below. Reopen the question if one of the conditions under [Next decision](#next-decision) is met.
 
 ## Is the route still operated?
 
