@@ -36,7 +36,7 @@ It is the phenyl member named in #1679 and is chosen as the single reference pro
 | 3-carboxy and 3-carbethoxy | The acetoacetyl feed is replaced by a dialkyl oxaloacetate, or an azo intermediate from a diazonium salt and an acetylsuccinate ester rearranges before ring closure (#1679) | Named only. One lead found (8) is a CN patent whose text this library does not use for numbers, so its conditions stay **OPEN** |
 | Ring-substituted aryl (tolyl, dinitrophenyl) | Same chemistry with another arylhydrazine. Isolated yields of 80% (2,4-dinitrophenyl), 73–74% (m-tolyl) and 57–58% (p-tolyl) on the diketene route show how far the variant moves the yield (1, col. 3, ll. 1–14) | Evidence only, as a spread |
 | Fluorinated, for crop-protection actives | β-ketoester carries the fluoroalkyl group; an open-access paper makes such pyrazolones in one pot without solvent (6) | Named only |
-| 3-amino | Arylhydrazine bearing a free amino group condensed with acetoacetamide (3) | Named only |
+| Amino-substituted aryl | Arylhydrazine bearing a free amino group condensed with acetoacetamide (3). The amino group stays on the aryl ring; the acetoacetamide supplies the 3-methyl substituent | Named only |
 
 ## Routes
 
