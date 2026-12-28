@@ -71,7 +71,7 @@ Dry grinding made 87% of US ground mica in 1969 (1, part 2, "Production"). No ne
 1. **Wet grinding** in a rod mill with sodium hydroxide. Quartz breaks and mica stays flaky, so a 20-mesh trommel takes off nearly pure coarse mica: 16.8% of the mica at 99.5% grade (1, Table 6).
 2. **Spirals.** They reject 54.5% of the ore weight and lose 3.0% of the mica. The flake shape drives the separation.
 3. **Desliming** in a bowl-rake classifier. This is the largest single loss, 4.0% of the mica, as fine flakes that leave with the clay.
-4. **Conditioning and flotation** at 40–45% solids and about pH 9, with one rougher and three cleaner stages (1). The fatty acid to amine ratio must stay near 2–3 to 1; outside it, both grade and recovery fall.
+4. **Conditioning and flotation** with one rougher and three cleaner stages (1). The selected pilot test ran at pH 9.1–9.2 with a fatty acid to amine ratio of 1.67 to 1 (*calculated* from 1, Table 7). This is below the 2–3 to 1 that the bulletin recommends; see [collector ratio](#collector-ratio).
 5. **Dewatering** by centrifuge (2, p. 132) to 25% moisture, the level at which KT Mica receives its feed (3).
 6. **Rotary drying** to 8% moisture (3), with a bag filter that returns the dust.
 7. **Jet milling and air classification.** Oversize returns to the mills. The yield depends on how much grit is rejected.
@@ -134,6 +134,20 @@ Dry concentrate is 1,000 / 0.955 = 1,047.1 kg. Dry ore is 1,047.1 / 0.154 = 6,79
 
 Together they add 14.6 kg, which is outside the solids table. How they split between product, tailings and water is **OPEN**.
 
+### Collector ratio
+
+The bulletin's recommended conditions and its actual pilot conditions are not the same:
+
+| Fatty acid to amine, by mass | Ratio | Basis |
+| --- | ---: | --- |
+| **Recommended optimum** | 2–3 to 1 | General description of the alkaline method (1, part 1, "Flotation Methods"). It states that an appreciable change lowers grade and recovery, but shows no ratio series to support this |
+| **Actual test, reference case** | **1.67 to 1** | *Calculated*: 0.5 / 0.3 lb per ton of ore (1, Table 7). Gave 91.9% recovery at 98.6% mica (1, Table 6) |
+| Actual test, alkaline circuit of the combined method | 2.5 to 1 | *Calculated*: 0.5 / 0.2 lb per ton of ore (1, Table 9). Not a like-for-like comparison, because an acid circuit with its own amine is also used |
+
+- **The balance keeps the Table 7 doses**, because its recovery and grade were measured with them. The bulletin does not explain why this test ran below its own optimum.
+- **The effect of moving to the optimum is OPEN.** With the amine held at 0.15 kg/t ore (**ASSUMED**), 2–3 to 1 would need 0.30–0.45 kg of fatty acid per t of ore, or 2.0–3.1 kg per t of product instead of 1.7 (*calculated*). No gain in recovery is credited.
+- The general description also gives 40–45% solids in conditioning and good recovery at pH 8.0–10.5. Table 7 confirms the pH of the test but does not list its solids content.
+
 ## Water
 
 | Water, m³ per t product | Value | Basis |
@@ -185,8 +199,9 @@ Power for the rod mill, pumps, flotation cells, centrifuge and fans is also **OP
 
 | Topic | Evidence | Consequence |
 | --- | --- | --- |
-| Particulate factors | AP-42 chapter 11 has **no mica section** (10). Factors for talc or clay are not borrowed here | Use plant data |
-| PM10 after bag filters | 2.37 short tons in 2021 at KT Mica (3, review p. 1) | 0.27 kg/t, *calculated* on 8,910 short tons. Finishing section only |
+| Particulate factors | AP-42 chapter 11 has **no mica section** (10). Its section on pulverized minerals has general factors for dry equipment behind fabric filters. It names calcium carbonate, talc and barite as the main minerals, not mica (14, p. 11.19.2-1) | Used as a proxy, **ASSUMED** to apply to mica |
+| PM10 after bag filters, finishing section | Dry grinding 0.0169, classifiers 0.0052 and product storage 0.0008 kg per t of throughput; ratings B, E and E (14, Table 11.19.2-3) | **0.023 kg/t**, *calculated* for one pass of 1 t through each step. Screening value only |
+| PM10 from the dryer | The same table covers flash dryers only, at 0.0073 kg/t (14) | **OPEN** for the rotary dryer; not added above |
 | VOC | 22.25 short tons in 2021 (3, review p. 1) | 2.5 kg/t, *calculated*. Yearly tests in 2012–2017 gave 2.4–6.7 kg/t (3, review section 6) |
 | VOC origin | Diesel fuel left from flotation of the purchased mica (3) | **Not transferable** to the reference case, which uses fatty acid and amine. Its VOC is **OPEN** |
 | Dust limit | US rule 40 CFR 60 subpart OOO names mica. Vented mills and baggers built since 22 April 2008 may emit 0.032 g per dry m³ (11) | Applies by equipment date; the dryer is outside this rule's list |
@@ -218,6 +233,7 @@ Power for the rod mill, pumps, flotation cells, centrifuge and fans is also **OP
 7. Pond evaporation, seepage and tailings moisture, to replace the lower estimate for make-up.
 8. Where the reagents end up, and the organic residue that evaporates in the dryer.
 9. Current plant data outside the United States. The concentration data are from 1973 and 1979.
+10. Particulate factors measured on mica, for the jet mills and the rotary dryer, to replace the AP-42 proxy.
 
 **Next deliverable:** a block flow diagram with a stream table at 4.5 t/h of product, tracking mica, gangue and water separately, with two feed options: pegmatite ore, and purchased wet concentrate as at KT Mica. Point 1 should come first; until then the entry has no usable electricity value.
 
@@ -227,7 +243,7 @@ All sources were accessed on 2026-12-28. US Government works are in the public d
 
 1. J. S. Browning, *Mica Beneficiation*, US Bureau of Mines Bulletin 662, 1973. [NIOSH record](https://stacks.cdc.gov/view/cdc/236409). US Government work. **The original file refused automated download.** Text and tables were read in a [web reprint](https://www.911metallurgist.com/blog/mica-beneficiation/), which has no page numbers, so tables and headings are cited. Check them against the original before use in a process entry.
 2. US EPA, [Development Document for Effluent Limitations Guidelines, Mineral Mining and Processing](https://19january2021snapshot.epa.gov/sites/static/files/2015-09/documents/mineral-mining_dd_1979.pdf), 1979. Printed pages; the PDF page is 13 higher. Mica: pp. 45, 130–134, 270–271, 343–348, 420–421. Feldspar: pp. 194–196. US Government work.
-3. North Carolina Division of Air Quality, The Quartz Corp USA – KT Mica, Spruce Pine, 2023: [application review 6100016.22A](https://www.deq.nc.gov/media/42051/download) and [draft permit 04314T13](https://www.deq.nc.gov/media/42052/download). Public records of the state; **no open licence is stated**, so only single facts are restated. The feed moistures, gas ratings and air emissions depend on this source alone.
+3. North Carolina Division of Air Quality, The Quartz Corp USA – KT Mica, Spruce Pine, 2023: [application review 6100016.22A](https://www.deq.nc.gov/media/42051/download) and [draft permit 04314T13](https://www.deq.nc.gov/media/42052/download). Public records of the state; **no open licence is stated**, so only single facts are restated. The feed moistures, gas ratings, VOC figures and NOx and CO check depend on this source alone.
 4. US Geological Survey, [Mineral Commodity Summaries 2026, Mica (Natural)](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-mica.pdf), February 2026, both pages. US Government work. Values for 2025 are estimates.
 5. Latent heat of water at 298.15 K from IAPWS-95 (Wagner and Pruß, 2002; not read here), computed with the Python package `chemicals` 1.5.2 (MIT) by the Clapeyron equation. Value taken from the [clay brief](780-industrial-clay.md), source 10.
 6. US EPA, [AP-42 section 1.4, Natural Gas Combustion](https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf), Table 1.4-1, uncontrolled small boilers. US Government work.
@@ -238,5 +254,6 @@ All sources were accessed on 2026-12-28. US Government works are in the public d
 11. [40 CFR part 60, subpart OOO](https://www.ecfr.gov/current/title-40/part-60/subpart-OOO), § 60.671 and Table 2. US Government work.
 12. [40 CFR part 436](https://www.ecfr.gov/current/title-40/part-436), subpart I, Mica and Sericite, reserved. US Government work.
 13. [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-3. US Government work.
+14. US EPA, [AP-42 section 11.19.2, Crushed Stone Processing and Pulverized Mineral Processing](https://www.epa.gov/sites/default/files/2020-10/documents/c11s1902.pdf), August 2004, pp. 11.19.2-1, 11.19.2-2 and 11.19.2-15. US Government work.
 
 **Not used for values:** the [Ullmann article](https://doi.org/10.1002/14356007.a16_551.pub2) named in #756 (all rights reserved, not read; scope notes in the issue only), and a 2023 laboratory study of [dry stirred-mill grinding of muscovite](https://doi.org/10.37190/ppmp/165854), whose licence could not be confirmed. It gives specific energy only in a chart.
