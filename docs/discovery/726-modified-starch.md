@@ -226,9 +226,10 @@ and acetylated starch finds **no producer and no background activity**.
 
 - **Dust explosion** in drying, milling and powder handling: **Not assessed**. Obtain powder-specific
   test data before choosing protection.
-- **Acetic anhydride** is a flammable, corrosive liquid that is harmful or toxic by inhalation [H]. It
-  also hydrolyses in the slurry. Loss of agitation or pH control with accumulated reagent is a
-  scenario to study: **Not assessed**.
+- **Acetic anhydride** is a flammable, corrosive liquid. The harmonised EU classification rates it
+  harmful by inhalation, and some companies notify it as toxic or fatal by inhalation [H]. It also
+  hydrolyses in the slurry. Loss of agitation or pH control with accumulated reagent is a scenario
+  to study: **Not assessed**.
 - **Caustic and hydrochloric acid** handling, and gelatinisation of the batch on local overdosing:
   **Not assessed**.
 
@@ -244,36 +245,65 @@ a counter-current wash train and a flash dryer. Before balancing it:
 
 ## Source register
 
-Facts are restated in our own form. No text, table or figure is reproduced.
+Facts are restated in our own form. No text, table or figure is reproduced from any source.
+"No open licence identified" means that we looked for one in the document and on the publisher's
+pages and found none. From such a source we take only single facts, restated independently.
+
+**Patent expiry is not a copyright licence.** Expiry ends the right to exclude others from using the
+invention. It says nothing about who may copy the text or drawings. Reuse terms and patent
+status are therefore recorded separately for [W], [B] and [U]. Neither is a freedom-to-operate opinion.
+
+| Source | Reuse terms | What we take |
+| --- | --- | --- |
+| [W] | **No open licence identified.** The [WIPO terms](https://www.wipo.int/en/web/patentscope/data/terms_patentscope) provide PATENTSCOPE data for public information and bar its sale or sublicensing without permission. We read the Google Patents copy, not PATENTSCOPE | Restated facts only |
+| [B] | **No open licence identified** for the specification. The [EPO website terms](https://www.epo.org/en/terms-and-conditions-use-website-european-patent-office-0) (6.1, 6.6) exempt official publications from their copyright claim without licensing them, and require written consent for third-party content | Restated facts only |
+| [U] | [USPTO terms](https://www.uspto.gov/terms-use-uspto-websites): patent text and drawings are typically not subject to copyright restrictions, except under a notice allowed by 37 CFR 1.71(d) and (e) and 1.84(s). No such notice was found in the machine-read text | Restated facts only |
+| [E] | © European Union. Reuse allowed, commercial or not, under [Commission Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj) and the [EUR-Lex copyright notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). We acknowledge the source and keep its meaning. legislation.gov.uk states that its EUR-Lex content is reused under the same Decision | Limits, restated |
+| [F] | US federal regulation: no copyright under [17 U.S.C. § 105](https://www.law.cornell.edu/uscode/text/17/105). The [publisher's own additions](https://www.law.cornell.edu/lii/terms/documentation) are CC BY-NC-SA 2.5 and are not used | Limits, restated |
+| [P] | **No open licence identified.** The PDF has no licence statement and the publisher's website says "All Rights Reserved" | Two restated figures, for comparison only |
+| [H] | No single licence. PubChem's operator [NCBI](https://www.ncbi.nlm.nih.gov/home/about/policies/) places no restriction of its own on the data, but cannot grant rights held by contributors. Terms therefore follow the contributor, see below | Hazard classes, restated |
+| Repository files named under Library context | CC BY 4.0 | Context |
+
+The two contributors used for [H]:
+
+- **Harmonised EU classification**, Regulation (EC) No 1272/2008: EU legal text, reusable on the same
+  terms as [E]. It supports flammable, corrosive and harmful by inhalation.
+- **Notified classifications**, European Chemicals Agency (ECHA). The
+  [ECHA legal notice](https://echa.europa.eu/legal-notice), read in an archived copy of 1 January 2026,
+  allows commercial and non-commercial reuse if ECHA is acknowledged and the meaning is kept. It excludes
+  third-party material and substantial parts of databases. The older notice attached to the PubChem
+  record allows non-commercial use only. We therefore do not rely on it as an open licence: only the
+  fact that some notifiers classify inhalation more severely is restated.
+  Source: European Chemicals Agency, http://echa.europa.eu/.
+
+Documents read:
 
 - **[W]** [WO 2021/086273 A2](https://patents.google.com/patent/WO2021086273A2/en), printed pp. 7–12,
-  Experiments 1 and 2, Tables 1 and 2. Published patent application, factual use only. National
-  patent status not checked.
+  Experiments 1 and 2, Tables 1 and 2. Patent status: published application, national status
+  not checked.
 - **[B]** [EP 0 143 643 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0143643NWB1/document.pdf),
-  pp. 2–3. Filed 1984, so beyond the 20-year term. A later B2 text exists and was not compared.
-  Factual use only.
+  pp. 2–3. Patent status: filed 1984, so beyond the 20-year term. A later B2 text exists and was
+  not compared.
 - **[U]** [US 4,238,604](https://patents.google.com/patent/US4238604A/en), cols. 2–4, Example III.
-  Expired US patent, factual use only.
-- **[E]** [Regulation (EU) No 231/2012](https://www.legislation.gov.uk/eur/2012/231/pdfs/eur_20120231_adopted_en.pdf),
+  Patent status: expired.
+- **[E]** European Commission,
+  [Regulation (EU) No 231/2012](https://www.legislation.gov.uk/eur/2012/231/pdfs/eur_20120231_adopted_en.pdf),
   Annex, E 1422, OJ L 83, 22.3.2012, p. 287, as adopted. Read on legislation.gov.uk, whose UK version
   was revoked on 1 April 2025. For EU law use [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2012/231/oj).
-  Legal text, limits cited as facts. Site reuse terms not reviewed.
 - **[F]** [21 CFR 172.892(d)](https://www.law.cornell.edu/cfr/text/21/172.892), food starch-modified,
-  esterification. US federal regulation, public domain. Publisher additions not used.
+  esterification.
 - **[P]** Association des Amidonneries de Céréales,
   [Eco-profile of starch and related products, summary report](https://starch.eu/wp-content/uploads/2008/12/Summary-report-eco-profile-2000.pdf),
-  January 2001, p. 5, Table 4. No reuse licence stated: two figures cited for comparison, not used
-  in the balance.
+  January 2001, p. 5, Table 4. Not used in the balance.
 - **[H]** [PubChem, acetic anhydride, CID 7918](https://pubchem.ncbi.nlm.nih.gov/compound/7918), GHS
-  classification section. Notified classifications, which vary between notifiers. Hazard classes only.
-- **Repository files** named under Library context, CC BY 4.0.
+  classification section: the entries from Regulation (EC) No 1272/2008 and from ECHA.
 
-Scope pointers, no values used:
+Scope pointers, no values used. No open licence was identified for any of them:
 
 - [Kirk-Othmer chapter](https://doi.org/10.1002/0471238961.koe00055), named in the issue. Proprietary,
   not accessed.
 - [Ullmann's, Starch](https://doi.org/10.1002/14356007.a25_001.pub4), section 9. Proprietary, not
   accessed. Only the issue's own scope notes were read, to list the routes.
 - [Starch Europe introduction, 2021](https://starchinfood.eu/wp-content/uploads/2021/01/Starch-Europe-Basic-Introduction-2021.pdf),
-  slide 7. Confirms that modified starches are commercial food ingredients in the EU. No reuse licence
-  stated.
+  slide 7. Confirms that modified starches are commercial food ingredients in the EU. The PDF has no
+  licence statement. Only this one fact is restated.
