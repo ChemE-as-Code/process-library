@@ -40,7 +40,9 @@ Common clay and fire clay are mostly used near the pit for fired products and be
 
 Fineness refers to the clay particles in dispersion. The spray-dried beads are much coarser, typically 5–150 µm (6, col. 8, ll. 10–13).
 
-**Inside the boundary:** crude clay receipt, all steps below, reject dewatering and filtrate neutralisation. **Outside:** overburden removal, mining and haulage, site reclamation, bagging, calcination and slurry make-up. The waste-to-clay ratio of kaolin mining is about 7:1 (7, PDF p. 17), so mining must be a separate supplier activity and not be left out of a footprint.
+**Inside the boundary:** crude clay receipt and all steps below, up to three outlets: powder at the dryer, rejects at 50% solids, and **untreated acidic filtrate** at the filter. **Outside:** overburden removal, mining and haulage, reject disposal, filtrate neutralisation and settling, bleach vent treatment, site reclamation, bagging, calcination and slurry make-up. The waste-to-clay ratio of kaolin mining is about 7:1 (7, PDF p. 17), so mining must be a separate supplier activity and not be left out of a footprint.
+
+**Neutralisation is excluded because it cannot be balanced yet**: no lime dose or sludge quantity was found. A plant needs it before discharge, so a footprint or cost study must add the lime, the sludge and the treated water as a separate effluent-treatment activity. The pH rise at redispersion (step 7) is a different step; it is inside, and its reagent is the redispersant in the balance.
 
 ## Unit operations
 
@@ -53,7 +55,7 @@ Fineness refers to the clay particles in dispersion. The spray-dried beads are m
 7. **Redispersion** of the cake at pH 6–7.5, so that it can be pumped and sprayed (3, col. 2, ll. 28–36).
 8. **Spray drying** with gas at 1,000–1,200 °F (538–649 °C), then a bag filter that returns the fines.
 
-An overall bleaching reaction is given in (8, col. 4, l. 41): Fe₂O₃ + Na₂S₂O₄ + 3 H₂SO₄ → Na₂SO₄ + 2 FeSO₄ + 3 H₂O + 2 SO₂. It balances. It also shows that **sulfur dioxide can be released**, so the bleach tank needs a vent treatment.
+An overall bleaching reaction is given in (8, col. 4, l. 41): Fe₂O₃ + Na₂S₂O₄ + 3 H₂SO₄ → Na₂SO₄ + 2 FeSO₄ + 3 H₂O + 2 SO₂. It balances. It also shows that **sulfur dioxide can be released**, so the bleach tank needs a vent treatment (outside the boundary).
 
 ## Balance per tonne of product
 
@@ -61,7 +63,7 @@ An overall bleaching reaction is given in (8, col. 4, l. 41): Fe₂O₃ + Na₂S
 
 | Input | Value | Source or status |
 | --- | --- | --- |
-| Overall clay recovery, dry basis | 60% | About 40% of the kaolin delivered to US plants was discarded, over all routes (7, PDF p. 17). EPA gives losses of 30–40% for washing and sizing (2, p. 11.25-2). Reading both as dry mass is **ASSUMED** |
+| Overall clay recovery, dry basis | 60% | About 40% of the kaolin delivered to US plants was discarded, over all routes (7, PDF p. 17). Using this figure for the wet route and as dry mass is **ASSUMED** |
 | Crude moisture | 20% | **ASSUMED** |
 | Blunger solids | 35% | (3, Example I, col. 7, ll. 25–27) |
 | Reject solids | 50% | **ASSUMED**; all clay losses are placed here |
@@ -72,6 +74,8 @@ An overall bleaching reaction is given in (8, col. 4, l. 41): Fe₂O₃ + Na₂S
 | Sodium dithionite | 4.0 kg/t dry clay | 8 lb (3, Example I). The example does not repeat "per ton"; that reading fits 0.4–7.0 kg/t in (9, col. 3, ll. 29–33) |
 | Sulfuric acid, 100% | 2 kg/t dry clay | **ASSUMED**. (8, col. 4, ll. 20–23) gives 2–7 kg/t but on a slurry basis that is not clear. The real control is pH |
 | Redispersant | 2.75 kg/t dry product | **ASSUMED** equal to the first dose; stays in the product |
+
+**The recovery rests on one source.** AP-42 is not used for it. Its text says only that washing and sizing losses "can reach" 30 to 40 percent, for clays in general (2, p. 11.25-2). That is an upper level, not a range for kaolin. It is also not independent: AP-42 lists the 1991 report (7) among its references, and that report has a similar general statement (7, PDF p. 21).
 
 **Steps.** Dry product is 990.0 kg, of which 2.7 kg is redispersant and 987.3 kg is clay. Dry crude is 987.3 / 0.60 = 1,645.5 kg, with 411.4 kg of moisture. Slurry at 35% solids holds 3,055.9 kg of water. Rejects are 658.2 kg dry with 658.2 kg of water. That leaves the fines at 29.2% solids, and the bleaching step dilutes them to 25%. The cake holds 807.8 kg of water.
 
@@ -87,7 +91,7 @@ An overall bleaching reaction is given in (8, col. 4, l. 41): Fe₂O₃ + Na₂S
 | Redispersant | 2.7 | |
 | Product, 1% moisture | | 1,000.0 |
 | Grit and coarse clay, 50% solids | | 1,316.4 |
-| Filtrate and rinse water | | 3,141.3 |
+| Filtrate and rinse water, not neutralised | | 3,141.3 |
 | Reagents and salts in the filtrate | | 10.4 |
 | Water evaporated in the dryer | | 797.8 |
 | **Total** | **6,265.9** | **6,265.9** |
@@ -121,7 +125,7 @@ Water agrees well, but it depends on the **ASSUMED** rinse: with no rinse the in
 | Change | Crude, kg | Fresh water, kg | Evaporated, kg | Dryer heat, GJ (LHV) |
 | --- | ---: | ---: | ---: | ---: |
 | **Reference** | **2,057** | **4,196** | **798** | **2.53** |
-| Recovery 70% (low loss in 2) | 1,763 | 4,020 | 798 | 2.53 |
+| Recovery 70% (**ASSUMED** test value, no source) | 1,763 | 4,020 | 798 | 2.53 |
 | Recovery 78% (census ratio, see below) | 1,582 | 3,911 | 798 | 2.53 |
 | Cake 50% solids (3) | 2,057 | 4,196 | 977 | 3.08 |
 | Cake 60% solids (3) | 2,057 | 4,196 | 648 | 2.07 |
@@ -174,7 +178,7 @@ Gas is converted at 1,026 Btu/ft³ (12). **Use 100 kWh/t as an ASSUMED screening
 | --- | --- | --- |
 | Dust from the spray dryer | 0.12 kg/t after a fabric filter, rated D (2, Table 11.25-2) | About 54 t/a at 450,000 t/a (*calculated*). Current limits **OPEN** |
 | Rejects | 658 kg dry per tonne (*calculated*) | Mostly off-grade clay with quartz, mica, feldspar and iron minerals (7, PDF p. 17). Backfill, pond or sale is **OPEN** |
-| Filtrate | 3.1 m³/t, acidic, with sulfate, sulfite and ferrous iron | EPA plants settled the water in ponds and dosed lime (5, p. 298). Lime dose and sludge **OPEN** |
+| Filtrate | 3.1 m³/t, acidic, with sulfate, sulfite and ferrous iron | EPA plants settled the water in ponds and dosed lime (5, p. 298). This treatment is **outside the boundary**; lime dose and sludge **OPEN** |
 | Water recycle | Both plants reported that recycle disturbs the chemical treatment (5, p. 191) | Once-through water is the reference; test recycle of clean rinse water |
 
 **Hazards are not assessed.** Points to cover first are respirable quartz in crude, grit and dust; sodium dithionite, which can self-heat when damp; sulfur dioxide from acid bleaching; sulfuric acid handling; and pond stability.
@@ -187,6 +191,7 @@ Gas is converted at 1,026 Btu/ft³ (12). **Use 100 kWh/t as an ASSUMED screening
 | `quartz-sand-1` | None | Similar scrubbing, sizing and drying blocks. The grit here is a waste, not a qualified sand product |
 | `soda-ash-1`, `soda-ash-trona-1` | Soda ash for the dispersant blend, and for sodium exchange of calcium bentonite | Bentonite dose **OPEN** |
 | `sulfuric-acid-1` | Acid for bleaching | About 2 kg/t |
+| `hydrated-lime-1` | Lime for neutralising the filtrate | Outside the boundary and not in the balance; dose **OPEN** |
 | `polyacrylic-acid-1`, `sodium-tripolyphosphate-1` | Dispersant options | Tripolyphosphate would replace hexametaphosphate; both are listed as dispersants in (3, col. 4, ll. 30–40) |
 | `demineralised-water-1` | Not needed in the reference case | Plants used well water (5, p. 189). Hardness limits for dispersion **OPEN** |
 | [Whiteware, #1470](1470-whiteware-ceramics.md), [mullite, #1694](1694-synthetic-mullite.md), [zeolites, #759](759-synthetic-zeolites.md) | Take refined kaolin, or ball clay for whiteware | Each needs its own grade; the 2 µm product here is not automatically suitable |
@@ -209,14 +214,15 @@ The crude ratio depends on the deposit: 4 kg suits an ore with 25% kaolin, while
 2. Crude moisture, grit content and particle size of one named deposit.
 3. Acid dose per tonne of dry clay at pH 3, iron removed, and SO₂ released.
 4. Rinse ratio, residual salts in the product and possible water recycle.
-5. Power of blungers, centrifuges, vacuum filters, dryer fans and an optional magnet, each on its own.
-6. A measured spray-dryer gas use with feed solids, product moisture and fuel stated.
-7. Buyer limits for brightness, grit, viscosity, soluble salts and quartz.
-8. For bentonite: soda ash dose, milling power and dryer fuel, plus a product fineness.
-9. Current European plant data. The EU ceramics BREF covers firing of clay products; it was not searched for clay refining here.
-10. Plant evidence is old: water flows are from the 1970s, recovery from 1991 and energy from 1997 and 2002.
+5. Lime dose, sludge mass and sludge moisture for neutralising the filtrate. With these, the step can move inside the boundary.
+6. Power of blungers, centrifuges, vacuum filters, dryer fans and an optional magnet, each on its own.
+7. A measured spray-dryer gas use with feed solids, product moisture and fuel stated.
+8. Buyer limits for brightness, grit, viscosity, soluble salts and quartz.
+9. For bentonite: soda ash dose, milling power and dryer fuel, plus a product fineness.
+10. Current European plant data. The EU ceramics BREF covers firing of clay products; it was not searched for clay refining here.
+11. Plant evidence is old: water flows are from the 1970s, recovery from 1991 and energy from 1997 and 2002.
 
-**Next deliverable:** a block flow diagram with a stream table for the kaolin reference case at 56 t/h, with solids, water, iron and sulfate followed separately, and with powder and 70% slurry as two product options. Points 1 and 6 should come first; until then recovery and dryer fuel remain screening values.
+**Next deliverable:** a block flow diagram with a stream table for the kaolin reference case at 56 t/h, with solids, water, iron and sulfate followed separately, and with powder and 70% slurry as two product options. Points 1 and 7 should come first; until then recovery and dryer fuel remain screening values.
 
 ## Source register
 
