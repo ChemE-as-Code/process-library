@@ -33,7 +33,7 @@ figures of section 7 at the ASSUMED 5 kt/a of 1-naphthol.
 |---|---|---|---|
 | (naphthalene) | Feedstock | **No library process makes it** (#1098); `coke-oven-1` makes crude tar, which nothing distils, and `pygas-hydrotreating-1` leaves its naphthalene inside a C9+ cut sold as fuel oil or resin feed, undistilled | 5.3 kt/a*: **a gap** |
 | `hydrogen-1` | Hydrogen for the naphthalene hydrogenation | 100 000 Nm3/h (ASSUMED there) | 166 t/a* gross, about 230 Nm3/h: 0.2 % |
-| `asu-1` | Oxygen, if the oxidation does not run on air | 500 t/d GOX | 1.3 kt/a* at the stoichiometric minimum, about 112 Nm3/h: 0.9 % |
+| `asu-1` | Oxygen, if the oxidation does not run on air | 500 t/d GOX | 1.3 kt/a* **gross** (case A, **ASSUMED**: one mole of O2 per mole of tetralin converted), about 112 Nm3/h: 0.8 %. An estimate, not a minimum; the net consumption is not established (section 7) |
 | `2-naphthol-1` | The **other** isomer, a design brief as well | 10 kt/a (proposed) | None. Different product, different chemistry; the two briefs share only naphthalene |
 | `hydrotreating-1`, `refinery-distillation-1`, `linear-paraffins-1` | Carry tetralin or methyltetralin as a **lumped** component of a refinery cut | - | No link: none of them makes or sells tetralin |
 | `anthraquinone-1`, `phthalic-anhydride-1` | Name naphthalene routes as coverage variants | - | None; they would compete for the same naphthalene |
@@ -250,7 +250,9 @@ quotes case A.**
 | Naphthalene | **1054.5*** | **988.6*** | 1.055 against 0.989 kg/kg; 5.27 against 4.94 kt/a at 5 kt/a |
 | Hydrogen fed (R1, 2 mol per mol naphthalene) | 33.2* | 31.1* | Stoichiometric minimum; the 2.9 % that goes to decalin takes more (open point 2) |
 | Hydrogen made (R4, and R6 in case B) | 14.0* | 14.9* | R4 14.0 in both; R6 adds 0.9* in B. Net hydrogen 19.2* against 16.2* |
-| Oxygen | 255.6* | 239.7* | One mole per mole of tetralin converted, **ASSUMED**: the residue and the water of R3 are not resolved. A minimum |
+| Oxygen, **gross** demand | 255.6* | 239.7* | **ASSUMED**: one mole per mole of tetralin converted (R2), the part that goes to residue included. An estimate, not a minimum |
+| Oxygen returned by R3b | 7.5* | 7.1* | Half a mole per mole of tetralol formed. Whether it is taken up again in the oxidiser or leaves with the vent is not known |
+| Oxygen, **net** consumption | **unknown** | **unknown** | Gross less R3b would be 248.1* and 232.6*, but only if the residue takes one mole per mole of tetralin; its oxygen demand is unknown, so the net figure can lie on either side |
 | Tetralin **converted** in the oxidiser | 1056.1* | 990.2* | |
 | Tetralin **fed** to the oxidiser | 11 606* | 10 881* | At 9.1 % conversion per pass (S3): the plant's largest flow, about 11 times the amount converted, and the reason the tetralin loop dominates the design |
 | Tetralone **consumed** (net) | 1034.7* | 1034.7* | The same in both: it is set by the product and S9's 98 % selectivity, not by the oxidation |
