@@ -1,6 +1,6 @@
 # Bread production: sliced white pan loaf
 
-**Defined brief for [#758](https://github.com/ChemE-as-Code/process-library/issues/758)** (parent tracker #174, priority P3). **Reference product: a sliced, bagged white pan loaf of 680 g at 36.4% moisture, made by the sponge-and-dough process.**
+**Defined brief for [#758](https://github.com/ChemE-as-Code/process-library/issues/758)** (parent tracker #174, priority P3). **Reference product: a sliced, bagged white pan loaf of 680 g at 36.4% whole-loaf moisture, made by the sponge-and-dough process.**
 
 This is an unreviewed brief. It reserves no process ID; maturity and review are not assessed. Numbers in brackets such as [1] point to the source register. **ASSUMED** marks our own choices, *calculated* marks results worked out here, and **OPEN** marks what is still missing.
 
@@ -16,10 +16,15 @@ Three findings shape the model:
 | --- | --- | --- |
 | Functional unit | 1 t of saleable bread, net of bag, at the bakery gate | Choice |
 | Loaf | White pan bread, 680 g net, sliced, in a closed plastic bag, at ambient temperature | **ASSUMED** |
-| Moisture | 36.4%, whole loaf at packing | Food composition value for commercial white bread [2a]; use at packing is **ASSUMED** |
-| Moisture limit | At most 38% (at least 62% total solids) | US standard of identity [3] |
+| Whole-loaf moisture | 36.4%, crumb and crust together, at packing. **This is the balance basis** | Food composition value for commercial white bread [2a]. The record does not split crumb and crust; use for the whole loaf at packing is **ASSUMED** |
+| Crumb moisture | **OPEN** for this loaf; not used in the balance | See the laboratory indication below |
+| Whole-loaf moisture limit | At most 38% (at least 62% total solids) | US standard of identity [3] |
 | Process | Sponge and dough, with 65% of the flour in the sponge | [1], Table 2-1, p. 2-3 |
 | Scale | One large US bread bakery: up to 300,000 lb/day, or 136 t/day, over many varieties | [1], p. 2-2; conversion *calculated*. The size of one line is **OPEN** |
+
+**Crumb and whole-loaf moisture are not interchangeable.** The crust dries in the oven, so the crumb is wetter than the loaf average. One laboratory study measured 45.0% in the crumb and 17.8% in the crust, 2 h after baking. After one day at 25 °C the values were 44.0% and 27.2%, as water moved into the crust ([10], Table 5, control bread).
+
+Those loaves were made from 280 g of dough with 7.5% chickpea flour in the flour blend, so the values only show the size of the difference. They are not a specification for the reference loaf. Using 45% in place of 36.4% would overstate the water left in the bread and understate the flour demand.
 
 US rules define the product because the recipe is a US one. Other countries set other limits.
 
@@ -55,7 +60,7 @@ Amounts are per 100 kg of flour, from the representative formula in [1], Table 2
 | Improver and other minors | 3.95 | 100%, **ASSUMED** | 3.95 |
 | **Dough** | **182.35** | 56.5%, *calculated* | **103.05** |
 
-"Improver and other minors" adds up seven lines of the source: 2.0 dairy blend, 0.5 yeast food, 0.5 emulsifier, 0.5 dough strengthener, 0.25 protease and 0.2 preservative, which is 3.95. The source marks everything below salt as optional. Its additives need a check against current food law before use.
+"Improver and other minors" adds up six lines of the source: 2.0 dairy blend, 0.5 yeast food, 0.5 emulsifier, 0.5 dough strengthener, 0.25 protease and 0.2 preservative, which is 3.95. The source marks everything below salt as optional. Its additives need a check against current food law before use.
 
 ## Fermentation loss
 
@@ -103,9 +108,9 @@ Independent checks:
 - **Sodium.** The salt gives 0.51 g of sodium per 100 g of bread (13.08 kg/t × 39.3%). Commercial white bread has 0.49 g [2a].
 - **Protein.** Flour and yeast give 7.6%, against 8.9% in [2a]. Dairy protein is not counted, and the gap is not resolved.
 
-**Loaf moisture is the value to measure first:**
+**Whole-loaf moisture is the value to measure first:**
 
-| Moisture of bread | Flour, kg/t baked | Water evaporated, kg/t baked | Total loss from dough |
+| Whole-loaf moisture | Flour, kg/t baked | Water evaporated, kg/t baked | Total loss from dough |
 | --- | ---: | ---: | ---: |
 | 35.0%, **ASSUMED** | 636.2 | 154.5 | 13.8% |
 | **36.4%** [2a] | **622.6** | **129.7** | **11.9%** |
@@ -177,7 +182,7 @@ The two records are 1.2 and 7.8 times this heat. The low one leaves little room 
 ## Open points
 
 1. Metered oven fuel, steam and electricity for one pan-bread line, with its output.
-2. Loaf moisture at packing, dough scaling weight and cooled weight from the same line.
+2. Whole-loaf moisture and crumb moisture at packing, each measured separately, with dough scaling weight and cooled weight, from the same line.
 3. Split of the water loss between proofing, oven and cooling.
 4. Reject rate at the bakery, separate from returns, and the route and price of rejects.
 5. A current recipe: the one used dates from 1992 and its additives may have changed.
@@ -199,6 +204,7 @@ All sources were accessed on 2026-12-28.
 7. Goryńska-Goldmann et al., [Agriculture 2021, 11, 936](https://doi.org/10.3390/agriculture11100936), CC BY 4.0. Section 3.1. Mass-balance monitoring at three bakeries.
 8. Masanet, Therkelsen and Worrell, [LBNL-6112E](https://eta-publications.lbl.gov/sites/default/files/baking_guide_final_28dec2012c.pdf), December 2012, section 2, Tables 2 and 3, pp. 5–6. US Government-funded laboratory report; no open licence is stated, so only single facts are used.
 9. Latent heat of water at 100 °C from IAPWS-95 (Wagner and Pruß, 2002; not read here), computed with the Python package `chemicals` 1.5.2 (MIT) as vapour minus liquid enthalpy at saturation: 2,675.6 − 419.2 = 2,256.4 kJ/kg.
+10. Nouska et al., [Foods 2023, 12, 3112](https://doi.org/10.3390/foods12163112), CC BY 4.0. Sections 2.7, 2.8 and 3.9, Tables 2 and 5. Laboratory bread; only the control made with baker's yeast is used.
 
 **Named in #758, not used for values:** [Ullmann's chapter](https://doi.org/10.1002/14356007.a04_331.pub3) (all rights reserved, not read), Agribalyse (a lead only), and the Grupo Bimbo report and Rademaker page (company publications, not read).
 
