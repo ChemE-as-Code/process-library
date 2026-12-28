@@ -1,0 +1,349 @@
+# Oil sands extraction and upgrading
+
+[Issue #817](https://github.com/ChemE-as-Code/process-library/issues/817) is an
+unreviewed discovery brief under
+[#174](https://github.com/ChemE-as-Code/process-library/issues/174).
+No process ID is reserved. Maturity and review are not assessed.
+Numbers in brackets refer to the source register. Page numbers are PDF pages.
+
+## Recommendation
+
+Model first: **mined ore to diluted bitumen, by water-based extraction and
+paraffinic froth treatment**, with Imperial's Kearl mine in Alberta as the
+reference operation.
+
+The issue covers three plants. They stay separate:
+
+| Boundary | In | Out | Status |
+| --- | --- | --- | --- |
+| **A. Mine and extraction** | Mined ore | Dry bitumen, shipped as dilbit | **This brief** |
+| B. In situ recovery by steam-assisted gravity drainage (SAGD) | Bitumen in the reservoir, steam | Dry bitumen, shipped as dilbit | Follow-up |
+| C. Upgrading | Bitumen from A or B | Synthetic crude oil (SCO), coke, sulphur | Follow-up |
+
+Boundary A at Kearl comes first for three reasons:
+
+- **The public data are for one site.** Regulator statistics [1], the
+  operator's water balance [2] and federal emission reports [3, 4] all cover
+  Kearl alone.
+- **There is no upgrading in the figures.** Kearl reports no SCO production
+  and no bitumen sent to further processing [1, p. 31]. At an integrated site
+  such as Horizon, fuel and power for mining and upgrading are reported
+  together [1, pp. 9–13].
+- **It gives boundary C a defined feed.**
+
+## Products and functional unit
+
+Three products must not be mixed up:
+
+| Name here | Meaning |
+| --- | --- |
+| **Bitumen** | Dry and free of solvent and diluent |
+| **Dilbit** | Bitumen plus pipeline diluent, as shipped |
+| **SCO** | Product of an upgrader. Not made in boundary A |
+
+**Functional unit: 1 m³ of dry bitumen at 15 °C, delivered in dilbit at the
+mine gate.** At Kearl in 2025 it leaves as **1.392 m³ of dilbit**, with 0.392 m³
+of diluent (28.2 vol%). The pool specification allows at most 0.5 vol% sediment
+and water and a density of 904–940 kg/m³, typically 925 [5]. All "per m³"
+values below refer to bitumen, never to dilbit.
+
+Volumes are used because the regulator reports volumes. For masses, bitumen is
+taken as 1,002 kg/m³. A patent gives this for ore bitumen at 20 °C
+[6, p. 7]. Using it at 15 °C, and for bitumen that has lost some asphaltenes,
+is **ASSUMED**.
+
+**The diluent is reported under "Synthetic Crude Oil".** In [1, p. 31] Kearl
+receives and delivers 6.46 million m³ under that heading. A blend at 925 kg/m³
+implies a density of about 729 kg/m³ for this stream, so this brief reads it as
+light pipeline diluent (**ASSUMED**). Its composition is **OPEN**.
+
+| Step | Boundary A |
+| --- | --- |
+| Mining, haulage, crushing | Inside |
+| Slurry preparation, separation and flotation | Inside |
+| Froth treatment, solvent recovery from bitumen and tailings | Inside |
+| Tailings thickening, ponds and water recycle | Inside |
+| On-site heat and power | Inside |
+| Diluent production, and its recovery at the destination | Outside |
+| Purchased electricity and gas supply | Outside, linked datasets |
+| Pipeline, upgrading, refining, final reclamation | Outside |
+
+## Scale and stability
+
+| Kearl | 2023 | 2024 | 2025 |
+| --- | ---: | ---: | ---: |
+| Bitumen produced, million m³ | 16.73 | 17.43 | 17.28 |
+| Bitumen delivered, million m³ | 15.85 | 16.58 | 16.47 |
+| Ore processed, million t | 164.6 | 166.0 | 161.9 |
+| Bitumen in processed ore, wt% | 11.27 | 11.62 | 11.93 |
+| Ore, t per m³ delivered | 10.39 | 10.01 | 9.83 |
+| Bitumen produced, % of bitumen in ore | 90.3 | 90.6 | 89.7 |
+| Gas used as fuel, m³ per m³ | 75.8 | 67.8 | 66.9 |
+| Electricity used, kWh per m³ | 105 | 100 | 98 |
+| Solvent flared or wasted, volumes per 1,000 produced | 1.32 | 1.43 | 1.41 |
+
+The first four rows are from the annual editions of [1]. The others are
+calculated from them. Production in 2025 equals about 298,000 barrels per day.
+
+## Process outline
+
+Ore is crushed and slurried with warm water. Bitumen floats off as froth, and
+sand and fines leave as tailings. A paraffinic solvent is mixed into the froth
+to separate bitumen from water and solids. The water and solids go to a
+tailings solvent recovery unit [7, p. 22]. Paraffinic solvent also
+precipitates part of the asphaltenes, so some hydrocarbon is rejected.
+Diluent is then added for the pipeline.
+
+Kearl runs two plants. Thickeners treat the fine tailings, and tailings from
+solvent recovery go to a separate in-pit area [2].
+
+An approval annexed to a 2018 decision set two annual limits [7, p. 44]. Later
+amendments were not read.
+
+| Item | Limit in that approval | Kearl 2025, calculated from [1] |
+| --- | --- | --- |
+| Solvent loss, whole site | 4 volumes per 1,000 of bitumen produced | 1.41 |
+| Asphaltene rejection | 10 mass% of bitumen produced | 4.7 vol% of produced bitumen reported as "flared/wasted" |
+
+The two columns are not measured the same way, so this is a check of scale and
+not a statement on compliance. Reading "flared/wasted" bitumen as material
+rejected in froth treatment is **ASSUMED**.
+
+## Mass balance per m³ of bitumen
+
+Year 2025, divided by 16,472,116 m³ delivered.
+
+**ASSUMED inputs.**
+
+- Ore holds 11.93 wt% bitumen [1] and 4.07 wt% water [2, p. 30]. Solids are the
+  rest, 84.00 wt%. The operator's own three values add up to 100.99%.
+- Water has a density of 1,000 kg/m³ and the froth solvent 630 kg/m³.
+- Bitumen that is in the ore but not in production leaves with the tailings.
+- Water and solids in the dilbit are left out. The limit in [5] would be about
+  7 litres.
+
+| In | kg | Out | kg |
+| --- | ---: | --- | ---: |
+| Ore | 9,826.5 | Dilbit | 1,287.9 |
+| *of which bitumen* | *1,172.3* | *of which bitumen* | *1,002.0* |
+| *of which water* | *399.9* | *of which diluent* | *285.8* |
+| *of which solids* | *8,254.3* | *of which froth solvent* | *0.1* |
+| Warm process water | 9,695.2 | Solids to tailings | 8,254.3 |
+| Pipeline diluent | 285.8 | Water to tailings | 10,095.8 |
+| Froth solvent make-up | 1.3 | Bitumen left in tailings | 121.1 |
+| | | Bitumen flared or wasted | 49.2 |
+| | | Solvent flared or wasted | 0.9 |
+| | | Solvent burned as fuel | 0.2 |
+| **Total** | **19,808.8** | **Total** | **19,809.5** |
+
+**In minus out: −0.7 kg, or −0.004% of input.** This mostly closes by
+construction: solids, bitumen in tailings and diluent mass are found by
+difference. The independent checks are weaker:
+
+- The regulator reports 161.9 Mt of ore at 11.93% [1, p. 30], the operator
+  163.9 Mt at 11.98% [2, p. 30]. The second pair gives **1.7% more bitumen**
+  in the ore and lowers recovery from 89.7% to 88.2%.
+- Directive 082 uses a plant recovery factor of 90 wt% for ore at or above
+  11 wt% bitumen [8, p. 3]. Both results are close to it. The directive applies
+  the factor with other criteria, so this is not a compliance check.
+- Of the bitumen in the ore, **85.5% is delivered**, 4.2% is flared or wasted
+  and 10.3% stays in tailings.
+
+**Froth solvent.** This is the stream reported as "Diluent Naphtha"
+[1, p. 32], read here as the froth treatment solvent (**ASSUMED**). Make-up is
+2.02 litres. Of this, 1.48 litres is flared or
+wasted, 0.34 burned and 0.17 delivered, and stock rises by 0.03. How much of
+the 1.48 litres reaches the tailings is **OPEN**, as are the solvent's
+identity and its circulation rate.
+
+**Pipeline diluent.** The full 0.392 m³ leaves with the product. Boundary A
+recovers none. A model that ends at dry bitumen after diluent return would
+need a diluent recovery unit and its energy.
+
+## Water balance per m³ of bitumen
+
+The operator publishes an estimated balance for 2025 [2, p. 28].
+
+| Flow | Million m³ | m³ per m³ |
+| --- | ---: | ---: |
+| Athabasca River withdrawal | 4.4 | 0.27 |
+| Groundwater to tailings | 4.7 | 0.29 |
+| Net rain and snow to tailings | 15.3 | 0.93 |
+| Water in the ore | 6.6 | 0.40 |
+| **Water entering the site** | **31.0** | **1.88** |
+| Utilities to extraction | 159.7 | 9.70 |
+| *of which recycled* | *155.2* | *9.42* |
+| *of which river water* | *4.5* | *0.27* |
+| Extraction to tailings | 166.3 | 10.10 |
+| Tailings back to the recycle pond | 164.4 | 9.98 |
+| **Stored in tailings** | **21.9** | **1.33** |
+
+**Residual: 31.0 − 21.9 = 9.1 million m³, or 0.55 m³ per m³. That is 29% of the
+water entering and about 5% of the water circulating.** The recycle pond
+receives 164.4 + 1.0 and sends out 155.2, which leaves 10.2. The river uses
+(4.5 + 1.0) exceed the withdrawal by 1.1. The report does not explain either
+gap. Pond stock changes and other water users are possible causes, so this is
+**OPEN**.
+
+"Stored in tailings" is itself a difference in the report. It is mostly not
+free water on the ponds, which fell from 21.1 to 19.0 million m³ between the
+two yearly surveys.
+
+**The regulator's data differ.** Its 2025 workbook [9] gives, per m³:
+
+| | Regulator [9] | Operator [2] |
+| --- | ---: | ---: |
+| River | 0.26 | 0.27 |
+| Groundwater | 0.29 | 0.29 |
+| Surface runoff | 0.43 | 0.93 (net rain and snow) |
+| **Make-up, total** | **0.98** | **1.48** |
+| Recycled | 7.94 | 9.42 |
+
+River and groundwater agree. Runoff and recycle do not, probably because the
+definitions differ. Use **0.98 m³** as reported make-up. River withdrawal also
+varies: the same workbook shows 23.7 million m³ in 2023, 9.1 in 2024 and 4.4
+in 2025. A single year is not a typical value.
+
+## Energy per m³ of bitumen
+
+| Item, 2025 | Amount | GJ | Source |
+| --- | ---: | ---: | --- |
+| Natural gas burned | 66.9 m³ | 2.49 | [1, p. 32] |
+| Natural gas flared or wasted | 1.2 m³ | 0.04 | [1, p. 32] |
+| Diluent and froth solvent burned | 0.67 L | 0.03 | [1, pp. 31–32] |
+| Electricity used | 98.3 kWh | 0.35 | [1, p. 30] |
+| *of which purchased* | *65.9 kWh* | *0.24* | [1, p. 30] |
+| *of which generated on site* | *32.4 kWh* | *0.12* | [1, p. 30] |
+| Electricity exported | 0 | 0 | [1, p. 30] |
+| Mine fleet fuel | not reported | about 0.38 | Estimate below |
+
+- Gas is converted at 37.3 MJ/m³, an approximate general value [10], taken
+  here as a higher heating value (**ASSUMED**). The liquid fuels use the
+  factors for synthetic crude and naphtha in [10].
+- Gas used for on-site power is already in the gas row. Do not count it twice.
+- **Fleet fuel** is estimated from 26.4 kg of CO₂ (2024, next section), with
+  diesel at 86.5 wt% carbon, 840 kg/m³ (both **ASSUMED**) and 38.68 GJ/m³
+  [10].
+- **Heat check.** At 85% efficiency (**ASSUMED**) the burned gas could warm the
+  9.7 m³ of process water by about 52 °C. Power generation and froth treatment
+  also need heat, so the real rise is lower. Process temperatures are
+  **OPEN**.
+- **Steam-to-oil ratio does not apply** to boundary A.
+
+**Cogeneration is a site choice.** Fort Hills, another mine that reports no SCO
+production, used 81.1 m³ of gas in 2025, made 145 kWh and exported 54 kWh, all
+per m³ of delivered bitumen [1, pp. 24–26]. Model Kearl with no export and keep
+export as a variant.
+
+## Emissions per m³ of bitumen
+
+Reported for Kearl in **2024**, the latest year in the federal files [3, 4],
+and divided by 2024 deliveries of 16,580,128 m³.
+
+| Source category | CO₂, kg | CH₄, kg | CO₂e, kg |
+| --- | ---: | ---: | ---: |
+| Stationary combustion | 150.0 | 0.003 | 150.3 |
+| On-site transport | 26.4 | 0.001 | 26.7 |
+| Flaring | 2.4 | 0.009 | 2.7 |
+| Fugitive | 2.0 | 0.038 | 3.0 |
+| Other | 0.0 | 0.000 | 0.1 |
+| **Total** | **180.8** | **0.051** | **182.8** |
+
+The CO₂e values are those in the files, which weight CH₄ by 28 and N₂O by 265.
+The total for 2023 is 195.9 kg. Emissions from making purchased electricity
+have no category in the files and must come from a linked dataset. The files
+list CO₂ from biomass separately and leave it out of the total.
+
+- **Tailings pond CH₄ alone is OPEN.** The files give one fugitive figure and
+  do not split ponds from mine faces or other leaks. The method recorded for
+  2024 is emission factors, not measurement.
+- **Reported CH₄ may be low.** Aircraft measurements in 2013 found hourly CH₄
+  from five other oil sands facilities 48 ± 8% above the rate derived from
+  federal reports. Kearl was not one of the five [11]. No correction is
+  applied here.
+- **Fuel and CO₂ do not match fully.** The 67.8 m³ of gas burned in 2024 would
+  give 126 kg of CO₂ if it were pure methane, against 150 kg reported for
+  stationary combustion. Heavier gas components and the liquid fuels explain
+  part of the 24 kg. The rest is **OPEN**.
+- Volatile organics, sulphur compounds, dust, land use and seepage are
+  **not assessed**.
+
+## Follow-up boundaries
+
+Only the starting points are given here.
+
+**B. In situ (SAGD).** The commercial SAGD schemes in Alberta injected
+218.7 million m³ of steam, as reported, for 82.7 million m³ of bitumen in 2025.
+That is a **steam-to-oil ratio of 2.64**, calculated from daily rates in [12].
+Nonsaline water use for all in situ operations was 0.14 barrels per barrel of
+oil equivalent [13]. Choose one scheme, then source its gas, power, water
+treatment, diluent and CH₄. There is no ore and no tailings pond, so nothing
+from the mass or water balance above can be reused.
+
+**C. Upgrading.** Horizon processed 18.40 million m³ of bitumen in 2025. Per m³
+it reports 0.892 m³ of SCO, 209 kg of coke, 40.6 kg of sulphur and 43.7 m³ of
+purchased gas to further processing [1, pp. 10–13]. That gas is probably
+hydrogen feed (**ASSUMED**). Hydrogen demand, SCO density and sulphur, and
+the split of fuel between mine and upgrader are **OPEN**. The feed must be
+stated as dry bitumen, after any diluent is removed. Bitumen treated with
+paraffinic solvent has lost asphaltenes, so coke yields from another feed do
+not transfer.
+
+## Links to the library
+
+| Entry | Use |
+| --- | --- |
+| `utility-steam-ng-boiler` | Heat for process water. Kearl also generates power on site, which this entry would not cover |
+| `delayed-coking-1`, `hydrogen-1`, `sulfur-recovery-1` | Boundary C only. The coking entry models refinery vacuum residue, not bitumen |
+| `bitumen-supply` in `lci/open/fuels-supply.yaml` | Stands for road bitumen through a fuel oil proxy. **Do not replace it with this product**: mined bitumen in dilbit is a crude feedstock |
+| Pipeline diluent, paraffinic froth solvent | No suitable entry identified |
+
+The briefs on [visbreaking](1630-visbreaking.md),
+[solvent deasphalting](1631-solvent-deasphalting.md) and
+[residue hydroprocessing](1632-residue-hydroprocessing.md) are relevant to
+boundary C.
+
+## What a Tier 1 entry still needs
+
+1. Froth composition, solvent identity, solvent-to-bitumen ratio and
+   temperatures for one paraffinic plant.
+2. Slurry and separation temperatures, to replace the heat check with a heat
+   balance.
+3. The 9.1 million m³ water residual, and one definition of runoff and
+   recycle.
+4. Composition of the material reported as flared or wasted bitumen.
+5. Fleet fuel and overburden tonnage.
+6. Tailings pond CH₄ separate from other fugitive emissions, and the solvent
+   share that reaches the ponds.
+7. Measured density of the delivered bitumen, and the diluent composition.
+8. The source of the purchased electricity, and the missing stationary fuel.
+9. Flocculant and other chemical use in extraction and tailings treatment.
+
+## Source register
+
+All sources were accessed on 28 December 2026. Facts are restated in our own
+form. No table or figure is copied.
+
+| No. | Source | Read | Access and reuse |
+| --- | --- | --- | --- |
+| 1 | Alberta Energy Regulator (AER), ST39 mineable oil sands plant statistics: [2023](https://static.aer.ca/prd/documents/sts/ST39-2023.pdf), [2024](https://static.aer.ca/prd/documents/sts/ST39-2024.pdf), [2025](https://static.aer.ca/prd/documents/sts/ST39-2025.pdf) | Kearl and Fort Hills, all years. Horizon, 2025. Page numbers are for 2025 | AER copyright. Free [non-commercial reproduction](https://www.aer.ca/copyright-disclaimer) with the source named; commercial redistribution needs permission. Operator-reported. |
+| 2 | Imperial, [Kearl annual tailings management report 2025](https://static.aer.ca/prd/documents/data/tailings/Imperial-Kearl-Tailings-Management-Report-2025.pdf) | Pages 27–31 and parts of the text | Operator filing published by the AER. No open licence found. |
+| 3 | Environment and Climate Change Canada, [facility emissions by gas, 2004 to present](https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fgreenhouse-gas-reporting-program-ghgrp-facility-greenhouse-gas-ghg-data%2FPDGES-GHGRP-GHGEmissionsGES-2004-Present.csv) | Kearl, facility G10750, 2019–2024 | [Open Government Licence – Canada](https://catalogue.ec.gc.ca/geonetwork/srv/api/records/a8ba14b7-7f23-462a-bdbb-83b0ef629823). Contains information licensed under that licence. |
+| 4 | Same programme, [facility emissions by source, 2022 to present](https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fgreenhouse-gas-reporting-program-ghgrp-facility-greenhouse-gas-ghg-data%2FPDGES-GHGRP-GHGEmissionsSourcesGES-2022-Present.csv) | Kearl, 2022–2024 | As source 3 |
+| 5 | [Kearl Heavy Dilbit pool specification](https://www.crudemonitor.ca/files/specifications/KDB.pdf), as of 25 November 2026 | In full | Enbridge document, no open licence found. |
+| 6 | [US 8,114,274 B2](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8114274) | The density statement on page 7 | US patent. The USPTO describes patent text as typically free of copyright. |
+| 7 | AER, [decision 20180716A](https://static.aer.ca/prd/documents/decisions/2018/20180716A.pdf) on the Kearl tailings plan, 2018 | Pages 22 and 44 | As source 1 |
+| 8 | AER, [Directive 082](https://static.aer.ca/prd/documents/directives/Directive082.pdf), 2016 | Pages 1–5 | As source 1 |
+| 9 | AER, [2025 water use data](https://static.aer.ca/prd/documents/reports/2025WaterUseData.xlsx) | Oil sands mining sheet, Kearl | As source 1 |
+| 10 | Canada Energy Regulator, [conversion tables](https://apps.cer-rec.gc.ca/Conversion/conversion-tables.aspx) | Energy contents | Government web page, terms not checked. Approximate values. |
+| 11 | Baray et al., [Atmos. Chem. Phys. 18, 7361 (2018)](https://doi.org/10.5194/acp-18-7361-2018) | Abstract and sections 3.2–3.3, in part | CC BY 4.0 |
+| 12 | AER, [ST53 in situ production summary 2025](https://static.aer.ca/prd/documents/sts/ST53/ST53_2025.xls) | Bitumen and steam sheets, rows marked commercial SAGD | As source 1 |
+| 13 | AER, [water use performance](https://www.aer.ca/node/68), 2025 highlights | In full | As source 1 |
+
+**Set aside, no values used.** The
+[Suncor mining page](https://www.suncor.com/en-ca/what-we-do/oil-sands/mining)
+named in the issue refused access. A 2019 life-cycle report on Kearl, Horizon
+and two in situ projects is on a public funder's website, but its pages are
+marked confidential and not for citation. The Alberta open data portal, which
+holds a study of tailings pond emissions, also refused access. No encyclopedia
+or licensed inventory values are used.
