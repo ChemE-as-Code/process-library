@@ -27,7 +27,7 @@ Why this cut:
 
 - **Isophytol manufacture.** Isophytol (C20H40O) is a separate multistep terpenoid chain
   with no library coverage, and no source for it was collected for this brief.
-  On the screening balance below it is about 54 wt% of the input mass, so including it unevidenced
+  On the screening balance below it is about 53 wt% of the input mass, so including it unevidenced
   would dominate and mislead the inventory. It deserves its own candidate issue; this brief treats
   it as a purchased liquid of stated assay. The pinene/linalool interface noted in
   [1536-pinene-terpene-chemicals.md](1536-pinene-terpene-chemicals.md) is one possible upstream and
@@ -149,24 +149,31 @@ acetic acid 60.052, water 18.015, O2 31.999, H2 2.016.
 38.11 kg water and 127.03 kg acetic acid; both sides total 1165.14 kg (*calculated*).
 
 The scenario below applies the 97% of theory that (3) reports for pure vitamin E acetate on TMHQ
-(col. 7, Table 3, Example 4a — that figure already spans condensation *and* acetylation), the
-isophytol-to-TMHQ molar ratio of 1.04:1 implied by the Example 2 charge (*calculated* from
-1210 g isophytol and 600 g TMHQ, col. 5, lines 56–67) and the **ASSUMED** 1.15 mol anhydride per mol
+(col. 7, Table 3, Example 4a — that figure already spans condensation *and* acetylation), an
+**ASSUMED** isophytol-to-TMHQ molar ratio of 1.02:1 and an **ASSUMED** 1.15 mol anhydride per mol
 product. Every other split is **ASSUMED**.
+
+The 1.02:1 needs its basis stated. The Example 2 charge is 1210 g of isophytol of 98% purity and
+600 g of TMHQ of purity stated only as greater than 99% (3, col. 5, lines 56–67), so it fixes a
+*range*, not a value: on a 100% basis the charge is 1.0143 mol isophytol per mol TMHQ if the TMHQ
+is taken as pure, and 1.0246 if it is taken at the stated 99% floor (*calculated*). The ratio of
+the gross charge masses, 1.035, is not the molar ratio of the reagents and is not used. The 1.02:1
+adopted here sits inside that calculated range but is a chosen value, hence **ASSUMED**; the
+isophytol excess a plant would actually run is **OPEN**.
 
 | Stream | kg per t acetate | Basis |
 | --- | ---: | --- |
 | In, TMHQ (100% basis) | 331.89 | 97% of theory on TMHQ (3) |
-| In, isophytol (100% basis) | 672.52 | 1.04 mol/mol TMHQ (3) |
+| In, isophytol (100% basis) | 659.59 | **ASSUMED** 1.02 mol/mol TMHQ |
 | In, acetic anhydride | 248.34 | **ASSUMED** 1.15 mol/mol product |
 | Out, α-tocopheryl acetate | 1000.00 | Basis |
 | Out, reaction water | 38.11 | One mole per mole condensed |
 | Out, acetic acid | 127.03 | One mole per mole acetylated |
 | Out, recovered excess anhydride | 32.39 | **ASSUMED** fully recovered |
-| Out, heavy residue and losses | 55.22 | By difference; composition **OPEN** |
+| Out, heavy residue and losses | 42.29 | By difference; composition **OPEN** |
 
-Both sides total **1252.75 kg**. Carbon, hydrogen and oxygen close by construction because the
-residue is taken as the unconverted TMHQ (9.96 kg) and isophytol (45.27 kg) carried into it without
+Both sides total **1239.82 kg**. Carbon, hydrogen and oxygen close by construction because the
+residue is taken as the unconverted TMHQ (9.96 kg) and isophytol (32.33 kg) carried into it without
 further water loss — that is a placeholder, not a chemistry claim. The real residue contains
 by-products of the condensation; (3) reports distillation residues of 0.5 to 2.2% across its
 recycle series (col. 8, Table 4), which is not the same quantity as this lump. The zinc chloride and
