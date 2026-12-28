@@ -48,6 +48,22 @@ The order of stages 1–9 follows the plant [1, Figures 1–3, pp. B5–B7]. The
 
 ## Raw water
 
+Three things are kept apart here: the name of the metered plant's supply, the grade we set for the model, and one measured analysis.
+
+| Item | Value | Status |
+| --- | --- | --- |
+| Supply of the metered plant | "Industrial city water" [1, pp. B1 and B8] | Sourced name. The thesis gives no supplier, water source or quality standard: **OPEN** |
+| **Raw-water grade of the model** | **Municipal drinking water within Directive (EU) 2020/2184, Annex I** [13] | Grade and limits sourced; the choice is **ASSUMED** |
+| Design composition | The analysis below | Measured, one sample. Not a grade and not a limit |
+
+**Grade limits** that bear on this plant [13, Annex I, Parts B and C]: conductivity 2,500 µS/cm at 20 °C, pH 6.5–9.5, chloride 250, sulfate 250, sodium 200, nitrate 50, copper 2.0, fluoride 1.5 and boron 1.5 mg/L (2.4 mg/L in some regions).
+
+- **The grade is wide.** Water at these limits would be far saltier than the design composition. The balance on this page holds for the analysis, not for every water within the grade.
+- **The grade leaves gaps.** It sets no limit for hardness, silica or silt density index, and no number for organic carbon or turbidity. Inlet limits for these, and for free chlorine, are **OPEN**.
+- **Does the plant's supply meet the grade? OPEN.** The major ions, copper, fluoride and boron in the analysis are within the limits. The detection limit of 0.1 mg/L is too coarse to test lead, cadmium, antimony, nickel, chromium and manganese. Microbiology is not reported.
+
+### Measured inlet analysis
+
 The first model uses the analysis of the water that feeds the metered plant [1, Table 6-1, p. 147].
 
 | Property | Value | | Property | Value |
@@ -58,9 +74,10 @@ The first model uses the analysis of the water that feeds the metered plant [1, 
 | Magnesium | 6.9 mg/L | | Fluoride | 1 mg/L |
 | Sodium | 10 mg/L | | Alkalinity as CaCO₃ | 210 mg/L |
 | Potassium | 1.8 mg/L | | Silicon as Si | 3.2 mg/L |
-| Boron | below 0.5 mg/L | | Organic carbon, chlorine, solids | **OPEN** |
+| Boron | below 0.5 mg/L | | Copper, total | 1.7 mg/L |
+| Organic carbon | **OPEN** | | Free chlorine, solids | **OPEN** |
 
-- **Charge check** (*Calculated*). Cations sum to 5.69 meq/L and anions to 5.98 meq/L, a difference of −2.5% of their total.
+- **Charge check** (*Calculated*). Without copper, cations sum to 5.69 meq/L and anions to 5.98 meq/L, a difference of −2.5% of their total.
 - **Two samples, not one.** On the day of the flow snapshot, the derived feed conductivity was 411 µS/cm [1, p. B24]. Do not combine that salt load with the analysis above.
 - **Hard water.** At the snapshot's concentration factor of 3.39, the concentrate would hold about 315 mg/L calcium, 868 mg/L bicarbonate and 23 mg/L silica as SiO₂ (*Calculated*, with complete salt rejection ASSUMED). A scaling calculation is **OPEN**.
 
@@ -75,12 +92,28 @@ The first model uses the analysis of the water that feeds the metered plant [1, 
 | Dissolved oxygen | 10 µg/L | below 10 µg/L |
 | Total silica | 0.5 µg/L | below 0.3 µg/L |
 | Boron | 0.050 µg/L (50 ppt) | below 50 ppt |
-| Particles | Not used here | 1,000 per litre above the critical size of 12 nm |
+| Particles | 500 per litre above 0.05 µm, on-line | Another point and size; see [particles](#particles) |
 
 - **The points of measurement differ.** ASTM applies at the point of distribution. The roadmap sets silica at the point of connection, carbon, oxygen and particles at the tool entry, and boron at the point of process.
 - **ASTM calls its numbers guidelines**, and boron an operating signal for the ion-exchange beds. The current edition is the 2013 text reapproved in 2018. SEMI F63 is the sister guide; we did not read it.
-- **What is shown to be reached.** The metered plant reaches 17.8 MΩ·cm after its primary loop, and 18.2 MΩ·cm is given as typical for its supply [1, p. 232]. Carbon, boron, silica, oxygen and particles are not reported. That the proposed train meets this grade is **OPEN**.
+- **What is shown to be reached.** The metered plant reaches 17.8 MΩ·cm after its primary loop, and 18.2 MΩ·cm is given as typical for its supply [1, p. 232]. Carbon, boron, silica, oxygen and particles in the UPW are not reported. That the proposed train meets this grade is **OPEN**.
 - **Boron and silica are the test.** From the analytical limit of 0.5 mg/L, boron would have to fall by a factor of up to 10,000. Silica must fall by about 23,000 to reach the roadmap value (*Calculated*).
+
+### Particles
+
+**The delivery boundary is the outlet of the final UF, where UPW enters the distribution ring.** We take this as ASTM's point of distribution (**ASSUMED**). The ring, the tool connection and the point-of-use filters lie downstream.
+
+| Point | Requirement | Status |
+| --- | --- | --- |
+| Raw-water inlet | Particles, solids and silt density index | **OPEN**: neither limit nor measurement found |
+| **UPW delivery boundary** | **At most 500 particles per litre above 0.05 µm, measured on-line** | **Specification of this brief**: ASTM Type E-1.3 [6, Table 1] |
+| UPW delivery boundary, 0.05 µm and smaller | Count limit | **OPEN**: Type E-1.3 gives none |
+| Tool entry, outside the boundary | 1,000 per litre above the critical size, 12 nm in 2015 | Roadmap target [7, Table YE3, printed p. 8]. **Not a specification of this plant** |
+
+- **The two limits do not replace each other.** They differ in size and place. If counts rose with 1/d³, 500 per litre above 50 nm would mean about 36,000 above 12 nm (*Calculated*). The roadmap uses this rule for liquid chemicals and warns that a final filter can invalidate it [7, PDF p. 46]. So meeting Type E-1.3 does not show that the tool-entry target is met.
+- **Small particles can hardly be counted.** In 2015 the best counters reached 20 nm and detected only 2–5% of particles there [7, PDF p. 46].
+- **The roadmap is not fully consistent.** Its table sets the target at the tool entry; its note 26 also speaks of the point of process [7, PDF p. 27]. We follow the table.
+- **Performance is OPEN.** We have no particle count from the metered plant and no sourced retention for the UF.
 
 ## Water balance
 
@@ -245,10 +278,12 @@ The concentrate goes to the fab's acid waste neutralisation [1, Figure 1, p. B5]
 | Mixed-bed cycle, cleaning frequency and volumes | Set the regenerant and part of the effluent |
 | Boundary of the 9–10 kWh/m³ fab factor | More than twice our total |
 | Annual averages | The balance rests on one fifteen-minute snapshot |
-| Raw-water carbon, chlorine and solids | Set filter duty, fouling and bisulfite |
+| Supplier and quality standard of the plant's "industrial city water" | The raw-water grade is our choice until this is known |
+| Raw-water carbon, chlorine, solids and silt density index: limits and data | Set filter duty, fouling and bisulfite |
+| Particle limit at 0.05 µm and below at the delivery boundary; UF retention | Type E-1.3 stops at 0.05 µm; the tool-entry target cannot stand in |
 | Lifetimes of resin, membranes and lamps | Consumables and solid waste |
 
-**Next deliverable:** a block flow diagram with a stream table for water, salt, silica and boron. A person should first confirm the ASTM type and the raw water.
+**Next deliverable:** a block flow diagram with a stream table for water, salt, silica and boron. A person should first confirm the ASTM type and the raw-water grade.
 
 <details>
 <summary>Script for the calculated values</summary>
@@ -299,6 +334,7 @@ hco3, sio2, cf = 210*61.017/50.04, 3.2*60.083/28.085, city/r1
 print("E", cat, an, 100*(cat - an)/(cat + an), hco3, sio2, "CF", cf, "Ca", 93*cf, "HCO3", hco3*cf, "SiO2", sio2*cf)
 salts = 93 + 6.9 + 10 + 1.8 + 20 + 46 + 13 + hco3; print("  salts", salts, salts*ro, "silica factor", sio2*1000/0.3)
 print("F patent recovery", 0.8*0.9/(1 - 0.8*0.1), "hours", 160*8760)
+print("G particles above 12 nm if N ~ 1/d^3", 500*(50/12)**3)
 ```
 
 </details>
@@ -309,18 +345,19 @@ Read on 2026-12-28, in the parts named. Facts are restated in our own words; no 
 
 | No. | Source | Used | Reuse |
 | --- | --- | --- | --- |
-| 1 | Fitzsimons (2011), [A detailed study of desalination exergy models and their application to a semiconductor ultra-pure water plant](https://doras.dcu.ie/16388/), PhD thesis, Dublin City University | Printed pp. 10, 147, 232, B2–B27. Data of one unnamed plant | CC BY-NC-ND 3.0; facts only |
+| 1 | Fitzsimons (2011), [A detailed study of desalination exergy models and their application to a semiconductor ultra-pure water plant](https://doras.dcu.ie/16388/), PhD thesis, Dublin City University | Printed pp. 10, 147, 232, B1–B27. Data of one unnamed plant | CC BY-NC-ND 3.0; facts only |
 | 2 | [US 11,655,162 B2](https://patents.google.com/patent/US11655162B2/en), boron removal | Column 18, Example 1 | US patent text; facts only |
 | 3 | PUB Singapore, [Best Practice Guide in Water Efficiency, Wafer Fabrication and Semiconductor Sector](https://www.pub.gov.sg/Documents/Water_Efficiency_Wafer_Fabrication_Semiconductor_v2.pdf), read in the web.archive.org copy | Printed pp. 6, 9, 10 (Table 1) | Government guide, no open licence found; facts only |
 | 4 | Veolia, [STMicroelectronics case study, Singapore](https://campaign.veoliawatertechnologies.co.uk/en-gb/stmicroelectronics-upw-case-study-singapore) | Capacity and wafer size, as reported in #815; page not re-read | Producer claim, no open licence; scale evidence only |
 | 5 | [US 8,480,906 B2](https://patents.google.com/patent/US8480906B2/en), pure water manufacturing | Column 14, ll. 34–59; column 15, Example 1 | US patent text; facts only |
 | 6 | ASTM, [D5127-13 catalogue page](https://store.astm.org/d5127-13.html) | Scope and Table 1 as shown there; the paid document was not read. [2018 reapproval](https://store.astm.org/d5127-13r18.html) | Copyright ASTM; a few limits as facts only |
-| 7 | [ITRS 2.0 (2015), Yield Enhancement](https://www.semiconductors.org/wp-content/uploads/2018/06/5_2015-ITRS-2.0-Yield-Enhancement.pdf) | Table YE3, printed pp. 7–8; PDF p. 43 | Published openly, no open licence found; facts only |
+| 7 | [ITRS 2.0 (2015), Yield Enhancement](https://www.semiconductors.org/wp-content/uploads/2018/06/5_2015-ITRS-2.0-Yield-Enhancement.pdf) | Table YE3, printed pp. 7–8; PDF pp. 27, 43 and 46 | Published openly, no open licence found; facts only |
 | 8 | [Sustainability 18 (2026) 2663](https://doi.org/10.3390/su18052663), life cycle inventory of power semiconductors | Page 40 of 45 | CC BY 4.0 |
 | 9 | [Sustainable Chemistry 7 (2026) 8](https://doi.org/10.3390/suschem7010008), wet cleaning at imec | Page 11 | CC BY 4.0 |
 | 10 | [Water 16 (2024) 401](https://doi.org/10.3390/w16030401), EDI for petrochemical wastewater reuse | Page 11. A design estimate, not a running plant | CC BY 4.0 |
 | 11 | [Membranes 12 (2022) 170](https://doi.org/10.3390/membranes12020170), sulfites in RO plants | Pages 3 and 6. A review quoting other work | CC BY 4.0 |
 | 12 | US EPA (2022), [Electrical and Electronic Components, Detailed Study Report](https://www.epa.gov/system/files/documents/2023-01/11197_EEC%20Study%20Report_508.pdf) | Table 6, printed p. 14 | US government report; facts only |
+| 13 | [Directive (EU) 2020/2184](https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng), water for human consumption | Annex I, Parts B and C | EU legal text; limits as facts only |
 
 **Library values.** Backwash share, regenerant doses and rinse volume come from `processes/demineralised-water-1/DESIGN.md`, decisions D-003 and D-005. They are concept assumptions there too. Atomic masses in the script are rounded standard values.
 
