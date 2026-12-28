@@ -322,7 +322,7 @@ These points are engineering judgement for the later hazard study, not sourced f
 | Furnace | Droplet size, residence time, burner arrangement, pressure | 1000 °C, 2 mol% O2 wet, near atmospheric; no catalyst |
 | Converter | Bed temperatures, catalyst volume and life for about 9.8 % SO2 with CO2 present | the four-bed model of `sulfuric-acid-1` |
 | Separation order | Boiler, quench and scrubber, gas cooler, mist precipitator, drying tower, converter, two absorbers | weak-acid recycle open |
-| Properties | H2SO4–H2O with SO3 (electrolyte model), vapour pressure and heat of mixing; SO2 solubility in weak acid; gases as ideal | enthalpies above; water heats of formation in [9] |
+| Properties | H2SO4–H2O with SO3 (electrolyte model), vapour pressure and heat of mixing; SO2 solubility in weak acid; gases as ideal | enthalpies above; heats of formation of H2SO4 with water in [9] |
 | Utilities | Metered fuel, power, cooling, boiler feed water, steam export | fuel only, calculated |
 | Wastes | Weak-acid analysis and treatment; spent vanadium catalyst | 362 kg/t of 5.7 wt% acid |
 
@@ -349,7 +349,7 @@ A reconcentration brief, an inventory and a balanced flowsheet are separate late
 All sources were read on 2026-12-28. Only facts are used; no text, table or figure is copied. Public access to a patent
 does not mean a licence to operate.
 
-**Used for numbers**
+Source 8 is used for description only; the others supply numbers.
 
 1. [US 4,376,107 A](https://patents.google.com/patent/US4376107A/en) (1983), Table 1 and the operating description. Read in
    part. US patent publication. The composition serves a different process there: oxidation at 750 °C without splitting the acid.
@@ -365,6 +365,7 @@ does not mean a licence to operate.
    §§ 60.81–60.83, read in the Cornell Legal Information Institute copy. US government work. State rules may be stricter.
 7. [US 2,417,386 A](https://patents.google.com/patent/US2417386A/en) (1947), description. Machine-read text with scanning errors.
    US patent publication.
+8. [US 7,344,692 B2](https://patents.google.com/patent/US7344692B2/en) (2008), description. Read in part. US patent publication.
 9. Wagman et al., [NBS tables of chemical thermodynamic properties](https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf), J. Phys. Chem.
    Ref. Data 11, Suppl. 2 (1982), p. 2-58, heats of formation of H2SO4 with water. Used only to bound the heat of mixing.
    Reuse terms not checked; single facts only.
@@ -372,10 +373,6 @@ does not mean a licence to operate.
 11. [Cantera](https://cantera.org), file `nasa_gas.yaml`, BSD 3-clause licence: gas enthalpies from NASA polynomials.
 12. Várnai et al. (2021), Period. Polytech. Chem. Eng. 65(2), 243–250,
     [article page](https://pp.bme.hu/ch/article/view/15679). CC BY; simulation study. Read in part.
-
-**Used for description only**
-
-8. [US 7,344,692 B2](https://patents.google.com/patent/US7344692B2/en) (2008), description. Read in part. US patent publication.
 
 **Leads from the issue, not opened, no values used**
 
