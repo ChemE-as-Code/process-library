@@ -9,8 +9,9 @@ This is an unreviewed brief. No process ID is reserved, and tier, maturity and r
 - **Synthetic grit is the industrial product.** World output in 2025 was more than 15 billion ct, or 3,000 t, against 38 million ct, or 7.6 t, of natural industrial diamond (1).
 - **The reference case needs 1.9 kg of graphite and 1.9 kg of metal per kg of grit** at 50% conversion. At 30%, which a patent gives as the usual upper end, it needs 3.2 kg of each.
 - **Press electricity is uncertain by a factor of ten:** 43 kWh/kg for the figure used in a published life cycle study, and about 440 kWh/kg if the start-up pumps and cooling of a large press are added.
-- **The published acid use cannot close the balance.** It is about 9% of the acid needed to dissolve the metal once.
-- **Natural diamond needs 830–5,000 t of ore per kg** at the usual grades of 6 to 1 ct/t.
+- **Sulfuric acid use is not established.** Two scenarios are given: 0.29 kg/kg as published, and 3.2 kg/kg from stoichiometry if all the metal is dissolved once without acid recovery. Neither is a limit.
+- **Natural diamond needs 830–5,000 t of ore per kg** of rough, gem and industrial together, at the usual grades of 6 to 1 ct/t.
+- **No energy ranking of the two products is given.** Their electricity estimates cover different products and boundaries, and are [reported separately](#two-electricity-estimates-not-compared).
 
 ## Two products, one unit
 
@@ -85,7 +86,7 @@ The diamond compact (diamond powder sintered with cobalt) is a downstream produc
 | **Out:** metal to digestion and recovery | 1.85 | 3.12 |
 | **Total out** | **3.80** | **6.33** |
 
-**The solids close by construction**, because the unreacted graphite and the dissolved metal are found by difference. This does not test the inputs. Seeds, gaskets, containers and handling losses are left out. The balance of the digestion step does not close; see [below](#digestion).
+**The solids close by construction**, because the unreacted graphite and the dissolved metal are found by difference. This does not test the inputs. Seeds, gaskets, containers and handling losses are left out. The balance of the digestion step is still open; see [below](#digestion).
 
 **Two checks on the conversion:**
 
@@ -98,16 +99,17 @@ The diamond compact (diamond powder sintered with cobalt) is a downstream produc
 
 | Per kg of grit, reference case | Value | Basis |
 | --- | ---: | --- |
-| Sulfuric acid consumed, published | 0.29 kg | (4), citing a 2004 paper not read here |
+| Sulfuric acid, scenario A: published consumption | 0.29 kg | (4), citing a 2004 paper not read here |
 | Potassium dichromate consumed, published | 0.04 kg | Same |
-| Sulfuric acid to dissolve 1.85 kg of iron-nickel once | 3.2 kg | *Calculated*, as FeSO₄ and NiSO₄ |
-| Hydrogen released by that reaction | 0.066 kg, about 0.8 m³ at 25 °C | *Calculated* |
+| Sulfuric acid, scenario B: 1.85 kg of iron-nickel dissolved once, no acid recovery | 3.2 kg | *Calculated* stoichiometry, as FeSO₄ and NiSO₄ |
+| Hydrogen released in scenario B | 0.066 kg, about 0.8 m³ at 25 °C | *Calculated* |
 | Dichromate to oxidise 0.95 kg of graphite to CO₂ | 15.5 kg | *Calculated* |
 | Electrolysis instead of acid, at 7 V | 12 kWh | *Calculated*; cell voltage 6–8 V from (9), current efficiency 100% **ASSUMED** |
 
-- **The published acid figure can only be a make-up value.** It covers 9% of the metal. The source says that acids are largely recovered (4). Dissolving metal turns acid into sulfate, so recovery needs a step that splits the sulfate, such as electrolysis. That step and its energy are not described.
+- **Scenario A, published: 0.29 kg.** This is stoichiometrically enough for 9% of the metal. The source says that acids are largely recovered (4), so the figure may be a make-up value. Dissolving metal turns acid into sulfate, so such recovery would need a step that splits the sulfate, such as electrolysis. The source describes neither that step nor its energy.
+- **Scenario B, stoichiometric: 3.2 kg.** It assumes that sulfuric acid alone dissolves all the free metal, with no excess and no recovery. At 30% conversion the same assumptions give 5.4 kg (*calculated*).
+- **The scenarios are not limits on consumption.** Excess acid, side reactions and handling losses could raise the use above B. Better recovery, another acid or electrolysis could bring it below A. Actual consumption is **OPEN** until a plant balance is found.
 - **Most graphite must leave without oxidation.** The published dichromate covers 0.3% of it. A physical separation, by density or flotation, is therefore needed before the final cleaning. This is an inference; the step is **OPEN**.
-- **Use 0.29 and 3.2 kg as the limits** for sulfuric acid until a plant balance is found.
 - **Metal recovery is OPEN.** The study assumes that all of it is recycled and tests 85% (4). At 85%, 0.28 kg is lost, and make-up with the enclosed metal is 0.33 kg per kg of grit (*calculated*).
 
 ### Press electricity
@@ -154,7 +156,14 @@ The Jericho plant in Canada shows this sequence at 2,000 t/d. It ends with a cau
 
 All values are *calculated*. Karowe is the average of four quarters: 361,673 ct from 2.85 million t, without carats from old tailings. Electricity uses 15–20 kWh/t for processing hard ore; alluvial ore takes 6–10 kWh/t (10, Tables 15 and 16). Tonnes are recovered carats per tonne treated, so diamond lost to tailings is already included. Diesel for mining is extra. Company reports put total energy at 96 kWh/ct for ALROSA and 150 kWh/ct for De Beers (6).
 
-**First comparison.** At 1 ct/t, plant electricity is 75–100 MWh per kg of rough, against 0.04–0.44 MWh for the synthetic press. The gap of more than two orders of magnitude is wider than the uncertainty in either number. It is not a full comparison: anvils, graphite, diesel, allocation and the crushing yield are missing.
+### Two electricity estimates, not compared
+
+| Estimate | Value | Product | Included | Not included |
+| --- | ---: | --- | --- | --- |
+| Synthetic, press only | 43–440 kWh per kg of grit | Saw-type grit, 50/70 mesh, all grit counted as product | Press heating; pumps and cooling only in the high case | Purification and sizing power, anvils, graphite, metal |
+| Natural, ore processing at 1 ct/t | 75,000–100,000 kWh per kg of rough | Unsorted rough, gem and industrial together | Processing of hard ore | Diesel, allocation to industrial stones, crushing and sizing to grit |
+
+**These rows do not support a ratio, a difference or a ranking.** The products differ in grade and the boundaries do not match. A comparison needs three things first, all **OPEN**: data for natural grit of the same mesh fraction and strength class, including the yield from bort; an allocation between gem and industrial stones; and the same process steps on both sides.
 
 **Outside the natural boundary:** exploration, stripping, tailings dams, closure, cutting and polishing. A mine case would also need grade, stone size distribution, liberation size and gem share for one named deposit.
 
@@ -190,9 +199,9 @@ All values are *calculated*. Karowe is the average of four quarters: 361,673 ct 
 5. Gasket, container and heater mass per cycle.
 6. Split of the grit by size and strength, with a value or use for each fraction.
 7. The strength index and enclosed metal limit for the reference grade.
-8. For the natural route: price and share of industrial stones for one named mine, and the yield from bort to grit.
+8. For the natural route: price and share of industrial stones for one named mine, as a basis for allocation; and the yield from bort to grit of the same mesh fraction and strength class as the reference. Until then the two electricity estimates stay separate.
 
-**Next deliverable:** a batch block flow diagram with a table for one press cycle, tracking carbon, iron, nickel and sulfate separately. Points 1 and 2 should come first. Until then, report energy as a range and not as one value.
+**Next deliverable:** a batch block flow diagram with a table for one press cycle, tracking carbon, iron, nickel and sulfate separately. Points 1 and 2 should come first. Until then, report press electricity as a range and sulfuric acid as two scenarios, not as single values.
 
 ## Source register
 
