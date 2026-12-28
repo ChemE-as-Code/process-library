@@ -9,9 +9,10 @@ Numbers marked [n] come from the source register at the end. ASSUMED marks our o
 Numbers without either mark are calculated on this page.
 
 **Why the acid and not the ester.** Every ester on this route starts from the acid, and so do the
-malonates (#1076). The open sources also give yields for cyanation and for acid recovery, while the
-ethyl ester has only a laboratory yield. The cost of this choice is a harder product: the acid
-decomposes on heating, so many plants may prefer to use it as a solution.
+malonates (#1076). The open sources also give yields for acid recovery and for cyanation, the latter
+with cyanide made in place from HCN and NaOH, while the ethyl ester has only a laboratory yield. The
+cost of this choice is a harder product: the acid decomposes on heating, so many plants may prefer to
+use it as a solution.
 
 ## Proposed basis
 
@@ -33,10 +34,10 @@ before the recovery section. Never compare these per tonne of solution.
 
 | Route | For | Against | Decision |
 |---|---|---|---|
-| Chloroacetate + NaCN, then acid extraction | cyanation yield 96–98 % in one patent [5]; acid recovered at about 95 % [1] | solvent loop; salt brine carries organics and cyanide | **reference** |
+| Chloroacetate + NaCN, then acid extraction | purchased solid NaCN, so no HCN feed; acid recovered at about 95 % [1] | no cyanation yield found for purchased NaCN: 96–98 % is ASSUMED, transferred from the HCN/NaOH route [5]; solvent loop; salt brine carries organics and cyanide | **reference** |
 | Same front end, evaporation with salt removal | no solvent; steam use is published [4] | hot, salty acid; product is a 65–71 % solution | main alternative; suits captive use |
 | Same front end, chromatography on resin [6] | small-scale recovery of 96.6–99.2 % in the examples read | dilute product still needs evaporation | watch only |
-| HCN and NaOH fed in place of NaCN [5] | skips solid NaCN | HCN inventory on site | variant for an HCN site |
+| HCN and NaOH fed in place of NaCN [5] | skips solid NaCN; reported cyanation yield 96–98 %, with 1–2 % glycolate at 2–5 % cyanide excess [5] | HCN inventory on site | variant for an HCN site |
 | Cyanohydrin as cyanide source [2] | 91–94 % acid yield | ketone by-product to recover | not selected |
 | Ester first, then cyanation [7] | fewer steps and less salt | older versions report about 85 % selectivity at 50 % conversion; #1648 names a cyanosuccinate by-product | alternative for an ester-only plant |
 | Hydrolysis of a cyanoacetic ester [8] | 96.5 % yield, 97 % purity | needs the ester first | purification option only |
@@ -95,19 +96,23 @@ Esterify     NCCH2COOH + C2H5OH -> NCCH2COOC2H5 + H2O       (follow-on)
 - **Decarboxylation** of the hot acid: `NCCH2COOH -> CH3CN + CO2`.
 - **HCN polymerisation** to dark solids [5].
 
-Basis of the loss case:
+Basis of the loss case. **The three cyanation figures are transferred, not reported for our route.**
+Source [5] gives the 96–98 % yield, the 1–2 % glycolate and the 2–5 % cyanide excess for a continuous
+process that makes the NaCN in place from HCN and NaOH, held within 0.5 % of equimolar. Using them for
+purchased NaCN is ASSUMED. They may be optimistic: the same patent says that NaCN carrying excess
+caustic gives more glycolate and a lower yield.
 
 | Quantity | Value | Status |
 |---|---|---|
-| Cyanate yield on chloroacetate | 97 % | middle of 96–98 % [5] |
-| Glycolate | 1.5 % of chloroacetate | middle of 1–2 % [5] |
+| Cyanate yield on chloroacetate | 97 % | ASSUMED for purchased NaCN; middle of 96–98 % reported for HCN/NaOH [5] |
+| Glycolate | 1.5 % of chloroacetate | ASSUMED for purchased NaCN; middle of 1–2 % reported for HCN/NaOH [5] |
 | Chloroacetate left over | 1.5 % | closes the balance, ASSUMED |
-| Cyanide excess | 5 % | upper end of the 2–5 % range [5] |
+| Cyanide excess | 5 % | ASSUMED for purchased NaCN; upper end of 2–5 % reported for HCN/NaOH [5] |
 | Acid recovery after acidification | 95 % | [1], extraction and concentration |
-| Overall yield on chloroacetic acid | 92.2 % | product of the above |
+| Overall yield on chloroacetic acid | 92.2 % | product of the above; rests on the ASSUMED cyanate yield |
 
-The two patents describe different plants, so the combined 92.2 % is an estimate. Malonic acid and
-acetonitrile are set to zero because no rate was found.
+The two patents describe different plants and [5] a different cyanide feed, so the combined 92.2 % is
+an estimate. Malonic acid and acetonitrile are set to zero because no rate was found.
 
 Molar masses in g/mol, from abridged standard atomic weights H 1.008, C 12.011, N 14.007, O 15.999,
 Na 22.990 and Cl 35.45 [11]: cyanoacetic acid 85.062, chloroacetic acid 94.494, NaCN 49.008,
@@ -179,8 +184,8 @@ print([1000/ester*m for m in (caa, 2*C + 6*H + O, w)])
 
 **1. Unused cyanide sets the safety case.** All cyanide not built into the product leaves as HCN
 once the liquor is acidified: 27.6 kg/t, or 17 kg/h at our capacity. Of this, 17.2 kg/t comes from
-the 5 % excess and 10.3 kg/t from incomplete cyanation. At 2 % excess the total falls to
-17.2 kg/t if the yield holds, which is unproven. Acidification therefore needs closed equipment,
+the 5 % excess and 10.3 kg/t from incomplete cyanation, both ASSUMED for purchased NaCN. At
+2 % excess the total falls to 17.2 kg/t if the yield holds, which is unproven. Acidification therefore needs closed equipment,
 separated acid and cyanide storage, HCN detection and treated vents. The European reference document
 for organic fine chemicals gives 1 mg/m³ or 3 g/h as HCN for exhaust gas [13].
 
@@ -217,6 +222,7 @@ model for the ketone–water azeotrope; an electrolyte model for HCN over the br
 
 | Missing | Why it matters |
 |---|---|
+| Cyanation yield, glycolate and cyanide excess with purchased NaCN | loss case uses HCN/NaOH figures [5] |
 | Kinetics of cyanation against glycolate formation | cyanide excess and HCN load |
 | Distribution of the acid between ketone and NaCl brine | stages and solvent flow |
 | Rates of hydrolysis and decarboxylation | temperature limits and two missing by-products |
@@ -254,7 +260,7 @@ and the Chinese ones in machine translation.
 | 2 | [US 4,222,956](https://patents.google.com/patent/US4222956A/en), cyanohydrin route, Description and Examples 1–3 | full | facts only |
 | 3 | Zulmansyah and Kurniawan (2018), [plant design study](https://etd.repository.ugm.ac.id/home/detail_pencarian_downloadfiles/211814), Universitas Gadjah Mada, abstract | part | no licence seen; facts only |
 | 4 | [CN 102336685 B](https://patents.google.com/patent/CN102336685B/en), continuous dehydration, Description and three examples | full | facts only |
-| 5 | [US 3,375,268](https://patents.google.com/patent/US3375268A/en), continuous cyanation, Description and Examples 1–2 | full | facts only |
+| 5 | [US 3,375,268](https://patents.google.com/patent/US3375268A/en), continuous cyanation with HCN and NaOH, Description and Examples 1–2 | full | facts only |
 | 6 | [CN 105481717 A](https://patents.google.com/patent/CN105481717A/en), chromatographic separation, Examples 1–4 | part | facts only |
 | 7 | [US 6,130,347](https://patents.google.com/patent/US6130347A/en), cyanation of chloroacetic esters, Background | part | facts only |
 | 8 | [US 3,723,499](https://patents.google.com/patent/US3723499A/en), acid from its esters, Description and example | full | facts only |
