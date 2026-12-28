@@ -83,10 +83,16 @@ omits those reactions. Total non-alloy material by difference is
 29250 − 11000 = 18250 kg/batch across all residues before ancillary
 inputs or air exchange. Do not equate that difference to measured slag.
 
+The assigned Al₂O₃ totals about 9.69 t/batch (4.56044 × 102/48).
+At the typical 48 % Al₂O₃ in slag [A, Table IX], this implies about
+20.2 t of slag (9.69/0.48), exceeding the 18.25 t available for all
+non-alloy material. The typical slag assay therefore does not reconcile
+with the nominal batch.
+
 ## Outlets and library interfaces
 
-A reports Th and U oxides entering slag and only trace Nb₂O₅ in slag
-[pp. 131–132, Table IX]. Keep slag separate for potential natural
+A reports typical assays of 2–3 % ThO₂ in concentrate [Table VIII]
+and 2 % ThO₂, 0.05 % U₃O₈ and only trace Nb₂O₅ in slag [Table IX]. Keep slag separate for potential natural
 radioactivity assessment. Activity, disposal requirements, collected dust
 mass and recycle, stack losses, metal entrainment and spent lining/sand
 destinations are OPEN. The loss column pools unresolved material across
@@ -95,8 +101,16 @@ these outlets. A zero assigned to slag does not assert an analytical zero.
 Checked the process manifests for `aluminium-1` (primary `product:INGOT`,
 powder conversion OPEN), `lime-1` (`product:quicklime`) and
 `ferromolybdenum-1` (comparable batch thermite design with a different
-reductant mix). Checked `lci/open/ferroalloys.yaml` and found no FeNb
-activity. Apply [system model §2](../system-model.md#2-multi-functionality)
+reductant mix).
+
+`lci/open/metals-alloys.yaml` contains two screening datasets.
+`niobium` is per kg of contained Nb. `ferroniobium` is per kg of alloy,
+not per kg of contained Nb (8.3 kg CO₂-eq/kg alloy, climate change only,
+Nuss and Eckelman 2014, Table S38). To compare `ferroniobium` with this
+brief’s functional unit, use 1.515 t alloy/t contained Nb (about 65–66 % Nb),
+giving 8.3 × 1.515 ≈ 12.6 t CO₂-eq/t contained Nb.
+
+Apply [system model §2](../system-model.md#2-multi-functionality)
 as `single-output`. Contained Nb measures the same alloy product.
 ASSUMED no saleable residues, allocation or avoided-product credits.
 
