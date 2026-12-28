@@ -10,7 +10,7 @@ under #174. No process ID is reserved. Calculation maturity and review are
 | --- | --- |
 | Route | Continuous, uncatalysed esterification of terephthalic acid with excess methanol in a low-pressure bubble column, then distillation (the Eastman type) |
 | Acid | **Purified terephthalic acid, purchased** at the battery limit, linked to `terephthalic-acid-1`. It is not made on site |
-| Product | Molten fibre-grade dimethyl terephthalate (DMT) |
+| Product | Molten fibre-grade dimethyl terephthalate (DMT): less than 100 ppm total impurities, isomers included [6] |
 | Methanol | Make-up from `methanol-1`; the excess is refined and recycled inside the boundary |
 | Variant | Crude acid from an oxidation unit next door, as the documented plants did |
 | Not selected | Witten process from p-xylene |
@@ -70,16 +70,34 @@ to deliver crude acid as a second product, which it does not do now.
 | Assay | 99.95 % DMT and 0.05 % methanol in a Kingsport product tank | [1, p. A-143] |
 | Acidity | About 0.005 % as terephthalic acid | [2, col. 7 l. 70–72] |
 | Crystallisation point | 140.1–140.4 °C; the same patent gives 141.6 °C as the melting point | [2, col. 7 l. 70–71, col. 9 l. 10] |
-| Fibre grade, Witten definition | All impurities, isomers included, below 100 ppm | [6, col. 1 l. 62–65] |
+| Fibre grade | All impurities, isomers included, below 100 ppm | [6, col. 1 l. 62–65] |
+| Witten crude DMT after distillation | 97–99.9 % | [6, col. 1 l. 49–50] |
+| Witten DMT after a second recrystallisation | Typically above 99.995 wt% | [6, col. 4 l. 42–47] |
 
-The acidity equals an acid number of **0.034 mg KOH/g** (calculated: 0.05 mg acid
-per g × 2 × 56.106 / 166.132). The product of [2] was reported fit for polyester as made.
+**Reference specification:** less than **100 ppm (0.01 wt%) total impurities**, isomers
+included, hence more than **99.99 wt% DMT**, delivered molten. This is the only fibre-grade
+definition found in the sources read. **ASSUMED:** the ppm are by weight, and methanol,
+xylene and acids count towards the total.
 
-**Proposed specification (ASSUMED):** at least 99.95 wt% DMT, acid number at most
-0.034 mg KOH/g, delivered molten. The stricter 100 ppm limit is a target to test, not a
-claim: no source read shows that distillation alone reaches it. Dimethyl
-isophthalate is the main doubt, since it comes from isophthalic acid in the feed.
-Colour, aldehyde and isomer limits of a current sales specification are **OPEN**.
+**The Eastman evidence does not show this grade.**
+
+- The Kingsport tank assay has 500 ppm methanol alone, five times the limit.
+- The acidity in [2] is 50 ppm as terephthalic acid, an acid number of 0.034 mg KOH/g
+  (calculated: 0.05 mg acid per g × 2 × 56.106 / 166.132). If all of it were monomethyl
+  terephthalate, it would be 108 ppm and use up the limit by itself. The patent reports that this
+  DMT was fit for making polyesters, but does not call it fibre grade or give total impurities.
+
+An acid number at the 100 ppm limit is at most 0.031 mg KOH/g if the acid is all monomethyl
+ester (calculated). It is a check, not a second specification.
+
+**Whether distillation alone reaches the specification is OPEN.** No source read shows it.
+Dimethyl isophthalate is the main doubt: without any separation, about 100 ppm isophthalic
+acid in the feed would already give 100 ppm of it (calculated), and `terephthalic-acid-1`
+states no isophthalic acid content. That entry's 70 ppm p-toluic acid would likewise give
+about 66 ppm methyl p-toluate if none were removed, which leaves little room for the rest. If
+distillation falls short, recrystallisation from methanol is added; the specification is not relaxed.
+Colour and the individual aldehyde and isomer limits of a current sales specification are
+**OPEN**.
 
 ## Process steps
 
@@ -114,7 +132,8 @@ a start-up charge or a different column split. This is **OPEN**.
 
 **Crystallisation is not in the reference case.** It belongs to the Witten train, and
 to a historical acid-esterification plant (Amoco, Decatur) that filtered and recrystallised
-[1, Figure II-6, p. 24]. It is the fallback if the isomer limit is missed.
+[1, Figure II-6, p. 24]. It is the fallback if distillation misses the 100 ppm
+limit.
 
 ## Plant balance to reproduce
 
@@ -173,7 +192,8 @@ impurity: the two purged esters account for 8.6 of the 10.1 kg/t.
 
 Calculated for this brief with the library's molar masses. **ASSUMED:** dimethyl ether,
 methanol vents, xylene loss and sludge as at Kingsport; sludge counted as DMT; pure
-acid, hence no aldehyde, p-toluate, methyl acetate or acetaldehyde.
+acid, hence no aldehyde, p-toluate, methyl acetate or acetaldehyde. DMT is counted as pure; the
+specification allows less than 0.1 kg/t of impurities, which is within the rounding.
 
 | kg per t DMT | In | Out |
 | --- | ---: | ---: |
@@ -244,6 +264,8 @@ the library is the molar mass, 194.186 g/mol.
   is not developed.
 - **Phase equilibrium.** Methanol, water, xylene and DMT, including the liquid–liquid
   split; monoester and DMT at vacuum; DMT with dimethyl isophthalate.
+- **Product purity.** Whether distillation alone gives less than 100 ppm total impurities, and
+  the isophthalic acid content of the purchased acid.
 - **Purified-acid effects.** Xylene-column freezing, need for the aldehyde
   purge, sludge rate and ester colour.
 - **Current practice.** Operating plants, their routes and a present-day specification. The
@@ -259,7 +281,8 @@ After review, draw a **block flow diagram**: slurry, reactor, methanol column, m
 refining, xylene column, product column, monoester reactor, residue and vent oxidiser. Then
 make a **process flow diagram** with three recycles (methanol, xylene, monoester) solved
 as tears. First reproduce the Kingsport balance with crude acid, then switch
-to purified acid. Energy and equipment sizes follow once property data are sourced.
+to purified acid and test the product against the 100 ppm limit. Energy and equipment sizes
+follow once property data are sourced.
 
 ## Source register
 
