@@ -13,7 +13,9 @@ operation. Both need an acid recovery balance. Batch inventories would need
 averaging over complete cycles for comparison with continuous flows. The minor
 sulfate-free alternative uses nitric acid and magnesium nitrate and recycles
 the salt solution [U]. It would need separate evidence for salt losses and
-water removal. Keep it outside the reference inventory.
+water removal. Magnesium nitrate rectification in `nitric-acid-concentrated-1`
+is an analogue for the salt loop only. Keep the sulfate-free variant outside
+the reference inventory.
 
 Neither `coverage.yaml` nor `REFERENCE.md` lists cellulose nitrate under either
 name. On the issue descriptions supplied with #1469, #899 groups cellulose
@@ -24,9 +26,12 @@ esters, #731 concerns acetate, #898 concerns the cellulose feed and closed
 
 Count one tonne of wetted fibrous product at dispatch. **ASSUMED** reference
 case for comparison in the EU, with annual capacity and site unknown.
-Select Synthesia E 24 viscosity grade with 30 mass % ethanol [S]. Use the
-supplier's grade designation pending confirmation of the viscosity test
-and acceptance limits. **ASSUMED** 12.0 mass % nitrogen on polymer solids
+Select Synthesia E 24 with nominal 30 mass % ethanol. Synthesia specifies
+350–450 mPa·s for a 24% solution of cellulose nitrate in 95% acetone.
+The 30% grade allows 28–32% wetting agent and at most 5% water. Moisture
+must remain at or above 25% during transport and storage [S].
+
+**ASSUMED** 12.0 mass % nitrogen on polymer solids
 within the published E range of 11.8–12.3% [S]. Acid composition controls
 nitrogen content, while pulp choice and boiling affect viscosity [U].
 The corresponding acid composition is unknown. A product assay alone cannot
@@ -37,8 +42,9 @@ specify it.
   purity, chain length, acid assays and reagent specification remain open.
 - Include nitration, spent-acid separation and regeneration, and absorption
   of nitrous gases to return nitric acid. Track residual NOx at the vent [U].
-- Include stabilisation by boiling in water to remove residual acidity and
-  reduce the risk of decomposition, and boiling for viscosity adjustment [U].
+- Include boiling in water for stabilisation and viscosity adjustment [U].
+  **Unsourced rationale for stabilisation** — removal of residual acidity
+  to reduce the risk of decomposition.
   Include dewatering, alcohol displacement and solvent recovery. A water-wetted
   sale would bypass alcohol displacement and require its own product basis.
 - Include neutralisation of acidic wash and purge waters [U]. Report nitrate
@@ -56,6 +62,7 @@ does not establish safe handling conditions.
 
 **ASSUMED** pure cellulose equivalent, complete retention of the cellulose
 backbone, no side reactions or losses, and ethanol as the only retained liquid.
+This assumption excludes the up to 5% water allowed by [S].
 Dry mass here is an accounting quantity. For mean substitution x per
 anhydroglucose unit, atom conservation gives
 
@@ -94,8 +101,11 @@ candidates. See `coverage.yaml` and the respective process design notes.
 - Confirmed `sulfuric-acid-1` is a candidate for makeup. Confirmed `oleum-1`
   is conditional on a demonstrated regeneration requirement and excluded
   from the base inputs.
-- Confirmed `kraft-pulp-1` supplies market kraft pulp. Its specification
-  does not establish dissolving-grade purity. `viscose-staple-1` is a brief
+- [Open coverage](../open-coverage.md) lists nitrocellulose under cellulose
+  derivatives and proposes cellulose from `kraft-pulp-1` as a proxy for
+  dissolving pulp. The process supplies market kraft pulp. Using it as an
+  inventory proxy does not establish dissolving-grade purity.
+  `viscose-staple-1` is a brief
   consuming dissolving pulp and provides no production coverage for that feed.
 - Review absorption in `nitric-acid-1` and acid recovery in `nitrobenzene-1`
   as operation analogues. Fibre separation needs independent evidence.
@@ -125,8 +135,8 @@ No balanced PFD or 3D work is authorised by this brief.
   effluent scope above rely on that discovery summary. Full text not
   independently checked here. No design values taken from the chapter.
 - **[S]** [Synthesia, Industrial nitrocellulose](https://www.nitrocellulose.cz/en/industrial-nitrocellulose/),
-  public E-type product listing, nitrogen, viscosity designation and wetting
-  options reviewed on the supplier page. Product benchmark only.
+  public E-type listing, nitrogen, viscosity test, wetting agent and water
+  limits, and minimum moisture for transport and storage. Product benchmark only.
 - **[H]** [NOAA CAMEO Chemicals, Nitrocellulose with alcohol](https://cameochemicals.noaa.gov/chemical/12089),
   public hazard and reactivity excerpts reviewed for dry-out risk.
   Confirm the actual grade against its supplier safety data sheet.
