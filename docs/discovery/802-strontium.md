@@ -28,8 +28,10 @@ Four findings matter most:
   Only 53% of the strontium in the ore reaches the product in this base case.
 - **Barium decides whether the grade is met.** With 4.5% BaSO₄ in the concentrate, at least two thirds
   of the barium must be kept out of the product.
-- **Every tonne of carbonate releases 226 kg of H₂S**, whatever the yield. Sulfur recovery is part of the
-  plant, not an option.
+- **On the black-ash route with CO₂, each tonne of product at 98% SrCO₃ releases 226 kg of H₂S**
+  (*calculated*: 6.638 kmol × 34.08 kg/kmol). The strontium yield does not change this figure; the
+  product grade does. Sulfur recovery is part of this plant, not an option. The soda-ash variants put the
+  sulfur into Na₂S or Na₂SO₄ solution instead.
 - **The source of the CO₂ matters.** Kiln gas could supply the carbon, but its nitrogen would dilute the
   H₂S for the Claus unit.
 
@@ -246,19 +248,25 @@ CO₂ −94.051 [14, p. 106], H₂S −4.93 [14, p. 47], liquid water −68.315 
 | Calcine heated by 1,075 K | SrS 391, SrSO₄ 98, other minerals 114 | 603 |
 | **Useful kiln heat** | | **2,194** |
 | Kiln fuel at 50% thermal efficiency | 2,194 / 0.50 | 4,390 |
-| of which excess coke, if fully burnt | 89.7 kg C × 32.8 MJ/kg | 2,940 |
+| of which excess coke, if fully burnt | 89.7 kg C × 32.8 MJ/kg, from the CO₂ value above | 2,940 |
 | of which natural gas, by difference | | 1,450 |
 | Carbonation, heat released | 6.638 kmol × 108.2 MJ/kmol | −718 |
+| Drying heat | Water 649, solids 44; steps below | 693 |
 | Drying fuel | 693 / 0.60 | 1,150 |
 
 - **ASSUMED:** kiln efficiency 50%; heat capacities of 0.6 kJ/(kg K) for SrSO₄ and 1.0 for the other minerals;
   no heat recovery from calcine or flue gas; coke ash left out of the calcine heat (about 30 MJ);
-  250 kg of water in the carbonate cake; dryer efficiency 60%.
+  250 kg of water in the carbonate cake; dryer efficiency 60%. The kiln heats from 25 to 1,100 °C.
   The SrS heat capacity is the 25 °C value [13, p. 65], so the calcine heat is a low estimate.
-- **Drying:** 250 kg × (4.18 × 80 + 2,260) kJ/kg for the water plus 44 MJ for the solids gives 693 MJ.
+- **Drying, solids:** the heat capacity of SrCO₃ at 25 °C is 19.46 cal/(mol K) [13, p. 70]. So
+  19.46 × 4.184 / 147.63 = 0.552 kJ/(kg K), and 1,000 kg × 0.552 × 80 K = **44 MJ**. **ASSUMED:** heating by
+  80 K, from 25 to 105 °C; a constant heat capacity; the 20 kg of impurities behave like SrCO₃.
+- **Drying, water:** 250 kg × (4.18 × 80 + 2,260) kJ/kg = 649 MJ. **ASSUMED:** the same 80 K; rounded values
+  of 4.18 kJ/(kg K) for liquid water and 2,260 kJ/kg for evaporation.
 - **Range:** kiln efficiencies of 40 and 60% give 5,480 and 3,660 MJ of fuel, including the excess coke.
-- **Leaching:** heating 4,500 kg of water from 25 to 90 °C takes 1,220 MJ. Hot calcine and returned liquor
-  can supply part of it. The net steam demand is **OPEN**.
+- **Leaching:** 4,500 kg of water is the 5,300 kg of liquor less its SrS. Heating it from 25 to 90 °C at
+  4.18 kJ/(kg K) (**ASSUMED**) takes 1,220 MJ. Hot calcine and returned liquor can
+  supply part of it. The net steam demand is **OPEN**.
 - **Electricity is OPEN** for every step. No metered value for a carbonate plant was found.
 
 **Direct CO₂** from the kiln is 1,070 kg per tonne: 657 from the reduction, 329 from the excess coke and 81
@@ -337,8 +345,8 @@ Follow [system model section 2](../system-model.md#2-multi-functionality).
 
 **Not assessed.** Points for the review:
 
-- **H₂S.** At 10,000 t/year the plant makes 283 kg/h (*calculated*). The US process-safety threshold is 1,500 lb
-  [17], about 2.4 h of production. The US workplace ceiling is 20 ppm, with a separate short peak limit
+- **H₂S.** On the CO₂ route at 98% SrCO₃, 10,000 t/year over 8,000 h makes 283 kg/h (*calculated*). The US
+  process-safety threshold is 1,500 lb [17], about 2.4 h of production. The US workplace ceiling is 20 ppm, with a separate short peak limit
   [18, Table Z-2].
 - **Sulfide liquor and residue.** Both can release H₂S on contact with acid. Acid washing of concentrate
   must stay separate from them.
