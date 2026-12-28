@@ -18,9 +18,7 @@ pure n-propyl acetate make-up (**ASSUMED** purity).
 
 1. Include preconcentration in the water recovery column. It takes fresh feed and the
    aqueous decanter return together, draws water as liquid bottoms and sends near-azeotropic
-   vapour to the dehydration column. The combined feed matters because fresh feed alone
-   is on the alcohol-rich side of the binary azeotrope. Check that the return supplies
-   enough water to put the combined feed on the water-rich side before accepting this split.
+   vapour to the dehydration column.
 2. Draw dry n-propanol as liquid bottoms from the dehydration column. Totally condense
    its overhead and decant at **354.27 K**, the common outlet temperature in Wyczesany,
    Table 6 (fitted NRTL ester case). This gives a hot recycle with a published phase-split
@@ -44,11 +42,14 @@ neither layer.
 
 Keep the ester as the reference case because measured ternary equilibrium and a
 two-column simulation with a decanter check are available for this exact operation.
-Pla-Franco proposes three columns. Combining preconcentration and aqueous recovery
-avoids a dedicated third tower on this feed basis, subject to recycle closure.
-Di-n-propyl ether merits a follow-up if heat consumption drives selection.
-Wyczesany (§5, Table 7) found lower energy requirements with that ether than with
-the ester. This choice establishes a comparison case without claiming an energy optimum.
+Pla-Franco proposes three columns. **Calculated check** using Wyczesany (2017),
+Table 6, explains why two suffice in the published case. Fresh feed alone is
+alcohol-rich, but aqueous stream 6 returns 62.65 kmol/h with mole fractions
+0.9730 water and 0.0189 n-propanol. The combined n-propanol mole fraction is
+(50 + 62.65 × 0.0189) / (100 + 62.65) ≈ **0.315**, below the binary azeotrope
+at 0.432. This water-rich feed lets the water recovery column also preconcentrate
+the alcohol, eliminating a separate tower.
+
 Pressure swing remains separate under [#2034](https://github.com/ChemE-as-Code/process-library/issues/2034).
 
 ## Overall balance — calculated
@@ -68,7 +69,18 @@ balancing lost alcohol by the mass of impurities). Thus each tonne takes
 - Water draw contains 299.63 kg water, 0.30 kg alcohol and 0.10 kg ester,
   giving **300.03 kg**. Total input and output each equal 1,300.03 kg rounded.
 
-Energy duty is **OPEN** pending a closed recycle at the specified impurity limits.
+## Reboiler duty
+
+Wyczesany (2017), Tables 6–7, gives a **published screening value** for n-propyl
+acetate on the same 100 kmol/h equimolar feed. The simulation uses 99.9 mol%
+bottoms purities and 10 stages in column 1 and 28 in column 2. Reboiler duties
+are 3,149.5 and 5,972.9 MJ/h respectively, totalling **9,122.4 MJ/h**.
+On the assumed product basis, the **calculated** specific duty is
+9.1224 GJ/h ÷ 3.005 t/h ≈ **3.04 GJ/t** of dry-grade bottoms.
+
+Table 7 reports lower total duties for di-n-propyl ether (first solution,
+**7,292.1 MJ/h**) and isooctane (**7,412.5 MJ/h**). Duty at this brief’s
+individual impurity limits remains **OPEN** pending recycle closure in the library model.
 
 ## Reading and reuse
 
@@ -98,5 +110,5 @@ None supplies this alcohol separation.
 Next deliver a **balanced PFD**. Confirm the customer water specification and
 allowable ester carryover, quantify ester hydrolysis and entrainer losses, and
 validate one parameter set against both vapour–liquid and liquid–liquid equilibrium
-including the hot decanter tie line. Recheck both bottoms and the need for separate
-preconcentration when the recycles close.
+including the hot decanter tie line. After closing the library model’s recycles, recheck
+both bottoms and confirm that the combined feed remains water-rich.
