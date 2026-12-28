@@ -33,7 +33,7 @@ Calculated gross bar mass is 104.895 / 0.9965 ≈ 105.263 kg, leaving about 0.26
 ### Inputs and residual streams
 
 - **Sampling melt.** R (pp. 619, 621) gives 70 kW for 20–25 minutes. Calculated at constant power this is 23.3–29.2 kWh per lot, or 0.222–0.278 kWh per kg fine Au. Total electricity remains OPEN, including refining, extraction fans, pumps and silver electrolysis. Cooling water is shared (R, p. 621). Makeup, fuel and heat losses are OPEN.
-- **Chlorination and slag.** Track purchased chlorine, borax and sodium carbonate, return gold recovered from slag and send silver chlorides to reduction (R, pp. 621–626, 630–633). Check chlorine and carbonate supply against the local `chlor-alkali-1` and `soda-ash-1` manifests. Consumption, base-metal speciation, captured dust recycle and net fume losses are OPEN.
+- **Chlorination and slag.** Track purchased chlorine, borax and sodium carbonate, return gold recovered from slag and send silver chlorides to reduction (R, pp. 621–626, 630–633). R reports about 3 kg of flux per 450 kg charge (p. 622) and three 1.5 kg additions of sodium carbonate per roughly 120 kg de-golding charge (p. 626). Check chlorine and carbonate supply against the local `chlor-alkali-1` and `soda-ash-1` manifests. Net consumption per kg fine Au, base-metal speciation, captured dust recycle and net fume losses are OPEN.
 - **Silver.** Include zinc dust reduction and silver electrorefining (R, pp. 632–637). Zinc, acids, wash water, bleed liquor, spent refractories and final sludge quantities and destinations are OPEN. ASSUMED no separate payable platinum-group metals or copper pending assays and contracts.
 
 ## Precious-metal allocation
