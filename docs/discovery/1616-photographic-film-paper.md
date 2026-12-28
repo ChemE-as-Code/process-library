@@ -57,7 +57,7 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 
 Blocks 2 to 10 run in the dark or under safelight. For a model that means batch emulsion making, storage between batches and the coater, and no visual inspection; it does not change the balance.
 
-**A printing problem in (5).** The patent prints a constant reactor volume of 608 litres (col 17, l. 47–48), but the kettle starts with 67.5 kg of water and the batch ends at 72.0 kg. The volume is probably a factor of ten too high. It is not used here; the masses are.
+**A printing problem in (5).** The patent prints a constant reactor volume of 608 litres (col 17, l. 47–48), but everything charged to the batch weighs only 184 kg, col 17, l. 26–35. The volume cannot be right as printed. It is not used here; the masses are.
 
 ## The recipe
 
@@ -188,6 +188,8 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | Permeate | Potassium nitrate, traces of ripeners and low-molecular gelatin | calculated; (3) col 3, l. 55–61 |
 | Coated scrap | Silver halide, gelatin and couplers on triacetate; burning it also burns the base | 22 kg per 1000 m², calculated |
 | Dichloromethane, support plant | OSHA limit 25 ppm over 8 h and 125 ppm over 15 min. EPA found an unreasonable risk for triacetate film production | (15) 29 CFR 1910.1052; (16) p. 497 |
+
+**Not assessed:** process safety of the emulsion plant, including the ammoniacal variant and silver nitrate in contact with gelatin and organics; toxicity of the dyes, couplers and hardener; environmental fate of the discharged silver.
 
 **Dichloromethane needs a legal check before a US support plant is modelled.** 40 CFR 751.107 bans every industrial use that 751.109(a) does not list, after 28 April 2026. The list includes plastic and rubber products manufacturing, which is where the EPA evaluation files triacetate film, but it does not name film. Our reading is that casting continues under the workplace programme with its 2 ppm limit; that is **OPEN** until someone confirms it.
 
