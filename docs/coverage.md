@@ -339,6 +339,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 226 | `isophorone-diamine` | Isophorone diamine (isophorone, hydrogen cyanide, ammonia and hydrogen) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | isophorone-diamine-1 (T2) |
 | 227 | `purified-phosphoric-acid` | Purified phosphoric acid (technical) | phosphoric-acid | n/a, to be sourced | low | - | - | 2 | phosphoric-acid-purified-1 (T2) |
 | 228 | `anaerobic-wastewater-pretreatment` | High-rate anaerobic pretreatment of industrial wastewater | wastewater-treatment | n/a, to be sourced | medium | - | - | 2 | anaerobic-wastewater-pretreatment-1 (T2) |
+| - | `1-naphthol` | 1-Naphthol | oxygenates | n/a, to be sourced | n/a; oxidation residue, spent platinum catalyst | tetralin-oxidation, tetralin-hydroperoxide, naphthylamine-hydrolysis, sulfonation-caustic-fusion | - | 2 | - |
 | - | `2-ethylhexanoic-acid` | 2-Ethylhexanoic acid (oxidation of 2-ethylhexanal) | oxygenates | n/a, to be sourced | n/a | aldehyde-oxidation, alkali-fusion | - | 2 | - |
 | - | `2-naphthol` | 2-Naphthol (with BON acid as a later step) | oxygenates | <1 (oecd-sids-2-naphthol) | n/a; sulfite and sulfate liquor, wastewater | sulfonation-caustic-fusion, isopropylnaphthalene-hydroperoxide, bon-acid | - | 2 | - |
 | - | `2-phenylphenol` | 2-Phenylphenol (ortho-phenylphenol) | oxygenates | n/a, to be sourced | low | - | - | 2 | ortho-phenylphenol-1 (T2) |
