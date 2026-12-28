@@ -156,8 +156,10 @@ product. Every other split is **ASSUMED**.
 The 1.02:1 needs its basis stated. The Example 2 charge is 1210 g of isophytol of 98% purity and
 600 g of TMHQ of purity stated only as greater than 99% (3, col. 5, lines 56–67), so it fixes a
 *range*, not a value: on a 100% basis the charge is 1.0143 mol isophytol per mol TMHQ if the TMHQ
-is taken as pure, and 1.0246 if it is taken at the stated 99% floor (*calculated*). The ratio of
-the gross charge masses, 1.035, is not the molar ratio of the reagents and is not used. The 1.02:1
+is taken as pure, and 1.0246 if it is taken at the stated 99% floor (*calculated*). Taking the
+gross charge masses as pure gives 1.035 mol/mol (*calculated*), an uncorrected molar ratio that
+ignores both stated purities and is not used; the ratio of the gross charge masses themselves is
+2.017 kg/kg (*calculated*), which is not a molar ratio at all. The 1.02:1
 adopted here sits inside that calculated range but is a chosen value, hence **ASSUMED**; the
 isophytol excess a plant would actually run is **OPEN**.
 
