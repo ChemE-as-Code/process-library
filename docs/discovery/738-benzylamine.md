@@ -200,13 +200,15 @@ The remaining 13.1 kg is converted benzonitrile (0.127 of 10.159 kmol) for which
 reports no product. It is left open and not booked as a loss. Benzylamine left behind
 in the column or on the catalyst would explain it: a distillation recovery of 98.8%
 closes the table, but [1] reports no recovery. GC calibration error is not reported
-either. The identity assumptions move the residual as follows:
+either. The identity of the product impurity does not move the residual in the two
+alternatives tested; the identity of the others does. Methanol that leaves with the
+product has to be made up, so it enters on both sides:
 
 | Changed assumption | Residual, kg/t |
 | --- | ---: |
 | Reference table | +13.1 |
 | Product impurity is dibenzylamine (co-product 11.0 kg, heavy ends 56.8 kg) | +13.1 |
-| Product impurity is outside the GC basis, e.g. methanol (heavy ends 56.8 kg) | +5.1 |
+| Product impurity is methanol, outside the GC basis (heavy ends 56.8 kg out, 8.0 kg methanol make-up in; totals 1,095.5 in, 1,082.4 out) | +13.1 |
 | Others are toluene from hydrogenolysis (PhC≡N + 3 H₂ → PhCH₃ + NH₃) | +9.5 |
 
 **Against full selectivity**, 992.0 kg of benzylamine needs 954.7 kg of benzonitrile
@@ -290,7 +292,9 @@ reclamation, vent and wastewater treatment, and the downstream amine derivatives
   balance is entered in the library; the choice moves both the benzonitrile demand
   and the hydrogen demand.
 - **Closure.** The 13.1 kg/t residual needs a measured distillation recovery, the
-  identity of the 0.8 wt% product impurity and the crude mass of the batch.
+  crude mass of the batch and the identity of the unidentified others. The identity of
+  the 0.8 wt% product impurity is also unknown; if it is methanol, it adds 8.0 kg/t
+  to the methanol make-up but does not change the residual.
 - **Hydrogen.** Only the consumed hydrogen is calculated. Charge, headspace,
   dissolved loss, vent and the delivery pressure are **OPEN**, so no hydrogen
   inventory line can be written yet.
