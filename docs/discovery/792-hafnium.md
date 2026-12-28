@@ -94,7 +94,19 @@ The natural ratio agrees with other sources: about 2% [6, col. 1, ll. 17–19], 
 
 These two tables close by construction, because chlorine, carbon and CO₂ are solved from the elements. Closure is no evidence for the assumed losses. Rows are rounded, so they add up to the totals within 0.2 t and 0.1 kg.
 
-**The open residual is in the separation.** Of 1,486 kg Hf fed, 1,121 kg reaches the oxide. Zirconium at its 100 ppm limit carries away only 7 kg. The other **358 kg, or 24%, has no sourced outlet**. The handbook blames losses in the separations [1, p. 42] without naming the stream. The water, acid and ammonia of this section are not balanced either.
+**Both metals leave an open residual in the separation.**
+
+**Separation, contained metal, t per t Hf sponge** (*Calculated*)
+
+| Metal | Fed | To its product | In the other product | Residual | Destination of the residual |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Zirconium | 70.76 | 67.93 | not deducted, see below | **2.83** (4%) | **OPEN** |
+| Hafnium | 1.486 | 1.121 | 0.007 | **0.358** (24%) | **OPEN** |
+
+- **Zirconium.** The residual is the feed less the 96% yield of Y-12 [2, p. 26]. Y-12 names no stream for the other 4%. Its hafnium product held about 2% Zr [2, p. 25], which would explain only about 0.02 t. We do not deduct it, because this balance counts all metal in the hafnium line as hafnium.
+- **Hafnium.** Zirconium at its 100 ppm limit carries away only 7 kg. The handbook blames losses in the separations [1, p. 42] without naming the stream.
+
+Neither residual is assigned to a waste, a recycle or a product. The water, acid and ammonia of this section are not balanced either.
 
 ### Reagents in the extraction section
 
@@ -108,7 +120,7 @@ The Y-12 plant in Oak Ridge (1951) lists its column flows [2, pp. 25–26]. We d
 | NH₃ to neutralise that acid | 2 mol per mol H₂SO₄ | 0.50 | 35 |
 | NH₄SCN leaving with zirconium | 70 gal/h at 0.1 M | 0.09 | 6 |
 
-**Do not read these as modern consumption.** They describe a plant at start-up that ran its sulfuric acid down to about 3 g Hf per litre (*Calculated*). Later US plants reuse all of the hafnium filtrate, for instance to precipitate zirconium [3, pp. 5104, 5111]. The Oregon plant reported no thiocyanate bleed in 1994 [8, p. 3]. Current solvent and salt losses are **OPEN**.
+**Do not read these as modern consumption.** They describe a plant at start-up that ran its sulfuric acid at only about 3 g Hf per litre (*Calculated* from 1.75% Hf in the feed, the middle of the 1.5–2.0% listed [2, p. 25]; **ASSUMED**: the percentage is relative to zirconium, and all hafnium ends in the acid). Later US plants reuse all of the hafnium filtrate, for instance to precipitate zirconium [3, pp. 5104, 5111]. The Oregon plant reported no thiocyanate bleed in 1994 [8, p. 3]. Current solvent and salt losses are **OPEN**.
 
 The volume ratios do hold up. A later flow diagram uses 2.7 volumes of MIBK and 0.67 of sulfuric acid per volume of feed [1, Fig. 2.3, p. 51]; Y-12 gives 2.8 and 0.70. A 1992 patent still quotes 100–130 g/L zirconium in the feed [9, col. 4, ll. 43–45], against 120 g/L at Y-12.
 
@@ -119,7 +131,7 @@ The volume ratios do hold up. A later flow diagram uses 2.7 volumes of MIBK and 
 | Hf per 100 kg Zr, as metal | 1.65 | 1.82, Jarrie permit: 40 t/a electrolytic Hf, 2,200 t/a Zr [7, p. 36] | Consistent. Permitted capacity, not output |
 | Same | 1.65 | 2.0, planned US capacity in the 1950s [1, p. 49] | At the natural ratio, so losses are ignored |
 | Same | 1.65 | 1.07, US output in 1958: 21,400 lb Hf, 2,000,000 lb Zr [1, p. 49] | Less hafnium was made than this balance assumes; the reason is not given |
-| Magnesium excess | 64% | 60% at Carborundum [1, p. 96]; 40% stated for the run itself [1, p. 95] | The run's weights do not match its own label |
+| Magnesium excess, 127 lb Mg on 509 lb dense HfCl₄ | 64% | 60% at Carborundum [1, p. 96]; 40% stated for the run itself [1, p. 95] | The run's weights do not match its own label |
 | Carbon burnt to CO | 75% of carbon gas | Zero in the EPA reaction [8, p. 2] | Patent charge and residue imply mostly CO |
 
 **Host size.** A 40 t/a hafnium line needs about 2,400 t/a of zirconium sponge (*Calculated*). US imports of unwrought hafnium alone, 72 t in 2025 [4], correspond to about 4,400 t of zirconium. On this route, more hafnium needs more nuclear-grade zirconium. World hafnium output is not published [4].
@@ -203,7 +215,8 @@ The second US plant reported 16.5 m³/t for the chlorination off-gas scrubber, w
 
 | Missing | Why it matters |
 | --- | --- |
-| Where 24% of the hafnium goes in the separation | Sets sand, chlorine and co-product per tonne of hafnium |
+| Where 24% of the hafnium (0.358 t per t Hf sponge) goes in the separation | Sets sand, chlorine and co-product per tonne of hafnium |
+| Where 4% of the zirconium (2.83 t per t Hf sponge) goes in the separation | More metal than the hafnium product itself; it is a waste, a recycle or a saleable stream |
 | Electricity, steam and gas for every stage | No energy or carbon result is possible without them |
 | Current MIBK, thiocyanate, acid and ammonia losses | The 1951 values are too old for an inventory |
 | Chlorine use and tetrachloride collection at the sand chlorinator | Stoichiometric chlorine is a lower bound |
@@ -246,7 +259,7 @@ def case(ratio=0.021, realised=0.0165, zr_col=0.96, cond=0.96, clean=0.90, dust=
     hf, kroll = fresh/sep, 1000/fresh
     zr = hf/ratio
     r["sep"] = dict(sep=sep, kroll=kroll, hf_feed=hf, zr_feed=zr, zr_sponge=zr*zr_col*kroll, zro2=zr*zr_col*ZrO2/Zr,
-                    hf_in_zr=zr*zr_col*1e-4, hf_open=hf - fresh - zr*zr_col*1e-4)
+                    zr_open=zr*(1 - zr_col), hf_in_zr=zr*zr_col*1e-4, hf_open=hf - fresh - zr*zr_col*1e-4)
     # Joint sand chlorination; residue figures from [5]
     unre, burn = 15/1600, 1 - 75/400
     conv = (1 - unre)*cond
@@ -272,6 +285,14 @@ def case(ratio=0.021, realised=0.0165, zr_col=0.96, cond=0.96, clean=0.90, dust=
     r["water"] = dict(joint=(568+43470+8524+7498+5683+1184)*(zr*zr_col*ZrO2/Zr + oxide)/1e6, hf=((8997)*oxide/1000 + (38317+3686+20733+11518))/1000)
     return r
 
+# Typical reduction run, lb per run [1, Table 3.4, p. 95]
+RAW, DENSE, MG_IN, SPONGE = 543, 509, 127, 268  # raw HfCl4; dense (sublimed) HfCl4 charged to the reduction; Mg; Hf sponge
+# Y-12 columns [2, p. 25]
+ZR_FEED = 50*LB                                 # kg Zr/h: 50 gal/h of feed at 1 lb Zr/gal
+HF_FEED = 0.0175                                # kg Hf/kg Zr: middle of the 1.5-2.0% Hf listed for the raw feed;
+                                                # the source gives no basis for the %, relative to Zr is ASSUMED
+ACID = 35*GAL                                   # L/h of 5 N sulfuric acid; ASSUMED to take up all the hafnium
+
 if __name__ == "__main__":
     b = case()
     for a, c in (("jin", "jout"), ("hin", "hout")):
@@ -280,7 +301,7 @@ if __name__ == "__main__":
             for n, v in b[q].items(): print(f"{n:28s}{v/d:12,.1f}")
             print(f"{'TOTAL ' + q:28s}{sum(b[q].values())/d:12,.1f}")
     for q in ("sep", "col", "colt", "water"): print(q, {n: round(v, 4) for n, v in b[q].items()})
-    print("CO share", b["y"], "Mg excess", 127/(509/HfCl4*2*Mg) - 1, "Kroll", 268/(543*Hf/HfCl4), "Hf g/L", 22.68*.0175/(35*GAL)*1000)
+    print("CO share", b["y"], "Mg excess", MG_IN/(DENSE/HfCl4*2*Mg) - 1, "Kroll", SPONGE/(RAW*Hf/HfCl4), "Hf g/L", ZR_FEED*HF_FEED/ACID*1000)
     for kw in ({"realised": .015}, {"realised": .018}, {"ratio": .0205}, {"ratio": .025}, {"clean": 1.0}, {"cond": .92}, {"dust": .10}):
         q = case(**kw); s = q["sep"]
         print(kw, "sand t", round(q["jin"]["Zircon sand"]/1000), "sep", round(s["sep"], 3), "Zr t", round(s["zr_sponge"]/1000, 1), "HfO2", round(q["hin"]["New HfO₂"]))
