@@ -136,7 +136,7 @@ Reusable operations: HCl absorption, reactive stripping with a reactant vapour, 
 No open consumption figure per tonne was found, and the heat of reaction is **open**: the property package used here has no formation enthalpy for tetraethoxysilane. What the sources do show:
 
 - S7 says that esterification runs at normal pressure in simple reactors without energy input (column 1, lines 19–21). Heat is still needed to evaporate the ethanol and heat the column.
-- A column bottom near 160 °C is too hot for steam at 450 kPa(a), which condenses near 148 °C. Higher-pressure steam or hot oil is needed.
+- The column runs at about 160 °C in S2's Example 2. Low-pressure steam at 450 kPa(a) cannot heat it, because it condenses at 147.9 °C (calculated with the IAPWS-95 equation in S12). The 450 kPa(a) level is **ASSUMED** here. It matches the low-pressure steam level of `ethanol-1`, which is also ASSUMED (its `DESIGN.md`, D-008), and is not a value from the ethyl silicate sources. Higher-pressure steam or hot oil is needed.
 - Brine is needed for the hydrogen chloride condenser. Condensing the hydrogen chloride itself, as in S3, needs −10 to −80 °C.
 
 ## Hazards
@@ -187,7 +187,7 @@ Read on 2026-12-28. Column and line numbers refer to the patent scans.
 | S9 | [29 CFR 1910.1000, Table Z-1](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol6/xml/CFR-2023-title29-vol6-sec1910-1000.xml), 2023 edition | US exposure limits. |
 | S10 | [49 CFR 172.101](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol2/xml/CFR-2023-title49-vol2-sec172-101.xml), 2023 edition | US transport classes. |
 | S11 | [Directive (EU) 2017/164](https://eur-lex.europa.eu/eli/dir/2017/164/oj), Annex | EU indicative limit for tetraethyl orthosilicate. |
-| S12 | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 (MIT) | Atomic weights only. |
+| S12 | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 (MIT) | Atomic weights, and the saturation temperature of steam: its function `iapws95_Tsat` solves the [IAPWS-95](https://iapws.org/technical-guidance/release/IAPWS-95) equation for water and steam. |
 | S13 | [Silicon Compounds, Organic, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a24_021), Section 3.3, pp. 647–650 | **Not accessed** for this brief. Scope pointers come from the issue text; no values used. |
 
-**Reuse.** S1–S8 are United States patents, cited for facts restated in our own words; no text, tables or drawings are copied. The [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) state that patent text is typically not subject to copyright. Values in patents are the inventors' reports, not plant data. S9 and S10 are US federal regulations in the public domain. S11 is EU legislation, reusable with acknowledgement of the source. S13 is not openly licensed and supplies no number. Library data come from the manifests of the processes named.
+**Reuse.** S1–S8 are United States patents, cited for facts restated in our own words; no text, tables or drawings are copied. The [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) state that patent text is typically not subject to copyright. Values in patents are the inventors' reports, not plant data. S9 and S10 are US federal regulations in the public domain. S11 is EU legislation, reusable with acknowledgement of the source. S13 is not openly licensed and supplies no number. Library data come from the manifests and design notes of the processes named.
