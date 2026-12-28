@@ -125,10 +125,8 @@ jobs:
       # core b20bbcc (1.17.0 and main to #534), pinned by commit (tests/test_workflows.py), with
       # the props extra: the consistency rules that screen a stream's phase and density
       # (cheme.line-velocity and the line_flow_shares check, ADR 0098/0101) find nothing without
-      # it. Every plant's LCA files check current with it (linux/amd64, 2026-12-13). The units
-      # extra (Pint) converts Aspen's Watt to the flowsheet's kW: without it, cheme validate
-      # refuses every duty an aspen-plus simulation.yaml compares (#1787).
-      - run: uv tool install "cheme-as-code[props,units] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
+      # it. Every plant's LCA files check current with it (linux/amd64, 2026-12-13).
+      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
       - if: matrix.part == 'all' || matrix.part == 'validate'
         run: cheme fmt --check
       - if: matrix.part == 'all' || matrix.part == 'validate'
