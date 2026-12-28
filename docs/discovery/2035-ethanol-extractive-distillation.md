@@ -16,18 +16,20 @@ Heat is reboiler or steam heat for dehydration only, from near-azeotropic feed, 
 
 | Route | Heat, MJ/kg | Strengths | Limits |
 |---|---|---|---|
-| **Molecular sieves (reference)** | 1.43, a literature value quoted in [2, Table 3], original not read | No entrainer to buy, lose or find in the product; already used in four library entries | Cyclic, so it needs a dynamic model for bed sizing; regenerate returns to the rectifier |
-| **Extractive distillation, ethylene glycol (this brief)** | 1.1 to 2.9 [1, 2, 3], see [below](#heat-demand) | Continuous and steady-state; uses ordinary columns | Hot, toxic solvent; traces in ethanol and water; vacuum recovery column |
-| Heteroazeotropic distillation, cyclohexane | At least 4.1 [4]; 8.0 and 13.7 quoted in [5, Table 1] for one and two columns | Mature; needs no high-temperature heat | Flammable entrainer; three-phase behaviour; highest heat demand here |
+| **Molecular sieves (reference)** | 1.43, a literature value quoted in [2, Table 3], original not read | No entrainer to buy, lose or find in the product; already used in four library entries | Each bed works in cycles, so bed size and cycle time need adsorption data or a model; regenerate returns to the rectifier |
+| **Extractive distillation, ethylene glycol (this brief)** | 1.1 to 2.9 [1, 2, 3], see [below](#heat-demand) | No cycling beds; uses ordinary columns, whose split can be calculated from phase equilibrium | Hot, toxic solvent; traces in ethanol and water; vacuum recovery column |
+| Heteroazeotropic distillation, cyclohexane | 8.0 and 13.7, quoted in [5, Table 1] for one and two columns, original not read | Mature; needs no high-temperature heat | Flammable entrainer; three-phase behaviour; highest quoted heat demand here, but not on a common feed |
 | Heteroazeotropic distillation, n-propyl acetate | OPEN | Not established | No open source with a design or a heat demand for ethanol was found |
 
 **Why sieves stay the reference.** Their quoted heat demand lies within the extractive range, so the evidence shows no energy advantage for glycol. Sieves also avoid a toxic trace component in the product.
 
-**Why extractive distillation is still worth describing.** It is one of three dehydration methods that [3, section 5.2] names for the Brazilian sugar and alcohol sector, beside cyclohexane distillation and sieves. It can also be solved as a steady-state flowsheet, which the library's specified-split sieves are not.
+**Why extractive distillation is still worth describing.** It is one of three dehydration methods that [3, section 5.2] names for the Brazilian sugar and alcohol sector, beside cyclohexane distillation and sieves. Its separation can also be predicted: a column model calculates the split, reflux and heat from phase equilibrium.
 
-**Why heteroazeotropic distillation is not taken forward.** In the one comparison on a common feed, cyclohexane needed 2.4 times the reboiler heat of glycol: 4680 against 1928 kW [4]. The cyclohexane values themselves differ by more than a factor of three between [4] and [5].
+**Steady state does not separate the two routes.** The library's four sieve steps are already part of steady-state balances, with the regenerate return converged as a recycle. Each sieve is a specified split, a cycle average whose water and ethanol shares are inputs (`bioethanol-1` D-007, `bioethanol-sugarcane-1` D-010, `cellulosic-ethanol-1` D-013, `ethanol-1` D-005). What those splits do not give is a prediction of the separation, the bed size or the cycle. An extractive column entered as a specified split would have the same limit.
 
-The ranking is not unanimous on cost. A simulation study gives 9.7 MJ/kg for sieves, 10.7 for extractive and 12.4 for azeotropic distillation, with the highest capital cost for sieves [6]. Those figures are several times larger than the others, so they probably cover more than dehydration. Only the abstract was read.
+**Why heteroazeotropic distillation is not taken forward.** It adds a flammable entrainer and a second liquid phase, and the cyclohexane heat demands quoted in [5, Table 1] lie well above the extractive range. The bases differ, so this is an indication and not a ranking. Miranda et al. [4] compare glycol and cyclohexane on one feed, but only the abstract could be read and no open licence was found. Their **reboiler duties and stage counts are therefore OPEN**, and no number from that paper is used here.
+
+The ranking is not unanimous on cost. The abstract of a simulation study [6] puts sieves lowest in energy, then extractive, then azeotropic distillation, but gives sieves the highest capital cost. Its values are not used, because no table was read and its licence was not checked.
 
 ## Preconcentration: outside the boundary
 
@@ -45,7 +47,7 @@ No entry in `coverage.yaml`, `processes/` or `docs/discovery/` covers this opera
 
 | Entry | How it handles dehydration | Boundary against this brief |
 |---|---|---|
-| `bioethanol-1` | Rectifier to 91.2 wt%, then sieves to 99.55 wt% | Source of the proposed feed and capacity. Its D-017 leaves dehydration out of the simulation. |
+| `bioethanol-1` | Rectifier to 91.2 wt%, then sieves to 99.55 wt% | Source of the proposed feed and capacity. Its steady-state balance includes the sieve as a specified split; D-017 leaves it out of the DWSIM column model only. |
 | `bioethanol-sugarcane-1` | Rectifier to 93.2 wt%, then sieves | Rejected glycol. It borrows the steam use of glycol dehydration from [3] for its sieves, so **its sieve steam is not independent evidence**. |
 | `cellulosic-ethanol-1` | Rectifier to 92.5 wt%, then sieves to 99.5 wt% | Same position in the plant |
 | `ethanol-1` | Synthetic ethanol, 93 wt% overhead, then sieves to 0.2 wt% water | Same position; rejected cyclohexane |
@@ -54,7 +56,17 @@ No entry in `coverage.yaml`, `processes/` or `docs/discovery/` covers this opera
 
 Issues #1477 and #1478 are the source issues of the cellulosic and sugarcane entries. No change to any entry is proposed.
 
-**Sibling operation candidates #2034, #2036 and #2037.** Their texts were not available in this work, so their scopes are not restated. The line to hold is by function: this brief owns only ethanol–water separation with a heavy, fully miscible entrainer that leaves with the water and is recovered in a second column. Adsorption, light entrainers that form a second liquid phase, pressure-swing distillation, membranes and other solvent pairs stay outside it. A reviewer should check this line against the three issues.
+### Sibling operation candidates
+
+The scopes below restate the issue texts, read on 2026-12-28; none is changed here. All three are proposals without a process folder. Their feeds and products are different, and no stream passes between them and this operation.
+
+| Candidate | Its scope | Boundary against this brief |
+|---|---|---|
+| [#2034](https://github.com/ChemE-as-Code/process-library/issues/2034) `propanol-benzene-psd` | Splits a binary n-propanol/benzene stream in two columns at different pressures, without an entrainer | **No shared component; no water is removed.** Two columns appear in both, but there the pressure difference breaks the azeotrope, while here glycol does and the vacuum only limits the glycol temperature. #2034 compares its route with extractive distillation: that comparison, for n-propanol/benzene, stays there. |
+| [#2036](https://github.com/ChemE-as-Code/process-library/issues/2036) `propanol-water-heteroazeotropic` | Dries aqueous n-propanol with n-propyl acetate, an overhead decanter and recycle of both liquid phases | **Closest neighbour: both remove water from an alcohol.** The alcohol and the mechanism differ: a light entrainer and a decanter there, a heavy, fully miscible one and a recovery column here. Drying n-propanol belongs to #2036 with any entrainer. This brief looks at n-propyl acetate only as an alternative for ethanol, and designs no decanter. |
+| [#2037](https://github.com/ChemE-as-Code/process-library/issues/2037) `dioxane-water-separation` | Splits aqueous 1,4-dioxane into dry dioxane and water; heteroazeotropic and pressure-swing distillation to be assessed, entrainer open | **Only water is shared.** Any dioxane/water separation belongs to #2037, whichever entrainer it chooses. Results for glycol with ethanol are not evidence for dioxane. Dioxane manufacture is in #1583, outside both. |
+
+This brief therefore owns one case: water removal from near-azeotropic ethanol with ethylene glycol, including glycol recovery. A shared column or decanter model would be a method, not an overlap in scope.
 
 ## Proposed basis
 
@@ -121,10 +133,9 @@ Locators: [1] Tables 2, 3 and 5; [2] Tables 1 and 2. The salt lowers the solvent
 |---|---:|---:|---:|---|
 | Marques et al. [3, Table 6] | 0.82 | 0.28 | **1.10** | Steam use reported for a Brazilian distillery; vapour feed |
 | Gil et al. [2, Table 1] | 1.20 | 0.22 | **1.43** | Simulation with calcium chloride; liquid feed preheated by lean glycol |
-| Miranda et al. [4, abstract] | n/a | n/a | **at least 1.68** | Simulation; 22 stages; assumes all feed ethanol becomes product |
 | Neagu and Pricop-Nicolae [1, Table 6] | 2.21 | 0.65 | **2.86** | Simulation; liquid feed; more water in the feed |
 
-Conversions are ours. [3] uses 69.66 MJ and 80.4 L of ethanol per tonne of cane, with a density of 0.789 kg/L (ASSUMED). [1] uses 609.6 and 177.7 kW for 991 kg/h of ethanol. [4] uses 1928.2 kW for 100 kmol/h of feed at 0.896 mole fraction ethanol.
+Conversions are ours. [3] uses 69.66 MJ and 80.4 L of ethanol per tonne of cane, with a density of 0.789 kg/L (ASSUMED). [1] uses 609.6 and 177.7 kW for 991 kg/h of ethanol.
 
 **[1] is 2.0 times [2] and 2.6 times [3].** Likely causes are more water in the feed, a higher reflux and more solvent in [1], the salt in [2], and the vapour feed in [3], whose heat of evaporation is booked upstream. At 9.00 t/h the range is 2.8 to 7.2 MW. Use it as a range until the operation is simulated here.
 
@@ -149,7 +160,7 @@ Conversions are ours. [3] uses 69.66 MJ and 80.4 L of ethanol per tonne of cane,
 3. Can the extractive column bottom stay below 150 °C with pure glycol? The bottom of [1] is 184 °C at 1.52 bar, so a vacuum there or a wetter bottom may be needed.
 4. Is there an open, primary source for sieve heat demand, including the regenerate's load on the rectifier? The 1.43 MJ/kg is second-hand.
 5. Is n-propyl acetate used for ethanol at scale, and with what heat demand?
-6. Do the scopes of #2034, #2036 and #2037 match the line drawn above?
+6. What are the reboiler duties and stage counts of glycol and cyclohexane dehydration on one common feed, from an openly licensed table? Those of [4] are OPEN.
 
 **Next deliverable after review:** a block flow diagram with a stream list, then a steady-state simulation of both columns at the proposed basis, with solvent ratio and reflux varied. No equipment sizing before the water–glycol data are settled.
 
@@ -162,9 +173,9 @@ Facts are restated in our own words. No table, figure or text is copied.
 | 1 | Neagu, Pricop-Nicolae (2025), Processes 13, 3634, [doi:10.3390/pr13113634](https://doi.org/10.3390/pr13113634) | Full text; supplement Tables S9 to S12 | Open, CC BY |
 | 2 | Gil, Uyazán, Aguilar, Rodríguez, Caicedo (2008), Braz. J. Chem. Eng. 25, 207–215, [SciELO](https://www.scielo.br/j/bjce/a/pxKmwzXz7p8xD48y3s3gZWm/?lang=en) | Full text | Open, CC BY-NC 4.0: single facts only |
 | 3 | Marques, Gasi, Lourenço (2024), Sustainability 16, 2674, [doi:10.3390/su16072674](https://doi.org/10.3390/su16072674) | Section 5.2, Table 6 | Open, CC BY |
-| 4 | Miranda, Maciel Filho, Wolf Maciel (2020), Chem. Eng. Trans. 80, [doi:10.3303/CET2080008](https://doi.org/10.3303/CET2080008) | **Abstract only**, from DOAJ | Full text not retrieved; licence not checked |
+| 4 | Miranda, Maciel Filho, Wolf Maciel (2020), Chem. Eng. Trans. 80, [doi:10.3303/CET2080008](https://doi.org/10.3303/CET2080008) | **Abstract only** | Copyright AIDIC on the [journal page](https://www.cetjournal.it/index.php/cet/article/view/CET2080008), no open licence found; full text not retrieved. **No numbers used.** |
 | 5 | Plesu Popescu, Pellin, Bonet, Llorens (2021), J. Clean. Prod. 320, 128810, [doi:10.1016/j.jclepro.2021.128810](https://doi.org/10.1016/j.jclepro.2021.128810) | Introduction, Table 1, section 3 in part | Open, CC BY 4.0. Its cyclohexane values quote Sun et al. (2011), not read. |
-| 6 | Quintero, Montoya, Sánchez, Cardona (2007), Biotecnología en el Sector Agropecuario y Agroindustrial 5(2), [Dialnet](https://dialnet.unirioja.es/servlet/articulo?codigo=6117961) | **Abstract only** | Open to read; licence not checked. Values converted from kcal/kg. |
+| 6 | Quintero, Montoya, Sánchez, Cardona (2007), Biotecnología en el Sector Agropecuario y Agroindustrial 5(2), [Dialnet](https://dialnet.unirioja.es/servlet/articulo?codigo=6117961) | **Abstract only** | Open to read; licence not checked. **No numbers used**, only the order of the routes. |
 | 7 | Hernández-Escoto et al. (2026), Processes 14, 975, [doi:10.3390/pr14060975](https://doi.org/10.3390/pr14060975) | Full text; the entrainer is glycerol | Open, CC BY |
 
 **Leads named in the issue, not used for numbers:**
