@@ -206,9 +206,24 @@ Tailings are 18.6 t per tonne of product, about 95% of the ore. They are the mai
   credit for reuse is taken.
 - **Air.** Crushing dust, dryer exhaust and bagging dust need estimates (**OPEN**). Combustion CO₂ follows from the dryer fuel. The process has no reaction, so
   it has no process CO₂.
-- **Workplace.** Hazards are **not assessed**. US rules limit natural graphite respirable dust to 15 million particles per cubic
-  foot and respirable crystalline silica to 50 µg/m³ [9]. The ore contains quartz, so both apply. Dust ignition and reagent fire
-  hazards are **OPEN**.
+
+### Workplace dust limits
+
+Hazards are **not assessed**, and no site is selected. The points below are US reference values, not design limits.
+
+- **Which agency.** A US concentrator of this kind would probably fall under the Mine Safety and Health Administration (MSHA), not the
+  Occupational Safety and Health Administration (OSHA). The Mine Act counts facilities used in milling minerals, and tailings ponds, as part of a
+  mine [10]. The agreement between the two agencies names graphite among the minerals under MSHA authority. It lists crushing,
+  grinding, sizing, concentrating and drying as milling [11]. It also leaves room for case-by-case decisions, so jurisdiction over a real site must
+  be confirmed.
+- **MSHA rules for surface mines.** 30 CFR 56.5001 limits airborne contaminants to the threshold limit values of the ACGIH 1973 list [12].
+  That list was not read, so the values for natural graphite and quartz dust are **OPEN**.
+- **MSHA silica rule.** 30 CFR part 60 sets 50 µg/m³ for respirable crystalline silica over a full shift, as an 8-hour average. Its text gives 8 April 2026
+  as the compliance date for metal and nonmetal mines [13], but a court has stayed the compliance dates. Until the stay ends, MSHA goes on
+  enforcing 56.5001 [14]. A proposed rule of 12 November 2026 reports the stay as still in place and keeps the 50 µg/m³ limit [15]. Check the status before use.
+- **OSHA values, for reference only.** 15 million particles per cubic foot for natural graphite dust and 50 µg/m³ for respirable crystalline silica [9].
+  They would matter only where OSHA has jurisdiction.
+- **Relevance.** The ore contains quartz [1], p. 2, so silica exposure needs an assessment. Dust ignition and reagent fire hazards are **OPEN**.
 
 ## Library interfaces
 
@@ -239,7 +254,7 @@ carbinol (a modern frother) and sodium silicate solution exist.
 7. **Fresh water** against pond return.
 8. **Sulfur balance**, acid potential and lime demand.
 9. **Collector, frother and depressant doses** on a lean flake ore.
-10. **Capacity, operating hours and site.** Not selected.
+10. **Capacity, operating hours and site.** Not selected. The site also decides which workplace authority and limits apply.
 
 **Next step:** a block flow diagram with four components (graphite, quartz and silicates, pyrite, water) and the split of the
 rougher, cleaner and table stages. Then replace the open LCI estimate.
@@ -256,7 +271,13 @@ rougher, cleaner and table stages. Then replace the open LCI estimate.
 | 6 | European Commission JRC (2018), [Reference Document for the Management of Waste from Extractive Industries](https://ec.europa.eu/environment/pdf/waste/mining/MWEI%20BREF.pdf), EUR 28963 EN, section 4.2.2.2.2, p. 324 | Handling of acid-generating waste | Reuse with acknowledgement under Commission Decision 2011/833/EU. It does not discuss graphite mining, and no number is taken. |
 | 7 | [40 CFR Part 436, Subpart AL](https://www.ecfr.gov/current/title-40/part-436/subpart-AL), § 436.382 | Discharge limits | US Government work, public domain. Text of 1 June 2026. |
 | 8 | [Application of Graphite Tailings in Concrete Manufacturing: A Review](https://doi.org/10.3390/ma19030641) (2026), Materials 19, 641, section 3.3 | Metals in tailings | CC BY 4.0. Qualitative use only. |
-| 9 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-3, and [29 CFR 1910.1053](https://www.ecfr.gov/current/title-29/section-1910.1053), paragraph (c) | Dust limits | US Government work, public domain. Text of 1 June 2026. |
+| 9 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-3, and [29 CFR 1910.1053](https://www.ecfr.gov/current/title-29/section-1910.1053), paragraph (c) | OSHA reference values | US Government work, public domain. Text of 1 June 2026. Not claimed to apply to the mill. |
+| 10 | [30 U.S.C. 802(h)(1)](https://www.govinfo.gov/content/pkg/USCODE-2023-title30/html/USCODE-2023-title30-chap22-sec802.htm), Federal Mine Safety and Health Act | Definition of a mine | US Government work, public domain. 2023 edition. |
+| 11 | [MSHA and OSHA Interagency Agreement](https://www.msha.gov/msha-and-osha-memorandum) (1979), sections B.4 to B.8 and Appendix A | Agency jurisdiction | US Government work, public domain. |
+| 12 | [30 CFR 56.5001](https://www.ecfr.gov/current/title-30/section-56.5001), paragraph (a) | MSHA exposure limits | US Government work, public domain. Text of 22 December 2026. The ACGIH list it refers to is copyrighted; no value is taken from it. |
+| 13 | [30 CFR Part 60](https://www.ecfr.gov/current/title-30/part-60), §§ 60.1 and 60.10 | MSHA silica limit | US Government work, public domain. § 60.1 as of 22 December 2026, § 60.10 as of 1 June 2026. |
+| 14 | MSHA (2026), [Delay of Effective Date of Conforming Amendments](https://www.federalregister.gov/documents/2026/04/06/2026-06584/lowering-miners-exposure-to-respirable-crystalline-silica-and-improving-respiratory-protection-delay), 91 FR 17143 | Status of the silica rule | US Government work, public domain. Status on 6 April 2026. |
+| 15 | MSHA (2026), [Respirable Crystalline Silica and Respiratory Protection, proposed rule](https://www.federalregister.gov/documents/2026/11/12/2026-23048/respirable-crystalline-silica-and-respiratory-protection), 91 FR 73062 | Later status of the silica rule | US Government work, public domain. Read in part. A proposal, not in force. |
 
 **Read and not used for numbers:** a CC BY life-cycle study of
 [graphite processing in Québec](https://www.mdpi.com/2313-0105/12/2/68) (Batteries 12, 68, 2026). Its Tables 3 and 7 give electricity for the
