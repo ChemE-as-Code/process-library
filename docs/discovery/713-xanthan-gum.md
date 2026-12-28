@@ -42,10 +42,11 @@ that gellan can reuse its recovery section.
 
 ## The question this brief was asked: where the water balance is set
 
-**Answer: the broth water is the whole *net* water balance, and the only question that matters is
-whether the beer is diluted before the gum is precipitated. Dilution does not consume water so
-much as it multiplies the alcohol inventory and the distillation duty that remove that water
-again.**
+**Answer: the broth water is the whole *net* water balance, and what sets its size is whether the
+beer is diluted before the gum is precipitated. Dilution does not consume water so much as it
+multiplies the alcohol inventory and the distillation duty that remove that water again — by how
+much depends on the alcohol-to-water ratio the chosen recovery route demands as well as on the
+dilution itself.**
 
 A distinction that governs every number below, and that an earlier version of this brief failed to
 make:
@@ -116,9 +117,18 @@ water it is applied to.
 straight back in the distillate, so it is sized by the loop, not by the water balance — but it is
 carried in the alcohol-recovery duty, which is where it costs money.
 
-**A nine-fold difference in the dominant utility consumer turns on one decision** — whether the
-beer is diluted before the gum is precipitated: 279 t of alcohol in the loop per tonne of product
-against 32 t. **What drives that decision is not established by any source read.** The dilution
+**The two recovery routes differ nine-fold in the dominant utility consumer**: 279 t of alcohol in
+the loop per tonne of product on the diluted route of [1], against 32 t on the undiluted route of
+[9]. **That is a comparison of whole routes, not of the dilution on its own**, because the two
+also demand different alcohol-to-water ratios, as the paragraph above says: [1] requires a 55:45
+mixture, while 1.5 volumes of 85 wt% fluid on an undiluted beer leaves a 48 wt% mixture. On our
+own arithmetic the nine-fold splits about six-fold to the dilution and about 1.4-fold to the
+ratio — holding [1]'s ratio but applying it to an undiluted beer would call for
+1.56 × 29.1 = 45 t of alcohol, a sixth of the 279 t at 0.5 wt% and 1.4 times the 32 t of [9]. That
+middle case is a hypothetical of ours that no source operates, and it is quoted only to show how
+the nine-fold divides; [1] dilutes precisely so that the beer can be filtered.
+
+**What decides between the two routes is not established by any source read.** The dilution
 of [1] exists so that a 1–2 wt% beer can be filtered cold with a filter aid, and it is a 1967
 route; the later patents show that clarification does not require it — [2] filters the beer hot
 and undiluted, [4] thins it with isopropanol itself before solids removal — and [9, 10] drop
@@ -436,8 +446,10 @@ re-derive.
 ## Open questions
 
 - Clarify the beer or not, and if clarified, dilute and filter cold [1] or filter hot and
-  undiluted [2, 4]? The alcohol in the loop changes by a factor of about nine. Whether the grade
-  sold decides this is itself **OPEN**: no source read ties the dilution to a grade.
+  undiluted [2, 4]? Between the diluted route of [1] and the undiluted route of [9] the alcohol in
+  the loop differs by a factor of about nine — a whole-route comparison, about six-fold of it the
+  dilution and about 1.4-fold the alcohol-to-water ratio each route demands. Whether the grade
+  sold decides the choice is itself **OPEN**: no source read ties the dilution to a grade.
 - What is the alcohol recovery, loss and make-up per tonne?
 - Is there a plant-scale record of this route — throughput, capacity, alcohol inventory, fuel — on
   terms this library may publish from? EPA's federal records for the same facility are the first
