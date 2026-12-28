@@ -98,7 +98,7 @@ Source columns are calculated from masses in [1] and [4], apart from the yields 
 - **The nib yield is slightly optimistic**, partly because [1] rejects more in cleaning and [4] loses more mass on heating.
 - **Source [1] contradicts itself.** Its results section gives 2,925 kg of powder and 2,825 kg of butter from 7,200 kg of beans. Its abstract and conclusions swap the two, so both readings are shown.
 - **Source [4] is a different route.** It heats the beans by infrared and presses the nibs in screw presses. It checks the bean-to-nib steps better than the press split.
-- **Composition limits.** The liquor has 54.9% fat, inside the Codex range of 47–60% [5]. Shell left in it is 0.6% of fat-free dry matter, below the 1.75% limit [5]. The powder has 11.6% fat in dry matter and 5.2% moisture. That is the fat-reduced class (10% to below 20%) and under the 7% moisture limit [6].
+- **Composition limits.** The liquor has 54.9% fat, inside the Codex range of 47–60% [5]. Codex offers two alternative shell criteria [5]. Shell alone may be at most 1.75% on an alkali-free basis: the 2.1 kg of shell left in the nibs is about 0.26% of the natural liquor, which contains no added alkali, so it passes. Shell and germ together may be at most 5% of fat-free dry matter: shell alone is 0.6% on that basis, but the germ is not quantified here, so this criterion is not checked. The powder has 11.6% fat in dry matter and 5.2% moisture. That is the fat-reduced class (10% to below 20%) and under the 7% moisture limit [6].
 
 ### Sensitivity
 
