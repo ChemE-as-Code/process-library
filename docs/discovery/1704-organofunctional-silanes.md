@@ -75,13 +75,20 @@ Yields are the patentees' own claims, mostly from laboratory tests.
 | Operating hours | OPEN | No hourly rates are given |
 | Geography | Europe, beside a chlorosilane plant | **ASSUMED** |
 | Product purity | 98.5 to 99.0 % by gas chromatography | Reached in [6, Ex. 1]; a sales specification is OPEN |
-| Total chlorine | At most 30 ppm by weight | Target of [7] for organically bound chlorine; [6] reports 20 to 50 ppm chloride |
+| Organically bound chlorine (mostly leftover CPTES) | At most 30 ppm by weight | Upper limit in [7], which prefers 20 ppm. Using it as the gate limit is **ASSUMED**: it is a patent target, not a sales specification. |
+| Hydrolysable chloride (such as amine hydrochloride) | Limit OPEN | Fresh distillates in [7] held below 1 to 3 ppm |
+| Total chlorine (the sum of both) | Limit OPEN | [7] sets no limit for it, but measured below 30 ppm in its good distillates |
 | Product state | Liquid, dry, under nitrogen | **ASSUMED**; alkoxysilanes react with moisture |
 | Boiling point of APTES | 221 °C at 741 mmHg | [8, Ex. 6]; PubChem lists 217 °C at 760 mmHg [20] |
 | Trichlorosilane | Liquid, calculated as pure | Purity and boron or phosphorus limits OPEN |
 | Allyl chloride | Liquid, 99.8 wt% | Product of `allyl-chloride-1`, calculated as pure |
 | Ethanol | Anhydrous | Water limit OPEN |
 | Ammonia | Anhydrous liquid | Water limit OPEN |
+
+**Chlorine figures are not interchangeable.** Patent [7] counts chlorine still bound to carbon, as in CPTES, apart from chloride that water can release. A total below 30 ppm therefore also meets the 30 ppm limit on bound chlorine, but the reverse does not hold. Two other patents give different figures:
+
+- [6, Ex. 1] reports a "chloride content" of 20 to 50 ppm without saying which kind, so it cannot be compared with the limit.
+- [24] states usual contents below 50 ppm hydrolysable and below 100 ppm non-hydrolysable chloride, which is less strict than [7].
 
 ## Reference sequence
 
@@ -120,7 +127,7 @@ Steps 1 to 3 are taken as continuous and step 4 as batch or continuous. This spl
 | 45 | 88 to 92 % distilled yield [6, Ex. 1] |
 | 100 | Up to 95 % primary amine in the crude silanes [21] |
 
-- **Reaction time matters for quality.** At 70 °C and 50 mol/mol, cutting the time from 13 h to 5 h raised total chlorine in the distillate from below 30 to 620 ppm. Treatment with sodium ethoxide brought it back below 30 ppm [7].
+- **Reaction time matters for quality.** At 70 °C and 50 mol/mol, cutting the time from 13 h to 5 h raised total chlorine in the distillate from below 30 to 620 ppm. Hydrolysable chloride was below 2 ppm in both, so nearly all of the 620 ppm was organically bound. On storage for three months, part of it turned into hydrolysable chloride (210 ppm). Sodium ethoxide treatment brought total chlorine back below 30 ppm [7].
 - **A continuous option exists.** A tubular reactor at 40 to 60 bar, liquid-liquid separation with heptane, and direct return of the ammonia phase avoid evaporating most of the ammonia [21].
 
 ## Mass balance
@@ -269,7 +276,8 @@ Facts are restated in our own words. No table, figure or passage is reproduced.
 | 20 | PubChem, records for [APTES](https://pubchem.ncbi.nlm.nih.gov/compound/13521) and [trichlorosilane](https://pubchem.ncbi.nlm.nih.gov/compound/24811) | Hazard classes and boiling points | Collected from depositors with their own terms: single facts only |
 | 21 | Degussa, [US 5,808,123 A](https://patents.google.com/patent/US5808123A/en), 1998 | Whole description, Examples 1 to 3 | Patent note |
 | 22 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Used for molar masses | MIT licence |
-| 23 | *Silicon Compounds, Organic*, Ullmann's Encyclopedia, [DOI 10.1002/14356007.a24_021](https://doi.org/10.1002/14356007.a24_021) | **Not read here.** #1704 records it as read: Sections 3.3, 4.1 to 4.6 and 6.3 to 6.7. | Read record only, no value used |
+| 23 | *Silicon Compounds, Organic*, Ullmann's Encyclopedia of Industrial Chemistry, original edition, 38 pp., [DOI 10.1002/14356007.a24_021](https://doi.org/10.1002/14356007.a24_021) | **Not read here.** #1704 records it as read: Section 3.3 (pp. 647–648), Sections 4.1 to 4.6 (pp. 652–660) and Sections 6.3 to 6.7 (pp. 663–668). | Read record only, no value used |
+| 24 | [EP 1 295 889 A2](https://patents.google.com/patent/EP1295889A2/en) | Passage on chloride content only, in German with machine translation | Patent note |
 
 **Patent note.** Single facts and numbers are used, with the citation. Texts were read as machine text on Google Patents, not checked against the scans. Yields are the patentees' own claims, not plant data. Patent validity and freedom to operate were not checked.
 
