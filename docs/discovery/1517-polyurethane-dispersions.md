@@ -28,8 +28,8 @@ this waterborne polyurethane binder. Keep the following interfaces separate.
 
 | Case | Sequence and consequence | Evidence |
 | --- | --- | --- |
-| Selected prepolymer mixing | Incorporate a carboxylic diol during urethane formation. Neutralise the acid before water addition so the pendant salt stabilises the particles. Extend with aqueous diamine after dispersion. | [1–3] |
-| Classical acetone process | Extend in homogeneous solution before water dispersion. Dilution helps handle long chains but increases solvent inventory and distillation duty. Optional acetone thinning alone does not change the extension order. | [1, 2] |
+| Selected prepolymer mixing | Incorporate a carboxylic diol during urethane formation. Neutralise the acid before water addition so the pendant salt stabilises the particles. Extend with aqueous diamine after dispersion. | [3], Example 3 for dispersion followed by aqueous diamine extension. Neutralisation before dispersion is a design choice. |
+| Classical acetone process | Extend in homogeneous solution before water dispersion. Dilution helps handle long chains but increases solvent inventory and distillation duty. Optional acetone thinning alone does not change the extension order. | [1], [2] (general process description) |
 | Blocked-isocyanate grade | Preserve latent reactivity for heat cure. Blocking agent, release products and baking require separate accounting. | [4], related baking system |
 | Externally crosslinked grade | Add a compatible polyisocyanate, carbodiimide or aziridine at formulation. Reactive group availability and pot life require grade-specific tests. | [1], §9 |
 
@@ -41,13 +41,20 @@ this waterborne polyurethane binder. Keep the following interfaces separate.
 | Capacity and location | **OPEN** annual output, batch size, cycle, utilisation, country and local utility mix. A tonne is a normalisation unit. |
 | Reactor feeds | Choice of dry polycarbonate diol melt, liquid isophorone diisocyanate (IPDI) and solid dimethylolpropionic acid (DMPA). **ASSUMED** difunctional diol of 2,000 kg/kmol and pure reagents. Moisture and actual assays **OPEN**. |
 | Finishing feeds | Choice of liquid triethylamine (TEA), ethylenediamine (EDA) diluted from neat liquid with deionised water, and liquid dispersion water. Dilution split **OPEN**. |
-| Solvent | Choice of no added solvent for the arithmetic. DMPA dissolution and mixability **OPEN**. Optional liquid acetone charge, recovery purity and finished residual limit **OPEN**. |
+| Solvent | **ASSUMED** no added solvent to simplify the balance. Neither example demonstrates solvent-free operation. Example 3 [3] retains 4.14–6.45 wt% NMP in the product and [2] reports 12.6 wt% organic solvent. DMPA dissolution and mixability **OPEN**. Optional liquid acetone charge, recovery purity and finished residual limit **OPEN**. |
 | Release tests | **OPEN** particle size distribution by dynamic light scattering, pH, viscosity, storage stability, free monomer and measured nonvolatiles. Confirm the drying method because TEA may volatilise. |
 
 Include receipt, conditioning, reaction, recovery, filtration, filling and
 batch cleaning through waste handoff. Exclude feed and drum manufacture,
 off-site treatment and use. If a folder follows, consult proposed
 [ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md) for a dedicated batch train.
+
+**Reported comparison.** Example 3 [3] uses a 2,000 g/mol polycarbonate
+diol, IPDI, DMPA and 1,4-butanediol in N-methyl-2-pyrrolidone (NMP).
+The prepolymer reaction runs at 80–90 °C with an overall NCO/OH of 1.40.
+The dispersion water contains TEA (100 mol %), so neutralisation occurs in
+the water phase. Aqueous EDA (70 equivalent %) then extends the dispersed
+prepolymer. Variants 3A–3C yield dispersions with 40–42 wt% solids.
 
 ## Calculated screening balance per tonne
 
@@ -59,6 +66,8 @@ two NCO equivalents remain. One TEA accepts the one carboxyl proton
 (COOH + Et₃N → COO⁻ + Et₃NH⁺), giving 100% nominal neutralisation.
 One EDA supplies two primary amine groups, each consuming one NCO
 (R–NCO + R′–NH₂ → R–NH–CO–NH–R′). No condensate leaves these steps.
+The **ASSUMED** ideal EDA dose covers 100% of residual NCO equivalents.
+Example 3 [3] reports 70 equivalent % EDA.
 
 | Feed | Formula or representation | Rounded kg/kmol from formula or assumed mean | kg/t wet binder |
 | --- | --- | ---: | ---: |
@@ -85,19 +94,19 @@ All splits and losses are **OPEN**. No recovery credit is established.
 ## Batch train and evidence gaps
 
 1. Dry and charge polyol, react with DMPA and metered IPDI in a jacketed stirred vessel under nitrogen. Check residual NCO before cooling and dosing TEA. A 250 mL cosolvent experiment [2] used 80 °C for 2.5 h and another 0.5 h for neutralisation at reduced temperature. These are comparison points only. Establish calorimetry, pressure, catalyst identity, dose and fate, and endpoint kinetics for the selected mixture.
-2. Disperse under high shear, then meter aqueous EDA with cooling. Measure torque, addition time and particle size. Study [2] reports median diameters below 100 nm for its cosolvent cases. Check competing hydrolysis (R–NCO + H₂O → R–NH₂ + CO₂) followed by urea formation. Actual conversion, selectivity, gas evolution and EDA demand remain open.
+2. Disperse under high shear, then meter aqueous EDA with cooling. Measure torque, addition time and particle size. In [2], 1,4-butanediol extended the polymer in cosolvent for 1.5 h before water addition at 30 °C. Its d50 < 100 nm applies to that diol-extended polymer and cannot benchmark the selected sequence. Check competing hydrolysis (R–NCO + H₂O → R–NH₂ + CO₂) followed by urea formation. Use the reported EDA dose in [3] as a comparison and measure conversion, selectivity and gas evolution for the selected recipe.
 3. If diluted, strip and condense acetone, test recycle water content, then adjust solids, filter and fill. Screen NRTL for acetone–water vapour equilibrium against measured data. Treat polymer as nonvolatile and validate phase inversion, dispersion stability and rheology experimentally. Equilibrium alone cannot predict particle size.
 4. Meter heating or steam, cooling, agitation, vacuum power and nitrogen per tonne, including cleaning. Fuel demand and peak loads are unknown. Account for vent organics, condensate purge, coagulum and wash water. No saleable coproduct assumed. Review wetted materials, closed handling of sensitising isocyanates and corrosive amines, solvent ignition, exotherms and CO₂ relief before scale-up.
 
 **Next deliverable for review** is a batch block flow diagram with charge
-order, sampling points and separate solvent and wash streams. First establish
-whether a solvent-free charge mixes and obtain an open batch record with NCO
-assay, measured solids and size. Owner acceptance, Project updates and any
+order, sampling points and separate solvent and wash streams. Example 3 [3] provides an open batch record with
+NCO assay and measured solids. Verify solvent-free mixing, test neutralisation
+before water addition and measure particle size for that sequence. Owner acceptance, Project updates and any
 further modelling remain pending.
 
 ## Source register
 
 1. [Polyurethanes, Ullmann’s Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a21_665.pub3), pub3, 76 pp. §3.4 p. 15, §5.3 pp. 25–26, §9 pp. 57–59, §10 pp. 60–61 and §12 p. 64. Read status from issue author only. Licensed pointer for route and application scope, no extracted design data.
 2. [Green alternative cosolvents to N-methyl-2-pyrrolidone in water polyurethane dispersions](https://doi.org/10.1039/D1RA03157K), RSC Advances 11 (2021), pp. 19070–19075. [Open article](https://pmc.ncbi.nlm.nih.gov/articles/PMC9033607/), introduction, synthesis and particle results consulted in part. CC BY-NC 3.0, factual benchmarks only.
-3. [US6855764B2](https://patents.google.com/patent/US6855764B2/en), experimental examples 1–7, public HTML excerpts read for prepolymer and neutralisation alternatives. Direct neutralisation in water differs from the selected order.
-4. [JP2011174075A](https://patents.google.com/patent/JP2011174075A/en), blocked polyisocyanate examples, public English translation excerpt read for variant scope only. Both patents use example locators in unpaginated HTML. Facts only, no reproduction or inference of permission to practise.
+3. [US 6,855,764 B2, USPTO PDF](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6855764), Example 3, col. 13, lines 34–67 and col. 14, lines 1–58 (formulation, acidimetric NCO monitoring, dispersion and extension). Table 3, col. 15, lines 10–14 (solids and residual NMP).
+4. [JP2011174075A](https://patents.google.com/patent/JP2011174075A/en), blocked polyisocyanate examples, public English translation excerpt read for variant scope only. Facts only, no reproduction or inference of permission to practise.
