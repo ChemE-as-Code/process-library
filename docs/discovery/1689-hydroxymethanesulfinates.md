@@ -6,7 +6,7 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 
 ## Choice of product and route
 
-The sodium salt is the reference because its route is the best documented: one patent gives a full charge and sequence (1), and a Chinese producer's patent calls the same feeds and reaction order mature (9). The zinc salt is a shortened version of the same plant. Thiourea dioxide shares only the use, not a feed, reactor or by-product.
+The sodium salt is the reference because its route is the best documented: one patent gives a full charge and sequence (1), and a Chinese producer's patent calls the route from the same four feeds mature (9). The zinc salt is a shortened version of the same plant. Thiourea dioxide shares only the use, not a feed, reactor or by-product.
 
 | Route | Decision | Reason |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The sodium salt is the reference because its route is the best documented: one p
 
 **The bisulfite charge does not add up.** The patent (4) gives 5000–5500 lb of filtrate at about 30% product. That is 51–56% of theory on bisulfite if the percentage means the anhydrous salt, and 39–43% if it means the dihydrate. It also puts 47% product in the reaction mixture. On the 11,555 lb charged that would be 5431 lb, more than the 3821 lb of dihydrate that the bisulfite allows. Use this source for the sequence only.
 
-**Current practice.** The Chinese patent (9) reduces with zinc first, so that the basic zinc salt settles and its liquor can be drawn off as waste water before caustic is added. It then filters, concentrates under vacuum to a melt and solidifies the melt on a steel-belt flaker. This differs from (1) in where the zinc is separated and creates an extra waste water. No numbers are taken from it, because the reuse rights of its text are not established.
+**Current practice.** The Chinese patent (9) reduces with zinc first, so that the basic zinc salt settles and its liquor can be drawn off as waste water before caustic is added. It then filters, concentrates under vacuum to a melt and solidifies the melt on a steel-belt flaker. This differs from (1) in the order of the zinc and caustic steps, and it creates an extra waste water. The zinc still leaves as a cake after the caustic step, ideally all as Zn(OH)2 (645 kg/t, calculated). No numbers are taken from it, because the reuse rights of its text are not established.
 
 ## Proposed basis and boundary
 
@@ -234,7 +234,7 @@ Copper and brass discolour the product after filtration (1, p. 2, col. 2, l. 71 
 ## Open questions
 
 1. Which grade is the target: technical lumps for textile printing, or a low-zinc grade for polymerisation?
-2. Is zinc removed before the caustic step, as in (9), or after it, as in (1)? This changes the waste water and the cake.
+2. Is the caustic added after the second zinc reduction, as in (9), or together with it, as in (1)? This changes the waste water and the make-up of the cake.
 3. Can the cake go back to a zinc producer, and in what form and at what price?
 4. Can an operator publish yield, zinc use, evaporation and waste water per tonne?
 5. Should liquid SO2 be bought, or should sulfur be burned on site?
@@ -242,7 +242,7 @@ Copper and brass discolour the product after filtration (1, p. 2, col. 2, l. 71 
 
 ## Next deliverable
 
-A block flow diagram and component balance of the reference case, comparing the two points of zinc removal and the two finishing options. Agree the grade, capacity and cake treatment first. Compare the feed ratios with (1). There is **no benchmark for yield or energy** yet. No 3D work is proposed.
+A block flow diagram and component balance of the reference case, comparing the two orders of zinc and caustic addition and the two finishing options. Agree the grade, capacity and cake treatment first. Compare the feed ratios with (1). There is **no benchmark for yield or energy** yet. No 3D work is proposed.
 
 ## Source register
 
