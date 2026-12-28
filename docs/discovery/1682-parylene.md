@@ -19,27 +19,54 @@ For [#1682](https://github.com/ChemE-as-Code/process-library/issues/1682), selec
 | Functional unit, choice | 1 t isolated solid N dimer at plant gate | 1 kg solid poly(p-xylylene) deposited on accepted parts |
 | Capacity and geography | OPEN annual output, operating hours and site | OPEN batches/year, site and electricity mix |
 | Feed and specification | Liquid p-xylene, pure component ASSUMED for arithmetic. OPEN allowable isomers, dimer assay and residual solvent | Dry N dimer, OPEN thickness, uniformity and adhesion limits |
-| Vacuum and temperature | OPEN reactor total pressure and design temperature | ASSUMED 0.1 Torr absolute and 25 °C at deposition, distinct from hot cracking zone |
+| Vacuum and temperature | PATENT [3] atmospheric reactor at 950 °C | ASSUMED 0.1 Torr absolute and 25 °C at deposition, distinct from hot cracking zone |
 | Utilisation | ASSUMED complete isolation of formed dimer | ASSUMED 50% of charge reaches accepted parts |
 | Limits, choice | Feed receipt through drying, including solvent recovery and waste collection | Dimer charging through venting, including wall deposits and cold trap. Parts supply, cleaning, masking and downstream use outside |
 
 ## Calculated screening balances
 
-All scenario inputs below are **ASSUMED** sensitivity cases. They carry no plant performance claim.
+**Patent conditions [3], not plant data.** The preferred atmospheric reactor runs at
+950 °C with 0.03–0.06 s contact time and 1–10 mmHg p-xylene partial pressure.
+Steam dilution is 50–300 mol/mol xylene, most preferably 100–200. At 120 mol/mol
+the ideal binary inlet gives 760 / 121 = 6.28 mmHg p-xylene. Cool the effluent
+before liquid capture. Keep the quench bath below about 300 °C, preferably 100–250 °C.
 
 **Dimer.** Use 2 C8H10 → C16H16 + 2 H2 and the competing net reaction
 n C8H10 → (C8H8)n + n H2. Ignore chain ends and other cracking products.
-At 20% conversion per pass and 80% selectivity on converted C8 units,
+At an ASSUMED 20% conversion per pass and 80% selectivity on converted C8 units,
 the single-pass dimer yield is 16% of fed C8 units. With complete recovery
 of unreacted feed, overall yield on fresh C8 units is 80%.
 
 - Dimer plus polymer = 1,000 / 0.80 = 1,250 kg, including **250 kg polymer purge**.
 - Using rounded formula masses (C = 12.01, H = 1.008), fresh xylene = 1,250 × 106.16 / 104.144 = **1,274.2 kg**. The remaining 24.2 kg exits as hydrogen equivalent without credit.
-- Furnace feed = 1,274.2 / 0.20 = 6,371 kg, including **5,096.8 kg recycled xylene**. Separate quench solvent circulation cancels at steady state under complete recovery. Its rate, makeup and steam condensate load remain OPEN.
+Table II [3] reports **0–11.1% yield** across reactor alloys at 950 °C and
+120 mol steam/mol xylene. The patent does not define the yield basis.
+The assumed 16% exceeds every reported value. For sensitivity only, interpret
+the highest result as 11.1% of furnace-feed C8 units recovered as dimer.
+Hold selectivity at an assumed 80% so fresh demand and polymer purge stay
+fixed. Conversion then equals yield / 0.80. Zero yield cannot supply the product.
 
-Proposed recovery sequence after quench is polymer filtration, water decanting,
-xylene distillation and return, then dimer crystallisation, filtration and drying.
-Verify solids partitioning, mother liquor losses and the purge needed for real feed impurities.
+| Case per tonne of isolated dimer | Pass yield | Conversion | Furnace p-xylene (kg) | Recycled p-xylene (kg) | Gross dilution steam (t) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Optimistic assumption | 16% | 20% | 6,371.0 | 5,096.8 | 129.7 |
+| Table II maximum interpreted on feed | 11.1% | 13.875% | 9,183.4 | 7,909.2 | 187.0 |
+
+Furnace xylene equals fresh feed divided by conversion, and recycle equals
+furnace minus fresh feed. Steam (t) = furnace xylene (kg) × 120 × 18.016 / 106.16 / 1,000.
+Even the optimistic case needs about **130 t steam/t dimer**. Keep pyrolysis
+provisional until its steam generation, superheating and quench cooling duties
+can be compared with precursor and separation duties for Hofmann elimination.
+In the life-cycle inventory (LCI), model heat recovery and condensate return
+before estimating net fuel and water purchases. Separate quench solvent
+circulation cancels under complete recovery. Its rate and makeup remain OPEN.
+
+**Recovery.** Filter polymer and decant condensed water. Distil a light
+fraction containing benzene and toluene to a separate purge for recovery or
+treatment before returning xylene. Both form during cracking [2]. With steam
+alone, [2] reports about 2:1 polymer/toluene by weight. That comparison cannot
+size the purge for this dimer quench. Both aromatics are omitted from the
+simplified balance above. Crystallise dimer from concentrated bottoms, filter
+and dry. Verify solids partitioning, mother liquor losses and impurity buildup.
 
 **Coating.** Sublime dimer, split C16H16 → 2 C8H8 in a hot zone,
 then polymerise on cooler surfaces under vacuum without solvent [5].
@@ -66,19 +93,19 @@ Checked `coverage.yaml` and process manifests against the issue descriptions sup
 
 ## Source register
 
-Only factual summaries and original calculations are used. No redistribution rights assumed for chapter or patent text, drawings or tables. Patent locators refer to unpaginated HTML.
+Only factual summaries and original calculations are used. No redistribution rights assumed for chapter or patent text, drawings or tables. Selected passages and cited tables read in the linked patent PDFs. Locators use printed columns and lines.
 
 1. [Ullmann’s, Specialty Plastics, original edition](https://doi.org/10.1002/14356007.a24_529), §3.2 pp. 20–22 and §3.4 p. 23 per issue. Discovery reader’s scope note only, chapter and pagination independently unverified. No numerical inputs.
-2. [US3412167A](https://patents.google.com/patent/US3412167A/en), description of prior steam pyrolysis, indexed excerpt read. The 800–1,000 °C range is a historical comparison only.
-3. [US3311668A](https://patents.google.com/patent/US3311668A/en), description of aromatic solvent collection, indexed excerpt read. Supports liquid capture, no verified quench ratio.
-4. [US4853488A](https://patents.google.com/patent/US4853488A/en), description around formula III, indexed excerpt read. Reported molar yields above 80% concern promoted elimination from hydroxide, independent of the thermal scenario.
-5. [Gorham, US3342754A](https://patents.google.com/patent/US3342754A/en), description of cyclic dimer cleavage and room-temperature collection, selected passages read. The disclosed 450–700 °C cleavage range gives no useful-part capture fraction.
+2. [US3412167A](https://patentimages.storage.googleapis.com/cb/c2/8c/db2aa8d7f70bc6/US3412167.pdf), Col. 1, lines 25–37 and 54–59 (by-products and historical 800–1,000 °C range), col. 2, lines 1–7 and col. 3, lines 11–26 (Table I, weight ratios).
+3. [US3311668A](https://patentimages.storage.googleapis.com/e4/4c/46/b44864313c6ddd/US3311668.pdf), Col. 3, lines 5–12 (steam), col. 4, lines 53–61 (solvent), col. 5, lines 4–20 and 41–66 (quench, reactor and recovery), col. 9, lines 14–25 (Table II, alloy comparison).
+4. [US4853488A](https://patentimages.storage.googleapis.com/e0/8d/e4/5dd55d75c4bc31/US4853488.pdf), Col. 1, lines 24–43 and 64–68 through col. 2, lines 1–6 (formula III and precursor), col. 2, lines 22–35 (promoted elimination from hydroxide, reported molar yields above 80% apply only to that route).
+5. [Gorham, US3342754A](https://patentimages.storage.googleapis.com/9c/7c/ea/a4e299acc3e72f/US3342754.pdf), Col. 1, lines 18–33 (Szwarc), col. 2, lines 39–55 (450–700 °C cleavage and condensation), col. 6, lines 24–36 and 49–64 (chlorination and room-temperature deposition of the chloro derivative, no useful-part capture fraction).
 
 ## Next decision
 
 Seek review of this boundary before a **dimer-only block flow diagram**.
-First check full patent examples for residence time, selectivity, gas composition,
-quench ratio and isolated purity. Test an ideal hot gas and NRTL liquid model
+Obtain measured conversion, selectivity, gas composition, quench ratio and
+isolated purity at the cited contact times. Confirm the yield denominator. Test an ideal hot gas and NRTL liquid model
 against water–xylene phase data and measure dimer solubility and fouling kinetics.
 Quantify furnace fuel, steam, cooling, drying and electrical duties. Review hot
 flammable gas containment, plugging, vent treatment and materials compatibility.
