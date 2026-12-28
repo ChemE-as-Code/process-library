@@ -450,6 +450,22 @@ def test_batch_1811_3_organic_chemicals_by_hand(gwp) -> None:
     assert sbr["product:BDP"] == pytest.approx(0.765 / 0.97, rel=1e-3) and sbr["styrene-monomer"] == pytest.approx(0.235 / 0.97, rel=1e-3)
 
 
+def test_tetrabutylammonium_bromide_closes_its_balance_and_replaces_the_generic_reagent(gwp) -> None:
+    """#1748: 4 n-butanol + NH3 + HBr -> TBAB + 4 water at 90 % yield, the loss burnt; the mapping names it."""
+    open_id = "tetrabutylammonium-bromide-from-n-butanol-ammonia-and-hydrogen-bromide"
+    act = _load_open()[(open_id, "GLO")]
+    amounts = {i.get("dataset", {}).get("product", i.get("use")): i["amount"] for i in act["inputs"]}
+    tbab, made = 322.375, 0.90
+    feeds = {"product:NBOL": 4 * 74.123, "ammonia": 17.031, "product:HBRACID": 80.912}
+    for key, mass in feeds.items():
+        assert amounts[key] == pytest.approx(mass / tbab / made, rel=1e-4), key
+    assert sum(amounts[k] for k in feeds) == pytest.approx((1 + 4 * 18.015 / tbab) / made, rel=1e-4)
+    co2 = (1 / made - 1) * 16 * 44.009 / tbab
+    assert _score(open_id, "GLO") == pytest.approx(co2 + amounts["electricity"] * _score("electricity-mv", SITE), rel=1e-4)  # feeds, steam: Atlas
+    mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))
+    assert mappings["technosphere"]["tetrabutylammonium-bromide"]["open"]["activity"] == open_id
+
+
 def test_batch_1811_7_plastics_recycling_and_conversion_by_hand(gwp) -> None:
     """Batch 7: the recycled-pellet activities (closed chains of grid, steam, gas and water) against hand sums of
     their stated inputs, and the DOE Btu per lb conversions and BREF per-tonne figures of the polymer activities."""
