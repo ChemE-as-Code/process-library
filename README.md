@@ -27,11 +27,13 @@
   <em>Ammonia design from the library, footprint from ASU-1. AI-generated research output, concept stage.</em>
 </p>
 
+<!-- counts: written by scripts/readme_counts.py; do not edit by hand -->
 338 processes, 206 recorded agent runs in 44 of them, about US$755 of recorded agent cost; 337 at
 concept stage and 1 at screening, none independently reviewed. The figure counts recorded runs only
 (`processes/*/runs/*/run.yaml`), with costs as the runs reported them: two runs record no cost, and
-agent work outside a recorded run is not included. Counted on 2026-12-28; the library is being
-written by an unattended agent run, so treat the figures as that day's snapshot.
+agent work outside a recorded run is not included. These counts are written from the repository by
+`scripts/readme_counts.py` and held current by the tests, so they are the figures for this commit.
+<!-- /counts -->
 
 ## Overview
 

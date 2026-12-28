@@ -584,3 +584,102 @@ def test_the_generated_table_keeps_the_rank_and_the_other_burdens() -> None:
     # the unranked entries follow the ranked ones, ordered by id
     order = module.order([{"id": "b"}, {"rank": 2, "id": "r2"}, {"id": "a"}, {"rank": 1, "id": "r1"}])
     assert [e["id"] for e in order] == ["r1", "r2", "a", "b"]
+
+
+def _readme_counts_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "readme_counts", KIT / "scripts" / "readme_counts.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_readme_counts_are_what_the_generator_writes() -> None:
+    """README.md's counts are written by scripts/readme_counts.py, so the front page cannot
+    drift from the library. It said "50 processes" until 2026-12-28, by which time there were
+    338: hand-written figures that nothing generated and no test checked."""
+    module = _readme_counts_module()
+    readme = (KIT / "README.md").read_text(encoding="utf-8")
+    counts = module.counts(KIT / "processes")
+    assert readme == module.rewrite(readme, counts), "run python scripts/readme_counts.py"
+
+
+def test_readme_says_how_many_processes_the_atlas_shows() -> None:
+    """The Process Atlas sentence names the public count in prose, outside the generated block,
+    so it drifts the same way unless something checks it."""
+    module = _readme_counts_module()
+    readme = (KIT / "README.md").read_text(encoding="utf-8")
+    public = module.counts(KIT / "processes")["public"]
+    assert f"which is all {public}," in readme, (
+        f"README.md: the Atlas sentence does not say the {public} processes that are public "
+        "with a licence; correct it by hand (it is prose, not generated)")
+
+
+def test_the_counts_read_manifests_and_not_folders(tmp_path: Path) -> None:
+    """A folder with no process.yaml is a brief in a process slot, not a process: counting
+    folders overstated the library by three on 2026-12-28."""
+    module = _readme_counts_module()
+    processes = tmp_path / "processes"
+    (processes / "real-1").mkdir(parents=True)
+    (processes / "real-1" / "process.yaml").write_text(
+        "maturity: concept\npublication: {status: public, license: CC-BY-4.0}\n")
+    (processes / "brief-1").mkdir()  # a README and a DESIGN.md, no manifest
+    (processes / "brief-1" / "README.md").write_text("# brief\n")
+    counts = module.counts(processes)
+    assert counts["processes"] == 1
+    assert counts["public"] == 1
+    assert counts["maturity"] == {"concept": 1}
+    assert counts["runs"] == 0 and counts["processes_with_runs"] == 0
+
+
+def test_the_counts_sum_the_runs_and_report_the_uncosted_ones(tmp_path: Path) -> None:
+    """The cost is summed from the runs, and a run without one is counted, not assumed zero."""
+    module = _readme_counts_module()
+    processes = tmp_path / "processes"
+    for name, runs in (("a-1", [12.5, 7.5]), ("b-1", [None])):
+        (processes / name).mkdir(parents=True)
+        (processes / name / "process.yaml").write_text("maturity: screening\n")
+        for i, spend in enumerate(runs):
+            d = processes / name / "runs" / f"{i}"
+            d.mkdir(parents=True)
+            d.joinpath("run.yaml").write_text(
+                "cost_usd: {}\n".format(spend) if spend is not None else "started: today\n")
+    counts = module.counts(processes)
+    assert counts["runs"] == 3 and counts["processes_with_runs"] == 2
+    assert counts["cost_usd"] == 20 and counts["uncosted"] == 1
+    assert counts["public"] == 0  # no publication block: not public
+    assert "two processes" not in module.paragraph(counts)  # figures are digits, prose is not
+
+
+def _prose(block: str) -> str:
+    """The wrapped block as one line again: the generator reflows to 100 columns, so a phrase
+    straddles a line break and cannot be looked for in the block itself."""
+    return " ".join(block.split("\n")[1:-1])  # without the two markers
+
+
+def test_the_paragraph_reads_as_prose_and_wraps() -> None:
+    """One maturity level, several, and the uncosted clause; wrapped like the rest of the file."""
+    module = _readme_counts_module()
+    base = {"processes": 338, "runs": 206, "processes_with_runs": 44, "cost_usd": 755,
+            "uncosted": 2, "maturity": {"concept": 337, "screening": 1}, "public": 338}
+    text = module.paragraph(base)
+    assert "337 at concept stage and 1 at screening," in _prose(text)
+    assert "two runs record no cost, and" in _prose(text)
+    assert max(len(line) for line in text.split("\n")) <= module.WIDTH
+    assert text.startswith(module.START) and text.endswith(module.END)
+    assert "one run records no cost, and" in _prose(module.paragraph({**base, "uncosted": 1}))
+    assert "reported them: and agent work" in _prose(module.paragraph({**base, "uncosted": 0}))
+    single = module.paragraph({**base, "maturity": {"concept": 338}})
+    assert "338 at concept stage, none independently reviewed" in _prose(single)
+
+
+def test_the_generator_refuses_a_readme_without_its_markers() -> None:
+    """Without the markers the paragraph cannot be found, and silently appending it would be
+    worse than stopping."""
+    module = _readme_counts_module()
+    with pytest.raises(SystemExit, match="markers are missing"):
+        module.rewrite("# A README with no markers\n", {"processes": 1, "runs": 0,
+                                                        "processes_with_runs": 0, "cost_usd": 0,
+                                                        "uncosted": 0, "maturity": {}, "public": 0})
