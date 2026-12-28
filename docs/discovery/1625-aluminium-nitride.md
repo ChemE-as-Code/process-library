@@ -148,8 +148,26 @@ stay the same and reacted carbon would rise by about 8 kg/t.
 | Fines 50 kg/t | 1300 | 148 | 351 | 1053 | 2196 |
 | Carbon black 480 kg/t | 1250 | 45 | 338 | 1013 | 1757 |
 
-**The direct route at the same grade** and fines needs 662 kg Al, 338 kg N2 and 10 kg O2 (as surface
-oxide) for 1010 kg of powder and fines. It releases no process CO or CO2.
+**The direct route, for a carbon-free comparison grade.** Reaction 5 has no carbon source, so this case keeps
+the 1.0 wt% oxygen and the 10 kg/t of fines but sets carbon to zero. The 0.6 kg/t of carbon in the reference
+powder becomes AlN:
+
+- Product: 21.2 kg Al2O3 and, by difference, 978.8 kg AlN
+- AlN made, with 1 % fines: 978.76 × 1.01 / 40.989 = 24.117 kmol
+- Aluminium: 24.117 × 26.982 = 650.7 kg for AlN, plus 11.4 kg for the oxide = 662.1 kg
+- Nitrogen bound: 24.117 / 2 × 28.014 = 337.8 kg
+- Oxygen picked up as surface oxide: 10 × 1.01 = 10.1 kg
+
+| In | kg/t | Out | kg/t |
+| --- | ---: | --- | ---: |
+| Aluminium | 662.1 | Powder, carbon-free | 1000.0 |
+| Nitrogen bound | 337.8 | Fines | 10.0 |
+| Oxygen | 10.1 | | |
+| **Total** | **1010.0** | **Total** | **1010.0** |
+
+All aluminium is taken as converted (**ASSUMED**), although real grades hold some free metal [8]. The route
+releases no process CO or CO2. The two grades differ by 0.06 wt% carbon, which changes the aluminium and
+nitrogen needs by less than 0.1 %.
 
 ### Checks against the plants
 
