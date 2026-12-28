@@ -10,7 +10,7 @@ Use **one tonne of dry solids in saleable powder** as the accounting basis (**AS
 
 | Release measure | Proposed definition | Evidence still needed |
 | --- | --- | --- |
-| Molecular mass | Target the 3–6 kDa band reported for collagen hydrolysates (2). Report size-exclusion chromatogram area below, within and above the band | Calibration, required fraction in band and limits on both tails **OPEN**. The review gives no guarantee for this feed and enzyme |
+| Molecular mass | Use 3–6 kDa for collagen hydrolysates (2) as an **ASSUMED** screening target. Gelatin hydrolysates commonly span 1–24 kDa depending on source, enzyme and conditions (3). Report size-exclusion chromatogram area below, within and above the band | Calibration, required fraction in band and limits on both tails **OPEN**. The review gives no guarantee for this feed and enzyme |
 | Ash | Maximum ignition residue as mass fraction of dry powder | Method and ceiling **OPEN**. Measure feed minerals and retained neutralisation salts separately |
 | Nitrogen | Minimum total N by combustion on dry powder, with free amino N reported separately | Both limits **OPEN**. Include enzyme nitrogen in the balance and check free amino acids independently |
 | Powder quality | Moisture, colour after redissolution, solubility and microbial counts | Buyer methods and limits **OPEN** |
@@ -25,6 +25,10 @@ The route families come from (1). The comparison below is a design judgement.
 - **Mineral acid** digestion followed by caustic neutralisation puts a bulk salt load on purification. With hydrochloric acid, screen for chlorohydrins including 3-MCPD and check residual feed lipids before considering this route. No contaminant removal credit is assumed.
 - **Lime or magnesia** digestion trades enzyme procurement for slurry handling. Acid work-up requires a calcium or magnesium balance across precipitate, liquor and product. Test filtration and scaling before reusing the reference polishing train.
 
+Fish gelatin studies in (3), §4.1.2.4, targeted antioxidant peptides. You et al. (ref. 184) optimised papain digestion at 2 % enzyme/substrate, 56.8 °C and pH 7.4 for 2.11 h, reaching about 50 % degree of hydrolysis. Kittiphattanabawon et al. (ref. 192) used 3 % (w/v) papaya latex enzyme on blacktip shark skin gelatin at 40 °C and pH 7.5. Neither study establishes the fraction in the target band. Bovine enzyme dose, temperature, pH and time remain **OPEN**.
+
+In (4), Example 4, the authors digested pollack skin extract with enzyme, boiled it to stop digestion, centrifuged and vacuum concentrated the liquor, then treated it with activated carbon, filtered and spray dried it. Moving carbon treatment before concentration and adding ion exchange are **ASSUMED** changes for the bovine route.
+
 For the reference, receive dry gelatin, demineralised water, enzyme preparation, aqueous NaOH and HCl for pH adjustment and regeneration, cleaning agents, granular activated carbon and ion-exchange resins. Obtain gelatin moisture, protein, fat, ash, nitrogen and initial size distribution, plus enzyme activity and carrier composition. All analyses, charge rates and solution strengths are **OPEN**.
 
 1. Hydrate and dissolve gelatin in a jacketed stirred batch vessel. Adjust pH, add enzyme and sample through digestion. Heat to stop activity, cool and clarify. Assume single-use enzyme. Verify residual activity after the hold.
@@ -35,7 +39,7 @@ Dedicated bitter-peptide adsorption is outside the cosmetic case. Membrane fract
 
 ## Downstream variants
 
-Take polished liquor before evaporation as the interface. **Fatty acylation first** would test whether the same liquor can supply reactive amino groups without drying and redissolving. Measure available amine equivalents before sizing reagent supply.
+Take polished liquor before evaporation as the interface. **Fatty acylation first** would test whether the same liquor can supply reactive amino groups without drying and redissolving. Example XI of (5) added lard-derived fatty acid chloride to acid-hydrolysed, peroxide-treated gelatin with stirring and NaOH control at pH 7.5. Transfer to enzymatic liquor and the proposed precipitation and washing steps are **ASSUMED**. Measure available amine equivalents before sizing reagent supply.
 
 | Variant (1) | Additional boundary and waste |
 | --- | --- |
@@ -45,7 +49,14 @@ Take polished liquor before evaporation as the interface. **Fatty acylation firs
 
 ## Library interfaces and effluent
 
-A scan of `coverage.yaml` and `processes/` found no matching gelatin-to-peptide or modified peptide route. Based on the issue scopes identified in (1), [#1017](https://github.com/ChemE-as-Code/process-library/issues/1017) ends at the gelatin interface, [#1252](https://github.com/ChemE-as-Code/process-library/issues/1252) should be checked for shared surfactant finishing before splitting off acylation, [#845](https://github.com/ChemE-as-Code/process-library/issues/845) concerns individual amino acids and [#911](https://github.com/ChemE-as-Code/process-library/issues/911) supplies precursor chemistry. No children proposed.
+A scan of `coverage.yaml` and `processes/` found no matching gelatin-to-peptide or modified peptide route. The linked issue descriptions leave these choices open.
+
+- [#1017](https://github.com/ChemE-as-Code/process-library/issues/1017) asks for a gelatin grade, feed and outlet. Dry bovine hide gelatin at receipt is this brief’s **ASSUMED** interface.
+- [#1252](https://github.com/ChemE-as-Code/process-library/issues/1252) asks for a surfactant family and dispatch active matter concentration. Check for shared finishing once selected.
+- [#845](https://github.com/ChemE-as-Code/process-library/issues/845) covers amino acids. This brief retains a peptide mixture.
+- [#911](https://github.com/ChemE-as-Code/process-library/issues/911) covers chloroacetic acids. Confirm monochloroacetic acid grade before linking carboxymethylation.
+
+No children proposed.
 
 | Demand | Potential producer or gap |
 | --- | --- |
@@ -62,10 +73,12 @@ Prepare a **block flow diagram with a sampling plan**. Track water, ash, nitroge
 
 Start with nonvolatile peptide fractions and aqueous electrolytes. Validate viscosity, heat capacity, boiling-point elevation and water evaporation against measured liquor data. No kinetic fit or liquid phase split data selected. Meter steam for heating and evaporation, cooling water for quenching, dryer fuel and electricity for agitation, pumping and fans per tonne. Specific duties are **OPEN**. Review stainless steel grades for storage against chloride and cleaning exposure, enzyme sensitisation, corrosive dosing and combustible powder hazards before equipment selection.
 
-Obtain a matched feed and powder assay, batch time course and polishing loss measurements before a balanced PFD. The size benchmark is the only quantitative comparison adopted here. Reviewer acceptance, Project updates and any further modelling remain pending. No 3D work proposed.
+Obtain a matched feed and powder assay, batch time course and polishing loss measurements before a balanced PFD. Use the reported ranges and fish trials as comparisons only. Reviewer acceptance, Project updates and any further modelling remain pending. No 3D work proposed.
 
 ## Source register
 
 1. [#1669 discovery notes](https://github.com/ChemE-as-Code/process-library/issues/1669) pointing to *Proteins*, Ullmann’s Encyclopedia of Industrial Chemistry, original edition, §4, pp. 418–423, [DOI 10.1002/14356007.a22_289](https://doi.org/10.1002/14356007.a22_289). Issue author reports reading the production sections. Only the supplied issue summary was reviewed here. Proprietary chapter, route pointers only.
-2. [Hydrolyzed Collagen—Sources and Applications](https://doi.org/10.3390/molecules24224031), *Molecules* 24 (2019), 4031, abstract. Open access, CC BY 4.0. Abstract reviewed for the peptide mass range only.
-3. [Production of Plant Proteases and New Biotechnological Applications: An Updated Review](https://doi.org/10.1002/open.202200017), *ChemistryOpen* 11 (2022), e202200017, [open text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8919702/), bioactive peptide discussion around refs. 183–184. Gelatin passage reviewed for enzyme candidates only. Factual use, no text or data sets reproduced.
+2. [Hydrolyzed Collagen—Sources and Applications](https://doi.org/10.3390/molecules24224031), *Molecules* 24 (2019), 4031, [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC6891674/), §2.1 following Fig. 1 (proteolysis and mass range) and §3.1.1 (bovine sources). CC BY 4.0.
+3. [Production of Plant Proteases and New Biotechnological Applications: An Updated Review](https://doi.org/10.1002/open.202200017), *ChemistryOpen* 11 (2022), e202200017, [open text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8919702/), §4.1.2.4, refs. 183–184 and 192. CC BY-NC 4.0. Individual facts only, no text, tables or figures reused.
+4. [US 2005/0124034 A1, Method for producing fish gelatin peptide](https://patents.google.com/patent/US20050124034A1/en), Example 4, pollack scale-up. Public US patent application, process facts only.
+5. [US 2,728,759 A, Acylated protein](https://patents.google.com/patent/US2728759A/en), Example XI, gelatin and lard fatty acids. Public US patent, process facts only.
