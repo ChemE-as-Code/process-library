@@ -6,7 +6,7 @@ Letters in square brackets refer to the [source register](#source-register). **A
 
 ## Decision
 
-**Reference case: carton-sealing tape on 30.5 µm biaxially oriented polypropylene (BOPP) film with a 17.8 µm synthetic-rubber hot-melt adhesive.** The film is corona treated, gets a waterborne release coat on its back, is slot-die coated with purchased molten adhesive, chilled, wound and slit.
+**Reference case: carton-sealing tape on 30.5 µm biaxially oriented polypropylene (BOPP) film with a 17.8 µm synthetic-rubber hot-melt adhesive.** The film is corona treated, gets a waterborne release coat on its back, is slot-die coated with hot-melt adhesive, chilled, wound and slit. The adhesive is **bought as a compounded solid at 27 °C and melted on site**.
 
 - **Data:** the layer thicknesses are those of a named commercial tape, described as virtually the same as its competitors' [A, para. 0071, CE2].
 - **Fit:** the EU reference document (BREF) places hot melts in the lower quality range of packaging and masking tapes and in double-sided tapes [B, p. 261].
@@ -22,7 +22,7 @@ Three findings matter most:
 
 | Route | What changes in the line and the balance | Decision |
 | --- | --- | --- |
-| **Hot melt, synthetic rubber** | Melt feed, slot die and chill rolls; no adhesive dryer | **Selected** |
+| **Hot melt, synthetic rubber** | On-site melting of solid adhesive, slot die and chill rolls; no adhesive dryer | **Selected** |
 | Solvent-borne rubber or acrylic | Multizone oven, solvent-laden air, solvent recovery or oxidation, explosion protection | Variant 1 |
 | Waterborne acrylic | Longer drying, moist exhaust air; no solvent recovery | Variant 2 |
 | Radiation-cured acrylic hot melt | Same melt coating plus an ultraviolet (UV) or electron-beam station | Variant 3 |
@@ -42,14 +42,14 @@ Checked against `coverage.yaml`, `processes/` and the discovery briefs: **no ent
 | `acrylate-esters-1` | Monomers for the acrylic variants |
 | `btx-1` | Toluene for the solvent variant |
 | Hydrocarbon resins, [#1523](1523-hydrocarbon-resins.md); rosin esters, [#1676](1676-rosin-derivatives.md) | Tackifiers. They reach this process inside the adhesive |
-| #968 and #954 | **Adhesive formulation and compounding.** They supply the finished adhesive |
+| #968 and #954 | **Adhesive formulation and compounding.** They supply the finished adhesive, here as a solid |
 | #1172 | General adhesives scope |
 
 No child issue is proposed until the brief is accepted. BOPP film would be the first candidate.
 
 ## Boundary and basis
 
-- **In:** BOPP film rolls, compounded adhesive, release coating, cores, packaging, process water, power, heat and cooling.
+- **In:** BOPP film rolls, solid compounded adhesive at 27 °C, release coating, cores, packaging, process water, power, heat and cooling.
 - **Inside:** unwinding, corona treatment, release coating and drying, adhesive melting and coating, chilling, winding, slitting, packing, exhaust air.
 - **Out:** slit and packed rolls, coated trim and start-up waste, water vapour, fumes, cleaning waste.
 - **Outside:** making the polymers, film, tackifiers, adhesive and release agent; printing; use and disposal of the tape.
@@ -62,6 +62,7 @@ Two bases are used, both for good tape after slitting: **1,000 m²** and **1 t n
 | Adhesive thickness | 17.8 µm | A, para. 0071, CE2 |
 | Film density | 905 kg/m³, so 27.60 g/m² | ASSUMED; mass *calculated* |
 | Adhesive density | 950 kg/m³, so 16.91 g/m² | ASSUMED; mass *calculated* |
+| Adhesive feed state | Compounded solid at 27 °C, melted on site to 163 °C | Solid delivery ASSUMED; temperatures from E, p. 6-16 |
 | Release coat, dry | 0.81 g/m² | E, p. 6-8, a typical silicone coat; its use here is ASSUMED |
 | Release coat, solids | 5 wt% in water | Top of the 0.25–5% range in F, col. 9, l. 7–11 |
 | Primer | None; the adhesive side is corona treated | ASSUMED. A prefers corona or flame treatment, at 38–45 mN/m [A, para. 0054] |
@@ -74,7 +75,7 @@ Two bases are used, both for good tape after slitting: **1,000 m²** and **1 t n
 
 At these values the line makes 12,960 m²/h of good tape, or 587 kg/h and about 3,500 t/y (*calculated*). This is a screening scale, not a sourced capacity.
 
-**Adhesive as delivered.** A typical carton-tape recipe is 46.7% styrene-isoprene-styrene (SIS) block copolymer, 46.7% solid tackifier, 5.6% oil and 1% antioxidant [A, para. 0072]. It is information for #968, not a feed list here. A plant that compounds on site combines the two scopes.
+**Adhesive as delivered.** A typical carton-tape recipe is 46.7% styrene-isoprene-styrene (SIS) block copolymer, 46.7% solid tackifier, 5.6% oil and 1% antioxidant [A, para. 0072]. It is information for #968, not a feed list here. A plant that compounds on site combines the two scopes; its adhesive may reach the coater already molten, which changes the heat duty (see [Energy](#energy)).
 
 **Product specification.** Peel, tack, shear, unwind force, width and length tolerances are **OPEN**. A buyer or test standard must set them.
 
@@ -82,7 +83,7 @@ At these values the line makes 12,960 m²/h of good tape, or 587 kg/h and about 
 
 1. **Unwind and corona treat** the film. Dose and power are **OPEN**.
 2. **Release coat** the back by gravure roll and dry it. The waterborne example dries at 65 °C and needs no cure, but it took 10 minutes in a laboratory oven [F, col. 9, l. 13–14; col. 13, l. 14–16]. Drying in seconds at line speed is **OPEN**. The usual solvent-free silicone cures at up to 260 °C [E, p. 3-33], far too hot for this film.
-3. **Melt and pump** the adhesive. Published coating windows are 149–177 °C [A, para. 0072] and 170–190 °C [D, col. 8, l. 37–41]. The EPA model plant uses 163 °C [E, p. 6-16], taken here.
+3. **Melt and pump** the purchased solid adhesive, heating it from 27 °C to the coating temperature. Published coating windows are 149–177 °C [A, para. 0072] and 170–190 °C [D, col. 8, l. 37–41]. The EPA model plant uses 163 °C [E, p. 6-16], taken here.
 4. **Slot-die coat** the treated face.
 5. **Chill** the web on cooled rolls. The EPA model takes it from 96 to 38 °C [E, p. 6-16].
 6. **Wind** a master roll, then **slit and rewind** onto cores, removing both edges.
@@ -99,7 +100,7 @@ All values are *calculated* from the basis table and rounded, so a column can mi
 | In, kg | Per 1,000 m² | Per t net tape |
 | --- | ---: | ---: |
 | BOPP film | 30.67 | 676.7 |
-| Hot-melt adhesive | 18.79 | 414.6 |
+| Hot-melt adhesive, solid | 18.79 | 414.6 |
 | Release coat, solids | 0.90 | 19.9 |
 | Primer | 0 | 0 |
 | Water in the release coat | 17.10 | 377.3 |
@@ -144,12 +145,14 @@ There are 316 rolls per 1,000 m², each with 144 g of tape. **Core and carton ad
 
 | Duty | Basis | MJ per 1,000 m² | MJ per t | kW at line rate |
 | --- | --- | ---: | ---: | ---: |
-| Heat the adhesive | 27 → 163 °C, 2.0 kJ/(kg K) | 5.1 | 113 | 18 |
+| Heat and melt the solid adhesive | 27 → 163 °C, 2.0 kJ/(kg K) | 5.1 | 113 | 18 |
 | Evaporate the release water | 2,256 kJ/kg at 100 °C [I]; latent heat only | 38.6 | 851 | 139 |
 | **Theoretical heat** | Sum of the two | **43.7** | **964** | **157** |
 | Chill-roll cooling | Film and adhesive to 38 °C, 2.0 kJ/(kg K) | 4.0 | 89 | 14 |
 
-*Calculated.* Temperatures are from E, p. 6-16. The heat capacity is **ASSUMED** for both layers. With a 27 °C film the web mixes to 79 °C, cooler than the 96 °C in E, because the adhesive layer here is thinner than the film. Heat losses, dryer air and adhesive kept hot in tanks are not included.
+*Calculated.* Temperatures are from E, p. 6-16. The heat capacity is **ASSUMED** for both layers. With a 27 °C film the web mixes to 79 °C, cooler than the 96 °C in E, because the adhesive layer here is thinner than the film. The adhesive duty is sensible heat only: the blend is taken as amorphous, with no heat of fusion (**ASSUMED**). Heat losses, dryer air and adhesive kept hot in tanks are not included.
+
+**If the adhesive arrived molten** at 163 °C, the 5.1 MJ would move upstream to the compounder and the theoretical heat here would fall to 38.6 MJ per 1,000 m² (*calculated*). The chill-roll duty would not change. This is not the reference case.
 
 **What published totals say, and why they differ**
 
