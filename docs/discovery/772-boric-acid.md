@@ -22,22 +22,37 @@ EPA draws the same line for its waste rules: beneficiation ends, and processing 
 
 All values are *calculated* from the formulas with atomic masses in kg/kmol (9): H 1.00794, B 10.811, C 12.0107, O 15.9994, Na 22.98977, S 32.065, Ca 40.078. That gives H2O 18.0153 and B2O3 69.6202.
 
-| Pure compound | Formula | Molar mass | B2O3, kg/kg | Water in the formula, kg/kg | kg per kg B2O3 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Colemanite | Ca2B6O11·5H2O | 411.092 | 0.5081 | 0.2191 | 1.968 |
-| Ulexite | NaCaB5O9·8H2O | 405.240 | 0.4295 | 0.3556 | 2.328 |
-| Kernite | Na2B4O7·4H2O | 273.280 | 0.5095 | 0.2637 | 1.963 |
-| Tincal, borax decahydrate | Na2B4O7·10H2O | 381.372 | 0.3651 | 0.4724 | 2.739 |
-| Borax pentahydrate, nominal | Na2B4O7·5H2O | 291.296 | 0.4780 | 0.3092 | 2.092 |
-| Borax pentahydrate at 4.67 H2O | Na2B4O7·4.67H2O | 285.351 | 0.4880 | 0.2948 | 2.049 |
-| Anhydrous borax | Na2B4O7 | 201.219 | 0.6920 | 0 | 1.445 |
-| **Boric acid** | H3BO3 | 61.833 | **0.5630** | 0 as crystal water; 0.4370 released on full dehydration | 1.776 |
+| Pure compound | Trade formula | Molar mass | B2O3, kg/kg | kg per kg B2O3 |
+| --- | --- | ---: | ---: | ---: |
+| Colemanite | Ca2B6O11·5H2O | 411.092 | 0.5081 | 1.968 |
+| Ulexite | NaCaB5O9·8H2O | 405.240 | 0.4295 | 2.328 |
+| Kernite | Na2B4O7·4H2O | 273.280 | 0.5095 | 1.963 |
+| Tincal, borax decahydrate | Na2B4O7·10H2O | 381.372 | 0.3651 | 2.739 |
+| Borax pentahydrate, nominal | Na2B4O7·5H2O | 291.296 | 0.4780 | 2.092 |
+| Borax pentahydrate at 4.67 H2O | Na2B4O7·4.67H2O | 285.351 | 0.4880 | 2.049 |
+| Anhydrous borax | Na2B4O7 | 201.219 | 0.6920 | 1.445 |
+| **Boric acid** | H3BO3 | 61.833 | **0.5630** | 1.776 |
 
-Three points on the water column:
+The trade formula counts all hydrogen as water. The structural formula shows which part is there as H2O molecules, the **molecular crystal water**, and which part is bound as OH groups. Two OH groups give one H2O, and only when the structure breaks down on heating. **Total formula water** is the sum of the two.
 
-- **Boric acid has no water of crystallisation.** Its hydrogen is in OH groups. The 0.4370 kg/kg is water that forms only when the acid is fully dehydrated to B2O3. The library should report it as 0 crystal water, with the second number beside it.
-- **In borates the trade formula mixes two kinds of water.** Colemanite can also be written CaB3O4(OH)3·H2O (3, p. 37). Of its five waters, two are true H2O molecules (0.0876 kg/kg) and three are held as OH (0.1315 kg/kg). A heat balance for calcining needs this split; a mass balance does not. The split for the sodium borates is **OPEN**.
-- **"Pentahydrate" may mean 4.67 H2O.** An earlier LCA quoted in (1, p. 2) uses that formula. The B2O3 content differs by 2%, so the dataset must state which formula it uses.
+| Pure compound | Structural formula | Source | H2O per trade formula: total = molecular + from OH | Total formula water, kg/kg | Molecular crystal water, kg/kg | Water from OH, kg/kg |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Colemanite | CaB3O4(OH)3·H2O, taken twice | 3, p. 37 | 5 = 2 + 3 | 0.2191 | **0.0876** | 0.1315 |
+| Ulexite | NaCaB5O6(OH)6·5H2O | 12; 13 | 8 = 5 + 3 | 0.3556 | **0.2223** | 0.1334 |
+| Kernite | Na2B4O6(OH)2·3H2O | 12; 14 | 4 = 3 + 1 | 0.2637 | **0.1978** | 0.0659 |
+| Tincal, borax decahydrate | Na2[B4O5(OH)4]·8H2O | 12; 15 | 10 = 8 + 2 | 0.4724 | **0.3779** | 0.0945 |
+| Borax pentahydrate, nominal | Na2[B4O5(OH)4]·3H2O | 12 | 5 = 3 + 2 | 0.3092 | **0.1855** | 0.1237 |
+| Borax pentahydrate at 4.67 H2O | Na6[B4O5(OH)4]3·8H2O, one third | 16 | 4.67 = 2.67 + 2 | 0.2948 | **0.1686** | 0.1263 |
+| Anhydrous borax | Na2B4O7 | 17 | 0 | 0 | **0** | 0 |
+| **Boric acid** | B(OH)3, a molecular solid | 18 | 1.5 = 0 + 1.5 | 0.4370 | **0** | 0.4370 |
+
+Each mass fraction is *calculated* as the number of H2O times 18.0153, divided by the molar mass in the first table. The last digits may not add up because of rounding. As a check, the ideal compositions printed in (12) for colemanite, ulexite, kernite and the nominal pentahydrate agree with our B2O3 and total formula water to 0.01 percentage points.
+
+Three points on the water columns:
+
+- **Boric acid has no water of crystallisation.** Its hydrogen is all in OH groups. The 0.4370 kg/kg is water that forms only when the acid is fully dehydrated to B2O3. The library should report it as 0 molecular crystal water, with the second number beside it.
+- **A mass balance needs the total, a heat balance for calcining needs the split.** Only 40% of the formula water in colemanite is molecular, against 80% in borax decahydrate. One figure called "crystal water" would hide that.
+- **"Pentahydrate" may mean 4.67 H2O.** An earlier LCA quoted in (1, p. 2) uses that formula, and a crystal structure study supports it: 14/3 H2O in total, of which 8/3 are molecular (16). The nominal formula with 3 molecular H2O comes from earlier structure work. The B2O3 content differs by 2%, so the dataset must state which formula it uses.
 
 ## Route choice
 
@@ -110,7 +125,7 @@ Per tonne of H3BO3: 1000 / 61.8330 = 16.1726 kmol, so 2.69543 kmol of colemanite
 | Gypsum, CaSO4·2H2O | 172.1712 | 0 | 928.151 |
 | **Total** | | **1928.152** | **1928.151** |
 
-Residual **0.001 kg** in the displayed figures, from rounding; zero before rounding. The gypsum carries 194.236 kg of crystal water. The reaction *consumes* 291 kg of liquid water on top of the 243 kg that comes with the colemanite.
+Residual **0.001 kg** in the displayed figures, from rounding; zero before rounding. The gypsum carries 194.236 kg of crystal water. The reaction *consumes* 291 kg of liquid water on top of the 243 kg of total formula water in the colemanite, of which 97 kg is molecular crystal water and 146 kg is bound as OH.
 
 ## Balance with the reported consumption
 
@@ -240,7 +255,11 @@ Turkey made an estimated 1.5 million tonnes of refined borates in 2025. The lead
 
 ## Next deliverable
 
-A **block flow diagram with a closed boron, calcium, magnesium, sulfate and water balance** per tonne of boric acid, for the colemanite route at 100,000 t/a. Cake wash efficiency and purge rate should be the two free parameters. Accept it when overall boron recovery falls out of those two, instead of being set at 87%, and when it stays within the 2 to 7% B2O3 range reported for the cake. No 3D work is proposed.
+A **block flow diagram with a closed boron, calcium, magnesium, sulfate and water balance** per tonne of boric acid, for the colemanite route at 100,000 t/a. Cake wash efficiency and purge rate should be the two free parameters. No 3D work is proposed. Accept it when all three hold:
+
+1. **Balances close.** Boron, calcium, magnesium, sulfate and water each close over the whole boundary.
+2. **Cake composition is plausible.** The calculated B2O3 content of the washed gypsum cake, as kg B2O3 per kg of cake, lies within the reported 2 to 7%. The diagram states the cake moisture and gives the content on a dry and a wet basis, because the basis of the reported analyses is not known.
+3. **Boron recovery is a result.** Overall recovery, as B2O3 in the product divided by B2O3 in the concentrate, follows from the wash efficiency and the purge rate. It is not set at 87%, and the 2 to 7% range does not apply to it. The 87.1% above is for comparison only.
 
 ## Source register
 
@@ -257,6 +276,13 @@ A **block flow diagram with a closed boron, calcium, magnesium, sulfate and wate
 9. C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2: `elements.periodic_table` for atomic masses and `iapws.iapws95_properties` for the latent heat of water, 2.26 MJ/kg at 100 °C. [MIT licence](https://github.com/CalebBell/chemicals/blob/master/LICENSE.txt). The underlying water formulation is IAPWS-95, not read here.
 10. Yoğurtcuoğlu, [Recovery of Boron Wastes with Inorganic Acid](https://doi.org/10.18038/estubtda.1209824), Eskişehir Technical University Journal of Science and Technology A 25 (2024) 14–26. OpenAlex lists CC BY; the licence is not printed on the pages read. Laboratory scale.
 11. Erdoğdu, [Dissolution of Colemanite and Crystallization of Gypsum during Boric Acid Production in a Batch Reactor](https://open.metu.edu.tr/handle/11511/14151), MSc thesis, Middle East Technical University, 2004. Terms as 4. Its solubility table quotes Seidell's handbook (1965), not read here.
+12. Mineral Data Publishing, Handbook of Mineralogy, 2001–2005: [colemanite](https://www.handbookofmineralogy.org/pdfs/colemanite.pdf), [ulexite](https://www.handbookofmineralogy.org/pdfs/ulexite.pdf), [kernite](https://www.handbookofmineralogy.org/pdfs/kernite.pdf), [borax](https://www.handbookofmineralogy.org/pdfs/borax.pdf) and [tincalconite](https://www.handbookofmineralogy.org/pdfs/tincalconite.pdf), the mineral form of the pentahydrate. All rights reserved; only formulas and ideal compositions are used. The colemanite sheet gives only the trade formula.
+13. Yamaguchi, Okada, Hasegawa and Kyono, [Thermal decomposition and reversible transformation of ulexite](https://doi.org/10.2465/jmps.250417), Journal of Mineralogical and Petrological Sciences 120 (2025) 250417. OpenAlex lists CC BY-NC-ND; only the formula is used. Abstract read.
+14. Gatta, Guastoni, Lotti, Guastella, Fabelo and Fernández-Díaz, [A multi-methodological study of kernite, a mineral commodity of boron](https://doi.org/10.2138/am-2020-7433), American Mineralogist 105 (2020) 1424–1431. X-ray and neutron diffraction. No open licence found; only the formula is used. Abstract read.
+15. Gainsford, Kemmitt and Higham, [Redetermination of the borax structure from laboratory X-ray data at 145 K](https://doi.org/10.1107/S1600536808010441), Acta Crystallographica E 64 (2008) i24–i25. OpenAlex lists CC BY. Abstract read.
+16. Luck and Wang, [On the nature of tincalconite](https://doi.org/10.2138/am-2002-2-319), American Mineralogist 87 (2002) 350–354. No open licence found; only the formula is used. Abstract read. It names the formula with 3 H2O as the earlier assignment.
+17. Nishiyasu and Kyono, [Crystal structures of anhydrous borax α-Na2B4O7 and γ-Na2B4O7](https://doi.org/10.2465/jmps.230112), Journal of Mineralogical and Petrological Sciences 118 (2023) 230112. Only the formula is used. Abstract read.
+18. Calistri, Ubaldini, Telloli, Gennerini, Marghella and Gessi, [Exfoliation of Molecular Solids by the Synergy of Ultrasound and Use of Surfactants: A Novel Method Applied to Boric Acid](https://doi.org/10.3390/molecules29143324), Molecules 29 (2024) 3324. Describes H3BO3 as a molecular solid of hydrogen-bonded layers; writing it as B(OH)3 is ours. Abstract read.
 
 Library records at the time of writing: `lci/open/`, `lci/mappings.yaml` and the briefs linked above. Data under CC BY 4.0.
 
