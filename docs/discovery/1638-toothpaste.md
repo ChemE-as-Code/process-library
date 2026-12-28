@@ -1,6 +1,6 @@
 # Toothpaste (dentifrice paste)
 
-For [#1638](https://github.com/ChemE-as-Code/process-library/issues/1638), propose a **cold batch vacuum process for a hydrated-silica paste with sodium fluoride and potassium nitrate**. The second active lets us anchor the case to a single public sensitivity toothpaste filing (1). The route is a design choice. The filing does not identify the manufacturer's process.
+For [#1638](https://github.com/ChemE-as-Code/process-library/issues/1638), propose a **batch vacuum process with hot gel hydration for a hydrated-silica paste with sodium fluoride and potassium nitrate**. A sensitivity toothpaste containing potassium nitrate provides a separate label benchmark (1). The route is a design choice. The filing does not identify the manufacturer's process.
 
 Unreviewed discovery brief under #306 and #174. No ID reserved, maturity unassessed. **ASSUMED** denotes a proposed modelling choice. **OPEN** denotes missing data or a pending decision.
 
@@ -8,13 +8,33 @@ Unreviewed discovery brief under #306 and #174. No ID reserved, maturity unasses
 
 **ASSUMED** functional unit of 1 kg of accepted, deaerated bulk paste delivered to the tube filler. Include weighing, preparation, mixing, vacuum service, transfer and between-batch cleaning on a dedicated train. Purchased ingredients and process water enter at the plant gate. Exclude their manufacture, tube manufacture, filling, sealing, packaging, distribution and use. A volume basis would require measured deaerated density. The label benchmark is US-specific. Plant location, utility mix, batch size, batches per year, annual capacity and final grade are **OPEN**.
 
-The coverage register and process directories show no dentifrice route or matching producers for either **purchased hydrated abrasive silica** or **purchased NaF**. Both are supply gaps. `quartz-sand-1` supplies mineral sand. Synthetic amorphous silica [#1236](https://github.com/ChemE-as-Code/process-library/issues/1236) would need confirmation of abrasive grade. `hydrogen-fluoride-1` supplies a different chemical, and `sodium-tripolyphosphate-1` cannot supply the orthophosphate in (1). The related skin-care (#1240), cosmetics (#1317) and laundry detergent (#1062) candidates could share powder wetting, mixing and cleaning operations. None covers this filler feed. No child proposed. Mouthwash solution and dry denture cleanser are outside the boundary.
+The coverage register and process directories show no dentifrice route or matching producers for either **purchased hydrated abrasive silica** or **purchased NaF**. Both are supply gaps. Potassium nitrate, the largest quantified benchmark feed, is also a supply gap ([#1653](https://github.com/ChemE-as-Code/process-library/issues/1653)). Existing producers `glycerol-1`, `titanium-dioxide-1` and `benzoic-acid-1` could supply corresponding purchased ingredients subject to grade confirmation. `quartz-sand-1` supplies mineral sand. Synthetic amorphous silica [#1236](https://github.com/ChemE-as-Code/process-library/issues/1236) would need confirmation of abrasive grade. `hydrogen-fluoride-1` supplies a different chemical, and `sodium-tripolyphosphate-1` cannot supply the orthophosphate in (1). The related skin-care (#1240), cosmetics (#1317) and laundry detergent (#1062) candidates could share powder wetting, mixing and cleaning operations. None covers this filler feed. No child proposed. Mouthwash solution and dry denture cleanser are outside the boundary.
 
-## Partial reference recipe
+## Reference recipe
+
+Use Comparative Formulation A in Example 1, Table 1 of (2) as the mass basis. Each percentage point corresponds to 10 g per kg of finished paste.
+
+| Function | Ingredient | Mass % | g/kg |
+| --- | --- | ---: | ---: |
+| Humectant | Sorbitol | 44.50 | 445 |
+| Carrier | Water | 25.157 | 251.57 |
+| Abrasive | Silica | 21.00 | 210 |
+| Sensitivity active | Potassium nitrate | 5.00 | 50 |
+| Binder | Xanthan gum | 1.20 | 12 |
+| Surfactant | Sodium lauryl sulfate | 1.20 | 12 |
+| Flavour | Flavour blend | 1.00 | 10 |
+| Sweetener | Sodium saccharin | 0.40 | 4 |
+| Colour | Dye | 0.30 | 3 |
+| Anticaries active | Sodium fluoride | 0.243 | 2.43 |
+| **Total** | | **100** | **1,000** |
+
+**ASSUMED** hydrated abrasive grade for the 210 g of silica. The table specifies silica without a grade and lists sorbitol as the sole humectant. Confirm the sorbitol feed concentration and water basis before splitting out carrier water. Do not add glycerol or other benchmark ingredients to this balance.
+
+## DailyMed sensitivity benchmark
 
 Use the mass strengths in the RxNorm entry in (1). Multiplying mg/mg by 1,000 gives **2.43 g NaF** for cavity prevention and **50 g KNO₃** for sensitivity per kg of finished paste. The remaining **947.57 g** covers all inactive ingredients together. These are retained masses. Gross charges depend on assay and losses.
 
-Ingredient identities come from (1). Feed forms and roles below are **ASSUMED** for scoping. Individual inactive mass shares and solution strengths are **OPEN**. The label mentions 1.09% alcohol without a clear mass basis in the ingredient list. Confirm its basis and whether it arrives with the flavour before assigning a separate charge.
+The following ingredient notes apply only to (1). Feed forms and roles below are **ASSUMED** for scoping. Individual inactive mass shares and solution strengths are **OPEN**. The label mentions 1.09% alcohol without a clear mass basis in the ingredient list. Confirm its basis and whether it arrives with the flavour before assigning a separate charge.
 
 - Suspend powdered hydrated silica as the abrasive in water with liquid glycerol and sorbitol solution as humectants. Count carrier water toward total formulation water.
 - Use sodium carboxymethylcellulose and xanthan powders to bind water and maintain suspension. Dissolve the two solid actives separately from the abrasive.
@@ -25,9 +45,13 @@ Ingredient identities come from (1). Feed forms and roles below are **ASSUMED** 
 
 ## Route decision
 
-**Batch reference** (2, 3). Charge liquids to a stirred vacuum vessel. Prewet gums in glycerol, hydrate them and incorporate the dissolved ingredients. Add silica progressively under homogenisation. Introduce foaming agents under gentle agitation, finish with flavour, remove entrained gas under vacuum and pump to the filler inlet. This proposed sequence allows checks of powder weights and gel consistency before discharge. Validate addition order and flavour retention in trials.
+Example 1 of (3) compares two routes for the same dicalcium phosphate and sodium monofluorophosphate paste. Its specific gravities of 1.34 (batch) and 1.35 (continuous) imply roughly 1.34–1.35 kg/L using water at 1 kg/L. These values and the operating conditions below are indicative only. Silica paste density and validated setpoints remain **OPEN**.
 
-**Continuous variant** (2). Prepare and deaerate gel separately, meter it with liquids and a dry premix, then mill in line and degas before transfer. This requires stable powder flow relative to the liquid feeds. A feeder excursion changes composition through the line until corrected. With throughput and feeder accuracy unknown, batch weighing gives a simpler first basis for checking active distribution.
+**Batch reference (ASSUMED).** Adapt the hot gel sequence in (3). Disperse binder in humectant, add water and hydrate hot. The example uses 5–10 min of initial mixing and 20 min at 150–160 °F (66–71 °C), followed by jacket cooling to below 100 °F (38 °C) before flavour addition. Include gel heating and holding duty, jacket heat removal and cooling time in the inventory. Verify binder response and flavour retention in trials.
+
+Incorporate silica progressively and mix under vacuum, break vacuum to charge surfactant, then resume vacuum mixing before transfer to the filler. The corresponding stages in (3) last 15 and 10 min at a minimum vacuum of 27.5 in Hg (about 62 mm Hg absolute at the threshold with 760 mm Hg ambient). Staging avoids relying on final degassing alone, which can take 2–3 h without preliminary evacuation (4). That source gives a normal degassing range of 30–260 mm Hg absolute.
+
+**Continuous variant.** In (3), two low-viscosity slurries pass through a static mixer and mature for 30 min at 120 °F (49 °C) without agitation or vacuum. A Versator then deaerates the paste in under 3 s. This short residence applies only to the deaerator. Continuous operation requires stable slurry feed ratios and capacity for maturation. With throughput and metering accuracy unknown, batch weighing allows checks of ingredient masses and gel consistency before discharge.
 
 ## Inventory and next decision
 
@@ -42,5 +66,6 @@ Follow [ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md). Divide e
 ## Source register
 
 1. [DailyMed, Crest Pro-Health Sensitivity Whitening Plus Scope](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463b7820-a5ce-f8b5-e063-6394a90aa018), Procter & Gamble Manufacturing Company, updated 5 February 2026, NDC 84126-622. Public US regulatory filing, unpaginated HTML. Read Drug Facts, ingredient and strength fields and RxNorm 1038800. Reuse limited here to ingredient facts and independent arithmetic.
-2. [Oral Hygiene Products, Ullmann’s Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a18_209.pub2), pub2, §§3.1 and 3.1.1, pp. 3–7, §§4–5, pp. 7–8. Read status reported by the issue author. Only the issue's discovery notes were available for this brief. Restricted chapter used as a route pointer only.
-3. [Silverson, Toothpaste Manufacturing Process](https://www.silverson.com/us/resource-library/application-reports/manufacture-of-toothpaste), unpaginated vendor application report, edition and date unverified. Read indexed excerpts on gum dispersion and suspension only. Direct access stopped at verification. Qualitative support for glycerol prewetting only, no vendor design values used.
+2. [US 8,900,558 B2](https://patentimages.storage.googleapis.com/87/63/d6/b1fc051cc2fd0d/US8900558.pdf#page=4), Example 1, col. 6, lines 27–42, Table 1, Comparative Formulation A (Sensitivity). Mass shares regrouped by function and converted to g/kg.
+3. [US 5,236,696](https://patentimages.storage.googleapis.com/9d/d4/48/f8eafc6eb1f6e6/US5236696.pdf#page=9), Example 1, col. 13, lines 50–68 and col. 14, lines 1–68. Process comparison and test results.
+4. [US 4,066,745](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4066745#page=5), col. 7, lines 33–53. Preliminary degassing only. Exclude the subsequent deliberate addition of bubbles.
