@@ -157,15 +157,17 @@ approximately 58:42 mixture of alcohol and water** [3, col. 3, ln. 2–5]:
 | Alcohol in the press cake | 522 kg | evaporated in the dryer, recovered from the dryer vent |
 | Water in the press cake | 378 kg | 278 kg evaporated, 100 kg stays in the product |
 | Mother liquor | 31.2 t alcohol + 34.3 t water (48 wt% alcohol) | alcohol recovery stills |
-| Distillate returned to the precipitator | 31.2 t alcohol + 5.3 t water | back round the loop as the 85 wt% fluid |
+| Distillate returned to the precipitator | 31.2 t alcohol + 5.3 t water | back round the loop at about 85.5 wt%; the 85 wt% charge is made up with the dryer return |
 | Stills bottoms | about 29 t of water | effluent, with residual sugar, salts and lysed cells |
 
 The mother liquor carries 34.3 t of water, but **only about 29 t of it leaves the plant**: 5.3 t
-go back out of the still overhead as the water of the 85 wt% working fluid, and the dryer returns
-a further 0.28 t with the recovered vapour. The stills bottoms therefore equal the beer water less
-the 0.1 t that stays in the product, not the whole mother-liquor water. An earlier version of this
-brief put the bottoms at 34 t by counting the recirculating 5.6 t as both a feed and an effluent;
-every figure below is on the corrected basis.
+go back out of the still overhead and the dryer returns a further 0.28 t with the recovered
+vapour, which together make up the 5.6 t of water in the 85 wt% working fluid. The distillate on
+its own is about 85.5 wt% alcohol; it is the distillate plus the dryer return, 31.7 t of alcohol
+with 5.6 t of water, that meets the 85 wt% charge the precipitator is given above. The stills
+bottoms therefore equal the beer water less the 0.1 t that stays in the product, not the whole
+mother-liquor water. An earlier version of this brief put the bottoms at 34 t by counting the
+recirculating 5.6 t as both a feed and an effluent; every figure below is on the corrected basis.
 
 Three consequences for a first flowsheet:
 
