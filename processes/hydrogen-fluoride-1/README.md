@@ -49,8 +49,8 @@ Headline numbers and their caveats:
   the HF association heat left out of the condensers (up to 747 kW) and the quench, storage and
   dilution cooling the model does not have may explain it (ASSUMED, DESIGN.md D-009).
 - The preliminary LCI gives all burdens to the HF: the anhydrite to landfill, the fluorosilicic
-  acid burden-free. Fluorspar and refrigeration are gaps (and electricity in `cheme assess
-  lca`; the Atlas build links it to the shared grid entry).
+  acid burden-free. The Atlas build links fluorspar and electricity to shared entries and
+  refrigeration to -15 degC brine (ADR 0049); all three are gaps in `cheme assess lca`.
 - Hazards (DESIGN.md D-012): HF (toxic, corrosive, boils at 19.5 C), oleum, SO2 and SiF4, the
   fired kiln.
 

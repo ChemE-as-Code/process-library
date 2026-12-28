@@ -52,9 +52,10 @@ Headline numbers (design case, 8000 h/a) and their caveats:
 
 The LCI is preliminary (lca/lca.yaml): the aniline, formalin, caustic soda and phosgene link
 their library producers; the Atlas build also links power, cooling water, process water and
-the brine through the library's shared mappings, and leaves the MCB, refrigeration, the
+the MDA brine through the library's shared mappings and the refrigeration to the -30 degC
+utility (ADR 0049), and leaves the MCB, the
 methanol condensate, the residue and the vent as gaps (in `cheme assess lca` the shared links
-do not apply, and those four are gaps too). Monomeric MDI, polymeric MDI and HCl share the burdens by mass (D-012).
+do not apply, and those are gaps too). Monomeric MDI, polymeric MDI and HCl share the burdens by mass (D-012).
 
 | path | what |
 |---|---|
