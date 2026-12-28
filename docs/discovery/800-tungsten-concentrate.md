@@ -18,7 +18,9 @@ USGS estimates world mine production of 85,000 t of contained tungsten in 2025, 
 | Upstream, outside | Underground mining and ore haulage. Placing tailings as mine backfill also belongs to the mine. |
 | Downstream, outside | Conversion to ammonium paratungstate (APT), tungsten powder, tungsten carbide or ferrotungsten |
 
-**Mining scope for the upstream model.** The design combines about 60% cut-and-fill with 40% inclined panel stoping, both underground (1, p. 241). It plans 750,000 t of waste rock over eight years (1, p. 214) against 7.896 Mt of reserves (1, p. 18). *Calculated*, that is 0.095 t of waste rock per tonne of ore. An open pit needs its own ratio.
+**Mining scope for the upstream model.** The design combines about 60% cut-and-fill with 40% inclined panel stoping, both underground (1, p. 241). An open pit would need its own data.
+
+**The waste rock ratio is OPEN.** The report plans 750,000 t of waste rock over an eight-year period, and separately mentions about 500,000 t before production (1, p. 214). It does not say when the eight years start or whether the 750,000 t includes the earlier amount. The ore schedule runs for 13 years (1, p. 176), so the waste must not be divided by the whole reserve. For orientation only: **if** the period is production years 1–8, the matching ore is 4.945 Mt (sum of the schedule). *Calculated*, the ratio is then 0.15 t of waste rock per tonne of ore, or 0.25 if the 500,000 t is additional. Do not use either value in a dataset before the period is confirmed.
 
 ## Route selection
 
@@ -98,7 +100,9 @@ The report's water diagram (1, p. 205) fits a dry ore rate of 80 t/h: 1,920 t/d 
 
 The 0.03 m³ in the bags, dryer vapour and evaporation are ignored. Fresh water is 84.3 m³ per tonne of concentrate, or 0.73 m³ per tonne of ore. The 500,000 m³/y in the report's text (1, p. 204) gives 0.78 m³ per tonne of ore, which agrees within 8%.
 
-**The recycle share does not agree.** The text states about 75% of 2 million m³/y. The diagram gives 94 / (94 + 58) = 62%. This brief uses the diagram because it closes. A patent on scheelite flotation tolerates up to about 70% recycled water and prefers about 50% (7, col. 2, ll. 46–48), so either value needs water softening and salt removal.
+**The recycle share does not agree.** The text states about 75% of 2 million m³/y. The diagram gives 94 / (94 + 58) = 62%. This brief uses the diagram because it closes. For comparison, a patent on scheelite flotation prefers fresh water but allows up to about 70% recycled water, with about 50% as the better value (7, col. 2, ll. 45–48). The 62% lies inside that range and the 75% above it. The patent does not say what treatment recycled water needs.
+
+At Sangdong, the report plans softening and reverse osmosis for its own water, because the mine water is hard and salt builds up on recycling (1, pp. 188, 205). That is a design choice for this site. The treatment needed at a given recycle share depends on the ore, the make-up water and the reagent doses, and is **OPEN**.
 
 ## Reagents
 
@@ -168,8 +172,10 @@ The reference design has **one saleable product**, so it needs no allocation ([s
 5. Boiler fuel and steam demand, including heated-circuit recycles.
 6. Mass and assay of middlings, sulfide concentrate and magnetic fraction.
 7. Buyer limits for molybdenum, phosphorus, sulfur, arsenic and other impurities.
-8. Differences between the built plant and the 2016 design.
-9. A plant source for wolframite, before that variant gets any numbers.
+8. Waste rock tonnage and ore tonnage for the same years.
+9. Water quality limits for scheelite flotation, and the treatment needed at each recycle share.
+10. Differences between the built plant and the 2016 design.
+11. A plant source for wolframite, before that variant gets any numbers.
 
 **Next bounded deliverable:** a one-page sodium and water balance built from plant or pilot reagent doses. Start a process folder only when that balance closes and a person has chosen between the 0.69% design grade and the mine plan grade.
 
@@ -179,7 +185,7 @@ All sources were accessed on 2026-12-28. Facts are restated in our own form. No 
 
 | # | Source | Read | Reuse |
 | --- | --- | --- | --- |
-| 1 | [Wheeler, Technical Report on the Sangdong Project, for Almonty Industries (July 2016)](https://almonty.com/wp-content/uploads/2024/05/Sangdong_43-101_Tech_Rep_July16_final-1.pdf) | pp. 18, 88–91, 177–190, 198, 204–206, 214, 240–243 | Company copyright, facts only |
+| 1 | [Wheeler, Technical Report on the Sangdong Project, for Almonty Industries (July 2016)](https://almonty.com/wp-content/uploads/2024/05/Sangdong_43-101_Tech_Rep_July16_final-1.pdf) | pp. 18, 88–91, 173–190, 198, 204–206, 214, 240–243 | Company copyright, facts only |
 | 2 | [USGS, Mineral Commodity Summaries 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf#page=204), Tungsten, pp. 200–201 | Both pages | US government public domain |
 | 3 | [Almonty Industries, third quarter 2026 results release](https://www.sec.gov/Archives/edgar/data/0001670061/000149315226051508/ex99-1.htm), operational highlights | Highlights | Company copyright, facts only |
 | 4 | [Almonty Industries, Management's Discussion and Analysis to 30 September 2026](https://www.sec.gov/Archives/edgar/data/0001670061/000149315226051508/ex99-3.htm), Sangdong section | In part | Company copyright, facts only |
