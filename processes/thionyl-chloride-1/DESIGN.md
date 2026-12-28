@@ -50,8 +50,9 @@ Links to other library processes: chlorine and caustic soda from chlor-alkali-1.
 process makes elemental sulfur (a Claus unit would) or pure liquid SO2 (sulfuric-acid-1 has
 only dilute burner gas). (Update 2026-12-03, #623: sulfur-recovery-1 is now a Claus unit with a
 flowsheet, and the Atlas LCI links this plant's feed:SULFUR to it; pure liquid SO2 still has no
-library producer.) LP steam, cooling water, brine and wastewater treatment could later
-connect to utility-steam-ng-boiler, utility-cooling-tower, utility-chiller and utility-wwtp.
+library producer.) Atlas links brine as recorded in D-013.
+LP steam, cooling water and wastewater treatment could later
+connect to utility-steam-ng-boiler, utility-cooling-tower and utility-wwtp.
 
 ## D-002 Capacity, product and operating hours (2026-10-28)
 Decision: 3750 kg/h thionyl chloride, 30 kt/a at 8000 h/a, ASSUMED. Product 99.7 wt% SOCl2,
@@ -221,10 +222,12 @@ is 0.1348 kg S, 0.2692 kg SO2, 0.5960 kg Cl2. Classification: no impact result (
 ## D-013 Missing shared-registry entries (for the consolidated shared-files PR)
 Not edited here (outside the folder): chemicals/chemicals.yaml has no `thionyl-chloride`
 (product), `sulfur`, `sulfur-dioxide` (liquid grade), `chlorine`, `sodium-hydroxide` (50 wt%
-grade), and no brine-refrigeration utility at 253 K (only `chilled-water`); lci/mappings.yaml
+grade); lci/mappings.yaml
 has no technosphere entries for these and no biosphere identity for Cl2, SOCl2, SCl2 or S2Cl2 to
 air (the cheme crosswalk lacks them too; SO2 has a biosphere3 id without an EF 3.1 UUID).
 process.yaml lists only the registered flows under `chemistry` until then.
+Update (#1787): Q8 and Q10 require -20 degC supply. Atlas links -30 degC brine because
+-15 degC is too warm (ADR 0049).
 
 ## Method and dependency table
 

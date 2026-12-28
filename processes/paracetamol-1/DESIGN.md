@@ -250,8 +250,8 @@ time constant (3.74 h from 358 to 293 K at 280.71 K, 2.05 h): cooling water to 3
 303.72 K, the log-mean at the end) 2.72 h, then chilled water to 293 K 2.25 h, 4.97 h in all,
 1.23 h more, R-101 at 11.5 h against 10.3 h: a cycle 12 % longer, for about 79 kW less chilled
 water. Recorded as the trade-off for basic engineering (a larger R-101 or a second
-vessel for the crystallisation); the concept keeps the chilled water. The chilled water's
-refrigeration is outside the boundary (an LCI gap).
+vessel for the crystallisation); the concept keeps the chilled water. Atlas links Q3 and Q5 to the 1 degC utility
+for the 5 degC supply (ADR 0049).
 
 ## D-010 Wastewater and emissions (2026-11-19)
 
@@ -302,7 +302,7 @@ as per-batch consumables with their disposal (D-008). Linked in the Atlas build
 nitrobenzene-1; both added after this entry, process-library#578), the acetic anhydride to
 acetic-anhydride-1 and the LP steam as heat (`lca/mappings.yaml`); the process and wash water, the electricity, the cooling water, the
 wastewater (the shared per-kg proxy) and the sodium sulfite through the shared
-`lci/mappings.yaml`. Gaps, as the build reports them: the chilled water, the carbon and its incineration, the hydrosulfite,
+`lci/mappings.yaml`. Gaps, as the build reports them: the carbon and its incineration, the hydrosulfite,
 and the two salts' disposal. This study's own `cheme assess lca` has no background at all
 (`lca/gaps.csv`). The stoichiometric proxy recorded here before (the hydrogenation of
 nitrobenzene in sulfuric acid, SRC-2: 1.128 kg nitrobenzene and 0.0369 kg hydrogen per kg of

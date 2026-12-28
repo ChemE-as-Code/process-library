@@ -246,10 +246,10 @@ heat is the one value outside its range (D-011).
 ## D-013 Preliminary gate-to-gate LCI (2026-11-19)
 Decision: the inventory per kg of raw TiO2 (lca/lca.yaml), with the chlorine and caustic linked
 to chlor-alkali-1, the oxygen to asu-1, the lime to lime-1, power, HP steam heat, fired heat,
-cooling water, water and the rock salt to shared entries. Gaps (no library producer, never
+cooling water, water and the rock salt to shared entries. Q4 links to -30 degC brine (ADR 0049). Gaps (no library producer, never
 mapped to a guess): the titanium feedstock (slag or synthetic rutile: the upgrading of ilmenite
 is the main upstream burden of the chloride route, SRC-1 3.2.2.1), the calcined petroleum coke,
-the still oil, the scouring sand, the brine refrigeration, the landfilled cake and the
+the still oil, the scouring sand, the landfilled cake and the
 discharged filtrate, and the disposal of the three consumables (the still oil and the scouring
 sand with the cake to landfill, the dissolved salt with the filtrate). Emission exclusions
 recorded in lca.yaml: COS/SO2 from the coke's sulfur, NOx, dust from raw material handling and
