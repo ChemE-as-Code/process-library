@@ -1,0 +1,69 @@
+# Thioglycolic acid (mercaptoacetic acid)
+
+[Issue #1651](https://github.com/ChemE-as-Code/process-library/issues/1651) · Proposed discovery brief. No process ID is reserved. Calculation maturity and review are unassessed. Acceptance remains open.
+
+## Route decision
+
+**Direct substitution.** US 5023371 A [1] describes commercial aqueous monochloroacetic acid (MCA) conversion with sodium hydrosulfide, acidification, extraction and distillation. Its own continuous tubular experiment uses mixed chloroacids. Claim 1 requires at least 2.1 mol NaHS per mol free MCA and 3.1 per mol dichloroacetic acid under at least 250 psig H₂S. The description suggests ambient to 60 °C and about 20–40 min as a screening range. Flash gas is rich in H₂S. The authors report typically over 90% reactor yield and assay both thiodiglycolic acid (TDGA, sulfide bridge) and dithiodiglycolic acid (DTDGA, disulfide bridge). They propose methyl isobutyl ketone (MIBK) extraction followed by distillation. Isolated yield remains unknown.
+
+**Bunte salt.** In [2], Example I charges about 2.65 kg technical crystalline sodium thiosulfate per kg active sodium chloroacetate (2275 / (1340 × 0.80)). The substitution consumes one mole of thiosulfate per mole of chloroacetate theoretically. The aqueous charge starts at 50 °C. Sulfuric hydrolysis at 80–85 °C takes about two hours. Zinc reduces the disulfide before ether extraction. Reduced-pressure fractionation can recover free acid instead of transferring it to ammonia solution. TDGA formation is unquantified here. Carry it as an analytical check alongside DTDGA. Chloride, sulfate and zinc residues complicate disposal.
+
+**Recommend aqueous NaHS with pre-neutralised MCA** for the first comparison basis. It uses the library feed and avoids the Bunte hydrolysis and zinc waste. Screen the pressurised variant separately if selectivity warrants gas recycle. Stop at free acid because ammonium and ethanolammonium salts require separate neutralisation specifications and isooctyl ester production adds alcohol recovery and water removal. These downstream grades need independent demand and purity bases.
+
+## Proposed basis and boundary
+
+| Item | Basis | Evidence |
+| --- | --- | --- |
+| Functional unit | 1,000 kg liquid aqueous product at 80 wt% free thioglycolic acid (TGA), balance water | **ASSUMED** |
+| Capacity | Unset pending demand by grade | **ASSUMED** tonne basis only |
+| Operating hours | Unset pending batch versus continuous selection | **ASSUMED** no annualisation |
+| Geography | Generic site, no regional utility mix | **ASSUMED** |
+| MCA | 75 wt% aqueous | [3] |
+| Other feeds | Aqueous NaHS 30 wt%, NaOH 50 wt%, HCl 32 wt%, separate clean dilution water, all solute assays on mass basis | **ASSUMED** |
+| Battery limits | Feed receipt, neutralisation, substitution, acidification, gas collection, MIBK extraction and solvent recovery, vacuum finishing, dilution and waste segregation. External gas and waste treatment excluded | **ASSUMED**, adapted from [1, 2] |
+
+HCl replaces the sulfuric acid of [1] for a chloride-only salt screen. No catalyst is specified for substitution. Solvent purity, makeup and purge are open.
+
+## Ideal mass check per tonne
+
+**ASSUMED** complete selective conversion, quantitative recovery, closed solvent circulation and no excess reagents. This is a lower bound on reactive feeds. The neutralised route needs one equivalent of NaHS for substitution. The excess and acid neutralisation by NaHS in the free-acid patent basis are excluded.
+
+- ClCH₂COOH + NaOH → ClCH₂COONa + H₂O
+- ClCH₂COONa + NaHS → HSCH₂COONa + NaCl
+- HSCH₂COONa + HCl → HSCH₂COOH + NaCl
+
+Using rounded formula masses in kg/kmol, n = 800 / 92.12 = 8.6843 kmol TGA. Gross solution input equals n × formula mass / assay.
+
+| Inlet | kg | Outlet | kg |
+| --- | ---: | --- | ---: |
+| MCA, n × 94.50 / 0.75 | 1094.22 | Product including dilution water | 1000.00 |
+| NaOH, n × 40.00 / 0.50 | 694.75 | NaCl, 2n × 58.44 | 1015.02 |
+| NaHS, n × 56.06 / 0.30 | 1622.81 | Raffinate water | 2586.23 |
+| HCl, n × 36.46 / 0.32 | 989.47 | Sulfur residues and gas, ideal only | 0.00 |
+| Dilution water | 200.00 | | |
+| Total | 4601.25 | Total | 4601.25 |
+
+Raffinate water = 4401.25 − n × (94.50 + 40.00 + 56.06 + 36.46) + n × 18.02 ≈ 2586.23 kg. Residual at displayed totals = 0.00 kg (0.00%). The 3601.25 kg brine represents combined liquor and any crystals. Check salt saturation before specifying a liquid-only extractor feed.
+
+For real losses, secondary substitution (TGA + MCA → TDGA + HCl, free-acid equivalents) or oxidation (2 TGA + ½ O₂ → DTDGA + H₂O) each diverts two C₂ units per mole of diacid. Send extracted diacids to still-bottoms treatment and unextracted fractions out with segregated brine, with no credit. Residual NaHS + HCl → NaCl + H₂S adds a gas-treatment load. Measure all three sulfur losses before scaling the balance.
+
+## Interfaces, risks and next evidence
+
+The coverage.yaml check [3] found no dedicated TGA entry. Chloroacetic acid (#911) maps to `chloroacetic-acid-1`. Hair preparations (#1026) and organotin stabilisers (#1390) are downstream per #1651. Check `methanethiol-1` for H₂S handling and `carbon-disulfide-1` for sulfur recovery interfaces. Neither supplies aqueous NaHS. Verify sulfide removal, salinity and organic loading before considering `utility-wwtp`, whose activated sludge basis does not establish brine compatibility.
+
+Contain thiol stench and corrosive acid streams [4]. Review metallurgy in wet chloride service. Provide for closed vent treatment and H₂S detection during acidification and flashing. Smell can fail as a warning [5].
+
+No open per-tonne steam, cooling, fuel or electricity figures were found in [1, 2]. Estimate reboiler steam, condenser cooling, agitation, pumping and vacuum power after measuring solvent circulation and water carryover. The short encyclopedia pointer [6] supplies no design numbers here. Conditions and the reactor benchmark come from patents, feed strength from [3].
+
+**Next deliverable after review** is a block flow diagram with separate gas, brine, solids and solvent loops. Weakest inputs are selectivity and recovery. Obtain neutralised-feed kinetics, pressure and residence data, per-pass conversion, overall yield, product limits for diacids and residual solvent, and salt-dependent partition data. Screen electrolyte NRTL for aqueous speciation and precipitation, then validate liquid equilibria and vacuum VLE for water, MIBK (C₆H₁₂O), TGA (C₂H₄O₂S), TDGA (C₄H₆O₄S) and DTDGA (C₄H₆O₄S₂). No equipment design or 3D progression is proposed.
+
+## Source register
+
+Public sources below are used for facts and original calculations only. No third-party text or graphics are reproduced.
+
+1. [US 5023371 A](https://patents.google.com/patent/US5023371A/en), background, reaction conditions and recovery, tubular experiment and claim 1. Public patent text read in relevant parts.
+2. [US 2594030 A](https://patents.google.com/patent/US2594030A/en), description steps (a)–(e) and Example I steps 1–4. Public patent transcription read in part. Check scan before using detailed charges.
+3. [Library coverage register](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml), local entries named above inspected for interfaces only.
+4. [ILO/WHO ICSC 0915](https://www.ilo.org/dyn/icsc/showcard.display?p_card_id=0915&p_lang=en&p_version=2), November 1998, acute hazards and physical properties. Public index excerpt only.
+5. [NIOSH Pocket Guide, hydrogen sulfide](https://www.cdc.gov/niosh/npg/npgd0337.html), physical description and symptoms. Public excerpt read.
+6. [Ullmann’s, Mercaptoacetic Acid and Derivatives](https://doi.org/10.1002/14356007.a16_265), original edition, §4 and §6 p. 556, §8 p. 557. Issue author reports reading production sections. Licensed chapter not independently consulted, citation only.
