@@ -83,9 +83,10 @@ Overall reaction, written with caustic soda as the acid acceptor:
 2 C6H5COCl + H2O2 + 2 NaOH → (C6H5COO)2 + 2 NaCl + 2 H2O
 
 **ASSUMED** for this balance: complete reaction, no side reactions, no excess reagent, no wash water
-and no product loss. Atomic masses in kg/kmol are C 12.011, H 1.008, O 15.999, Na 22.990 and Cl 35.45.
-They give 140.566 for benzoyl chloride, 34.014 for H2O2, 39.997 for NaOH, 242.230 for BPO, 58.440 for
-NaCl and 18.015 for water. One tonne of product holds n = 750 / 242.230 = 3.09623 kmol of BPO.
+and no product loss. The atomic masses in kg/kmol are the abridged standard atomic weights in [16]:
+C 12.011, H 1.008, O 15.999, Na 22.990 and Cl 35.45. They give 140.566 for benzoyl
+chloride, 34.014 for H2O2, 39.997 for NaOH, 242.230 for BPO, 58.440 for NaCl and 18.015 for water. One
+tonne of product holds n = 750 / 242.230 = 3.09623 kmol of BPO.
 
 | Stream | Calculation | In, kg | Out, kg |
 |---|---|---:|---:|
@@ -220,3 +221,6 @@ Only facts are used, and no patent licence is implied.
 15. Peroxy Compounds, Organic, *Ullmann's Encyclopedia of Industrial Chemistry*,
     [doi:10.1002/14356007.a19_199.pub2](https://doi.org/10.1002/14356007.a19_199.pub2). Scope pointer
     named in #1663. Not read for this brief, and no value here comes from it.
+16. IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW),
+    [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), entries C, H, O,
+    Na and Cl. Open web table. Only the five values are used; the molar masses are our own sums.
