@@ -11,7 +11,7 @@ choice made here, **OPEN** a missing input.
 | --- | --- |
 | First model | Recovery from wine dregs (lees) through calcium tartrate, then decomposition with sulfuric acid |
 | Product | Crystalline L(+)-tartaric acid, C₄H₆O₆, to the EU food-additive specification E 334 |
-| Basis | 1 t of crystals, calculated as pure C₄H₆O₆ |
+| Basis | 1 t of crystals, calculated as pure C₄H₆O₆. The balance below stops at the acid contained in calcium tartrate, because the crystal recovery is **OPEN** |
 | Recovery basis | Tartrate, counted as C₄H₆O₆, from residue at the gate to crystals |
 | Variants | Racemic acid from maleic anhydride; L(+)-acid from the same feed with an enzyme step; direct fermentation. Each has its own product record |
 | Capacity, site, operating season, utilities | **OPEN** |
@@ -100,68 +100,88 @@ Two checks on the evidence:
 - **One acid dose does not.** [5, p. 2, left col. l. 5–9] prints about 100 lb of 93 % sulfuric
   acid for 1,500 lb of tartaric acid. Reaction 3 needs 1,054 lb. The printed figure is not used.
 
-## Mass balance per tonne of crystals
+### Recovery from calcium tartrate to crystals: OPEN
 
-The ideal column is reactions 1–3 with pure bitartrate and full recovery. The screening
-column uses the dregs of [2], Example III, and these inputs:
+No source found gives this recovery for an aqueous plant with mother-liquor recycle. The
+nearest is a bench example [18, Example 1]: calcium tartrate is decomposed with 20 % sulfuric
+acid, methanol is added, and the crude acid is recrystallised from water.
+
+| Step in [18], Example 1 | Reported |
+| --- | ---: |
+| Crude acid from 500 g of calcium tartrate | 260 g, printed as 93.6 % |
+| First crop, cooled from 75 °C to 5 °C | 117 g, 45 % of the crude acid |
+| First and second crops together | 195 g, 75 % of the crude acid |
+
+These values are **not applied** here. The solvent is not in the selected route, there are only
+two crops and no recycle, and the hydrate is not stated: as tetrahydrate, 260 g would be 90 %,
+not 93.6 %. The example does show that the recovery depends on how the mother liquor is reused,
+so it must come from a solved recycle or plant data.
+
+## Mass balance per tonne of tartaric acid in calcium tartrate
+
+With the crystallisation recovery **OPEN**, no feed, reagent or gypsum figure is given per tonne
+of crystals. The basis is 1,000 kg of tartaric acid **contained in the calcium tartrate sent to
+section B**. Dividing a value by the recovery, once known, converts it to the crystal basis.
+
+The ideal column is reactions 1–3 with pure bitartrate and full recovery to calcium tartrate. The
+screening column uses the dregs of [2], Example III, and these inputs:
 
 - Recovery to calcium tartrate 82.7 %, calculated above. **ASSUMED** equal for both tartrate
   salts; the rest leaves unreacted with the spent dregs.
-- **ASSUMED** 95 % recovery from calcium tartrate to crystals.
+- **ASSUMED** complete decomposition in section B. Tartrate left in the gypsum is **OPEN**.
 - **ASSUMED** 2 % excess sulfuric acid, removed with calcium carbonate. The patents say only
   "slight" excess.
 - **ASSUMED** calcium sulfate leaves as the dihydrate in both columns.
 
-| kg per t tartaric acid | Ideal | Screening |
+| kg per 1,000 kg tartaric acid in calcium tartrate | Ideal | Screening |
 | --- | ---: | ---: |
 | **Section A in** | | |
-| Potassium bitartrate | 1,253.8 | 1,533.4 |
-| Calcium tartrate tetrahydrate in the dregs | – | 86.4 |
-| Calcium hydroxide | 246.8 | 249.7 |
-| Gypsum, CaSO₄·2H₂O | 573.6 | 580.1 |
-| Water bound as hydrate, net | 240.1 | 242.8 |
-| *Total in* | *2,314.3* | *2,692.4* |
+| Potassium bitartrate | 1,253.8 | 1,456.4 |
+| Calcium tartrate tetrahydrate in the dregs | – | 82.1 |
+| Calcium hydroxide | 246.8 | 237.2 |
+| Gypsum, CaSO₄·2H₂O | 573.6 | 551.1 |
+| Water bound as hydrate, net | 240.1 | 230.7 |
+| *Total in* | *2,314.3* | *2,557.4* |
 | **Section A out** | | |
-| Calcium tartrate tetrahydrate to section B | 1,733.7 | 1,825.0 |
-| Potassium sulfate in the liquor | 580.5 | 587.2 |
-| Unrecovered potassium bitartrate | – | 265.3 |
-| Unrecovered calcium tartrate | – | 14.9 |
-| *Total out* | *2,314.3* | *2,692.4* |
+| Calcium tartrate tetrahydrate to section B | 1,733.7 | 1,733.7 |
+| Potassium sulfate in the liquor | 580.5 | 557.8 |
+| Unrecovered potassium bitartrate | – | 251.7 |
+| Unrecovered calcium tartrate | – | 14.2 |
+| *Total out* | *2,314.3* | *2,557.4* |
 | **Section B in** | | |
-| Calcium tartrate tetrahydrate | 1,733.7 | 1,825.0 |
-| Sulfuric acid, as H₂SO₄ | 653.5 | 701.6 |
-| Calcium carbonate | – | 14.0 |
-| Water bound as hydrate | – | 2.5 |
-| *Total in* | *2,387.2* | *2,543.2* |
+| Calcium tartrate tetrahydrate | 1,733.7 | 1,733.7 |
+| Sulfuric acid, as H₂SO₄ | 653.5 | 666.5 |
+| Calcium carbonate | – | 13.3 |
+| Water bound as hydrate | – | 2.4 |
+| *Total in* | *2,387.2* | *2,416.0* |
 | **Section B out** | | |
-| **Tartaric acid crystals** | **1,000.0** | **1,000.0** |
-| Tartaric acid lost in gypsum cake and purge | – | 52.6 |
-| **Gypsum, dry** | **1,147.1** | **1,231.7** |
-| Water released from the hydrate | 240.1 | 252.7 |
-| Carbon dioxide | – | 6.2 |
-| *Total out* | *2,387.2* | *2,543.2* |
+| **Tartaric acid released: crystals, purge and cake losses together** | **1,000.0** | **1,000.0** |
+| of which crystals | **OPEN** | **OPEN** |
+| **Gypsum, dry** | **1,147.1** | **1,170.1** |
+| Water released from the hydrate | 240.1 | 240.1 |
+| Carbon dioxide | – | 5.9 |
+| *Total out* | *2,387.2* | *2,416.0* |
 
 **Closure residual:** below 0.05 kg in each section and column before rounding. The balance
 covers reacting species only. Dregs solids, dilution water and wash water pass outside it.
 
-**What follows from the screening case:**
+**What follows from the screening case, on the same basis:**
 
-- **Feed:** 10.8 t of moist dregs, or 5.0 t dry. They hold 1,273 kg of tartrate as tartaric
-  acid: 1,000 kg becomes product, 220 kg is lost in section A and 53 kg in section B.
-  Overall recovery is 78.6 %.
-- **Acid:** 712 kg at 98.5 wt%, the strength `sulfuric-acid-1` delivers.
-- **Gypsum:** 1.23 t dry per tonne of acid. Recycling 580 kg to section A would leave a net
-  652 kg.
+- **Feed:** 10.3 t of moist dregs, or 4.7 t dry. They hold 1,209 kg of tartrate as tartaric
+  acid, of which 209 kg is lost in section A. The loss in section B and the overall recovery
+  to crystals are **OPEN**.
+- **Acid:** 677 kg at 98.5 wt%, the strength `sulfuric-acid-1` delivers.
+- **Gypsum:** 1.17 t dry. Recycling 551 kg to section A would leave a net 619 kg.
 - **Liquor:** [2], Example III, processed about 6,000 L/h for 75 h for 70 t of dregs
-  [col. 6 l. 41–48], or about 69 m³ per tonne of product here, before further dilution. At the
-  solubilities above, that volume alone can hold 28–139 kg of calcium tartrate, 1.5–7.6 % of
+  [col. 6 l. 41–48], or about 66 m³ here, before further dilution. At the
+  solubilities above, that volume alone can hold 26–132 kg of calcium tartrate, 1.5–7.6 % of
   the amount made. The regulation gives a lower
   solubility for the dihydrate, about 0.01 g per 100 mL at 20 °C [8], so the loss is **OPEN**.
   Precipitation temperature and liquor recycle matter for yield.
-- **Evaporation:** a 40 % liquor carries 1.58 t of water for the 1,053 kg of acid in it. At
-  2,358 kJ/kg, the latent heat of water at 60 °C [15], boiling all of it off takes 3.7 GJ
+- **Evaporation:** a 40 % liquor carries 1.5 t of water per tonne of dissolved acid. At
+  2,358 kJ/kg, the latent heat of water at 60 °C [15], boiling all of it off once takes 3.5 GJ
   in a single effect. This excludes sensible heat, boiling-point rise, recrystallisation and
-  digestion heat. It does not size a steam system.
+  digestion heat. The duty per tonne of crystals is **OPEN**. It does not size a steam system.
 
 ## First flowsheet
 
@@ -189,7 +209,7 @@ exchange is a candidate replacement; its data are **OPEN**.
 | Wine residues through potassium bitartrate and cation exchange | L(+) | Patent flowsheet that avoids calcium tartrate [7] | Alternative; removes the gypsum but needs resin regeneration, **OPEN** |
 | Maleic anhydride, peroxide epoxidation, chemical hydrolysis | DL with some meso | Bench and small continuous examples [10, 11, 12] | Separate variant; different product |
 | Maleic anhydride, peroxide epoxidation, enzymatic hydrolysis | L(+) | Commercial since the late 1990s according to a review [13, §2] | Strongest later variant for the same product |
-| Direct fermentation of sugar or 5-ketogluconate | L(+) | 22.4 % of theory after 17 days from 5-ketogluconate [14, col. 3 l. 30–36] | Not selected |
+| Direct fermentation of sugar or 5-ketogluconate | L(+) | Potassium bitartrate, not the free acid, at 22.4 % of theory after 17 days from 5-ketogluconate [14, col. 3 l. 30–36] | Not selected |
 
 ### Racemic synthesis
 
@@ -218,7 +238,9 @@ support a plant design.
 ### Direct fermentation
 
 [14, col. 1] calls the tartaric yield of the earlier glucose process very low. No open source
-found here documents an operating plant for direct fermentation.
+found here documents an operating plant for direct fermentation. The example in [14] stops at
+precipitated potassium bitartrate and reports no analysis of it, so most of this route's product
+data in the next table are **OPEN**.
 
 ## Stereochemistry and specification by route
 
@@ -226,21 +248,26 @@ Tartaric acid has two stereocentres. L(+) is the (2R,3R) form found in grapes, D
 image, DL (racemic acid) an equal mixture of the two, and meso an achiral diastereomer.
 Older patents, including [14], write "d-tartaric" for *dextrorotatory*: that is the L(+)-acid.
 
-| | Wine residues | Enzymatic | Racemic synthesis |
-| --- | --- | --- | --- |
-| Isomer | L(+) | L(+); the review reports nearly 100 % enantiomeric excess [13, abstract]. The D(−) enzyme gives the other isomer | DL, with 1.1–2.0 % meso from hydrolysis at pH 6.4–12 [11, Table I] and 9.2 mol% in an acid example [12, col. 13 l. 1–5] |
-| Specification used | E 334 | E 334 | None selected, **OPEN** |
-| Specific rotation | +11.5° to +13.5° | +11.5° to +13.5° | Zero for the racemate and meso, so it fails E 334 |
-| Assay, dry basis | at least 99.5 % | at least 99.5 % | **OPEN** |
-| Impurities to add | Iron, colour, potassium, pesticide and mycotoxin carry-over: limits **OPEN** | Tungsten, molybdenum, vanadium, DL-acid, protein: limits **OPEN** | Maleic and fumaric acid, tungsten, meso-acid: limits **OPEN** |
+| | Wine residues | Enzymatic | Racemic synthesis | Direct fermentation |
+| --- | --- | --- | --- | --- |
+| Isomer | L(+), (2R,3R) | L(+); the review reports nearly 100 % enantiomeric excess [13, abstract]. The D(−) enzyme gives the other isomer | DL, with 1.1–2.0 % meso from hydrolysis at pH 6.4–12 [11, Table I] and 9.2 mol% in an acid example [12, col. 13 l. 1–5] | L(+), (2R,3R), named "d-tartaric" in [14]. Enantiomeric excess and meso content **OPEN** |
+| Specification used | E 334 | E 334 | None selected, **OPEN** | E 334 as the target; that a fermentation product meets it is **OPEN** |
+| Assay, dry basis | at least 99.5 % | at least 99.5 % | **OPEN** | Target at least 99.5 %; achieved value **OPEN** |
+| Specific rotation | +11.5° to +13.5° | +11.5° to +13.5° | Zero for the racemate and meso, so it fails E 334 | Target +11.5° to +13.5°; measured value **OPEN** |
+| Lead | at most 2 mg/kg | at most 2 mg/kg | **OPEN** | Target at most 2 mg/kg; achieved value **OPEN** |
+| Mercury | at most 1 mg/kg | at most 1 mg/kg | **OPEN** | Target at most 1 mg/kg; achieved value **OPEN** |
+| Arsenic, cadmium | No limit in E 334; **OPEN** | No limit in E 334; **OPEN** | **OPEN** | No limit in E 334; **OPEN** |
+| Impurities to add | Iron, colour, potassium, pesticide and mycotoxin carry-over: limits **OPEN** | Tungsten, molybdenum, vanadium, DL-acid, protein: limits **OPEN** | Maleic and fumaric acid, tungsten, meso-acid: limits **OPEN** | Residual 5-ketogluconate, protein, cells and nutrient salts; vanadium if the older glucose process is used [14, col. 1]: limits **OPEN** |
 
-E 334 limits from Regulation (EU) No 231/2012 [8]: loss on drying at most 0.5 %, sulphated
-ash 1,000 mg/kg, lead 2 mg/kg, mercury 1 mg/kg, and oxalates 100 mg/kg as oxalic acid.
+The E 334 values in the table are limits, not measured product data, for every route.
+
+Other E 334 limits from Regulation (EU) No 231/2012 [8], which is also the source of the table values: loss on drying at most 0.5 %, sulphated
+ash 1,000 mg/kg, and oxalates 100 mg/kg as oxalic acid.
 Rotation is measured at 20 °C on a 20 % w/v aqueous solution. Later amendments, pharmacopoeia limits and a sulfate limit are **OPEN**.
 
 EFSA's panel considered that acid from the chemical and microbiological route may carry
 different impurities and needs its own specification, with limits for catalyst metals [9].
-The two L(+) routes therefore share an isomer but **not** automatically a specification.
+The L(+) routes therefore share an isomer but **not** automatically a specification.
 
 **Consequence for the library:** the racemic product needs its own chemical entry. It must not
 be recorded as a second supplier of L(+)-tartaric acid.
@@ -265,7 +292,8 @@ its salts. This brief changes neither file.
 
 - **Residue:** composition and tartrate content of current lees, argols and marc, with season
   and storage losses. The only analysis used here comes from a 1963 patent.
-- **Recovery:** plant yields for sections A and B, wash losses, purge split.
+- **Recovery:** plant yields for sections A and B, wash losses, purge split. The recovery from
+  calcium tartrate to crystals blocks every figure per tonne of product.
 - **Solubility:** the two calcium tartrate values above disagree. Also needed: tartaric acid, bitartrate and calcium tartrate against temperature, pH and
   potassium sulfate. Needed before either crystalliser is modelled.
 - **Gypsum:** hydrate formed at the chosen acid strength and temperature, residual tartrate,
@@ -285,7 +313,7 @@ solubility data first. Section A follows once #753 or a measured analysis fixes 
 ## Source register
 
 US patents are cited by column and line, or by page where columns are not numbered. The scans
-of the cited passages were read. Patent facts are restated in our own words.
+of the cited passages were read, except for [18]. Patent facts are restated in our own words.
 
 1. SGS Italia, [certificate IT24/00001413 for Caviro Extra](https://caviroextra.it/wp-content/uploads/2025/03/2025_SGS_Certificate-for-Tartaric-Acid-of-Agricultural-Origin-Rev.-0-eng.pdf), 2024. All rights reserved: raw materials and sites cited as facts, no process numbers.
 2. I. Dabul, [US 3,114,770](https://patents.google.com/patent/US3114770A/en), calcium tartrate from wine dregs, 1963. US patent.
@@ -304,3 +332,4 @@ of the cited passages were read. Patent facts are restated in our own words.
 15. `chemicals` 1.5.2 (MIT), IAPWS-95 water equation (Wagner and Pruß, 2002; not read here), saturation at 333.15 K. Molar masses in this brief also come from this package.
 16. Ouyang et al., [fed-batch biotransformation of *cis*-epoxysuccinate](https://doi.org/10.1186/s40643-026-01010-x), *Bioresources and Bioprocessing* 13, 2026. CC BY 4.0.
 17. [Ullmann's Encyclopedia, Tartaric Acid](https://doi.org/10.1002/14356007.a26_163). Proprietary, pointer from the issue, not used for any value.
+18. I. Szekely et al., [AT 398 760 B](https://patents.google.com/patent/AT398760B/de), L(+)-tartaric acid from calcium tartrate with organic solvents, 1995. Austrian patent; machine-read text, not the scan.
