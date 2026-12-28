@@ -37,19 +37,21 @@ Drain casting (a hollow shell, with excess slip poured out) and solid casting ar
 | Capacity | 10,000 t/a over 8,000 h/a, or 1.25 t/h | **ASSUMED**; one BREF plant has the same annual capacity (1, table 3.46), and one modern tunnel kiln covers the rate |
 | Geography | Europe, natural gas and grid electricity | **ASSUMED** |
 | Body materials | Purchased refined kaolin and ball clay, ground quartz, ground feldspar and calcium carbonate | Nepheline syenite as a feldspar substitute: **OPEN** |
-| Glaze | Purchased frit and raw materials, wet milled on site | Recipe **OPEN** |
+| Glaze | Purchased raw materials, wet milled on site, no frit | Published range below (5); the plant recipe is a choice still to be made |
 | Product | Vitreous body, glazed; water absorption, dimensions and strength limits | **OPEN**; take them from the product standard |
+
+**Glaze recipe range.** Neither BREF gives a sanitaryware glaze recipe. A study of glazes sprayed on dried sanitaryware bodies and fired at 1250 °C in a tunnel kiln used, by weight, 5–9% kaolin, 34–35% sodium feldspar, 24–26% quartz, 8–10% calcite, 7–8% dolomite, 1–3% zinc oxide and 9–16% zircon as opacifier (5, tables I and II). This is one laboratory's range, not an industry survey. A manufacturer's patent prefers 10–30% feldspar, 15–40% silica sand and 10–25% calcium carbonate, with less than 10% each of dolomite, zinc oxide, talc and corundum, and up to 15% opacifier and pigment (6). Use (5) as the starting point.
 
 **Inside the boundary**
 
 - slip and glaze preparation, casting, drying, spraying, firing, repair firing and grinding
 - making and drying plaster moulds from purchased plaster
-- return of unfired scrap and surplus slip to body preparation
+- return of trimmings and surplus slip to body preparation; the share of glazing losses that can return is **OPEN**
 - dust filters, kiln-gas cleaning and process-water treatment
 
 **Outside the boundary**
 
-- mining and refining of the minerals, and production of frit, plaster and kiln furniture. Kiln furniture and plaster enter as consumables and leave as waste
+- mining and refining of the minerals, and production of glaze materials, plaster and kiln furniture. Kiln furniture and plaster enter as consumables and leave as waste
 - disposal or reuse of fired rejects, used moulds, sludge and spent sorbent
 - fittings, packaging and transport
 
@@ -74,7 +76,7 @@ Feldspar melts and dissolves part of the silica. The resulting glass closes the 
 
 The BREF recipe is 40–50% kaolin and clay, 20–30% quartz, 20–30% feldspar and 0–3% calcium carbonate (1, §2.3.7.1). The check below uses 45, 27, 27 and 1 wt% on a dry basis.
 
-**ASSUMED** for this check: the clay fraction is pure kaolinite, the other minerals and the glaze lose no mass, the glazed ware is dry, and its 1,135 kg contains all 80 kg of glaze. The figures 1,135 kg and 80 kg come from the BREF example (1, figure 3.8). Formula masses are 258.16 for kaolinite and 100.09 for calcium carbonate.
+**ASSUMED** for this check: the recipe point above, the clay fraction is pure kaolinite, the other minerals and the glaze lose no mass, the glazed ware is dry, and its 1,135 kg contains all 80 kg of glaze. The figures 1,135 kg and 80 kg come from the BREF example (1, figure 3.8). Formula masses are 258.16 for kaolinite and 100.09 for calcium carbonate.
 
 | Kiln balance, *calculated* | kg per t of good ware |
 | --- | ---: |
@@ -87,13 +89,15 @@ The BREF recipe is 40–50% kaolin and clay, 20–30% quartz, 20–30% feldspar 
 | Good ware | 1,000.0 |
 | **Total out** | **1,135.0** |
 
-- **Loss on ignition** is 6.7% of the dry body. It scales with the kaolinite content, so it needs a measured value for the purchased clays.
+- **Loss on ignition** is **ASSUMED** at 6.7% of the dry body and zero for the glaze. The body value is *calculated* from the assumed recipe and pure kaolinite; it is not measured. It scales with the kaolinite content, so it needs a measured value for the purchased clays.
+- **Glaze loss on ignition** is not really zero. With one recipe and the raw-material losses in (5), the glaze would lose about 9%, or 7 kg of the 80 kg (*calculated*). The fired rejects in the table would then fall from 64 to about 57 kg.
 - **Fired rejects** are 6.0% of the fired mass. This is the remainder of the balance, not a measured reject rate.
-- **Unfired scrap** in the example is 80 kg of trimmings plus about 110 kg lost at glazing (*calculated*: 1,165 + 80 − 1,135). The base case returns all of it to the slip. Scrap that already carries glaze may need its own limit.
-- **Fired rejects leave the plant** in the base case. Returning them as ground grog is an option that needs a mill and a body trial.
+- **Trimmings** in the example are 80 kg, returned to body preparation (1, figure 3.8). The base case does the same.
+- **The glazing step has an unexplained difference of 110 kg** (*calculated*: 1,165 + 80 − 1,135). This is not a measured scrap rate. The figure shows both waste water and broken ware leaving this step but gives no mass for either, and it shows water entering without a mass. The difference may combine broken ware, glaze overspray, solids in waste water and a change in moisture. Only the broken ware is shown returning to body preparation. The split, and so the recyclable share, is **OPEN**; the base case takes no recycle credit for it.
+- **Fired rejects leave the plant** in the base case, although the BREF figure shows broken fired ware returning to preparation, without a mass. Returning them as ground grog is an option that needs a mill and a body trial.
 - **Shrinkage** is **ASSUMED** at 11% linear from mould to fired piece. It sets mould size and kiln loading, not the mass balance.
 
-**The BREF example cannot be used as a design balance.** It feeds 631 kg of clays and 569 kg of hard materials (1, figure 3.8). With an **ASSUMED** 10% water in the clays and 1% in the hard materials, that is 1,131 kg dry, or 76 kg more than the kiln balance needs when all unfired scrap returns. Sludge and other losses could explain the gap, but the figure does not say so. It also adds only 195 kg of water, too little to describe the whole slip loop, and shows 2,200 kg of recycled slip without a water content. Three plants reported 1.7, 1.5 and 1.2 t of raw material per tonne of capacity (*calculated* from 1, table 3.46).
+**The BREF example cannot be used as a design balance.** It feeds 631 kg of clays and 569 kg of hard materials (1, figure 3.8). With an **ASSUMED** 10% water in the clays and 1% in the hard materials, that is 1,131 kg dry, or 76 kg more than the 1,055 kg of dry body entering the kiln. Body lost at glazing, sludge and other losses could explain the gap, but the figure does not say so. It also adds only 195 kg of water, too little to describe the whole slip loop, and shows 2,200 kg of recycled slip without a water content. Three plants reported 1.7, 1.5 and 1.2 t of raw material per tonne of capacity (*calculated* from 1, table 3.46).
 
 ## Energy
 
@@ -153,6 +157,7 @@ The draft limits for firing are 2–5 mg/Nm³ for HF, 3–4 for dust from new pl
 | #757 Glass ceramics | No overlap; starts from a melted glass |
 | `quartz-sand-1` | Possible quartz source. Its sand is a metallurgical grade, so it would need grinding and an iron check |
 | `alumina-1` | Possible source for alumina porcelain. It makes smelter-grade alumina, so suitability is **OPEN** |
+| `kraft-pulp-1` | No overlap: it makes bleached wood pulp, which this plant neither uses nor makes |
 | `cement-1`, `lime-1` | No shared product. `lime-1` is a reference for a kiln heat balance |
 
 `coverage.yaml` has no whiteware entry. `lci/open/building-products.yaml` holds the screening dataset `sanitaryware-ceramic`, based on the same 21.87 GJ/t and an **ASSUMED** 92% fuel share. `lci/open/` also covers kaolin (`kaolin-mined-processed`) and plaster (`plaster-gypsum`). No dataset for feldspar, nepheline syenite or glaze frit was found.
@@ -167,17 +172,17 @@ The draft limits for firing are 2–5 mg/Nm³ for HF, 3–4 for dust from new pl
 ## Open questions
 
 1. Water content and recycle ratio of the casting slip.
-2. Measured rejects at casting, drying and firing, and the share of ware that is refired.
+2. Measured rejects at casting, drying, glazing and firing, the split of the 110 kg glazing difference, and the share of ware that is refired.
 3. Plaster mould life and plaster use per tonne.
 4. Energy for mould drying and workshop heating, to close the gap to the plant total.
-5. Loss on ignition and fluorine content of the purchased clays.
+5. Measured loss on ignition of the body and glaze, and fluorine content of the purchased clays.
 6. Peak temperature. The 2007 BREF gives about 1200–1210 °C (§1.5.7), 1230–1260 °C (table 3.45) and 1250–1290 °C (table 2.22). The base case uses 1240 °C, **ASSUMED**.
-7. Glaze recipe, product standard, and mass of kiln furniture per tonne of ware.
+7. Choice of glaze recipe within the published range, product standard, and mass of kiln furniture per tonne of ware.
 8. Whether the final EU decision keeps the draft limits and benchmarks.
 
 ## Next step
 
-After review, draw a **block flow diagram with a stream list** for the 10,000 t/a case. Keep the slip, unfired-scrap and water loops separate. Questions 1, 2 and 4 must be answered, ideally from one plant, before a balanced process flow diagram. No equipment sizing or 3D follows from this brief.
+After review, draw a **block flow diagram with a stream list** for the 10,000 t/a case. Keep the slip, trimmings, glazing-loss and water streams separate. Questions 1, 2 and 4 must be answered, ideally from one plant, before a balanced process flow diagram. No equipment sizing or 3D follows from this brief.
 
 ## Source register
 
@@ -187,6 +192,8 @@ Read on 2026-12-28. Only single facts and ranges are used, restated in our own w
 2. Cruz Gomez, M.J., Roudier, S., Speitmann, S. and Ruiz Anderer, J., *Final Draft of the Best Available Techniques (BAT) Reference Document for the Ceramic Manufacturing Industry*, European Commission, Seville, April 2026, JRC146821. [Official file](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2026-04/FD-CER_BW_opt4-bref.pdf), read as the [Internet Archive copy](https://web.archive.org/web/2026/https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2026-04/FD-CER_BW_opt4-bref.pdf). Licensed CC BY 4.0. Values converted from kWh to GJ here. **This is a draft**: no published EU decision on it was found.
 3. US EPA, *AP-42*, section 11.7, Ceramic Products Manufacturing, July 1996. [Official file](https://www3.epa.gov/ttn/chief/ap42/ch11/final/c11s07.pdf), read as an Internet Archive copy. US government work. Converted from lb/ton.
 4. [Directive (EU) 2017/2398](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017L2398), annex. EUR-Lex reuse terms. Later amendments were not checked.
+5. Benkacem, S., Boudeghdegh, K., Zehani, F., Hamidouche, M. and Belhocine, Y., "Preparation, Microstructure Studies and Mechanical Properties of Glazes Ceramic Sanitary Ware Based on Kaolin", *Science of Sintering* 53 (2021) 209–221, [doi:10.2298/SOS2102209B](https://doi.org/10.2298/SOS2102209B). Licensed CC BY 4.0. The ranges here combine its test and reference glazes.
+6. US patent 10,010,865 B2, *Sanitary ware having photocatalyst layer*, description. [Google Patents](https://patents.google.com/patent/US10010865B2/en). Facts only; the range is a stated preference, not plant data.
 
 **Pointers only, no values used:** the issue author read [Ceramics, General Survey](https://doi.org/10.1002/14356007.a06_001), [Whitewares](https://doi.org/10.1002/14356007.a28_243) and [Insulation, Electric](https://doi.org/10.1002/14356007.a14_321) in Ullmann's Encyclopedia. They were not read for this brief and carry no open licence.
 
