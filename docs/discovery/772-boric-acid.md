@@ -51,7 +51,7 @@ Three points on the water column:
 
 **Reason for the selection.** Only colemanite has operating conditions, consumptions, a feed analysis and by-product analyses in sources that can be read. It is also of industrial size: capacities of 85,000 t/a at Bandırma and 100,000 t/a at Emet are reported as of 2004 (4, p. 6). About 70% of Turkey's borate deposits are colemanite (7). This is a choice for data. It does not claim that the route is cheaper or cleaner.
 
-**Borax is the better second product.** For borax pentahydrate and decahydrate from tincal, (1, Table S2) lists the same kind of data. It uses water in place of acid, so no gypsum or sodium sulfate forms. It should be its own entry, not a grade of this one.
+**Borax is the better second product.** For borax pentahydrate and decahydrate from tincal, (1, Table S2) lists the same kind of data. It uses water in place of acid, so no gypsum or sodium sulfate forms. One trap: the table prints 3.306 t of tincal ore per tonne of concentrate, but its own calculation note gives 1.4375. It should be its own entry, not a grade of this one.
 
 Variant 2 deserves a note. Its example feeds 13,000 lb/h of raw ore and 830 lb/h of sulfur for 4,200 lb/h of dried acid (6, col. 5 l. 30–57). That is 1.14 times the stoichiometric sulfur (*calculated*). The raw ore is given as 18 to 20% B2O3 (6, col. 1 l. 10–12), so the recovery would be 91 to 101% (*calculated*). A value above 100% is impossible, so the range of ore grades does not match these flows at its lower end.
 
@@ -108,9 +108,9 @@ Per tonne of H3BO3: 1000 / 61.8330 = 16.1726 kmol, so 2.69543 kmol of colemanite
 | Water | 18.0153 | 291.354 | 0 |
 | Boric acid | 61.8330 | 0 | 1000.000 |
 | Gypsum, CaSO4·2H2O | 172.1712 | 0 | 928.151 |
-| **Total** | | **1928.151** | **1928.151** |
+| **Total** | | **1928.152** | **1928.151** |
 
-Residual **0.000 kg**. The gypsum carries 194.236 kg of crystal water. The reaction *consumes* 291 kg of liquid water on top of the 243 kg that comes with the colemanite.
+Residual **0.001 kg** in the displayed figures, from rounding; zero before rounding. The gypsum carries 194.236 kg of crystal water. The reaction *consumes* 291 kg of liquid water on top of the 243 kg that comes with the colemanite.
 
 ## Balance with the reported consumption
 
