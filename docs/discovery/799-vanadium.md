@@ -75,7 +75,7 @@ The recovery is 0.897 × 0.963 = **86.4%** from concentrate to flake. The demand
 | **Total** | **39,508** | |
 | **Residual, in − out** | **374** | **0.9% of the input** |
 
-The residual has to hold the silica cake and the sodium sulfate and chloride purge. It is **not** a measurement of them: a 1% error in the residue mass is about as large. Combustion of fuel, moisture and process water are left out of both tables.
+The residual has to hold the silica cake and the sodium sulfate and chloride purge. It is **not** a measurement of them: a 1% error in the residue mass is about as large. Combustion of fuel, moisture and process water are left out of both tables. Totals and residual use unrounded values.
 
 - **Residue.** The plant's cake holds 60% Fe and 10% moisture [1, p. 351]. The concentrate assay is ASSUMED at 62.8% Fe, from a sample of the neighbouring Gulçari A Norte deposit with 3.25% V₂O₅ [1, Table 13-25, p. 220]. Iron then gives 35,295 × 0.628 / 0.60 = 36,942 kg dry, or 41.0 t wet. It carries 0.32% V₂O₅ (*Calculated*).
 - **Soda ash.** Forming NaVO₃ needs only 605 kg. The rest reacts with silica and other gangue, or leaves as salt.
