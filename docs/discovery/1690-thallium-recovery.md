@@ -35,21 +35,42 @@ Capacity, site, impurity limits and operating hours are **OPEN**.
 
 ## Route
 
+The steps below are assembled from separate sources. No source shows them as one continuous process, and **the leach of step 2 does not connect directly to the cadmium plating of step 3** (see [Compatibility of steps 2 and 3](#compatibility-of-steps-2-and-3)).
+
 1. **Capture.** Roasting and sintering drive much of the thallium into the fine dust. Smelters that recirculate their dust send it to the lead bullion instead, up to about 250 ppm (S7, col. 1, lines 16–27). In zinc hydrometallurgy it dissolves with the calcine and leaves with the cadmium when that is cemented with zinc (S8, col. 1, lines 30–34 and col. 2, lines 14–17).
-2. **Sulfating roast and leach.** S9, Example 8 (col. 6, lines 7–30) treats lead works dust with sulfuric acid at 500 °C, which expels most of the arsenic, then leaches with 5 % acid at 60 °C.
-3. **Cadmium split.** S6 (ASARCO, 1935) plates pure cadmium first and stops when thallium reaches about one tenth of the remaining cadmium (p. 1, col. 2, lines 36–48). A second crop takes the rest of both metals. This is dissolved in acid, and soda ash precipitates cadmium carbonate while thallium stays in solution (p. 2, col. 1, lines 1–9).
+2. **Sulfating roast and leach.** S9, Example 8 (col. 6, lines 7–30) treats lead works dust with sulfuric acid at 500 °C, which expels most of the arsenic, then leaches with 5 % acid at 60 °C. S9 treats the filtrate with zinc amalgam, not by electrowinning.
+3. **Cadmium split, for a different feed.** S6 (ASARCO, 1935) starts from a strong, purified cadmium-thallium sulfate solution made from crude cadmium dust. It plates pure cadmium first and stops when thallium reaches about one tenth of the remaining cadmium (p. 1, col. 2, lines 36–48). A second crop takes the rest of both metals. This is dissolved in acid, and soda ash precipitates cadmium carbonate while thallium stays in solution (p. 2, col. 1, lines 1–9).
 4. **Purification to the sulfate gate.** Sodium sulfide precipitates Tl₂S, sulfuric acid redissolves it, and soda ash removes traces of Cd, Pb and Zn (p. 2, col. 1, lines 10–20).
 5. **Metal.** Electrolysis with ferrosilicon anodes and aluminium cathodes, then pressing, melting under oxalic acid and casting (p. 2, col. 1, lines 20–30). Lead anodes can take up to about half of the thallium (lines 34–39).
 
 | Alternative | Decision |
 |---|---|
-| Electrowinning from sulfate (S6) | **Provisional reference**: the only open source that covers sulfate to cast metal |
+| Electrowinning from sulfate (S6) | **Provisional reference for steps 4 and 5 only**: the only open source that covers sulfate to cast metal. Its cadmium plating (step 3) applies only to a feed with Tl/Cd below about 0.10 |
 | Cementation with zinc, then melting (S2, S4) | **Main alternative**, and the final step at both named plants. Conditions and recovery OPEN |
 | Chloride or chromate precipitation (S2, S4; S9, col. 1, lines 39–44) | Purification alternatives. Chromate adds Cr(VI) to the wastes |
 | Zinc amalgam and vacuum distillation (S9) | Rejected for a new design because it needs a mercury inventory |
 | Chloride slag from lead bullion (S7) | A different feed point, for smelters that recirculate dust. Belongs with lead refining |
 
 Overall recovery, residence times, solution strengths, cell voltage, current efficiency and utilities are **OPEN**. None of these sources gives a full plant balance.
+
+### Compatibility of steps 2 and 3
+
+**OPEN: no feed conditioning that links the S9 leach to the S6 cadmium plating has been sourced.** The two are separate examples, not consecutive steps of one design.
+
+S6 stops plating pure cadmium when the thallium concentration reaches about one tenth of the remaining cadmium, because thallium would then deposit too. The S9 feeds start above that point (*calculated*, S6 does not state whether its ratio is by mass or by mole):
+
+| S9 material | Tl/Cd by mass | Tl/Cd by mole |
+|---|---|---|
+| Example 8, leach filtrate, 3.1 g/L Tl and 14.2 g/L Cd | **0.218** | 0.120 |
+| Example 8, lead works dust | 0.207 | 0.114 |
+| Example 2, zinc purification residue | 0.185 | 0.102 |
+| Example 3, zinc purification residue | 0.24 | 0.132 |
+
+- **Consequence.** On the mass basis the Example 8 filtrate is at about twice the limit before any current flows. Plating removes cadmium and raises the ratio further, so by the S6 criterion there is no pure cadmium crop: thallium would be expected to co-deposit from the start.
+- **Size of the gap.** At 3.1 g/L Tl the solution would need more than 31 g/L Cd just to start below the limit, against 14.2 g/L. Concentrating the solution does not help, because it leaves the ratio unchanged.
+- **Purity and strength.** S6 describes a solution of specific gravity 1.5 to 1.6, largely freed of other metals and arsenic (p. 1, col. 2). The S9 filtrate is dilute and still holds 1.5 g/L As with some iron and nickel (Example 8), so it would need purification as well.
+
+Options to test, none selected: lower the ratio by blending with a cadmium-rich, low-thallium solution; remove thallium first, as in the hot soda extraction of S9, Example 3, or by precipitation; or skip the pure cadmium crop, recover both metals together and go straight to the S6 dissolution and soda ash split. Each needs its own purification, balance and test on the actual solution.
 
 ### Feed grades
 
@@ -67,9 +88,9 @@ Molar masses from the `chemicals` package (MIT): Tl 204.38, Tl₂SO₄ 504.83, Z
 | Electrowinning | 2 Tl₂SO₄ + 2 H₂O → 4 Tl + O₂ + 2 H₂SO₄ | 131 kA h, so 131 kWh per volt of cell voltage at 100 % current efficiency |
 | or cementation | Tl₂SO₄ + Zn → 2 Tl + ZnSO₄ | 160 kg Zn |
 
-**Leach balance of S9, Example 8.** 10 kg of dust holds 62 g Tl and 300 g Cd. **ASSUMED** a filtrate of 20 L, equal to the acid added, at the reported 3.1 g/L Tl and 14.2 g/L Cd. It then holds 62 g Tl (100 %) and 284 g Cd (95 %). Both metals dissolve, so the leach does not separate them.
+**Leach balance of S9, Example 8.** 10 kg of dust holds 62 g Tl and 300 g Cd. **ASSUMED** a filtrate of 20 L, equal to the acid added, at the reported 3.1 g/L Tl and 14.2 g/L Cd. It then holds 62 g Tl (100 %) and 284 g Cd (95 %). Both metals dissolve, so the leach does not separate them. The filtrate has Tl/Cd = 3.1 / 14.2 = 0.218, too high for the S6 cadmium plating ([compatibility](#compatibility-of-steps-2-and-3)).
 
-**Dust needed.** With 0.62 % Tl and an **ASSUMED** overall recovery of 80 %, 1 t Tl needs 1 000 / (0.0062 × 0.80) = 202 t of dust. That dust also carries 6.0 t Cd, 10.1 t As and 0.25 t of unrecovered Tl. For each tonne of product the plant handles about 16 t of cadmium and arsenic, so it is mainly a cadmium and arsenic plant.
+**Dust needed.** With 0.62 % Tl and an **ASSUMED** overall recovery of 80 % (a scale figure, not a result of joining S9 and S6), 1 t Tl needs 1 000 / (0.0062 × 0.80) = 202 t of dust. That dust also carries 6.0 t Cd, 10.1 t As and 0.25 t of unrecovered Tl. For each tonne of product the plant handles about 16 t of cadmium and arsenic, so it is mainly a cadmium and arsenic plant.
 
 ## By-product allocation
 
@@ -113,9 +134,9 @@ Close #1690 as **documented, no entry**, or keep it parked. Open a process folde
 2. #773 or #1063 becomes a process and its dust or residue has a measured thallium assay; **or**
 3. a user needs a thallium dataset, in which case start with an estimate and state its allocation.
 
-If it is reopened, the first deliverable is a block flow diagram from dust to the sulfate gate, drawn together with #773.
+If it is reopened, the first deliverable is a block flow diagram from dust to the sulfate gate, drawn together with #773. It must first settle the feed conditioning between leach and cadmium split, or choose another split.
 
-**Open questions.** Does the Ust-Kamenogorsk line still run? Who produces in China and Russia? What are the thallium assays of present-day dusts, the recovery per step and the bulk price? For a model, an aqueous electrolyte property method and solubilities of Tl₂SO₄, TlCl, Tl₂S and Tl₂CO₃ are also needed. No kinetics, equipment sizing or 3D work is proposed.
+**Open questions.** Does the Ust-Kamenogorsk line still run? Who produces in China and Russia? Which conditioning or alternative split makes a leach with Tl/Cd above 0.10 workable, and is the S6 limit by mass or by mole? What are the thallium assays of present-day dusts, the recovery per step and the bulk price? For a model, an aqueous electrolyte property method and solubilities of Tl₂SO₄, TlCl, Tl₂S and Tl₂CO₃ are also needed. No kinetics, equipment sizing or 3D work is proposed.
 
 ## Sources
 
