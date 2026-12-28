@@ -822,7 +822,7 @@ activities:
     reference_year: 2026
     geography: global; generic, a screening estimate
     notes: 'Mass balance per kg: octanol 1.10465 + NH3 0.04815 = 1.15281 = trioctylamine 1 + water 0.15281 = 1.15281.'
-  source: 'Trioctylamine per kg by the alcohol amination route. Counted: C8 alcohol and ammonia at stoichiometry, ASSUMED energy. Not counted: hydrogen of the catalyst cycle, yield loss to the mono- and dioctylamines, infrastructure, transport. The consumer''s extractant (cocarboxylase-1 feed:ORGF) is 75:25 with methyl isobutyl carbinol: this entry is the amine, the carbinol share is taken as the same amine (ASSUMED, low confidence).'
+  source: 'Trioctylamine per kg by the alcohol amination route. Counted: C8 alcohol and ammonia at stoichiometry, ASSUMED energy. Not counted: hydrogen of the catalyst cycle, yield loss to the mono- and dioctylamines, infrastructure, transport. The consumer''s extractant (cocarboxylase-1 feed:ORGF) is 75:25 with methyl isobutyl carbinol: this entry is the amine, and the build still counts the carbinol share as the same amine (ASSUMED, low confidence), because the dataset has one exchange for the mixture; methyl-isobutyl-carbinol-from-acetone (#1744) is the entry for that share once the consumer splits it.'
 - id: tetrabutylammonium-bromide-from-n-butanol-ammonia-and-hydrogen-bromide
   name: tetrabutylammonium bromide from tributylamine and 1-bromobutane, both chained back to n-butanol (open Tier-0 estimate)
   reference_product: tetrabutylammonium bromide
@@ -877,6 +877,52 @@ activities:
     geography: global; a generic batch plant, a screening estimate
     notes: 'Mass balance per kg: n-butanol 1.02190 + NH3 0.05870 + HBr 0.27888 = 1.35948 in = product 1 + reaction water 0.24836 + yield loss 0.11111 = 1.35947 out (rounding; the water carried in with the acid, 0.302 kg, is a separate stream). The yield is of a laboratory batch, not of a plant.'
   source: 'Tetrabutylammonium bromide per kg. No library process or open entry makes tributylamine or 1-bromobutane, so both are chained back to n-butanol, ammonia and hydrobromic acid at stoichiometry. Counted: these feeds at the 90 % yield, ASSUMED electricity and steam heat, the CO2 of the burnt yield loss. Not counted: the acetonitrile make-up and wash solvent (no open entry for acetonitrile), the inert gas, the hydrogen and catalyst of the amination and its mono- and dibutylamine by-products, the water of the acid and of the reactions as wastewater, the bromide of the yield loss, infrastructure, transport.'
+- id: methyl-isobutyl-carbinol-from-acetone
+  name: methyl isobutyl carbinol (MIBC, 4-methyl-2-pentanol) from acetone and hydrogen via methyl isobutyl ketone (open Tier-0 estimate)
+  reference_product: methyl isobutyl carbinol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/acetone-1/lca/dataset.yaml
+      product: product:ACETONE
+    content:
+      component: ACET
+      fraction: 0.997
+    amount: 1.40352
+    source: 'Two steps: 2 C3H6O + H2 -> C6H12O (MIBK) + H2O; C6H12O + H2 -> C6H14O. 2 x 58.080 / 102.177 = 1.13685 kg of acetone per kg, / 0.90 (MIBK step) / 0.90 (MIBC step) = 1.40352, as acetone-1''s acetone counted by its ACET fraction 0.997. MIBK step: 0.90 on acetone ASSUMED, as methyl-isobutyl-ketone-acetone of chemicals-organics-b3.yaml. MIBC step: US 8,222,460 B2, column 5, lines 20-23, puts a nickel-catalysed hydrogenation of MIBK under typical conditions at 90 to 95 % MIBC; the lower end is ASSUMED to be the yield on MIBK (the patent calls it a theoretical example and gives a product share, so unconverted MIBK that a plant would recycle counts as lost here).'
+  - use: hydrogen
+    amount: 0.04628
+    source: '2.016 / 102.177 = 0.01973 kg H2 per kg in each step: / 0.90 / 0.90 = 0.02436 for the MIBK step and / 0.90 = 0.02192 for the MIBC step, together 0.04628. Check: US 8,222,460 B2, column 5, lines 13-14, gives about 0.02 kg of hydrogen per kg of MIBC for the second step. ASSUMED that the excess hydrogen is recycled without loss.'
+  - use: electricity
+    amount: 0.23
+    source: 'ASSUMED 0.23 kWh per kg, no open source, an order of magnitude only: 1.089 kg MIBK x 0.12 (as methyl-isobutyl-ketone-acetone of chemicals-organics-b3.yaml) and 0.1 for the hydrogen recycle compressor and the pumps of the second hydrogenation.'
+  - use: steam-heat
+    amount: 2.13
+    source: 'ASSUMED 2.13 kWh of steam heat per kg, no open source, an order of magnitude only: 1.089 kg MIBK x 1.5 (as methyl-isobutyl-ketone-acetone of chemicals-organics-b3.yaml) and 0.5 for vaporising the MIBK and distilling the MIBC; no credit for the heat of the exothermic hydrogenation.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.60619
+    source: 'Carbon balance of the yield losses of both steps, ASSUMED burnt without a heat credit: (1 / 0.81 - 1) x 6 x 12.011 / 102.177 = 0.16544 kg C per kg x 44.009 / 12.011 = 0.60619 kg CO2, fossil (the carbon of the acetone).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of acetone to MIBK and its hydrogenation to MIBC, from library products, with the MIBK yield and the energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    - citation: 'US 8,222,460 B2 (2012), Process for the production of MIBC and/or IBHK plus TMN using copper-based catalysts, column 5, lines 13-14 (hydrogen use) and 20-23 (90 to 95 % MIBC over nickel)'
+      licence: cited-facts
+      terms: Single published figures used as facts in our own form with their source; no text, table or figure is copied.
+      url: https://patents.google.com/patent/US8222460B2/en
+    reference_year: 2026
+    geography: global; a generic plant, a screening estimate
+    notes: 'Mass balance per kg: acetone 1.40352 + H2 0.04628 = 1.44980 in = product 1 + reaction water 0.19590 + yield loss of the MIBK step 0.14279 + yield loss of the MIBC step 0.11111 = 1.44980 out. The two yields and the energy set the uncertainty: at 95 % in the second step the acetone falls to 1.32965 kg per kg.'
+  source: 'Methyl isobutyl carbinol per kg by the condensation and hydrogenation of acetone to MIBK and the hydrogenation of the MIBK. Counted: acetone and hydrogen at stoichiometry over the two yields, ASSUMED electricity and steam heat, the CO2 of the burnt yield losses. Not counted: catalysts, the hydrogen purge, the reaction water as wastewater, a credit for the by-products (diisobutyl ketone and other heavy ketones and alcohols) or for the fuel value of the losses, infrastructure, transport. Plants that make MIBC beside MIBK and heavier ketones from isopropanol or acetone share their burden differently.'
 - id: specialty-reagent-generic-ethylene-based
   name: generic specialty reagent (a small-volume organic or inorganic reagent), PROXY from ethylene and ASSUMED energy (open Tier-0 estimate)
   reference_product: specialty reagent, generic
