@@ -60,7 +60,7 @@ Issues that could take it later: [#730](https://github.com/ChemE-as-Code/process
 
 Slurry tank (pH, calcium, alpha-amylase) → jet cooker → holding coil and flash → liquefaction tanks → cooler and pH change → saccharification tanks → filter → carbon → ion exchange → multiple-effect or vapour-recompression evaporator → warm syrup storage.
 
-A plant description from a US fructose syrup refinery has the same sequence: jet cookers, coils, flash, enzyme liquefaction, second flash, a series of saccharification reactors, filtration, ion exchange, and evaporation to about 45% solids before isomerisation (11, p. 2-4).
+A plant description from a US fructose syrup refinery has the same sequence: jet cookers, coils, flash, enzyme liquefaction, second flash, a series of saccharification reactors, filtration, ion exchange, and evaporation before isomerisation (11, p. 2-4).
 
 | Step | Reported conditions | Source |
 | --- | --- | --- |
