@@ -209,7 +209,8 @@ upper estimate of the cascade's steam; the phosgenation about 3.9 MW, inferred f
 temperature rise and used by Q6, which starts from SRC-3's 81 C reaction solution.
 
 Consequence: 19.95 MW of steam heat (0.90 kWh per kg of crude MDI): 3.13 MW LP, 13.31 MW MP,
-3.51 MW HP; 21.94 MW to cooling water; 3.79 MW refrigeration. The solvent column's 9.3 MW
+3.51 MW HP; 21.94 MW to cooling water; 3.79 MW refrigeration.
+Atlas links the -25 degC supply to -30 degC brine (ADR 0049). The solvent column's 9.3 MW
 dominates (single effect, no heat integration). As a cross-check, SRC-6 reports 4.65 GJ of
 primary energy per tonne for phosgene, MDA and MDI together, 2.1 GJ of it natural gas burnt on
 site: our steam alone (3.2 GJ per tonne) is higher. Heat integration (the MCB vapour to the
@@ -258,7 +259,7 @@ Atlas build (scripts/build_lci.py) power, cooling water, process water and the b
 as well, through the shared lci/mappings.yaml by their chemical slugs (electricity,
 cooling-water, water, wastewater; the brine goes to the generic activated-sludge treatment,
 which does not reflect its 10.6 wt% NaCl); the Atlas gaps are the MCB make-up (no library
-process; proxy recorded: benzene chlorination), refrigeration, the methanol condensate, the
+process; proxy recorded: benzene chlorination), the methanol condensate, the
 lights and the vent. For `cheme assess lca`, which does not read the shared mappings, power,
 cooling water, process water and the brine treatment are gaps too (lca/lca.yaml `missing:`).
 

@@ -53,6 +53,6 @@ cheme assess lca --check
 ## Limits
 
 Kinetics, the heat of acetylation and the centrifuge and dryer data are assumed; the
-4-aminophenol, the chilled water's refrigeration, the activated carbon and the sodium
-hydrosulfite are LCI gaps. No P&IDs, layout, HAZOP or
+activated carbon and the sodium hydrosulfite are LCI gaps; the 4-aminophenol and the chilled
+water link in the Atlas build (DESIGN.md D-009, D-012). No P&IDs, layout, HAZOP or
 cost estimate yet.
