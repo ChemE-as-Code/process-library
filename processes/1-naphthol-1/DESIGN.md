@@ -23,15 +23,15 @@ maintainer narrowed it: **this entry is the tetralin route to 1-naphthol only**.
 - Also not covered: the caustic fusion of naphthalene-1-sulfonic acid (historical), the downstream carbamate
   (carbaryl, #885), dyes (#863) and antioxidants (#853).
 
-## 2. Overlap check (2026-12-27)
+## 2. Overlap check (2026-12-27, re-checked against main on 2026-12-28)
 
-No `coverage.yaml` entry, no process folder of the 320 in `processes/` and no registry chemical covered
+No `coverage.yaml` entry, no process folder of the 341 in `processes/` and no registry chemical covered
 1-naphthol, tetralin, 1-tetralone or 1-tetralol. Rates are the committed ones of each folder; needs are the
 figures of section 7 at the ASSUMED 5 kt/a of 1-naphthol.
 
 | Library entry | Role | Rate in its files | Need or supply here |
 |---|---|---|---|
-| (naphthalene) | Feedstock | **No library process makes it** (#1098); `coke-oven-1` makes crude tar, which nothing distils | 5.3 kt/a*: **a gap** |
+| (naphthalene) | Feedstock | **No library process makes it** (#1098); `coke-oven-1` makes crude tar, which nothing distils, and `pygas-hydrotreating-1` leaves its naphthalene inside a C9+ cut sold as fuel oil or resin feed, undistilled | 5.3 kt/a*: **a gap** |
 | `hydrogen-1` | Hydrogen for the naphthalene hydrogenation | 100 000 Nm3/h (ASSUMED there) | 166 t/a* gross, about 230 Nm3/h: 0.2 % |
 | `asu-1` | Oxygen, if the oxidation does not run on air | 500 t/d GOX | 1.3 kt/a* at the stoichiometric minimum, about 112 Nm3/h: 0.9 % |
 | `2-naphthol-1` | The **other** isomer, a design brief as well | 10 kt/a (proposed) | None. Different product, different chemistry; the two briefs share only naphthalene |

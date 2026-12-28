@@ -150,12 +150,12 @@ An Aspen Plus V14 model of the whole flowsheet (`process/aspen/linear-alpha-olef
 Hand edits to the draft: the alias of each olefin. The draft wrote the bare formulas (`C4H8` ... `C20H40`), which the databank does not know (the first run failed with MW missing for every olefin, and core#578 warns that isomer formulas can resolve to the wrong compound). They are now `1-BUTENE`, `1-HEXENE`, `1-OCTENE`, `1-DECENE`, `1-DODECENE`, `1-TETRADECENE`, `1-HEXADECENE`, `1-OCTADECENE` and `1-EICOSENE`: the linear alpha-olefins of `process/materials.yaml`. The model ends with no error and no warning in the input; the run has 1 block message (C-201, below).
 
 Temperatures and pressures are authored by the case, so the check tests the reactor-effluent split, the recycle, the columns and the energy balance. Of 369 values compared, 4 duties are beyond the listing threshold; temperatures agree within 1.8 K, flows within 1.8 % and fractions within 0.004 (the C-205 and C-206 key fractions within 1e-4). Listed differences (ADR 0113); none is a **convention**:
-- Q4 (E-102, S6 to S7 at 8.2 MPa(a), 363.15 to 340 K): 2 563 against 603 kW (-76.5 %). **Property data**, cause not found. A hand calculation with thermo 0.6.1 (Peng-Robinson, single phase at both ends, same composition and flow) gives 601 kW, which agrees with Aspen, so DWSIM's value is the suspect one. Critical (E-102 is sized from it). Sizing takes DWSIM's 2 563 kW, the more demanding, which may oversize the cooler about four-fold. Open item, issue #1956.
+- Q4 (E-102): DWSIM 2 563 kW against Aspen 603 kW (-76.5 %). Resolved in D-018 (#1956).
 - Q10 (C-201 condenser): 479 against 389 kW (+23.3 %), and Q9 (C-201 reboiler) 3 060 against 3 014 kW (+1.5 %). **Model choice**: Aspen's DSTWU gives a minimum reflux ratio of 0.386 for the D-007 recoveries (top 294.5 K, bottom 498.9 K, 10.7 minimum stages) and the design reflux ratio is 0.30, below it. Aspen then runs at 2 times the minimum (0.77), which is the whole of the condenser difference. **Critical finding**: the D-007 reflux "about 1.3 times the minimum" is below the minimum in Aspen. The cause (the ethylene dissolved in the C4 cut, D-008, as a non-key component, is the candidate) is not found. Sizing takes Aspen's C-201 duties (the more demanding). Open item, issue #1955.
 - Q11 (C-202 reboiler): 301 against 226 kW (+33.0 %). **Model choice** with **property data**: a small net duty (the feed S18 arrives 1.8 K cooler from C-201) between two large terms (condenser 791 against 753 kW, +5.1 %); cause not traced further. C-202's reflux ratio 2.02 is above Aspen's minimum (1.42). Critical (reboiler); sizing takes Aspen's 301 kW, the more demanding.
 - The other columns' duties (Q13 to Q20) agree within 5 % (-4.8 % to +4.5 %), the compressors and the other exchangers within 4 %, and the key fractions of C-201 to C-206 within 1e-4. The recycle S3 differs by -0.6 % in flow and +0.003 in ethylene fraction.
 
-Open: Q4 (#1956) and the C-201 reflux (#1955). The tracker is #1942.
+Open at this review: the C-201 reflux (#1955). The tracker is #1942.
 
 Update (2026-12-19, D-016): C-205 is a rigorous column now (its -4.8 % and -2.9 % above are gone); C-201 to C-204 and C-206 stay shortcut columns.
 ## D-016 C-205 as a rigorous column; C-201 to C-204 and C-206 stay shortcut columns in DWSIM, rigorous in Aspen (D-017) (2026-12-19)
@@ -192,6 +192,26 @@ The stages and feed stages are the seeds' except for C-206, whose seed stages we
 
 **Differences to DWSIM and sizing.** All differences to the shortcuts are **model choice** (shortcuts with a reflux below the rigorous requirement, and for C-201 a total condenser against a partial one). #1955 (C-201: design reflux 0.30 below Aspen's DSTWU minimum 0.386) is settled by it: the rigorous column needs about 2. The C-202 reboiler differs the most (+459 %): the shortcut's 226 kW is the energy of a feed that arrives at its bubble point at 750 kPa(a) and flashes into the 200 kPa(a) column, which the shortcut's energy balance leaves out. Sizing and costing take Aspen's duties (higher for all five columns) and the stages and feed stages of the RADFRAC designs. C-205 (rigorous in both simulators, D-016) is unchanged (Q17 -0.7 %, Q18 +0.0 %). Rerunning the rigorous designs needs an AspenTech licence; the DWSIM model alone reproduces the shortcuts.
 
+## D-018 Use Aspen Plus for E-102 cooling duty (2026-12-27)
+
+Use 603 kW removed (Q4, Aspen Plus, D-015) for sizing and cooling water.
+At 38 006 kg/h, S6 cools from 363.15 to 340 K as pressure falls from
+8.2 to 8.1 MPa(a). Run `uv run scripts/e102_duty.py` for the thermo 0.6.1
+Peng-Robinson enthalpy check with ideal-gas heat capacities and zero binary
+interaction parameters. Assuming a linear pressure drop with temperature,
+the flash gives one liquid phase at 340, 345, 350, 355 and 363.15 K.
+Peng-Robinson gives 601 kW and the Soave-Redlich-Kwong check reported in
+#1956 gives 611 kW. All three duties agree within 2 %.
+
+DWSIM's 2 563 kW implies a mean heat capacity of 10.5 kJ/(kg K) against
+about 2.5 from both equations of state. The excess E-102 duty (about 1 959 kW)
+nearly matches DWSIM's M-104 energy imbalance (1 956 kW, D-011).
+Reject this duty as a simulator
+error. ADR 0113 selects the more demanding of usable results, as in
+cyclohexanone-1 D-013 for C-204. Keep E-102 in DWSIM to determine S7.
+A given Q4 preserves the Aspen value on simulation refill. The internal
+cause remains with ChemE-as-Code/core#586.
+
 ## Open items
 - Partial condenser or deethenizer on C-201 (D-008).
 - Intercooled compression and heat integration of the column bottoms (D-007, D-010).
@@ -200,5 +220,4 @@ The stages and feed stages are the seeds' except for C-206, whose seed stages we
 - A qualified property method for the reactor and flash section (D-011).
 - Sourced prices to test the allocation (D-014); sourced catalyst and solvent make-up (D-009).
 - C-201 design reflux 0.30 is below Aspen's minimum 0.386 (D-015, #1955).
-- E-102 duty 2.56 MW in DWSIM against 0.60 MW in Aspen and by hand (D-015, #1956).
 - Hazard decision (hazards, safety) and P&IDs: not started.

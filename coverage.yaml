@@ -65,6 +65,9 @@ sources:
   molecules-2021-npg: "Review of the hydrogenation of hydroxypivaldehyde to neopentyl glycol, Molecules 26 (2021) 5822, doi:10.3390/molecules26195822, section 1 (read 2026-12-10): world neopentyl glycol capacity about 220 kt/a in 2000 and about 400 kt/a in 2008"
   roa-engel-2008-fumaric: "Roa Engel, C. A. et al., Fumaric acid production by fermentation, Appl. Microbiol. Biotechnol. 78 (2008) 379-389, doi:10.1007/s00253-007-1341-x, open access, section Fumaric acid production by petrochemical routes (read 2026-12-17): maleic anhydride capacity about 1.8 Mt/a in 2007, about 3 % of it used for fumaric acid, corresponding to 90 kt/a by the article's own figure"
   oecd-sids-2-naphthol: "OECD/UNEP (2006) SIDS Initial Assessment Report, 2-Naphthol (read 2026-12-27): world production 60 000 t/a (2001), capacity about 100 000 t/a"
+  oecd-sids-4-hydroxybenzoic-acid: "OECD/UNEP (1999) SIDS Initial Assessment Report, 4-Hydroxybenzoic acid, 9th SIAM (read 2026-12-27): about 10 000 t/a produced by one company in Japan in 1995; no world figure stated"
+  epa-gcc-2016-ddda: "US EPA, Green Chemistry Challenge 2016 Small Business Award, Verdezyne, archived page (read 2026-12-27): world demand for dodecanedioic acid estimated at 100 million pounds a year, about 45 000 t/a"
+  cicad-19-phenylhydrazine: "WHO/IPCS Concise International Chemical Assessment Document 19, Phenylhydrazine (2000), section 4 (read 2026-12-27): production in Germany about 3000-4000 t/a in 1990-1992 and West-European use 6650 t in 1988; no world figure is given"
 
 entries:
   # --- 1-10 ----------------------------------------------------------------------------------
@@ -3378,6 +3381,24 @@ entries:
       names no covering process. The naphthylamine-hydrolysis variant is recorded but not briefed: the
       open sources for it were not available to that work. No open world production figure was read, so
       the band stays n/a.
+  - id: 2-ethylhexanoic-acid
+    title: 2-Ethylhexanoic acid (oxidation of 2-ethylhexanal)
+    chemical: 2-ethylhexanoic-acid
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: aldehyde-oxidation, title: "n-Butanal aldol condensation, selective hydrogenation to 2-ethylhexanal, oxidation with oxygen or air"}
+      - {id: alkali-fusion, title: "Alkali fusion of 2-ethylhexanol and acidification, with a sodium sulfate waste"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1580. processes/2-ethylhexanoic-acid-1 is a design brief only
+      (aldehyde-oxidation variant), without a flowsheet or a dataset, so it reaches no tier and
+      covered_by stays empty. Tier 2 is provisional. No open world production figure was read, so the
+      band stays n/a.
   - id: 2-naphthol
     title: 2-Naphthol (with BON acid as a later step)
     chemical: 2-naphthol
@@ -3411,6 +3432,31 @@ entries:
       library yet, so `feeds` is empty. No open world production figure was read, so the band stays
       n/a; the substance is a biocide and preservative, an intermediate for dyes and resins and a
       dyeing carrier, which puts its volume far below the commodity oxygenates in this list.
+  - id: 4-hydroxybenzoic-acid
+    title: 4-Hydroxybenzoic acid and its esters (parabens)
+    chemical: 4-hydroxybenzoic-acid
+    family: oxygenates
+    volume: {band: "<1", source: oecd-sids-4-hydroxybenzoic-acid}
+    relevance: {ghg: n/a, other: [potassium chloride brine, phenolic wastewater]}
+    variants:
+      - {id: kolbe-schmitt-potassium, title: "Kolbe-Schmitt carboxylation of dry potassium phenolate with carbon dioxide, acidification and crystallisation"}
+      - {id: salicylate-isomerisation, title: "Thermal isomerisation of dipotassium salicylate under carbon dioxide"}
+      - {id: cresol-oxidation, title: "Oxidation of the alkali salt of p-cresol with oxygen over copper oxide"}
+      - {id: esterification, title: "Acid-catalysed esterification to the methyl, ethyl, propyl, butyl and benzyl esters (parabens)"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1597. processes/4-hydroxybenzoic-acid-1 is a design brief only
+      (kolbe-schmitt-potassium variant), without a flowsheet or a dataset, so it reaches no tier and
+      covered_by stays empty. Tier 2 is provisional. The band rests on the only open figure read,
+      10 000 t/a from one Japanese company in 1995 (OECD SIDS initial assessment report, 9th SIAM
+      1999); no world figure was found. The consumer that makes it a feed gap, liquid-crystalline
+      polyesters (#1512), has no entry yet, so feeds is empty. The esters are described in the brief
+      but not designed; the five of them (methylparaben, ethylparaben, propylparaben, butylparaben,
+      benzylparaben) are in chemicals/chemicals.yaml so that the esterification variant has slugs to
+      name, and no process makes them.
   - id: acetic-acid-recovery
     title: Dilute acetic acid recovery (reusable operation)
     chemical: acetic-acid
@@ -3458,6 +3504,39 @@ entries:
     tier: 2
     covered_by: [{process: activated-carbon-1, tier: 2, note: "Hard coal carbonisation and steam activation with off-gas combustion. Concept, unreviewed."}]
     note: "Provisional rank and relevance pending market data (#1461)."
+  - id: aibn
+    title: Azobisisobutyronitrile (AIBN)
+    chemical: azobisisobutyronitrile
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: chlorine, title: Hydrazodiisobutyronitrile oxidation with chlorine}
+      - {id: peroxide, title: Hydrogen peroxide oxidation with bromide catalysis}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: "Unranked (ADR 0073), issue #1604. Volume unknown. processes/aibn-1 is a chlorine route brief only and earns no tier."
+  - id: alkali-cyanates
+    title: Sodium cyanate and potassium cyanate
+    chemical: sodium-cyanate
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [ammonia off-gas, cyanide traces]}
+    variants:
+      - {id: sodium-solid, title: "Soda ash and urea below the melting point of the cyanate, powder product"}
+      - {id: sodium-melt, title: "Soda ash and urea in a sodium cyanate melt, purer grade"}
+      - {id: potassium-melt, title: "Potassium carbonate and urea in a potassium cyanate melt"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1589. processes/alkali-cyanates-1 is a design brief only
+      (sodium-solid variant as the reference case), without a flowsheet or a dataset, so it reaches no
+      tier and covered_by stays empty. No library process buys a cyanate yet. No open world production
+      figure was read, so the band stays n/a.
   - id: anthraquinone
     title: Anthraquinone
     chemical: anthraquinone
@@ -3476,6 +3555,31 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #1465. No open production figure or route share was sourced, so the
       band stays n/a and no variant is marked as the market mix.
+  - id: azelaic-acid
+    title: Azelaic acid (with pelargonic acid as co-product, from oleic acid)
+    chemical: azelaic-acid
+    family: bio-based-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [ozone-generation electricity, extraction water]}
+    variants:
+      - {id: ozonolysis-oxygen-cleavage, title: "Ozonolysis of oleic acid with ozonised oxygen and oxidative cleavage of the ozonide with gaseous oxygen", market_mix: true}
+      - {id: hydrogen-peroxide-tungsten, title: "Two-stage hydroxylation and oxidative cleavage with hydrogen peroxide over a tungsten and a cobalt catalyst"}
+      - {id: nitric-acid-vanadium, title: "Peroxy-acid derivatisation of the double bond and cleavage with nitric acid over a vanadium catalyst"}
+      - {id: permanganate, title: "Cleavage with permanganate in an aqueous emulsion"}
+      - {id: ruthenium-catalysed, title: "Ruthenium-catalysed cleavage with hydrogen peroxide, oxygen or periodate"}
+      - {id: fermentation, title: "Biotransformation of pelargonic acid or fatty acids to the diacid by a yeast"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1571. processes/azelaic-acid-1 is a design brief only
+      (ozonolysis-oxygen-cleavage variant), without a flowsheet or a dataset, so it reaches no tier
+      and covered_by stays empty. The feedstock is biogenic (the oleic acid cut of a fat splitting
+      or tall oil plant), and no library process makes it yet: #978 and #810 are the gaps. No open
+      world production figure was read, so the band stays n/a; the only sourced market figure is a
+      value in USD (doi:10.3390/molecules25081882). Pelargonic acid, the co-product, has no entry
+      of its own. Brassylic acid from erucic acid, which runs the same operations, is out of scope.
   - id: azodicarbonamide
     title: Azodicarbonamide (chemical blowing agent)
     chemical: azodicarbonamide
@@ -3616,6 +3720,24 @@ entries:
     tier: 2
     covered_by: [{process: divinylbenzene-1, tier: 2, note: "Steam-diluted dehydrogenation of mixed diethylbenzene with vacuum recovery and recycle, 54 wt% DVB with EVB, concept, unreviewed"}]
     note: "Not ranked yet (ADR 0073). No market volume established. Vinyltoluene and feed alkylation remain outside coverage."
+  - id: dodecanedioic-acid
+    title: 1,12-Dodecanedioic acid (DDDA)
+    chemical: dodecanedioic-acid
+    family: oxygenates
+    volume: {band: "<1", source: epa-gcc-2016-ddda}
+    relevance: {ghg: high, other: [N2O, NOx], note: "nitric acid oxidation, as for adipic acid; no measured N2O factor for DDDA found, so the judgement is by analogy"}
+    variants:
+      - {id: nitric-acid-oxidation, title: "Cyclododecatriene to cyclododecane, cyclododecanol/one and nitric acid oxidation"}
+      - {id: cyclododecene-ozonolysis, title: "Partial hydrogenation of cyclododecatriene and ozonolysis of cyclododecene"}
+      - {id: biooxidation, title: "Fermentative oxidation of dodecane, lauric acid or its esters with engineered yeast"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1573. processes/dodecanedioic-acid-1 is a design brief only
+      (last stage of the nitric-acid-oxidation variant, from cyclododecanol/one), without a flowsheet
+      or a dataset, so it reaches no tier and the entry names no covering process. Its feed has no
+      library producer (#938, #939).
   - id: epoxidized-soybean-oil
     title: Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer)
     chemical: epoxidized-soybean-oil
@@ -3630,6 +3752,18 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #1475. No open world production figure was read, so the band stays
       n/a.
+  - id: ethylene-dibromide
+    title: Ethylene dibromide (1,2-dibromoethane)
+    chemical: ethylene-dibromide
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1587. No covering process.
+      ethylene-dibromide-1 is a direct addition brief only and reaches no tier.
   - id: expandable-polystyrene
     title: Expandable polystyrene beads
     chemical: expandable-polystyrene
@@ -3661,6 +3795,27 @@ entries:
       No open world production figure was read, so the band stays n/a and no variant is marked as the
       market mix. Ether sulfates (#1252), other hydrophobes and EO-PO block copolymers are outside
       this entry. lci/open keeps its Tier 0 estimate of a 7 EO ethoxylate.
+  - id: formate-salts
+    title: Formate salts (potassium formate solution reference, calcium and sodium formate)
+    chemical: potassium-formate
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: caustic-carbonylation, title: Carbonylation of aqueous caustic with carbon monoxide}
+      - {id: formic-acid-neutralisation, title: Neutralisation of formic acid with lime or caustic}
+      - {id: methyl-formate-lime, title: "Methyl formate and lime to calcium formate, methanol returned"}
+      - {id: polyol-by-product, title: Recovery of the Cannizzaro formate of polyol plants}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073) and not covered by a process. Issue #1612. processes/formate-salts-1 is a
+      design brief only (caustic-carbonylation variant, 50 wt% potassium formate), without a flowsheet or a
+      dataset. No open world production figure was read, so the band stays n/a and no variant is marked as
+      the market mix. pentaerythritol-1 and trimethylolpropane-1 make sodium formate as a co-product.
+      Acidolysis to formic acid is a variant of entry formic-acid (#185).
   - id: glutaraldehyde
     title: Glutaraldehyde (50 wt% in water)
     chemical: glutaraldehyde
@@ -3708,6 +3863,18 @@ entries:
     tier: 2
     covered_by: [{process: hydrogen-methanol-reforming-1, tier: 2, note: "On-site generator with PSA and tail gas firing, 10 kg/h, ideal conversion and splits, unreviewed."}]
     note: "Unranked route (#1547, ADR 0073). No separate volume estimate. Hydrogen demand remains under hydrogen."
+  - id: iron-ore-pellets
+    title: Fired iron-ore pellets
+    chemical: iron-ore-pellets
+    family: iron-steel
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [iron-steel]
+    open_sources: [bref-is]
+    tier: 2
+    note: >-
+      Unranked (#1614). processes/iron-ore-pellets-1 is a travelling-grate design brief
+      only. Tier 2 is a planning target. No achieved tier or covering process.
   - id: linear-paraffins
     title: Linear paraffins from kerosene
     chemical: n-paraffins-c10-c13
@@ -3825,6 +3992,26 @@ entries:
     covered_by: [{process: m-phenylenediamine-1, tier: 2, note: "Benzene dinitration and hydrogenation of isolated meta-DNB only. Ortho and para diamines and their routes remain uncovered."}]
     note: "Provisional rank for #1505. Volume unknown."
 
+  - id: phenylhydrazine
+    title: Phenylhydrazine and arylhydrazines
+    chemical: phenylhydrazine-hydrochloride
+    family: nitrogen-organics
+    volume: {band: "<1", source: cicad-19-phenylhydrazine}
+    relevance: {ghg: low, other: [sodium chloride and sulfate brine, aquatic toxicity, carcinogen]}
+    variants:
+      - {id: sulfite-reduction-hydrochloride, title: "Diazotisation of aniline and sulfite/bisulfite reduction, isolated as phenylhydrazine hydrochloride"}
+      - {id: sulfite-reduction-free-base, title: "The same reduction, the base freed with caustic, extracted and vacuum distilled"}
+      - {id: diazosulfonate-hydrogenation, title: "Catalytic hydrogenation of the sodium aryldiazosulfonate over Pt/C or Raney nickel, with half the sulfate"}
+      - {id: continuous-flow, title: "Continuous flow synthesis of the hydrazine salt in a multi-zone reactor"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1582. processes/phenylhydrazine-1 is a design brief only
+      (sulfite-reduction-hydrochloride variant), without a flowsheet or a dataset, so it reaches no
+      tier and the entry names no covering process. Substituted and sulfonated arylhydrazines, and
+      the pyrazolone and indole steps that consume them, are not covered.
+
   - id: pinacolone
     title: Pinacolone (3,3-dimethyl-2-butanone)
     chemical: pinacolone
@@ -3912,6 +4099,25 @@ entries:
       butyral is not covered). The plant makes the fully hydrolysed grade; the partially hydrolysed
       suspending agents of pvc-1 are a proxy use (polyvinyl-alcohol-1 DESIGN.md D-003). No open
       world production figure was read, so the band stays n/a.
+  - id: potassium-hydroxide
+    title: Potassium hydroxide (caustic potash), with chlorine and hydrogen
+    chemical: potassium-hydroxide
+    family: chlor-alkali
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [electricity, mercury (legacy cells)]}
+    variants:
+      - {id: membrane, title: "Membrane-cell electrolysis of potassium chloride brine"}
+      - {id: mercury, title: "Mercury-cell electrolysis of potassium chloride brine", note: legacy}
+      - {id: diaphragm, title: "Diaphragm-cell electrolysis of potassium chloride brine"}
+    feeds: [potassium-permanganate, methionine, direct-air-capture, isophorone]
+    open_sources: [bref-cak]
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1575. processes/potassium-hydroxide-1 is a design brief only
+      (membrane variant), without a flowsheet or a dataset, so it reaches no tier and covered_by stays
+      empty. No open world production figure was read, so the band stays n/a. Until a dataset exists,
+      the open background uses the Tier-0 estimate potassium-hydroxide-kcl-electrolysis.
   - id: propanediol-1-3
     title: "1,3-Propanediol (PDO)"
     chemical: propanediol-1-3
@@ -3921,7 +4127,8 @@ entries:
     feeds: []
     open_sources: []
     tier: 2
-    covered_by: [{process: propane-1-3-diol-fermentation-1, tier: 2, note: "aerobic fed-batch fermentation of glucose by an engineered E. coli to 135 g/L, washed microfiltration, three-effect evaporation, a dehydration column and a vacuum product column to 99.7 wt%; route, organism and the yield and titre bands from US 2004/0152174 A1, the design point inside them (0.460 kg/kg) and every recovery, duty and medium value ASSUMED; 20 kt/a product (19.95 kt/a contained); preliminary LCI, one product, the fermenter CO2 biogenic; the acrolein and ethylene-oxide routes (issue #1424) and the fermentation of glycerol are not covered; concept, unreviewed"}]
+    covered_by: [{process: propane-1-3-diol-fermentation-1, tier: 2, note: "aerobic fed-batch fermentation of glucose by an engineered E. coli to 135 g/L, washed microfiltration, three-effect evaporation, a dehydration column and a vacuum product column to 99.7 wt%; route, organism and the yield and titre bands from US 2004/0152174 A1, the design point inside them (0.460 kg/kg) and every recovery, duty and medium value ASSUMED; 20 kt/a product (19.95 kt/a contained); preliminary LCI, one product, the fermenter CO2 biogenic; the acrolein route is covered by propane-1-3-diol-1, while the ethylene-oxide route and glycerol fermentation are not covered; concept, unreviewed"},
+      {process: propane-1-3-diol-1, tier: 2, note: "acid resin hydration of acrolein to 3-hydroxypropanal with acrolein recycle, followed by nickel-catalysed hydrogenation and distillation to PDO; 20 kt/a contained; preliminary gate-to-gate LCI; concept, unreviewed"}]
     note: >-
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #2064. No open world production figure was read, so the band stays
@@ -3966,6 +4173,27 @@ entries:
       docs/coverage.md. Issue #1531. The library also holds a Tier 0 estimate
       (sodium-bicarbonate-soda-ash-carbon-dioxide). The LVIC-S BREF gives a world capacity of about
       2.4 Mt/a for 2002, not a current production figure, so the band stays n/a.
+  - id: sodium-percarbonate
+    title: Sodium percarbonate (coated granules)
+    chemical: sodium-percarbonate
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a, other: [sodium salts to water]}
+    variants:
+      - {id: crystallisation-salting-out, title: "Crystallisation from soda ash and hydrogen peroxide with sodium chloride"}
+      - {id: crystallisation-salt-free, title: "Crystallisation without a salting-out agent"}
+      - {id: spray-granulation, title: "Spray granulation of both solutions in a fluidised bed"}
+      - {id: dry-mixer, title: "Strong hydrogen peroxide sprayed on solid soda ash"}
+    feeds: []
+    open_sources: [bref-lvic-s]
+    tier: 2
+    covered_by: []
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1619. processes/sodium-percarbonate-1 is a design brief only
+      (crystallisation-salting-out variant as the reference case), without a flowsheet or a dataset, so
+      it reaches no tier and covered_by stays empty. The library also holds a Tier 0 estimate
+      (sodium-percarbonate-soda-ash-hydrogen-peroxide). The LVIC-S BREF gives an EU capacity of close to
+      0.5 Mt/a for 2003, not world production, so the band stays n/a.
   - id: sodium-sulfite
     title: Anhydrous sodium sulfite
     chemical: sodium-sulfite
@@ -4038,6 +4266,25 @@ entries:
       Not ranked yet (ADR 0073). Issue #1544. processes/tetrachloroethylene-1 is a design brief only,
       without a flowsheet or a dataset, so it reaches no tier and the entry names no covering
       process. No open world production figure was read, so the band stays n/a.
+  - id: tetrafluoroethylene
+    title: Tetrafluoroethylene (TFE), with hexafluoropropene
+    chemical: tetrafluoroethylene
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: high, other: [HFC-23, PFC-318, HCFC-22], note: "by-product fluorocarbons with a GWP100 above 10 000 (processes/tetrafluoroethylene-1 DESIGN.md section 7)"}
+    variants:
+      - {id: hcfc22-steam-pyrolysis, title: "Pyrolysis of chlorodifluoromethane (HCFC-22) diluted with superheated steam"}
+      - {id: hcfc22-undiluted-pyrolysis, title: "Pyrolysis of undiluted HCFC-22 at a lower conversion"}
+      - {id: hfc23-pyrolysis, title: "Pyrolysis of trifluoromethane (HFC-23), with hydrogen fluoride as the co-product"}
+    feeds: []
+    open_sources: []
+    tier: 2
+    note: >-
+      Not ranked yet (ADR 0073). Issue #1594. processes/tetrafluoroethylene-1 is a design brief only,
+      without a flowsheet or a dataset, so it reaches no tier and the entry names no covering
+      process. Its feed HCFC-22 has no library producer (#1128). No open world production figure of
+      TFE was read, so the band stays n/a. The family is that of the feed; the taxonomy has none for
+      fluorinated organics.
   - id: trimellitic-anhydride
     title: Trimellitic anhydride
     chemical: trimellitic-anhydride
@@ -4149,3 +4396,18 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #1453. Condensate polishing, lime and weak-acid routes remain
       open. No open world production figure applies, so the band stays n/a.
+  - id: xylidines
+    title: Xylidines (ring-dimethylated anilines)
+    chemical: 2-4-xylidine
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: nitration-hydrogenation, title: Pure xylene nitration followed by nitroxylene rectification and hydrogenation}
+      - {id: xylenol-amination, title: Catalytic amination of the corresponding xylenol with excess ammonia}
+    feeds: []
+    open_sources: []
+    tier: 0
+    note: >-
+      Unranked (#1540). xylidines-1 is a design brief for the 2,4-isomer only, with no covering process.
+      No verified global volume. Tier 0 is a planning placeholder pending review.

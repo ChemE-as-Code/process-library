@@ -1,0 +1,528 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: 1,3-Propanediol from acrolein
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+- {id: design, description: 20 kt/a contained PDO, default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+feeds:
+- id: HEAT
+  title: Steam heat delivered to the plant (utility boundary)
+  utility:
+    kind: steam
+    level: MP
+    pressure: {value: 1000, provenance: assumed, source: D-004}
+    supply_temperature: {value: 453.15, provenance: assumed, source: D-004}
+  category: utility
+  ports:
+  - {id: pQA, direction: out, kind: energy}
+  - {id: pQB, direction: out, kind: energy}
+  - {id: pQC, direction: out, kind: energy}
+- id: POW
+  title: Electric power delivered to the plant (utility boundary)
+  utility: {kind: electricity}
+  category: utility
+  ports:
+  - {id: pPOWER, direction: out, kind: energy}
+- id: ACF
+  title: Inhibited acrolein
+  category: raw_material
+  ports:
+  - {id: pA, direction: out}
+- id: WAT
+  title: Dilution water
+  category: raw_material
+  ports:
+  - {id: pB, direction: out}
+- id: HYD
+  title: Hydrogen
+  category: raw_material
+  ports:
+  - {id: pH, direction: out}
+products:
+- id: COOL
+  title: Heat rejected to cooling water (utility boundary)
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: D-004}
+    return_temperature: {value: 308.15, provenance: assumed, source: D-004}
+  category: utility
+  ports:
+  - {id: pQR, direction: in, kind: energy}
+  - {id: pQD, direction: in, kind: energy}
+  - {id: pQH, direction: in, kind: energy}
+- id: PROD
+  title: 1,3-Propanediol from acrolein
+  category: product
+  ports:
+  - {id: pR, direction: in}
+- id: PUR
+  title: Acrolein bleed
+  category: wastewater
+  ports:
+  - {id: pF, direction: in}
+- id: GAS
+  title: Hydrogen bleed
+  category: off_gas
+  ports:
+  - {id: pL, direction: in}
+- id: EFF
+  title: Aqueous lights
+  category: wastewater
+  ports:
+  - {id: pN, direction: in}
+- id: TAR
+  title: Heavy ends
+  category: solid_waste
+  ports:
+  - {id: pS, direction: in}
+blocks:
+- id: B1
+  title: Dilution
+  ports:
+  - {id: pA, direction: in}
+  - {id: pB, direction: in}
+  - {id: pC, direction: in}
+  - {id: pD, direction: out}
+  class: Mixing
+- id: B2
+  title: Acid resin hydration
+  ports:
+  - {id: pD, direction: in}
+  - {id: pE, direction: out}
+  - {id: pQH, direction: out, kind: energy}
+  class: ReactingChemicals
+- id: B3
+  title: Acrolein recovery and bleed
+  ports:
+  - {id: pC, direction: out}
+  - {id: pE, direction: in}
+  - {id: pF, direction: out}
+  - {id: pG, direction: out}
+  - {id: pQA, direction: in, kind: energy}
+  class: SeparatingByThermalProcess
+- id: B4
+  title: Nickel hydrogenation
+  ports:
+  - {id: pG, direction: in}
+  - {id: pH, direction: in}
+  - {id: pJ, direction: in}
+  - {id: pK, direction: out}
+  - {id: pPOWER, direction: in, kind: energy}
+  - {id: pQR, direction: out, kind: energy}
+  class: ReactingChemicals
+- id: B5
+  title: Gas disengagement and purge
+  ports:
+  - {id: pJ, direction: out}
+  - {id: pK, direction: in}
+  - {id: pL, direction: out}
+  - {id: pM, direction: out}
+  class: SeparatingByPhaseSeparation
+- id: B6
+  title: Water and propanol evaporation
+  ports:
+  - {id: pM, direction: in}
+  - {id: pN, direction: out}
+  - {id: pP, direction: out}
+  - {id: pQB, direction: in, kind: energy}
+  class: SeparatingByThermalProcess
+- id: B7
+  title: Vacuum finishing
+  ports:
+  - {id: pP, direction: in}
+  - {id: pR, direction: out}
+  - {id: pS, direction: out}
+  - {id: pQC, direction: in, kind: energy}
+  - {id: pQD, direction: out, kind: energy}
+  class: SeparatingByThermalProcess
+steps:
+- id: U1
+  title: Dilution
+  ports:
+  - {id: pA, direction: in, delegates: pA}
+  - {id: pB, direction: in, delegates: pB}
+  - {id: pC, direction: in, delegates: pC}
+  - {id: pD, direction: out, delegates: pD}
+  class: Mixing
+  block: B1
+- id: U2
+  title: Acid resin hydration
+  ports:
+  - {id: pD, direction: in, delegates: pD}
+  - {id: pE, direction: out, delegates: pE}
+  - {id: pQH, direction: out, kind: energy, delegates: pQH}
+  class: ReactingChemicals
+  block: B2
+  reactions: [RX1, RX2]
+  reactor: conversion
+  selectivity:
+    key: AC
+    conversion: 0.4
+    products: {HPA: 0.8, DIM: 0.1}
+    provenance: assumed
+    source: D-002
+- id: U3
+  title: Acrolein recovery and bleed
+  ports:
+  - {id: pC, direction: out, delegates: pC}
+  - {id: pE, direction: in, delegates: pE}
+  - {id: pF, direction: out, delegates: pF}
+  - {id: pG, direction: out, delegates: pG}
+  - {id: pQA, direction: in, kind: energy, delegates: pQA}
+  class: SeparatingByThermalProcess
+  block: B3
+- id: U4
+  title: Nickel hydrogenation
+  ports:
+  - {id: pG, direction: in, delegates: pG}
+  - {id: pH, direction: in, delegates: pH}
+  - {id: pJ, direction: in, delegates: pJ}
+  - {id: pK, direction: out, delegates: pK}
+  - {id: pPOWER, direction: in, kind: energy, delegates: pPOWER}
+  - {id: pQR, direction: out, kind: energy, delegates: pQR}
+  class: ReactingChemicals
+  block: B4
+  reactions: [RX3, RX4]
+  reactor: conversion
+  selectivity:
+    key: HPA
+    conversion: 1.0
+    products: {PDO: 0.81, PR: 0.19}
+    provenance: assumed
+    source: D-002
+- id: U5
+  title: Gas disengagement and purge
+  ports:
+  - {id: pJ, direction: out, delegates: pJ}
+  - {id: pK, direction: in, delegates: pK}
+  - {id: pL, direction: out, delegates: pL}
+  - {id: pM, direction: out, delegates: pM}
+  class: SeparatingByPhaseSeparation
+  block: B5
+- id: U6
+  title: Water and propanol evaporation
+  ports:
+  - {id: pM, direction: in, delegates: pM}
+  - {id: pN, direction: out, delegates: pN}
+  - {id: pP, direction: out, delegates: pP}
+  - {id: pQB, direction: in, kind: energy, delegates: pQB}
+  class: SeparatingByThermalProcess
+  block: B6
+- id: U7
+  title: Vacuum finishing
+  ports:
+  - {id: pP, direction: in, delegates: pP}
+  - {id: pR, direction: out, delegates: pR}
+  - {id: pS, direction: out, delegates: pS}
+  - {id: pQC, direction: in, kind: energy, delegates: pQC}
+  - {id: pQD, direction: out, kind: energy, delegates: pQD}
+  class: SeparatingByThermalProcess
+  block: B7
+streams:
+- id: A
+  title: Acrolein
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 3000.6485755599515}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {AC: 0.9712000000000001, W: 0.028800000000000003}
+      temperature: {value: 298.0, provenance: assumed, source: D-003}
+      pressure: {value: 300.0, provenance: assumed, source: D-003}
+  from: ACF.pA
+  to: U1.pA
+  template: process
+- id: B
+  title: Water
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 35080.58233523679}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {W: 1.0}
+      temperature: {value: 298.0, provenance: assumed, source: D-003}
+      pressure: {value: 300.0, provenance: assumed, source: D-003}
+  from: WAT.pB
+  to: U1.pB
+  template: process
+- id: C
+  title: Recovered acrolein
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 4391.586540216541}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {AC: 0.970873786407767, W: 0.02912621359223301}
+      temperature: {value: 300.0, provenance: assumed, source: D-003}
+      pressure: {value: 300.0, provenance: assumed, source: D-003}
+  from: U3.pC
+  to: U1.pC
+  template: process
+- id: D
+  title: Dilute feed
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 42472.817451013274}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {AC: 0.169, W: 0.8310000000000001}
+      temperature: {value: 323.15, provenance: assumed, source: D-003}
+      pressure: {value: 300.0, provenance: assumed, source: D-003}
+  from: U1.pD
+  to: U2.pD
+  template: process
+- id: E
+  title: Hydrate
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 42472.81745101328}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {AC: 0.10139999999999999, W: 0.8136225171232876, DIM: 0.013519999999999996, HPA: 0.07145748287671232}
+      temperature: {value: 323.15, provenance: assumed, source: D-003}
+      pressure: {value: 300.0, provenance: assumed, source: D-003}
+  from: U2.pE
+  to: U3.pE
+  template: process
+- id: F
+  title: Organic purge
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 44.35946000218729}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {AC: 0.970873786407767, W: 0.029126213592233004}
+      temperature: {value: 300.0, provenance: assumed, source: D-003}
+      pressure: {value: 101.0, provenance: assumed, source: D-003}
+  from: U3.pF
+  to: PUR.pF
+  template: process
+- id: G
+  title: Stripped HPA
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 38036.87145079455}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {HPA: 0.07979101618958497, W: 0.9051122508238302, DIM: 0.015096732986584897}
+      temperature: {value: 338.15, provenance: assumed, source: D-003}
+      pressure: {value: 50.0, provenance: assumed, source: D-003}
+  from: U3.pG
+  to: U4.pG
+  template: process
+- id: H
+  title: Fresh hydrogen
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 99.27103200861879}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {H2: 1.0}
+      temperature: {value: 298.0, provenance: assumed, source: D-003}
+      pressure: {value: 2850.0, provenance: assumed, source: D-003}
+  from: HYD.pH
+  to: U4.pH
+  template: process
+- id: J
+  title: Recycle hydrogen
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 48.16119374675565}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {H2: 1.0}
+      temperature: {value: 328.0, provenance: assumed, source: D-003}
+      pressure: {value: 15000.0, provenance: assumed, source: D-003}
+  from: U5.pJ
+  to: U4.pJ
+  template: process
+- id: K
+  title: Hydrogenated liquor and gas
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 38184.30367654992}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {PDO: 0.0661332611075832, PR: 0.012251181268850104, DIM: 0.01503844346100652, W: 0.9052900912101952,
+          H2: 0.0012870229523649077}
+      temperature: {value: 328.15, provenance: assumed, source: D-003}
+      pressure: {value: 10500.0, provenance: assumed, source: D-003}
+  from: U4.pK
+  to: U5.pK
+  template: process
+- id: L
+  title: Gas purge
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 0.9828815050358295}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {H2: 1.0}
+      temperature: {value: 328.0, provenance: assumed, source: D-003}
+      pressure: {value: 10500.0, provenance: assumed, source: D-003}
+  from: U5.pL
+  to: GAS.pL
+  template: process
+- id: M
+  title: Crude diol
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 38135.15960129813}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {PDO: 0.06621848581870272, PR: 0.012266969139688834, DIM: 0.015057823225109889, W: 0.9064567218164985}
+      temperature: {value: 328.0, provenance: assumed, source: D-003}
+      pressure: {value: 10500.0, provenance: assumed, source: D-003}
+  from: U5.pM
+  to: U6.pM
+  template: process
+- id: N
+  title: Condensate
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 35035.6745841079}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {W: 0.9866478145056632, PR: 0.01335218549433687}
+      temperature: {value: 310.0, provenance: assumed, source: D-003}
+      pressure: {value: 101.0, provenance: assumed, source: D-003}
+  from: U6.pN
+  to: EFF.pN
+  template: process
+- id: P
+  title: Dry organics
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 3099.4850171902244}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {PDO: 0.8147329350673042, DIM: 0.1852670649326959}
+      temperature: {value: 373.0, provenance: assumed, source: D-003}
+      pressure: {value: 101.0, provenance: assumed, source: D-003}
+  from: U6.pP
+  to: U7.pP
+  template: process
+- id: R
+  title: Distilled PDO
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 2500.0}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {PDO: 1.0}
+      temperature: {value: 313.0, provenance: assumed, source: D-003}
+      pressure: {value: 101.0, provenance: assumed, source: D-003}
+  from: U7.pR
+  to: PROD.pR
+  template: process
+- id: S
+  title: Residue
+  state:
+    design:
+      flow: {provenance: assumed, source: scripts/balance.py (D-002 to D-004), value: 599.4850171902247}
+      composition:
+        provenance: assumed
+        source: scripts/balance.py (D-002 to D-004)
+        basis: mass_fraction
+        values: {PDO: 0.042123697053987066, DIM: 0.9578763029460129}
+      temperature: {value: 423.0, provenance: assumed, source: D-003}
+      pressure: {value: 5.0, provenance: assumed, source: D-003}
+  from: U7.pS
+  to: TAR.pS
+  template: process
+- id: QA
+  title: Stripping
+  state:
+    design:
+      duty: {value: 2069.2898238191838, source: scripts/balance.py (D-004), provenance: assumed}
+  from: HEAT.pQA
+  to: U3.pQA
+  kind: energy
+- id: QB
+  title: Evaporation
+  state:
+    design:
+      duty: {value: 24290.66118657829, source: scripts/balance.py (D-004), provenance: assumed}
+  from: HEAT.pQB
+  to: U6.pQB
+  kind: energy
+- id: QC
+  title: Finishing
+  state:
+    design:
+      duty: {value: 1379.1452090495925, source: scripts/balance.py (D-004), provenance: assumed}
+  from: HEAT.pQC
+  to: U7.pQC
+  kind: energy
+- id: POWER
+  title: Compression and auxiliaries
+  state:
+    design:
+      duty: {value: 198.54206401723758, source: scripts/balance.py (D-004), provenance: assumed}
+  from: POW.pPOWER
+  to: U4.pPOWER
+  kind: energy
+- id: QR
+  title: Reduction cooling
+  state:
+    design:
+      duty: {value: 924.5321111147263, source: scripts/balance.py (D-004), provenance: assumed}
+  from: U4.pQR
+  to: COOL.pQR
+  kind: energy
+- id: QD
+  title: Combined condensation
+  state:
+    design:
+      duty: {value: 27739.096219447067, source: scripts/balance.py (D-004), provenance: assumed}
+  from: U7.pQD
+  to: COOL.pQD
+  kind: energy
+- id: QH
+  title: Hydration cooling
+  kind: energy
+  state:
+    design:
+      duty: {value: 246.61533842850147, source: scripts/balance.py (D-004), provenance: assumed}
+  from: U2.pQH
+  to: COOL.pQH
+layout:
+  bfd: {}
+  pfd: {}

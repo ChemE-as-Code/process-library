@@ -1,0 +1,47 @@
+# Manifest-only design brief (issue #1612): no flowsheet, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: formate-salts-1
+title: Potassium formate solution by carbonylation of caustic potash (design brief for formate salts)
+summary: >-
+  Design brief for merchant formate salts. Reference case: a 50 wt% potassium formate solution from
+  carbon monoxide and 50 wt% caustic potash in a pressurised co-current bubble tower. Dried calcium
+  formate is the second case. No flowsheet and no inventory.
+families: [oxygenates]
+keywords: [potassium formate, calcium formate, sodium formate, formate salts, carbonylation, carbon monoxide, caustic potash, de-icing fluid, formate brine, feed additive, polyol by-product, design brief]
+references:
+  - {title: "US 3 928 435 (Awane et al., Mitsubishi Gas Chemical, 1975) Process for the continuous production of highly pure sodium formate", url: "https://patents.google.com/patent/US3928435A/en", note: "description, examples and claims read in a machine-read text with some garbled figures; sodium analogue of the reference case"}
+  - {title: "US 5 057 294 (1991) Recovery and regeneration of spent MHD seed material by the formate process", url: "https://patents.google.com/patent/US5057294A/en", note: "claims and the formate reactor part read; potassium sulfate and lime route"}
+  - {title: "US 6 849 764 B2 (2005) Production of potassium formate", url: "https://patents.google.com/patent/US6849764B2/en", note: "description read in part, claims read; formaldehyde route"}
+  - {title: "US 8 158 822 B2 (2012) Process for producing potassium formate", url: "https://patents.google.com/patent/US8158822B2/en", note: "read in full; recovery and purification beside neopentyl glycol"}
+  - {title: "US 1 920 851 (1933) Process for producing formates of alkaline earth metals", url: "https://patents.google.com/patent/US1920851A/en", note: "description and claims read in a machine-read text with some garbled figures"}
+  - {title: "US 1 995 607 (Enderli, Rudolph Koepp & Co., 1935) Process for the production of calcium formate", url: "https://patents.google.com/patent/US1995607A/en", note: "read in a machine-read text; its table is garbled and not used"}
+  - {title: "CA 2 037 873 A1 Process for the production of calcium formate and the use of same as feed additive", url: "https://patents.google.com/patent/CA2037873A1/en", note: "description up to Example 1 and claims read; methyl formate route"}
+  - {title: "US 960 927 (Howard, 1910) Method of making formic acid", url: "https://patents.google.com/patent/US960927A/en", note: "read in full; acidolysis with sulfuric acid"}
+  - {title: "US 9 434 868 B2 (2016) De-icer and/or anti-icer compositions and methods", url: "https://patents.google.com/patent/US9434868B2/en", note: "background section read in part; freezing points"}
+  - {title: "Eastman, technical data sheet Clearway F1 (2018)", url: "https://produktinfo.blauer-engel.de/uploads/pdf_uploads/14128/TDS_Clearway_F1.pdf", note: "read in full; typical properties, not a sales specification"}
+  - {title: "Commission Implementing Regulation (EU) 2022/415", url: "https://eur-lex.europa.eu/eli/reg_impl/2022/415/oj", note: "recitals and the calcium formate entry 1a238 of the annex read"}
+  - {title: "The NBS Tables of Chemical Thermodynamic Properties, NIST data publication", doi: 10.18434/M32124, note: "single enthalpies of formation read from the data file"}
+  - {title: "Ashton, Houston and Saylor (1933) Bureau of Standards J. Res. 11, 233-253, RP587", url: "https://nvlpubs.nist.gov/nistpubs/jres/11/jresv11n2p233_A2b.pdf", note: "abstract, introduction and pp. 247-250 read; calcium formate solubility from Table 3"}
+  - {title: "ILO/WHO International Chemical Safety Card 0023, Carbon monoxide (2024)", url: "https://inchem.org/documents/icsc/icsc/eics0023.htm", note: "hazard and limit values read"}
+  - {title: "ILO/WHO International Chemical Safety Card 0357, Potassium hydroxide (2010)", url: "https://inchem.org/documents/icsc/icsc/eics0357.htm", note: "hazard statements read"}
+  - {title: "Perstorp invests SEK 60 m in potassium formate production, news item", url: "https://www.chemeurope.com/en/news/49201/perstorp-invests-sek-60-m-in-potassium-formate-production.html", note: "read; announced capacity only"}
+  - {title: "Clearwater adds potassium formate capacity, news item (15 August 2000)", url: "https://www.chemicalonline.com/doc/clearwater-adds-potassium-formate-capacity-0001", note: "read; announced capacity only"}
+  - {title: "Ullmann's Encyclopedia of Industrial Chemistry, Formic Acid, pub3", doi: 10.1002/14356007.a12_013.pub3, note: "discovery pointer from #1612 (sections 4.2, 4.6, 12.1); not read for this brief, no value used"}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/formate-salts-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The basis awaits review and acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+chemistry:
+  inputs:
+    - {chemical: carbon-monoxide, role: feedstock, note: "Compressed gas, 98 mol% with nitrogen (ASSUMED)"}
+    - {chemical: potassium-hydroxide, role: feedstock, note: "50 wt% solution, the proposed product of potassium-hydroxide-1"}
+    - {chemical: water, role: feedstock, note: "Demineralised dilution water"}
+  outputs:
+    - {chemical: potassium-formate, role: main-product, note: "product:KFORM: 50 wt% aqueous solution without corrosion inhibitors. No dataset exists yet."}
