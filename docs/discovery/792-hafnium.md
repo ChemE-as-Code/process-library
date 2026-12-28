@@ -54,6 +54,7 @@ The natural ratio agrees with other sources: about 2% [6, col. 1, ll. 17–19], 
 - Zirconium and hafnium lose the same share between oxide and clean sponge.
 - 96% of the chlorinated metal is collected as tetrachloride.
 - 3% of the hafnium fed to the oxide chlorinator is lost as dust.
+- All carbon fed to the HfO₂ chlorinator leaves as CO₂, with no CO and no excess carbon. We have no source for this off-gas. The choice fixes the carbon requirement (72.7 kg) and the CO₂ (266.6 kg) per t Hf sponge; the sensitivity below shows the all-CO case.
 - Coke counts as carbon. MIBK weighs 0.80 kg/L.
 - Chlorine is the stoichiometric amount. Real use is higher and **OPEN**.
 
@@ -84,15 +85,15 @@ The natural ratio agrees with other sources: about 2% [6, col. 1, ll. 17–19], 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
 | New HfO₂ | 1,321.8 | Clean sponge | 1,000.0 |
-| Carbon | 72.7 | MgCl₂ | 1,222.5 |
+| Carbon (**ASSUMED**: all to CO₂) | 72.7 | MgCl₂ | 1,222.5 |
 | Chlorine | 947.1 | Unreacted Mg | 214.4 |
-| Magnesium | 526.5 | CO₂ | 266.6 |
+| Magnesium | 526.5 | CO₂ (**ASSUMED**: the only carbon gas) | 266.6 |
 | | | HfO₂ dust | 46.9 |
 | | | HfCl₄ losses | 82.9 |
 | | | Hf lost with the distillate | 34.9 |
 | **Total** | **2,868.2** | **Total** | **2,868.2** |
 
-These two tables close by construction, because chlorine, carbon and CO₂ are solved from the elements. Closure is no evidence for the assumed losses. Rows are rounded, so they add up to the totals within 0.2 t and 0.1 kg.
+These two tables close by construction, because chlorine, carbon and CO₂ are solved from the elements. Closure is no evidence for the assumed losses or for the assumed all-CO₂ off-gas of the HfO₂ chlorinator. Rows are rounded, so they add up to the totals within 0.2 t and 0.1 kg.
 
 **Both metals leave an open residual in the separation.**
 
@@ -143,6 +144,15 @@ The volume ratios do hold up. A later flow diagram uses 2.7 volumes of MIBK and 
 | Realised ratio 1.5 / 1.8 | 170 / 142 | 66.7 / 55.6 |
 | Collection of chloride 92% (ASSUMED) | 161 | 60.6 |
 | Oxide chlorinator dust 10% (ASSUMED) | 169 | 60.6 |
+
+**Off-gas of the HfO₂ chlorinator** (*Calculated*, kg per t Hf sponge; both cases **ASSUMED**). Sand, chlorine and zirconium do not change.
+
+| Carbon leaves as | Carbon needed | CO₂ | CO |
+| --- | ---: | ---: | ---: |
+| All CO₂ (base) | 72.7 | 266.6 | 0 |
+| All CO | 145.5 | 0 | 339.3 |
+
+If that CO is burnt before release, it becomes 533.1 kg CO₂, twice the base value. The sand chlorinator data imply mostly CO, so the base case may understate both carbon and emissions.
 
 ## Energy
 
@@ -220,6 +230,7 @@ The second US plant reported 16.5 m³/t for the chlorination off-gas scrubber, w
 | Electricity, steam and gas for every stage | No energy or carbon result is possible without them |
 | Current MIBK, thiocyanate, acid and ammonia losses | The 1951 values are too old for an inventory |
 | Chlorine use and tetrachloride collection at the sand chlorinator | Stoichiometric chlorine is a lower bound |
+| CO/CO₂ split and excess carbon at the hafnium oxide chlorinator | All CO₂ is **ASSUMED**; all CO would double the carbon requirement |
 | Yield of the hafnium oxide chlorinator | 3% dust loss is assumed |
 | SiCl₄ sales or disposal, with price | Decides the first allocation step |
 | Multi-year hafnium and zirconium prices | The hafnium share moves from 34% to 78% with the year |
@@ -237,7 +248,7 @@ ZrO2, HfO2, SiO2, SiCl4 = Zr + 2*O, Hf + 2*O, Si + 2*O, Si + 4*Cl
 ZrCl4, HfCl4, MgCl2 = Zr + 4*Cl, Hf + 4*Cl, Mg + 2*Cl
 GAL, LB = 3.785, 0.4536                       # L, kg
 
-def case(ratio=0.021, realised=0.0165, zr_col=0.96, cond=0.96, clean=0.90, dust=0.03):
+def case(ratio=0.021, realised=0.0165, zr_col=0.96, cond=0.96, clean=0.90, dust=0.03, hf_co=0.0):
     r = {}
     # Hafnium-only part, kg per 1000 kg clean sponge, all contained metal counted as Hf
     k = 1000/clean/268                          # kg per lb of the typical run [1, Table 3.4]
@@ -249,10 +260,11 @@ def case(ratio=0.021, realised=0.0165, zr_col=0.96, cond=0.96, clean=0.90, dust=
     into = (chlor*Hf/HfCl4 + residue*Hf/HfO2)/(1 - dust)
     fresh = into - residue*Hf/HfO2 - fines      # Hf in new oxide
     oxide, dustox = fresh*HfO2/Hf, dust*into*HfO2/Hf
-    o_out = (oxide - fresh) - dustox*2*O/HfO2   # oxygen leaving as CO2
-    co2 = o_out*CO2/(2*O); carbon = co2*C/CO2
+    o_out = (oxide - fresh) - dustox*2*O/HfO2   # oxygen leaving as CO2 and CO
+    nc = o_out/O/(2 - hf_co)                    # kmol C; hf_co = share leaving as CO, 0 (all CO2) is ASSUMED
+    co2, co, carbon = nc*(1 - hf_co)*CO2, nc*hf_co*CO, nc*C
     r["hin"] = {"New HfO₂": oxide, "Carbon": carbon, "Chlorine": chlor*4*Cl/HfCl4, "Magnesium": mg}
-    r["hout"] = {"Clean sponge": 1000, "MgCl₂": mgcl2, "Unreacted Mg": mg_left, "CO₂": co2,
+    r["hout"] = {"Clean sponge": 1000, "MgCl₂": mgcl2, "Unreacted Mg": mg_left, "CO₂": co2, "CO": co,
                  "HfO₂ dust": dustox, "HfCl₄ losses": lost, "Hf lost with the distillate": hf_lost}
     # Separation: what the realised metal ratio implies
     sep = realised/ratio*zr_col                 # equal Kroll yields for Zr and Hf (ASSUMED)
@@ -305,6 +317,9 @@ if __name__ == "__main__":
     for kw in ({"realised": .015}, {"realised": .018}, {"ratio": .0205}, {"ratio": .025}, {"clean": 1.0}, {"cond": .92}, {"dust": .10}):
         q = case(**kw); s = q["sep"]
         print(kw, "sand t", round(q["jin"]["Zircon sand"]/1000), "sep", round(s["sep"], 3), "Zr t", round(s["zr_sponge"]/1000, 1), "HfO2", round(q["hin"]["New HfO₂"]))
+    q = case(hf_co=1.0)                         # HfO2 chlorinator off-gas all CO
+    print("all CO: C", q["hin"]["Carbon"], "CO", q["hout"]["CO"], "burnt to CO2", q["hout"]["CO"]*CO2/CO,
+          "closure", sum(q["hin"].values()) - sum(q["hout"].values()))
     z = b["sep"]["zr_sponge"]/1000
     for y, h, s in ((2021, 781, 25), (2022, 1590, 30), (2023, 6130, 28), (2024, 4560, 24), (2025, 3800, 22)): print(y, h/s, h/(h + s*z))
     print("mass", 1/(1 + z), "1958", 21400/2e6, "capacity", 1e5/5e6, "Jarrie", 40/2200, 2200*2*MgCl2/Zr, "HfO2/ZrO2", b["hin"]["New HfO₂"]/b["sep"]["zro2"],
