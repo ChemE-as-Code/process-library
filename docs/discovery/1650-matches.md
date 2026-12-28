@@ -12,7 +12,8 @@ Per **1 million matches**, which is 25,000 boxes or about 176 kg packed:
 
 - The plant needs about **0.68 m³ of aspen logs**. Only about a quarter of that volume ends up as match sticks.
 - The splint dryer removes about **112 kg of water**. That takes at least 0.29 GJ, and probably 0.5–0.8 GJ in a real dryer.
-- The wood residues could raise about **2.2 GJ of steam**, against an estimated need of 1.0–1.3 GJ. The surplus is not
+  Raising the steam for that takes 0.5–0.9 GJ in the boiler.
+- The wood residues could raise about **2.2 GJ of steam**, against an estimated need of 1.1–1.4 GJ. The surplus is not
   proven: one real plant sometimes runs short of wood fuel [1].
 
 **This brief gives no formulation for the match head or the striking surface.** Both are treated as purchased or
@@ -134,7 +135,7 @@ the share falls as trees get larger [14].
 |---|---:|---|
 | Splints at 6 % moisture | 69.2 | *Calculated*, moisture on dry wood |
 | Board in boxes | 75.0 | *Calculated*: 0.0100 m² per box from the box size with **ASSUMED** flaps, at 300 g/m². Swedish Match tested both 300 and 350 g/m² board for Ethiopia [5, p. 30] |
-| Wax | 15 | 15 mg per cm of coated stick [15], over 1 cm (**ASSUMED**; UNIDO saw about 10 mm [5, p. 57]) |
+| Wax | 15 | 15 mg per cm of coated stick [15, col. 3, ll. 46–50], over 1 cm (**ASSUMED**; the patent gives 1–2 cm [15, col. 3, ll. 61–63] and UNIDO saw about 10 mm [5, p. 57]) |
 | Match head, dry, total | 12 | **ASSUMED**; checked below |
 | Striking surface, dry, total | 1.3 | *Calculated*: 40 g/m² [5, p. 54] on two box sides |
 | Glue, impregnation salt, wrapping | 3.8 | Difference, not a measured value |
@@ -146,7 +147,8 @@ the share falls as trees get larger [14].
 - **Head mass has two rough limits.** A safety data sheet says about 10 mg of each match dissolves in water [16].
   The packed mass leaves at most 16 mg. This limit moves with the board: at 350 g/m² it falls to about 3 mg, which conflicts with
   the data sheet, and at 250 g/m² it rises to 28 mg.
-- **Wax could be 5–40 mg per cm** [15]. The patent describes a different stick, so a plant value is needed.
+- **Wax could be 5–40 mg per cm** [15, col. 4, ll. 45–49]. The patent coats the stick with a mixture of wax and filler, not plain
+  wax, so a plant value is needed.
 
 ## Drying
 
@@ -165,10 +167,24 @@ the share falls as trees get larger [14].
 
 **Two sources put the real duty higher:**
 
-- UNIDO estimated 9.5 kg of steam per 1,000 boxes of 50 for the splint dryer [9, p. 20]. For its smaller splint, that is 1.97 kg steam
-  per kg water on our basis. Here it gives **219 kg of steam, or 458 MJ** of latent heat at 5 bar gauge (2,088 kJ/kg [17]).
+- UNIDO estimated 9.5 kg of steam per 1,000 boxes of 50 for the splint dryer [9, p. 20]. Scaled to our splint, this is
+  **219 kg of steam, or 458 MJ** of latent heat at 5 bar gauge (2,088 kJ/kg [17]). The scaling is shown below.
 - Lviv Polytechnic states that drying takes 2.5–3 times the heat of evaporation [8, pp. 1–2]. This general
-  figure gives **658–790 MJ**.
+  figure gives **658–789 MJ** delivered to the dryer, which is 315–378 kg of the same steam.
+
+**How the UNIDO figure is scaled** (*Calculated*):
+
+| Step | Calculation | Result |
+|---|---|---:|
+| Steam per million UNIDO splints | 9.5 kg / (1,000 × 50) × 1,000,000 | 190 kg |
+| UNIDO splint, 42.0 × 1.85 × 1.85 mm [9, p. 39] | Volume per million | 0.1437 m³ |
+| Our splint, 41.5 × 2.0 × 2.0 mm [2] | Volume per million | 0.1660 m³ |
+| Volume ratio | 0.1660 / 0.1437 | 1.155 |
+| **Steam per million of our splints** | 190 × 1.155 | **219 kg** |
+
+Dryer steam follows the water removed, so we scale it with wood volume. This assumes that both plants have the same wood density,
+moisture in and out, reject rate and dryer efficiency (all **ASSUMED**). UNIDO does not give the moisture or the reject rate behind
+its figure. With our values it means 1.97 kg of steam per kg of water. Without the volume correction, the dryer would need 190 kg.
 
 **Inlet moisture matters most, and the sources do not agree.** The Lviv paper gives about 50 % after chopping and 70 % after
 impregnation without stating a basis [8, p. 1].
@@ -209,34 +225,41 @@ gross basis [18, Table 5-2]. We extend it to wetter fuel in proportion to the wa
 | Dry splint rejects | 7.2 | 6 % | 76 % | 108 |
 | **Total** | **184.9** | | | **2,243** |
 
-At 2,420 kJ per kg of steam (5 bar gauge, feedwater at 80 °C **ASSUMED**) this is about 927 kg of steam.
+Raising 1 kg of steam takes 2,420 kJ (5 bar gauge, feedwater at 80 °C **ASSUMED**), so this is about 927 kg of steam.
 
 ### Heat needed
 
-| User | Steam, kg | Heat, MJ | Origin |
-|---|---:|---:|---|
-| Splint dryer | 219 | 531 | Above |
-| Head and striking-surface drying | 36 | 87 | [9, p. 20] |
-| Wax heating | 20 | 48 | [9, p. 20] |
-| Paste, impregnation and other | 120 | 290 | [9, p. 20] |
-| Warming logs by 50 K (**ASSUMED**), no losses | — | 88 | *Calculated* |
-| **Total** | **395 + logs** | **1,045** | |
-| Total with the dryer at 3 times the heat of evaporation | | 1,304 | |
+All loads are on one basis: **heat the boiler must put into the steam**. One kg of steam takes 2,420 kJ to raise but
+gives up only its latent heat, 2,088 kJ, where it is used. A load known as delivered heat is therefore divided by 2,088 kJ/kg to get
+its steam, then multiplied by 2,420 kJ/kg. We take no credit for heat left in the condensate above 80 °C.
+Totals are summed before rounding.
 
-UNIDO's figures are design estimates for a small plant with veneer boxes of 50. We scaled them per match and left out its box dryer (7.5 kg
-per 1,000 boxes). Drying of glued board boxes is **OPEN**.
+| User | Delivered heat, MJ | Steam, kg | Boiler heat, MJ | Origin |
+|---|---:|---:|---:|---|
+| Splint dryer, low case | 458 | 219 | 531 | UNIDO, scaled above |
+| Head and striking-surface drying | 75 | 36 | 87 | 1.8 kg per 1,000 boxes [9, p. 20] |
+| Wax heating | 42 | 20 | 48 | 1.0 kg per 1,000 boxes [9, p. 20] |
+| Paste, impregnation and other | 251 | 120 | 290 | 6.0 kg per 1,000 boxes [9, p. 20] |
+| Warming logs by 50 K (**ASSUMED**), no losses | 88 | 42 | 102 | *Calculated* |
+| **Total, low case** | **914** | **438** | **1,059** | |
+| Splint dryer, high case | 789 | 378 | 915 | 3 times the heat of evaporation [8, pp. 1–2] |
+| **Total, high case** | **1,245** | **596** | **1,443** | Same other loads |
+
+UNIDO's figures are design estimates for a small plant with veneer boxes of 50. The splint dryer is scaled by wood volume. The other loads are
+scaled per match only, at 50 matches per box (**ASSUMED**). We left out its box dryer (7.5 kg per 1,000 boxes). Drying of glued board boxes is **OPEN**.
 
 ### Result
 
-- **Residual: 940–1,200 MJ of heat to spare**, or 42–53 % of the heat available. The cores, veneer offcuts and sawdust alone would cover the need.
+- **Residual: 800–1,184 MJ of boiler heat to spare**, or 36–53 % of the 2,243 MJ available. The cores, veneer offcuts and sawdust
+  alone (1,783 MJ) would cover both cases.
 - **Treat the surplus as an upper limit.** The Cherepovets chief engineer says wood fuel sometimes falls short even at full load, and a
   gas boiler steps in [1]. That plant also makes briquettes and pellets from residues. Space heating, steam losses, part load and start-up are not in our table.
 - **At 40 % residue**, as Cherepovets reports, the wet wood falls to 107 kg dry and its heat to 1,262 MJ. With no bark or rejects,
-  this only just covers the low case and misses the high one.
+  this covers the low case with about 200 MJ to spare and misses the high one by about 180 MJ.
 - **Clean and coated waste must be kept apart.** Only rejects from before the wax and head steps are counted as fuel. Waste matches
   need their own disposal route, which is **OPEN**.
 
-At the reference capacity the plant would take about 4,760 m³ of logs a year and use about 1 t/h of steam (*Calculated*).
+At the reference capacity the plant would take about 4,760 m³ of logs a year and use 1.1–1.5 t/h of steam over 2,800 h/a (*Calculated*).
 
 ## Utilities, emissions and hazards
 
@@ -277,13 +300,13 @@ Several UNIDO reports are poor scans; the pages used for the steam, waste and bo
 | 6 | US [49 CFR 173.186](https://www.law.cornell.edu/cfr/text/49/173.186), matches | US government regulation |
 | 7 | J. C. Tandon, [The Safety Match Industry in India](https://www.fao.org/4/X5860E/x5860e05.htm), in FAO Community Forestry Case Study 4, §4.4 | Open. FAO copyright, facts only |
 | 8 | Kuzminchuk et al., [Kinetics of drying of match splints](https://doi.org/10.23939/ctas2023.02.119), *Chem. Technol. Appl. Subst.* 6(2), 2023, pp. 1–4 of the PDF | Open access, no licence seen in the PDF. Facts only |
-| 9 | UNIDO, [Production of matches in Western Samoa](https://downloads.unido.org/ot/47/89/4789432/10001-15000_10008.pdf), terminal report DP/ID/SER.A/246, 1980, pp. 20, 45 | As 5 |
+| 9 | UNIDO, [Production of matches in Western Samoa](https://downloads.unido.org/ot/47/89/4789432/10001-15000_10008.pdf), terminal report DP/ID/SER.A/246, 1980, pp. 20 (steam), 39 (splint size), 45 | As 5 |
 | 10 | Soviet forest ministries, [method for estimating secondary wood resources](https://www.waste.ru/modules/documents/item.php?itemid=231), after 1984, Table 7 and worked example, in Russian | Open web copy, terms not stated. Facts only |
 | 11 | Russian Ministry of Economy, [cost rules for the forest industry](https://www.consultant.ru/document/cons_doc_LAW_28866/83d0bdb22fdd354e4a74a22721f8f5bd73e09c2a/), 1994, §3.2.4, item 58, in Russian | As 10. A case is 1,000 boxes of 50 matches |
 | 12 | Swedish Match Industries, [page for aspen sellers](https://web.archive.org/web/20250615062221/https://www.swedishmatchindustries.com/aspen), archived 15 June 2025, in Swedish | As 2 |
 | 13 | Liepiņš et al., [stem wood and bark density of European aspen](https://www.silvafennica.fi/article/7798), *Silva Fennica* 51(5), 2017, article 7798 | CC BY-SA 4.0. Single facts only, nothing adapted |
 | 14 | Hytönen, Beuker and Viherä-Aarnio, [hybrid aspen wood, bark and branches](https://www.silvafennica.fi/article/9938), *Silva Fennica* 52(2), 2018, article 9938 | As 13 |
-| 15 | [US 4,205,958](https://patents.google.com/patent/US4205958A/en), Method for the manufacture of matches, 1980, description, paragraphs on wax loading. Column and line not checked: only the web text was read | Public US patent. Facts only |
+| 15 | [US 4,205,958](https://patents.google.com/patent/US4205958A/en), Method for the manufacture of matches, 1980, col. 3, ll. 46–50 and 61–63; col. 4, ll. 45–49. Read in the [patent scan](https://patentimages.storage.googleapis.com/pdfs/US4205958.pdf), PDF p. 4 | Public US patent. Facts only |
 | 16 | Swedish Match, [safety data sheet for safety matches](https://thuisexperimenteren.nl/science/OntbrandingstemperatuurLucifer/safety-matches.pdf), June 2009, solubility entry | Third-party copy. Single fact only |
 | 17 | NIST, [Thermophysical Properties of Fluid Systems](https://webbook.nist.gov/chemistry/fluid/), water: saturation at 60 °C and at 0.589 MPa | Open. Values cited singly |
 | 18 | US EPA, [Biomass Combined Heat and Power Catalog of Technologies](https://www.epa.gov/sites/default/files/2015-07/documents/biomass_combined_heat_and_power_catalog_of_technologies_v.1.1.pdf), 2007, Table 5-2 (PDF p. 47) | US government report |
