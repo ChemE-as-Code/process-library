@@ -20,6 +20,19 @@ Checked `coverage.yaml`, the catalog and the following local manifests against t
 
 **ASSUMED** battery limits run from pure liquid CS2, anhydrous NH3 gas and deoxygenated liquid water through vaporisation, carbon bed reaction, thermal decomposition and stripping, overhead condensation with CS2/water return, and product cooling. Route separated H2S by closed header to offsite sulfur recovery without credit. Include vent capture and purge collection. Exclude final waste treatment, transport and salt conversion. Confirm header capacity and limits on NH3 and CS2 before siting.
 
+The candidate library destination for about 448 kg H2S per tonne of contained NH4SCN is `processes/sulfur-recovery-1`. Its basis is refinery acid gas. Its tolerance for CS2 and NH3 carry-over remains open.
+
+## Reactor basis
+
+[US3615177A](https://patents.google.com/patent/US3615177A/en) describes a fixed bed of granulated activated carbon at about 1 atm. The temperature discussion gives about 50–70 °C at the feed point and about 60–100 °C in the reaction zone above it, preferably 70–85 °C. Below the feed, the decomposition zone runs from about 100 °C to the solution boiling point (e.g. 115 °C).
+
+Example 1 produced 34.9 g NH4SCN per hour per litre of carbon. With upper-bed cooling, Example 4 achieved 35.58 g/h/L. Example 5 used the same tube without cooling at a lower feed rate and achieved 20.5 g/h/L. Increasing feed without cooling sent NH3 and subliming ammonium trithiocarbonate overhead. Retain upper-bed cooling for higher throughput.
+
+NH3 is limiting. The reactor receives excess CS2 and the condenser returns unreacted CS2. Calculated multiples of stoichiometric CS2 use one mole per two moles of NH3.
+
+- Example 1 fed 75 g/h CS2 and 34 L/h NH3, about 1.3 times stoichiometric CS2 (**ASSUMED** gas molar volume 22.4 L/mol).
+- Example 4 fed 15.0 kg/h CS2 and 4.5 kg/h NH3, about 1.5 times stoichiometric CS2.
+
 ## Calculated balance
 
 Idealised steps from the patent description, with S expressed as atomic equivalents in the alternative routes above.
@@ -32,12 +45,14 @@ Idealised steps from the patent description, with S expressed as atomic equivale
 
 | Stream | Ideal | Recovery sensitivity |
 | --- | ---: | ---: |
-| CS2 in | 1000.184 | 1052.825 |
+| CS2 net make-up | 1000.184 | 1052.825 |
 | NH3 in | 447.495 | 471.048 |
 | Water in | 1000.000 | 1052.632 |
 | Solution out | 2000.000 | 2000.000 |
 | H2S out | 447.679 | 471.241 |
 | Solution purge out | 0 | 105.263 |
+
+Calculated on the ideal basis using the Example 4 feed ratio, gross reactor CS2 feed is 447.495 × (15.0/4.5) ≈ 1492 kg per tonne of contained NH4SCN. Subtracting net make-up before rounding gives about 491 kg of internal CS2 recycle per tonne (**ASSUMED** complete recovery of excess CS2).
 
 For recovery r, react q = 1000/(76.117 r) kmol CS2 with 2q kmol NH3. Product and purge together contain q kmol NH4SCN. Each side carries q kmol C, 2q N and 2q S including q kmol H2S on discharge. Total mass on each side is (76.131 + 34.062)q + 1000/r = (76.117 + 34.076)q + 1000/r kg. Calculated unrounded residuals for total mass, C, N and S are zero in both cases.
 
@@ -49,13 +64,13 @@ NH4SCN + NaOH → NaSCN + NH3 + H2O. Per tonne of contained NH4SCN, calculated i
 
 CS2 vapour presents ignition and toxic exposure risks. H2S can cause rapid respiratory arrest and NH3 can burn tissue. Evaluate oxygen exclusion, ignition control, gas detection and closed relief treatment. Acid contact with residual free cyanide in alternative liquors can release HCN. Segregate these streams from acids. Characterise condensate, scrubber blowdown and purge for sulfide, ammonia, thiocyanate and organics before treatment. Check spent carbon handling and corrosion tests in hot concentrated liquor before choosing materials.
 
-The weakest estimates are recovery and net water demand. The patent's first ammonium run reports about 50 wt% solution and 99.7% yield on ammonia. That benchmark does not establish commercial recovery or per-pass kinetics. Obtain feed assays, bed temperature and pressure profiles, contact time, selectivity including trithiocarbonate formation, catalyst lifetime, stripping efficiency, condenser phase splits and recycle purge rates. Test an electrolyte NRTL model against aqueous NH3/H2S speciation, salt solubility and CS2/water vapour and liquid equilibria. Obtain heat duties and site data for steam, cooling, electricity and fuel per tonne.
+The weakest estimates are recovery and net water demand. The patent's first ammonium run reports about 50 wt% solution and 99.7% yield on ammonia. Scale-up still requires commercial recovery data, full-scale bed temperature and pressure profiles, kinetics for competing pathways, quantified catalyst life and commercial purge rates. Test an electrolyte NRTL model against aqueous NH3/H2S speciation, salt solubility and CS2/water vapour and liquid equilibria. Obtain heat duties and site data for steam, cooling, electricity and fuel per tonne.
 
 **Next deliverable** — a block flow diagram for the ammonium solution route showing recycle, sulfur recovery handoff and waste outlets. Brief acceptance and Project updates remain open. No automatic progression to 3D.
 
 ## Evidence and reuse
 
-- [US3615177A](https://patents.google.com/patent/US3615177A/en), abstract, reaction discussion, overhead condenser description and first ammonium solution experiment read online. Used for route and experimental benchmark only.
+- [US3615177A](https://patents.google.com/patent/US3615177A/en), abstract, reaction and temperature discussion, overhead condenser description and Examples 1, 4 and 5. Used for reactor conditions, feed rates and experimental benchmarks.
 - NIOSH Pocket Guide online entries read for flammability, symptoms or incompatibilities of [carbon disulfide](https://www.cdc.gov/niosh/npg/npgd0104.html), [hydrogen sulfide](https://www.cdc.gov/niosh/npg/npgd0337.html), [ammonia](https://www.cdc.gov/niosh/npg/npgd0028.html) and [sodium cyanide](https://www.cdc.gov/niosh/npg/npgd0562.html).
 - [Ullmann’s, Thiocyanates, Inorganic](https://doi.org/10.1002/14356007.a26_759), original edition per #1691, §§2.1–2.5 pp. 619–625, §3 p. 625, §4 pp. 625–626. Issue summary only for alternatives and scope. Chapter not accessed.
 - References support factual summaries and original calculations only. No rights to redistribute source text, artwork or licensed data are assumed.
