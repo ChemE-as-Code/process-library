@@ -190,7 +190,7 @@ The route avoids the furnace, its CO2 and the solid residue. In return it carrie
 
 - **Source of the crude salt.** `viscose-staple-1` lists sodium sulfate as a co-product, subject to purity and market confirmation. If the crude salt is a co-product, viscose burdens are allocated to it by the [system model](../system-model.md). If it is a waste recovered from the host, it enters A without burden. The brief does not choose; the decision must be the same in both process folders.
 - **Mannheim variant.** Sulfate and hydrochloric acid need an allocation decision, as in the potassium sulfate brief.
-- **Scale of the link.** On the sensitivity balance, the 900 kg of sulfate per tonne of viscose fibre would make about 0.76 t of flakes.
+- **Scale of the link.** The 900 kg of sulfate crystallised per tonne of viscose fibre gives 855 kg of product A at the 95% recovery of the case A sensitivity. At the 1185.1 kg per tonne of flakes of the case B sensitivity, that makes about 0.72 t of flakes.
 - **Use of A in B.** B does not need to be crystallised to a high-grade salt first. A crude dry salt cake may do, if its zinc and chloride are acceptable. This is open.
 
 ## Hazards and emissions
