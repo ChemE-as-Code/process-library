@@ -28,15 +28,22 @@ Recovered and dedicated production differ mainly in where the burden sits: in ev
 | Dihydrate, pure | 75.49 | 1324.6 | 324.6 | Calculated from the formula |
 | **Flakes, reference** | **77** | **1298.7** | **298.7** | 6, col. 1 l. 39–49; Type 1 minimum in 6, col. 3 |
 | **Anhydrous, reference** | **94** | **1063.8** | **63.8** | Type 2 minimum in 6, col. 3; dryer product in 2, p. 18 |
-| Anhydrous, 2% moisture | 98 | 1020.4 | 20.4 | 6, col. 4 l. 56–59: at most 2% moisture counts as anhydrous |
+| Anhydrous, high strength | 97 | 1030.9 | 30.9 | **ASSUMED**: upper end of the requested 94–97% range; no source with this assay was found |
 
 Flakes at 77% hold slightly less water than the pure dihydrate. "Anhydrous" is a trade name for the 94% grade: up to 6% is water and salts.
+
+**Moisture is not assay.** The strengths above are CaCl2 assays: the mass fraction of CaCl2 in the product as sold. Reference 6 (col. 4 l. 56–59) calls a product anhydrous when it holds at most 2% *moisture*. That limits the water only and says nothing about salts, so it does not imply 98% CaCl2:
+
+- A product with 1% water and 5% sodium chloride meets the moisture limit, but its assay is 94%.
+- A 97% product whose other 3% is all water misses the moisture limit. It needs at least 1% of salts in place of water to meet it.
+
+The conversion to 100% CaCl2 therefore always uses the assay. A specification needs both numbers; the moisture of the reference grades is **OPEN**.
 
 **Purity limits**
 
 | Limit | Flakes, Type 1 | Anhydrous, Type 2 | Food additive E 509 |
 | --- | --- | --- | --- |
-| CaCl2 | At least 77% | At least 94% | At least 93%, anhydrous basis |
+| CaCl2 assay | At least 77%, product as sold | At least 94%, product as sold | At least 93% on the anhydrous basis, so after the water is subtracted |
 | Alkali chlorides, as NaCl | At most 2% | At most 5% | Together with magnesium: at most 5% as sulfates, dried basis |
 | Magnesium, as MgCl2 | At most 0.5% | At most 0.5% | See the row above |
 | Other, without water | At most 1% | At most 1% | Fluoride at most 40 mg/kg, lead at most 2 mg/kg |
@@ -110,27 +117,28 @@ With the 33 wt% acid of `hydrogen-chloride-1`, 1,334 kg of water enters with the
 
 Water to remove = water in the feed liquor − water left in the product, both per tonne of CaCl2.
 
-| Feed liquor | Water in the feed, kg | To 38% solution | To 77% flakes | To 94% anhydrous |
-| --- | ---: | ---: | ---: | ---: |
-| Natural brine after magnesium removal | 3,079 | 1,447 | 2,780 | 3,015 |
-| Solvay liquor of `soda-ash-1` (9.31% CaCl2, 85.96% water) | 9,232 | 7,600 | 8,933 | 9,168 |
-| Limestone with 33 wt% acid | 1,496 | None; 135 kg to add | 1,198 | 1,433 |
+| Feed liquor | Water in the feed, kg | To 38% solution | To 77% flakes | To 94% anhydrous | To 97% anhydrous |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Natural brine after magnesium removal | 3,079 | 1,447 | 2,780 | 3,015 | 3,048 |
+| Solvay liquor of `soda-ash-1` (9.31% CaCl2, 85.96% water) | 9,232 | 7,600 | 8,933 | 9,168 | 9,201 |
+| Limestone with 33 wt% acid | 1,496 | None; 135 kg to add | 1,198 | 1,433 | 1,465 |
 
 Worked example for flakes from brine: 3078.963 − (1000 / 0.77 − 1000) = 3078.963 − 298.701 = 2780.262 kg.
 
 - **The grade decides the load.** From brine, flakes need 1.9 times the evaporation of the solution. One figure for "calcium chloride" would hide this.
-- The last step from flakes to anhydrous is only 235 kg of water, but it is bound as hydrate and needs hot gas instead of multiple-effect steam.
+- The last step from flakes to anhydrous is only 235 kg of water to 94%, or 268 kg to 97%, but it is bound as hydrate and needs hot gas instead of multiple-effect steam.
 - Lime added as a 20 wt% slurry (**ASSUMED**) would bring another 421 kg of water per tonne. Slaking in recycled brine avoids most of it.
 
 ### Heat estimate
 
-All of this is **ASSUMED** except the latent heat of 2.256 MJ/kg for water at 100 °C, calculated with 10. The steam economy is 2.5 kg of water per kg of steam up to 45%, and 1.0 above. Preheating, boiling-point elevation, heat of dissolution and dryer losses are left out, so these are low estimates.
+All of this is **ASSUMED** except the latent heat of 2.256 MJ/kg for water at 100 °C, calculated with 10. The steam economy is 2.5 kg of water per kg of steam up to 45%, and 1.0 above. Preheating, boiling-point elevation, dryer losses and the enthalpy changes of concentration and crystallisation are left out. These are screening figures, not dryer or evaporator duties.
 
 | Grade, from natural brine | Water evaporated in multiple effect, kg | Water evaporated above 45%, kg | Heat, MJ per kg CaCl2 | kWh per kg CaCl2 |
 | --- | ---: | ---: | ---: | ---: |
 | 38% solution | 1,447 | 0 | 1.3 | 0.36 |
 | 77% flakes | 1,857 | 924 | 3.8 | 1.04 |
 | 94% anhydrous | 1,857 | 1,158 | 4.3 | 1.19 |
+| 97% anhydrous | 1,857 | 1,191 | 4.4 | 1.21 |
 
 The same assumptions give 9.3 MJ/kg for flakes from the Solvay liquor and 2.3 MJ/kg from the limestone liquor. The second figure leaves out the energy to make the acid.
 
@@ -139,7 +147,9 @@ The same assumptions give 9.3 MJ/kg for flakes from the Solvay liquor and 2.3 MJ
 - For a Solvay plant, 1 (p. VIII-85) estimates 315,000 × 10⁶ kcal/a for calcium chloride recovery with deep-well disposal, and 12,500 × 10⁶ kcal/a for disposal alone. Table 77 (p. VIII-86) values the recovered product at $8.28 million at $44/t, which is about 188,000 t/a. The difference is 6.7 MJ per kg of product (calculated). This is below the 9.3 MJ/kg above, but of the same order. The product strength and the liquor strength are not stated.
 - Drying 70% solid to 75% takes at least 65 kcal per kg of 75% product, and hot-air drying uses far more in practice (4, col. 2 l. 5–20). That is 0.36 MJ per kg of CaCl2 (calculated).
 
-The full heat of dissolution is 0.74 MJ per kg of CaCl2, from formation enthalpies of −795.4 kJ/mol for the solid (10) and −877.1 kJ/mol for the solution (`soda-ash-1`). Drying to anhydrous must supply this on top of the latent heat, so the anhydrous figure is the least certain.
+**Heat of dissolution: a reference value, not an extra duty.** The standard enthalpy of dissolution is −81.7 kJ/mol, or −0.74 MJ per kg of CaCl2, from formation enthalpies of −795.4 kJ/mol for the solid (10) and −877.1 kJ/mol for the solution (`soda-ash-1`). It applies to anhydrous salt dissolving in a very large amount of water at 25 °C. The process starts from a concentrated liquor, works hot and passes through hydrates, so this value must not be added to the latent heat as a drying duty.
+
+The correction can even have the opposite sign. Crystallising the dihydrate from hot liquor of about 72% CaCl2 releases enough heat to evaporate the remaining water, so solid of 75 to 76% forms without added heat in the ideal case (4, col. 2 l. 42 to col. 3 l. 6 and col. 3 l. 38–67). Removing the hydrate water beyond that point does take heat. The net duty of each step is **OPEN**: it needs an enthalpy balance between the actual liquor (strength and temperature) and the actual solid (hydrate state and temperature).
 
 ## Overlap with the library
 
@@ -164,14 +174,14 @@ The full heat of dissolution is 0.74 MJ per kg of CaCl2, from formation enthalpi
 | Tier-0 item, per kg | Finding here |
 | --- | --- |
 | Limestone 0.90182 kg, HCl 0.65704 kg, CO2 0.39656 kg | Confirmed by the balance above for the dedicated route. With brine, all three disappear and lime, brine and co-products take their place. The lime brings its own kiln CO2, stoichiometrically 63 g/kg |
-| Steam heat 1.0 kWh | Evaporating all 1,496 kg of water in a single effect takes 0.94 kWh/kg, and the heat of dissolution up to 0.20 more. The assumed value is plausible for anhydrous product from 33% acid, before dryer losses. It is far too high for a solution, which needs no evaporation |
+| Steam heat 1.0 kWh | Evaporating all 1,496 kg of water in a single effect takes 0.94 kWh/kg of latent heat. The assumed value is of the same size, so it is plausible for anhydrous product from 33% acid; concentration and hydrate enthalpies, reaction heat and dryer losses are not in this comparison. It is far too high for a solution, which needs no evaporation |
 | Electricity 0.1 kWh | Still without a source |
 | One product, anhydrous | Three grades should be separate products, each per kg of CaCl2 |
 | Route | The estimate represents the dedicated route. The brine and Solvay routes supplied most of the market in 2003 (2, p. 14) |
 
 ## Open points
 
-**Energy.** No measured steam, fuel or power use for the brine route was found with open terms. The estimate needs boiling-point elevation, which limits the number of effects at 40–50%, and a real dryer balance.
+**Energy.** No measured steam, fuel or power use for the brine route was found with open terms. The estimate needs boiling-point elevation, which limits the number of effects at 40–50%, enthalpies of concentrated liquor and hydrates, and a real dryer balance.
 
 **Allocation.** The brine route yields 82.9 kg of magnesium hydroxide and up to 214 kg of salt per tonne, and shares its wells with bromine. For the Solvay variant, the choice is between a burden-free waste liquor with recovery steam only, and a share of the soda ash burden. Neither is decided. The avoided discharge of chloride also needs a rule.
 
@@ -196,7 +206,7 @@ A block flow diagram with separate concentration, flaking and anhydrous sections
 1. General Technologies Corporation for the US Environmental Protection Agency, [Development Document for Effluent Limitations Guidelines and Standards of Performance: Inorganic Chemicals, Alkali and Chlorine Industries](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91022TYE.TXT), EPA 440/R-73-001, draft contractor's report, June 1973. Read in the scan: Fig. 44 (p. V-52), sections 3.2.1 and 3.2.1.1 (p. V-53), Fig. 56 (the page after V-111), Table 31 (p. V-113), section 1.5.2.4 (p. VIII-75), p. VIII-85 and Table 77 (p. VIII-86); section 3.4.1.5 (p. V-111) in the text version. No copyright notice was seen in the parts read. Only facts are used; reuse terms of the contractor's text were not confirmed.
 2. Organic Materials Review Institute for the US Department of Agriculture, [Technical Evaluation Report: Calcium Chloride, Handling/Processing](https://www.ams.usda.gov/sites/default/files/media/2024TechnicalReportCalciumChlorideHandling.pdf), 19 April 2024. Read: evaluation question 1 (pp. 14–20) and the environmental section on manufacture (pp. 26–27); page numbers are those printed in the footer. It relies largely on Garrett (13). Only facts are used; reuse terms were not confirmed.
 3. US Environmental Protection Agency, [Development Document for Effluent Limitations Guidelines and Standards for the Inorganic Chemicals Manufacturing Point Source Category (Phase II)](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=000015DT.TXT). Read: calcium chloride section, pp. 431–434. US government work.
-4. Hedley (Imperial Chemical Industries), [US 2,556,184, Anhydrous calcium chloride process](https://patents.google.com/patent/US2556184A/en), 1951. Columns 1 and 2 read in the scan. Reuse: see the patent note.
+4. Hedley (Imperial Chemical Industries), [US 2,556,184, Anhydrous calcium chloride process](https://patents.google.com/patent/US2556184A/en), 1951. Columns 1 to 4 read in the scan. Reuse: see the patent note.
 5. Krohn, Heidner, Pittman and Roberts (Dow Chemical), [US 4,704,265, Process for the manufacture of calcium chloride](https://patents.google.com/patent/US4704265A/en), 1987. Columns 1 to 4 read in the scan. Reuse: see the patent note.
 6. Bowden and Terry (Wyandotte Chemicals), [US 3,339,618, Process for preparing powder and granular calcium chloride products](https://patents.google.com/patent/US3339618A/en), 1967. Columns 1 to 4 read in the scan. Reuse: see the patent note.
 7. European Commission, [Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entry E 509. Text as adopted in 2012, read in the copy at [legislation.gov.uk](https://www.legislation.gov.uk/eur/2012/231/annex/adopted); later amendments were not checked. Reuse with acknowledgement under [Commission Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj); the copy is under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
