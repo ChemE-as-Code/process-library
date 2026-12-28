@@ -92,7 +92,7 @@ Water and lignin quantities only illustrate closure pending a wet soap assay.
 
 The intended upstream supplier, `kraft-pulp-1`, currently burns extractives
 with black liquor and excludes soap skimming
-([DESIGN.md, §2, D-001](../../processes/kraft-pulp-1/DESIGN.md)).
+([DESIGN.md, §2, D-001](https://github.com/ChemE-as-Code/process-library/blob/main/processes/kraft-pulp-1/DESIGN.md)).
 Recovering soap would remove that
 material and its heating value from recovery. How much shared kraft burden
 should soap carry as a co-product? Under the [system model](../system-model.md)
