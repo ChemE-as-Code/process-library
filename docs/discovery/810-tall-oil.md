@@ -18,16 +18,29 @@ of CTO fed to fractionation, including the upstream quantities needed to supply 
 Kraton's Savannah permit documents three distillation columns and a continuous
 acidulation reactor followed by centrifuges feeding the distillation operation
 [1, PDF pp. 4–5]. Locating acidulation at the supplying mill is a modelling
-choice (ASSUMED). The independent EU case removes pitch in one vacuum tower
-and separates the remaining products in a second [2, §5.1.3]. Use that case
-for screening. Neither its vacuum conditions nor its yields establish Savannah
-operating data.
+choice (ASSUMED). The EU study [2, §5.1.3] describes dehydration at
+3–6 kPa and up to 200 °C, followed by fractionation at 130–1,300 Pa and
+270–330 °C. The first vacuum tower removes pitch and the second separates
+the remaining products. Use these conditions and yields for screening only.
+Savannah operating data remain unverified.
+
+## Vacuum-distillation utilities
+
+Per tonne of CTO, the EU life cycle assessment (LCA) inventory [2, Table 5-7,
+PDF p. 42] assigns **2,230 MJ of heat as steam** and **173 kWh of electricity**
+to distillation. The study credits both inputs to Cashman et al. (2015).
+These inventory estimates do not establish measured plant consumption.
+The background model uses 3,280 MJ of fuel at 68 % boiler efficiency to
+supply that steam. Counting the fuel again would double-count the heat.
 
 ## Screening mass balance
 
 The EU inventory [2, PDF pp. 38–39] gives **270 rosin + 320 TOFA + 40 DTO
 + 370 pitch = 1,000**. The first three cuts sum to 630, or 63% of feed,
-consistent with [2, §5.1.3]. Residual = (1,000 − 1,000) / 1,000 = 0%.
+consistent with [2, §5.1.3]. The **0 % residual** is by construction.
+The study assumes all CTO becomes fractions without waste and identifies
+the fraction amounts as internal data [2, PDF p. 42]. Closing the mass
+balance therefore does not validate the yields.
 Heads and volatiles have no separate allowance in this inventory. A Savannah
 balance would need measured light cuts and corresponding reductions elsewhere.
 
@@ -78,7 +91,9 @@ Water and lignin quantities only illustrate closure pending a wet soap assay.
 ## Decisions and measurements still needed
 
 The intended upstream supplier, `kraft-pulp-1`, currently burns extractives
-with black liquor (its DESIGN.md, §1). Introducing soap would remove that
+with black liquor and excludes soap skimming
+([DESIGN.md, §2, D-001](../../processes/kraft-pulp-1/DESIGN.md)).
+Recovering soap would remove that
 material and its heating value from recovery. How much shared kraft burden
 should soap carry as a co-product? Under the [system model](../system-model.md)
 §2, first separate skimming costs, then assess the applicable physical or
@@ -86,12 +101,13 @@ price-based rule for shared production using mill output masses and prices.
 Leave allocation open pending those data.
 
 Obtain paired CTO and cut assays, wet soap flow, residual alkalinity and spent
-liquor analyses before sizing. Vacuum-distillation steam demand (kg steam per
-tonne CTO at stated header conditions) and vacuum-system duty (ejector steam
-in kg or pump electricity in kWh per tonne CTO at stated suction pressure)
-remain open. Meter them separately to avoid counting motive steam twice.
+liquor analyses before sizing. For distillation, obtain measured plant
+utility consumption per tonne of CTO, including steam header conditions
+and kg of steam. Meter the vacuum system separately at a stated suction
+pressure to identify its share of total consumption (kg of ejector steam
+or kWh of vacuum-pump electricity) and avoid counting motive steam twice.
 
 ## Sources
 
 1. Georgia EPD, [Kraton Chemical, Savannah, Title V permit 2821-051-0148-V-05-0](https://www.epa.gov/system/files/documents/2025-02/kraton-chemical-permit-pdf-vf-785791.pdf#page=4), 2025, PDF pp. 4–5. Public state permit hosted by EPA. No reuse licence assumed.
-2. Fraunhofer UMSICHT, [EU CTO – Added Value Study](https://circulareconomy.europa.eu/platform/sites/default/files/eu_cto_added_value_study_fin.pdf#page=33), 2016, §§5.1.2–5.1.3 and PDF pp. 38–39, 42. Publicly accessible on the EU platform, copyright Fraunhofer UMSICHT. No open reuse licence assumed. Only physical inventory facts used.
+2. Fraunhofer UMSICHT, [EU CTO – Added Value Study](https://circulareconomy.europa.eu/platform/sites/default/files/eu_cto_added_value_study_fin.pdf#page=33), 2016, §§5.1.2–5.1.3 and PDF pp. 38–39, 42. Publicly accessible on the EU platform, copyright Fraunhofer UMSICHT. The copyright page prohibits reproduction without written consent.
