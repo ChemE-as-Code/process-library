@@ -330,7 +330,8 @@ per-batch consumables (core ADR 0053): activated carbon 62.83 kg (to incineratio
 sulfuric acid to sulfuric-acid-1 (98.5 wt%, by mass of acid), hydrogen to hydrogen-1 (pinned by
 dataset, since the slug alone picks the first producer), ammonia to ammonia-1, nitrogen to asu-1,
 LP steam as heat delivered, and nitrobenzene to nitrobenzene-1 (added after this entry,
-process-library#578). Gaps: process water, power, cooling and chilled water, the ammonium sulfate
+process-library#578). Atlas links chilled water to the 1 degC utility (ADR 0049).
+Gaps: process water, power, cooling water, the ammonium sulfate
 liquor's recovery (D-008), the carbon and its incineration, the catalyst and the surfactant.
 Allocation: mass between the 4-aminophenol and the crude aniline (0.863 / 0.137), an agent proposal for the LCA
 practitioner (the conservative bound: all to the 4-aminophenol). The hydrogen vented is an

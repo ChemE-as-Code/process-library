@@ -9,7 +9,7 @@
 # unmapped (`missing:` with the activity each should connect to): a gap, never zero, and no
 # values from licensed databases. The Atlas build (scripts/build_lci.py) links power, cooling
 # water, process water and the brine through the shared lci/mappings.yaml by their chemical
-# slugs (process.yaml); its gaps are the MCB make-up, refrigeration, the methanol condensate,
+# slugs (process.yaml); its gaps are the MCB make-up, the methanol condensate,
 # the residue and the vent (D-012).
 schema: cheme/lca/v1
 kind: lca
@@ -81,7 +81,7 @@ flows:
     missing: "not mapped yet (D-012); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q3, Q5, Q10, Q13, Q14, Q15, Q16, Q17, Q18 and Q19 (D-009)"
   - key: product:REFR
-    missing: "not mapped yet (D-012); connect to: refrigeration at 248 K from an electric vapour-compression unit (compressor electricity at its COP, condenser cooling water), per kWh of heat removed"
+    missing: "Atlas links this heat output (kWh) through the shared chilled-water entry to -30 degC brine for the 248.15 K supply (process.yaml, ADR 0049). Refrigeration power belongs to the utility."
     source: "flowsheet energy stream Q8, the phosgene absorber and its absorbent chiller (D-009)"
   # wastes
   - key: product:BRINE
