@@ -14,7 +14,7 @@ One tonne of butter at 81% fat needs about **21.2 t of raw milk** at 3.9% fat. I
 | --- | --- | --- |
 | Functional unit | 1 t packed butter | 1 t packed AMF |
 | Composition used | 81.0% fat, 15.9% water, 1.5% milk solids-not-fat, 1.6% salt (**ASSUMED** target) | 99.8% fat, at most 0.1% water |
-| Standard met | EU definition: fat 80% to below 90%, water at most 16%, dry non-fat milk material at most 2% (1). Codex CXS 279 has the same three limits (2a) | Codex 280: fat at least 99.8%, water at most 0.1% (4) |
+| Standard met | EU definition: fat 80% to below 90%, water at most 16%, dry non-fat milk material at most 2% (1). Codex CXS 279: fat at least 80%, with no upper fat limit stated; water at most 16%, milk solids-not-fat at most 2% (2a) | Codex 280: fat at least 99.8%, water at most 0.1% (4) |
 | Neighbouring grade | Unsalted butter: needs its own water and solids target | "Butteroil" and "milkfat": fat at least 99.6% (4) |
 
 The water target is only 0.1 percentage points below the limit, so moisture control decides whether a batch complies.
@@ -187,9 +187,11 @@ Shares are *calculated*; added salt is not counted as milk dry matter.
 
 ## Reference plants and scale
 
-**FrieslandCampina Lochem (Netherlands)** is the proposed reference site. Its permit maxima, set for 2014–2017, were **130 kt/a of butter and 60 kt/a of butter oil**, next to milk powders (6, p. 52).
+**FrieslandCampina Lochem (Netherlands)** is the proposed reference site. The source lists **permitted maximum capacities of 130 kt/a of butter and 60 kt/a of butter oil**, next to milk powders. They rest on the maximum input expected for 2014–2017 (6, p. 52). They are **not production figures**: actual butter and butter oil output is **OPEN**.
 
-- These two products hold about 165 kt/a of fat. The 1.2 Mt/a of milk listed for the site holds only 47 kt/a at 3.9% fat (*calculated*). Most of the fat therefore arrives as cream, and the site is **not a raw-milk-to-butter plant**.
+- **Fat at the permit maxima** (*calculated*). If both products ran at their maxima, they would hold about 165 kt/a of fat, at 81% and 99.8% fat. The source puts the site's milk at about 1.2 Mt/a, from a 2018 company share. That milk would hold 47 kt/a at 3.9% fat (**ASSUMED** for this site).
+- **Cream supply is conditional.** Only if output came near those maxima would most of the fat have to arrive as cream or another fat-rich feed. At lower output the share would be smaller.
+- **Site evidence.** The same page reports that the site takes 55% of the company's cream, and 0.3 Mt/a of cream and other milk products together, citing the 2014 permit application. This supports that cream is received. It gives neither the cream tonnage alone nor its fat content, so the split of fat between milk and cream is **OPEN**.
 - Butter from Den Bosch moved there in 2025, and new capacity opened in June 2026 (11). The present capacity is **OPEN**.
 
 **Valio Seinäjoki (Finland)**, named in #765, makes all Valio butters and has a separate fat plant. The site makes about 130 kt/a of fresh products, powders and fats together (12). **No butter or AMF split is published there.** The EUR 70 million programme describes a powder tower, a washing centre and a laboratory, not a butter line.
