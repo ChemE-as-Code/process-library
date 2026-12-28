@@ -4,7 +4,7 @@ Discovery brief for [#2038](https://github.com/ChemE-as-Code/process-library/iss
 
 **Proposed reference:** coal-gasification quench condensate with 15,800 ppm phenol, extracted countercurrently with methyl isobutyl ketone (MIBK). The extract is distilled to crude phenol and recycled solvent, and a vacuum steam stripper recovers the MIBK dissolved in the raffinate.
 
-Numbers in brackets refer to the source register. **ASSUMED** marks an estimate, *calculated* marks our own arithmetic, and **OPEN** marks a value without a usable source. ppm and percentages are by mass. K is the mass fraction of a solute in the organic phase divided by that in the aqueous phase.
+Numbers in brackets refer to the source register. **ASSUMED** marks an estimate, *calculated* marks our own arithmetic, and **OPEN** marks a value without a usable source. For liquid streams, ppm and percentage compositions are by mass. Airborne exposure limits are by volume and are written ppmv. K is the mass fraction of a solute in the organic phase divided by that in the aqueous phase.
 
 ## Reference wastewater
 
@@ -188,7 +188,7 @@ No entry in `coverage.yaml`, `processes/` or `lci/mappings.yaml` recovers phenol
 
 ## Hazards and residues
 
-**Not assessed.** US workplace limits (8-hour averages) are 5 ppm phenol with a skin notation, 100 ppm MIBK and 500 ppm DIPE (11). Spent MIBK and the still bottoms from recovering it can fall under US hazardous-waste code F003 (12); whether that covers this crude or its residue is **OPEN**. Flammable vapour in the vacuum system, air ingress, peroxide formation in DIPE and skin contact with phenol need a hazard review before any design.
+**Not assessed.** US workplace limits for vapour in air (8-hour averages) are 5 ppmv phenol with a skin notation, 100 ppmv MIBK and 500 ppmv DIPE (11). Table Z-1, footnote (a), defines these as parts per million by volume at 25 °C and 760 torr. Spent MIBK and the still bottoms from recovering it can fall under US hazardous-waste code F003 (12); whether that covers this crude or its residue is **OPEN**. Flammable vapour in the vacuum system, air ingress, peroxide formation in DIPE and skin contact with phenol need a hazard review before any design.
 
 ## Source register
 
@@ -204,7 +204,7 @@ No entry in `coverage.yaml`, `processes/` or `lci/mappings.yaml` recovers phenol
 | 8 | [Commission Implementing Decision 2012/135/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012D0135), iron and steel BAT conclusions | BAT 55 and 56 | EUR-Lex reuse terms |
 | 9 | [40 CFR 414.91](https://www.ecfr.gov/current/title-40/section-414.91) | Phenol row of the table | US federal regulation, public domain |
 | 10 | Aneja, [US 4,374,283](https://patents.google.com/patent/US4374283A/en), 1983 | In full | US patent; facts only |
-| 11 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000) | Table Z-1 | US federal regulation, public domain |
+| 11 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000) | Table Z-1, with footnote (a) for the volume basis | US federal regulation, public domain |
 | 12 | [40 CFR 261.31](https://www.ecfr.gov/current/title-40/section-261.31) | F003 entry | US federal regulation, public domain |
 | 13 | [NIST Chemistry WebBook, SRD 69, MIBK](https://webbook.nist.gov/cgi/cbook.cgi?ID=C108101&Units=SI&Mask=4). It attributes the 308 K and 323 K values to Svoboda, Kubes et al. (1992) and the 389.4 K value to Majer and Svoboda (1985) | Enthalpy of vaporization table; the underlying works were not read | Free to read, US Department of Commerce copyright; three single values, facts only |
 
