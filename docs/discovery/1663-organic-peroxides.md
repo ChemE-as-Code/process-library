@@ -31,14 +31,26 @@ first because its feed, tert-butyl hydroperoxide, has no library process.
 | Diacyl peroxide | BPO from benzoyl chloride, H2O2 and NaOH | batch recipe, 98.5 % yield [1] | **reference** |
 | Diacyl peroxide | dilauroyl peroxide from lauroyl chloride, same chemistry | continuous, 10–15 °C, 20–25 min residence [3] | variant with similar equipment; lauroyl chloride needs a source |
 | Diacyl, phlegmatised | BPO formed with dicyclohexyl phthalate already in the vessel | 52 % BPO powder, dried in air at 35 °C [4] | first formulation variant |
-| Hydroperoxide | tert-butyl hydroperoxide from isobutane and oxygen, or from tert-butanol, H2O2 and sulfuric acid | routes described in [5] and [6] | needed first for the di-tert-butyl, peroxyester and peroxyketal rows |
+| Hydroperoxide | tert-butyl hydroperoxide from isobutane and oxygen, or from tert-butanol, H2O2 and sulfuric acid | routes described in [5] and [6] | needed first for the di-tert-butyl, peroxyester, monoperoxycarbonate and peroxyketal rows |
 | Hydroperoxide | cumene hydroperoxide from cumene and air | an intermediate in `acetone-1` | reuse that section; no second oxidation model |
 | Dialkyl peroxide | di-tert-butyl peroxide from tert-butyl hydroperoxide and tert-butanol, acid catalysed | route described in [5] | **second model** |
 | Dialkyl peroxide | dicumyl peroxide from cumene hydroperoxide and cumyl alcohol | 30 °C with perchloric acid and a drying agent [7] | variant linked to `acetone-1` |
 | Peroxyester | tert-butyl peroxybenzoate from the hydroperoxide, benzoyl chloride and KOH | 10–20 °C, 99.2 % yield at laboratory scale [8] | variant; shares benzoyl chloride |
 | Peroxyketal | 1,1-di(tert-butylperoxy)cyclohexane from cyclohexanone and the hydroperoxide | water removed with ethylbenzene at 50–60 °C under vacuum [9] | variant; different separation train |
+| Monoperoxycarbonate | tert-butylperoxy 2-ethylhexyl carbonate from the hydroperoxide, 2-ethylhexyl chloroformate and NaOH or KOH | hydroperoxide salt formed first, then the chloroformate at 10–50 °C for 1–6 h, no solvent [17] | variant next to the peroxyester; the chloroformate needs a source |
 | Peroxydicarbonate | di(4-tert-butylcyclohexyl) peroxydicarbonate from the chloroformate, H2O2 and NaOH | about 40 °C batch [10] | separate brief; needs cold storage |
 | Ketone peroxide | methyl ethyl ketone peroxide from the ketone, H2O2 and acid in a phthalate diluent | 38 °C for 30 min with a heteropolyacid; sulfuric acid is the usual catalyst [11] | separate brief; the product is a blend of species |
+
+**Monoperoxycarbonates are not peroxydicarbonates.** They differ in three ways:
+
+- **Structure.** A monoperoxycarbonate, R–O–CO–O–O–R′, has one carbonate group and an alkyl group on
+  the other side of the peroxide bond. A peroxydicarbonate, R–O–CO–O–O–CO–O–R, has a carbonate group
+  on both sides.
+- **Feeds.** The first takes one chloroformate per alkyl hydroperoxide [17]. The second takes two
+  chloroformates per hydrogen peroxide.
+- **Cooling in transport.** With the same 2-ethylhexyl group, the US table lists the
+  monoperoxycarbonate at up to 100 % with no control temperature. It lists the peroxydicarbonate above
+  77 % with a control temperature of −20 °C [2].
 
 Peracetic acid is a peracid with its own process, `peracetic-acid-1`, and is out of scope.
 
@@ -224,3 +236,5 @@ Only facts are used, and no patent licence is implied.
 16. IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW),
     [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), entries C, H, O,
     Na and Cl. Open web table. Only the five values are used; the molar masses are our own sums.
+17. [CN102617432A](https://patents.google.com/patent/CN102617432A/en), Shangyu Shaofeng Chemical:
+    tert-butylperoxy 2-ethylhexyl carbonate. Abstract and steps b and c of the description.
