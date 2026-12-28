@@ -232,8 +232,9 @@ plant's permit record states vent-device design efficiencies and a facility emis
 carries no open licence
 (above), a site cap is not a per-tonne loss and a vent-device efficiency is not a loop recovery in
 any case, so **nothing from it is carried**. One published process simulation does report a
-column recovery, for ethanol, at about 1/500 of a commercial line and on a vegetable-oil-wastewater
-medium [19, p. 131]; it is published under CC BY-NC-ND 4.0, whose NonCommercial and NoDerivatives
+column recovery, for ethanol rather than isopropanol and on a vegetable-oil-wastewater medium
+[19, p. 131] — its scale is not restated here, because the capacity it models is one of that
+paper's figures; it is published under CC BY-NC-ND 4.0, whose NonCommercial and NoDerivatives
 terms are incompatible with this library's CC BY 4.0, so **its result is not reproduced or relied
 on here and the recovery stays OPEN** (see the source register). At the circulating inventories
 above, every 1 % of loss is 320–530 kg of isopropanol per tonne of product, so this number governs
@@ -242,8 +243,8 @@ the inventory. **It must be sourced or measured before any LCI is published.**
 ## Operations for the first flowsheet
 
 1. **Medium preparation and sterilisation.** Glucose syrup, an organic or inorganic nitrogen
-   source and mineral salts. Worked compositions: glucose 58 g/L with peptone 2, KH₂PO₄ 2 and
-   MgSO₄·7H₂O 0.5 g/L [8, col. 11, ln. 11–17]; dextrose 3.0 % with disodium phosphate,
+   source and mineral salts. Worked compositions: glucose 58 g/L with polypeptone 2, KH₂PO₄ 2
+   and MgSO₄·7H₂O 0.5 g/L [8, col. 5, ln. 23–29]; dextrose 3.0 % with disodium phosphate,
    ammonium nitrate, magnesium sulfate, a soy protein and trace metals [5, col. 9, ln. 42–50];
    1–5 wt% carbohydrate with 0.07–0.25 wt% inorganic nitrogen, magnesium, citrate, chelated
    calcium and trace iron [6, col. 4, ln. 64 – col. 5, ln. 23]. The highest yields are reported
@@ -325,10 +326,11 @@ above. Until a source is read, model only the food grade.
 ## Mass balance per tonne of product (our arithmetic)
 
 Basis as above: 1 t of product, **ASSUMED** 10 wt% water, so 900 kg of gum solids; beer at
-30 g/L [9]; yield **0.60 g of gum per g of glucose consumed**, derived by us from a worked
-fermentation that reports gum, cells and residual glucose together — 34.6 g/L of gum and 0.8 g/L
-of residual glucose from 58 g/L charged [8, Table 11, Ex. 13]; residual glucose **ASSUMED**
-1 g/L.
+30 g/L [9, col. 7, ln. 15–20]; yield **0.60 g of gum per g of glucose consumed**, derived by us
+from a worked fermentation that reports gum, cells and residual glucose together — 34.6 g/L of
+gum and 0.8 g/L of residual glucose, on a medium charging 58 g/L of glucose
+[8, col. 12, ln. 5–8 and ln. 11–17 for Example 13 and its medium; Table 11, which runs from
+col. 12, ln. 57 to col. 13, ln. 27, for the result]; residual glucose **ASSUMED** 1 g/L.
 
 | In (across the battery limits) | kg | Out (across the battery limits) | kg |
 | --- | ---: | --- | ---: |
@@ -385,7 +387,7 @@ is a separate change with its own review — but it shows where it is wrong:
 
 | Row | Tier-0 estimate | This brief |
 | --- | --- | --- |
-| Glucose | 1.82 kg/kg (yield 0.55) | 1.70 kg/kg of gum solids, derived from [8] |
+| Glucose | 1.82 kg/kg (yield 0.55) | 1.70 kg/kg of gum solids, derived from [8, Table 11, col. 12, ln. 57 – col. 13, ln. 27] |
 | Isopropanol circulating | 2.5 kg/kg | **32–53 kg/kg** undiluted, from [9, 10]; **139–279 kg/kg** on the diluted route of [1] |
 | Isopropanol make-up | 0.075 kg/kg at 97 % recovery | 0.32–0.53 kg/kg per 1 % of loss; recovery **OPEN** |
 | Steam heat | 5 kWh/kg | our stills estimate alone is 18–28 kWh/kg; no publishable plant figure |
@@ -441,7 +443,9 @@ re-derive.
    conventional practice, used here for the dryer load of a modern line.
 3. **Beer titre of 30 g/L** comes from a 2,000 L worked example [9, col. 7, ln. 15–20], not a
    plant.
-4. **Yield of 0.60 g/g** is our arithmetic on one table of 30 L fermentations [8].
+4. **Yield of 0.60 g/g** is our arithmetic on one column of one table of 30 L fermentations
+   [8, Table 11, col. 12, ln. 57 – col. 13, ln. 27], and the glucose charged comes from the
+   medium of that example [8, col. 12, ln. 11–17].
 5. **Capacity and location** are planning assumptions, and the plant derivation that used to
    bracket them has been withdrawn on licence grounds. The stills bottoms are equated with the
    beer water by the balance alone, which holds only while no other water enters the loop: a wet
@@ -534,7 +538,7 @@ the column, because headings, tables and blank lines are numbered too.
 | 5 | [US 4,375,512](https://patents.google.com/patent/US4375512A/en), Merck, 1983 | Columns 9–11 read from the PDF. 3 % dextrose medium; 28–33 °C; 0.2–1.0 vvm; pH 6.0–7.5 on KOH; pasteurisation 75 °C/15 min; drying and milling. | Patent note |
 | 6 | [US 4,119,546](https://patents.google.com/patent/US4119546A/en), Pfizer, 1978 | Columns 4–7 read from the PDF. 1–5 wt% carbohydrate; nitrogen, magnesium, citrate and trace metals; sulfite oxidation value 1.5–3.5 mmol O₂/(L·min); 30–96 h; broth ≥4,000 cP. | Patent note |
 | 7 | [US 4,407,951](https://patents.google.com/patent/US4407951A/en), Standard Oil (Indiana), 1983 | Columns 7–9 read from the PDF. Operating window including 0.1–2 vvm (preferably 0.5–1); continuous operation at 0.18–0.80 wt% gum — the evidence that continuous is not the commercial route. | Patent note |
-| 8 | [US 5,595,892](https://patents.google.com/patent/US5595892A/en), Shin-Etsu, 1997 | Example 1 and Table 11 read from the PDF. Medium, 30 °C, pH 6.5–7.0, 48 h; gum, cells and residual glucose together, from which we derive 0.51–0.70 g/g (0.60 at Ex. 13). | Patent note |
+| 8 | [US 5,595,892](https://patents.google.com/patent/US5595892A/en), Shin-Etsu, 1997 | Columns 5, 11, 12 and 13 read from the PDF. Example 1: the two media, the production one charging 58 g/L of glucose with polypeptone 2, KH₂PO₄ 2 and MgSO₄·7H₂O 0.5 g/L (col. 5, ln. 23–29), cultured in a 30 L fermenter at pH 6.5–7.0 and 30 °C for two days (col. 5, ln. 31–36). Example 13 repeats it with another strain on Media 2, which also charges 58 g/L of glucose (col. 12, ln. 5–8 and ln. 11–17). Its result is one column of **Table 11, which runs from col. 12, ln. 57 to col. 13, ln. 27**: 48 h, 34.6 g/L of gum, 2.1 g/L of cells, 0.8 g/L of residual glucose. The rows of a patent table are set tighter than the numbered line grid of the column, so the table is located here by the lines its heading and its end fall on and the value by its row and column heading, not by a line number. From its columns we derive 0.51–0.70 g of gum per g of glucose consumed, 0.60 at Example 13. | Patent note |
 | 9 | [US 6,194,564 B1](https://patents.google.com/patent/US6194564B1/en), Shin-Etsu, 2001 | Columns 3, 4, 7, 8 read from the PDF, line numbers taken from the printed margin markers of the scan. Testing Example 1: a 2,000 L fermentation at 30 g/L (col. 7, ln. 15–20); 70 °C for 30 min, then **480 L of beer with 720 L of aqueous isopropanol of 15 wt% water** (col. 7, ln. 31–35) — the 1.5 vol/vol and the 85 wt% strength that the water balance above rests on; press to 60 then 45 wt% liquid (col. 7, ln. 46–58); vacuum drying 40–65 °C at 40–100 torr for 3.5 h (col. 7, ln. 65 – col. 8, ln. 2); drying not above 80 °C (col. 4, ln. 16–20), with a comparative example dried above 85 °C whose grains would not dissolve in brine (col. 8, ln. 41–53). | Patent note |
 | 10 | [US 6,139,895](https://patents.google.com/patent/US6139895A/en), Monsanto, 2000 | Columns 2 and 5 read from the PDF. Beer normally 10–150 g/L and heat treatment 50–100 °C for 5–60 min (col. 2, ln. 38–42); a named plant's in-line example at about 110 °C for 30 s (col. 5, ln. 44–47) and 2.5 volumes of a solution of about 85 wt% isopropanol (col. 5, ln. 48–51); dried to 87–93 % solids and milled through 40 mesh (col. 5, ln. 52–55). | Patent note |
 | 11 | [US 5,493,015](https://patents.google.com/patent/US5493015A/en), Shin-Etsu, 1996 | **Columns 1 and 2 read from the PDF on 2026-12-28**, replacing an earlier reading of the Google Patents page. Conventional practice is 1 to 3 times the volume of the broth in isopropanol (col. 1, ln. 29–32); the used isopropanol can be recovered and purified by distillation (col. 2, ln. 31–33) — stated without any recovery figure. | Patent note |
@@ -552,7 +556,7 @@ the column, because headings, tables and blank lines are numbered too.
 | Key | Source | Read status and use | Reuse basis |
 | --- | --- | --- | --- |
 | 15 | [Oklahoma DEQ Permit Memorandum 2016-1240-C (M-2)](https://applications.deq.ok.gov/permitspublic/storedpermits/6915.pdf), CP Kelco Okmulgee, dated 5 November 2020, 61 pp. | Pages 1–3 and 10–17 read from the PDF. Used **only** for the qualitative description of the site: the unit sequence and the closed alcohol distillation system (p. 2), alcohol-recovery devices on the dryer and tank-farm vents (pp. 1, 3), and the anaerobic plus biological effluent treatment (pp. 2, 12). Its alcohol throughputs, tankage, stills-wastewater rate, boiler gas and VOC inventory are **not carried**: the derivations an earlier version of this brief made from them (plant alcohol:water ratio, site capacity, site fuel per tonne, dryer vent load) have been withdrawn and the quantities marked **OPEN**. | A state environmental agency's permitting record, public under the Oklahoma Uniform Environmental Permitting Act but offered under **no licence**: the agency's pages and the state portal carry a bare "Copyright ©State of Oklahoma" footer and no terms of use, open-data licence or reuse statement (deq.ok.gov → oklahoma.gov/deq.html, oklahoma.gov/about/policy-disclaimers.html, oklahoma.gov/about/copyright-and-protection-acts.html and data.ok.gov, all checked 2026-12-28). Reuse permission could not be established, so under the rule above it **may not supply a figure**: nothing is reproduced and no quantity here rests on it |
-| 19 | Bajić, Vučurović, Dodić, Rončević, Grahovac and Dodić (2018), *The biotechnological production of xanthan on vegetable oil industry wastewaters. Part II: Kinetic modelling and process simulation*, *Chem. Ind. Chem. Eng. Q.* **24**(2) 127–137, [10.2298/CICEQ170310004B](https://doi.org/10.2298/CICEQ170310004B) | **The publisher's PDF was opened on 2026-12-28** and the relevant passage located at **p. 131**, in the process-simulation section: it reports a single-column ethanol recovery for reuse in the precipitation, within a SuperPro Designer model of a pilot-scale plant precipitating with ethanol on a vegetable-oil-wastewater medium. **The reported recovery, the column's dimensions, the modelled capacity and the solvent strength are deliberately not repeated here** — only the fact that such a figure exists, so a reader with the licence to use it can find it. | **CC BY-NC-ND 4.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28); the PDF itself carries no licence statement, neither the journal nor the DOISerbia article page states one, and the article has no PMC copy — the NCBI PMC ID converter answers "Identifier not found in PMC" for the DOI (checked 2026-12-28) — so there is no Europe PMC permissions statement to check against Crossref. NonCommercial and NoDerivatives are both incompatible with CC BY 4.0, so **nothing from it is quoted, adapted or relied on**, and the loop recovery stays **OPEN** |
+| 19 | Bajić, Vučurović, Dodić, Rončević, Grahovac and Dodić (2018), *The biotechnological production of xanthan on vegetable oil industry wastewaters. Part II: Kinetic modelling and process simulation*, *Chem. Ind. Chem. Eng. Q.* **24**(2) 127–137, [10.2298/CICEQ170310004B](https://doi.org/10.2298/CICEQ170310004B) | **The publisher's PDF was opened on 2026-12-28** and the relevant passage located at **p. 131**, in the process-simulation section: it reports a single-column ethanol recovery for reuse in the precipitation, within a SuperPro Designer model of a pilot-scale plant precipitating with ethanol on a vegetable-oil-wastewater medium. **The reported recovery, the column's dimensions, the modelled capacity and the solvent strength are deliberately not repeated here** — only the fact that such a figure exists, so a reader with the licence to use it can find it. An earlier version of this brief compared the modelled capacity with a commercial line as a ratio; that ratio is derived from the paper's own figure, so it too has been withdrawn. | **CC BY-NC-ND 4.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28); the PDF itself carries no licence statement, neither the journal nor the DOISerbia article page states one, and the article has no PMC copy — the NCBI PMC ID converter answers "Identifier not found in PMC" for the DOI (checked 2026-12-28) — so there is no Europe PMC permissions statement to check against Crossref. NonCommercial and NoDerivatives are both incompatible with CC BY 4.0, so **nothing from it is quoted, adapted or relied on**, and the loop recovery stays **OPEN** |
 | 21 | [Kirk-Othmer, commercial gums](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2); [Ullmann's, Polysaccharides §11](https://doi.org/10.1002/14356007.a21_a25.pub2) | **Not accessed.** Known only through the summaries in #713. Pointers for a reader with access; no number in this brief comes from either. | © Wiley, all rights reserved |
 | 22 | [CP Kelco, Plant Information — Okmulgee](https://www.cpkelco.com/wp-content/uploads/2020/09/CPK_Website_Okmulgee-Plant-Information-Sheet_10-2020.pdf), PLD-03, 17 September 2020 | Reported by the sourcing pass. Used only for the step sequence (fermentation, precipitation, drying, milling, packaging), the two products of the site and the 1977 commissioning. No quantity in it is used. | © CP Kelco, all rights reserved. Vendor literature: nothing reproduced, and no figure here rests on it |
 | 23 | Fufeng Group Limited (HKEX 0546) and the other Chinese producers, annual reports | Reported by the sourcing pass as a nameplate capacity for scale context. **Its figures have been withdrawn from this brief**: a listed company's annual report is published all rights reserved, so under the rule above it may not supply a number, and the capacity of a current plant is **OPEN**. Named only so a reader knows where such figures are published. | © the issuer, all rights reserved; nothing reproduced and no figure here rests on it |
