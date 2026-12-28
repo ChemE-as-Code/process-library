@@ -224,9 +224,14 @@ laboratory mixture warmed by 26 °C in an hour without a catalyst and by 46 °C 
 | Zinc oxide | No entry in `coverage.yaml` or `lci/`. It would become a gap of the new process |
 
 **Do the grades match?** Partly. The formula is that of the stand-in in `lubricants-1`, which is the
-bis(di-octyl) salt. The paper behind that formulation states 9.0 wt% zinc and 8.2 wt% phosphorus
-for a mixed-alkyl product, against 9.3 and 7.8 here. At equal phosphorus, the oil would need about
-5 % more of this grade. If the real additive contains oil or lighter alcohols, its burden per kg differs.
+bis(di-octyl) salt. The paper behind that formulation used a salt of mixed primary and secondary
+alcohols with 9.0 % zinc and 8.2 % phosphorus [11, Table 2, p. 2], against 9.27 and 7.83 wt% here. Its
+phosphorus is above the 8.02 wt% of the pure dioctyl salt, so its alkyl groups must be lighter on
+average (calculated), and its burden per kg will differ.
+
+At equal phosphorus, the oil would need 8.2 / 7.83 = 1.047 times as much of this grade, about 5 % more:
+0.47 instead of 0.45 wt% [11, Table 3, p. 2, blend F-0] (calculated). This matches phosphorus only; equal
+wear protection is not shown.
 
 **Data needed to close the gap**, per kg of product: the three feeds above, zinc oxide with its own
 dataset, steam, electricity, cooling and nitrogen, chemicals and purge of the sulfur unit, emissions
@@ -313,3 +318,10 @@ in our own words. Patents are free to read; no open content licence is assumed f
 10. [Phosphorus Compounds, Organic, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a19_545.pub2),
     pub2, Sections 11 and 12. Wiley, proprietary. Not opened for this brief; only the route summary in #1659
     was used, as a pointer. **No number here comes from it.**
+11. Gund, V. (2026), Performance Evaluation and Development of Hydraulic Oil Formulated with Re-Refined
+    Base Oil for Industrial Applications, *International Journal of Engineering Research & Technology*
+    15(10), paper IJERTV15IS101444, [doi:10.5281/zenodo.23877973](https://doi.org/10.5281/zenodo.23877973).
+    Open access. PDF downloaded from Zenodo; §§2.2–2.3 with Tables 2 and 3 (p. 2) read, the rest only
+    searched. The licence is stated inconsistently: CC BY 4.0 on every page of the PDF, CC BY-NC 4.0 in
+    the Zenodo record. Facts only are used, so neither is relied on. A single-author paper; the zinc and
+    phosphorus contents are listed as additive data, without a test method. It is SRC-1 of `lubricants-1`.
