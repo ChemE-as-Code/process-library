@@ -188,7 +188,9 @@ which the figure draws but does not subtract from the boiler supply.
 
 - Chinese mills in the 2008 survey used about 1,200 m³ on average. Dry regions or
   well-run mills used about 800 m³ [2, p. 25].
-- Single mulberry mills in that survey range from 480 to 2,540 m³ [2, pp. 28 and 30].
+- Single mulberry mills in that survey range from 158 to 2,540 m³ [2, pp. 28–30].
+  The reference mill's 447 m³ falls inside this range. The wild (tussah) silk mills on p. 31 are left out,
+  because they use a different cocoon.
 - National guidance from 2021 gives 400–700 m³ of wastewater [9, §4.1.2.1].
 - The current discharge standard sets a reference of 800 m³ [10, Table 2].
 
