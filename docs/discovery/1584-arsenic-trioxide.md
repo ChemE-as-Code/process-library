@@ -44,11 +44,11 @@ Arsenic is not made for its own sake. All of it is a by-product of copper, lead 
 4. Condense. The classical train is a cooling flue of brick chambers falling from 220 °C to 100 °C or less (S2), followed by a baghouse. S8 warns that slow cooling through **170–245 °C** forms glassy arsenic, which sticks and plugs the train (col. 3, lines 45–49), and proposes a vortex quench instead: the gas is pre-cooled to 300–350 °C (col. 5, lines 3–5) and held 1–3 s in the quench, leaving at 150 °C or below and preferably 130–145 °C (col. 5, lines 20–24). It reports a treated gas at 0.15–0.35 mg/m³ As and 16–20 mg/m³ dust (col. 3, lines 27–29) and an arsenic recovery of 99–99.99 % (col. 6, lines 36–42), from a smelter gas of 950–1100 °C carrying up to 10 g/m³ As (col. 4, lines 30–37). Whether the quench route or the kitchen route is taken changes the whole cooling duty and the condenser inventory.
 5. Send the cleaned, SO2-bearing gas to acid making (`sulfuric-acid-1` in the library) and the calcine back to the smelter.
 6. Refine the crude oxide by resublimation (S2) into refined As2O3; the non-volatile residue goes to stabilisation.
-7. **Variant:** vaporise refined As2O3 and reduce it over a hot coke or charcoal bed, condensing metallic arsenic in an airtight cooled chamber (S7).
+7. **Variant:** vaporise refined As2O3 and reduce it over a hot coke or charcoal bed, condensing metallic arsenic in an airtight cooled chamber (S7). Burn the off-gas, which is carbon monoxide, carbon dioxide or a mixture of the two.
 
 ## Balance per tonne of refined As2O3
 
-The balance covers the whole boundary of the section above: dust receipt, the pyrite addition, roasting, hot dedusting, condensation, the baghouse and resublimation refining. An idealised feed is needed, because S3 (col. 3, lines 8–11) states only four elements of its dust.
+The balance covers the dust receipt, the pyrite addition, roasting, hot dedusting, condensation, the baghouse and resublimation refining. It **stops at the refining residue, before stabilisation**, although stabilisation is inside the boundary of the section above: the fixation route is not chosen (open question 6), so its reagents and its residue mass cannot be put in a closed table yet. The refining residue and the stack stream are therefore the gate of this balance, not the final fate of their arsenic. An idealised feed is needed as well, because S3 (col. 3, lines 8–11) states only four elements of its dust.
 
 **ASSUMED feed composition** — arsenic entirely as the trioxide, the other metals as their common oxides, and the unanalysed remainder as an inert carrier that contains **neither oxygen nor sulfur**. That last point is a modelling choice, not a fact: a real dust carries sulfates and sulfides, and treating the remainder as inert is what lets the oxygen and sulfur balances below close on named compounds (see open question 1).
 
@@ -86,6 +86,8 @@ The 0.01 kg difference is the rounding of the entries. Element balances, in kg, 
 | S | 33.93 | 33.93 | all from the pyrite addition, all out as SO2 |
 | Fe | 71.11 | 71.11 | 41.56 from the dust and 29.55 from the pyrite, all to the calcine as Fe2O3 |
 
+**What stabilisation would add, when its route is chosen** (indicative, outside the table above): the arsenic to be fixed is the 23.19 kg in the refining residue per tonne of product, since the calcine's 41.10 kg returns to the smelter. At the Fe/As molar ratio of 2 that S5's scorodite case uses, that would be about 34.6 kg of iron as a ferric salt, and complete conversion of the arsenic to scorodite (FeAsO4·2H2O) would give about 71.4 kg of crystals, before the gypsum, the excess iron hydroxide and the neutralising lime that come with a real circuit. The iron and scorodite figures are ours and **ASSUMED**: they follow only from the stoichiometry and S5's ratio, and the route is still open. The 7.81 kg of arsenic that leaves with the stack gas is not stabilised at all, and the 41.10 kg in the calcine is the host smelter's problem again.
+
 Stream compositions, so the table can be checked: the **calcine** is 54.26 kg of unvolatilised As2O3, 620.15 ZnO, 161.28 CuO, 101.68 Fe2O3 (59.44 from the dust and 42.24 from the burnt pyrite) and 1193.63 inert; the **refining residue** is 30.62 kg As2O3 and 43.72 inert; the **product** is 990.00 kg As2O3 and 10.00 inert. Zinc and copper pass through unchanged — the reference route separates arsenic only, and recovering them is what the hydrometallurgical route in the comparison above would add.
 
 Intermediates, for sizing: 1030.93 kg of As2O3 vapour leaves the roaster per tonne of product, and 1074.34 kg of crude oxide (1020.62 kg As2O3 plus 53.72 kg of carried-over inert) is fed to refining. The calcine holds 1.93 wt% As, well above the 0.57 % of S5's laboratory case; if the roaster reached that figure the dust demand would fall by about 3 %.
@@ -94,7 +96,18 @@ Intermediates, for sizing: 1030.93 kg of As2O3 vapour leaves the roaster per ton
 
 ## Arsenic metal variant
 
-As2O3 + 3 C → 2 As + 3 CO, the reaction behind S7 (p. 1, lines 30–43). Stoichiometric bound per tonne of arsenic metal: **1320.32 kg** of As2O3 and **240.47 kg** of carbon in, **560.79 kg** of CO out; 1560.79 kg in and 1560.79 kg out. Arsenic closes at 1000.00 kg, oxygen at 320.32 kg (all of the oxide's oxygen leaving in the CO) and carbon at 240.47 kg; the variant carries no sulfur. With the 99 % refined oxide of the reference case, 1333.66 kg of product oxide is needed per tonne of metal. Real practice needs excess carbon and loses arsenic to the condenser vent and to the spent bed, and S7 gives no figure for either: the carbon demand and the metal yield are **open**. The carbon monoxide is a fuel and a hazard and has to be burnt; its arsenic content on leaving an imperfect condenser is unknown.
+S7 reduces vaporised arsenic oxide over hot carbon (p. 1, lines 30–43); the arsenic leaves as vapour and condenses as the metal, and the carbon leaves as an oxide.
+
+**Which carbon oxide forms is not settled by the source.** S7 names carbon *dioxide* as the gas produced, in saying that the arsenic formed is not re-oxidised by it (p. 1, lines 40–42), while a hot carbon bed normally returns carbon *monoxide*. No open source read for this brief gives the split for this reaction, so both ends are carried as **ASSUMED** bounds rather than one chosen stoichiometry; the real gas is a mixture set by the bed temperature and the carbon excess, and fixing it is part of the next deliverable.
+
+| Per tonne of arsenic metal | 2 As2O3 + 3 C → 4 As + 3 CO2 (S7's gas) | As2O3 + 3 C → 2 As + 3 CO (ASSUMED) |
+| --- | ---: | ---: |
+| As2O3 in, kg | 1320.32 | 1320.32 |
+| Carbon in, kg | 120.23 | 240.47 |
+| Gas out, kg | 440.56 (CO2) | 560.79 (CO) |
+| **Total in / out, kg** | **1440.56 / 1440.56** | **1560.79 / 1560.79** |
+
+Both close: arsenic at 1000.00 kg, oxygen at 320.32 kg (all of the oxide's oxygen leaving in the gas) and carbon at its feed value; the variant carries no sulfur. The carbon demand per tonne of metal therefore lies between **120.2 and 240.5 kg** on stoichiometry alone. With the 99 % refined oxide of the reference case, 1333.66 kg of product oxide is needed per tonne of metal either way. Real practice needs carbon beyond stoichiometry — S7 says most of its coke is burnt on the grate to vaporise the oxide, not to reduce it (p. 1, lines 92–99) — and loses arsenic to the condenser vent and to the spent bed; S7 gives no figure for either, so the carbon demand and the metal yield are **open**. The off-gas is a fuel and a hazard in the carbon monoxide case and has to be burnt; its arsenic content on leaving an imperfect condenser is unknown.
 
 ## Supply chain and library links
 
@@ -118,7 +131,7 @@ Neighbouring candidates whose off-gas or dust carries the same chemistry: [#852]
 - **Arsine is outside that limit, and is not the stricter number.** Arsine is excluded from the inorganic arsenic standard (S11, §1910.1018(b)) and appears in Table Z-1 at 0.05 ppm, 0.2 mg/m³ (S12) — in mass terms 200 µg/m³, twenty times the inorganic arsenic PEL, so arsenic monitoring neither covers arsine nor is conservative for it; arsine needs its own detection. S11 (Appendix A) notes that hydrogen can react with inorganic arsenic to form it. Any point where an acid or a reducing gas meets an arsenide — the wet routes, the spent reductant bed of the metal variant, wetted residues — is an arsine point.
 - **Glassy arsenic.** Slow cooling through 170–245 °C forms a sticky glassy deposit that plugs the condensation train (S8, col. 3, lines 45–49). A plugged train is both a production loss and an emission event.
 - **Waste classification.** In the United States a waste leaching 5.0 mg/L or more of arsenic by TCLP is hazardous waste D004, and discarded arsenic trioxide is listed waste P012 (S9). The stabilisation target is therefore a number, not a judgement.
-- **Carbon monoxide** in the metal variant, and **SO2** in the roaster gas.
+- **Carbon monoxide** wherever the metal variant's off-gas is monoxide rather than dioxide (the split is open, see above), and **SO2** in the roaster gas.
 - The historical record is the warning: the one United States plant closed in 1985 under the cost of air-quality compliance (S2, S4), not for lack of a market.
 
 ## Weakest numbers and open questions
@@ -128,10 +141,10 @@ Neighbouring candidates whose off-gas or dust carries the same chemistry: [#852]
 3. **Roaster conditions.** Temperature, atmosphere, residence time and the pyrite or galena addition rate for a *dust* feed are open; the El Indio figures (S5) are for a concentrate.
 4. **Energy.** No open figure was found for fuel, power or cooling per tonne, for either the roaster or the resublimation furnace. No property data were collected either: a model needs the vapour pressure of As4O6 and of elemental arsenic, which the sources read here do not give, so they must come from thermochemical tables.
 5. **Metal variant:** carbon demand, condenser temperature profile, yield and the arsenic left in the vent are all open (S7 gives none).
-6. **Residue fate.** Whether the arsenic that does not become product is stabilised as scorodite, as a Fe–As sludge or as calcium arsenate changes the reagent demand, the residue mass and the long-term release; S5 is explicit that scorodite stability claims are meaningless without their conditions.
+6. **Residue fate.** Whether the arsenic that does not become product is stabilised as scorodite, as a Fe–As sludge or as calcium arsenate changes the reagent demand, the residue mass and the long-term release; S5 is explicit that scorodite stability claims are meaningless without their conditions. This is why the balance stops at the refining residue, and the indicative scorodite figures there are not part of it.
 7. **Allocation** of the dust between waste treatment and by-product, which no number in this brief can settle.
 
-**Next deliverable:** a block flow diagram of the reference route with a gas-side energy balance over the roaster, the hot dedusting and the condensation train, plus a sourced dust analysis to replace the idealised feed. Accepting this brief and updating the Project fields remain with the maintainer. No automatic progression to 3D.
+**Next deliverable:** a block flow diagram of the reference route with a gas-side energy balance over the roaster, the hot dedusting and the condensation train, plus a sourced dust analysis to replace the idealised feed. Extending the mass balance over the chosen stabilisation step, and settling the carbon oxide split of the metal variant, belong to the same piece of work. Accepting this brief and updating the Project fields remain with the maintainer. No automatic progression to 3D.
 
 ## Source register
 
