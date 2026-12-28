@@ -1,6 +1,6 @@
 # Aromatic polysulfones (PSU, PES, PPSU)
 
-For [#1680](https://github.com/ChemE-as-Code/process-library/issues/1680), propose **unfilled bisphenol A polysulfone (PSU) powder**. A published preparation connects this grade to a specific salt removal and isolation sequence (1). No process ID is reserved. Maturity and review are unassessed. Grade, scale and boundary await agreement.
+For [#1680](https://github.com/ChemE-as-Code/process-library/issues/1680), propose **unfilled bisphenol A polysulfone (PSU) powder**. Example 1 documents PSU synthesis through salt filtration and DMSO removal (1). No process ID is reserved. Maturity and review are unassessed. Grade, scale and boundary await agreement.
 
 ## Route choice and variants
 
@@ -14,7 +14,19 @@ Use nucleophilic aromatic substitution to build the ether links. The common diha
 
 Share reaction accounting and solvent recovery concepts across grades. The carbonate case needs different gas handling and dehydration equipment. Exclude historical electrophilic polysulfonylation because branching complicates control of linear chain structure (2).
 
-For PSU, filter NaCl from the polymer solution and extract DMSO with water (1). **ASSUMED** finish by steam coagulation of the chlorobenzene solution, separation, washing and drying of the powder. Condense overheads, decant and return chlorobenzene. Concentrate and purify aqueous DMSO for return to the reactor. Keep devolatilising extrusion as an alternative for pellets pending thermal stability and residual solvent data.
+### PSU preparation and isolation
+
+Example 1 (1) provides laboratory starting points. Plant concentrations, temperatures and cycle times remain open.
+
+1. Form the bisphenolate with about 50 wt% aqueous NaOH. Dehydrate at about 120–140 °C, then strip excess chlorobenzene until the mixture reaches 155–160 °C.
+2. Add DCDPS in dry chlorobenzene and polymerise at about 160 °C for roughly 1 h. Above 160 °C the reaction accelerates sharply, risking solvent decomposition and gelation.
+3. Terminate chain growth with methyl chloride at about 120–160 °C. Cool and dilute with chlorobenzene to 20 wt% PSU before filtering out NaCl. Extract DMSO with water.
+
+For isolation, reference 1 disperses the chlorobenzene solution in water and coagulates the polymer with an aliphatic non-solvent (n-hexane at about 1:1 to chlorobenzene). Further hexane extraction precedes steam drying.
+
+**ASSUMED** departure from (1) — coagulate directly with steam to avoid a separate hexane recovery loop. Separate, wash and dry the powder. Confirm in pilot trials that steam coagulation gives acceptable particle size, filterability, polymer recovery and residual solvent after drying.
+
+Condense overheads, decant and return chlorobenzene. Concentrate and purify aqueous DMSO for return to the reactor. Keep devolatilising extrusion as an alternative for pellets pending thermal stability and residual solvent data.
 
 ## Overlap and interfaces
 
@@ -26,10 +38,10 @@ The issue comparison follows #1680's supplied scope. #1634 concerns upstream DMS
 
 | Item | Proposed basis | Evidence |
 | --- | --- | --- |
-| Product | 1 t dry PSU powder, no additives. Molar mass distribution, particle size, moisture, ash and residual solvent limits open | **ASSUMED** |
+| Product | 1 t dry PSU powder, no additives. Molar mass distribution, particle size, moisture, ash and final solvent limits open. Screen against the patent’s preferred residual solvent level below about 500 ppm | **ASSUMED** product basis, 1 for solvent target |
 | Scale and location | Batch operation in Europe, site, batch size, annual capacity and operating hours unset | **ASSUMED** |
-| Reactants | Dry solid BPA and DCDPS, pure for accounting. Aqueous NaOH of unspecified strength, counted as active base | **ASSUMED** |
-| Other inputs | Liquid DMSO and chlorobenzene makeup, nitrogen, steam and wash water. Purities and rates open | 1, **ASSUMED** utility selection |
+| Reactants | Dry solid BPA and DCDPS, pure for accounting. Aqueous NaOH counted as active base, about 50 wt% in the lab, plant strength open | 1, **ASSUMED** feed forms and purity |
+| Other inputs | Methyl chloride for end-capping, with closed collection and treatment of vents containing excess reagent. Liquid DMSO and chlorobenzene makeup, nitrogen, steam and wash water. Purities and rates open | 1, **ASSUMED** vent handling and utilities |
 | Gate | Feed receipt through reaction, filtration, solvent recovery and powder drying. Include brine, wastewater, still bottoms and vent losses at exit. Exclude upstream synthesis, external treatment, pelletising, packaging and use | **ASSUMED** |
 
 ## Ideal balance per tonne
@@ -53,8 +65,8 @@ Residual = 1345.537 − 1345.536 = **+0.001 kg/t** after rounding, zero before r
 
 ## Evidence needed before simulation
 
-- Obtain monomer assays, allowable water before DCDPS addition, end-capping reagent and dose, functional group conversion per batch and overall, hydrolysis selectivity and measured molar mass distribution.
-- Establish stirred reactor temperature, pressure, cycle time, kinetics, viscosity and heat removal versus solids content. Review inerting, solvent exposure, relief and materials compatibility with caustic and wet chlorides.
+- Obtain monomer assays, allowable water before DCDPS addition, functional group conversion per batch and overall, hydrolysis selectivity and measured molar mass distribution. Determine methyl chloride dose, excess and effect on molar mass.
+- Establish plant-scale stirred reactor temperature, pressure, cycle time, kinetics, viscosity and heat removal versus solids content. Review inerting, solvent exposure, relief and materials compatibility with caustic and wet chlorides.
 - Fit an activity-coefficient model such as NRTL to measured water–DMSO–chlorobenzene vapour and liquid equilibria. Verify salt effects, polymer precipitation, filter retention, salt wash demand, solvent recovery and purge composition.
 - Measure steam and fuel for recovery and drying, cooling loads and electricity for agitation, pumping and solids handling per tonne. No plant consumption benchmark established.
 
@@ -62,6 +74,6 @@ After review, prepare a PSU block flow diagram with separate solvent loops and w
 
 ## References
 
-1. [US 3,933,764 A, Coagulative recovery of polysulfone resins from solutions thereof](https://patents.google.com/patent/US3933764A/en), experimental preparation of BPA polysulfone and workup. Public patent excerpts reviewed for qualitative sequence only. No recipe values or drawings reused.
+1. [US 3,933,764 A, Coagulative recovery of polysulfone resins from solutions thereof](https://patents.google.com/patent/US3933764A/en), Example 1 for laboratory conditions, termination and workup. The recovery description and example support hexane coagulation and steam drying. The preferred residual solvent target is a screening value.
 2. [Ullmann’s, Polymers, High-Temperature, pub3](https://doi.org/10.1002/14356007.a21_449.pub3), §4, pp. 15–18, especially §4.1, pp. 16–17. Scope pointer from the issue author's reading. Licensed chapter not independently reviewed or used for numerical inputs.
 3. Library data (CC BY 4.0), [methanesulfonic acid, ideal reaction check](1635-methanesulfonic-acid.md#ideal-reaction-check) and [hexacyanoferrates, atomic weight calculation](1446-hexacyanoferrates.md). Local arithmetic conventions reviewed. Rounded kg/kmol used here are C 12.011, H 1.008, O 15.999, S 32.06, Cl 35.45 and Na 22.990. Stream quantities calculated here.
