@@ -56,8 +56,9 @@ specification, because the whole balance below follows from them.
 
 **Answer: four operations exist only for the low-acyl grade — hot-alkali deacylation of the beer,
 acid neutralisation, clarifying filtration and filter-aid handling — and three more are *sized*
-differently by the grade: the fermentation (about 20 % more broth per tonne sold), the alcohol
-loop (in proportion to that broth), and the effluent (which carries the neutralisation salt).
+differently by the grade: the fermentation (15 % more broth per tonne sold), the alcohol
+loop (in proportion to that broth), and the effluent (which carries the saponified acyl groups as
+potassium salts, and the neutralisation salt).
 Drying and milling are unchanged. The one operation the native route needs and the low-acyl route
 does not is a separate pasteurisation, because the alkali step already does that duty.**
 
@@ -67,9 +68,9 @@ does not is a separate pasteurisation, because the alkali step already does that
 | Neutralisation | Required, to pH 3.5–9, preferably 4–7, with sulfuric acid [3, col. 7, ln. 32–35]; worked at pH 7 with dilute H₂SO₄ [1, col. 9, ln. 25] | Not required | The gum must not be precipitated from strong alkali |
 | Clarification | Practicable: hot filtration with a filter aid, 10 g/L dosed [1, col. 9, ln. 26–31] | Possible but not part of the direct route | The alkali lyses the cells, which is what makes the broth filterable to a clear gum [3, col. 2, ln. 25–29] |
 | Precipitation | Must follow the filtration **immediately** to prevent gelation [1, col. 9, ln. 33–34] | Follows pasteurisation directly, and the heat treatment is what makes good fibres form [1, col. 8, ln. 57–62] | A low-acyl filtrate sets as it cools; a native beer that has not been heat-thinned gives poor fibre |
-| Fermentation size | ~20 % more broth and sugar per tonne sold (below) | Reference | The acyl groups removed are 15–18 % of the native polymer mass [3, col. 3, ln. 33–34] |
-| Alcohol loop | Scales with the broth: ~126–167 t of isopropanol per tonne of product | ~105–139 t on the same ratios | 2 volumes of 99 % IPA [1, col. 8, ln. 62; 2, col. 9, ln. 65–66] or 3 volumes of the constant-boiling mixture [3, col. 8, ln. 57–58] per volume of beer |
-| Effluent | Carries the neutralisation salt and the spent filter cake | Carries no added salt and no cake | From the KOH/H₂SO₄ pair below |
+| Fermentation size | **15 % more** broth and sugar per tonne sold (76.9 against 66.7 m³, below) | Reference | The chain loses 13.3 % of its mass when the esters are saponified (below) |
+| Alcohol loop | Scales with the broth: 120–161 t of isopropanol per tonne of product | 104–139 t on the same ratios | 2 volumes of 99 % IPA [1, col. 8, ln. 62; 2, col. 9, ln. 65–66] or 3 volumes of the constant-boiling mixture [3, col. 8, ln. 57–58] per volume of beer |
+| Effluent | Carries 276 kg of potassium glycerate and acetate per tonne of product, the neutralisation salt (quantity **OPEN**) and the spent filter cake | Carries none of the three | From the saponification stoichiometry and the acid that follows it, below |
 | Product nitrogen | 0.42 % N on a deacetylated, **clarified** sample [2, col. 8, ln. 5] | 2.67 % N on a deacetylated but **unclarified** sample [2, col. 7, ln. 50] — the nearest proxy read for a route that does not filter, against an EU limit of 3 % [7] | Unremoved cells report to the product |
 | Drying, milling | Unchanged | Unchanged | — |
 
@@ -88,51 +89,105 @@ clarification, not deacylation. **OPEN:** the nitrogen of a *native*, unclarifie
 Basis: **1 t of dry, milled low-acyl gum at an ASSUMED 10 wt% water** (the EU loss-on-drying limit
 is 15 % [7]), so 900 kg of gum solids. Chain of reasoning, each step with its source:
 
-1. **Acyl loss.** The native polymer carries 15–18 wt% acyl [3, col. 3, ln. 33–34] and the low-acyl
-   product under 2 % [3, col. 3, ln. 35–36]. Taking 16.5 % as the mid-point and neglecting the
-   change in counter-ion mass, 900 kg of low-acyl solids needs **1,060–1,100 kg of native
-   polymer**; the balance below uses 1,080 kg.
-2. **Recovery.** **ASSUMED 90 %** of the polymer in the beer reaches the bag. No source read gives
-   a recovery; see §"Weakest numbers". So the beer must hold **1,200 kg of gum**.
+1. **Recovery.** **ASSUMED 90 %** of the deacylated polymer in the beer reaches the bag. No source
+   read gives a recovery; see §"Weakest numbers". So the deacylation must deliver **1,000 kg of
+   low-acyl polymer** in the beer, of which 100 kg stays in the mother liquor.
+2. **Acyl loss, by stoichiometry rather than by mass fraction.** Saponifying an ester takes the
+   acyl group off the chain and puts a hydrogen on it, so the chain loses (acyl − H), not the acyl
+   content as reported. At 12 % glycerate and 4.5 % acetate of the native polymer
+   [3, col. 3, ln. 33–34], read as the anions (glycerate 105.07, acetate 59.04 g/mol — an
+   **ASSUMED** reading of what "content" means), the chain keeps
+   1 − [0.12 × (89.07 − 1.01)/105.07 + 0.045 × (43.04 − 1.01)/59.04] = **86.7 %** of its mass. So
+   1,000 kg of low-acyl polymer comes from **1,153 kg of native polymer**; over the full
+   15–18 % acyl range the factor is 85.5–87.9 %, i.e. 1,138–1,170 kg. (An earlier version of this
+   brief subtracted the acyl content as a mass fraction, 15–18 %, which overstates the loss because
+   it drops the hydrogen that replaces the acyl group.)
 3. **Titre.** 1.5 wt% of gum in the beer, the average reported for 20 L and 70 L fermenters on a
-   3 % glucose medium [1, col. 8, ln. 63–64], i.e. 15 g/L. The beer is therefore **80 m³ per tonne
-   of product** (beer density **ASSUMED** 1.0 kg/L).
-4. **Sugar.** The medium charges 3.0 % glucose [1, col. 8, ln. 37], so 2,400 kg per tonne of
+   3 % glucose medium [1, col. 8, ln. 63–64], i.e. 15 g/L, taken as **native** gum because the
+   patent measures the beer before any deacylation. The beer is therefore **76.9 m³ per tonne of
+   product** (beer density **ASSUMED** 1.0 kg/L).
+4. **Sugar.** The medium charges 3.0 % glucose [1, col. 8, ln. 37], so **2,306 kg** per tonne of
    product. This is self-consistent with the patent's own statement of about 50 % conversion
-   efficiency [1, col. 5, ln. 36–37]: 1,200 kg of gum from 2,400 kg of glucose is exactly 0.50 g/g,
-   which is why the balance closes on sugar rather than testing it.
+   efficiency [1, col. 5, ln. 36–37]: 1,153 kg of native gum from 2,306 kg of glucose is exactly
+   0.50 g/g, so the sugar line is a consequence of the titre, not an independent check of it.
+5. **Medium solids other than sugar.** The worked medium charges about 4.0 g/L outside the glucose
+   — 0.9 g/L ammonium nitrate, 2 g/L corn steep liquor, 0.5 g/L soy protein concentrate, 0.5 g/L
+   phosphate, 0.1 g/L magnesium sulfate and trace metals [1, col. 8, ln. 30–45] — hence **307 kg**
+   per tonne of product. **ASSUMED:** the patent's percentages are of the made-up medium, as
+   charged.
+6. **Medium water.** The made-up medium is **ASSUMED** to have the volume and density of the beer,
+   so water is the rest of it: 76,859 − 2,306 − 307 = **74,246 kg**.
+
+**Scope of the table.** It is a condensed-phase balance: the gas phase is excluded on **both**
+sides — sterile air in, fermenter vent gas out — and so is the circulating alcohol and the water
+that rides it, which are a loop inventory rather than a feed or an effluent (the reason the xanthan
+brief gives). What crosses the battery limits as a *net* gas transfer, oxygen taken up less carbon
+dioxide given off, is **OPEN**.
 
 | In (across the battery limits) | kg | Out (across the battery limits) | kg |
 | --- | ---: | --- | ---: |
-| Glucose | 2,400 | Product (900 kg gum + 100 kg water) | 1,000 |
-| Process water with the medium | about 78,000 | Stills bottoms to effluent | about 78,000 |
-| Nitrogen source (soy protein, corn steep liquor), salts | **OPEN** | Filter cake: filter aid, plus cells, debris and cake moisture | 800 of filter aid; the rest **OPEN** |
-| Potassium hydroxide, for deacylation | **115 ASSUMED stoichiometric**, more in practice | Potassium sulfate in the effluent | about 180 |
-| Sulfuric acid, for neutralisation | **101 ASSUMED stoichiometric** | Acyl groups, as potassium glycerate and acetate in the effluent | about 180 |
-| Filter aid | about 800 | Fermenter off-gas (CO₂, biogenic) | **OPEN** |
-| Isopropanol make-up | **OPEN** (1.3–1.7 t per 1 % of loop loss) | Dryer and vent losses, after recovery | small |
-| Air (sterile) | see below | Cells as biomass | **OPEN** |
+| Glucose | 2,306 | Product (900 kg gum + 100 kg water) | 1,000 |
+| Process water with the medium | 74,246 | Stills bottoms, water | 73,868 |
+| Nitrogen source, corn steep liquor, salts | 307 | Low-acyl gum not recovered, to the liquor | 100 |
+| Potassium hydroxide, for deacylation | **123 (floor, see below)** | Potassium glycerate and acetate, to the liquor | 276 |
+| Acid, for neutralisation | **OPEN** | Dryer water vapour (to the stills with the recovered alcohol, or vented) | 278 |
+| Filter aid | 769 | Filter aid in the cake | 769 |
+| Isopropanol make-up | **OPEN** (1.2–1.6 t per 1 % of loop loss) | Cells, debris and retained liquor in the cake | **OPEN** |
+| | | Unconsumed sugar and medium solids, in the bottoms | **OPEN** |
+| **Counted in** | **77,751** | **Counted out** | **76,291** |
 
-**The water that rides the recovered alcohol is deliberately absent from both columns**, for the
-reason the xanthan brief gives: it is a circulating inventory inside the recovery loop, neither
-bought nor discharged. On the water line the frame closes to about 1 %: 78 t charged with the
-medium against 78 t of stills bottoms and 0.1 t in the product, with the metabolic water of the
-fermentation (**OPEN**, order 0.4 t) and the uncondensed dryer vapour unaccounted. **The balance
-does not otherwise close**: the nitrogen and salt charges, the cell yield, the carbon dioxide and
-the alcohol loss are all open. It is published as a frame, not as a closed balance.
+**Closure: the counted streams leave a residual of 1,460 kg, 1.9 % of the counted throughput, and
+it is accounted for, not hidden.** It is the sum of exactly two quantities that the table carries
+as **OPEN** on the out side:
 
-**Alkali and acid are our own stoichiometry, not a source's figure.** Per tonne of product the
-1,080 kg of native polymer carries, at 12 % glycerate and 4.5 % acetate [3, col. 3, ln. 33–34],
-about 1.23 kmol of glyceryl and 0.82 kmol of acetyl ester, 2.05 kmol in all. Saponifying them
-takes 2.05 kmol of KOH (115 kg) and neutralising that base back takes 1.03 kmol of H₂SO₄ (101 kg),
-making about 180 kg of K₂SO₄ that leaves with the effluent or reports to the product ash.
-**ASSUMED simplifications:** glycerate taken as C₃H₅O₄⁻ (105 g/mol) and acetate as 59 g/mol; one
-hydroxide per ester; no excess alkali, no buffering by the medium, and no account of the gum's own
-glucuronic acid. The excess needed to *hold* pH 9.5–12.5 against a broth of that buffering capacity
-is **OPEN** and is certainly the larger term — the figures above are a floor, not a consumption.
+- **1,153 kg of glucose that did not become gum.** Of the 2,306 kg charged, 1,153 kg ends as native
+  polymer at the stated 50 % conversion [1, col. 5, ln. 36–37]; the rest leaves as carbon dioxide
+  (excluded with the gas phase), as cells in the filter cake, and as metabolic water in the
+  bottoms, against which the oxygen taken up from the air adds mass. None of those three is
+  sourced, so none is counted.
+- **307 kg of medium solids** — nitrogen source, corn steep liquor and salts — which leave
+  unconsumed or as soluble debris in the bottoms and are counted on the in side only.
+
+1,153 + 307 = 1,460, which is the residual exactly. **The water line, by contrast, closes by
+construction and is not a check**: the bottoms water is obtained as the medium water less the water
+retained in the press cake. An independent check of it comes from the loop instead, and is given in
+§"The alcohol loop".
+
+**Alkali is our own stoichiometry; the acid is not, and the earlier figure for it has been
+withdrawn.** Per tonne of product the 1,153 kg of native polymer in the beer carries, at 12 %
+glycerate and 4.5 % acetate [3, col. 3, ln. 33–34], 1.32 kmol of glyceryl and 0.88 kmol of acetyl
+ester, 2.20 kmol in all. Saponification takes one hydroxide per ester:
+
+- **KOH floor: 123 kg** (2.20 kmol), carrying **86 kg of potassium**.
+- **Acyl removed from the chain: 153 kg**, as (acyl − H).
+- **Potassium glycerate and acetate formed: 276 kg**, dissolved in the beer. 153 + 123 = 276, so
+  this sub-balance closes identically — saponification consumes and produces no water.
+
+**The acid demand does not follow from this stoichiometry, and the 101 kg "floor" an earlier
+version of this brief gave was wrong.** The hydroxide consumed by saponification is no longer free
+base: it is bound in the carboxylate salts above. What the neutralisation to pH 3.5–9
+[3, col. 7, ln. 32–35] has to neutralise is the *free* alkali held at pH 9.5–12.5, plus whatever
+the broth's own buffering takes, and at pH 4–7 the released glycerate and acetate stay largely
+ionised rather than being protonated back. None of those three quantities is in any source read, so
+**the acid charge is OPEN**, and with it the potassium sulfate: an earlier version of this brief
+reported about 180 kg of K₂SO₄, which is withdrawn.
+
+**Potassium accounting, which the acid decides.** Into the plant: at least the 86 kg of K in the
+saponification floor, plus the alkali that holds the deacylation pH and the KOH used for pH control
+during the fermentation if the potassium salt form is made [1, col. 8, ln. 44] — both **OPEN**. Out
+of the plant: 86 kg as potassium glycerate and acetate in the bottoms (counted above); the
+counter-ion on the gum's own glucuronic acid, which leaves in the product, since the additive is a
+mixed potassium, sodium, calcium and magnesium salt [6, §172.665(a); 7] — quantity **OPEN**, and it
+is what the 3.3–6.8 % CO₂ assay [7] indirectly constrains; and potassium sulfate from the
+neutralisation of the free alkali, **OPEN** with the acid. **No potassium figure here may be
+carried into an inventory until the working alkali charge is known.**
+
+**ASSUMED simplifications in the alkali block:** glycerate and acetate contents read as the anions;
+one hydroxide per ester and complete deacylation; no excess alkali; no buffering by the medium or
+by the gum's own glucuronic acid; counter-ion mass on the chain unchanged by the treatment.
 
 **The filter aid is of the same order as the product.** At 10 g per litre of material filtered
-[1, col. 9, ln. 26–27] and 80 m³ of beer, **800 kg of filter aid per tonne of product**, which
+[1, col. 9, ln. 26–27] and 76.9 m³ of beer, **769 kg of filter aid per tonne of product**, which
 leaves as a wet cake with the lysed cells. That dose is a laboratory pressure-filter dose on a
 136 cm² unit [1, col. 9, ln. 28–31] and a plant rotary or pressure filter would run leaner;
 **the number is carried only to show that the filter cake is a first-order waste stream of the
@@ -140,8 +195,9 @@ low-acyl route, not a trim**. **OPEN:** plant filter-aid dose and cake moisture.
 
 **Air.** The only modern aeration schedule found is a 12 L fermenter at 7.5 L working volume, run
 at 4 L/min for 12 h and 8 L/min thereafter, 30 °C and pH 7, for 48 h [4, col. 3, ln. 47–49 and
-col. 4, ln. 8–9] — 0.53 then 1.07 vvm. Carried unchanged to 80 m³ of broth that is **215,000 m³ of
-air per tonne of product**; at a flat **ASSUMED** 0.5 vvm it is 115,000 m³. Specific aeration does
+col. 4, ln. 8–9] — 0.53 then 1.07 vvm. Carried unchanged to 76.9 m³ of broth that is
+**207,000 m³ of air per tonne of product**; at a flat **ASSUMED** 0.5 vvm it is 111,000 m³.
+Specific aeration does
 not scale, so both are order-of-magnitude figures. **OPEN:** oxygen uptake, kLa and agitator power
 at plant scale, and the heat of fermentation — the broth reaches 4,000–8,000 cP by the end of the
 batch [1, col. 8, ln. 53–55], so oxygen transfer into a thickening non-Newtonian broth is the
@@ -158,50 +214,85 @@ it, not above:
 - An openly licensed flask study reports 4.45 g/L for the type strain ATCC 31461 and 9.43 g/L for
   an optimised mutant on a 3 % glucose medium [8, §3.3 and abstract].
 
-Neither is a plant. But a titre of 9.4 g/L instead of 15 g/L would raise the beer to 127 m³ per
-tonne and the alcohol loop with it, by 60 %. **The single most valuable number a reader with access
+Neither is a plant. But a titre of 9.4 g/L instead of 15 g/L would raise the beer to 122 m³ per
+tonne and the alcohol loop with it, by 59 %. **The single most valuable number a reader with access
 could add to this brief is a plant titre for a commercial gellan fermentation.**
 
 ## The alcohol loop, and why it is larger than xanthan's
 
-Per tonne of product, on the two precipitation ratios in the art, with no dilution of the beer:
+Per tonne of product, on the two precipitation ratios in the art, with no dilution of the beer.
+Every figure in this table is our own arithmetic on 76.9 m³ of beer carrying 1.15 t of gum and
+75.7 t of aqueous phase (the medium water with its dissolved solids), a press cake of 900 kg of
+solids retaining 522 kg of alcohol and 378 kg of water,
+99 wt% isopropanol **ASSUMED** 0.787 kg/L and the 85 wt% mixture **ASSUMED** 0.82 kg/L:
 
-| Route | Precipitant charged | Alcohol in the loop | Water riding it | Mother liquor |
-| --- | --- | ---: | ---: | --- |
-| 2 volumes of 99 wt% IPA per volume of beer [1, col. 8, ln. 61–63; 2, col. 9, ln. 65–66] | 160 m³ | 125 t | 1.3 t | ~205 t at about 61 wt% alcohol |
-| 3 volumes of the 85:15 constant-boiling mixture [3, col. 8, ln. 57–58] | 240 m³ | 167 t | 30 t | ~276 t at about 61 wt% alcohol |
+| Route | Precipitant charged | Alcohol in the loop | Water riding it | Mother liquor | Distillate to be boiled |
+| --- | --- | ---: | ---: | --- | ---: |
+| 2 volumes of 99 wt% IPA per volume of beer [1, col. 8, ln. 61–63; 2, col. 9, ln. 65–66] | 154 m³, 121.0 t | 119.8 t | 1.2 t | 196 t at 61 wt% alcohol | **140 t** |
+| 3 volumes of the 85:15 constant-boiling mixture [3, col. 8, ln. 57–58] | 231 m³, 189.1 t | 160.7 t | 28.4 t | 264 t at 61 wt% alcohol | **188 t** |
 
-Basis: 80 m³ of beer carrying 78 t of water; 99 wt% isopropanol **ASSUMED** 0.787 kg/L and the
-85 wt% mixture **ASSUMED** 0.82 kg/L. The "85:15 alcohol:water constant boiling mixture" is the
-industry working fluid named in the gum-recovery art [5, col. 3, ln. 14].
+**The last column is the whole overhead, not the alcohol in it**, and that distinction is what an
+earlier version of this brief got wrong. A column cannot take isopropanol overhead dry: the best it
+can do is the 85:15 constant-boiling mixture the art itself names [5, col. 3, ln. 14], so recovering
+119.8 t of alcohol means boiling 119.2 / 0.85 = 140.3 t of distillate (the 119.2 t being what
+reaches the stills after the press cake takes 522 kg), and 160.2 t of alcohol means boiling
+188.5 t. The duty follows from that mass, not from the alcohol alone.
 
-Three consequences, all of them our own arithmetic:
+**A loop check on the water, which the balance above could not provide.** On the CBM route the
+beer's aqueous phase (75.7 t, the beer less its gum) plus the 28.4 t riding the precipitant, less
+the 0.38 t held in the press cake, makes a mother liquor of 103.7 t of aqueous phase. The
+distillate takes 28.3 t of water back to the precipitator — which is the circulating water, and is
+why it appears on neither side of the balance — leaving **75.4 t** as bottoms. The condensed-phase
+balance, which gets the bottoms by difference, says 73.9 t of *water*. The two agree to 1.55 t, and
+that gap is itself identified: 0.68 t of it is dissolved solids the aqueous phase carries and the
+balance lists separately (307 kg of medium solids, 276 kg of potassium acyl salts, 100 kg of
+unrecovered gum), and the remaining 0.9 t is the metabolic water of the fermentation, the
+unconsumed sugar and any unfiltered debris — all of them **OPEN** items of the balance.
+**This is the only independent check on the water line in this brief**, and it is consistent to
+about 2 %.
+
+Four consequences, all of them our own arithmetic:
 
 - **The loop is three to four times xanthan's.** The xanthan brief puts 32–53 t of isopropanol per
-  tonne of product on the undiluted route; gellan carries 125–167 t on the ratios above. Two causes
+  tonne of product on the undiluted route; gellan carries 120–161 t on the ratios above. Two causes
   compound: the titre is half (15 against 30 g/L), and the art precipitates with 2–3 volumes rather
   than 1.5. **This, not the fermenter, is the plant.**
 - **A 99 wt% precipitant cannot come out of a simple column.** It is above the constant-boiling
-  composition the same art calls CBM [5, col. 3, ln. 14], so a loop returning 99 % alcohol needs
-  azeotropic or extractive distillation, or adsorption, on top of the recovery column; the CBM
-  route of [3] does not. **This is a flowsheet decision with a large capital and energy difference,
-  and no source read states which a plant uses.**
-- **The still duty, crudely estimated, is implausibly large, and that is itself the finding.**
-  Returning 205–276 t of mother liquor at about 61 wt% to the working strength means boiling
-  125–167 t of distillate per tonne of product; at an **ASSUMED** reflux ratio of 1–2 and an
-  **ASSUMED** mean latent heat of 0.9 MJ/kg, **230–450 GJ per tonne of product**, i.e. 64–125 kWh
-  per kg of gum. That is our own estimate on laboratory ratios and it is deliberately crude. **A
-  commercial plant cannot be running it**: it would dwarf every other cost. Which means one or more
-  of the inputs is wrong for a plant — the ratio of 2–3 volumes, the titre of 15 g/L, or the
-  assumption of no heat integration and no multiple-effect recovery. **Resolving which is the first
-  piece of work a gellan folder needs**, and until it is resolved no energy figure should be
-  published for this process. The pressed cake, **ASSUMED** at the xanthan basis of 50 % solids
-  whose retained liquid is about 58:42 alcohol:water [5, col. 3, ln. 3–4 and ln. 46–47], still puts
-  about 0.5 t of alcohol per tonne of product through the dryer, so the dryer is a solvent dryer
-  and must be inerted with vent recovery, as on the xanthan line.
+  composition [5, col. 3, ln. 14], so a loop returning 99 % alcohol needs azeotropic or extractive
+  distillation, or adsorption, on top of the recovery column; the CBM route of [3] does not. The
+  size of that extra section follows from the same arithmetic: the column's 140.3 t of overhead
+  carries 21.0 t of water, of which only 1.2 t may return with a 99 wt% precipitant, so **19.8 t of
+  water per tonne of product has to leave through the dehydration section**, and the column bottoms
+  fall from 75.4 t to 55.5 t by the same amount — the two streams still summing to the 75.3 t of
+  aqueous effluent the balance gives. **This is a flowsheet decision with a large capital and
+  energy difference, and no source read states which a plant uses.**
+- **The still duty, crudely estimated, is far larger than anything the rest of the flowsheet
+  carries.** At an **ASSUMED** reflux ratio of 1–2, so a vapour load of (1 + R) times the
+  distillate, and an **ASSUMED** mean latent heat of 0.9 MJ/kg — the same assumption the xanthan
+  brief makes, so that the two briefs' duties are comparable — boiling 140.3 t costs **253–379 GJ**
+  and boiling 188.5 t costs **339–509 GJ** per tonne of product: **250–510 GJ/t overall, i.e.
+  70–140 kWh per kg of gum**, before the dehydration section of the 99 % route and before medium
+  sterilisation, fermenter heating and the dryer. The dryer itself is small against this: the press
+  cake puts about 0.5 t of alcohol and 0.28 t of water per tonne of product through it
+  [5, col. 3, ln. 3–4 and ln. 46–47, **ASSUMED** transferred from xanthan], roughly 1 GJ, though it
+  is what makes the dryer a *solvent* dryer that must be inerted with vent recovery.
+- **What that estimate does and does not license us to say.** It does **not** show that the
+  commercial process is infeasible, and no conclusion of that kind is drawn here: we have no
+  sourced plant energy figure, no sourced product price and no plant record this library may take a
+  number from, so we cannot weigh 250–510 GJ/t against what the product bears. What it does show is
+  that **this particular combination of inputs is not a description of a plant** — a 15 g/L beer,
+  2–3 volumes of precipitant, one column, no heat integration — because the energy it implies is
+  out of proportion to every other quantity in the brief. At least one input must be
+  unrepresentative, and the candidates are stated rather than chosen: the precipitant ratio (both
+  figures come from laboratory and early-plant practice on small volumes), the titre (§"The titre
+  is the number everything above turns on"), the recovery of 90 %, and the assumption of a single
+  non-integrated column — multiple-effect operation, vapour recompression or counter-current
+  washing would each cut the duty by a large factor. **No energy figure from this brief may be
+  carried into an inventory**; the ratio and the titre have to be sourced first, and that is the
+  first piece of work a gellan folder needs.
 
 **OPEN: the alcohol recovery fraction.** As in the xanthan brief, no source this brief may take a
-number from states one. At the inventories above, **every 1 % of loss is 1.3–1.7 t of isopropanol
+number from states one. At the inventories above, **every 1 % of loss is 1.2–1.6 t of isopropanol
 per tonne of product** — a figure that would dominate the inventory and the VOC. It must be sourced
 or measured before any LCI is published.
 
@@ -239,7 +330,8 @@ or measured before any LCI is published.
 6. **Clarification.** Hot pressure filtration with a filter aid at 10 g/L and 20–30 psi
    [1, col. 9, ln. 26–31]. A chemical/enzymatic alternative — chelant, antioxidant, lysozyme,
    surfactant and protease at 30–70 °C — is claimed to give clarity without a filter press
-   [3, col. 2, ln. 53–56, and the section headed "Enzymatic Clarification" from col. 5, ln. 10; worked at col. 8, ln. 44–56]; it trades the filter cake
+   [3, col. 2, ln. 53–56, and the section headed "Enzymatic Clarification" from col. 5, ln. 10;
+   worked at col. 8, ln. 44–56]; it trades the filter cake
    for an enzyme and surfactant cost and is a variant, not the base case.
 7. **Precipitation.** Immediately after filtration, to prevent gelation [1, col. 9, ln. 33–34].
    2 volumes of 99 % isopropanol per volume of beer [1, col. 8, ln. 61–63; 2, col. 9, ln. 65–66],
@@ -253,8 +345,9 @@ or measured before any LCI is published.
 10. **Alcohol recovery.** Settling and distillation back to the working strength, with vent
     recovery on the dryer and the tank farm. **The target strength is a decision**: 99 % needs
     dehydration beyond the azeotrope, the 85:15 mixture does not [5, col. 3, ln. 14].
-11. **Effluent.** Stills bottoms — about 78 t per tonne of product — carrying residual sugar, the
-    nitrogen source, the neutralisation salt and lysed cells. A high-strength organic stream.
+11. **Effluent.** Stills bottoms — about 74 t of water per tonne of product — carrying residual
+    sugar, the medium solids, the potassium acyl salts, the neutralisation salt and any unfiltered
+    cells. A high-strength organic stream.
 
 **Inside the boundary:** seed train, medium make-up and sterilisation, fermentation, deacylation,
 neutralisation, clarification, precipitation, pressing, drying, milling, bagging, alcohol recovery
@@ -303,10 +396,10 @@ this brief. A folder built from it would want:
 
 | Feed | Supplier in this library | Fit |
 | --- | --- | --- |
-| Glucose, about 2.4 t per tonne of product | `glucose-corn-wet-milling` (open background) | **Partial**, as for xanthan: a background activity, not a process folder; syrup strength **OPEN** |
+| Glucose, 2.3 t per tonne of product | `glucose-corn-wet-milling` (open background) | **Partial**, as for xanthan: a background activity, not a process folder; syrup strength **OPEN** |
 | Isopropanol make-up | `isopropanol-1` | **Fits on chemistry.** Quantity depends on the loop loss, which is **OPEN**; the grade must suit a 99 wt% or an 85 wt% working fluid, which is itself an open decision |
-| Potassium hydroxide | `potassium-hydroxide-1` | **Fits.** 115 kg/t is our stoichiometric floor; the working charge is **OPEN** |
-| Sulfuric acid | `sulfuric-acid-1` | **Fits.** 101 kg/t on the same floor |
+| Potassium hydroxide | `potassium-hydroxide-1` | **Fits.** 123 kg/t is our saponification floor; the working charge, which includes the alkali that holds the pH, is **OPEN** |
+| Sulfuric acid | `sulfuric-acid-1` | **Fits on chemistry; quantity OPEN.** The acid neutralises the *free* alkali, not the saponification stoichiometry, so no floor can be given |
 | Sterile air | `asu-1`, compressed and sterile-filtered | **Check**: fermenter air is not instrument air |
 | Steam, cooling water, effluent treatment | `utility-steam-ng-boiler`, `utility-cooling-tower`, `wwtp-adm1` | **Fits in kind.** The bottoms are a high-strength organic stream; anaerobic treatment is the closer model |
 | Filter aid (diatomite or perlite) | none | **Missing.** About 0.8 t per tonne of product on the lab dose: a gellan folder would need a background for it, or an explicit cut-off |
@@ -318,8 +411,8 @@ side).
 
 ## Hazards
 
-- **Isopropanol is the dominant inventory and the dominant hazard**, more so than for xanthan: 125
-  to 167 t circulating per tonne of product, against 32–53 t there. Precipitation, pressing, drying
+- **Isopropanol is the dominant inventory and the dominant hazard**, more so than for xanthan: 120
+  to 161 t circulating per tonne of product, against 32–53 t there. Precipitation, pressing, drying
   and milling all sit in a flammable-solvent area, and the dryer raises roughly half a tonne of
   alcohol vapour per tonne of product, so inerting, oxygen control on the dryer loop and the dust of
   milling a dry polymer in an alcohol-wet area are the obvious study nodes. These are our
@@ -329,7 +422,8 @@ side).
   splashing and material selection are **not assessed** here.
 - **Sterility** is a process constraint: medium sterilisation, filtered air, and a product the US
   rule requires to be free of viable cells [6, §172.665(c)].
-- **Effluent**: about 78 t per tonne of product, high in organics, potassium and sulfate. Load
+- **Effluent**: about 74 t per tonne of product, high in organics and potassium, and in sulfate if
+  sulfuric acid is used for the neutralisation. Load
   **OPEN**.
 - **Not assessed:** nothing in this brief constitutes a hazard assessment, and no inventory above
   has been compared with a threshold.
@@ -341,19 +435,27 @@ side).
 2. **Titre of 15 g/L** is a 1980s pilot average [1, col. 8, ln. 63–64]; the two later readings found
    are 5–6 g/kg [4] and 4.45–9.43 g/L in flasks [8]. The whole balance scales inversely with it.
 3. **The 2–3 volumes of precipitant** are laboratory and early-plant ratios; applied to this titre
-   they give a still duty no plant could pay, which means they, the titre or the recovery
-   assumption are wrong for a plant.
-4. **The alkali and acid charges** are stoichiometric floors from the acyl content, not
-   consumptions; the excess that holds the pH is **OPEN** and is probably larger.
-5. **The filter-aid dose** is a 136 cm² laboratory filter's dose [1, col. 9, ln. 26–31] carried to
+   they give a duty out of proportion to the rest of the flowsheet, which says that they, the
+   titre, the recovery or the single-column assumption is unrepresentative of a plant — the brief
+   does not claim to know which.
+4. **The alkali charge of 123 kg** is a saponification floor from the acyl content, not a
+   consumption: the excess that holds pH 9.5–12.5 against the broth's buffering is **OPEN** and is
+   probably the larger term. **The acid charge has no floor at all** and is OPEN, and with it the
+   potassium sulfate and the sulfate load of the effluent.
+5. **The reading of "glycerate content" and "acetate content"** as anion mass fractions sets the
+   ester moles, and through them the alkali, the salts and the 13.3 % mass loss on the chain. If
+   the patent means the acyl groups instead, the moles rise by about 18 % for the glyceryl term.
+6. **The filter-aid dose** is a 136 cm² laboratory filter's dose [1, col. 9, ln. 26–31] carried to
    a plant.
-6. **The press cake** is borrowed from the xanthan art [5], on a different gum that does not gel on
+7. **The press cake** is borrowed from the xanthan art [5], on a different gum that does not gel on
    cooling. A low-acyl gellan filtrate gels [1, col. 9, ln. 33–34], so its cake may behave quite
-   differently.
-7. **The acyl mass loss of 15–18 %** treats the acyl content as polymer mass that simply leaves;
-   it neglects the water added across each ester bond and the counter-ion mass, which is a few
-   per cent of the term.
-8. **Air at 0.53–1.07 vvm** is a 7.5 L working volume scaled directly to 80 m³.
+   differently. It is also the only term that splits the alcohol and water between the dryer and
+   the stills.
+8. **The still duty** rests on three assumptions and no column design: a distillate at the
+   constant-boiling composition, a reflux ratio of 1–2 and a mean latent heat of 0.9 MJ/kg. The
+   last is carried unchanged from the xanthan brief so that the two are comparable; neither brief
+   sources it.
+9. **Air at 0.53–1.07 vvm** is a 7.5 L working volume scaled directly to 76.9 m³.
 
 ## Open questions
 
@@ -363,15 +465,19 @@ side).
 - Is the beer concentrated before precipitation? Nothing read says so, and at 15 g/L it is the
   obvious way to cut the loop — the xanthan art instead *dilutes* to filter, which would be worse
   here.
-- Filtration or the chemical/enzymatic clarification [3]? The first makes 0.8 t of cake per tonne,
-  the second an enzyme and surfactant bill and a different effluent.
+- Filtration or the chemical/enzymatic clarification [3]? The first puts 0.77 t of filter aid per
+  tonne into a wet cake; the second brings an enzyme and surfactant bill and a different effluent.
 - How much alkali does the deacylation really take, and how far does the depolymerisation go — i.e.
   what is the molecular-weight and gel-strength loss the grade is paid for?
 - What is the market split between the grades, and does a plant make both on one line by stopping
   before the alkali step?
 - Heat of fermentation, oxygen uptake, kLa and agitator power — none sourced, as for xanthan.
 - Steam, power, cooling water and air per tonne: no openly licensed source gives any of them.
-- Wastewater load: organic strength, potassium, sulfate and nitrogen per tonne.
+- Wastewater load: organic strength, potassium, sulfate and nitrogen per tonne. The 1,460 kg
+  residual of the balance above is the place to start: it is carbon dioxide, cells, metabolic water
+  and unconsumed medium solids, and none of the four is sourced.
+- What acid, and how much, does the neutralisation take, and where does the potassium end up —
+  on the gum, as potassium glycerate and acetate, or as sulfate in the effluent?
 
 ## Next deliverable
 
