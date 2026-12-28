@@ -99,7 +99,7 @@ Outside this balance:
 
 | Need at 5,000 t/a | Library source | Gap |
 | --- | --- | --- |
-| Isobutanol, 3.8 kt/a | `oxo-butanols-1`, about 9.8 kt/a | It holds 0.5 mol% n-butanol. If that reacts too, the product would carry about 4 kg/t of n-butyl vinyl ether (*calculated*) |
+| Isobutanol, 3.8 kt/a | `oxo-butanols-1`, about 9.8 kt/a | It holds 0.5 mol% n-butanol. If it is converted and recovered to the same extent as isobutanol (**ASSUMED**), the product would carry about 5.0 kg of n-butyl vinyl ether per tonne of IBVE: 1000 × 0.005 / 0.995, as the two ethers have the same molar mass (*calculated*) |
 | Acetylene, 1.35 kt/a | `acetylene-1`, 50 kt/a | It holds 0.25 mol% CO2 and 0.2 mol% water. The CO2 alone could bind about 2.9 kg of potassium hydroxide per tonne of IBVE (*calculated*), a third of the catalyst figure above. Check a caustic wash and a dryer |
 | Potassium hydroxide, about 42 t/a | `potassium-hydroxide-1` | Design brief only, for a 50 wt% solution |
 | Water-free catalyst | `potassium-tert-butoxide-1` | Possible substitute that avoids the dewatering step. It brings in tert-butanol; not selected |
