@@ -6,7 +6,8 @@
 
 - About 3.5 t of seed give 1 t of powder, with 1.05 t of germ cut and 1.30 t of husk cut.
 - The husk cut (37% of the seed) is about twice the husk in the seed (14–20%). It carries endosperm, and by our balance germ as well. Hull, germ and endosperm fractions of the seed must therefore not be used as product yields.
-- Drying the hydrated splits is the largest calculated heat demand, at least 2.5 GJ per tonne of powder. A published electricity figure of 71 kWh/t for this dryer (3) cannot include that heat.
+- Drying the hydrated splits is the largest calculated heat demand, at least 2.5 GJ per tonne of powder. The published 71 kWh/t of electricity for this dryer (2, 3) covers at most about a fifth of that heat.
+- The listed electricity is 221 kWh per tonne of powder, without flaking and dust filters. The dryer is 65% of it, so the unclear basis of its published value matters most.
 
 ## Grade and variants
 
@@ -137,27 +138,46 @@ Water fed and water evaporated are equal here because splits, dust and powder ar
 
 **Dehusking heat.** Heating 2,336.5 kg of undehusked splits from 20 to 80 °C, with an **ASSUMED** heat capacity of 1.8 kJ/(kg K), takes 252 MJ. Evaporating the 26.0 kg of water lost there takes 63 MJ. The sum is 316 MJ/t before losses, about 0.6 GJ/t of fuel at an **ASSUMED** 50% efficiency. The steam route needs about 630 kg of absorbed water per tonne to reach 30% moisture (calculated), and the husk cut must then be dried.
 
-**Electricity.** The specific values below come from model inputs and equipment suppliers, not plant measurements. The sources do not say which stream each tonne refers to; applying them to the stream entering the section is **ASSUMED**.
+**Electricity.** The specific values below come from model inputs and equipment suppliers, not plant measurements. One rule is **ASSUMED** for every section: the value applies to each tonne of moist solids entering it, from the mass balance above. Reference 2 gives kWh/tonne without naming the stream. Reference 3 heads its table per tonne of guar gum, but takes over several values of 2 unchanged.
 
-| Section | Specific value, kWh/t | Applied to, t | kWh per t of powder |
-| --- | --- | ---: | ---: |
-| Cleaning | 3.01: air conveyor and shaker (2, Table A.4) | 3.540 | 10.7 |
-| Splitting and germ sieve | 11.675: conveyor, hammer mill and sifter (2, Table A.4) | 3.399 | 39.7 |
-| Dehusking | 3.855: conveyor, hopper, polisher and sifter (2, Table A.4) | 2.336 | 9.0 |
-| Hydration | 5 (3, Table 6) | 2.030 | 10.2 |
-| Flaking | **OPEN** | 2.030 | **OPEN** |
-| Grinding | 5: hammer mill (3, Table 6) | 2.030 | 10.2 |
-| Dryer | 71.11 (2, Table A.4; 3, Table 6) | 1.000 | 71.1 |
-| Sieving and conveying | 2.205 (2, Table A.4) | 1.000 | 2.2 |
-| Dust filters and fans | **OPEN** | | **OPEN** |
-| **Listed total** | | | **153, a lower figure** |
+| Section | Specific value, kWh/t | Solids entering | Inlet, t | kWh per t of powder |
+| --- | --- | --- | ---: | ---: |
+| Cleaning | 3.01: air conveyor and shaker (2, Table A.4) | Seed | 3.540 | 10.7 |
+| Splitting and germ sieve | 11.675: conveyor, hammer mill and sifter (2, Table A.4) | Cleaned seed | 3.399 | 39.7 |
+| Dehusking | 3.855: conveyor, hopper, polisher and sifter (2, Table A.4) | Undehusked splits | 2.336 | 9.0 |
+| Hydration | 5 (3, Table 6) | Dehusked splits, before water is added | 1.015 | 5.1 |
+| Flaking | **OPEN** | Hydrated splits | 2.030 | **OPEN** |
+| Grinding | 5: hammer mill (3, Table 6) | Hydrated flakes | 2.030 | 10.2 |
+| Dryer | 71.11 (2, Table A.4; 3, Table 6) | Wet ground gum | 2.030 | 144.4 |
+| Sieving and conveying | 2.205 (2, Table A.4) | Dried gum, before dust loss | 1.015 | 2.2 |
+| Dust filters and fans outside the dryer | **OPEN** | | | **OPEN** |
+| **Listed total** | | | | **221, a lower figure** |
+
+The total is summed from unrounded values.
+
+**Limits of the inlet rule.** No listed section departs from it. Three points need care:
+
+- **Hydration.** The added water (1.015 t) is a separate feed and is not counted as solids. Counting it would give 10.2 instead of 5.1 kWh.
+- **Machines in one section.** All use the section inlet, although a sieve or conveyor after a mill may handle less. Recycled oversize is not counted, as its rate is unknown.
+- **Dust.** The whole 1.5% loss is placed after the dryer, at the product sieve (**ASSUMED**), so the dryer and mill inlets include it.
+
+**Sensitivity of the total**
+
+| Case | Dryer, kWh/t of powder | Listed total, kWh/t of powder |
+| --- | ---: | ---: |
+| Reference: inlet basis, 55% moisture | 144.4 | 221 |
+| Inlet basis, 45% moisture (mill and dryer inlet 1.661 t) | 118.1 | 193 |
+| Exception: dryer value read per tonne of powder, as the heading of 3 suggests | 71.1 | 148 |
 
 **Cross-checks**
 
-- Reference 3 adds its steps to 105 kWh/t, although they handle different masses. It also lists 0.39 and 0.37 as kWh for the conveyor and agitator, where 2 has the same numbers in horsepower. That total is not used.
-- The 71 kWh/t dryer value is a tenth of the 689 kWh/t of latent heat in the reference case. It can only be the fan and drive power.
+- Reference 3 adds its steps to 105 kWh per tonne of gum without scaling them to the mass each step handles. It also lists 0.39 and 0.37 as kWh for the conveyor and agitator, where 2 has the same numbers in horsepower. That total is not used.
+- On the inlet basis the dryer takes 144 kWh of electricity per tonne of powder, about 21% of the 689 kWh of latent heat. Per tonne of powder (the exception above) it is about 10%. Either way another heat source must supply most of the drying.
+- We treat the dryer electricity as fan and drive power (**ASSUMED**). Neither source says what it covers. Reference 2 (p. 20) states only that the dryer uses both electricity and natural gas. If part of it is electric heating, the fuel estimate above is too high by that share.
 - Reference 2 (p. 16) reports costs of $0.03 for gas and $0.02 for electricity per kg of gum. With its prices of $0.0051/MJ (Table A.6) and $0.059/kWh (p. 11), that is 5.9 GJ and 340 kWh per tonne (calculated). Rounding of the costs alone allows 4.9–6.9 GJ and 250–420 kWh.
-- Our fuel estimate, 4.1 + 0.6 = 4.7 GJ/t, is just below that range. The electricity total is well below it, as flaking and dust filters are missing. Until plant data are found, 150–340 kWh/t is the working range.
+- Our fuel estimate, 4.1 + 0.6 = 4.7 GJ/t, is just below that range. The electricity total of 221 kWh/t is also below its range, by at least 30 kWh/t. The open flaking and dust-filter power could explain this, but no source confirms it.
+
+**Working range: 220–340 kWh/t** for the reference case, until plant data are found. The lower end is the listed total and the upper end the value derived from the costs in 2. The two lower cases, 193 and 148 kWh/t, are sensitivities outside this range. This check is not independent, because the specific values also come from 2.
 
 **Water.** The hydration water is 1.0 m³ per tonne of powder. No liquid effluent is counted, as all water is absorbed and evaporated. Washing the splits would add an effluent (**OPEN**).
 
@@ -203,6 +223,7 @@ A search for guar, galactomannan, locust and carob found the following at the ti
 ## Open items
 
 - **Plant data.** Measured electricity, fuel and dust from an operating mill. All energy values above are model or supplier values.
+- **Dryer electricity**: whether 71 kWh/t refers to wet feed or powder, and whether it includes any heating.
 - **Flaking and fine grinding power**, and its dependence on moisture and particle size.
 - **Dehusking route**: dry heated drum or steam conditioning, with its fuel, final moisture and endosperm loss.
 - **Assay of the germ and husk cuts**: protein, gum, moisture and price.
