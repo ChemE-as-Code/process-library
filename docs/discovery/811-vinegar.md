@@ -197,7 +197,7 @@ Agitator power adds to this duty and evaporation into the air lowers it.
 Neither is included. At the end of the cycle, Example I gains 0.16 g per
 100 mL each hour [4, col. 4, last table row at 27 h]. In 24,000 L that is
 38.4 kg/h of acid and 86 kW of reaction heat, so the peak sizes the coil.
-The review gives a working temperature of 30–31 °C [8, §4.2]. That is close
+The review gives a working temperature of 30–31 °C [8, §4.2.1]. That is close
 to summer cooling-tower water, so the need for chilled water is **OPEN**.
 
 ## Emissions, safety and waste
@@ -247,7 +247,7 @@ All sources were accessed on 28 December 2026.
 | 5 | [US 4,076,844, two-stage process](https://patents.google.com/patent/US4076844A/en) | Columns 7–10 from the page images | As source 4 |
 | 6 | [US EPA, consent agreement CAA-05-2024-0026, Fleischmann's Vinegar, Chicago](https://yosemite.epa.gov/OA/RHC/EPAAdmin.nsf/Filings/8D11156467FEF07A85258AD7007E698C/$File/CAA-05-2024-0026_CAFO_FleischmannsVinegarCompanyInc_ChicagoIllinois_20PGS.pdf) | Paragraphs 15–57 | US government legal record. Test results come from the company. |
 | 7 | [New York State air permit 8-5442-00047/02002, Mizkan America, Sodus](https://extapps.dec.ny.gov/data/dar/afs/permits/854420004702002_r0.pdf), effective 14 January 2021. Printed page numbers. | Pages cited | As source 1 |
-| 8 | [Román-Camacho et al., Foods 12 (2023) 3705](https://doi.org/10.3390/foods12193705) | §§3.2, 4.1 and 4.2 | CC BY 4.0 |
+| 8 | [Román-Camacho et al., Foods 12 (2023) 3705](https://doi.org/10.3390/foods12193705) | §§3.2, 4.1 and 4.2.1 | CC BY 4.0 |
 | 9 | `chemicals` Python package | Molar masses | MIT |
 | 10 | CoolProp Python package, default equations of state | Density of ethanol and air at 20 °C and 1 atm, vapour pressure of water at 30 °C | MIT. The underlying papers were not read here. |
 | 11 | [Vogelbusch Biocommodities, White Vinegar Plants](https://www.vogelbusch-biocommodities.com/en/technology/vinegar-process-plants/white-vinegar-technology/) | Web page | Company copyright. No values used. |
