@@ -105,7 +105,10 @@ The added sulfate in [5] deserves a test. The plant makes sodium sulfate itself,
 
 | Item | Value | Status |
 |---|---|---|
-| Capacity | 5000 t/a CBS, 8000 h/a, 625 kg/h | ASSUMED. Three EU sites made about 5400 t/a each on average (calculated from 16 101 t/a [1, §2.1.2 and §0]). |
+| Balance basis | 1000 kg of pure CBS | Chosen for the calculation; not a plant size |
+| Design capacity | OPEN | No design basis sourced |
+| Operating hours | OPEN | Not sourced, so no hourly rate is given |
+| Historical benchmark | About 5400 t/a of CBS per site | Average of three EU sites, calculated from 16 101 t/a [1, §2.1.2 and §0]. Context only, not a design capacity. |
 | Geography | European Union | ASSUMED, to match [1] |
 | CBS content | At least 96 % | [1, §1.2] |
 | Impurity limits | Disulfide 0.5 %, free amine 0.5 %, water 0.3 % | [1, §1.2] |
@@ -193,7 +196,7 @@ Making the cyclohexylamine takes about another 365 kg of aniline, at the 0.972 k
 
 ## Emissions, waste and hazards
 
-- **Hydrogen sulfide and carbon disulfide** govern the synthesis section: about 716 t/a of hydrogen sulfide at 5000 t/a of CBS (calculated). Keep the section closed, with gas detection and a caustic scrubber as back-up to the sulfur unit.
+- **Hydrogen sulfide and carbon disulfide** govern the synthesis section: about 143 kg of hydrogen sulfide per tonne of CBS in the screening case (calculated). Keep the section closed, with gas detection and a caustic scrubber as back-up to the sulfur unit.
 - **Acidifying the wrong stream** can release hydrogen sulfide from dissolved sulfide. Strip the melt fully before step 4 (engineering judgement).
 - **Over-chlorination.** Excess bleach can chlorinate the amine further, and side chlorination is described in [15]. The dosing rate, temperature and electrode potential need independent limits (engineering judgement).
 - **MBT** was classed by IARC as probably carcinogenic to humans (Group 2A), partly from bladder cancer in chemical plant workers [12].
@@ -223,12 +226,13 @@ Making the cyclohexylamine takes about another 365 kg of aniline, at the 0.972 k
 
 - Is CBS the right first product, or should the entry stop at MBT and serve several accelerators?
 - Should the base case show the salt-heavy hypochlorite route, or the peroxide route as the more modern one? No source read here gives current market shares.
+- Which design capacity and operating hours should the model use, and from what source? Both are OPEN.
 - Can a producer release section-level steam, power and wastewater figures?
 - Should `cyclohexylamine-1` get its LCA dataset first?
 
 ## Next deliverable
 
-After review of the product, oxidant and capacity: **a block flow diagram with a stream register** for the reference case, carrying the peroxide route as an alternative second section. A Tier 1 inventory could follow once utilities are calculated. There is no automatic step to a balanced PFD or 3D.
+After review of the product and oxidant: **a block flow diagram with a stream register** for the reference case, per tonne of CBS until capacity and operating hours are settled, carrying the peroxide route as an alternative second section. A Tier 1 inventory could follow once utilities are calculated. There is no automatic step to a balanced PFD or 3D.
 
 ## Source register
 
