@@ -19,7 +19,7 @@ Four findings matter most:
   production in 2025 [4, p. 2]. The best plant data are from 2005 to 2011.
 - **1 t of brine needs about 6 t of plant-grade ore and leaves about 9.3 t of dry residue**
   (*calculated*, at 80% recovery).
-- **Recovery is the main uncertainty.** Patent runs give 80–85% [5]. Plant throughput implies about 56%
+- **Recovery is the main uncertainty.** Patent runs give 80–85% [5, col. 10, lines 7 and 65]. Plant throughput implies about 56%
   (*calculated*).
 - **Drilling brine is leased, returned and reprocessed.** A model must not count returned brine as new product.
 
@@ -55,7 +55,7 @@ sulfate solution, from which carbonate, hydroxide and sulfate can also be made; 
 before evaporation.
 
 Limits for chloride, sulfate, calcium, rubidium and pH in the sold brine are **OPEN**. The patent example
-used here had 6,000 ppm Rb and 4,500 ppm Na on dry product [5, Example 2], so the salt is not pure.
+used here had 6,000 ppm Rb and 4,500 ppm Na on dry product [5, col. 10, lines 54 and 56], so the salt is not pure.
 
 ## Routes
 
@@ -76,14 +76,14 @@ yearly production data. The age of those data is its weakness.
 
 1. **Grinding** to about 200 mesh, dry, in a ball mill [3, slide 10].
 2. **Digestion** in 45% sulfuric acid at 100 °C for 3 h, in batches of 50 t of feed heated by direct steam
-   [2, pp. 2 and 7]. The patent prefers about 120 °C and 16 h [5, col. 4, lines 45–50].
+   [2, pp. 2 and 7]. The patent prefers about 120 °C and 16 h [5, col. 4, lines 45–49].
 3. **Neutralisation** with slaked lime, first to pH 4, then to pH 7 [2, p. 7]. Aluminium leaves as hydroxide and
    sulfate as calcium sulfate.
 4. **Filtration and washing** on a belt filter. The filing compares 150 m³ of wash water with 10 m³ for the new
    presses [2, p. 7]; per 50 t batch is our reading.
 5. **Conversion** of the sulfate with barium formate [3, slide 11].
 6. **Finishing** to remove contaminants. The patent polishes with barium hydroxide, then carbonate
-   [5, col. 6, lines 50–65].
+   [5, col. 6, lines 49–65].
 7. **Evaporation** from 5% to 77%, then adjustment of density and pH and filling [3, slide 11].
 
 Residue is slurried to double-lined cells. The clear liquor returns to the plant and the drained solids are stacked [1, p. 37].
@@ -105,19 +105,23 @@ barrels (*calculated*), against 9,117 reported. The 2009 entry covers only about
 so the check is encouraging, not proof.
 
 The older patent route replaces barium formate by lime and formic acid:
-Cs₂SO₄ + 2 HCOOH + Ca(OH)₂ → 2 CsHCOO + CaSO₄·2H₂O. It still needs some barium to remove the last sulfate [5, Example 2].
+Cs₂SO₄ + 2 HCOOH + Ca(OH)₂ → 2 CsHCOO + CaSO₄·2H₂O. It still needs some barium to remove the last sulfate [5, Example 2, col. 10, lines 34–46].
 
 ## Screening balance for 1 t of brine
 
 **Inputs**
 
-- Overall caesium recovery **80%** [5, Example 2, col. 10], a beaker test.
+- Overall caesium recovery **80%** [5, Example 2, col. 10, line 65], a beaker test.
 - Ore: the only full assay we found is a Bernic Lake sample with 28.2% Cs₂O, 19.05% Al₂O₃, 1.41% Na₂O, 0.97% Rb₂O,
-  0.67% K₂O and 0.34% Li₂O [12, col. 2]. Plant ore is modelled as this material diluted with
+  0.67% K₂O and 0.34% Li₂O [12, col. 2, lines 43–51]. Plant ore is modelled as this material diluted with
   inert gangue to 13.27% (**ASSUMED**). Real gangue holds mica and feldspar that may use more acid.
-- Acid: 110% of the amount needed for alkalis and aluminium, giving 95.9% extraction [12, Example 17]. The other
-  oxides are taken to dissolve to the same extent (**ASSUMED**).
-- Lime neutralises all acid not bound as alkali sulfate. Lesser alkalis and lost caesium leave with the residue as
+- Acid demand: 1 mol H₂SO₄ per mol of alkali oxide and 3 mol per mol of Al₂O₃ [12, col. 1, lines 68–72].
+- Acid charge: 110% of that demand, giving 95.9% extraction [12, Example 17, col. 4, line 14, table]. The same patent
+  advises no more than about 10% excess [12, col. 2, lines 21–23]. That run was baked for 4 h at 110–180 °C, not digested
+  at 100 °C for 3 h as at the plant, so using its extraction here is **ASSUMED**. The other oxides are taken to dissolve
+  to the same extent (**ASSUMED**).
+- Lime neutralises all acid not bound as alkali sulfate. The quantity is *calculated* from the acid charge and the
+  reactions above, not taken from a patent; the patent's lime charge is used only as a check below. Lesser alkalis and lost caesium leave with the residue as
   sulfates (**ASSUMED**). Barium carbonate and formic acid are stoichiometric.
 
 | In | kg | Out | kg |
@@ -151,7 +155,7 @@ The loss to residue is found by difference, so this closure checks arithmetic, n
 
 | Overall recovery | Ore, t | Acid, t | CaO, t | Dry residue, t | Cs₂O in residue |
 |---|---:|---:|---:|---:|---:|
-| 85% [5, Example 1] | 5.62 | 2.02 | 0.94 | 8.78 | 1.3% |
+| 85% [5, Example 1, col. 10, line 7] | 5.62 | 2.02 | 0.94 | 8.78 | 1.3% |
 | **80%, base** | **5.97** | **2.14** | **1.00** | **9.35** | **1.7%** |
 | 56%, from plant throughput | 8.53 | 3.06 | 1.43 | 13.48 | 3.7% |
 
@@ -167,10 +171,13 @@ The first model should therefore carry recovery as a range of 56–85%, not as a
 
 ### Other checks
 
-- **Acid.** For the assayed ore, the full stoichiometric demand is 0.693 kg H₂SO₄ per kg. The patent's Bernic Lake run used 433 g of 96% acid
-  on 600 g of ore [12, Example 2], also 0.693 kg/kg.
-- **Lime.** The balance uses 0.36 kg CaO per kg of undiluted ore. The beaker test used 172 g on 444 g, or 0.39 kg/kg
-  [5, Example 2], with a different acid excess.
+- **Acid.** For the assayed ore, the full stoichiometric demand is 0.693 kg H₂SO₄ per kg (*calculated*). The patent's Bernic Lake run used 433 g of 96% acid
+  on 600 g of ore [12, Example 2, col. 3, lines 10–11]: 433 × 0.96 / 600 = 0.693 kg/kg. At 110% the balance uses 0.763 kg/kg.
+- **Lime.** The balance uses 0.36 kg CaO per kg of undiluted ore. The beaker test on 444 g of ore [5, Example 2, col. 10,
+  line 16] used 150 g of CaO to neutralise the slurry [5, col. 10, lines 27–29], or 0.34 kg/kg. Another 20 g and 2 g went
+  into the formate and magnesium steps [5, col. 10, lines 35–39], which makes 172 g or 0.39 kg/kg in all. The match is only rough:
+  the test began with 310 ml of 98% acid [5, col. 10, line 18], which the patent calls about 82% excess for the same
+  charge [5, Example 1, col. 9, lines 22–26], and most of the unused acid was decanted before liming [5, col. 10, lines 23–24].
 - **Acid recycle.** The plant digests in excess acid. In the 2023 circuit two thirds of the separated acid
   returns and one third is neutralised [2, p. 8]. Fresh acid per batch is **OPEN**, so 2.14 t is an estimate,
   not a plant figure.
@@ -178,7 +185,10 @@ The first model should therefore carry recovery as a range of 56–85%, not as a
 ### Water and energy
 
 - **Evaporation:** 5% to 80% salt removes **15.0 t of water per tonne of brine** (*calculated*). In a single
-  effect this is about 34 GJ of latent heat at 2,257 kJ/kg. Number of effects and steam use are **OPEN**.
+  effect this is about 34 GJ of latent heat: 15.0 t × 2,256.5 kJ/kg = 33.9 GJ. The latent heat is that of pure saturated water at
+  101.325 kPa and 99.97 °C, *calculated* with IAPWS-95 [15]. **ASSUMED:** evaporation at atmospheric pressure, with the
+  boiling point rise of the brine, the heat to warm the feed, and heat losses all left out. The plant's evaporator
+  pressure, number of effects and steam use are **OPEN**.
 - **Fuel, upper limit:** all propane burned on site in 2008 released 7,288 t of CO₂ [1, Table 3.12], or 2.3 t per
   tonne of brine made (*calculated*). It also heated buildings and mine air and dried other products, so the caesium plant's share is
   lower. It is **OPEN**.
@@ -233,7 +243,7 @@ Only facts and numbers are restated, in our own form. No text, table or figure w
 | 2 | Tanco (2023), [Cesium Processing Facility Residue Reprocessing Project](https://www.gov.mb.ca/sd/eal/registries/1906.2tanco/cesium_reprocessing_noa.pdf) | pp. v, 1–14 | As 1 |
 | 3 | Howard, Sinomine Specialty Fluids (2021), [Pollucite and cesium formate fluids](https://imformed.com/wp-content/uploads/2021/05/HOWARD-Oilfield-Minerals-Forum-2021-IMFORMED-web.pdf) | Slides 2–4, 10–11, 19–24 | All rights reserved assumed. Single facts |
 | 4 | USGS (2026), [Mineral Commodity Summaries, Cesium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cesium.pdf) | Both pages | US public domain. Estimates |
-| 5 | [US 6,015,535](https://patents.google.com/patent/US6015535A/en), Cabot, 2000 | Cols. 3–10, Examples 1 and 2 | US patent. Beaker tests, not plant data |
+| 5 | [US 6,015,535](https://patents.google.com/patent/US6015535A/en), Cabot, 2000 | Cols. 3–10, Examples 1 and 2; lines counted on page images | US patent. Beaker tests, not plant data |
 | 6 | Manitoba (20 Sep 2023), [approval of the reprocessing project](https://www.gov.mb.ca/sd/eal/registries/1906.2tanco/20230831tanco_cesium_reprocessing.pdf) | In full | No open licence found. Single facts |
 | 7 | Manitoba (27 Aug 2024), [Environment Act Licence 973 R](https://www.gov.mb.ca/sd/eal/registries/1906.5/973r.pdf) | Cover letter, first page, reporting clauses | As 6 |
 | 8 | Power Metals (22 Jul 2026), [press release](https://powermetalscorp.com/wp-content/uploads/2026/07/PWM-Press-Release-22072026.pdf) | p. 1 | All rights reserved. **Interested party**, status claim only |
@@ -243,3 +253,4 @@ Only facts and numbers are restated, in our own form. No text, table or figure w
 | 12 | [US 3,112,169](https://patents.google.com/patent/US3112169A/en), San Antonio Chemicals, 1963 | In full, on page images | US patent, expired. Laboratory tests |
 | 13 | Tanco (2021), [Environment Act Proposal](https://www.gov.mb.ca/sd/eal/registries/1906.4/eap.pdf) | Crystals project, summary and Table 3 | As 1 |
 | 14 | Ullmann's, [Cesium and Cesium Compounds](https://doi.org/10.1002/14356007.a06_153.pub2) | Not read here, scope note in #774 only | Licensed. Discovery pointer, no data used |
+| 15 | IAPWS, [R6-95(2018)](https://iapws.org/technical-guidance/release/IAPWS-95), the IAPWS-95 formulation for water; underlying work [Wagner and Pruß (2002)](https://doi.org/10.1063/1.1461829) | Neither text read here. One value computed with the open-source package `chemicals` 1.5.2 (MIT), module `iapws`, as the difference of saturated vapour and liquid enthalpy | Single fact |
