@@ -5,8 +5,8 @@
 **Main findings**
 
 - **Cleaning losses and dried-off water are separate streams, about 1 to 16 by mass.** Per tonne of powder, dry cleaning loses 168 kg (153 kg of rejects and 15 kg unaccounted) and the dryer evaporates 2,736 kg of water.
-- **Almost all of that water is added in the plant.** The process adds 2,761 kg to dissolve the gum. The raw gum itself brings only 167 kg, of which 80 kg stays in the powder.
-- **About 1.28 t of raw gum gives 1 t of powder.** Of the 281 kg difference, 195 kg is lost dry solids and 87 kg is moisture. A yield quoted on weight alone (78%) mixes the two; on dry solids it is 83%.
+- **The evaporated water comes from two sources.** The dissolver receives 2,761 kg of added water (95%) and 145 kg of moisture in the kibbled gum (5%). Once mixed, they cannot be told apart, so the balance gives no origin for the water that is evaporated or stays in the powder.
+- **About 1.28 t of raw gum gives 1 t of powder.** Of the 281 kg difference, 195 kg is lost dry solids and 87 kg is the net fall in water content. A yield quoted on weight alone (78%) mixes the two; on dry solids it is 83%.
 - **The rejects are not all dirt.** They include siftings, which are small pieces of gum.
 - **Solids content of the solution sets the heat demand.** The dryer needs about 12.5 GJ per tonne of powder at 25% solids, 16.8 at 20% and 9.6 at 30%.
 
@@ -76,7 +76,7 @@ Granular gum may hold more water: 15% in 3 and 17% in the EU text as listed in 5
 | --- | --- | --- |
 | 1. Dry cleaning: belt, vibrating screen, metal detector | Remove bark, sand, siftings and stray metal | Order as in 1, p. 67 |
 | 2. Kibbler, air cyclone and sieve | Smaller, even pieces that dissolve faster | 1, p. 67; 4, p. 21 |
-| 3. Stirred dissolver | Make the gum solution | 20% gum, 80 °C water, 30 min in a 2 m³-scale example (8, Comparative Example 1). Another patent names 5–50%, narrowed to 20–30% (9) |
+| 3. Stirred dissolver | Make the gum solution | 20% gum, 80 °C water, 30 min in a 2 m³-scale example (8, Comparative Example 1). Another patent names 5–50%, narrowed to 10–40% and 20–30% (9) |
 | 4. Centrifuge and filter | Remove what does not dissolve | Filter press (8); decantation, centrifuge and filter (7) |
 | 5. Pasteuriser | Reduce microbes and inactivate enzymes | 80 °C for 30 min (8) |
 | 6. Spray dryer with cyclone and filter | Evaporate the water | Air 180 °C in, 100 °C out (8); 100–250 °C in, 70–120 °C out (9) |
@@ -109,7 +109,7 @@ Granular gum may hold more water: 15% in 3 and 17% in the EU text as listed in 5
 
 1. Moisture: raw gum, rejects and kibbled gum 13%; powder and dryer dust 8% (**ASSUMED**). No water is lost in dry cleaning (**ASSUMED**).
 2. Dry cleaning splits as in the table above. The unaccounted 1.21% is kept as a loss, although part of it is packing, which is outside the boundary.
-3. Wet section recovers 95% of dry solids, rounded from 8. The split of the other 5% is **ASSUMED**: 1% insoluble matter (the limit in 3), 3% dissolved gum held in the sludge, 1% dust lost at the dryer.
+3. Wet section recovers 95% of dry solids, rounded from the 95.2% above, which itself rests on **ASSUMED** moistures. The split of the other 5% has no source: insoluble matter 1% (**ASSUMED**, set equal to the product limit in 3), dissolved gum held in the sludge 3% (**ASSUMED**), dust lost at the dryer 1% (**ASSUMED**).
 4. The solution leaves the dissolver at **25% total dry solids** (**ASSUMED**, middle of the 20–30% in 9).
 5. Sludge liquid has the same strength as the clarified solution. No rinse water, no steam injection and no evaporation before the dryer (**ASSUMED**).
 
@@ -130,10 +130,10 @@ Granular gum may hold more water: 15% in 3 and 17% in the EU text as listed in 5
 | *Out: cleaning losses* | | | |
 | Dry rejects: bark, sand, siftings | 132.7 | 19.8 | 152.6 |
 | Unaccounted in dry cleaning | 13.4 | 2.0 | 15.5 |
-| Clarifier sludge: insoluble matter | 9.7 | 0.0 | 9.7 |
-| Clarifier sludge: gum solution held | 29.1 | 88.0 | 117.0 |
+| Clarifier sludge: insoluble matter (**ASSUMED** split) | 9.7 | 0.0 | 9.7 |
+| Clarifier sludge: gum solution held (**ASSUMED** split) | 29.1 | 88.0 | 117.0 |
 | *Out: drying* | | | |
-| Dryer dust | 9.7 | 0.8 | 10.5 |
+| Dryer dust (**ASSUMED** split) | 9.7 | 0.8 | 10.5 |
 | **Water evaporated** | **0.0** | **2,736.4** | **2,736.4** |
 | **Total out** | **1,114.6** | **2,927.1** | **4,041.7** |
 
@@ -146,28 +146,45 @@ Granular gum may hold more water: 15% in 3 and 17% in the EU text as listed in 5
 | Question | Dry solids, kg | Water, kg |
 | --- | ---: | ---: |
 | Lost in dry cleaning, including unaccounted | 146.2 | 21.8 |
-| Lost in clarification | 38.7 | 88.0 |
-| Lost as dryer dust | 9.7 | 0.8 |
+| Lost in clarification (**ASSUMED** split) | 38.7 | 88.0 |
+| Lost as dryer dust (**ASSUMED** split) | 9.7 | 0.8 |
 | **All losses** | **194.6** | **110.7** |
 | Evaporated in the dryer | 0.0 | 2,736.4 |
 
-The raw gum loses 281.1 kg on its way to 1,000 kg of powder. Of this, 194.6 kg is dry solids. The other 86.5 kg is the difference between the water in the raw gum and in the powder. The evaporated 2,736 kg must never be counted as a yield loss, as it is process water that the plant added.
+The raw gum loses 281.1 kg on its way to 1,000 kg of powder. Of this, 194.6 kg is dry solids. The other 86.5 kg is the net difference between the water in the raw gum and in the powder.
 
-**Rejects contain gum.** If the raw gum meets the 5% foreign-matter limit (1, p. 31), it brings at most 64 kg of dirt. At least 88 kg of the 153 kg of rejects would then be gum, mostly siftings (calculated). The thesis lumps bark, sand and siftings in one row, so the true split is **OPEN**.
+**Water around the wet section**
+
+| Water | kg | Share |
+| --- | ---: | ---: |
+| In: added to the dissolver | 2,760.6 | 95.0% |
+| In: moisture of the kibbled gum | 144.7 | 5.0% |
+| **Total in** | **2,905.3** | **100%** |
+| Out: evaporated in the dryer | 2,736.4 | 94.2% |
+| Out: clarifier sludge | 88.0 | 3.0% |
+| Out: powder | 80.0 | 2.8% |
+| Out: dryer dust | 0.8 | 0.03% |
+| **Total out** | **2,905.3** | **100%** |
+
+The two inlet waters mix in the dissolver. The inlet shares describe the mixture only. The balance does not show which water evaporates and which stays in the powder or sludge. The evaporated water is therefore not all added process water. It is still not a loss of gum: evaporation removes no dry solids, so gum yield must be stated on dry solids.
+
+**Rejects contain gum.** If the raw gum meets the 5% foreign-matter limit (1, p. 31), it brings at most 64 kg of dirt. At least 88 kg of the 153 kg of rejects would then be gum (calculated), taken to be mostly siftings (**ASSUMED**). The thesis lumps bark, sand and siftings in one row, so the true split is **OPEN**.
 
 ### Sensitivity
 
-| Case | Raw gum, kg/t | Dry rejects, kg/t | Water added, kg/t | Evaporated, kg/t |
-| --- | ---: | ---: | ---: | ---: |
-| Reference | 1,281 | 153 | 2,761 | 2,736 |
-| Rejects 10% of raw gum | 1,254 | 125 | 2,761 | 2,736 |
-| Rejects 2%, clean origin | 1,150 | 23 | 2,761 | 2,736 |
-| Wet recovery 98% (1% insoluble, 0.5% sludge gum, 0.5% dust) | 1,242 | 148 | 2,676 | 2,722 |
-| Solution at 20% solids | 1,281 | 153 | 3,729 | 3,676 |
-| Solution at 30% solids | 1,281 | 153 | 2,115 | 2,110 |
-| Solution at 40% solids | 1,281 | 153 | 1,308 | 1,328 |
+Each case changes one input and keeps the others at the reference. No case is a measured plant result.
 
-Cleaning losses move the raw gum demand and leave the dryer unchanged. Solution strength does the opposite. This is why the two must stay separate in the model. The 40% case is only a limit: viscosity makes strong solutions harder to spray (9).
+| Case | Basis of the changed input | Raw gum, kg/t | Dry rejects, kg/t | Water added, kg/t | Evaporated, kg/t |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Reference | Inputs above | 1,281 | 153 | 2,761 | 2,736 |
+| Rejects 10% of raw gum | Value from 2 (p. 22) for *A. seyal*; use for hashab **ASSUMED** | 1,254 | 125 | 2,761 | 2,736 |
+| Rejects 2%, clean origin | 98% left after the first cleaning (1, p. 73); no further rejects **ASSUMED** | 1,150 | 23 | 2,761 | 2,736 |
+| Wet recovery 98%: 1% insoluble, 0.5% sludge gum, 0.5% dust | **ASSUMED**, recovery and split; no source | 1,242 | 148 | 2,676 | 2,722 |
+| Solution at 20% solids | Lower end of 20–30% in 9; use as plant value **ASSUMED** | 1,281 | 153 | 3,729 | 3,676 |
+| Solution at 30% solids | Upper end of 20–30% in 9; use as plant value **ASSUMED** | 1,281 | 153 | 2,115 | 2,110 |
+| Solution at 40% solids | Upper end of the wider 10–40% in 9; use as plant value **ASSUMED** | 1,281 | 153 | 1,308 | 1,328 |
+
+Cleaning losses move the raw gum demand and leave the dryer unchanged. Solution strength does the opposite. This is why the two must stay separate in the model. At 40% solids the evaporated water exceeds the added water, which shows that gum moisture must be counted. That case is only a limit: viscosity makes strong solutions harder to spray (9).
 
 ## Energy, water and residues
 
@@ -177,10 +194,10 @@ Cleaning losses move the raw gum demand and leave the dryer unchanged. Solution 
 
 | Solution | Dryer heat, GJ/t of powder |
 | --- | ---: |
-| 20% solids | 16.8 |
-| **25% solids (reference)** | **12.5** |
-| 30% solids | 9.6 |
-| 25% solids, inlet air at 193 °C (7) | 11.6 |
+| 20% solids (**ASSUMED** case) | 16.8 |
+| **25% solids (reference, ASSUMED)** | **12.5** |
+| 30% solids (**ASSUMED** case) | 9.6 |
+| 25% solids, inlet air at 193 °C (7), outlet kept at 100 °C (**ASSUMED**) | 11.6 |
 
 This needs about 80 t of dry air per tonne of powder (heat capacity 1.01 kJ/(kg K), **ASSUMED**). Shell losses, heating of the solids, burner losses and heat recovery are left out.
 
