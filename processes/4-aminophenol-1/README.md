@@ -62,8 +62,9 @@ acid; ammonia. See DESIGN.md D-011.
 
 A preliminary gate-to-gate inventory per kg of 4-aminophenol (`lca/`), the crude aniline
 allocated by mass. The sulfuric acid, hydrogen, ammonia and nitrogen are linked to the library's
-sulfuric-acid-1, hydrogen-1, ammonia-1 and asu-1; the nitrobenzene and the other backgrounds are
-open gaps.
+sulfuric-acid-1, hydrogen-1, ammonia-1 and asu-1; the nitrobenzene is linked to
+nitrobenzene-1 and the chilled water to the 1 degC utility (ADR 0049). DESIGN.md D-012 gives the
+other backgrounds.
 
 ## Licence
 

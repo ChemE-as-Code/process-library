@@ -175,10 +175,11 @@ emissions.
 ## D-013 Missing shared entries (for the consolidated library PR) (2026-10-28)
 Not changed here (shared files are out of this run's scope):
 - chemicals/chemicals.yaml: phosgene (main product), carbon-monoxide, chlorine,
-  sodium-hydroxide (50 wt% solution grade), refrigeration/brine utility (243 K); possibly
+  sodium-hydroxide (50 wt% solution grade); possibly
   hydrogen-chloride, sodium-carbonate, sodium-hypochlorite for the liquor.
 - lci/mappings.yaml technosphere: carbon monoxide (cold box), chlorine (chlor-alkali-1, phosgene
-  grade incl. liquefaction), sodium hydroxide 50 wt%, refrigeration at 243 K.
+  grade incl. liquefaction), sodium hydroxide 50 wt%.
+- Update (#1787): Q3 links through chilled-water to -30 degC brine (ADR 0049).
 - lci/mappings.yaml biosphere: phosgene, chlorine and hydrogen chloride to air (CO has one in
   core's crosswalk; the strict build reports CL2, COCL2, HCL as gaps).
 - core's elementary-flow crosswalk: CAS 75-44-5, 7782-50-5, 7647-01-0 to air.

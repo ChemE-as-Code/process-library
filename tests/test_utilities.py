@@ -327,6 +327,24 @@ def _exchange(activity: dict, key: str) -> dict:
     return next(e for e in activity["exchanges"] if e.get("atlas key") == key)
 
 
+# (process, exchange) -> the utility that serves its supply temperature (#1787)
+REFRIGERATION = {
+    ("phosgene-1", "product:BRINE"): "utility-brine-minus-30",
+    ("thionyl-chloride-1", "product:BRINE"): "utility-brine-minus-30",
+    ("titanium-dioxide-1", "product:BRINE"): "utility-brine-minus-30",
+    ("benzyl-chloride-1", "product:BRINE"): "utility-brine-minus-30",
+    ("methanesulfonyl-chloride-1", "product:BRINE"): "utility-brine-minus-30",
+    ("mdi-1", "product:REFR"): "utility-brine-minus-30",
+    ("hydrogen-fluoride-1", "product:REF"): "utility-brine-minus-15",
+    ("tert-butyldimethylsilyl-chloride-1", "product:BRINE"): "utility-brine-minus-15",
+    ("iodomethane-1", "product:BRINE"): "utility-brine-minus-15",
+    ("iodomethane-1", "product:CHW"): "utility-ice-water",
+    ("paracetamol-1", "product:CHW"): "utility-ice-water",
+    ("sodium-azide-1", "product:CHW"): "utility-ice-water",
+    ("4-aminophenol-1", "product:CHW"): "utility-ice-water",
+}
+
+
 def test_the_library_builds_strict_with_the_utilities(tmp_path: Path) -> None:
     report = build_lci.build(KIT, tmp_path / "out", "0.1.0", commit="test")
     assert (report.errors, report.strict_failures) == ([], [])
@@ -345,6 +363,11 @@ def test_the_library_builds_strict_with_the_utilities(tmp_path: Path) -> None:
     assert any(code.startswith("hydrogen-1:") for code in exported)
     automatic = [link for link in package["atlas_links"] if link["provider"] in exported and link["kind"] in ("plant", "market")]
     assert automatic == [], automatic[:3]
+    # every refrigeration duty of #1787 links the utility of its cold level (ADR 0049), none is a gap
+    links = {(link["consumer"].split(":")[0], link["key"]): link["provider"].split(":")[0] for link in package["atlas_links"] if link["kind"] == "plant"}
+    assert {duty: links.get(duty) for duty in REFRIGERATION} == REFRIGERATION
+    gaps = {(gap["process"], gap["key"]) for gap in report.gaps}
+    assert gaps.isdisjoint(REFRIGERATION)
 
 
 def test_utilities_link_one_another_inside_the_atlas_and_asu_1_stays_on_its_proxy(tmp_path: Path) -> None:
