@@ -80,7 +80,7 @@ The total agrees to 0.001 kg, the rounding of the entries. Element balances, in 
 - Cl: 837.674 in, and 834.692 + 1.522 + 1.313 + 0.147 = 837.674 out in the order of the table.
 - Fe 0.799, Al 0.333 and Ca 0.083, each equal in and out.
 
-At 1250 kg/h this is 208 kg/h of silicon and 1047 kg/h of chlorine. Forming SiCl4 releases 3.90 MJ/kg, about 1.35 MW at 298 K. This is the heat the quench, wash and condensers must finally reject. Heat recovery is open.
+At 1250 kg/h this is 208 kg/h of silicon and 1047 kg/h of chlorine. The reaction heat alone, for solid silicon and chlorine gas to SiCl4 **vapour** at 298 K, is 3.90 MJ/kg, about 1.35 MW. It is not the plant's cooling duty: the product leaves as a liquid, so its condensation heat must be removed as well. Total heat rejection, including the quench and wash recycles and distillation, stays open until the heat balance proposed as the next deliverable is made. Heat recovery is open too.
 
 **Sensitivities (calculated, not predictions)**
 
@@ -113,14 +113,14 @@ Possible consumers are the open candidates for synthetic amorphous silica [#1236
 ## Weakest numbers and open questions
 
 1. **Yield and chlorine slip.** No open value for silicon with chlorine. The balance is a lower bound on feed use.
-2. **Reactor heat removal.** Bed temperature, diluent and quench flows for chlorine are unsourced. A heat balance comes first.
+2. **Reactor heat removal.** Bed temperature, diluent and quench flows for chlorine are unsourced. Total heat rejection, with condensation, is not calculated. A heat balance comes first.
 3. **By-products.** Hexachlorodisilane and hexachlorodisiloxane rates are unknown.
 4. **Product specification, capacity and site** are ASSUMED.
 5. **Residue.** The amount of SiCl4 left in the slurry, and the disposal route, are open.
 6. **Utilities.** No open figures for power, cooling, refrigeration, steam or nitrogen per tonne were found.
 7. **Property data.** Vapour–liquid equilibrium of SiCl4 with Cl2, HCl, TiCl4 and Si2OCl6 is needed, with vapour pressures of FeCl3 and AlCl3. An ideal liquid model is a starting assumption only.
 
-**Next deliverable:** a block flow diagram of the reference route with a reactor and quench heat balance. Accepting this brief and updating the Project fields remain with the maintainer. No automatic progression to 3D.
+**Next deliverable:** a block flow diagram of the reference route with a heat balance over the reactor, quench and product condensation. Accepting this brief and updating the Project fields remain with the maintainer. No automatic progression to 3D.
 
 ## Source register
 
