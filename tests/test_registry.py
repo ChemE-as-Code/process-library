@@ -606,15 +606,19 @@ def test_readme_counts_are_what_the_generator_writes() -> None:
     assert readme == module.rewrite(readme, counts), "run python scripts/readme_counts.py"
 
 
-def test_readme_says_how_many_processes_the_atlas_shows() -> None:
-    """The Process Atlas sentence names the public count in prose, outside the generated block,
-    so it drifts the same way unless something checks it."""
+def test_readme_says_the_atlas_shows_every_process() -> None:
+    """The Process Atlas sentence is prose, outside the generated block, and it claims every
+    process is public. That is true while every manifest says so, and the claim has to be
+    corrected by hand on the day one does not."""
     module = _readme_counts_module()
     readme = (KIT / "README.md").read_text(encoding="utf-8")
-    public = module.counts(KIT / "processes")["public"]
-    assert f"which is all {public}," in readme, (
-        f"README.md: the Atlas sentence does not say the {public} processes that are public "
-        "with a licence; correct it by hand (it is prose, not generated)")
+    counts = module.counts(KIT / "processes")
+    assert "which is all of them," in readme, (
+        "README.md: the Atlas sentence has been reworded; it has to keep saying which processes "
+        "the Atlas shows (it is prose, not generated)")
+    assert counts["public"] == counts["processes"], (
+        f"README.md says the Atlas shows all of them, but {counts['processes'] - counts['public']} "
+        "process(es) are not public with a licence; correct the sentence by hand")
 
 
 def test_the_counts_read_manifests_and_not_folders(tmp_path: Path) -> None:
@@ -650,7 +654,6 @@ def test_the_counts_sum_the_runs_and_report_the_uncosted_ones(tmp_path: Path) ->
     assert counts["runs"] == 3 and counts["processes_with_runs"] == 2
     assert counts["cost_usd"] == 20 and counts["uncosted"] == 1
     assert counts["public"] == 0  # no publication block: not public
-    assert "two processes" not in module.paragraph(counts)  # figures are digits, prose is not
 
 
 def _prose(block: str) -> str:
@@ -659,20 +662,44 @@ def _prose(block: str) -> str:
     return " ".join(block.split("\n")[1:-1])  # without the two markers
 
 
-def test_the_paragraph_reads_as_prose_and_wraps() -> None:
-    """One maturity level, several, and the uncosted clause; wrapped like the rest of the file."""
+BASE = {"processes": 338, "runs": 206, "processes_with_runs": 44, "cost_usd": 755,
+        "uncosted": 2, "maturity": {"concept": 337, "screening": 1}, "public": 338}
+
+
+def test_the_paragraph_states_round_figures_and_wraps() -> None:
+    """The figures are floored, so adding a process does not rewrite the front page."""
     module = _readme_counts_module()
-    base = {"processes": 338, "runs": 206, "processes_with_runs": 44, "cost_usd": 755,
-            "uncosted": 2, "maturity": {"concept": 337, "screening": 1}, "public": 338}
-    text = module.paragraph(base)
-    assert "337 at concept stage and 1 at screening," in _prose(text)
-    assert "two runs record no cost, and" in _prose(text)
+    text = module.paragraph(BASE)
+    prose = _prose(text)
+    assert "More than 300 processes and more than 200 recorded agent runs" in prose
+    assert "in more than 40 of them, for over US$500" in prose
+    assert "338" not in prose and "206" not in prose and "755" not in prose
     assert max(len(line) for line in text.split("\n")) <= module.WIDTH
     assert text.startswith(module.START) and text.endswith(module.END)
-    assert "one run records no cost, and" in _prose(module.paragraph({**base, "uncosted": 1}))
-    assert "reported them: and agent work" in _prose(module.paragraph({**base, "uncosted": 0}))
-    single = module.paragraph({**base, "maturity": {"concept": 338}})
-    assert "338 at concept stage, none independently reviewed" in _prose(single)
+
+
+def test_the_figures_do_not_move_until_a_step_is_crossed() -> None:
+    """The point of flooring: a hundred pull requests a day must not each rewrite this line, or
+    every one of them conflicts with the others on it."""
+    module = _readme_counts_module()
+    same = module.paragraph({**BASE, "processes": 399, "runs": 299, "cost_usd": 999,
+                             "processes_with_runs": 49})
+    assert same == module.paragraph(BASE)
+    moved = module.paragraph({**BASE, "processes": 400})
+    assert "More than 400 processes" in _prose(moved)
+
+
+def test_the_maturity_phrase_carries_no_count_that_moves() -> None:
+    """Flooring these would print "300 at concept stage and 1 at screening", which reads as
+    though 38 processes had no maturity at all."""
+    module = _readme_counts_module()
+    assert "all but one at concept stage, which is at screening" in _prose(module.paragraph(BASE))
+    every = module.paragraph({**BASE, "maturity": {"concept": 338}})
+    assert "all at concept stage, none independently reviewed" in _prose(every)
+    several = module.paragraph({**BASE, "maturity": {"concept": 330, "screening": 5, "basic": 3}})
+    # the remainder is listed commonest first, as the levels themselves are
+    assert "all but eight at concept stage, the rest at screening, basic" in _prose(several)
+    assert "none with a stated maturity" in _prose(module.paragraph({**BASE, "maturity": {}}))
 
 
 def test_the_generator_refuses_a_readme_without_its_markers() -> None:

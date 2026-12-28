@@ -28,11 +28,13 @@
 </p>
 
 <!-- counts: written by scripts/readme_counts.py; do not edit by hand -->
-338 processes, 206 recorded agent runs in 44 of them, about US$755 of recorded agent cost; 337 at
-concept stage and 1 at screening, none independently reviewed. The figure counts recorded runs only
-(`processes/*/runs/*/run.yaml`), with costs as the runs reported them: two runs record no cost, and
-agent work outside a recorded run is not included. These counts are written from the repository by
-`scripts/readme_counts.py` and held current by the tests, so they are the figures for this commit.
+More than 300 processes and more than 200 recorded agent runs, in more than 40 of them, for over
+US$500 of recorded agent cost; all but one at concept stage, which is at screening, none
+independently reviewed. The figures count recorded runs only (`processes/*/runs/*/run.yaml`), with
+costs as the runs reported them, and agent work outside a recorded run is not included. They are
+written from the repository by `scripts/readme_counts.py`, which states them in round numbers
+because an unattended run adds processes faster than an exact count could be kept true; `python
+scripts/readme_counts.py --count` prints the exact figures.
 <!-- /counts -->
 
 ## Overview
@@ -47,7 +49,7 @@ P&IDs and a 3D layout. The [home page](https://cheme-as-code.org) explains what 
 engineering as code" means.
 
 The library is the source of the [Process Atlas](https://atlas.cheme-as-code.org) (a preview;
-it shows the processes marked public, which is all 338, as unreviewed research output), which links the processes through the chemicals
+it shows the processes marked public, which is all of them, as unreviewed research output), which links the processes through the chemicals
 they make and use. From the same files it builds open life cycle inventory (LCI) datasets for
 [Brightway](https://docs.brightway.dev) and openLCA. All of it is plain text in git, so every
 change is reviewed and versioned. This is research software
