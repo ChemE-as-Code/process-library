@@ -40,7 +40,7 @@ The 15,800 ppm figure is a design premise. Source 1 bases it on preliminary pilo
 | K, resorcinol, 25 °C | 17.9 | 2.06 | 2, Table 1 |
 | K, hydroquinone, 25 °C | 9.92 | 1.03 | 2, Table 1 |
 | Solubility in water | 1.82% (30 °C) | 1.04% (25 °C) | 1, Table D-1; 6 |
-| Vapour pressure over water plus solvent, 40 °C | 12.5 kPa | About 45 kPa | *Calculated* (7) |
+| Vapour pressure over water plus solvent, 40 °C | 12.5 kPa | 7.4 + 37.2 = 45 kPa, an upper bound (plain sum) | *Calculated* (7); MIBK shown under the checks |
 
 MIBK wins when the water carries dihydric phenols. With phenol alone the case is weaker, because both solvents extract it well and less DIPE dissolves in the water. DIPE's high vapour pressure forces a higher stripper pressure, which limits the use of waste heat (2, Vacuum Steam Stripping).
 
@@ -71,30 +71,104 @@ MIBK wins when the water carries dihydric phenols. With phenol alone the case is
 
 ## Independent checks (calculated)
 
-**Stage count.** Source 1 gives flows but does not state the number of stages behind its design.
+Every input below carries its source number or is marked **ASSUMED**. Flows are those of one train (1, Table 5).
 
-- Method: step from the raffinate end using the tie lines in Tables D-1 and D-2, interpolated linearly to 45 °C. The entering MIBK is phenol-free. The organic carrier is constant at 7,345 kg/h, after 1,675 kg/h MIBK dissolves in the raffinate. K is held at its lowest-loading measured value below that loading.
-- Result: about **4.0 theoretical stages** at 45 °C, with 3.2 on the 30 °C data and 4.3 on the 50 °C data. Dividing by 85% gives 4.7, so **five real stages**.
-- At pH 9, 90% of the phenol is un-ionised (pKa 9.98, equation 1 of 2). Scaling K by that factor gives 4.2 theoretical stages, so pH matters little for phenol itself.
+### Stage count
 
-**Minimum solvent.** The 19.9% phenol extract is in equilibrium with water at 0.33 to 0.48% phenol, far below the 1.58% feed. The design is therefore not close to a pinch at the feed end. The pinch itself lies beyond the measured tie lines, so no minimum is quoted for the reference feed. For the weaker feeds, using the 50 °C data:
+Source 1 gives flows but does not state the number of stages behind its design.
 
-- 5,300 ppm: the pinch extract holds at least 19.1% phenol, so the retained solvent is at most 0.0053 × 0.809 / 0.191 = 0.022 kg/kg feed.
-- 1,500 ppm: the pinch extract holds 8.3% phenol, so the retained solvent is 0.0015 × 0.917 / 0.083 = 0.017 kg/kg feed.
-- Both need about 0.0145 kg/kg more to saturate the raffinate. At coke-oven strength, dissolved MIBK is almost half of the minimum solvent.
+**Equilibrium inputs.** The K values are read by linear interpolation at round phenol contents from the measured tie lines in (1, Tables D-1 and D-2). The 45 °C row is 0.25 × K(30 °C) + 0.75 × K(50 °C).
 
-**Where the sources disagree with the design:**
+| Phenol in organic phase | 5% | 10% | 15% | 20% |
+| --- | --- | --- | --- | --- |
+| K at 30 °C | 128.8 | 89.8 | 71.5 | 60.8 |
+| K at 50 °C | 71.9 | 52.6 | 43.1 | 37.0 |
+| **K at 45 °C** | 86.1 | 61.9 | 50.2 | 43.0 |
 
-1. **Dihydric phenols.** Source 2 uses K × S/W of about 1.4 as its criterion for effective removal and derives a solvent ratio S/W of 0.14 for dihydric phenols. The design in (1) runs at 0.075. With an organic-to-water ratio of 0.065 and four stages, the Kremser equation gives 87% catechol removal at low pH and 76% at pH 9, but only 60% for hydroquinone and 25% for phloroglucinol. The design suits phenol, not full polyhydric removal. The abstract of (4) favours one part MIBK to five of water (0.2, mass or volume basis not stated) for a phenol and resorcinol feed.
-2. **Catechol data.** Independent tie lines at 30 °C (5) give K mostly between 11 and 17, below the 18.7 reported at 25 °C in (2). With K = 14.3, catechol removal falls from 87% to 77%.
-3. **Condenser pressure.** Source 1 (p. 31) equates 40 °C condensation with 9.56 kPa(a). Vapour pressures from (7), weighted by the mole fractions of the two saturated liquids, give 12.5 kPa at 40 °C, and 9.56 kPa would need about 35 °C. The final choice of 12.61 kPa(a) agrees with our value. Use it, not 9.56 kPa.
+Source 1 (p. 135) considers its highest 50 °C point inaccurate and replaces it with 20.00% phenol in the organic phase against 0.54% in the water. The table uses that replacement.
+
+**ASSUMED:** linear interpolation in temperature and loading, K constant below 5% and above 20%, phenol-free entering MIBK, constant carrier flows, and dissolved MIBK left out of the aqueous phenol fraction. The water carrier is 113,400 kg/h. The organic carrier is 6,972 kg/h MIBK + 373 kg/h water = 7,345 kg/h, the phenol-free extract.
+
+**Equations**, counting stages from the raffinate end, with a and o the phenol flows leaving a stage in water and solvent (kg/h):
+
+- a₁ = (1 − 0.999) × 1,826 = 1.826, from the 99.9% recovery (1, p. 37)
+- x = a / (113,400 + a)
+- w = K(w) × x, solved by iteration
+- o = 7,345 × w / (1 − w)
+- a for the next stage = 1.826 + o. Stop when it reaches the feed, 1,826.
+
+| Stage | a, kg/h | x | K | w | o, kg/h | Next a, kg/h |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1.8 | 0.0016% | 86.1 | 0.14% | 10.2 | 12.0 |
+| 2 | 12.0 | 0.0106% | 86.1 | 0.91% | 67.7 | 69.5 |
+| 3 | 69.5 | 0.0612% | 85.1 | 5.21% | 403.7 | 405.6 |
+| 4 | 405.6 | 0.3564% | 47.5 | 16.91% | 1,494.7 | 1,496.6 |
+| 5 | 1,496.6 | 1.3025% | 43.0 | 56.0% | 9,352 | 9,354 |
+
+The fifth step overshoots the feed, so only a fraction of it is needed: (1,826 − 1,496.6) / (9,354 − 1,496.6) = 0.04. That step lies far outside the measured loadings, but it adds only this 0.04.
+
+- **Result:** 4.04 theoretical stages at 45 °C. The same steps give 3.15 with the 30 °C row and 4.44 with the 50 °C row.
+- **Real stages:** 4.04 / 0.85 = 4.75, so **five**, using the 85% efficiency premise of (1, p. 37).
+- **At pH 9 (ASSUMED case):** the un-ionised fraction is 1 / (1 + 10^(9 − 9.98)) = 0.905, from equation 1 and the pKa in Table 1 of (2). Multiplying every K by 0.905 gives 4.21 stages, so pH matters little for phenol itself.
+
+### Minimum solvent
+
+The design extract holds 1,824 / (1,824 + 6,972 + 373) = 19.9% phenol. It is in equilibrium with water at 0.199 / 61.0 = 0.33% phenol (30 °C) to 0.199 / 37.1 = 0.54% (50 °C), far below the 1.58% feed. The design is therefore not close to a pinch at the feed end. The pinch itself lies beyond the measured tie lines, so no minimum is quoted for the reference feed.
+
+For the weaker feeds, the pinch extract w comes from interpolating between two 50 °C tie lines. The retained solvent is x × (1 − w) / w per kg of feed:
+
+- 5,300 ppm: w = 0.1412 + (0.0053 − 0.0032) / (0.0054 − 0.0032) × (0.2000 − 0.1412) = 0.197. Retained solvent is 0.0053 × 0.803 / 0.197 = 0.022 kg/kg.
+- 1,500 ppm: w = 0.0483 + (0.0015 − 0.0007) / (0.0018 − 0.0007) × (0.0957 − 0.0483) = 0.083. Retained solvent is 0.0015 × 0.917 / 0.083 = 0.017 kg/kg.
+- Both need about 0.0145 kg/kg more to saturate the raffinate, the MIBK solubility at 50 °C in (1, Table D-2). At coke-oven strength that is 0.0145 / (0.0145 + 0.017) = 46% of the minimum solvent.
+
+### Dihydric and trihydric phenols
+
+The Kremser equation gives the fraction extracted in N equal stages with solute-free solvent:
+
+- R = (E^(N+1) − E) / (E^(N+1) − 1), with E = K × α × 7,345 / 113,400 = 0.0648 × K × α
+- α = 1 / (1 + 10^(pH − pKa)) is the un-ionised fraction. At low pH, α = 1.
+
+**ASSUMED:** N = 4 (rounded from the stage count), constant K and flows, each solute independent of the phenol, and K at 25 °C or 30 °C applied to an extraction at 45 °C. The last point probably flatters the result, because K for phenol falls with temperature. K and pKa come from (2, Table 1), except the second catechol row. pH 9 is an **ASSUMED** case inside the 8 to 9.8 range of (2, Introduction).
+
+| Solute | K | pKa | E, low pH | R, low pH | α, pH 9 | E, pH 9 | R, pH 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Catechol | 18.7 | 9.48 | 1.21 | 87% | 0.751 | 0.910 | 76% |
+| Catechol, K from (5) | 14.2 | 9.48 | 0.920 | 77% | 0.751 | 0.691 | 63% |
+| Resorcinol | 17.9 | 9.47 | 1.16 | 85% | 0.747 | 0.866 | 74% |
+| Hydroquinone | 9.92 | 10.1 | 0.643 | 60% | 0.926 | 0.595 | 56% |
+| Phloroglucinol | 3.92 | 8.44 | 0.254 | 25% | 0.216 | 0.055 | 5% |
+
+Worked example, catechol at low pH: E = 0.0648 × 18.7 = 1.21, E⁵ = 2.61, and R = (2.61 − 1.21) / (2.61 − 1) = 0.87.
+
+The K of 14.2 is the median of the 14 catechol tie lines at 30 °C in (5), each taken as organic over aqueous mass fraction. They run from 7.5 to 16.5, and the two lowest belong to dilute points.
+
+### Heat balance of the stripper
+
+Flows and temperatures are from (1, Table 5). Water enthalpies are from (7) and the MIBK latent heat from (13). **ASSUMED:** the feed has the enthalpy of water, the overhead leaves at 40 °C, and heat losses, the sensible heat of MIBK and the reheating of decanter water are ignored.
+
+| Item | Arithmetic | MW |
+| --- | --- | --- |
+| Heat released by the feed, 70 to 58 °C | 115,226 kg/h × (293.07 − 242.81) kJ/kg / 3.6×10⁶ | **1.61** |
+| Heating the water, 45 to 51 °C | 113,400 × (213.52 − 188.43) / 3.6×10⁶ | 0.79 |
+| Vaporising overhead water | 1,019 × 2,406.0 / 3.6×10⁶ | 0.68 |
+| Vaporising overhead MIBK | 1,731 × 396.6 / 3.6×10⁶ | 0.19 |
+| Total demand | 0.79 + 0.68 + 0.19 | **1.66** |
+
+The demand exceeds the supply by 3%, which is within the accuracy of these assumptions. This supports the claim that waste heat can drive the stripper. A feed that arrives cold loses this advantage.
+
+The MIBK value is interpolated from 40.1 kJ/mol at 308 K and 39.0 kJ/mol at 323 K (13): 40.1 − 1.1 × (313.15 − 308) / 15 = 39.72 kJ/mol, divided by 100.161 g/mol (`chemicals/chemicals.yaml`).
+
+### Solvent distillation and loss
+
+- **Distillation.** Evaporating the extract's MIBK and water once takes (6,972 × 344.3 + 373 × 2,256.5) / 1,824 = 1,778 MJ, or **1.78 GJ/t phenol**. The latent heats are 34.49 kJ/mol for MIBK at 389.4 K (13) and 2,256.5 kJ/kg for water at 100 °C (7). Reflux, sensible heat and heat recovery are excluded, so this is not a reboiler duty.
+- **Loss.** The 2 kg/h MIBK in the treated water (1, Table 5) is 2 / 1.824 = 1.1 kg/t phenol. Losses to vents, the vacuum system and the crude phenol are **OPEN**, so this is a lower bound.
+
+### Where the sources disagree with the design
+
+1. **Dihydric phenols.** Source 2 uses K × S/W of about 1.4 as its criterion for effective removal and derives a solvent ratio S/W of 0.14 for dihydric phenols. The design in (1) runs at 8,647 / 115,226 = 0.075. The Kremser table shows the effect: the design suits phenol, not full polyhydric removal. The abstract of (4) favours one part MIBK to five of water (0.2, mass or volume basis not stated) for a phenol and resorcinol feed.
+2. **Catechol data.** The median K of 14.2 at 30 °C from (5) is below the 18.7 at 25 °C in (2). It lowers the calculated catechol removal from 87% to 77%.
+3. **Condenser pressure.** Source 1 (p. 31) equates 40 °C condensation with 9.56 kPa(a). **ASSUMED** ideal vapour and each solvent-rich or water-rich liquid following Raoult's law for its main component, the pressure over both liquids is 0.997 × P(water) + 0.896 × P(MIBK). The mole fractions follow from the mutual solubilities at 30 °C (1, Table D-1). With vapour pressures from (7) this gives 0.997 × 7.385 + 0.896 × 5.778 = **12.5 kPa** at 40 °C, and 0.997 × 5.629 + 0.896 × 4.492 = 9.6 kPa at 35 °C. So 9.56 kPa needs condensation at about 35 °C. The final choice of 12.61 kPa(a) agrees with our value. Use it, not 9.56 kPa.
 4. **Capacity.** Source 1 gives 227,000 kg/h on p. 37 and 115,290 kg/h under Tables 3 and 4, for the same gas output. Table 5 is stated to be one of two 50% trains. This brief uses the single-train balance only and quotes no specific cost.
-
-**Heat balance of the stripper.** Cooling 115,226 kg/h of feed from 70 to 58 °C releases 1.61 MW. Vaporising the overhead (1,019 kg/h water, 1,731 kg/h MIBK) takes 0.87 MW and heating the water from 45 to 51 °C takes 0.79 MW, 1.66 MW in total. The two agree within 4%, which supports the claim that waste heat can drive the stripper. A feed that arrives cold loses this advantage.
-
-**Solvent distillation.** Evaporating the 6,972 kg/h MIBK and 373 kg/h water in the extract once takes **1.78 GJ/t phenol**, using latent heats at the normal boiling points (7). Reflux, sensible heat and heat recovery are excluded, so this is not a reboiler duty.
-
-**Solvent loss.** The 2 kg/h MIBK in the treated water is 1.1 kg/t phenol. Losses to vents, the vacuum system and the crude phenol are **OPEN**, so this is a lower bound.
 
 ## Overlap with the library
 
@@ -126,12 +200,13 @@ No entry in `coverage.yaml`, `processes/` or `lci/mappings.yaml` recovers phenol
 | 4 | Medzadourian et al., *Solvent Extraction for Treating Phenolic Wastewater*, ORNL/MIT-363, 1983. [OSTI 5953987](https://www.osti.gov/biblio/5953987) | Abstract only; OSTI offers no full text | US DOE contract report. Facts only |
 | 5 | Montesantos et al., J. Chem. Eng. Data 63 (2018) 712-722. [DOI](https://doi.org/10.1021/acs.jced.7b00887), [ThermoML](https://trc.nist.gov/ThermoML/10.1021/acs.jced.7b00887.json) | NIST ThermoML data file, water + 1,2-benzenediol + MIBK set; article not read | NIST open data |
 | 6 | Wu et al., J. Chem. Eng. Data 65 (2020) 5210-5217. [DOI](https://doi.org/10.1021/acs.jced.0c00354), [ThermoML](https://trc.nist.gov/ThermoML/10.1021/acs.jced.0c00354.json) | NIST ThermoML data file, DIPE + water set; article not read | NIST open data |
-| 7 | Python packages `thermo` 0.6.1 and `chemicals` 1.5.2: vapour pressures, latent heats and water heat capacity | Run for this brief | MIT; single facts under [ADR 0037](../adr/0037-package-property-values-are-single-facts.md) |
+| 7 | Python packages `thermo` 0.6.1 and `chemicals` 1.5.2. **Water:** `chemicals.iapws`, functions `iapws95_Psat` and `iapws95_properties`; underlying work: the IAPWS-95 formulation, [Wagner and Pruß, J. Phys. Chem. Ref. Data 31 (2002) 387](https://doi.org/10.1063/1.1461829). **MIBK and DIPE vapour pressure:** `thermo` `VaporPressure`, method `WAGNER_MCGARRY`; underlying work: [McGarry, Ind. Eng. Chem. Process Des. Dev. 22 (1983) 313-322](https://doi.org/10.1021/i200021a023) | Packages run for this brief; neither underlying work was read. Values used: water 5.629 kPa (35 °C) and 7.385 kPa (40 °C), saturated-liquid enthalpies at 45, 51, 58 and 70 °C, latent heats at 40 and 100 °C; MIBK 4.492 and 5.778 kPa (35 and 40 °C); DIPE 37.25 kPa (40 °C) | Open-source package queried (code MIT); single values, facts only, under [ADR 0037](../adr/0037-package-property-values-are-single-facts.md). The methods were set explicitly, so no value comes from Perry's or DIPPR |
 | 8 | [Commission Implementing Decision 2012/135/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012D0135), iron and steel BAT conclusions | BAT 55 and 56 | EUR-Lex reuse terms |
 | 9 | [40 CFR 414.91](https://www.ecfr.gov/current/title-40/section-414.91) | Phenol row of the table | US federal regulation, public domain |
 | 10 | Aneja, [US 4,374,283](https://patents.google.com/patent/US4374283A/en), 1983 | In full | US patent; facts only |
 | 11 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000) | Table Z-1 | US federal regulation, public domain |
 | 12 | [40 CFR 261.31](https://www.ecfr.gov/current/title-40/section-261.31) | F003 entry | US federal regulation, public domain |
+| 13 | [NIST Chemistry WebBook, SRD 69, MIBK](https://webbook.nist.gov/cgi/cbook.cgi?ID=C108101&Units=SI&Mask=4). It attributes the 308 K and 323 K values to Svoboda, Kubes et al. (1992) and the 389.4 K value to Majer and Svoboda (1985) | Enthalpy of vaporization table; the underlying works were not read | Free to read, US Department of Commerce copyright; three single values, facts only |
 
 **Leads from the issue that supply no numbers here.** [Yang et al. 2007](https://doi.org/10.1016/j.fluid.2007.05.026) and [Chen et al. 2020](https://doi.org/10.1021/acs.jced.0c00398) match their bibliographic records, but the articles were not read, and their ThermoML files hold no phenol tie lines. [Ullmann's Liquid-Liquid Extraction](https://doi.org/10.1002/14356007.b03_06) is a pointer only.
 
