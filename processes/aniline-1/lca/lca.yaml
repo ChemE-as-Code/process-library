@@ -105,14 +105,22 @@ flows:
       (S21: diphenylamine with aniline), 129 kg/h together: connect to incineration of
       hazardous organic liquid waste (with energy recovery if the site has it), per kg of
       waste of this elemental composition (C, H, N; no halogens or sulfur).
+  - key: product:NH3VENT
+    missing: "amount OPEN, not zero: the C-102 vent flow is pending the converged Aspen rerun (#2217); background not mapped yet"
+    source: >-
+      Ammonia purge after the C-102 condenser (S24, DESIGN.md D-015). The flowsheet gives it no
+      flow, so the inventory shows 0 kg: read that as unknown. Until it is entered, the ammonia
+      the vent will carry is counted in the stripped process water (S23). The route is open too
+      (treatment, not release to the atmosphere, is the intent).
   - key: product:WW
     treatment:
       kind: waste
       route: biological wastewater treatment
     missing: "background not mapped yet (preliminary LCI)"
     source: >-
-      Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline and about 0.1 wt% dissolved
-      ammonia, the reaction water of the hydrogenation): connect to treatment of industrial
+      Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline, about 2 ppm(wt) diphenylamine
+      (ASSUMED, D-016) and at most about 0.1 wt% dissolved ammonia (upper bound while the vent
+      S24 is open, D-015), the reaction water of the hydrogenation): connect to treatment of industrial
       wastewater in a biological plant, per m3 with its nitrogen and organic load (aniline is
       readily biodegradable in an adapted plant; its residual discharge is an emission of that
       treatment, not of this plant).
