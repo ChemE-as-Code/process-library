@@ -21,17 +21,18 @@ a historical industrial route assembled from engineering literature. Current
 capacity of this exact combination is unverified.
 
 **Primary alternatives** — Minsur uses Ausmelt top-submerged-lance (TSL)
-smelting at Pisco, Peru [T]. In 2025 the site processed 87,527 t of
-concentrate and produced 32,981 t of refined tin [P]. Electric arc
+smelting at Pisco, Peru [T]. Electric arc
 reduction uses about 1,000–1,300 kWh/t Sn plus electrode carbon [E, p. 57].
 For suitable crude tin, thermal refining by liquation and poling removes
-iron and other impurities [E, p. 57]. A reported fire-refined grade is
-up to 99.85 wt% Sn [R]. High Ag, Bi, Pb or Sb favours electrorefining,
+iron and other impurities. Liquation requires 7–18 GJ of fuel per tonne
+of tin [E, p. 57]. The LME minimum for refined tin conforming to
+BS EN 610:1996 is 99.85 wt% Sn [L]. This is a contract specification,
+not a guaranteed assay from thermal refining. High Ag, Bi, Pb or Sb favours electrorefining,
 which gives at least 99.98 wt% Sn in the sulfide process [E, pp. 57–58].
 
 Keep the historical reverberatory and sulfide electrorefining base case
 because [E] quantifies both furnace stages together, slime losses and
-cell power at the target grade. Pisco throughput alone cannot establish
+cell power at the target grade. Pisco’s annual balance does not establish
 TSL fuel, oxygen or recycle requirements for this feed.
 
 **Secondary variant** — Aurubis documents commercial operation at Beerse
@@ -49,7 +50,7 @@ All quantities below are kg per tonne of ingot. Use a campaign with unchanged
 recycle stocks. The following is an elemental Sn check, with gross charges
 shown where possible.
 
-- Use 70 wt% Sn feed and about 90% first-pass Sn yield [E, p. 57].
+- Use the 1984 literature condition of 70 wt% Sn feed and about 90% first-pass Sn yield [E, p. 57].
   Applying the latter to the circulating charge is ASSUMED.
 - Take 2.5% of anode Sn to slime [E, p. 58]. ASSUMED no net change in
   dissolved Sn and no casting loss.
@@ -110,14 +111,45 @@ Divide by 0.70 for dry feed and divide 999.8 by fresh Sn for recovery.
 | 250 | 1 | 1468.48 | 97.26% |
 | 250 | 2 | 1472.05 | 97.03% |
 
+### Lower-grade sensitivity
+
+At **39 wt% Sn**, keep the anode requirement, ash, lime and 1.5% discard
+assay fixed. ASSUME the same fraction of gangue remains in discard as in
+the rounded base case (135/164). Solve together for fresh Sn S, non-SnO₂
+feed material G (gangue proxy) and discard slag M, all in kg per tonne of ingot.
+
+- S = 1025.436 + 0.015 × M
+- G = S / 0.39 − S × 150.71/118.71
+- M = G × 135/164 + 12 + 50 + 0.015 × M × 134.71/118.71
+
+Dry concentrate rises from **1.47 to 2.68 t**, gangue from about 164 to
+1,351 kg and discard slag from 200 to 1,194 kg. Slag loss rises from
+3.0 to **17.9 kg Sn**, reducing recovery to 95.83%. Actual flux demand
+and gangue retention depend on mineralogy. This case isolates feed grade
+and does not model Pisco’s furnace.
+
+### Pisco plant check
+
+Minsur reports 97.28% recovery in 2025 [P, §3.2, Table 11]. Using the
+published concentrate assay and treating refined tonnage as Sn gives
+87,527 t × 0.3873 = **33,899 t contained Sn** (rounded). The simple ratio
+32,981 / 33,899 ≈ **97.29%** is close to both the reported recovery and
+the historical case’s 97.22%. Yet 87,527 / 32,981 ≈ **2.65 t concentrate
+per tonne of refined tin**, versus 1.47 t per tonne of ingot at 70% feed.
+
+Pisco’s waste slag contained **0.55% Sn**, below the 1–2% discard range
+in [F, §2]. The 1,091 t of slag fed to the rotary furnace at 19.77% Sn
+[P] carried about 216 t Sn into retreatment. This intermediate stream
+cannot supply the waste slag tonnage needed to calculate final Sn loss.
+
 ## Energy and carbon
 
 UNIDO reports 3.5 to about 20 GJ/t Sn for reverberatory furnaces depending
-on size, fuel and heat recovery [E, p. 56]. Its combined ore and slag
-firing figure of 8–9 GJ/t Sn is a “normal” value for 70 wt% Sn feed
-[E, p. 57] and does not bound furnace consumption. Apply it to contained crude
-Sn (ASSUMED denominator). Multiplying 1.025436 t by 220 kg reduction coal/t
-and 8–9 GJ firing fuel/t gives **225.6 kg coal and 8.20–9.23 GJ fuel**.
+on size, fuel and heat recovery [E, p. 56]. For 70 wt% Sn feed, [E, p. 57] gives 220 kg reduction
+coal and a typical 8–9 GJ firing fuel **per tonne of total Sn produced**
+across ore and slag smelting. Taking total smelter output as contained
+crude Sn, multiply both by 1.025436 t to obtain **225.6 kg coal and
+8.20–9.23 GJ fuel** per tonne of ingot.
 Do not add another slag furnace duty. At ASSUMED 90% elemental carbon
 and complete eventual oxidation, reductant alone gives
 225.6 × 0.90 × 44/12 ≈ **744 kg CO₂** using rounded molecular masses.
@@ -153,7 +185,7 @@ fumes, sulfide bath acidification and lead exposure on the scrap line.
 Specify enclosed extraction, dust capture, segregated liquors and residue
 characterisation. Check volatile impurity buildup before accepting full
 dust return. Sulfide fuming would add SO₂ and metal capture duties [F, §2].
-Obtain paired plant feed and product assays, slag weights, slime destinations,
+For the historical route, verify product assay, discard mass, slime destinations,
 stack measurements and utility meters before sizing or claiming grade.
 
 ## Source register
@@ -165,5 +197,5 @@ stack measurements and utility meters before sizing or claiming grade.
 | F — [Fosu et al., Insight into the Extractive Metallurgy of Tin from Cassiterite](https://pmc.ncbi.nlm.nih.gov/articles/PMC11243683/), §2 | CC BY 4.0, slag and recycle facts |
 | A — [Aurubis, Life Cycle Assessment of Aurubis Tin](https://www.aurubis.com/dam/jcr:f736b931-bf29-4a6b-a5ca-85c38f278ce0/Aurubis_LCA%20Report%20Tin%202023.pdf), pp. 1–3 | Corporate copyright, no open licence assumed, product and process facts only |
 | T — [Metso, Ausmelt TSL furnaces around the world](https://www.metso.com/globalassets/qbank/brochure-ausmelt-process-5326-10-26-en.pdf#page=6), p. 6 | Corporate copyright, furnace identification only |
-| P — [Minsur, 2025 operational performance](https://stportalwebminsurprd.blob.core.windows.net/documentos/FileIngles_29935f54-df9f-44f0-80f6-fa0b98802622#page=32), §3.2, Pisco | Corporate copyright, annual production figures only |
-| R — [Tin processing](https://universalium.en-academic.com/290623/tin_processing), Refining | No open licence assumed, fire-refined grade only |
+| P — [Minsur, 2025 operational performance](https://stportalwebminsurprd.blob.core.windows.net/documentos/FileIngles_29935f54-df9f-44f0-80f6-fa0b98802622#page=32), §3.2, Table 11, Pisco | Corporate copyright, annual tonnages, assays and recovery only |
+| L — [LME, Special Contract Rules for Tin](https://www.lme.com/-/media/files/physical-services/warehousing/physical-markets-reform-2026/may-july-2026/appendix-6-lme-rulebook-part-6--redline.pdf#page=28), [tin futures specifications](https://www.lme.com/Metals/Non-ferrous/LME-Tin/Contract-specifications), BS EN 610:1996 | LME copyright, minimum purity only |
