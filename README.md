@@ -27,14 +27,15 @@
   <em>Ammonia design from the library, footprint from ASU-1. AI-generated research output, concept stage.</em>
 </p>
 
-50 processes, 182 recorded agent runs in 43 of them, about US$650 of recorded agent cost; 49 at
+338 processes, 206 recorded agent runs in 44 of them, about US$755 of recorded agent cost; 337 at
 concept stage and 1 at screening, none independently reviewed. The figure counts recorded runs only
-(`processes/*/runs/*/run.yaml`), with costs as the runs reported them: one run records no cost, and
-agent work outside a recorded run is not included.
+(`processes/*/runs/*/run.yaml`), with costs as the runs reported them: two runs record no cost, and
+agent work outside a recorded run is not included. Counted on 2026-12-28; the library is being
+written by an unattended agent run, so treat the figures as that day's snapshot.
 
 ## Overview
 
-The process library is a collection of 50 chemical processes kept as code, from air separation,
+The process library is a collection of 338 chemical processes kept as code, from air separation,
 ammonia and methanol to chlor-alkali, sulfuric acid and the utilities a plant needs. Each process
 is one folder with a manifest, `process.yaml`: what goes in, what comes out, how far the design
 is taken and who has reviewed it. Most folders are also ChemE-as-Code engineering projects,
@@ -44,7 +45,7 @@ P&IDs and a 3D layout. The [home page](https://cheme-as-code.org) explains what 
 engineering as code" means.
 
 The library is the source of the [Process Atlas](https://atlas.cheme-as-code.org) (a preview;
-it shows the processes marked public, which is all 50, as unreviewed research output), which links the processes through the chemicals
+it shows the processes marked public, which is all 338, as unreviewed research output), which links the processes through the chemicals
 they make and use. From the same files it builds open life cycle inventory (LCI) datasets for
 [Brightway](https://docs.brightway.dev) and openLCA. All of it is plain text in git, so every
 change is reviewed and versioned. This is research software

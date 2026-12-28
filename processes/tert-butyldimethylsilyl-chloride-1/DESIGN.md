@@ -361,7 +361,8 @@ anyway. With these, Q12 and Q13 and the exclusions add up to P1 and P4 (5 = 3.52
 4.17 = 3.87 + 0.30 kW).
 Reason: the models give the reactions', the vent condenser's, the still's and the dryer's
 duties; the rest are small sensible and latent heats from the stream table (L-7, L-12). The
-refrigeration unit and the tempered-water loop are outside the boundary (LCA gaps, D-012).
+refrigeration unit and the tempered-water loop are outside the boundary (D-012).
+Atlas links the -10 degC brine to the -15 degC utility (ADR 0049).
 
 ## D-010 Heat removal sets the dosing times; the heating media (2026-11-12)
 Decision: R-101 and R-102 have half-pipe jackets, U 400 W/(m2 K) for a stirred stainless-steel
@@ -483,8 +484,8 @@ Screening values only, not a reaction-hazard assessment.
 Decision: `cheme assess lca --write` per kg of TBSCl flakes from the flowsheet's year averages.
 Linked (`lca/mappings.yaml`), kg for kg with the grade checked: the THF make-up to thf-1 (99.95
 wt% THF with 0.05 wt% water, dried on site to the Grignard grade, the drying not modelled), the
-nitrogen consumable to asu-1's gaseous nitrogen, the LP and MP steam as heat (kWh). Every other
-background is a gap with the activity it should connect to. Feeds without a library producer,
+nitrogen consumable to asu-1's gaseous nitrogen, the LP and MP steam as heat (kWh). The
+Atlas build also links the brine (ADR 0049, D-009). Every other background is a gap with the activity it should connect to. Feeds without a library producer,
 with their cited proxies recorded in `lca.yaml` and **not linked** (never map to a guess; library
 ADR 0039, in review, would allow proxies with library inputs, and this entry does not depend on
 it):

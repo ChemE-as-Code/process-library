@@ -16,6 +16,7 @@ in DESIGN.md, process.yaml and lca/ are checked against them:
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
 import pytest
@@ -102,6 +103,13 @@ def test_the_stated_consumptions_follow_from_the_streams(streams, comps):
     assert power == pytest.approx(252, abs=1.0)
     cw = sum(_duty(streams, q) for q in ("Q5", "Q6", "Q7", "Q9", "Q13", "Q16", "Q17")) / 1000.0 / t
     assert cw == pytest.approx(1.97, abs=0.005)
+    # K-501 is inside the plant. Its power and condenser heat enter the inventory once.
+    assert _duty(streams, "P3") / t == pytest.approx(196, abs=1)
+    with (PROCESS / "lca/inventory.csv").open(encoding="utf-8", newline="") as inventory:
+        energy = {row["key"]: float(row["quantity"]) for row in csv.DictReader(inventory) if row["kind"] == "energy"}
+    assert energy["feed:POWER"] == pytest.approx(power / 1000, rel=1e-5)
+    assert energy["product:CW"] == pytest.approx(cw, rel=1e-5)
+    assert {key for key in energy if key.startswith("product:")} == {"product:CW"}
     ng = streams["S33"]["flow"]["value"] / t
     assert ng == pytest.approx(19.7, abs=0.05)
     text = _text("process.yaml")
