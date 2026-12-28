@@ -22,7 +22,7 @@ Discovery brief for [#752](https://github.com/ChemE-as-Code/process-library/issu
 | Moisture | 0.8 wt% | ASSUMED. Patent [2] gives about 1% or less after dry conching |
 | Fineness | 22 µm | ASSUMED design target. A supplier rates its five-roll refiner on dark chocolate at this value [3], and [1] gives usually below 30 µm |
 
-**Legal minimum contents.** The product must meet the first two rows. The last row is a stricter test for a quality claim.
+**Legal minimum contents.** A dark chocolate sold as "couverture" must meet the second row. That row replaces the general "chocolate" minimums in the first row, which are shown for comparison. The third row applies in addition, and only if the name carries a quality claim. The recipe passes all three.
 
 | Rule | Total dry cocoa solids | Cocoa butter | Dry non-fat cocoa solids | Result |
 | --- | ---: | ---: | ---: | --- |
@@ -62,7 +62,7 @@ Refiners run continuously and conches in batches, so plants connect several of e
 
 **Inputs and assumptions**
 
-- **Liquor composition** comes from the [#751 balance](751-cocoa-processing.md): 2.6% water, 54.9% fat and 42.5% fat-free solids.
+- **Liquor composition** comes from the [#751 balance](751-cocoa-processing.md): 2.6% water, 54.9% fat and 42.5% fat-free solids. The calculation uses the ratios of the masses printed in its liquor row (21.6, 453.5 and 351.3 kg in 826.4 kg), without rounding the percentages: **2.61375% water, 54.87657% fat and 42.50968% fat-free solids**. Use these to reproduce the tables. With the one-decimal percentages, the water removed becomes 4.03 kg instead of 4.09 kg.
 - **Sugar** holds 0.05% water. Butter and lecithin are water-free. ASSUMED.
 - **Lost product is 2% of the chocolate made**, ASSUMED. An LCA of UK chocolate assumed the same share for ingredient losses, without plant data [7]. The loss is counted at finished composition.
 - **Rework is 30 kg**, ASSUMED. It is finished chocolate that is melted and returned to standardising. The loop is internal, so it does not change the overall balance.
@@ -158,7 +158,7 @@ No open source with measured heat demand was found. The duties below are *Calcul
 
 | Item | Interface |
 | --- | --- |
-| [Cocoa processing brief](751-cocoa-processing.md) (#751) | Supplies liquor and butter. At its yields, the liquor here needs 558 kg of beans. The butter needs the pressing of a further 367 kg, which also gives 154 kg of cocoa powder. Allocation is settled there. |
+| [Cocoa processing brief](751-cocoa-processing.md) (#751) | Supplies liquor and butter. At its yields, the liquor here needs 558 kg of beans. The butter needs the pressing of a further 367 kg, which also gives 154 kg of cocoa powder. That brief leaves the allocation between butter and powder open, so the burden of the butter used here is OPEN too. |
 | `sucrose` in `lci/open/coverage/candidates.yaml` | Listed as covered by an open activity. Check that its grade and region fit before use. |
 | `milk-powder-whole` in the same file | Needed only for the milk variant. Listed as uncovered. |
 | Lecithin | No library producer identified. At 4.1 kg per tonne, use a purchased input or state the cut-off. |
