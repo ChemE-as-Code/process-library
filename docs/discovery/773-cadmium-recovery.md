@@ -9,7 +9,7 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 Three findings matter most:
 
 1. **The feed is a purification cake, not an ore or a dust.** At Clarksville it held about 12% Cd and 25% Zn [2], so the plant handles twice as much zinc as cadmium.
-2. **Most of the material returns to the zinc circuit.** Per tonne of cadmium, 4.3 t of zinc goes back as sulfate solution (*calculated*).
+2. **Most of the material returns to the zinc circuit.** Per tonne of cadmium, 4.4 t of zinc goes back as sulfate solution (*calculated*).
 3. **No open source gives a complete plant balance.** The balance below closes, but it combines a named plant's cake assay with general process data, a patent and assumptions.
 
 ## Where the boundary lies
@@ -27,7 +27,8 @@ Cadmium enters the smelter in zinc concentrate, which typically holds 0.2–0.3%
 | Inside | Cake leach, copper residue filtration, cementation to sponge, sponge dissolution, electrowinning, melting under caustic, casting, fume and mist control |
 | Product | Refined cadmium sticks or ball anodes, above 99.99% Cd [2] |
 | **Functional unit** | **1,000 kg of refined cadmium, at least 99.99% Cd, at the plant gate** |
-| Returned to the zinc plant | Depleted zinc sulfate liquor, electrolyte bleed, caustic dross |
+| Recycled inside | Melting dross, returned to the cake leach (**ASSUMED**); spent cadmium electrolyte, returned to sponge dissolution [1, p. 79]. Neither is an outlet |
+| Returned to the zinc plant | Depleted zinc sulfate liquor, and an electrolyte bleed that removes zinc from the cell loop (destination of the bleed **ASSUMED**) |
 | Other outlet | Copper residue to a copper smelter |
 | Outside | Mining, roasting, zinc leaching, solution purification, zinc electrowinning, zinc dust production, cadmium compounds, battery recycling |
 
@@ -68,12 +69,12 @@ All routes share the leach and the zinc cementation. They differ in how sponge b
 
 | Step | Conditions | Source |
 | --- | --- | --- |
-| 1. Cake leach | Oxidise the cake with air or steam. Dissolve in sulfuric acid and spent zinc electrolyte (200 g/L acid, 65 g/L Zn), atmospheric, up to 80 °C | [1, p. 75] |
+| 1. Cake leach | Oxidise the cake with air or steam. Add the dross from step 6 (**ASSUMED**). Dissolve in sulfuric acid and spent zinc electrolyte (200 g/L acid, 65 g/L Zn), atmospheric, up to 80 °C | [1, p. 75] |
 | 2. Copper filtration | Copper stays undissolved. Example residue: 49% Cu, 2% Cd | [1, p. 77]; [5, Example 1] |
 | 3. Cementation | Two or three zinc dust stages, ambient to 40 °C. First liquor holds about 0.2 g/L Cd and 30–40 g/L Zn | [1, p. 77] |
 | 4. Sponge dissolution | Oxidise with steam, dissolve in spent cadmium electrolyte to about 200 g/L Cd | [1, p. 77] |
 | 5. Electrowinning | About 30 °C, 140–360 A/m². Feed 100–200 g/L Cd, 30–80 g/L Zn, 70–80 g/L acid | [1, p. 80] |
-| 6. Melting and casting | Under caustic or rosin flux | [1, p. 79] |
+| 6. Melting and casting | Wash and dry the cathodes, then melt under caustic or rosin flux. Dross goes back to step 1 | [1, p. 79]; dross return **ASSUMED** |
 
 Remove cobalt and thallium between steps 3 and 5 if the cake contains them [1, p. 77]. Plating of pure cadmium must stop when thallium reaches one tenth of the cadmium in solution [1, p. 79]. The [thallium brief](1690-thallium-recovery.md) covers that outlet.
 
@@ -90,69 +91,87 @@ Remove cobalt and thallium between steps 3 and 5 if the cake contains them [1, p
 | Cd left in cementation liquor | 0.2 g/L | [1, p. 77] |
 | Zn in that liquor | 35 g/L | Middle of the range in [1, p. 77] |
 | Sponge | 80% Cd, 5% Zn | [1, p. 77], using the zinc limit |
-| Recovery from sponge to metal | 96% | [1, p. 79] |
-| Loss to melting dross | 10 kg Cd | **ASSUMED**; the other electrolytic loss is bleed |
+| Recovery from sponge to **cathode** | 96% | [1, p. 79], stated for the electrolytic step only. It does not cover melting and casting |
+| Cadmium in melting dross | 10 kg | **ASSUMED**; taken from the cathodes, so 1.0% of them |
+| Cadmium not plated | 4% of the sponge | *Calculated*; all of it in the bleed (**ASSUMED**) |
 | Zinc dust | 700 kg | [5, Examples 1–4] give 690–710 kg/t. **ASSUMED** to hold for the electrolytic route |
 | Caustic flux | 65 kg | One plant [1, p. 80] |
 
-Zinc and cadmium in the cake count as metal, dissolved with air (**ASSUMED**). All zinc in the cake dissolves (**ASSUMED**).
+Zinc and cadmium in the cake count as metal, dissolved with air (**ASSUMED**). All zinc in the cake and all cadmium in the returned dross dissolve (**ASSUMED**). The flux returns with the dross and leaves as sodium sulfate in the liquor (**ASSUMED**).
 
 ### Arithmetic
 
 All results are *calculated*, in kg per functional unit. The 0.01% impurity limit is ignored.
 
-1. **Sponge.** 1,000 / 0.96 = 1,041.7 Cd, with 1,041.7 / 0.80 × 0.05 = 65.1 Zn.
-2. **Electrolytic losses.** 1,041.7 − 1,000 = 41.7 Cd: 10.0 in dross and 31.7 in bleed.
-3. **Zinc dust check.** Cementation needs 1,041.7 × 65.38 / 112.41 = 605.8 Zn. Adding 65.1 left in the sponge gives 670.9. The remaining 29.1 of the 700 makes hydrogen.
-4. **Copper residue.** 0.03 × 8,978 / 0.49 = 549.7, holding 11.0 Cd.
-5. **Liquor.** 2,244.6 Zn from cake + 1,451.6 from spent electrolyte + 700 dust − 65.1 in sponge = 4,331.1 Zn. At 35 g/L this is 123.7 m³, holding 24.7 Cd.
-6. **Cake.** (1,041.7 + 11.0 + 24.7) / 0.12 = **8,978**.
+1. **Cathode.** 1,000 cast + 10.0 in dross = 1,010.0 Cd.
+2. **Sponge.** 1,010.0 / 0.96 = 1,052.1 Cd, with 1,052.1 / 0.80 × 0.05 = 65.8 Zn.
+3. **Bleed.** 1,052.1 − 1,010.0 = 42.1 Cd.
+4. **Zinc dust check.** Cementation needs 1,052.1 × 65.38 / 112.41 = 611.9 Zn. Adding 65.8 left in the sponge gives 677.6. The remaining 22.4 of the 700 makes hydrogen.
+5. **Copper residue.** 0.03 × 8,983 / 0.49 = 550.0, holding 11.0 Cd.
+6. **Liquor.** 2,245.8 Zn from cake + 1,481.1 from spent zinc electrolyte + 700 dust − 65.8 in sponge = 4,361.2 Zn. At 35 g/L this is 124.6 m³, holding 24.9 Cd.
+7. **Cake.** The leach must supply 1,052.1 + 11.0 + 24.9 = 1,088.0 Cd. The dross brings 10.0 of it, so the cake brings 1,078.0. Dividing by 0.12 gives **8,983**.
+
+**Cadmium across the boundary**
 
 | Cadmium | kg | Share |
 | --- | ---: | ---: |
-| **In: cake** | **1,077.4** | **100.0%** |
+| **In: cake** | **1,078.0** | **100.0%** |
 | Refined metal | 1,000.0 | 92.8% |
-| Electrolyte bleed, to zinc plant | 31.7 | 2.9% |
-| Depleted liquor, to zinc plant | 24.7 | 2.3% |
+| Electrolyte bleed, to zinc plant | 42.1 | 3.9% |
+| Depleted liquor, to zinc plant | 24.9 | 2.3% |
 | Copper residue, to copper smelter | 11.0 | 1.0% |
-| Melting dross, to cake leach | 10.0 | 0.9% |
-| **Out** | **1,077.4** | **100.0%** |
+| **Out** | **1,078.0** | **100.0%** |
 
-Shares are rounded. **Recovery is 92.8% per pass.** The bleed, liquor and dross return to the smelter, so the site recovery is higher. No credit is taken here. EPA reports 90–95% from ore to metal for electrolytic recovery [1, p. 79].
+**Cadmium inside the boundary**
+
+| Step | In, kg | Out, kg |
+| --- | --- | --- |
+| Leach and cementation | 1,078.0 cake + 10.0 dross | 1,052.1 sponge + 24.9 liquor + 11.0 residue |
+| Sponge dissolution and cells | 1,052.1 sponge | 1,010.0 cathode + 42.1 bleed |
+| Melting and casting | 1,010.0 cathode | 1,000.0 metal + 10.0 dross, back to the leach |
+
+**Recovery across the boundary is 92.8%** (1,000 / 1,078.0). The dross recycle is already counted in it. Sponge to cast metal is 1,000 / 1,052.1 = 95.0%; this combined value is **ASSUMED**, because it rests on the assumed dross loss.
+
+The bleed and the liquor return to the zinc plant, outside the boundary. Their cadmium can come back in later cake, so site recovery is higher. No credit is taken here. EPA reports 90–95% from ore to metal for electrolytic recovery [1, p. 79].
+
+**Total mass**
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Purification cake | 8,978.4 | **Refined cadmium** | 1,000.0 |
-| Sulfuric acid in spent electrolyte | 4,466.5 | Copper residue | 549.7 |
-| Zinc sulfate in spent electrolyte | 3,584.5 | Zinc sulfate to zinc circuit | 10,694.9 |
-| Zinc dust | 700.0 | Cadmium sulfate in that liquor | 45.9 |
-| Caustic flux | 65.0 | Electrolyte bleed, as sulfates | 219.5 |
-| Oxygen from air | 865.2 | Caustic dross with cadmium | 75.0 |
-| | | Rest of the cake, unassigned | 5,117.7 |
+| Purification cake | 8,983.4 | **Refined cadmium** | 1,000.0 |
+| Sulfuric acid in spent zinc electrolyte | 4,557.3 | Copper residue | 550.0 |
+| Zinc sulfate in spent zinc electrolyte | 3,657.4 | Zinc sulfate to zinc circuit | 10,769.2 |
+| Zinc dust | 700.0 | Cadmium sulfate in that liquor | 46.2 |
+| Caustic flux | 65.0 | Sodium sulfate in that liquor | 115.4 |
+| Oxygen from air | 868.7 | Electrolyte bleed, as sulfates | 240.4 |
+| | | Rest of the cake, unassigned | 5,120.5 |
 | | | Anode oxygen | 143.7 |
-| | | Water formed | 812.4 |
-| | | Hydrogen | 0.9 |
-| **Total** | **18,659.7** | **Total** | **18,659.7** |
+| | | Water formed | 845.6 |
+| | | Hydrogen | 0.7 |
+| **Total** | **18,831.7** | **Total** | **18,831.7** |
 
-Water in the solutions passes through and is left out. The totals agree by construction for the rest of the cake, so they do not test its fate. Where it leaves is **OPEN**.
+Dross is absent because it never leaves. Water in the solutions passes through and is left out. The rest of the cake is carried through unchanged, so the totals do not test its fate. Where it leaves is **OPEN**.
 
-- **Acid is lent, not used up.** The 4.5 t of acid is 22.3 m³ of spent electrolyte. It returns as zinc sulfate, and zinc electrowinning regenerates it.
+- **Acid is lent, not used up.** The 4.6 t of acid is 22.8 m³ of spent zinc electrolyte. Nearly all of it returns as zinc sulfate, and zinc electrowinning regenerates it.
+- **Sodium builds up.** Returning the dross sends 37 kg of sodium to the zinc circuit, which needs an outlet for it.
 - **Zinc dust is a real cost.** The zinc plant must electrowin those 700 kg again.
 - **Effluent.** No direct discharge is **ASSUMED**: all liquors go back to the zinc plant. Its water treatment then carries a small cadmium load, which is **OPEN**.
 - **Air.** Mist and fume are not quantified.
 
 ### Sensitivity
 
-| Change | Cake, kg | Recovery per pass |
+| Change | Cake, kg | Recovery across the boundary |
 | --- | ---: | ---: |
-| Base case | 8,978 | 92.8% |
-| Leaner cake: 9% Cd, 27% Zn | 12,111 | 91.7% |
-| Sponge to metal 92% | 9,367 | 89.0% |
-| Sponge to metal 98%, dross 5 kg | 8,796 | 94.7% |
-| Second cementation to 0.04 g/L Cd | 8,811 | 94.6% |
-| Cu in cake 5% | 9,042 | 92.2% |
+| Base case | 8,983 | 92.8% |
+| Leaner cake: 9% Cd, 27% Zn | 12,118 | 91.7% |
+| Sponge to cathode 92% | 9,376 | 88.9% |
+| Sponge to cathode 98% | 8,799 | 94.7% |
+| No cadmium in dross | 8,980 | 92.8% |
+| 30 kg of cadmium in dross | 8,990 | 92.7% |
+| Second cementation to 0.04 g/L Cd | 8,815 | 94.5% |
+| Cu in cake 5% | 9,047 | 92.1% |
 
-The cake grade sets the feed mass; the electrolytic step sets the recovery. The 0.04 g/L case follows [1, p. 77], but leaves out the extra zinc dust.
+The cake grade sets the feed mass; the electrolytic step sets the recovery. The assumed dross loss hardly matters while the dross is recycled. The 0.04 g/L case follows [1, p. 77], but leaves out the extra zinc dust.
 
 ### Checks against other data
 
@@ -171,7 +190,7 @@ The cake grade sets the feed mass; the electrolytic step sets the recovery. The 
 | Vacuum distillation, for comparison | Under 700 kWh | Patent claim [5] |
 | Melting, leach heating, pumps, ventilation | **OPEN** | No usable open source |
 
-The cell value follows from 2 × 96,485 / (112.41 × 3,600) = 0.4768 kWh per kg and volt, for 1,010 kg of cathode. Distillation looks cheaper in power, but it still needs crude melting first, and the two values have different status.
+The cell value follows from 2 × 96,485 / (112.41 × 3,600) = 0.4768 kWh per kg and volt, for the 1,010 kg of cathode that also covers the dross. Distillation looks cheaper in power, but it still needs crude melting first, and the two values have different status.
 
 ## Co-products and allocation
 
@@ -215,7 +234,8 @@ Related: [thallium #1690](1690-thallium-recovery.md), [cadmium telluride modules
 | Current Clarksville flowsheet, or another named plant | Confirms the reference route |
 | Full cake assay with moisture, Cu, Co, Ni, Pb, As and Tl | Fixes 60% of the feed mass and the purification steps |
 | Cell voltage and current efficiency from a plant | Sets the main power use |
-| Fate of bleed, dross and wash water | Turns recovery per pass into site recovery |
+| Casting yield and dross assay | Replaces the assumed 10 kg and the 95.0% from sponge to metal |
+| Where bleed, dross and wash water really go | Tests the assumed recycle, and turns boundary recovery into site recovery |
 | Heat, auxiliary power, water, emissions | Not in this balance |
 | Plant data for distillation | Needed for a fair route comparison |
 | Allocation decision with #1169 | Sets the burden of the feed |
@@ -226,12 +246,15 @@ Related: [thallium #1690](1690-thallium-recovery.md), [cadmium telluride modules
 <summary>Script for the calculated values</summary>
 
 ```python
-CD, ZN, CU, O2, H2, H2O, ACID = 112.414, 65.38, 63.546, 31.998, 2.016, 18.015, 98.079
+CD, ZN, O2, H2, H2O, ACID = 112.414, 65.38, 31.998, 2.016, 18.015, 98.079
+NA2SO4, NAOH = 142.04, 39.997
 SO4 = ACID - H2
 def case(cd=0.12, zn=0.25, cu=0.03, ew=0.96, dust=700.0, liq_cd=0.2, liq_zn=35.0, dross=10.0, volts=3.0, ce=0.90):
-    sponge = 1000/ew                             # Cd in sponge, kg
+    cathode = 1000 + dross                       # Cd in cathodes, before melting loss
+    sponge = cathode/ew                          # Cd in sponge; ew runs from sponge to cathode only
     zn_sp = sponge/0.80*0.05                     # Zn in sponge
-    bleed = sponge - 1000 - dross                # Cd in electrolyte bleed
+    bleed = sponge - cathode                     # Cd in electrolyte bleed
+    na = 65/NAOH/2                               # kmol Na2SO4 from the flux, which returns with the dross
     excess = dust - sponge*ZN/CD - zn_sp         # dust that only makes hydrogen
     cake = 9000.0
     for _ in range(200):
@@ -242,34 +265,34 @@ def case(cd=0.12, zn=0.25, cu=0.03, ew=0.96, dust=700.0, liq_cd=0.2, liq_zn=35.0
         vol = 1.0
         for _ in range(200):                     # liquor volume, m3
             cl = liq_cd*vol
-            acid = ACID*((zfix + zn_sp)/ZN + (cl + bleed)/CD)
+            acid = ACID*((zfix + zn_sp)/ZN + (cl + bleed)/CD + na)
             ze = acid/200*65                     # Zn that comes with the spent electrolyte
             vol = (zfix + ze)/liq_zn
-        cake = (sponge + cl + 0.02*res)/cd
+        cake = (sponge + cl + 0.02*res - dross)/cd    # dross returns to the leach
     # oxygen: cake Zn and Cd dissolve with air; sponge Zn and Cd too; cathode releases it again
-    dissolved = (zc/ZN + (cd*cake - 0.02*res)/CD + zn_sp/ZN + sponge/CD)
-    o2in, o2out = dissolved*O2/2, (1000 + dross)/CD*O2/2
+    dissolved = (zc/ZN + (cd*cake + dross - 0.02*res)/CD + zn_sp/ZN + sponge/CD)
+    o2in, o2out = dissolved*O2/2, cathode/CD*O2/2
     h2 = excess/ZN*H2
-    water = (dissolved - (1000 + dross)/CD)*H2O
+    water = (dissolved - cathode/CD + 2*na)*H2O
     rest = cake*(1 - cd - zn - cu)
     ins = {"Purification cake": cake, "Sulfuric acid in spent electrolyte": acid, "Zinc sulfate in spent electrolyte": ze*(ZN + SO4)/ZN,
            "Zinc dust": dust, "Caustic flux": 65.0, "Oxygen from air": o2in}
     outs = {"Refined cadmium": 1000.0, "Copper residue": res,
             "Zinc sulfate to zinc circuit": (zfix + ze)*(ZN + SO4)/ZN, "Cadmium sulfate in that liquor": cl*(CD + SO4)/CD,
             "Electrolyte bleed (Zn and Cd sulfates)": zn_sp*(ZN + SO4)/ZN + bleed*(CD + SO4)/CD,
-            "Caustic dross": 65 + dross, "Rest of the cake": rest - 0.49*res, "Anode oxygen": o2out,
+            "Sodium sulfate in that liquor": na*NA2SO4, "Rest of the cake": rest - 0.49*res, "Anode oxygen": o2out,
             "Water formed": water, "Hydrogen": h2}
-    info = dict(feed_cd=cd*cake, res_cd=.02*res, liq_cd=cl, bleed=bleed, dross=dross, rec=1000/(cd*cake), sponge=sponge,
+    info = dict(feed_cd=cd*cake, res_cd=.02*res, liq_cd=cl, bleed=bleed, dross=dross, rec=1000/(cd*cake), once=1000/(cd*cake + dross), sponge=sponge,
                 sponge_gross=sponge/.8, zn_cake=zc, ze=ze, dust=dust, zn_sp=zn_sp, zn_liq=zfix+ze, vol=vol, evol=acid/200, excess=excess,
-                stoich=sponge*ZN/CD, cu=cu*cake, kwh=(1000+dross)*2*96485/CD/3600*volts/ce, bleed_m3=zn_sp/55)
+                stoich=sponge*ZN/CD, cu=cu*cake, kwh=cathode*2*96485/CD/3600*volts/ce, bleed_m3=zn_sp/55)
     return ins, outs, info
 i, o, r = case()
 for t in (i, o):
     for k, v in t.items(): print(f"{k:42s}{v:10,.1f}")
     print("TOTAL", round(sum(t.values()), 2))
 print({k: round(v, 3) for k, v in r.items()})
-print("Zn", round(r["zn_cake"]+r["ze"]+r["dust"], 1), round(r["zn_liq"]+r["zn_sp"], 1), "Cd", round(r["res_cd"]+r["liq_cd"]+r["bleed"]+r["dross"]+1000, 1))
-for kw in ({"cd": .09, "zn": .27}, {"ew": .98, "dross": 5}, {"ew": .92}, {"liq_cd": .04}, {"liq_zn": 82}, {"cu": .015}, {"cu": .05}, {"volts": 2.5, "ce": .95}, {"volts": 4, "ce": .85}):
+print("Zn", round(r["zn_cake"]+r["ze"]+r["dust"], 1), round(r["zn_liq"]+r["zn_sp"], 1), "Cd", round(r["res_cd"]+r["liq_cd"]+r["bleed"]+1000, 1))
+for kw in ({"cd": .09, "zn": .27}, {"ew": .98}, {"ew": .92}, {"dross": 0}, {"dross": 30}, {"liq_cd": .04}, {"liq_zn": 82}, {"cu": .015}, {"cu": .05}, {"volts": 2.5, "ce": .95}, {"volts": 4, "ce": .85}):
     a, b, q = case(**kw); print(kw, round(a["Purification cake"]), round(q["rec"], 4), round(q["kwh"]), round(sum(a.values())-sum(b.values()), 3))
 print("30-day", 250*(1-.4153)*.0834, 250*.0834, 7.42/12.38, 5600/12.38, 250/3.25, 250/3.25*.09)
 s=.0325/.49; print("CN1", .02*s/.075, "Clarksville", 118*3, "world", 23000/13800, "price", 1.49/0.45359, 3.90/(1.49/0.45359))
@@ -283,7 +306,7 @@ Checked on 2026-12-28. Facts are restated in our own words; no table, figure or 
 
 | No. | Source | Access and use | Reuse |
 | --- | --- | --- | --- |
-| 1 | US EPA (1980), *Industrial Process Profiles for Environmental Use, Chapter 28: Primary Zinc Industry*, EPA-600/2-80-169, [AP-42 reference copy](https://gaftp.epa.gov/ap42/ch12/s07/reference/ref14_c12s07_1995.pdf) | Open. Processes 16–18, report pp. 74–80, read through the scan's text layer. Old data, mostly without plant names | US government report; facts only |
+| 1 | US EPA (1980), *Industrial Process Profiles for Environmental Use, Chapter 28: Primary Zinc Industry*, EPA-600/2-80-169, [AP-42 reference copy](https://gaftp.epa.gov/ap42/ch12/s07/reference/ref14_c12s07_1995.pdf) | Open. Processes 16–18, report pp. 74–81, read through the scan's text layer. Old data, mostly without plant names | US government report; facts only |
 | 2 | USGS, *Minerals Yearbook 2002: Cadmium* (J. Plachy), [ICdA copy](https://www.cadmium.org/wp-content/uploads/2021/11/UP_2010-06-27_11-05-00_cadmmyb02.pdf) | Open. Pages 15.1–15.2: Clarksville route, cake assay, Big River Zinc | US public domain |
 | 3 | USGS, [*Minerals Yearbook 2019: Cadmium*](https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-cadmium.pdf) | Open. Production section: concentrate grade, Clarksville as electrolytic refinery with cadmium metal | US public domain |
 | 4 | USGS, [*Mineral Commodity Summaries 2026: Cadmium*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cadmium.pdf) | Open. Production, price, world table | US public domain |
