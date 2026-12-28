@@ -29,17 +29,27 @@ before choosing a commercial catalyst. This proposal awaits review.
 
 ## Calculated reactor benchmark
 
-In [1], the stirred liquid batch with a reflux condenser and 5 wt% doubly
+The stirred batch in [1] used 2 g of α-pinene reagent in a 10 cm³ glass
+reactor with a reflux condenser. The run with 5 wt% doubly
 acid-treated carbon (DT0_HCl_HNO₃) at 160 °C for 3 h gave reported molar
-conversion X = 1.00 and camphene selectivity S = 0.41. Limonene selectivity
-was 0.13. Use these rounded batch endpoints only for one pass. Industrial
+conversion X = 1.00 and camphene selectivity S = 0.41. The table below uses
+the selectivities reported in the discussion of Fig. 10 [1]. Use these rounded batch endpoints only for one pass. Industrial
 titania performance and overall yield with recycle are **OPEN**.
 
-Parallel balanced reactions, each on one mole of α-pinene [1]:
+For this carbon catalyst, α-pinene consumption followed first-order kinetics
+with k = 0.47, 1.22 and 2.74 h⁻¹ at 145, 160 and 175 °C, respectively.
+The global activation energy was 91.5 kJ/mol [1, kinetic section and Table 7].
+
+Net reactions per mole of α-pinene [1]
 
 - α-Pinene (C₁₀H₁₆) → camphene (C₁₀H₁₆).
 - α-Pinene (C₁₀H₁₆) → limonene (C₁₀H₁₆).
+- α-Pinene (C₁₀H₁₆) → α-terpinene (C₁₀H₁₆).
+- α-Pinene (C₁₀H₁₆) → γ-terpinene (C₁₀H₁₆).
 - α-Pinene (C₁₀H₁₆) → terpinolene (C₁₀H₁₆).
+- α-Pinene (C₁₀H₁₆) → p-cymene (C₁₀H₁₄) + H₂.
+- α-Pinene (C₁₀H₁₆) → tricyclene (C₁₀H₁₆), reported in the temperature
+  study [1] without a separate allocation in this balance.
 
 **ASSUMED** complete camphene recovery and no recycle for this screening
 calculation. Equal molar masses give α-pinene charge = 1/(XS) = 2.4390 t.
@@ -52,12 +62,19 @@ organic feed balance.
 | Camphene out | Basis | 1.0000 |
 | Limonene out | 0.13/S | 0.3171 |
 | Unreacted α-pinene out | (1 − X)/(XS) | 0.0000 |
-| Other reaction products out | (1 − S − 0.13)/S by mass difference | 1.1220 |
+| α-Terpinene out | 0.13/S | 0.3171 |
+| γ-Terpinene out | 0.06/S | 0.1463 |
+| Terpinolene out | 0.11/S | 0.2683 |
+| p-Cymene out | (0.05/S) × 134.222/136.238 | 0.1201 |
+| H₂ out if released as gas | (0.05/S) × 2.016/136.238 | 0.0018 |
+| Unresolved products out | (1 − 0.89)/S | 0.2683 |
 | Feed impurities out | 0.02 × cut | 0.0498 |
 
-Outputs total 2.4888 t before row rounding. The residual includes all
-unresolved mass, including any gases. The reported p-cymene (C₁₀H₁₄)
-requires a hydrogen balance before assigning individual yields. No sale
+Outputs total 2.4888 t before row rounding. The named products account for
+89 mol% of converted α-pinene, leaving 11 mol% as α-pinene equivalents.
+The p-cymene and H₂ rows use molar masses in g/mol. Hydrogen fate is
+**OPEN**. If hydrogen transfers to other products, its mass belongs in
+those products. No sale
 credit or isolated yield follows from this calculation.
 
 ## Overlap with the library
@@ -67,7 +84,7 @@ credit or isolated yield follows from this calculation.
 | coverage.yaml | No matching pinene conversion or camphene production entry. |
 | chemicals/chemicals.yaml | No α-pinene or camphene entry found. Confirm isomer identities before adding components. |
 | processes/ | No library process makes a terpene chemical. Compare vacuum distillation in 2-ethylhexanoic-acid-1 and hydrogenation in 1-naphthol-1 for the pinane variant. Only the operations transfer. |
-| Related issues | Flavours and fragrances (#998) and vitamin chemistry (issue number **OPEN**) are potential users of the wider alcohol chain. Tall oil (#810) is adjacent forestry coverage. No camphene demand is assigned to it. Coordinate under #306 and #174. |
+| Related issues | Flavours and fragrances (#998) and vitamin E (#1504) could use the linalool variant. The source of the isophytol side chain remains open in #1504. Neither issue establishes camphene demand. Tall oil (#810) is adjacent forestry coverage. No camphene demand is assigned to it. Coordinate under #306 and #174. |
 
 ## Next deliverable and open items
 
@@ -76,7 +93,8 @@ solids filtration, proposed light-end removal, camphene fractionation and
 heavy residue withdrawal. Test whether a pinene-rich light cut can recycle
 without accumulating impurities. Keep a purge and separate spent carbon.
 
-- **OPEN** — pressure, kinetics, catalyst life, regeneration, filtration losses
+- **OPEN** — pressure, titania kinetics, by-product kinetics,
+  catalyst life, regeneration, filtration losses
   and a comparable titania trial. Obtain a full effluent assay and isolated
   product benchmark before closing a flowsheet.
 - **OPEN** — screen Peng–Robinson against measured pinene/camphene and
@@ -90,8 +108,8 @@ without accumulating impurities. Keep a purge and separate spent carbon.
 ## Source register
 
 1. [Materials 14(24), 7811 (2021), DOI 10.3390/ma14247811](https://doi.org/10.3390/ma14247811).
-   Open full text reviewed, introduction, experimental method and discussion
-   of Fig. 10 (article number, unpaginated HTML). CC BY 4.0. Experimental
+   Open full text reviewed, introduction, experimental method, discussion
+   of Fig. 10, temperature study and kinetics including Table 7 (article number, unpaginated HTML). CC BY 4.0. Experimental
    facts only, calculations above are original.
 2. [Ullmann’s, Terpenes, DOI 10.1002/14356007.a26_205](https://doi.org/10.1002/14356007.a26_205).
    Original edition, §§2.2, 3.3, 4.2–4.5, pp. 33–35, 37–39.
