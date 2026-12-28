@@ -96,11 +96,18 @@ a brief-only folder and is not modified by this work.
    alkali to free the hydrazine. Acid or buffer may instead be used to hold a weakly acid pH
    during the condensation. Solvent system, pH window, concentration and whether the salt is
    used directly are **OPEN**.
-2. **Condensation and ring closure.** Add the ester to the hydrazine, not the reverse: an excess
-   of arylhydrazine is what has to be avoided, because two moles of arylhydrazine consume the
-   acetoacetyl feed as the hydrazide hydrazone instead of closing the ring (5; the same 2:1
-   stoichiometry was reported in 1908 and is recited in (1, col. 1, ll. 30–36)); both sources
-   describe the diketene feed, and whether an ester behaves the same way is **OPEN**. The
+2. **Condensation and ring closure.** The addition order is **OPEN**, and so is the dose rate.
+   Dosing the acetoacetyl feed into a charge of arylhydrazine holds the arylhydrazine in excess
+   for the whole addition, and that excess is the condition under which two moles of
+   arylhydrazine consume the acetoacetyl feed as the hydrazide hydrazone instead of closing the
+   ring (5; the same 2:1 stoichiometry was reported in 1908 and is recited in
+   (1, col. 1, ll. 30–36)). The reverse order, dosing the hydrazine into the ester, keeps the
+   ester in excess instead and avoids that, but nothing in the register supports it, and the one
+   quantified example does the opposite: diketene dosed into a boiling phenylhydrazine solution
+   over ½ h with continuous water removal, 82% isolated (1, col. 2, ll. 16–39). Both of the
+   sources for the 2:1 adduct describe the diketene feed too, so whether an ester behaves the
+   same way is **OPEN**. The order and the dose rate are to be fixed from ester-route evidence
+   and from reaction calorimetry, neither of which exists yet; this brief fixes neither. The
    by-product the specification limits is a different species, the bispyrazolone named in
    #1679, whose formation conditions no source here covers. Temperature, time, molar ratio
    and whether the released alcohol is distilled off to drive the ring closure are **OPEN** for
@@ -133,8 +140,8 @@ the table. Molar masses from the `chemicals` package (9). Per tonne of PMP, 5.74
 | Sodium hydroxide, as 100% | 229.61 | |
 | Ethyl acetoacetate | 747.09 | |
 | 1-phenyl-3-methyl-5-pyrazolone | | 1,000.00 |
-| Ethanol | | 264.46 |
-| Water, from the ring closure (103.42) and from the liberation (103.42) | | 206.84 |
+| Ethanol, from the ring closure | | 264.46 |
+| Water, from the hydrazone formation (103.42) and from the liberation (103.42) | | 206.84 |
 | Sodium chloride | | 335.49 |
 | **Total** | **1,806.79** | **1,806.79** |
 
@@ -182,8 +189,10 @@ rather than with this one.
   acceptable in a new design; whether an aqueous or alcoholic medium reaches the same
   conversion is **OPEN**.
 - **Reaction heat and accumulation.** No heat of reaction, adiabatic rise or onset data were
-  found for either condensation. Adding the ester to the hydrazine limits accumulation, but the
-  dose rate has to be set from calorimetry that does not exist yet.
+  found for either condensation. No addition order can be claimed as the safe one here: the
+  order that limits accumulation of unreacted feed has to come from calorimetry, and it may be
+  the opposite of the order the by-product chemistry favours (step 2). Addition order, dose rate
+  and the cooling duty stay **OPEN** until that calorimetry exists.
 - **Effluent.** #1679 records a salt-laden, poorly biodegradable water stream as the main
   environmental item. Its load, concentration and treatment route are **OPEN**; the sodium
   chloride row of the balance, 335 kg/t in the limiting case, is a floor and not the load.
