@@ -8,6 +8,10 @@ by gas turbines, from pretreated gas to LNG in the rundown line.** This cycle ha
 evidence, including a US filing with train size and compressor power [1]. Cascade and expander plants stay
 separate variants, because their machinery and their energy use differ.
 
+**Two boundaries are defined.** Boundary A is the train, up to the rundown line, as the issue asks. Boundary B
+is the plant from pretreated gas through storage to the loading gate, as the planning note asks. B is A plus the
+existing `lng-terminal-1`, so no tank or boil-off compressor is modelled twice.
+
 Numbers marked [n] come from the source register at the end. ASSUMED marks our own choices.
 Numbers marked "calculated" are worked out on this page from sourced and ASSUMED inputs.
 
@@ -15,7 +19,8 @@ Numbers marked "calculated" are worked out on this page from sourced and ASSUMED
 
 | Item | Proposal | Status |
 |---|---|---|
-| Functional unit | 1 t LNG in the rundown line to storage | proposed |
+| Functional unit, boundary A (train) | 1 t LNG in the rundown line to storage | proposed |
+| Functional unit, boundary B (plant) | 1 t LNG delivered to the carrier, net of the vapour it returns | proposed |
 | Capacity, **nominal case (proposed)** | one train, 5 Mt/a, about 601 t/h | nominal train capacity in [1, 2] |
 | Capacity, alternative case | one train, 5.425 Mt/a, about 652 t/h | half of the 10.85 Mt/a that the filing's two-train balances support [1] |
 | Operating hours, both cases | 8,322 h/a | ASSUMED; taken from `lng-terminal-1` |
@@ -60,21 +65,72 @@ models on one feed, one ambient temperature and one minimum approach.
 
 ## Boundary
 
-**Inside:** propane precooling; the mixed-refrigerant loop with its separators; the main cryogenic
+| | A: rundown train | B: storage-to-gate plant |
+|---|---|---|
+| Starts at | pretreated gas | pretreated gas, same point |
+| Ends at | LNG in the rundown line, at the terminal's battery limit (`feed:RUNDOWN`) | carrier manifold (`product:SHIP` less `feed:SHIPVAP`) |
+| Contains | the train | the train and all of `lng-terminal-1` |
+| Boil-off gas | fuel input from outside (`product:BOGOUT`) | internal stream, neither input nor product |
+| Use | the new process entry; replaces the `lng-rundown` proxy | results for LNG delivered at the gate |
+
+**Inside A:** propane precooling; the mixed-refrigerant loop with its separators; the main cryogenic
 exchanger; refrigerant compressors and gas turbines; air or water coolers; the hydraulic turbine or valve
 letdown; end-flash drum and gas compressor; rundown pumps; refrigerant storage and make-up; fuel gas
-system; cold flare connection.
+system, including the boost of returned boil-off from 600 kPa(a) to turbine pressure; cold flare connection.
 
-**Outside:** gas production; acid gas, water, mercury and heavy-hydrocarbon removal; LNG storage and
-loading; boil-off compression at the tanks; shipping and regasification. Off-site power supply is a
-utility.
+**Added in B, all from `lng-terminal-1`:** LNG tanks and in-tank pumps; loading and circulation lines; berths
+and loading arms; vapour return; boil-off desuperheating and compression to 600 kPa(a); the storage and loading flare.
 
-**Storage stays outside for the baseload train.** The planning note on #1645 suggested including
-storage to the gate, while the issue ends at the rundown line. We follow the issue because
-`lng-terminal-1` already owns the tanks. Compressed boil-off returns to the train as a fuel input.
+**Outside both:** gas production; acid gas, water, mercury and heavy-hydrocarbon removal; the carrier and its
+voyage; regasification. Off-site power supply is a utility.
+
+**Why B is not a second model.** `lng-terminal-1` already owns the tanks. The new entry should therefore model A
+only, and B should be the sum of the two entries. A peak-shaving plant cannot use this terminal: its own
+storage-to-gate boundary ends at the gas pipeline and includes its tank, boil-off and vaporisation.
+
+### Storage and boil-off across the interface
+
+The flows are the average case of `lng-terminal-1`, in which the tank inventory is steady over the year. The two
+right-hand columns are calculated here. Every flow is ASSUMED in the terminal's own flowsheet.
+
+| Terminal stream | t/h | kg per t rundown (A) | kg per t net LNG (B) |
+|---|---|---|---|
+| Rundown, S1 | 3,364.6 | 1,000.0 | 1,013.1 |
+| LNG pumped to the carrier, S4 | 3,353.9 | 996.8 | 1,009.9 |
+| Vapour returned by the carrier, S5 | 33.0 | 9.8 | 9.9 |
+| **Net LNG delivered, S4 − S5** | 3,320.9 | 987.0 | **1,000.0** |
+| Tank boil-off and displaced vapour, S8 | 8.1 | 2.4 | 2.5 |
+| LNG spray into the vapour, S7 | 2.5 | 0.8 | 0.8 |
+| **Boil-off to the trains, S9 = S5 + S7 + S8** | 43.7 | **13.0** | 13.1 |
+
+The terminal closes: 3,364.6 t/h of rundown less 43.7 t/h of boil-off is the 3,320.9 t/h delivered.
+Its motors take 1.46 kWh per tonne of net LNG: 0.74 for the in-tank pumps and 0.72 for the boil-off compressors.
+
+**Rules against double counting.**
+
+1. **Boil-off mass.** The 13 kg already contains tank heat leak, displaced vapour, carrier return and spray. Add no
+   separate storage loss or percentage per day.
+2. **Boil-off as fuel.** In B the gas is made from the rundown and burnt in the train. It is not a
+   second gas supply and not a product. Its combustion CO2 is counted once, in the turbines.
+3. **Flash gas.** End flash happens in the train, before the rundown. The terminal receives subcooled LNG
+   (decision D-005), so its boil-off is a different gas.
+4. **Compressors.** The terminal compresses boil-off to 600 kPa(a) with grid power. The train counts only the
+   further boost, which is still open.
+5. **Net cargo.** The terminal's LCA is per tonne of *gross* LNG loaded, S4. Divide by 0.990 to reach the net tonne used
+   in B.
+6. **Allocation.** The terminal's LCA gives 1.1 % of its burden to the boil-off, by energy. In B that split
+   disappears, because LNG is the only product. If the two entries are linked as separate datasets instead, the
+   train must take the boil-off *with* that 1.1 %. Taking it as free gas would lose the burden; adding it as
+   natural gas would count it twice.
+7. **Methane losses.** Apply a whole-plant loss figure once to B, not to the train and the terminal separately.
+
+**Scale.** One nominal train supplies 17.9 % of the terminal's rundown. The figures assume that every terminal
+flow and power scales with rundown (ASSUMED), as one train's share of a shared terminal. A stand-alone plant would lose more:
+heat leak into two full tanks makes 4.2 t/h of boil-off, or 1.3 kg per tonne at the terminal's rate, but
+one such tank behind one nominal train would make 3.5 kg per tonne.
 
 **Heavy hydrocarbons need care at the hand-over.** In the reference filing the scrub column sits
-after propane precooling and also yields the gas for methane make-up [1]. Our boundary moves that column
+after propane precooling and also yields the gas for methane make-up [1]. Both boundaries move that column
 upstream. This is a simplification: the first model must count the precooling duty it needs.
 
 ## Energy and mass basis
@@ -93,7 +149,9 @@ therefore calculate two cases with the same power, 202.5 MW per train:
   ASSUMED, but more likely what the filing means. If power scales with production, the nominal train
   needs 187 MW and this column's values per tonne apply to it.
 
-All values are per tonne of LNG at 8,322 h/a. Both columns are calculated.
+### Boundary A: per tonne of LNG in the rundown line
+
+All values are at 8,322 h/a. Both columns are calculated.
 
 | Quantity | Nominal, 5 Mt/a | Alternative, 5.425 Mt/a | Basis |
 |---|---|---|---|
@@ -112,8 +170,34 @@ The balance closes on energy, not mass: the three gases total 64.2 kg (nominal) 
 (alternative), more than the turbine fuel in the table, because their average heating value is lower than
 that of the fuel in [3].
 
+### Boundary B: per tonne of net LNG delivered
+
+These are the values of A times 1.0131 t of rundown per tonne delivered, plus the terminal's power. The terminal burns
+no fuel in its flowsheet.
+
+| Quantity | Nominal | Alternative | Basis |
+|---|---|---|---|
+| Pretreated gas, the only gas input | 1,065.1 kg | 1,060.4 kg | A × 1.0131 |
+| Refrigeration shaft work | 341 kWh | 315 kWh | A × 1.0131 |
+| Turbine fuel needed | 63.1 kg, 2,933 MJ | 58.1 kg, 2,703 MJ | A × 1.0131 |
+| End-flash gas burnt (internal) | 34.6 kg | 34.6 kg | A × 1.0131 |
+| Boil-off gas burnt (internal) | 13.1 kg | 13.1 kg | S9 of the terminal |
+| Pretreated gas burnt directly | 17.3 kg | 12.6 kg | closes the fuel balance |
+| Grid power | 16.6 kWh | 15.4 kWh | helper motors 15.2 or 14.0, terminal 1.46 |
+| Combustion CO2e | about 162 kg | about 149 kg | turbines only; grid power not counted |
+
+**Check for double counting.** The gas input must equal the LNG delivered plus all gas burnt. Nominal:
+1,000 + 34.6 + 13.1 + 17.3 = 1,065.1 kg. Alternative: 1,000 + 34.6 + 13.1 + 12.6 = 1,060.4 kg. Both close to rounding.
+Adding the boil-off as an extra gas input would overstate the gas by 13.1 kg, or 1.2 %.
+
+**The boil-off varies with loading.** It is 6.5 kg per tonne of rundown without a carrier and 16.8 kg while loading.
+Even at 16.8 kg, end flash and boil-off cover less than the turbine fuel in both capacity cases, so no surplus gas
+leaves the plant. This holds for the shared terminal, with the train at full rate.
+
+### Limits and checks
+
 **Operating hours.** The filing states none beside the power. At 8,760 h/a the shaft work rises to
-355 kWh (nominal) and 327 kWh (alternative). All readings together span 311–355 kWh.
+355 kWh (nominal) and 327 kWh (alternative). All readings of A together span 311–355 kWh.
 
 **Heating values.** All are lower heating values at 25 °C. None is a measured value for the stream.
 
@@ -136,7 +220,7 @@ turbine fuel cancels out of its mass and its CO2e, but not out of the split betw
 flash uses the vapour composition that `lng-terminal-1` calculated at 115 kPa(a), so the end-flash figure
 is a screening value.
 
-**Checks against other sources.**
+**Checks of boundary A against other sources.**
 
 - **Fuel.** The US national laboratory NETL uses 2.78–3.35 MJ per kg of gas liquefied, pretreatment
   included [4]. Ours excludes pretreatment: 2.89 MJ in the nominal case is inside that range, 2.67 MJ in the
@@ -148,8 +232,8 @@ is a screening value.
   electricity counted [13]. The LNG Canada application expected 150 kg CO2e per tonne [3].
 
 **Losses.** Methane emissions of US plants averaged 0.32 kg per tonne of LNG in 2020 [13]. The LNG Canada
-application counted flare CO2 as 0.3 % of LNG mass [3]. Storage boil-off of 0.02–0.1 % a day [4]
-belongs to the terminal, or to the peak-shaving variant.
+application counted flare CO2 as 0.3 % of LNG mass [3]. Neither is in the tables above. A source gives storage
+boil-off as 0.02–0.1 % a day [4]; the terminal's 0.05 % (ASSUMED) lies inside that range and is already in the 13 kg.
 
 **Electric drive** moves the turbine fuel to the grid. The electric Freeport plant shows the effect:
 0.011 kg CO2e per kg LNG on site, but 0.22 kg with its electricity [13]. End-flash and boil-off gas
@@ -161,7 +245,7 @@ power [1].
 - **[lng-terminal-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/lng-terminal-1)
   (#362) is an export terminal.** It stores and loads LNG and returns compressed boil-off to the
   trains. It does not regasify, as the planning note on #1645 assumed. Our product is its
-  `feed:RUNDOWN`, and its `product:BOGOUT` is our fuel input. It takes 3,365 t/h from four trains, against about
+  `feed:RUNDOWN`, and its `product:BOGOUT` is our fuel input. Together the two entries form boundary B. It takes 3,365 t/h from four trains, against about
   601 t/h from one of ours in the nominal case.
 - **Technology mismatch.** The terminal is modelled on LNG Canada. A C3MR train on the Gulf Coast
   would be a proxy for that site, not its design.
@@ -177,7 +261,8 @@ power [1].
 
 The planning note names a proxy `lng-liquefaction`. No such key exists. The proxy in
 [lci/mappings.yaml](https://github.com/ChemE-as-Code/process-library/blob/main/lci/mappings.yaml)
-is **`lng-rundown`**, used by the terminal's `feed:RUNDOWN`. It has two inputs per kg of LNG:
+is **`lng-rundown`**, used by the terminal's `feed:RUNDOWN`. Only a dataset of boundary A may replace it. One of
+boundary B would count storage and loading twice, because the terminal adds them itself. The proxy has two inputs per kg of LNG:
 
 | Proxy input | Now | With a liquefaction dataset |
 |---|---|---|
@@ -213,19 +298,24 @@ These points are engineering judgement to check in design, except where a source
 | Refrigerant compressor efficiency and split of the 202.5 MW per train between loops | open |
 | Design ambient temperature, cooling medium and turbine derating | open |
 | Scrub column duty, end-flash pressure and flash compressor power | open; not in the shaft work above |
+| Boost of returned boil-off from 600 kPa(a) to turbine fuel pressure | open; belongs to the train, not in the shaft work above |
+| Carrier vapour return | open; the terminal's average flow rests on a design envelope of 52.5 t/h while loading, but its arms pass at most about 38 t/h. At that limit, boil-off falls by about 2.7 kg per tonne of rundown and the train burns about 2.4 kg more feed gas |
+| Use of boil-off when the train is stopped | open; the terminal's average case covers only the hours with rundown |
+| Fuel gas for the terminal's flare pilots, purge and tank make-up | open; supplied by the trains, not in its flowsheet |
 | Refrigerant make-up and plant availability | open; needs operator or vendor data |
 
 ## Next deliverable
 
-After a person accepts the boundary, draw a **block flow diagram with a balanced C3MR train**, at the
-nominal 5 Mt/a. Test it against 311–355 kWh/t, and against the 292–300 kWh/t of technical reports [7].
+After a person accepts the boundaries, draw a **block flow diagram with a balanced C3MR train** (boundary A), at the
+nominal 5 Mt/a, with rundown and boil-off as named connections to `lng-terminal-1`. Report boundary B from the
+two entries together. Test the train against 311–355 kWh/t, and against the 292–300 kWh/t of technical reports [7].
 Refrigerant composition should be solved, not copied. The cascade on the same basis comes next. No
 automatic progression to 3D.
 
-- [x] Library and issue overlap checked; boundary proposed.
+- [x] Library and issue overlap checked; train and storage-to-gate boundaries proposed.
 - [x] Sources recorded with access and reuse limits.
 - [x] Routes compared; dependencies identified.
-- [ ] Nominal capacity and its power pairing, feed and geography accepted by a person.
+- [ ] Both boundaries, nominal capacity and its power pairing, feed and geography accepted by a person.
 - [ ] Mercury limit, ambient design point and property method settled.
 
 ## Source register
