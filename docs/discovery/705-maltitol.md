@@ -67,7 +67,14 @@ None of these sources reports operating-plant data. The three days in (1) say no
 ## Reaction and screening balance
 
 C₁₂H₂₂O₁₁ + H₂ → C₁₂H₂₄O₁₁, with 342.297 + 2.016 = 344.313 kg/kmol.
-One tonne of pure maltitol needs 994.1 kg maltose and 5.9 kg hydrogen. Every other sugar also takes up one H₂ per molecule. A second reaction, hydrolysis of the glucosidic bond, turns maltose or maltitol into glucose and sorbitol. It lowers the maltitol content.
+One tonne of pure maltitol needs 994.1 kg maltose and 5.9 kg hydrogen. Every other sugar also takes up one H₂ per molecule.
+
+Two side reactions of different kinds lower the maltitol content:
+
+- **Hydrolysis** splits the glucosidic bond with water and uses no hydrogen. Maltose gives two glucose: C₁₂H₂₂O₁₁ + H₂O → 2 C₆H₁₂O₆. Maltitol gives one glucose and one sorbitol: C₁₂H₂₄O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₄O₆.
+- **Hydrogenation of the glucose** formed is a separate, later step: C₆H₁₂O₆ + H₂ → C₆H₁₄O₆.
+
+If both steps go to completion, either path ends at two sorbitol per disaccharide and two H₂ per original maltose, instead of one H₂ for maltitol. Glucose that is not hydrogenated remains as reducing sugar.
 
 **ASSUMED** for the balance: complete hydrogenation, no hydrolysis, no losses, no rinse water, longer chains averaging ten units (1,639.4 kg/kmol).
 
@@ -83,7 +90,7 @@ One tonne of pure maltitol needs 994.1 kg maltose and 5.9 kg hydrogen. Every oth
 | Water evaporated | | 566.6 |
 | **Total** | **1,995.1** | **1,995.2** |
 
-The 0.1 kg difference is rounding. **Check against the measurement:** the balance gives 1.6% sorbitol, 67.4% maltitol, 13.2% maltotriitol and 17.8% longer polyols. The patent reports 1.8, 67.2, 13.2 and 17.8 (1). The small shift from maltitol to sorbitol is in the direction of hydrolysis, but may also be analytical error. Use the measured composition for the product.
+The 0.1 kg difference is rounding. **Check against the measurement:** the balance gives 1.6% sorbitol, 67.4% maltitol, 13.2% maltotriitol and 17.8% longer polyols. The patent reports 1.8, 67.2, 13.2 and 17.8 (1). The small shift from maltitol to sorbitol is consistent with some hydrolysis followed by hydrogenation of the glucose released, but may also be analytical error. Use the measured composition for the product.
 
 With chain averages of 4 or 20 units, net hydrogen is 5.2 or 4.8 kg. Dissolved, purged and leaked hydrogen is **OPEN**.
 
