@@ -240,7 +240,7 @@ text with errors.
 | No. | Source | Read | Reuse |
 |---|---|---|---|
 | 1 | [US 4,399,633](https://patents.google.com/patent/US4399633A/en), alkali and alkaline-earth peroxides with a pneumatic dryer, Description and Example | full | facts only |
-| 2 | Atomistry, [Calcium peroxide](https://calcium.atomistry.com/calcium_peroxide.html), archived copy; old secondary text | full | no licence seen; facts only |
+| 2 | Atomistry, [Calcium peroxide](https://web.archive.org/web/2022/https://calcium.atomistry.com/calcium_peroxide.html), archived copy; old secondary text | full | no licence seen; facts only |
 | 3 | [GB 1,108,302](https://patents.google.com/patent/GB1108302A/en), octahydrate crystals, abstract | part | facts only |
 | 4 | [US 11,453,587 B2](https://patents.google.com/patent/US11453587B2/en), peroxides through a lixiviant, Background and Description | part | facts only |
 | 5 | [EP 0 782 540 B1](https://patents.google.com/patent/EP0782540B1/en), mine-site reactor, Description and Examples 1–9 | full | facts only |
