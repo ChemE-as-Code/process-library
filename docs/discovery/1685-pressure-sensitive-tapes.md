@@ -69,6 +69,7 @@ Two bases are used, both for good tape after slitting: **1,000 m²** and **1 t n
 | Line width, speed | 1.5 m, 160 m/min | Width: E, p. 6-16, large model plant. Speed: G, col. 16, l. 54–56, for another hot-melt tape. The pairing is ASSUMED |
 | Running time | 6,000 h/y | E, p. 8-48, a costing assumption |
 | Roll | 48 mm × 66 m | ASSUMED |
+| Slitting pattern | 30 rolls across the 1,500 mm web: 1,440 mm of tape and 60 mm of edge trim, 30 mm per side | ASSUMED; widths *calculated* below |
 | Geography | Europe | ASSUMED; no site chosen |
 
 At these values the line makes 12,960 m²/h of good tape, or 587 kg/h and about 3,500 t/y (*calculated*). This is a screening scale, not a sourced capacity.
@@ -107,15 +108,27 @@ All values are *calculated* from the basis table and rounded, so a column can mi
 | Out, kg | Per 1,000 m² | Per t net tape |
 | --- | ---: | ---: |
 | Tape, net | 45.32 | 1,000.0 |
-| Edge trim, 2% of the input web | 1.01 | 22.2 |
-| Start-up, splice and off-specification web, 8% | 4.03 | 88.9 |
+| Edge trim, 3.75% of the input web | 1.89 | 41.7 |
+| Start-up, splice and off-specification web, 6.25% | 3.15 | 69.4 |
 | Water vapour | 17.10 | 377.3 |
 | **Total** | **67.46** | **1,488.4** |
 
-- **The split of the waste is ASSUMED.** 2% trim means 15 mm from each edge of a 1.5 m web. A second slitting pass adds trim [H, col. 2, l. 28–32].
-- **Sensitivity:** at 5% waste, film falls to 641 kg and adhesive to 393 kg per tonne, and waste to 53 kg.
+- **Sensitivity:** at 5% waste, film falls to 641 kg and adhesive to 393 kg per tonne, and waste to 53 kg. With the 4% width loss below, that leaves only 1% for all other waste.
 - **Cross-check:** the waste is 0.005 kg/m², the bottom of the 0.005–0.1 kg/m² range for solvent-based plants [B, p. 255]. Those tapes are often heavier, so this supports the order of magnitude only.
 - **Adhesive fume and cleaning losses** are left out of the balance and are **OPEN**.
+
+**Where the width goes.** Rolls are cut from the whole web in one pass, with no gap between neighbours (ASSUMED). A 1,500 mm web holds 31.25 widths of 48 mm, so the trim follows from the number of rolls and cannot be chosen freely (*calculated*):
+
+| Rolls across | Tape width, mm | Residual width, mm | Per edge, mm | Width lost | Decision |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| **30** | **1,440** | **60** | **30** | **4.0%** | **Reference** |
+| 31 | 1,488 | 12 | 6 | 0.8% | Possible only if 6 mm per edge is enough for web wander and uneven coating edges; **OPEN** |
+
+- **All 60 mm is counted as coated edge trim.** No narrower roll is sold from it, and the web is taken as coated to both edges.
+- **From width to web area:** 90% of the input web is sold and the slitter keeps 96% of what reaches it. So 0.90 / 0.96 = 93.75% of the input reaches the slitter. The trim is 3.75% of the input, and the other 6.25% is lost before slitting.
+- **Per 1,000 m² sold:** 1,111.1 m² coated, 69.4 m² lost before slitting, 1,041.7 m² slit, 41.7 m² trimmed.
+- **With 31 rolls** and the same 6.25% loss, total waste would be 7.0% instead of 10%.
+- The 10% total is sourced; the pattern and so the split are ASSUMED. A second slitting pass would add trim [H, col. 2, l. 28–32].
 
 **Core and packaging,** all ASSUMED and kept out of the net tonne:
 
@@ -141,8 +154,21 @@ There are 316 rolls per 1,000 m², each with 144 g of tape. **Core and carton ad
 **What published totals say, and why they differ**
 
 - Solvent-based plants average 0.5 kWh/m², range 0.25–1.1 [B, p. 255]. The BREF puts hot-melt coating about 33% lower [B, p. 261]. That gives about **0.34 kWh/m²**, or 7.4 MWh/t (*calculated*).
-- The EPA puts hot-melt coating 95% below solvent coating [E, p. 3-31]. Its large solvent line uses 387 kW of power and 0.0354 Nm³/s of gas [E, p. 6-12]. That is about 0.26 kWh/m², taking 10 kWh/Nm³ (ASSUMED), so 5% is about **0.013 kWh/m²** (*calculated*).
+- The EPA puts hot-melt coating 95% below solvent coating [E, p. 3-31]. Its large toluene line (model plant 3) comes to 0.26 kWh/m², as worked out below, so 5% is about **0.013 kWh/m²** (*calculated*).
 - **These differ by a factor of 26.** The BREF totals include building heating and ventilation [B, p. 254], while the EPA models a coating line. Neither should be used as the energy of this process until meter data exist.
+
+**EPA solvent-line benchmark, step by step**
+
+| Quantity | Value | Status |
+| --- | ---: | --- |
+| Web width × line speed | 1.5 m × 1.2 m/s | E, p. 6-12, model plant 3 |
+| Area coated | 1.8 m²/s = 6,480 m²/h | *Calculated*. Cross-check: E gives 39 million m²/y for its large low-solvent lines over 6,000 h/y, or 6,500 m²/h [E, p. 8-47, 8-48] |
+| Electricity | 387 kW, so 0.060 kWh/m² | E, p. 6-12; ratio *calculated* |
+| Natural gas | 0.0354 Nm³/s = 127.4 Nm³/h, so 0.0197 Nm³/m² | E, p. 6-12; ratio *calculated* |
+| Heat in the gas | 10 kWh/Nm³, so 0.197 kWh/m² | Heating value ASSUMED; ratio *calculated* |
+| **Total** | **0.256 kWh/m²** | *Calculated* |
+
+This is per m² coated at full speed, before any waste, and it adds electricity and fuel without weighting.
 
 **A later dataset must measure,** in this order:
 
