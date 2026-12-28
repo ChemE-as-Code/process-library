@@ -4,7 +4,7 @@
 
 ## Grade
 
-Oil length is the triglyceride content as a percentage of the final resin weight (2, col. 1 l. 41–44; col. 6 l. 27–29). Resins with 55–70% oil and 20–30% phthalic anhydride are classed as long oil (3, p. 95).
+Oil length is the triglyceride content as a percentage of the final resin weight (2, col. 1 l. 41–44; col. 6 l. 27–29). Resins with 55–70% oil and 20–30% phthalic anhydride are classed as long oil (3, p. 95). An open-access review names soybean among the usual oils for long-oil resins, with glycerol or pentaerythritol as polyol, and reports good solubility in aliphatic solvents (13, section 3.1.1). That fits the choice of oil, polyol and thinner here.
 
 | Property | Reference case | Evidence |
 | --- | --- | --- |
@@ -26,8 +26,8 @@ This grade was chosen because one patent states its oil length, polyol excess, a
 
 | Route | What the sources show | Decision |
 | --- | --- | --- |
-| Alcoholysis (monoglyceride), two stages | The most used process in the US in 1985 (3, p. 112). Oil and polyol first form partial esters over a basic catalyst; the anhydride follows. Complete soybean oil recipes are available (1, 4) | **Selected**: open recipes, and it uses the oil directly |
-| Fatty acid, one stage | All reactants are charged together, with a wider choice of fatty acids (3, p. 114). That report found no typical recipe | Variant. It needs split fatty acids and about doubles the water (see the balance) |
+| Alcoholysis (monoglyceride), two stages | The most used process in the US in 1985 (3, p. 112). Oil and polyol first form partial esters over a basic catalyst; the anhydride follows. Complete soybean oil recipes are available (1, 4), and recent open-access laboratory work uses the same two stages (14, 15, 16) | **Selected**: open recipes, and it uses the oil directly |
+| Fatty acid, one stage | All reactants are charged together, with a wider choice of fatty acids (3, p. 114). That report found no typical recipe. The fatty acids must first be split from the oil, which adds cost; the cook is shorter but needs closer control against gelation (17, section 1) | Variant. It needs split fatty acids and about doubles the water (see the balance) |
 | Mixed oil and fatty acid | Soybean oil and its fatty acids are cooked together with phthalic anhydride and polyols (5, col. 5–6) | Variant |
 | Acidolysis | Works with isophthalic and terephthalic acid; phthalic anhydride needs a different procedure (2, col. 2 l. 6–18) | Out of scope |
 
@@ -35,7 +35,7 @@ This grade was chosen because one patent states its oil length, polyol excess, a
 
 | Option | What the sources show | Decision |
 | --- | --- | --- |
-| Solvent (azeotropic) process | Xylene, typically 3–10% of the batch, refluxes; a decanter removes the water and returns the xylene (3, p. 112). Reported gains: better colour, smaller anhydride and polyol losses, lower temperature, shorter cycles and easier cleaning (3, pp. 102–103). A later patent calls this the main mode for alkyds (9) | **Selected** |
+| Solvent (azeotropic) process | Xylene, typically 3–10% of the batch, refluxes; a decanter removes the water and returns the xylene (3, p. 112). Reported gains: better colour, smaller anhydride and polyol losses, lower temperature, shorter cycles and easier cleaning (3, pp. 102–103). A later patent calls this the main mode for alkyds (9). Three open-access papers also remove the water with xylene (14, 15, 16) | **Selected** |
 | Fusion process | No solvent; water leaves as vapour and may be vented (3, p. 112). Cheaper to build, with less strict safety needs (3, p. 103). One soybean recipe finishes at 288 °C (4, col. 2 l. 26–39) | Variant. No xylene loop, but a hotter cook and more fume to treat |
 
 Two solvents with different duties therefore cross the boundary:
@@ -82,6 +82,22 @@ These are evidence, not design values. Sources 1 and 4 are small-scale recipes; 
 | Thinning | Mineral spirits to 60% solids | Mineral spirits to 66% solids | Solvent in a mixing tank |
 
 Test 7 of 1 also contains trimellitic acid. Test 4, the reference case, is described as the same procedure with phthalic anhydride alone (col. 3 l. 57–61). Temperatures from 4 are converted from °F.
+
+### Open-access laboratory evidence
+
+Three papers under CC BY 4.0 describe the selected sequence: alcoholysis, then phthalic anhydride with xylene as entrainer. They support the route and its temperature window. All are flask experiments and none makes the reference grade, so no value in the balance is taken from them.
+
+| Item | Soybean oil (14, section 2; tables 2 and 3) | Rubber seed and linseed oil (15, sections 2.2 and 3.2) | Sunflower oil, phthalic reference resin (16, section 2) |
+| --- | --- | --- | --- |
+| Polyol | Pentaerythritol | Glycerol | Glycerol |
+| Alcoholysis | 235 °C, 2 h, lead oxide, nitrogen | 230–250 °C, lead oxide | 220 °C, 1.5 h, sodium carbonate |
+| Endpoint of alcoholysis | Clear in two volumes of methanol | Clear in methanol, 1:3 | Clear in five parts of 95% ethanol |
+| Esterification | 245 °C | 230–250 °C, nitrogen | 240 ± 5 °C |
+| Xylene | 5% of the oil weight | Used; amount not given | 5 mL on a charge of about 20 g, or some 22 wt% (calculated) |
+| Final acid number, mg KOH/g | 7.2 | 8.6–10.1 | Below 20 (stopping criterion) |
+| Difference from the reference case | Polyol; the charge masses are not given | Oil; 50% oil; glycerol far above the anhydride's acid groups | Oil; a little maleic anhydride besides the phthalic; about 73% oil length and 4% glycerol excess (calculated); cut to about 60% solids in o-xylene |
+
+In 14 the acid number falls from 95 at 30 min to 20 at 90 min and 7.2 at 150 min (table 3): the last few units take a large part of the cook. The authors stop at 7.2 because they consider the resin close to its gel point (section 3.2). The reference case asks for 5 with another polyol, so this is a warning to test, not a limit that carries over.
 
 ## Balance per tonne of solution
 
@@ -140,7 +156,9 @@ The loss cases use the 3–10% overall system loss reported in 3 (p. 114), appli
 ### Xylene loop
 
 - **Inventory.** At the 6.2% of test 7, a charge of 620 kg holds 38 kg of xylene per tonne of solution; at 3–10% it is 19–62 kg.
-- **Minimum circulation.** If water and xylene are treated as immiscible, they boil together at about 93–94 °C at 101.325 kPa, with 1.6 kg (o-xylene) to 1.8 kg (m-xylene) of xylene per kg of water. This is calculated from the vapour pressure correlations in 7. Removing 20.5 kg of water thus takes at least 32–38 kg of xylene over the condenser, about one pass of the inventory. Real reflux will be higher.
+- **Circulation.** **OPEN**. No source read gives a reflux rate, and this brief does not derive one.
+- **Illustrative equilibrium estimate, not a design value.** Suppose pure liquid water and pure liquid xylene, fully immiscible, boil together at 101.325 kPa with no inert gas and no resin (**ASSUMED**). The vapour pressure correlations in 7 then give about 93–94 °C and 1.6 kg (o-xylene) to 1.8 kg (m-xylene) of xylene per kg of water in the vapour. Scaled to 20.5 kg of water, that is 32–38 kg of xylene per tonne of solution. It shows the order of magnitude only.
+- **Why it does not bound the kettle.** The kettle holds a resin melt at about 230 °C, with xylene dissolved in it, not two boiling liquid layers. The overhead ratio there follows from the rate of water release, the activity of xylene in the resin, the heat input, the inert gas flow and the xylene return. The real circulation may therefore lie above or below the estimate. A design value needs vapour–liquid data for xylene in the resin or a measured reflux rate.
 - **Make-up.** **OPEN**. Each percent of the 38 kg inventory lost per batch is 0.38 kg/t. The loss routes are the vents, the decanter water and the resin.
 
 **Fatty acid variant.** Making the same resin from fatty acids adds one water per acid group. With trilinolein (879.38 kg/kmol) as an **ASSUMED** stand-in for the oil, that is 22 kg more, or about 43 kg of water per tonne.
@@ -174,13 +192,13 @@ It counts oil, anhydride, glycerol, 1.2 MJ/kg of gas heat and 0.1 kWh/kg of elec
 
 **Heat and thermal hazard. Not assessed.** Reference 2 describes the esterification with water evolution as endothermic (col. 3 l. 3–4). Ring opening of the anhydride was not found quantified; it is expected to release heat (**ASSUMED**), so the anhydride charge needs its own heat balance. Other points to resolve: foaming and sudden water release, since glycerol charged too hot makes water flash explosively (2, col. 2 l. 58–60); fumes of steam, acrolein and anhydride when a hot kettle is opened (2, col. 1 l. 57–61); air entry; and relief sizing.
 
-**Endpoint and gelation.** Acid number and viscosity are followed together (3, p. 112), and a kinetic model with open terms was not found. As a first check, the Carothers average functionality of the recipe is 1.93 with trilinolein as the oil. Below 2, that simple criterion predicts no gel even at full conversion. It ignores unequal reactivity and coupling of the double bonds, so it does not prove a safe margin.
+**Endpoint and gelation.** Acid number and viscosity are followed together (3, p. 112). One soybean oil cook was stopped at an acid number of 7.2 for fear of gelation (14, section 3.2), though with pentaerythritol. A kinetic model with open terms was not found. As a first check, the Carothers average functionality of the recipe is 1.93 with trilinolein as the oil. Below 2, that simple criterion predicts no gel even at full conversion. It ignores unequal reactivity and coupling of the double bonds, so it does not prove a safe margin.
 
 **Energy.** No measured heat, power or cooling demand was found; 3 reports the same gap (p. 114).
 
 **Reaction water.** Dissolved xylene, glycerol, anhydride and light acids in the 20 kg of water per tonne are not quantified. Cleaning caustic and filter cake are also missing from the balance.
 
-**Catalyst.** 3 describes litharge as commercial practice (p. 112). A lead-free catalyst is proposed (**ASSUMED**: calcium hydroxide, as in 1). Its dose in 1 is not stated, and lime can leave the resin cloudy (4, col. 1 l. 24–35).
+**Catalyst.** 3 describes litharge as commercial practice (p. 112). A lead-free catalyst is proposed (**ASSUMED**: calcium hydroxide, as in 1). Its dose in 1 is not stated, and lime can leave the resin cloudy (4, col. 1 l. 24–35). Sodium carbonate has also been used in the laboratory (16, section 2).
 
 **Plant data.** No capacity, batch time or yield for a single alkyd grade with open reuse terms was found. The industrial evidence in 3 dates from 1985. EU reference documents (BREFs) were not read, so European emission levels remain to be checked.
 
@@ -190,7 +208,7 @@ A block flow diagram and batch recipe for one kettle, with a component balance t
 
 ## Source register
 
-Entries 1–8 are numerical sources. Entries 9–11 are qualitative: no design values are taken from them. Entry 12 is a scope pointer, **not used for values**.
+Entries 1–8 are numerical sources. Entries 9–11 are qualitative: no design values are taken from them. Entry 12 is a scope pointer, **not used for values**. Entries 13–17 are open-access papers under CC BY 4.0: they support the route and give laboratory conditions for comparison, and no balance value comes from them.
 
 1. Bolton and Van Strien (Standard Oil Company, Indiana), [US 2,960,485, Alkyd resin from phthalic acid a tribasic acid](https://patents.google.com/patent/US2960485A/en), 1960. Whole description, tests 4 and 7 and the table read in the scan. Reuse: see the patent note.
 2. Carlston (California Research Corporation), [US 2,991,259, Preparation of alkyd resins involving the acidolysis of triglyceride oils, isophthalic and terephthalic acids](https://patents.google.com/patent/US2991259A/en), 1961. Columns 1–6 read in the scan. Reuse: see the patent note.
@@ -204,5 +222,12 @@ Entries 1–8 are numerical sources. Entries 9–11 are qualitative: no design v
 10. Serkim Resin, [corporate page](https://www.serkimresin.com/en/corporate), named in #742. Company website, all rights reserved; it shows only that alkyds are made industrially as part of a portfolio.
 11. Library records at the time of writing: `coverage.yaml`, `lci/open/coverage/candidates.yaml`, `lci/open/chemicals-organics-b3.yaml`, `lci/open/soybean-oil.yaml` and the process folders named above. Data under CC BY 4.0. Feed strengths and the existing estimate are quoted from these.
 12. [Alkyd Resins, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a01_409), listed in #742. All rights reserved; not accessed for this brief.
+13. C. Dizman and E. Cerrahoğlu Kaçakgil, *Alkyd resins produced from bio-based resources for more sustainable and environmentally friendly coating applications*, Turkish Journal of Chemistry 47(1):1–23, 2023, [doi:10.55730/1300-0527.3511](https://doi.org/10.55730/1300-0527.3511). Section 3.1.1 used. Reuse: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+14. S. Abbas and Z. Ahmad, *Synthesis and Study of Thermo Physical Properties of Phthalic anhydride glycerol Resin (PAGR) from Soybean Oil*, Journal of Materials Science Research 9(1):42, 2020 (online December 2019), [doi:10.5539/jmsr.v9n1p42](https://doi.org/10.5539/jmsr.v9n1p42). Section 2, sections 3.1–3.3 and tables 1–3 used. The title says glycerol, but the method uses pentaerythritol. Reuse: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+15. Otabor, Ifijen, Mohammed, Aigbodion and Ikhuoria, *Alkyd resin from rubber seed oil/linseed oil blend: A comparative study of the physiochemical properties*, Heliyon 5(5):e01621, 2019, [doi:10.1016/j.heliyon.2019.e01621](https://doi.org/10.1016/j.heliyon.2019.e01621). Section 2.2 with table 1, and the acid values of the resins in section 3.2 with table 3, used. Reuse: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+16. V. Klushin and others, *Biorenewable FDCA-Based Alkyd Resins for More Sustainable Wood Coatings*, Polymers 17(22):3022, 2025, [doi:10.3390/polym17223022](https://doi.org/10.3390/polym17223022). Section 2 (synthesis) and table 1 used, for the phthalic anhydride reference resin only. Reuse: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+17. A. Hadzich and others, *NMR and GPC Analysis of Alkyd Resins: Influence of Synthesis Method, Vegetable Oil and Polyol Content*, Polymers 15(9):1993, 2023, [doi:10.3390/polym15091993](https://doi.org/10.3390/polym15091993). Section 1 used, for the comparison of the monoglyceride and fatty acid processes. Reuse: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Single facts from entries 13–17 are restated in our own words with attribution; no text, table or figure is reproduced. Values marked calculated are ours.
 
 Patent note: the [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) state that the text of a US patent is typically not subject to copyright restrictions, except where it carries a notice under 37 CFR 1.71(d). No such notice was seen in the parts read. Whether any patent listed here is still in force was not checked.
