@@ -41,7 +41,7 @@ Du Pont states that chlorosulfonated polymers cannot be made in aqueous suspensi
 
 ## Boundary and basis
 
-**ASSUMED:** 10,000 t/y of dry CM powder, a generic site and batch chlorination. The capacity is not a market figure. It is set by the hydrogen chloride outlet described below.
+**ASSUMED:** 8,500 t/y of dry CM powder, a generic site and batch chlorination. The capacity is not a market figure. It is set by the hydrogen chloride outlet: the acid made with the drained liquor must fit in the existing 80,000 t/y of finished acid of `hydrogen-chloride-1` (see [below](#where-the-hydrogen-chloride-goes)).
 
 - **In:** HDPE powder, chlorine gas, demineralised water, initiator, dispersant, emulsifier, caustic soda, anti-caking agent, steam, power, cooling water.
 - **Out:** dried CM powder; first acid liquor; neutral salty wash water; reactor vent through a caustic scrubber; dryer exhaust.
@@ -144,21 +144,42 @@ Utilisation does not change the HCl made, because the chlorine content fixes tha
 
 **Reference sink: `hydrogen-chloride-1`, as part of its absorption water.** Its 33 wt% product needs about 2.03 kg of water per kg of HCl. The first liquor brings water and some HCl, so it can replace demineralised water without being evaporated.
 
-`hydrogen-chloride-1` makes 26.4 kt/a of HCl. The table shows how much of it is needed to raise the drained liquor to 33 wt% (*calculated*), and so how much CM the sink can serve.
+`hydrogen-chloride-1` is designed for 10 t/h of finished 33 wt% acid over 8,000 h/y. That is 80,000 t/y of acid, holding 26,400 t/y of HCl. **The recovered HCl counts towards this total**, so the burner must make less when liquor is used. No extra absorber capacity is assumed.
 
-| Case, per tonne of CM | HCl drained, kg | Water drained, kg | HCl from the burner, kg | Largest CM output, t/y |
+All drained water ends up in the finished acid, which is 67 wt% water. The water therefore sets the limit (*calculated*):
+
+- Finished acid per tonne of CM = water drained / 0.67
+- HCl from the burner = 0.33 × finished acid − HCl drained
+- Largest CM output = 80,000 t/y / finished acid per tonne of CM
+
+| Case, per tonne of CM | HCl drained, kg | Water drained, kg | HCl from the burner, kg | Finished 33 wt% acid, kg | Largest CM output, t/y |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Reference:** 20 kg HCl held, with 333 kg water | 339.95 | 5666.20 | 2,451 | 8,457 | 9,460 |
+| 20 kg HCl held, with no water | 339.95 | 5999.55 | 2,615 | 8,955 | 8,930 |
+| 50 kg HCl held, with 833 kg water | 309.95 | 5166.16 | 2,235 | 7,711 | 10,380 |
+| 50 kg HCl held, with no water | 309.95 | 5999.55 | 2,645 | 8,955 | 8,930 |
+| *Idealised sizing case:* full drainage, nothing held | 359.95 | 5999.55 | 2,595 | 8,955 | 8,930 |
+
+- **The basis is 8,500 t/y.** It is 10% below the reference limit and 5% below the lowest limit in the table, which applies whenever all the charge water is drained.
+- **Water from the burner gas** is left out of the table. `hydrogen-chloride-1` brings in about 600 t/y this way at full rate, so it takes 53,000 t/y of demineralised water and not 53,600. Counting it lowers the limits by about 1%, to 9,370 t/y for the reference and 8,850 t/y for the lowest case. The basis still fits.
+- **More water in the charge lowers the limit in proportion.** The water ratio comes from one batch, so it and the water held by the polymer should be measured before the capacity is fixed.
+
+**Acid plant at 8,500 t/y of CM, reference case**
+
+| Finished acid made with | Acid, t/y | HCl from CM, t/y | HCl from the burner, t/y | Water, t/y |
 | --- | ---: | ---: | ---: | ---: |
-| **Reference:** 20 kg HCl held, with 333 kg water | 339.95 | 5666.20 | 2,451 | 10,770 |
-| 20 kg HCl held, with no water | 339.95 | 5999.55 | 2,615 | 10,100 |
-| 50 kg HCl held, with 833 kg water | 309.95 | 5166.16 | 2,235 | 11,810 |
-| *Idealised sizing case:* full drainage, nothing held | 359.95 | 5999.55 | 2,595 | 10,170 |
+| Drained CM liquor | 71,885 | 2,890 | 20,832 | 48,163 |
+| Demineralised water | 8,115 | – | 2,678 | 5,437 |
+| **Total** | **80,000** | **2,890** | **23,510** | **53,600** |
 
-- **Balance and caustic use follow the reference case.** At 10,000 t/y it sends 3,400 t/y of HCl to the sink and takes up 93% of the burner's HCl. Full drainage is a separate limit and is not used for any other number.
-- The second case covers acid held inside the particles with little water. It gives the lowest limit in the table, and the ASSUMED 10,000 t/y then fits with a margin of only about 1%. With 50 kg held and no water the limit would be about 9,980 t/y, just too small. The held acid and water should therefore be measured before the capacity is fixed.
+The burner runs at 89% of its design HCl output, because recovered HCl replaces the other 11%. Its steam export falls by about the same share. Balance and caustic use follow this reference case. Full drainage is a separate limit and is not used for any other number.
+
+**A 10,000 t/y CM plant would need a larger absorber.** The finished acid would be 84,570 t/y in the reference case, 4,570 t/y (0.57 t/h, 5.7%) above design. With all the charge water drained it would be 89,550 t/y, 9,550 t/y (1.19 t/h, 12%) above design. The absorber, scrubber and product pump would have to be rated for this. That expansion is not part of this basis.
+
 - The liquor carries dispersant, emulsifier, fine polymer and dissolved chlorine. Whether the acid stays saleable is **OPEN**. The absorber was not designed for this feed, and its tail gas scrubber now uses clean water.
 - Only the first liquor qualifies. Wash and neutralisation water goes to treatment as salty wastewater. Biological treatment does not remove chloride, so a discharge limit is needed.
 
-**Above that capacity, use the acid charge.** With 18–25% acid in the reactor, HCl leaves as gas through a graphite condenser at 0.4–0.6 MPa [A]. `chlorine-from-hcl-1` could then return it as chlorine. As an idealised limit, with no acid held by the polymer and full conversion, this is 350 kg per tonne of CM, half of the reacted chlorine. With 20 kg of HCl held it is about 331 kg. Polymer drained from 18–25% acid may hold more. That process takes anhydrous gas at 150 kPa(a) with 14 ppm of o-dichlorobenzene, so drying and removal of chlorine and organics would be needed first. G warns that the acid charge costs more in equipment and needs about 1,000 kWh/t for grinding.
+**Above the limit of the existing absorber, use the acid charge.** With 18–25% acid in the reactor, HCl leaves as gas through a graphite condenser at 0.4–0.6 MPa [A]. `chlorine-from-hcl-1` could then return it as chlorine. As an idealised limit, with no acid held by the polymer and full conversion, this is 350 kg per tonne of CM, half of the reacted chlorine. With 20 kg of HCl held it is about 331 kg. Polymer drained from 18–25% acid may hold more. That process takes anhydrous gas at 150 kPa(a) with 14 ppm of o-dichlorobenzene, so drying and removal of chlorine and organics would be needed first. G warns that the acid charge costs more in equipment and needs about 1,000 kWh/t for grinding.
 
 Neutralising all 359.95 kg of HCl, drained and held, is the fallback, not the reference. It would take about 395 kg of NaOH and make 577 kg of NaCl per tonne.
 
@@ -218,15 +239,15 @@ No solvent is selected here. Carbon tetrachloride should not be a default for a 
 
 A text search found no CM or CSM entry in `coverage.yaml`, `chemicals/chemicals.yaml`, `processes/` or the merged briefs. Neither `lci/open/polymers.yaml` nor `lci/mappings.yaml` carries a proxy for them. Live issue status was not checked. #1110, #1134 and #1231 cover other elastomers and compounding, judging by #1551.
 
-Demand is for the ASSUMED 10,000 t/y.
+Demand is for the ASSUMED 8,500 t/y.
 
 | Link | Library entry | Fit |
 | --- | --- | --- |
-| HDPE, 6,600 t/y | `polyethylene-1` | **Partial.** It sells pellets, and the route needs powder (60–400 µm in [A]). Powder drawn before its extruder is the option to test. Melt index and particle size are not set there. Demand is 2.2% of its 300 kt/a. |
-| Chlorine, 7,780 t/y | `chlor-alkali-1` | **Fits.** Dry gas at 400 kPa(a), 7.8% of its 100 kt/a. That is no higher than the 0.4–0.6 MPa of [A], so a compressor or vaporised liquid chlorine may be needed. |
+| HDPE, 5,610 t/y | `polyethylene-1` | **Partial.** It sells pellets, and the route needs powder (60–400 µm in [A]). Powder drawn before its extruder is the option to test. Melt index and particle size are not set there. Demand is 1.9% of its 300 kt/a. |
+| Chlorine, 6,610 t/y | `chlor-alkali-1` | **Fits.** Dry gas at 400 kPa(a), 6.6% of its 100 kt/a. That is no higher than the 0.4–0.6 MPa of [A], so a compressor or vaporised liquid chlorine may be needed. |
 | NaOH | `chlor-alkali-1` | **Fits** for scrubbing and neutralisation. |
 | SO2, CSM only | `sulfuric-acid-1` | **Gap.** It converts its SO2 internally and exports acid. The LCI proxy `sulfur-dioxide-liquid-from-sulfur-burning` exists, but no process supplies liquid SO2. |
-| HCl | `hydrogen-chloride-1` | **Reference sink**, limited as above. |
+| HCl | `hydrogen-chloride-1` | **Reference sink**, limited by its 80,000 t/y of finished acid, as above. |
 | HCl gas | `chlorine-from-hcl-1` | **Alternative**, with the acid charge only. |
 | CM as PVC impact modifier | `pvc-1` | **Downstream.** It makes resin; blending happens after its boundary. |
 
@@ -247,7 +268,7 @@ Statements without a source key are our engineering judgement for a later hazard
 2. **Residual acid, 20 kg/t, and the water held with it.** Placeholders that set caustic use, salt load and the split between the HCl sink and wastewater.
 3. **Water ratio.** Taken from one 550 kg batch. It fixes the acid strength and so the size of the HCl sink.
 4. **Wash water.** Three patents give 20–30 t/t as background only.
-5. **Capacity.** Set by a library link, not by plant data.
+5. **Capacity.** Set by the finished-acid capacity of one library plant, itself ASSUMED, not by CM plant data.
 
 ## Open inputs for the simulation
 
