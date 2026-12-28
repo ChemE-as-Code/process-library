@@ -429,8 +429,8 @@ train is kept dry.
 
 Methanesulfonic acid has no library producer: a gap with its proxy recorded, not linked (the
 oxidation of dimethyl disulfide or methyl mercaptan, or methane with SO3 in oleum; 0.839 kg MSA
-per kg of MsCl at the stoichiometric floor, 0.867 kg modelled). Process water, power, cooling
-water, brine, the residue's incineration and the liquor's treatment are gaps naming their
+per kg of MsCl at the stoichiometric floor, 0.867 kg modelled). Atlas links the -20 degC duty to
+-30 degC brine (ADR 0049). Process water, power, cooling water, the residue's incineration and the liquor's treatment are gaps naming their
 library utilities. Per kg of product: 0.867 kg acid, 1.167 kg thionyl chloride, 2.583 kg caustic
 50 wt%, 6.03 kg water, 9.4 g nitrogen; 0.055 kg residue, 9.59 kg spent liquor. The tail gas and
 the tanks' breathing are declared exclusions. No allocation: one product.
