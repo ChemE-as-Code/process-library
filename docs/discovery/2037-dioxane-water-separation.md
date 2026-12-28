@@ -41,6 +41,19 @@ The homogeneous minimum-boiling binary azeotrope at atmospheric pressure
 (§3.3 above). A water-side column can approach it overhead while rejecting
 water below. Further ordinary rectification at that pressure cannot cross it.
 
+Kruber and Skiborowski (§3.3) identify two **primary-source leads**.
+Both accounts below are secondary citations. The originals remain unread.
+
+- Wu et al. (ref. 67) compared heteroazeotropic and pressure-swing
+  distillation for dioxane/water with triethylamine impurities. They
+  reported about 43% lower total annual cost (TAC) for the dividing-wall
+  heteroazeotropic design than for pressure swing.
+- Skouras and Skogestad (ref. 37) studied batch dehydration of dioxane
+  with benzene.
+
+Check the effects of impurities and operating mode before projecting
+savings for this continuous binary feed.
+
 Use the paper's water-immiscible benzene as a **simulation benchmark only**.
 Test a dehydration column with overhead condensation, organic reflux and
 aqueous phase recovery back through the water column. Verify that the
@@ -97,13 +110,24 @@ and cooling. These estimates cannot size reboilers.
 - **Heteroazeotropic, ASSUMED** — atmospheric preconcentration requires
   1 / 0.81384 = 1.229 t overhead, costing 1.229 × 0.751 = 0.92 GJ/t.
   Removing the remaining 0.229 t water once adds 0.229 × 2.288 =
-  0.52 GJ/t. Allow an illustrative 2 t additional organic vapour at
-  0.40 GJ/t (rounded dioxane proxy), giving **2.24 GJ/t**.
-  This allowance tests sensitivity only. Additional circulation and
-  recovery beyond the two single passes could consume up to
-  6.78 − 0.92 − 0.52 = **5.34 GJ/t** before parity with the binary
-  screen. Replace the allowance with matched reflux, phase split and
-  heat integration calculations before ranking actual utilities.
+  0.52 GJ/t. Additional circulation and recovery beyond the two single
+  passes could consume up to 6.78 − 0.92 − 0.52 = **5.34 GJ/t** before
+  parity with the binary screen. Match reflux, phase splits and heat
+  integration before ranking actual utilities.
+
+**Simulated benchmark.** Kruber and Skiborowski (§3.3) report reboiler
+duties at 99.8 mol% purity for each product. Dividing by the dioxane
+feed rate (951.5 kg/h) and converting units gives **1.52 GJ/t** for
+401.5 kW with condensed distillate and **0.62 GJ/t** for 163.3 kW when
+distillate enters the second column as vapour. The text leaves unclear
+which reboilers these figures cover. Confirm that boundary before
+comparing them with the two-column pressure-swing estimate.
+
+**Water specification gap.** If the remaining 0.2 mol% is all dioxane,
+the mass-fraction equation above gives w ≈ 0.0097. The water product
+could therefore contain up to about 1 wt% dioxane (10 g/kg), roughly
+1,000 times the proposed 10 mg/kg limit. The benchmark duties exclude
+the extra stripping or polishing needed to meet that limit.
 
 ## Evidence and review gates
 
