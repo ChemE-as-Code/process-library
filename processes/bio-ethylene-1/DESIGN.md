@@ -240,6 +240,8 @@ Decision (duties from scripts/balance.py on the enthalpy basis of its docstring;
   above and just below its dew point (about 440 K).
 - Refrigeration: one propylene level evaporating at 243 K and condensing at 313 K, COP at 60 % of
   Carnot's (as `ethylene-1`), 2.08; the feed chiller is counted at the same level (conservative).
+  Keep this cycle inside the plant. P3 already contributes 196 of the 252 kWh/t of electricity
+  and Q13 rejects the condenser heat to cooling water. Buying cold would count both twice.
 - The plant's energy balance closes within 0.44 % (scripts/balance.py, formation-enthalpy basis);
   the rest is the pump work and motor losses that are not traced into the streams.
 
