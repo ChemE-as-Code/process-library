@@ -90,24 +90,27 @@ Assumptions: all aniline is diazotised with an equimolar amount of nitrite, and 
 | HF consumed, mol per mol product | 2.00 | 2.11 | 2.33 |
 | Fluorine utilisation | 50% | 47% | 43% |
 
-The 90% case is **ASSUMED** for the reference, guided by the result in (1), Example 1. The 75% case is the average that (3) reports in Example 2 for batch work in HF alone. Going from 90% to 75% adds 215 kg of aniline and 160 kg of nitrite per tonne, and triples the by-products.
+The 90% case is **ASSUMED** for the reference, guided by the result in (1), Example 1. The 75% case is the average that (3) reports in Example 2 for batch work in HF alone. Going from 90% to 75% adds 215 kg of aniline and 160 kg of nitrite per tonne, and triples the organic losses counted as phenol (109 to 326 kg). The other by-products grow far less: nitrogen and sodium fluoride by 20%, in step with the aniline, and water by 11%.
 
 If the sulfuric acid in the recovery step turns all sodium fluoride back into HF and nothing is lost, the HF purchase falls to the fluorine in the product: 208 kg/t. That is a lower limit.
 
 ## Checks on the open data (*calculated*)
 
-**The acid is consistent with the stoichiometry.** (2) analysed acid from the process of (1): 79.5 wt% HF, 9.1% water, 10.6% sodium fluoride and 0.8% organics. This gives 2.00 mol water per mol sodium fluoride, exactly the ratio in the equation. It also gives 15.7 mol of free HF per mol of sodium fluoride. The feed therefore held about 17.7 mol HF per mol aniline, within the preferred range of roughly 16 to 20 in (5).
+**The acid is consistent with the stoichiometry.** (2) analysed acid from the process of (1): 79.5 wt% HF, 9.1% water, 10.6% sodium fluoride and 0.8% organics. This gives 2.00 mol water per mol sodium fluoride, the ratio in the main equation. It also gives 15.7 mol of free HF per mol of sodium fluoride. The feed therefore held about 17.7 mol HF per mol aniline, within the preferred range of roughly 16 to 20 in (5).
 
-**The recovery step dominates the material flows.** At 90% yield these ratios mean, per tonne of fluorobenzene:
+**The recovery step dominates the material flows.** The table below is a **separate estimate based on the acid analysis in (2)**, not an output of the 90% yield balance above. It takes only the aniline demand at 90% yield from that balance, assumes that all sodium stays in the acid, and scales the analysed acid to that amount of sodium.
 
-| Flow | kg/t |
+| Flow, estimated from the analysis in (2) | kg/t fluorobenzene |
 | --- | ---: |
 | Acid leaving the decanter | 4,580 |
 | Free HF in that acid | 3,640 |
+| Water in that acid | 417 |
 | 65% oleum, at 0.83 mol SO3 per mol water (2) | 2,370 |
 | Sulfate residue, without organics and with all HF recovered | 3,040 |
 
-So the plant would make about **three tonnes of acidic sulfate residue per tonne of product**. Each 1% of the free HF lost adds 36 kg/t to the HF purchase. The oleum figure rests on one example, and (2) gives no recovery percentage. Less oleum, a use for the residue, or partial distillation before adding oleum should be compared first.
+The two calculations differ in water. The analysed acid holds 2.00 mol water per mol sodium fluoride, or 417 kg/t. The 90% yield balance gives 1.90 mol, or 396 kg/t, because its phenol stand-in consumes 0.1 mol of water per mol aniline. With that lower water, the same oleum ratio gives 2,250 kg/t of oleum and 2,900 kg/t of residue, about 5% less. The analysis cannot show which is right: the yield behind that acid is not stated, and the real losses are not all phenol. A model should use one water balance throughout.
+
+On either basis the plant would make about **three tonnes of acidic sulfate residue per tonne of product**. Each 1% of the free HF lost adds 36 kg/t to the HF purchase. The oleum figure rests on one example, and (2) gives no recovery percentage. Less oleum, a use for the residue, or partial distillation before adding oleum should be compared first.
 
 **The decomposers fit first-order kinetics.** In (1), Example 1, two 1.6 US gal vessels at 40 °C received 25 mL/min of a 2.40 mol/L diazonium solution. About 90% was converted in the first vessel and 99% overall. The residence time is 242 min per vessel, so the first vessel gives k = 0.037 min⁻¹. The same constant predicts 99.0% after the second vessel, which agrees. Two cautions apply:
 
