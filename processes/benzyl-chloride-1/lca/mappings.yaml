@@ -7,8 +7,8 @@
 # p-toluenesulfonyl-chloride-1 link it), the chlorine to chlor-alkali-1, the LP steam counted as
 # heat delivered (kWh) and the absorber water to deionised water. Electricity and cooling water
 # are linked by the shared lci/mappings.yaml (its electricity and cooling-water entries). The
-# brine refrigeration and the tail gas's treatment stay gaps (no shared entry); lca/lca.yaml
-# names the activity each should connect to (DESIGN.md D-010).
+# brine links the -30 degC level of the shared chilled-water entry (ADR 0049); the tail gas is
+# mapped below (DESIGN.md D-010).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:TOL": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}, source: "the Atlas producer btx-1, toluene from the solvent extraction of catalytic reformate, a co-product of btx-1's flowsheet dataset (Tier 2 since #633; toluene 99.88 wt%, mass allocation), D-003"}
@@ -19,4 +19,3 @@ exchanges:
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.
   "product:VENT": {use: thermal-oxidation-c30, source: "thermal oxidation of the absorber tail gas; 29.4 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
-  "product:BRINE": {use: chilled-water, source: "heat taken into the refrigeration brine of the vent condenser: chilled-water picks the brine level that serves the exchange's carrier (ADR 0049)"}

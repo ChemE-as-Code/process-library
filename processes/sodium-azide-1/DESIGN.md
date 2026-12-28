@@ -359,8 +359,9 @@ condensate, the purge (azide destruction, no background) and R-102's off-gas (th
 oxidation). The Atlas build (`scripts/build_lci.py`) links some of them through the library's
 shared mappings (`lci/mappings.yaml`, by the chemical slugs of process.yaml): process water to
 deionised water, electricity, cooling water, and the sulfate liquor and the condensate to average
-(municipal) wastewater treatment, a proxy for these effluents. It leaves three gaps: chilled
-water, the off-gas and the purge. The purge and the off-gas carry no chemical slug in process.yaml
+(municipal) wastewater treatment, a proxy for these effluents. Atlas links chilled water to the 1 degC utility
+(ADR 0049). The off-gas and the purge link the shared treatment entries of ADR 0054
+(lca/mappings.yaml), screening proxies. The purge and the off-gas carry no chemical slug in process.yaml
 on purpose, so that no generic treatment stands in for the azide destruction (its nitrite, acid
 and oxidant and the N2O it releases) or for the thermal oxidation.
 The nitrogen is an `lca.yaml` consumable `per_batch` (core ADR 0053, library ADR 0035): 40 Nm3
@@ -766,7 +767,7 @@ Core 1.7.0 refuses the 1.8 fields and 1.8.0 the 1.9 ones (`tears`, `energy_port`
 | duties | done in cheme for R-101, R-102, the still's boil-up and the crystallizer; the condensers and the dryer typed from core's reports | D-012, L-7 |
 | vents: gas release at the MTSR and over the batch against the vent capacity, dissolved release | done in cheme (1.12.0), capacities ASSUMED; the blocked-vent pressure, trip and relief set points and design pressures by hand, ASSUMED | D-017, D-018, L-13 |
 | per-batch exchanges (nitrogen) | done in cheme, amount ASSUMED | D-013 |
-| LCI inventory | done, feeds linked, utilities and treatments gaps | D-013 |
+| LCI inventory | done, feeds, utilities and treatments linked in the Atlas | D-013 |
 
 ## Open inputs
 Kinetics, heats of reaction and gas uptake (calorimetry with gas dosing), TD24 of the liquors and
