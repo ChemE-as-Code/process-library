@@ -10,7 +10,7 @@ Labels: *calculated* is our own arithmetic, **ASSUMED** is an estimate for revie
 
 - It is an arylamino-nitro disperse dye for polyester, the first commercial line named in the issue.
 - Both reaction steps run in one kettle, in water, with one amine and no isolated intermediate [1, 4:19–27]. No organic solvent has to be recovered.
-- One patent gives charges, temperatures, times, cake mass and yield for this exact dye [1, 5:62–6:24]. A mass balance can be built from it.
+- One patent gives charges, temperatures, times, cake mass and yield for this exact dye [1, 5:62–6:23]. A mass balance can be built from it.
 - Aniline and soda ash are already made in the library.
 
 A hair-dye nitroaniline would need isomer-clean intermediates and a separate formulation step (scope note in #1662), so it is a weaker first model.
@@ -40,11 +40,11 @@ The older patents behind B and C were not read; only their description in [1] wa
 
 | Item | Basis | Status |
 | --- | --- | --- |
-| Functional unit | 1 t of pure dye, contained in washed press cake at 70 wt% solids | Choice; solids from [1, 6:18–24] |
-| Product quality | Solids 99.5% pure, melting at 154–155 °C, α form | [1, 6:20–24; 1:55–58]. Commercial colour strength, particle size and salt limits **OPEN** |
+| Functional unit | 1 t of pure dye, contained in washed press cake at 70 wt% solids | Choice; solids from [1, 6:18–21] |
+| Product quality | Solids 99.5% pure, melting at 154–155 °C, α form | [1, 6:20–23; 1:55–58]. Commercial colour strength, particle size and salt limits **OPEN** |
 | Capacity | 1,000 t/y of pure dye over 8,000 h/y, or 125 kg/h | **ASSUMED**, for sizing only |
 | Location | Generic European site | **ASSUMED** |
-| Feeds | Sulfonyl chloride as a moist paste with about 10% water, liquid aniline, solid soda ash, naphthalenesulfonate-formaldehyde surfactant, water | [1, 5:41–45; 5:64–6:2]. Commercial grades **OPEN** |
+| Feeds | Sulfonyl chloride as a moist paste with about 10% water, liquid aniline, solid soda ash, naphthalenesulfonate-formaldehyde surfactant, water | [1, 5:41–45; 5:65–6:2]. Commercial grades **OPEN** |
 
 **Inside:** charging, both condensation stages, steam stripping and recovery of excess aniline, cooling and crystallisation, filtration, washing, vent treatment, and effluent collection up to the treatment plant.
 
@@ -89,7 +89,7 @@ The main side reaction is hydrolysis of the sulfonyl chloride to the sulfonic ac
 
 ## Screening batch balance
 
-*Calculated* from Example 4 of [1], scaled to 1 t of pure dye. The charges were 97.6 g aniline, 5.0 g surfactant, 58.3 g sodium carbonate, 270 g water and 138 g sulfonyl chloride paste. Then came 65 g dilution water and 1000 g wash water. The product was 250 g of cake at 70% solids [1, 5:64–6:24].
+*Calculated* from Example 4 of [1], scaled to 1 t of pure dye. The charges were 97.6 g aniline, 5.0 g surfactant, 58.3 g sodium carbonate, 270 g water and 138 g sulfonyl chloride paste. Then came 65 g dilution water and 1000 g wash water. The product was 250 g of cake at 70% solids [1, 5:65–6:23].
 
 | In | kg/t dye | Out | kg/t dye |
 | --- | ---: | --- | ---: |
@@ -112,15 +112,31 @@ The main side reaction is hydrolysis of the sulfonyl chloride to the sulfonic ac
 - All HCl is neutralised to CO2, and all salt leaves in the filtrate. In practice some CO2 may stay as bicarbonate and some salt stays in the cake.
 - Stripping steam is left out because the patent gives no amount. Its condensate adds to both the distillate and the filtrate.
 
-**The patent's yield basis needs care.** The reported 94% matches 0.5 mol, the 2-chloronitrobenzene charged in Example 1, not the sulfonyl chloride charged in Example 4. On the sulfonyl chloride, the condensation yield is about 97.7% (*calculated*; 96.6–98.8% if the paste holds 9–11% water). Examples 5 to 7 fit the same 0.5 mol basis. Multiplying 94% by the 97% sulfonyl chloride yield would count that loss twice.
+**The patent's yield basis needs care.** The reported yields only fit a basis of 0.5 mol, the 2-chloronitrobenzene charged in Example 1. They do not fit the sulfonyl chloride charged in the dye step. Data read from [1]:
 
-The aniline excess has the same issue. It is 8.6% over the sulfonyl chloride actually charged but 4.8% on 0.5 mol (*calculated*). Only the second figure fits the patent's stated 1–5% range [1, 4:50–55].
+| Step | Data | Reported yield | Location in [1] |
+| --- | --- | ---: | --- |
+| Example 1, sulfonyl chloride | 78.8 g 2-chloronitrobenzene in; 138 g paste out, about 10% water, solids at least 99.5% pure | 97% | charge 5:27; product and yield 5:41–45 |
+| Example 4, dye | 138 g of the Example 1 paste and 97.6 g aniline in; 250 g cake out, 70% solids, 99.5% pure | 94% | charges 5:65–6:2; product and yield 6:18–22 |
+| Example 5, dye | 102.3 g aniline in; 270.5 g cake out, 65% solids | 95.2% | 6:26–31 |
+| Example 6, dye | 92.4 g sodium bicarbonate as base; 251.5 g cake out, 69.4% solids | 94.5% | 6:34–39 |
+| Example 7, dye | 76.0 g potassium carbonate as base; 237 g cake out, 69% solids | 89% | base and charge 6:42–47; product and yield 6:53–55 |
+
+Reconciliation, all *calculated*:
+
+- 78.8 g of 2-chloronitrobenzene (157.55 g/mol) is 0.500 mol. The paste made from it holds 0.483 mol of pure sulfonyl chloride.
+- Example 4 gives 0.471 mol of pure dye. That is 94.3% of 0.500 mol, which matches the reported 94%, but 97.7% of 0.483 mol.
+- Cake solids in Examples 5, 6 and 7 give 95.2%, 94.5% and 88.5% of 0.500 mol, matching the reported values.
+- The condensation yield is therefore about 97.7%. Multiplying 94% by the 97% of Example 1 would count the first loss twice.
+- **ASSUMED** moisture sensitivity: the patent gives only "approx." 10% water in the paste [1, 5:43]. We assumed a range of 9–11%, which moves the condensation yield between 96.6% and 98.8%. The range is ours, not the patent's.
+
+The aniline excess has the same issue. It is 8.6% over the sulfonyl chloride actually charged but 4.8% on 0.500 mol (*calculated*). Only the second figure fits the patent's stated 1–5% range [1, 4:51–53].
 
 ## Effluent
 
 - **Salt.** The filtrate and washings carry about 324 kg of sodium chloride per tonne of dye, roughly 4 wt% before condensate is added (*calculated*). Route B would leave about 300 kg of calcium chloride instead at ideal stoichiometry (*calculated*).
 - **Water.** The laboratory wash is 5.7 t per tonne of dye, most of the 7.4 t of filtrate water (*calculated*). Countercurrent washing is the first thing to test.
-- **Aniline.** Its solubility is 3.4 g per 100 ml of water at 20 °C [3]. The whole 44 kg excess could therefore dissolve in the filtrate (*calculated*), so stripping, not phase separation, protects the effluent. Residual aniline after stripping is **OPEN**. The distillate is also saturated with aniline and must be reused or treated.
+- **Aniline.** Its solubility is 3.4 g per 100 ml of water at 20 °C [3]. The whole 44 kg excess could therefore dissolve in the filtrate (*calculated*), so stripping, not phase separation, protects the effluent. Residual aniline after stripping is **OPEN**. The steam distillate also carries aniline. **ASSUMED** it is reused or treated. How much stays dissolved depends on the stripping steam, which is **OPEN**: at that solubility, about 1.3 t of condensate per tonne of dye would dissolve the whole excess at 20 °C (*calculated*). With less, a separate aniline layer forms and the water layer is saturated. With more, the water is below saturation and no layer separates.
 - **Colour and organics.** Lost dye, hydrolysed feed and surfactant leave in the filtrate. The patent calls the effluent biodegradable [1, 5:6–9] but gives no test data. Treat that as a claim.
 - **Solvent.** None is used in the reference route.
 - **US rules, for orientation.** The organic chemicals effluent rule covers SIC 2865, which includes dyes [4]. The K181 hazardous-waste listing defines dye production as azo, triarylmethane, perylene or anthraquinone classes [5]. Nitro dyes are not named there. A regulatory specialist must confirm this, and the European rules are **OPEN**.
@@ -130,7 +146,10 @@ The aniline excess has the same issue. It is 8.6% over the sulfonyl chloride act
 - **Aniline** is toxic by mouth, skin and inhalation, is absorbed through the skin and can cause methaemoglobinaemia. Its flash point is 76 °C, so the 100 °C stage and the stripper need a closed system. It also attacks copper alloys [3].
 - **4-Chloro-3-nitrobenzenesulfonyl chloride** is classified as causing severe skin burns and eye damage [6]. Benzenesulfonyl chloride, a close analogue, releases hydrochloric acid in hot water and is incompatible with bases and amines [7]. **ASSUMED** the nitro compound behaves alike: keep the paste cool and dose it slowly.
 - **Gas release.** Full neutralisation frees about 122 kg of CO2 per tonne of dye (*calculated*). Dosing rate, foaming and vent size are linked, and the vent will carry aniline vapour.
-- **Nitroaromatic heat hazard.** Feed, intermediate and dye all carry a nitro group. No calorimetry was found, so decomposition onset, heat of reaction and the effect of overheating are **OPEN**. Get these data before any kettle design. They matter most for dry solids and hot surfaces, one more reason to stop at wet cake.
+- **Nitroaromatic heat hazard.** The closest documented case is the 1998 runaway at Morton International in Paterson, New Jersey, which injured nine people [10, abstract]. That plant made another nitro dye, Yellow 96, by the same type of reaction: 2-chloronitrobenzene with an amine, 2-ethylhexylamine [10, p. 7]. Tests showed the wanted reaction starting at 38 °C and the dye decomposing from 195 °C [10, p. 29]. The desired reaction heated the batch towards the second, which released gas and overpressured the vessel [10, p. 32]. The plant's process safety information did not mention the decomposition [10, p. 3].
+    - **What carries over:** find the decomposition onset of the dye and the reaction mass first, then show that loss of cooling cannot reach it.
+    - **What does not:** those temperatures belong to a different dye and amine. Our batch is also aqueous at about 100 °C, and boiling water is **ASSUMED** to limit its temperature while water and an open vent remain.
+    - **OPEN:** no calorimetry was found for our feed, intermediate or dye. Decomposition onset, heat of reaction and the effect of drying out are unknown. Get them before any kettle design. **ASSUMED** dry solids on hot surfaces are the worse case, one more reason to stop at wet cake.
 - **The dye** is notified as a possible skin sensitiser and as hazardous to aquatic life with long-lasting effects [8].
 - **Upstream.** Making the sulfonyl chloride uses chlorosulfonic acid at 100–110 °C and thionyl chloride [1, 2:27–33]. The older process with a large acid excess is described as raising safety problems [1, 2:19–27]. That is outside this boundary but matters if the feed is made on site.
 
@@ -184,5 +203,6 @@ Draft a **batch block flow diagram and inventory** for route A, with aniline rec
 7. NOAA CAMEO Chemicals, [Benzenesulfonyl chloride](https://cameochemicals.noaa.gov/chemical/2582). Read. Analogue only.
 8. PubChem, [CID 21201](https://pubchem.ncbi.nlm.nih.gov/compound/21201), GHS classification from notifications. Read.
 9. [Ullmann's Encyclopedia, Nitro and Nitroso Dyes](https://doi.org/10.1002/14356007.a17_383), original edition, 18 pp. Reported read in #1662 (Sec. 5.2.1, pp. 276–277, for this dye type). Not opened for this brief. Pointer only: no text, table or value taken from it.
+10. U.S. Chemical Safety and Hazard Investigation Board, [Investigation Report 1998-06-I-NJ, Morton International, Inc.](https://www.csb.gov/assets/1/20/morton_report.pdf), approved August 2000. Printed page numbers; cited passages read. Analogue only, a different dye.
 
 Facts are restated in our own words. Public access to a patent grants no right to copy its text and says nothing about freedom to operate.
