@@ -98,8 +98,8 @@ Two cases:
 - **Bound:** complete reaction, equimolar feeds. It is the stoichiometric minimum.
 - **Example III:** recovery 550/577.3 = 95.3% on chloride and hydrazine, with 3.12 mol NaOH per
   3.10 mol chloride [1]. The missing 4.7% is **ASSUMED** to be chloride hydrolysed to
-  toluenesulfonate, which leaves its hydrazine in the water. This is the worst case for the
-  effluent. Loss as dissolved product is equally possible.
+  toluenesulfonate, which leaves its hydrazine in the water. This is the worst case for
+  hydrazine in the effluent. Loss as dissolved product is equally possible.
 
 Process water is 6.0 t per t product in both cases, from the 3300 parts in Example I.
 
