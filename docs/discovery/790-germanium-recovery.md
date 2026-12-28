@@ -97,27 +97,31 @@ Basis: **1 kg Ge in GeO₂**, once through, no internal recycle. All values are 
 | Zinc concentrate, dry | 16.4 t, with 9.0 t Zn | 1.9660 kg Ge at 120 g/t, ASSUMED; 55 % Zn. At 85 to 204 g/t: 23.1 to 9.6 t |
 | Zinc oxide fume | 2,709 kg | 1.6809 kg Ge at 620.4 g/t [4, Table 1] |
 | of which Zn, Pb, As | 1,345, 431 and 26.8 kg | 49.65, 15.92 and 0.99 % [4, Table 1] |
-| Fume leach solution | 13.5 m³ | 5 L/kg [4, §4] |
-| Sulfuric acid to fume leach, 100 % | 2,168 kg | 160 g/L [4, §4]. About 1,680 kg of it binds the dissolved zinc. Belongs to the zinc circuit |
-| Ferric iron | 33.9 kg | 2.5 g/L [2, p. 4], ASSUMED to apply to this solution |
+| Fume leach solution | 13,547 kg = 12.3 m³ | Liquid to solid **mass** ratio 5:1 [4, §4], at an **ASSUMED** density of 1.10 kg/L, see below |
+| Sulfuric acid to fume leach, 100 % | 1,970 kg | 160 g/L [4, §4] × 12.3 m³. About 1,680 kg of it binds the dissolved zinc. Belongs to the zinc circuit |
+| Ferric iron | 30.8 kg | 2.5 g/L [2, p. 4], ASSUMED to apply to this solution, × 12.3 m³ |
 | Extraction feed | 1.99 m³ | 0.590 g/L Ge [7, col. 17] |
-| Lead sulfide concentrate | 68–102 kg | 2–3 g per g ferric iron [7, col. 15, lines 3–5], if all the iron reports to the re-leach as Fe(III) |
+| Lead sulfide concentrate | 62–92 kg | 2–3 g per g ferric iron [7, col. 15, lines 3–5], if all the iron reports to the re-leach as Fe(III) |
 | Iron grit | 3.0 kg | 1.5 g/L [7, col. 15, lines 6–7] |
 | Sodium hydroxide for stripping | 26.5 kg | 200 g/L, organic to aqueous 5/1 [7, col. 17]. Stoichiometry needs 1.2 kg |
 | Sulfuric acid to neutralise the strip liquor | 32.5 kg | Stoichiometric for all the NaOH |
 | Hydrogen chloride consumed in chlorination | 2.13 kg | Stoichiometric, 2.008 kg per kg Ge |
 | Free hydrogen chloride in the still | 6.2 kg | 8 mol/L [12, §4.1] at an **ASSUMED** 50 g/L Ge. Recovery and make-up OPEN |
 | GeCl₄ to hydrolysis | 3.04 kg | 1.0309 kg Ge × 214.43 / 72.630 |
-| Deionised water to hydrolysis | about 11 L | Sized for 5 mol/L HCl at the end [9, col. 8, lines 65–67]. Reaction uses 0.50 kg |
+| Deionised water to hydrolysis | about 11 L | Sized for 5 mol/L HCl at the end, **ASSUMED**: transferred from a different patent route, see below. Reaction uses 0.50 kg |
 | Hydrogen chloride released in hydrolysis | 2.01 kg | Stoichiometric, may return to chlorination |
 | Hydrogen, metal option only | 0.056 kg (0.62 m³ at 0 °C, 1 atm) | Stoichiometric per kg Ge reduced. Real excess OPEN |
+
+**Fume leach volume.** The source gives the ratio by mass and no solution density [4, §§2.2, 4]. The density of 1.10 kg/L is **ASSUMED** for the cold leach acid: 160 g/L is then 14.5 wt% H₂SO₄. So 2,709 kg fume × 5 = 13,547 kg, and 13,547 / 1.10 = 12.3 m³, or 4.5 L per kg fume. The liquor after the leach is **ASSUMED** to have the same volume; dissolved zinc, evaporation and wash water would change it. A density of 1.00 to 1.20 kg/L gives 13.5 to 11.3 m³, and acid, iron and lead sulfide change in proportion. The germanium yields do not depend on the density.
+
+**Hydrolysis endpoint.** The 5 mol/L is **ASSUMED**, not sourced for this route. The patent gives "about 5N" for its second route, where water strips GeCl₄ out of an organic solvent and hydrolyses it, and chooses it to limit losses to both phases [9, col. 8, lines 65–67]. The reference here hydrolyses distilled GeCl₄ with no solvent. For its own distillation route the patent gives very pure water but no amount or final acidity, and the 2026 review describes direct hydrolysis in high-purity water at 0 °C, also without either [12, §4.1]. No directly applicable value was found in the sources read. The 11 L is the 2.01 kg (55 mol) of HCl released divided by 5 mol/L, with the water volume taken equal to that of the final acid. An endpoint of 3 or 6 mol/L would give about 18 or 9 L. The assumed hydrolysis yield of 97 % is not linked to this endpoint.
 
 **OPEN:** extractant and kerosene losses, soda ash for the fume wash, sodium chlorate (0.47 kg per kg of As(III) by stoichiometry, but the arsenic reaching the still is unknown), fuming coal, steam, cooling, refrigeration, electricity, wash water and effluent treatment. No source read gives utilities for a germanium plant.
 
 ### What the balance shows
 
-1. **The leach liquor is too dilute for the extraction pilot.** It holds 1.2992 kg / 13.5 m³ = 0.096 g/L Ge, about six times less than the pilot feed of 0.59 g/L. This is why the reference keeps the iron precipitation and re-leach. Their yields and the impurity load of the re-leach solution are the least supported part of the route.
-2. **Iron capture has a price.** The iron would give about 17 g/L in the extraction feed, close to the 15 g/L ferrous iron of the pilot, but it must first be reduced. That takes much more lead sulfide than there is germanium. The lead sulfate formed goes back to the lead smelter.
+1. **The leach liquor is too dilute for the extraction pilot.** It holds 1.2992 kg / 12.3 m³ = 0.105 g/L Ge at the assumed density, 5.6 times less than the pilot feed of 0.59 g/L. This is why the reference keeps the iron precipitation and re-leach. Their yields and the impurity load of the re-leach solution are the least supported part of the route.
+2. **Iron capture has a price.** The iron would give about 15.5 g/L in the extraction feed, close to the 15 g/L ferrous iron of the pilot, but it must first be reduced. That takes much more lead sulfide than there is germanium. The lead sulfate formed goes back to the lead smelter.
 3. **Caustic is used at more than 20 times stoichiometry.** Reuse of the strip solution at a higher germanium loading is the first item to test.
 
 ## Arsenic, antimony and hazards
@@ -165,8 +169,9 @@ Allocation stays **OPEN** until a host balance exists. Take no credit for zinc r
 3. The present Trail flowsheet, its output, and whether it uses solvent extraction.
 4. Recovery and reagent use of tannin precipitation, for a fair comparison.
 5. Impurity specification of GeO₂ from a buyer or producer.
-6. Utilities, solvent losses, acid recovery and the arsenic and antimony outlets.
-7. The EU non-ferrous metals BREF, which could not be read for this brief.
+6. Density and volume of the fume leach liquor, and the water ratio, final acidity and yield of hydrolysis of distilled GeCl₄.
+7. Utilities, solvent losses, acid recovery and the arsenic and antimony outlets.
+8. The EU non-ferrous metals BREF, which could not be read for this brief.
 
 **Next bounded deliverable:** a block flow diagram and stream list from **zinc oxide fume to sodium germanate**, with Ge, Zn, Fe, As, Sb and In followed through every outlet, for both solvent extraction and tannin. Settle the gate to #1018 first. Do not open a process folder before point 2 has a source or a measured value.
 
