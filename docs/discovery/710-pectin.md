@@ -57,7 +57,8 @@ also changing the grade.
 
 ## Product specification
 
-Limits for E 440(i) in Regulation (EU) No 231/2012 [8], in our own words:
+Limits for E 440(i) in Regulation (EU) No 231/2012 [8], as replaced by Regulation (EU) 2026/196
+[17, Annex II] and applicable from 18 August 2026, in our own words:
 
 | Property | Limit |
 | --- | --- |
@@ -67,7 +68,46 @@ Limits for E 440(i) in Regulation (EU) No 231/2012 [8], in our own words:
 | Sulfur dioxide, dry basis | at most 50 mg/kg |
 | Nitrogen, after washing with acid and ethanol | at most 1.0 % |
 | Total insolubles / acid-insoluble ash | at most 3 % / at most 1 % |
-| Lead, arsenic, mercury, cadmium | at most 5, 3, 1 and 1 mg/kg |
+| *Escherichia coli* (new in 2026) | absent in 10 g |
+| Residual enzyme activity in the final product (new in 2026) | none |
+
+Contaminant limits, mg/kg. The new entry separates pectin for foods for infants and young children
+from all other uses:
+
+| Element | Until 17 August 2026 | Now, general use | Now, foods for infants and young children |
+| --- | ---: | ---: | ---: |
+| Arsenic | 3 | 0.1 | 0.1 |
+| Lead | 5 | 1 | 0.3 |
+| Mercury | 1 | 0.1 | 0.1 |
+| Cadmium | 1 | 0.5 | 0.1 |
+| Aluminium | no limit | 200 | 120 |
+
+**ASSUMED**: the reference product is for general use. Pectin for certain dried infant products must
+also meet these microbiological limits [17, Annex II]:
+
+| Organism | Limit | Dried products concerned |
+| --- | --- | --- |
+| Enterobacteriaceae | absent in 10 g | Infant formula, follow-on formula, medical foods for infants below 6 months |
+| *Salmonella* | absent in 25 g | The same three |
+| *Cronobacter* | absent in 10 g | Infant formula, medical foods for infants below 6 months |
+
+**Transitional provisions** [17, Articles 3 and 4]. The regulation applies from 18 August 2026.
+
+- Pectin lawfully placed on the market before that date may still be added to food until stocks
+  run out.
+- Food to which such pectin is added may be marketed until its date of minimum durability or
+  use-by date.
+- Food lawfully on the market before that date that does not meet the revised conditions of use in
+  Annex I may also be marketed until its date of minimum durability or
+  use-by date.
+
+These provisions cover old stock only. The model describes new production, so it must meet the new
+limits. Annex I of [17] also revises the conditions of use of pectin in certain foods, among them medical
+foods for infants and young children. That does not affect this model.
+
+**Consequences for the model.** Whether the reference recipe meets the new limits is **OPEN**: no
+metals analysis of the peel, the filter aid or the product was found. The metals balance needs
+one, and the aluminium limit bears on the choice of filter aid.
 
 Only methanol, ethanol and isopropanol may be used as organic precipitants. **The entry sets no
 DE limit** for E 440(i), so DE is a grade choice, not an identity test. For E 440(ii) it limits the
@@ -236,7 +276,8 @@ must be solved together. No open plant figure for steam or power was found.
 A regulatory review by EFSA describes the same order of cation exchange, evaporation and
 alcohol precipitation [13, section 3.1.3]. It names precipitation with aluminium salts as the
 alternative. That route avoids evaporating a dilute extract, but adds an acid-alcohol wash to
-remove the aluminium. It is not selected.
+remove the aluminium, and the product must now stay within 200 mg/kg aluminium, or 120 mg/kg for
+infant foods [17, Annex II]. It is not selected.
 
 **Nitrate** has no product outlet. It leaves with the still bottoms, the spent peel or the resin
 regenerant. The split is **OPEN**, and it decides whether spent peel can go to feed.
@@ -273,7 +314,8 @@ This brief changes none of these files.
 - **Extraction:** plant yield, number of stages, washing loss, spent-peel moisture.
 - **Concentration:** end point, number of effects, loss of gel strength.
 - **Alcohol loop:** solvent recovery at the dryer, cake liquid, reflux, purge composition.
-- **Product:** grade of the reference pectin, moisture as sold, actual sugar addition.
+- **Product:** grade of the reference pectin, moisture as sold, actual sugar addition; arsenic, lead,
+  mercury, cadmium and aluminium against the 2026 limits.
 - **Utilities:** steam, power, cooling, resin regeneration.
 - **Wastewater:** organic load and nitrate.
 
@@ -298,7 +340,7 @@ in our own words.
 5. [US 6,261,626 B1](https://patents.google.com/patent/US6261626B1/en), selected pectin fractions, 2001. US patent.
 6. [US 8,592,575 B2](https://patents.google.com/patent/US8592575B2/en), extraction of pectin, 2013. Comparative Example 2 is the reference recipe. US patent.
 7. W. Wang et al., [pectin extracted by a recyclable molecular mixture](https://doi.org/10.1021/acssuschemeng.5c07306), *ACS Sustainable Chem. Eng.*, 2025. CC BY 4.0. Value taken from the summary in #710; the paper was not read here.
-8. [Commission Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entries E 440(i) and E 440(ii). Consolidated text of 23 April 2024 read; later amendments not checked. Reuse permitted with acknowledgement under Commission Decision 2011/833/EU.
+8. [Commission Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entries E 440(i) and E 440(ii). [Consolidated text of 8 November 2026](https://eur-lex.europa.eu/eli/reg/2012/231/2026-11-08) read on 28 December 2026; both entries are as set by [17]. The former contaminant limits are from the consolidated text of 9 May 2026. Reuse permitted with acknowledgement under Commission Decision 2011/833/EU.
 9. [US 5,567,462](https://patents.google.com/patent/US5567462A/en), pecto-cellulosic product from citrus peel, 1996. US patent.
 10. [US 3,622,559](https://patents.google.com/patent/US3622559A/en), low-methoxyl pectin from citrus peel, 1971. US patent. Its pectin was first precipitated with aluminium, so the cake may differ from one made with alcohol.
 11. [NIST Chemistry WebBook, 2-propanol](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67630&Units=SI&Mask=4), enthalpy of vaporisation, citing Majer and Svoboda, 1985 (not read here). One value cited as a fact.
@@ -307,3 +349,4 @@ in our own words.
 14. [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), hazardous materials table, 2 January 2025. Public domain.
 15. [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1, 2 January 2025. Public domain.
 16. [Kirk-Othmer chapter](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2) and Ullmann's Encyclopedia, [Foods, 1. Survey](https://doi.org/10.1002/14356007.a11_491.pub3) and [Polysaccharides](https://doi.org/10.1002/14356007.a21_a25.pub2). Proprietary, scope pointers from the issue. Not accessed, no value used.
+17. [Commission Regulation (EU) 2026/196](https://eur-lex.europa.eu/eli/reg/2026/196/oj) of 28 January 2026, OJ L, 2026/196, 29.1.2026: Articles 3 and 4, Annex I (conditions of use) and Annex II (specifications). English text read. The corrigendum of 21 April 2026 was found in the EU Publications Office catalogue in Estonian only, and was not read. Reuse permitted with acknowledgement under Commission Decision 2011/833/EU.
