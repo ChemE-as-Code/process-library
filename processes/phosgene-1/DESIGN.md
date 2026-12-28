@@ -204,10 +204,7 @@ cross-check; ADR 0122 replaces it by four checks, all listed here.
 - Property method PENG-ROB (Peng-Robinson, ADR 0122 class A) with Aspen's own databanks. The
   binary parameters come from Aspen's EOS-LIT databank; none were typed in or taken from a paper
   (ADR 0037). Only N2-CO, N2-O2, N2-AR, O2-AR, N2-CO2 and H2O-CO2 have non-zero values.
-- Scrubber M201/T201 are NOT in the mapped model. The run was made with `exclude: [M201, T201]`
-  in simulation.yaml; the key is taken out until CI pins core 6fc71c01 or later, because the
-  pinned core (b20bbcc) refuses it for aspen-plus (#1787). The Aspen model and its results are
-  unchanged, but core reports the run record as stale (`process-sim-run-stale`). A caustic liquor needs ions and
+- Scrubber M201/T201 are NOT in the mapped model (`exclude`). A caustic liquor needs ions and
   ELECNRTL, but `aspen.components` must equal materials.yaml, which holds no ions (core#615).
   A molecular-salt PR scrubber stops with a missing heat of formation for Na2CO3 and NaOCl, so
   it was not used. The scrubber is studied in `process/aspen/phosgene-1-scrubber-study.inp`
