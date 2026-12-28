@@ -18,8 +18,13 @@ dry assays for Zn (including the split between ZnO and zinc ferrite, ZnFe₂O₄
 Fe, Pb, Cd, Hg, carbon, halides, CaO and SiO₂ plus incoming moisture and size
 distribution. These determine reductant demand, slag chemistry and gas cleaning.
 
-Choose **basic operation with purchased quicklime** so the CaO/SiO₂ mass
-ratio can be raised independently of kiln carbonate decomposition. Confirm the
+Choose **basic operation** as the provisional reference case pending the
+matched comparison below. **ASSUMED** — the dust already contains enough CaO
+that reaching the basic target requires less added flux than reaching the
+acid target. Compare flux demand per tonne of dry dust for both routes.
+
+Use **purchased quicklime** to raise the CaO/SiO₂ mass ratio independently
+of kiln carbonate decomposition. Confirm the
 target ratio by slag softening and kiln accretion tests. Acid operation would
 add silica to lower that ratio. Compare both on Zn remaining in slag, halide
 partition and dioxin measurements at matched dust assay. Keep the hotter basic
@@ -108,16 +113,21 @@ on the [CIAAW standard atomic weight](https://ciaaw.org/atomic-weights.htm) basi
 
 - [Materials 15 (2022), 4127](https://doi.org/10.3390/ma15124127),
   §3.3.1, open HTML read for agglomeration, reduction and reoxidation.
+  Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   The reported 1000–1200 °C reaction interval is a comparison window only.
 - [EU Decision 2016/1032](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016D1032),
   Annex, BAT 121–126, open text reviewed for dust, organics, acid gases and
   wash water. Use these conclusions to check controls. The full non-ferrous
-  metals BREF was not reviewed.
+  metals BREF was not reviewed. [EUR-Lex reuse terms](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en)
+  allow commercial and non-commercial reuse of legal documents unless
+  otherwise specified.
 - [Ullmann's Zinc, pub2](https://doi.org/10.1002/14356007.a28_509.pub2),
   §3.3 p. 5, §4.2 pp. 7–9, §§5.1.4 and 5.2.4 pp. 12–13 and 20–21,
   §7 p. 24. Issue author's reading only, used as a route and variant
-  pointer. No chapter data reused. For all sources retain citations and
-  independently expressed facts only, without reproducing text or graphics.
+  pointer. No open licence verified. No chapter data reused.
+
+For all sources retain citations and independently expressed facts only,
+without reproducing text or graphics.
 
 Next deliverable after review is a **block flow diagram with a stream list**.
 Obtain one matched campaign covering dust, coke, slag, filter fractions and
