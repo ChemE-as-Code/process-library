@@ -12,6 +12,10 @@
 #   scripts/aniline_balance.py (D-006), given here as ASSUMED: core cannot yet qualify the
 #   vapour-liquid-liquid equilibrium of aniline, water and hydrogen or their liquid enthalpies
 #   (polar/activity-coefficient benchmark).
+# - OPEN: the C-102 vent S24 (NH3 purge, D-015) has no flow and no composition. Only the converged
+#   Aspen rerun (#2217) can give them, so the balances of C102 and PUR are not evaluable here
+#   until then; scripts/aniline_balance.py closes them without the vent, which makes the NH3 of
+#   S23 an upper bound.
 schema: cheme/process/v1
 kind: flowsheet
 title: Aniline by gas-phase hydrogenation of nitrobenzene (25 t/h)
@@ -44,6 +48,7 @@ products:
     title: Low boilers and distillation residue to incineration
     category: by_product
     ports: [{id: lights, direction: in}, {id: heavies, direction: in}]
+  - {id: NH3VENT, title: "Stripper vent, NH3 purge (route and flow OPEN)", category: off_gas, ports: [{id: in, direction: in}]}
   - {id: WW, title: Stripped process water to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - id: MPSX
     title: MP steam export (1500 kPa(a)), net of the reboilers
@@ -95,6 +100,7 @@ blocks:
       - {id: lights, direction: out}
       - {id: heavies, direction: out}
       - {id: water, direction: out}
+      - {id: vent, direction: out}
       - {id: steam201, direction: in, kind: energy}
       - {id: steam202, direction: in, kind: energy}
       - {id: steam102, direction: in, kind: energy}
@@ -262,6 +268,8 @@ steps:
       - {id: feed, direction: in}
       - {id: top, direction: out}
       - {id: bot, direction: out, delegates: water}
+      # D-015: ammonia does not condense with the overhead and would build up in the D-101 loop
+      - {id: vent, direction: out, delegates: vent}
       - {id: reb, direction: in, kind: energy, delegates: steam102}
       - {id: cond, direction: out, kind: energy, delegates: cw102}
 
@@ -275,7 +283,7 @@ streams:
       design:
         pressure: {value: 500, provenance: assumed, source: "design basis, D-002"}
         temperature: {value: 313.15, provenance: assumed, source: "design basis, D-002"}
-        flow: {value: 33222.31, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: the feed that gives 25 t/h product (D-002, D-006)"}
+        flow: {value: 33222.16, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: the feed that gives 25 t/h product (D-002, D-006)"}
         composition: {basis: mole_fraction, values: {NB: 1.0}, provenance: assumed, source: "design basis: pure nitrobenzene, contaminants not modelled (D-002)"}
   - id: S1B
     title: Nitrobenzene to the evaporator
@@ -286,8 +294,8 @@ streams:
       design:
         pressure: {value: 650, provenance: assumed, source: D-005}
         temperature: {value: 313.15, provenance: assumed, source: D-005}
-        flow: {value: 33222.31, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 27b3599e6d394714}
-        composition: {basis: mole_fraction, values: {NB: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 27b3599e6d394714}
+        flow: {value: 33222.16, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fcd0bd35bfdb5b93}
+        composition: {basis: mole_fraction, values: {NB: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: fcd0bd35bfdb5b93}
   - id: S2
     title: Make-up hydrogen
     from: H2F.out
@@ -308,8 +316,8 @@ streams:
       design:
         pressure: {value: 409, provenance: assumed, source: "scripts/aniline_balance.py: separator less the V-101 and suction line drop of scripts/loop_pressure_drop.py (D-014)"}
         temperature: {value: 332.24, provenance: assumed, source: "scripts/aniline_balance.py, adiabatic mixing (D-006)"}
-        flow: {value: 74465.4, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S13', fingerprint: 9daa08334228d734}
-        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.00165208, H2O: 0.0460731, H2: 0.904345, N2: 0.04774, C6H6: 0.000190067, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S13', fingerprint: 49a3b2272f8ce0b9}
+        flow: {value: 74465.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S13', fingerprint: 7308189d2d8a9c6e}
+        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.00165208, H2O: 0.0460731, H2: 0.904345, N2: 0.0477399, C6H6: 0.000190067, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S13', fingerprint: f8269944363e0e5d}
   - id: S4
     title: Circulator discharge
     from: K101.out
@@ -319,8 +327,8 @@ streams:
       design:
         pressure: {value: 463, provenance: assumed, source: "scripts/aniline_balance.py: suction plus the calculated loop pressure drop with a 25 % allowance, 54 kPa (scripts/loop_pressure_drop.py, D-014)"}
         temperature: {value: 348.08, provenance: assumed, source: "scripts/aniline_balance.py, isentropic efficiency 0.75 (D-006)"}
-        flow: {value: 74465.4, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 917ba3aab4dbfb59}
-        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.00165208, H2O: 0.0460731, H2: 0.904345, N2: 0.04774, C6H6: 0.000190067, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 917ba3aab4dbfb59}
+        flow: {value: 74465.0, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 391fa0b3a40b48c9}
+        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.00165208, H2O: 0.0460731, H2: 0.904345, N2: 0.0477399, C6H6: 0.000190067, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 391fa0b3a40b48c9}
   - id: S5
     title: Preheated recycle gas
     from: E102.cold_out
@@ -330,7 +338,7 @@ streams:
       design:
         pressure: {value: 440, provenance: assumed, source: "scripts/aniline_balance.py: E-102 shell side, scripts/loop_pressure_drop.py (D-014)"}
         temperature: {value: 555.59, provenance: assumed, source: "scripts/aniline_balance.py: hot enough to evaporate the NB and give 513.15 K after M-102 (D-005, D-006)"}
-        flow: {value: 74465.37, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-006): S4 through the cold side of E-102"}
+        flow: {value: 74465.04, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-006): S4 through the cold side of E-102"}
         composition: {basis: mole_fraction, values: {ANL: 0.001652079, H2O: 0.046073097, H2: 0.90434481, N2: 0.047739948, C6H6: 0.000190067}, provenance: assumed, source: "scripts/aniline_balance.py (D-006); must equal S4"}
   - id: S6
     title: Reactor feed
@@ -341,8 +349,8 @@ streams:
       design:
         pressure: {value: 439, provenance: assumed, source: "scripts/aniline_balance.py: V-102 and line PG-107 drops, scripts/loop_pressure_drop.py (D-003, D-014)"}
         temperature: {value: 513.15, provenance: assumed, source: "D-003: 240 C, within the preferred inlet range of US 2008/0234518 A1"}
-        flow: {value: 107688.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1B S5', fingerprint: 68f6d6558291c880}
-        composition: {basis: mole_fraction, values: {NB: 0.0148486, ANL: 0.00162755, H2O: 0.045389, H2: 0.890917, N2: 0.0470311, C6H6: 0.000187245, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1B S5', fingerprint: 1721185dfe9a96d3}
+        flow: {value: 107687.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1B S5', fingerprint: 358bb58dc5c3144e}
+        composition: {basis: mole_fraction, values: {NB: 0.0148486, ANL: 0.00162755, H2O: 0.045389, H2: 0.890917, N2: 0.0470311, C6H6: 0.000187245, DPA: 0.0, NH3: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S1B S5', fingerprint: 96a258fd8475101a}
   - id: S7
     title: Reactor effluent
     from: R101.out
@@ -352,8 +360,8 @@ streams:
       design:
         pressure: {value: 423, provenance: assumed, source: "scripts/aniline_balance.py: R-101 bed (Ergun), inert layers and internals, scripts/loop_pressure_drop.py (D-003, D-014)"}
         temperature: {value: 729.11, provenance: assumed, source: "scripts/aniline_balance.py, adiabatic outlet, ideal gas (D-006)"}
-        flow: {value: 107688.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 66addd4780fe82c9}
-        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.0166793, H2O: 0.0762179, H2: 0.859097, N2: 0.0477399, C6H6: 0.000220212, DPA: 7.5362e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 22e567c94ca8034b}
+        flow: {value: 107687.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: a68606959e0620c7}
+        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.0166793, H2O: 0.0762179, H2: 0.859097, N2: 0.0477399, C6H6: 0.000220212, DPA: 7.5362e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 07a39681af055034}
   - id: S8
     title: Effluent after the steam generator
     from: E103.out
@@ -363,8 +371,8 @@ streams:
       design:
         pressure: {value: 421, provenance: assumed, source: "scripts/aniline_balance.py: E-103 tube side, scripts/loop_pressure_drop.py (D-014)"}
         temperature: {value: 585.59, provenance: assumed, source: "D-009: 30 K above the E-102 cold outlet"}
-        flow: {value: 107688.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S7', fingerprint: 21532010126c6ba4}
-        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.0166793, H2O: 0.0762179, H2: 0.859097, N2: 0.0477399, C6H6: 0.000220212, DPA: 7.5362e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S7', fingerprint: 21532010126c6ba4}
+        flow: {value: 107687.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S7', fingerprint: 9d3e57ba191c5fab}
+        composition: {basis: mole_fraction, values: {NB: 0.0, ANL: 0.0166793, H2O: 0.0762179, H2: 0.859097, N2: 0.0477399, C6H6: 0.000220212, DPA: 7.5362e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S7', fingerprint: 9d3e57ba191c5fab}
   - id: S9
     title: Effluent after the feed/effluent exchanger
     from: E102.hot_out
@@ -374,7 +382,7 @@ streams:
       design:
         pressure: {value: 416, provenance: assumed, source: "scripts/aniline_balance.py: E-102 tube side, scripts/loop_pressure_drop.py (D-014)"}
         temperature: {value: 393.21, provenance: assumed, source: "scripts/aniline_balance.py, E-102 energy balance, above the dew point (D-006)"}
-        flow: {value: 107687.22, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-006): S8 through the hot side of E-102"}
+        flow: {value: 107686.74, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-006): S8 through the hot side of E-102"}
         composition: {basis: mole_fraction, values: {ANL: 0.016679275, H2O: 0.076217924, H2: 0.859097424, N2: 0.047739948, C6H6: 0.000220212, DPA: 0.000007536, NH3: 0.000037681}, provenance: assumed, source: "scripts/aniline_balance.py (D-006); must equal cheme's S7"}
   - id: S10
     title: Cooled effluent to the separator
@@ -385,8 +393,8 @@ streams:
       design:
         pressure: {value: 411, provenance: assumed, source: "scripts/aniline_balance.py: separator (D-007) plus the two-phase line PG-111, scripts/loop_pressure_drop.py (D-014)"}
         temperature: {value: 333.15, provenance: assumed, source: D-007}
-        flow: {value: 107687.22, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S9', fingerprint: 31463781a40a07d4}
-        composition: {basis: mole_fraction, values: {ANL: 0.016679275, H2O: 0.076217924, H2: 0.859097424, N2: 0.047739948, C6H6: 0.000220212, DPA: 7.536e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S9', fingerprint: 31463781a40a07d4}
+        flow: {value: 107686.74, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S9', fingerprint: b51ffae08fde4724}
+        composition: {basis: mole_fraction, values: {ANL: 0.016679275, H2O: 0.076217924, H2: 0.859097424, N2: 0.047739948, C6H6: 0.000220212, DPA: 7.536e-06, NH3: 3.7681e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E104 from S9', fingerprint: b51ffae08fde4724}
   - id: S11
     title: Separator gas
     from: V101.vap
@@ -396,7 +404,7 @@ streams:
       design:
         pressure: {value: 410, provenance: assumed, source: D-007}
         temperature: {value: 333.15, provenance: assumed, source: D-007}
-        flow: {value: 72849.55, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-006, D-007)"}
+        flow: {value: 72849.23, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-006, D-007)"}
         composition: {basis: mole_fraction, values: {H2: 0.899767875, N2: 0.05, H2O: 0.048300905, ANL: 0.001731963, C6H6: 0.000199257}, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-007)"}
   - id: S12
     title: Purge gas
@@ -407,8 +415,8 @@ streams:
       design:
         pressure: {value: 410, provenance: assumed, source: D-005}
         temperature: {value: 333.15, provenance: assumed, source: D-005}
-        flow: {value: 70.3829, basis: mass, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: fb9d7c0072401933}
-        composition: {basis: mole_fraction, values: {H2: 0.899767875, N2: 0.05, H2O: 0.048300905, ANL: 0.001731963, C6H6: 0.000199257}, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: 8de9fe5c37997e8f}
+        flow: {value: 70.3826, basis: mass, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: 9fc707de99191e56}
+        composition: {basis: mole_fraction, values: {H2: 0.899767875, N2: 0.05, H2O: 0.048300905, ANL: 0.001731963, C6H6: 0.000199257}, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: 0a6291d255e6f75b}
   - id: S13
     title: Recycle gas
     from: SPL101.recycle
@@ -418,8 +426,8 @@ streams:
       design:
         pressure: {value: 410, provenance: assumed, source: D-005}
         temperature: {value: 333.15, provenance: assumed, source: D-005}
-        flow: {value: 72779.2, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11 S12', fingerprint: d4ac7eb036f53b4c}
-        composition: {basis: mole_fraction, values: {H2: 0.899767875, N2: 0.05, H2O: 0.048300905, ANL: 0.001731963, C6H6: 0.000199257}, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: 8de9fe5c37997e8f}
+        flow: {value: 72778.8, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11 S12', fingerprint: bbd49b1a34bdc806}
+        composition: {basis: mole_fraction, values: {H2: 0.899767875, N2: 0.05, H2O: 0.048300905, ANL: 0.001731963, C6H6: 0.000199257}, provenance: calculated, source: 'cheme process propagate: splitter SPL101 from S11', fingerprint: 0a6291d255e6f75b}
   - id: S14
     title: Crude condensate (both liquid phases)
     from: V101.liq
@@ -429,7 +437,7 @@ streams:
       design:
         pressure: {value: 410, provenance: assumed, source: D-007}
         temperature: {value: 333.15, provenance: assumed, source: D-007}
-        flow: {value: 34837.67, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-006, D-007)"}
+        flow: {value: 34837.52, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-006, D-007)"}
         composition: {basis: mole_fraction, values: {ANL: 0.332417042, H2O: 0.665919761, C6H6: 0.000662839, DPA: 0.000166726, NH3: 0.000833632}, provenance: assumed, source: "scripts/aniline_balance.py, separator model (D-007)"}
   - id: S15
     title: Organic phase to the dehydration column
@@ -440,8 +448,8 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-007}
         temperature: {value: 313.15, provenance: assumed, source: D-007}
-        flow: {value: 26748.32, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: organic phase 5 wt% water (D-007)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.784170384, H2O: 0.213895325, C6H6: 0.001545536, DPA: 0.000388755}, provenance: assumed, source: "scripts/aniline_balance.py (D-007)"}
+        flow: {value: 26748.27, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: organic phase 5 wt% water (D-007), 0.999 of the diphenylamine, ASSUMED (D-016)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.784170847, H2O: 0.213895257, C6H6: 0.001545532, DPA: 0.000388365}, provenance: assumed, source: "scripts/aniline_balance.py (D-007, D-016)"}
   - id: S16
     title: Aqueous phase to the process water stripper
     from: D101.aq
@@ -451,8 +459,8 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-007}
         temperature: {value: 313.15, provenance: assumed, source: D-007}
-        flow: {value: 11881.89, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aqueous phase 3.6 wt% aniline (D-007)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.007171957, H2O: 0.991774634, NH3: 0.001053409}, provenance: assumed, source: "scripts/aniline_balance.py (D-007)"}
+        flow: {value: 11882.30, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aqueous phase 3.6 wt% aniline (D-007)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.007171969, H2O: 0.991774450, DPA: 0.000000211, NH3: 0.001053370}, provenance: assumed, source: "scripts/aniline_balance.py (D-007, D-016); NH3 without the ammonia that S22 returns, OPEN (D-015)"}
   - id: S17
     title: Dehydration column overhead condensate
     from: C201.top
@@ -484,8 +492,8 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 443.50, provenance: assumed, source: "scripts/aniline_balance.py: aniline boiling point at 70 kPa(a) (D-008)"}
-        flow: {value: 25045.67, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.996923473, H2O: 0.002575663, DPA: 0.000500864}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        flow: {value: 25045.62, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.996923972, H2O: 0.002575667, DPA: 0.000500362}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S20
     title: Aniline product
     from: C202.top
@@ -506,7 +514,7 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 425.14, provenance: assumed, source: "scripts/aniline_balance.py: aniline boiling point at 25 kPa(a) plus 15 K (D-008)"}
-        flow: {value: 45.67, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: residue 50 wt% diphenylamine (D-008)"}
+        flow: {value: 45.62, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: residue 50 wt% diphenylamine (D-008), diphenylamine of the organic phase (D-016)"}
         composition: {basis: mole_fraction, values: {ANL: 0.645026034, DPA: 0.354973966}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S22
     title: Stripper overhead condensate
@@ -517,7 +525,7 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-008}
         temperature: {value: 313.15, provenance: assumed, source: D-008}
-        flow: {value: 2173.69, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aniline of the feed at the heteroazeotrope at 101.3 kPa(a) (D-008)"}
+        flow: {value: 2174.21, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aniline of the feed at the heteroazeotrope at 101.3 kPa(a) (D-008); its dissolved ammonia is OPEN and left out (D-015)"}
         composition: {basis: mole_fraction, values: {ANL: 0.045177362, H2O: 0.954822638}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S23
     title: Stripped process water
@@ -528,19 +536,30 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled to 313.15 K before discharge"}
-        flow: {value: 9708.20, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: 50 ppm(wt) aniline, all NH3 (D-008)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.000011412, H2O: 0.998736708, NH3: 0.001251881}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        flow: {value: 9708.09, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: 50 ppm(wt) aniline (D-008), 0.001 of the diphenylamine (D-016), all NH3 as an upper bound while the vent S24 is OPEN (D-015)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.000009672, H2O: 0.998738195, DPA: 0.000000250, NH3: 0.001251883}, provenance: assumed, source: "scripts/aniline_balance.py (D-008, D-015, D-016)"}
+  # D-015: no flow and no composition on purpose. OPEN until the converged Aspen rerun (#2217);
+  # enter them here and as C102_VENT in scripts/aniline_balance.py together.
+  - id: S24
+    title: Stripper vent, NH3 purge (flow OPEN, pending the rerun)
+    from: C102.vent
+    to: NH3VENT.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "column pressure of C-102 (D-008, D-015)"}
+        temperature: {value: 313.15, provenance: assumed, source: "condensate temperature of the C-102 condenser (D-008, D-015)"}
   # Energy streams (duties from scripts/aniline_balance.py, D-006; ASSUMED until core qualifies them)
   - {id: Q1, title: K-101 shaft power, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 2314.3, provenance: assumed, source: "scripts/aniline_balance.py, 409 -> 463 kPa(a) (loop pressure drop D-014), isentropic efficiency 0.75 (D-006)"}}}}
   - {id: Q2, title: P-101 power, kind: energy, from: POWER.p101, to: P101.power, state: {design: {duty: {value: 1.9, provenance: assumed, source: "scripts/aniline_balance.py, 150 kPa, efficiency 0.6 (D-006)"}}}}
   - {id: Q3, title: Column pumps and C-202 vacuum pump, kind: energy, from: POWER.pumps, to: C202.power, state: {design: {duty: {value: 150.0, provenance: assumed, source: "D-009: lumped estimate, not sized"}}}}
   - {id: Q4, title: MP steam to the C-201 reboiler, kind: energy, from: E103.s201, to: C201.reb, state: {design: {duty: {value: 3104.3, provenance: assumed, source: "scripts/aniline_balance.py, enthalpy balance with 30 % reflux margin (D-008)"}}}}
   - {id: Q5, title: MP steam to the C-202 reboiler, kind: energy, from: E103.s202, to: C202.reb, state: {design: {duty: {value: 4750.5, provenance: assumed, source: "scripts/aniline_balance.py, reflux ratio 0.5 (D-008)"}}}}
-  - {id: Q6, title: Let-down steam to the C-102 reboiler, kind: energy, from: E103.s102, to: C102.reb, state: {design: {duty: {value: 2393.9, provenance: assumed, source: "scripts/aniline_balance.py, enthalpy balance with 30 % reflux margin (D-008)"}}}}
-  - {id: Q7, title: MP steam export, kind: energy, from: E103.exp, to: MPSX.e103, state: {design: {duty: {value: 13297.4, provenance: assumed, source: "scripts/aniline_balance.py: E-103 duty 23546.1 kW less the three reboilers (D-009)"}}}}
-  - {id: Q8, title: E-104 duty, kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 19525.1, provenance: assumed, source: "scripts/aniline_balance.py (D-006)"}}}}
+  - {id: Q6, title: Let-down steam to the C-102 reboiler, kind: energy, from: E103.s102, to: C102.reb, state: {design: {duty: {value: 2394.3, provenance: assumed, source: "scripts/aniline_balance.py, enthalpy balance with 30 % reflux margin (D-008)"}}}}
+  - {id: Q7, title: MP steam export, kind: energy, from: E103.exp, to: MPSX.e103, state: {design: {duty: {value: 13296.9, provenance: assumed, source: "scripts/aniline_balance.py: E-103 duty 23546.0 kW less the three reboilers (D-009)"}}}}
+  - {id: Q8, title: E-104 duty, kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 19525.0, provenance: assumed, source: "scripts/aniline_balance.py (D-006)"}}}}
   - {id: Q12, title: D-101 condensate cooler duty (333 to 313 K), kind: energy, from: D101.cw, to: CW.d101, state: {design: {duty: {value: 477.9, provenance: assumed, source: "scripts/aniline_balance.py, decanter enthalpy balance (D-007)"}}}}
   - {id: Q9, title: C-201 condenser duty, kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 1274.3, provenance: assumed, source: "scripts/aniline_balance.py, 30 % reflux margin (D-008)"}}}}
   - {id: Q10, title: C-202 condenser and product cooler duty, kind: energy, from: C202.cond, to: CW.c202, state: {design: {duty: {value: 6578.0, provenance: assumed, source: "scripts/aniline_balance.py, reflux ratio 0.5 (D-008)"}}}}
-  - {id: Q11, title: C-102 condenser and process water cooler duty, kind: energy, from: C102.cond, to: CW.c102, state: {design: {duty: {value: 2393.9, provenance: assumed, source: "scripts/aniline_balance.py: condenser 1686.2 kW + water cooler 707.7 kW (D-008)"}}}}
+  - {id: Q11, title: C-102 condenser and process water cooler duty, kind: energy, from: C102.cond, to: CW.c102, state: {design: {duty: {value: 2394.3, provenance: assumed, source: "scripts/aniline_balance.py: condenser 1686.6 kW + water cooler 707.7 kW (D-008)"}}}}
 layout: {bfd: {}, pfd: {}}
