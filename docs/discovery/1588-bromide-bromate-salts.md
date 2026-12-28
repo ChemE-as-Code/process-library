@@ -138,9 +138,27 @@ for solid products, not for the recommended brine.
 
 ### Checks against the patent recipes
 
-- **Route A, example I of [1].** 65 g water, 0.5 mol lime, 0.5 mol bromine and 25.6 g of acid
-  containing 0.525 mol. Full conversion gives 99.9 g CaBr2 in 184.4 g of solution, **54.2 wt%**.
-  This supports reaching the grade directly.
+- **Route A, example I of [1]: 53.9 wt% CaBr2, an idealised calculation.** The example reports no
+  concentration. Ours is for the solution before the final lime adjustment and assumes full
+  conversion of the 0.5 mol of lime and bromine by R1, all CO2 released, no water or bromine lost,
+  and the part of the 25.6 g acid charge that is not its stated 0.525 mol HCOOH taken as water
+  (**ASSUMED**).
+
+    | In | g | Out | g |
+    |---|---:|---|---:|
+    | Water | 65.00 | CaBr2, 0.5 mol | 99.94 |
+    | Ca(OH)2, 0.5 mol | 37.05 | Water: 65.00 charged + 1.44 with the acid + 18.02 from R1 | 84.45 |
+    | Br2, 0.5 mol | 79.90 | Excess HCOOH, 0.025 mol, left in solution | 1.15 |
+    | Formic acid charge | 25.60 | **Solution** | **185.55** |
+    | | | CO2 released, 0.5 mol | 22.00 |
+    | **Total** | **207.55** | **Total** | **207.55** |
+
+    That is 99.94/185.55 = **53.86 wt%** (rows are rounded separately). The final lime adjustment to pH 7–8 has no stated amount.
+    If it only neutralised the excess acid to calcium formate, it would take 0.0125 mol, 0.93 g, of
+    Ca(OH)2 and give 99.94/186.47 = 53.6 wt%. The result supports reaching the grade without
+    evaporation, but it is not a measured strength: [1] claims only a yield above 90 %, and describes
+    the solution before the adjustment as still holding free bromine and HBr.
+
 - **Route B, first pilot batch of [2].** 18,960 lb bromine is 53.8 kmol, 9,310 lb hydrated lime
   57.0 kmol (5.9 % excess), and the initial 7,105 lb of 20 % ammonia 37.8 kmol against 35.9 needed
   (5.5 % excess). Full conversion with no water loss gives 52.5 wt%. The reported 14.52 lb/gal is
@@ -250,7 +268,7 @@ biocide [13], and lithium bromide is a working medium for air conditioning and g
 | Property model | a concentrated-electrolyte activity model (Pitzer or electrolyte NRTL class) is needed for density, water activity and heat of dilution. `hydrogen-bromide-1` already records that the pinned tool has no HBr–water package |
 | Conversion | above 90 % yield on starting materials [1]; per-reagent selectivity unknown |
 | Kinetics | none found; treat the reactor as specified conversion |
-| Benchmarks | brine density [5, 9], recipe concentration [1], slurry strength [3] |
+| Benchmarks | brine density [5, 9], slurry strength [3]; the recipe concentration from [1] is our idealised calculation, not a measurement |
 
 ## Limits and open points
 
