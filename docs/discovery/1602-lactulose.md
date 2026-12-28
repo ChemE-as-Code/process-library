@@ -125,7 +125,7 @@ Mass and all five elements close to 0.00 kg on unrounded values. Closure confirm
 | --- | ---: | --- |
 | Lactose through the reactor per cycle, fresh plus recycle | 2577 kg | 552 kg of lactulose at the 21.42 % per-pass yield |
 | Lactose consumed per pass | 723 kg, a **28.1 % lactose conversion** | R1 + R2 + R3 above |
-| Lactose crystallised and recycled | 1826 kg anhydrous, **1922 kg of monohydrate crystals**, 2.43 times the fresh feed | by difference on the reactor throughput |
+| Lactose crystallised and recycled | 1826 kg anhydrous, **1922 kg of monohydrate crystals** carrying 96 kg of water of crystallisation, 2.43 times the fresh feed | by difference on the reactor throughput, the crystals at 5.00 wt% water on crystal mass |
 | Overall lactulose yield on fresh lactose | **73.5 %** | 552 kg from 751 kg of anhydrous lactose |
 | Degradation acids removed on the anion bed | 69.0 kg, 0.383 kmol | R3 less the galactose and the neutral monosaccharides kept in the product |
 | Water into the reactor, 30 wt% on lactose | 6013 kg | the lactose throughput at the assumed reactor strength |
@@ -139,8 +139,10 @@ each crop of crystals takes solids out of the liquor, so the liquor falls below 
 re-concentrated before the next cooling, and the last mother liquor has to be brought up to the
 product's 69 %. **ASSUMED** for the staging: the ion-exchange beds sit on the dilute stream, ahead
 of the first evaporator, as in (1); the three crops are equal; each crystalliser is fed at 70 % dry
-substance; the crystals leave as α-lactose monohydrate, taking 5.26 wt% of their mass out of the
-liquor as water of crystallisation; and the centrifuge is not washed, so no wash water enters.
+substance; the crystals leave as α-lactose monohydrate, whose water of crystallisation is **5.00 wt%
+of the crystal mass, which is 5.26 wt% of the anhydrous lactose in it** (18.02 of 360.31 g/mol, against
+18.02 on 342.30), and it is the second figure that applies here because the crops are counted as
+anhydrous lactose; and the centrifuge is not washed, so no wash water enters.
 
 | Duty | Liquor in → out | Water evaporated, kg |
 | --- | --- | ---: |
@@ -150,7 +152,8 @@ liquor as water of crystallisation; and the centrifuge is not washed, so no wash
 | E4, final evaporator on the product liquor | 56.8 % → 69 % | 215 |
 | **Total per tonne of concentrate** | | **5599** |
 
-The three crops carry 96 kg of water away as monohydrate, which returns to the circuit when they are
+The three crops carry 96 kg of water away as monohydrate — 5.26 % of the 1826 kg of anhydrous lactose
+in them, equally 5.00 % of the 1922 kg they weigh as crystals — which returns to the circuit when they are
 redissolved; the product keeps 310 kg; and 5599 kg leave as vapour. Those three add up to the 6005 kg
 of water that leaves the reactor, so the water closes over the whole recovery train and not only over
 E1. **The main evaporator is 88 % of the duty and the three re-concentrations 12 %** — counting E1
@@ -168,7 +171,7 @@ floor, and whether the small duties can reach it is [open question 4](#open-ques
 ## What the balance shows
 
 - **The galactose limit, not the yield, sets the caustic dose.** The label allows 16 g of galactose per 100 g of lactulose (7). At 0.54 % NaOH the route makes 15 g, which leaves almost no margin; at 1.0 % NaOH (1) Table II gains only four points of yield, and at 10 % NaOH the ratio is 0.60 (13), four times the limit. That is the whole reason the hard-caustic route needs a chromatograph and the mild one does not — and the reason a complexing agent is attractive: it buys conversion without buying galactose.
-- **Tightening the galactose costs evaporation, not yield.** Dropping to the 0.27 % dose would bring the syrup to the measured commercial G/L of 0.10, but the per-pass lactulose yield falls to 14.3 % (1) Table I and the reactor throughput rises from 2577 to 3860 kg of lactose. Run through the same four duties, the **evaporation rises by half, from 5.60 to 8.54 t of water for the same 552 kg of contained lactulose** (E1 alone, 4.93 to 7.36 t), and the energy from 5.6 to 8.5 GJ. Both cases are stated per 552 kg of lactulose rather than per tonne of concentrate, because at the lower dose the syrup carries less galactose and the same lactulose comes as 960 kg of 69 % concentrate instead of 1000 kg. The overall yield on fresh lactose barely moves, because the lactose is recycled either way. This is the central trade-off of the route and it should be a design case, not a fixed choice.
+- **Tightening the galactose costs evaporation, not yield.** Dropping to the 0.27 % dose would bring the syrup to the measured commercial G/L of 0.10, but the per-pass lactulose yield falls to 14.3 % (1) Table I and the reactor throughput rises from 2577 to 3860 kg of lactose. Run through the same four duties, the **evaporation rises by half, from 5.60 to 8.54 t of water for the same 552 kg of contained lactulose** (E1 alone, 4.93 to 7.36 t). On the same staging rule the energy rises from 5.55 to **8.71 GJ per 552 kg of contained lactulose** — 5.89 GJ for E1 in a triple effect plus 2.82 GJ for the three single-effect re-concentrations, the latter now a third of the total because the re-concentrations grow with the recycle while E1 is divided by three. It does not rise to 8.5: that is the water tonnage, not an energy. Both cases are stated per 552 kg of lactulose rather than per tonne of concentrate, because at the lower dose the syrup carries less galactose and the same lactulose comes as 960 kg of 69 % concentrate instead of 1000 kg. The overall yield on fresh lactose barely moves, because the lactose is recycled either way. This is the central trade-off of the route and it should be a design case, not a fixed choice.
 - **The separation works because the two sugars differ twelvefold in solubility.** At 30 °C lactose dissolves to 0.25 g per g of water (33) while lactulose reaches 76 wt% of the solution, about 3.2 g per g of water (34) — a ratio of 12.8. That is what lets a simple cooling crystallisation pull the lactose out and leave the lactulose behind, and it is why no distillation or extraction is needed anywhere in this plant.
 - **The recycle, not the reaction, is the plant.** The lactose crystalliser and centrifuge handle 1922 kg of crystals for every 790 kg of lactose bought, and the reactor sees 2577 kg of lactose per tonne of product. Low per-pass conversion is a deliberate choice, and it is paid for in equipment size, not in yield: 73.5 % overall on fresh lactose.
 - **Evaporation dominates the energy.** 5.6 t of water per tonne of concentrate must leave the circuit each pass, across the main evaporator and the three re-concentrations the triple crystallisation of (1) forces. At an **ASSUMED** 2.4 MJ/kg that is 13.4 GJ/t in a single effect throughout, **5.6 GJ/t of concentrate and 10.1 GJ per tonne of contained lactulose** with the main duty in a triple effect, and 4.5 GJ/t at best if the small duties could be staged too. Returning the condensate to redissolve the recycled lactose saves water but **no steam**: the water still has to leave the circuit on every pass. Multiple effect or mechanical vapour recompression is the first thing to study, and the 40–50 °C vacuum of (5) col 4, l. 13–15 is a constraint on how it can be done, because hot alkaline sugar browns.
