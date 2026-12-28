@@ -66,18 +66,25 @@ reconsidered.
 | Technical grade | above 99.0 % KNO₃ [7]; needs recrystallisation | outside, later variant |
 
 **Inside:** feed dissolving, KNO₃ cooling crystalliser, centrifuge, reslurry wash and dryer, NH₄Cl evaporator-crystalliser,
-centrifuge and dryer, liquor and condensate loops, liquor purge, dust collection, vacuum and cooling water.
+centrifuge and dryer, liquor and condensate loops, liquor purge, dust collection, vacuum
+system, and the coolers and condensers with their cooling-water piping.
 
 **Outside, but linked:** potassium chloride, ammonium nitrate with its ammonia and nitric acid, steam, electricity,
-cooling water, use of NH₄Cl and treatment of the purge. **Outside:** melting, prilling, coating, bagging and transport.
+cooling-water supply, use of NH₄Cl and treatment of the purge. **Outside:** melting, prilling, coating, bagging and transport.
+
+**Cooling water** crosses the boundary as a utility. The plant takes it from a site network and returns it warmer. The
+cooling tower or river intake, circulation pumps, make-up, blowdown and water treatment belong to that network and are
+outside. An inventory therefore records the cooling duty and links it to a cooling-water supply. This water never
+mixes with the process, so it is not in the mass balance. The "make-up water" there is process water only.
 
 ## Process blocks
 
 1. **Dissolve KCl** in the warm NH₄Cl mother liquor and add water, at 60 °C [1].
-2. **Crystallise KNO₃** by cooling to 40 °C. Cooling water is enough at this temperature. The raw crystals hold only
-   93 % KNO₃, because ammonium nitrate enters the crystal [1].
+2. **Crystallise KNO₃** by cooling to 40 °C. The patent notes that river water can do the cooling [1]. The raw
+   crystals hold only 93 % KNO₃, because ammonium nitrate enters the crystal [1].
 3. **Purify.** Reslurry at 25 °C with water and a little KCl, centrifuge and wash. The patent reports pure KNO₃ after
-   this step, and the liquor returns to block 1 [1]. Then dry.
+   this step, and the liquor returns to block 1 [1]. Then dry. In warm seasons cooling water may not reach 25 °C, so
+   this step may need chilled water. That is open.
 4. **Add ammonium nitrate** to the KNO₃ mother liquor at 60 °C [1].
 5. **Evaporate and crystallise NH₄Cl** at 60 °C, centrifuge, wash and dry. The liquor returns to block 1 [1].
 6. **Purge** some liquor to remove sodium.
@@ -146,7 +153,8 @@ large. It is a chloride-bearing NK solution, so sale as a liquid fertiliser is a
 ## Energy
 
 **Route A, calculated.** The loop evaporates 1.4858 × 1056.1 = 1569 kg of water from block 1, plus 46 kg from the feed
-solution: **1616 kg per tonne**. At 2358 kJ/kg (steam-table value at 60 °C) this is **3.8 GJ/t, or 1058 kWh/t**.
+solution: **1616 kg per tonne**. The latent heat of pure water at 60 °C is 2608.8 − 251.2 = 2358 kJ/kg, from the
+saturation enthalpies in [14]. This gives **3.8 GJ/t, or 1058 kWh/t**.
 
 | Evaporator | Steam, t per t product | Status |
 |---|---:|---|
@@ -154,7 +162,13 @@ solution: **1616 kg per tonne**. At 2358 kJ/kg (steam-table value at 60 °C) thi
 | Two effects | about 0.95 | 1.7 t of water per t of steam ASSUMED; a two-effect layout is described in [12] |
 
 These figures leave out boiling-point rise, heats of crystallisation, reheating of the liquor, dryers and vacuum
-ejectors. **No reliable open figure was found for electricity or dryer fuel in route A.**
+ejectors.
+
+**Cooling duty, calculated.** Condensing the vapour of a single effect gives about 3.8 GJ/t to the cooling water, or about
+91 t of water per tonne at a 10 K rise (ASSUMED). With two effects it is about half. Cooling of the KNO₃ crystalliser
+comes on top and is not yet calculated.
+
+**No reliable open figure was found for electricity or dryer fuel in route A.**
 
 **Published figures, for context only**
 
@@ -199,7 +213,10 @@ Points without a number are our engineering judgement and need a safety review.
   [`ammonium-nitrate-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ammonium-nitrate-1/DESIGN.md) keeps
   chlorides below 300 ppm for this reason, while this liquor is rich in chloride by design. Temperature, acidity, dry-out
   and backflow into the ammonium nitrate supply are the first questions of a hazard study.
-- **NOx.** Decomposing nitrate liquor releases nitrogen oxides. In routes C and D they are also a normal process stream.
+- **NOx.** Decomposing nitrate liquor releases nitrogen oxides. Only in route C are they a normal process stream,
+  because NOCl and NO₂ form there and are recycled [9]. Ion exchange (route D) only swaps ions in solution and
+  forms no NOx itself. NOx at a route D site comes from other units: a nitric acid plant, or the digestion of phosphate
+  rock in nitric acid. The Jordanian plant has both, and adds urea to the digester to reduce NOx [6].
 - **Security.** In the EU, KNO₃ is a reportable explosives precursor; ammonium nitrate and nitric acid are restricted
   above concentration limits [13].
 - **Air and water.** KNO₃ and NH₄Cl dust from dryers, ammonia from warm liquor, and nitrate, ammonium and chloride in the
@@ -270,6 +287,8 @@ copied. Patents are used as technical literature; freedom to operate was not ass
     translation. Open; facts only.
 13. Regulation (EU) 2019/1148, [Annexes I and II](https://www.legislation.gov.uk/eur/2019/1148/annexes/2020-12-31). Read in the
     UK-hosted copy as of 31 December 2020; later changes not checked.
+14. NIST Chemistry WebBook, SRD 69, [saturation properties of water at 60 °C](https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=SatP&Digits=5&THigh=60&TLow=60&TInc=1&RefState=DEF&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm).
+    Read: enthalpy of liquid and vapour. Free to read; two values used as facts.
 
 **Pointer, no number used:** [Nitrates and Nitrites](https://doi.org/10.1002/14356007.a17_265), Ullmann's Encyclopedia, section 2.
 Known here only through the notes in the issue. Paywalled; not reusable.
