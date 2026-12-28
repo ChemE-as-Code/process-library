@@ -2,7 +2,7 @@
 
 **Unreviewed discovery brief for [#754](https://github.com/ChemE-as-Code/process-library/issues/754) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** No process ID, tier or maturity is claimed.
 
-**Recommendation: model CTC (crush, tear, curl) black tea, from fresh leaf at the factory door to graded tea in bulk.** Green tea stays a separate variant, because it has no withering to a target moisture and no oxidation step. Instant tea and other extracts are downstream processes.
+**Recommendation: model CTC (crush, tear, curl) black tea, from fresh leaf at the factory door to graded tea in bulk.** Green tea stays a separate variant, because its enzymes are stopped by heat early on and it has no oxidation step. Instant tea and other extracts are downstream processes.
 
 Numbers in brackets point to the source register. **ASSUMED** marks our own choices, *calculated* marks results worked out here, and **OPEN** marks missing data.
 
@@ -34,7 +34,7 @@ All moistures are mass fractions of the wet material. "Made tea" is the trade na
 | **CTC black** | Factory-scale run by Brooke Bond Kenya, using a rotorvane and a coarse CTC cutter [1, col. 12, l. 32–56]. CTC factories in Tamil Nadu, India, were surveyed in [3]. | Light wither, usually to 70–72% moisture [1, col. 5, l. 24–26] | **Reference** |
 | Orthodox black | Factories in Tamil Nadu [3] | Hard wither, below 60% and often near 50% moisture [1, col. 5, l. 22–24]. Leaf is rolled, not cut. | Variant |
 | Green, steamed | Conventional Japanese sencha process [2, col. 1, l. 49–59]; small plants in Hanzhong, China [4] | Steam stops the enzymes at once. No oxidation. | Variant |
-| Green, pan-fired | Panning measured in four Taiwanese factories, on partly oxidised teas [5, Table 3] | A hot metal surface replaces steam | Variant, no balance found |
+| Green, pan-fired | Longjing tea made at Hangzhou Tea Factory Co., Ltd., China: leaf fixed by pan-firing at 180–200 °C for about 4 min, then panned twice more to below 6.5% moisture [10, §2.1]. Xinyang Maojian tea made by Xinyang Yunzhen Tea Co., Ltd., China, in a study at industrial scale: leaf fixed for 120 s in a roller machine at 200 °C that also uses hot air [11, §2.1]. | A hot metal surface replaces steam. No oxidation. | Variant, no balance found |
 
 CTC is chosen because its withering, oxidation and firing conditions all come from one factory run. That run used a modified process: it withered to 68% moisture and cut the leaf coarsely to imitate orthodox tea. We keep its oxidation and firing data, but use 71% as the wither target, the middle of the conventional CTC range.
 
@@ -96,7 +96,9 @@ Water lost between cutting and firing is counted under firing.
 | Tamil Nadu factories, all tea types [3, p. 3] | 4 |
 | Hanzhong green tea [4, §2.2.2] | 4.5 |
 
-The base case lies inside the 4–5 kg/kg range named in the plan for this issue. The Tamil Nadu average of 4 cannot be met with leaf at 78% moisture, even with no losses. It would need leaf at 74.5% with our losses, or 75.8% with none (*calculated*). Drier leaf, surface water in the weighed leaf or a rounded average could each explain the gap. A measured leaf moisture would settle it.
+The base case lies inside the 4–5 kg/kg range named in the plan for this issue. The Tamil Nadu average of 4 cannot be met with leaf at 78% moisture, even with no losses. It would need leaf at 74.5% with our losses, or 75.8% with none (*calculated*). Drier leaf or a rounded average could explain the gap. A moister product would also lower the ratio, but on its own it would have to hold 12% moisture with no losses, or 16% with ours (*calculated*), which is far above the 3% used here.
+
+Surface water cannot explain the gap, because it works the other way. Rain or dew on the leaf adds to the weighed leaf but not to the tea, so it raises the reported ratio. If the Tamil Nadu leaf was weighed wet, the gap for the leaf itself is wider still. Measured moistures of leaf and tea, with the leaf's surface water noted, would settle it.
 
 ### Sensitivity
 
@@ -176,6 +178,8 @@ Heat is converted from kWh/kg (*calculated*). The survey total of 27.4 GJ lies 1
 
 With 2% rejects (**ASSUMED**) and no respiration loss, 1 t of green tea at 5% moisture takes 4,406 kg of leaf (*calculated*). The reported 4.5 kg/kg [4, §2.2.2] would mean a total dry loss of 4% at the same leaf moisture.
 
+**Pan-fired route.** One round green tea run gives moistures along the line: 78% in fresh leaf, 70% after spreading for 12 h, then 27.5, 15 and 10% after three pannings and 7.5% after the first drying [12, Materials and Methods]. Its 80 cm roller fixed 120 kg/h of leaf at 300 °C for 120 s. Of the water removed down to 7.5%, about 35% leaves during spreading, 56% from fixation to the end of the first panning, and 9% later (*calculated* at constant dry matter). The run started from 25 kg lots and names no commercial plant, so it shows how the route works but is not factory evidence. No weighed balance or energy use was found for sources 10–12.
+
 **Energy at the Hanzhong plants**, *calculated* from machine loads and hourly capacities [4, Table 2] at 4.5 kg of leaf per kg of tea and the middle of each range:
 
 | Per kg of green tea | Amount |
@@ -226,7 +230,7 @@ This brief changes none of the files below.
 5. Metered fuel by type, with heating values, split between withering and firing.
 6. Electricity for CTC alone, separate from orthodox tea.
 7. Annual output, season length and operating hours.
-8. A pan-fired green tea balance.
+8. A weighed balance and metered energy for a pan-fired green tea factory.
 9. A sourced dataset for fresh tea leaf.
 
 **Next bounded deliverable:** a one-factory CTC balance covering withering and firing, with measured moistures and metered fuel. Start a process folder only once the dry matter closes within about 2% (**ASSUMED** target) and the drying heat is traced to named fuels.
@@ -246,6 +250,9 @@ All sources were accessed on 2026-12-28. Facts are restated in our own form. No 
 | 7 | [Zeng et al., Entropy 24, 655 (2022)](https://doi.org/10.3390/e24050655) | §§2.1–2.2 and Table 7 | CC BY 4.0 |
 | 8 | [Aditya et al., Frontiers in Sustainable Food Systems 7, 1220775 (2023)](https://doi.org/10.3389/fsufs.2023.1220775) | Factory steps (i)–(v), Table 5 and the text after it | CC BY |
 | 9 | [Hadipour Zimsara et al., Energy Equipment and Systems 6(2), 201–209 (2018)](https://doi.org/10.22059/ees.2018.31537) | The passage quoting the Malawi study | CC BY according to OpenAlex. The article PDF states no licence. |
+| 10 | [Wang et al., Food Chemistry: X 25, 102069 (2025)](https://doi.org/10.1016/j.fochx.2024.102069) | §2.1 | CC BY-NC-ND 4.0, facts only |
+| 11 | [Yin et al., Foods 11, 2682 (2022)](https://doi.org/10.3390/foods11172682) | Title and §2.1 | CC BY 4.0 |
+| 12 | [Wang et al., Frontiers in Nutrition 9, 877132 (2022)](https://doi.org/10.3389/fnut.2022.877132) | Materials and Methods, tea processing | CC BY |
 
 **Not used for values.** These identify the product family or show that plants exist, but no number here comes from them:
 
