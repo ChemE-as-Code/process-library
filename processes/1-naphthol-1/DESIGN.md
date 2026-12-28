@@ -69,7 +69,7 @@ German ones through machine translation. No figure was checked on a scan.
 | S14 | [NOAA CAMEO, tetralin hydroperoxide](https://cameochemicals.noaa.gov/chemical/8008) | In full | THP explodes on superheating |
 | S15 | [Japan MoE initial environmental risk assessment, 1-naphthol](https://www.env.go.jp/chemi/report/h22-01/pdf/chpt1/1-2-2-15.pdf) | In part: section 1 (Japanese, with the [English summary](https://www.env.go.jp/content/900450518.pdf)) | Japanese production, export and import quantities 1999-2008; uses; melting and boiling point, solubility, pKa |
 | S16 | [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) | Phase-change and formation pages of naphthalene, tetralin, 1-naphthol, tetralone and tetralol | Melting and boiling points, enthalpies of formation and vaporisation |
-| S17 | PubChem and ChEBI (EBI OLS) | Identity records of the five new chemicals | CAS, InChIKey, ChEBI, PubChem CID for `chemicals/chemicals.yaml` |
+| S17 | [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/7005) (PUG REST) and [ChEBI](https://www.ebi.ac.uk/chebi/) through the EBI OLS | Identity records of the five new chemicals | CAS, formula, InChIKey, PubChem CID and, where one exists, ChEBI id for `chemicals/chemicals.yaml`; both are listed in `process.yaml` |
 | - | Ullmann's, Naphthalene Derivatives, [doi:10.1002/14356007.a17_009](https://doi.org/10.1002/14356007.a17_009) | **Not read here** (licensed) | Nothing. #1497 names it as a pointer; no value in this entry comes from it |
 | - | BREFs | None opened. No BREF chapter on 1-naphthol is known to us; not searched systematically | Nothing |
 | - | EPA compliance evaluation of a US plant making tetralone and 1-naphthol | **Not retrieved**: the NEPIS text could not be downloaded here, only a search snippet was seen | Nothing. Open point 10 |
@@ -115,6 +115,12 @@ dehydrogenation over nickel or copper, because platinum dehydrates the tetralol 
 instead. Its conditions are **not stated in the part read**: open point 3. The alternative, distilling the
 tetralol off, fails on the close boiling points (S5, S4).
 
+That step is a reaction of the selected route and not a clean-up: it converts the 5.9 % of the oxidation that
+goes to tetralol into feed for the platinum (R6 of section 7) and releases a mole of hydrogen with it.
+Section 7 therefore carries **two cases**: the selected route with that conversion credited, and a
+conservative case in which it is not credited at all. The brief quotes the conservative case wherever one
+number is needed, because the conversion of this step is **unknown** (S8 names catalyst and purpose only).
+
 **D-004 1-Naphthol is recovered by crystallisation, not distillation.** 1-Naphthol and the tetralone form a
 maximum-boiling azeotrope: S11 puts it at 75 % 1-naphthol, boiling at 187 °C against 184 °C for 1-naphthol at
 40 mmHg, and S8 says this precludes distillation. S8 crystallises the naphthol from a hydrocarbon such as
@@ -122,6 +128,14 @@ heptane and needs a 4:1 naphthol/tetralone weight ratio in the reactor effluent 
 ratio is therefore a design constraint on the reactor, not a separation specification**: at the 85 % conversion
 and 98 % selectivity of D-002 the effluent ratio is 5.5:1* by weight, above the limit. S11's azeotropic
 distillation with DEG is the alternative and stays an open point (6).
+
+**What S8 does not establish is the recycle.** It supports the crystallisation and the 4:1 ratio; it says
+nothing about what becomes of the mother liquor, which carries the unconverted tetralone together with the
+1-naphthol held in the azeotrope. **Returning that liquor to the dehydrogenation is ASSUMED here** (as is the
+purge that must go with it, to keep the residue and the DHN from building up). It is the arrangement the 4:1
+constraint implies - unconverted tetralone is worth more as feed than as waste - but no source read shows it,
+and the solvent's fate in a recycle is unresolved. Section 7's tetralone reactor feed of 1217 kg/t depends on
+it; the net consumption of 1035 kg/t does not. Open point 6.
 
 ## 5. Design basis (proposed)
 
@@ -135,12 +149,12 @@ distillation with DEG is the alternative and stays an open point (6).
 | Hydrogenation result | 95 % conversion, 97.1 % selectivity; tetralin above 99 % after two columns, solvent recycled | S1 Example 1 |
 | Oxidation | 140 °C, 140 psig, air, mean residence time about 26 min, Cr(III) on a gelular carboxylic-acid resin held in the reactor, about 4.8 wt% MEP in the feed | S3 Example 4 |
 | Oxidation result | 9.1 % tetralin conversion per pass; efficiency 88.6 % tetralone, 5.9 % tetralol, 5.5 % residue; THP 0.82 wt% in the effluent | S3 Example 4 |
-| Tetralol conversion | Mild dehydrogenation over nickel or copper ahead of the platinum; conditions **unknown** | S8 (D-003) |
+| Tetralol pre-treatment | Mild dehydrogenation over nickel or copper ahead of the platinum: C10H12O -> C10H10O + H2 (R6). Conditions and conversion **unknown**, so section 7 gives the plant with and without its credit | S8 (D-003) |
 | Dehydrogenation | 360 °C, atmospheric, 0.67 L/L/h in that example (0.4-2.0 preferred), H2/tetralone 2-6 (the example's gas flow is stated in units that cannot be reconciled with its liquid feed, so the preferred ratio is taken instead), Pt 1 wt% with 1.3 wt% Na and 1 wt% Cr on gamma-alumina; air regeneration at 2 vol% O2, then 16 h of hydrogen | S9 Example 1; regeneration S8 |
 | Dehydrogenation result | 85 % conversion, 98 % selectivity to 1-naphthol at 500 h on stream | S9 Example 1 (D-002) |
-| Recovery | Unconverted tetralone (with the naphthol azeotrope) recycled; 1-naphthol crystallised from a paraffinic solvent such as heptane | S8 (D-004) |
+| Recovery | 1-Naphthol crystallised from a paraffinic solvent such as heptane, the reactor effluent held above a 4:1 naphthol/tetralone weight ratio | S8. The **recycle** of the mother liquor (unconverted tetralone with the 1-naphthol of the azeotrope) to the dehydrogenation, and its purge, are **ASSUMED**: S8 establishes the crystallisation and the ratio, not that arrangement (D-004) |
 | Product | At least 99 wt% 1-naphthol, crystalline, melting point 95-96 °C; 2-naphthol below 1500 ppm, 1-naphthylamine below 100 ppm, 1,6-dihydroxynaphthalene below 100 ppm and 1,7-dihydroxynaphthalene below 200 ppm | S12 section 3.1 (batches of a commercial product, not a trade specification); melting point S15, S16 |
-| Overall yield | 84.3 %* on naphthalene consumed, with the unconverted tetralin, tetralone and naphthol-tetralone azeotrope recycled | Calculated in section 7 from S1, S3 and S9. **Not a plant figure**: no source read reports an overall yield for an integrated plant |
+| Overall yield | **84.3 %*** on naphthalene consumed without crediting the tetralol pre-treatment, **89.9 %*** with it fully credited; the unconverted tetralin and tetralone return (the latter on the ASSUMED recycle). The brief quotes the 84.3 % | Calculated in section 7 from S1, S3 and S9, the two cases of D-003. **Not a plant figure**: no source read reports an overall yield for an integrated plant |
 
 **Boundary**, gate to gate. Inside: melting and dissolving the naphthalene, hydrogenation and its two columns
 with the solvent recycle, the oxidation loop with its tetralin recycle and off-gas treatment, the tetralol
@@ -161,11 +175,13 @@ mother-liquor purge.
 2. **Oxidation.** Tetralin, with the amine modifier, is oxidised with air in a well-mixed reactor holding the
    resin catalyst. Only about 9 % converts per pass, so most of the tetralin returns.
 3. **Tetralol pre-treatment.** The oxidate is dehydrogenated mildly over nickel or copper so that the tetralol
-   becomes tetralone instead of being dehydrated on the platinum (D-003).
+   becomes tetralone instead of being dehydrated on the platinum (D-003, R6). It adds to the hydrogen the plant
+   makes, and how much of the tetralol it converts decides between the two cases of section 7.
 4. **Dehydrogenation.** The tetralone is vaporised with hydrogen and passed over the platinum catalyst at
    360 °C; the catalyst is regenerated with dilute air on a cycle of hundreds of hours.
-5. **Recovery.** 1-Naphthol is crystallised from a paraffinic solvent; the mother liquor, which carries the
-   naphthol-tetralone azeotrope, returns to the dehydrogenation (D-004). The product is dried and packed.
+5. **Recovery.** 1-Naphthol is crystallised from a paraffinic solvent. The mother liquor, which carries the
+   unconverted tetralone and the 1-naphthol of the azeotrope, is **ASSUMED** to return to the dehydrogenation
+   with a purge (D-004); S8 does not establish that. The product is dried and packed.
 
 **Reusable operations in the library**: liquid-phase autoxidation of a cycloalkane with an off-gas
 (`cyclohexanone-1`); vapour-phase dehydrogenation over supported platinum in a fired heater and a
@@ -192,7 +208,10 @@ Reactions (each balances on C, H and O; there is no N and no S in this chemistry
 - R3 decomposition to the ketone: C10H12O2 -> C10H10O + H2O (C 10, H 12, O 2)
 - R3b decomposition to the alcohol: C10H12O2 -> C10H12O + 1/2 O2 (C 10, H 12, O 2)
 - R4 dehydrogenation: C10H10O -> C10H8O + H2 (C 10, H 10, O 1)
-- R5 the tetralol loss path: C10H12O -> C10H10 + H2O, then C10H10 -> C10H8 + H2 (C 10, H 12, O 1 over the two)
+- R5 the tetralol loss path on the platinum: C10H12O -> C10H10 + H2O, then C10H10 -> C10H8 + H2
+  (C 10, H 12, O 1 over the two)
+- **R6 the tetralol pre-treatment** (D-003, selected to keep the tetralol off R5): C10H12O -> C10H10O + H2
+  (C 10, H 12, O 1 on each side). It makes hydrogen, like R4, and it returns the tetralol to the main path
 - **Net, ideal**: C10H8 + H2 + O2 -> C10H8O + H2O (C 10, H 10, O 2 on each side), the 2 H2 of R1 less the 1 H2 of R4
 
 **Theoretical minimum per t of 1-naphthol** (complete conversion, no side reactions, no losses). 1000 / 144.173
@@ -209,37 +228,50 @@ Reactions (each balances on C, H and O; there is no N and no S in this chemistry
 
 Net hydrogen is one mole, 14.0 kg/t: the plant feeds 28.0 and gets 14.0 back.
 
-**Design case** (the sourced yields of section 5, everything unconverted recycled, so each step's selectivity
-or efficiency is what carries through):
+**Design case.** Every step's unconverted material returns (the tetralin of the oxidiser by its own loop, the
+tetralone of the dehydrogenation on the ASSUMED mother-liquor recycle of D-004), so what carries through is
+each step's selectivity or efficiency. Two cases, because the conversion of the tetralol pre-treatment R6 is
+unknown (D-003):
 
-- Overall yield on naphthalene = 0.971 (S1 selectivity) x 0.886 (S3 efficiency to tetralone) x 0.98 (S9
-  selectivity) = **0.8431**. The 5.9 % efficiency to tetralol is **not** credited, although D-003 returns most
-  of it to tetralone; crediting it would raise the yield to 0.8993 (open point 3).
-- Tetralone needed: 6.9361 / 0.98 = 7.0777 kmol/t. Tetralin converted: 7.0777 / 0.886 = 7.9883 kmol/t.
-  Naphthalene: 7.9883 / 0.971 = 8.2269 kmol/t.
+- **Case A, conservative, no credit for R6.** The 5.9 % of the oxidation that goes to tetralol is written off
+  wherever it ends up. Yield on naphthalene = 0.971 (S1 selectivity) x 0.886 (S3 efficiency to tetralone) x
+  0.98 (S9 selectivity) = **0.8431**. Tetralone needed 6.9361 / 0.98 = 7.0777 kmol/t; tetralin converted
+  7.0777 / 0.886 = 7.9883 kmol/t; naphthalene 7.9883 / 0.971 = 8.2269 kmol/t.
+- **Case B, the selected route, R6 crediting all of the tetralol.** The efficiency to the ketone becomes
+  0.886 + 0.059 = 0.945 and the yield 0.971 x 0.945 x 0.98 = **0.8992**. Tetralone needed is the same
+  7.0777 kmol/t; tetralin converted 7.4896 kmol/t; naphthalene 7.7133 kmol/t. R6 also makes 0.4419 kmol/t of
+  hydrogen, on top of R4's.
 
-| kg per t of 1-naphthol | Design case | Comment |
-|---|---|---|
-| Naphthalene | **1054.5*** | 1.055 kg/kg; 5.27 kt/a at 5 kt/a |
-| Hydrogen fed (R1, 2 mol per mol naphthalene) | 33.2* | Stoichiometric minimum; the 2.9 % that goes to decalin takes more (open point 2) |
-| Hydrogen recovered (R4) | 14.0* | Net 19.2* |
-| Oxygen | 255.6* | One mole per mole of tetralin converted, **ASSUMED**: the residue and the water of R3 are not resolved. A minimum |
-| Tetralin through the oxidiser (converted) | 1056.1* | At 9.1 % per pass the **circulating** tetralin is about 11 times this: the plant's largest flow |
-| Tetralone to the dehydrogenation | 1034.7* | |
-| Tetralol formed (5.9 %) | 69.9* | As naphthalene if it goes down R5 instead: 60.4* kg/t |
-| Water of reaction (R3) | 127.5* | |
-| Oxidation residue | **unknown** | 5.5 % efficiency (S3) but no composition is given, so no mass is stated |
+The real plant lies between them, at the R6 conversion a person has yet to source (open point 3). **The brief
+quotes case A.**
+
+| kg per t of 1-naphthol | A: no R6 credit | B: R6 credited | Comment |
+|---|---|---|---|
+| Naphthalene | **1054.5*** | **988.6*** | 1.055 against 0.989 kg/kg; 5.27 against 4.94 kt/a at 5 kt/a |
+| Hydrogen fed (R1, 2 mol per mol naphthalene) | 33.2* | 31.1* | Stoichiometric minimum; the 2.9 % that goes to decalin takes more (open point 2) |
+| Hydrogen made (R4, and R6 in case B) | 14.0* | 14.9* | R4 14.0 in both; R6 adds 0.9* in B. Net hydrogen 19.2* against 16.2* |
+| Oxygen | 255.6* | 239.7* | One mole per mole of tetralin converted, **ASSUMED**: the residue and the water of R3 are not resolved. A minimum |
+| Tetralin **converted** in the oxidiser | 1056.1* | 990.2* | |
+| Tetralin **fed** to the oxidiser | 11 606* | 10 881* | At 9.1 % conversion per pass (S3): the plant's largest flow, about 11 times the amount converted, and the reason the tetralin loop dominates the design |
+| Tetralone **consumed** (net) | 1034.7* | 1034.7* | The same in both: it is set by the product and S9's 98 % selectivity, not by the oxidation |
+| Tetralone **fed** to the dehydrogenation | 1217.3* | 1217.3* | At 85 % conversion per pass (S9): the net consumption plus 182.6* kg/t of tetralone returning in the mother liquor, which rests on the ASSUMED recycle of D-004 |
+| Of that, made directly by R3 | 1034.7* | 970.1* | In case B the remaining 64.6* kg/t comes from the tetralol through R6 |
+| Tetralol formed (5.9 %) | 69.9* | 65.5* | In A written off (as naphthalene down R5 it would be 60.4* kg/t); in B converted by R6 |
+| Water of reaction (R3) | 127.5* | 119.5* | |
+| Oxidation residue | **unknown** | **unknown** | 5.5 % efficiency (S3) but no composition is given, so no mass is stated |
 
 **The 4:1 check of D-004**: at 85 % conversion and 98 % selectivity, 100 mol of tetralone gives 83.3 mol of
 1-naphthol (12 011 g) and leaves 15 mol of tetralone (2193 g): a ratio of 5.5:1 by weight, above the 4:1 that
-S8 requires for the crystallisation. At 75 % conversion it would be 2.9:1, below it; the ratio reaches 4:1 at 80.5 % conversion.
-**The conversion, not the crystalliser, sets the recycle**, and the 85 % of D-002 leaves only 4.5 points of
-margin against the catalyst's ageing (S9: 90 % at 10 h, 85 % at 500 h).
+S8 requires for the crystallisation. At 75 % conversion it would be 2.9:1, below it; the ratio reaches 4:1 at
+80.5 % conversion. **The conversion, not the crystalliser, sets the recycle**, and the 85 % of D-002 leaves
+only 4.5 points of margin against the catalyst's ageing (S9: 90 % at 10 h, 85 % at 500 h). The recycle this
+implies, 182.6* kg of tetralone per tonne of product, is the ASSUMED arrangement of D-004 and not S8's.
 
 **Against the sources**: no source read gives a consumption per tonne of product, so there is nothing to
-compare these figures with. The 84.3 % overall yield may be set beside the 72-85 % ultimate yield S10 reports
-for its (much older) limestone dehydrogenation of a tetralone-tetralol mixture; the steps are not the same, so
-this is a sanity check and nothing more.
+compare these figures with. The 84.3 % (A) and 89.9 % (B) overall yields may be set beside the 72-85 % ultimate
+yield S10 reports for its (much older) limestone dehydrogenation of a tetralone-tetralol mixture, which also
+recycles its unconverted ketone and alcohol; the steps are not the same, so this is a sanity check and nothing
+more.
 
 ## 8. Safety, and the 2-naphthylamine point of #1497
 
@@ -296,13 +328,14 @@ yields above come from patent examples at laboratory and pilot scale.
    recycle at 9.1 % conversion per pass, and ask whether a higher conversion at a worse efficiency is better.
 2. The naphthalene supplier (#1098) and its sulfur content, which decides between the catalyst of S1 and that
    of S2; and the hydrogen consumed by the 2.9 % that goes to decalin.
-3. Conditions, catalyst and selectivity of the tetralol pre-treatment (D-003), and whether its tetralone may
-   be credited to the yield.
+3. Conditions, catalyst and conversion of the tetralol pre-treatment R6 (D-003), which decides where the
+   plant sits between case A and case B of section 7 and how much hydrogen it makes.
 4. The amine modifier: how much MEP is lost, where it goes, and whether it ends up in the product or the
    effluent. S3 feeds 4.8 wt% of it and does not say.
 5. Steam, fuel, power, cooling and compression per tonne; the amount and composition of the oxidation residue.
-6. Crystallisation (S8) against azeotropic distillation with DEG (S11): solvent inventory, mother-liquor loss
-   and energy.
+6. The recovery: crystallisation (S8) against azeotropic distillation with DEG (S11), the solvent inventory
+   and its fate, and above all the **ASSUMED** mother-liquor recycle and purge of D-004, on which the 1217 kg/t
+   tetralone reactor feed depends. A source for a worked-up recovery is wanted.
 7. The hydrogen-rich off-gas: flow, purity and whether it can go back into the hydrogenation.
 8. The heats of reaction and the relief case of the oxidiser; a peroxide hazard study.
 9. A primary open source for the hazards and classification of 1-naphthol itself (no ICSC card was found).
