@@ -34,7 +34,7 @@ Three findings matter most:
 | Operating hours | 8,000 h/y | ASSUMED; about 16 modules per minute (*calculated*) |
 | Site | United States | ASSUMED; the US column of A, Table 26a is used |
 
-- **In:** coated front glass, back glass, CdTe and other semiconductor powders, cadmium chloride, contact metals, encapsulant, edge seal, junction box, frame, carrier gas, water, cleaning chemicals, power and natural gas.
+- **In:** coated front glass, back glass, CdTe and other semiconductor powders, cadmium chloride, insulating resist, contact metals, encapsulant, edge seal, junction box, frame, carrier gas, water, cleaning chemicals, power and natural gas.
 - **Inside:** glass preparation, all depositions after the conductive oxide, activation, scribing, lamination, **junction box, frame**, test, packing, exhaust filtration and wastewater treatment.
 - **Out:** one packed, tested module; rejects, cadmium-bearing waste, wastewater, filtered exhaust.
 - **Excluded:** glass making **and its conductive-oxide coating**, refining of cadmium and tellurium, CdTe synthesis, mounting, inverter, use, and end-of-life recycling.
@@ -45,23 +45,28 @@ The coating is outside because glass makers supply the glass already coated [B, 
 
 ## Process steps
 
-The sequence follows E, pp. 2–3, a plant of about 2000, updated where a later source exists.
+The sequence follows E, pp. 2–3, a plant of about 2000, updated where a later source exists. The place of the three laser cuts (P1, P2, P3) follows M, pp. 2–3.
 
 | Step | Main inputs | Conditions | Vacuum? |
 | --- | --- | --- | --- |
 | 1. Edge finishing, washing, drying | Coated glass, water | Glass 3.2 mm, oxide about 0.5 µm [E, Fig. 1.2] | No |
 | 2. Heating and **absorber deposition** | CdTe and window-layer powder, inert carrier gas | Glass at 500–600 °C [A, p. 17]; heated vaporiser at about 850–1,150 °C [F, col. 4, ll. 9–11]; growth about 1 µm/s [E, p. 4] | **Yes**, reduced pressure: about 1–50 Torr (0.13–6.7 kPa) [F, col. 6, ll. 47–49], through load locks [E, p. 4] |
 | 3. **Chloride activation** | Cadmium chloride in water | 100–300 g/L; 350–450 °C for about 60 min, of which about 15 min at temperature [G, col. 2, ll. 35–45] | No, atmospheric anneal |
-| 4. Contact preparation | Interfacial layer, dopant | Zinc telluride is the current contact layer [C, Table 1] | Depends on the method; **OPEN** |
-| 5. **Back-contact metal** | Metal targets, argon (ASSUMED) | Sputtering, then an atmospheric anneal [E, p. 3] | **Yes** for sputtering; working pressure **OPEN** |
-| 6. Laser scribing | Power, extraction air | Three cuts (ASSUMED): front contact, absorber, back contact. 116 cells in the plant of E, p. 3 | No |
-| 7. Edge film removal | Abrasive or laser | Outer 1 cm or so [E, p. 34] | No |
-| 8. Lamination | Encapsulant, edge seal, back glass | Temperature and time **OPEN** | Yes (ASSUMED); pressure **OPEN** |
-| 9. Junction box, frame, test, packing | Box, aluminium, cartons or pallets | Solar simulator and wet insulation test [E, p. 3] | No |
+| 4. **Laser cuts P1 and P2** | Power, extraction air, insulating resist for P1 | P1 cuts the front contact and the semiconductor, and is filled with insulator; P2 then cuts the semiconductor only and exposes the front contact [M, pp. 2–3]. Resist amount **OPEN** | No |
+| 5. Contact preparation | Interfacial layer, dopant | Zinc telluride is the current contact layer [C, Table 1] | Depends on the method; **OPEN** |
+| 6. **Back-contact metal** | Metal targets, argon (ASSUMED) | Sputtering, then an atmospheric anneal [E, p. 3]. The metal also fills P2 | **Yes** for sputtering; working pressure **OPEN** |
+| 7. **Laser cut P3** | Power, extraction air | Isolates the back contacts of neighbouring cells [M, pp. 2–3; E, p. 14]. 116 cells in series in the plant of E, p. 3 | No |
+| 8. Edge film removal | Abrasive or laser | Outer 1 cm or so [E, p. 34] | No |
+| 9. Lamination | Encapsulant, edge seal, back glass | Temperature and time **OPEN** | Yes (ASSUMED); pressure **OPEN** |
+| 10. Junction box, frame, test, packing | Box, aluminium, cartons or pallets | Solar simulator and wet insulation test [E, p. 3] | No |
+
+**Why the cuts are split around the metal.** P2 must be open when the back-contact metal is deposited, so that the metal reaches the front contact of the next cell and joins the two in series. P3 must come after the metal, because it separates the back contacts [M, pp. 2–3]. E, p. 3 mentions scribing only once, after the contact anneal, but its p. 14 gives the three cuts the same functions. The producer's later report also has the first two cuts made on glass that carries only the oxide and semiconductor layers, and the third cut remove metal [N, p. 47]. One sentence there puts the metal after the third cut as well; we read that as a slip, since the next sentence contradicts it.
+
+Two details depend on the line. P1 can also be cut before the semiconductor is deposited, and then needs no separate fill [M, p. 2]. P2 is placed before contact preparation here (ASSUMED); an interfacial layer that conducts poorly to the front contact would need P2 after it [E, p. 26].
 
 **Changes since E.** E's plant had a cadmium sulfide window and made modules of 7% average efficiency. Current devices use a graded cadmium selenide telluride layer and an absorber of about 3 µm [C, Table 1]. A's later module series lists no cadmium sulfide. It lists no selenium compound either, so that input is **OPEN**.
 
-**Vacuum and electricity.** Steps 2 and 5 run under vacuum and are the first to check for pump load, but at different levels. The coater in F works at about 1–50 Torr, which is rough vacuum, not high vacuum, and is pumped continuously to remove the carrier gas [F, col. 6, ll. 47–53]. The pressure of a present-day coater is **OPEN**. For sputtering, only the base pressure of a research system was found, 3 × 10⁻⁶ Torr (0.4 mPa) before the process gas is let in [E, p. 21]; the working pressure of a production line is **OPEN**. Heat into the glass explains little: raising 8 kg/m² of front glass to 550 °C and later to 400 °C takes about 1.8 kWh/m², or 5% of the factory's electricity (*calculated*; specific heat 0.9 kJ/kg·K and density 2,500 kg/m³ ASSUMED, no losses). The rest must go to pumps, furnace losses, lamination, clean air, cooling and building services. The split is **OPEN**.
+**Vacuum and electricity.** Steps 2 and 6 run under vacuum and are the first to check for pump load, but at different levels. The coater in F works at about 1–50 Torr, which is rough vacuum, not high vacuum, and is pumped continuously to remove the carrier gas [F, col. 6, ll. 47–53]. The pressure of a present-day coater is **OPEN**. For sputtering, only the base pressure of a research system was found, 3 × 10⁻⁶ Torr (0.4 mPa) before the process gas is let in [E, p. 21]; the working pressure of a production line is **OPEN**. Heat into the glass explains little: raising 8 kg/m² of front glass to 550 °C and later to 400 °C takes about 1.8 kWh/m², or 5% of the factory's electricity (*calculated*; specific heat 0.9 kJ/kg·K and density 2,500 kg/m³ ASSUMED, no losses). The rest must go to pumps, furnace losses, lamination, clean air, cooling and building services. The split is **OPEN**.
 
 ## Screening intensity
 
@@ -198,7 +203,7 @@ Read on 2026-12-28. "Facts only" means that single values are restated with thei
 | B | [US Department of Energy, Cadmium Telluride Photovoltaics Perspective Paper, January 2025](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf) | Pages 5–13 read. Market, glass supply. US government report |
 | C | [Valadez-Villalobos et al., 2026](https://doi.org/10.1039/d6sc03126a), How absorber chemistry shapes sustainability, stability and end-of-life options in silicon, CdTe and perovskite photovoltaics | Passages on CdTe read. Its energy figures come from other studies, which were not read. CC BY 3.0 |
 | D | [Intal and Ebong, 2025](https://arxiv.org/abs/2508.05589), Thin-Film Solar Photovoltaics: Trends and Future Directions | Preprint; passages on a-Si and CIGS read. CC BY 4.0 |
-| E | [Rose and Powell, 2002](https://www.nrel.gov/docs/fy02osti/32041.pdf), Technology Support for High-Throughput Processing of Thin-Film CdTe PV Modules, NREL/SR-520-32041 | Sections 1, 2.1, 3.6.1 and 5 read, from an archived copy. Process sequence, sputtering base pressure. Report under a US government contract; facts only |
+| E | [Rose and Powell, 2002](https://www.nrel.gov/docs/fy02osti/32041.pdf), Technology Support for High-Throughput Processing of Thin-Film CdTe PV Modules, NREL/SR-520-32041 | Sections 1, 2.1, 2.2.4, 3.6.1, 4.1.8 and 5 read, from an archived copy. Process sequence, function of the laser cuts, sputtering base pressure. Report under a US government contract; facts only |
 | F | [US 5,945,163](https://patents.google.com/patent/US5945163A/en), Apparatus and method for depositing a material on a substrate | Columns 3–6 read on the page scan. Vaporiser temperature, coater pressure |
 | G | [US 9,276,154 B2](https://patents.google.com/patent/US9276154B2/en), Photovoltaic device with protective layer over a window layer | Column 2 read on the page scan. Chloride activation |
 | H | US Geological Survey, Mineral Commodity Summaries 2026: [tellurium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tellurium.pdf), [indium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-indium.pdf), [gallium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf) | Read in full. US government work |
@@ -206,5 +211,7 @@ Read on 2026-12-28. "Facts only" means that single values are restated with thei
 | J | [Photovoltaic Cell Based on CIGS, 2022](https://doi.org/10.3390/ma15051908), Materials 15, 1908 | Passages on the layer stack read. CC BY 4.0 |
 | K | [IEA PVPS Task 12, Life Cycle Inventories of Photovoltaic Systems, 2026](https://iea-pvps.org/key-topics/t12-lci-pv-systems-2026/), T12-33 | **Not used; no value taken.** Its licence notice is CC BY-NC-SA 4.0 and prohibits text and data mining |
 | L | [Ullmann's, Photovoltaic Cells](https://doi.org/10.1002/14356007.a20_161), sections 4.2–4.5 and 4.7 | **Not accessed** for this brief; known only through the scope note in #1660. No value taken |
+| M | [Kartopu et al., 2023](https://doi.org/10.1016/j.solmat.2022.112112), A facile photolithography process enabling pinhole-free thin film photovoltaic modules on soda-lime glass, Solar Energy Materials and Solar Cells 251, 112112 | Pages 1–3 read. Order of the laser cuts and the metal in a CdTe mini-module; laboratory scale. CC BY 4.0 |
+| N | [Bohland et al., 2004](https://www.nrel.gov/docs/fy04osti/35177.pdf), Specific PVMaT R&D in CdTe Product Manufacturing, NREL/SR-520-35177 | Pages 46–47 read, from an archived copy. What each laser cut removes. Report under a US government contract; facts only |
 
 Library facts come from `coverage.yaml`, the `process.yaml` files and the open LCI files named above. No text, table, figure or licensed-database value is reproduced. Patent status and freedom to operate were not checked.
