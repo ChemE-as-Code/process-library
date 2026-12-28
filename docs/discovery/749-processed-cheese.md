@@ -6,7 +6,7 @@ This is an unreviewed hand balance. No process ID, tier or maturity is claimed. 
 
 ## Result in brief
 
-One tonne of product needs about **922 kg of Cheddar**, 23 kg of emulsifying salt, 3 kg of salt and **70 kg of injected steam**, of which 18 kg flashes off again. The cooking duty is **167 MJ/t**. The condensate supplies all the added water: the product reaches 39.6% moisture against a limit of 40%, so **no liquid water can be added**, and the temperature of the cheese entering the cooker decides whether a batch is legal.
+One tonne of product needs about **922 kg of Cheddar**, 23 kg of emulsifying salt, 3 kg of salt and **70 kg of injected steam**, of which 18 kg flashes off again. The cooking duty is **167 MJ/t**. In this formulation the condensate supplies all the added water, and the product reaches 39.6% moisture against a limit of 40%. **Zero liquid water is a choice for the reference case, not a necessity**: the margin is 0.4 points, and any additional water requires recalculating the coupled balance of cheese, steam, flash vapour and moisture. The temperature and moisture of the cheese entering the cooker can use up that margin.
 
 ## Product and boundary
 
@@ -54,7 +54,7 @@ Plant capacity, hours and utilisation are **OPEN**. The balance is per tonne and
 
 **Inputs.** Cheese as above. Emulsifying salt: 20 kg of anhydrous trisodium citrate, or 2.0% of the product (**ASSUMED**), between the 1.5% phosphate in the blend of (3) and the legal 3%. It is dosed as the dihydrate, which carries 2.79 kg of water. Salt added: 3 kg (**ASSUMED**). Product loss: zero (**ASSUMED**).
 
-**Method.** The steam comes from the energy balance in the next section. With no liquid water added, the cheese mass is solved to give 1,000 kg of product, and the moisture is a result.
+**Method.** The steam comes from the energy balance in the next section. Liquid water is set to zero (reference-case choice), the cheese mass is solved to give 1,000 kg of product, and the moisture is a result.
 
 | Stream, kg per tonne of product | Total | Water | Fat | Protein | Other solids | Dry matter |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
