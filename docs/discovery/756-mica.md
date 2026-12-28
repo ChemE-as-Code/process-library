@@ -102,6 +102,7 @@ Dry concentrate is 1,000 / 0.955 = 1,047.1 kg. Dry ore is 1,047.1 / 0.154 = 6,79
 | **Total** | **6,799.5** | **6,799.5** | **1,121.9** | **1,123.2** |
 
 - **Solids close by construction**, because the weights in Table 6 add up to 100.0%. This does not test the inputs.
+- Totals use unrounded rows, so adding the rounded rows can differ by 0.1 kg.
 - **Mica has a residual of −1.3 kg** (in minus out), or −0.1%. It comes from rounding in the published assays and is left open.
 - Mica recovery from ore to product is 986.0 / 1,121.9 = **87.9%**.
 - The grinding loss is counted at the concentrate grade, **ASSUMED**. EPA describes screen wastes of quartz and schist pebbles (2, p. 130). The product would then be slightly purer than 98.6%.
