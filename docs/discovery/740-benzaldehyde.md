@@ -30,9 +30,20 @@ A producer's brochure [8] names both routes for its benzyl products: side-chain 
 
 ### How much a benzoic acid plant could supply
 
-The conventional case in [4] (table, col. 4, l. 62 – col. 5, l. 17) has 11.7 parts of benzaldehyde in the oxidiser product per 100 parts of benzoic acid. Two streams return 0.26 and 2.0 parts, so 9.44 parts are left for the recovery section. The improved case (col. 5, l. 28–44) gives 10.5 − 0.27 − 0.75 = 9.48.
+The two cases in [4] make different amounts of acid, so each needs its own denominator:
 
-That is **about 94 kg of benzaldehyde per tonne of benzoic acid**, derived by us as an upper limit. The patent does not list the benzaldehyde product stream, and some may leave with the recycled toluene. For scale, 75 kt/a of acid, the capacity of `benzoic-acid-1`, would correspond to about 7.1 kt/a.
+| Parts by weight | Conventional case | Improved case |
+| --- | ---: | ---: |
+| Benzaldehyde in the oxidiser product | 11.7 | 10.5 |
+| Benzaldehyde in streams 9 and 11 | 0.26 + 2.0 | 0.27 + 0.75 |
+| Benzaldehyde left for the recovery section | 9.44 | 9.48 |
+| Total benzoic acid product | 100 | 100 + 20.83 = 120.83 |
+| **Upper limit, kg benzaldehyde per t of total acid** | **94.4** | **78.5** |
+| Place in [4] | Table, col. 4, l. 62 – col. 5, l. 17 | B.1, col. 5, l. 28–44; B.2, col. 6, l. 3–5 |
+
+In the conventional case, streams 9 and 11 return to the oxidiser. In the improved case they go to crystallisation, which recovers the extra 20.83 parts of acid.
+
+Both limits are derived by us. The patent does not list the benzaldehyde product stream, and some may leave with the recycled toluene. For scale, 75 kt/a of acid, the capacity of `benzoic-acid-1`, would correspond to about 7.1 kt/a of benzaldehyde **in the conventional case only** (94.4 kg/t).
 
 ## Product specification
 
@@ -55,7 +66,7 @@ Two consequences for the design:
 | Entry | Relation |
 | --- | --- |
 | `benzyl-chloride-1` | **Supplier.** Its crude benzal chloride co-product (stream S13, 453 kg/h) is the intended feed |
-| `benzoic-acid-1` | **Host of the co-product variant.** It now recycles benzaldehyde to extinction. Its decision D-003 rejected a co-product draw because no plant selectivity had been read; the table in [4] now offers a figure to test |
+| `benzoic-acid-1` | **Host of the co-product variant.** It now recycles benzaldehyde to extinction. Its decision D-003 rejected a co-product draw because no plant selectivity had been read; the conventional case in [4] now offers a figure to test |
 | `benzyl-alcohol-1` | Sister product from benzyl chloride. Its column is a model for the alkaline variant. No benzaldehyde is exchanged |
 | `btx-1` | Toluene for `benzyl-chloride-1` and `benzoic-acid-1`. No direct link to the hydrolysis |
 | `chlor-alkali-1` | Chlorine for `benzyl-chloride-1`; caustic for a product wash |
@@ -123,7 +134,7 @@ Absorbing 704.7 kg of HCl gives 2,349 kg of 30 wt% acid with 1,644 kg of absorbe
 
 **Hazards.** Source 2 warns that batch hydrolysis can start late and then run away (col. 1, l. 28–32), which favours the continuous cascade with limited unreacted feed. HCl gas, the chlorinated toluenes and the easily oxidised product call for closed handling, scrubbing and inerting (**ASSUMED** safeguards, not a hazard review).
 
-**Next step:** a block flow diagram and component balance with the S13 composition as feed. In parallel, test the 94 kg/t figure as a co-product case in `benzoic-acid-1`.
+**Next step:** a block flow diagram and component balance with the S13 composition as feed. In parallel, test the conventional-case limit of 94.4 kg/t as a co-product case in `benzoic-acid-1`; with crystallisation of the secondary streams the limit is 78.5 kg/t of total acid.
 
 ## Source register
 
