@@ -97,9 +97,11 @@ C5H12O4 + 4 C20H30O2 → C85H124O8 + 4 H2O
 At full conversion this releases 4 × 18.015 / 1,273.9 = **56.6 kg water per tonne of pure
 tetraester**. The real batch differs because conversion is incomplete and distillate is removed:
 
-- acid groups charged: 9,500 × 175 / 56.106 = 29.63 kmol
-- acid groups left in 10,129 kg crude ester at 23.9 mg KOH/g: 4.31 kmol
-- esterified: 25.32 kmol, or 85.4 %, releasing 25.32 × 18.015 = 456 kg water
+Acid groups in kmol are kg × (mg KOH/g) / (56.106 g/mol × 1,000 mol/kmol):
+
+- acid groups charged: 9,500 × 175 / (56.106 × 1,000) = 29.63 kmol
+- acid groups left in the crude ester: 10,129 × 23.9 / (56.106 × 1,000) = 4.31 kmol
+- esterified: 29.63 − 4.31 = 25.32 kmol, or 85.4 %, releasing 25.32 × 18.015 = 456 kg water
 
 | Per tonne of packed ester, calculated | In, kg | Out, kg |
 |---|---:|---:|
@@ -190,7 +192,7 @@ kinetics(275, 1.041, 175, 60, 23.9)
 process folder makes one. This check covers the repository only; the live issue list was not searched.
 
 - [`pentaerythritol-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pentaerythritol-1)
-  can supply the polyol: about 0.35 of its 20 kt/a. Its grade has 3.6 wt% dipentaerythritol. The technical
+  can supply the polyol: the scale above needs about 0.35 kt/a, or 1.73 % of its 20 kt/a. Its grade has 3.6 wt% dipentaerythritol. The technical
   grade in [4] had about 12 %, which raises the share of heavier esters, so the effect on softening
   point is OPEN. The balance above treats the polyol as pure pentaerythritol.
 - [`glycerol-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/glycerol-1) feeds the glycerol variant.
