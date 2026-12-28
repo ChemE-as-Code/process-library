@@ -1,6 +1,6 @@
 # Photographic film and paper (silver halide materials)
 
-**First model proposed for [#1616](https://github.com/ChemE-as-Code/process-library/issues/1616)**: **colour negative film on a bought-in cellulose triacetate support**, from silver nitrate, potassium halides, gelatin and dispersed couplers to slit, perforated and packed film. The emulsion plant, the coating line with its dryer, converting, and the recovery of a silver concentrate from rinse water and scrap are inside. Casting the support is outside, but its solvent load is sized below. Resin-coated colour paper, black-and-white materials and polyester-based film are named variants.
+**First model proposed for [#1616](https://github.com/ChemE-as-Code/process-library/issues/1616)**: **colour negative film on a bought-in cellulose triacetate support**, from silver nitrate, potassium halides, gelatin and dispersed couplers to slit, perforated and packed film. The emulsion plant, the coating line with its dryer, converting, and the recovery of a silver-bearing ash from rinse water and coated scrap, which is burned on site with its base, are inside. Casting the support is outside, but its solvent load is sized below. Resin-coated colour paper, black-and-white materials and polyester-based film are named variants.
 
 This is an unreviewed brief. No process ID is reserved, maturity is unassessed, and product, capacity and boundary await agreement. Numbers in parentheses such as (1) point to the source register, which states the reuse basis of each source. US patents are cited by column and line. Values without a source are marked **ASSUMED** or left **OPEN**.
 
@@ -21,11 +21,13 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 | | Items |
 | --- | --- |
 | **In** | silver nitrate, potassium bromide and iodide, gelatin, dispersed couplers and other organics, hardener, black colloidal silver dispersion, subbed triacetate support, demineralised water, packaging |
-| **Inside** | solution make-up, precipitation, desalting, sensitisation, chill storage, remelting and conditioning, multilayer coating, chill setting, drying, slitting and perforating, packing, recovery of a silver-bearing sludge or ash from rinse water and scrap |
-| **Out** | packed film; nitrate-bearing permeate; desilvered rinse water; silver concentrate; film scrap base |
-| **Outside** | casting of the support; dye and coupler synthesis; gelatin manufacture; refining of the concentrate and its conversion to silver nitrate ([#798](https://github.com/ChemE-as-Code/process-library/issues/798)); exposure and all wet processing |
+| **Inside** | solution make-up, precipitation, desalting, sensitisation, chill storage, remelting and conditioning, multilayer coating, chill setting, drying, slitting and perforating, packing, settling of a silver sludge from rinse water, burning of that sludge and of the coated scrap with its base |
+| **Out** | packed film; nitrate-bearing permeate; desilvered rinse water; silver-bearing ash (the silver concentrate); furnace flue gas |
+| **Outside** | casting of the support; dye and coupler synthesis; gelatin manufacture; refining of the ash and its conversion to silver nitrate ([#798](https://github.com/ChemE-as-Code/process-library/issues/798)); exposure and all wet processing |
 
 **Why the support plant is outside.** It shares no chemical, solvent or recovery loop with the emulsion and coating plant. It is a solvent-casting plant that could serve other films, and its polymer is already the subject of [#731](https://github.com/ChemE-as-Code/process-library/issues/731). Including it would also hide the silver question behind a dichloromethane question: the solvent handled is about 14 times the mass of the dry coating (see [the support](#the-support-sized-but-outside)). The cost of this choice is that a cradle-to-gate result is incomplete until the support has its own producer.
+
+**Coated scrap is burned inside the boundary.** This is a choice for the first model, not a sourced plant practice. Scrap from coating starts, edges and converting goes to an on-site furnace with the triacetate still attached, together with the dried rinse-water sludge. The base is destroyed there, so neither coated scrap nor a stripped scrap base leaves the site: the silver leaves as ash to #798 and the rest as flue gas. Shipping unburned scrap to a refiner is an alternative that would move the furnace and its losses to #798.
 
 **Wet processing stays outside.** Developing, bleaching and fixing happen at another site, on the customer's schedule. The US effluent rule for photography covers that step only: 40 CFR 459 applies to developing or printing and not to manufacture (13).
 
@@ -38,6 +40,7 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 | Coating | Slide or curtain coating, several layers per pass | One layer per pass: more chilling, drying and handling |
 | Setting and drying | Chill, then conditioned air | Warm air with a low wet bulb, which sets and dries together (8); microwave pre-concentration (7) |
 | Rinse-water silver | Enzyme digestion, then acid settling | Centrifuging, which takes out only about 77 % (4) col 1, l. 13–15 |
+| Coated scrap | Burning on site with the base; ash to #798 | Shipping coated scrap to a refiner; a wet route that takes the silver off the film, as in (17), which would leave a film residue to dispose of |
 
 ## Blocks in manufacturing order
 
@@ -53,7 +56,8 @@ This is an unreviewed brief. No process ID is reserved, maturity is unassessed, 
 | 8 Drying | Constant-rate, then falling-rate. The wet film sits near the wet-bulb temperature, which must stay below the gel melting point | 15–45 °C, 10–50 % RH, 10–40 m³ of air per m² and minute, (7) col 3, l. 37–40; rate changes when the gelatin content passes 16–17 %, (10) col 4, l. 5–8 |
 | 9 Humidity conditioning | The web is brought to its winding moisture | 20–40 °C, 50–70 % RH, (7) col 3, l. 41–43 |
 | 10 Converting and packing | Slit, perforate, spool, pack, in the dark | **OPEN**: no open yield or power figure was found |
-| 11 Silver recovery | Protease at 50 °C and pH 8, acid to pH 3.5, settle 24 h, burn the sludge | 130 ppm in, under 1 ppm out, sludge at 23 % silver and 60 % gelatin on dry weight, (4) col 4, l. 17–39 |
+| 11a Rinse-water silver capture | Protease at 50 °C and pH 8, acid to pH 3.5, settle 24 h | 130 ppm in, under 1 ppm out, sludge at 23 % silver and 60 % gelatin on dry weight, (4) col 4, l. 17–39 |
+| 11b Burning | The sludge, as in (4), and the coated scrap with its base burn to a silver-bearing ash | **OPEN** for scrap: no furnace condition or ash assay was found |
 
 Blocks 2 to 10 run in the dark or under safelight. For a model that means batch emulsion making, storage between batches and the coater, and no visual inspection; it does not change the balance.
 
@@ -80,7 +84,7 @@ The silver-weighted mean iodide content is 4.15 mol%, so the halide is AgBr₀.�
 
 Precipitation, with x the iodide fraction: AgNO₃ + (1−x) KBr + x KI → AgBr₁₋ₓIₓ + KNO₃.
 
-**ASSUMED:** 10 % of the coated area is lost in coating starts, edges and converting, so 1111 m² is coated; 1 % of emulsion silver stays in kettles, pipes and membranes and is rinsed out; halide is charged at stoichiometry; washing removes 95 % of the potassium nitrate formed, the typical end point in (9) col 9, l. 26–29, and the other 5 % follows the emulsion, 1 % of it into rinse water and the rest into the coating; emulsions carry 78.6 g of gelatin per mole of silver, calculated from (5) col 17, l. 26–55; 98 % of the silver in rinse water and scrap reaches the concentrate; colloidal silver is bought as a dispersion. Atomic masses are from (12). Water, the support and the recovery reagents are kept out of this table.
+**ASSUMED:** 10 % of the coated area is lost in coating starts, edges and converting, so 1111 m² is coated; 1 % of emulsion silver stays in kettles, pipes and membranes and is rinsed out; halide is charged at stoichiometry; washing removes 95 % of the potassium nitrate formed, the typical end point in (9) col 9, l. 26–29, and the other 5 % follows the emulsion, 1 % of it into rinse water and the rest into the coating; emulsions carry 78.6 g of gelatin per mole of silver, calculated from (5) col 17, l. 26–55; silver recovery has two separate efficiencies, given under [Silver](#silver); colloidal silver is bought as a dispersion. Atomic masses are from (12). The table stops at the inlet of silver recovery, so rinse water and scrap appear before settling and burning. Water, the support, the recovery reagents, the ash and the flue gas are kept out of it.
 
 | Component | In, kg | Out, kg |
 | --- | ---: | ---: |
@@ -121,10 +125,22 @@ The coated salt is a consequence of the 95 % end point, not a measured film comp
 | Charged, nitrate plus colloidal | 8.381 | 100 % |
 | In finished film | 7.469 | 89.1 % |
 | In coated scrap | 0.830 | 9.9 % |
-| In rinse water | 0.082 | 1.0 % |
-| Recovered as concentrate, to #798 | 0.894 | 10.7 % |
-| Lost | 0.018 | 0.2 % |
-| **Net silver demand** | **7.487** | |
+| In rinse water, before capture | 0.0821 | 1.0 % |
+| of which settled into sludge | 0.0815 | 1.0 % |
+| of which left in the desilvered rinse water | 0.0006 | under 0.01 % |
+| Into the furnace, scrap plus sludge | 0.911 | 10.9 % |
+| Recovered in the ash, to #798 | 0.893 | 10.7 % |
+| Lost in the furnace | 0.018 | 0.2 % |
+| **Net silver demand**, charged less recovered | **7.488** | |
+
+The two recovery steps have their own efficiencies:
+
+| Step | Applied to | Efficiency | Basis |
+| --- | --- | ---: | --- |
+| Rinse-water capture, 11a | 82.1 g in rinse water | 99.2 % | **ASSUMED** to match the patent benchmark in (4): 130 ppm in and 1 ppm out, its upper limit, with the water volume unchanged. This leaves 0.6 g in the water |
+| Burning and ash collection, 11b | 911 g in scrap and sludge | 98 % | **ASSUMED**; no source. It loses 18.2 g, as fly ash or unrecovered residue |
+
+The rinse-water silver therefore reaches the ash at 97.2 % overall, and scrap silver at 98 %. The total loss is 18.9 g, nearly all of it at the furnace and not in the water. The 1 ppm outlet is one patent's result, not a measured performance of this plant.
 
 ### Water, web and air
 
@@ -142,9 +158,9 @@ The coated salt is a consequence of the 95 % end point, not a measured film comp
 
 ## What the balance shows
 
-- **Silver demand is set by the recipe; silver throughput is set by the scrap.** With recovery at 98 %, raising web waste from 5 % to 20 % lifts the silver charged from 7.94 to 9.43 kg but the net demand only from 7.48 to 7.51 kg. The waste rate therefore decides the working capital and the load on #798, not the footprint of the silver.
-- **The recovery yield matters more than the waste rate.** Dropping it from 98 % to 90 % raises the silver lost from 18 to 91 g, five times. It is the first silver number to source.
-- **Scrap, not wash water, carries the recoverable silver**: ten times as much under these assumptions. The rinse stream matters for its permit instead. Untreated it holds 82 g of silver; centrifuging at 77 % would leave 19 g and the enzyme route under 1 g.
+- **Silver demand is set by the recipe; silver throughput is set by the scrap.** With the two efficiencies above, raising web waste from 5 % to 20 % lifts the silver charged from 7.94 to 9.43 kg but the net demand only from 7.48 to 7.51 kg. The waste rate therefore decides the working capital and the load on #798, not the footprint of the silver.
+- **The furnace yield matters more than the waste rate.** Dropping it from 98 % to 90 % raises the total silver lost from 19 to 92 g, about five times. It is the first silver number to source.
+- **Scrap, not wash water, carries the recoverable silver**: ten times as much under these assumptions. The rinse stream matters for its permit instead. Untreated it holds 82 g of silver; centrifuging at 77 % would leave 19 g in the water, and the enzyme route 0.6 g if it reaches the patent benchmark. At a capture of only 98 % the water would carry 1.6 g, or 2.6 ppm. These are losses to water only; the furnace loss comes on top.
 - **The 1 % hold-up is a guess about size, not about place.** Three tests on one emulsion found 1485–1710 g of silver missing per batch, and about half of it was in one side of the ultrafiltration unit, (3) col 8, l. 17–52. The batch size is not stated, so no percentage follows. The same patent says yields are typically close to 100 %, col 2, l. 28–31.
 - **The permeate is a nitrate stream, not a silver stream.** Every mole of silver releases one mole of nitrate, 7.70 kg of KNO₃ in all. At 95 % removal 7.31 kg of it, or 1.01 kg of nitrogen, leaves in the permeate, and no recovery step in this boundary removes it. The other 0.38 kg stays with the emulsion and ends up almost entirely in the coating.
 - **Drying is an air-conditioning problem.** Evaporation needs only 0.48 GJ. Recirculating 59 t of air, cooling it from 27 °C to its 9 °C dew point and reheating it to 35 °C takes about 1.6 GJ of cooling and 1.6 GJ of heating before any heat recovery. The wet-bulb limit causes this, because hotter and wetter air would melt the gel. A desiccant or heat-pump loop is the first energy option to study.
@@ -186,8 +202,8 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | Demineralised water | at least 0.4 t, plus rinse | `demineralised-water-1` |
 | Cooling at or below 9 °C | about 1.6 GJ | `utility-chiller`, `utility-ice-water` |
 | Reheat | about 1.6 GJ before recovery | `utility-steam-ng-boiler` |
-| Desilvered effluent and permeate | 1.01 kg of nitrate N | `utility-wwtp`; check its nitrogen removal and its silver tolerance |
-| Scrap and sludge burning | 22 kg of coated scrap | `waste-incineration-1` is the nearest; it does not keep a silver-rich ash separate |
+| Desilvered rinse water and permeate | 1.01 kg of nitrate N | `utility-wwtp`; check its nitrogen removal and its silver tolerance |
+| Scrap and sludge burning, inside the boundary | 22 kg of coated scrap with its base, and about 0.35 kg of dry sludge at the 23 % silver of (4) | `waste-incineration-1` is the nearest; it does not keep a silver-rich ash separate |
 
 **Reusable operations the library lacks:** double-jet precipitation, diafiltration of a colloid, multilayer web coating, chill setting, and a web dryer with conditioned recirculating air. The last two would serve other coated webs too.
 
@@ -197,13 +213,15 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | --- | --- | --- |
 | Silver nitrate | Oxidiser, UN 1493, class 5.1, packing group II; reportable quantity 1 lb (0.454 kg) | (15) 49 CFR 172.101; 40 CFR 117.3 |
 | Silver in air | 0.01 mg/m³ as silver, metal and soluble compounds, 8 h | (15) 29 CFR 1910.1000, Table Z-1 |
-| Silver-bearing waste | Toxicity characteristic D011 at 5.0 mg/L in the leachate; test scrap and sludge | (15) 40 CFR 261.24 |
-| Rinse water | Silver, about 0.2 % gelatin and 0.1 % salt; acid settling, then neutralising before discharge | (4) col 3, l. 1–3 |
+| Silver-bearing waste | Toxicity characteristic D011 at 5.0 mg/L in the leachate; test the ash that leaves, and scrap or sludge if either is shipped instead | (15) 40 CFR 261.24 |
+| Rinse water, before capture | Silver, about 0.2 % gelatin and 0.1 % salt; acid settling, then neutralising before discharge | (4) col 3, l. 1–3 |
 | Permeate | Potassium nitrate, traces of ripeners and low-molecular gelatin | calculated; (3) col 3, l. 55–61 |
-| Coated scrap | Silver halide, gelatin and couplers on triacetate; burning it also burns the base | 22 kg per 1000 m², calculated |
+| Coated scrap | Silver halide, gelatin and couplers on triacetate. Burned on site with its base, so it is an internal stream and not an outlet | 22 kg per 1000 m², of which 18 kg is base; calculated |
+| Furnace ash | Carries the recovered silver to #798 | 0.893 kg of silver per 1000 m², calculated |
+| Furnace flue gas | Up to 0.68 kg of bromine and iodine from the silver halide, silver-bearing dust, nitrogen oxides, and phosphorus oxides if the base holds triphenyl phosphate. Gas cleaning and its permit are **OPEN** | calculated, per 1000 m²; (11) for the plasticiser |
 | Dichloromethane, support plant | OSHA limit 25 ppm over 8 h and 125 ppm over 15 min. EPA found an unreasonable risk for triacetate film production | (15) 29 CFR 1910.1052; (16) p. 497 |
 
-**Not assessed:** process safety of the emulsion plant, including the ammoniacal variant and silver nitrate in contact with gelatin and organics; toxicity of the dyes, couplers and hardener; environmental fate of the discharged silver.
+**Not assessed:** process safety of the emulsion plant, including the ammoniacal variant and silver nitrate in contact with gelatin and organics; toxicity of the dyes, couplers and hardener; environmental fate of the discharged silver; combustion safety and emission rules of the scrap furnace.
 
 **Dichloromethane needs a legal check before a US support plant is modelled.** 40 CFR 751.107 bans every industrial use that 751.109(a) does not list, after 28 April 2026. The list includes plastic and rubber products manufacturing, which is where the EPA evaluation files triacetate film, but it does not name film. Our reading is that casting continues under the workplace programme with its 2 ppm limit; that is **OPEN** until someone confirms it.
 
@@ -212,7 +230,8 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 | Number | Why it is weak | What would fix it |
 | --- | --- | --- |
 | Web waste, 10 % | **ASSUMED**; drives silver throughput and support use | A plant yield, or a converting layout with edge trim |
-| Silver recovery, 98 % | **ASSUMED**; one patent claims about 99 % from litho film, (17) col 7, l. 19–23, but by a wet route on other scrap | A refiner's assay balance on unprocessed scrap |
+| Furnace silver yield, 98 % | **ASSUMED**; one patent claims about 99 % from litho film, (17) col 7, l. 19–23, but by a wet route on other scrap | An assay balance on burned, unprocessed scrap |
+| Rinse-water capture, 99.2 % | **ASSUMED** from one patent example at its 1 ppm limit; it sets the silver in the water but hardly moves the total loss | Silver assays of a plant's settled rinse water |
 | Emulsion hold-up, 1 % | **ASSUMED**; the location is sourced, the size is not | A batch size for (3) |
 | Gelatin in the coating liquid, 8 wt% | **ASSUMED** inside a range given for one layer only | Wet laydowns of a full film recipe |
 | Drying-air approach, 50 % | **ASSUMED**; the air flow scales with it | A dryer zone balance |
@@ -224,14 +243,14 @@ The emulsion plant, coater and dryer are the same units with silver chloride emu
 1. Is colour negative film the right reference, or should the larger-area product, colour paper, come first?
 2. Does the support stay outside? If not, film casting should be its own entry with this one as a customer.
 3. How many coating passes does a 14-layer film need, and how is the dryer split between them?
-4. Does the site burn scrap itself or ship it to a refiner? That moves the silver boundary with #798.
+4. This brief burns scrap on site. Do real plants do so, or do they ship it to a refiner? Shipping would move the furnace, its flue gas and its silver loss to #798.
 5. Is the permeate treated on site for nitrate, and does the coagulation route change its volume much?
 6. What are the electricity use of fans, chillers and clean-room air? No open metered value was found.
 7. What are the capacity and location of the plant?
 
 ## Next deliverable
 
-A block flow diagram with a component balance on silver, gelatin, nitrate and water, with the silver concentrate and the nitrate permeate shown as separate outlets. Agree the reference product, the support boundary and the capacity first. A balanced PFD should wait for a sourced dryer basis and a web yield. No 3D step follows from this brief.
+A block flow diagram with a component balance on silver, gelatin, nitrate and water, with the silver-bearing ash, the furnace flue gas, the desilvered rinse water and the nitrate permeate shown as separate outlets. Agree the reference product, the support boundary and the capacity first. A balanced PFD should wait for a sourced dryer basis and a web yield. No 3D step follows from this brief.
 
 ## Source register
 
