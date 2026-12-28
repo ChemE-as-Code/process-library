@@ -202,7 +202,7 @@ Making the cyclohexylamine takes about another 365 kg of aniline, at the 0.972 k
 - **MBT** was classed by IARC as probably carcinogenic to humans (Group 2A), partly from bladder cancer in chemical plant workers [12].
 - **CBS** can cause skin sensitisation and is very toxic to aquatic life [1, §1.4.1]. Its report proposes 2 mg/m³ as the reference for a workplace limit [1, §0]. Dust in production reached 7.6 mg/m³ in one campaign [1, Table 4.1].
 - **Dust explosion.** No explosion data were read for CBS or MBT. They are organic powders, so test data are needed before the dryer and filters are designed.
-- **Releases.** Three EU sites together reported below 555 kg/a of CBS to water and below 927 kg/a to air [1, §3.1.2.1]. Against 16 101 t/a that is below 0.034 and 0.058 kg per tonne. A later passage of the same report gives less than 121 kg/a to water, so use these as upper bounds.
+- **Releases.** Three EU sites together reported below 555 kg/a of CBS to water and below 927 kg/a to air [1, §3.1.2.1]. Against 16 101 t/a that is below 0.035 and 0.058 kg per tonne (rounded up). A later passage of the same report gives less than 121 kg/a to water, so use these as upper bounds.
 - **Degradation.** Dissolved CBS hydrolyses with a half-life of 12.5 h, mainly to benzothiazole [1, §3.1]. Wastewater analysis must therefore cover the breakdown products too.
 
 ## Starting points for a model
