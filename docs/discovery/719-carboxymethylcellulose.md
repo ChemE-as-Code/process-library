@@ -27,7 +27,7 @@ All routes share the same chemistry, a Williamson etherification. The main yield
 | Slurry in aqueous isopropanol | Used in many industrial cases because it needs less alkali and uses the etherifying agent better than aqueous processes (2, col. 1 l. 24–33). Two patents give complete recipes (1, 2) | **Selected**: the best open mass data, for both grades |
 | Slurry in aqueous ethanol | Ethanol is named as a suitable solvent (2, col. 3 l. 24–27), without an example | Variant. It would need its own yield, wash and azeotrope data |
 | Slurry in aqueous acetone | A patent flowsheet with a separator, dryer and acetone recovery column (7) | Comparison for the recovery section |
-| Dry process in a tumbling drum, dough mixer or kneader | Caustic and acid are sprayed on milled cellulose without alcohol. Total time 3 to 8 h; 67% and 75% of the acid reached the cellulose at DS 0.72 and 0.8 in batches (3, col. 6 l. 7–15 and 45–49). A continuous drum gave at least 50% (3, col. 7 l. 54–64) | Variant for technical grade: no solvent loop, but 5.5–11.9% insolubles in the product |
+| Dry process in a tumbling drum, dough mixer or kneader | Caustic and acid are sprayed on milled cellulose without alcohol. Total time 3 to 8 h (3, col. 2 l. 24–27); 67% and 75% of the acid reached the cellulose at DS 0.72 and 0.8 in batches (3, col. 6 l. 7–15 and 45–49). A continuous drum gave at least 50% (3, col. 7 l. 54–64) | Variant for technical grade: no solvent loop, but 5.5–11.9% insolubles in the product |
 | Steeping, pressing and shredding | The older aqueous route (1, col. 2 l. 3–7) | Out of scope |
 
 ## Overlap with the library
@@ -163,7 +163,7 @@ A block flow diagram with the alcohol loop, and a component balance that closes 
 
 1. Lowell, Nevins, Reid and Walter (NL Industries), [US 4,401,813, Process for preparing alkali metal salt of carboxymethyl cellulose](https://patents.google.com/patent/US4401813A/en), 1983. Description and examples 1A and 1B read in the scan's text. Reuse: see the patent note.
 2. Omiya (Daicel), [US 4,426,518, Process for producing an alkali salt of a carboxymethylcellulose ether](https://patents.google.com/patent/US4426518A/en), 1984. Description, example 1, comparative example 1 and Table 1 read in the scan. Reuse: see the patent note.
-3. Waldeck (Wyandotte Chemicals), [US 2,510,355, Manufacture of carboxymethylcellulose](https://patents.google.com/patent/US2510355A/en), 1950. Examples 1 and 2 and the continuous process read in the scan; total time from col. 2. Reuse: see the patent note.
+3. Waldeck (Wyandotte Chemicals), [US 2,510,355, Manufacture of carboxymethylcellulose](https://patents.google.com/patent/US2510355A/en), 1950. Examples 1 and 2 and the continuous process read in the scan. Reuse: see the patent note.
 4. European Commission, [Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj), Annex, entry E 466. Text as published in 2012, read in an Internet Archive copy; later amendments were not checked. Reuse with acknowledgement under [Commission Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj).
 5. US Food and Drug Administration, [21 CFR 182.1745, Sodium carboxymethylcellulose](https://www.ecfr.gov/current/title-21/section-182.1745), 2023 edition read. US federal regulation, public domain.
 6. C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, `chemicals.elements.periodic_table`. [MIT licence](https://github.com/CalebBell/chemicals/blob/master/LICENSE.txt).
