@@ -11,9 +11,27 @@ outside scope. Per anhydroglucose unit (AGU), the historical sample in [2]
 has **ethyl DS 0.8** (ethyl groups) and **hydroxyethyl MS 0.8** (incorporated
 ethylene oxide units, including any chain extension). Its cloud point was
 63 °C and its 1% aqueous viscosity was 40 mPa·s at 20 °C and 7.31 s⁻¹.
-These are sample benchmarks. Obtain release tolerances, moisture, residual
-salt and particle size limits before defining a saleable tonne. The current
-E 230 X grade [3] has a different designation and viscosity test.
+These values describe the historical sample only.
+
+### Saleable product specification
+
+Nouryon specifies the following limits for the current **E 230 X** grade [3].
+
+- Water and residual salt must each be at most 5% by mass.
+- At least 98% of the powder must pass a 425 µm sieve.
+- A 2% solution at 20 °C must have a Brookfield LV viscosity of
+  260–360 mPa·s.
+
+Applying these limits to the E230 G type target is **ASSUMED** pending
+verification. The historical viscosity measurement used a different
+concentration and test method.
+
+**ASSUMED** at both maxima, with no other constituents, one saleable
+tonne contains 900 kg dry, salt-free EHEC, 50 kg water and 50 kg salt.
+One dry, salt-free tonne therefore corresponds to 1,000 / 0.90 ≈ 1,111 kg
+of saleable powder.
+
+### Manufacturing evidence
 
 Nouryon confirms commercial solvent-free EHEC manufacture [1]. The public
 sources do not tie that process to the historical sample or disclose its
@@ -79,6 +97,8 @@ were found to quantify them.
 
 ## OPEN before modelling
 
+- Obtain release tolerances for ethyl DS and hydroxyethyl MS. Verify
+  whether the E 230 X limits [3] apply to the E230 G type target.
 - Measure reagent efficiencies, side products, recycle losses and excess
   caustic. Identify neutralising acid and resulting additional salt.
 - Establish wash-water rate, dissolved salt load, polymer loss and cake
@@ -94,7 +114,7 @@ were found to quantify them.
 2. [EP 0558586 B1, p. 7](https://data.epo.org/publication-server/rest/v1.2/publication-dates/19970108/patents/EP0558586NWB1/document.pdf#page=7).
    Historical grade and test conditions, published patent, no open licence assumed.
 3. [Nouryon, E 230 X data sheet](https://www.nouryon.com/globalassets/inriver/resources/pds-bermocoll-e-230-x-en.pdf).
-   Grade distinction, proprietary data sheet, facts only.
+   Current E 230 X specification, proprietary data sheet, facts only.
 4. [EP 2268674 A1](https://patents.google.com/patent/EP2268674A1/en)
    and [DK 2268674 T3, paragraph 0059](https://patents.google.com/patent/DK2268674T3/en).
    Feed and charging precedent, published patent family, no open licence assumed.
