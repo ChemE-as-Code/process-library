@@ -39,11 +39,11 @@ Pale malt is the reference product. Coloured, roasted and peated malts need hott
 
 | Step | Reference value | Source |
 | --- | --- | --- |
-| Steeping | Water at 19 °C: 8.5 h wet, 12 h dry, 6 h wet | Control batches in [4], col. 11–12 |
+| Steeping | Water at 19 °C: 8.5 h wet, 12 h dry, 6 h wet | Control batches in [4]: times col. 12, l. 37–39; temperature col. 12, l. 2–3, with l. 39–40 stating that the controls used the same |
 | | 45% moisture at steep-out | [5], §2, about 45%. The EU range is 30–50% [2, p. 652]. |
 | Germination | 5 days at 18 °C | Time **ASSUMED** within 96–200 h [2, p. 652]. Temperature from the generic step description in [1], §3.2.2. |
 | | 40% moisture at the end (range 39–42%) | [1], Table 4 |
-| Kilning, first stage | Air at about 60 °C until the malt reaches 12% moisture | [6], col. 3. EU guidance starts at about 50 °C [2, p. 653]. |
+| Kilning, first stage | Air at about 60 °C until the malt reaches 12% moisture | [6], col. 3, l. 3–5. EU guidance starts at about 50 °C [2, p. 653]. |
 | Kilning, curing | Air at 82 °C | **ASSUMED** within 70–85 °C for pale malt [2, p. 653] |
 | | 4.6% moisture at the end (range 4.0–5.0%) | [1], Table 4 |
 | Kilning time | 16–48 h, depending on the kiln | [2, p. 653] |
@@ -121,12 +121,12 @@ Steep-out water is calculated forwards from the barley, and green malt water bac
 | Source | Barley per t malt, kg | Comment |
 | --- | ---: | --- |
 | Base case, plant C | 1,169 | Cleaned barley |
-| Two control batches of about 100 t [4, col. 13] | 1,161 and 1,166 | *Calculated* from yields of 86.1% and 85.8% on steeped barley. Malt moisture 4.7–4.8%. |
+| Two control batches of about 100 t [4] | 1,161 and 1,166 | *Calculated* from yields of 86.1% and 85.8% on steeped barley (col. 13, l. 17). Malt moisture 4.7–4.8% (col. 12, l. 64). Batch size *calculated* from the total and specific water use (col. 13, l. 8–9). |
 | Danish malthouse, 2005–2009 [1, Table 2] | 1,180–1,240 | Whether this is before or after cleaning is not stated |
 | Great Britain, trade association figure [1, Table 2] | 1,300 | Whether this is before or after cleaning is not stated |
 | US plants, 1970s average [8, Fig. 7] | 1,227 | *Calculated* from 815 kg of malt per 1,000 kg of barley |
 
-The industrial batches in [4] support the base case inlet to within 1%. The older US average supports the high-loss case. The British figure lies above every case here, even plant C's uncleaned barley at 1,241 kg. It also gives 54 kg of by-products per tonne of malt (*calculated*), between our 41 kg and plant C's 77 kg.
+The industrial batches in [4] (col. 13, l. 17) support the base case inlet to within 1%. The older US average supports the high-loss case. The British figure lies above every case here, even plant C's uncleaned barley at 1,241 kg. It also gives 54 kg of by-products per tonne of malt (*calculated*), between our 41 kg and plant C's 77 kg.
 
 A US patent from 1964 gives higher ranges: respiration 5–8% and rootlets 3–5% of the barley weight, with about 1% lost in steeping [9, col. 1, l. 19–36]. Its respiration range would widen the residual.
 
@@ -138,9 +138,9 @@ A US patent from 1964 gives higher ranges: respiration 5–8% and rootlets 3–5
 | Held by the grain after steeping | 0.69 | Balance above |
 | **To drain** | **2.69** | *Calculated*. Assumes all other intake is drained, with no cooling tower loss (**ASSUMED**). |
 
-One immersion takes 1.0–1.3 m³ per tonne of barley [4, col. 2]. Two immersions therefore need 2.3–3.0 m³ per tonne of malt (*calculated*), which leaves 0.3–1.0 m³ for grain transfer, humidifying and cleaning. EU guidance allows for up to three changes of steep water [2, p. 652].
+One immersion takes 1.0–1.3 m³ per tonne of barley [4, col. 1, l. 58–59]. Two immersions therefore need 2.3–3.0 m³ per tonne of malt (*calculated*), which leaves 0.3–1.0 m³ for grain transfer, humidifying and cleaning. EU guidance allows for up to three changes of steep water [2, p. 652].
 
-Other plants range widely: 1.75–2.59 m³/t in Denmark, 5.18 in Great Britain and 6.8 in China [1, Table 2]. The control batches in [4] used 3.35 and 3.8 m³ per tonne of grain, or 3.9 and 4.4 m³ per tonne of malt (*calculated*). Reusing steep water between tanks cut this to 2.52–2.70 m³ per tonne of grain [4, col. 13].
+Other plants range widely: 1.75–2.59 m³/t in Denmark, 5.18 in Great Britain and 6.8 in China [1, Table 2]. The control batches in [4] used 3.35 and 3.8 m³ per tonne of grain (col. 13, l. 8–9), or 3.9 and 4.4 m³ per tonne of malt (*calculated*). Reusing steep water between tanks cut this to 2.52–2.70 m³ per tonne of grain [4, col. 13, l. 4–7].
 
 **Effluent load:** about 5.9 kg BOD₅ per tonne of malt, *calculated* from the 1970s US average of 5.02 kg per tonne of barley [8, Fig. 7]. In 2.69 m³ this is 2.2 g/L. The US plants discharged 7.32 m³ per tonne of barley [8, Fig. 7], so their average was only about 0.7 g/L (*calculated*). Whether the old load holds at today's lower water use is **OPEN**. The first steep is the strongest, at up to 2,800 mg/L, against 900 mg/L in a fourth [8, p. 27]. Current COD, nitrogen and phosphorus loads are **OPEN**.
 
@@ -161,10 +161,10 @@ The rest covers warm exhaust air, heating the malt, boiler and wall losses. The 
 
 **The base case is treated as a kiln with heat recovery (ASSUMED).** Plant C does not state this. Its figure matches the patent values below only for kilns that recover exhaust heat. No further recovery credit may be taken on top of it.
 
-| Kiln type [6, col. 1–2] | Without heat recovery, MJ/t | With heat recovery, MJ/t |
+| Kiln type [6] | Without heat recovery, MJ/t | With heat recovery, MJ/t |
 | --- | ---: | ---: |
-| Single floor | 3,800 | 2,500 |
-| Double floor | 3,000 | 2,100 |
+| Single floor (col. 1, l. 60–63) | 3,800 | 2,500 |
+| Double floor (col. 2, l. 30–33) | 3,000 | 2,100 |
 
 These are general figures from a patent of 1991, so use them only as a check.
 
@@ -262,9 +262,9 @@ All sources were accessed on 2026-12-28. Facts are restated in our own form. No 
 | 1 | [Moresi and Cimini, Sustainability 17, 5077 (2025)](https://www.mdpi.com/2071-1050/17/11/5077), §§2–4, Tables 1–4 | Article text. Its loss ranges and foreign plant data are cited there from other works, which were not read. | CC BY 4.0 |
 | 2 | [Giner Santonja et al., BAT Reference Document for the Food, Drink and Milk Industries (2019)](https://web.archive.org/web/20230111042609/https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-01/JRC118627_FDM_Bref_2019_published.pdf), EUR 29978 EN, archived copy, §16.9, pp. 652–653, and Table 17.7, p. 675 | Those pages | © European Union 2019, free reuse with acknowledgement under Decision 2011/833/EU |
 | 3 | [European Commission, Reference Document on BAT in the Food, Drink and Milk Industries (August 2006)](https://web.archive.org/web/20230111152344/https://eippcb.jrc.ec.europa.eu/sites/default/files/2020-03/superseded_fdm_bref_0806.pdf), archived copy, pp. 105–106 and 142 | Those pages. Superseded by source 2, used only where that is silent. | Commission document. Decision 2011/833/EU allows reuse with acknowledgement. The document itself states no terms, so facts only |
-| 4 | [US 11,459,532 B2, Malting process with steep water circulation](https://patents.google.com/patent/US11459532B2/en), col. 2 and 11–13 | Background and examples | US patent, text typically free of copyright under the USPTO terms of use, facts only |
+| 4 | [US 11,459,532 B2, Malting process for steeping grain comprising a water circulation step](https://patents.google.com/patent/US11459532B2/en), col. 1, l. 58–59; col. 12, l. 2–3, 37–40 and 64; col. 13, l. 4–9 and 17 | Background and examples. Lines counted on the page images of the granted patent. | US patent, text typically free of copyright under the USPTO terms of use, facts only |
 | 5 | [Neylon et al., Fermentation 6, 117 (2020)](https://www.mdpi.com/2311-5637/6/4/117), malting, by-product and rootlet composition sections | Those sections | CC BY 4.0 |
-| 6 | [US 4,982,511, Process and apparatus for kiln-drying malt](https://patents.google.com/patent/US4982511A/en), col. 1–3 | Background section | US patent, text typically free of copyright under the USPTO terms of use, facts only |
+| 6 | [US 4,982,511, Process and apparatus for kiln-drying malt](https://patents.google.com/patent/US4982511A/en), col. 1, l. 60–63; col. 2, l. 30–33; col. 3, l. 3–5 | Background section. Lines counted on the page images of the granted patent. | US patent, text typically free of copyright under the USPTO terms of use, facts only |
 | 7 | [Boortmalt home page](https://www.boortmalt.com/) | Capacity statement only | Company copyright, used for scale only |
 | 8 | [Joyce et al., State of the Art: Wastewater Management in the Beverage Industry, EPA-600/2-77-048 (1977)](https://www.osti.gov/servlets/purl/7220934), Section IV, pp. 23–36 | That section. Its survey data are about 50 years old. | US government report by EPA staff, public domain |
 | 9 | [US 3,134,724, Malting process](https://patents.google.com/patent/US3134724A/en), col. 1 | Column 1, from the page image. The online text drops the hyphens in both loss ranges. | US patent, text typically free of copyright under the USPTO terms of use, facts only |
