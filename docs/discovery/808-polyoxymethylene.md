@@ -198,6 +198,7 @@ One input is changed at a time.
 
     From 1.0 to 4.0, the table asks for monitoring and records of equipment operating parameters. The TRE of
     this vent is **OPEN**.
+
 - **In the product:** pellets from [1, Example 16] gave off 3.1 µg/g in a moulded-plate test. That is a
   test result, not a use-phase emission factor.
 - **Hazard:** formaldehyde is a confirmed human carcinogen and explosive at 7–73 vol% in air [11]. Unstable
