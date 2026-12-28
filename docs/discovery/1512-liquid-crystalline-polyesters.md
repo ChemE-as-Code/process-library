@@ -129,7 +129,10 @@ End groups are neglected.
 
 The balance assumes full conversion and no side reactions. The last output is found by difference, so closure proves the arithmetic only. Potassium acetate is about 80 g/t, taken from Run 1.
 
-**Side reactions left out.** Acetyl end groups lose ketene, and HBA loses carbon dioxide to give phenol [5]. For scale, each 1 % of HBA decarboxylated would give 5.1 kg of phenol and 2.4 kg of carbon dioxide per tonne. Each 1 % of acetyl ends lost would give 3.1 kg of ketene. The real extents are OPEN.
+**Side reactions left out.** Acetyl end groups lose ketene, and HBA loses carbon dioxide to give phenol [5]. The real extents are OPEN. Two sensitivities show the scale, both on the stoichiometric table above:
+
+- **Decarboxylation:** 1 % of the HBA charged (0.0546 of 5.463 kmol/t) would give 5.1 kg of phenol and 2.4 kg of carbon dioxide per tonne.
+- **Ketene:** 1 % of all acetylated monomer units (0.0748 of 7.484 kmol/t, one acetyl group per repeat unit) would give 3.1 kg of ketene per tonne. This basis is **not** the acetyl end groups of the polymer. Those are far fewer once chains have grown, and they depend on chain length and on the share of ends still acetylated. Ketene from end groups therefore stays OPEN until end-group data are found.
 
 **Anhydride use, kg per tonne of pellets:**
 
@@ -183,7 +186,8 @@ Patents recommend 1.0 to 1.1, and up to 1.2. Below 1.0, unreacted monomer can su
 4. Composition of the distillate, and proof that the acid can be reused.
 5. Handling of the melt above 300 °C: materials, valve plugging and residence time.
 6. Solid-state data at scale for the biphenol variant: particle size, gas flow and sticking temperature.
-7. All utilities, and the fate of the 5 % of polymer not recovered.
+7. End-group data (chain length and acetyl share), needed to estimate ketene.
+8. All utilities, and the fate of the 5 % of polymer not recovered.
 
 **Questions for the reviewer**
 
