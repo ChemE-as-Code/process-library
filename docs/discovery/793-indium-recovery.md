@@ -6,7 +6,7 @@
 
 - **It is a side stream of a zinc circuit.** About 3.9 t of dry oxide, carrying about 1.9 t of zinc, passes through for each kilogram of indium.
 - **The best open balance does not close.** The source reports a 76% yield, but its own stream table puts 65% of the indium in the product liquor and leaves 15% unlocated.
-- **The allocation rule decides the footprint.** The shared burden given to indium changes by a factor of about 120 between mass and economic allocation.
+- **The allocation rule decides the footprint.** Indium takes about 0.06% of the shared burden by mass and 6.4% by economic value, a factor of about 114.
 
 ## Boundary
 
@@ -146,8 +146,8 @@ Solids are scaled from S1, Attachment 2, per kg In in ingot.
 | Sulfide concentrate, dry | 293 kg | Scaled. Most returns as 338 kg of lead–zinc sulfide solids |
 | Lime | 53 kg | Scaled, step 9 only. Lime type not stated |
 | Zinc scrap and powder | 99 kg or 22 kg | **OPEN.** The attachment prints 186 kg/h wet and 41 kg/h dry at 0% water. Stoichiometry for indium alone needs 0.85 kg (*calculated*) |
-| Hydrochloric acid, as HCl | 2.3–5.3 kg | *Calculated*, see the check below |
-| Aluminium | 0.23–0.56 kg | *Calculated*. Lower value: Al + In³⁺ → In + Al³⁺. Upper value: all free acid in the strip liquor is also consumed |
+| Hydrochloric acid, as HCl | 2.3 or 5.4 kg | *Calculated* for the two strip cases, see the check below |
+| Aluminium | 0.24–1.32 kg | *Calculated*. Lower value: Al + In³⁺ → In + Al³⁺. Upper value: all free acid in the strip liquor is also consumed, at the stated phase ratios. With the 97 g/L liquor the upper value is 0.57 kg |
 | Sulfuric acid | **OPEN** | Leach strengths are given, make-up is not. Spent zinc electrolyte may supply it |
 | Extractant and kerosene losses, NaOH, NH₄Cl, water | **OPEN** | Not in S1 |
 | Lead solids, dry | 1,061 kg | Scaled: 553 + 51 + 458 kg from steps 1, 2 and 4 |
@@ -156,7 +156,14 @@ Solids are scaled from S1, Attachment 2, per kg In in ingot.
 | Heat for step 6 | about 146 kWh | *Calculated* for 4.56 m³ heated by 27.5 K, the difference of the midpoints of steps 5 and 6. **ASSUMED** water properties and no heat recovery |
 | All other heat, all electricity | **OPEN** | No open plant data found |
 
-**Solvent extraction check (*calculated*).** Example 1 pairs a 1.85 g/L feed with a 93 g/L strip liquor ([0061], [0062]), a concentration factor of 50. The stated phase ratios give only 7.5 × 3 = 22.5, or 42 g/L. The strip acid may be recirculated, but S1 does not say so. The HCl range covers both cases: 10.3 L of 6 M acid per kg In at 97 g/L, or 24.0 L at the stated ratios. The organic would carry 13.9 g/L In. In S8, 20% D2EHPA held at most 11.9 g/L (col. 4, Example 2), so loading at 25% needs an isotherm test.
+**Solvent extraction check (*calculated*).** Example 1 pairs a 1.85 g/L feed with a 93 g/L strip liquor ([0061], [0062]), a concentration factor of 50. The stated phase ratios give only 7.5 × 3 = 22.5, or 42 g/L. The strip acid may be recirculated, but S1 does not say so. The reagent table covers both cases. The organic would carry 13.9 g/L In. In S8, 20% D2EHPA held at most 11.9 g/L (col. 4, Example 2), so loading at 25% needs an isotherm test.
+
+**Strip acid and aluminium (*calculated*).** Per kg In in ingot, 1.0206 kg of indium reaches the strip liquor. Aluminium first replaces the indium (0.24 kg in both cases), then can dissolve in the free acid as Al + 3 H⁺ → Al³⁺ + 1.5 H₂. The upper bound assumes that all HCl ends as AlCl₃, one mole of aluminium per three of HCl:
+
+| Strip case | 6 M HCl | HCl | Aluminium, upper bound |
+| --- | ---: | ---: | ---: |
+| 97 g/L In, as in Example 2 ([0068]) | 10.5 L | 2.30 kg | 0.57 kg |
+| 42 g/L In, at the stated phase ratios | 24.5 L | 5.36 kg | **1.32 kg** |
 
 **Electrorefining option.** S1 gives 0.02–0.03 A/m² ([0054]). Indium needs 700 Ah/kg, so the reference 1.88 kg/h would need over 40,000 m² of cathode (*calculated*). The unit is probably wrong. Another patent gives 15–25 A/m² at 0.12–0.18 V (S11), which means 53–88 m² and 0.08–0.13 kWh/kg at 100% current efficiency. Rectifier losses, pumping and real efficiency are **OPEN**.
 
@@ -176,19 +183,27 @@ Apply [system model §2](../system-model.md#2-multi-functionality).
 2. **Shared part.** Steps 1–3 yield zinc sulfate solution, lead solids and the indium pre-concentrate. No clear physical relationship was found, so §2 step 3 applies.
 3. **The rule as written gives mass allocation.** Indium is far below 1% of the output mass, so it does not enter the price test. Zinc and lead remain, with a price ratio of 1.4, below the threshold of 5.
 
-*Calculated* on contained metal at the midpoint assays, taking all metal in the oxide as output. The 2025 prices are 370 USD/kg In, 149 ¢/lb Zn and 106 ¢/lb Pb (S3, pp. 98, 212 and 114):
+*Calculated* on **contained metal leaving step 3**, the split between the shared and the indium-only steps. The basis is 1 kg of indium in ingot:
+
+- **Oxide.** Steps 1–3 take 3,818 kg of the 3,905 kg. The other 87 kg neutralises step 5, so its burden goes to indium in full.
+- **Indium.** The pre-concentrate holds 1.429 kg (2.6859 kg/h in S1, Attachment 2, scaled by 0.5321). The 1 kg in the ingot is not used here, because the later losses occur after the split.
+- **Zinc and lead.** 1,852 kg and 687 kg at the midpoint assays. S1 does not split them over the outlets, so all of both is **ASSUMED** to be co-product, including the lead that leaves only at step 4.
+
+The 2025 prices are 370 USD/kg In, 149 ¢/lb Zn and 106 ¢/lb Pb (S3, pp. 98, 212 and 114):
 
 | Method | Indium share of shared burden |
 | --- | ---: |
-| Mass, the rule as written | 0.038% |
-| Economic, sensitivity | 4.5% |
+| Mass, the rule as written | 0.056% |
+| Economic, sensitivity | 6.4% |
+
+Counting all 1.527 kg of indium in the shared oxide, as is done for zinc and lead, gives 0.060% and 6.8%. The factor between the methods stays at about 114.
 
 Refined metal prices overstate the value of metal in solution or in residue, for all three metals. Prices at the split are **OPEN**. Keep mass allocation unless a maintainer records a `deviation`.
 
 **Returned and leaving streams**
 
 - **Zinc sulfate and zinc–ferrous solutions** return to the zinc plant. Zinc and iron in them are a transfer, not waste and not a credit. Indium in them may come back through the leach residue and the kiln. The balance gives no credit for it.
-- **Lead solids** go to a lead smelter if one accepts them. They are a co-product of steps 1–3. The solid from step 4 is over 50% lead (S1, [0025]). Without a buyer they need treatment, with the burden kept here.
+- **Lead solids** go to a lead smelter if one accepts them. The solids from steps 1 and 2 are a co-product of the shared part. The solid from step 4 is over 50% lead (S1, [0025]). It leaves after the split, but its lead is counted as co-product in the shares above. Without a buyer they need treatment, with the burden kept here.
 - **Lead–zinc sulfide solids** go back to the roaster, **ASSUMED**.
 - **Copper–arsenic solid, gypsum and effluent** stay with this process as wastes until an outlet is documented ([§3](../system-model.md#3-wastes-recyclables-and-energy-recovery)).
 - **Waelz oxide** is an intermediate of the zinc plant, not a waste. It does not enter free of burden.
