@@ -34,12 +34,26 @@ read, not that no record exists. Page numbers are those printed on the page;
 | Plant and operator | Location | Fuel product | Commissioning and status | Actual reported output |
 | --- | --- | --- | --- | --- |
 | **Integrated Algal Biorefinery** ("Green Crude Farm"), Sapphire Energy | Ponds near Columbus, New Mexico. Conversion about 95 miles away in Las Cruces [1, p. 1]. | "Green Crude", an intermediate that a refinery must still upgrade [2, slide 11] | First ponds in March 2012, first harvest on 18 June 2012, conversion unit on line in October 2012 [1, pp. 2–3]. Cultivation ended in November 2014 [1, cover]. The next phase was not built within the project: its capital need was above budget and more R&D was needed [2, slide 14]. | **524 t dry biomass and 2,587 US gal of Green Crude**, June 2012 to November 2014 [1, p. 1] |
-| **Integrated Biorefinery**, Algenol | Fort Myers, Florida [4, slide 5]. The 2010 inventory still listed Freeport, Texas [6, slide 25]. | Ethanol released by modified cyanobacteria; crude oil from the spent biomass as a second product [4, slides 5, 10] | A 4,000-reactor block had run for more than 500 days by March 2015. A 2-acre module was close to completion [4, slide 10]. The later project reported in [5] made biomass for crude oil, not ethanol. | **Total ethanol volume not published.** The slides give rates per area and capacities only [4, slides 5, 13]. |
-| **24,000 L photobioreactor module**, Algenol | Fort Myers, Florida [5, p. 2] | None made on site at module scale. Biomass samples were liquefied in partner laboratories [5, p. 92]. | Ran for over a year within the 2016–2020 project [5, pp. 2, 82] | **No fuel volume.** The headline of 4,100 gal per acre and year is a projection (see below). |
+| **Integrated Biorefinery**, Algenol | Fort Myers, Florida [4, slide 5]. The 2010 inventory still listed Freeport, Texas [6, slide 25]. | Ethanol released by modified cyanobacteria; crude oil from the spent biomass as a second product [4, slides 5, 10] | A 4,000-reactor block had run for more than 500 days by March 2015. A 2-acre module was close to completion [4, slide 10]. The later project [5] studied crude oil from whole biomass instead of ethanol, but only in laboratory liquefaction tests. Its largest module grew spirulina for a food colorant (see below the table). | **Total ethanol volume not published.** The slides give rates per area and capacities only [4, slides 5, 13]. |
 | **Solazyme Integrated Biorefinery**, Solazyme | Peoria, Illinois. Moved from Riverside, Pennsylvania [7, p. 15]. | Algal oil, converted elsewhere to biodiesel and renewable diesel [7, pp. 6, 11] | First sucrose run completed in December 2012 [7, p. 15]. Nine campaigns on sucrose and one on cellulosic sugar [7, p. 6]. | **Volume not published.** Part of the sucrose-based oil was sold and made into biodiesel together with other oil [7, p. 6]. |
 | **Kauai Algae Farm**, Global Algae Innovations | Kauai, Hawaii; 8 acres [10, slide 2] | Algal oil; jet fuel, diesel and gasoline in a verification test [11, pp. 27–28] | Operating as an R&D farm in 2023 [10, slide 2]. A larger pilot in California was at the design and funding stage in the 2026 report [11, pp. 2–3, 26]. | **Fuel volume not published.** The verification report describes samples. |
 | **All-gas**, FCC Aqualia | Chiclana de la Frontera, Spain [13] | Biomethane from algae grown on wastewater. The original plan also had biodiesel [12]. | EU project from May 2011 to April 2016 [12]. The demonstration phase was inaugurated after that, and the gas was tested in cars [14]. Present status **OPEN**. | **Biomethane volume not published** on the project's CORDIS pages [12]. |
 | **Yokohama demonstration plant**, euglena Co. | Tsurumi, Yokohama, Japan [15, p. 1] | Renewable jet fuel and diesel from *Euglena* oil **mixed with used cooking oil** [15, p. 2] | Completed on 31 October 2018, full operation planned for spring 2019 [15, p. 2]. A 2023 report said it would close by the end of January 2024 [16]. Closure **not confirmed**. | **Output and algal share not published.** Total fuel from this plant must not be counted as algal fuel. |
+
+**Cultivation and co-product evidence only: Algenol's 24,000 L photobioreactor
+module.** This module in Fort Myers, Florida is left out of the table because it
+was not a fuel demonstration. It ran for over a year within the 2016–2020
+project [5, pp. 2, 82]. It grew *Arthrospira platensis* (spirulina), not a fuel
+strain, and the product was phycocyanin, a blue food colorant
+[5, pp. 67–68, 71, 82, 105]. Biomass productivity averaged 18.0 g/m²/d over the
+full campaigns, not annualised [5, p. 71]. The run shows that the reactor system
+can be operated at that size. It gives no fuel volume and no fuel yield.
+
+The liquefaction tests behind Algenol's crude oil figures used other biomass.
+The 300 mL tests used *Cyanobacterium* AB1 that the partner Reliance Industries
+(RIL) was producing at its own site in India [5, p. 92]. Spirulina residue left
+after colorant extraction was also liquefied, at laboratory scale only
+[5, pp. 93, 104]. The pages read do not say which reactor it came from.
 
 The Solazyme process is a different kind of process. Its algae grow in the
 dark on sugar in fermenters [7, p. 5]. It has no ponds and takes up no CO₂
@@ -71,7 +85,8 @@ so this measures the gap to the plan, not the performance of the built site.
 | Plain mean of the monthly values | 6.6 (2013) and 14.2 (2014) g/m²/d | **Calculated**, 12 and 11 months, not weighted by pond area. December 2014 had no cultivation. |
 | Raceway productivity, Kauai | 23 g/m²/d | Average over 5 months at 0.2 acre and larger. It is not an annual mean [8, p. 7]. |
 | Photobioreactor productivity, Algenol | 22.5 g/m²/d, or 25 when adjusted to a full year | About 6,000 L of *Cyanobacterium* AB1166, summer 2019 [5, p. 82] |
-| Same species group in open ponds | No reliable result | Grazing protozoa took over the ponds repeatedly [5, p. 82] |
+| *Cyanobacterium* AB1 in RIL's open ponds, India | No reliable result | Grazing protozoa took over the ponds repeatedly [5, p. 82] |
+| *Cyanobacterium* AB1 in the small open ponds of Arizona State University (ASU/ATP3) | Growth data obtained; no value extracted here | Many of the runs suffered severe predation [5, p. 82] |
 | Wastewater raceways, Mérida, Spain | 15–25 g/m²/d | 1 ha and 0.5 ha ponds, no added CO₂. The dry mass includes bacteria. **No fuel was made** [17, abstract and Results]. |
 | Culture density in those raceways | 0.2–0.3 g/L algae and bacteria | [17, Results] |
 | Solids after flotation, Sapphire | 4–7% | [1, p. 5] |
@@ -94,7 +109,9 @@ There are two main routes, plus two that avoid an oil intermediate.
 | --- | --- | --- |
 | **Lipid extraction and upgrading** | Hexane extraction gives a usable oil [8, p. 44]. The verification test refined algal oil to jet fuel, diesel and gasoline [11, p. 27]. Measured lipid yield per tonne: **OPEN**. | The extraction step of the test was done off site and not witnessed [11, p. 28]. Global Algae's newer low-energy process was shown at laboratory scale [8, p. 44]. |
 | **Hydrothermal liquefaction (HTL) and upgrading** | 0.33 g crude oil per g ash-free biomass, from *Picochlorum celeri* at 350 °C and 20.3% solids [18, pp. 3–4] | Continuous **bench** unit |
-| | 0.38 ± 0.02 g/g for Algenol strains AB1 and AB1166 [5, p. 104] | 300 mL **batch** tests and 5–7 mL tests [5, p. 92] |
+| | 0.40–0.41 g/g for Algenol strain AB1, **measured** at 350 °C without catalyst [5, p. 92] | 300 mL **batch** tests at RIL |
+| | 0.347 ± 0.007 g/g for AB1 and 0.351 ± 0.012 g/g for AB1166, **measured** at 300 °C [5, pp. 92–93] | 5–7 mL tests at a national laboratory (NREL). The authors were unsure that this scale is representative [5, p. 92]. |
+| | 0.38 ± 0.02 g/g for AB1 and AB1166 together: the **authors' overall estimate** from the two rows above, not a direct measurement [5, pp. 93, 104] | None; a judgement across both scales and temperatures |
 | | About 0.35 g/g for the spent biomass from ethanol production [4, slide 16] | Tests at a national laboratory; unit size not stated |
 | **Heat and solvent treatment of wet algae** (Sapphire) | 36–50% oil on ash-free dry weight, by strain [19, slide 29] | Scale of these tests not stated. Do not apply them to the whole plant. |
 | **Ethanol release** (Algenol) | Steam stripper raised ethanol from 0.38 to 4.9 vol% with 98% recovery [4, slide 15] | On-site unit |
@@ -122,9 +139,13 @@ is therefore neither a process yield nor evidence against the test yields.
 These figures appear next to measured results and are easily misread:
 
 - **Algenol, 4,100 gal of crude oil per acre and year** [5, pp. 10–11]. This
-  multiplies an annualised biomass rate by a laboratory HTL yield. Check:
+  multiplies an annualised biomass rate for strain AB1166 by the authors' overall
+  HTL estimate of 0.38 g/g [5, p. 137]. Check:
   26.8 g/m²/d [5, p. 52] with 0.38 g/g gives 15.0 t of oil per acre and year, which matches
   4,100 gal at 0.97 kg/L (**calculated**). That oil was not produced.
+  AB1166 itself was only liquefied at the 5–7 mL scale, at about 35%
+  [5, pp. 92–93]. With that measured yield the same calculation gives about
+  3,800 gal (**calculated**).
 - **Algenol, about 6,500 gal per acre and year** for the 4,000-reactor block,
   read from a bar chart of *maximum* production [4, slide 13]. It is a rate, not
   a volume, and the reading is approximate.
@@ -157,7 +178,10 @@ hydrotreating, hydrocracking and distillation [9, pp. 5–8, 17–19].
 | Protein concentrate, all sites, million US tons per year | none | 51 [p. vi] |
 | Mean minimum fuel selling price, 2020 US$ per GGE | 8.69 [p. vi] | 3.72, with **no limit** on protein sales [p. vi] |
 
-Page numbers in the table refer to [9].
+Page numbers in the table refer to [9]. The report is not consistent on
+hydrotreated oil. Its appendix lists 0.79 for fuel only [9, p. 78] and 0.83 for
+fuel and protein [9, p. 77], against 0.83 and 0.88 on p. 22. Which pair the
+model used is **OPEN**.
 
 **Calculated from these outputs.** The national totals and 152 million US tons
 of biomass per year [9, p. vi] give about 95 GGE per ton for fuel only and 51 with
