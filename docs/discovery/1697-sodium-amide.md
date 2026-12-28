@@ -22,6 +22,15 @@ are both **not assessed**. The proposed boundary awaits review.
   recovery balance and evidence on catalyst fate, product purity and
   pressure containment before comparison on a packed-product basis.
 
+## Patent evidence
+
+DE2638223A1 describes bath temperatures of about 300–450 °C (preferably
+350–400 °C) and NH3 line overpressure of 0.01–1.0 atm or more (preferably
+0.1–0.5 atm). In the patent example, a 100 kg Na charge in a 0.3 m³ reactor
+at 340–370 °C and 0.25 atm gauge reacted completely after 4 h. The reported
+yield was 97%, with at most 0.05% alkali hydroxide in the product. These
+patent figures lack independent plant confirmation.
+
 ## Supply-chain value
 
 The repository's `coverage.yaml` has no sodium amide entry. Sodium metal
@@ -64,9 +73,10 @@ sodium conversion and selectivity, pure reactants, no packing loss and no
 catalyst. The theoretical inputs are 589.29 kg Na and 436.55 kg NH3.
 Hydrogen co-production is 25.84 kg.
 
-DE2638223A1 (description, industrial ammonia consumption) reports excess
-starting at 10%. Use that endpoint as an **ASSUMED** cascade inlet excess
-and **ASSUMED** 95% net recovery of unused ammonia to illustrate the split.
+DE2638223A1 reports NH3 consumption in earlier industrial practice of
+10–100% or more above stoichiometric demand. Use the lower, most favourable
+end (10%) as the **ASSUMED** cascade inlet excess with **ASSUMED** 95%
+net recovery of unused ammonia to illustrate the split.
 All figures below are kg per tonne of active product.
 
 | Stream | Calculation | kg |
@@ -79,8 +89,19 @@ All figures below are kg per tonne of active product.
 
 Reactive mass closes at 1,028.02 kg on each side including loss. The
 partition of that loss between purge and gas is unknown. Nitrogen flow
-and packaging are unquantified. Reaction enthalpy at bath conditions is
-unsourced and left unset. No heat duty follows from this check.
+and packaging are unquantified.
+
+At 100% excess, the same 95% recovery splits about 437 kg/t of unused
+NH3 into 415 kg/t recycled and 22 kg/t lost.
+
+## Reaction heat
+
+At 298 K, standard formation enthalpies from `chemicals` 1.5.2 give
+ΔᵣH° ≈ −123.8 − (−45.6) = −78.2 kJ/mol for solid NaNH2 from solid Na
+and gaseous NH3. Na and H2 in their standard states contribute zero.
+At 25.63 kmol/t this releases about 2.0 GJ/t NaNH2. This reference value
+does not establish the duty at bath conditions. The exothermic cascade
+needs heat removal as well as start-up and melting heat.
 
 ## Hazards and open questions
 
@@ -93,11 +114,13 @@ capacity and residual ammonia exposure before accepting the outlet.
 
 The next deliverable after brief review is a **block flow diagram** with
 a separate gas balance. The patent excess range and theoretical hydrogen
-yield are checks only. No plant yield or energy benchmark was verified.
+yield are checks only. Plant-scale yield and energy use
+still need verification.
 
-- What feed impurity limits, bath temperature and pressure, decomposition
-  limits, residence time, side reactions and stage conversions are supported
-  by operating data? Which materials tolerate the melt?
+- How do plant bath temperatures, NH3 line pressures and batch times
+  compare with the patent? What stage residence times and conversions,
+  feed impurity limits, decomposition limits and side reactions apply?
+  Which materials tolerate the melt?
 - Can the ammonia vaporiser and absorber concepts in `ammonia-cracking-1`
   and `ammonium-hydroxide-1` be adapted? Verify NH3–H2 equilibrium and,
   for water washing, NH3–water equilibrium and dehydration performance.
@@ -113,6 +136,10 @@ yield are checks only. No plant yield or energy benchmark was verified.
   public abstract read only, liquid-phase catalyst and pressure regime.
 - [CIAAW abridged atomic weights](https://www.ciaaw.org/abridged-atomic-weights.htm),
   H, N and Na rows consulted for the calculation.
+- [chemicals 1.5.2](https://pypi.org/project/chemicals/1.5.2/),
+  standard formation enthalpies from `chemicals.reaction` using the CRC
+  table for solid NaNH2 (`Hfs`, 7782-92-5) and ATcT for gaseous NH3
+  (`Hfg`, 7664-41-7).
 - [Princeton EHS, Sodium Amide](https://ehs.princeton.edu/laboratory-research/chemical-safety/chemical-specific-protocols/sodium-amide),
   opening hazard summary read. [US DOE, Is hydrogen safe?](https://www.energy.gov/cmei/fuels/hydrogen-safe),
   flammability discussion read. Both support hazard screening only.
@@ -124,4 +151,4 @@ yield are checks only. No plant yield or energy benchmark was verified.
 
 Original scope notes and calculations only. Public access does not confer
 reuse rights. Facts are restated with attribution. No third-party text,
-figures, tables or licensed database values are reproduced.
+figures or tables are reproduced.
