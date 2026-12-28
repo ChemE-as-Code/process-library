@@ -2393,7 +2393,16 @@ technosphere:
     open:
       activity: organic-chemical-unspecified-feeds-c1
       source: 'The open profile (ADR 0052): the Tier-0 estimate organic-chemical-unspecified-feeds-c1 (lci/open/chemicals-feeds-c1.yaml, #309): a generic ASSUMED organic-chemical average (1.5 kg naphtha, 1 kWh electricity, 3 kWh steam heat per kg); 4-methoxyphenol, the inhibitor of acrylic-acid-1 (0.02 %) is a trace reagent, well below 1 % of the product mass of its consumer, so no specific route is modelled.'
-    source: 4-Methoxyphenol (MEHQ), acrylic-acid-1 feed:MEHQ.
+    source: >-
+      4-Methoxyphenol (MEHQ), acrylic-acid-1 feed:MEHQ. No estimate proxy from hydroquinone (searched
+      2026-12-28, #1783). An open route was found: US 4,469,897 A (1984) etherifies hydroquinone with
+      methanol over copper or iron salts, C6H6O2 + CH4O -> C7H8O2 + H2O, Example 18 at 80 % conversion
+      and 91 % selectivity. It cannot be written as a proxy that follows the rules: (1) a proxy input is
+      a background entry or a library product, and hydroquinone is itself a proxy, so the route has to
+      start from benzene, propylene and oxygen with the acetone as co-product (ADR 0050); (2) the
+      methylation releases 0.145 kg of water per kg, which the mass check accepts only as a co-product,
+      so mass allocation would give this waste water 7 % of the route's burdens; (3) ADR 0050 rejects
+      amounts allocated by hand. An estimate proxy needs a by-product that takes no burden first.
     notes: 'not checked: no ecoinvent licence'
   4-tert-butylcatechol:
     activity:
@@ -3230,7 +3239,7 @@ technosphere:
     proxy: pt-sn-alumina-catalyst
     source: >-
       Platinum-tin on alumina catalyst (0.3 wt% each), the reforming and dehydrogenation catalysts (catalytic-reforming-1, propylene-pdh-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
-      stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+      stands for it (ADR 0039: a proxy without a basis, its loadings from open papers stated in its inputs, #1783).
   silver-alumina-eo-catalyst:
     proxy: silver-alumina-eo-catalyst
     source: >-
@@ -3276,6 +3285,11 @@ technosphere:
     source: >-
       Raney nickel catalyst (hexamethylenediamine-1, ibuprofen-1, tris-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
       stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+  nickel-silica-alumina-catalyst:
+    proxy: nickel-silica-alumina-catalyst
+    source: >-
+      Supported nickel hydrogenation catalyst, Ni/Al2O3/SiO2 extrudates, for propane-1-3-diol-1 consumable:nickel-bed. That exchange has no chemical slug, so it stays a gap until the process's own lca/mappings.yaml names this entry (`use: nickel-silica-alumina-catalyst`). No background activity is curated for it, so the screening proxy of the `proxies:` block
+      stands for it (ADR 0039: a proxy without a basis, its nickel from a patent, its support ASSUMED, #1783).
   hydrocracking-catalyst:
     proxy: hydrocracking-catalyst
     source: >-
@@ -3413,8 +3427,8 @@ technosphere:
   cobalt-acetate:
     proxy: cobalt-acetate
     source: >-
-      Cobalt(II) acetate tetrahydrate, per kg (terephthalic-acid-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
-      stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+      Cobalt(II) acetate, per kg of the TETRAHYDRATE, Co(CH3COO)2.4H2O (23.66 wt% Co), not of the anhydrous salt (33.29 wt% Co): an amount stated as anhydrous salt is multiplied by 249.081 / 177.021 = 1.407, one stated as cobalt divided by 0.2366. The consumers (terephthalic-acid-1, isophthalic-acid-1, benzoic-acid-1) count the tetrahydrate. No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
+      stands for it (ADR 0039: a proxy without a basis, its shares from the formula, #1783).
   manganese-acetate:
     proxy: manganese-acetate
     source: >-
@@ -4687,11 +4701,11 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: platinum, amount: 0.003, source: "0.3 wt% Pt (catalytic-reforming-1 D-007; ASSUMED the same for propylene-pdh-1, inside US 4,376,225 A's 0.1 to 1 wt%)"}
-      - {use: tin, amount: 0.003, source: "0.3 wt% Sn (catalytic-reforming-1 D-007; ASSUMED the same for propylene-pdh-1)"}
+      - {use: platinum, amount: 0.003, source: "0.3 wt% Pt: the reforming catalyst of Hameed (2017), Iraqi J. Chem. Petrol. Eng. 18(2):109-123, doi:10.31699/IJCPE.2017.2.9, Table 1 (catalytic-reforming-1 SRC-2); the propane dehydrogenation catalysts of Shi et al. (2017), RSC Adv. 7:19841-19848, doi:10.1039/C7RA02141K, abstract (0.3 wt% Pt, 0.2 wt% Sn, 0.5 wt% K on theta-alumina)"}
+      - {use: tin, amount: 0.003, source: "0.3 wt% Sn: Hameed (2017), Table 1, the reforming catalyst; used for propylene-pdh-1 too, whose sources give 0.2 wt% (Shi et al. 2017) and 0.17 to 0.2 wt% (US 6,756,340 B2, catalysts A to C)"}
       - {use: alumina-support, amount: 0.994, source: "the alumina support, the rest of the catalyst's mass: 0.994 kg of alumina, counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3). ASSUMED that Bayer alumina stands for the catalyst support; precipitation, forming and calcination are not counted"}
     source: >-
-      Pt-Sn catalyst on alumina spheres, the platinum never cut (docs/system-model.md). Chloride and potassium promoters are not counted. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+      Pt-Sn catalyst on alumina spheres, the platinum never cut (docs/system-model.md). One entry serves both consumers, because their open sources agree on 0.3 wt% Pt; that propylene-pdh-1's commercial catalyst has the loading of these laboratory catalysts is ASSUMED (no open source states the commercial one). Sensitivity: UOP's propane dehydrogenation examples in US 6,756,340 B2 (2004, catalysts A to C) hold 0.45 wt% Pt with 0.7 to 1.0 wt% K, half as much platinum again. Chloride and potassium promoters are not counted. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   silver-alumina-eo-catalyst:
     name: "silver on alpha-alumina ethylene oxide catalyst, 15 wt% Ag, by its components (Atlas screening proxy)"
     reference_product: "silver on alumina catalyst, estimated"
@@ -4794,6 +4808,16 @@ proxies:
       - {use: sodium-hydroxide, amount: 1.33, source: "leaching 0.9 kg Al with NaOH at 1.48 kg NaOH per kg Al (2 Al + 2 NaOH + 6 H2O -> 2 NaAl(OH)4 + 3 H2), stoichiometric, no excess; the hydrogen and the aluminate are not credited"}
     source: >-
       Raney nickel as the nickel, the alloy's aluminium and the leaching caustic soda; the chromium promoter, alloy melting and milling are not counted. The 50:50 alloy and the stoichiometric leach are ASSUMED. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+  nickel-silica-alumina-catalyst:
+    name: "nickel on alumina-silica hydrogenation catalyst, 30 wt% Ni, by its components (Atlas screening proxy)"
+    reference_product: "supported nickel catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: nickel, amount: 0.3, source: "US 5,334,778 A (Degussa, 1994), Example 1: commercial Ni/Al2O3/SiO2 fixed-bed extrudates of approximately 30 % Ni, hydrogenating 3-hydroxypropanal to 1,3-propanediol; read as wt% (ASSUMED, the patent gives no basis)"}
+      - {use: alumina-support, amount: 0.7, source: "the support, the rest of the catalyst's mass: 0.7 kg, ASSUMED all alumina (the patent names alumina and silica, not their split; the oxygen of unreduced nickel is not counted apart), counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3)"}
+    source: >-
+      Supported nickel catalyst of the 3-hydroxypropanal hydrogenation as nickel and its support. propane-1-3-diol-1's basis, CA 2056681 C, names a supported nickel catalyst without its loading; US 5,334,778 A describes the same acrolein route and states it. Other open patents on this hydrogenation span 3 to 9 wt% (US 7,381,852 B2) and 25 to 60 wt% Ni (US 5,945,570 A), both with molybdenum, so the nickel share decides the result. Not counted: the precursor salts and their by-products, forming, drying, calcination and reduction, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   hydrocracking-catalyst:
     name: "nickel-molybdenum on alumina hydrocracking catalyst, by its components (Atlas screening proxy)"
     reference_product: "hydrocracking catalyst, estimated"
@@ -5076,10 +5100,11 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: cobalt, amount: 0.2366, source: "Co 23.66 wt% of Co(CH3COO)2.4H2O (terephthalic-acid-1)"}
-      - {use: acetic-acid-glacial, amount: 0.4825, source: "2 CH3COOH 120.1 / 248.9 kg per kg, the acetate as acetic acid"}
+      - {use: cobalt, amount: 0.2366, source: "58.933 / 249.081 = 23.66 wt% Co of Co(CH3COO)2.4H2O (IUPAC 2021 atomic weights)"}
+      - {use: acetic-acid-glacial, amount: 0.4822, source: "2 x 60.052 / 249.081 kg per kg, the acetate as acetic acid (IUPAC 2021 atomic weights)"}
+      - {use: water, amount: 0.2893, source: "4 x 18.015 / 249.081 kg per kg, the water of crystallisation, as deionised water (IUPAC 2021 atomic weights)"}
     source: >-
-      Cobalt acetate as the cobalt metal and the acetic acid of the acetate; the neutralisation, crystallisation and the water of crystallisation are not counted.
+      Cobalt acetate tetrahydrate as the cobalt metal, the acetic acid of the acetate and the water of crystallisation. The inputs make up 1.0081 kg: the 0.0081 kg above 1 is the hydrogen that Co + 2 CH3COOH + 4 H2O -> Co(CH3COO)2.4H2O + H2 releases (2.016 / 249.081). The tetrahydrate is the salt p-xylene oxidation doses: US 4,160,108 A (1979), Example 1, charges 25.4 g of it to 12 kg of acetic acid and states 0.05 wt% Co, which only the tetrahydrate's 23.66 wt% gives (the anhydrous salt would give 0.07 wt%). The heat and power of the dissolution and crystallisation are not counted.
   manganese-acetate:
     name: "manganese(II) acetate tetrahydrate, by its manganese and acetic acid (Atlas screening proxy)"
     reference_product: "manganese acetate, estimated"
