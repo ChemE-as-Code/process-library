@@ -123,7 +123,7 @@ The light gas is 60 mol% propylene. Returning it to the FCC gas plant could rais
 These points are our engineering judgement, for a later hazard study.
 
 - Large inventories of liquefied propylene, propane and C4. A leak can form a flammable vapour cloud and, on fast depressurisation, chill steel towards brittle failure.
-- The heat-pump compressor moves many times the product flow. Seal failure, surge and loss of the trim condenser are the main cases. Loss of cooling sets the relief load of all columns.
+- The heat-pump compressor moves many times the product flow. Seal failure, surge and loss of the trim condenser are the main cases. Loss of cooling is a credible relief scenario. The governing relief case remains to be determined for each column.
 - H₂S, COS and arsine are toxic. Hydrolysis turns COS into H₂S. Spent arsenic-bearing sorbent needs safe unloading and hazardous-waste handling.
 - Methylacetylene and propadiene can decompose when concentrated. Watch their level in the splitter bottoms. If a hydrogenation bed is added, excess hydrogen can cause a temperature runaway.
 
