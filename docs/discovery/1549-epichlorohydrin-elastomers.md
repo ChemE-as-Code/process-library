@@ -12,7 +12,7 @@ Letters in square brackets refer to the [source register](#source-register). **A
 - **Why this catalyst.** EPA describes the one US plant as typically using a trialkylaluminium, water and acetylacetone, with toluene as the usual solvent [E, p. 20]. One patent calls the chelating agent essential for the ECH–EO copolymer but optional for the homopolymer [B, col. 3, l. 9–13].
 - **Market share did not decide it.** No open split between CO, ECO and GECO was found, so it stays **OPEN**.
 
-**The main uncertainty is monomer conversion.** EO reacts several times faster than ECH, so the reactor must hold a large excess of ECH, which is then recovered with the toluene. No source gives the conversion of a commercial ECO reactor. At the 60% assumed here, 0.67 t of monomer and 6.6 t of toluene return per tonne of rubber.
+**The main uncertainty is single-pass monomer conversion.** EO reacts several times faster than ECH, so the reactor must hold a large excess of ECH, which is then recovered with the toluene. No source gives the single-pass conversion of a commercial ECO reactor. At the 60% assumed here, 0.67 t of unreacted monomer and 6.6 t of toluene leave the reactor per tonne of rubber. With nearly ideal recovery (**ASSUMED**) almost all of it returns, and fresh monomer is only about 1.0 t.
 
 ## Grades
 
@@ -74,7 +74,8 @@ That figure is the liquid **in the reactor**. In a back-mixed reactor the feed i
 | Temperature | 110 °C | B, Ex. 5, ASSUMED to transfer. C prefers 40–130 °C [col. 4, l. 30–32], A −30 to 100 °C [col. 5, l. 30–32] |
 | Pressure | 20 psig, about 240 kPa(a) | B, Ex. 5, ASSUMED to transfer |
 | Residence time | 2.5 h | B, Ex. 5, ASSUMED to transfer. An ECH-rich mixture probably needs longer |
-| Monomer conversion | 60% by weight, overall | **ASSUMED** |
+| Single-pass monomer conversion | 60% by weight of the ECH and EO entering the reactor, recycle included | **ASSUMED** |
+| Recovery of unreacted monomer and toluene | Everything except the reported air emissions | **ASSUMED**, ideal; see [recycle balance](#recycle-balance) |
 | Short-stop | Water | C, col. 18, l. 5–6; B uses isopropanol |
 | Stabiliser | Hindered phenol, 0.3 wt% of the rubber | B, col. 10, l. 35–38; C used 0.56 wt% of a thiobisphenol (*calculated*) |
 
@@ -99,18 +100,22 @@ At 0.87 t/m³ (ASSUMED) the outlet flow is 10.2 m³/h and the liquid volume abou
 
 ## Balance per tonne of ECO
 
-*Calculated.* Molar masses, g/mol: ECH 92.524, EO 44.053, triethylaluminium 114.168, acetylacetone 100.116, water 18.015. **Assumed:** ring-opening is the only reaction and no polymer is lost.
+*Calculated.* Molar masses, g/mol: ECH 92.524, EO 44.053, triethylaluminium 114.168, acetylacetone 100.116, water 18.015. **ASSUMED:** ring-opening is the only reaction and no polymer is lost.
+
+### Reactor, single pass
+
+These are **gross** flows: each reactor inlet is fresh feed plus recycle. They are not purchases.
 
 - *n* C3H5ClO + *n* C2H4O → (C3H5ClO)*n*(C2H4O)*n*, no by-product
 
 1. Rubber: 1,000 / (92.524 + 44.053) = 7.322 kmol of each unit, so 677.4 kg ECH and 322.6 kg EO.
-2. Charge at 60% conversion: 1,000 / 0.60 = 1,666.7 kg, of which 666.7 kg is unreacted.
+2. Gross monomer to the reactor at 60% single-pass conversion: 1,000 / 0.60 = 1,666.7 kg, of which 666.7 kg leaves unreacted.
 3. The unreacted part has the composition of the reactor liquid, 93.6 wt% ECH: 624.2 kg ECH and 42.5 kg EO.
 4. Catalyst: 0.023 × 1,666.7 = 38.3 kg of triethylaluminium, or 0.336 kmol and 9.06 kg of aluminium. Acetylacetone and water at 0.5 mol each: 16.8 and 3.0 kg.
 5. The library's triethylaluminium comes in paraffin, 225 kg in 395 kg of solution: 38.3 × 170 / 225 = 29.0 kg of paraffin.
 6. Reactor outlet: 1,000 / 0.12 = 8,333.3 kg. Toluene is the remainder, 6,579.5 kg.
 
-| Reactor in | kg | Reactor out | kg |
+| Reactor in, fresh plus recycle | kg | Reactor out | kg |
 | --- | ---: | --- | ---: |
 | Epichlorohydrin | 1,301.7 | ECO rubber | 1,000.0 |
 | Ethylene oxide | 365.0 | Unreacted epichlorohydrin | 624.2 |
@@ -122,20 +127,51 @@ At 0.87 t/m³ (ASSUMED) the outlet flow is 10.2 m³/h and the liquid volume abou
 
 Totals may differ in the last digit through rounding. Ethane formed in catalyst preparation is counted in the outlet, though in practice it is vented first.
 
-ECH is converted by 52% and EO by 88%. The mixed monomer feed is 78.1 wt% ECH. At 8,500 t/y the rubber takes up 5,758 t of ECH and 2,742 t of EO.
+Per pass, ECH is converted by 52% and EO by 88%. The monomer entering the reactor is 78.1 wt% ECH; the fresh monomer is 67.7 wt%, like the rubber.
 
-**Effect of the two open numbers**
+### Recycle balance
 
-| Conversion | *k* | ECH charged | Unreacted ECH | Unreacted EO | Toluene | Al |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 40% | 7 | 2,082 | 1,404 | 96 | 5,703 | 13.6 |
-| **60%** | **7** | **1,302** | **624** | **43** | **6,580** | **9.1** |
-| 60% | 3.5 | 1,264 | 587 | 80 | 6,580 | 9.1 |
-| 80% | 7 | 912 | 234 | 16 | 7,018 | 6.8 |
+Terms, per tonne of rubber at steady state:
 
-All in kg/t rubber, at 12 wt% polymer in the outlet. Going to 15 wt% cuts the toluene to 4,913 kg; 10 wt% raises it to 8,246 kg. **Conversion sets the monomer recycle, and solution viscosity sets the solvent recycle.**
+- **Gross circulation:** what enters the reactor, fresh plus recycled.
+- **Recovered:** unreacted monomer and toluene returned to the reactor.
+- **Loss:** what leaves the recycle loop other than as rubber.
+- **Fresh make-up:** what must be bought. Fresh = consumed + loss, and also gross − recovered.
 
-**GECO.** At complete conversion, as in C, one tonne needs 559 kg ECH, 372 kg EO and 69 kg AGE.
+| kg/t rubber | Gross to reactor | Consumed | Leaves reactor | Loss | Recovered | Fresh make-up |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Epichlorohydrin | 1,301.7 | 677.4 | 624.2 | 0.1 | 624.1 | **677.6** |
+| Ethylene oxide | 365.0 | 322.6 | 42.5 | 0.0 | 42.5 | **322.6** |
+| *Monomers, sum* | *1,666.7* | *1,000.0* | *666.7* | *0.1* | *666.6* | *1,000.1* |
+| Toluene | 6,579.5 | 0.0 | 6,579.5 | 11.2 | 6,568.3 | **11.2** |
+| **Total** | **8,246.2** | **1,000.0** | **7,246.2** | **11.3** | **7,234.9** | **1,011.3** |
+
+The table is rounded from unrounded values: the ECH line is 677.45 consumed + 0.11 lost = 677.56 fresh.
+
+- **The losses are only the air emissions** of the US plant, from the [table below](#solvent-and-monomer-recovery). F reports ECH and EO together; all of it is put on ECH (**ASSUMED**).
+- **All other recovery is ideal (ASSUMED).** Losses to the paraffin purge, wastewater, sludge, hydrolysis and the gum are set to zero because no source quantifies them. The fresh figures are therefore **lower bounds**. The toluene recovery implied, 99.83%, is a result of this assumption and not plant evidence.
+- **Two different conversions.** 60% is per pass. Over the whole plant, recycle included, 1,000.0 of 1,000.1 kg of fresh monomer ends in the rubber, about 99.99%. That is the ideal limit, not a forecast.
+- **Each 1% not recovered** adds 65.8 kg of toluene, 6.2 kg of ECH and 0.4 kg of EO to both the loss and the make-up. One percent of toluene is already six times the reported emission.
+- **Catalyst and carrier are not recycled.** The 58.2 kg of catalyst ingredients and 29.0 kg of paraffin are fresh each pass and leave as residue, ethane and purge. The purge is taken as free of toluene (**ASSUMED**).
+
+**Plant check:** fresh in = 1,011.32 + 58.16 + 28.96 = 1,098.44 kg. Out = 1,000.00 rubber + 11.32 loss + 58.16 catalyst products + 28.96 paraffin = 1,098.44 kg. Short-stop and hydrolysis water, stabiliser, caustic and steam are left out of both sides.
+
+**At 8,500 t/y**, fresh ECH is 5,759 t, fresh EO 2,742 t and fresh toluene 95 t, while about 55,900 t of toluene passes through the reactor.
+
+### Effect of the open numbers
+
+| Single-pass conversion | *k* | Gross ECH | Recovered ECH | Gross EO | Recovered EO | Gross toluene | Recovered toluene | Al, fresh |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 40% | 7 | 2,081.9 | 1,404.4 | 418.1 | 95.5 | 5,702.6 | 5,691.4 | 13.6 |
+| **60%** | **7** | **1,301.7** | **624.1** | **365.0** | **42.5** | **6,579.5** | **6,568.3** | **9.1** |
+| 60% | 3.5 | 1,264.3 | 586.7 | 402.4 | 79.8 | 6,579.5 | 6,568.3 | 9.1 |
+| 80% | 7 | 911.5 | 234.0 | 338.5 | 15.9 | 7,018.0 | 7,006.8 | 6.8 |
+
+All in kg/t rubber, at 12 wt% polymer in the outlet and the same fixed losses. **Fresh make-up is the same in every row:** 677.6 ECH, 322.6 EO and 11.2 toluene. Conversion changes the size of the recycle, not the purchase, as long as recovery is ideal. With real losses, which grow with the recycle, low conversion would also cost feed. Catalyst does change, because it is dosed on gross monomer and used once.
+
+At 15 wt% polymer the gross toluene falls to 4,913 kg; at 10 wt% it rises to 8,246 kg. **Single-pass conversion sets the monomer recycle, and solution viscosity sets the solvent recycle.**
+
+**GECO.** C reached complete conversion in one batch, so there is no monomer recycle. One tonne then needs 559 kg ECH, 372 kg EO and 69 kg AGE.
 
 ### Catalyst residue
 
@@ -150,12 +186,12 @@ The catalyst is used once. After full hydrolysis, from 0.336 kmol of aluminium (
 - **Ethane is a process stream, not a trace.** Half of it leaves during catalyst preparation, if the water and acetylacetone react fully. It needs a flare or fuel-gas route.
 - **Removal is OPEN.** A washed laboratory polymers with dilute hydrogen chloride [A, col. 6, l. 39–47]. C removed only water after stripping and names no ash. No source says whether plants wash out the aluminium or leave it in the gum.
 - **The loading is uncertain by a factor of about five.** Published runs span 3.0 g Al per kg monomer (C) to 14.2 g (B, Ex. 1A), all *calculated*. A later design should aim for the low end.
-- **The paraffin carrier builds up in the toluene.** The 29 kg/t needs a heavies purge, unless the alkyl is bought neat or in toluene. No purge amount is set here.
+- **The paraffin carrier builds up in the toluene.** The 29.0 kg/t must leave in a heavies purge, unless the alkyl is bought neat or in toluene. The toluene that leaves with it is **OPEN** and set to zero in the balance.
 
 ### Solvent and monomer recovery
 
-- **ECH can return with the toluene.** They boil at about 118 and 111 °C, so separating them would be costly and is not needed. The recycle must be analysed and the fresh ECH adjusted. EO boils at about 11 °C and leaves with the lights, where it needs its own condenser or absorber.
-- **Steam.** Toluene and water boil together at 84 °C at 101.3 kPa. The vapour carries 0.24 kg of steam per kg of toluene, and evaporating the toluene condenses another 0.17 kg. For 7.2 t of toluene and ECH, treated as toluene, this is **about 3.0 t of steam per tonne of rubber**. It is a lower bound: heating, polymer effects and distillation are not included.
+- **ECH can return with the toluene.** They boil at about 118 and 111 °C, so separating them would be costly and is not needed. The recycle must be analysed and the fresh ECH adjusted. E confirms that recovered monomer and solvent return to storage, without a recovery figure [E, p. 20]. EO boils at about 11 °C and leaves with the lights, where it needs its own condenser or absorber.
+- **Steam.** Toluene and water boil together at 84 °C at 101.3 kPa. The vapour carries 0.24 kg of steam per kg of toluene, and evaporating the toluene condenses another 0.17 kg. The stripper evaporates the gross outlet flow, not the make-up. For 7.2 t of toluene and ECH, treated as toluene, this is **about 3.0 t of steam per tonne of rubber**. It is a lower bound: heating, polymer effects and distillation are not included.
 - **Dry the recycle.** Water at the decanter would otherwise reach the catalyst.
 
 **Losses.** Only one US plant reported data. The rates divide by its 1991 capacity of 8,500 t/y, since its production is not published. If it ran below that, the true rates were higher.
@@ -170,10 +206,10 @@ The catalyst is used once. After full hydrolysis, from 0.336 kmol of aluminium (
 | — storage | 10.1 Mg/y | 1.2 kg |
 | — wastewater | 6.7 Mg/y | 0.8 kg |
 
-- **Use 11 kg/t of toluene as the first make-up estimate.** It counts air emissions only. Losses to purge, sludge and product come on top and are **OPEN**.
+- **The recycle balance uses 11.2 kg/t of toluene and 0.1 kg/t of ECH from F.** They count air emissions only. Losses to purge, wastewater, sludge and product come on top and are **OPEN**.
 - The two sources disagree on where the losses arise: mostly leaks in 1995, about 75% back-end vents in 2008.
 - US rules cap the back-end emissions of this rubber at 51 Mg/y divided by the 2009 production [H]. At 8,500 t/y that would be 6.0 kg/t.
-- ECH losses by hydrolysis are **OPEN** and are not in these figures.
+- ECH losses by hydrolysis are **OPEN**. They are not in these figures and are set to zero in the balance.
 
 **Chlorinated effluent.** Wastewater from coagulation, recovery and dewatering contains unreacted monomer and toluene [E, p. 20]. ECH that hydrolyses adds chloride and chlorinated or polyol organics. Each kilogram that loses all its chlorine gives 0.38 kg of chloride (*calculated*). Strip the water before any caustic contact and before biological treatment.
 
@@ -183,11 +219,11 @@ A text search of `coverage.yaml`, `chemicals/chemicals.yaml`, `processes/` and t
 
 | Item | Boundary against it |
 | --- | --- |
-| `epichlorohydrin-1` ([#1119](https://github.com/ChemE-as-Code/process-library/issues/1119)) | **Main feed: epichlorohydrin**, above 99.9 wt%. The demand is about 12% of its 50 kt/y. Its water content must be checked against the catalyst recipe. |
-| `ethylene-oxide-1` | **Second feed: high-purity ethylene oxide**, 99.998 wt%. The demand is about 1.7% of its 160 kt/y. |
+| `epichlorohydrin-1` ([#1119](https://github.com/ChemE-as-Code/process-library/issues/1119)) | **Main feed: epichlorohydrin**, above 99.9 wt%. The fresh demand is about 12% of its 50 kt/y. Its water content must be checked against the catalyst recipe. |
+| `ethylene-oxide-1` | **Second feed: high-purity ethylene oxide**, 99.998 wt%. The fresh demand is about 1.7% of its 160 kt/y. |
 | `triethylaluminium-1` ([#1432](https://github.com/ChemE-as-Code/process-library/issues/1432)) | **Catalyst precursor: triethylaluminium**, about 57 wt% in paraffin. The demand, 326 t/y, is about 18% of its 1.8 kt/y. See the paraffin note above. |
 | Allyl glycidyl ether | **Purchased speciality, no library producer.** Only GECO needs it, 69 kg/t. It is an allyl derivative; [#1428](https://github.com/ChemE-as-Code/process-library/issues/1428) covers the chloride. |
-| Toluene | Make-up only. `btx-1` makes it as a co-product at 99.88 wt%. |
+| Toluene | Fresh make-up only, at least 11.2 kg/t. `btx-1` makes it as a co-product at 99.88 wt%. |
 | Acetylacetone, stabiliser | Listed or purchased, with no process here. |
 | `polybutadiene-1`, [rubber finishing brief](1524-rubber-finishing.md) | **Reusable pattern** for stripping, dewatering, drying and baling. The solvent is hexane there, so its steam figure and splits do not transfer. |
 | [#1134](https://github.com/ChemE-as-Code/process-library/issues/1134), [#1339](https://github.com/ChemE-as-Code/process-library/issues/1339), [HNBR brief](1552-hnbr.md) | Other oil-resistant rubbers. **No overlap** in chemistry. |
@@ -206,11 +242,11 @@ Statements without a source key are our engineering judgement for a later hazard
 
 ## Open questions
 
-1. What conversion and residence time does a commercial ECO reactor run at? A continuous run with an ECH-rich feed is needed.
+1. What single-pass conversion and residence time does a commercial ECO reactor run at? A continuous run with an ECH-rich feed is needed.
 2. What is *k* at the chosen temperature and composition?
 3. Is the aluminium washed out or left in the gum, and what ash do buyers accept?
 4. How fast does the catalyst lose activity? No source gives a life or a rate law.
-5. How much toluene and ECH is lost to purge, water and product?
+5. How much toluene, ECH and EO is really recovered, and how much is lost to purge, water, hydrolysis and product?
 6. How is the crumb devolatilised and dried, and to what residual ECH, toluene and moisture?
 7. What solids content is workable at reactor viscosity?
 8. Steam, power and cooling per tonne: no plant figure was found.
@@ -219,14 +255,14 @@ Statements without a source key are our engineering judgement for a later hazard
 
 ## Weakest numbers
 
-1. **Conversion, 60%.** Assumed, between B's bottle and pilot runs, none of which made this rubber.
+1. **Single-pass conversion, 60%.** ASSUMED, between B's bottle and pilot runs, none of which made this rubber.
 2. **Temperature and residence time.** From an EO-rich slurry process.
 3. **Catalyst loading.** From a cold laboratory run with 19% conversion.
-4. **Toluene loss.** Emissions and capacity are from different years.
+4. **Recovery and losses.** Recovery is ideal by assumption, so fresh make-up is a lower bound. The emissions and the capacity behind the losses are from different years.
 
 ## Next deliverable
 
-One block flow diagram of the ECO route, from drying of the feeds to baled gum, with the balance above as its stream table. It should carry two conversion cases, 40% and 80%, and show the ethane vent, the paraffin purge and the aluminium residue as open streams. First confirm the grade, the 8,500 t/y and the end of the boundary at the gum. No benchmark plant data beyond the emission figures were found. Acceptance of this brief and Project updates remain with the maintainers. No automatic progression to 3D.
+One block flow diagram of the ECO route, from drying of the feeds to baled gum, with the reactor and recycle balances above as its stream table. It should show fresh feed, recycle and losses as separate streams, carry two single-pass conversion cases, 40% and 80%, and show the ethane vent, the paraffin purge and the aluminium residue as open streams. First confirm the grade, the 8,500 t/y and the end of the boundary at the gum. No benchmark plant data beyond the emission figures were found. Acceptance of this brief and Project updates remain with the maintainers. No automatic progression to 3D.
 
 ## Source register
 
