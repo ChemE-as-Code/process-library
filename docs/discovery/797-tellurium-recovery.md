@@ -94,7 +94,7 @@ Te in the copper residue returns to the smelter. Whether it comes back in later 
 
 | Element | In (kg) | Out |
 | --- | ---: | --- |
-| Cu | 2,694 × 0.40 = 1,078 | All to residue (**ASSUMED**). Laboratory copper recovery is about 98% (8). As pure CuO this is 1,349 kg; undissolved telluride and moisture come on top |
+| Cu | 2,694 × 0.40 = 1,078 | All to residue (**ASSUMED**). Laboratory copper recovery is about 98% (8). This is **1,349 kg as CuO equivalent** (*calculated*: 1,078 × 79.55 / 63.55), which already counts all feed copper, including any left in undissolved telluride. The actual residue mass is OPEN, because the split of copper between oxide and telluride, the other solids and the moisture are unknown |
 | Se | 2,694 × 0.01 = 26.9 | About 0.07 kg may stay in the ingot if it matches the best laboratory powder, 0.0071% Se (4, Table 5). The other 99.7% must leave with filtrate and residue |
 
 **The selenium split is OPEN and the sources disagree.** One reports that selenium stays in the residue during a mild caustic leach (5). Another measured 1.1–2.2 g/L Se in the leach liquor (4, Table 3), and a third says dissolved selenium is hard to separate from the dioxide even with repeated washing (6, background). Selenium was the largest impurity in most of the powders analysed (4, Tables 5 and 7).
