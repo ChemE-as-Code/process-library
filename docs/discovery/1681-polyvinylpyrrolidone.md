@@ -4,7 +4,7 @@
 
 Three results shape the next step:
 
-- **Drying dominates the heat demand.** A 30 wt% solution leaves about 2.3 t of water to evaporate per tonne of dry polymer. The dryer needs roughly 12 times the heat that polymerisation releases.
+- **Drying dominates the heat demand.** A 30 wt% solution leaves about 2.3 t of water to evaporate per tonne of dry polymer. The dryer needs roughly 12 times the heat that polymerisation releases, using the ASSUMED heat of polymerisation [below](#heat).
 - **The monomer route matters.** In the patent used as the anchor, NVP made with acetylene gave a lower K value and about 26 times more residual monomer than the best acetylene-free monomer [1]. The [#1675 brief](1675-n-vinyl-2-pyrrolidone.md) selects the acetylene route, so its product may miss the residual-monomer limit without a finishing step.
 - **Ammonia is a trade-off.** It evaporates and leaves no ash, but it can form hydrazine, which the EU food-additive specification limits to 1 mg/kg [2, 3].
 
@@ -117,15 +117,15 @@ End groups may add more 2-pyrrolidone. If each mole of peroxide released one mol
 
 | Heat released | Method | Per tonne dry PVP |
 | ---: | --- | ---: |
-| 53 kJ/mol | Differential scanning calorimetry, 1981 [9] | 480 MJ |
-| 30.8 kJ/mol | Bulk photopolymerisation, 2002 [10] | 279 MJ |
+| 53 kJ/mol (**ASSUMED**, selected) | Differential scanning calorimetry, 1981 [9], paper not read | 480 MJ |
+| 30.8 kJ/mol | Bulk photopolymerisation, 2002 [10], abstract only | 279 MJ |
 
-Neither full paper was accessible, and neither value was confirmed for this aqueous recipe. Use 53 kJ/mol for cooling design because it is the safer choice. The results below use it:
+Neither full paper was accessible, and neither value was confirmed for this aqueous recipe. The selected 53 kJ/mol is **ASSUMED, pending verification of reference [9]**. It is preferred because the higher value gives the larger cooling load. The cooling figures below follow from it. They are a **preliminary estimate, not a verified design basis**:
 
 - The adiabatic temperature rise of the 30 wt% solution is about 39 K, with an ASSUMED heat capacity of 3.6 kJ/(kg K). At 100 °C and atmospheric pressure the batch would boil.
-- Dosing all monomer within the 25 min of the example releases about 320 kW per tonne of PVP. For the 5 t batch that is 1.6 MW, all of it to be removed by reflux or jacket. Plant dosing will probably have to be slower.
+- Dosing all monomer within the 25 min of the example releases about 320 kW per tonne of PVP. For the 5 t batch that is 1.6 MW, as a preliminary cooling duty for reflux or jacket. With 30.8 kJ/mol it would be about 0.9 MW. Plant dosing will probably have to be slower.
 
-**Drying.** An air balance uses 150 °C inlet and 90 °C outlet air, as in one PVP spray-drying test [4, Example 6]. ASSUMED: ambient air at 20 °C, solution at 70 °C, powder at 80 °C, solid heat capacity 1.5 and air heat capacity 1.01 kJ/(kg K), 5% heat loss, no heat recovery. Water vapour enthalpy at 90 °C is 2,660 kJ/kg.
+**Drying.** An air balance uses 150 °C inlet and 90 °C outlet air, as in one PVP spray-drying test [4, Example 6]. ASSUMED: ambient air at 20 °C, solution at 70 °C, powder at 80 °C, solid heat capacity 1.5 and air heat capacity 1.01 kJ/(kg K), 5% heat loss, no heat recovery. The enthalpy of saturated water vapour at 90 °C is 2,660 kJ/kg and that of liquid water at 70 °C is 293 kJ/kg [14].
 
 | Solids in the dryer feed | Water evaporated | Heat used by the dryer | Air | Air heater duty |
 | --- | ---: | ---: | ---: | ---: |
@@ -151,7 +151,7 @@ The proposed train is one reactor feeding a buffer tank and a continuous spray d
 ## Weakest numbers
 
 1. **Hydrolysed monomer, 0.5% (ASSUMED).** It sets the 2-pyrrolidone and acetaldehyde figures. No measurement for this recipe was found.
-2. **Heat of polymerisation.** The two values differ by a factor of 1.7.
+2. **Heat of polymerisation.** The selected 53 kJ/mol is ASSUMED until [9] is read, and the two values differ by a factor of 1.7. The cooling duty carries the same uncertainty.
 3. **Powder loss, 1% (ASSUMED).** It sets most of the monomer consumption above 1 t/t.
 4. **Dryer conditions.** They come from a small test and set the largest energy flow.
 5. **Scale-up.** The recipe is a 0.5 L laboratory flask at 100 °C with rapid dosing.
@@ -188,8 +188,9 @@ Facts are restated in our own words with attribution. No source text, tables or 
 6. [US4520179A](https://patents.google.com/patent/US4520179A/en), NVP–vinyl acetate copolymers. Read: the introductory description, not the examples.
 7. [Henan Pengfei New Materials](https://www.pf-pvp.com/), producer's website, read 2026-12-28. Unverified marketing claim, used only for scale.
 8. [US9556136B2](https://patents.google.com/patent/US9556136B2/en), distillation of stabilised N-vinylamides. Read: description and examples.
-9. Alberda van Ekenstein, Koetsier and Tan, European Polymer Journal 17 (1981) 845–850, [doi:10.1016/0014-3057(81)90187-7](https://doi.org/10.1016/0014-3057(81)90187-7). **Not read:** the publisher page refused access. The value comes from a web-search extract and must be checked in the paper.
+9. Alberda van Ekenstein, Koetsier and Tan, European Polymer Journal 17 (1981) 845–850, [doi:10.1016/0014-3057(81)90187-7](https://doi.org/10.1016/0014-3057(81)90187-7). **Not read:** the publisher page refused access. The value comes from a web-search extract and must be checked in the paper, so the brief treats it as ASSUMED.
 10. White, Hoyle, Jönsson and Mathias, Journal of Polymer Science Part A 40 (2002) 694–706, [doi:10.1002/pola.10142](https://doi.org/10.1002/pola.10142). Abstract only.
 11. [IARC Monographs, volume 71 (1999)](https://www.inchem.org/documents/iarc/vol71/051-vin-2pyrrol.html), N-vinyl-2-pyrrolidone and polyvinyl pyrrolidone. Read: summary and evaluation.
 12. [US5239053A](https://patents.google.com/patent/US5239053A/en), purification of vinyl lactam polymers. Read: description and the linear-polymer hydrolysis examples.
 13. [Polyvinyl Compounds, Others, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a21_743.pub2), pub2, Section 3, pp. 17–21. **Not accessed.** Scope lead from the issue author's reading; no number is taken from it.
+14. [IAPWS R7-97(2012)](https://iapws.org/relguide/IF97-Rev.html), Industrial Formulation 1997 for water and steam. Evaluated with the open-source Python package `iapws` (`IAPWS97`): 2,659.5 kJ/kg for saturated vapour at 363.15 K and 293.0 kJ/kg for saturated liquid at 343.15 K. Cross-checked against the saturation table of the [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/fluid/), where interpolation between 74.24 and 91.46 °C gives the same vapour value within 1 kJ/kg.
