@@ -173,7 +173,8 @@ Mass and all five elements close to 0.00 kg on unrounded values. Closure confirm
 | Sulfuric acid, aluminate route (4) | **OPEN** | `sulfuric-acid-1` |
 | Carbon dioxide, aluminate route (5) | **OPEN** | `lci/mappings.yaml` has `carbon-dioxide-liquid`; no process sells it |
 | Activated carbon, if decolourisation is used | **OPEN** | `activated-carbon-1`. None of the patents read specifies a carbon step |
-| Boric acid or sodium aluminate, complexing routes | **Gap.** `lci/mappings.yaml` has neither | would have to be added before those cases can be assessed |
+| Boric acid or borax, complexing routes | **OPEN**, make-up only; no patent gives it | `lci/mappings.yaml` already has `boric-acid`, `borax` and a `boron` flow, so a borate case could be costed as soon as a make-up figure exists |
+| Sodium aluminate, complexing route | **OPEN** | **Gap**: no `sodium-aluminate` mapping. `aluminium-hydroxide` is mapped, which covers the recovered cake but not the fresh reagent |
 | Ethanol, crystal variant from alcohol | loss 5–10 % of the charge (3) | `bioethanol-1`, `ethanol-1` |
 
 **Precedents to reuse rather than reinvent.** `lactic-acid-1` already models a sugar feed with a four-effect evaporator, an acidulation and an ion-exchange-like purification; `l-lysine-1` models a sugar feed with evaporation to a concentrate; `bioethanol-1` and `cellulosic-ethanol-1` hold the library's multiple-effect evaporator practice. The unit this plant needs that the library does not have is a **sugar crystalliser with a crystal recycle**, and `propylene-glycol-1` or `adipic-acid-1` are not substitutes for it.
