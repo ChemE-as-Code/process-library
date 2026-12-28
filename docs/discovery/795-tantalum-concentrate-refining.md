@@ -48,11 +48,15 @@ and metal.
 | Route | Evidence | Decision |
 |---|---|---|
 | HF with H₂SO₄, MIBK extraction | Boyertown [1, pp. 4–5]; three US plants with digestion and extraction in EPA's survey [3, p. 4358] | **Select** |
-| HF alone, MIBK extraction | Mixer-settler example with about five stages; the acid-free raffinate goes to HF recovery [5, col. 2 l. 63–col. 3 l. 33] | First variant, less sulfate waste |
-| Same digestion, pyrohydrolysis of strip liquors and raffinate | Patent example returns HF for the next charge [4, col. 3 l. 40–col. 5 l. 35] | Later variant, furnace energy **OPEN** |
+| HF-only digestion, MIBK extraction, H₂SO₄ wash of the loaded organic | Mixer-settler example with about five stages; the sulfuric-acid-free raffinate still contains 215 g/L fluorine and goes to HF recovery [5, col. 2 l. 63–col. 3 l. 33] | First variant, keeps sulfate out of the raffinate |
+| HF with H₂SO₄ digestion, pyrohydrolysis of strip liquors and raffinate | Patent example returns HF for the next charge [4, col. 3 l. 40–col. 5 l. 35] | Later variant, furnace energy **OPEN** |
 | NH₄HF₂ with H₂SO₄ | Beaker tests: 97% Ta dissolution from a synthetic concentrate [8, col. 3 ll. 53–66] | Reject for now, no plant data |
 | Pressure alkali decomposition, low-acid leach, sec-octanol | Laboratory work on tantalum slag, K₂TaF₇ above 99.99% [10, §§3.3–4] | Reject for now, different feed |
 | Chlorination and distillation | EPA reported no commercial use because the chlorides were hard to separate [3, p. 4352] | Reject for this feed |
+
+**The HF-only variant is not free of sulfuric acid.** "HF-only" describes the digestion. The loaded
+MIBK is still washed with dilute H₂SO₄ (12 N in the example), and the spent wash acid is kept apart
+from the raffinate and needs its own recovery or gypsum outlet [5]. The net sulfate saving is **OPEN**.
 
 **Extractant: MIBK.** MIBK, tributyl phosphate, cyclohexanone and 2-octanol are all in industrial
 use [11, §1]. MIBK is chosen because it is the one documented at the named plant and in the patents
