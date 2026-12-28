@@ -346,31 +346,44 @@ should remain guar gum, as the issue recommends.
 
 ## Source register
 
-All sources were accessed on 28 December 2026.
+All sources were accessed on 28 December 2026. Dates are publication dates,
+except for source 18, whose page shows only the date of the project. No source
+is undated.
 
 | No. | Source | Read | Access and reuse |
 | --- | --- | --- | --- |
-| 1 | [Guerra et al., Shedding Light on Carob Seeds, Polysaccharides 6 (2025) 95](https://doi.org/10.3390/polysaccharides6040095), MDPI | Introduction | CC BY 4.0 |
-| 2 | [On the Optimization of Carob Seed Peel Extraction Using Aqueous-Based Acidic Systems, Molecules 30 (2025) 1397](https://doi.org/10.3390/molecules30071397), MDPI | Introduction, §§2.2 and 3.1 | CC BY 4.0 |
-| 3 | [EFSA FEEDAP Panel, Locust bean gum for all animal species (Dupont Nutrition and Health), EFSA Journal 20 (2022) 7435](https://doi.org/10.2903/j.efsa.2022.7435) | §3.1 | CC BY-ND 4.0. Facts restated, nothing adapted. |
-| 4 | [ES 2 255 817 B1, peeling of carob seed, Procesos de Industrialización de la Garrofa, 2007](https://patents.google.com/patent/ES2255817B1/es) | Description, page images | Patent; no open licence found. Facts only. |
-| 5 | [EP 0 145 600 B1, dehusking of hard seeds, Société Française Hoechst, 1987](https://patents.google.com/patent/EP0145600B1/fr) | Description, page images | As source 4 |
-| 6 | [WO 2013/129899 A1, carob seed by autoclave cooking, Université Hassan II Mohammedia, 2013](https://patents.google.com/patent/WO2013129899A1/fr) | Printed pages 2–5 | As source 4. Comparison only. |
-| 7 | [EP 0 975 676 B1, treatment of dicotyledon seeds, Meyhall, 2002](https://patents.google.com/patent/EP0975676B1/en) | ¶¶1–14 and 73–102 of the French text | As source 4 |
-| 8 | [US 1,849,786, Bloede and Greensfelder, 1932](https://patents.google.com/patent/US1849786A/en) | Page images | US patent; text typically free of copyright under the [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) |
-| 9 | [US 2,326,868, Lantz and Roman, 1943](https://patents.google.com/patent/US2326868A/en) | Second page, as image | As source 8 |
-| 10 | [Commission Regulation (EU) 2026/196](https://eur-lex.europa.eu/eli/reg/2026/196/oj/eng), amending Regulation (EU) No 231/2012 | Recitals and the E 410 entry | EU legal text, reuse with acknowledgement under Commission Decision 2011/833/EU |
-| 11 | [JECFA, Carob bean gum, FAO JECFA Monographs 5, 2008](https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/monograph5/additive-110-m5.pdf) | Pages 1–2 | FAO copyright, terms not checked. One limit cited as a fact. |
-| 12 | [Petitjean and Isasi, Molecules 27 (2022) 8265](https://doi.org/10.3390/molecules27238265), MDPI | §2.1 | CC BY 4.0. Source of the seed split used. |
-| 13 | [Tsatsaragkou et al., Foods 12 (2023) 1809](https://doi.org/10.3390/foods12091809), MDPI | §3.1 | CC BY 4.0 |
-| 14 | [WO 2019/059751 A1, enzymatic dehusking of carob seed, Université Sidi Mohamed Ben Abdellah, 2019](https://patents.google.com/patent/WO2019059751A1/fr) | Printed pages 1–4 | As source 4. It cites work by Dakia et al. (2007, 2008), which was not read here. Comparison only. |
-| 15 | [US 5,958,473, high-protein carob germ fraction, Rhodia Chimie, 1999](https://patents.google.com/patent/US5958473A/en) | In full, scan | As source 8 |
-| 16 | `chemicals` Python package | Molar masses; latent heat of water from its IAPWS-95 module | MIT. The underlying papers were not read here. |
-| 17 | [EFSA ANS Panel, Re-evaluation of locust bean gum (E 410), EFSA Journal 15 (2017) 4646](https://doi.org/10.2903/j.efsa.2017.4646) | Specification and manufacturing sections | CC BY-ND 4.0. Two statements restated, no values. |
-| 18 | [2.-0 LCA consultants, LCA of Locust Bean Gum for Dupont Nutrition & Health](https://lca-net.com/?p=1545) | Web page | Company copyright. Used only to show that the plant and the study exist. |
+| 1 | [Guerra et al., Shedding Light on Carob Seeds: A Non-Destructive Approach to Assess Dehusking Efficiency Using Diffuse Reflectance Spectroscopy and Kubelka–Munk Theory, Polysaccharides 6 (2025) 95](https://doi.org/10.3390/polysaccharides6040095), MDPI, 20 October 2025 | Introduction | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 2 | [Medronho et al., On the Optimization of Carob Seed Peel Extraction Using Aqueous-Based Acidic Systems, Molecules 30 (2025) 1397](https://doi.org/10.3390/molecules30071397), MDPI, 21 March 2025 | Introduction, §§2.2 and 3.1 | CC BY 4.0 |
+| 3 | [EFSA FEEDAP Panel, Safety and efficacy of a feed additive consisting of locust bean gum for all animal species (Dupont Nutrition and Health), EFSA Journal 20 (2022) 7435](https://doi.org/10.2903/j.efsa.2022.7435), August 2022 | §3.1 | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). Facts restated, nothing adapted. |
+| 4 | [ES 2 255 817 B1, Procedimiento para el pelado del garrofín, Procesos de Industrialización de la Garrofa S.L.](https://patents.google.com/patent/ES2255817B1/es), Spanish Patent and Trademark Office, 16 July 2007 | Description, page images | Patent; no open licence found. Facts only. |
+| 5 | [EP 0 145 600 B1, Procédé de décorticage de graines dures et son application, notamment à l'isolement de polysaccharides purs, Société Française Hoechst](https://patents.google.com/patent/EP0145600B1/fr), European Patent Office, 9 September 1987 | Description, page images | As source 4 |
+| 6 | [WO 2013/129899 A1, Nouveau procédé de traitement et valorisation de graine de caroube par cuisson thermique en autoclave et séparation de l'épluchure par voie mécanique, Université Hassan II Mohammedia](https://patents.google.com/patent/WO2013129899A1/fr), WIPO, 6 September 2013 | Printed pages 2–5 | As source 4. Comparison only. |
+| 7 | [EP 0 975 676 B1, Procédé de traitement des graines de dicotylédones pour en récupérer une fraction de l'endosperme et fraction ainsi obtenue, Meyhall AG](https://patents.google.com/patent/EP0975676B1/en), European Patent Office, 14 August 2002 | ¶¶1–14 and 73–102 of the French text | As source 4 |
+| 8 | [US 1,849,786, Process of treating seeds to remove the seed coats and to separate out the endosperms, Bloede and Greensfelder](https://patents.google.com/patent/US1849786A/en), US Patent Office, 15 March 1932 | Page images | US patent; text typically free of copyright under the [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) |
+| 9 | [US 2,326,868, Method for dehusking carob beans, Lantz and Roman](https://patents.google.com/patent/US2326868A/en), US Patent Office, 17 August 1943 | Second page, as image | As source 8 |
+| 10 | [Commission Regulation (EU) 2026/196 of 28 January 2026](https://eur-lex.europa.eu/eli/reg/2026/196/oj/eng), amending Regulations (EC) No 1333/2008 and (EU) No 231/2012, European Commission, Official Journal of 29 January 2026 | Recitals and the E 410 entry | EU legal text, reuse with acknowledgement under Commission Decision 2011/833/EU |
+| 11 | [JECFA, Carob bean gum, FAO JECFA Monographs 5](https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/monograph5/additive-110-m5.pdf), FAO, 2008 | Pages 1–2 | FAO copyright. The file carries no licence of its own. The [FAO website terms](https://www.fao.org/contact-us/terms/en/) allow copying for private study, research, teaching and non-commercial products or services, with acknowledgement; commercial reuse, translation and adaptation need permission. This is **not an open licence** and does not fit CC BY 4.0. One limit is cited as a fact; no text or table is reproduced. |
+| 12 | [Petitjean and Isasi, Locust Bean Gum, a Vegetable Hydrocolloid with Industrial and Biopharmaceutical Applications, Molecules 27 (2022) 8265](https://doi.org/10.3390/molecules27238265), MDPI, 26 November 2022 | §2.1 | CC BY 4.0. Source of the seed split used. |
+| 13 | [Tsatsaragkou, Mandala and Stoforos, Fermentation Kinetics of Gluten-Free Breads: The Effect of Carob Fraction and Water Content, Foods 12 (2023) 1809](https://doi.org/10.3390/foods12091809), MDPI, 27 April 2023 | §3.1 | CC BY 4.0 |
+| 14 | [WO 2019/059751 A1, Nouveau procédé de décorticage de la caroube, Université Sidi Mohamed Ben Abdellah](https://patents.google.com/patent/WO2019059751A1/fr), WIPO, 28 March 2019 | Printed pages 1–4 | As source 4. It cites work by Dakia et al. (2007, 2008), which was not read here. Comparison only. |
+| 15 | [US 5,958,473, High-protein carob germ fraction, Klinger and Sprenger, Rhodia Chimie](https://patents.google.com/patent/US5958473A/en), US Patent and Trademark Office, 28 September 1999 | In full, scan | As source 8 |
+| 16 | [`chemicals` 1.5.2](https://pypi.org/project/chemicals/1.5.2/), Python package, Caleb Bell, released 7 June 2026 | Functions and values listed below the table | MIT |
+| 17 | [EFSA ANS Panel, Re-evaluation of locust bean gum (E 410) as a food additive, EFSA Journal 15 (2017) 4646](https://doi.org/10.2903/j.efsa.2017.4646), January 2017 | "Specifications" and "Manufacturing process" | CC BY-ND 4.0. Two statements restated, no values. |
+| 18 | [2.-0 LCA consultants, LCA of Locust Bean Gum for Dupont Nutrition & Health](https://lca-net.com/?p=1545), project dated June 2015 | Web page, last changed 6 July 2026 | Company copyright. Used only to show that the plant and the study exist. |
 
-**Not read.** The
-[Kirk-Othmer chapter](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2)
-and [Polysaccharides, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a21_a25.pub2)
-named in the issue are discovery pointers only. No encyclopedia or licensed
-inventory values are used.
+**Functions used from source 16**
+
+- **Molar masses:** `chemicals.MW(CAS)`, in g/mol: H₂SO₄ 98.078, Na₂CO₃ 105.988,
+  Na₂SO₄ 142.042, CO₂ 44.010, Ca(OH)₂ 74.093 and CaSO₄·2H₂O 172.171.
+- **Latent heat of water at 101.325 kPa:** `chemicals.iapws.iapws95_Tsat` gives
+  the boiling point, 99.97 °C. `chemicals.iapws.iapws95_properties` gives the
+  enthalpy of vapour and of liquid at that temperature, evaluated 5 Pa below and
+  above the saturation pressure. The difference is 2,256.5 kJ/kg.
+- **Underlying work, not read here:** the IAPWS-95 formulation, by Wagner and
+  Pruß, J. Phys. Chem. Ref. Data 31 (2002) 387,
+  [doi:10.1063/1.1461829](https://doi.org/10.1063/1.1461829).
+
+**Not read.** Two encyclopedia articles named in the issue are discovery
+pointers only: [BeMiller, Gums, Kirk-Othmer Encyclopedia of Chemical Technology](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2),
+Wiley, 18 March 2005, and [Voragen et al., Polysaccharides, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a21_a25.pub2),
+Wiley, 15 March 2003. No encyclopedia or licensed inventory values are used.
