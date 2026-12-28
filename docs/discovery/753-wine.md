@@ -78,16 +78,23 @@ separate from fossil CO₂, and is not a product here. CO₂ bought for blanketi
 | --- | --- | --- | --- |
 | Stalks | 3.5 % | 3.5 % | Wineries above 250 t [2, Table 2, p. 10] |
 | Pomace | 12 % | 11 % | White above 941 t, red above 4,454 t [2, Table 2] |
+| Liquid in the pomace | Juice, removed before fermentation | 53.4 % of pomace mass, fermented with the rest | Red: mean moisture of four samples [18, Table 1]; dissolved solids in it neglected, **ASSUMED** |
 | Juice lees | 4 % | none | Above 10,000 t, juice recovered [2, Table 2] |
 | Yeast lees | 0.5 % | 0.7 % | Wine recovered [2, Table 2] |
 | Sugar in the juice | 210 g/L | 225 g/L | Values the survey itself assumed [2, p. 33] |
 | Juice density | 1.09 kg/L | 1.09 kg/L | [2, p. 16]; applied to red, **ASSUMED** |
-| Sugar left in the wine | 2 g/L | 2 g/L | **ASSUMED** |
+| Sugar left in the wine | 2 g/L | 2 g/L, also in the wine held by pomace and lees | **ASSUMED** |
 | Yeast and ammonium phosphate | 0.2 and 0.1 g/L of juice | same | From 0.15 and 0.075 g per 0.75 L in a winery's 2020 records [8, Table 5] |
 | Bentonite | 0.66 kg/t | none | [2, p. 18], added as a 5 % slurry [9, p. 52] |
 | Fining lees | 5 % of the wine, plus the bentonite | none | [9, p. 52] gives 5 % by volume; applied by mass, no wine recovered, **ASSUMED** |
 | Tartar crystals | 1.14 g/L on 0.7 m³ | **OPEN** | Solubility difference, see cold stabilisation |
 | Filtration and transfer loss | 2 % | 2 % | **ASSUMED**, inside the 0.5–5 % in [9, p. 52], which also covers packaging |
+
+**Liquid that ferments.** The two routes differ, because red pomace is pressed after fermentation:
+
+- White: 1,000 − 35 stalks − 120 pomace − 40 juice lees = 805 kg, or 739 L. The juice in the pomace never ferments.
+- Red: 1,000 − 35 stalks − 51.3 dry pomace = 913.7 kg, or 838 L. This includes the liquid that later leaves
+  in the pomace. After fermentation, 58.7 kg of it is wine held by the 110 kg of wet pomace.
 
 ### Result
 
@@ -95,20 +102,20 @@ separate from fossil CO₂, and is not a product here. CO₂ bought for blanketi
 | --- | ---: | ---: |
 | **In** | | |
 | Grapes | 1,000.0 | 1,000.0 |
-| Yeast and ammonium phosphate | 0.2 | 0.2 |
+| Yeast and ammonium phosphate | 0.2 | 0.3 |
 | Bentonite with its slurry water | 13.2 | – |
-| *Total in* | *1,013.4* | *1,000.2* |
+| *Total in* | *1,013.4* | *1,000.3* |
 | **Out** | | |
-| **Finished bulk wine** | **694.5** | **756.9** |
+| **Finished bulk wine** | **694.5** | **751.9** |
 | Stalks | 35.0 | 35.0 |
-| Pomace | 120.0 | 110.0 |
+| Pomace, wet | 120.0 | 110.0 |
 | Juice lees | 40.0 | – |
 | Yeast lees | 5.0 | 7.0 |
 | Fining lees | 37.3 | – |
 | Tartar crystals (potassium bitartrate) | 0.8 | **OPEN**, in the wine |
-| CO₂, biogenic | 66.6 | 75.8 |
-| Wine lost in filtration and transfers | 14.2 | 15.4 |
-| *Total out* | *1,013.4* | *1,000.2* |
+| CO₂, biogenic | 66.6 | 81.0 |
+| Wine lost in filtration and transfers | 14.2 | 15.3 |
+| *Total out* | *1,013.4* | *1,000.3* |
 
 **Closure residual:** below 0.05 kg in both columns before rounding. It closes because the wine is found by
 difference; the check on it is the next table. SO₂ is **OPEN** and left out. Evaporated
@@ -116,12 +123,14 @@ ethanol and water are also **OPEN** and sit in the wine figure.
 
 | Calculated | White | Red |
 | --- | ---: | ---: |
-| Sugar fed to fermentation, kg | 155.1 | 176.5 |
-| Sugar consumed, kg | 153.6 | 175.0 |
-| Ethanol formed, kg | 69.7 | 79.4 |
-| Ethanol in the finished wine, % vol | 11.7 | 11.9 |
-| Finished wine, L | 702 | 765 |
-| Grapes per m³ of finished wine, t | 1.43 | 1.31 |
+| Liquid fermented, L | 739 | 838 |
+| Sugar fed to fermentation, kg | 155.1 | 188.6 |
+| Sugar consumed, kg | 153.6 | 186.9 |
+| Ethanol formed, kg | 69.7 | 84.8 |
+| of which held in the pomace, kg | – | 6.0 |
+| Ethanol in the finished wine, % vol | 11.7 | 12.8 |
+| Finished wine, L | 702 | 759 |
+| Grapes per m³ of finished wine, t | 1.43 | 1.32 |
 
 - **Grape sugar:** the white juice before clarification holds 163 kg. If all the water in the pomace is juice (**ASSUMED**),
   another 18 kg stays there. The grapes are then about 18 % sugar by mass.
@@ -131,9 +140,9 @@ ethanol and water are also **OPEN** and sit in the wine figure.
 
 | Litres of wine per tonne of grapes | White | Red |
 | --- | ---: | ---: |
-| This balance, after fermentation and before fining | 741 | 780 |
+| This balance, after fermentation and before fining | 741 | 775 |
 | Australian national mean and range, same point [9, p. 52] | 687 (651–733) | 714 (689–733) |
-| This balance, finished | 702 | 765 |
+| This balance, finished | 702 | 759 |
 | Finished wine at a large winery, estimate [9, Table 1] | 700 | 700 |
 
 The finished white figure agrees. Both figures after fermentation lie above the reported range, red
@@ -160,7 +169,8 @@ The reaction releases about 100 kJ per mol of sugar [4, p. 12]. For the white ro
 | Cooling wine from 15 to 0 °C for stabilisation | 49 | 754 L × 4.3 kJ/(L·K) [4, p. 13] × 15 K; no heat recovery, **ASSUMED** |
 | **Total cooling** | **146** | Without heat gains from the surroundings |
 
-For red, the same method gives 97 MJ released.
+For red, the 186.9 kg of sugar consumed releases 104 MJ, or 124 kJ per L of liquid fermented. That includes the
+heat from the liquid later held in the pomace. The red cooling duty is **OPEN**.
 
 At a coefficient of performance of 2, which [4, p. 13] uses to include brine losses, 146 MJ needs
 about 20 kWh of electricity, or 29 kWh per m³ of wine. That is a lower bound: heat gains
@@ -197,9 +207,9 @@ fit 3.1 m³ of water. It gives bought CO₂ in tonnes for large sites but in kil
 
 ## Pomace and lees for #734
 
-| Per 1,000 kg white grapes | Wet mass, kg | Moisture | Dry mass, kg | Tartrate as tartaric acid |
+| Per 1,000 kg white grapes | Wet mass, kg | Moisture | Dry mass, kg | Total tartrate, as tartaric acid |
 | --- | ---: | --- | ---: | --- |
-| Pomace, unfermented | 120 | 63 %, mean of four white samples, 52–70 % [18, Table 1] | 45 | At most 1.3–2.1 kg, from titratable acidity of 2.9–4.7 % of dry mass [18, Table 1] |
+| Pomace, unfermented | 120 | 63 %, mean of four white samples, 52–70 % [18, Table 1] | 45 | **OPEN**; only titratable acidity was measured, see below |
 | Juice lees | 40 | **OPEN** | **OPEN** | **OPEN** |
 | Yeast lees, wine recovered | 5 | 40–80 % for laboratory-spun sediment [19, §3.2] | 1–3 | See below |
 | Fining lees | 37 | Almost all wine by assumption; 0.7 kg is bentonite | **OPEN** | **OPEN** |
@@ -209,8 +219,13 @@ fit 3.1 m³ of water. It gives bought CO₂ in tonnes for large sites but in kil
 For red, the pomace is 110 kg at 53 % moisture (mean of four samples, 51–58 % [18, Table 1]), or
 51 kg dry. It holds wine instead of juice. The 7 kg of yeast lees have no measured moisture here.
 
-- **Titratable acidity is not tartrate.** It also counts malic acid, and counts bitartrate at
-  half its tartaric acid. It shows the order of magnitude only.
+- **Pomace tartrate is OPEN in both routes.** [18, Table 1] reports titratable acidity, expressed as tartaric acid:
+  2.9–4.7 % of dry mass for white and 3.1–3.6 % for red. On the dry masses here that is 1.3–2.1 kg and
+  1.6–1.8 kg of tartaric acid **equivalents** per 1,000 kg of grapes (calculated).
+- **These equivalents are not a tartrate content, nor a limit on it.** Titration counts all acids, including
+  malic, which raises the result. It counts bitartrate at half its tartaric acid and misses neutral salts
+  such as calcium tartrate, which lowers it. Total tartrate can lie on either side, so the
+  equivalents must not feed #734.
 - **Wetter lees.** Wineries that do not recover wine report 1.25 % yeast lees above 168 t of white
   grapes and 2.7 % for red [2, p. 31]. The dry matter is similar, the extra mass is wine.
 - **A cross-check on lees.** The winery in [8, Table 4] recorded 56 g of lees per 0.75 L, or 52 kg for the 702 L
