@@ -7,7 +7,10 @@
 (`gaps.csv`). The per-kg amounts in `inventory.csv` are exergy-allocated (aniline 98.19 %, MP
 steam export 1.81 %); divide by 0.9819 for the unallocated plant ratios. Mass check against the
 flowsheet: in 34 908.5 kg/h (nitrobenzene S1 33 222.3 + hydrogen S2 1 686.2), out 34 908.1 kg/h
-(aniline S20 25 000.0, process water S23 9 708.2, residue S18+S21 129.5, purge S12 70.4).
+(aniline S20 25 000.0, process water S23 9 708.2, residue S18+S21 129.4, purge S12 70.4).
+The ammonia vent of the process water stripper (S24, `product:NH3VENT`) has no flow yet: its 0 kg
+means unknown, not zero, and until the Aspen rerun gives it the ammonia is counted in S23
+(DESIGN.md D-015).
 
 The life cycle assessment of the plant's operation (ISO 14040/44), per functional unit.
 

@@ -9,11 +9,15 @@ Model (all choices are the design basis's, ASSUMED unless a source is named in D
 - reactor: complete conversion of nitrobenzene, selectivity 0.997 to aniline, 0.002 to benzene,
   0.0005 kmol diphenylamine per kmol nitrobenzene (D-004); adiabatic, ideal gas;
 - loop: H2/NB 60 mol/mol at the reactor inlet, N2 5 mol% in the separator gas (purge), H2 and
-  N2 not dissolved in the liquids, all NH3 dissolved in the aqueous phase (D-005);
+  N2 not dissolved in the liquids, all NH3 condensed with the aqueous phase (D-005);
+- NH3 leaves with the C-102 vent S24 or, for the rest, with the stripped water (D-015). The vent
+  is OPEN until the Aspen rerun (#2217) gives it: C102_VENT is None, the vent term is then left
+  out and the NH3 of S23 is an upper bound. No vent value is assumed here;
 - V-101 three-phase separator at 333.15 K: vapour partial pressures from pure-component
   vapour pressures (thermo) times activities taken from the mutual solubilities (Raoult's law
   for the solvent of each liquid phase), benzene by Raoult's law in the organic phase (D-007);
-- D-101 decanter at 313.15 K: organic phase 5 wt% water, aqueous phase 3.6 wt% aniline (D-007);
+- D-101 decanter at 313.15 K: organic phase 5 wt% water, aqueous phase 3.6 wt% aniline (D-007),
+  0.999 of the diphenylamine to the organic phase (ASSUMED, D-016), the rest leaves with S23;
 - columns: product specifications and ASSUMED splits; duties from enthalpy balances with an
   ASSUMED 30 % reflux margin on the condensers (D-008).
 Enthalpy: ideal gas from formation (materials.yaml data), liquid = ideal gas - Hvap(T)
@@ -117,7 +121,13 @@ T_SEP, P_SEP = 333.15, 410.0
 T_DEC = 313.15
 W_ORG = 0.05                    # water mass fraction in the organic phase (decanter)
 A_AQ = 0.036                    # aniline mass fraction in the aqueous phase (decanter)
+DPA_TO_ORG = 0.999              # fraction of the diphenylamine entering D-101 that leaves in the
+                                # organic phase, ASSUMED from its low water solubility (D-016)
 ANL_WW_PPM = 50.0               # aniline in the stripped wastewater
+# Vent S24 after the C-102 condenser (D-015), kmol/h by component, e.g. {"NH3": ..., "H2O": ...,
+# "ANL": ...}. None = OPEN: only the converged Aspen rerun (#2217) gives it; enter it here and in
+# process/flowsheet.yaml (S24) together. The balance needs no other change.
+C102_VENT = None
 DPA_RESIDUE_WT = 0.5            # diphenylamine mass fraction in the C-202 bottoms
 LIGHTS_ANL_PER_BZ = 1.0         # kg aniline per kg benzene in the C-201 low-boiler draw
 T_RIN = 513.15                  # reactor inlet
@@ -149,6 +159,11 @@ def azeotrope(Ptot):
     T = solve_T(lambda T: A_W * psat("H2O", T) + A_AN * psat("ANL", T) - Ptot, 300, 470)
     return T, A_AN * psat("ANL", T) / Ptot
 
+
+vent = {c: 0.0 for c in IDS}
+vent.update(C102_VENT or {})
+if min(vent.values()) < 0 or any(vent[c] for c in IDS if c not in ("NH3", "H2O", "ANL")):
+    raise SystemExit("C102_VENT: only NH3, H2O and ANL, none negative")
 
 prod_anl = PRODUCT_KG_H * (1 - PRODUCT_WATER_WT) / MW["ANL"]
 prod_w = PRODUCT_KG_H * PRODUCT_WATER_WT / MW["H2O"]
@@ -193,27 +208,31 @@ for it in range(200):
         din = add(L, top201, top102)
         A = din["ANL"] * MW["ANL"]
         W = din["H2O"] * MW["H2O"]
-        O = din["C6H6"] * MW["C6H6"] + din["DPA"] * MW["DPA"]
-        N = din["NH3"] * MW["NH3"]
+        dpa_org = DPA_TO_ORG * din["DPA"]
+        dpa_aq = din["DPA"] - dpa_org
+        O = din["C6H6"] * MW["C6H6"] + dpa_org * MW["DPA"]
+        N = din["NH3"] * MW["NH3"] + dpa_aq * MW["DPA"]    # aqueous solutes other than aniline
         ra, rw = A_AQ / (1 - A_AQ), W_ORG / (1 - W_ORG)
         ani_aq = ra * (W - rw * (A + O) + N) / (1 - ra * rw)
         ani_org = A - ani_aq
         w_org = rw * (ani_org + O)
         org = {c: 0.0 for c in IDS}
         aq = {c: 0.0 for c in IDS}
-        org.update({"ANL": ani_org / MW["ANL"], "H2O": w_org / MW["H2O"], "C6H6": din["C6H6"], "DPA": din["DPA"]})
-        aq.update({"ANL": ani_aq / MW["ANL"], "H2O": (W - w_org) / MW["H2O"], "NH3": din["NH3"]})
+        org.update({"ANL": ani_org / MW["ANL"], "H2O": w_org / MW["H2O"], "C6H6": din["C6H6"], "DPA": dpa_org})
+        aq.update({"ANL": ani_aq / MW["ANL"], "H2O": (W - w_org) / MW["H2O"], "NH3": din["NH3"],
+                   "DPA": dpa_aq})
         # C-201: all water but the product's overhead with aniline at the azeotrope; benzene to
         # the low-boiler draw with its mass of aniline
         w_top = org["H2O"] - prod_w
         new201 = {c: 0.0 for c in IDS}
         new201.update({"H2O": w_top, "ANL": w_top * ya201 / (1 - ya201)})
-        # C-102: aniline overhead down to ANL_WW_PPM in the bottoms, water at the azeotrope
-        bot_mass_guess = aq["H2O"] * MW["H2O"] + aq["NH3"] * MW["NH3"]
+        # C-102: aniline overhead down to ANL_WW_PPM in the bottoms, water at the azeotrope; the
+        # vent S24 is what of the overhead does not condense, the condensate S22 is the rest
+        bot_mass_guess = aq["H2O"] * MW["H2O"] + (aq["NH3"] - vent["NH3"]) * MW["NH3"]
         anl_bot = ANL_WW_PPM * 1e-6 * bot_mass_guess / MW["ANL"]
         a_top = aq["ANL"] - anl_bot
         new102 = {c: 0.0 for c in IDS}
-        new102.update({"ANL": a_top, "H2O": a_top * (1 - ya102) / ya102})
+        new102.update({"ANL": a_top - vent["ANL"], "H2O": a_top * (1 - ya102) / ya102 - vent["H2O"]})
         diff = sum(abs(new201[c] - top201[c]) + abs(new102[c] - top102[c]) for c in IDS)
         top201, top102 = new201, new102
         if diff < 1e-10:
@@ -228,7 +247,10 @@ for it in range(200):
     product = {c: 0.0 for c in IDS}
     product.update({"ANL": bot201["ANL"] - residue["ANL"], "H2O": prod_w})
     ww = {c: 0.0 for c in IDS}
-    ww.update({"H2O": aq["H2O"] - top102["H2O"], "ANL": aq["ANL"] - top102["ANL"], "NH3": aq["NH3"]})
+    # nitrogen and ammonia closure: the NH3 made leaves with the vent S24 or the stripped water S23
+    ww.update({c: aq[c] - top102[c] - vent[c] for c in ("H2O", "ANL", "NH3", "DPA")})
+    if min(ww.values()) < 0:
+        raise SystemExit("C102_VENT: more leaves with the vent than enters C-102")
     # correct the NB feed for the aniline product
     F_new = F * prod_anl / product["ANL"]
     if abs(F_new - F) < 1e-9 and abs(xb_new - xb_org) < 1e-12:
@@ -284,8 +306,10 @@ Q_C202_cond = (1 + C202_R) * (H(product, Tt202) - H(product, Tt202, "l")) + H(pr
 Q_C202_reb = Q_C202_cond + H(product, T_DEC, "l") + H(residue, Tb202, "l") - H(bot201, Tb201, "l")
 Tb102 = solve_T(lambda T: psat("H2O", T) - C102_P, 340, 400)
 Q_D101 = H(L, T_SEP, "l") + H(top201, T_DEC, "l") + H(top102, T_DEC, "l") - H(org, T_DEC, "l") - H(aq, T_DEC, "l")
-Q_C102_cond = REFLUX_MARGIN * (H(top102, T102) - H(top102, T_DEC, "l"))
-Q_C102_reb = Q_C102_cond + H(top102, T_DEC, "l") + H(ww, Tb102, "l") - H(aq, T_DEC, "l")
+vap102 = add(top102, vent)
+Q_C102_cond = REFLUX_MARGIN * (H(vap102, T102) - H(top102, T_DEC, "l") - H(vent, T_DEC))
+Q_C102_reb = (Q_C102_cond + H(top102, T_DEC, "l") + H(vent, T_DEC) + H(ww, Tb102, "l")
+              - H(aq, T_DEC, "l"))
 Q_WW_cool = H(ww, Tb102, "l") - H(ww, T_DEC, "l")
 Q_reb = Q_C201_reb + Q_C202_reb + Q_C102_reb
 Q_export = Q_E103 - Q_reb
@@ -318,6 +342,8 @@ streams = [
     ("S22", "Stripper overhead condensate", top102, T_DEC, 150, "l"),
     ("S23", "Stripped wastewater", ww, T_DEC, 300, "l"),
 ]
+if C102_VENT is not None:
+    streams.append(("S24", "Stripper vent", vent, T_DEC, C102_P, "g"))
 duties = {
     "W_K101": W_K, "W_P101": W_P101, "W_PUMPS": W_PUMPS, "Q_E102": Q_E102, "Q_E103": Q_E103,
     "Q_E104": Q_E104, "Q_D101": Q_D101, "Q_C201_reb": Q_C201_reb, "Q_C201_cond": Q_C201_cond,
@@ -341,7 +367,7 @@ print(f"activities a_w {A_W:.4f} a_an {A_AN:.4f}; azeotrope C-201 {T201:.2f} K y
 print(f"T3 {T3:.2f} T4 {T4:.2f} T5 {T5:.2f} T7 {T7:.2f} T8 {T8:.2f} T9 {T9:.2f}; dew ratios at S9 {dew9}")
 print(f"Tb201 {Tb201:.2f} Tt202 {Tt202:.2f} Tb202 {Tb202:.2f} Tb102 {Tb102:.2f}")
 mi = mass(nb_feed) + mass(h2_feed)
-mo = mass(product) + mass(purge) + mass(lights) + mass(residue) + mass(ww)
+mo = mass(product) + mass(purge) + mass(lights) + mass(residue) + mass(ww) + mass(vent)
 print(f"overall mass in {mi:.3f} out {mo:.3f} kg/h")
 # element balance
 EL = {"NB": {"C": 6, "H": 5, "N": 1, "O": 2}, "ANL": {"C": 6, "H": 7, "N": 1}, "H2O": {"H": 2, "O": 1},
@@ -352,15 +378,21 @@ EL = {"NB": {"C": 6, "H": 5, "N": 1, "O": 2}, "ANL": {"C": 6, "H": 7, "N": 1}, "
 Q_cw = Q_E104 + Q_D101 + Q_C201_cond + Q_C202_cond + Q_C102_cond + Q_WW_cool
 H_in = H_nb + H(h2_feed, T_S2)
 H_out = (H(product, T_DEC, "l") + H(purge, T_SEP) + H(lights, T_DEC, "l") + H(residue, Tb202, "l")
-         + H(ww, T_DEC, "l"))
+         + H(ww, T_DEC, "l") + H(vent, T_DEC))
 W_tot = W_K + W_P101 + W_PUMPS
 print(f"energy: power {W_tot:.1f} kW + H(feeds) - H(products) {H_in - H_out:.1f} kW = {W_tot + H_in - H_out:.1f} kW; "
       f"cooling water {Q_cw:.1f} kW + steam export {Q_export:.1f} kW = {Q_cw + Q_export:.1f} kW "
       f"(difference {(W_tot + H_in - H_out) - (Q_cw + Q_export):.1f} kW: pumps' work counted as power, not as heat)")
 for e in "CHNO":
     ein = sum(n.get(c, 0) * EL[c].get(e, 0) for n in (nb_feed, h2_feed) for c in n)
-    eout = sum(n.get(c, 0) * EL[c].get(e, 0) for n in (product, purge, lights, residue, ww) for c in n)
+    eout = sum(n.get(c, 0) * EL[c].get(e, 0) for n in (product, purge, lights, residue, ww, vent) for c in n)
     print(f"element {e}: in {ein:.5f} out {eout:.5f} kmol/h")
+vent_text = ("OPEN (left out; the S23 value is an upper bound)" if C102_VENT is None
+             else f"{vent['NH3'] * MW['NH3']:.3f} kg/h")
+print(f"NH3: made {gen['NH3'] * MW['NH3']:.3f} kg/h = vent S24 {vent_text} "
+      f"+ stripped water S23 {ww['NH3'] * MW['NH3']:.3f} kg/h")
+print(f"DPA: made {gen['DPA'] * MW['DPA']:.3f} kg/h = residue S21 {residue['DPA'] * MW['DPA']:.3f} kg/h "
+      f"+ stripped water S23 {ww['DPA'] * MW['DPA']:.4f} kg/h; aqueous phase S16 {mass(aq):.0f} kg/h")
 
 
 def write_balance_output(cases):

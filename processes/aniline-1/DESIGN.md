@@ -30,6 +30,7 @@ the scripts; this file keeps the decisions and where each fact comes from.
 | SRC-9 | Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024), "Representative model of the Port of Rotterdam input data" (version 1), 4TU.ResearchData, TU Delft dataset doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0, NOTICE.md) | node N8 (aniline): electricity and aniline outputs | read 2026-12-17 | CC BY 4.0: one value with attribution | cross-check of the plant electricity only (D-014); no value enters the balance |
 | SRC-10 | European Commission JRC (2017), Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF), doi:10.2760/77304 | section 2.1.4.2.4 (aniline) | read 2026-12-17 | facts with citation | route described, no energy or power figure for it (D-014) |
 | SRC-11 | US 5,808,157 B (Bayer AG) and US 6,043,394 A (Bayer AG), Google Patents | descriptions | read 2026-12-17 (machine summaries) | patent: facts with citation | circulating-gas operation; no numeric loop pressure drop or circulator power (D-014) |
+| SRC-12 | US Environmental Protection Agency (April 1998), Reregistration Eligibility Decision (RED): Diphenylamine, EPA738-R-97-010, https://archive.epa.gov/pesticides/reregistration/web/pdf/2210red.pdf | section III.A (page 5 of the document) | read 2026-12-28 | US federal government work, not under copyright in the United States (17 USC 105): one value with citation | solubility of diphenylamine in water, 0.038-0.042 g/L, temperature not stated (D-016) |
 
 No figure, table or text was copied; the values above are restated in our own words and units.
 The held-out benchmark of the issue was not searched for.
@@ -49,6 +50,8 @@ The held-out benchmark of the issue was not searched for.
 | selectivity to aniline | 0.997 | sourced (SRC-1 example 3, average) |
 | by-product split | 0.2 % benzene, 0.1 % diphenylamine (of NB) | ASSUMED (D-004) |
 | separator / decanter | 333 K / 313 K, solubilities 3.6 wt% aniline in water, 5 wt% water in aniline | 3.6 sourced (SRC-3, 25 C); 5 wt% ASSUMED |
+| diphenylamine in the decanter | 0.999 to the organic phase | ASSUMED (D-016); solubility in water sourced (SRC-12), no measured binary data |
+| ammonia vent S24 | no flow, no composition | OPEN, pending the converged Aspen rerun (D-015, #2217) |
 | columns | pressures, reflux, splits | ASSUMED (D-008) |
 | kinetics, catalyst vendor data, utilities prices, site | - | missing |
 
@@ -134,7 +137,8 @@ with 3 mol H2 per mol NB its dew point at 5 bar is near 510 K, which would need 
 Assumptions: ASSUMED ratio and inert level; the pressure drops of 2026-10-28 (160 kPa round the
 loop) were ASSUMED without a source and are replaced by the calculation of D-014; H2 and N2 not dissolved in the
 liquids; all ammonia dissolved in the aqueous phase (in reality part of it stays in the gas
-and leaves with the purge or the stripper overhead: open).
+and leaves with the purge or the stripper overhead: open). The simulation has since shown that
+the ammonia accumulates; D-015 replaces this assumption with a vent.
 
 ## D-006 Balance method (2026-10-28)
 Decision: an independent balance script, scripts/aniline_balance.py (run with `cheme run`),
@@ -177,7 +181,9 @@ stripped water below 100 ppm aniline, and residue combustion; pure aniline by di
 overhead from the high boilers. Vacuum keeps the reboilers on 1500 kPa(a) steam.
 Rejected: SRC-2's single combined column with side draws (an optimisation for basic
 engineering); alkaline treatment against phenol (phenol not modelled).
-Assumptions: ASSUMED pressures, reflux, splits and margins; stages not sized.
+Assumptions: ASSUMED pressures, reflux, splits and margins; stages not sized. Since D-015 the
+C-102 condenser has a vent for ammonia, and since D-016 the residue carries the diphenylamine of
+the organic phase only (45.62 kg/h, 45.67 before).
 
 ## D-009 Utilities and heat recovery (2026-10-28)
 Decision: E-103 raises saturated steam at 1500 kPa(a) (23.5 MW); it feeds the C-201 and C-202
@@ -323,6 +329,83 @@ pressure of 7 barg (D-010) is kept, although the new highest operating pressure 
 alone would give 6 barg: SRC-1 raises the system pressure over
 the catalyst cycle. Exchanger areas in the estimate are not a thermal design (the two sides of
 E-102 give 3 800 and 4 500 m2).
+
+## D-015 Ammonia vent after the C-102 condenser (2026-12-28)
+Decision: the flowsheet gets a vent after the condenser of the process water stripper C-102:
+stream S24 to a new product NH3VENT, in the BFD, the PFD and the stream table. Its flow and
+composition are **OPEN**: neither is given, and nothing is put in their place. Its pressure and
+temperature are those of the condenser (D-008), ASSUMED.
+This departs from the basis of D-004 and D-005. D-004 makes ammonia with both by-products
+(11.49 kg/h in scripts/aniline_balance.py) and D-005 let all of it dissolve and leave with the
+stripped water.
+Reason: the Aspen model of #2217 falsified the dissolved-ammonia assumption. Ammonia is stripped
+overhead in C-102, returns to D-101 with the condensate and has no way out, so it accumulates:
+about 0.1 mol% in the recycle gas and about 5 mol% in the aqueous loop. The concept review had
+raised the same point (R-04 of reviews/2026-10-28-pfd-lci-review.md).
+PROVISIONAL, not a design figure: that model drew about 10 kg/h at the vent, in a run that is not
+yet trusted at the specification level. The figure is recorded here only; no balance, list or LCA
+file uses it. It is at least possible, being below the 11.49 kg/h of ammonia made.
+Hand balance: scripts/aniline_balance.py has the matching term. `C102_VENT` holds the component
+flows of S24 and enters the C-102 split, the duties of C-102 and the mass, element and energy
+closures: ammonia made = vent + stripped water. While it is None the term is left out and S23
+carries all the ammonia, which is therefore an **upper bound**, not a prediction. When the rerun
+gives the vent, its value goes into `C102_VENT` and S24, and the dependent streams are
+transcribed again; no equation changes.
+Consequences: `cheme` reports the balances of step C102 and block PUR as not evaluable (S24 has
+no flow), so the concept gate `process-balances` is not met until then. That is the true state; a
+placeholder of zero would hide it. The LCA counts S24 as 0 kg with a gap that says the amount is
+unknown.
+Rejected: taking the provisional flow as the design flow; an ammonia purge from the loop gas
+instead (the ammonia concentrates at the stripper).
+Open: the vent's flow and composition, including the water and aniline it carries; the ammonia
+that S22 returns to D-101 and the ammonia left in the loop gas (both left out of the hand
+balance; they circulate, except for a trace in the purge S12); the route of the vent (treatment
+outside the boundary is the intent, not release to the atmosphere); the size of line OG-124.
+
+## D-016 Diphenylamine split in the decanter (2026-12-28)
+Decision: 0.999 of the diphenylamine entering D-101 leaves in the organic phase, **ASSUMED**
+(`DPA_TO_ORG` in scripts/aniline_balance.py). The Aspen model is to use the same explicit split.
+Reason: the databank of the simulator has no binary parameters for diphenylamine with any other
+component. Treated as ideal, about half of it goes to the wastewater, and the residue S21 reads
+18-20 kg/h. That is an artefact of the missing pairs. Diphenylamine is hardly soluble in water:
+0.038-0.042 g/L (SRC-12). Two estimates of our own frame the split:
+- limit, at that solubility: an aqueous phase of about 11.9 m3/h saturated with diphenylamine would
+  take 0.5 kg/h of the 22.8 kg/h made, so about 0.978 stays organic and S21 is about 44.7 kg/h;
+- expected: the organic phase holds only 0.04 mol% diphenylamine, so at equilibrium (ideal organic
+  phase) the water holds a small fraction of its saturation value, and the loss is of the order
+  of grams per hour, below 1e-4 of the diphenylamine.
+0.999 lies between the two, on the cautious side of the expected value: dissolved aniline raises
+the solubility in the water by an amount we have no data for, and the decanter is at 313 K while
+SRC-12 states no temperature.
+Note on the source: #2247 expected a solubility of the order of 0.2-0.3 g/L. SRC-12 gives about a
+sixth of that, and the sourced value is used; the conclusion is the same and stronger. The
+pesticide database of the University of Hertfordshire was not used (its terms forbid reproducing
+its data).
+Consequence in the hand balance: the residue S21 is 45.62 kg/h (45.67 with a complete split) and
+the stripped water S23 carries 0.023 kg/h diphenylamine, about 2 ppm(wt). It is ASSUMED to leave
+with the bottoms of C-102, none with the overhead.
+Rejected: leaving the pairs ideal (above); parameters estimated by a group-contribution method
+presented as data.
+Open: a measured set of liquid-liquid or vapour-liquid data for diphenylamine with water and with
+aniline, under a licence that allows its use, to replace the ASSUMED split.
+
+## D-017 Decisions on the Aspen model and what the rerun still owes (2026-12-28)
+Decision: the answers given on #2217, as issue #2247 carries them (the comment on #2217 was not
+read in this run), and the deviation of the model from the hand balance that each implies:
+1. Ammonia: a vent after the C-102 condenser. The model departs from the "all dissolved" ammonia
+   of D-005; the flowsheet follows (D-015).
+2. Diphenylamine: an explicit, essentially complete split to the organic phase in the decanter.
+   The model departs from its own databank, not from the hand balance (D-016).
+3. Product and specification: the product stays at 25 000 kg/h (D-002) and the stripped water at
+   50 ppm(wt) aniline (D-008). Only a converged run that meets the 50 ppm specification may
+   replace the product figure with its own; a run that misses it is not evidence for any flow.
+4. Reboilers: C-102 and C-201 are to be resized in the model, which so departs from the hand
+   duties of D-008. The new duties are provisional and belong to the rerun; Q4, Q6 and the
+   equipment list keep the hand values until then.
+Reason: the converged, specification-meeting run needs a licensed Aspen Plus and the original
+model, which #2217 now waits for. What needs no simulator is done here.
+Owed by the rerun: the flow and composition of S24, the ammonia in S22 and in the loop gas, the
+two reboiler duties, and the product rate at 50 ppm. process/simulation.yaml is unchanged.
 
 ## Missing entries of the chemicals registry (for the consolidated PR)
 aniline (C6H7N, 62-53-3, main product), nitrobenzene (C6H5NO2, 98-95-3, feedstock), benzene

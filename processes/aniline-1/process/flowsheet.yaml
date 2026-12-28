@@ -12,6 +12,10 @@
 #   scripts/aniline_balance.py (D-006), given here as ASSUMED: core cannot yet qualify the
 #   vapour-liquid-liquid equilibrium of aniline, water and hydrogen or their liquid enthalpies
 #   (polar/activity-coefficient benchmark).
+# - OPEN: the C-102 vent S24 (NH3 purge, D-015) has no flow and no composition. Only the converged
+#   Aspen rerun (#2217) can give them, so the balances of C102 and PUR are not evaluable here
+#   until then; scripts/aniline_balance.py closes them without the vent, which makes the NH3 of
+#   S23 an upper bound.
 schema: cheme/process/v1
 kind: flowsheet
 title: Aniline by gas-phase hydrogenation of nitrobenzene (25 t/h)
@@ -44,6 +48,7 @@ products:
     title: Low boilers and distillation residue to incineration
     category: by_product
     ports: [{id: lights, direction: in}, {id: heavies, direction: in}]
+  - {id: NH3VENT, title: "Stripper vent, NH3 purge (route and flow OPEN)", category: off_gas, ports: [{id: in, direction: in}]}
   - {id: WW, title: Stripped process water to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - id: MPSX
     title: MP steam export (1500 kPa(a)), net of the reboilers
@@ -95,6 +100,7 @@ blocks:
       - {id: lights, direction: out}
       - {id: heavies, direction: out}
       - {id: water, direction: out}
+      - {id: vent, direction: out}
       - {id: steam201, direction: in, kind: energy}
       - {id: steam202, direction: in, kind: energy}
       - {id: steam102, direction: in, kind: energy}
@@ -262,6 +268,8 @@ steps:
       - {id: feed, direction: in}
       - {id: top, direction: out}
       - {id: bot, direction: out, delegates: water}
+      # D-015: ammonia does not condense with the overhead and would build up in the D-101 loop
+      - {id: vent, direction: out, delegates: vent}
       - {id: reb, direction: in, kind: energy, delegates: steam102}
       - {id: cond, direction: out, kind: energy, delegates: cw102}
 
@@ -440,8 +448,8 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-007}
         temperature: {value: 313.15, provenance: assumed, source: D-007}
-        flow: {value: 26748.32, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: organic phase 5 wt% water (D-007)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.784170384, H2O: 0.213895325, C6H6: 0.001545536, DPA: 0.000388755}, provenance: assumed, source: "scripts/aniline_balance.py (D-007)"}
+        flow: {value: 26748.27, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: organic phase 5 wt% water (D-007), 0.999 of the diphenylamine, ASSUMED (D-016)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.784170840, H2O: 0.213895257, C6H6: 0.001545537, DPA: 0.000388366}, provenance: assumed, source: "scripts/aniline_balance.py (D-007, D-016)"}
   - id: S16
     title: Aqueous phase to the process water stripper
     from: D101.aq
@@ -451,8 +459,8 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-007}
         temperature: {value: 313.15, provenance: assumed, source: D-007}
-        flow: {value: 11881.89, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aqueous phase 3.6 wt% aniline (D-007)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.007171957, H2O: 0.991774634, NH3: 0.001053409}, provenance: assumed, source: "scripts/aniline_balance.py (D-007)"}
+        flow: {value: 11881.90, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aqueous phase 3.6 wt% aniline (D-007)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.007171969, H2O: 0.991774411, DPA: 0.000000211, NH3: 0.001053409}, provenance: assumed, source: "scripts/aniline_balance.py (D-007, D-016); NH3 without the ammonia that S22 returns, OPEN (D-015)"}
   - id: S17
     title: Dehydration column overhead condensate
     from: C201.top
@@ -484,8 +492,8 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 443.50, provenance: assumed, source: "scripts/aniline_balance.py: aniline boiling point at 70 kPa(a) (D-008)"}
-        flow: {value: 25045.67, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.996923473, H2O: 0.002575663, DPA: 0.000500864}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        flow: {value: 25045.62, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.996923970, H2O: 0.002575667, DPA: 0.000500363}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S20
     title: Aniline product
     from: C202.top
@@ -506,7 +514,7 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 425.14, provenance: assumed, source: "scripts/aniline_balance.py: aniline boiling point at 25 kPa(a) plus 15 K (D-008)"}
-        flow: {value: 45.67, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: residue 50 wt% diphenylamine (D-008)"}
+        flow: {value: 45.62, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: residue 50 wt% diphenylamine (D-008), diphenylamine of the organic phase (D-016)"}
         composition: {basis: mole_fraction, values: {ANL: 0.645026034, DPA: 0.354973966}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S22
     title: Stripper overhead condensate
@@ -517,7 +525,7 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: D-008}
         temperature: {value: 313.15, provenance: assumed, source: D-008}
-        flow: {value: 2173.69, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aniline of the feed at the heteroazeotrope at 101.3 kPa(a) (D-008)"}
+        flow: {value: 2173.69, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: aniline of the feed at the heteroazeotrope at 101.3 kPa(a) (D-008); its dissolved ammonia is OPEN and left out (D-015)"}
         composition: {basis: mole_fraction, values: {ANL: 0.045177362, H2O: 0.954822638}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
   - id: S23
     title: Stripped process water
@@ -528,8 +536,19 @@ streams:
       design:
         pressure: {value: 300, provenance: assumed, source: D-008}
         temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled to 313.15 K before discharge"}
-        flow: {value: 9708.20, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: 50 ppm(wt) aniline, all NH3 (D-008)"}
-        composition: {basis: mole_fraction, values: {ANL: 0.000011412, H2O: 0.998736708, NH3: 0.001251881}, provenance: assumed, source: "scripts/aniline_balance.py (D-008)"}
+        flow: {value: 9708.22, basis: mass, provenance: assumed, source: "scripts/aniline_balance.py: 50 ppm(wt) aniline (D-008), 0.001 of the diphenylamine (D-016), all NH3 as an upper bound while the vent S24 is OPEN (D-015)"}
+        composition: {basis: mole_fraction, values: {ANL: 0.000011412, H2O: 0.998736458, DPA: 0.000000250, NH3: 0.001251880}, provenance: assumed, source: "scripts/aniline_balance.py (D-008, D-015, D-016)"}
+  # D-015: no flow and no composition on purpose. OPEN until the converged Aspen rerun (#2217);
+  # enter them here and as C102_VENT in scripts/aniline_balance.py together.
+  - id: S24
+    title: Stripper vent, NH3 purge (flow OPEN, pending the rerun)
+    from: C102.vent
+    to: NH3VENT.in
+    template: process
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "column pressure of C-102 (D-008, D-015)"}
+        temperature: {value: 313.15, provenance: assumed, source: "condensate temperature of the C-102 condenser (D-008, D-015)"}
   # Energy streams (duties from scripts/aniline_balance.py, D-006; ASSUMED until core qualifies them)
   - {id: Q1, title: K-101 shaft power, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 2314.3, provenance: assumed, source: "scripts/aniline_balance.py, 409 -> 463 kPa(a) (loop pressure drop D-014), isentropic efficiency 0.75 (D-006)"}}}}
   - {id: Q2, title: P-101 power, kind: energy, from: POWER.p101, to: P101.power, state: {design: {duty: {value: 1.9, provenance: assumed, source: "scripts/aniline_balance.py, 150 kPa, efficiency 0.6 (D-006)"}}}}

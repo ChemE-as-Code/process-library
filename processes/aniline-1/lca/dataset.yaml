@@ -205,7 +205,7 @@ exchanges:
 - key: product:RESIDUE
   title: Low boilers and distillation residue to incineration
   type: output
-  amount: 129.47
+  amount: 129.42
   unit: kg
   link:
     source: 'Low-boiler draw (S18: benzene with its own mass of aniline) and distillation residue (S21:
@@ -231,27 +231,51 @@ exchanges:
   composition:
     fractions:
       ANL: 0.5
-      C6H6: 0.323627095
-      DPA: 0.176372905
+      C6H6: 0.323752125
+      DPA: 0.176247875
     formulas:
       ANL: C6H7N
       C6H6: C6H6
       DPA: C12H11N
     source: stream table (S18, S21)
+- key: product:NH3VENT
+  title: Stripper vent, NH3 purge (route and flow OPEN)
+  type: output
+  amount: 0.0
+  unit: kg
+  link:
+    source: 'Ammonia purge after the C-102 condenser (S24, DESIGN.md D-015). The flowsheet gives it no
+      flow, so the inventory shows 0 kg: read that as unknown. Until it is entered, the ammonia the vent
+      will carry is counted in the stripped process water (S23). The route is open too (treatment, not
+      release to the atmosphere, is the intent).'
+    missing: 'amount OPEN, not zero: the C-102 vent flow is pending the converged Aspen rerun (#2217);
+      background not mapped yet'
+  streams:
+  - S24
+  source: 'Ammonia purge after the C-102 condenser (S24, DESIGN.md D-015). The flowsheet gives it no flow,
+    so the inventory shows 0 kg: read that as unknown. Until it is entered, the ammonia the vent will
+    carry is counted in the stripped process water (S23). The route is open too (treatment, not release
+    to the atmosphere, is the intent).'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 - key: product:WW
   title: Stripped process water to wastewater treatment
   type: output
-  amount: 9708.2
+  amount: 9708.22
   unit: kg
   link:
-    source: 'Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline and about 0.1 wt% dissolved ammonia,
+    source: 'Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline, about 2 ppm(wt) diphenylamine (ASSUMED,
+      D-016) and at most about 0.1 wt% dissolved ammonia (upper bound while the vent S24 is open, D-015),
       the reaction water of the hydrogenation): connect to treatment of industrial wastewater in a biological
       plant, per m3 with its nitrogen and organic load (aniline is readily biodegradable in an adapted
       plant; its residual discharge is an emission of that treatment, not of this plant).'
     missing: background not mapped yet (preliminary LCI)
   streams:
   - S23
-  source: 'Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline and about 0.1 wt% dissolved ammonia,
+  source: 'Stripped process water (S23, 9.7 t/h: 50 ppm(wt) aniline, about 2 ppm(wt) diphenylamine (ASSUMED,
+    D-016) and at most about 0.1 wt% dissolved ammonia (upper bound while the vent S24 is open, D-015),
     the reaction water of the hydrogenation): connect to treatment of industrial wastewater in a biological
     plant, per m3 with its nitrogen and organic load (aniline is readily biodegradable in an adapted plant;
     its residual discharge is an emission of that treatment, not of this plant).'
@@ -265,11 +289,13 @@ exchanges:
   composition:
     fractions:
       ANL: 5.8994e-05
-      H2O: 0.99875748
-      NH3: 0.001183526
+      H2O: 0.998755135
+      DPA: 2.348e-06
+      NH3: 0.001183523
     formulas:
       ANL: C6H7N
       H2O: H2O
+      DPA: C12H11N
       NH3: NH3
     source: stream table (S23)
 - key: product:MPSX
@@ -402,9 +428,9 @@ provenance:
   plant: Aniline by gas-phase hydrogenation of nitrobenzene (25 t/h)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:252f9f9af65cb9f6042346973a71aa1e80bd10daddac8d2f76a1262f6e8e9f17
-    lca/lca.yaml: sha256:b40d580ea0bd63b6626d306cc198c63e980cdfa0c312fa13c8db227d5249b3e3
-    process.yaml: sha256:2682d442bb09ecdebd4cedf23c7999fc4c39921307cae999641d1ebcd8549117
-    process/flowsheet.yaml: sha256:ba75741ddff68a366e9c42a3a0163e46c03c1f8b2bec25dde5a31be4f79f7adb
+    equipment/equipment-list.yaml: sha256:4bcd04b20d5b7c55aeb51ab68c49c0757d32610a7b1c062ed1a9dfa54b2a10bd
+    lca/lca.yaml: sha256:7e2377aba6d0a28183edd79986502026ceb31217b6274eed9b93c4a8a0aa065e
+    process.yaml: sha256:54f3f265b96fde0e716df6c846627b0eddbc9c00eb1d5036c31b7d3e881767d7
+    process/flowsheet.yaml: sha256:c761586574291d6c0da9f73cfd54e1b41d0d477b29207682988a6c66c6f7755d
     process/materials.yaml: sha256:569a658cf5489b224f73888f6ffed9e8242a347a597f2b70484137dd1153fc54
     process/simulation.yaml: sha256:3cd7fc96675f8cbcf68d53bf9098dfd372a3e40c12be86135377e2a72a57a917
