@@ -495,8 +495,8 @@ refused); the default build does not change with anything below.
   - `chemicals-feeds-c2.yaml`: chemical feeds that were mapping gaps, group C2 (#309): Tier-0 route
     estimates from library products (NMP, linear paraffins, P2O5, PVA, potassium metal, prebaked anode,
     titanium slag, thiocyanate, thiosulfate, sulfolane, tert-butyl chloride, tetrachloroethylene, DABCO,
-    trioctylamine, oleum, quartz, sylvinite, a generic specialty-reagent proxy), DESNZ 2026 (OGL v3.0)
-    supply chains of n-butane, propane, petroleum coke and wood chips, and treatment of the residues
+    trioctylamine, tetrabutylammonium bromide, oleum, quartz, sylvinite, a generic specialty-reagent
+    proxy), DESNZ 2026 (OGL v3.0) supply chains of n-butane, propane, petroleum coke and wood chips, and treatment of the residues
     potash tailings and brine, char, sugar residue, glycol residue and a nitrous off-gas;
   - `chemicals-feeds-w7.yaml`: chemical feeds that were mapping gaps, wave 7C (#309): Tier-0 route estimates
     from library products (triethyl phosphate, hydrated lime, butanone, disodium phosphate, 2-ethylanthraquinone,
