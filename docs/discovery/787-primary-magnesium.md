@@ -1,6 +1,6 @@
 # Primary magnesium metal: ingot from dolomite at the Kar Mineral plant, Türkiye
 
-**Defined brief for [#787](https://github.com/ChemE-as-Code/process-library/issues/787)** (parent tracker #174). **Proposal: model the 15,000 t/a Pidgeon plant of Kar Mineral near Çifteler and Emirdağ in central Türkiye.** It makes unalloyed magnesium ingot, at least 99.80% Mg, from its own dolomite and purchased ferrosilicon. The fuel is natural gas.
+**Defined brief for [#787](https://github.com/ChemE-as-Code/process-library/issues/787)** (parent tracker #174). **Proposal: model the 15,000 t/a Pidgeon plant of Kar Mineral near Çifteler and Emirdağ in central Türkiye.** It makes unalloyed magnesium ingot of nominal grade 99.80% Mg from its own dolomite and purchased ferrosilicon. The fuel is natural gas.
 
 **Priority: P1, settled.** The maintainer raised it from the P2 of the issue text in a [comment of 2026-12-08](https://github.com/ChemE-as-Code/process-library/issues/787#issuecomment-7525073351).
 
@@ -37,13 +37,13 @@ Three findings shape the model:
 | Electricity | Grid, gas-fired cogeneration and solar | Site, owner | [10, slides 25–27] |
 | Calciner | Rotary kiln, 300 t/d of calcined dolomite | Site, owner | [10, slide 15] |
 | Reduction | 16 furnaces, 10 of them running in 2017 | Site, owner | [10, slide 18] |
-| Grades | 99.80, 99.90 and 99.95% Mg | Site, owner | [10, slide 21] |
+| Nominal grades | 99.80, 99.90 and 99.95% Mg | Site, owner | [10, slide 21] |
 
 **Same plant, two owners.** The site study is titled for Kar Mineral in the copy we read [9]. Esan's 2017 slides quote a result of that study as their own plant's [10, slide 28]. A smelter in Türkiye restarted in May 2019 under new ownership after a year's closure [15]; we take it to be this one.
 
 **Actual output is disputed.** The USGS estimates 14,000 t for 2017, 4,000 t for 2018 [14, p. 47.8] and 15,000 t for 2025 [4]. A market report of 2026 estimates only 5,000–8,000 t/a [16]. The model uses design capacity.
 
-**Why this site.** It is the only Pidgeon plant for which we found a named owner, an open mass and energy inventory and a product specification together. The process is also the dominant one: China makes about 950,000 t of the world's 1.1 million t [4], almost only by this route [2].
+**Why this site.** It is the only Pidgeon plant for which we found a named owner, an open mass and energy inventory and a product data sheet together. The process is also the dominant one: China makes about 950,000 t of the world's 1.1 million t [4], almost only by this route [2].
 
 ## Scope
 
@@ -64,11 +64,15 @@ Record scrap, primary metal, alloying elements and saleable alloy as four separa
 | Item | Proposal | Class |
 | --- | --- | --- |
 | Functional unit | 1 t unalloyed magnesium ingot at the plant gate, before packing | Choice |
-| Grade | At least 99.80% Mg; at most 0.040% Fe, 0.030% Al, 0.050% Mn, 0.050% Ca and 0.0005% Ni [13] | Site, owner |
+| Nominal grade | 99.80% Mg [13]; a grade name, not a guaranteed minimum | Site, owner |
+| Informational averages for this grade | 0.040% Fe, 0.030% Al, 0.050% Mn, 0.050% Ca and 0.0005% Ni [13]; not guaranteed maximum limits | Site, owner |
+| Model purity target | At least 99.80% Mg, set equal to the nominal grade | **ASSUMED**; the guaranteed specification is **OPEN** |
 | Dolomite | Pure dolomite with 5.7% inert rock, chosen to match the site's 45% calcination loss | **ASSUMED**; the site assay is **OPEN** |
 | Ferrosilicon | 75% Si | Class [11, slide 9]; bought from Russia and Asia (Site, plan [9, p. 4]) |
 | Fuel | Natural gas, 36.6 MJ/m³ | *Calculated* from two site figures, see Energy |
 | Operation | 15,000 t/a in 8,000 h/a | Capacity: Site. Hours: **ASSUMED** |
+
+**Why the grade is not a specification.** The data sheet labels its magnesium value as a minimum and its impurity values as maxima. Its footnote, however, calls all of them average analysis results, given for general information only [13]. We follow the footnote. The model sets no impurity limits until a guaranteed specification is found.
 
 ### Route variants
 
@@ -257,6 +261,7 @@ These points are our engineering judgement unless a source is given.
 | Missing | Why it matters |
 | --- | --- |
 | Measured operating balance of the plant | The inventory is a plan from before start-up |
+| Guaranteed product specification: minimum Mg, maximum impurities | The data sheet gives informational averages only, so the purity target is ASSUMED |
 | Site assay of the dolomite; kiln dust | Sets magnesium recovery and process CO2 |
 | Slag mass and MgO in operation | The published analysis contradicts the plan |
 | Gas use and efficiency of the cogeneration unit | A missing part of site fuel CO2 |
@@ -332,7 +337,7 @@ Read on 2026-12-28. Facts are restated in our own words; no table, figure or tex
 | 10 | Esan Eczacıbaşı (2017), [company presentation at Dokuz Eylül University](https://mme.deu.edu.tr/wp-content/uploads/2017/08/1030_Esan.pdf), in Turkish | All 30 slides | As [9] |
 | 11 | Göknel (2023), [Comparison and Development of Processes for Primary Magnesium Production](https://cdn.ymaws.com/www.intlmag.org/resource/resmgr/webinars/IMA-October-2023-Ilhan-Gokne.pdf), International Magnesium Association | Slides 8–17 and 29 | As [9] |
 | 12 | Yarar, Esan (2017), [retort casting presentation](https://akademi.tudoksad.org.tr/site/file?u=20181115133059_congress_file_66.pdf), in Turkish | All 18 slides | As [9] |
-| 13 | Kar Mineral, 99.80 ingot data sheet, in Turkish, [archived copy](http://web.archive.org/web/20190921051116/https://karmadencilik.com.tr/Download/pdf/Magnezyum_99,80-TDS-TR.pdf) | The one page. It calls its values averages for information | As [9] |
+| 13 | Kar Mineral, 99.80 ingot data sheet, in Turkish, [archived copy](http://web.archive.org/web/20190921051116/https://karmadencilik.com.tr/Download/pdf/Magnezyum_99,80-TDS-TR.pdf) | The one page. Labels its values as minimum and maximum, but its footnote calls them average results for general information; used as averages, not as limits | As [9] |
 | 14 | USGS, [Minerals Yearbook 2017–2018, Turkey](https://pubs.usgs.gov/myb/vol3/2017-18/myb3-2017-18-turkey.pdf) | Magnesium entries, pp. 47.8 and 47.17 | US public domain |
 | 15 | USGS, [Mineral Commodity Summaries 2020, Magnesium Metal](https://pubs.usgs.gov/periodicals/mcs2020/mcs2020-magnesium-metal.pdf) | Full chapter | US public domain |
 | 16 | Shanghai Metals Market (2026), [global magnesium supply](https://news.metal.com/newscontent/104128212-global-magnesium-supply-and-trade-patterns-reshaped-by-strategic-demand-and-new-projects) | Paragraph on producers outside China | Web article; facts only |
