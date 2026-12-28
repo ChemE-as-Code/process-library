@@ -17,7 +17,8 @@ description: |
   raises MP steam, preheats the recycle gas and is condensed; the gas is recycled with a small
   purge, the condensate splits into a wet crude aniline and an aniline-saturated water. A
   dehydration column, a vacuum aniline column and a process water stripper give aniline at
-  99.95 wt% and a process water with 50 ppm aniline.
+  99.95 wt% and a process water with 50 ppm aniline. Ammonia is purged through a vent after the
+  stripper's condenser; its flow is open until a converged simulation gives it.
 
   All values are concept estimates. The reactor conditions and selectivity follow open Bayer
   (now Covestro) patents; the separator, decanter and columns come from an independent script
@@ -37,7 +38,9 @@ validation:
   status: unreviewed
   notes: >-
     Concept PFD with closed mass, component and element balances (cheme validate, cheme process
-    streams). The reactor outlet is calculated by cheme from a sourced selectivity (US
+    streams), except the process water stripper C-102 and the purification block: the flow of
+    their ammonia vent S24 is open pending an Aspen rerun (DESIGN.md D-015), so cheme cannot
+    evaluate these two; scripts/aniline_balance.py closes them with the vent left out. The reactor outlet is calculated by cheme from a sourced selectivity (US
     2008/0234518 A1, example 3) and its adiabatic duty checks to within 1 kW; the capacity, feed
     state, by-product split, separator, decanter and column values are ASSUMED or come from
     scripts/aniline_balance.py, whose vapour-liquid-liquid model of aniline and water is not
@@ -50,10 +53,11 @@ chemistry:
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen from hydrogen-1 (99.9 mol%, 2850 kPa(a))"}
   outputs:
     - {chemical: aniline, role: main-product, inventory_key: "product:ANILINE", note: "Aniline to storage"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped process water, 50 ppm(wt) aniline and about 0.1 wt% ammonia (ASSUMED)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripped process water, 50 ppm(wt) aniline and at most about 0.1 wt% ammonia (ASSUMED; upper bound while the vent flow is open)"}
     # No inventory_key: the export (product:MPSX, 1500 kPa(a) saturated) is not offered as an
     # Atlas steam producer; with the slug it ranked first among steam producers and was refused
     # for other processes' HP steam, displacing their link (DESIGN.md D-013).
+    # The ammonia vent (product:NH3VENT, S24) is not listed: it has no flow yet (DESIGN.md D-015).
     - {chemical: steam, role: co-product, note: "MP steam 1500 kPa(a) raised from the reaction heat, net of the reboilers (product:MPSX)"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Circulator K-101, pumps and vacuum pump (ASSUMED electric drives)"}
@@ -67,6 +71,7 @@ references:
   - {title: "Bayer MaterialScience AG (2008) Process for producing aromatic amines. US 2008/0234518 A1 (granted US 9,067,864 B2)", url: "https://patents.google.com/patent/US20080234518A1/en"}
   - {title: "Bayer Intellectual Property GmbH (2016) Process for purifying aniline from gas phase hydrogenations. US 9,233,910 B2", url: "https://patents.google.com/patent/US9233910B2/en"}
   - {title: "Tan, M. et al. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, TU Delft (CC BY 4.0); electricity cross-check only (DESIGN.md D-014, NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "US Environmental Protection Agency (1998) Reregistration Eligibility Decision (RED): Diphenylamine; US government work, solubility in water only (DESIGN.md D-016)", url: "https://archive.epa.gov/pesticides/reregistration/web/pdf/2210red.pdf"}
 lca:
   source: none
 maintainers:
