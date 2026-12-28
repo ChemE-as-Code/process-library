@@ -116,9 +116,18 @@ water it is applied to.
 straight back in the distillate, so it is sized by the loop, not by the water balance — but it is
 carried in the alcohol-recovery duty, which is where it costs money.
 
-**A nine-fold difference in the dominant utility consumer turns on one decision.** That decision
-is what grade the plant sells: clarity for a food or pharmaceutical grade is bought by removing
-cells, and removing cells from a 3 wt% xanthan broth is what forces the dilution.
+**A nine-fold difference in the dominant utility consumer turns on one decision** — whether the
+beer is diluted before the gum is precipitated: 279 t of alcohol in the loop per tonne of product
+against 32 t. **What drives that decision is not established by any source read.** The dilution
+of [1] exists so that a 1–2 wt% beer can be filtered cold with a filter aid, and it is a 1967
+route; the later patents show that clarification does not require it — [2] filters the beer hot
+and undiluted, [4] thins it with isopropanol itself before solids removal — and [9, 10] drop
+clarification altogether and precipitate from the pasteurised beer. Grade plausibly bears on
+whether the cells are removed at all, because an unclarified gum carries them into the product
+against the 1.5 % nitrogen limit [14], but **no source read states that a food or pharmaceutical
+grade needs the dilution, or that an oilfield grade does not**; the patents at both ends of this
+range say nothing about the grade they serve. **OPEN:** whether the spread is a matter of grade,
+of vintage, or of the clarification technology available, and which routes current plants run.
 
 ### Where the water and the alcohol actually leave
 
@@ -363,8 +372,12 @@ is a separate change with its own review — but it shows where it is wrong:
 | Steam heat | 5 kWh/kg | our stills estimate alone is 18–28 kWh/kg; no publishable plant figure |
 | Electricity | 3.5 kWh/kg | **OPEN**; aeration and agitation unsourced |
 
-The circulating alcohol is understated by more than an order of magnitude, and the energy by
-roughly a factor of four to ten. Correcting it is worth a separate issue.
+The circulating alcohol is understated by more than an order of magnitude. On energy the only
+comparison that can be made is on the steam row: 18–28 kWh/kg against the 5 kWh/kg carried is a
+factor of **3.7 to 5.5**, and that is the stills alone, before medium sterilisation, fermenter
+heating and the dryer are added, so the true factor is larger by an unknown amount. The
+electricity row cannot be compared at all, because aeration and agitation are **OPEN** here.
+Correcting the estimate is worth a separate issue.
 
 **Supply chain in this library,** for the ASSUMED 10,000 t/y:
 
@@ -422,8 +435,9 @@ re-derive.
 
 ## Open questions
 
-- Which grade: clarified food or pharmaceutical grade (and therefore dilution and filtration), or
-  unclarified oilfield grade? The flowsheet changes by a factor of about nine in alcohol duty.
+- Clarify the beer or not, and if clarified, dilute and filter cold [1] or filter hot and
+  undiluted [2, 4]? The alcohol in the loop changes by a factor of about nine. Whether the grade
+  sold decides this is itself **OPEN**: no source read ties the dilution to a grade.
 - What is the alcohol recovery, loss and make-up per tonne?
 - Is there a plant-scale record of this route — throughput, capacity, alcohol inventory, fuel — on
   terms this library may publish from? EPA's federal records for the same facility are the first
@@ -448,8 +462,8 @@ One block flow diagram of the no-dilution food-grade route — sterilisation, se
 fermentation, in-line pasteurisation, precipitation, two-stage pressing, drying, milling, and the
 alcohol recovery loop closing on the precipitator — with the table of
 §"Where the water and the alcohol actually leave" as its stream table, and the dilution variant
-shown as an alternative. Fix the grade and the alcohol recovery first. Acceptance of this brief
-and any Project update remain with the maintainers. No automatic progression to a process folder
+shown as an alternative. Fix the clarification decision and the alcohol recovery first.
+Acceptance of this brief and any Project update remain with the maintainers. No automatic progression to a process folder
 or to 3D.
 
 ## Source register
