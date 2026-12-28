@@ -62,12 +62,13 @@ make:
   the same amount.
 
 The fermenter leaves a few per cent of a strongly shear-thinning gum in water — 0.5 to 4 wt%
-across the art [12, description], 10 to 150 g/L in one account of normal practice
-[10, col. 2, ln. 38–41]. Nothing downstream adds net water of consequence. All of the broth water
-has to leave through the alcohol-recovery stills, because the precipitant and the water are
-miscible. So:
+across the art [12, col. 1, ln. 34–38], 10 to 150 g/L in one account of normal practice
+[10, col. 2, ln. 38–42]; a filtration patent takes 1.5–4.0 wt% as the filterable window, above
+which the beer is too viscous [2, col. 2, ln. 52–57]. Nothing downstream adds net water of
+consequence. All of the broth water has to leave through the alcohol-recovery stills, because
+the precipitant and the water are miscible. So:
 
-1. **Fermentation sets the water entering the loop.** At a titre of 30 g/L [9, col. 7, ln. 16–29]
+1. **Fermentation sets the water entering the loop.** At a titre of 30 g/L [9, col. 7, ln. 15–20]
    the plant carries about 33 m³ of broth per tonne of gum solids.
 2. **Any dilution before clarification multiplies that water, and with it the alcohol.** The
    original Kelco route diluted the beer from its usual 1–2 wt% (typically 1.5 wt%) to **not more
@@ -77,7 +78,7 @@ miscible. So:
    col. 3, ln. 32]. The alcohol demand is pinned to the water, so a three-fold dilution is a
    three-fold alcohol flow.
 3. **Modern recovery avoids the dilution instead.** Later patents either filter the beer hot and
-   undiluted at 112–160 °C [2, summary of the invention], add isopropanol itself as the viscosity
+   undiluted at 112–160 °C [2, col. 2, ln. 43–47], add isopropanol itself as the viscosity
    reducer before solids removal at about 0.8 volumes per volume of beer [4, col. 2, ln. 55–63],
    or skip clarification and precipitate straight from the pasteurised beer [9, 10].
 
@@ -87,17 +88,18 @@ What this costs, on our own arithmetic, per tonne of product:
 | --- | ---: | ---: | ---: |
 | Dilute to 0.5 wt% then 55:45 w/w alcohol:water [1] | 179 t (29 t of beer water + 150 t of dilution water) | 49 t | 279 t |
 | Dilute to 1.0 wt% then 55:45 w/w [1] | 89 t (29 t of beer water + 60 t of dilution water) | 25 t | 139 t |
-| No dilution, 1.5 vol of 85 wt% IPA per vol of beer [9] | 29 t of beer water | 5.6 t | 32 t |
-| No dilution, 2.5 vol of 85 wt% IPA per vol of beer [10] | 29 t of beer water | 9.3 t | 53 t |
+| No dilution, 1.5 vol of 85 wt% IPA per vol of beer [9, col. 7, ln. 31–35] | 29 t of beer water | 5.6 t | 32 t |
+| No dilution, 2.5 vol of 85 wt% IPA per vol of beer [10, col. 5, ln. 48–51] | 29 t of beer water | 9.3 t | 53 t |
 
 Basis: 1 t of product at an **ASSUMED** 10 wt% water (so 900 kg of gum solids), beer at 30 g/L
-[9] — 30 t of beer carrying 29.1 t of water — beer density **ASSUMED** 1.0 kg/L and 85 wt% aqueous
-isopropanol **ASSUMED** 0.83 kg/L. The last two rows scale the patents' own volume ratios of the
-85 wt% fluid and split it into its alcohol and its water.
+[9, col. 7, ln. 15–20] — 30 t of beer carrying 29.1 t of water — beer density **ASSUMED**
+1.0 kg/L and 85 wt% aqueous isopropanol **ASSUMED** 0.83 kg/L. The last two rows scale the
+patents' own volume ratios of the 85 wt% fluid and split it into its alcohol and its water.
 
 The first two rows are ours, and they are solved rather than scaled, because **the 55:45 ratio of
 [1] is a ratio of the mixture, and the recycled precipitant brings its own water into that
-mixture.** If the alcohol is returned at the 85 wt% working strength of [3, 9, 10] rather than
+mixture.** If the alcohol is returned at the 85 wt% working strength of
+[3, col. 3, ln. 13–15; 9, col. 7, ln. 31–35; 10, col. 5, ln. 48–51] rather than
 dry, each tonne of alcohol arrives with 0.176 t of water that counts on the water side of the
 ratio, so the alcohol A per tonne of product follows from
 A / (W + 0.176 A) = 55 / 45, i.e. **A = 1.56 W**, where W is the water of the diluted liquor
@@ -141,16 +143,16 @@ of vintage, or of the clarification technology available, and which routes curre
 
 ### Where the water and the alcohol actually leave
 
-Per tonne of product, for the no-dilution case at 1.5 volumes of 85 wt% alcohol [9], with the
-press cake taken as **50 % solids with its retained liquid an approximately 58:42 mixture of
-alcohol and water** [3, col. 3, ln. 2–5]:
+Per tonne of product, for the no-dilution case at 1.5 volumes of 85 wt% alcohol
+[9, col. 7, ln. 31–35], with the press cake taken as **50 % solids with its retained liquid an
+approximately 58:42 mixture of alcohol and water** [3, col. 3, ln. 2–5]:
 
 | Stream | Mass | Where it goes |
 | --- | ---: | --- |
 | Gum solids | 900 kg | product |
 | Water with the product | 100 kg | product (**ASSUMED** 10 wt%; the EU limit is 15 % [14]) |
 | Beer water into the precipitator | 29.1 t | the only net water in the loop |
-| Alcohol charged to the precipitator | 31.7 t | 1.5 vol of 85 wt% fluid per vol of beer [9] |
+| Alcohol charged to the precipitator | 31.7 t | 1.5 vol of 85 wt% fluid per vol of beer [9, col. 7, ln. 31–35] |
 | Water charged with that alcohol | 5.6 t | **recirculating**: it came back in the distillate |
 | Alcohol in the press cake | 522 kg | evaporated in the dryer, recovered from the dryer vent |
 | Water in the press cake | 378 kg | 278 kg evaporated, 100 kg stays in the product |
@@ -168,10 +170,11 @@ every figure below is on the corrected basis.
 Three consequences for a first flowsheet:
 
 - **The dryer is a solvent dryer, not an air dryer.** It raises roughly half a tonne of
-  isopropanol vapour per tonne of product, on our arithmetic from the press cake of [3]. The US
-  plant's permit record agrees in kind, not in number: the dryers are the site's largest solvent
-  vent and are abated by alcohol recovery rather than released [15, qualitative only — see the
-  source register]. Drying must therefore be inerted, with condensation or adsorption on the vent.
+  isopropanol vapour per tonne of product, on our arithmetic from the press cake of
+  [3, col. 3, ln. 2–5]. The US plant's permit record agrees in kind, not in number: the dryers
+  are the site's largest solvent vent and are abated by alcohol recovery rather than released
+  [15, qualitative only — see the source register]. Drying must therefore be inerted, with
+  condensation or adsorption on the vent.
   **OPEN:** the vent load and the recovery efficiency per tonne. No openly licensed source gives
   either, so the permit's emission inventory and device efficiencies are **not** carried here.
 - **The stills carry the whole net water balance.** About 29 t of water per tonne of product
@@ -209,8 +212,9 @@ nothing above is now checked against a plant.
 **OPEN, and all of it previously answered from [15]:**
 
 - the alcohol-to-water volume ratio a commercial precipitation actually runs at (the brief now
-  carries only the 1.5 volumes of [9] and the 2.5 volumes of [10], against the three volumes a US
-  government review reports for complete precipitation [16, lines 399–400]);
+  carries only the 1.5 volumes of [9, col. 7, ln. 31–35] and the 2.5 volumes of
+  [10, col. 5, ln. 48–51], against the three volumes a US government review reports for complete
+  precipitation [16, lines 399–400]);
 - the throughput and capacity of any operating plant, and therefore any per-tonne figure derived
   from a site total;
 - the site's fuel, VOC inventory and vent-device efficiencies, and with them any independent check
@@ -223,8 +227,9 @@ on terms this library may publish; that search was not done here.
 
 **OPEN:** how much alcohol is lost rather than recycled. **No source this brief may take a number
 from states a loop recovery for isopropanol.** The patents only state that the spent alcohol is
-distilled and reused, without a figure [11, summary; 18, summary]. The US plant's permit record
-states vent-device design efficiencies and a facility emission cap, but it carries no open licence
+distilled and reused, without a figure [11, col. 2, ln. 31–33; 18, col. 1, ln. 52–61]. The US
+plant's permit record states vent-device design efficiencies and a facility emission cap, but it
+carries no open licence
 (above), a site cap is not a per-tonne loss and a vent-device efficiency is not a loop recovery in
 any case, so **nothing from it is carried**. One published process simulation does report a
 column recovery, for ethanol, at about 1/500 of a commercial line and on a vegetable-oil-wastewater
@@ -251,25 +256,27 @@ the inventory. **It must be sourced or measured before any LCI is published.**
    0.5–1 vvm [7, col. 8, ln. 5–6]. Agitation is raised through the batch as the broth thickens
    [5, col. 10, ln. 1–11].
 4. **Pasteurisation.** In the fermenter at **75 °C for 15 min** [5, col. 10, ln. 14–15], or
-   70 °C for 30 min [9, col. 7, ln. 32–33], or in line at about 110 °C for 30 s with added
-   caustic potash [10, col. 5, ln. 43–48]. This is the step that delivers "free of viable cells"
+   70 °C for 30 min [9, col. 7, ln. 31–32], or in line at about 110 °C for 30 s with added
+   caustic potash [10, col. 5, ln. 44–47]. This is the step that delivers "free of viable cells"
    [13, §172.695(c); 14 requires absence in 1 g].
 5. **Clarification — the optional step.** Hot filtration with a filter aid, undiluted, at
-   112–160 °C [2]; or dilution and cold filtration [1]; or none at all [9, 10]. **This is the
-   decision of §"the question this brief was asked".**
+   112–160 °C [2, col. 2, ln. 43–47; col. 3, ln. 9–12]; or dilution and cold filtration [1]; or
+   none at all [9, 10]. **This is the decision of §"the question this brief was asked".**
 6. **Precipitation.** Aqueous isopropanol at 85 wt% is the industrial working fluid — a
-   constant-boiling 85:15 mixture [3, col. 3, ln. 13–15] — at 1.5 [9] to 2.5 [10] volumes per
-   volume of beer. Potassium chloride before precipitation is reported to cut the alcohol demand
-   by about 30 % [16, lines 401–403]. Whether the US plant does this was not established here, and
-   the potassium would report to the product ash and to the effluent.
+   constant-boiling 85:15 mixture [3, col. 3, ln. 13–15] — at 1.5 [9, col. 7, ln. 31–35] to
+   2.5 [10, col. 5, ln. 48–51] volumes per volume of beer. Potassium chloride before
+   precipitation is reported to cut the alcohol demand by about 30 % [16, lines 401–403].
+   Whether the US plant does this was not established here, and the potassium would report to the
+   product ash and to the effluent.
 7. **Pressing.** One or two stages. A worked pilot chain: press to 60 wt% liquid, re-slurry in an
-   equal weight of 85 wt% alcohol, press again to 45 wt% liquid [9, col. 7, ln. 46–59]; the
-   conventional cake is about 50 % solids [3].
-8. **Drying and milling.** Below 80 °C [9, col. 4, ln. 16–22]; worked examples use a steam oven
+   equal weight of 85 wt% alcohol, press again to 45 wt% liquid [9, col. 7, ln. 46–58]; the
+   conventional cake is about 50 % solids [3, col. 3, ln. 2–5].
+8. **Drying and milling.** Below 80 °C [9, col. 4, ln. 16–20]; worked examples use a steam oven
    at 55–60 °C [3, col. 4, ln. 3–7; 5, col. 10, ln. 17–19] or a conical vacuum dryer at
-   40–65 °C and 40–100 torr for 3.5 h [9, col. 7, ln. 65 – col. 8, ln. 3]. Drying above 85 °C
-   destroys saline solubility [9, col. 8, ln. 63–64]. Milling to a stated mesh; 40 mesh in one
-   commercial example [10, col. 5, ln. 51–56].
+   40–65 °C and 40–100 torr for 3.5 h [9, col. 7, ln. 65 – col. 8, ln. 2]. Gum dried above
+   85 °C left particles that would not dissolve in brine [9, col. 8, ln. 41–53, a comparative
+   example]. Milling to a stated mesh; 40 mesh in one commercial example
+   [10, col. 5, ln. 52–55].
 9. **Alcohol recovery.** Settling, distillation back to the 85 wt% working strength, and return
    to storage; vent recovery on the dryers and the tank farm [15, pp. 2–3, 11].
 10. **Effluent.** Stills bottoms and washings to an anaerobic reactor and a biological plant
@@ -277,7 +284,7 @@ the inventory. **It must be sourced or measured before any LCI is published.**
 
 **Co-products and wastes.** There is no saleable co-product. If the beer is clarified, the
 removed solids are cells and debris — about 20 wt% of the broth's solids by one account
-[12, description] — and are a waste, not a product. If it is not, the cells
+[12, col. 5, ln. 1–4] — and are a waste, not a product. If it is not, the cells
 stay in the gum, which is why the specifications cap nitrogen at 1.5 % [14] and why the
 **ASSUMED** route must check that limit. The spent broth is the stills bottoms: high in organic
 load, potassium and residual sugar.
@@ -288,9 +295,11 @@ load, potassium and residual sugar.
 site, batch fermentation on a dedicated train with staggered fermenters feeding a continuous
 recovery line. The capacity is the only public nameplate for a western plant [17], and no
 publishable source confirms what any plant now runs at (see §"No plant cross-check may be
-published"). For scale: one Chinese producer states a designed xanthan capacity of
-80,000 t/y across two bases, at 95 % utilisation [23]; a companion US government review puts world
-production at about 100,000 t in 2014, roughly 65 % of it into food [24].
+published"). For scale, a US government review puts world production at about 100,000 t in 2014,
+roughly 65 % of it into food [24]. **OPEN:** the capacity of any plant operating now. The large
+Chinese producers state nameplate capacities in their own annual reports, but a company report is
+published all rights reserved and may not carry a figure here, and no openly licensed source read
+gives a present-day plant or company capacity.
 
 Product limits, to be agreed with a user. Both lists are regulatory minima, not a grade:
 
@@ -399,7 +408,7 @@ Correcting the estimate is worth a separate issue.
 | Potassium chloride, if used before precipitation | `potassium-chloride-1` | **Fits.** Quantity **OPEN**. |
 | Sterile air and oxygen | `asu-1`, `utility-instrument-air` | **Check.** Fermenter air is compressed and sterile-filtered, not instrument air. |
 | Steam, cooling water, effluent treatment | `utility-steam-ng-boiler`, `utility-cooling-tower`, `utility-wwtp` | **Fits in kind.** The effluent is a high-strength organic stream; `wwtp-adm1` is the closer model for the anaerobic stage [15, p. 12]. |
-| Ethanol, for an EU-style variant | `ethanol-1`, `bioethanol-1` | **Variant only.** US food grade must use isopropanol [13]; the EU specification allows ethanol [14]. How much more ethanol a given recovery needs is **OPEN** — no source read states it, and an earlier version of this brief attributed that comparison to [18], which does not make it. |
+| Ethanol, for an EU-style variant | `ethanol-1`, `bioethanol-1` | **Variant only.** US food grade must use isopropanol [13]; the EU specification allows ethanol [14]. The 1967 route says only that methyl or ethyl alcohol needs "slightly higher amounts" than isopropyl [1, col. 3, ln. 30–31], with no figure, so **how much more is OPEN**. An earlier version of this brief attributed that comparison to [18], which does not make it. |
 
 Neighbouring fermentation folders — `lactic-acid-1`, `l-lysine-1`, `penicillin-g-1` — already
 carry seed trains, sterilisation and batch recipes that a xanthan folder should reuse rather than
@@ -428,9 +437,10 @@ re-derive.
 
 1. **Alcohol recovery fraction.** Unsourced, and it sets the make-up, the VOC and part of the
    energy. The single most valuable number to find.
-2. **The 50 % solids, 58:42 alcohol:water cake** [3] is a 1979 statement about conventional
-   practice, used here for the dryer load of a modern line.
-3. **Beer titre of 30 g/L** comes from a 2,000 L worked example [9], not a plant.
+2. **The 50 % solids, 58:42 alcohol:water cake** [3, col. 3, ln. 2–5] is a 1979 statement about
+   conventional practice, used here for the dryer load of a modern line.
+3. **Beer titre of 30 g/L** comes from a 2,000 L worked example [9, col. 7, ln. 15–20], not a
+   plant.
 4. **Yield of 0.60 g/g** is our arithmetic on one table of 30 L fermentations [8].
 5. **Capacity and location** are planning assumptions, and the plant derivation that used to
    bracket them has been withdrawn on licence grounds. The stills bottoms are equated with the
@@ -475,8 +485,8 @@ fermentation, in-line pasteurisation, precipitation, two-stage pressing, drying,
 alcohol recovery loop closing on the precipitator — with the table of
 §"Where the water and the alcohol actually leave" as its stream table, and the dilution variant
 shown as an alternative. Fix the clarification decision and the alcohol recovery first.
-Acceptance of this brief and any Project update remain with the maintainers. No automatic progression to a process folder
-or to 3D.
+Acceptance of this brief and any Project update remain with the maintainers. No automatic
+progression to a process folder or to 3D.
 
 ## Source register
 
@@ -506,33 +516,35 @@ that the text of a US patent is typically not subject to copyright restrictions,
 carries a notice under 37 CFR 1.71(d); no such notice was seen in the parts read. Only facts are
 used, in our own words. This concerns copyright, not freedom to operate, which was not checked.
 
-Where a row says *full text read on the Google Patents page*, the page carries the description as
-running text without the printed column and line numbers, so the locator given is the section or
-example rather than a column and line.
+**Every patent figure carried here is cited by column and line.** The Google Patents page prints
+the description as running text without the column and line numbers, so where an earlier version
+of this brief rested a number on that page it gave only a section or an example; those patents
+([2], [11], [12], [18]) were re-read from the patent PDF on 2026-12-28 and the locators replaced.
+Line numbers are read from the printed margin markers of the scan, not counted from the top of
+the column, because headings, tables and blank lines are numbered too.
 
 ### Numerical sources
 
 | Key | Source | Read status and use | Reuse basis |
 | --- | --- | --- | --- |
 | 1 | [US 3,355,447](https://patents.google.com/patent/US3355447A/en), Kelco, 1967 | Columns 1–4 read from the patent PDF. Dilution to ≤1 %, preferably 0.5 %; 55:45 w/w alcohol:water; 170 °F for 20 min; beer 1–2 wt%. | Patent note |
-| 2 | [US 4,135,979](https://patents.google.com/patent/US4135979A/en), Merck, 1979 | Full text read on the Google Patents page, summary of the invention: a beer of at least about 1 wt% gum filtered undiluted at at least about 112 °C, preferably 112–160 °C and most preferably 127–149 °C, held no longer than about 30 min. (An earlier version of this brief also attributed a "1.5–4 wt%" working range to this patent; it does not state one, and the 0.5–4 wt% band comes from [12].) | Patent note |
+| 2 | [US 4,135,979](https://patents.google.com/patent/US4135979A/en), Merck, 1979 | **Columns 1–4 read from the PDF on 2026-12-28**, replacing an earlier reading of the Google Patents page, which carries no column or line numbers. A beer of at least about 1 wt% gum filtered undiluted at at least about 112 °C, preferably 112–160 °C and most preferably 127–149 °C, held no longer than about 30 min (col. 2, ln. 39–50); for economic operation at least about 1.5 wt% gum, above about 4.0 % too viscous to filter (col. 2, ln. 52–57, and claim 2 at col. 4, ln. 33–35); filter aid used in every worked example (col. 3, ln. 9–12). A note here previously said this patent states no working concentration range; it does, at those lines, and the note has been withdrawn. | Patent note |
 | 3 | [US 4,260,741](https://patents.google.com/patent/US4260741A/en), Merck, 1981 | Columns 1, 3, 4 read from the PDF. 2–3 volumes of alcohol; 85:15 constant-boiling mixture; press cake 50 % solids with 58:42 alcohol:water; drying and milling. | Patent note |
 | 4 | [US 4,316,012](https://patents.google.com/patent/US4316012A/en), Talres Development, 1982 | Columns 2–4 read from the PDF. Isopropanol as the viscosity reducer at 0.25:1 to 0.95:1, most preferably 0.8:1; final alcohol at least 1.1× the water volume. | Patent note |
 | 5 | [US 4,375,512](https://patents.google.com/patent/US4375512A/en), Merck, 1983 | Columns 9–11 read from the PDF. 3 % dextrose medium; 28–33 °C; 0.2–1.0 vvm; pH 6.0–7.5 on KOH; pasteurisation 75 °C/15 min; drying and milling. | Patent note |
 | 6 | [US 4,119,546](https://patents.google.com/patent/US4119546A/en), Pfizer, 1978 | Columns 4–7 read from the PDF. 1–5 wt% carbohydrate; nitrogen, magnesium, citrate and trace metals; sulfite oxidation value 1.5–3.5 mmol O₂/(L·min); 30–96 h; broth ≥4,000 cP. | Patent note |
 | 7 | [US 4,407,951](https://patents.google.com/patent/US4407951A/en), Standard Oil (Indiana), 1983 | Columns 7–9 read from the PDF. Operating window including 0.1–2 vvm (preferably 0.5–1); continuous operation at 0.18–0.80 wt% gum — the evidence that continuous is not the commercial route. | Patent note |
 | 8 | [US 5,595,892](https://patents.google.com/patent/US5595892A/en), Shin-Etsu, 1997 | Example 1 and Table 11 read from the PDF. Medium, 30 °C, pH 6.5–7.0, 48 h; gum, cells and residual glucose together, from which we derive 0.51–0.70 g/g (0.60 at Ex. 13). | Patent note |
-| 9 | [US 6,194,564 B1](https://patents.google.com/patent/US6194564B1/en), Shin-Etsu, 2001 | Columns 3, 4, 7, 8 read from the PDF, and Testing Example 1 re-read on the Google Patents page to confirm the charge: a 2,000 L fermentation at 30 g/L, 70 °C/30 min, then **480 L of beer with 720 L of aqueous isopropanol of 15 wt% water** — the 1.5 vol/vol and the 85 wt% strength that the water balance above rests on; press to 60 then 45 wt% liquid; vacuum drying 40–65 °C. | Patent note |
-| 10 | [US 6,139,895](https://patents.google.com/patent/US6139895A/en), Monsanto, 2000 | Columns 2 and 5 read from the PDF. Beer normally 10–150 g/L, heat treatment 50–100 °C for 5–60 min; in-line example at 110 °C/30 s and 2.5 volumes of 85 wt% alcohol; dried to 87–93 % solids, milled through 40 mesh. | Patent note |
-| 11 | [US 5,493,015](https://patents.google.com/patent/US5493015A/en), Shin-Etsu, 1996 | Full text read on the Google Patents page, background and summary: conventional practice is 1 to 3 times the broth volume of isopropanol, and the used isopropanol is recovered and purified by distillation — stated without any recovery figure. | Patent note |
-| 12 | [US 4,299,825](https://patents.google.com/patent/US4299825A/en), Celanese, 1981 | Full text read on the Google Patents page, description: a typical raw broth is 0.5–4 wt% polysaccharide with salts, unreacted carbohydrate and cells, and the insoluble solids removed by filtration are about 20 wt% of the solids of the raw broth. | Patent note |
+| 9 | [US 6,194,564 B1](https://patents.google.com/patent/US6194564B1/en), Shin-Etsu, 2001 | Columns 3, 4, 7, 8 read from the PDF, line numbers taken from the printed margin markers of the scan. Testing Example 1: a 2,000 L fermentation at 30 g/L (col. 7, ln. 15–20); 70 °C for 30 min, then **480 L of beer with 720 L of aqueous isopropanol of 15 wt% water** (col. 7, ln. 31–35) — the 1.5 vol/vol and the 85 wt% strength that the water balance above rests on; press to 60 then 45 wt% liquid (col. 7, ln. 46–58); vacuum drying 40–65 °C at 40–100 torr for 3.5 h (col. 7, ln. 65 – col. 8, ln. 2); drying not above 80 °C (col. 4, ln. 16–20), with a comparative example dried above 85 °C whose grains would not dissolve in brine (col. 8, ln. 41–53). | Patent note |
+| 10 | [US 6,139,895](https://patents.google.com/patent/US6139895A/en), Monsanto, 2000 | Columns 2 and 5 read from the PDF. Beer normally 10–150 g/L and heat treatment 50–100 °C for 5–60 min (col. 2, ln. 38–42); a named plant's in-line example at about 110 °C for 30 s (col. 5, ln. 44–47) and 2.5 volumes of a solution of about 85 wt% isopropanol (col. 5, ln. 48–51); dried to 87–93 % solids and milled through 40 mesh (col. 5, ln. 52–55). | Patent note |
+| 11 | [US 5,493,015](https://patents.google.com/patent/US5493015A/en), Shin-Etsu, 1996 | **Columns 1 and 2 read from the PDF on 2026-12-28**, replacing an earlier reading of the Google Patents page. Conventional practice is 1 to 3 times the volume of the broth in isopropanol (col. 1, ln. 29–32); the used isopropanol can be recovered and purified by distillation (col. 2, ln. 31–33) — stated without any recovery figure. | Patent note |
+| 12 | [US 4,299,825](https://patents.google.com/patent/US4299825A/en), Celanese, 1981 | **Columns 1 and 5 read from the PDF on 2026-12-28**, replacing an earlier reading of the Google Patents page. A typical raw broth is 0.5–4 wt% polysaccharide with salts, unreacted carbohydrate and cells (col. 1, ln. 34–38); the insoluble solids removed by filtration are about 20 wt% of the solids of the raw broth (col. 5, ln. 1–4). | Patent note |
 | 13 | [21 CFR 172.695](https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol3/xml/CFR-2023-title21-vol3-sec172-695.xml) (GPO, rev. 2023-04-01) | Read in full. Route definition, freedom from viable cells, 750 ppm isopropanol, the 1 % gum in 1 % KCl viscosity test, pyruvic acid identity test. | US federal regulation, a US government work in the public domain |
 | 14 | Commission Regulation (EU) No 231/2012, Annex, entries E 415 and E 418, as adopted ([consolidated copy](https://www.legislation.gov.uk/eur/2012/231/annex/division/166/adopted)) | Both entries read. E 415 definition and purity criteria used above; E 418 read only to confirm gellan shares the route. | © European Union, reuse with attribution under Commission Decision 2011/833/EU; the copy linked is the UK assimilated-law text, Crown copyright under the Open Government Licence v3.0. Facts restated in our own words; no entry text reproduced |
 | 16 | [Xanthan Gum, Handling/Processing, Technical Evaluation Report](https://www.ams.usda.gov/sites/default/files/media/TRXanthanGumHandling042216.pdf), USDA Agricultural Marketing Service / National Organic Program, 22 April 2016, compiled for the NOP by ICF International | Process sections read (lines 94–111, 354–413, 615). Carbon source, 100 h at 25–34 °C near pH 7, pasteurisation 80–130 °C, three volumes of isopropanol, the ~30 % saving from added salt, distillation and reuse. | A US government publication, free to use; its own process statements cite copyrighted reviews, so we cite the report for the fact and reproduce none of its text. **Its Figure 2 must not be reproduced** |
 | 17 | [USITC Publication 4411](https://www.usitc.gov/publications/701_731/pub4411.pdf), *Xanthan Gum from Austria and China*, Inv. 731-TA-1202–1203 (Final), July 2013 | Reported by the sourcing pass: the Commission's process description, the US producers, the end-use split of imports (Table IV-6), and the 10,000 t/y figure for the 1977 Okmulgee plant from hearing testimony. All US capacity and production data in it are redacted. **Not re-opened by us**, and the server refused our download on 2026-12-28; both figures taken from it are flagged in §"Weakest numbers". | US government work, public domain |
-| 18 | [US 5,679,556](https://patents.google.com/patent/US5679556A/en), Shin-Etsu, 1997 | Full text read on the Google Patents page, summary and Example 1: the precipitant is isopropanol or aqueous isopropanol of **not less than 80 wt%**, at a broth:solvent weight ratio of 1:1.0 to 1:1.5, with a worked 2,000 L example using 86 wt% isopropanol at 1.1 times the weight of the broth. It names ethanol only as an alternative non-solvent and **makes no comparison of the volumes needed**; the claim that ethanol needs more, previously attributed to it here, has been withdrawn. | Patent note |
+| 18 | [US 5,679,556](https://patents.google.com/patent/US5679556A/en), Shin-Etsu, 1997 | **Columns 1, 4, 6 and 9 read from the PDF on 2026-12-28**, replacing an earlier reading of the Google Patents page. The precipitant is isopropanol or aqueous isopropanol of **not less than 80 wt%** (col. 4, ln. 35–39), at a broth:solvent weight ratio of 1:1.0 to 1:1.5 (col. 4, ln. 41–44; col. 6, ln. 3–5), with a worked example on a 2,000 L fermentation using 86 wt% isopropanol at 1.1 times the weight of the fermented solution (col. 9, ln. 10–13); the spent non-solvent must be recovered for reuse, with no figure given (col. 1, ln. 52–61). It names ethanol only as an alternative non-solvent and **makes no comparison of the volumes needed**; the claim that ethanol needs more, previously attributed to it here, has been withdrawn. | Patent note |
 | 20 | Mohd Sauid, Murugesan, Krishnaiah, Fakhru'l-Razi and Chuah (2013), *Enhancement of oxygen mass transfer and gas holdup using palm oil in stirred tank bioreactors with xanthan solutions as simulated viscous fermentation broths*, *BioMed Research International* 2013:409675, [10.1155/2013/409675](https://doi.org/10.1155/2013/409675) | **Full text read on 2026-12-28 from the Europe PMC JATS copy (PMC3847969).** Table 3: a Cooper-type kLa correlation fitted to xanthan solution with a Rushton turbine, valid for a gassed power input of 0.141 to 1.11 kW/m³. The vessel is a 5 L bench-top bioreactor at 4 L working volume with commercial food-grade gum at 0.25 % w/v, not a live fermentation; only the validity range and the form of the correlation are used, and no table or equation is reproduced. | **CC BY.** The permissions statement in the Europe PMC record (PMC3847969, checked 2026-12-28) reads that the article is open access and distributed under the Creative Commons Attribution License, permitting unrestricted use, distribution and reproduction in any medium provided the original work is properly cited; that statement names no version, and Crossref's licence metadata for the DOI records CC BY 3.0. Either way commercial reuse and adaptation are permitted, so it may carry a number. Attribution: Suhaila Mohd Sauid and co-authors, *BioMed Research International*, Hindawi, 2013 |
-| 23 | Fufeng Group Limited (HKEX 0546), Annual Report 2025 | Reported by the sourcing pass: designed xanthan capacity 80,000 t/y across two bases, at 95 % utilisation. Used for scale context only, and nothing downstream depends on it. **Not re-opened by us.** | © Fufeng Group Limited; a company's own published disclosure to the exchange, restated as a bare fact in our own words |
 | 24 | [Gums, Handling/Processing, Technical Evaluation Report](https://www.ams.usda.gov/sites/default/files/media/GumsTRFinal20180130.pdf), USDA Agricultural Marketing Service, 30 January 2018 | Reported by the sourcing pass: world production about 100,000 t in 2014 with about 65 % into food, and the regulatory history of the additive. **Not re-opened by us.** | As [16] |
 
 ### Sources that may not carry a number
@@ -543,6 +555,7 @@ example rather than a column and line.
 | 19 | Bajić, Vučurović, Dodić, Rončević, Grahovac and Dodić (2018), *The biotechnological production of xanthan on vegetable oil industry wastewaters. Part II: Kinetic modelling and process simulation*, *Chem. Ind. Chem. Eng. Q.* **24**(2) 127–137, [10.2298/CICEQ170310004B](https://doi.org/10.2298/CICEQ170310004B) | **The publisher's PDF was opened on 2026-12-28** and the relevant passage located at **p. 131**, in the process-simulation section: it reports a single-column ethanol recovery for reuse in the precipitation, within a SuperPro Designer model of a pilot-scale plant precipitating with ethanol on a vegetable-oil-wastewater medium. **The reported recovery, the column's dimensions, the modelled capacity and the solvent strength are deliberately not repeated here** — only the fact that such a figure exists, so a reader with the licence to use it can find it. | **CC BY-NC-ND 4.0**, as recorded in the Crossref licence metadata for the DOI (checked 2026-12-28); the PDF itself carries no licence statement, neither the journal nor the DOISerbia article page states one, and the article has no PMC copy — the NCBI PMC ID converter answers "Identifier not found in PMC" for the DOI (checked 2026-12-28) — so there is no Europe PMC permissions statement to check against Crossref. NonCommercial and NoDerivatives are both incompatible with CC BY 4.0, so **nothing from it is quoted, adapted or relied on**, and the loop recovery stays **OPEN** |
 | 21 | [Kirk-Othmer, commercial gums](https://doi.org/10.1002/0471238961.0721131902010918.a01.pub2); [Ullmann's, Polysaccharides §11](https://doi.org/10.1002/14356007.a21_a25.pub2) | **Not accessed.** Known only through the summaries in #713. Pointers for a reader with access; no number in this brief comes from either. | © Wiley, all rights reserved |
 | 22 | [CP Kelco, Plant Information — Okmulgee](https://www.cpkelco.com/wp-content/uploads/2020/09/CPK_Website_Okmulgee-Plant-Information-Sheet_10-2020.pdf), PLD-03, 17 September 2020 | Reported by the sourcing pass. Used only for the step sequence (fermentation, precipitation, drying, milling, packaging), the two products of the site and the 1977 commissioning. No quantity in it is used. | © CP Kelco, all rights reserved. Vendor literature: nothing reproduced, and no figure here rests on it |
+| 23 | Fufeng Group Limited (HKEX 0546) and the other Chinese producers, annual reports | Reported by the sourcing pass as a nameplate capacity for scale context. **Its figures have been withdrawn from this brief**: a listed company's annual report is published all rights reserved, so under the rule above it may not supply a number, and the capacity of a current plant is **OPEN**. Named only so a reader knows where such figures are published. | © the issuer, all rights reserved; nothing reproduced and no figure here rests on it |
 | — | EFSA, re-evaluation of xanthan gum (E 415), 2017 | Read in the sourcing pass; gives commercial batch ranges inside the specification limits of [14]. Not relied on above. | CC BY-ND: the no-derivatives term is incompatible with this library's licence, so it supports nothing here |
 
 Patent legal status and freedom to operate were not checked.
