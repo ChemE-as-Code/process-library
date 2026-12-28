@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Lead bullion | EPA records by-product Bi at ASARCO, Omaha, Nebraska (1, A). This is historical evidence. EPA describes both thermal and electrolytic lead routes separately. | Select Kroll–Betterton dross because (2) bounds the feed assay and (1) follows refining through to metal. The combined sequence below is a screening case. Its use at Omaha is **OPEN**. |
 | Other primary metals | Masan reports Bi concentrate alongside tungsten and copper at Nui Phao, Vietnam (3). | Concentrate would require a separate conversion balance before metal refining. |
-| Secondary Bi | Umicore describes recovery of Bi in the mixed recycling and industrial residue circuit at Hoboken, Belgium (4). | The fraction originating in scrap and the grade of the recovered Bi stream are **OPEN**. Keep this feed separate. |
+| Secondary Bi | Umicore collects Bi in an intermediate at Hoboken, Belgium. External toll processors produce bismuth metal from that intermediate (4). | The fraction originating in scrap and the grade of the recovered Bi stream are **OPEN**. Keep this feed separate. |
 
 ## Reference boundary
 
@@ -27,7 +27,7 @@
 Idealised atom balances follow the operations in (1, B, Betterton-Kroll and Refining) and (2, claim 6). Phase identities beyond the cited ternary compound and chloride circuit are **ASSUMED** for screening.
 
 - Host capture and dross skimming follow Ca + 2 Mg + 2 Bi → CaMg₂Bi₂. Entrained liquid Pb travels with the skim.
-- Dross upgrading releases Bi through CaMg₂Bi₂ + 3 PbCl₂ → CaCl₂ + 2 MgCl₂ + 3 Pb.
+- Dross upgrading releases Bi through CaMg₂Bi₂ + 3 PbCl₂ → CaCl₂ + 2 MgCl₂ + 3 Pb + 2 Bi.
 - Oxidative drossing removes lead through 2 Pb + O₂ → 2 PbO. Parkes skimming transfers Ag into a Zn-rich phase. Ag(in alloy) → Ag(in skim) conserves Ag without imposing a fixed Zn demand.
 - Chlorination gives Pb + Cl₂ → PbCl₂ and Zn + Cl₂ → ZnCl₂. Track recycled PbCl₂ separately from any purge.
 - For pyrometallurgical finishing, represent residual tin oxidation and caustic capture by Sn + O₂ → SnO₂ and SnO₂ + 2 NaOH → Na₂SnO₃ + H₂O. Actual tin loading and slag speciation are **OPEN**.
