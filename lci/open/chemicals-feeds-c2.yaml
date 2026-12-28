@@ -823,6 +823,60 @@ activities:
     geography: global; generic, a screening estimate
     notes: 'Mass balance per kg: octanol 1.10465 + NH3 0.04815 = 1.15281 = trioctylamine 1 + water 0.15281 = 1.15281.'
   source: 'Trioctylamine per kg by the alcohol amination route. Counted: C8 alcohol and ammonia at stoichiometry, ASSUMED energy. Not counted: hydrogen of the catalyst cycle, yield loss to the mono- and dioctylamines, infrastructure, transport. The consumer''s extractant (cocarboxylase-1 feed:ORGF) is 75:25 with methyl isobutyl carbinol: this entry is the amine, the carbinol share is taken as the same amine (ASSUMED, low confidence).'
+- id: tetrabutylammonium-bromide-from-n-butanol-ammonia-and-hydrogen-bromide
+  name: tetrabutylammonium bromide from tributylamine and 1-bromobutane, both chained back to n-butanol (open Tier-0 estimate)
+  reference_product: tetrabutylammonium bromide
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/oxo-butanols-1/lca/dataset.yaml
+      product: product:NBOL
+    content:
+      component: NBOL
+      fraction: 0.996978168
+    amount: 1.0219
+    source: 'Three steps: 3 C4H9OH + NH3 -> (C4H9)3N + 3 H2O; C4H9OH + HBr -> C4H9Br + H2O; (C4H9)3N + C4H9Br -> (C4H9)4NBr. 4 x 74.123 / 322.375 = 0.91971 kg of n-butanol per kg, / 0.90 yield = 1.02190, as oxo-butanols-1''s n-butanol counted by its NBOL fraction 0.996978. Yield of the last step 90 % on tributylamine: US 3,965,178 A, Example 6 (column 4, lines 44-51; 22 h of reflux in acetonitrile). ASSUMED: no loss in the first two steps, and the excess 1-bromobutane of the example (about 10 mol %) recovered and reused.'
+  - use: ammonia
+    amount: 0.0587
+    source: '17.031 / 322.375 = 0.05283 kg NH3 per kg, / 0.90 yield = 0.05870 (the nitrogen of the tributylamine).'
+  - dataset:
+      path: processes/hydrogen-bromide-1/lca/dataset.yaml
+      product: product:HBRACID
+    content:
+      component: HBr
+      fraction: 0.48
+    amount: 0.27888
+    source: '80.912 / 322.375 = 0.25099 kg HBr per kg, / 0.90 yield = 0.27888 (the bromine of the 1-bromobutane), as the 48 wt-% hydrobromic acid of hydrogen-bromide-1 counted by its HBr fraction 0.48.'
+  - use: electricity
+    amount: 0.7
+    source: 'ASSUMED 0.7 kWh per kg, no open source, an order of magnitude only: tributylamine 0.64 kg x 0.3 (as this file''s trioctylamine), 1-bromobutane 0.47 kg x 0.05 (as the bromomethane of chemicals-feeds-b.yaml) and 0.5 for the stirred batch quaternisation, vacuum, filtration and drying.'
+  - use: steam-heat
+    amount: 4.1
+    source: 'ASSUMED 4.1 kWh of steam heat per kg, no open source, an order of magnitude only: tributylamine 0.64 kg x 3.0 (as this file''s trioctylamine), 1-bromobutane 0.47 kg x 1.5 (as the bromomethane of chemicals-feeds-b.yaml) and 1.5 for about a day of reflux, the evaporation of the solvent and drying.'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.24269
+    source: 'Carbon balance of the 10 % yield loss, ASSUMED burnt: (1 / 0.90 - 1) = 0.11111 kg of unreacted feeds per kg x 16 x 12.011 / 322.375 = 0.59612 kg C per kg x 44.009 / 12.011 = 0.24269 kg CO2, fossil (the carbon of the propylene and CO of the n-butanol).'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry of the quaternisation of tributylamine with 1-bromobutane, both from library products, energy ASSUMED'
+      licence: own-work
+      terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    - citation: 'Johnson M A, Reedy J D, Yang K (1976), Method for preparing tetrabutylammonium bromide, US 3,965,178 A, Example 6 (column 4, lines 44-51): the 90 % yield'
+      licence: cited-facts
+      terms: A single published figure used as a fact in our own form with its source; no text, table or figure is copied.
+      url: https://patents.google.com/patent/US3965178A/en
+    reference_year: 2026
+    geography: global; a generic batch plant, a screening estimate
+    notes: 'Mass balance per kg: n-butanol 1.02190 + NH3 0.05870 + HBr 0.27888 = 1.35948 in = product 1 + reaction water 0.24836 + yield loss 0.11111 = 1.35947 out (rounding; the water carried in with the acid, 0.302 kg, is a separate stream). The yield is of a laboratory batch, not of a plant.'
+  source: 'Tetrabutylammonium bromide per kg. No library process or open entry makes tributylamine or 1-bromobutane, so both are chained back to n-butanol, ammonia and hydrobromic acid at stoichiometry. Counted: these feeds at the 90 % yield, ASSUMED electricity and steam heat, the CO2 of the burnt yield loss. Not counted: the acetonitrile make-up and wash solvent (no open entry for acetonitrile), the inert gas, the hydrogen and catalyst of the amination and its mono- and dibutylamine by-products, the water of the acid and of the reactions as wastewater, the bromide of the yield loss, infrastructure, transport.'
 - id: specialty-reagent-generic-ethylene-based
   name: generic specialty reagent (a small-volume organic or inorganic reagent), PROXY from ethylene and ASSUMED energy (open Tier-0 estimate)
   reference_product: specialty reagent, generic
@@ -852,4 +906,4 @@ activities:
     reference_year: 2026
     geography: global; generic, a screening proxy
     notes: Order of magnitude only (a few kg CO2e per kg). Fine and specialty chemicals vary by a factor of ten or more.
-  source: 'A generic proxy for small-volume specialty reagents whose route has no library process and whose amount is below about 1 % of the consumer''s product (polysorbate 80, tetrabutylammonium bromide, zinc chloride, zinc acetate). It is NOT a model of any of them: one kilogram of a hydrocarbon base plus ASSUMED batch-synthesis energy. Replace it by a specific route if a consumer''s share rises.'
+  source: 'A generic proxy for small-volume specialty reagents whose route has no library process and whose amount is below about 1 % of the consumer''s product (polysorbate 80). It is NOT a model of any of them: one kilogram of a hydrocarbon base plus ASSUMED batch-synthesis energy. Replace it by a specific route if a consumer''s share rises.'
