@@ -189,8 +189,15 @@ One input is changed at a time.
   the oxidiser stack.
 - **EU limit:** 1–5 mg/Nm³ for channelled formaldehyde, except minor flows below about 1 g/h [9, BAT 11].
   At 5 mg/Nm³, the calculated 0.004 kg/t needs a stack flow of at least 815 Nm³/t. The real flow is **OPEN**.
-- **US rule:** acetal resins have their own section. Back-end vents with a cost-effectiveness index (TRE) below 1.0 need a flare,
-  98 % reduction or 20 ppmv [10, Table 1].
+- **US rule:** acetal resins have their own section [10, Table 1]. A continuous back-end process vent with a
+  total resource effectiveness (TRE) index below 1.0 has three compliance options:
+    - send the vent to a flare that meets subpart SS;
+    - use other subpart SS controls to cut **total organic HAP** by 98 wt%, or to bring **total organic
+      compounds (TOC)** down to 20 ppmv, whichever is less stringent;
+    - reach and keep a TRE index above 1.0.
+
+    From 1.0 to 4.0, the table asks for monitoring and records of equipment operating parameters. The TRE of
+    this vent is **OPEN**.
 - **In the product:** pellets from [1, Example 16] gave off 3.1 µg/g in a moulded-plate test. That is a
   test result, not a use-phase emission factor.
 - **Hazard:** formaldehyde is a confirmed human carcinogen and explosive at 7–73 vol% in air [11]. Unstable
