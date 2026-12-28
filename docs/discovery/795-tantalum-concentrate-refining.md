@@ -31,7 +31,8 @@ A needs its own model, with the burden shared between tantalite and the host min
 | Scale | 111 t/year contained Ta (**ASSUMED**), about 425 t/year of concentrate (*calculated*) |
 | Product grade | Impurity limits **OPEN** |
 
-The feed is richer in Nb than a typical tantalite. It is used because its acid charge and yields
+The feed is richer in Nb than a typical tantalite, for which a patent gives 1–10% Nb
+[6, col. 4 ll. 23–25]. It is used because its acid charge and yields
 belong together. Its 73.2% combined oxides lie within the 20–80% range (45% average) reported for
 Boyertown [1, p. 3].
 
