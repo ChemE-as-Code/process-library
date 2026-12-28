@@ -134,7 +134,7 @@ purge. Dust, acid mist and residual peroxide in the liquor are left out.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Base | 148 | 400 | 225 | 478 | 685 |
 | Recovery of H2SO5 65 % | 182 | 492 | 115 | 478 | 700 |
-| Recovery of H2SO5 95 % | 125 | 337 | 301 | 478 | 675 |
+| Recovery of H2SO5 93.7 %, the ceiling at this purge | 126 | 341 | 295 | 478 | 675 |
 | Peroxide to H2SO5 75 % | 167 | 450 | 165 | 478 | 693 |
 | No purge | 148 | 400 | 190 | 458 | 695 |
 | Purge of 106 kg salts | 148 | 400 | 264 | 500 | 673 |
@@ -142,12 +142,19 @@ purge. Dust, acid mist and residual peroxide in the liquor are left out.
 
 The last row is optimistic, because the extra water would also lower the conversion.
 
+**The recovery ceiling follows from the purge.** The purge carries 0.196 kmol KHSO5 per t, so H2SO5 made
+must be at least 2.938 + 0.196 = 3.134 kmol, and recovery in product cannot exceed 2.938 / 3.134 = 93.7 %.
+At that point no KHSO5 decomposes, so 126 kg H2O2 per t is a material-balance floor for the base conversion
+and purge, not an expected value. With 106 kg of purged salts the ceiling falls to 87.6 % and the floor
+rises to 135 kg/t. Batch yields above 95 % in [3] were reached with the filtrate reused, not purged.
+
 ### Checks against the sources
 
 - **The plant uses more peroxide.** Source [5] lists 301 kg of 70 % peroxide per t, or 211 kg H2O2. Its
   product holds 86.5 % triple salt, so 45 % of the active oxygen fed reaches the product (our calculation).
   The base case gives 67.5 %. Part of the reason is weaker oleum: at 20 % SO3 its balance converts only
-  47 % of the peroxide. Source [3] quotes 50–60 % for an older process.
+  47 % of the peroxide. Source [3] quotes 50–60 %, also on
+  peroxide used, for an older process.
 - **The 80 % recovery does not close.** The rates of example 2 in [3] feed 293.6 mol/h K and 172.1 mol/h
   H2SO5. At the reported product composition, that potassium can carry only 70 % of the H2SO5 into
   product. The run may not have been at steady state, so treat 80 % as an upper value.
@@ -188,8 +195,30 @@ model is fitted.
 
 Source [1] measured 0.16 % per second at 75 °C and 0.61 % per second at 92 °C in adiabatic-type acid. Two
 points give an apparent activation energy near 83 kJ/mol (our calculation), too few to extrapolate to a
-crystalliser at 20–35 °C. There, only overall yields are available, from 45 to 80 %. Every ten points of
-H2SO5 recovery change peroxide demand by roughly 15 to 25 kg/t.
+crystalliser at 20–35 °C. For that step only yields are available, and they use two different bases:
+
+| Measure | Definition | Base case | Sources |
+| --- | --- | ---: | --- |
+| H2SO5 recovery | KHSO5 in product / H2SO5 made in the first step | 80 % | 80 % continuous [3, example 2] |
+| Overall peroxide utilisation | KHSO5 in product / H2O2 fed | 67.5 % | 45 % planned [5]; 50–60 % for an older process [3] |
+
+Utilisation is the conversion to H2SO5 times the recovery: 0.844 × 0.80 = 0.675. The two must not be
+compared or joined into one range. **Neither is a decomposition rate**, because both also count the purge.
+In the base case the 4.351 kmol H2O2 fed per t ends as follows:
+
+| Fate | kmol/t | Share of H2O2 fed |
+| --- | ---: | ---: |
+| KHSO5 in product | 2.938 | 67.5 % |
+| KHSO5 in purge | 0.196 | 4.5 % |
+| Peroxide not converted to H2SO5, **ASSUMED** all lost as oxygen | 0.679 | 15.6 % |
+| H2SO5 or KHSO5 decomposed, by difference | 0.538 | 12.4 % |
+
+The low utilisation in [5] is mainly a conversion loss. Its balance converts 47 % of the peroxide and
+places about 96 % of the resulting H2SO5 in the product (our calculation from design values), so it gives
+no evidence of heavy KHSO5 decomposition.
+
+At fixed conversion, ten points of H2SO5 recovery change peroxide demand by about 23 kg/t below the base
+case and 16 kg/t above it, up to the 93.7 % ceiling.
 
 ## Cooling, heat and electricity
 
@@ -272,7 +301,8 @@ The residual is 0.05 %. It assumes no decomposition, so real peroxide use is hig
 ## Next deliverable
 
 A **block flow diagram with a stream register** for the triple salt on 1 t at 4.7 % active oxygen, with the
-mother-liquor loop solved. Carry peroxide demand as a range of 125–211 kg/t and compare the result with
+mother-liquor loop solved. Carry peroxide demand as a range of 126–211 kg/t, from the
+material-balance floor to the plant's planned use, and compare the result with
 the plant in [5]. Move to a balanced PFD only when points 1 to 3 have a sourced or owner-given basis.
 
 ## Source register
