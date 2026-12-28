@@ -470,7 +470,7 @@ scripts/balance.py, ASSUMED unless sourced):
 Every energy flow of the batch is in the flowsheet and so in the LCI per kg (library ADR 0035):
 LP steam 0.2702 kWh, cooling water 0.2692 kWh, chilled water 0.1833 kWh and brine 0.0070 kWh
 removed, electricity 0.0857 kWh. The refrigeration's own electricity is the chilled water's and
-the brine's background (gaps, D-014).
+the brine's background. Atlas links them to the 1 and -15 degC utilities respectively (ADR 0049).
 Recorded exclusions, each with its estimate (ASSUMED orders, insulated surfaces at about 1 W/(m2
 K)): the heat losses of R-101, C-104 and the hot-water loops (at 313-360 K, 15-60 K above the
 ambient, about 0.1 to 0.4 kW each while hot, below 5 % of the stills' duties); the iodine's heat
@@ -534,7 +534,8 @@ iodomethane (an emission exclusion).
 ## D-014 Preliminary gate-to-gate LCI (2026-11-06)
 Decision: `cheme assess lca --write` per kg of iodomethane from the flowsheet's year averages.
 Linked (`lca/mappings.yaml`): methanol to methanol-1, iodine to iodine-1, the nitrogen consumable
-to asu-1, the LP steam counted as heat (kWh); every other background is a gap with the activity it
+to asu-1, the LP steam counted as heat (kWh). The Atlas build also links the chilled water and the
+brine (ADR 0049, D-011); every other background is a gap with the activity it
 should connect to. One product: no allocation (the residues are wastes).
 Proxies (gaps, not links): red phosphorus by heating white phosphorus to about 300 C without air
 (SRC-5), 1 kg of white phosphorus per kg, which has no library producer either; sodium

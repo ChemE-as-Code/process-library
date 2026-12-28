@@ -248,8 +248,9 @@ lca/lca.yaml. Revisit when open prices are in the registry.
 `cheme assess lca --write` builds the inventory from the design case per kg of benzyl chloride
 (S12), allocated as D-009. In the Atlas build (lca/mappings.yaml): toluene to btx-1, chlorine to
 chlor-alkali-1, LP steam as heat, the absorber water as deionised water; electricity and cooling
-water through the shared proxies. Gaps: the brine refrigeration (no shared entry for
-refrigeration) and the tail gas's treatment (vent scrubber and thermal oxidiser). Not estimated
+water through the shared proxies. Q2 needs -20 degC brine, so Atlas links the -30 degC
+level (ADR 0049). The tail gas's treatment links to the shared
+thermal-oxidation entry (ADR 0054); its caustic scrubbing is not counted. Not estimated
 (`emission_exclusions`): fugitive losses, the vacuum pumps' exhaust and the tanks' breathing, all
 to the vent scrubber. The benzyl chloride stabiliser and a toluene drier are not modelled.
 

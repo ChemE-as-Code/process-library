@@ -43,7 +43,8 @@ validation:
     and the caustic scrubber are specified values from scripts/balance.py: no property package
     of core covers phosgene or the caustic liquor, so their energy balance is not evaluable in
     core. The capacity, feed purities, conversions and destruction efficiencies are assumed.
-    Preliminary gate-to-gate LCI with every background unmapped (gaps). cheme maturity reaches
+    Preliminary gate-to-gate LCI with every background unmapped in cheme assess lca (gaps);
+    the Atlas build links the refrigeration to the -30 degC brine utility (ADR 0049). cheme maturity reaches
     no level (assumed feeds and conversions, DESIGN.md). Not reviewed. Main products and feeds
     are listed under chemistry with their chemicals registry entries (issue #251).
 chemistry:
@@ -60,6 +61,7 @@ chemistry:
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "1.1 Wh/kg phosgene: coolant-circuit vacuum pump, scrubber pump, air fan (ASSUMED); the brine refrigeration's power is in its own exchange"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.361 kWh/kg phosgene: reactor heat via the boiling-water circuit and the first condenser, 25/35 C (ASSUMED)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.0278 kWh/kg phosgene removed by brine at 243 K: the after-condenser E-103"}
 basis:
   capacity: "17.3 t/h liquid phosgene (about 139 kt/a), set by the 12.5 t/h chlorine of chlor-alkali-1 (ASSUMED)"
   operating_hours_per_year: 8000

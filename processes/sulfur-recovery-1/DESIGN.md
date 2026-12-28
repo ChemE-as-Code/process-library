@@ -425,15 +425,14 @@ the committed model, D-013.
 - **Condenser duties (Q5 to Q8, -0.5 to -2.8 %).** The hand balance condenses all the sulfur and
   uses thermo 0.6.1's liquid sulfur enthalpy (L-3). Together with the formation enthalpy of S8
   vapour in materials.yaml (106.8 MJ/kmol) that gives a heat of vaporization of 85.2 kJ/mol of S8
-  at 433 K, while the vapour pressure curve of the same package (the slope Aspen's model is
-  fitted to, D-013) gives 71 kJ/mol. On the 10.9 kmol/h of S8 that E-101 condenses that is
-  about 43 kW, which is most of the 30 kW difference to Aspen; E-201, E-202 and E-301 follow
-  with their sulfur. Aspen also leaves 0.1 to 0.2 kmol/h of S8 vapour in each condenser's gas
-  instead of none, and (D-015 item 2) condenses about 15 kW of water into the sulfur, so its
-  duties would be lower still. Aspen is lower for all four, so the hand duties stay (more
-  demanding, ADR 0113). The hand data are the less consistent here: whether materials.yaml's
-  dHf of S8 vapour (TRC) or thermo's liquid sulfur data is the one to change is a data question
-  for the next stage.
+  at 433 K. Keep this enthalpy basis. The 71 kJ/mol inferred from the vapour-pressure slope
+  by the Clausius-Clapeyron relation is an indirect estimate. The OMEGA fit (D-013) targets
+  vapour pressure alone and gives no independent check on the formation enthalpies.
+  The lower latent heat explains much of Aspen's lower Q5 to Q8 duties. At E-101's hand
+  condensation rate of 10.9 kmol/h of S8, the difference alone amounts to about 43 kW.
+  Aspen also leaves 0.1 to 0.2 kmol/h of S8 in each gas outlet, while water entering the
+  liquid sulfur adds about 15 kW (D-015 item 2). The net difference at E-101 is 30 kW.
+  Size all four condensers on the higher hand duties (ADR 0113).
 - **Pump P-501 (-66 %).** Peng-Robinson's liquid density of S8 (Rackett with the critical
   volume of Aspen's sulfur record) is 5230 kg/m3 against the 1790 kg/m3 of balance.py (and 1773
   from thermo at 433 K): property data, not fitted here. The hand value stays (more demanding).
@@ -452,10 +451,10 @@ the committed model, D-013.
   R-301 inlet (483.15 K): 56 K, outlet (559.4 K): 99 K; R-201 inlet (513.15 K): 84 K. No bed is
   near its dew point. The old open input is closed for these states.
 
-## D-015 Open: what Aspen shows and the hand balance hides (2026-12-27)
+## D-015 Aspen model limits and design decisions (2026-12-27)
 
-For engineering judgement; nothing here is changed in the plant's values. To be filed as a
-plant-repo issue (ADR 0122).
+Issue #2178 records the decisions on sulfur properties and reactor models. Items 1 and 2
+remain open under #2194 pending an Aspen rerun. The published recovery stays at 98.5 %.
 
 1. **Sulfur recovery 97.28 % in Aspen against 98.50 % assumed (D-006), SO2 to the stack +81 %
    (127 -> 230 kg/h; per t of sulfur 30.4 -> 55.6 kg).** The hand balance condenses all the sulfur
@@ -481,18 +480,20 @@ plant-repo issue (ADR 0122).
    condenser duties. A binary parameter needs measured solubility data
    (ADR 0037); a free-water (immiscible) treatment of the sulfur liquid in the condensers is the
    alternative. Which one?
-3. **Missing binary parameters:** every pair with S8 is zero (H2S, SO2, H2O, CO2, N2, O2, Ar,
-   the hydrocarbons). They decide the condensers (the vapour pressure and the dissolved
-   gases): H2S in the sulfur liquid is 6 ppm by weight in Aspen against the BREF's 200 to 500 ppm by
-   weight (SRC-1); that is chemical (polysulfides), which Peng-Robinson does not carry, so the
-   dissolved H2S (and the pit's degassing, D-009) is not a result of this model.
+3. **H2S in raw sulfur.** Keep all S8 binary interaction parameters at zero (databank
+   defaults, D-013). No published coefficient set is imported (ADR 0037). Peng-Robinson
+   omits polysulfide chemistry and predicts only about 6 ppm by weight of H2S in liquid
+   sulfur. The REF BREF reports 200 to 500 ppm by weight for Claus sulfur (SRC-1,
+   section 4.23.5.2.1). For any sulfur pit degasser (D-009), use **300 ppm by weight
+   of H2S in raw sulfur (ASSUMED)** as the inlet design basis, chosen within that range.
 4. **Aspen does not solve the four specs** (aspen-plus takes no `specs:`): S28 is 4136.8 kg/h
    (of which 4115.0 kg/h sulfur) against the 4166.67 target of `propagate` and S26's O2 is 1.75
    mol% against 2.00. A feed flow change would follow from item 1's decision (S1 +1.2 % for 100
    t/d of sulfur at this recovery).
-5. **A Gibbs model** (RGIBBS with S2, S6, S8, COS, CS2, H2, CO) of the furnace and the converters
-   would predict the conversions that D-006 only assumes (L-1, L-4); it needs these components
-   in materials.yaml and a decision whether the plant model then replaces the assumed conversions.
+5. **Furnace and converters.** Keep RSTOIC at the D-006 conversions through concept design
+   so D-014 compares both balances at the same conversions. Defer Gibbs equilibrium
+   (RGIBBS, L-1 and L-4) to basic engineering. First add S2, S6, COS and CS2 to
+   `materials.yaml`, then reassess COS and CS2 slip, tail-gas load and stack emissions.
 6. **Aspen's duty of the waste heat boiler** is 0.28 % below the hand value (D-014); the
    difference is within property data and is not acted on.
 
