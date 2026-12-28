@@ -25,21 +25,8 @@ The variant list follows the issue's discovery scope (4). Industrial performance
     TiCl₄ + 4 C₃H₈O + 4 NH₃ → Ti(OC₃H₇)₄ + 4 NH₄Cl.
 
     Thus four moles of dry salt per mole of product provide an ideal check independent of cake wetness. Track incomplete substitution separately from entrained salt when closing chlorine. No stoichiometric hydrogen or water stream occurs. Hydrogen handling and reaction-water removal belong to the variants.
-3. Centrifuge the slurry, recycle turbid liquor and wash and discharge the cake each cycle. Remove about 90 % by mass of the precipitated solids this way before the final centrifuging. Pass clear liquor through the safety bag filter before rectification (1, col. 3, lines 1–5, 35–46, 73–75 and col. 4, lines 1–21). **ASSUMED** recovery of displaced alcohol adds a second alcohol separation and leaves primary alkoxide production upstream. |
 
-The variant list follows the issue's discovery scope (4). Industrial performance of the unmodelled variants is **OPEN**.
-
-## Proposed boundary and balance
-
-**ASSUMED** accounting basis is 1 t net packaged liquid, nominally neat, excluding container mass. A packaged reagent exists (2). Industrial grade, assay, residual chloride, water, alcohol and solvent limits, filling temperature, package size, annual capacity, operating calendar and geography are **OPEN**.
-
-1. Receive liquid TiCl₄, gaseous NH₃ and liquid isopropanol (C₃H₈O), plus solvent makeup. **ASSUMED** dry feeds and no intentional catalyst. Feed assays, moisture tolerances and solvent choice are **OPEN**. The historical benzene and trichloroethylene comparison (1, col. 4, lines 28–43) needs a fresh solvent and exposure review before design.
-2. Follow Example I in a stirred, jacket-cooled enamelled or stainless steel reactor. Charge solvent and the theoretical alcohol requirement plus 5 % excess (1, col. 3, lines 51–58). Adjust liquid TiCl₄ and gaseous NH₃ flows to maintain at most 20 °C and pH 4–6 during TiCl₄ addition. After all TiCl₄ is in, continue bubbling NH₃ to pH 9 (1, col. 3, lines 59–68). The net balance per mole of active product is
-
-    TiCl₄ + 4 C₃H₈O + 4 NH₃ → Ti(OC₃H₇)₄ + 4 NH₄Cl.
-
-    Thus four moles of dry salt per mole of product provide an ideal check independent of cake wetness. Track incomplete substitution separately from entrained salt when closing chlorine. No stoichiometric hydrogen or water stream occurs. Hydrogen handling and reaction-water removal belong to the variants.
-3. Centrifuge the slurry, wash the cake, return turbid liquor for clarification and polish the clear stream before rectification (1, col. 3, lines 1–6, 35–48 and col. 4, lines 1–22). **ASSUMED** recover alcohol and solvent for reuse with a purge, then fill sealed containers. Include cake containment, vent capture and waste collection through handoff. Track ammonia, HCl, organic vapours, spent wash and still bottoms. External treatment and salt upgrading are outside, with no salt credit proposed.
+3. Centrifuge the slurry, recycle turbid liquor and wash and discharge the cake each cycle. Remove about 90 % by mass of the precipitated solids this way before the final centrifuging. Pass clear liquor through the safety bag filter before rectification (1, col. 3, lines 1–5, 35–46, 73–75 and col. 4, lines 1–21). **ASSUMED** recover alcohol and solvent for reuse with a purge, then fill sealed containers. Include cake containment, vent capture and waste collection through handoff. Track ammonia, HCl, organic vapours, spent wash and still bottoms. External treatment and salt upgrading are outside, with no salt credit proposed.
 4. Exclude upstream reagent and alcohol manufacture (#834), organoaluminium compounds (#842), distribution and use.
 
 ## Evidence for ammonium chloride removal
