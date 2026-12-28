@@ -17,10 +17,10 @@ Three findings matter most:
 | Decision | Reference case |
 | --- | --- |
 | Feed | Copper telluride filter cake from cementation on copper, at the refiner's gate. Dry assay 44 wt% Te and 40 wt% Cu, from one patent example (6, Example 1). The other 16 wt% is unresolved. Se is **ASSUMED** at 1 wt% of dry feed. Moisture, As, Sb, Pb and Ag are OPEN. |
-| Inside | Leach, filtration, dioxide precipitation, redissolution, sulfide purification, electrowinning, washing, drying, melting, casting, treatment of bleed and fume. |
+| Inside | Leach, filtration, dioxide precipitation, redissolution, sulfide purification, electrowinning, washing, drying, melting, casting, treatment of the sulfate filtrate, bleed and fume. |
 | Product | Tellurium ingot, at least 99.99 wt% Te. This is a traded grade (1, p. 2, note 4). Limits for single impurities are OPEN. |
 | Functional unit | **1,000 kg of contained Te in ingot**, or 1,000 / 0.9999 = 1,000.1 kg of ingot at the grade limit (*calculated*). |
-| Other outlets | Copper oxide residue, selenium-bearing sulfate filtrate, sulfide cake, fume dust, anode oxygen. |
+| Other outlets | Copper oxide residue, treated sulfate effluent or salt, solids from filtrate treatment, sulfide cake, fume dust, anode oxygen. |
 | Outside | Copper smelting and electrorefining, slimes decopperising and cementation, selenium refining, precious metals, and purification above 99.99%. |
 
 ## Plants and engineering sources
@@ -35,7 +35,7 @@ No yield, reagent or utility data from a named plant were found.
 
 | Route from copper telluride | Evidence | Decision |
 | --- | --- | --- |
-| Caustic leach, dioxide precipitation, electrowinning | Described as general practice (7). Leach and precipitation tested on copper telluride (8, 9) | **Reference.** Precipitation separates tellurium from most selenium and gives a clean feed to the cells |
+| Caustic leach, dioxide precipitation, electrowinning | Described as general practice (7). Leach and precipitation tested on copper telluride (8, 9) | **Reference.** Precipitation allows a purification step before the cells. How much selenium it removes is OPEN: no source read here gives a split, and one reports that dissolved selenium is hard to separate from the dioxide (6, background) |
 | Caustic leach, direct electrowinning | Laboratory tests on slimes (4, 5) | Variant. It saves acid, but selenium builds up in the liquor (4, Table 3) |
 | Dioxide dissolved in acid, reduced with sulfur dioxide | Described as an alternative purification (7, PDF pp. 4 and 7) | Variant. No cell power, but it consumes acid and sulfur dioxide |
 | Hydrochloric acid and hydrogen peroxide leach, oxychloride precipitation, bisulfite reduction | Patent example: 93% of feed Te recovered at 99.9% purity (6, Examples 1–3) | Variant. Better filtration and yield, but a chloride system without plant evidence |
@@ -69,7 +69,7 @@ Over-oxidation to sodium tellurate must be avoided, because it is nearly insolub
 | Spent electrolyte | 90% to redissolution, 10% bled to the leach | **ASSUMED** |
 | Melting and casting | 1% dross to redissolution, 0.2% fume | **ASSUMED** |
 
-The bleed goes back to the leach so that its caustic is reused and its selenium leaves with the sulfate filtrate. Its Te is **ASSUMED** to stay in solution there.
+The bleed goes back to the leach so that its caustic is reused. This also gives its selenium another chance to leave with the sulfate filtrate, but how much does so is OPEN. Its Te is **ASSUMED** to stay in solution in the leach.
 
 ### Result
 
@@ -86,6 +86,8 @@ kg Te per 1,000 kg Te in ingot, *calculated*:
 
 Recovery is 1,000 / 1,185.6 = **84.3%**. The feed is 1,185.6 / 0.44 = 2,694 kg dry telluride. With the other splits unchanged, 80% leach recovery gives 75.0% overall, and 95% gives 89.0%.
 
+The filtrate line is Te sent to filtrate treatment inside the boundary. Any recovery there is OPEN, so all of it is counted as lost.
+
 Te in the copper residue returns to the smelter. Whether it comes back in later slimes is outside this balance, so no credit is taken.
 
 **Scale:** a 20 t/a Te feed, matching the Kennecott design (2), is 45.5 t/a dry telluride and gives 16.9 t/a refined Te (*calculated*).
@@ -95,7 +97,7 @@ Te in the copper residue returns to the smelter. Whether it comes back in later 
 | Element | In (kg) | Out |
 | --- | ---: | --- |
 | Cu | 2,694 × 0.40 = 1,078 | All to residue (**ASSUMED**). Laboratory copper recovery is about 98% (8). This is **1,349 kg as CuO equivalent** (*calculated*: 1,078 × 79.55 / 63.55), which already counts all feed copper, including any left in undissolved telluride. The actual residue mass is OPEN, because the split of copper between oxide and telluride, the other solids and the moisture are unknown |
-| Se | 2,694 × 0.01 = 26.9 | About 0.07 kg may stay in the ingot if it matches the best laboratory powder, 0.0071% Se (4, Table 5). The other 99.7% must leave with filtrate and residue |
+| Se | 2,694 × 0.01 = 26.9 | About 0.07 kg may stay in the ingot if it matches the best laboratory powder, 0.0071% Se (4, Table 5). To match that powder, the other 99.7% would have to leave in the residue, the filtrate or other purges. No source read here shows this for the reference route |
 
 **The selenium split is OPEN and the sources disagree.** One reports that selenium stays in the residue during a mild caustic leach (5). Another measured 1.1–2.2 g/L Se in the leach liquor (4, Table 3), and a third says dissolved selenium is hard to separate from the dioxide even with repeated washing (6, background). Selenium was the largest impurity in most of the powders analysed (4, Tables 5 and 7).
 
@@ -138,7 +140,7 @@ Follow [system model §2](../system-model.md#2-multi-functionality).
 
 At full cathode price the copper is worth 1,078 × 10.80 = $11,643 against $150,000 for tellurium. Tellurium then carries 92.8% of the shared burdens (*calculated*). The residue is worth less than cathode, so the true share is higher. By contained metal mass the share would be 48.1%, a sensitivity case only.
 
-Selenium in the filtrate gets no credit here. Its recovery and any payment belong to [#796](https://github.com/ChemE-as-Code/process-library/issues/796). Until that link exists, count the filtrate as a waste to treat.
+The sulfate filtrate is a waste treated inside this boundary. Its treatment burden goes to tellurium, because the filtrate arises after the shared leach. Selenium in it gets no credit. Revisit this only if a recovery route and a receiving process are established.
 
 The telluride enters with its own upstream burden, which is OPEN. Its price terms and the source of its copper also matter: part of the copper is metal added by the copper refinery for cementation, so returning it closes a loop with that refinery.
 
@@ -148,7 +150,7 @@ The telluride enters with its own upstream burden, which is OPEN. Its price term
 | --- | --- |
 | [Primary copper brief](777-primary-copper-smelting.md) | Ends at anode slimes and leaves slime refining outside. This brief starts at copper telluride. **Decopperising and cementation between the two are not covered by either brief.** The Te content of those slimes is OPEN |
 | [Thin-film PV brief](1660-thin-film-pv-modules.md) | Possible user. At its 68 t Te/GW, 16.9 t/a supports about 0.25 GW/y (*calculated*). It lists semiconductor-grade CdTe as a gap, so further purification and CdTe synthesis lie between the two |
-| [#796](https://github.com/ChemE-as-Code/process-library/issues/796) selenium | Takes the sulfate filtrate. Te in it, about 4 g/L in the 5 mol/L case (*calculated*), must be recovered or treated there |
+| [#796](https://github.com/ChemE-as-Code/process-library/issues/796) selenium | **No current link for the filtrate.** The [selenium brief](796-selenium-recovery.md) accepts decopperised anode slimes and defines no inlet for this liquor. Selenium recovery from the filtrate is a possible future integration. It needs a filtrate assay, a recovery route and an agreed inlet in #796. Until then the filtrate, with about 4 g/L Te in the 5 mol/L case (*calculated*), is treated within #797 |
 | `chlor-alkali-1` | Caustic soda at 50 wt%. The first model needs 5,389 kg of solution per tonne of Te (*calculated*). Check chloride against the cell electrodes |
 | `sulfuric-acid-1` | Acid at 98.5 wt%, 3,354 kg per tonne of Te (*calculated*) |
 | `asu-1` | Gaseous oxygen. The pipeline scale is far larger than this demand, so delivered oxygen is more likely |
@@ -170,13 +172,13 @@ Site grid power is the default.
 1. Yields, reagents and metered utilities from an operating telluride refinery.
 2. A full telluride assay with moisture, Se, As, Sb, Pb and Ag.
 3. Selenium split across leach, precipitation and electrowinning, and proof of 99.99% ingot over repeated batches.
-4. Free caustic recycle, bleed rate and sodium sulfate outlet.
+4. Free caustic recycle, bleed rate and sodium sulfate outlet, with a treatment method for Se and Te in the filtrate.
 5. Commercial terms for the telluride and the copper residue.
 6. Which entry owns slimes decopperising and cementation.
 
 ## Next deliverable
 
-**One block flow diagram with a stream table per tonne of refined Te**, for the 5 mol/L leach. It should close Te, Cu, Se, Na, S and water, and compare the case with and without caustic recycle. Settle points 2 and 6 first. Process ID, acceptance and further stages remain with the maintainers.
+**One block flow diagram with a stream table per tonne of refined Te**, for the 5 mol/L leach. It should include filtrate treatment, close Te, Cu, Se, Na, S and water, and compare the case with and without caustic recycle. Settle points 2 and 6 first. Process ID, acceptance and further stages remain with the maintainers.
 
 ## Source register
 
