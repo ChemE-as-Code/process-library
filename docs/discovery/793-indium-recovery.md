@@ -145,7 +145,7 @@ Solids are scaled from S1, Attachment 2, per kg In in ingot.
 | --- | ---: | --- |
 | Sulfide concentrate, dry | 293 kg | Scaled. Most returns as 338 kg of lead–zinc sulfide solids |
 | Lime | 53 kg | Scaled, step 9 only. Lime type not stated |
-| Zinc scrap and powder | 99 kg or 22 kg | **OPEN.** The attachment prints 186 kg/h wet and 41 kg/h dry at 0% water. Stoichiometry for indium alone needs 0.85 kg (*calculated*) |
+| Zinc scrap and powder | 99 kg or 22 kg | **OPEN.** The attachment prints 186 kg/h wet and 41 kg/h dry at 0% water. Stoichiometry for indium alone needs 1.16 kg (*calculated*): the cement carries 2.5603 × 0.5321 = 1.362 kg In per kg In in ingot, at 0.854 kg Zn per kg In cemented (3 Zn + 2 In³⁺ → 3 Zn²⁺ + 2 In) |
 | Hydrochloric acid, as HCl | 2.3 or 5.4 kg | *Calculated* for the two strip cases, see the check below |
 | Aluminium | 0.24–1.32 kg | *Calculated*. Lower value: Al + In³⁺ → In + Al³⁺. Upper value: all free acid in the strip liquor is also consumed, at the stated phase ratios. With the 97 g/L liquor the upper value is 0.57 kg |
 | Sulfuric acid | **OPEN** | Leach strengths are given, make-up is not. Spent zinc electrolyte may supply it |
