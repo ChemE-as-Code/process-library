@@ -50,18 +50,18 @@ The sequence follows E, pp. 2–3, a plant of about 2000, updated where a later 
 | Step | Main inputs | Conditions | Vacuum? |
 | --- | --- | --- | --- |
 | 1. Edge finishing, washing, drying | Coated glass, water | Glass 3.2 mm, oxide about 0.5 µm [E, Fig. 1.2] | No |
-| 2. Heating and **absorber deposition** | CdTe and window-layer powder, inert carrier gas | Glass at 500–600 °C [A, p. 17]; heated vaporiser at about 850–1,150 °C [F, col. 4, ll. 9–11]; growth about 1 µm/s [E, p. 4] | **Yes**, through load locks |
+| 2. Heating and **absorber deposition** | CdTe and window-layer powder, inert carrier gas | Glass at 500–600 °C [A, p. 17]; heated vaporiser at about 850–1,150 °C [F, col. 4, ll. 9–11]; growth about 1 µm/s [E, p. 4] | **Yes**, reduced pressure: about 1–50 Torr (0.13–6.7 kPa) [F, col. 6, ll. 47–49], through load locks [E, p. 4] |
 | 3. **Chloride activation** | Cadmium chloride in water | 100–300 g/L; 350–450 °C for about 60 min, of which about 15 min at temperature [G, col. 2, ll. 35–45] | No, atmospheric anneal |
 | 4. Contact preparation | Interfacial layer, dopant | Zinc telluride is the current contact layer [C, Table 1] | Depends on the method; **OPEN** |
-| 5. **Back-contact metal** | Metal targets, argon (ASSUMED) | Sputtering, then an atmospheric anneal [E, p. 3] | **Yes** for sputtering |
+| 5. **Back-contact metal** | Metal targets, argon (ASSUMED) | Sputtering, then an atmospheric anneal [E, p. 3] | **Yes** for sputtering; working pressure **OPEN** |
 | 6. Laser scribing | Power, extraction air | Three cuts (ASSUMED): front contact, absorber, back contact. 116 cells in the plant of E, p. 3 | No |
 | 7. Edge film removal | Abrasive or laser | Outer 1 cm or so [E, p. 34] | No |
-| 8. Lamination | Encapsulant, edge seal, back glass | Temperature and time **OPEN** | Yes, low vacuum (ASSUMED) |
+| 8. Lamination | Encapsulant, edge seal, back glass | Temperature and time **OPEN** | Yes (ASSUMED); pressure **OPEN** |
 | 9. Junction box, frame, test, packing | Box, aluminium, cartons or pallets | Solar simulator and wet insulation test [E, p. 3] | No |
 
 **Changes since E.** E's plant had a cadmium sulfide window and made modules of 7% average efficiency. Current devices use a graded cadmium selenide telluride layer and an absorber of about 3 µm [C, Table 1]. A's later module series lists no cadmium sulfide. It lists no selenium compound either, so that input is **OPEN**.
 
-**Vacuum and electricity.** Steps 2 and 5 are the high-vacuum steps and the first to check for pump load. Heat into the glass explains little: raising 8 kg/m² of front glass to 550 °C and later to 400 °C takes about 1.8 kWh/m², or 5% of the factory's electricity (*calculated*; specific heat 0.9 kJ/kg·K and density 2,500 kg/m³ ASSUMED, no losses). The rest is pumps, furnace losses, lamination, clean air, cooling and building services. The split is **OPEN**.
+**Vacuum and electricity.** Steps 2 and 5 run under vacuum and are the first to check for pump load, but at different levels. The coater in F works at about 1–50 Torr, which is rough vacuum, not high vacuum, and is pumped continuously to remove the carrier gas [F, col. 6, ll. 47–53]. The pressure of a present-day coater is **OPEN**. For sputtering, only the base pressure of a research system was found, 3 × 10⁻⁶ Torr (0.4 mPa) before the process gas is let in [E, p. 21]; the working pressure of a production line is **OPEN**. Heat into the glass explains little: raising 8 kg/m² of front glass to 550 °C and later to 400 °C takes about 1.8 kWh/m², or 5% of the factory's electricity (*calculated*; specific heat 0.9 kJ/kg·K and density 2,500 kg/m³ ASSUMED, no losses). The rest must go to pumps, furnace losses, lamination, clean air, cooling and building services. The split is **OPEN**.
 
 ## Screening intensity
 
@@ -104,7 +104,7 @@ From A, Table 26a, p. 45, US column for the later module series, rounded. The pe
 | Cadmium to water | 36 µg/m² [A, Table 26a]; 0.70 kg/y (*calculated*) | **Biosphere flow, water** |
 | Copper, lead, nitrate, nitric acid | Listed in A, Table 26a | Biosphere flows |
 | Tellurium and selenium emissions | **OPEN**; not listed in A | Biosphere flows if found |
-| Overspray, filter dust, rejects, sludge | **OPEN** amounts. US waste is hazardous above 1.0 mg/L cadmium or selenium in the leaching test [I] | Waste treatment, not biosphere |
+| Overspray, filter dust, rejects, sludge | **OPEN** amounts. US waste is hazardous when the leaching test extract (TCLP) holds cadmium or selenium at or above 1.0 mg/L [I, 40 CFR 261.24] | Waste treatment, not biosphere |
 | Combustion of natural gas | From the 20.8 MJ/m² | Biosphere flows, fossil CO₂ and NOx |
 | Fluorinated gases | None listed in A for CdTe | See the a-Si variant |
 
@@ -198,8 +198,8 @@ Read on 2026-12-28. "Facts only" means that single values are restated with thei
 | B | [US Department of Energy, Cadmium Telluride Photovoltaics Perspective Paper, January 2025](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf) | Pages 5–13 read. Market, glass supply. US government report |
 | C | [Valadez-Villalobos et al., 2026](https://doi.org/10.1039/d6sc03126a), How absorber chemistry shapes sustainability, stability and end-of-life options in silicon, CdTe and perovskite photovoltaics | Passages on CdTe read. Its energy figures come from other studies, which were not read. CC BY 3.0 |
 | D | [Intal and Ebong, 2025](https://arxiv.org/abs/2508.05589), Thin-Film Solar Photovoltaics: Trends and Future Directions | Preprint; passages on a-Si and CIGS read. CC BY 4.0 |
-| E | [Rose and Powell, 2002](https://www.nrel.gov/docs/fy02osti/32041.pdf), Technology Support for High-Throughput Processing of Thin-Film CdTe PV Modules, NREL/SR-520-32041 | Sections 1, 2.1 and 5 read, from an archived copy. Process sequence. Report under a US government contract; facts only |
-| F | [US 5,945,163](https://patents.google.com/patent/US5945163A/en), Apparatus and method for depositing a material on a substrate | Column 4 read on the page scan. Vaporiser temperature |
+| E | [Rose and Powell, 2002](https://www.nrel.gov/docs/fy02osti/32041.pdf), Technology Support for High-Throughput Processing of Thin-Film CdTe PV Modules, NREL/SR-520-32041 | Sections 1, 2.1, 3.6.1 and 5 read, from an archived copy. Process sequence, sputtering base pressure. Report under a US government contract; facts only |
+| F | [US 5,945,163](https://patents.google.com/patent/US5945163A/en), Apparatus and method for depositing a material on a substrate | Columns 3–6 read on the page scan. Vaporiser temperature, coater pressure |
 | G | [US 9,276,154 B2](https://patents.google.com/patent/US9276154B2/en), Photovoltaic device with protective layer over a window layer | Column 2 read on the page scan. Chloride activation |
 | H | US Geological Survey, Mineral Commodity Summaries 2026: [tellurium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tellurium.pdf), [indium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-indium.pdf), [gallium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf) | Read in full. US government work |
 | I | US Code of Federal Regulations: [29 CFR 1910.1027](https://www.ecfr.gov/current/title-29/section-1910.1027), [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), [40 CFR 261.24](https://www.ecfr.gov/current/title-40/section-261.24), [40 CFR 98.90](https://www.ecfr.gov/current/title-40/section-98.90), [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101) | Relevant entries read. US government work |
