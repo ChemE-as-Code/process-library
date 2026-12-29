@@ -13,7 +13,7 @@ tungsten carbide (WC) and sells it milled with cobalt and wax as ready-to-press 
 purchased WC. The step from APT to WC is missing: that brief leaves it to #887 and #1263. This brief fills the gap and
 stops where pressing starts.
 
-**Three gaps matter most.** Hydrogen circulation, plant electricity per step and solvent recovery have no measured,
+**Three gaps matter most.** Gas use (hydrogen and nitrogen), plant electricity per step and solvent recovery have no measured,
 plant-level source. The mass balance rests on one 370 kg patent batch.
 
 Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line. **ASSUMED** marks
@@ -101,10 +101,10 @@ a sintering cycle under gas pressure are treated in [#1609](1609-cemented-carbid
 | --- | --- | --- |
 | 1. Calcination | 1,000–1,150 °F (538–621 °C) in dissociated ammonia, to blue oxide [1, 2:34–42] | Rotary kiln [1, 1:56–59], sealed. Feed below 100 ppm of Na, K and Ca together [1, 1:49–52] |
 | 2. Reduction | 1,300 °F rising to 1,650 °F (704–899 °C) in molybdenum boats, dry hydrogen at a dew point of −60 °F (−51 °C), gas flowing with the boats [1, 2:43–50] | Electric pusher furnace (**ASSUMED**; the patent furnace was gas-fired). Residence time **OPEN** |
-| 3. Screening and blending | 200 mesh [1, 2:50–52], then carbon black | Nitrogen blanket (**ASSUMED**), as very fine tungsten can ignite in air [1, 1:37–40] |
+| 3. Screening and blending | 200 mesh [1, 2:50–52], then carbon black | Nitrogen blanket (**ASSUMED**, flow **OPEN**), as very fine tungsten can ignite in air [1, 1:37–40] |
 | 4. Carburising | 2,750 °F (1,510 °C) for half an hour in graphite [1, 2:55–58] | Hydrogen as protective gas, burned at the outlet [5, p. 462]. Flow **OPEN** |
 | 5. Wet milling | 70 h in a ball mill with a hydrocarbon solvent [1, 2:62–66] | 180 mL heptane per 350 g of powder [2, 4:38–41]. That recipe ran 45 minutes in an attritor, so its use for a ball mill is **ASSUMED** |
-| 6. Drying | Spray drying at Henderson [3, section 2] | Closed nitrogen loop with condenser (**ASSUMED**). Temperatures **OPEN** |
+| 6. Drying | Spray drying at Henderson [3, section 2] | Closed nitrogen loop with condenser (**ASSUMED**). Temperatures and nitrogen make-up **OPEN** |
 
 **Gas direction is a choice.** The patent sends hydrogen along with the boats to get a friable carbide [1, 1:41–55]. The
 European reference document describes counter-current flow with partial recirculation [5, p. 461]. The hydrogen section
@@ -166,7 +166,8 @@ leaves as filter dust. Both go to recycling without credit.
 
 **Residual: 0.66 kg more out than in**, left open. It is the 0.1% mismatch in the patent's reduction step. Tungsten leaving in
 the product is 96.2% of the tungsten in the APT. Hydrogen covers 0.70 kg for the blue oxide and 26.71 kg for reduction.
-Purged and burned hydrogen, nitrogen, wear of the milling balls and moisture are left out.
+Purged and burned hydrogen, wear of the milling balls and moisture are left out. So is **nitrogen, whose consumption is OPEN**
+(see [below](#nitrogen-and-dissociated-ammonia)).
 
 **Handover to #1609.** That brief needs 959.79 kg of WC per tonne of sintered parts. With our yields this is 1,323 kg of APT
 (959.79 × 0.9389 / 0.995 × 815 / 558).
@@ -176,33 +177,103 @@ Purged and burned hydrogen, nitrogen, wear of the milling balls and moisture are
 | Quantity | This balance | Plant record |
 | --- | --- | --- |
 | Ammonia from calcination | 5.44% of the APT, so 16.9 lb/h at 311.5 lb/h | Henderson limit at that rate: **16.27 lb/h** [3, section 11], 96% of ours. At the earlier rate of 216.5 lb/h the figure was 8.5 lb/h, only 72% |
-| Water from reduction | 286 kg per tonne of tungsten | Plant 9011 generated **267 L/t** [7, Table V-10, p. 2995]. Three others discharged 208, 440 and 1,043 L/t |
-| Water from calcination | 65 kg per tonne of WO₃ | Plant 9011: **50 L/t** [7, Table V-8, p. 2993] |
+| Water from reduction | 238.71 / 0.83400 = **286 kg** per tonne of tungsten | Plant 9011 generated **267 L/t** [7, Table V-10, p. 2995]. Three others discharged 208, 440 and 1,043 L/t |
+| Water from calcination | 76.33 / 1.05091 = **73 kg** per tonne of oxide produced, counted as WO₃ | Plant 9011: **50 L/t** on the same basis [7, Table V-8, p. 2993], 69% of ours |
 
-The plant water data support the chemistry, but not our loss rates. They were collected in the 1980s, and other streams may
-be mixed in where the value is above the reaction water.
+**How the calcination water adds up**, per tonne of powder (*calculated*):
+
+| Item | Arithmetic | kg |
+| --- | --- | ---: |
+| Water from the APT, 10 H₂O per 12 WO₃ | 1,218.12 × 10 × 18.015 / 3,132.504 | 70.054 |
+| Oxide produced, counted as WO₃ | 1,045.34 / (1 − 0.0053) | 1,050.91 |
+| Oxygen removed to make blue oxide | 1,050.91 − 1,045.34 | 5.57 |
+| Water from that oxygen | 5.570 × 18.015 / 15.999 | 6.272 |
+| **Water from calcination** | 70.054 + 6.272 | **76.33** |
+
+The EPA counts water per tonne of WO₃ *produced*, so we divide by the oxide that leaves the kiln, not by the WO₃ in the
+APT. **The gap of 23 kg/t to plant 9011 is not explained by the source.** Water that leaves with the scrubber gas would not
+be in a condensate figure, and the EPA notes that in some plants this water may be condensed in
+the scrubber system [7, p. 2986]. The plant's
+feed and oxide type are not given.
+
+The plant water data support the size of the reaction water, but not our loss rates. They were collected in the 1980s. Other
+streams may be mixed in where a value is above the reaction water.
 
 ### Hydrogen
 
-**Consumed:** 356 Nm³ per tonne of tungsten, or 297 Nm³ per tonne of powder (*calculated*, 0 °C and 101.325 kPa).
+All gas volumes are at 0 °C and 101.325 kPa, 22.414 Nm³/kmol. All values in this section are *calculated*.
 
-**Circulated: much more, because water stops the reaction.** For the last step, WO₂ + 2 H₂ → W + 2 H₂O, NASA data [9] give
-the highest water-to-hydrogen ratio at which tungsten can still form (*calculated*):
+**Consumed.** Blue oxide is WO₂.₉₂₃, because its oxygen-to-tungsten ratio is (0.20280 / 15.999) / (0.79720 / 183.84) = 2.923.
+Each oxygen atom takes one H₂:
 
-| Temperature | Highest H₂O/H₂ ratio | Minimum feed, gas flowing with the boats | Minimum feed, counter-current |
-| ---: | ---: | ---: | ---: |
-| 800 °C | 0.41 | 3.5 × consumption | 2.4 × |
-| 900 °C | 0.60 | 2.7 × | 1.8 × |
-| 1,000 °C | 0.81 | 2.2 × | 1.5 × |
+- Per tonne of tungsten: 1,000 / 183.84 × 2.923 × 22.414 = **356 Nm³**.
+- Per tonne of powder: 0.83400 × 356 = **297 Nm³**. The balance gives the same: 26.71 / 2.016 × 22.414 = 297.
+- For the blue oxide in calcination: 0.70 / 2.016 × 22.414 = **8 Nm³** per tonne of powder.
 
-With parallel flow, all reaction water is in the gas where the last oxide reacts. Counter-current, only the water of the last
-step counts there. These are equilibrium limits at one temperature, not design rates. Fine powder needs more hydrogen and
-shallow beds [6, 1:53–57].
+**Circulated: much more, because water stops the reaction.** The last step sets the limit: WO₂ + 2 H₂ → W + 2 H₂O.
 
-**Design case: 4 × consumption, 5% of the unused gas purged** (both **ASSUMED**). Furnace feed is 1,188 Nm³/t, purge 45 Nm³/t
-and **fresh hydrogen 342 Nm³/t**, without the 8 Nm³/t for the blue oxide. At 6 × the fresh hydrogen rises only to 371 Nm³/t,
-because the gas is recycled. Hydrogen for carburising comes on top and is **OPEN**. The patent reports a flow of
-78 L/min [1, 2:45–46] but no furnace time, so it gives no use per tonne.
+**Method.** Solids are pure and separate, and gases are ideal. Enthalpy H and entropy S of each species come from the NASA
+polynomials [9], with the elements at 25 °C as zero:
+
+- ΔH = H(W) + 2 H(H₂O) − H(WO₂) − 2 H(H₂), and ΔS in the same way
+- ΔG = ΔH − T ΔS and K = exp(−ΔG / RT), with R = 8.3145 J/(mol K)
+- K = (p(H₂O) / p(H₂))², so the highest water-to-hydrogen ratio is **r = √K**. Total pressure cancels out.
+
+| Input at 900 °C (1,173.15 K) | W | H₂O | WO₂ | H₂ |
+| --- | ---: | ---: | ---: | ---: |
+| H, kJ/mol | 23.089 | −208.480 | −524.716 | 25.964 |
+| S, J/(mol K) | 68.214 | 239.502 | 146.365 | 171.088 |
+
+At 900 °C: ΔH = 23.089 − 416.960 + 524.716 − 51.928 = 78.92 kJ/mol. ΔS = 68.214 + 479.004 − 146.365 − 342.176 =
+58.68 J/(mol K). ΔG = 78.92 − 1,173.15 × 0.05868 = 10.08 kJ/mol. K = exp(−10,080 / (8.3145 × 1,173.15)) = 0.356, and
+r = 0.596.
+
+**From r to the smallest feed.** Let λ be the hydrogen fed, as a multiple of consumption.
+
+- **Gas flowing with the boats:** at the outlet all water is in the gas, so H₂O/H₂ = 1 / (λ − 1) ≤ r. This gives
+  **λ ≥ 1 + 1/r**.
+- **Counter-current:** fresh gas meets the last step first. That step uses 2 of the 2.923 mol H₂ per mol W. With 2.923 λ fed,
+  H₂O/H₂ = 2 / (2.923 λ − 2) ≤ r. This gives **λ ≥ 2 (1 + 1/r) / 2.923**.
+
+| Temperature | ΔH, kJ/mol | ΔS, J/(mol K) | ΔG, kJ/mol | K | r | Least λ, with the boats | Least λ, counter-current |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 800 °C | 81.69 | 61.14 | 16.07 | 0.165 | 0.406 | 3.46 | 2.37 |
+| 900 °C | 78.92 | 58.68 | 10.08 | 0.356 | 0.596 | 2.68 | 1.83 |
+| 1,000 °C | 76.21 | 56.46 | 4.33 | 0.664 | 0.815 | 2.23 | 1.52 |
+
+These are equilibrium limits of the last step at one temperature, with dry feed gas. They are not design rates. Fine powder
+needs more hydrogen and shallow beds [6, 1:53–57].
+
+**Design case: λ = 4, with 5% of the unused gas purged** (both **ASSUMED**). The outlet ratio is then 1 / (4 − 1) = 0.33,
+below r at 800 °C and above.
+
+| Flow, Nm³ per tonne of powder | Arithmetic | λ = 4 | λ = 6 |
+| --- | --- | ---: | ---: |
+| Furnace feed | 297 × λ | 1,188 | 1,782 |
+| Unused gas | feed − 297 | 891 | 1,485 |
+| Purge | 0.05 × unused gas | 45 | 74 |
+| Recycle | 0.95 × unused gas | 846 | 1,411 |
+| **Fresh hydrogen** | 297 + purge | **342** | **371** |
+
+Fresh hydrogen rises little, because the gas is recycled. The 8 Nm³/t for the blue oxide is not in this table. Hydrogen for
+carburising comes on top and is **OPEN**. The patent reports a flow of 78 L/min [1, 2:45–46] but no furnace time, so it gives
+no use per tonne.
+
+### Nitrogen and dissociated ammonia
+
+**Nitrogen consumption inside the boundary is OPEN.** We found no figure per tonne for any use, and we do not estimate one.
+It is therefore missing from the balance above.
+
+| Use | Basis for the use | Consumption |
+| --- | --- | --- |
+| Purging of the reduction furnaces | [5, p. 495] | **OPEN** |
+| Purging of the carburising furnace | Same guidance covers carbide furnaces [5, p. 495] | **OPEN** |
+| Blanket at screening and blending | **ASSUMED** | **OPEN** |
+| Make-up for the closed dryer loop | **ASSUMED** | **OPEN** |
+| Sealing and purging of the calciner | **ASSUMED** | **OPEN** |
+
+**Dissociated ammonia** (hydrogen and nitrogen) is the calcination atmosphere in the patent [1, 2:37–38]. Its flow is also
+**OPEN**. The balance counts only the 0.70 kg of hydrogen that the blue oxide needs.
 
 ### Solvent
 
@@ -233,13 +304,32 @@ The grade matters more than the losses.
 | --- | --- | ---: |
 | Carbide production, EU reference document | 3,500–12,000 kWh/t, scope and energy type not defined [5, Table 8.1, p. 475] | **3,100–10,600** |
 | Wet milling | 2.00 kWh/kg, for German carbide tools [10, Table 1] | 1,970 |
-| Heat for reduction: oxide and hydrogen from 25 °C to products at 900 °C | 356 kWh/t of tungsten, from [9] | 297 |
-| Heating the unused hydrogen to 900 °C, at 4 × feed | 0.32 kWh/Nm³, from [9] | 287 |
-| Heating tungsten and carbon to 1,510 °C | 101 kWh/t of WC, from [9] | 90 |
-| Evaporating the heptane | 0.36 MJ/kg (**ASSUMED**) | 35 |
+| Heat for reduction: oxide and hydrogen from 25 °C to products at 900 °C | 356 kWh/t of tungsten, from [9], shown below | 297 |
+| Heating the unused hydrogen to 900 °C, at 4 × feed | 0.32 kWh/Nm³, from [9], shown below | 287 |
+| Heating tungsten and carbon to 1,510 °C | 101 kWh/t of WC, from [9], shown below | 90 |
+| Evaporating the heptane | 0.36 MJ/kg (**ASSUMED**), shown below | 35 |
+
+**Arithmetic of the heat lines.** Enthalpies are in kJ/mol from [9], on the same zero as in the hydrogen section. Values at
+900 °C are in the table there.
+
+| Species | 25 °C | 1,510 °C |
+| --- | ---: | ---: |
+| WO₃ | −841.295 | – |
+| WO₂ | −588.097 | – |
+| W | 0 | 41.245 |
+| C (graphite) | 0 | 30.128 |
+| H₂ | 0 | – |
+
+- **Reduction.** Blue oxide at 25 °C, interpolated: 0.923 × (−841.295) + 0.077 × (−588.097) = −821.80.
+  Heat = H(W) + 2.923 H(H₂O) − H(oxide) = 23.089 − 609.387 + 821.80 = 235.50 kJ per mol W. Then 235.50 / 183.84 / 3.6 × 1,000
+  = 356 kWh/t of tungsten, and × 0.83400 = **297**. The leaving steam is counted at 900 °C, without heat recovery.
+- **Unused hydrogen.** 25.964 / 22.414 / 3.6 = 0.3218 kWh/Nm³, and × 891 Nm³ = **287**.
+- **Carburising.** (41.245 + 30.128) / 195.851 / 3.6 × 1,000 = 101.2 kWh/t of WC, and × 0.88827 = **90**. The heat released
+  when WC forms is left out, so this is on the high side.
+- **Heptane.** 985.32 × 0.180 / 0.350 = 507 L, × 0.684 = 347 kg. Then 347 × 0.36 / 3.6 = **35**.
 
 - **The four heat lines are theoretical**, without boats, furnace losses, cooling, heat recovery or gas heating in the dryer.
-  They add up to about 710 kWh/t, a fraction of the reported range. Calcination heat is **OPEN**.
+  They add up to 297 + 287 + 90 + 35 = 709 kWh/t, a fraction of the reported range. Calcination heat is **OPEN**.
 - **Do not add milling to the range** without care: whether the range includes milling is not stated.
 - **Electricity or primary energy?** Source [10] calculates with a primary energy factor of 1.8 and does not say whether its
   Table 1 includes it. The same table has 18.27 kWh/kg for "powder production". Its scope is not given, and the text counts
@@ -269,7 +359,7 @@ The grade matters more than the losses.
 ## Links to the library
 
 - **`hydrogen-1`** can supply hydrogen. Its purity and dew point must meet the −51 °C used here.
-- **`asu-1`** can supply nitrogen, and **`carbon-black-1`** carbon black. Purity for carburising is **OPEN**.
+- **`asu-1`** can supply nitrogen (amount **OPEN**), and **`carbon-black-1`** carbon black. Purity for carburising is **OPEN**.
 - **[Cobalt refining, #776](776-cobalt-refining.md)** does not yet make fine cobalt powder.
 - **APT is the first gap for a life cycle result.** The open background has
   [tungsten](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/feeds-w8c.yaml) as a production mix, climate
@@ -283,6 +373,7 @@ The grade matters more than the losses.
 | Gap | Needed for |
 | --- | --- |
 | Hydrogen feed, purge and dew point of a running furnace, and carburising gas | Gas loop, energy |
+| Nitrogen for purging, blanketing and the dryer loop, and the flow of dissociated ammonia | Gas balance, energy, life cycle result |
 | Metered electricity for calcination, reduction, carburising, milling and drying | Energy |
 | Solvent identity, recovery and loss of a spray-drying plant | Emissions, solvent make-up |
 | Where 2.8% of the tungsten goes, and the recycle of dust and oversize | Yield |
@@ -311,7 +402,7 @@ figure is copied. Patents are used as technical literature; freedom to operate w
 | 6 | E. R. Kimmel and others, GTE Products, [US 4,664,899](https://patents.google.com/patent/US4664899A/en), Method of producing monotungsten carbide powder, 12 May 1987 | Direct route, furnace output | As 1 |
 | 7 | US EPA, [Development Document for Nonferrous Metals Manufacturing, Volume VI](https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/nfmm_dd_1989_vol_6.pdf), EPA 440/1-89/019.6, May 1989, Primary Tungsten Subcategory | APT formula, reaction water, scrubber water | US government document |
 | 8 | New York State Department of Environmental Conservation, [Air State Facility Permit 9-1452-00040/00005, Buffalo Tungsten Inc.](https://extapps.dec.ny.gov/data/dar/afs/permits/914520004000005.pdf), effective 27 February 2013, expired 26 February 2023. Current status not checked | Plant route, ammonia control | State public record. No licence stated, facts only |
-| 9 | B. J. McBride, M. J. Zehe, S. Gordon, NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species, NASA/TP-2002-211556, 2002. Coefficients read from [`thermo.inp` in NASA's CEA repository](https://github.com/nasa/cea/blob/main/data/thermo.inp), species W(cr), WO2(cr), WO3, H2, H2O, C(gr). Heat of WO₂.₉₂ interpolated between WO₂ and WO₃ (**ASSUMED**) | Equilibrium, heat | NASA report, US government work; repository under Apache 2.0 |
+| 9 | B. J. McBride, M. J. Zehe, S. Gordon, NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species, NASA/TP-2002-211556, 2002. Coefficients read from [`thermo.inp` in NASA's CEA repository](https://github.com/nasa/cea/blob/main/data/thermo.inp), species W(cr), WO2(cr), WO3(III), H2, H2O, C(gr). Heat of WO₂.₉₂ interpolated between WO₂ and WO₃ (**ASSUMED**) | Equilibrium, heat | NASA report, US government work; repository under Apache 2.0 |
 | 10 | B. Denkena, B. Bergmann, T. Geschwind, L. Luthe, [Advancing Sustainable Manufacturing for Cutting Tools](https://doi.org/10.3390/jmmp10040140), *J. Manuf. Mater. Process.* 10 (2026) 140 | Milling energy | CC BY |
 | 11 | North Carolina Division of Air Quality, [Draft Permit 04328T13, Kennametal, Henderson](https://files.nc.gov/ncdeq/Air%20Quality/permits/2021_public_notice_documents/draft_permits/20210219_Kennametal_dftper.pdf), 2021, list of insignificant activities | Boiler ratings | As 3 |
 | 12 | [40 CFR 421.104](https://www.ecfr.gov/current/title-40/section-421.104), primary tungsten, new sources | Effluent limit | US regulation |
