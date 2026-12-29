@@ -198,9 +198,9 @@ air and 340 nitrogen. Out: 1,288 parts.
 | Acids and 2-hydroxymethyldioxolane | 0.8% |
 | **Found** | **99.2%** |
 
-**The published data hold together.** Oxygen closes to 99.4% and hydrogen to 96.7%. The run had no phosphorus, and its
-8.2% glycolaldehyde in the solution [6, 13:30–33] is about nine times our reference value. That is why the reference
-case uses a promoter.
+**The published data hold together.** Oxygen closes to 99.4% and hydrogen to 96.7%. Shares in both carbon tables are
+rounded. The run had no phosphorus, and its 8.2% glycolaldehyde in the solution [6, 13:30–33] is about nine times our
+reference value. That is why the reference case uses a promoter.
 
 ### Sensitivity
 
