@@ -21,15 +21,15 @@ The issue asks for a saleable grade, a documented feed, the outlet, and the demo
 
 | Route | Demonstrated scale | Decision |
 | --- | --- | --- |
-| **Quinine salts from cinchona bark, solvent extraction** | ~600 t/a of anhydrous quinine alkaloid worldwide from ~10,000 t/a of bark, ~55% DR Congo, 30% Indonesia, 8% India [4]. Named plants: ACF (Netherlands) ~100 t/a and Boehringer Mannheim ~125 t/a of salts, Buchler ~50 t/a, West Bengal 25 t/a, Tamil Nadu 10 t/a, Indonesian plan 150 t/a of salts, all as reported in 1989 [1, report pp. 39–40]; Seredou (Guinea) built in 1954 for 12.5 t/a of salts, extendable to 20 t/a on extended shifts, making quinine hydrochloride and quinine formate [3, report p. 3] | **Reference case.** The only route with an open feed-to-product balance |
-| Opiate alkaloids from poppy straw or opium | The largest alkaloid route by mass; production, manufacture and stocks are published annually by the INCB under the 1961 Single Convention [6] | **Out.** No open extraction balance was found. The crop, the straw and every manufacturing step are licensed under the 1961 Convention, which makes a generic library process a poor fit. The INCB tables were not read for this brief (**OPEN**) |
+| **Quinine salts from cinchona bark, solvent extraction** | ~600 t/a of anhydrous quinine alkaloid worldwide from ~10,000 t/a of bark, ~55% DR Congo, 30% Indonesia, 8% India, as of the 1999 record [4]. Plants named by the 1989 study: ACF (Netherlands) ~100 t/a and Boehringer Mannheim ~125 t/a of salts, Buchler ~50 t/a, West Bengal 25 t/a, Tamil Nadu 10 t/a, and an Indonesian plan for 150 t/a of salts [1, report pp. 39–40]; Seredou (Guinea) built in 1954 for 12.5 t/a of salts, extendable to 20 t/a on extended shifts, making quinine hydrochloride and quinine formate [3, report p. 3]. These are the capacities the two reports state for their own date; **whether any of these plants still operates, and at what capacity, was not established (OPEN)** | **Reference case.** The only route with an open feed-to-product balance |
+| Opiate alkaloids from poppy straw or opium | Production, manufacture and stocks are published annually by the INCB under the 1961 Single Convention [6]. Its rank among alkaloid routes by mass is **not sourced here (OPEN)**: the INCB tables were not read for this brief | **Out.** No open extraction balance was found. The crop, the straw and every manufacturing step are licensed under the 1961 Convention, which makes a generic library process a poor fit |
 | Caffeine and theophylline | Covered elsewhere | **Out of scope here.** Synthesis is [#1521](1521-caffeine-theophylline.md); natural caffeine from decaffeination is [#1310](https://github.com/ChemE-as-Code/process-library/issues/1310) |
 | Tropane alkaloids (hyoscine/scopolamine) from *Duboisia* leaf | Australia exports about 1,000 t/a of leaf, about 70% of world demand, at about 6% total alkaloids on leaf dry weight [5] | **Out.** Leaf tonnage and assay are open, but no open extraction or crystallisation balance was found |
 | Nicotine from tobacco | Not sourced (**OPEN**) | **Out.** Searching found patents and lab studies only, no plant balance |
-| Vinca and taxane alkaloids, plant cell culture, microbial routes | Kilogram-scale products; the encyclopedia record cited in #837 calls the cell-culture and microbial routes developing | **Out.** Scale and data both missing |
+| Vinca and taxane alkaloids, plant cell culture, microbial routes | Not sourced (**OPEN**). No output figure for any of these products was read for this brief, and the encyclopedia record cited in #837 was not read either | **Out.** Scale and data both missing |
 | Total synthesis and semi-synthesis of any alkaloid | — | **Out**, per the scope agreed for this brief |
 
-**Quinine itself is not under international narcotics control**, unlike the opiate route above: the bark, the extract and the salts trade as ordinary pharmaceutical commodities. Quinine is on the core list of the WHO Model List of Essential Medicines for Children for curative malaria treatment [7]; its place on the adult list was not checked (**OPEN**).
+**Quinine is not treated as a controlled substance by the sources read here**, unlike the opiate route above: the 1989 study plans the bark, the extract and the salts as ordinary traded pharmaceutical commodities and names no narcotics licence anywhere in the plant or its market chapter [1, report pp. 28 and 88]. The schedules of the 1961 Convention were not checked themselves, so the legal status is stated from that indirect evidence only (**OPEN**). Quinine is on the core list of the WHO Model List of Essential Medicines for Children for curative malaria treatment [7]; its place on the adult list was not checked (**OPEN**).
 
 ## Basis and boundary
 
@@ -37,7 +37,7 @@ The issue asks for a saleable grade, a documented feed, the outlet, and the demo
 | --- | --- | --- |
 | Functional unit | 1,000 kg of quinine sulphate dihydrate, (C20H24N2O2)2·H2SO4·2H2O, BP/USP grade | **ASSUMED** from the two main salts in [1, report p. 105] |
 | Feed | Dried cinchona bark, 1,000 kg as charged = 880 kg solids + 120 kg water, 8% total alkaloids and 5% quinine-sulphate-dihydrate equivalent, the source's SQ2 (4.14% quinine alkaloid, *calculated* at its factor 1.2067) [1, report p. 121] | [1] |
-| Mode and capacity | Batch. 1 t bark per batch, 16 h per two batches, 9 h from a cold start, 240 d/a; 300 t/a in year 1, 450 t/a later, up to 650 t/a on three shifts without new equipment [1, report pp. 85 and 90] | [1] |
+| Mode and capacity | Batch. 1 t bark per batch, 16 h per two batches, 9 h from a cold start, 240 d/a; 300 t/a in year 1, 450 t/a later, up to 650 t/a on three shifts without new equipment [1, report pp. 85 and 90]. These are the design figures of a plant that was never built, not demonstrated throughputs | [1] |
 | Geography | Reference case sited at the plantation region, bark transport dominating [1, report p. 93] | [1] |
 | Inside | Weighing, grinding, alkalising with lime, hot toluene percolation, marc steam-stripping, solvent recovery and recycle, acid back-extraction, decolourising and filtration, isolation of quinine bisulphate, conversion to quinine sulphate, drying, milling and sieving, on-site effluent tank | Scope of #837 |
 | Outlets | Quinine sulphate dihydrate BP/USP; quinine hydrochloride as the second salt; mixed residual alkaloids (no market, [1, report p. 104]); wet marc at ~50% water; alkaline aqueous effluent; vented combustion gases | [1] |
@@ -83,7 +83,7 @@ All values from [1, report p. 121], for bark of 8% total alkaloids and 5% quinin
 
 **The extraction leg does not close: 2,130 kg in against 2,020 + 78 = 2,098 kg out, a gap of 32 kg (1.5%).** The source does not say where it goes. Non-alkaloid extractives carried into the toluene, and steam condensate taken up by the marc (whose water rises from 950 to 960 kg), are the obvious candidates, but neither is quantified (**OPEN**).
 
-**The acid leg closes.** 78 alkaloids + 2,130 toluene + 24.7 acid + 316 water = 2,548.7 kg in; 418.3 acid extract + 2,130 recovered dirty toluene = 2,548.3 kg out, with 0.4 kg of alkaloid staying in the toluene. The quinine sub-balance (41.4 in the bark, 1.2 lost in the marc, 40.2 in the toluene extract, 40.1 in the acid extract) is consistent with this if the 1.0 kg of quinine the source shows circulating in the recycled toluene is read as a standing inventory and not a loss (**ASSUMED**).
+**The acid leg closes.** 78 alkaloids + 2,130 toluene + 24.7 acid + 316 water = 2,548.7 kg in; 418.3 acid extract + 2,130 recovered dirty toluene = 2,548.3 kg out, with 0.4 kg of alkaloid staying in the toluene. The quinine sub-balance (41.4 in the bark, 1.2 lost in the marc, 40.2 in the toluene extract, 40.1 in the acid extract) is consistent with this if the 1.0 kg of quinine the source shows circulating in the recycled toluene is read as a standing inventory and not a loss (**ASSUMED**); the 0.1 kg/t of bark that the sub-balance leaves in the toluene is treated the same way in [the quinine accounting](#quinine-accounting-per-tonne-of-product) below, because the source names no stream that takes it out of the loop.
 
 ### Stage yields
 
@@ -137,8 +137,11 @@ Chemical quantities are from the unit-input lists [1, report p. 83], which give 
 | In the bark | 974.1 | 100% |
 | **In the product** | **828.7** | **85.1%** |
 | Lost in the marc | 28.2 | 2.9% |
-| Net loss with the toluene | 2.4 | 0.2% |
 | Lost in isolation, refining and salts, into residues and liquors | 114.8 | 11.8% |
+| Held in the recycled toluene — *inventory, not classified as a loss* | 2.4 | 0.2% |
+| of which leaves the plant with the toluene losses | ≤0.4 | ≤0.04% |
+
+**The toluene retention is not a loss on this evidence.** The source's extraction leg shows 40.2 kg of quinine entering the toluene and 40.1 kg leaving in the acid extract per tonne of bark, the 0.1 kg difference staying in the toluene that is returned to the percolator — 2.4 kg per tonne of product. The toluene is recycled and **the source gives no exit stream that carries it**, so at steady state it is a standing inventory in the loop and the source does not support booking it as a net loss. The only quantified toluene exit is the 39 kg/t of bark make-up that replaces the losses: at the 1.0 kg of quinine the source shows circulating in 2,130 kg of toluene, that stream carries about 0.02 kg of quinine per tonne of bark, **0.4 kg per tonne of product, 0.04%** (*calculated*, an upper bound — most of the toluene loss is stripped off the marc as vapour and would carry less). The accounting therefore closes to 99.8% of the quinine in the bark, with the remaining 0.2% held in inventory rather than assigned to a stream; where it finally goes (marc, effluent or vent, via the toluene losses) is **OPEN**.
 
 The intermediate is **1,703 kg of undried technical quinine bisulphate** per tonne of sulphate (*calculated* from the salt balance: 100 kg of bisulphate at 51.07% quinine and 30% water gives 58.73 kg of BP/USP sulphate, 5.98 kg of recovered alkaloids and 2.67 kg of loss) [1, report p. 122].
 
@@ -176,13 +179,14 @@ Checked against `coverage.yaml`, `chemicals/chemicals.yaml`, the process folders
 1. **A balance from a running plant.** All numbers here are a 1989 pre-feasibility study for a plant that was never built. A current bark-to-salts balance from Indonesia, India or DR Congo would replace the lot.
 2. **The yield gap.** Reconcile 96.9% × 85–88% × 98% against the 85.0% overall used for costing, and fix the isolation yield as a function of the quinine:cinchonidine ratio.
 3. **The 32 kg closure gap** on the extraction charge: how much non-alkaloid matter leaves with the toluene, and how much steam condensate stays in the marc.
-4. **Acid, caustic and ammonia strengths**, so that the 30 l/t and 24.5 kg/t sulphuric figures can be reconciled and the reagents split between the sulphate and hydrochloride routes.
-5. **Bark assay and supply today.** Pharmaceutical bark is specified at 6% total alkaloids or more, total alkaloids run 3–15%, and selected clones have reached 14–16% quinine on dry bark [4]. Current plantation assays, and whether 5% SQ2 is still the planning basis, are **OPEN**.
-6. **Effluent load.** COD, BOD, suspended solids and the throughput basis of the 1,200 m³/a estimate.
-7. **Marc disposal.** Composition, lime content, calorific value and whether burning or land application is practised.
-8. **Product release.** Current BP/USP/Ph. Eur. monograph limits, residual toluene specification and drying end point.
-9. **Prices and allocation.** Quinine salts moved from USD 180/kg (1977) to USD 60/kg (1982/3) and USD 80–82/kg (1994) [3, report p. 5]; the quinidine and hydrochloride co-products and the valueless residual alkaloids need a current price basis before any allocation.
-10. **Whether the class issue stays open.** #837 is a class, not a product. If this brief becomes a process, the remaining alkaloid families (opiates, tropanes, nicotine, vinca and taxanes) each need their own issue and their own route evidence.
+4. **The fate of the quinine in the toluene loop.** 0.1 kg per tonne of bark stays in the recycled solvent and no exit stream is given for it; the 39 kg/t of toluene losses need to be resolved into marc vapour, vent and effluent before that quinine can be assigned to a flow.
+5. **Acid, caustic and ammonia strengths**, so that the 30 l/t and 24.5 kg/t sulphuric figures can be reconciled and the reagents split between the sulphate and hydrochloride routes.
+6. **Bark assay and supply today.** Pharmaceutical bark is specified at 6% total alkaloids or more, total alkaloids run 3–15%, and selected clones have reached 14–16% quinine on dry bark [4]. Current plantation assays, and whether 5% SQ2 is still the planning basis, are **OPEN**.
+7. **Effluent load.** COD, BOD, suspended solids and the throughput basis of the 1,200 m³/a estimate.
+8. **Marc disposal.** Composition, lime content, calorific value and whether burning or land application is practised.
+9. **Product release.** Current BP/USP/Ph. Eur. monograph limits, residual toluene specification and drying end point.
+10. **Prices and allocation.** Quinine salts moved from USD 180/kg (1977) to USD 60/kg (1982/3) and USD 80–82/kg (1994) [3, report p. 5]; the quinidine and hydrochloride co-products and the valueless residual alkaloids need a current price basis before any allocation.
+11. **Whether the class issue stays open.** #837 is a class, not a product. If this brief becomes a process, the remaining alkaloid families (opiates, tropanes, nicotine, vinca and taxanes) each need their own issue and their own route evidence.
 
 **Next bounded deliverable:** a block flow diagram of the batch train with the toluene loop, the acid loop and the mother-liquor returns drawn as streams, carrying the per-tonne-of-bark balance above and an explicit statement of where the 32 kg and the yield gap are put. A process folder should only be started once an isolation yield is sourced on a stated bark quality — until then every tonne-per-tonne figure here rests on one unbuilt 1989 design.
 
