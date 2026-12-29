@@ -83,7 +83,7 @@ product reaches −18 °C; the load of the cold store is **OPEN**.
 
 | Variant | Scale found | Decision |
 | --- | --- | --- |
-| **Continuous freezing, tub filling, tunnel hardening** | 20 US plants reporting only ice cream: median 14,800 t/a *calculated* from gallons, range 2,400–43,800 [5]. The audits do not name the hardening equipment | **Selected.** Fewest steps, no coating or stick, and the best energy record |
+| **Continuous freezing, tub filling, tunnel hardening** | 20 US plants reporting only ice cream: median 14,800 t/a, range 2,400–43,800, *calculated* from gallons at an ASSUMED 0.579 kg/L [5]. The audits do not name the hardening equipment | **Selected.** Fewest steps, no coating or stick, and the best energy record |
 | Extruded sticks and sandwiches, hardened on trays [7] | Vendor offers lines of 18,000–43,200 pieces/h [6]. No named plant found | Later variant. Needs piece mass, coating and wrapping data |
 | Moulded sticks, frozen in moulds in brine at −40 to −38 °C [7] | Vendor offers 10,000–43,000 pieces/h [6]. No named plant found | Later variant. Different freezer and lower cold level |
 | Low-temperature extrusion after the freezer | Patent proposal without a plant rate [8, 5:59-63] | Not selected. Could shorten or replace the tunnel |
