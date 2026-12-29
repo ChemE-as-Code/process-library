@@ -24,7 +24,7 @@ No process ID is reserved. Calculation maturity and review: **not assessed**.
 
 ## Basis and boundary
 
-- **Functional unit:** 1 m³ of UPW delivered to the fab distribution ring.
+- **Functional unit:** 1 m³ of UPW delivered, meaning taken by the fab from the distribution ring. Water that returns from the ring does not count.
 - **Capacity:** 160 m³/h for 8,760 h/a, or 1.40 million m³/a. Both are **ASSUMED**; the size matches [S1].
 - **Inside:** all stages in the table below, their pumps, dosing, filter backwash, mixed-bed regeneration and membrane cleaning (CIP).
 - **Outside:** city water supply, fab piping, point-of-use filters, hot UPW, wastewater treatment and the fab reclaim loop.
@@ -40,10 +40,10 @@ No process ID is reserved. Calculation maturity and review: **not assessed**.
 | 7. Second-pass RO | Remaining salts, silica, boron | Recovery 90% [4] |
 | 8. EDI | Ions, without regenerant | Recovery 90% [3] |
 | 9. Primary mixed bed | Last bulk ions | Effluent **ASSUMED**; regenerant **OPEN** |
-| 10. UPW tank and loop pumps | Recirculation | **ASSUMED** |
+| 10. UPW tank and loop pumps | Recirculation | 1.3 m³ to the ring per m³ delivered, **ASSUMED** |
 | 11. UV oxidation at 185 nm | Organic carbon | Dose from a patent [5] |
 | 12. Membrane degasser, non-regenerated mixed-bed cartridges | Oxygen, last ions | Resin life **OPEN** |
-| 13. Ultrafiltration (UF), final filter of the plant | Particles | Reject 2%, **ASSUMED** |
+| 13. Ultrafiltration (UF), final filter of the plant | Particles | Single-pass reject 2% of the UF feed, **ASSUMED** |
 
 The order of stages 4–9 follows [2] and [4]. That the EDI concentrate also returns to the mixing point is **ASSUMED**. UF comes last in [2] and [5]. The order within the loop varies between patents, and one adds a catalyst that removes peroxide after the UV unit [5, col. 14, ll. 34–41].
 
@@ -126,51 +126,64 @@ The order of stages 4–9 follows [2] and [4]. That the EDI concentrate also ret
 | First-pass RO | 75% | Normal recovery in a cost example for a UPW system of 1.5 million US gallons per day [2, col. 29, ll. 38–42]. The design of [3, p. 5] also uses 75%. Measured: 69.4% on treated wastewater [1, p. 8]. Patent example: 80% [4] |
 | Second-pass RO | 90% | Patent example [4, col. 18]. Measured: 92.1% [1, p. 8] |
 | EDI | 90% | Plant design [3, p. 5]. Measured in the pilot: 95.2% [3, p. 4] |
-| Final UF | 98% | **ASSUMED** |
+| Final UF, single pass | 98% of the UF feed | **ASSUMED**. The feed includes the circulating water |
 
 **The pilot figures agree with each other.** Recoveries of 69.4% and 92.1% give 63.9%. The metered monthly volumes give the same: 3,961 m³ of permeate from 6,194 m³ of RO feed [1, p. 8]. So these figures leave no room for a returned second concentrate, although the paper mentions concentrate recycling [1, p. 4]. The feed was the effluent of a sewage works, not city water. The 3,961 m³ are 132 m³ a day, although the paper names 206 m³/d as capacity.
 
 ### Per m³ of UPW delivered
 
-All results are *Calculated*. The internal flows follow from the recoveries, starting at the product:
+All results are *Calculated*; steps are shown with rounded values, so the last digit can differ. **The polishing loop comes first**, because the UF treats all circulating water, not only the make-up:
+
+| Loop flow | m³ | Step |
+| --- | ---: | --- |
+| UF product sent to the ring | 1.3000 | ASSUMED circulation |
+| – of this, taken by the fab | 1.0000 | Functional unit |
+| – of this, returned to the UPW tank | 0.3000 | 1.3000 − 1.0000 |
+| **UF feed = flow through loop pumps and UV** | **1.3265** | 1.3000 / 0.98 |
+| UF reject, to the raw-water tank | 0.0265 | 1.3265 − 1.3000, or 2% of the UF feed |
+| **EDI product, net make-up to the UPW tank** | **1.0265** | 1.3265 − 0.3000 |
+
+**Two different percentages.** The single-pass UF recovery is 98%. The reject equals **2.6% of the net make-up**, since part of the water passes the UF more than once. More circulation raises this loss. The water used up by the mixed-bed cartridges and the degasser is taken as zero (ASSUMED).
+
+The other internal flows follow from the recoveries:
 
 | Internal flow | m³ | Step |
 | --- | ---: | --- |
-| EDI product, make-up to the loop | 1.0204 | 1 / 0.98 |
-| Second-pass permeate = EDI feed | 1.1338 | 1.0204 / 0.90 |
-| First-pass permeate = second-pass feed | 1.2598 | 1.1338 / 0.90 |
-| **First-pass RO feed, after mixing** | **1.6797** | 1.2598 / 0.75 |
-| – of this, second-pass concentrate returned | 0.1260 | 1.2598 − 1.1338 |
-| – of this, EDI concentrate returned | 0.1134 | 1.1338 − 1.0204 |
-| – of this, filtered water | 1.4403 | 1.6797 − 0.1260 − 0.1134 |
-| Feed to the media filters | 1.4863 | (1.4403 + 0.0014) / 0.97 |
-| UF reject returned to the raw-water tank | 0.0204 | 1.0204 − 1 |
+| EDI product, from the loop table | 1.0265 | |
+| Second-pass permeate = EDI feed | 1.1406 | 1.0265 / 0.90 |
+| First-pass permeate = second-pass feed | 1.2673 | 1.1406 / 0.90 |
+| **First-pass RO feed, after mixing** | **1.6898** | 1.2673 / 0.75 |
+| – of this, second-pass concentrate returned | 0.1267 | 1.2673 − 1.1406 |
+| – of this, EDI concentrate returned | 0.1141 | 1.1406 − 1.0265 |
+| – of this, filtered water | 1.4490 | 1.6898 − 0.1267 − 0.1141 |
+| Feed to the media filters | 1.4952 | (1.4490 + 0.0014) / 0.97 |
 
 | Across the boundary | In, m³ | Out, m³ | Basis |
 | --- | ---: | ---: | --- |
-| **Fresh city water** | **1.4659** | | 1.4863 − 0.0204 |
+| **Fresh city water** | **1.4687** | | 1.4952 − 0.0265, the returned UF reject |
 | **UPW delivered** | | **1.0000** | Functional unit |
-| First-pass RO concentrate | | 0.4199 | 1.6797 − 1.2598 |
-| Media filter backwash | | 0.0446 | 3% of 1.4863, ASSUMED |
+| First-pass RO concentrate | | 0.4224 | 1.6898 − 1.2673 |
+| Media filter backwash | | 0.0449 | 3% of 1.4952, ASSUMED |
 | Membrane cleaning effluent | | 0.0010 | ASSUMED; 1,400 m³/a |
 | Mixed-bed regeneration effluent | | 0.0004 | ASSUMED; see [chemicals](#chemicals) |
-| **Total** | **1.4659** | **1.4659** | |
+| **Total** | **1.4687** | **1.4687** | |
 | **Residual, in − out** | | **0.0000 (0.0%)** | |
 
 - **The zero residual proves nothing about a plant.** The balance closes because the splits define it. The residual of a metered plant is **OPEN**.
-- **Overall recovery is 68.2%**, with 0.47 m³ of wastewater per m³ of UPW.
-- **At 160 m³/h** the plant takes 235 m³/h of city water, and the first pass sees 269 m³/h.
+- **Overall recovery is 68.1%**, with 0.47 m³ of wastewater per m³ of UPW.
+- **At 160 m³/h** the plant takes 235 m³/h of city water, and the first pass sees 270 m³/h.
 - **Water for regeneration and cleaning** is counted as filtered water. Losses with samples and analysers are **OPEN**.
-- **Loop return flow** passes from the ring back to the UPW tank. It crosses no boundary.
+- **Ring return** goes back to the UPW tank. It is no input and no product, but it does pass the UF again and adds to its reject.
 
 | Sensitivity, one change at a time | City water, m³/m³ |
 | --- | ---: |
-| Base case | 1.466 |
-| Measured pilot recoveries: 69.4%, 92.1% and EDI 95.2% [1, 3] | 1.562 |
-| First pass 80% [4] | 1.358 |
-| Backwash 1% or 10% of the filter feed (ASSUMED) | 1.436 or 1.582 |
-| UF reject 1% or 5%, returned (ASSUMED) | 1.461 or 1.481 |
-| Cleaning effluent 0.005 m³ (ASSUMED) | 1.470 |
+| Base case | 1.469 |
+| Measured pilot recoveries: 69.4%, 92.1% and EDI 95.2% [1, 3] | 1.565 |
+| First pass 80% [4] | 1.360 |
+| Backwash 1% or 10% of the filter feed (ASSUMED) | 1.438 or 1.585 |
+| Single-pass UF reject 1% or 5% of the UF feed, returned (ASSUMED) | 1.463 or 1.488 |
+| Circulation 1.1 or 2.0 m³ to the ring per m³ delivered (ASSUMED) | 1.467 or 1.475 |
+| Cleaning effluent 0.005 m³ (ASSUMED) | 1.473 |
 
 **Outside checks.** One inventory of a power-device fab uses 1.5 L of tap water per litre of UPW [10, Table A2, p. 40]. A study at a research fab uses 1.6 L [11, p. 11]. Both are model inputs taken from earlier work, not meter readings. The base case is close to them.
 
@@ -190,12 +203,12 @@ These are *Calculated* duties, not meter readings. Pump work is flow × pressure
 
 | Use | kWh/m³ UPW | Basis |
 | --- | ---: | --- |
-| Raw-water and filter pumps | 0.18 | 1.486 m³ at 3 bar, ASSUMED |
-| First-pass pumps | 0.60–0.85 | 1.680 m³ at 9.0–12.8 bar, the pressures of an RO pilot on softened city water [2, col. 16, ll. 9–13] |
-| Second-pass pumps | 0.45–0.64 | 1.260 m³ at the same pressures, ASSUMED |
-| EDI, stack and pump | 0.33 | 0.328 kWh/m³ from an EDI pilot [3, pp. 5–6 and 11] × 1.020 m³ |
-| Loop pumps | 0.31 | ASSUMED: 1.3 m³ circulated per m³ delivered, 6 bar rise |
-| UV oxidation | 0.14–0.36 | 0.11–0.28 kWh/m³ treated [5, cols. 14–15], times 1.3 |
+| Raw-water and filter pumps | 0.18 | 1.495 m³ at 3 bar, ASSUMED |
+| First-pass pumps | 0.60–0.86 | 1.690 m³ at 9.0–12.8 bar, the pressures of an RO pilot on softened city water [2, col. 16, ll. 9–13] |
+| Second-pass pumps | 0.45–0.64 | 1.267 m³ at the same pressures, ASSUMED |
+| EDI, stack and pump | 0.34 | 0.328 kWh/m³ from an EDI pilot [3, pp. 5–6 and 11] × 1.027 m³ |
+| Loop pumps | 0.32 | 1.327 m³, the UF feed, at 6 bar rise, ASSUMED |
+| UV oxidation | 0.15–0.37 | 0.11–0.28 kWh/m³ treated [5, cols. 14–15] × 1.327 m³ |
 | Degasser vacuum, controls, dosing, backwash pumps | **OPEN** | |
 | **Total found** | **2.0–2.7** | Lower bound of a real plant, since items are missing |
 
@@ -206,7 +219,7 @@ These are *Calculated* duties, not meter readings. Pump work is flow × pressure
 
 ### Heat
 
-RO plants often warm their feed. The inlet and RO temperatures, the heat source and the yearly average are **OPEN**. Each kelvin takes **1.7 kWh per m³ of UPW** (*Calculated*: 1.486 m³, 997 kg/m³ and 4.18 kJ/(kg K), constants ASSUMED). Warming by a few kelvin therefore needs more energy than all the pumps. Waste heat from the fab could supply it.
+RO plants often warm their feed. The inlet and RO temperatures, the heat source and the yearly average are **OPEN**. Each kelvin takes **1.7 kWh per m³ of UPW** (*Calculated*: 1.495 m³, 997 kg/m³ and 4.18 kJ/(kg K), constants ASSUMED). Warming by a few kelvin therefore needs more energy than all the pumps. Waste heat from the fab could supply it.
 
 ## Chemicals
 
@@ -214,22 +227,22 @@ RO plants often warm their feed. The inlet and RO temperatures, the heat source 
 
 | Stream | m³ per m³ UPW | Doses that refer to it |
 | --- | ---: | --- |
-| Filtered water, before mixing | 1.4403 | Sodium bisulfite |
-| **First-pass RO feed, after mixing** | **1.6797** | **Antiscalant** |
-| Second-pass RO feed | 1.2598 | Sodium hydroxide |
+| Filtered water, before mixing | 1.4490 | Sodium bisulfite |
+| **First-pass RO feed, after mixing** | **1.6898** | **Antiscalant** |
+| Second-pass RO feed | 1.2673 | Sodium hydroxide |
 
 | Chemical, as 100% | g/m³ UPW (*Calculated*) | Basis |
 | --- | ---: | --- |
-| **Antiscalant**, as product | **10.1** | 6 mg/L × 1.6797 m³; see below |
+| **Antiscalant**, as product | **10.1** | 6 mg/L × 1.6898 m³; see below |
 | Sodium hydroxide before the second pass | 10–35 | From the use in the pilot [1, p. 8]; see below |
-| Sodium bisulfite | 3.2 | 2.2 mg/L × 1.4403 m³; see below |
+| Sodium bisulfite | 3.2 | 2.2 mg/L × 1.4490 m³; see below |
 | Hydrogen chloride and sodium hydroxide, mixed bed | **OPEN** | See below |
 | Biocide, cleaning acid and alkali | **OPEN** | |
 | Acid for pH control before the first pass | **OPEN** | None in the base case, ASSUMED |
 
 - **Antiscalant.** One brackish-water RO plant used 6 mg/L [12, p. 3]. The review does not name the water it refers to. We **ASSUME** 6 mg per litre of first-pass feed, dosed after the mixing point.
-    - The 1.6797 m³ include 0.2394 m³ of recycled concentrate, or 14%. The dose equals 7.0 mg per litre of filtered water.
-    - A dose on filtered water alone would give 6 × 1.4403 = 8.6 g/m³ UPW and only 5.1 mg/L in the RO feed. We do not use this basis.
+    - The 1.6898 m³ include 0.2408 m³ of recycled concentrate, or 14%. The dose equals 7.0 mg per litre of filtered water.
+    - A dose on filtered water alone would give 6 × 1.4490 = 8.7 g/m³ UPW and only 5.1 mg/L in the RO feed. We do not use this basis.
     - No credit is taken for antiscalant returned with the second-pass concentrate, since the first pass is taken to reject it (ASSUMED).
 - **Caustic.** The pilot normally used 3.96 kg a day to bring the second-pass feed to pH 10.5, dosed as 45% liquid [1, p. 8]. The paper does not say whether the mass is liquid or pure NaOH, and it gives both 206 and 132 m³ of permeate a day. The four combinations give 8–28 g per m³ of second-pass feed. Free hydroxide alone at pH 10.5 is 12.6 g/m³ (*Calculated*, ideal solution at 25 °C), so the lowest reading is too small for that pH. The need for dissolved CO₂ is **OPEN**.
 - **Bisulfite.** Free chlorine is ASSUMED at 0.5 mg/L in the filtered water. The recycled streams are ASSUMED to hold none. Three times the stoichiometric dose removed all chlorine in tests [12, p. 6]. NaHSO₃ + Cl₂ + H₂O → NaHSO₄ + 2 HCl needs 1.47 g per g of chlorine, so the dose is 3 × 0.5 × 1.47 = 2.2 mg/L.
@@ -239,10 +252,10 @@ RO plants often warm their feed. The inlet and RO temperatures, the heat source 
 
 | Stream | Amount per m³ UPW | Known composition |
 | --- | ---: | --- |
-| First-pass concentrate | 0.420 m³ | About 3.4 times the filtered water (*Calculated*); analysis **OPEN** |
+| First-pass concentrate | 0.422 m³ | About 3.4 times the filtered water (*Calculated*); analysis **OPEN** |
 | Filter backwash | 0.045 m³ | Solids **OPEN** |
 | Regeneration and cleaning effluent | 0.0014 m³ | Acid, alkali and removed ions; analysis **OPEN** |
-| Salts from the city water, mostly in the concentrate | about 0.13 kg; hard case 0.40 kg | *Calculated*: 92 and 274 mg/L of listed ions with bicarbonate × 1.466 m³. Dosed chemicals come on top |
+| Salts from the city water, mostly in the concentrate | about 0.13 kg; hard case 0.40 kg | *Calculated*: 92 and 274 mg/L of listed ions with bicarbonate × 1.469 m³. Dosed chemicals come on top |
 | Spent resin, membranes, filters, UV lamps | **OPEN** | The study [3, p. 5] plans five years for membranes |
 
 An EPA study also lists UPW reject among the wastewaters of several US fabs [S5].
@@ -268,7 +281,7 @@ An EPA study also lists UPW reject among the wastewaters of several US fabs [S5]
 | Product | `water` | Proposed new grade `ultrapure`. This brief adds none |
 | Concentrate | `wastewater` | A salt load. Do not book it as biological treatment by default |
 
-**Modelling.** RO, EDI and UF can start as specified splits with the recoveries above. Boron, silica and organic carbon need their own rejection data. They are specification checks and do not matter to the mass balance. The candidate `water-ultrapure-semiconductor` in `lci/open/coverage/candidates.yaml` now carries an ASSUMED 5 kg CO₂-eq/m³. A sourced entry would replace it.
+**Modelling.** RO, EDI and UF can start as specified splits with the recoveries above. The UF split applies to its feed, ring return included. Boron, silica and organic carbon need their own rejection data. They are specification checks and do not matter to the mass balance. The candidate `water-ultrapure-semiconductor` in `lci/open/coverage/candidates.yaml` now carries an ASSUMED 5 kg CO₂-eq/m³. A sourced entry would replace it.
 
 **Allocation.** UPW is the only product. All burdens go to it while the concentrate is waste.
 
@@ -294,23 +307,27 @@ An EPA study also lists UPW reject among the wastewaters of several US fabs [S5]
 <summary>Script for the calculated values</summary>
 
 ```python
-# A. Water, m3 per m3 of UPW. r1, r2, re from sources; bw, uf, regen, cip ASSUMED
-def bal(r1=0.75, r2=0.90, re=0.90, bw=0.03, uf=0.02, regen=0.0004, cip=0.001):
-    make = 1/(1 - uf)                       # EDI product to the polishing loop
+# A. Water, m3 per m3 of UPW. r1, r2, re from sources; circ, bw, uf, regen, cip ASSUMED
+# circ: UF product sent to the ring per m3 delivered; uf: reject per m3 of UF feed, single pass
+def bal(r1=0.75, r2=0.90, re=0.90, bw=0.03, uf=0.02, circ=1.3, regen=0.0004, cip=0.001):
+    uffeed = circ/(1 - uf)                  # flow through loop pumps, UV and UF
+    cu, back = uffeed - circ, circ - 1      # UF reject; ring return to the UPW tank
+    make = uffeed - back                    # EDI product to the UPW tank = 1 + cu
     edi = make/re                           # second-pass permeate
     f2 = edi/r2                             # first-pass permeate
     f1 = f2/r1                              # first-pass feed, recycles included
-    c1, c2, ce, cu = f1 - f2, f2 - edi, edi - make, make - 1
+    c1, c2, ce = f1 - f2, f2 - edi, edi - make
     filt = f1 - c2 - ce                     # filtered water to the first pass
     media = (filt + regen + cip)/(1 - bw)   # feed to the media filters
     fresh, wash = media - cu, media*bw
     out = 1 + c1 + wash + regen + cip
-    return dict(fresh=fresh, media=media, wash=wash, filt=filt, f1=f1, c1=c1, f2=f2, c2=c2, edi=edi, ce=ce, make=make, cu=cu, out=out, residual=fresh - out, waste=out - 1, recovery=1/fresh)
+    return dict(fresh=fresh, media=media, wash=wash, filt=filt, f1=f1, c1=c1, f2=f2, c2=c2, edi=edi, ce=ce, make=make, uffeed=uffeed, back=back, cu=cu, out=out, residual=fresh - out, waste=out - 1, recovery=1/fresh)
 b = bal(); print("A", {k: round(v, 4) for k, v in b.items()})
 cases = {"pilot [1], EDI [3]": dict(r1=0.694, r2=0.921, re=0.952), "patent [2]": dict(r1=0.80),
-         "bw 1%": dict(bw=0.01), "bw 10%": dict(bw=0.10), "uf 1%": dict(uf=0.01), "uf 5%": dict(uf=0.05), "cip 0.005": dict(cip=0.005)}
+         "bw 1%": dict(bw=0.01), "bw 10%": dict(bw=0.10), "uf 1%": dict(uf=0.01), "uf 5%": dict(uf=0.05), "circ 1.1": dict(circ=1.1), "circ 2": dict(circ=2), "cip 0.005": dict(cip=0.005)}
 for k, v in cases.items():
     c = bal(**v); print("  ", k, round(c["fresh"], 3), "RO feed", round(c["f1"], 3))
+print("  loop check", b["make"] + b["back"] - b["uffeed"], "loss on make-up", b["cu"]/b["make"])
 print("  pilot check", 0.694*0.921, 3961/6194, 3961/7192, "m3/d", 3961/30)
 # B. Concentration factor and silica
 cf = b["filt"]/b["c1"]; print("B", "CF", cf, "silica 67 ->", 67*cf, "ceiling", 150/cf)
@@ -325,7 +342,7 @@ for n, w in (("tap", tap), ("hard case", hard)):
 # D. Electricity, kWh per m3 of UPW: flow x bar / 36 / efficiency
 eta = 0.70; bars = [130*0.0689476, 185*0.0689476]
 p = dict(raw=[b["media"]*3/36/eta]*2, first=[b["f1"]*x/36/eta for x in bars], second=[b["f2"]*x/36/eta for x in bars],
-         edi=[0.328*b["make"]]*2, loop=[1.3*6/36/eta]*2, uv=[1.3*0.11, 1.3*0.28])
+         edi=[0.328*b["make"]]*2, loop=[b["uffeed"]*6/36/eta]*2, uv=[b["uffeed"]*0.11, b["uffeed"]*0.28])
 print("D bars", bars); [print("  ", k, v) for k, v in p.items()]; print("   total", [sum(v[i] for v in p.values()) for i in (0, 1)])
 print("   heat per K", b["media"]*997*4.18/3600)
 # E. Chemicals, g per m3 of UPW
