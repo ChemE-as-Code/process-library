@@ -6,7 +6,7 @@
 
 - **Product:** dry carbazole crystals, 96 wt%, recovered from coal tar together with anthracene.
 - **Reference route:** wash phenanthrene out of crude anthracene with a solvent, split anthracene from carbazole by vacuum distillation, then crystallise the carbazole cut.
-- **Main result:** 1 t of contained carbazole needs **5.95 t of crude anthracene** and brings **1.30 t of contained anthracene** with it. The carbazole yield is 76.4% (1, embodiment 1; balance below).
+- **Main result:** 1 t of contained carbazole needs **5.95 t of crude anthracene** and brings **about 1.30 t of contained anthracene** with it, at an **ASSUMED** anthracene purity of 96.0 wt% (the patent reports >96%). The carbazole yield is 76.4% (1, embodiment 1; balance below).
 - **Deployment:** recovery from tar runs today. A plant in Anze, Shanxi, is reported at 1,200 t/a carbazole and 2,800 t/a anthracene, at full load since August 2023 (2). It uses distillation with *melt* crystallisation, and no yields were found for it.
 - **Recommendation:** model carbazole and anthracene as one plant, not as two entries. The two share the feed, the wash and the column.
 
@@ -16,7 +16,7 @@
 
 | Decision | Reference case |
 | --- | --- |
-| Product | Carbazole, C12H9N, CAS 86-74-8 (4), dry crystals. The patent states a content of 96% or above; the balance uses **96.0 wt%**, the value that reproduces its stated yield. |
+| Product | Carbazole, C12H9N, CAS 86-74-8 (4), dry crystals. Embodiment 1 reports **96%**, used here as 96.0 wt%; the general text of the patent claims >96%. |
 | Other grades | 90–99% on customer request at the Shanxi plant (2); 96.87 wt% in a German distillation patent (5); above 98 wt% in (3). Buyer specification is **OPEN**. |
 | Battery-limit feed | Anthracene oil after primary tar distillation ([#1253](https://github.com/ChemE-as-Code/process-library/issues/1253)) |
 | Balance feed | Crude anthracene with 26% anthracene, 22% carbazole and 35% phenanthrene (1, embodiment 1). The step from oil to crude anthracene has no paired data, see below. |
@@ -72,28 +72,31 @@ All values are from (1), embodiment 1, unless noted. Percentages are by mass.
 2. **Dissolve.** Melt the cake at about 180 °C with 0.5 parts of a solvent oil boiling near 200 °C. The solvent travels with the anthracene and keeps it from blocking the condenser.
 3. **Distil.** Top pressure 20 mmHg, top 120–130 °C, bottom 240–278 °C, reflux ratio 2.5. The overhead carries the anthracene, and a side draw of 250 kg/h contains 92% carbazole.
 4. **Crystallise carbazole.** Add 0.2 parts of solvent, cool to ambient and centrifuge. This gives 210 kg/h of 96% product.
-5. **Crystallise anthracene.** The overhead gives 272 kg/h, also at 96%.
+5. **Crystallise anthracene.** The overhead gives 272 kg/h of refined anthracene at **>96%**. The example gives no exact assay.
 6. **Recover solvents.** Two batch stills return both solvents. Solids from the second still go back to the wash.
 
 ## Balance per tonne of contained carbazole
 
 Every flow is the patent flow divided by 210 × 0.96 = 201.6 kg/h.
 
-**ASSUMED:** the feed rate excludes recycled solids.
+**ASSUMED:**
 
-**OPEN**, because the example does not report them: which constituents make up the 4% impurity in each product, how the feed components divide among the outlets beyond the two product assays, and solvent losses and make-up. No value, zero included, is assigned to any of them.
+- The feed rate excludes recycled solids.
+- The anthracene product holds **96.0 wt%** anthracene. The patent reports only >96%, so 96.0 wt% is the lower limit of the reported range, not a measured assay. The anthracene contained in the product (1.295 t) is therefore a lower bound and its impurity mass (0.054 t) an upper bound. The product total of 1.349 t does not depend on this assumption.
+
+**OPEN**, because the example does not report them: which constituents make up the impurity in each product (4% in carbazole, below 4% in anthracene), how the feed components divide among the outlets beyond the two product assays, and solvent losses and make-up. No value, zero included, is assigned to any of them.
 
 | Item, t | Crude anthracene | Carbazole product | Anthracene product |
 | --- | ---: | ---: | ---: |
 | Carbazole | 1.310 | 1.000 | OPEN |
-| Anthracene | 1.548 | OPEN | 1.295 |
+| Anthracene | 1.548 | OPEN | 1.295 (ASSUMED 96.0 wt%; reported >96%, so >1.295) |
 | Phenanthrene and others | 3.095 | OPEN | OPEN |
-| Impurities as one sum, 4% of the product | – | 0.042 | 0.054 |
+| Impurities as one sum, product total less its main component | – | 0.042 | 0.054 (ASSUMED 96.0 wt%; reported >96%, so <0.054) |
 | **Total** | **5.952** | **1.042** | **1.349** |
 
 **Aggregate residual, a calculated difference:** 5.952 − 1.042 − 1.349 = **3.562 t**, or 60% of the feed (from unrounded flows). It is not a measured stream, so it does not show that the balance closes. It covers the phenanthrene fraction, bottoms, vapour and losses of feed material, less any solvent left in the products. Solvent leaving with the residues would come on top. Its composition and its split are **OPEN**.
 
-By the same subtraction, 0.310 t of carbazole and 0.252 t of anthracene do not reach their own product. Part of each may sit in the other product as impurity, so these are not residue flows.
+By the same subtraction, 0.310 t of carbazole and 0.252 t of anthracene do not reach their own product. The anthracene figure rests on the ASSUMED 96.0 wt% and is an upper bound: with >96% it lies between 0.198 t (pure product) and 0.252 t. Part of each may sit in the other product as impurity, so these are not residue flows.
 
 **Where the yield is lost:**
 
@@ -107,14 +110,14 @@ By the same subtraction, 0.310 t of carbazole and 0.252 t of anthracene do not r
 
 ### What the patent data do and do not show
 
-- **The yields are consistent.** The flows and assays reproduce the stated 76.4% for carbazole and 83.7% for anthracene.
+- **The yields are consistent.** The flows and the 96% assay reproduce the stated 76.4% for carbazole. For anthracene, the ASSUMED 96.0 wt% reproduces the stated 83.7%. This supports the assumption but does not replace an assay.
 - **The column does not close.** Its feed is 970 kg/h, but the overhead and side draw add up to 670 kg/h. The other 300 kg/h (1.49 t per tonne) must be bottoms and light vapour, which the patent mentions without flows.
 - **The recycle is unclear.** Carbazole in the crystallisation liquor goes back to the wash. At steady state it can leave only with the phenanthrene residue, the anthracene product, the bottoms or the vapour, so the destination of the 0.310 t is **OPEN**.
 - **The general claim is higher.** The same patent claims a carbazole yield above 85% elsewhere in its text. The balance uses the example.
 
 ### Cross-check with a second flow sheet
 
-The DMF route gives three examples (3). Purity is taken as 98.0 wt%.
+The DMF route gives three examples (3). They report carbazole at >98% and anthracene at >96%. The table uses **ASSUMED** purities of 98.0 and 96.0 wt%, the lower limits, so the carbazole yields are lower bounds and the crude anthracene demands upper bounds.
 
 | Example | Carbazole in feed | Yield | Crude anthracene, t per t | Contained anthracene as such, t per t | Dry flows, in / out, kg/h |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -122,7 +125,7 @@ The DMF route gives three examples (3). Purity is taken as 98.0 wt%.
 | 2 | 16% | 82.7% | 7.56 | 2.65 | 1,000 / 1,000 |
 | 3 | 20% | 85.8% | 5.83 | 1.85 | 1,100 / 1,111 |
 
-Contained anthracene uses the stated 96% grade. The yields sit 5 to 9 points above the reference. **The feed assay matters more than the route:** demand for crude anthracene ranges from 5.8 to 8.2 t, mainly because the carbazole content ranges from 15% to 22%.
+The yields sit 5 to 9 points above the reference. **The feed assay matters more than the route:** demand for crude anthracene ranges from 5.8 to 8.2 t, mainly because the carbazole content ranges from 15% to 22%.
 
 ### From anthracene oil to crude anthracene
 
@@ -157,7 +160,7 @@ This question stays open for any later entry. The [system model](../system-model
 2. **Physical relationship.** Exergy applies if the products leave the separation in different thermodynamic states. This needs measured outlet states.
 3. **Otherwise price ratio.** Mass allocation applies up to a ratio of 5, economic allocation above it. No comparable prices were sourced.
 
-The status of phenanthrene decides much of the result. With mass allocation, carbazole carries 44% of the joint burden if phenanthrene is a residue. If 90% of the phenanthrene is sold at 95% grade, as the patent claims is possible, the share falls to 24%. The bottoms go to fuel-oil blending in the patent. Whether the drained oil returns to the tar works or is sold for carbon black is **OPEN**.
+The status of phenanthrene decides much of the result. With allocation on total product mass, which needs no anthracene assay, carbazole carries 44% of the joint burden if phenanthrene is a residue. If 90% of the phenanthrene is sold at 95% grade, as the patent claims is possible, the share falls to 24%. The bottoms go to fuel-oil blending in the patent. Whether the drained oil returns to the tar works or is sold for carbon black is **OPEN**.
 
 ## Links to the library
 
@@ -171,6 +174,7 @@ The status of phenanthrene decides much of the result. With mass allocation, car
 
 - **OPEN:** paired assays of oil, crude anthracene and drained oil from one plant.
 - **OPEN:** flows and assays of column bottoms, vapour and phenanthrene residue.
+- **OPEN:** exact assay of the anthracene product (reported only as >96%).
 - **OPEN:** impurity distribution in both products, including residual solvent.
 - **OPEN:** solvent losses and make-up, heat, vacuum, cooling and electricity.
 - **OPEN:** stage yields and energy use of melt crystallisation at plant scale.
@@ -184,7 +188,7 @@ The status of phenanthrene decides much of the result. With mass allocation, car
 
 Patents were read as machine text or machine translation on Google Patents, not as page scans. Unless noted, no open licence was established, and facts are restated in our own words.
 
-1. [CN101229988A](https://patents.google.com/patent/CN101229988A/en), Nanjing University, filed 2008. Description and embodiment 1. Basis of the balance.
+1. [CN101229988A](https://patents.google.com/patent/CN101229988A/en), Nanjing University, filed 2008. Description and embodiment 1. Basis of the balance. Product purities checked against the Chinese text: anthracene >96%, carbazole 96%.
 2. [Linfen News, Yongxin Group](http://www.lfxww.com/2025/cjmyjj/2773549.html), 2025, in Chinese. Capacity, start-up dates, process type and grades, as told by the operator. No independent confirmation was found.
 3. [CN102304013B](https://patents.google.com/patent/CN102304013B/en), Liaoning Institute of Science and Technology, filed 2011. Background on industrial practice (a secondary account) and examples 1–3.
 4. [PubChem CID 6854](https://pubchem.ncbi.nlm.nih.gov/compound/6854). Identity only.
