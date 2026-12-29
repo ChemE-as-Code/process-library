@@ -63,7 +63,7 @@ Water at the limit gives the highest yield, which is what [2] advises (p. 183). 
 | Step | Operating value | Source |
 | --- | --- | --- |
 | 1. Mix whole milk, sugar and sodium bicarbonate | Milk at 5 °C (**ASSUMED**). Bicarbonate lowers acidity, so that the protein does not clump | [3], p. 2 |
-| 2. Boil in the pan with constant stirring | Steam at 100–600 kPa in the jacket, stirrer at 72–80 rpm, 30 minutes to 4 hours. Pans hold 25–1,500 litres | [3], pp. 10–11 |
+| 2. Boil in the pan with constant stirring | Steam at 100–600 kPa (gauge or absolute not stated), stirrer at 72–80 rpm, 30 minutes to 4 hours. Pans hold 25–1,500 litres | [3], pp. 10–11 |
 | 3. Stop at the end point | Above 66 °Brix. The product reaches at most **110 °C** | [3], p. 7; 110 °C from a 15 kg pan trial ([5], section 2) |
 | 4. Cool and fill hot | **75–80 °C**, into cans or glass filled to the top | [3], p. 7 |
 | 5. Store | Room temperature, 160–180 days | [3], p. 7 |
@@ -133,7 +133,7 @@ Possible reasons, none confirmed: an ingredient that is not listed, such as gluc
 | --- | --- | --- |
 | Specific heat | Mix: 3.488 kJ/(kg K), mean from 5 to 100 °C. Product: 2.487 from 100 to 110 °C, 2.476 from 75 to 110 °C, 2.435 from 25 to 75 °C | Mass-weighted component equations: [11], equations 4 and 6 and table 2, p. 7, which restate Choi and Okos (1986; not read here). Bicarbonate counts as ash (**ASSUMED**) |
 | Heat of evaporation | 2,256.5 kJ/kg at 99.97 °C and 101.325 kPa | [12] |
-| Steam at 300 kPa absolute (**ASSUMED**, middle of the range in [3]) | 133.5 °C. Condensing heat 2,163.5 kJ/kg, steam enthalpy 2,724.9 kJ/kg | [12] |
+| Steam at 300 kPa absolute (**ASSUMED**, inside the range in [3] whether that is gauge or absolute) | 133.5 °C. Condensing heat 2,163.5 kJ/kg, steam enthalpy 2,724.9 kJ/kg | [12] |
 | Condensate returned to the boiler | 87.5 °C, middle of 85–90 °C ([3], p. 10). 366.5 kJ/kg | [12] |
 
 A measured heat capacity of industrial dulce de leche exists ([Barbosa et al., 2013](https://www.scielo.br/j/cta/a/HNZ5qrRJGvCLbQfkFVJgPdS/?lang=en)). Its page shows a non-commercial licence, so its values are not used.
@@ -152,7 +152,18 @@ Steam is heat divided by 2,163.5 kJ/kg. Boiler heat is steam times (2,724.9 − 
 
 Simplifications, all **ASSUMED**: the water leaves at 100 °C as if it were pure, and heat losses from the pan, the heat of dissolving sugar and the stirrer's work are zero.
 
-**Check against practice.** 2,360.8 / 1,817.6 = **1.30 kg of steam per kg of water boiled off**. Open pans use 1.1–1.3 kg ([3], p. 13). The source does not say whether heating the mix is included. Between 100 and 600 kPa of steam pressure, the result is 1.24–1.35.
+**Check against practice.** 2,360.8 / 1,817.6 = **1.30 kg of steam per kg of water boiled off**. Open pans use 1.1–1.3 kg ([3], p. 13). The source does not say whether heating the mix is included.
+
+**Steam pressure.** The steam must be hotter than the product, which ends at 110 °C. Saturated steam reaches 110 °C at 143 kPa absolute, so the jacket has to run above that. The source gives 100–600 kPa without saying gauge or absolute ([3], p. 10). As absolute pressure, its lower end is only 99.6 °C and could not finish the batch. As gauge pressure, the range is about 200–700 kPa absolute, and all of it can. The sensitivity therefore covers 200–700 kPa absolute:
+
+| Jacket pressure, kPa absolute | Steam temperature, °C | Above the product at 110 °C, K | Condensing heat, kJ/kg | Steam, kg/t | kg of steam per kg of water boiled off |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 120.2 | 10.2 | 2,201.5 | 2,320 | 1.28 |
+| **300 (reference)** | 133.5 | 23.5 | 2,163.5 | 2,361 | 1.30 |
+| 600 | 158.8 | 48.8 | 2,085.8 | 2,449 | 1.35 |
+| 700 | 165.0 | 55.0 | 2,065.8 | 2,472 | 1.36 |
+
+*Calculated* with saturated steam from [12] and the same heat to the product, 5,107.6 MJ/t. **Pressure changes the steam need by less than 5% from the reference.** It matters more for boiling time: a smaller temperature difference transfers heat more slowly. Boiling time is not calculated here.
 
 **Cooling per tonne of product**
 
