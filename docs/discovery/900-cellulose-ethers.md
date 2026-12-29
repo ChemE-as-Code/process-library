@@ -25,7 +25,7 @@ The figures below are company statements of capacity unless noted. None is a mea
 | Hydroxyethyl (HEC), [#721](721-hydroxyethylcellulose.md) | Ethylene oxide | SE Tylose, Germany: 16,000 t/a in 2012, with 9,000 t/a planned in Louisiana for 2014 (9). Whether the second was built was not checked | Later. Needs pressure and ethylene oxide safety work first; one US plant's ethylene oxide drives the cancer risk of the whole US source category (5) |
 | Hydroxypropyl (HPC), [#722](722-hydroxypropylcellulose.md) | Propylene oxide | Inside the EPA's cellulose ether source category (5). Capacity **OPEN** | Later |
 | Ethyl (EC), [#723](723-ethylcellulose.md) | Ethyl chloride ([#723](723-ethylcellulose.md)) | Dow named as a producer in 2007 (4, para. 14). Capacity **OPEN** | Later |
-| Ethyl hydroxyethyl (EHEC), [#724](724-ethyl-hydroxyethylcellulose.md) | Ethyl chloride and ethylene oxide ([#724](724-ethyl-hydroxyethylcellulose.md)) | Nouryon states it is the only producer in the world (10). Capacity **OPEN** | Later: one producer, and its process is not public |
+| Ethyl hydroxyethyl (EHEC), [#724](724-ethyl-hydroxyethylcellulose.md) | Ethyl chloride and ethylene oxide ([#724](724-ethyl-hydroxyethylcellulose.md)) | Nouryon states it is the only producer in the world (10). Capacity **OPEN** | Later: one producer, and its current recipe is not public |
 
 For US context, the EPA counted three major-source facilities making cellulose ethers in 2019 (5). It describes one backbone for all of them: make alkali cellulose, react it, wash and purify, dry. The reagent, the wash and the by-products differ, so a shared model template is possible but one balance is not.
 
@@ -46,7 +46,7 @@ US trade law draws its line lower: "purified" there starts at 90% (11). Always s
 
 **Reaction medium.** Isopropanol is reported as the usual one for slurries, at 10 to 17% dry pulp; ethanol works at 20 to 40% (7). The base case uses aqueous isopropanol (**ASSUMED**), as in #719.
 
-**Wash.** Nouryon, which agreed to buy the Äänekoski plant in 2020 (3, para. 6) and ran it in 2021 (2), states that it washes purified CMC with an ethanol–water mixture (10). The statement does not name a plant. This settles the wash solvent that #719 left open, at the price of two alcohols in the recovery section. A patent application by Metsä Specialty Chemicals reacts in an ethanol–isopropanol mixture and washes with 75% ethanol (7). That variant would let a mixed alcohol stream be recycled without a sharp split.
+**Wash.** Nouryon, which agreed to buy the Äänekoski plant in 2020 (3, para. 6) and ran it in 2021 (2), states that it washes purified CMC with an ethanol–water mixture (10). The statement does not name a plant. It is the best evidence found for the wash solvent that #719 left open, and is adopted here at the price of two alcohols in the recovery section. A patent application by Metsä Specialty Chemicals reacts in an ethanol–isopropanol mixture and washes with 75% ethanol (7). That variant would let a mixed alcohol stream be recycled without a sharp split.
 
 ## Boundary
 
