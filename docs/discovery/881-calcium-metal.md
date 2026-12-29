@@ -20,8 +20,13 @@ Five findings shape the model:
 | --- | --- | --- |
 | **Commercial crowns** | 98.8% Ca in US practice [3]; about 99% at the Pfizer plant in Canaan, Connecticut [4] | **Selected.** It is the direct product of the retort, and it has the best data |
 | Redistilled calcium | 99.5% Ca after redistillation [3] | **Variant.** One more vacuum step; its yield and energy are OPEN |
-| Calcium-aluminium master alloy | Sold in several blends for lead alloying [12]. Production scale OPEN | **Variant.** Calcium metal is an input, so it belongs downstream |
-| Calcium-silicon | A US review names Elkem among the calcium alloy makers [4]. Route and tonnage OPEN | **Variant.** A separate product that needs its own brief |
+| Calcium-aluminium master alloy | Industrial. Two Chinese makers each state about 2,000 t/a [14, 15]. Sold in several blends for lead alloying [12] | **Variant.** Calcium metal is an input, so it belongs downstream |
+| Calcium-silicon | Industrial, in arc furnaces. One Chinese group reports 7,986 t made in the first half of 2015 [16]. Another maker states 42,000 t/a from three 30 MVA furnaces [17] | **Variant.** A separate product that needs its own brief |
+
+**How firm the alloy tonnages are**
+
+- **Calcium-silicon.** The 7,986 t is reported output for a half year, published by the maker's state-owned parent group [16]. The 42,000 t/a is a company statement from an interview on 2019 and early 2020 business; it fits the 3,600 t per month given there [17]. The same interview puts the large furnaces of five Chinese makers at 100,000–120,000 t/a together. The charge is quartz, limestone and coal-based carbon [17], so no calcium metal is needed.
+- **Calcium-aluminium.** Both figures are the makers' own claims, and we found no audited output. One is a stated capacity from 2022 [14]. The other is undated, and another sales page of the same firm gives only "over 1,000 t" a year for all its calcium alloys [15]. Total world output is OPEN.
 
 **Functional unit:** 1 t of calcium crowns at 98.8 wt% Ca, at the plant gate, before crushing and packing. The guaranteed specification of a named seller is OPEN. One paper lists at least 98% Ca for commercial metal [5, Table 7].
 
@@ -256,6 +261,10 @@ Facts only are used, in our own words. No text, table or figure is reproduced.
 | 11 | [Jacob and Srikanth, High Temp. Mater. Process. 9, 77–92 (1990)](https://doi.org/10.1515/HTMP.1990.9.2-4.77) | Equilibrium pressures, read from the indexed abstract only | Licence not confirmed; facts only |
 | 12 | [Mag Specialties, specialty metals brochure](https://www.magspecialtiesinc.com/wp-content/uploads/2017/08/specialty_metals.pdf) | Calcium-aluminium grades and the calcium behind them | Supplier document, no open licence; facts only |
 | 13 | [Robie and Hemingway, USGS Bulletin 2131 (1995)](https://pubs.usgs.gov/bul/2131/report.pdf) | Formation enthalpies of lime and corundum | US federal work, public domain in the US |
+| 14 | [LuCheng JinLiDa Metal Materials, company news (26 October 2022)](https://www.harvest-enterprise.com/news-show-47.html) | Calcium-aluminium capacity | Company web page, all rights reserved; facts only |
+| 15 | Linzhou Hongrui Metals Process, [supplier profile](https://lzhr.suppliergo.com/) and [second sales page](https://www.made-in-china.com/showroom/198584/) | Calcium-aluminium output claim, and the lower claim for all calcium alloys | Company web pages, undated, no open licence; facts only |
+| 16 | [Shaanxi Nonferrous Metals Holding Group, news of 24 August 2015 (in Chinese)](https://www.yousergroup.com/SubModule/Detail.aspx?id=4726&classId=47&channel_id=2) | Calcium-silicon output, first half of 2015 | Company web page, all rights reserved; facts only |
+| 17 | [Asian Metal, interview with Ningxia Ketong New Material Technology (2020, in Chinese)](https://wap.asianmetal.cn/interview/2020/interview_zhangruipeng.shtml) | Calcium-silicon furnaces, output, raw materials, Chinese capacity | Trade press, all rights reserved; facts only |
 
 **Atomic weights** are rounded values: Ca 40.078, Al 26.982 and O 15.999.
 
