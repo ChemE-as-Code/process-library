@@ -26,7 +26,7 @@ one country.
 | --- | ---: | --- |
 | Aluminium hydroxide | 45,000–47,000 | Screening activity `flame-retardant-ath` for the ground grade |
 | Magnesium hydroxide | 1,000–1,500 | Open activity by magnesia hydration; [#1074](https://github.com/ChemE-as-Code/process-library/issues/1074) |
-| Brominated | 10,500–13,500, *calculated* sum of four rows | [Tetrabromobisphenol A brief](875-tetrabromobisphenol-a.md) |
+| Brominated | 10,500–13,500, *calculated* below | [Tetrabromobisphenol A brief](875-tetrabromobisphenol-a.md) |
 | Chlorinated | 4,000–5,000 | [Chlorinated paraffins brief](908-chlorinated-paraffins.md) |
 | Organophosphorus | 13,500–16,000 | [Organophosphate esters brief](1658-organophosphate-esters.md) |
 | Red phosphorus | 1,000–1,500 | [Red phosphorus brief](1664-red-phosphorus.md) |
@@ -34,6 +34,23 @@ one country.
 | Melamine and its salts | 1,000–2,000 | Open activity for melamine; [#1080](https://github.com/ChemE-as-Code/process-library/issues/1080) |
 | Antimony oxide, a synergist | 7,000–8,000 | [Antimony brief](852-antimony.md) |
 | Metal phosphinates | Not listed | [#1458](https://github.com/ChemE-as-Code/process-library/issues/1458) |
+
+**How the brominated range was formed.** The source gives no brominated subtotal. We added its four bromine rows, all from
+[1, Table II/1, p. 16], in t for Germany in 1997:
+
+| Row in the source | Low | High |
+| --- | ---: | ---: |
+| Polybrominated diphenyl ethers | 1,000 | 1,500 |
+| Tetrabromobisphenol A | 3,500 | 4,500 |
+| Hexabromocyclododecane | 2,000 | 2,500 |
+| Other bromine compounds | 4,000 | 5,000 |
+| **Brominated, *calculated*** | **10,500** | **13,500** |
+| Chlorine compounds | 4,000 | 5,000 |
+| **All halogen-based, *calculated*** | **14,500** | **18,500** |
+
+The last line equals the halogen subtotal printed in the same table, so no row is missing. The source calls all its figures
+estimates, based on a survey of makers and dealers and on market studies. They count material processed in Germany, not
+material in goods sold there [1, p. 16].
 
 **Why ammonium polyphosphate.** The library has no entry for the solid product, but it has a process for each of the
 three feeds. The chemistry is simple, and patents give recipes from a 1 m³ reactor.
@@ -70,7 +87,7 @@ they add a resin step with methanol and formaldehyde emissions [9, Table 2.3.6-4
 | **A. Phosphorus pentoxide, diammonium phosphate and ammonia in a kneader** | 1 m³ reactor, about 740 kg per batch [3, 3:37–57]. A Chinese plant with 3,500 t/a of modified product has run since 2013 [10, Table 2.2-1, p. 30]. A 20,500 t/a plant was planned [9, p. 34]; see below | **Reference** |
 | B. As A, but tempering in a separate disk dryer | 50 kg/h [6, 2:55–68] | Variant, shortens the time in the kneader |
 | C. As A, with polyphosphoric acid replacing up to 15% of the solids | 10 l kneader [7, 4:17–20 and 3:7–23] | Variant, reuses ammonia from the off-gas |
-| D. Ammonium phosphate and urea, with phase II seed crystals in moist ammonia | Industrial scale **OPEN** | Not selected. Avoids phosphorus pentoxide |
+| D. Ammonium phosphate and urea, with phase II seed crystals in moist air containing ammonia | Laboratory only: 0.05 mol of phosphate, 5.8–6.6 g, on a porcelain dish in a glass tube [8, 5:17–39 and 6:38–57]. Industrial scale **OPEN** | Not selected. Avoids phosphorus pentoxide |
 | E. Heating ammonium phosphate alone | None. Loses ammonia and gives cross-linked products [4, 1:15–24] | Rejected |
 
 **Large-scale status.** The owner of the planned plant reported in its 2025 annual report that the flame retardant
@@ -79,11 +96,29 @@ to be the plant in [9], because owner and site match (**ASSUMED**). The report g
 polyphosphate. Capacities in Europe and world output are **OPEN**: we found only market-report figures that contradict
 each other.
 
-**Why A over D.** Route D needs one mole of urea per mole of phosphorus:
-NH₄H₂PO₄ + CO(NH₂)₂ → NH₄PO₃ + CO₂ + 2 NH₃. That releases 454 kg of carbon dioxide and 351 kg of ammonia per tonne
-(*calculated*: 10.308 kmol × 44.01, and 2 × 10.308 × 17.031). The gas makes the soft mass swell, and the two gases form
-solids that block cooler equipment [4, 1:49–2:4]. Route D remains worth a later look, because it avoids the energy-hungry
-phosphorus furnace [8, 1:44–50].
+**Route D: ideal and actual urea feed.** By ideal stoichiometry, route D needs one mole of urea per mole of phosphorus:
+NH₄H₂PO₄ + CO(NH₂)₂ → NH₄PO₃ + CO₂ + 2 NH₃. The laboratory runs mostly used three times that:
+
+| Case | Phosphate | Urea | Seed crystals | Urea per P, mol/mol | Temperature and result |
+| --- | --- | --- | ---: | ---: | --- |
+| Ideal stoichiometry, *calculated* | 1 mol | 1 mol | – | **1** | – |
+| Example 7 [8, 6:38–57] | 5.8 g NH₄H₂PO₄, 0.05 mol | 9 g, 0.15 mol | 1.48 g | **3** | 300 °C, all phase II |
+| Example 1 [8, 5:17–39] | 6.6 g (NH₄)₂HPO₄, 0.05 mol | 9 g, 0.15 mol | 1.56 g | **3** | 299 °C, all phase II |
+| Example 3 [8, 5:51–6:4] | 6.6 g (NH₄)₂HPO₄, 0.05 mol | 3 g, 0.05 mol | 0.96 g | **1** | 308 °C, all phase II |
+
+- **Scale.** Each dish could form at most 4.85 g of new product (*calculated*: 0.05 mol × 97.010 g/mol). The patent gives
+  no weighed yield, so the real output is **OPEN**.
+- **Urea per tonne.** The ideal ratio is 619 kg per tonne of product, and the ratio of 3 is 1,857 kg (*calculated*:
+  10.308 kmol × 60.056 kg/kmol, times 1 or 3, at full phosphorus conversion, **ASSUMED**). Neither is a measured plant use.
+- **Claimed range.** The patent allows 0.2–2 mol of phosphate per mole of urea and prefers 0.3–1 [8, 3:63–66]. That is
+  0.5–5 mol of urea per mole of phosphate, preferably 1–3.3 (*calculated* inverse). Example 3 shows that a ratio of 1 can
+  work on a dish, but with diammonium phosphate, not with the monoammonium phosphate of the ideal equation.
+
+**Why A over D.** Route A has run in a 1 m³ reactor; our source for the seeded route D shows it only in grams. At the
+ideal ratio, route D also releases 454 kg of carbon dioxide and 351 kg of ammonia per tonne (*calculated*:
+10.308 kmol × 44.01, and 2 × 10.308 × 17.031). Surplus urea adds to that gas; how much is **OPEN**. In the older unseeded urea route, the gas makes
+the soft mass swell, and the two gases form solids that block cooler equipment [4, 1:49–2:4]. Route D remains worth a later
+look, because it avoids the energy-hungry phosphorus furnace [8, 1:44–50].
 
 ## Boundary and process chain
 
@@ -115,7 +150,14 @@ tempering temperature from a source that confirms phase II.
 
 (NH₄)₂HPO₄ + P₂O₅ + NH₃ → 3 NH₄PO₃ [3, 2:41]
 
-Molar masses in kg/kmol: P₂O₅ 141.943, (NH₄)₂HPO₄ 132.056, NH₃ 17.031, NH₄PO₃ 97.010.
+Atomic weights in kg/kmol: H 1.008, N 14.007, O 15.999, P 30.974 [17]. They give these molar masses, *calculated*:
+
+| Substance | Sum | kg/kmol |
+| --- | --- | ---: |
+| P₂O₅ | 2 × 30.974 + 5 × 15.999 | 141.943 |
+| (NH₄)₂HPO₄ | 2 × 14.007 + 9 × 1.008 + 30.974 + 4 × 15.999 | 132.056 |
+| NH₃ | 14.007 + 3 × 1.008 | 17.031 |
+| NH₄PO₃ | 14.007 + 4 × 1.008 + 30.974 + 3 × 15.999 | 97.010 |
 
 One tonne of product is 1,000 / 97.010 = 10.308 kmol, so each feed supplies 10.308 / 3 = **3.4361 kmol**.
 
@@ -130,7 +172,13 @@ One tonne of product is 1,000 / 97.010 = 10.308 kmol, so each feed supplies 10.3
 
 Full conversion of phosphorus is **ASSUMED**. One plant claims above 99.9% [10, p. 40].
 
-**Element check, reacted feeds only, in kg:**
+**Element check, reacted feeds only.** Each entry below is kmol of substance × atoms of the element in its formula ×
+atomic weight. The amounts are 3.4361 kmol of each feed, from the equation, and 10.3082 kmol of product. For example,
+phosphorus from P₂O₅ is 3.4361 × 2 × 30.974 = 212.86 kg, and phosphorus in the product is
+10.3082 × 1 × 30.974 = 319.29 kg. The residual is the sum of the feeds minus the product. All feeds count as pure
+(**ASSUMED**), and the 5.1 kg of excess ammonia is left out because it enters and leaves unchanged.
+
+All values in kg per t of product, *calculated*:
 
 | Element | From P₂O₅ | From (NH₄)₂HPO₄ | From NH₃ | Sum | In product | Residual |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -149,9 +197,11 @@ Full conversion of phosphorus is **ASSUMED**. One plant claims above 99.9% [10, 
 | 1 m³ reactor [3, Example 1], P₂O₅ corrected | 488 | 453 | 63.8 | 1.09 |
 | 70 l reactor [4, Example 5]: 28.4 kg, 26.4 kg, 7 m³ | 488 | 454 | 91.4 | 1.56 |
 | Kneader with gas loop [5, Example 2]: 540 kg, 500 kg, 80 m³ | 488 | 452 | 55.0, reaction phase only | 0.93 |
-| 3,500 t/a plant [10, Table 2.5-1, p. 36]: 1,939.8, 1,646 and 815.2 t/a | 554 | 470 | 233 | 4.3 |
+| 3,500 t/a plant [10, Table 2.5-1, p. 36]: 1,939.8, 1,646 and 815.2 t/a | 554 | 470 | 233 | 3.22 |
 
-For the patents, the output is *calculated* from the phosphorus charged; none states a weighed yield.
+**Basis.** For the patents, the output is *calculated* from the phosphorus charged; none states a weighed yield. For the
+plant, the kg/t values use its stated 3,500 t/a. The last column uses the charged feeds in every row. The ammonia needed is
+2 × kmol P₂O₅ − 1 × kmol (NH₄)₂HPO₄: each P₂O₅ needs two, and each diammonium phosphate brings one to spare.
 
 - **Printing error in the reference recipe.** Example 1 prints 350 kg of phosphorus pentoxide but also 2.54 kmol, which
   is 360.5 kg. Example 4 prints 360 kg for the same 2.54 kmol [3, 4:14–15]. We use 360.5 kg. The stated 62 m³ of ammonia
@@ -159,9 +209,24 @@ For the patents, the output is *calculated* from the phosphorus charged; none st
 - **Tempering can use much more ammonia.** In [5], fresh ammonia during tempering is about 10% of the circulated volume.
   Read as 10% of 350 m³/h over 3.5 h, this adds 122.5 m³ and lifts the total to 2.4 times the need, or about 80 kg/t of
   excess. The wording could also mean 10% of the gas held in the loop.
-- **The plant figures do not balance.** Its feeds carry 352 kg of phosphorus per tonne, but pure product holds only
-  319 kg. The figures are planning values for a modified product, and the site also makes another product. The ammonia
-  figure suggests large losses or other uses. We do not use them.
+- **The plant's ammonia ratio is 3.22 on charged feeds** (*calculated*, feeds taken as pure, **ASSUMED**):
+
+    | Step | Arithmetic | kmol/a |
+    | --- | --- | ---: |
+    | Phosphorus pentoxide | 1,939,800 kg / 141.943 | 13,666 |
+    | Diammonium phosphate | 1,646,000 kg / 132.056 | 12,464 |
+    | Ammonia supplied | 815,200 kg / 17.031 | 47,866 |
+    | Ammonia needed | 2 × 13,666 − 12,464 | 14,868 |
+    | **Supplied / needed** | 47,866 / 14,868 | **3.22** |
+
+    Taking the need from the stated output instead gives 4.3: 3,500 t of pure NH₄PO₃ holds 36,079 kmol of nitrogen,
+    diammonium phosphate brings 24,929, and 47,866 / 11,150 is 4.29. That basis is not comparable with the patent rows,
+    so the table does not use it.
+- **The plant figures do not balance.** Its feeds carry 352 kg of phosphorus per tonne of stated output, but pure product
+  holds only 319 kg. The phosphorus charged would make 3,861 t/a of pure NH₄PO₃, not 3,500 t/a. This gap is why the two
+  ratios differ. The report also sends 98.5% of the ammonia into the product [10, Figure 2.5-2, p. 40], but the product can
+  bind only 31% of it (14,868 / 47,866, *calculated*). The surplus is unexplained. The product is modified, and the site
+  makes another product too. We do not use these figures.
 
 **Moisture matters.** Each kilogram of water in the feed can use up 7.9 kg of phosphorus pentoxide (141.943 / 18.015).
 The 20,500 t/a plant expects to dry off 0.6 t/d of water over 300 days [9, Table 2.3.4-3, p. 56, and p. 41], or 8.8 kg/t.
@@ -236,7 +301,8 @@ The powder is the only product. Ammonia from the off-gas is best returned to the
 4. A plant-scale recipe with weighed yield and confirmed phase II.
 5. Purity and moisture limits for the diammonium phosphate.
 6. Nitrogen use and condensate load.
-7. Installed capacity and output outside China, and the scale of the urea route.
+7. Installed capacity and output outside China, and any run of the urea route above laboratory scale, with its
+   urea use and yield.
 
 A 2021 [acceptance report](https://www.qyzyhb.cn/static/upload/file/20210809/1628478518185867.pdf) for an extension of
 the plant in [10] should list actual feed use. We could not open it. It is the first document to obtain for points 3 and 4.
@@ -252,7 +318,7 @@ Page numbers are printed ones.
 
 | No. | Source | Used for | Reuse |
 | --- | --- | --- | --- |
-| 1 | Leisewitz, Kruse and Schramm for the German Environment Agency, [Substituting Environmentally Relevant Flame Retardants, Volume I](https://web.archive.org/web/2020/https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/1988.pdf), 2001, archived copy | Family sizes, CAS number | Agency copyright, facts only |
+| 1 | Leisewitz, Kruse and Schramm for the German Environment Agency, [Substituting Environmentally Relevant Flame Retardants, Volume I](https://web.archive.org/web/2020/https://www.umweltbundesamt.de/sites/default/files/medien/publikation/long/1988.pdf), 2001, archived copy | Family sizes, brominated sum, CAS number | Agency copyright, facts only |
 | 2 | Clariant, [Exolit AP 422 A](https://www.clariant.com/products/exolit-ap-422-a), product page | Grade, uses, decomposition | Company copyright, facts only |
 | 3 | Hoechst, [US 4,511,546](https://patents.google.com/patent/US4511546A/en), 1985 | Reference recipe, reaction | Patent, facts only |
 | 4 | Hoechst, [US 3,978,195](https://patents.google.com/patent/US3978195A/en), 1976 | Kneader route, urea route problems | Patent, facts only |
@@ -261,7 +327,7 @@ Page numbers are printed ones.
 | 5b | Hoechst, [US 5,043,151](https://patents.google.com/patent/US5043151A/en), 1991 | Reaction heat, temperature limit | Patent, facts only |
 | 6 | Hoechst, [US 5,277,887](https://patents.google.com/patent/US5277887A/en), 1994 | Disk dryer variant | Patent, facts only |
 | 7 | Hoechst, [US 5,139,758](https://patents.google.com/patent/US5139758A/en), 1992 | Polyphosphoric acid variant, phase II evidence | Patent, facts only |
-| 8 | Chisso, [US 5,718,875](https://patents.google.com/patent/US5718875A/en), 1998 | Phases, seeded urea route, pentoxide handling | Patent, facts only |
+| 8 | Chisso, [US 5,718,875](https://patents.google.com/patent/US5718875A/en), 1998 | Phases, seeded urea route with its laboratory scale and urea feed, pentoxide handling | Patent, facts only |
 | 9 | Anhui Xianrun for Chizhou Jushi Chemical, environmental impact report for 29,000 t/a of phosphorus flame retardants, public-comment version, about 2022, in Chinese: [PDF](https://qxb-img-osscache.qixin.com/qianlima/%E6%B1%A0%E5%B7%9E%E8%81%9A%E7%9F%B3%E5%8C%96%E5%AD%A6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%B9%B4%E4%BA%A72.9%E4%B8%87%E5%90%A8%E7%A3%B7%E7%B3%BB%E9%98%BB%E7%87%83%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89%E5%85%A8%E6%9C%AC%E5%85%AC%E7%A4%BA-%E8%81%9A%E7%9F%B3%E5%8C%96%E5%AD%A6%E5%B9%B4%E4%BA%A72.9%E4%B8%87%E5%90%A8%E7%A3%B7%E7%B3%BB%E9%98%BB%E7%87%83%E6%9D%90%E6%96%99%E9%A1%B9%E7%9B%AE%E5%85%AC%E7%A4%BA%E6%9C%AC.pdf). Recipe tables are left blank in this version | Planned scale, energy, emissions | Copyright, facts only |
 | 10 | Environmental impact report for 21,000 t/a of halogen-free flame retardants, Qingyuan Presafer, review draft, in Chinese: [PDF](http://www.qingcheng.gov.cn/qcqpostfile/uploadFiles/689ba7f05fcf11e78d18d89d6717eaf1.pdf) | Operating scale, feed use, electricity | Copyright, facts only |
 | 11 | Guangdong Jushi Chemical, [Annual Report 2025](https://pdf.dfcfw.com/pdf/H2_AN202604271821625549_1.pdf), in Chinese | Start-up of the Chizhou plant | Company copyright, facts only |
@@ -270,5 +336,6 @@ Page numbers are printed ones.
 | 14 | Bodewes Material Solutions, [Flame Retardants](https://www.materialsolutions.nl/flame-retardants/) | Page named in the issue | Company copyright, facts only |
 | 15 | US EPA, [Flame Retardants Used in Flexible Polyurethane Foam: An Alternatives Assessment Update](https://www.epa.gov/sites/default/files/2015-08/documents/ffr_final.pdf), 2015 | Product hazard | US government publication |
 | 16 | [Commission Regulation (EU) 2016/1017](https://eur-lex.europa.eu/eli/reg/2016/1017/oj), OJ L 166, 24 June 2016 | Insulation restriction | EU legal text, reuse with acknowledgement |
+| 17 | CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | Atomic weights for all molar masses | Facts only |
 
 **Not used:** the Ullmann and Kirk-Othmer articles named in the issue were not read and are discovery pointers only.
