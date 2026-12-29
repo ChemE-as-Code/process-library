@@ -3,7 +3,7 @@
 [Issue #878](https://github.com/ChemE-as-Code/process-library/issues/878) · P3 ·
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)
 
-**Recommendation: of the butanols, take merchant sec-butanol, made from raffinate-2 by the indirect (sulfuric acid) route, as the next reference case.** The library already produces the other three butanols. It also models sec-butanol by *direct* hydration, but only as an intermediate inside `butanone-1`. The acid route had a capacity of 105 kt/a at one named site (1, Table S.1, p. 4), and an open patent gives enough data to close its acid loop (2, 4:44 to 5:14).
+**Recommendation: of the butanols, take merchant sec-butanol, made from raffinate-2 by the indirect (sulfuric acid) route, as the next reference case.** The library already produces the other three butanols. It also models sec-butanol by *direct* hydration, but only as an intermediate inside `butanone-1`. The route screen below is restricted to the competing ways of making sec-butanol; routes to the other butanols were not screened. The acid route had a capacity of 105 kt/a at one named site (1, Table S.1, p. 4), and an open patent gives enough data to close its acid loop (2, 4:44 to 5:14).
 
 This is an unreviewed discovery brief, not a design. No process ID is selected or reserved. Calculation maturity and review are both **not assessed**.
 
@@ -20,22 +20,23 @@ Numbers in parentheses such as (1) point to the [sources](#sources). **ASSUMED**
 
 The patent example used below (2, 4:44 to 5:14) partly fills the gap that `butanone-1` recorded (its DESIGN.md, D-001): it balances the acid loop, but not the purification.
 
-## Routes and demonstrated scale
+## Competing sec-butanol routes and demonstrated scale
 
-| Route | Evidence of scale | Decision |
+**Scope of this screen: routes from n-butenes to sec-butanol only.** It compares the acid route with direct hydration on two kinds of catalyst. It does not screen routes to n-butanol, isobutanol or tert-butanol, including fermentation (acetone-butanol-ethanol or isobutanol) and synthesis from methanol or synthesis gas. Those are other products, and the library already covers each of them by one route (table above). No statement about their scale or merit is made here; a brief on an alternative route to one of them would need its own screen.
+
+| Route to sec-butanol | Evidence of scale | Decision |
 | --- | --- | --- |
-| **sec-Butanol, n-butenes with sulfuric acid** | Shell Pernis: 105 kt/a capacity, from raffinate-2 (1, Table S.1, p. 4). US producers in 1991: two butanone plants of 104 kt/a each, at Baton Rouge and Norco, running on sec-butanol (3, Table 4-1 and its note b, p. 4-2). The same report shows the hydration step with sulfuric acid (3, section 4.1.1, reaction 1, p. 4-5) | **Selected** |
-| sec-Butanol, direct hydration on resin | A patent example with 1.2 litres of resin (4, 3:45): 52.6 % gas conversion (4, 3:67–68), selectivity above 99 % (4, 4:16–17). A 1990 patent says the direct route was progressively replacing the acid route (5, 2:10–12). Plant capacity **OPEN** | Variant, reuse the step in `butanone-1` |
-| n-Butanol and isobutanol, oxo route | Not researched again here | Covered by `oxo-butanols-1` |
-| Isobutanol, fermentation | Gevo describes a development facility inside an ethanol and isobutanol plant at Luverne, Minnesota (6, opening paragraph); it completed the sale of the company Agri-Energy, LLC in November 2025 and reports keeping assets at the site (6, section "Minnesota Innovation Continues"). Sustained isobutanol output **OPEN** | Later variant |
-| n-Butanol, acetone-butanol-ethanol fermentation | **OPEN**, no eligible source read | Later variant |
-| Isobutanol from methanol or synthesis gas | **OPEN**, no eligible source read | Later variant |
+| **n-Butenes with sulfuric acid (indirect)** | **Industrial.** Shell Pernis: 105 kt/a capacity, from raffinate-2 (1, Table S.1, p. 4). US producers in 1991: two butanone plants of 104 kt/a each, at Baton Rouge and Norco, running on sec-butanol (3, Table 4-1 and its note b, p. 4-2). The same report shows the hydration step with sulfuric acid (3, section 4.1.1, reaction 1, p. 4-5). Idemitsu, which uses a competing route, calls the sulfuric acid method the one generally used (6, "Features" text) | **Selected** |
+| Direct hydration, dissolved heteropolyacid catalyst | **Industrial.** Idemitsu started a butanone plant with this step in September 1985 and separates the alcohol with supercritical butene (6, "Features" text). Its Tokuyama site lists one butanone unit of 40 kt/a (15, equipment list). That this is the 1985 plant is **ASSUMED**: neither page says so | Not selected: the sources read give no mass balance, and patents on this route were not searched in depth |
+| Direct hydration, acidic ion-exchange resin | **Bench data only in the sources read.** A patent example with 1.2 litres of resin (4, 3:45): 52.6 % gas conversion (4, 3:67–68), selectivity above 99 % (4, 4:16–17). Plant capacity **OPEN** | Variant, reuse the step in `butanone-1` |
 
-*Calculated*: 104 kt/a of butanone (3, Table 4-1, p. 4-2) needs at least 104 × 74.12 / 72.11 = 107 kt/a of sec-butanol (molar masses: 12, `MW`). Each US plant therefore implied a sec-butanol unit about the size of Pernis, 105 kt/a (1, Table S.1, p. 4).
+A 1990 patent says the direct route was progressively replacing the acid route (5, 2:10–12). The Idemitsu plant shows that direct hydration has run commercially, but the split of present capacity between the routes is **OPEN**.
 
-**Present-day operation is OPEN.** The scale evidence is historical: 1991 for the US plants (3, Table 4-1, p. 4-2), and for Pernis a 2020 report (1, p. 2) with production estimates for 2015 (1, Table 7, p. 27). The search listing of a trade-press article dated 25 March 2025 (7, listing title and date only) suggests that Shell has closed butanone production at Pernis. The article itself could not be opened, so this is unconfirmed, as is any effect on the sec-butanol unit.
+*Calculated*: 104 kt/a of butanone (3, Table 4-1, p. 4-2) needs at least 104 × 74.12 / 72.11 = 107 kt/a of sec-butanol (molar masses: 12, `MW`). Each US plant therefore implied a sec-butanol unit about the size of Pernis, 105 kt/a (1, Table S.1, p. 4). On the same basis the 40 kt/a unit at Tokuyama (15, equipment list) needs at least 40 × 74.12 / 72.11 = 41 kt/a.
 
-The direct route avoids the sulfation step (5, 2:12–20). It also makes less ether: 1–7 % by weight on resins, against 5–15 % with sulfuric acid (11, 1:31–36). This brief therefore does not claim that the acid route is better. It is selected because it is the documented industrial route that the library lacks.
+**Present-day operation of the acid route is OPEN.** Its scale evidence is historical: 1991 for the US plants (3, Table 4-1, p. 4-2), and for Pernis a 2020 report (1, p. 2) with production estimates for 2015 (1, Table 7, p. 27). The search listing of a trade-press article dated 25 March 2025 (7, listing title and date only) suggests that Shell has closed butanone production at Pernis. The article itself could not be opened, so this is unconfirmed, as is any effect on the sec-butanol unit.
+
+The direct route avoids the sulfation step (5, 2:12–20). Idemitsu names less corrosion, lower energy use and no acid treatment as its advantages (6, "Features" text), a producer's own claim without figures. It also makes less ether: 1–7 % by weight on resins, against 5–15 % with sulfuric acid (11, 1:31–36). This brief therefore does not claim that the acid route is better. It is selected because it is an industrial route that the library lacks and for which open data close the acid loop.
 
 ## Product, feed and functional unit
 
@@ -167,7 +168,7 @@ A design should therefore test 0.82–0.96 kg per kg of product (*calculated*: t
 5. Ether and C8 make, and the source of the 8.9 % butene gap in Example 2 (*calculated* in the acid loop check from 2, 4:47–48, 4:58–59 and 4:64–65).
 6. Acid make-up and purge.
 7. Water removal: vapour-liquid and liquid-liquid data for sec-butanol, water and ether, then column duties.
-8. A comparison on the same basis with the direct hydration step of `butanone-1`.
+8. A comparison on the same basis with the direct hydration step of `butanone-1`, and a search for an open mass balance of the heteropolyacid route.
 
 **Stop rule:** if items 1 and 7 cannot be sourced, extend `butanone-1` with a sold sec-butanol case instead of building this route.
 
@@ -182,7 +183,7 @@ US patent text is typically free of copyright unless the patent carries a notice
 | 3 | US EPA (1994), Locating and Estimating Air Emissions from Sources of Methyl Ethyl Ketone, EPA-454/R-93-046, [archived copy](https://web.archive.org/web/2020/https://www3.epa.gov/ttn/chief/le/mek_l%26e.pdf) | US plants in 1991, hydration step | US government publication; its capacities are attributed there to another source, not read here |
 | 4 | [US 4,476,333](https://patents.google.com/patent/US4476333A/en) (1984), Process for the continuous production of secondary butyl alcohol, Deutsche Texaco | Direct route, bench example | US patent |
 | 5 | [US 4,954,660](https://patents.google.com/patent/US4954660A/en) (1990), Process for the direct hydration of linear olefins | Drawbacks of the acid route, feed impurities | US patent |
-| 6 | Gevo, [Luverne facility page](https://gevo.com/facility/luverne-mn/), read 2026-12-29 | Existence and ownership of the facility only | Company page, no open licence; no values used |
+| 6 | Idemitsu Kosan, [MEK (methyl ethyl ketone)](https://www.idemitsu.com/en/business/ipc/products/mek.html), undated product page, read 2026-12-29 | Commercial direct hydration, its catalyst and start date; general use of the acid route | Company page, no open licence; facts only, restated |
 | 7 | ICIS, [article of 25 March 2025](https://www.icis.com/explore/resources/news/2025/03/25/11086994/shell-mulls-us-partnerships-europe-closures-for-chems-assets/), search listing only, article not read | Lead on the Pernis closure | Copyrighted; no values used |
 | 8 | ExxonMobil, [SBA sales specification](https://www.exxonmobilchemical.com/en/chemicals/webapi/dps/v1/datasheets/130000000363/1/en), and ASTM, [D1007](https://store.astm.org/d1007-11.html), search listings only, documents not read | Existence of a merchant grade | Copyrighted; no values used |
 | 9 | Staib, J.H. (1957), [US 2,809,927](https://patents.google.com/patent/US2809927A/en), Separation of sec-butyl ether from polymeric hydrocarbons, Esso | Crude composition, heads tower | US patent |
@@ -191,5 +192,6 @@ US patent text is typically free of copyright unless the patent carries a notice
 | 12 | Bell, C. and contributors, [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals), functions `MW` (by CAS number), `iapws95_saturation` and `iapws95_properties` (IAPWS-95; the underlying work was not read here) | Molar masses, enthalpy of evaporation of water | MIT |
 | 13 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), hazardous materials table, entry Butanols | Transport class | US government |
 | 14 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Exposure limit | US government |
+| 15 | Idemitsu Kosan, [Tokuyama Complex, equipment list](https://www.idemitsu.com/en/business/factory/tokuyama/ability/index.html), undated, read 2026-12-29 | Butanone unit capacity | Company page, no open licence; one fact used |
 
 The Ullmann and Kirk-Othmer entries named in the issue were not opened, and no value from them, from the issue's cross-reference or from a licensed database is used.
