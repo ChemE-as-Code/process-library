@@ -41,13 +41,16 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   des-cyano ester and a cyanohydrin-derived nitrile is **ASSUMED** here from their structures, since no source
   read states their origin. Either way the specification can be used to check a balance, not merely to describe
   the product.
-- **The patent record closes a balance at kilogram scale, and the residual is the reagent excess.** US 5,028,731
+- **The patent record gives a kilogram-scale balance that does not close against the weighed residue.** US 5,028,731
   Example 2 charges 1.505 mol of acid chloride and 1.462 mol of cyanohydrin and isolates 631.1 g of residue
   assaying 92.4% cypermethrin [5, 4:11–37]; the patent's Table of Experiments repeats it at **3.5 mol,
-  1,494.4 g of residue** [5, Table of Experiments, printed cols 5–6, run 11]. Scaled to a tonne, inputs less
-  outputs leave **0.1 kg/t**, and the
-  whole of the 64.4 kg/t gap between charge and product is the unreacted excess of the two reactants
-  ([the patent case](#the-patent-case-us-5028731-example-2)).
+  1,494.4 g of residue** [5, Table of Experiments, printed cols 5–6, run 11]. Two separate numbers must not be
+  confused. The first is arithmetic only: once the 64.4 kg/t gap between charge and product is *assigned* to the
+  unreacted excess of the two reactants — an **ASSUMED** allocation, since the example reports no by-product and
+  no recovery of either reagent — the input and output columns agree to **0.1 kg/t**, which is rounding. The
+  second is a real test against measurement: the non-volatile matter predicted by that allocation, 1,106.9 kg/t,
+  exceeds the **weighed** isolated residue of 1,082.3 kg/t by **24.6 kg/t (2.2%)**, and that discrepancy is
+  **unexplained** ([the patent case](#the-patent-case-us-5028731-example-2)).
 - **Energy is a complete blank.** No open source read here gives steam, power or cooling for any cypermethrin
   unit. The plant filings give only site-wide boilers shared across a dozen products [2, PDF pp. 24–25]. The
   distillation of **1.77 to 3.0 t of hexane per tonne of product** [2, 3] is the duty that matters and it is
