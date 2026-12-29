@@ -112,7 +112,18 @@ All values are *calculated*; rounded rows miss the totals by up to 0.001 kg. Per
 
 The total is **3.31 kg of water per kWh**, or 33,000 t/a at 10 GWh/a. Source [1] assumes that none is reused. A further 0.05 kg/kWh leaves with the mixing scrap.
 
-**NMP variant.** At the same 60% solids (**ASSUMED**; the solids of an NMP slurry of LFP are **OPEN**), the cathode dryer would evaporate 164.5 g of NMP per m² of coated side, 2.06 kg/kWh. A reusable share of 99.5% [1, SI Table A6] leaves 0.8 g/m², or 0.010 kg/kWh, to replace. That share is a model input, not a measured recovery. Whether the loss goes to air, water or still bottoms is **OPEN**.
+**NMP variant.** At the same 60% solids (**ASSUMED**; the solids of an NMP slurry of LFP are **OPEN**), the cathode dryer would evaporate 164.5 g of NMP per m² of coated side. The solvent balance per kWh of good cells is (*calculated*):
+
+| NMP stream | kg/kWh | Basis |
+| --- | ---: | --- |
+| Charged to the cathode mixer | 2.090 | 3.135 kg of solids × 40 / 60 |
+| Lost with mixing scrap | 0.031 | 1.5% of the charge, as wet slurry |
+| Evaporated in the dryer | 2.059 | The rest; coating scrap is **ASSUMED** to leave after the dryer |
+| Recovered from the dryer and reused | 2.048 | Reusable share of 99.5% [1, SI Table A6] |
+| Lost at the dryer and in recovery | 0.010 | The other 0.5%, or 0.8 g per m² of coated side |
+| **Fresh NMP make-up** | **0.042** | 0.0314 + 0.0103 |
+
+Make-up is about 420 t/a at 10 GWh/a, and **three quarters of it replaces solvent in the mixing scrap**, not dryer losses. We apply the 99.5% to the dryer exhaust only (**ASSUMED**). We take no credit for recovering NMP from the scrap slurry, because no source here describes that step; if it were added, make-up would fall towards 0.010 kg/kWh. The 99.5% is a model input, not a measured recovery. Whether the dryer and recovery loss goes to air, water or still bottoms is **OPEN**.
 
 ## Energy
 
@@ -171,7 +182,7 @@ Mixing is rated per litre, so it is left out. It should make up most of the rema
 | [Lithium recovery](794-lithium-recovery.md) | Upstream lithium for LFP and LiPF6. No direct feed |
 | [Natural graphite](779-natural-graphite.md) | Supplies concentrate only. Spheronising and coating for anodes are missing |
 | [Battery-grade manganese dioxide](1628-battery-grade-manganese-dioxide.md), [manganese sulfate](1629-manganese-sulfate.md) | Feeds for alkaline and NMC cells. Not used in an LFP cell |
-| `n-methyl-2-pyrrolidone-1` | Solvent make-up for the NMP variant |
+| `n-methyl-2-pyrrolidone-1` | Solvent make-up for the NMP variant, 0.042 kg/kWh |
 | `carbon-black-1`, [carboxymethylcellulose](719-carboxymethylcellulose.md) | Possible conductive additive and binder. Battery grades are not established |
 | [#1108 lithium-ion battery recycling](https://github.com/ChemE-as-Code/process-library/issues/1108) | Takes the scrap. Agree on the handover form: wet slurry, coated foil, dry cells, filled cells |
 | [#1063 lead](https://github.com/ChemE-as-Code/process-library/issues/1063), [#1608 secondary lead](https://github.com/ChemE-as-Code/process-library/issues/1608) | Belong to the lead-acid variant, including the grid shop described in #864 |
@@ -181,7 +192,7 @@ Mixing is rated per litre, so it is left out. It should make up most of the rema
 
 1. **Metered energy** by step for an LFP line, with electricity and heat separate and the yearly output stated.
 2. **Solvent route** used for LFP cathodes in current plants, with slurry solids for NMP.
-3. **NMP recovery**: measured rate, energy per kg and fate of the loss.
+3. **NMP recovery**: measured rate, energy per kg and fate of the loss, and whether plants recover solvent from mixing scrap.
 4. **Formation protocol**: cycles, time, temperature, energy recovered, gas made.
 5. **Scrap** by step from a plant in steady operation, and separately for start-up.
 6. **Can and lid**: material and mass for a current LFP cell.
