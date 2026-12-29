@@ -33,7 +33,9 @@ Propionaldehyde (propanal, C3H6O, CAS 123-38-6) is a merchant product: Perstorp 
 
 Perstorp names propionic acid first among its uses (3). Others are n-propanol and trimethylolethane (5). A propionaldehyde expansion in Texas was built to support a methyl methacrylate plant (6).
 
-**Reference grade: OPEN.** Minimum assay, water and acidity need a buyer's requirement or an openly licensed specification. The balance below is per kg of contained propionaldehyde, so it does not depend on the grade.
+**The reference product is liquid propionaldehyde at 99.0 wt%** (**ASSUMED**). This is a modelling choice, not a limit taken from a producer. No eligible source for a sales grade was found, so acceptance limits for assay, water and acidity stay **OPEN**.
+
+The other 1.0 wt% is modelled as 2-methyl-2-pentenal (0.84 wt%) and water (0.16 wt%), the two products of propionaldehyde condensing with itself (**ASSUMED**). A real product may hold other impurities. The balance below is per kg of this product, impurities included.
 
 ## Routes and demonstrated scale
 
@@ -61,7 +63,7 @@ These sources are copyrighted news and company pages, so the capacities they sta
 
 | Item | Basis | Status |
 | --- | --- | --- |
-| Functional unit | 1 kg of contained propionaldehyde, at the plant gate. Product assay **OPEN** | Choice made here |
+| Functional unit | 1 kg of product at 99.0 wt% propionaldehyde (990 g contained), at the plant gate | Choice made here; purity **ASSUMED** |
 | Capacity | **OPEN**. 100 kt/a is used below only to show supply quantities. It is the size a conceptual design took as a midscale n-propanol plant (14), not a reported propionaldehyde capacity | **ASSUMED** |
 | Ethylene | Taken as pure, from `ethylene-1` | **ASSUMED** |
 | Synthesis gas | H2 and CO at 1:1, free of inerts | Ratio as in (10, col. 31, ll. 41–42). (11) uses H2 to CO of about 1.03–1.04 (col. 26, ll. 15 and 38). Purity **ASSUMED** |
@@ -102,27 +104,34 @@ Example 2 of (1) gives the gas entering (col. 12, ll. 2–13) and leaving (ll. 3
 ### Assumptions
 
 - **Ethylene conversion over the whole plant: 95%.** This is the lower limit stated for two reactor stages with rhodium and triphenylphosphine (11, col. 26, ll. 53–54). Using it as the overall figure, with no credit for recycling the off-gas, is **ASSUMED**. The example describes a process without run data. Other statements are above 90% for the same type of catalyst (11, col. 26, ll. 22–23), above 98% for several stages with a phosphite ligand (11, col. 27, ll. 8–10 and 22), and above 99.0% of the reaction gases, not ethylene alone, for the water-soluble catalyst (10, col. 32, ll. 22–25).
-- **Selectivity: 99.4%** from the check above, with the rest going to ethane.
+- **Selectivity: 99.4%** from the check above, with the rest going to ethane. It counts the propionaldehyde formed in the reactor, before any of it condenses.
 - **Synthesis gas: 1.05 mol each of H2 and CO per mol of ethylene**. **ASSUMED**, inside the range 1.00–1.11 that follows from C2H4:CO:H2 = (0.9–1):1:1 in (10, col. 31, ll. 41–42). That process uses the water-soluble catalyst.
-- Heavies, propanol, dissolved gas in the product and distillation losses are set to zero. **ASSUMED**. (11) mentions some propanol without an amount.
+- **Impurities: 10.0 g per kg of product**, formed by 2 C3H6O → C6H10O + H2O and all left in the product. **ASSUMED**. Distillation would remove most 2-methyl-2-pentenal formed before it, so this stands for condensation in the product afterwards.
+- Heavies leaving as a separate stream, propanol, dissolved gas in the product and distillation losses are set to zero. **ASSUMED**. (11) mentions some propanol without an amount.
 
 ### Result
 
-Atomic masses are 12.011 (C), 1.008 (H) and 15.999 (O), which agree with (17) to within 0.01%. Per kg of propionaldehyde, or 1000 / 58.080 = 17.218 mol:
+Atomic masses are 12.011 (C), 1.008 (H) and 15.999 (O), which agree with (17) to within 0.01%. Per kg of product at 99.0 wt%:
 
+- Propionaldehyde in the product: 990.0 / 58.080 = 17.045 mol
+- Propionaldehyde condensed to impurities: 10.0 / 58.080 = 0.172 mol, giving 0.086 mol each of 2-methyl-2-pentenal and water
+- Propionaldehyde formed in the reactor: 17.045 + 0.172 = 17.218 mol (unrounded amounts)
 - Ethylene fed: 17.218 / (0.95 × 0.994) = 18.233 mol
 - Ethylene left over: 0.05 × 18.233 = 0.912 mol
 - Ethane formed: 18.233 × 0.95 × 0.006 = 0.104 mol
 - CO fed: 1.05 × 18.233 = 19.145 mol; left over: 19.145 − 17.218 = 1.927 mol
 - H2 fed: 19.145 mol; left over: 19.145 − 17.218 − 0.104 = 1.823 mol
 
-| Per kg of propionaldehyde | g | C, g | H, g | O, g |
+| Per kg of product at 99.0 wt% | g | C, g | H, g | O, g |
 | --- | ---: | ---: | ---: | ---: |
 | Ethylene | 511.5 | 438.0 | 73.5 | 0.0 |
 | Carbon monoxide | 536.2 | 229.9 | 0.0 | 306.3 |
 | Hydrogen | 38.6 | 0.0 | 38.6 | 0.0 |
 | **In** | **1,086.4** | **667.9** | **112.1** | **306.3** |
-| Propionaldehyde | 1,000.0 | 620.4 | 104.1 | 275.5 |
+| Product: propionaldehyde | 990.0 | 614.2 | 103.1 | 272.7 |
+| Product: 2-methyl-2-pentenal | 8.4 | 6.2 | 0.9 | 1.4 |
+| Product: water | 1.6 | 0.0 | 0.2 | 1.4 |
+| *Product, total* | *1,000.0* | *620.4* | *104.1* | *275.5* |
 | Off-gas: ethylene | 25.6 | 21.9 | 3.7 | 0.0 |
 | Off-gas: ethane | 3.1 | 2.5 | 0.6 | 0.0 |
 | Off-gas: carbon monoxide | 54.0 | 23.1 | 0.0 | 30.8 |
@@ -131,11 +140,15 @@ Atomic masses are 12.011 (C), 1.008 (H) and 15.999 (O), which agree with (17) to
 
 **Residual: 0.0 g in total and for each element** before rounding; printed rows can differ from the totals by 0.1 g. This shows that the arithmetic is consistent, not that a plant would perform this way.
 
-**Stoichiometric cross-check.** At full conversion and selectivity, 1 kg needs 483.0 g of ethylene, 482.3 g of CO and 34.7 g of H2, which add up to 1,000.0 g. The base case uses 5.9% more ethylene and 11.2% more of each synthesis gas component.
+**Effect of the impurity assumption.** The condensation pair contains the same elements as the propionaldehyde it came from, so feeds and off-gas do not depend on how much condenses. If the 10.0 g were instead water carried in with a feed, only 990.0 g of propionaldehyde would be formed. Ethylene, synthesis gas and off-gas would then all be 1.0% lower (ethylene 506.4 g) and 10.0 g of water would be added to the inputs. Between these two cases the feeds differ by 1%.
+
+**Stoichiometric cross-check.** At full conversion and selectivity, 1 kg of product needs 483.0 g of ethylene, 482.3 g of CO and 34.7 g of H2, which add up to 1,000.0 g. The base case uses 5.9% more ethylene and 11.2% more of each synthesis gas component.
 
 **The balance does not describe the loop in (1).** That gas holds 63.4% hydrogen and only 1.3% ethylene. Purging it until 5% of the ethylene fed is lost would also discard about 0.912 × 63.4 / 1.3 = 44 mol of hydrogen per kg of product, more than twice what the reaction uses. The purge must be sized from the inerts in the real feeds.
 
 ### Sensitivity
+
+All cases are per kg of product at 99.0 wt%, with the same impurities.
 
 | Case | Ethylene, g | CO, g | H2, g | Off-gas, g | Off-gas, MJ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -165,7 +178,7 @@ All formation enthalpies are for ideal gases at 298.15 K from the property table
 
 The lower heating value (LHV) of each off-gas component is the heat of complete combustion to CO2 and water vapour (*calculated*):
 
-| Component | LHV from the enthalpies above, kJ/mol | Off-gas, mol per kg | Energy, kJ per kg |
+| Component | LHV from the enthalpies above, kJ/mol | Off-gas, mol per kg of product | Energy, kJ per kg of product |
 | --- | --- | ---: | ---: |
 | Ethylene | 2 × 393.510 + 2 × 241.826 + 52.500 = 1,323.2 | 0.912 | 1,206 |
 | Ethane | 2 × 393.510 + 3 × 241.826 − 83.852 = 1,428.6 | 0.104 | 148 |
@@ -173,9 +186,9 @@ The lower heating value (LHV) of each off-gas component is the heat of complete 
 | Hydrogen | 241.826 | 1.823 | 441 |
 | **Total** | | | **2,341** |
 
-**The off-gas in the base case carries 2.3 MJ (LHV) per kg of propionaldehyde.** The last column uses unrounded amounts. Inerts and heavies are not included.
+**The off-gas in the base case carries 2.3 MJ (LHV) per kg of product.** The last column uses unrounded amounts. Inerts and heavies are not included.
 
-**Heat of reaction.** −186.000 − (52.500 − 110.535 + 0) = −128.0 kJ/mol, so the main reaction releases 17.218 × 128.0 = 2.2 MJ per kg of product with all species as gases at 25 °C (*calculated*). Ethane formation adds less than 0.02 MJ. Steam and power demand are **OPEN**.
+**Heat of reaction.** −186.000 − (52.500 − 110.535 + 0) = −128.0 kJ/mol, so the main reaction releases 17.218 × 128.0 = 2.2 MJ per kg of product with all species as gases at 25 °C (*calculated*). Ethane formation adds less than 0.02 MJ. The heat of condensing 0.172 mol to impurities is left out. Steam and power demand are **OPEN**.
 
 ### Catalyst
 
@@ -192,7 +205,7 @@ An inventory is not a consumption. Neither figure should be entered as an annual
 
 ## Supply chain
 
-| Need | At 100 kt/a (**ASSUMED**, illustration) | Library source |
+| Need | At 100 kt/a of 99.0 wt% product (**ASSUMED**, illustration) | Library source |
 | --- | --- | --- |
 | Ethylene | 51.1 kt/a | `ethylene-1`, 1,000 kt/a: about 5% |
 | Synthesis gas | 57.5 kt/a | No 1:1 gas in the library, see below |
@@ -219,7 +232,7 @@ This list is a starting point, not a hazard review.
 5. Rhodium and triphenylphosphine consumption, and catalyst life.
 6. Inerts in the ethylene and synthesis gas, which set the purge.
 7. Steam, power and cooling demand.
-8. Product grade: minimum assay, and maximum water and acidity.
+8. Product grade: a buyer's requirement or an openly licensed specification to confirm or replace the assumed 99.0 wt%, with the real impurities and the limits for water and acidity.
 9. Patent status, which was not analysed. (5), (7), (10) and (11) are recent enough to need a check.
 
 **Next step:** the owner of #1222 confirms the route and capacity, then draws a block flow diagram with the gas recycle, stripper and purge. `n-butyraldehyde-1` is the nearest template, but it uses a water-soluble catalyst and must split two isomers.
