@@ -200,7 +200,7 @@ on the recipe are checked, with the rules of the table above. OPEN means that a 
 | 40 % treated LCO | 574.9 / 424.9 | **fails density and heating value**, and CFPP before additive |
 | 20 % **raw** LCO | 776.1 / 223.7 | **fails sulfur**, even the 1,000 mg/kg of any light heating oil, and CFPP before additive |
 | 20 % treated LCO, 2 % raw gas oil | 763.2 / 217.0 treated LCO and 19.6 raw | no failure except CFPP before additive |
-| 20 % treated LCO, 10 % hydrotreated kerosene | 685.9 / 217.3 treated LCO and 96.7 kerosene | as above, but more properties OPEN |
+| 20 % treated LCO, 10 % hydrotreated kerosene | 686.3 / 217.4 treated LCO and 96.2 kerosene | no failure in the calculated properties. CFPP is OPEN even before additive, as are more properties |
 
 No case is shown to be saleable, because cloud point, flash point and lubricity are OPEN in all of them.
 
@@ -217,13 +217,13 @@ Properties with a calculated value (failures in bold):
 | 40 % LCO | **865.0** | 12.6 | **45.35** | 20 | 20 | 22 / 95 | 4.5 to 4.7 |
 | 20 % raw LCO | 854.4 | **1,055** | 45.48 | 77 | 67 | 19 / at least 94 | 4.7 to 4.9 |
 | 2 % raw gas oil | 847.1 | 34 | 45.63 | 20 | 22 | 21 / 94 | 4.7 to 4.9 |
-| 10 % kerosene | 845.9 | at most 9.4 | 45.65 | OPEN | OPEN | at most 29 / 95 | OPEN |
+| 10 % kerosene | 845.4 | at most 9.4 | 45.66 | OPEN | OPEN | at most 29 / at least 94 | OPEN |
 
 Properties that no case resolves:
 
-| Property | Limit | All nine cases |
+| Property | Limit | Outcome in the nine cases |
 | --- | --- | --- |
-| CFPP without flow improver, °C | −10 to −12 | **fails**: −5 as the worse component (ASSUMED), since each case contains treated straight-run oil |
+| CFPP without flow improver, °C | −10 to −12 | Eight cases without kerosene: **fails**, −5 as the worst component (ASSUMED), since each contains treated straight-run oil. Kerosene case: **OPEN**, no CFPP of the kerosene found |
 | CFPP with flow improver, °C | −10 to −12 | OPEN, response not measured |
 | Cloud point, °C | 3 | OPEN, no component data |
 | Flash point, °C | above 55 | OPEN, no component data. Raw oils keep the light ends below 150 °C and kerosene adds more, so those three cases need the check most |
@@ -241,11 +241,17 @@ Dye, marker and FAME do not depend on the recipe: dye and marker are dosed alike
   `refinery-distillation-1` it is 0.85 vol% (at an ASSUMED 832 kg/m³). A leak of raw feed into the treated tank therefore matters.
 - **Library diesel instead of the treated oil of [H]:** with the 9.9 mg/kg of `hydrotreating-1` and an ASSUMED 829 kg/m³, the blend has 12.7 mg/kg.
   That entry predicts neither density nor cold flow, so every other property of this variant is OPEN.
-- **Kerosene:** 817.9 kg/m³ and below 10 mg/kg, the hydrotreated sample of [L], p. 70, as in [brief 956](956-aviation-turbine-fuel-blending.md).
-  It is a means to improve the cold properties, but its lower flash point has to be checked first. The distillation entry uses the
-  range of the study's second sample, 176 to 287 °C (p. 71): all of it is distilled at 350 °C, and at 250 °C it is counted
-  as fully distilled, the worst case. The first sample freezes at −43.1 °C (p. 70), so it is not the worse component for the CFPP.
-  Its nitrogen, water and viscosity were not found and stay OPEN.
+- **Kerosene:** 813.1 kg/m³ and below 10 mg/kg, the hydrotreated kerosene of sample set 2 in [L], pp. 70–71, also listed in
+  [brief 956](956-aviation-turbine-fuel-blending.md). Set 2 is used because the study measured distillation curves for that set only.
+    - **Distilled at 350 °C:** the two gas oils contribute only 0.7 × 93 + 0.2 × 98 = 84.7 vol%, just below the 85 vol% minimum, so
+      **the result depends on the kerosene**. This sample boils from 176 to 287 °C (p. 71) and meets a minimum of 95 vol% at 340 °C
+      (Table 2, p. 72). It therefore adds at least 9.5 vol%, which gives at least 94 vol%. Any kerosene with at least 3 vol% distilled
+      at 350 °C would be enough, but the figure holds for this sample only.
+    - **Distilled at 250 °C:** the kerosene is counted as fully distilled, the worst case.
+    - **CFPP: OPEN.** The study gives a freezing point of −38.3 °C (p. 70) and no CFPP. The freezing point does not establish the CFPP,
+      so neither the kerosene nor this blend is compared with the limit. Kerosene is a means to improve the cold properties
+      of diesel ([L], p. 68), but the effect here has to be measured.
+    - **Flash point, nitrogen, water and viscosity:** not found, OPEN. A lower flash point is the first thing to check.
 
 ## Energy and vapour loss
 
@@ -336,7 +342,7 @@ reproduced.
 | **I** Ahlers and others, BASF, [US 8,642,521 B2](https://patentimages.storage.googleapis.com/b7/3e/07/b820fc30f37eb3/US8642521.pdf), 4 February 2014 | Col. 1, l. 50–53; col. 15, Examples d and e, Table 8 | US patent text, typically free of copyright under the USPTO terms. Facts only |
 | **J** Bowden and Erwin, Southwest Research Institute, [Investigation of sources, properties, and preparation of distillate test fuels](https://ntrs.nasa.gov/citations/19840005264), NASA CR-168227, 1983 | Appendix A, p. 55, viscosity and flash point indices | NASA record: public use permitted. Equations restated. Written for jet fuel, used here for gas oil |
 | **K** Cragoe, [Thermal properties of petroleum products](https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub97.pdf), NBS Miscellaneous Publication 97, 1929 | Table 20, p. 47 | US government publication |
-| **L** Kittel and Kadleček, [Synergy of blending hydrotreated and hydrocracked kerosene in the production of jet fuel](https://doi.org/10.35933/paliva.2022.02.01), Paliva 14 (2022) 2, 68–73 | p. 70, set 1, values as restated in brief 956; p. 71, distillation range of set 2 | CC BY 4.0 |
+| **L** Kittel and Kadleček, [Synergy of blending hydrotreated and hydrocracked kerosene in the production of jet fuel](https://doi.org/10.35933/paliva.2022.02.01), Paliva 14 (2022) 2, 68–73 | Hydrotreated kerosene of set 2: pp. 70–71, sulfur, freezing point, density and distillation range; Table 2, p. 72, distillation limits met. P. 68, use of kerosene in diesel | CC BY 4.0 |
 | **M** US EPA, [AP-42 Section 7.1, Liquid Storage Tanks](https://www.epa.gov/sites/default/files/2020-10/documents/ch07s01.pdf), October 2024 | Equation 1-24, p. 7.1-23; Equation 1-37, pp. 7.1-28 to 7.1-29; Table 7.1-2, p. 7.1-100 | US government document |
 | **N** DESNZ and DEFRA, [UK Government GHG conversion factors 2026](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026), revised flat file | "WTT- fuels", tonnes, ids 11_101_1013_15_1 and 11_101_1014_15_1 | Open Government Licence v3.0 |
 | **O** European Union, [Regulation (EC) No 1272/2008, consolidated 1 September 2025](http://publications.europa.eu/resource/celex/02008R1272-20250901) | Annex VI, Table 3, index numbers 649-224-00-6 and 649-225-00-1 | EU legal text, reuse under Decision 2011/833/EU |
