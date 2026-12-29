@@ -125,7 +125,7 @@ Values are per tonne of charcoal unless stated. The sources do not always say wh
 
 **Basis:** 1,000 kg dry charcoal. The yield is **33% of dry wood**. FAO gives about 33% at 13% volatile matter [F, 2.3]. Interpolating its Table 3 to 12% volatiles gives 34.0% for *E. saligna* and 32.6% for the 15-species mean (*calculated*).
 
-**ASSUMED:** charcoal has 90% carbon and 2.5% hydrogen. All wood ash stays in the charcoal, all wood nitrogen leaves as N₂, and no fines are lost. The gas burns completely in exactly the air it needs. Real burners use excess air.
+**ASSUMED:** charcoal has 90% carbon and 2.5% hydrogen. All wood ash stays in the charcoal, all wood nitrogen leaves as N₂, and no fines are lost. The gas burns completely in exactly the air it needs. Real burners use excess air. Dry air holds 23.15 wt% oxygen, a rounded value for which no source was consulted. The other 76.85 wt% is counted as nitrogen, argon included.
 
 - Dry wood: 1,000 / 0.33 = 3,030.3 kg. Its moisture: 3,030.3 × 0.20 / 0.80 = 757.6 kg.
 - Ash in charcoal: 3,030.3 × 0.00135 = 4.1 kg, or 0.4%. Fixed carbon at 12% volatiles is then 87.6%, inside the grade.
@@ -143,7 +143,7 @@ Values are per tonne of charcoal unless stated. The sources do not always say wh
 | --- | ---: | --- | ---: |
 | Dry wood | 3,030.3 | Dry charcoal | 1,000.0 |
 | Wood moisture | 757.6 | CO₂, biogenic | 2,031.9 |
-| Dry air (23.15 wt% O₂) | 5,839.2 | Water, from moisture and combustion | 2,104.7 |
+| Dry air (23.15 wt% O₂, **ASSUMED**) | 5,839.2 | Water, from moisture and combustion | 2,104.7 |
 | | | Nitrogen | 4,490.5 |
 | **Total** | **9,627.1** | **Total** | **9,627.1** |
 
@@ -163,10 +163,16 @@ In the reference case **61.9% of the wood carbon stays in the charcoal and 38.1%
 | **Reference:** 33% yield, wood 48% C, charcoal 90% C | 3,030 | 1,455 | 555 | 2,032 |
 | Retort pair, 35.7% yield | 2,800 | 1,344 | 444 | 1,627 |
 | Wood at 45.41% C | 3,030 | 1,376 | 476 | 1,744 |
-| Wood at 50% C | 3,030 | 1,515 | 615 | 2,254 |
-| Charcoal at 85% C | 3,030 | 1,455 | 605 | 2,215 |
-| Charcoal at 93% C | 3,030 | 1,455 | 525 | 1,922 |
+| Wood at 50% C (**ASSUMED**) | 3,030 | 1,515 | 615 | 2,254 |
+| Charcoal at 85% C (**ASSUMED**) | 3,030 | 1,455 | 605 | 2,215 |
+| Charcoal at 93% C (**ASSUMED**) | 3,030 | 1,455 | 525 | 1,922 |
 | Library estimate, 25% yield | 4,000 | 1,920 | 1,020 | 3,737 |
+
+Each case changes only the input it names. Where the inputs come from:
+
+- **Wood at 45.41% C** is the measured mean of the six clones [E, p. 4579].
+- **Wood at 50% C** is **ASSUMED** as a rounded upper case. It lies just above the 47.21–49.93% that the same paper cites for 15 other clones [E, p. 4579].
+- **Charcoal at 85% and 93% C** are both **ASSUMED**. They are test values below and above the reference 90%, which is itself assumed. They are not a measured range for this grade.
 
 **Batch kilns, for comparison.** Over eight kilns in Kenya and Brazil, wood carbon went on average 51% to charcoal, 27% to CO₂ and 13% to products of incomplete combustion [P]. The remaining 9% is not assigned in the abstract we read (*calculated*).
 
