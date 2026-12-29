@@ -7,10 +7,10 @@
 - **Product:** technical chlorosulfuric acid (chlorosulfonic acid, HSO3Cl, CAS 7790-94-5), a bulk liquid with at least 98.0 wt% HSO3Cl.
 - **Reference route:** sulfur trioxide is dissolved in circulating product acid and reacted with a small excess of dry hydrogen chloride gas at about 70 °C. The product is not distilled.
 - **Main result:** 1 t of product needs **0.685 t of SO3 and 0.327 t of HCl** at the 5% HCl excess of the plant run in (1). The reaction releases about **160 kWh/t** with liquid SO3, or 267 kWh/t with gaseous SO3 (*calculated*).
-- **Deployment:** the chemistry runs today at 150,000 t/a in one Chinese works (2). The reference reactor itself is documented in plant-scale equipment at about 1.7 t/h (1).
+- **Deployment:** one Chinese works has a unit with a **nameplate capacity of 150,000 t/a**, which its 2024 environmental report lists as in normal operation (2). That is evidence of operation in 2024, not of current production: actual throughput and operating status today are **OPEN**. The reference reactor itself is documented in plant-scale equipment at about 1.7 t/h (1).
 - **Recommendation:** worth a small process entry. No library process makes this acid, `p-toluenesulfonyl-chloride-1` buys it through an estimate, and both feeds already exist in the library.
 
-**Why this variant.** All current evidence uses the same reaction, SO3 + HCl → HSO3Cl. The variants differ in how gas and liquid meet and which reactant is in excess. The DuPont patent (1) is the only open source found that gives a plant-scale rate, HCl excess, temperature, circulation strength and product analyses together. The large Chinese plant has the better deployment evidence, but its public report withholds the process description, equipment and consumption figures as confidential.
+**Why this variant.** All plant evidence found uses the same reaction, SO3 + HCl → HSO3Cl. The variants differ in how gas and liquid meet and which reactant is in excess. The DuPont patent (1) is the only open source found that gives a plant-scale rate, HCl excess, temperature, circulation strength and product analyses together. The large Chinese plant has the better evidence of recent operation, but its public report withholds the process description, equipment and consumption figures as confidential.
 
 ## Boundary and product
 
@@ -50,7 +50,7 @@
 | Route | Evidence of scale | Use here |
 | --- | --- | --- |
 | **SO3 dissolved in product acid, HCl gas in slight excess, stirred reactor** | Continuous three-day run in plant-scale equipment at about 3,700 lb/h, or 1.68 t/h (1, col. 7–8, examples 1–18). Site and annual output not stated. | **Reference** |
-| **SO3 and HCl in a synthesis unit, then cooling and gas-liquid separation** | 150,000 t/a, accepted in 2018 and reported in normal operation in 2024 (2, tables 3.1.1-1 and 3.1.1-2). HCl comes from a neighbouring fluorochemical plant and SO3 from the site's sulfuric acid unit. Reactor type withheld. | Deployment evidence |
+| **SO3 and HCl in a synthesis unit, then cooling and gas-liquid separation** | Nameplate 150,000 t/a, accepted in 2018 and reported in normal operation in 2024 (2, tables 3.1.1-1 and 4.1.3-1). Actual output and status since then **OPEN**. HCl comes from a neighbouring fluorochemical plant and SO3 from the site's sulfuric acid unit. Reactor type withheld. | Deployment evidence |
 | **Gaseous SO3 boiled from oleum, HCl stripped from 31% hydrochloric acid and dried, synthesis tower** | Described as existing production in a 2017 company report (4, p. 15). No capacity for this product. | Variant; shows a feed route from aqueous acid |
 | **Gas mixing with 3–15 mol% SO3 excess in cooled pipes, then polishing with HCl in a packed tower** | Patent without rates or an example (5, p. 1–2). It accepts dilute gases, 2–95% SO3 and 15–95% HCl. Excess SO3 is recovered in 95–98% sulfuric acid. | Variant for contact gas |
 | **Two towers, hot then cold, with SO3 dissolved in product acid** | The patent says its flowsheet shows a commercial plant and uses converter gas with about 9% SO3 (6, p. 1). No rate. | Historical variant |
@@ -110,7 +110,7 @@ All flows are *calculated*. The totals agree because the flows are derived from 
 
 The vapour estimate is **ASSUMED** to be an ideal vent saturated at 70 °C and 1 atm. It uses the 45.8 kJ/mol heat of vaporisation in (12) as a constant. Starting from 1.1 mmHg at 25 °C gives 12 mmHg at 70 °C, and starting from the boiling point gives 35 mmHg; both anchors are from (11, table 2). A cooled vent condenser would lower the loss.
 
-**Measured stack at the 150,000 t/a plant (2, tables 3.3.1-1 and 3.3.1-3).** The gas passes a dechlorination tower and a caustic tower. On 29 August 2024 it was 1,195 m³/h (standard, dry) with 1.98 mg/m³ HCl and 2.94 mg/m³ sulfuric acid mist. SO2 was below the 3 mg/m³ detection limit. At an **ASSUMED** full load of 18.75 t/h this is 0.13 g HCl and 0.19 g mist per tonne. The load on that day is not reported, so a lower load would raise both figures. The wash liquor goes to wastewater treatment; its salt load is **OPEN**.
+**Measured stack at the plant of 150,000 t/a nameplate (2, tables 3.3.1-1 and 3.3.1-3).** The gas passes a dechlorination tower and a caustic tower. On 29 August 2024 it was 1,195 m³/h (standard, dry) with 1.98 mg/m³ HCl and 2.94 mg/m³ sulfuric acid mist. SO2 was below the 3 mg/m³ detection limit. At an **ASSUMED** full load of 18.75 t/h this is 0.13 g HCl and 0.19 g mist per tonne. The load on that day is not reported, so a lower load would raise both figures. The wash liquor goes to wastewater treatment; its salt load is **OPEN**.
 
 ### Heat of reaction
 
@@ -152,6 +152,7 @@ The consumer side may shrink. The company in (4) reports making p-toluenesulfony
 
 ## Open points
 
+- **OPEN:** actual throughput and current operating status of the 150,000 t/a plant. The report in (2) gives its capacity, its status and stack monitoring in 2024, but no output or load for this unit. One sentence there words the 150,000 t/a as output; the report's introduction and capacity tables give the same figure as capacity, so it is read as nameplate here.
 - **OPEN:** SO3 and HCl consumption, power and cooling water of an operating plant. The report in (2) removes them.
 - **OPEN:** vent flow, mist, inert gas and scrubber liquor of the reference reactor.
 - **OPEN:** free HCl in the product, and whether degassing is needed to meet 0.5 wt%.
@@ -168,7 +169,7 @@ The consumer side may shrink. The company in (4) reports making p-toluenesulfony
 US patents were read as page scans, and (7) as the EPO's published text in German. Chinese reports were read in Chinese. Facts are restated in our own words; unless noted, no open licence was established.
 
 1. [US 4,891,196](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4891196), DuPont, filed 1986. Columns 3–9, figure 1 and examples 1–18. Basis of the balance.
-2. [Environmental impact report, Zhejiang Juhua sulfuric acid works, liquid SO2 project](https://www.zjshjkj.com/uploadfile/upfiles/20241012134949670a0dfd0dc04.pdf), Zhejiang Environmental Technology, 2024, in Chinese. Sections 3.1 to 3.3, printed pages 52–58.
+2. [Environmental impact report, Zhejiang Juhua sulfuric acid works, liquid SO2 project](https://www.zjshjkj.com/uploadfile/upfiles/20241012134949670a0dfd0dc04.pdf), Zhejiang Environmental Technology, 2024, in Chinese. Sections 3.1 to 3.3, printed pages 52–58, and table 4.1.3-1, printed pages 71–72.
 3. [IS 7130:1994](https://law.resource.org/pub/in/bis/S02/is.7130.1994.pdf), Bureau of Indian Standards, table 1. Limits only. A third revision was in draft in 2025 and was not read.
 4. [Jiahua Energy, 2017 board report](http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2018/2018-3/2018-03-29/4165715.PDF), in Chinese, process descriptions on pages 15–16. The company's own account.
 5. [US 2,377,642](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2377642), Imperial Chemical Industries, 1945. Description.
