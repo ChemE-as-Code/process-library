@@ -27,10 +27,14 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   at **6,772 kg in = 6,772 kg out per MT** of technical cypermethrin, and a pre-feasibility report for Heranba
   Industries at Saykha [3] gives a second one at **6,580 kg in = 6,580 kg out per 1,000 kg**. Nothing comparable
   was found for any other insecticide active in this work.
-- **The plant bill is stoichiometrically consistent to 0.05 kg per tonne.** The three reactants of [2] exceed
-  the product and its sodium chloride co-product by **93.58 kg/t**, and the three reagent excesses computed from
-  the same bill come to **93.63 kg/t** (*calculated*). The cyanide excess and the peroxide charged to destroy it
-  also match within 35% ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
+- **The plant bill fits the reaction equation, but the assay of its tonne is OPEN and the fit depends on it.**
+  Neither filing states the active content of the "1,000 kg" it outputs [2, PDF p. 36; 3, PDF p. 165], so the
+  balance is worked twice: at a hypothetical 1,000 kg of contained active the excess reagents come to
+  **93.6 kg/t**, and at the declared minimum of 930 g/kg that is the functional unit here, **173.5 kg/t**
+  (*calculated*). The check that does **not** depend on the assay is the molar bill on the aldehyde:
+  **1.020 eq of acid chloride and 1.124 eq of cyanide per mol of aldehyde** at [2], 1.019 and 1.092 at [3], the
+  cyanide ratios sitting below the 1.2–1.6 window of [4, 3:1–4]
+  ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
 - **The published specification fingerprints the route.** WHO specification 332/TC caps **hexane at 6 g/kg**,
   **permethrin at 6 g/kg** and **m-phenoxyphenylacetonitrile at 13 g/kg** in the technical material [1,
   pp. 7–8]. The first is the reaction solvent of both plant filings [2, 3]; reading the other two as the
@@ -39,8 +43,9 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   the product.
 - **The patent record closes a balance at kilogram scale, and the residual is the reagent excess.** US 5,028,731
   Example 2 charges 1.505 mol of acid chloride and 1.462 mol of cyanohydrin and isolates 631.1 g of residue
-  assaying 92.4% cypermethrin [5, 4:11–37]; Table I of the same patent repeats it at **3.5 mol, 1,494.4 g of
-  residue** [5, Table I, cols 5–6, Ex. 11]. Scaled to a tonne, inputs less outputs leave **0.1 kg/t**, and the
+  assaying 92.4% cypermethrin [5, 4:11–37]; the patent's Table of Experiments repeats it at **3.5 mol,
+  1,494.4 g of residue** [5, Table of Experiments, printed cols 5–6, run 11]. Scaled to a tonne, inputs less
+  outputs leave **0.1 kg/t**, and the
   whole of the 64.4 kg/t gap between charge and product is the unreacted excess of the two reactants
   ([the patent case](#the-patent-case-us-5028731-example-2)).
 - **Energy is a complete blank.** No open source read here gives steam, power or cooling for any cypermethrin
@@ -57,7 +62,8 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   renewed the approval on **1 February 2022 to 31 January 2029**, as a candidate for substitution, at a purity
   of **920 g/kg** with **hexane capped at 5 g/kg** as an impurity of toxicological concern [18, Annex I and
   Annex II (2)]; and the named Indian site is permitted for **3,600 t/a** of cypermethrin alone
-  [2, Annexure-1].
+  [2, Annexure-1] — a permitted capacity in an application, not production anyone has measured; what either
+  Indian site actually makes is **OPEN**.
 
 ## Overlap check
 
@@ -79,16 +85,19 @@ imidacloprid, so the product selected here is free.
 
 ## Which active ingredient out of the class
 
-Six candidates were compared on three things the issue asks for: demonstrated scale, a named producing site,
-and whether the open record supports a per-tonne balance.
+Six candidates were compared on three things the issue asks for: scale, a named site, and whether the open
+record supports a per-tonne balance. **On scale the open record gives permitted or proposed capacity, never
+measured output**: every tonnage below comes from an application to an Indian environmental authority, so it is
+what a site is allowed or intends to make, not what it made. The one demonstrated-production figure in the
+table is the US national use of cypermethrin [7]; actual production at any named site is **OPEN**.
 
-| Candidate | Demonstrated scale and named site | Open-data availability | Decision |
+| Candidate | Permitted or proposed capacity, and named site | Open-data availability | Decision |
 | --- | --- | --- | --- |
-| **Cypermethrin** (52315-07-8) | **3,600 t/a** permitted at M/s Dhanuka Agritech Ltd, Plot D-3/1/A, Dahej-III, Bharuch [2, Annexure-1]; also listed at M/s Heranba Industries Ltd (Unit VI), GIDC Saykha, Vagra, Bharuch [3, §1.3]. US use ~1.0 million lb a.i./a; first registered 1984 by FMC; technical registrants FMC, Syngenta, United Phosphorus International, Valent BioSciences [7, PDF p. 10]. EU approval renewed to **31 January 2029** [18] | **Best.** Two closed plant balances [2, 3]; three patents with worked examples at 10 mmol to 3.5 mol [4, 5, 6]; a WHO specification whose impurity clauses name the solvent and the by-products [1]; an EU purity and impurity entry to check them against [18] | **Reference case.** |
-| Alpha-cypermethrin (65731-84-2) | 600 t/a at the same Dhanuka site [2, Annexure-1]; a raw-material bill and an epimerisation description at Heranba [3, §1.3, PDF p. 166] | Same chemistry with a cis-enriched acid chloride, plus a triethylamine epimerisation and a second crystallisation | **Variant**, not the reference: one more separation and an isomer loop. |
-| Permethrin (52645-53-1) | 1,200 t/a at the same Dhanuka site [2, Annexure-1], with its own closed balance at 6,485 kg/MT [2, PDF p. 38]. FAO 331/TC reference material is produced by Bilag Industries Pvt Ltd (India), specification proposed by Sumitomo Chemical Co. Ltd [10, p. 7 of 19] | Good: no cyanide at all, one bond formed, and the same acid chloride. Specification ≥ 950 g/kg with the cis:trans ratio in 30:70 to 50:50 [10, p. 5 of 19] | **Nearest variant.** Recorded in [routes](#the-reaction-and-its-variants) as the no-cyanide case. Not selected: smaller permitted tonnage at the one site with public numbers, and no impurity clause to check a balance against. |
-| Deltamethrin (52918-63-5) | Listed at Heranba Saykha [3, §1.3]; FAO/WHO publishes evaluation reports for TC from Bayer CropScience, Gharda, Heranba, ISAGRO, Rotam, Tagros, Jiangsu Yangnong and Sharda [11] | Worst of the four actives with plant data. The one plant bill carries entries that are not stoichiometrically possible as printed: 2.841 t of "cypermethric acid" per tonne of deltamethrin is **6.9 molar equivalents**, and 5.065 t of bromine is **16 times** the 316 kg of bromine bound in a tonne of product (both *calculated* from [3, §1.3] on a molar mass of 505.2 g/mol). There is no flowsheet to reconcile them against, and the solvent table reports only **75.9%** recovery of methylene dichloride [3, PDF p. 130]. Specification ≥ 985 g/kg [11] | **Not selected.** A balance built on it would not be defensible. |
-| Imidacloprid (138261-41-3) | **1,000 t/a** at M/s Coromandel International Ltd, Plot Z/103/G, SEZ-2, Dahej [9, PDF p. 7], with an annual raw-material bill for the product and for its nitro-imino-imidazolidine intermediate [9, PDF pp. 23–24]. FAO specification ≥ 970 g/kg, no relevant impurities [12] | Strong runner-up: the bill gives 831 kg CCMP, 822 kg NIM, 246 kg NaOH and 5,700 kg DMF per tonne [9], which matches the ratios of a granted process patent [13, 3:4–20] | **Not selected.** Its EU plant-protection approval **expired on 1 December 2020** after the applicants withdrew support for renewal [14, Annex (1), row 216], and the route needs a second reaction section for the imidazolidine from guanidine nitrate. Cypermethrin keeps an EU approval ([regulatory position](#regulatory-position)). |
+| **Cypermethrin** (52315-07-8) | **3,600 t/a permitted** (not measured output) at M/s Dhanuka Agritech Ltd, Plot D-3/1/A, Dahej-III, Bharuch [2, Annexure-1]; also listed at M/s Heranba Industries Ltd (Unit VI), GIDC Saykha, Vagra, Bharuch [3, §1.3]. US use, a measured national figure rather than a site capacity, ~1.0 million lb a.i./a; first registered 1984 by FMC; technical registrants FMC, Syngenta, United Phosphorus International, Valent BioSciences [7, PDF p. 10]. EU approval renewed to **31 January 2029** [18] | **Best.** Two closed plant balances [2, 3]; three patents with worked examples at 10 mmol to 3.5 mol [4, 5, 6]; a WHO specification whose impurity clauses name the solvent and the by-products [1]; an EU purity and impurity entry to check them against [18] | **Reference case.** |
+| Alpha-cypermethrin (65731-84-2) | 600 t/a permitted at the same Dhanuka site [2, Annexure-1]; a raw-material bill and an epimerisation description at Heranba [3, §1.3, PDF p. 166] | Same chemistry with a cis-enriched acid chloride, plus a triethylamine epimerisation and a second crystallisation | **Variant**, not the reference: one more separation and an isomer loop. |
+| Permethrin (52645-53-1) | 1,200 t/a permitted at the same Dhanuka site [2, Annexure-1], with its own closed balance at 6,485 kg/MT [2, PDF p. 38]. FAO 331/TC reference material is produced by Bilag Industries Pvt Ltd (India), specification proposed by Sumitomo Chemical Co. Ltd [10, p. 7 of 19] | Good: no cyanide at all, one bond formed, and the same acid chloride. Specification ≥ 950 g/kg with the cis:trans ratio in 30:70 to 50:50 [10, p. 5 of 19] | **Nearest variant.** Recorded in [routes](#the-reaction-and-its-variants) as the no-cyanide case. Not selected: smaller permitted tonnage at the one site with public numbers, and no impurity clause to check a balance against. |
+| Deltamethrin (52918-63-5) | No tonnage given; listed as a product at Heranba Saykha [3, §1.3]; FAO/WHO publishes evaluation reports for TC from Bayer CropScience, Gharda, Heranba, ISAGRO, Rotam, Tagros, Jiangsu Yangnong and Sharda [11] | Worst of the four actives with plant data. The one plant bill carries entries that are not stoichiometrically possible as printed: 2.841 t of "cypermethric acid" per tonne of deltamethrin is **6.9 molar equivalents**, and 5.065 t of bromine is **16 times** the 316 kg of bromine bound in a tonne of product (both *calculated* from [3, §1.3] on a molar mass of 505.2 g/mol). There is no flowsheet to reconcile them against, and the solvent table reports only **75.9%** recovery of methylene dichloride [3, PDF p. 130]. Specification ≥ 985 g/kg [11] | **Not selected.** A balance built on it would not be defensible. |
+| Imidacloprid (138261-41-3) | **1,000 t/a proposed** at M/s Coromandel International Ltd, Plot Z/103/G, SEZ-2, Dahej [9, PDF p. 7], with an annual raw-material bill for the product and for its nitro-imino-imidazolidine intermediate [9, PDF pp. 23–24]. FAO specification ≥ 970 g/kg, no relevant impurities [12] | Strong runner-up: the bill gives 831 kg CCMP, 822 kg NIM, 246 kg NaOH and 5,700 kg DMF per tonne [9], which matches the ratios of a granted process patent [13, 3:4–20] | **Not selected.** Its EU plant-protection approval **expired on 1 December 2020** after the applicants withdrew support for renewal [14, Annex (1), row 216], and the route needs a second reaction section for the imidazolidine from guanidine nitrate. Cypermethrin keeps an EU approval ([regulatory position](#regulatory-position)). |
 | Carbaryl (63-25-2) | — | — | **Excluded by rule.** Already the subject of [885-carbamates.md](885-carbamates.md); a product covered there may not be selected here. |
 
 **Why not a formulated insecticide.** Both plant filings read here stop at the technical material and drum it
@@ -120,9 +129,13 @@ considered relevant at **3 g/kg or above** and permethrin above 1 g/kg with 10 g
 limits being set at 6 g/kg in both cases [1].
 
 **Functional unit for a future model: 1 t of technical cypermethrin at the plant gate**, at the declared
-minimum of 930 g/kg active with the cis fraction inside the 40–60% band [1]. Both plant balances read here are
-already drawn per tonne of product [2, 3], so they can be used directly. Where this brief needs a contained-active
-basis (the patent case), it says so.
+minimum of 930 g/kg active with the cis fraction inside the 40–60% band [1], i.e. **930 kg of contained
+cypermethrin per tonne of saleable material**. Both plant balances read here are already drawn per tonne of
+product [2, 3], so their input and output masses can be used directly — but **neither filing states the assay
+of that tonne**, so the reaction extent behind them is not fixed by the sources. Wherever this brief needs the
+extent it therefore reports both the functional unit (930 kg contained) and a hypothetical pure-active tonne
+(1,000 kg contained), labels which is which, and leaves the plants' real assay **OPEN**. The patent case is on
+a contained-active basis throughout and says so.
 
 ## Proposed boundary
 
@@ -153,7 +166,10 @@ chloride plant.
           +----------+----------+           952 kg/t high-TDS
           |                     |           3,050 kg/t to ETP  [2]
    technical cypermethrin   recovered hexane
-      1,000 kg, drummed      1,566 kg/t recycled [2]
+   1,000 kg drummed [2];     1,566 kg/t recycled [2]
+   assay of that tonne
+   OPEN; >= 930 g/kg
+   to be saleable [1]
                                   + 158 kg/t distillation loss
                                   + 46 kg/t residue
 ```
@@ -179,7 +195,7 @@ same site scrubs evolved HCl into 390 kg/t of dilute acid [2, PDF p. 38].
 | --- | --- | --- |
 | **A. One pot, aldehyde + cyanide salt + acid chloride in a hydrocarbon with a surfactant or phase-transfer catalyst** | Both plants [2, 3]. Laboratory: 10 mmol aldehyde, 12 mmol NaCN, 20 mL n-heptane, water, optional catalyst; without catalyst the ester yield runs 49% at 3 h, 94% at 21 h and 99% at 44 h, and with 2 mol% of a non-ionic surfactant 62% at 1 h, 80% at 2 h and 99% at 18 h [6, 7:2–31] | **Reference case.** The only variant with plant balances. |
 | B. One pot in a water-miscible aprotic solvent with aqueous cyanide | NaCN 2.40 g (0.049 mol) in 50 mL of 1:1 water/THF at 15 °C; the aldehyde (7.00 g, 0.035 mol) and acid chloride (10.00 g, 0.042 mol) added together over 30 min; 2 h at 15 °C; three 40 mL dichloromethane extracts, a 2 N NaOH wash and four water washes to pH about 6; **13.9 g, 95.5% yield** [4, 3:52–66]. Envelope: cyanide:aldehyde 1.2–1.6, solvent:water 0.25–6, acyl halide:aldehyde 0.9–1.3, −20 to 60 °C [4, 3:1–19]. Solvent/water composition moves the yield from 7% to 98% [4, Table 1, 4:42–54] | Kept as the **solvent variant**: it is the cleanest small-scale yield in the record, but THF and dichloromethane are not what either plant uses. |
-| C. Two steps through the isolated cyanohydrin, no acid acceptor | Acid chloride solution refluxed in heptanes, cyanohydrin fed in, HCl expelled; 1.5 mol and 3.5 mol examples with weights and assays [5, 4:11–37; Table I, cols 5–6] | **The patent balance below.** Reaches kilogram scale, but needs a cyanohydrin plant and a vent for 87.6 kg/t of HCl (*calculated*). |
+| C. Two steps through the isolated cyanohydrin, no acid acceptor | Acid chloride solution refluxed in heptanes, cyanohydrin fed in, HCl expelled; 1.5 mol and 3.5 mol examples with weights and assays [5, 4:11–37; Table of Experiments, printed cols 5–6] | **The patent balance below.** Reaches kilogram scale, but needs a cyanohydrin plant and a vent for 87.6 kg/t of HCl (*calculated*). |
 | D. Esterification of 3-phenoxybenzyl **alcohol** (permethrin) | Same acid chloride, no cyanide; closed plant balance at 6,485 kg/MT, with evolved HCl scrubbed to 390 kg/t of dilute acid [2, PDF p. 38] | **Adjacent product**, see the [candidate table](#which-active-ingredient-out-of-the-class). |
 | E. Epimerisation to alpha-cypermethrin | High-cis cypermethrin plus triethylamine at 28 °C, filtration, acidification with dilute sulfuric acid in hexane, recrystallisation at 10 °C [3, PDF p. 166] | Variant, not modelled here. |
 | F. The route to the DV acid and its chloride | Ring-closure chemistry with charges and yields is published [15, cols 5–8], and one plant lists thionyl chloride for an acid chloride step [3, §1.3] | **Outside the boundary**; recorded so a later brief can pick it up. |
@@ -200,10 +216,21 @@ follows is laboratory operation with its printed locators.
 | Catalyst effect | No catalyst: 49% / 94% / 99% at 3 / 21 / 44 h. With 2 mol% non-ionic surfactant: 62% / 80% / 99% at 1 / 2 / 18 h | [6, Table I, 7:18–31] |
 | Two-step reflux run (1.5 mol) | 733.2 g of a 46.7% acid chloride solution (1.505 mol) + 175 mL mixed heptanes under nitrogen, heated to reflux; 354.1 g (1.462 mol) of 93% cyanohydrin added over 104 min; 1 h further reflux; quench with 375 mL of 10% sodium carbonate, 30 min; 375 mL water wash; solvent stripped under reduced pressure | [5, 4:11–27] |
 | Its result | Residue 631.1 g, 92.4% cypermethrin by LC, cis/trans 53.2/46.8, **yield 95.8%** on the cyanohydrin | [5, 4:27–37] |
-| Largest open example | 3.534 mol acid chloride, 3.506 mol cyanohydrin, heptanes 820 mL, **95–97 °C**, 139 min addition, 44 min hold, **1,494.4 g** residue at 92.8%, **95.0%** yield, cis/trans 52.1/47.9 | [5, Table I, cols 5–6, Ex. 11] |
+| Largest open example | 3.534 mol acid chloride, 3.506 mol cyanohydrin, heptanes 820 mL, **1,494.4 g** residue at 92.8%, **95.0%** yield, cis/trans 52.1/47.9. Its **temperature (a 95–97 °C entry) and its addition and hold times are OPEN** here: see the note below | [5, Table of Experiments, printed cols 5–6, run 11] |
 | Reaction end point | Completion is followed by the cessation of hydrogen chloride evolution; solvent chosen to reflux at about 75 to 115 °C | [5, 3:20–30] |
 | Work-up at plant scale | Layers separated; organic washed with soda ash solution and water to remove acidity; hexane distilled under vacuum; product drummed | [2, PDF p. 35] |
 | Cyanide destruction | Aqueous layer treated with hydrogen peroxide to decompose cyanide traces [2, PDF p. 35]; the second plant uses 8–10% sodium hypochlorite and states a target below 0.2 ppm [3, PDF p. 165] | [2], [3] |
+
+**Why run 11's conditions are marked OPEN.** The 3.5 mol run is reported only in the patent's unnumbered Table
+of Experiments, which is set across the printed columns 5 and 6 of the grant and — unlike the running text —
+**carries no printed line numbers**, so no column:line locator exists for any entry in it. This brief's rule is
+that a temperature or a time without a printed locator is **OPEN** rather than quoted, so the **95–97 °C** entry
+and the **139 min / 44 min** addition and hold times of that run are **not used** anywhere in this brief, and no
+design may be built on them. Masses, assays and yields from the same table are kept, cited to the table and its
+printed columns, because they are checkable against the worked Example 2 and against each other. The
+temperature statements this brief does rely on carry locators: reflux in a solvent boiling **about 75 to
+115 °C**, with the reaction followed by cessation of HCl evolution [5, 3:20–30], and the explicit statement
+that temperature is the only variable that appears at all critical [5, 3:18–24].
 
 ## Material balance per tonne of technical cypermethrin
 
@@ -224,46 +251,95 @@ filing's; the checks under the table are ours.
 | Sodium bicarbonate | 20 | | |
 | **Total** | **6,772** | **Total** | **6,772** |
 
-**Check 1 — the balance is stoichiometrically consistent.** For 1,000 kg of product the extent is
-1,000 / 416.298 = **2.4021 kmol** (*calculated*), which consumes 476.2 kg of aldehyde, 117.7 kg of sodium
-cyanide and 546.5 kg of acid chloride and releases 140.4 kg of sodium chloride. The three reactants charged
-(590 + 504 + 140 = 1,234 kg) exceed product plus salt (1,140.42 kg) by **93.58 kg**. Computed instead from the
-charges, the excesses are 0.1912 kmol of acid chloride (43.50 kg), 0.1405 kmol of aldehyde (27.85 kg) and
-0.4546 kmol of cyanide (22.28 kg), which sum to **93.63 kg** (*calculated*). The two routes to the same residual
-agree to **0.05 kg/t**, so the filing's reactant figures and the reaction equation are mutually consistent. In
-molar terms the bill runs at **1.080 eq of acid chloride, 1.058 eq of aldehyde and 1.189 eq of cyanide** per mol
-of product, i.e. **1.020 eq of acid chloride and 1.124 eq of cyanide per mol of aldehyde** (*calculated*). On
-the aldehyde basis the acyl halide ratio sits inside the 0.9–1.3 window of [4, 3:10–13] but **the cyanide ratio,
-1.12, is below that patent's 1.2–1.6 window** [4, 3:1–4]: the plant runs leaner on cyanide than the patent
-prescribes, which is consistent with it destroying the excess afterwards rather than carrying it.
+**The assay behind the filing's "1,000 kg" is OPEN, so every check below is run twice.** The output line of
+[2] reads "Technical cypermethrin 1,000 kg/MT" and the filing states no assay for that tonne [2, PDF p. 36];
+neither does [3]. Technical material sold to [1] contains **not less than 930 g/kg** of cypermethrin, and the
+specification's own basis records 5-batch mass balances of 990.6–995.9 g/kg for *another* manufacturer's
+material [1] — which bounds that manufacturer, not this plant. The two readings are therefore kept apart:
 
-**Check 2 — the peroxide matches the cyanide excess.** 42 kg of 50% hydrogen peroxide is 21 kg, or 0.617 kmol.
-Oxidising the 0.4546 kmol of excess cyanide to cyanate takes 0.4546 kmol, i.e. 15.5 kg of H2O2 (*calculated*),
-so the charge carries about 35% margin over the stoichiometric minimum. Nothing in [2] states the target
-residual cyanide; the second plant states < 0.2 ppm with hypochlorite instead [3, PDF p. 165].
+- **Case P (hypothetical, pure active).** The tonne is 1,000 kg of contained cypermethrin. This is an upper
+  bound on the reaction extent, not a reading of either filing.
+- **Case T (the functional unit of this brief).** The tonne is technical material at the declared minimum,
+  **930 kg of contained cypermethrin** [1, clause 2.2]. This is a lower bound.
 
-**Check 3 — chlorine closes.** The acid chloride brings 275.8 kg of chlorine per tonne; 170.3 kg leaves in the
-product, 85.2 kg in the sodium chloride and 20.3 kg in the unreacted acid chloride, summing to 275.8 kg
-(*calculated*).
+**The plant's actual assay is OPEN**, so the true extent lies between the two columns and so does every figure
+derived from it. Nothing below should be quoted without its case.
 
-**What the balance does not resolve.** The 93.6 kg/t of excess reagents is assigned to "unreacted" only because
-mass and stoichiometry permit it; **no source read here reports a by-product analysis, a mother-liquor
-composition or an organic load for either aqueous stream**, so the split between unreacted feed, hydrolysed acid
-(permethric acid), the des-cyano ester and tars is **OPEN**. The 46 kg/t "residue" is the only organic waste
-line in the filing and its composition is not stated.
+| Per tonne of product (*calculated*) | Case P — 1,000 kg contained | Case T — 930 kg contained |
+| --- | ---: | ---: |
+| Reaction extent | 2.4021 kmol | **2.2340 kmol** |
+| Aldehyde consumed | 476.2 kg | 442.8 kg |
+| Sodium cyanide consumed | 117.7 kg | 109.5 kg |
+| Acid chloride consumed | 546.5 kg | 508.3 kg |
+| Sodium chloride formed | 140.4 kg | 130.5 kg |
+| Excess acid chloride (590 kg charged) | 0.1912 kmol, 43.5 kg | 0.3593 kmol, 81.7 kg |
+| Excess aldehyde (504 kg charged) | 0.1405 kmol, 27.9 kg | 0.3086 kmol, 61.2 kg |
+| Excess sodium cyanide (140 kg charged) | 0.4546 kmol, 22.3 kg | **0.6227 kmol**, 30.5 kg |
+| Charge less product and salt | **93.6 kg** | **173.5 kg** |
+
+**Check 1 — what the residual arithmetic does and does not show.** Subtracting product and sodium chloride from
+the 1,234 kg of reactants charged, and summing the three reagent excesses computed from the same charges, give
+the same number in either case (to within 0.05 kg/t of rounding here). That agreement is **not** independent corroboration of the filing:
+for a single reaction with one extent the two expressions are the same equation rearranged — charge minus
+product minus salt *is identically* the sum of the excesses — so they agree for any extent whatever, and the
+agreement only confirms our own arithmetic and the molar masses. The filing is not validated by it.
+
+What *is* a check is the molar bill against the patent envelope, and the useful ratios are those **per mol of
+aldehyde**, because they are set by the charges alone and so do not move with the product assay: **1.020 eq of
+acid chloride and 1.124 eq of cyanide per mol of aldehyde** (*calculated*). On that basis the acyl halide ratio
+sits inside the 0.9–1.3 window of [4, 3:10–13] but **the cyanide ratio, 1.12, is below that patent's 1.2–1.6
+window** [4, 3:1–4]: the plant runs leaner on cyanide than the patent prescribes, which is consistent with it
+destroying the excess afterwards rather than carrying it. Ratios per mol of *product*, by contrast, depend
+entirely on which case is read — 1.080 / 1.058 / 1.189 eq of acid chloride, aldehyde and cyanide in Case P
+against 1.161 / 1.138 / 1.279 in Case T (*calculated*) — and are not comparable with a patent envelope that is
+written on the limiting reactant.
+
+**Check 2 — the peroxide charge brackets the two cases rather than confirming either.** 42 kg of 50% hydrogen
+peroxide is 21 kg of H2O2, or **0.6174 kmol**. Oxidation of cyanide to cyanate, CN⁻ + H2O2 → OCN⁻ + H2O,
+consumes one mol per mol. In **Case P** the nominal excess cyanide is 0.4546 kmol, needing 15.5 kg, so the
+charge would carry about **36% margin**; in **Case T** the excess is 0.6227 kmol, needing **21.2 kg**, i.e.
+about **1% more H2O2 than is charged** — no margin at all. A margin on the peroxide charge therefore exists
+only on the pure-active reading; at the functional unit there is none, so **no peroxide margin may be claimed**
+from these figures while the assay is unknown. Read the other way round, the charge equals the nominal excess
+exactly at an assay of **932 g/kg** (*calculated*). That is an arithmetic coincidence and **not a determination of the assay**: [2] states no
+target residual cyanide, no cyanide concentration in the liquor and no peroxide dosing basis, the same peroxide
+may serve other oxidisable matter, and a plant more plausibly doses against a measured liquor than against a
+nominal excess. The assay stays **OPEN**. The second plant uses 8–10% sodium hypochlorite instead and states a
+target below 0.2 ppm [3, PDF p. 165].
+
+**Check 3 — chlorine closes on either reading.** The acid chloride brings 275.8 kg of chlorine per tonne. In
+Case P, 170.3 kg leaves in the product, 85.2 kg in the sodium chloride and 20.3 kg in the unreacted acid
+chloride; in Case T, 158.4 kg, 79.2 kg and 38.2 kg. Both sum to 275.8 kg (*calculated*). This closes by
+construction for any extent — the element balance of the written equation — and is a check on the molar masses
+used here, not on the filing.
+
+**What the balance does not resolve.** The excess reagents — **93.6 kg/t in Case P, 173.5 kg/t in Case T** —
+are assigned to "unreacted" only because mass and stoichiometry permit it; **no source read here reports a
+by-product analysis, a mother-liquor composition or an organic load for either aqueous stream**, so the split
+between unreacted feed, hydrolysed acid (permethric acid), the des-cyano ester and tars is **OPEN**, as is how
+much of the residual is diluent in the sold tonne rather than unreacted feed at all. The 46 kg/t "residue" is
+the only organic waste line in the filing and its composition is not stated.
 
 **Second plant, same product, independent numbers** [3, PDF pp. 165–166], per 1,000 kg of cypermethrin:
 3-phenoxybenzaldehyde 500, acid chloride 585, sodium cyanide 135, n-hexane 3,000, catalyst 10, water for
 reaction 500, 4% soda ash solution 500, 2% acetic acid solution 500, 10% sodium hypochlorite solution 850 —
 against outputs of 1,000 product, 2,900 recovered hexane, 100 solvent loss and 2,580 detoxified aqueous layer to
-ETP, totalling **6,580 kg in and out**. The reactant ratios, **1.070 eq acid chloride, 1.050 eq aldehyde,
-1.147 eq cyanide** (*calculated*), are within 1–4% of the first plant's. Two filings, two sites, one recipe.
+ETP, totalling **6,580 kg in and out**. Its assay is unstated too, so the same two cases apply: the charge
+exceeds product plus salt by **79.6 kg/t** in Case P and **159.4 kg/t** in Case T (*calculated*). On the
+assay-independent aldehyde basis the recipe is **1.019 eq of acid chloride and 1.092 eq of cyanide per mol of
+aldehyde** (*calculated*), within 0.1% and 3% of the first plant's 1.020 and 1.124 — and its cyanide ratio is
+likewise below the 1.2–1.6 window of [4, 3:1–4]. Two filings, two sites, one recipe.
 
 ### The patent case: US 5,028,731 Example 2
 
 Basis: 1 t of **contained** cypermethrin, scaled from the example's own masses (631.1 g of residue at 92.4%
 = 583.14 g contained, factor 1,714.9) [5, 4:11–37]. The yield the patent states, 95.8% on the cyanohydrin,
-reproduces exactly from those masses (*calculated*), so the example is internally consistent.
+reproduces exactly from those masses (*calculated*), so the example is internally consistent. **This basis is
+not the functional unit**: a tonne here is 1,000 kg of contained active, whereas the functional unit is a tonne
+of technical material carrying 930 kg of it, so to put these figures on the functional unit every row must be
+multiplied by 0.930. Note also that the example's own residue assays **92.4%**, i.e. 924 g/kg, just **below the
+930 g/kg declared minimum** of [1, clause 2.2]; what further work-up would close that gap is not stated in [5]
+and is **OPEN**.
 
 | Input | kg/t | Output | kg/t |
 | --- | ---: | --- | ---: |
@@ -298,7 +374,7 @@ reference route has none.
 | n-Hexane recovered | 1,566 kg (88.5%) | 2,900 kg (96.7%) | Recovery fraction *calculated* from the balances; [3, PDF p. 130] states 96.7% directly |
 | n-Hexane net loss | **204 kg** (158 distillation + 46 residue) | **100 kg** | *calculated*; the two filings disagree by a factor of two and nothing read here explains it |
 | Phase-transfer catalyst | 6 kg | 10 kg (benzyltriethylammonium chloride, CAS 56-37-1) | No recovery is claimed in either |
-| Sodium cyanide | 140 kg | 135 kg | 1.19 / 1.15 eq per mol of product, 1.12 / 1.09 per mol of aldehyde (*calculated*) |
+| Sodium cyanide | 140 kg | 135 kg | **1.12 / 1.09 eq per mol of aldehyde** (*calculated*), the ratio that does not depend on the product assay. Per mol of *product* it is 1.19 / 1.15 only if the tonne is pure active, and 1.28 / 1.23 at the 930 g/kg functional unit |
 | Oxidant for cyanide | 42 kg of 50% H2O2 | 850 kg of 10% NaOCl | Different oxidants, same duty |
 | Alkali wash | 20 kg sodium bicarbonate | 500 kg of 4% soda ash | |
 | Acid wash | — | 500 kg of 2% acetic acid | Only the second plant washes with acid |
@@ -397,21 +473,29 @@ charges and yields [15] if one is wanted.
    the WHO specification at 6 g/kg [1]; the active content floors are 920 and 930 g/kg respectively. A stripping
    duty has to be set against the stricter pair, and no source read here reports the residual solvent actually
    achieved.
-2. **Fix the reaction conditions.** The plant filings give no temperature, time, pressure or hold for the
+2. **Pin down the assay of the plant tonne.** Both filings balance on "1,000 kg" of technical cypermethrin
+   without stating its active content [2, 3], and the reaction extent moves by 7% between a pure-active tonne
+   and the 930 g/kg functional unit — taking every reagent excess, the peroxide duty and the cyanate load with
+   it. Until a batch assay is sourced, a model must carry the assay as an explicit parameter and report results
+   as a range, not pick one end of it.
+3. **Fix the reaction conditions.** The plant filings give no temperature, time, pressure or hold for the
    one-pot reactor. A design built on the laboratory envelope of [4, 3:15–17] (−20 to 60 °C, preferably 40–50)
-   and the 2 h hold of [4, 3:52–66] would be using small-scale numbers at plant scale, and must say so.
-3. **Decide which hexane number is right.** 88.5% recovery [2] and 96.7% recovery [3] differ by a factor of two
+   and the 2 h hold of [4, 3:52–66] would be using small-scale numbers at plant scale, and must say so. The
+   temperatures and times printed in the Table of Experiments of [5] are **OPEN** here for want of a printed
+   locator and may not be used; the usable condition from that patent is the 75–115 °C reflux window with the
+   HCl end point [5, 3:20–30], and it belongs to variant C, not to the reference route.
+4. **Decide which hexane number is right.** 88.5% recovery [2] and 96.7% recovery [3] differ by a factor of two
    in make-up, 204 against 100 kg/t. That single number sets the VOC loss, the still duty and part of the cost.
-4. **Get an effluent analysis.** 4.0 t of aqueous waste per tonne of product [2] with no composition is the
+5. **Get an effluent analysis.** 4.0 t of aqueous waste per tonne of product [2] with no composition is the
    biggest gap: without it neither the detoxification step nor the evaporator can be sized, and no LCI row for
    water emissions can be written honestly.
-5. **Source the energy.** There is no steam, power or cooling figure for any cypermethrin unit in the open
+6. **Source the energy.** There is no steam, power or cooling figure for any cypermethrin unit in the open
    record. A Tier 1 inventory would have to mark every energy row **ASSUMED**.
-6. **Keep the cyanide question open until it is answered with evidence.** Whether the acid-chloride feed can
+7. **Keep the cyanide question open until it is answered with evidence.** Whether the acid-chloride feed can
    liberate hydrogen cyanide from the aqueous phase, and what the reactor headspace actually contains, is
    unsourced here. That is a HAZOP question with its own evidence, and nothing in this brief should be read as
    settling it.
-7. **Do not start a process folder on the strength of this brief alone.** It reserves no ID and claims no
+8. **Do not start a process folder on the strength of this brief alone.** It reserves no ID and claims no
    maturity; a person has to accept the product choice first.
 
 ## Open questions
@@ -423,13 +507,17 @@ charges and yields [15] if one is wanted.
 - **What are the plant reaction conditions?** **OPEN.** Neither filing gives one temperature or time for the
   cypermethrin reactor [2, 3].
 - **What is in the two aqueous streams and in the 46 kg/t residue?** **OPEN.** No analysis was found, so the
-  93.6 kg/t of excess reagents cannot be split between unreacted feed, hydrolysed acid, the des-cyano ester and
-  tars.
+  excess reagents — 93.6 kg/t if the tonne is pure active, 173.5 kg/t at the 930 g/kg functional unit — cannot
+  be split between unreacted feed, hydrolysed acid, the des-cyano ester and tars.
+- **What is the active content of the tonne each filing outputs?** **OPEN.** Neither [2] nor [3] states an
+  assay, and the 5-batch mass balances in the WHO specification basis are another manufacturer's material [1].
+  Until it is sourced, the reaction extent, every reagent excess and the peroxide margin are a range, not a
+  number ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
 - **Why do the two filings disagree on hexane recovery, and on whether an acetic acid wash is needed?** **OPEN.**
 - **Does the reference route meet the hexane clauses (5 g/kg in the EU [18], 6 g/kg at WHO [1]), and at what
   stripping duty?** **OPEN**: no source read here reports residual solvent in a stripped technical material.
 - **What cis:trans ratio does the reference route deliver?** The patent runs give 51–53% cis from a cis/trans
-  acid chloride [5, Table I], inside the 40–60% band of [1], but neither plant filing states the ratio of its
+  acid chloride [5, Table of Experiments, printed cols 5–6], inside the 40–60% band of [1], but neither plant filing states the ratio of its
   product or of its purchased acid chloride (**OPEN**).
 - **Is the Dhanuka or the Heranba figure a built plant or a permitted one?** Both documents are applications to
   an environmental authority stating permitted or proposed capacity, not measured output. Actual production at
@@ -447,7 +535,7 @@ charges and yields [15] if one is wanted.
 | [2] | M/s **Dhanuka Agritech Limited**, Plot No. D-3/1/A, Dahej-III, Tal. Vagra, Dist. Bharuch — *Additional Documents for Proposed Project for manufacturing of Technical grade pesticide*, filed on the MoEFCC/Parivesh environmental clearance portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/EC/17092021v0xrw130ms329971759ADD.pdf) | Annexure-1 product capacities (cypermethrin 300.00 TPM / 3,600.00 TPA; permethrin 100/1,200; alpha-cypermethrin 50/600), Annexure-4 raw-material quantities in TPM, Annexure-8 process description and the closed material balance in kg/MT for cypermethrin (PDF pp. 35–36) and permethrin (PDF p. 38), the site water and effluent scheme (PDF pp. 19–21), hazardous-waste routes (Annexure-6) and the site stack/boiler tables (PDF pp. 24–25) | Public filing on an Indian government portal, downloaded and read as text (the host serves an incomplete TLS chain). Facts and numbers used in our own form with page locators; no table, figure or passage reproduced. Capacity figures are **permitted or proposed**, not measured output. |
 | [3] | M/s **Heranba Industries Limited (Unit VI)**, Plot T-108/T-109, GIDC Saykha, Tal. Vagra, Dist. Bharuch — *Pre-Feasibility Report, Proposed Project for Pesticide*, filed on the same portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/tor/03_jun_2022_12175179014921353pfr.pdf) | §1.3 raw-material consumption in MT per MT of product for cypermethrin, alpha-cypermethrin and deltamethrin (PDF pp. 25–26); Annexure-3 process description, stoichiometry and the closed mass balance per 1,000 kg of cypermethrin (PDF pp. 165–166); the alpha-cypermethrin epimerisation description (PDF p. 166); the product-wise solvent consumption and recovery table (PDF p. 130) | As above. Note the document's own inconsistency: the solvent-recovery table is on a 1,000 MT/month basis while §1.3 computes on 500 MT/month, so only the ratios and the recovery percentages are used here. |
 | [4] | [US 4,299,776 A](https://patents.google.com/patent/US4299776A/en), "Preparation of esters", **FMC Corporation**, inventor C. E. Hatch III, appl. 162,479 filed 1980-06-24, granted 1981-11-10 | Process envelope (3:1–19), Example 1A(2) charges, conditions, washes and 95.5% isolated yield (3:52–66), and the solvent/temperature yield table (Table 1, 4:42–54) | Public patent document, read from the official facsimile; column and line numbers taken from the printed marginal numbering. Facts and numbers only, in our own form. No patent clearance or freedom to operate is implied or assessed. |
-| [5] | [US 5,028,731 A](https://patents.google.com/patent/US5028731A/en), "Preparation of mixtures of cypermethrin or cyfluthrin isomers enriched in more active species", **FMC Corporation**, inventor M. S. Glenn, appl. 438,657 filed 1989-11-17, granted 1991-07-02 | Reflux window and HCl end point (3:20–30); Example 2 charges, times, quench, wash and result (4:11–37); Table I run data including Example 11 (cols 5–6) | As above. |
+| [5] | [US 5,028,731 A](https://patents.google.com/patent/US5028731A/en), "Preparation of mixtures of cypermethrin or cyfluthrin isomers enriched in more active species", **FMC Corporation**, inventor M. S. Glenn, appl. 438,657 filed 1989-11-17, granted 1991-07-02 | Reflux window and HCl end point (3:20–30); the statement that temperature is the only near-critical variable (3:18–24); Example 2 charges, times, quench, wash and result (4:11–37); masses, assays and yields from the unnumbered Table of Experiments, printed cols 5–6, including run 11 — that table carries no printed line numbers, so its temperature and time entries are treated as **OPEN** and are not used | As above. |
 | [6] | [US 4,110,361 A](https://patents.google.com/patent/US4110361A/en), "Preparation of esters", **Shell Oil Company**, inventors R. A. Sheldon and J. A. Been, appl. 765,185 filed 1977-02-03, granted 1978-08-29 | Example I: the one-pot hydrocarbon charge (7:7–17) and the catalysed and uncatalysed yield-versus-time results (Table I, 7:18–31) | As above. |
 | [7] | US EPA, *Reregistration Eligibility Decision for Cypermethrin*, List B, Case No. 2130, 14 June 2006 (equivalent to EPA-HQ-OPP-2005-0293-0036), [PDF](https://archive.epa.gov/pesticides/reregistration/web/pdf/cypermethrin_red.pdf) | Date and case number (PDF pp. 2–3); first registration in 1984 by FMC, the four technical registrants, and the US use figures by sector (PDF pp. 10 and 14) | US federal government work, public domain. Read as the PDF EPA publishes. Use figures are pounds **applied**, not production. |
 | [8] | NIOSH *Pocket Guide to Chemical Hazards*: [Sodium cyanide](https://www.cdc.gov/niosh/npg/npgd0562.html) (143-33-9), [n-Hexane](https://www.cdc.gov/niosh/npg/npgd0322.html) (110-54-3), [Hydrogen cyanide](https://www.cdc.gov/niosh/npg/npgd0333.html) (74-90-8), pages last reviewed 30 October 2019 | Exposure limits, IDLH values, flash points and flammable limits, vapour pressures and the listed incompatibilities in [safety-relevant facts](#safety-relevant-facts) | US federal government work, public domain. Values read from the pages, not from memory. |
