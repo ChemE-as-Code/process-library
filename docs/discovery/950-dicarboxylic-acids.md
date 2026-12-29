@@ -4,7 +4,7 @@
 
 ## Answer
 
-Select **crystalline bio-based succinic acid** for the family gap. BioAmber documented commercial yeast fermentation of dextrose syrup at Sarnia (1). Roquette provides an independent market specification (2). Keep this at discovery priority P3 pending an isolated yield and recovery inventory. No existing process buys this acid.
+Select **crystalline bio-based succinic acid** for the family gap. Sarnia remains the historical reference because BioAmber documented the dextrose syrup feed, commercial yeast fermentation and plant design capacity (1). Production stopped in August 2018 after BioAmber filed for bankruptcy in May. An LCY company bought the assets in October 2018 and expected the plant to remain idle for several months (5, 6). Subsequent operation is OPEN. Roquette provides an independent market specification (2). Keep this at discovery priority P3 pending an isolated yield and recovery inventory. No existing process buys this acid.
 
 ## Boundary and product
 
@@ -21,7 +21,7 @@ Functional unit — **1 t dry crystals at the dryer outlet**, targeting white po
 
 | Route | Demonstration and limits |
 | --- | --- |
-| Sugar fermentation | BioAmber, Sarnia, Ontario, started commercial production in October 2015. The 2016 filing gives **30,000 t/year nameplate** (1). Actual annual output and present operation OPEN. Select for the documented feed, plant scale and bio-based grade target. |
+| Sugar fermentation | BioAmber, Sarnia, Ontario, started commercial production in October 2015. The 2016 Form 10-K expected full capacity only by 2018 (1). No evidence reviewed shows that output reached the **30,000 t/year nameplate**. BioAmber filed for bankruptcy in May 2018 and stopped production in August. LCY Biotechnology bought the assets in October, with an idle period expected (5, 6). Later operation OPEN. |
 | Maleic anhydride hydrogenation and hydration | Nippon Shokubai identifies industrial hydrogenation and dates its commercial acid launch to 1950 (3). That year dates the product only. Specific unit, nameplate and output OPEN. Fossil maleic feed would miss the renewable carbon target. |
 | Recovery from adipic acid manufacture | The library models a mixed purge. No dated demonstration of isolated saleable succinic acid from that stream established here. Scale OPEN, excluded. |
 
@@ -44,11 +44,15 @@ ASSUMED limiting case with complete conversion at the theoretical yield, complet
 
 **Closure residual** (*calculated*, inputs less outputs) = 889.94 + 186.34 − 1,000.00 − 76.28 = **0.00 kg/t** for this reaction alone. Net uptake cannot establish purchased gas demand or a carbon credit.
 
+**Laboratory comparison.** Van Heerden and Nicol report a final batch yield of 0.94 g succinic acid/g glucose (4). That implies about **1,064 kg glucose/t acid** (1,000 ÷ 0.94) before recovery losses. Sarnia’s yield remains OPEN.
+
 Whole-plant closure is OPEN. Syrup water, dilution and wash water, nutrients, air, gas losses, cell solids, side acids, dissolved product losses, condensate and wastewater are OPEN. Steam for concentration and drying, cooling duty and electricity are OPEN.
 
 No glycerol, pelargonic acid or caprylic acid arises in this reaction. No salt export is assumed. Neutralisation and re-acidification could send salts to the purge (OPEN quantity and treatment). Under the [system model](../system-model.md), retain single output if residues are wastes. If a salt or biomass is sold, first examine subdivision, then determine whether prices require economic or mass allocation of shared burdens.
 
 ## Library overlap
+
+[#1365](https://github.com/ChemE-as-Code/process-library/issues/1365) covers both succinic acid and succinic anhydride. Reuse this fermentation assessment for its acid candidate to avoid a duplicate process entry. Anhydride production lies outside this brief.
 
 Checked 2026-12-29 against the local tree, including discovery briefs.
 
@@ -64,6 +68,7 @@ A new entry would add a product but **close no current feed gap**.
 
 ## Open points
 
+- Verify whether succinic acid production resumed after the October 2018 sale and obtain measured annual output. The shutdown and planned idle period are documented (5, 6). Subsequent operating status and attainment of nameplate remain OPEN.
 - Obtain a matched syrup analysis, fermentation yield, broth concentration and isolated recovery for one commercial route.
 - Verify purification, salt formation, purge composition and utility measurements against that same boundary.
 - Identify a buyer such as a future polybutylene succinate process and confirm its impurity limits.
@@ -74,3 +79,5 @@ A new entry would add a product but **close no current feed gap**.
 2. [Roquette, BIOSUCCINIUM product brochure](https://www.roquette.com/-/media/documentation/biosuccinium/roquette-brochure-biosuccinium-general-enabling-sustainable-materials.pdf#page=4), grade and renewable carbon claim.
 3. [Nippon Shokubai, succinic acid](https://www.shokubai.co.jp/en/products/detail/succinic/), production chemistry and launch history.
 4. [Van Heerden and Nicol, Microbial Cell Factories 12, 80 (2013)](https://doi.org/10.1186/1475-2859-12-80), optimum overall stoichiometry and laboratory batches.
+5. [Biomass Magazine, LCY Chemical purchases BioAmber assets, Sarnia biorefinery](https://biomassmagazine.com/articles/lcy-chemical-purchases-bioamber-assets-sarnia-biorefinery-15729), bankruptcy and asset sale.
+6. [Bringing BioAmber back will take time, 9 November 2018](https://cknewstoday.ca/sarnia/news/2018/11/09/bringing-bioamber-back-will-take-time), Sarnia shutdown and restart expectations.
