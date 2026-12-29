@@ -13,7 +13,8 @@ about **1,018 kg of resin and additives**. About a fifth of what the extruder me
 of which is BOPP. A film maker's own site figures give about **2.2 kWh/kg** in total, against 3.5 kWh/kg in the library.
 Those figures also cover other film products, so a metered BOPP line is the main data gap.
 
-Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated*
+Numbers in brackets refer to the [source register](#source-register). For US patents, "col. 8:45–48" means column 8,
+lines 45 to 48 of the printed patent. **ASSUMED** marks our own choices, *calculated*
 marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric.
 
 ## Product
@@ -68,17 +69,18 @@ thickness follows from them. A model should therefore set output, speed and thic
 
 | Step | What happens | Reference value |
 | --- | --- | --- |
-| Melting | Pellets, masterbatch and returned scrap are melted. Side extruders feed the seal layers | Die at 240–250 °C [8]; 240 °C used |
+| Melting | Pellets, masterbatch and returned scrap are melted. Side extruders feed the seal layers | Die at 240–250 °C [8, p. 7, ¶ 0055]; 240 °C used |
 | Filtration | Screens hold back gels and dirt | 0.2% of the melt lost (**ASSUMED**) |
-| Casting | Melt sets on a chill roll | Roll at 90 °C [9, examples] |
-| Lengthwise stretching | Heated rolls run at rising speed | 4.6 times at 137 °C, then annealed at 126 °C [9, examples] |
-| Crosswise stretching and heat setting | Clips pull the web wide in an oven, then let it relax slightly | About 9 times; oven zones 140–175 °C [9, examples]; web taken to 165 °C (**ASSUMED**) |
-| Edge trimming | Thick edges held by the clips are cut off, chopped and returned | Up to 25% by weight of the material [10]; 15% **ASSUMED** |
-| Surface treatment | Corona or flame raises the surface energy for printing | 36–45 mN/m preferred [10]. Power **OPEN** |
+| Casting | Melt sets on a chill roll | Roll at 90 °C [9, Table 3 and col. 26:66–67] |
+| Lengthwise stretching | Heated rolls run at rising speed | 4.6 times at 137 °C, then annealed at 126 °C [9, Table 3 and col. 27:7–12] |
+| Crosswise stretching and heat setting | Clips pull the web wide in an oven, then let it relax slightly | About 9 times [9, Table 3, row TDO3, upper value]; oven zones 140–175 °C [9, col. 27:36–37]; web taken to 165 °C (**ASSUMED**) |
+| Edge trimming | Thick edges held by the clips are cut off, chopped and returned | Up to 25% by weight of the material [10, col. 1:36–37]; 15% **ASSUMED** |
+| Surface treatment | Corona or flame raises the surface energy for printing | 36–45 mN/m preferred [10, col. 8:7–9]. Power **OPEN** |
 | Winding and slitting | Mill rolls are cut to customer width | 7% lost to slitting, start-up, breaks and off-grade (**ASSUMED**) |
 | Scrap recovery | Slitting scrap is re-pelletised | 80% returned, 20% sold (**ASSUMED**) |
 
-The temperatures in [9] are from a pilot line that its authors describe as close to commercial lines.
+The settings from [9] are for the pilot line that made its examples IE1, IE2 and CE1. The patent describes that line as
+close to full-scale commercial lines [9, col. 26:31–36].
 
 ## Material balance
 
@@ -102,8 +104,8 @@ All values are *calculated* per 1,000 kg of slit film.
 shown. Vapours and dust are left out, since their amounts are **OPEN**.
 
 **The internal return is plausible.** It is 250.0 kg, or 19.7% of the extruder feed. A producer's patent prefers 5–40%
-recycled material and reports film made with about 22% [11]. That film was for capacitors, so this is not a check on
-packaging film.
+recycled material [11, col. 4:18–21] and reports film made with about 22% [11, Example 1, col. 12:21–23]. That film was
+for capacitors, so this is not a check on packaging film.
 
 ### Packaging
 
@@ -126,7 +128,7 @@ is outside the balance above, and the source does not say how often pallets are 
 | --- | ---: | ---: |
 | **Reference** | **1,018** | **1,268** |
 | Edge trim 10% | 1,017 | 1,197 |
-| Edge trim 25%, the upper limit in [10] | 1,018 | 1,437 |
+| Edge trim 25%, the upper limit in [10, col. 1:36–37] | 1,018 | 1,437 |
 | Slitting loss 3% | 1,009 | 1,215 |
 | Slitting loss 10% | 1,025 | 1,310 |
 | All slitting scrap exported | 1,078 | 1,268 |
@@ -149,8 +151,9 @@ is outside the balance above, and the source does not say how often pallets are 
 All duties are *calculated*: MJ = kJ/kg × mass / 1,000, and kWh = MJ / 3.6. The web is taken as uniform, although the
 edges are thicker.
 
-**Inputs.** The property data are those of [12], as coded in `processes/polypropylene-1/scripts/balance.py`. T is in K
-(°C + 273.15), and a mole is one C₃H₆ repeat unit.
+**Inputs.** The property data are those of [12], as coded in
+[`processes/polypropylene-1/scripts/balance.py`][pp1-balance]. T is in K (°C + 273.15), and a mole is one C₃H₆ repeat
+unit.
 
 | Input | Value | Basis |
 | --- | --- | --- |
@@ -159,7 +162,7 @@ edges are thicker.
 | Heat of fusion, fully crystalline, Δh_f | 6,940 J/mol | [12] |
 | Melting temperature, T_m | 460.7 K (187.5 °C) | [12], equilibrium value |
 | Crystallinity, w | 0.5 for pellets and web at every step | **ASSUMED** |
-| Molar mass of the repeat unit, M | 42.081 g/mol | `processes/polypropylene-1/process/materials.yaml` |
+| Molar mass of the repeat unit, M | 42.081 g/mol | [`processes/polypropylene-1/process/materials.yaml`][pp1-materials] |
 
 **Equations.** Integrating the heat capacities from T₁ to T₂ gives, in J/mol:
 
@@ -213,7 +216,8 @@ assurance.
 
 ### Comparison with the library
 
-The activity is `polypropylene-film-biaxially-oriented` in `lci/open/plastics-conversion.yaml`. This brief does not change it.
+The activity is `polypropylene-film-biaxially-oriented` in
+[`lci/open/plastics-conversion.yaml`][plastics-conversion.yaml]. This brief does not change it.
 
 | Per kg of film | Library | This brief | What the evidence says |
 | --- | ---: | ---: | --- |
@@ -225,13 +229,16 @@ The activity is `polypropylene-film-biaxially-oriented` in `lci/open/plastics-co
 
 **Three reasons to revisit the library value:**
 
-1. **The source is not specific to BOPP.** The 5,420 Btu/lb is the mean of three polypropylene films: biaxially oriented,
-   unoriented and microporous [13, Table A2-1, PDF p. 65]. The three separate values are not given there.
-2. **Fuel is counted as delivered heat.** The source gives energy used on site, but `heat-natural-gas-furnace` is
-   per MJ of heat delivered, at an assumed 87% efficiency. The library therefore burns 5.04 / 0.87 = 5.80 MJ of gas.
+1. **The source is not specific to BOPP.** The 5,420 Btu/lb is the mean of three polypropylene films: biaxially
+   oriented, unoriented and microporous [13, Table A2-1, PDF p. 65]. The three separate values are not given there.
+2. **Fuel is counted as delivered heat.** The source gives energy used on site, but `heat-natural-gas-furnace`
+   ([`lci/open/fuels-waste.yaml`][fuels-waste.yaml]) is per MJ of heat delivered, at a furnace efficiency of 87% that
+   the library marks **ASSUMED**. The library therefore burns 5.04 / 0.87 = 5.80 MJ of gas.
 3. **A supplier study points lower.** Brückner and envistra put plant energy at about 12% of 2.744 kg CO₂ per kg of BOPP
-   film [14], or 0.33 kg (*calculated*). The library's gas heat alone emits 5.04 × 0.0644 = 0.32 kg, which leaves almost
-   nothing for 2.1 kWh of electricity. The study's grid and full boundary are not published, so this is an indication only.
+   film [14], or 0.33 kg (*calculated*). Natural gas emits 0.20158 kg CO₂ per kWh of net calorific value [16], so
+   furnace heat at 87% efficiency carries 0.20158 / 3.6 / 0.87 = 0.0644 kg CO₂ per MJ delivered (*calculated*). The
+   library's gas heat alone then emits 5.04 × 0.0644 = 0.32 kg, which leaves almost nothing for 2.1 kWh of electricity.
+   The study's grid and full boundary are not published, so this is an indication only.
 
 **Not tested:** `polyethylene-film` and `pet-film`. The second borrows the same polypropylene figure, so points 1 and 2
 apply to it as well.
@@ -240,18 +247,19 @@ apply to it as well.
 
 | Interface | Use |
 | --- | --- |
-| `polypropylene-1` | Supplies homopolymer pellets for the core. **Suitability is not shown**, see below |
+| [`polypropylene-1`][polypropylene-1] | Supplies homopolymer pellets for the core. **Suitability is not shown**, see below |
 | Copolymer for the seal layers | No library producer. Using homopolymer instead is a simplification |
-| `masterbatch-colour` in `lci/open/polymers.yaml` | Poor match: it is half white pigment. Slip and antiblock masterbatch is **OPEN** |
-| `polyethylene-1`, `lldpe-1` | Feeds for blown film. Film suitability not checked |
-| `pet-1` | Feed for polyester film, but it is a bottle grade |
+| `masterbatch-colour` in [`lci/open/polymers.yaml`][polymers.yaml] | Poor match: it is half white pigment. Slip and antiblock masterbatch is **OPEN** |
+| [`polyethylene-1`][polyethylene-1], [`lldpe-1`][lldpe-1] | Feeds for blown film. Film suitability not checked |
+| [`pet-1`][pet-1] | Feed for polyester film, but it is a bottle grade |
 | [Tape brief](1685-pressure-sensitive-tapes.md) | Would use this film as backing, at 30.5 µm |
 
-**Does the `polypropylene-1` grade suit film?** The polymer type is right, but the key property is missing. Patents for
-BOPP resin prefer a melt flow rate of about 1–5 g/10 min [9], and `polypropylene-1` does not calculate one. Its assumed
-chain length of 1,500 units gives a number-average mass of 63 kg/mol. If the mass distribution is 5 (**ASSUMED**), the
-weight average is 316 kg/mol, inside the 150–400 kg/mol given for film resin in [10]. That is a consistency check on an
-assumed value, not proof.
+**Does the [`polypropylene-1`][polypropylene-1] grade suit film?** The polymer type is right, but the key property is
+missing. One patent for BOPP resin prefers a melt flow rate of 1.0–5.0 g/10 min at 230 °C [9, col. 8:45–48], and
+[`polypropylene-1`][polypropylene-1] does not calculate one. Its assumed chain length of 1,500 units
+([DESIGN.md][pp1-design], D-005) gives a number-average mass of 63 kg/mol. If the mass distribution is 5 (**ASSUMED**),
+the weight average is 316 kg/mol, inside the 150–400 kg/mol given for film resin in [10, col. 2:64–66]. That is a
+consistency check on an assumed value, not proof.
 
 Slit film is the only product. Exported scrap is treated as waste here; if it is sold,
 [system model §2](../system-model.md#2-multi-functionality) applies.
@@ -261,7 +269,7 @@ Slit film is the only product. Exported scrap is treated as waste here; if it is
 - **Fire.** Film, fluff and dust burn, and the oven and any hot-oil system add heat and fuel. Ignition data are **OPEN**.
 - **Static.** Fast winding and slitting charge the film. Unassessed.
 - **Machinery.** Roll nips, stretching clips, chopper and slitting knives, and film breaks at high speed. Unassessed.
-- **Hot surfaces and melt.** Melt at about 240 °C and oven air up to 175 °C.
+- **Hot surfaces and melt.** Melt at 240–250 °C [8, p. 7, ¶ 0055] and oven zones up to 175 °C [9, col. 27:36–37].
 - **Ozone.** Corona treatment in air forms ozone. The US workplace limit is 0.1 ppm over eight hours [15]. The amount
   released is **OPEN**.
 - **Fumes and oven exhaust.** Hot polymer and additives give off organic vapours. Amounts are **OPEN**.
@@ -269,11 +277,12 @@ Slit film is the only product. Exported scrap is treated as waste here; if it is
 
 ## Open points
 
-1. Metered electricity and fuel for one BOPP tenter line, split by extrusion, stretching, oven, chillers and scrap recovery.
+1. Metered electricity and fuel for one BOPP tenter line, split by extrusion, stretching, oven, chillers and scrap
+   recovery.
 2. Oven exhaust flow, temperature and heat recovery.
 3. Measured edge trim, slitting loss and exported scrap for thin packaging film.
 4. Seal-layer thickness and resin, and the slip and antiblock recipe.
-5. Melt flow rate of the `polypropylene-1` product.
+5. Melt flow rate of the [`polypropylene-1`][polypropylene-1] product.
 6. Output per line for the double-bubble route, and the film thickness, speed and output of a tenter line from one run.
 7. Vapour, dust and ozone emissions.
 
@@ -297,10 +306,11 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 9 | [US 9,637,602 B2](https://patents.google.com/patent/US9637602B2/en), BOPP film with improved stiffness/toughness balance | Line conditions, resin melt flow | Patent, facts only |
 | 10 | [US 5,716,570 A](https://patents.google.com/patent/US5716570A/en), Process for the production of polypropylene films | Edge trim, surface treatment, resin | Patent, facts only |
 | 11 | [US 8,980,144 B2](https://patents.google.com/patent/US8980144B2/en), Method for producing polypropylene films | Recycled share | Patent, facts only |
-| 12 | Gaur and Wunderlich, [Heat capacity of linear macromolecules, IV. Polypropylene](https://doi.org/10.1063/1.555650), 1981. Not read here; used through `polypropylene-1` | Heat of the film | Journal copyright, facts only |
+| 12 | Gaur and Wunderlich, [Heat capacity of linear macromolecules, IV. Polypropylene](https://doi.org/10.1063/1.555650), 1981. Not read here; used through [`polypropylene-1`][polypropylene-1] | Heat of the film | Journal copyright, facts only |
 | 13 | US Department of Energy, [Bandwidth Study, Plastics and Rubber Manufacturing, DOE/EE-1573](https://www.energy.gov/sites/prod/files/2017/12/f46/Plastics_and_rubber_bandwidth_study_2017.pdf), 2017, Tables 3-2 and A2-1 | Origin of the library's energy value | US government work |
 | 14 | Extrusion, [Using the recyclates reduces the carbon footprint substantially](https://extrusion-info.com/articles/4252), on a Brückner and envistra study | CO₂ cross-check | Publisher copyright, facts only. The 12% is stated per m² of film and includes packaging, transport and end of life |
 | 15 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Ozone limit | US regulation |
+| 16 | UK DESNZ and DEFRA, [Greenhouse gas reporting: conversion factors 2026](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026), [revised flat file](https://assets.publishing.service.gov.uk/media/6a6c9748862aaf18d9c62ac9/ghg-conversion-factors-2026-flat-format-revised.xlsx), sheet Factors by Category, id 1_100_1004_7_2: natural gas, kWh (Net CV), kg CO₂e of CO₂ per unit | CO₂ from furnace gas | Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
 
 **Not used:**
 
@@ -309,3 +319,14 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 - **Encyclopedias.** The Ullmann and Kirk-Othmer chapters are discovery pointers only. No value comes from them.
 - **An exergy study of a BOPP line** by Balta, Hepbasli and colleagues (*International Journal of Exergy*, 2009). We could
   not open the full text. It is a lead for open points 1 and 2.
+
+[fuels-waste.yaml]: https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/fuels-waste.yaml
+[lldpe-1]: https://github.com/ChemE-as-Code/process-library/tree/main/processes/lldpe-1
+[pet-1]: https://github.com/ChemE-as-Code/process-library/tree/main/processes/pet-1
+[plastics-conversion.yaml]: https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/plastics-conversion.yaml
+[polyethylene-1]: https://github.com/ChemE-as-Code/process-library/tree/main/processes/polyethylene-1
+[polymers.yaml]: https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/polymers.yaml
+[polypropylene-1]: https://github.com/ChemE-as-Code/process-library/tree/main/processes/polypropylene-1
+[pp1-balance]: https://github.com/ChemE-as-Code/process-library/blob/main/processes/polypropylene-1/scripts/balance.py
+[pp1-design]: https://github.com/ChemE-as-Code/process-library/blob/main/processes/polypropylene-1/DESIGN.md
+[pp1-materials]: https://github.com/ChemE-as-Code/process-library/blob/main/processes/polypropylene-1/process/materials.yaml
