@@ -14,7 +14,7 @@ different downstream treatments. ADM confirms commercial crushing and refining
 
 | Route or stage | Grade and material flows | Demonstrated scale and evidence |
 | --- | --- | --- |
-| Clean, partly dehull, condition and mechanically press | Clarification separates raw (crude) oil from fines. The press leaves oil-rich cake. | Large-scale oilseed practice [3, Processing]. Linseed trial on a Komet press [2, Oil expression]. Industrial press-only linseed recovery **OPEN**. |
+| Clean, partly dehull, condition and mechanically press | Clarification separates raw (crude) oil from fines. The press leaves oil-rich cake. | Large-scale oilseed practice [3, Processing]. Single-pass laboratory linseed trial using a laboratory rice polisher for dehulling and a Komet CA59G with a 30 mm screw at about 5–6 kg/h [2, Oil expression]. Industrial press-only linseed recovery **OPEN**. |
 | Prepress and extract flaked cake with hexane | Recover more crude oil and desolventise the meal. Recover solvent for reuse. | Large-scale oilseed route [3, Processing]. Linseed-specific plant evidence and yield **OPEN**. |
 | Water degumming | Remove hydrated gums. Degummed oil is an intermediate that can still contain free fatty acids. | Large-scale vegetable oil refining [3, Oil refining]. |
 | Alkali refining and bleaching | Neutralise free fatty acids with caustic, separate soapstock, wash, dry, contact with bleaching earth and filter. The filtrate is the selected refined grade. | Industrial refining of linseed [1]. Specific sequence **ASSUMED** from large-scale edible oil practice [3, Oil refining]. |
@@ -34,7 +34,17 @@ Steam, electricity, wash water, caustic and bleaching earth per tonne are
 **OPEN**. Hexane make-up is zero by route choice (**ASSUMED**). For the
 solvent alternative it is **OPEN**.
 
+**Non-linseed benchmarks** [9]. For integrated rapeseed or sunflower
+crushing and refining, EU indicative yearly averages are 0.45–1.05 MWh
+of energy and 0.15–0.75 m³ of wastewater discharged per tonne of oil.
+For solvent extraction of these seeds, the EU BAT-associated yearly
+average for hexane losses is 0.2–0.7 kg per tonne of seed processed.
+
 ## Seed balance per tonne of refined oil
+
+The single-pass laboratory trial [2] used a laboratory rice polisher for
+dehulling and a Komet CA59G with a 30 mm screw at about 5–6 kg/h.
+It provides no evidence of industrial performance.
 
 Mridula et al. [2, Results and discussion, Oil recovery] report oil contents
 of 52.14% for kernels and 39.91% for whole seed. Their best recovery was
@@ -58,7 +68,15 @@ masses remain **OPEN**.
 | Refining losses out, crude less refined oil | 20.41 |
 | Total out excluding internal transfer | 2,701.96 |
 
-All seed moisture and unrecovered oil stay in the cake (**ASSUMED**).
+**Unreconciled upper-end case (82.9% recovery).** All seed moisture and unrecovered oil stay in the cake (**ASSUMED**).
+The table implies about 210 kg of oil in 1,519 kg of dry cake
+(13.9% dry basis), below the 17.48–28.01% dry basis reported at 6.4%
+seed moisture [2, Results and discussion, Residual oil]. Holding the
+blend assay and refining retention fixed, even the lowest cake oil
+fraction gives a recovery of (0.48471 − 0.1748) / (0.48471 × (1 − 0.1748))
+= 77.5%, requiring about 2,891 kg of prepared seed per tonne of refined
+oil. Higher cake oil increases seed demand.
+
 The displayed precision shows closure only. The trial does not establish
 a commercial yield per tonne of harvested seed.
 
@@ -79,16 +97,18 @@ The choice is **OPEN** pending comparable gate prices.
 ## Source register
 
 1. [ADM, Linseed Oil](https://www.adm.com/en-us/products-services/industrial-biosolutions/products/linseed-oil/), introductory producer statement. Scale only.
-2. [Mridula, Barnwal and Singh, screw pressing of flaxseed](https://pmc.ncbi.nlm.nih.gov/articles/PMC4348300/), Material and methods (Oil expression and Oil recovery), Results and discussion (Oil recovery, discussion of Fig. 1), Conclusions.
+2. [Mridula, Barnwal and Singh, screw pressing of flaxseed](https://pmc.ncbi.nlm.nih.gov/articles/PMC4348300/), Material and methods (Oil expression and Oil recovery), Results and discussion (Oil recovery, discussion of Fig. 1, and Residual oil), Conclusions.
 3. [FAO, Fats and oils in human nutrition](https://www.fao.org/4/v4700e/v4700e0a.htm), chapter 5, Large-scale production, Processing and Oil refining, classical alkaline method.
 4. [US2317915A](https://patents.google.com/patent/US2317915A/en), description of continuous bodying in a kettle.
 5. [US2318009A](https://patents.google.com/patent/US2318009A/en), description of air blowing and prior varnish practice.
 6. [US3228777A](https://patents.google.com/patent/US3228777A/en), description discussing commercial boiled oil and alternative oils for emulsification.
 7. [Otabor et al., alkyd resin from blended oils](https://doi.org/10.1016/j.heliyon.2019.e01621), §2.2, Table 1.
 8. [Library system model](../system-model.md), §2, subdivision and WBCSD price rule.
+9. [Commission Implementing Decision (EU) 2019/2031](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019D2031), Annex §10, Tables 19 and 20 and the hexane loss limits.
 
 ## Open points
 
 - **OPEN** — Confirm buyer limits for acid value, iodine value, colour and residual gums before specifying the refining endpoint.
+- **OPEN** — Reconcile the 82.9% recovery with residual cake oil in [2] using paired measurements for the same blend, moisture and press temperature. Verify assay bases and how fines enter the recovery calculation.
 - **OPEN** — Obtain plant assays on a common moisture basis, dehulling yield, cake oil and moisture, and stage losses to replace the screening assumptions.
 - **OPEN** — Measure utility loads, wastewater and oil carried out with each residue. Confirm meal marketability and prices before allocation.
