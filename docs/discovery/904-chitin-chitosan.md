@@ -104,7 +104,7 @@ Atomic masses are from (12). The plant data are given per kg of chitin and scale
 
 ### What the plant reports
 
-| Flow | Per kg chitin (1, section 3.2) | Direct to deacetylation, per kg chitosan (1, section 3.2) | **Per t chitosan**, *calculated* |
+| Flow | Per kg chitin (1, section 3.2) | Chitosan step, per kg chitosan (1, section 3.2) | **Per t chitosan**, *calculated* |
 | --- | ---: | ---: | ---: |
 | Wet shell, 75% moisture | 33 kg | — | 46,200 kg |
 | Hydrochloric acid, 32% | 8 kg | — | 11,200 kg |
@@ -236,7 +236,7 @@ The basis of the acid figure is unclear. The carbon dioxide needs 1.49 kg of hyd
 
 Only the plant totals are sourced: 2,880 kWh of electricity and 31 GJ of wood per t of chitosan (1, section 3.2). The article lists the wood under the chitosan step alone. How the chitin is dried, or whether it is dried, is **OPEN**.
 
-**Drying check.** Water removed per t of product is 0.91 / (1 − *x*) − 0.09 − 0.91 t, where *x* is the cake moisture. The heat is the latent heat only, 2,256.5 kJ/kg at 101.325 kPa (12). No source gives *x*, so three values are **ASSUMED**. Heating the solids, air losses and boiler losses are left out.
+**Drying check.** Water removed per t of product is 0.91 / (1 − *x*) − 1 t, where *x* is the cake moisture. The heat is the latent heat only, 2,256.5 kJ/kg at 101.325 kPa (12). No source gives *x*, so three values are **ASSUMED**. Heating the solids, air losses and boiler losses are left out.
 
 | Cake moisture *x* (**ASSUMED**) | Chitosan dryer: water, t | Heat, GJ | Chitin dryer, 1.4 t at 10% moisture: heat, GJ |
 | ---: | ---: | ---: | ---: |
@@ -328,9 +328,9 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 6 | Arnold and others, [Enzymatic Modification of Native Chitin and Conversion to Specialty Chemical Products](https://doi.org/10.3390/md18020093), Marine Drugs 18 (2020) 93 | Sections 2 and 7 | CC BY 4.0 |
 | 7 | Groenendaal and others (Sioen Industries), [Biobased and/or biodegradable materials for the marine and maritime sector](https://www.vliz.be/imisdocs/publications/ocrd/359144.pdf#page=18), the report linked in the issue | Page 18 | Licence not established; qualitative statements only |
 | 8 | Paul and others, [Production of chitin and bioactive materials from Black tiger shrimp shell waste](https://doi.org/10.1007/s13205-014-0245-6), 3 Biotech (2014) | Methods and Table 1. Laboratory data | CC BY 4.0 |
-| 9 | [Production of chitosan from *Aspergillus niger* and quantitative evaluation of the process using adapted analytical tools](https://doi.org/10.1007/s12257-024-00124-3), Biotechnology and Bioprocess Engineering (2024) | Abstract and parts of the results. Laboratory data. The 2025 erratum was not read | CC BY 4.0 |
+| 9 | Krake and others, [Production of chitosan from *Aspergillus niger* and quantitative evaluation of the process using adapted analytical tools](https://doi.org/10.1007/s12257-024-00124-3), Biotechnology and Bioprocess Engineering (2024) | Abstract and parts of the results. Laboratory data. The 2025 erratum was not read | CC BY 4.0 |
 | 10 | Chibio Biotech, [company page](https://www.chibiotech.com/about/) | Archived copy | No open licence; one capacity claim cited as the company's own |
-| 11 | [Sustainable Design Approach for Modeling Bioprocesses from Laboratory toward Commercialization: Optimizing Chitosan Production](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8747652/), 2021 | Process description. Simulation, not a plant | CC BY 4.0 |
+| 11 | Meramo and others, [Sustainable Design Approach for Modeling Bioprocesses from Laboratory toward Commercialization: Optimizing Chitosan Production](https://doi.org/10.3390/polym14010025), Polymers 14 (2022) 25 | Process description. Simulation, not a plant | CC BY 4.0 |
 | 12 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Atomic masses; module `iapws` (IAPWS-95) for the latent heat of water. The IAPWS release was not read | MIT licence |
 | 13 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Sodium hydroxide, hydrogen chloride, carbon dioxide | US federal regulation |
 
