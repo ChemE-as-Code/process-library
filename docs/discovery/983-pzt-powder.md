@@ -25,7 +25,7 @@
 | Binder | 2.0% of the product, **ASSUMED**. A laboratory optimum for a related powder is also 2.0% (7, p. 3). Polyvinyl alcohol with polyethylene glycol is typical (8) |
 | Form | Hollow spheres of 50–150 µm (8) |
 | Functional unit | 1,000 kg of packed powder, dry basis: 980 kg oxides and 20 kg binder |
-| Proposed capacity | 100 t/a, **ASSUMED**, close to the powder capacity in (1). At 7,200 h/a this is 13.9 kg/h (*calculated*) |
+| Proposed capacity | 100 t/a, **ASSUMED**, close to the powder capacity in (1). **ASSUMED** 7,200 h/a, the planned calciner time of 300 days at 24 h (11, p. 16). That gives 13.9 kg/h (*calculated*) |
 | In | Lead oxide (PbO), zirconia, titania, niobium oxide, binder, purified water, electricity |
 | Out | Packed powder, lead-bearing dust and rejects, cleaned off-gas, wash water, used filters and packaging |
 | Inside | Weighing, wet milling, drying, calcining, second milling with binder, spray drying, sieving, packing, dust capture, water reuse |
@@ -61,7 +61,7 @@
 
 Mixed oxides win on evidence, simple feeds and the absence of solvents. The weakness is uneven composition: Sandia reports that oxide batches need testing and correction (14).
 
-Market reports put world output anywhere from tens of thousands to over 100,000 t/a. They disagree and show no method, so none is used.
+**World output is OPEN.** No source with a stated method was found, so no market figure is given.
 
 ## Reported operation
 
@@ -87,7 +87,7 @@ Market reports put world output anywhere from tens of thousands to over 100,000 
 
 Oxygen balances: 0.99 + 1.96 + 0.05 = 3.00. **No gas forms.** With red lead (Pb3O4) as the feed, oxygen would leave as gas.
 
-Atomic weights used: Pb 207.2, Zr 91.224, Ti 47.867, Nb 92.906, O 15.999. Formula mass: 324.837.
+Atomic weights are the abridged standard values (23): Pb 207.2, Zr 91.222, Ti 47.867, Nb 92.906, O 15.999. Formula mass: 324.836 (*calculated*).
 
 ### Loss assumptions
 
@@ -105,11 +105,11 @@ Only material that leaves the plant is counted. Fines returned to the mill are n
 2. Calcined powder made: 980 / 0.985 = 994.92 kg. Rejects: 14.92 kg.
 3. PbO in calcined powder: (975.12 × 0.68024 + 4.88) / 0.985 = 678.37 kg.
 4. PbO entering the calciner: 678.37 / 0.998 = 679.73 kg. Fume: 1.36 kg.
-5. PbO weighed in: 679.73 / 0.995 = 683.14 kg. The other oxides are divided by 0.985 and 0.995 only.
+5. PbO weighed in: 679.73 / 0.995 = 683.15 kg. The other oxides are divided by 0.985 and 0.995 only.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Lead oxide, PbO | 683.14 | Oxides in packed powder | 980.00 |
+| Lead oxide, PbO | 683.15 | Oxides in packed powder | 980.00 |
 | Zirconia, ZrO2 | 199.73 | Rejects and calcined dust | 14.92 |
 | Titania, TiO2 | 110.27 | Raw-mix dust and residue | 5.01 |
 | Niobium oxide, Nb2O5 | 8.14 | Lead oxide fume, before the filter | 1.36 |
@@ -148,7 +148,7 @@ The report lists feeds for 380 t/a of parts (11, p. 14). Three points do not hol
 | --- | ---: | --- |
 | Heat the oxides from 25 to 850 °C | 80 kWh | *calculated* lower limit, with 350 J/(kg K) for finished PZT ceramic (17) used for the raw mix (**ASSUMED**) |
 | Evaporate milling water, two passes at 0.6 kg/kg | 814 kWh | *calculated* lower limit for 1,200 kg of water at 2.44 MJ/kg (**ASSUMED** property value). The same ratio for the second pass is from the plan (11, p. 21) |
-| Kiln shell, crucible and exhaust losses | **OPEN** | Usually well above the heat in the charge itself |
+| Kiln shell, crucible and exhaust losses | **OPEN** | Not in the lower limit above |
 | Milling, fans, dryer losses | **OPEN** | |
 | **Plant demand** | **OPEN** | |
 
@@ -165,7 +165,21 @@ Two published totals are context only:
 
 **Dust and fume.** Weighing, dry transfer, sieving and packing need enclosure and extraction. The calciner needs closed crucibles and its own extraction. The filter design is **OPEN**.
 
-**Stack.** The Chinese permit report applies a limit of 0.1 mg/m³ for lead (11, p. 29). Its planned emission is about 9.5 g per tonne of parts (*calculated*). Against the 1.36 kg of fume here, a filter would have to catch 99.3%. The report itself assumes 90% (p. 32). Measured plant emissions are **OPEN**.
+**Stack limit.** The permit report applies the Chinese ceramics standard: 0.1 mg/m³ for lead and its compounds in kiln exhaust (11, p. 29; 24, table 5, p. 7). The standard's test method measures lead, so the limit is read here as **mg of lead (Pb), not lead oxide**. All figures below are elemental lead. The fume of 1.36 kg PbO is 1.262 kg Pb per tonne of powder.
+
+**Illustrative capture, not a design value.** The plan's 0.0036 t/a is the limit times 5,000 m³/h and 7,200 h/a (11, pp. 32–33). Read as lead, that is 9.5 g Pb per tonne of parts. The report's lead balance books the same number as PbO, which mixes the two. Setting 9.5 g against the 1,262 g here gives a capture of 99.2% (*calculated*). It compares two plants, a permit ceiling and an **ASSUMED** fume rate, so it shows scale only.
+
+**Required efficiency depends on the exhaust volume.** The limit is a concentration, so the efficiency needed to meet it is:
+
+required efficiency = 1 − (0.1 mg/m³ × exhaust in m³ per tonne) / 1,262,000 mg Pb per tonne
+
+| Exhaust case | m³ per tonne | Lead allowed, g/t | Required efficiency |
+| --- | ---: | ---: | ---: |
+| Planned flow and output: 5,000 m³/h, 7,200 h/a, 380 t/a | 94,737 | 9.5 | 99.2% |
+| Same flow and hours at 100 t/a | 360,000 | 36.0 | 97.1% |
+| This plant | **OPEN** | **OPEN** | **OPEN** |
+
+The first row matches the illustration because the planned emission was itself set from the limit. Both flows are **ASSUMED** to be dry gas at standard conditions and at the reference oxygen content of 18% (11, p. 29). More air lowers the required percentage only by dilution. It does not cut the lead released, and correction to the reference oxygen content removes the benefit of added air. The report assumes 90% capture (11, p. 32), but its inlet load is not measured. Other lead dust drawn into the same filter would raise the requirement. Measured plant emissions are **OPEN**.
 
 **Waste.** The balance gives about 21 kg of lead-bearing solids per tonne. Used filters, crucibles, wipes, clothing and packaging come on top and are **OPEN**. The permit report sends its grinding sludge to a licensed hazardous-waste contractor (11, p. 46). Water from milling and washing carries lead and needs a closed loop or treatment.
 
@@ -201,7 +215,7 @@ Checked against `processes/`, `coverage.yaml`, `chemicals/chemicals.yaml` and `l
 ## Open points and priority
 
 - **OPEN:** plant yield, rejects and how much is recycled.
-- **OPEN:** measured lead loss from a production calciner, and filter performance.
+- **OPEN:** measured lead loss from a production calciner, exhaust volume and filter performance.
 - **OPEN:** kiln type, load and energy; dryer energy and slurry solids.
 - **OPEN:** feed purity, binder recipe and lead excess of a commercial grade.
 - **OPEN:** actual output of any powder plant, and whether the plant announced in 2010 operates.
@@ -211,7 +225,7 @@ Checked against `processes/`, `coverage.yaml`, `chemicals/chemicals.yaml` and `l
 
 ## Source register
 
-Facts are restated in our own words. Unless noted, no open licence was established for a source, and nothing is reproduced from it. The Chinese and German sources were read in the original.
+Facts are restated in our own words. Unless noted, no open licence was established for a source, and nothing is reproduced from it. Chinese and German sources were read in the original.
 
 1. [Piezo-Kinetics announces major powder manufacturing expansion](https://www.pharmaceuticalonline.com/doc/piezo-kinetics-announces-powder-manufacturing-expansion-0001), Pharmaceutical Online, 1 May 2013. Powder capacity. Company statement.
 2. [Commission Delegated Directive (EU) 2025/2363](http://data.europa.eu/eli/dir_del/2025/2363/oj), Official Journal, 21 November 2025. Annex, points 1 and 2. EU legal text, reuse with acknowledgement.
@@ -235,4 +249,6 @@ Facts are restated in our own words. Unless noted, no open licence was establish
 20. [Data sheet on lead titanium zirconium oxide](https://www.reach.baden-wuerttemberg.de/documents/11233/367355/Bleititanzirkonoxid_12626812.pdf/a6b8bb02-7330-4f5b-83d9-4a3d0e719712), LUBW, Baden-Württemberg, 24 May 2018. P. 2, REACH Article 57(c).
 21. [Directive 2011/65/EU](http://data.europa.eu/eli/dir/2011/65/oj). Article 5(5) and Annex II. EU legal text, reuse with acknowledgement.
 22. [Lead-free piezoceramic materials](https://www.pi-usa.us/fileadmin/user_upload/pi_ceramic/files/brochure_BRO/PI-Ceramic-BRO-Lead-Free-Piezoceramic-Materials.pdf), PI Ceramic, 2026. PDF pp. 2, 4 and 5. Company brochure.
-23. Ullmann's [Ferroelectrics](https://doi.org/10.1002/14356007.a10_309.pub2) and [Ceramics, Electronic](https://doi.org/10.1002/14356007.a06_079.pub2), and [Kirk-Othmer](https://doi.org/10.1002/0471238961): licensed discovery pointers only. Not consulted for this brief, and no value taken from them. The encyclopedia scan linked in the issue was not used.
+23. [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), IUPAC Commission on Isotopic Abundances and Atomic Weights, read 29 December 2026. Entries O, Ti, Zr, Nb and Pb.
+24. [GB 25464-2010](https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/swrwpfbz/201010/W020130128405783043250.pdf), Chinese emission standard for the ceramics industry, Ministry of Environmental Protection, 2010. Table 5, p. 7, for the lead limit, and the list of test methods (HJ 538-2009, lead in stack gas). Its 2014 amendment was not read; the 18% oxygen reference is taken from (11).
+25. Ullmann's [Ferroelectrics](https://doi.org/10.1002/14356007.a10_309.pub2) and [Ceramics, Electronic](https://doi.org/10.1002/14356007.a06_079.pub2), and [Kirk-Othmer](https://doi.org/10.1002/0471238961): licensed discovery pointers only. Not consulted for this brief, and no value taken from them. The encyclopedia scan linked in the issue was not used.
