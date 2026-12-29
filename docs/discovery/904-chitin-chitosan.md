@@ -132,7 +132,7 @@ The acid is 32% solution. A reader who takes the 8 kg as pure hydrogen chloride 
 
 The residual is open. It would hold fat, other minerals and lost chitin. If the chitin holds 10% moisture (**ASSUMED**), the residual is 669 kg, or 5.8%.
 
-**Check on the protein.** The sludge is 5,600 / 7,392 = 76% of the protein. That agrees with the 75% protein recovery that (1, section 3.3) states for this plant, so the two figures are consistent. The other 1,792 kg goes to the effluent.
+**Protein split.** (1, section 3.3) gives 75% protein recovery for this plant. Applied to the 7,392 kg above, 5,544 kg is recovered in the sludge and **1,848 kg is not recovered** (*calculated*). The 5,600 kg of sludge is total dry mass. Its protein content is not reported and is **OPEN**, so the sludge mass is not used to derive the split. It is only slightly more than the recovered protein, so the two figures do not conflict, but this does not confirm the recovery.
 
 **Shell composition varies.** Washed tiger shrimp shell in a laboratory study had 48% protein, 34% chitin and 31% ash, with 65% moisture in the fresh shell (8, Table 1). The three solids add up to more than 100%, so the assays overlap and are not used in the balance. They still suggest that the plant's shell carries far more flesh, or loses more chitin, than clean shell would. In another laboratory run, 7.14 g of dried shell gave 1 g of chitosan (4, Table 1); the plant needs 11.55 g.
 
@@ -225,9 +225,11 @@ Possible explanations for the gap in the reported data are reuse of caustic outs
 | Water in the 32% acid | 7.6 m³ | *Calculated* |
 | **Total liquid** | **526 m³** | *Calculated*, before drying losses |
 | Chloride, counted as sodium chloride | 5,745 kg, about 11 kg/m³ | *Calculated* from the acid |
-| Protein not recovered | 1,792 kg, about 3.4 kg/m³ | *Calculated* |
+| Protein not recovered | 1,848 kg, about 3.5 kg/m³ if all of it enters the effluent, before biological treatment | *Calculated* from 75% recovery (1, section 3.3); full transfer to the effluent is **ASSUMED** |
 
-At this salt content the effluent suits discharge to the sea, which is what the plant does after treatment (1, section 2.1), better than an inland river. Discharge limits are **OPEN**. Chemical oxygen demand, nitrogen and phosphorus are in a supplement to (1) that could not be downloaded.
+**Discharge practice.** The Indian plant treats its wastewater on site by neutralisation, primary settling, biological treatment and sand filtration (1, section 3.2), then discharges it to the sea (1, section 2.1). This reports what the plant does; it does not show that the effluent is suitable for marine discharge.
+
+**Suitability for discharge is OPEN**, for the sea or any other receiving water. It depends on the performance of the treatment, the pollutant loads after it and the discharge limits that apply. None of these is established here. Chemical oxygen demand, nitrogen and phosphorus are in a supplement to (1) that could not be downloaded.
 
 The split of water between process baths and washes is not reported. Countercurrent washing is the obvious saving, but no source here gives a figure for it.
 
@@ -303,8 +305,8 @@ Sodium acetate has no producer or consumer entry in `processes/`. Until a buyer 
 2. Moisture and strength behind the reported chitin, chitosan and caustic figures.
 3. DD, ash and viscosity of the plant's product, to replace the values from the patent trial.
 4. A measured shell analysis on the plant's feed: protein, chitin, carbonate, phosphate and fat.
-5. Effluent load. The supplement to (1) should give it.
-6. Destination of the sludge and calcium solids, and their link to a treatment or recovery entry.
+5. Effluent loads before and after treatment, treatment performance and the discharge limits that apply. The supplement to (1) should give the treated loads.
+6. Protein content of the sludge, destination of the sludge and calcium solids, and their link to a treatment or recovery entry.
 7. Agreement with #1156 on how the shell leaves the shrimp processor.
 
 **For Tier 2** (flowsheet and simulation):
