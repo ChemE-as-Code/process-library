@@ -19,13 +19,13 @@ HC FeMn uses [A] Table 3. P is a calculated upper estimate from Table 2 assuming
 |---|---|
 | Electric HC FeMn, Mn-rich slag practice | Sauda has two 42 MW furnaces [B]. Use the closed SAF simulation [A] as a proxy. Matching plant operating data are OPEN. |
 | Electric SiMn with FeMn slag | Kvinesdal has three 30 MW furnaces and takes Sauda slag [B]. Reduce residual Mn oxide with coke alongside a silica charge. Keep this second SAF separate. Scale for an ore and quartz only campaign is OPEN. |
-| Blast-furnace FeMn | Hot blast and coke replace electric smelting as the heat supply. JFE describes hot-blast shaft smelting [F]. A named blast furnace with verified HC grade throughput is OPEN. Do not assign refined capacity to HC metal. |
+| Blast-furnace FeMn | Hot blast and coke replace electric smelting as the heat supply for HC FeMn [F]. A named blast furnace with verified HC grade throughput is OPEN. Do not assign refined capacity to HC metal. |
 
 ## Boundary and inventory
 
 Start at receipt of furnace-ready ore. Assign mining, beneficiation, grading and any sintering to #783 even if co-located. The reference charge uses unsintered ores (ASSUMED). Include weighing, charging, reduction, tapping, slag separation, gas cleaning, dust collection and on-site combustion of cleaned gas. Export slag at the furnace gate without credit. Captured dust or sludge leaves pending a recycle assay. Exclude pretreatment, power recovery, secondary smelting, refining, casting and sizing. Auxiliary power, water and combustion air are OPEN.
 
-The capacity basis is the simulated stand-alone 40 MW furnace producing 20.2 t/h [A, §3.1]. Annual utilisation is OPEN. Rates below are *calculated* from [A] Table 3 by dividing hourly flows by 20.2, converting tonnes to kg. Gas is internal before combustion.
+The capacity basis is the simulated stand-alone 40 MW furnace producing 20.2 t/h [A, §3.1]. Actual annual utilisation is OPEN. Rates below are *calculated* from [A] Table 3 by dividing hourly flows by 20.2, converting tonnes to kg. Gas is internal before combustion.
 
 | Stream | Hourly basis | Per t HC FeMn |
 |---|---:|---:|
@@ -38,10 +38,14 @@ The capacity basis is the simulated stand-alone 40 MW furnace producing 20.2 t/h
 | Furnace electricity | 40 MW at ASSUMED full draw | 1,980 kWh |
 | Alloy | 20.2 t | 1,000 kg |
 | Mn-rich slag | 9.4 t | 465.3 kg |
-| Dust and sludge | OPEN | OPEN |
+| Dust | Outside simulated balance | Historical comparator below |
 | Raw gas | 12,761 Nm³ | 631.7 Nm³ |
 
-Table 5 of [A] instead reports 1,803 kWh/t and 357 kg coke/t. Rated power need not equal average draw (1,803 × 20.2 / 1,000 = 36.4 MW calculated). The coke discrepancy remains OPEN. Retain the hourly charge for consistency.
+[A] §2.3 assumes 100% operating time, no losses and fixed 7 wt% alloy C. For this idealised case, Table 5 gives **1,803 kWh/t** (implied draw 1,803 × 20.2 / 1,000 = 36.4 MW). The **1,980 kWh/t** above assumes full rated draw.
+
+[A] Table 5 labels **357 kg/t** as coke, while §3.1 reports **357 kg C/t**. Metal plus gas carbon below totals 70 + 286.81 = 356.81 kg C/t, matching 357 after rounding. This supports the carbon reading but does not establish a coke rate. Retain the Table 3 charge of 376.2 kg coke/t.
+
+**Historical dust comparator only.** Naruse et al. [I, PDF p. 5] report about **30 kg dust/t metal** for their ferromanganese furnace using a sinter burden and **60–120 kg/t** for other furnaces. Keep these 1970s rates outside the simulated balance given their age and the assumed unsintered charge here. Dust assay and associated Mn loss remain OPEN.
 
 ## Element checks and direct emissions
 
@@ -59,7 +63,9 @@ All entries below are *calculated* kg per t from [A] Tables 2–3. Let a = 20,00
 | Si | 42.22 | 2 | slag s × 0.177 × 28/60 = 38.44 | +1.78 |
 | C | 344.58 | 70 | gas (12,761/20.2) × (0.309 CO + 0.539 CO₂) × 12/22.414 = 286.81 | −12.23 |
 
-Residuals use unrounded inputs minus quantified outputs. Gas assumes 22.414 Nm³/kmol. Negative residuals indicate excess reported output. Electrode carbon, entrainment, gas normalisation and assay precision need checking before assigning losses to dust. **Single-pass Mn recovery** to metal = 794/963.29 = 82.4% calculated. Overall duplex recovery is OPEN until the second furnace is balanced.
+Residuals use unrounded inputs minus quantified outputs. Gas assumes 22.414 Nm³/kmol. Negative residuals indicate excess reported output. The −12.23 kg C/t residual is the gap between 344.58 kg C/t in coke and carbonates and 356.81 kg C/t in metal and gas. Table 3 lists no electrode input. Check gas normalisation, assay precision and the reported carbon basis before attempting closure.
+
+**Single-pass Mn recovery** to metal = 794/963.29 = 82.4% calculated. This model recovery depends on the empirical relation between slag basicity and slag Mn content that sets the alloy/slag Mn split [A, §2.2]. Overall duplex recovery is OPEN until the second furnace is balanced.
 
 With complete on-site oxidation and ASSUMED negligible solid carbon loss, direct CO₂ calculated from known feeds is (344.58 − 70) × 44/12 = **1,007 kg/t** excluding electrode carbon. Adding 12 kg of ASSUMED pure carbon electrode raises this to 1,051 kg/t. The gas check gives 286.81 × 44/12 = 1,052 kg/t after combustion. Agreement under that assumption cannot establish electrode consumption. Count combustion once. Purchased electricity is indirect.
 
@@ -74,7 +80,7 @@ With complete on-site oxidation and ASSUMED negligible solid carbon loss, direct
 | ferromanganese-high-carbon | 78% | 2,040.8 | 520 | 2,600 | 12 | 1,355.4 |
 | silicomanganese | 80% | 1,658.2 | 450 | 4,000 | 20 | 1,374.5 |
 
-- For HC FeMn, distinguish the library's 78% Mn grade from the richer model metal. Test the higher recovery and lower coke and power above as a separate scenario. Include carbonate C and explicit slag export before revising emissions.
+- For HC FeMn, distinguish the library's 78% Mn grade from the richer model metal. Keep the idealised recovery, coke and electricity values as a separate scenario. They do not justify lowering the library’s 2,600 kWh/t, 520 kg coke/t or assumed losses without allowances for furnace heat losses and actual operating conditions. Include carbonate C and explicit slag export before revising emissions.
 - For SiMn, retain the ore-only estimate separately. Replace part of the 49% Mn ore [D] with assayed slag in a duplex variant, deduct incoming silica from the calculated quartz requirement (current 430 kg/t [D]) and re-estimate coke and power. Avoid counting transferred Mn as fresh ore twice.
 - Use #982 for shared furnace conventions. Keep elemental manganese (#1649) separate. For iron-steel-1, feed:ALLOY currently carries ladle additions as iron (process.yaml, ferroalloys feedstock). Specify the grade mix, delivery losses and ladle yields before replacing that proxy. Carry Mn, Si, C and P alongside Fe.
 
@@ -86,13 +92,14 @@ CO in the raw gas [A] can cause fatal poisoning without odour [G]. Review leak d
 
 Accessed 2026-12-29. Calculations and selections above are original. No third-party artwork or tables are reproduced.
 
-- [A] Larssen, Canaguier, Reuter and Ringdalen, [Metals 14, 1212](https://mdpi-res.com/d_attachment/metals/metals-14-01212/article_deploy/metals-14-01212.pdf), introduction, Tables 2–3 and 5, §3.1. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simulation inputs converted to elemental and specific flows here.
+- [A] Larssen, Canaguier, Reuter and Ringdalen, [Metals 14, 1212](https://mdpi-res.com/d_attachment/metals/metals-14-01212/article_deploy/metals-14-01212.pdf), introduction, §§2.2–2.3, Tables 2–3 and 5, §3.1. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simulation inputs converted to elemental and specific flows here.
 - [B] Eramet Norway, [Sauda profile, p. 20](https://norway.eramet.com/wp-content/uploads/sites/19/2025/01/2023-Rapport-Mot-en-gronnere-fremtid-ENO-NO.pdf#page=20) and [Kvinesdal profile, p. 7](https://norway.eramet.com/wp-content/uploads/sites/19/2025/01/2021-Baerekraftrapport-ENO-NO.pdf#page=7). Copyright, plant facts only.
 - [C] US EPA, [Ferroalloys technical support document](https://www.epa.gov/sites/default/files/2015-02/documents/tsd_ferroalloys_epa_1-22-09.pdf#page=7), Table 2. Federal publication, cited comparator only, underlying IPCC table not read.
 - [D] Repository lci/open/ferroalloys.yaml, named records above, inputs and fossil CO₂ calculations, CC BY 4.0.
-- [E] [Silicon manganese alloy](https://www.msmetal.cn/products/7/silicon-manganese-alloy.html), chemical composition, SiMn-6517. [F] JFE Mineral & Alloy, [FeMn](https://www.jfe-mineral.co.jp/e_mineral/business/ferroalloy/femn.html), shaft furnace technology. Commercial copyright, specification and route facts only.
+- [E] [Silicon manganese alloy](https://www.msmetal.cn/products/7/silicon-manganese-alloy.html), chemical composition, SiMn-6517. Commercial copyright, specification only.
+- [F] IspatGuru, [Production of Ferro-Manganese](https://www.ispatguru.com/production-of-ferro-manganese/), high-carbon blast-furnace practice. Copyright, route facts only.
 - [G] CDC [CO basics](https://www.cdc.gov/carbon-monoxide/about/), overview. [H] NIOSH [manganese fume](https://www.cdc.gov/niosh/welding/about/index.html), health effects, used for hazard identification only. US government guidance, factual summaries.
-- [I] Naruse et al., [INFACON paper](https://pyrometallurgy.co.za/InfaconI/069-Naruse.pdf#page=5), PDF p. 5, furnace heat losses. Copyright, observation only.
+- [I] Naruse et al., [INFACON paper](https://pyrometallurgy.co.za/InfaconI/069-Naruse.pdf#page=5), PDF p. 1, sinter practice, and p. 5, dust generation and furnace heat losses. Copyright, observation only.
 
 Ullmann and Kirk-Othmer chapters on manganese and manganese alloys, the non-ferrous metals BREF, USGS manganese chapter and Eramet group presentation were not read or used for values.
 
