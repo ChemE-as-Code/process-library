@@ -11,8 +11,8 @@ ground to about 5 µm. One tonne takes about **1,225 kg of raw materials**. The 
 formaldehyde and dust.
 
 **The recipe is sourced, but the yield is calculated.** The patent gives the charge, temperature, residence time and
-throughput, but no product mass. We find the mass loss from the chemistry. The same method lands within 1.1 percentage
-points of a yield reported for a related resin.
+throughput, but no product mass. We find the mass loss from the chemistry. The same method gives 86.3% on
+gross charge, or 87.1% on active charge, for a related resin with a reported yield of 87.4% on an unstated basis.
 
 **Two gaps matter most:** the compressed air used by the jet mill, and where the excess formaldehyde goes.
 
@@ -101,8 +101,12 @@ Basis: 100 kg of charge from Example 2 [1, 9:64–10:3]. The four shares add up 
 | Moisture in the paraformaldehyde | 1.25 | 18.015 | 0.0694 |
 | Dye | 3.0 | not stated | – |
 
-The patent gives no assay for the paraformaldehyde. We use 95%, the product of `paraformaldehyde-1`, with water as the
-rest (**ASSUMED**). **Gross** means kilograms as charged, and **assay-corrected** means pure formaldehyde.
+This patent gives no assay for the paraformaldehyde. We use 95%, the product of `paraformaldehyde-1`, with water as the
+rest (**ASSUMED**). An earlier patent for a related resin also charges 95% paraformaldehyde [3, 5:47–48].
+
+**Two bases are used.** **Gross** means kilograms as charged, with the moisture in the paraformaldehyde. **Active** means
+the same charge without that moisture, so paraformaldehyde counts as pure formaldehyde. Yields and feeds in this brief are
+gross unless marked active.
 
 ### Reaction and mass loss
 
@@ -121,11 +125,37 @@ excess formaldehyde both leave. It only shifts mass between the two.
 
 **Two checks**
 
-- **Against a reported yield.** A related batch of 332.75 g used a triazine with two amino groups, lost its excess
-  formaldehyde by distillation and gave 87.4% yield [3, 5:46–59]. The same steps give **86.3%** (*calculated*). The patent
-  does not define its yield, so we read it as product over charge (**ASSUMED**). Its formaldehyde is counted as 100% [3, 4:32–34].
+- **Against a reported yield.** Example 7 of an earlier patent makes a related resin and reports 87.4% yield
+  [3, 5:46–59]. The next table repeats our steps for it.
 - **Against the throughput.** 30 kg/h of feed would give 25.0 kg/h of flakes, the same as the mill's rate [1, 10:22]. This
   may be a coincidence, because the patent does not say that the two steps ran together.
+
+**Example 7 charge** [3, 5:46–51]
+
+| Feed | Gross, g | Active, g | Assay |
+| --- | ---: | ---: | --- |
+| o- and p-Toluenesulfonamide | 196.7 | 196.7 | Taken as pure (**ASSUMED**) |
+| 2-Phenyl-4,6-diamino-1,3,5-triazine, 187.20 g/mol | 67.8 | 67.8 | Taken as pure (**ASSUMED**) |
+| Paraformaldehyde, first portion | 36.4 | 34.58 | **95%, stated** [3, 5:47–48] |
+| Paraformaldehyde, second portion | 31.85 | 30.26 | Not stated. Taken as the same 95% material (**ASSUMED**) |
+| **Total** | **332.75** | **329.34** | |
+
+1. N–H available: 2 × 196.7 / 171.22 + 4 × 67.8 / 187.20 = 3.746 mol, so 1.873 mol of links and 33.75 g of water formed.
+2. Formaldehyde charged is 64.84 g and 56.24 g reacts. The other 8.59 g leaves. The patent also distils off an excess [3, 5:55–56].
+3. Moisture in the paraformaldehyde: 68.25 × 0.05 = 3.41 g, which also leaves.
+4. Resin: 332.75 − 33.75 − 8.59 − 3.41 = **287.0 g**.
+
+| Basis of the yield | Calculated | Reported | Resin mass if 87.4% is on this basis |
+| --- | ---: | ---: | ---: |
+| Gross charge, 332.75 g | **86.3%** | 87.4% | 290.8 g |
+| Active charge, 329.34 g | **87.1%** | 87.4% | 287.8 g |
+
+- **The patent does not define its yield.** Reading it as product over total charge is **ASSUMED**, and whether it is gross
+  or active is **OPEN**. The gap is 1.1 percentage points on the gross basis and 0.3 on the active basis. The closer match
+  does not show that the patent used the active basis.
+- **The assay of the second portion hardly matters.** At 100%, the resin stays at 287.0 g, because moisture and excess
+  formaldehyde both leave. The gross yield stays at 86.3% and the active yield becomes 86.7%.
+- **For comparison,** the reference charge gives 83.3% on gross charge and 84.3% on active charge (83.28 / 98.75).
 
 ### Balance per tonne of pigment
 
@@ -141,19 +171,20 @@ Charge: 1,020.4 / 0.8328 = **1,225.2 kg**.
 | | | Dust and handling loss | 20.4 |
 | **Total** | **1,225.3** | **Total** | **1,225.2** |
 
-- Assay-corrected formaldehyde is 291.0 kg, or 306.3 × 0.95.
+- Active formaldehyde is 291.0 kg, or 306.3 × 0.95.
 - **The residual is zero by construction.** The 0.1 kg difference is rounding. It is not a check on the data.
 - The pigment holds 3.6% dye (3.0 / 83.28).
 
 ### Sensitivity
 
-| Change from the reference | Total feed, kg |
+| Change from the reference | Total gross feed, kg |
 | --- | ---: |
 | **Reference** | **1,225** |
 | No dust loss | 1,201 |
 | Dust loss of 5% | 1,264 |
 | Excess formaldehyde stays in the resin | 1,182 |
-| Flake yield of 87.4%, as reported for the related resin [3, 5:57–58] | 1,167 |
+| Flake yield of 87.4% [3, 5:57–58], read as gross | 1,168 |
+| Flake yield of 87.4% [3, 5:57–58], read as active: 0.874 × 98.75 = 86.31 kg per 100 kg gross | 1,182 |
 | Pink recipe: 70% sulfonamide, 18% paraformaldehyde, 9% melamine, 3% dyes [1, 10:36–43] | 1,149 |
 
 **The pink recipe has no excess formaldehyde.** Its N–H groups could bind more than is charged, so all of it is taken
@@ -196,8 +227,19 @@ states for its melamine-type products [8]. This is a small line: 8,000 t/a would
 - **Salt load.** The recipe adds no salt, acid or caustic, so the process should make no salty wastewater. Cleaning water
   is **OPEN**.
 - **Solvents.** None is used in the reference route. Solvent loss is zero unless solvents are used for cleaning.
-- **Effluent rule.** US limits for thermosetting resins are 61 mg/l of BOD₅ and 67 mg/l of solids as monthly averages for
-  existing direct dischargers [12]. Whether they apply to a pigment plant is **OPEN**.
+- **Effluent rule.** The US rule for thermosetting resins, 40 CFR § 414.51, limits the **mass** discharged, not only the
+  concentration. The allowed mass is the process wastewater flow covered by the subpart times a listed concentration [12]:
+
+  | Pollutant | Maximum for any one day, mg/l | Maximum for monthly average, mg/l |
+  | --- | ---: | ---: |
+  | BOD₅ (five-day biochemical oxygen demand) | 163 | 61 |
+  | TSS (total suspended solids) | 216 | 67 |
+
+  Each cubic metre of covered flow therefore allows 0.061 kg of BOD₅ and 0.067 kg of TSS as monthly averages
+  (*calculated*). The pH must stay between 6.0 and 9.0. The section covers existing point sources, and plants with
+  production in several subcategories use a production-weighted concentration instead (§ 414.11(i)). Our wastewater flow
+  is **OPEN**, so the allowed mass is too. The subpart lists melamine resins (§ 414.50), but whether it covers a pigment
+  plant is **OPEN**.
 - **Air rule.** The US rule for amino resins covers thermoset resins from formaldehyde and amino compounds, at sites
   that are major sources [13]. Whether it applies here is **OPEN**.
 - **Dust.** A 5 µm organic powder can explode in air. Ignition data are **OPEN**.
@@ -257,7 +299,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 9 | T. Papenfuhs et al., Hoechst AG, [US 3,939,093](https://patents.google.com/patent/US3939093A/en), Daylight fluorescent pigments, 1976 | Batch cure | As source 1 |
 | 10 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, IAPWS-95 at 101.325 kPa. Value taken from the [felt brief](981-felt-manufacture.md) | Heat of evaporation | MIT |
 | 11 | [29 CFR 1910.1048](https://www.ecfr.gov/current/title-29/section-1910.1048), paragraph (c) | Workplace limits | US regulation |
-| 12 | [40 CFR 414 subpart E](https://www.ecfr.gov/current/title-40/part-414/subpart-E) | Effluent limits | US regulation |
+| 12 | [40 CFR 414 subpart E](https://www.ecfr.gov/current/title-40/part-414/subpart-E), §§ 414.50 and 414.51, and [§ 414.11(i)](https://www.ecfr.gov/current/title-40/section-414.11) | Effluent limits | US regulation |
 | 13 | [40 CFR 63 subpart OOO](https://www.ecfr.gov/current/title-40/part-63/subpart-OOO) | Air rule | US regulation |
 
 Molar masses are *calculated* from standard atomic weights.
