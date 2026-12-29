@@ -67,7 +67,7 @@ The BREF calls 37/40 the largest liquid grade in Germany [1, p. 438]. Limits for
 - **Diatom US, South Carolina (US):** a 2023 construction permit for two gas-fired furnaces of 14.38 MMBtu/h each [8, p. 1]. Whether it was built is **OPEN**.
 - **A plant in Georgia (US), not named:** 36,500 short tons of "sodium silicate" in 1995, running 8,760 h/a [9]. The audit does not state the basis. We take it as solid glass (**ASSUMED**).
 
-**Reference capacity (ASSUMED): 33,112 t/a of glass, or about 95,000 t/a of solution**, over 8,760 h/a. This is the output of the Georgia plant, read as solid glass. If that output was solution, the same plant would make only 33,112 t/a of solution from about 11,500 t/a of glass. It equals 91 t/d of glass, well inside the BREF's furnace range.
+**Reference capacity (ASSUMED): 33,112 t/a of glass, or about 95,000 t/a of solution**, over 8,760 h/a. This is the output of the Georgia plant, read as solid glass. It equals 91 t/d of glass, well inside the BREF's furnace range. If that output was solution, the same plant would make only 33,112 t/a of solution from about 11,500 t/a of glass.
 
 ## Boundary and process chain
 
