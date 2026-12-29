@@ -47,7 +47,28 @@ The product is commercial, but no source read ties a plant capacity to a reagent
 
 ### From weight per cent to degree of substitution
 
-The degree of substitution (DS) counts groups per anhydroglucose unit (AGU). The molar masses in this brief are *calculated* from C 12.011, H 1.008 and O 15.999 (standard rounded atomic masses): AGU 162.141, acetyl 43.045, butyryl 71.099, hydroxyl 17.007 g/mol. Each acyl group replaces one hydrogen, so it adds 42.037 (acetyl) or 70.091 (butyryl).
+The degree of substitution (DS) counts groups per anhydroglucose unit (AGU).
+
+**Molar masses.** Every molar mass in this brief is *calculated* from the abridged standard atomic weights H 1.008, C 12.011, O 15.999, Na 22.990, Mg 24.305 and S 32.06 (10, table rows for these elements).
+
+| Group or compound | Formula | g/mol (*calculated*) |
+| --- | --- | ---: |
+| AGU | C6H10O5 | 162.141 |
+| Acetyl | C2H3O | 43.045 |
+| Butyryl | C4H7O | 71.099 |
+| Hydroxyl | OH | 17.007 |
+| Water | H2O | 18.015 |
+| Acetic acid | C2H4O2 | 60.052 |
+| Butyric acid | C4H8O2 | 88.106 |
+| Acetic anhydride | C4H6O3 | 102.089 |
+| Butyric anhydride | C8H14O3 | 158.197 |
+| Sulfuric acid | H2SO4 | 98.072 |
+| Magnesium sulfate, anhydrous | MgSO4 | 120.361 |
+| Magnesium acetate, anhydrous | Mg(C2H3O2)2 | 142.393 |
+| Magnesium acetate tetrahydrate | Mg(C2H3O2)2·4H2O | 214.453 |
+| Sodium acetate, anhydrous | NaC2H3O2 | 82.034 |
+
+Each acyl group replaces one hydrogen, so it adds 42.037 (acetyl) or 70.091 (butyryl).
 
 ```text
 M      = 162.141 + 42.037 DS_Ac + 70.091 DS_Bu
@@ -71,7 +92,12 @@ The listed 1.8 wt% hydroxyl gives DS_OH = 0.018 × 322.09 / 17.007 = 0.341, and 
 7. **Acid recovery.** Spent liquor and strong washings are dewatered, and the acetic and butyric acids are separated. See [below](#acid-recovery).
 8. **Anhydride exchange.** Recovered and fresh butyric acid react with acetic anhydride to butyric anhydride, and acetic acid distils off. A CC BY simulation study gives the reaction and a two-column scheme with a product above 94 mol% (9, section on the traditional process and Table 3).
 
-**Warning on the recipe.** Example 2 of (2) matches the grade in composition (DS_Ac 1.04, DS_Bu 1.78), but its number-average molecular weight is 4,448 (2, [0135]). CAB-381-20 is listed at 70,000 (1, Table 1, p. 7). The patent uses more catalyst, heat or time to shorten the chains on purpose (2, [0053]). Its temperatures and times are therefore **not** design values for this grade. A recipe for the high-viscosity grade is **OPEN**.
+**Warning on the recipe: Example 2 of (2) is not the selected grade.** It is close in acyl content only, and differs in two ways.
+
+- **Hydroxyl.** The example reports DS_Ac 1.04 and DS_Bu 1.78 (2, [0135]), so M = 330.62 g/mol. This gives 13.5 wt% acetyl and 38.3 wt% butyryl (*calculated*), inside the sales ranges (6, property list). With a maximum DS of 3, as used for the grade here, DS_OH is 3 − 1.04 − 1.78 = 0.18, or 0.18 × 17.007 / 330.62 = **0.93 wt% hydroxyl** (*calculated*). That is **below the 1.4–2.2 wt% sales range** (6, property list). The patent prints 2.06 wt% (2, [0135]) because it assumes a maximum DS of 3.22 for its short chains (2, [0118]): (3.22 − 2.82) × 17.007 / 330.62 = 2.06 wt%. Both are values by difference. A titrated hydroxyl content for this example is **OPEN**, so it cannot be shown to meet the grade.
+- **Chain length.** Its number-average molecular weight is 4,448 (2, [0135]). CAB-381-20 is listed at 70,000 (1, Table 1, p. 7).
+
+The patent uses more catalyst, heat or time to shorten the chains on purpose (2, [0053]). Its temperatures, times and charge are therefore **not** design values for this grade. A recipe that gives the grade's hydroxyl content and viscosity is **OPEN**.
 
 **Alternative charge.** The older patent uses no butyric anhydride: butyric acid, acetic anhydride and a little acetic acid go straight into the mixer (3, 2:39–54). It aims at lower-butyryl film grades (3, 1:58–65). Whether this reaches 37 wt% butyryl is **OPEN**. If so, step 8 disappears and the net balance below stays the same.
 
@@ -129,9 +155,9 @@ The overall result depends only on three acylations per AGU and the final compos
 
 ### Excess, recycle and catalyst
 
-Example 2 (2, [0135]) shows how far a real charge is from the stoichiometric demand. It uses 80 g of cellulose (taken as dry, **ASSUMED**), or 0.4934 mol AGU. All results are *calculated*.
+Example 2 (2, [0135]) shows how far a laboratory charge can be from the stoichiometric demand. Its product is not the selected grade (see the [warning](#process) above), so it is used only for the size of the loops. It uses 80 g of cellulose (taken as dry, **ASSUMED**), or 0.4934 mol AGU. All results are *calculated*.
 
-| Quantity | Stoichiometric | Example 2 |
+| Quantity | Stoichiometric, selected grade | Example 2 |
 | --- | ---: | ---: |
 | Butyric anhydride, mol/AGU | 1.872 | 246.4 / 158.197 / 0.4934 = 3.157 |
 | Acetic anhydride, mol/AGU | 1.128 | 98.8 / 102.089 / 0.4934 = 1.961 |
@@ -140,8 +166,8 @@ Example 2 (2, [0135]) shows how far a real charge is from the stoichiometric dem
 - **Yield.** The product's AGU mass is 330.6 g/mol, so 0.4934 mol could give 163.1 g. The example isolated 132 g, or 81 %. The fate of the rest is **OPEN**.
 - **Acid to recover.** Acyl groups charged less those in 163.1 g of product leave as free acid once the liquor is quenched. The charge includes 381.6 g of butyric acid (335 g in the wet pulp, **ASSUMED** all butyric acid, plus 46.6 g) and 114.25 g of acetic acid. The result is 579 g of butyric and 200 g of acetic acid, or **3.5 and 1.2 t per t of CAB** at full yield. The two displacement washes, about 2 L each, are not included.
 - **Why losses matter.** Net butyric acid demand is 0.46 t/t, but about 3.5 t/t circulates. Losing 1 % of the circulating acid would add 35 kg/t, or 8 % of the net demand.
-- **Catalyst.** 3.42 g of sulfuric acid is 21 kg per t of CAB at full yield. Complete neutralisation to magnesium sulfate gives 21.0 × 120.37 / 98.08 = 26 kg/t of salt.
-- **Neutraliser dose: OPEN.** The example adds 4.5 g of magnesium acetate and 1.7 g of sodium acetate. Read as anhydrous magnesium acetate, that is 1.2 equivalents per equivalent of sulfuric acid; read as tetrahydrate, 0.9. The patent does not say which, and prints the formula wrongly.
+- **Catalyst.** 3.42 g of sulfuric acid (2, [0135]) per 163.1 g of product is 21.0 kg per t of CAB at full yield. It is taken as pure H2SO4 (**ASSUMED**). Complete neutralisation to anhydrous magnesium sulfate alone (**ASSUMED**) gives 21.0 × 120.361 / 98.072 = 26 kg/t of salt.
+- **Neutraliser dose: OPEN.** The example adds 4.5 g of magnesium acetate and 1.7 g of sodium acetate (2, [0135]) to 2 × 3.42 / 98.072 = 0.0697 mol of acid equivalents. The sodium salt is taken as anhydrous (**ASSUMED**). If the magnesium salt is anhydrous, the base is 2 × 4.5 / 142.393 + 1.7 / 82.034 = 0.0839 mol, or 1.2 per acid equivalent. If it is the tetrahydrate, the base is 2 × 4.5 / 214.453 + 1.7 / 82.034 = 0.0627 mol, or 0.9. The patent does not say which, and prints the formula wrongly.
 
 These figures come from one laboratory recipe. They show the size of the loops and are not plant consumption.
 
@@ -175,7 +201,7 @@ Magnesium sulfate stays in the raffinate. Acetate in the neutraliser adds to the
 
 **Blocking a Tier 1 entry (balance and inventory)**
 
-1. **Plant recipe** for a high-viscosity 37 wt% butyryl grade: anhydride excess, liquor ratio, catalyst, yield and pulp moisture.
+1. **Plant recipe** for a high-viscosity 37 wt% butyryl grade with 1.4–2.2 wt% hydroxyl (6, property list): anhydride excess, liquor ratio, catalyst, yield and pulp moisture.
 2. **Reagent choice at scale:** purchased or on-site butyric anhydride, or butyric acid with acetic anhydride.
 3. **Acid separation:** acid strength of the CAB liquor, recovery of each acid, solvent losses, and butyric acid in the exported acetic acid.
 4. **Neutralisation:** magnesium compound, dose, residual sulfate in the product and salt load in the wastewater.
@@ -206,5 +232,6 @@ Only sources opened for this brief are listed. Facts are restated in our own for
 | 7 | [Sohu news report on Sanwei Chemical (002469.SZ)](https://www.sohu.com/a/765825347_323087), 21 March 2024, in Chinese | Capacity statements, machine-extracted | Free to read, copyrighted. Facts only. Secondary source: check against the company's filing |
 | 8 | [Eastman, CAB-381-20 product page](https://www.eastman.com/en/products/product-detail/71001229/eastman-cellulose-acetate-butyrate-cab-381-20) | Description | Free to read, copyrighted page. Facts only |
 | 9 | [Chen et al. (2020), Processes 8(1), 1](https://www.mdpi.com/2227-9717/8/1/1), butyric anhydride by reactive distillation | Process description and Table 3 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simulation, not plant data |
+| 10 | [IUPAC CIAAW, abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | Rows for H, C, O, Na, Mg and S | Free to read, no open licence identified. Facts only |
 
 The Ullmann and Kirk-Othmer chapters named in the issue were not opened, and no value here comes from them. Library facts come from the `process.yaml` and `DESIGN.md` files named in the text.
