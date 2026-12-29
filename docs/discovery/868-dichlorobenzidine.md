@@ -21,8 +21,9 @@ reference design. DCB is the diphenyl base that is still made at scale, and it i
   gives a commercial flowsheet with its own balance.
 - One tonne of dry salt needs **about 1,150 kg of 2-chloronitrobenzene at the 84 % synthesis yield** of the
   30,000 t/a design basis [8, Table 2-6]; the stoichiometric floor is 966 kg (*Calculated*).
-- **The acid is an inventory, not a consumption.** The rearrangement circulates roughly **1.8 t of H₂SO₄ per tonne
-  of salt** ([1, col. 5, ll. 39–41], *Calculated*), while the cited plant buys only 49 kg/t of fresh acid
+- **The acid is an inventory, not a consumption.** The rearrangement circulates roughly **2.1 t of H₂SO₄ per tonne
+  of salt** ([1, col. 3, ll. 30–34; claim 5, col. 5, ll. 39–41], *Calculated* at the patent's own 88–89 % yield on
+  DHB), while the cited plant buys only 49 kg/t of fresh acid
   [8, Table 2-6]. Whether that acid is reconcentrated or discarded decides the whole waste-water picture, and the
   sources disagree by an order of magnitude: a university technology offer reports **7 t of acidic effluent per
   tonne of product at 32–40 % H₂SO₄** [7], the design basis about 0.9 t/t [8, Table 4-1].
@@ -230,9 +231,12 @@ and 3–4 % HCl in a university technology offer sized for 100–300 t/a [7], an
 ### Acid and hydrogen inventories
 
 - **Rearrangement acid.** 6.1 mol H₂SO₄ per mol DHB [1, col. 3, ll. 30–34; claim 5, col. 5, ll. 39–41 gives the
-  6–7 mol range] is **1,835 kg of H₂SO₄ per tonne of dry salt** (*Calculated*). Against 49 kg/t of make-up [8],
-  the acid loop turns over about 37 times per pass of product; the reconcentration duty, not the acid purchase,
-  is what matters.
+  6–7 mol range]. The acid is charged on the **DHB fed**, not on the salt made, so the yield of the step has to be
+  carried: at the patent's own 88–89 % on DHB [1, col. 4, ll. 64–67], one tonne of dry salt (3.067 kmol) needs
+  3.45–3.49 kmol of DHB and therefore **about 2,070 kg of H₂SO₄ per tonne of dry salt** (2,060–2,085 kg over the
+  yield range, *Calculated*). At 100 % rearrangement it would be 1,835 kg/t (*Calculated*) — that figure is
+  theoretical and is not the inventory a plant would circulate. Against 49 kg/t of make-up [8], the acid loop
+  turns over about 42 times per pass of product; the reconcentration duty, not the acid purchase, is what matters.
 - **Precipitation acid.** 1.5–2.5 × stoichiometric HCl [1, claim 10, col. 5, ll. 59–62] is 335–559 kg/t
   (*Calculated*). The design basis's 440.7 kg/t [8] sits inside that band — an independent cross-check of two
   unrelated sources.
@@ -288,7 +292,7 @@ table, and say so.
 | Hydrogen | `hydrogen-1`, `hydrogen-pem-electrolysis-1` | Permitted plants pair a DCB line with a 1,000 Nm³/h hydrogen unit [10] |
 | Caustic soda | `chlor-alkali-1` | 213.9 kg/t as 100 %: 171 kg as flake and 42.9 kg in a 30 % solution [8], the permitted site's tanks holding 32 % [9]. The library entry delivers 50 wt% caustic, so neither form matches exactly; 100.1 kg/t of water comes with the liquid part |
 | Hydrochloric acid | `hydrogen-chloride-1` (33 wt%), `chlorinated-residue-incineration-1` (30 wt%) | 440.7 kg/t as 100 %; the 30 wt% grade of the second entry is the strength both the patent and the permits use [1, 8, 9] |
-| Sulfuric acid | `sulfuric-acid-1` | 98.5 wt%; 49 kg/t make-up, the 1.8 t/t loop is internal |
+| Sulfuric acid | `sulfuric-acid-1` | 98.5 wt%; 49 kg/t make-up, the ≈ 2.1 t/t loop is internal |
 | **Aromatic solvent** (toluene, xylenes, solvent naphtha) | `btx-1`, also `p-xylene-1` and `toluene-disproportionation-1` for xylenes | `btx-1` delivers toluene at 99.88 wt% and mixed xylenes (C8 aromatics with ethylbenzene) at 99.86 wt%; "Solvent Naphtha" is an m-xylene/ethylbenzene mixture [1, col. 2, ll. 59–63], so the mixed-xylenes stream is the closest library match. 50 kg/t of make-up |
 | **Decolourising carbon** | `activated-carbon-1` | A library producer exists, but it makes **granular** carbon from hard coal; the 189 kg/t here is a powdered decolourising grade, so the grade, not the existence of a producer, is the gap |
 | Nitrogen | `asu-1` | 73 kg/t of inerting and blanketing gas |
@@ -339,8 +343,10 @@ to address with its own HAZOP:
 2. **Spent sulfuric acid**: reconcentrated and recycled, or neutralised and discarded? The answer moves both the
    utility and the waste inventory by more than a tonne per tonne.
 3. **Reaction heats** of the reduction and the rearrangement, and the reactor cooling duty at 60 °C and 36–40 °C.
-4. **Caustic stoichiometry**: the reduction's caustic is partly regenerated as the reaction water dilutes it
-   [3, col. 2, ll. 42–45]; the 213.9 kg/t consumption has not been split into reaction, dechlorination
+4. **Caustic stoichiometry**: what the reduction's caustic is actually spent on is **OPEN**. The one sourced
+   statement is that it is charged at 16–25 % so that the reaction water dilutes it to 10–15 % by the end of the
+   batch [3, col. 2, ll. 42–45] — a concentration window, which says nothing about how much alkali is consumed or
+   recovered. The 213.9 kg/t consumption has not been split into reaction, dechlorination
    neutralisation and final neutralisation, and the design basis's own balance table says 142.6 kg/t instead.
 5. **Catalyst**: metal loading, loss per batch, number of reuses in a plant (as opposed to ≥ 10 in the laboratory
    [3]) and the regeneration route.
@@ -408,11 +414,11 @@ The numbers in brackets run in the order the body cites them, so sources 16–18
 No number in the reference case, the screening balance or the utilities comes from these. The conditions and
 yields quoted from 16 and 17 are those patents' own claims for rearrangement options that were **not** selected.
 
-| # | Source | Used for |
-|---|---|---|
-| 16 | [CN 101643423 A, Method for preparing 3,3'-dichlorobenzidine hydrochloride by hydrochloric acid translocation](https://patents.google.com/patent/CN101643423A/en), filed by an individual applicant on 2008-08-08, published 2010-02-10, in Chinese | Description and its single example: the hydrochloric-acid rearrangement variant and its claimed > 90 % overall yield. A withdrawn application, so a disclosure and not a right |
-| 17 | Ningxia Lanfeng Fine Chemical Co., [CN 104610072 A, Method for preparing 3,3'-dichlorobenzidine hydrochloride through rearrangement](https://patents.google.com/patent/CN104610072A/en), filed 2015-02-17, published 2015-05-13, in Chinese | Abstract, background and stated effects: HCl gas into the organic DHB solution, low viscosity, claimed > 95 % overall yield. Same applicant as source 8, so the two are not independent |
-| 18 | [40 CFR 721.1660](https://www.ecfr.gov/current/title-40/section-721.1660), benzidine-based chemical substances, current eCFR text | That significant-new-use reporting applies to benzidine-based substances (Tables 1 and 2) |
+| # | Source | Read | Reuse |
+|---|---|---|---|
+| 16 | CN 101643423 A, *Method for preparing 3,3'-dichlorobenzidine hydrochloride by hydrochloric acid translocation*, individual applicant (Chinese-language title and applicant name not transliterated here), application CN 200810139123, filed 2008-08-08, published 2010-02-10, in Chinese; [Google Patents record](https://patents.google.com/patent/CN101643423A/en) | Description and its single example: acid strength 24–26 % HCl, 0–40 °C, 6 h, crude at 95 % purity, neutralisation, redissolution in 5 % HCl at 85–95 °C and re-precipitation with 31 % HCl. The **> 90 % yield is the abstract's claim**; the example itself reports only a charge, a purity and a product weight, no yield. Legal status on the Google Patents record: deemed withdrawn after publication (2012-04-25), so it is a disclosure and not a right. Read 2026-12-29 via machine translation alongside the Chinese text | Patent publication of CNIPA; single facts only, restated in our own words, no text, table or drawing reproduced. The machine translation was used for reading only and is not quoted |
+| 17 | Ningxia Lanfeng Fine Chemical Co., CN 104610072 A, *Method for preparing 3,3'-dichlorobenzidine hydrochloride through rearrangement*, application CN 201510085736.8, filed 2015-02-17, published 2015-05-13, in Chinese; [Google Patents record](https://patents.google.com/patent/CN104610072A/en) | Abstract, background and stated effects: hydrogen chloride gas passed into the organic DHB solution, the salt crystallising out of the solvent, the low-viscosity suspension, and the applicant's own claims of about 98 % selectivity, > 99 % conversion and > 95 % overall yield. Legal status on the Google Patents record: deemed withdrawn after publication (2016-12-07). Same applicant as source 8, so the two are not independent. Read 2026-12-29 via machine translation alongside the Chinese text | Patent publication of CNIPA; single facts only, restated in our own words, no text, table or drawing reproduced. The machine translation was used for reading only and is not quoted |
+| 18 | US EPA, [40 CFR 721.1660, Benzidine-based chemical substances](https://www.ecfr.gov/current/title-40/section-721.1660), TSCA significant new use rules, current eCFR text read 2026-12-29 | Paragraph (a) and Tables 1 and 2: that significant-new-use reporting applies to benzidine-based substances. No numeric value from this source is used in the brief | US government work, not subject to copyright in the United States; eCFR text is in the public domain |
 
 **Not used as evidence:** the Ullmann chapter named in #868 (never opened; sources 11 and 15 restate it, which is
 flagged above) and any value from a licensed property or LCI database.
