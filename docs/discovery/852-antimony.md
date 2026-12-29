@@ -40,7 +40,8 @@ World mine production was about 110,000 t Sb in 2025: China 40,000 t, Russia 32,
 | Alkaline sulfide leach and electrowinning | Three US plants in the 1980s (4, pp. 2061–2063). A Chinese 11,000 t/a plant was trialled in 1978 and not continued: 1.1–1.2 t NaOH and 2,857 kWh DC per t cathode (3, p. 30) | *Rejected* as reference, on reagent and power use |
 | Trioxide by oxidising the metal | Practised at two of eight US plants in the 1980s (4, p. 2067). Oman lists 20,000 t/a combined metal and trioxide capacity (1, Table 5) | **Selected** for the second dataset |
 | By-product antimony from lead smelting | US secondary output 3,500 t in 2025, against 700 t primary (2, p. 1). It leaves mostly as antimonial lead | *Rejected* here. It belongs with lead, [#1063](https://github.com/ChemE-as-Code/process-library/issues/1063) |
-| By-product antimony from copper smelting | Commercial, now closed: ASARCO's antimony metal plant at the El Paso copper smelter, about 1981–1986, at most about 1,000 t/a ([evidence](#antimony-from-copper-smelting)). Current output OPEN | *Rejected* here: a copper–silver feed, and no operating plant found. See also the [primary copper brief](777-primary-copper-smelting.md) |
+| By-product antimony from copper refinery slimes | Commercial: Sumitomo's Niihama refinery, Japan, 150 t/a of antimony **alloy** from mixed copper and lead refinery slimes, published for the 1996 EPD Congress (16, p. 44). Contained Sb, the copper-only share and current output are OPEN ([evidence](#antimony-from-copper-smelting)) | *Rejected* here: a by-product of precious-metal recovery that shares its furnaces with lead slime. See also the [primary copper brief](777-primary-copper-smelting.md) |
+| Antimony from copper–silver concentrate, *ahead of* copper smelting | Commercial, now closed: ASARCO's antimony metal plant at El Paso, about 1981–1986, at most about 1,000 t/a ([evidence](#antimony-from-copper-smelting)) | *Rejected* here: a different feed, and the plant is closed |
 
 **Read the 40,000 t/a with care.** It equals the whole USGS estimate for Chinese mining in 2025. It may describe an earlier year, or a smelter that also buys concentrate.
 
@@ -48,7 +49,26 @@ World mine production was about 110,000 t Sb in 2025: China 40,000 t, Russia 32,
 
 ### Antimony from copper smelting
 
-The best-documented case is ASARCO's plant at El Paso, Texas, on the site of a copper smelter.
+Two commercial cases are documented. They recover antimony at different points, and only the first uses a stream from copper refining.
+
+#### Niihama: recovery from refinery slimes
+
+Sumitomo Metal Mining (SMM) describes the precious metals plant at its Niihama copper refinery (16).
+
+| Question | Evidence |
+| --- | --- |
+| What was the feed? | 1,200 t/a of slime from the Niihama and Toyo copper refineries, plus 400 t/a of slime from the Harima lead refinery (16, p. 44) |
+| How is antimony recovered? | An electric furnace smelts the slimes to metal. A volatilising furnace drives off antimony as dust with 70–75% Sb, which bag filters collect. The dust is then reduced to antimony alloy (16, pp. 46–47) |
+| How large is it? | **150 t/a of antimony alloy**, stated as annual production (16, p. 44). The year is not given |
+| Is it running today? | OPEN. The paper describes the plant up to its 1994 process change |
+
+- **Alloy is not contained antimony.** The paper gives no alloy assay, so contained Sb is OPEN. It is below 150 t/a by the amount of the other metals. The 70–75% is the dust assay, not the alloy assay.
+- **The output is not copper-only.** The paper does not split it by feed. Its typical assays are 4.3% Sb in copper slime and 35.0% Sb in lead slime (16, Table I). At the stated tonnages that is about 52 t/a Sb from copper and 140 t/a Sb from lead, or 27% and 73% of the slime antimony (*calculated*, **ASSUMED:** assays and tonnages share the same moisture basis). This is a split of the feed, not of the alloy.
+- **The copper share of the alloy may be lower still.** Since February 1994 the roasted copper slime skips the volatilising furnace. Only lead slime and returns with more than 15% Sb and Bi pass through it (16, pp. 50–51). Copper-slime antimony then reaches the alloy only through those returns (our inference).
+
+#### El Paso: recovery ahead of copper smelting
+
+ASARCO ran an antimony plant at El Paso, Texas, on the site of a copper smelter. It treated concentrate, not a smelter or refinery stream.
 
 | Question | Evidence |
 | --- | --- |
@@ -58,7 +78,12 @@ The best-documented case is ASARCO's plant at El Paso, Texas, on the site of a c
 | How large was it? | **No more than about 1,000 t/a.** All US plants together made 539–1,121 short tons of antimony metal a year in 1982–1985, or 490–1,020 t (12, 1986, p. 117; conversion *calculated*). El Paso was only one of them, so its own output was lower; the figure is OPEN |
 
 - **A second source gives 1,100 short tons a year (998 t)** for 1978–1986, and names copper anode sludge as the feed (15, p. 7-1). It cites a trade website. The tonnage nearly equals the best US total for all metal plants, so it looks like a capacity, not an output. The feed contradicts the Bureau of Mines. We use neither.
-- **What this proves:** antimony was recovered commercially from copper–silver concentrate, *ahead of* copper smelting. It does not prove recovery from smelter dust, anode slime or refinery electrolyte. We found no plant output for those streams, so their scale stays OPEN.
+
+#### What the two cases show
+
+- Recovery from copper refinery slime is demonstrated commercially, but only mixed with lead refinery slime. A copper-only output is OPEN.
+- El Paso shows recovery from copper–silver concentrate. It is no evidence for recovery from smelter dust, slime or electrolyte.
+- We found no plant output for antimony recovered from copper smelter dust or refinery electrolyte. Their scale is OPEN.
 
 ## Boundary
 
@@ -271,7 +296,7 @@ No avoided-burden credit is taken in any figure above.
 3. Measured gas flow and SO₂ at the furnace outlet and after the scrubber.
 4. Metered electricity and reverberatory fuel.
 5. The split of the 0.036 kg Sb of other losses, and recovery from arsenic slag.
-6. Current output of oxygen-enriched plants, and of plants that recover antimony from copper smelter or refinery streams.
+6. Current output of oxygen-enriched plants, and of plants that recover antimony from copper smelter or refinery streams. For Niihama, also the alloy assay and the share from copper slime.
 7. The current Chinese energy limit. A 2014 standard (GB 21349) exists, but its text and status were not verified.
 8. Purchase specifications for ingot and trioxide, with impurity limits.
 
@@ -300,6 +325,7 @@ Read on 2026-12-29. Facts are restated in our own words; no text, table or figur
 | 13 | [US 3,969,202](https://patents.google.com/patent/US3969202A/en), Albrethsen, Hollander and Wetherill, ASARCO, 13 July 1976 | Process for copper–antimony concentrate | Patent; facts only |
 | 14 | US EPA, [Identification and Description of Mineral Processing Sectors and Waste Streams](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part3.pdf), antimony section, Exhibit 1 | Type of plant at El Paso | US government work |
 | 15 | Malcolm Pirnie for the Texas Custodial Trust, [Review of ASARCO El Paso Smelting Processes](http://www.recastingthesmelter.com/wp-content/themes/recastingasarco/downloads/site_documents/Review-of-ASARCO-El-Paso-Smelting-Processes-Report-FINAL.pdf), October 2010 | Site history; its tonnage is quoted only to reject it | No open licence seen; facts only |
+| 16 | Segawa and Kusakabe, Sumitomo Metal Mining, "Current Operations in SMM's Slime Treatment", in *EPD Congress 1996*, TMS, 1995, pp. 43–52. Read from the [copy hosted by Glencore Technology](https://www.glencoretechnology.com/.rest/api/v1/documents/226791e6a1278f55f5ee76d1e2828e7e/SMMs%20Slime%20Treatment.pdf) | Antimony alloy from copper and lead refinery slimes | Copyright TMS; facts only |
 
 Patent backgrounds argue against the older process, so their figures for it may be unfavourable.
 
