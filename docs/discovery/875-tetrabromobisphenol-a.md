@@ -10,8 +10,8 @@ Five findings matter most:
 
 1. **Peroxide halves the bromine demand.** The reaction needs 0.588 kg Br₂ per kg TBBPA instead of 1.175 kg (*calculated*). The cited example charges 0.626 kg.
 2. **No hydrogen bromide co-product leaves.** Without peroxide it would be 0.595 kg per kg TBBPA (*calculated*).
-3. **The cited example closes to 2.4% of the input mass** over ten batches with full mother-liquor recycle (*calculated*).
-4. **Full recycle does not hold the quality.** The colour passes a supplier's limit in batches 9 and 10, so the plant needs a mother-liquor bleed.
+3. **Yield is known, conversion is not.** The example gives 96.7% isolated yield. Another 1.6% stays in the last mother liquor. Nobody measured leftover bisphenol A, so its conversion is at least 98.2% if the product is pure (*calculated*).
+4. **Full recycle does not hold the quality.** The colour passes a published quality target in batches 9 and 10, so the plant needs a mother-liquor bleed.
 5. **The best-documented operating plant uses another solvent.** Albemarle's site in Arkansas brominates in ethanol. We found no usable yield and by-product balance for it, so it stays a variant.
 
 ## Why this product
@@ -41,11 +41,15 @@ Other flame retardants stay with [#997](https://github.com/ChemE-as-Code/process
 | Item | Proposal | Status |
 | --- | --- | --- |
 | Functional unit | **1 kg dry TBBPA powder** at the plant gate | Proposed |
-| Purity | At least 58 wt% bromine and at most 0.1 wt% water | A supplier's limits (3) |
-| Colour and melting point | At most 50 APHA, at least 180 °C | Same supplier (3) |
-| Meaning of the bromine limit | Pure TBBPA holds 58.77 wt% Br, so 58 wt% equals 98.7 wt% TBBPA if nothing else carries bromine | *Calculated* |
+| Purity | At least 98.5 wt% TBBPA | Proposed. US 5,527,971 gives this for its most preferred products (7, col. 18 l. 34–36). Composite samples from the main suppliers tested at 98.9–99.17% (3, p. 5) |
+| Colour | Below about 50 APHA | Quality claimed in the same patent (7, col. 12 l. 33–35) |
+| Hydrolysable bromide | Below about 60 ppm | Same patent (7, col. 12 l. 35–36). **Route A is not shown to meet it**, see [quality](#mother-liquor-bleed-and-quality) |
+| Melting point | 178–182 °C, as measured on ten batches | Reported, not a limit (4, Table 2) |
+| Water content | **OPEN** | No eligible source for a limit |
 
-The example gives no assay. The balance below counts its dry product as pure TBBPA. At 98.7 wt% the TBBPA yield would be 1.3% lower in relative terms.
+These are targets from a patent and test results from a public report. They are not a sales specification. A buyer's limits are still needed (**O-7**).
+
+The example gives no assay. The balance below counts its dry product as pure TBBPA (**ASSUMED**).
 
 ## Routes and demonstrated scale
 
@@ -62,7 +66,7 @@ The example gives no assay. The balance below counts its dry product as pure TBB
 
 **Drawbacks of A**, as a competing patent sees them: the cost of handling, purifying and recycling the halogenated solvent, and the energy and time for cooling crystallisation (7, col. 2 l. 4–10).
 
-**Market size.** World output was put at 120,000–150,000 t/a in a 2011 review of older estimates (10). US manufacture and import together were 10–50 million lb in 2023 (2, PDF p. 17), or 4,500–22,700 t (*calculated*).
+**Market size.** The EU risk assessment quotes two estimates of world output from 2001: more than 120,000 t/a and 150,000 t/a. The second includes derivatives. It also quotes an industry figure for demand in 1999: 121,300 t/a in the United States, Europe and Asia together (3, pp. 17–19). We found no newer world figure that we may use. US manufacture and import together were 10–50 million lb in 2023 (2, PDF p. 17), or 4,500–22,700 t (*calculated*).
 
 ## Boundary
 
@@ -85,9 +89,11 @@ For orientation only: each 10,000 t/a of TBBPA would draw 6,260 t/a of bromine, 
 | Bromination | C₁₅H₁₆O₂ + 4 Br₂ → C₁₅H₁₂Br₄O₂ + 4 HBr | 0.420 kg bisphenol A, 1.175 kg Br₂, 0.595 kg HBr |
 | Reoxidation | 2 HBr + H₂O₂ → Br₂ + 2 H₂O | – |
 | **Net, route A** | **C₁₅H₁₆O₂ + 2 Br₂ + 2 H₂O₂ → C₁₅H₁₂Br₄O₂ + 4 H₂O** | **0.420 kg bisphenol A, 0.588 kg Br₂, 0.125 kg H₂O₂, 0.132 kg water** |
+| Tribromophenol by-product, **ASSUMED** path | C₁₅H₁₆O₂ + 3 Br₂ + 3 H₂O₂ → 2 C₆H₃Br₃O + C₃H₆O + 5 H₂O | See [balance](#mass-balance) |
 | Bromine removal in the wash | Na₂SO₃ + Br₂ + H₂O → Na₂SO₄ + 2 HBr | See [wash](#sulfite-wash-and-wastewater) |
+| Peroxide removal in the wash | Na₂SO₃ + H₂O₂ → Na₂SO₄ + H₂O | See [wash](#sulfite-wash-and-wastewater) |
 
-Molar masses in g/mol: bisphenol A 228.291, TBBPA 543.875, Br₂ 159.808, H₂O₂ 34.014, HBr 80.912, 2,4,6-tribromophenol 330.801.
+Molar masses in g/mol: bisphenol A 228.291, TBBPA 543.875, Br₂ 159.808, H₂O₂ 34.014, HBr 80.912, 2,4,6-tribromophenol 330.801, Na₂SO₃ 126.037, from the atomic masses in (11). The patent names tribromophenol but not how it forms. The path above, with acetone (C₃H₆O) as the fragment, is ours.
 
 **Check of route C.** If all hydrogen bromide became methyl bromide, it would give 0.698 kg per kg TBBPA. The reported upper range of 0.4–0.5 kg is 57–72% of that, so the figure is plausible.
 
@@ -102,36 +108,71 @@ Example 1 of US 5,068,463 (4, col. 4 l. 61 to col. 5 l. 50) ran ten batches in a
 - **Totals:** adding the ten rows of the patent's table gives 3,293 g bisphenol A in and 7,583 g dry TBBPA out.
 - **Left in the last mother liquor:** 124 g TBBPA and 100 g tribromophenol in 920 mL.
 
-**Yield**
+### Conversion and yield
 
-- 3,293 g is 14.425 mol, which could give 7,845 g TBBPA.
-- 7,583 / 7,845 = **96.7%** in dry product. The patent states 96.4%. We use the weights, because the balance is built on them. The difference is not explained.
-- 124 / 7,845 = 1.6% in the mother liquor, as the patent states.
+These are different numbers, and the example measured only the yield. Theory is 3,293 g = 14.425 mol bisphenol A, or 7,845 g TBBPA.
 
-### Balance per kg dry TBBPA
-
-All rows are the ten-batch totals divided by 7.583 kg (*calculated*). The table covers the reaction. Chlorobenzene and wash streams follow below.
-
-| In | g | Out | g |
-| --- | ---: | --- | ---: |
-| Bisphenol A | 434.3 | **TBBPA, dry product** | **1,000.0** |
-| Bromine | 626.2 | TBBPA in the last mother liquor | 16.4 |
-| Hydrogen peroxide, as H₂O₂ | 135.9 | Tribromophenol in the last mother liquor | 13.2 |
-| Water with the peroxide | 135.9 | Water formed by the net reaction | 134.7 |
-| Sulfuric acid | 8.2 | Water from the peroxide | 135.9 |
-| | | Sulfuric acid | 8.2 |
-| | | **Not measured, by difference** | **32.2** |
-| **Total** | **1,340.4** | **Total** | **1,340.4** |
-
-**ASSUMED:** the 3 wt% acid comes on top of a solution that is half peroxide and half water. The total does not add up exactly from the rounded rows.
-
-**The residual is 32.2 g, or 2.4% of the input.** It splits as follows:
-
-| Part of the residual | g | Reading |
+| Quantity, *calculated* | Value | Basis |
 | --- | ---: | --- |
-| Bromine | 19.4 | 3.1% of the bromine charged. The recipe's own excess is 0.06 / 2.06 = 2.9%, so most of this is unreacted excess |
-| Hydrogen peroxide | 8.7 | The excess peroxide. It leaves with the water or decomposes |
-| Bisphenol A fragments | 4.0 | Other by-products, not identified |
+| **Isolated yield** | **96.7%** | 7,583 g dry product / 7,845 g. The patent states 96.4%. We use the weights, and the difference is not explained |
+| TBBPA in the last mother liquor | 1.6% | 124 g / 7,845 g, as the patent states. Not sold product |
+| **Total yield of TBBPA formed** | **98.2%** | Sum of the two |
+| Bisphenol A split to tribromophenol | 1.0% | 100 g holds 0.302 mol. Two form per bisphenol A in the assumed path |
+| Bisphenol A not accounted for | 0.7% | Difference. Unconverted, partly brominated or lost as other by-products |
+| **Conversion of bisphenol A** | **OPEN; at least 98.2%** | The patent gives no analysis for bisphenol A. The bound is the total TBBPA yield. It rises to 99.3% if all tribromophenol came by the assumed path |
+| Selectivity to TBBPA | 98.2–98.9% | Total yield divided by a conversion of 100% or 99.3% |
+
+- **The bound needs pure product.** At 98.9% purity, the low end of the tested commercial samples (3, p. 5), the isolated yield would be 95.6%.
+- **Do not enter 96.7% as a conversion.** A model needs the conversion, the selectivity and the recovery in crystallisation as three separate inputs.
+
+### Consolidated balance per kg dry TBBPA
+
+The table covers the whole ten-batch campaign: reaction, solvent, sulfite wash, water washes and dryer. Each row is a campaign total divided by 7.583 kg (*calculated*).
+
+| In | g | Basis |
+| --- | ---: | --- |
+| Bisphenol A | 434.3 | Weighed |
+| Bromine | 626.2 | 2.06 mol per mol |
+| Hydrogen peroxide, as H₂O₂ | 135.9 | 2.1 mol per mol |
+| Water with the peroxide | 135.9 | 50 wt% solution |
+| Sulfuric acid | 8.2 | 3 wt% on top of the peroxide solution, **ASSUMED** |
+| Chlorobenzene, charged once in batch 1 | 291.4 | 1,997 mL at 1.106 kg/L |
+| Sodium sulfite | 57.9 | 0.25 mol per mol TBBPA |
+| Water in the sulfite solution | 459.7 | 1 kg water per L of solution, **ASSUMED** |
+| Two water washes | 919.3 | 459.7 g each, **ASSUMED**. The patent gives no volume |
+| **Total in** | **3,068.7** | |
+
+| Out | g | Basis |
+| --- | ---: | --- |
+| **Dry product: TBBPA** | **1,000.0** | Weighed, counted as pure |
+| **Last mother liquor:** chlorobenzene | 118.8 | 920 mL less the volume of the solids |
+| TBBPA | 16.4 | Measured |
+| Tribromophenol | 13.2 | Measured |
+| **Dryer:** chlorobenzene from the cake | 81.1 | 7.5% in the moist cake, the middle of 5–10% |
+| **Aqueous layer after reaction:** water | 272.3 | 135.9 fed and 136.5 formed |
+| Hydrogen peroxide left over | 6.7 | Stoichiometry |
+| Sulfuric acid | 8.2 | As fed |
+| **Spent sulfite wash:** water | 457.5 | 2.2 g is used up by the bromine |
+| Sodium sulfate | 17.2 | From 19.4 g leftover bromine |
+| Sodium bromide | 25.0 | Same bromine |
+| Sodium sulfite and bisulfite | 37.3 | 12.1 and 25.3 g, the sulfite not oxidised |
+| **Spent water washes:** water | 919.3 | As fed |
+| **Not located:** chlorobenzene | 91.5 | Water, vent or handling |
+| Bisphenol A not accounted for | 3.1 | 0.7% of the feed, counted as bisphenol A |
+| Acetone from splitting | 1.2 | Assumed path |
+| **Total out** | **3,068.7** | |
+
+Rows are rounded, so they add up to 0.1–0.2 g more than the totals.
+
+**What the closure proves.** The totals agree by construction, because water, salts and leftover reagents come from stoichiometry. They do not confirm the example. The measured values leave three open amounts:
+
+| Not measured | g | Reading |
+| --- | ---: | --- |
+| Chlorobenzene | 91.5 | 31% of the first charge |
+| Bromine | 19.4 | 3.1% of the charge. The table puts it in the sulfite wash. Some may leave by the vent or in other by-products |
+| Bisphenol A | 3.1 | See above |
+
+**The balance is for a campaign, not a steady state.** The mother liquor was not topped up, so the solvent charge of batch 1 is spread over all ten batches. The solvent consumed is the charge less the last mother liquor, 172.6 g per kg. A plant with a bleed needs a new solvent balance (**O-5**).
 
 ### Bromine: demand against charge
 
@@ -149,39 +190,72 @@ Of the bromine atoms charged, 93.8% are in the dry product, 1.5% in dissolved TB
 - TBBPA dry and dissolved takes 98.2% of the bisphenol A. The other 1.8% is 0.254 mol.
 - Splitting that would free 0.508 mol of phenol rings. The 100 g of tribromophenol holds 0.302 mol, or 59% of them.
 
-Splitting of bisphenol A can therefore explain all the tribromophenol, and the balance is consistent.
+Splitting of bisphenol A can therefore explain all the tribromophenol. The remaining 41% is the 0.7% of bisphenol A not accounted for.
 
 ## Mother liquor, bleed and quality
 
-| Batch | Colour of TBBPA, APHA (4, Table 1) | Supplier limit of 50 (3) |
+| Batch | Colour of TBBPA, APHA (4, Table 1) | Target of below 50 (7, col. 12 l. 33–35) |
 | --- | ---: | --- |
 | 1–3 | 10 | Met |
 | 4–6 | 30–40 | Met |
-| 7–8 | 50 | Just met |
+| 7–8 | 50 | At the limit |
 | 9–10 | 60–70 | **Missed** |
 
-Saponifiable bromide also rises, from 300 to 590 ppm. The patent recommends withdrawing 5–10% of the mother liquor each time and distilling it (4, col. 4 l. 23–34). The solvent returns, and tribromophenol leaves at the bottom.
+The two patents measure colour in acetone at different strengths: 50 wt% (4) and 80 g in 100 mL (7). The comparison is therefore approximate.
+
+**Bromide is the harder target.** Saponifiable bromide rises from 300 to 590 ppm. Even the first batch is far above the 60 ppm of hydrolysable bromide in (7). The example boils the product with sodium hydroxide for an hour, and we did not establish that the two tests are equivalent. Whether route A can meet 60 ppm is OPEN (**O-7**).
+
+The patent recommends withdrawing 5–10% of the mother liquor each time and distilling it (4, col. 4 l. 23–34). The solvent returns, and tribromophenol leaves at the bottom.
 
 **Does that bleed fit the balance?** (*calculated*)
 
 - The example circulated 1.93 L of liquor per kg TBBPA. A 5–10% bleed is 0.10–0.19 L per kg.
 - To remove the 13.2 g of tribromophenol made per kg, that bleed would settle at 68–136 g/L. The last batch reached 109 g/L.
-- **A bleed at the low end is too small for quality**, because its level is higher than in batch 10, which already missed the colour limit. This assumes that colour follows tribromophenol.
+- **A bleed at the low end is too small for quality**, because its level is higher than in batch 10, which already missed the colour target. This assumes that colour follows tribromophenol.
 - At the last batch's 135 g/L, the bleed also carries 13–26 g of TBBPA per kg product. Whether it can be recovered from the still bottoms is OPEN.
 
 ## Chlorobenzene
 
-- **Loss in Example 1:** at least 142 mL per kg TBBPA, from 1,997 mL charged and 920 mL left (*calculated*). That is 157 g at 1.105 kg/L (11). The true loss is a little higher, because the final volume includes dissolved solids.
-- **Check from Example 2:** 100 mL was added to each of nine batches, 900 mL for 5,347 g of TBBPA. That is 168 mL per kg (*calculated*).
-- **Where it goes:** the centrifuge cake holds 5–10% chlorobenzene (4, col. 5 l. 14–16), or 53–111 g per kg dry product (*calculated*). The other 46–104 g left with water, vent or handling.
+- **Density used:** 1.106 kg/L at 20 °C. Measured values are 1,101, 1,095 and 1,090 kg/m³ at 25, 30 and 35 °C (10). We extended their straight-line fit by 5 °C (*calculated*, **ASSUMED** linear).
+- **Loss in Example 1:** 1,997 mL was charged. The last mother liquor was 920 mL, including 224 g of dissolved solids. At a relative density of 2.12 for TBBPA (3, p. 7), **ASSUMED** for both solids and with additive volumes, they fill 106 mL. That leaves 814 mL of solvent.
+- **Result:** 156 mL or 173 g lost per kg TBBPA (*calculated*). Without the correction for solids it would be 142 mL or 157 g.
+- **Check from Example 2:** 100 mL was added to each of nine batches, 900 mL for 5,347 g of TBBPA. That is 168 mL or 186 g per kg (*calculated*).
+- **Where it goes:** the centrifuge cake holds 5–10% chlorobenzene (4, col. 5 l. 14–16), or 53–111 g per kg dry product (*calculated*). The other 61–120 g left with water, vent or handling.
 - **For the plant:** the dryer must recover solvent. Its recovery and the make-up rate are OPEN. The laboratory loss must not be used as a plant value.
 - Chlorobenzene has no library process, so it would be a bought feed.
 
 ## Sulfite wash and wastewater
 
-- **Dose:** 250 mL of 1 mol/L sodium sulfite per mole TBBPA (4, col. 5 l. 8–12). That is 460 mL with 57.9 g Na₂SO₃ per kg (*calculated*), inside the patent's range of 25–100 g per kg.
-- **Is it enough?** It holds 0.46 mol sulfite. The excess bromine is 0.11 mol and the excess peroxide 0.19 mol (*calculated*). It covers both 1.5 times.
-- **Bromide loss:** if the 19.4 g of missing bromine all ended as sodium bromide, it would be 25.0 g per kg TBBPA (*calculated*). Recovering it is an option, not part of the reference case.
+**Dose.** 250 mL of 1 mol/L sodium sulfite per mole TBBPA (4, col. 5 l. 8–12). That is 460 mL with 0.460 mol or 57.9 g Na₂SO₃ per kg (*calculated*), inside the patent's range of 25–100 g per kg.
+
+**What is left to remove.** These are the same amounts as in the balance. One mole of either oxidant uses one mole of sulfite.
+
+| Per kg dry TBBPA, *calculated* | Br₂, mol | H₂O₂, mol |
+| --- | ---: | ---: |
+| Charged | 3.919 | 3.995 |
+| Used for TBBPA, 2 mol of each per mol | 3.737 | 3.737 |
+| Used for tribromophenol, 1.5 mol of each per mol | 0.060 | 0.060 |
+| **Left over** | **0.121 (19.4 g)** | **0.197 (6.7 g)** |
+
+The recipe's nominal excess is a little different: 0.114 mol bromine and 0.190 mol peroxide. Leftovers are higher because some bisphenol A is not accounted for, and lower because tribromophenol takes more bromine per bisphenol A.
+
+**Is the dose enough?** It depends on how much peroxide leaves with the first aqueous layer, which was not measured.
+
+| Per kg dry TBBPA, *calculated* | Bromine only, used in the balance | Bromine and all peroxide, upper bound |
+| --- | ---: | ---: |
+| Sulfite oxidised, mol | 0.121 | 0.319 |
+| Dose divided by demand | 3.8 | 1.44 |
+| Sulfite left, mol | 0.338 | 0.141 |
+| Hydrogen bromide formed, mol | 0.243 | 0.243 |
+| Sodium sulfate, g | 17.2 | 45.3 |
+| Sodium bromide, g | 25.0 | 25.0 |
+| Sodium sulfite / bisulfite left, g | 12.1 / 25.3 | 0 / 4.1 |
+| Sulfur dioxide set free, g | 0 | 6.5 |
+
+- **The dose covers the oxidants in both cases**, by a factor of 1.44 at worst.
+- **It may not cover the acid.** Each mole of bromine gives two moles of hydrogen bromide, which turn sulfite into bisulfite and then sulfur dioxide. In the upper-bound case the acid exceeds the sulfite left. A plant design must check pH and sulfur dioxide.
+- **ASSUMED:** the bromine left over is all Br₂ and reaches the wash, no peroxide decomposes, no sulfuric acid is carried over, and the acid reacts completely in the order given.
+- **Bromide loss:** 25.0 g sodium bromide per kg TBBPA. It is an upper value, because some bromine may leave elsewhere. Recovering it is an option, not part of the reference case.
 
 | Aqueous streams per kg TBBPA, *calculated* | L |
 | --- | ---: |
@@ -191,7 +265,7 @@ Saponifiable bromide also rises, from 300 to 590 ppm. The patent recommends with
 | **Total without reuse** | **1.65** |
 | Total if one wash makes up the next sulfite solution, as the patent suggests (4, col. 3 l. 53–57) | 1.19 |
 
-The table counts 1 kg of water as 1 L. The water carries sulfate, bromide, sulfuric acid, dissolved chlorobenzene and bromophenols. Their concentrations are OPEN.
+The table counts 1 kg of water as 1 L. The water carries sulfate, bromide, sulfuric acid, dissolved chlorobenzene and bromophenols. Apart from the calculated salts above, their concentrations are OPEN.
 
 ## Process sequence
 
@@ -217,10 +291,11 @@ Steps 1–6 follow Example 1 (4, col. 4 l. 65 to col. 5 l. 16), and the bleed fo
 | O-4 | Heat of reaction, and energy for heating, crystallisation, drying and the bleed still. No energy figure was found |
 | O-5 | Chlorobenzene make-up with solvent recovery |
 | O-6 | Bleed rate that holds the colour limit at steady state |
-| O-7 | Product assay. The example gives colour, bromide and yield only |
-| O-8 | Fate of the unaccounted bromine, and bromine or HBr in the vent |
+| O-7 | Product assay, water content and a buyer's limits. The example gives colour, bromide and yield only. Whether route A meets 60 ppm hydrolysable bromide |
+| O-8 | Fate of the leftover bromine and peroxide, bromine or HBr in the vent, and sulfur dioxide from the wash |
 | O-9 | Wash water volumes and wastewater composition |
-| O-10 | Safe operating window for peroxide, bromine and chlorobenzene |
+| O-10 | Bisphenol A conversion and partly brominated products, by analysis of the reaction mass |
+| O-11 | Safe operating window for peroxide, bromine and chlorobenzene |
 
 ## Next deliverable
 
@@ -234,16 +309,18 @@ Read on 2026-12-29. Facts are restated or recalculated in our own form. No text,
 | --- | --- | --- | --- |
 | 1 | [USGS, Mineral Commodity Summaries 2026, Bromine](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bromine.pdf) | p. 1 | US government work, public domain |
 | 2 | [US EPA, Draft Risk Evaluation for TBBPA, June 2026](https://www.epa.gov/system/files/documents/2026-06/01-tbbpa-draft-risk-evaluation-public-release-june-2026.pdf) | Production volume section only | US government work. A draft, not a final evaluation |
-| 3 | [ChemPoint, BroShield 59-B product page](https://www.chempoint.com/en-mx/products/st-louis-group/flame-retardants/broshield-brominated-flame-retardants/broshield-59-b) | Specification list | Copyrighted page. Single facts cited |
-| 4 | [US 5,068,463, Process for the preparation of tetrabromo-4,4'-alkylidenediphenols](https://patents.google.com/patent/US5068463A/en) | Full text; page images for the columns and tables cited | Published patent. Facts cited |
-| 5 | [Arkansas air permit 0762-AOP-R31, Albemarle South Plant, 3 June 2022](https://adeq.state.ar.us/downloads/WebDatabases/PermitsOnline/Air/0762-AOP-R31.pdf) | Description of the NC-23 unit | Public record, licence not stated. Facts cited |
+| 3 | European Chemicals Bureau, [EU Risk Assessment Report, tetrabromobisphenol-A, Part II – human health](https://echa.europa.eu/documents/10162/32b000fe-b4fe-4828-b3d3-93c24c1cdd51), EUR 22161 EN, vol. 63, 2006. Read from the [web archive copy](https://web.archive.org/web/2020id_/https://echa.europa.eu/documents/10162/32b000fe-b4fe-4828-b3d3-93c24c1cdd51) | Printed pp. 5–7 (identity, purity, density) and 17–19 (production, consumption) | © European Communities. Its legal notice allows reproduction if the source is acknowledged. The market estimates and the density are quoted there from other works, which we did not read |
+| 4 | [US 5,068,463, Process for the preparation of tetrabromo-4,4'-alkylidenediphenols](https://patents.google.com/patent/US5068463A/en) | Full text; page images for the columns and tables cited | Published US patent, no copyright notice seen in the text. Facts and numbers restated, no text or drawing copied |
+| 5 | [Arkansas air permit 0762-AOP-R31, Albemarle South Plant, 3 June 2022](https://adeq.state.ar.us/downloads/WebDatabases/PermitsOnline/Air/0762-AOP-R31.pdf) | Description of the NC-23 unit | Public record, licence not stated. Cited for the existence and type of the unit. No process number taken |
 | 6 | [USGS Minerals Yearbook 2000, Bromine](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/bromine/130400.pdf) | Production section | US government work, public domain |
-| 7 | [US 5,527,971, Process for the preparation of tetrabromobisphenol-A](https://patents.google.com/patent/US5527971A/en) | Columns 1–2, parts of the examples | As source 4 |
+| 7 | [US 5,527,971, Process for the preparation of tetrabromobisphenol-A](https://patents.google.com/patent/US5527971A/en) | Columns 1–2, 12 and 18, parts of the examples | As source 4 |
 | 8 | [US 5,059,726, Process for producing tetrabromobisphenol A](https://patents.google.com/patent/US5059726A/en) | Description | As source 4 |
 | 9 | [US 6,365,786 B1, Preparation of high purity tetrabromobisphenol-A](https://patents.google.com/patent/US6365786B1/en) | Examples 1–8 | As source 4 |
-| 10 | [OSPAR, Background Document on Tetrabromobisphenol-A, 2011 update](https://www.ospar.org/documents?v=7270) | Summary and production section | Copyrighted report. Single facts cited |
-| 11 | `chemicals` Python package (C. Bell et al.) | Liquid density of chlorobenzene at 20 °C, from its density correlation | Open-source package. Single value |
+| 10 | NIST, [ThermoML Archive](https://doi.org/10.18434/mds2-2422), [data file](https://trc.nist.gov/ThermoML/10.1021/je0201828.json) for J. N. Nayak, M. I. Aralaguppi and T. M. Aminabhavi, *J. Chem. Eng. Data* 48(3), 628–631 (2003), [doi:10.1021/je0201828](https://doi.org/10.1021/je0201828) | Pure chlorobenzene, mass density by pycnometer at 101.3 kPa. The file gives an expanded uncertainty of 1.2–1.3 kg/m³. The article was not read | [NIST open licence](https://www.nist.gov/open/license): reuse and derivatives allowed with acknowledgement. We fitted and extrapolated the values |
+| 11 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | `chemicals.elements.periodic_table`, atomic masses only. No property correlation is used | MIT licence |
 | 12 | [US 3,929,907, Halogenation of phenolic compounds](https://patents.google.com/patent/US3929907A/en) | Example 7 | As source 4 |
 | Index | [Bromine Compounds, Ullmann's Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007.a04_405.pub2) | Known only through issue #875. No number taken | Licensed encyclopedia. Pointer only |
+
+**Set aside.** An earlier version of this brief took product limits from a distributor's web page, market figures from an OSPAR report and a density from a correlation in `chemicals`. The first two have no open licence, and the correlation's underlying source was not established. All their values were removed.
 
 Patent examples report what the applicant claims. Patent status was not checked.
