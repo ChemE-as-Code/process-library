@@ -209,13 +209,16 @@ decomposition CO at most about 2.6 g/kg (burnt in X-101), column vents about 22 
 routed to X-101 and so already counted as CO2 (D-007); fugitives cannot be bounded before P&IDs.
 
 ## D-013 Open library and core items (2026-10-28)
+The original requests below describe the initial inventory. The Atlas build now links
+`feed:CAT` to `sodium-methoxide-1` by mass of the 30 wt% solution.
+
 - Chemicals registry (`chemicals/chemicals.yaml`, consolidated shared-files PR): missing
   formic-acid (with an 85 wt% grade), methyl-formate, carbon-monoxide, methanol,
   sodium-methoxide, sodium-formate. The main product and those feeds are therefore not listed
   under `chemistry:` in process.yaml.
 - Shared LCI vocabulary (`lci/mappings.yaml`): no technosphere entries for these, and no
   biosphere identity for methyl formate and methanol to air (crosswalk). formic-acid-1's
-  `lca/mappings.yaml` stays empty.
+  `lca/mappings.yaml` was initially empty.
 - Core bug: `cheme process build` (0.8.0, pyDEXPI 2.1.0) fails with "TypeError: 'typing.Union'
   object is not iterable" for a step of class `Pumping` (its `method` annotation is
   `PumpingMethod | Undefined | None`, which `step_method` in domains/process/build.py iterates).
