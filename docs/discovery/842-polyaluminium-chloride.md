@@ -127,7 +127,14 @@ The feeds fall 0.5 kg short of 1,000 kg, which is all the dilution water this gr
 | Hydroxide not explained | 288 − 275.4 − 8 | 4.6 kg, or 1.6% of the feed. Moisture is the likely reason (**ASSUMED**). |
 | Annual quantities | 8,553.6 t/a / 0.288 and 59,647.5 t/a / 0.723 [1, p. 44] | 29,700 and 82,500 t/a, matching 90 and 250 t/d over 330 days |
 
-If the residue is all dry hydroxide, 8 kg is 2.8% of the feed. The hydroxide yield is then about 96% (275.4 / 288).
+**Hydroxide conversion is OPEN.** The filing gives no feed moisture or residue analysis. Two different ratios follow from its figures, and neither is a measured conversion:
+
+| Ratio | Arithmetic | Result |
+| --- | --- | ---: |
+| As-received mass ratio: dry hydroxide in the product per kg of feed as received | 275.4 / 288 | 95.6% |
+| Dry-basis conversion, *calculated* under the assumptions below | 275.4 / (288 − 4.6) = 275.4 / 283.4 | 97.2% |
+
+The 95.6% counts any moisture in the feed as unreacted hydroxide, so it is not a conversion. The 97.2% holds only if the 4.6 kg gap is all feed moisture (1.6%), the 8 kg residue is all dry, unreacted Al(OH)₃, and no other aluminium is lost (all **ASSUMED**). Under those assumptions the residue is 2.8% of the dry hydroxide fed (8 / 283.4). The actual conversion needs a feed and residue analysis.
 
 **The feed must be nearly dry.** `aluminium-sulfate-1` uses hydroxide with 12% moisture. At that moisture, 288 kg holds only 253 kg of Al(OH)₃, too little for 18% Al₂O₃.
 
@@ -212,7 +219,7 @@ This brief changes none of these files.
 
 1. Measured steam, power and water for one PAC plant, with its production in the same period.
 2. Reactor temperature, pressure, hold and cycle time at plant scale.
-3. Hydroxide moisture, particle size and residue analysis, and whether the residue is wet or dry.
+3. Hydroxide moisture, particle size and residue analysis, and whether the residue is wet or dry. The actual hydroxide conversion depends on these.
 4. Dissolution rate against temperature and particle size. This sets reactor volume.
 5. Vapour pressure and activity of the Al–OH–Cl solution. Its hydrolysed species are outside a standard electrolyte model.
 6. Heat of reaction.
