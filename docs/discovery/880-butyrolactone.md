@@ -111,7 +111,7 @@ GBL is the missing link between the library's BDO/maleic-anhydride block and its
 | Item | Basis or boundary |
 | --- | --- |
 | Functional unit | 1 kg of GBL contained in the distilled product. Sales specification **OPEN**; purity taken as 100 % for arithmetic (**ASSUMED**) |
-| Plant scale | **OPEN.** No site capacity is published: every US manufacturing site claims its volume confidential (1b), and the national band (1a) covers all sites and all routes together |
+| Plant scale | **OPEN.** No site capacity is published: each of the four named US manufacturing sites claims its own production volume confidential (1b), and the one row that does report a volume, 21.9 t for 2023, withholds the site instead; the national band (1a) covers all sites and all routes together |
 | Inside the boundary | BDO receipt and vaporisation into the recycled carrier gas; the fixed-bed dehydrogenation reactor and its heat supply; product condensation and gas–liquid separation; the carrier-gas recycle compressor and the net-hydrogen purge; the distillation train on the crude lactone up to the product tank; vents, aqueous draw and heavy ends up to the point of handover for treatment |
 | Outside the boundary | BDO manufacture (`1-4-butanediol-1`); the hydrogen export network; utility generation; catalyst manufacture; downstream conversion to pyrrolidones; waste treatment itself |
 | Feed state | BDO as delivered by `1-4-butanediol-1` (99.95 wt% product). Feed temperature and pressure **OPEN** |
@@ -282,7 +282,8 @@ market.
   to size the heavy-ends stream and route it to treatment. How closely the hydrogen would then be
   known depends on those measurements and on the loop losses, and is not estimated here.
 - **OPEN — plant scale and specification.** A site capacity and a sales specification from an openly
-  licensed source. CDR gives the national band only (1a), and every US site claims CBI (1b).
+  licensed source. CDR gives the national band only (1a); the four named sites each withhold their
+  production volume as CBI, and the single row that reports one withholds the site (1b).
 - **OPEN — the carrier-gas loop.** Recycle ratio, purge rate and composition, hydrogen purity and
   recovery, compressor duty.
 - **OPEN — distillation.** Number of columns, pressures, splits, reflux ratios, where the water and
