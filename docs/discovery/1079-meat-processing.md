@@ -42,7 +42,12 @@ for screening and request paired analyses.
 ### S2 batch balance
 
 A supplementary Table S1 reports **80.5% technical yield** on raw meat and
-**28.7% cooking weight loss** on moulded mass. The printed yield formula
+**28.7% cooking weight loss** on moulded mass. In the text below
+Table S1, the authors explain that these losses and yields are atypical
+for commercial cooked ham and cite about 98% yield for a high-quality
+product. This balance represents the S2 trial only.
+
+The printed yield formula
 starts with `100-%injection`, apparently a misprint for `100+%injection`.
 The minus sign would give at most 71.3% yield for nonnegative injection.
 Using the plus sign gives raw-meat yield = (1 + injection fraction) × 0.713.
@@ -67,10 +72,15 @@ rejects are OPEN separately.
 A §2.2 leaves the basal percentages ambiguous. For screening, **ASSUMED**
 raw-meat basis for those percentages, full retention of additions through
 moulding and dry ingredients other than water. A Table 2 specifies 200 mg
-of **phenols** per kg of meat, conflicting with a 200 mg powder dose.
-The extract is blended 1:1 with maltodextrin (A §2.1). That ratio alone
-does not give the phenol content. Let P be kg of powder including carrier
-(OPEN pending assay). The calculated 0.2484 kg phenols are included in P.
+of **phenols** per kg of meat, or 0.2484 kg per chilled tonne. A §3.2
+reports 25.7 mg phenols per g of dried product for the extract used in
+the ham. The **calculated olive powder mass** including carrier is
+P = 0.2484 / 0.0257 ≈ **9.67 kg per chilled tonne** (7.78 g/kg meat).
+
+At the 1:1 extract-to-maltodextrin ratio (A §2.1), the powder supplies
+3.89 g maltodextrin/kg meat. This matches the control’s 0.39% maltodextrin
+(A §2.2), confirming the 200 mg/kg phenol dose and supporting the raw-meat
+basis for the percentages.
 
 | Retained brine component | Basis | Calculated kg |
 | --- | --- | ---: |
@@ -78,13 +88,14 @@ does not give the phenol content. Let P be kg of powder including carrier
 | Glucose | 0.2% | 2.4845 |
 | Ascorbic acid | 0.02% | 0.2484 |
 | Flavours | 0.15% | 1.8634 |
-| Olive powder | 0.2484 kg / phenol mass fraction | P |
+| Olive powder (P) | 0.2484 / 0.0257 (A §3.2) | 9.67 |
 | Sodium nitrite equivalent | 35 mg/kg as nitrite ion × 69/46 (rounded molar mass ratio) | 0.06522 |
-| Brine water | 160.2885 − 23.2950 − P | 136.9935 − P |
+| Brine water | 160.2885 − 23.2950 − P | 127.3 |
 
 Assuming representative slice assays and no net steam uptake, calculated
-water loss through cooking and chilling is 1242.236w + 136.9935 − P − 644.2
-kg, where w is raw pork water fraction (OPEN). Added salt less chilled
+water loss through cooking and chilling is approximately
+1242.24w + 127.3 − 644.2 = 1242.24w − 516.9 kg, where w is raw pork water fraction (OPEN).
+Added salt less chilled
 product salt is 18.6335 − 18.2 ≈ 0.434 kg. Include native chloride as NaCl
 equivalent and any carrier salt before comparing with measured losses.
 
@@ -133,7 +144,7 @@ meters including cleaning and cold storage.
 Accessed 2026-12-29. Only independently worded facts and calculations are used.
 
 - **A**. Dario Mercatante et al., [Brine Enriched with Olive Wastewater Phenols](https://doi.org/10.3390/antiox14091124),
-  *Antioxidants* (2025), §§2.1–2.3 and Tables 1–2, plus
+  *Antioxidants* (2025), §§2.1–2.3, §3.2 and Tables 1–2, plus
   [supplementary Tables S1–S2](https://www.mdpi.com/article/10.3390/antiox14091124/s1). Authors retain copyright,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Batch scaling
   and assumptions are ours.
@@ -155,7 +166,7 @@ Kirk-Othmer’s *Meat Products* and the Agribalyse slaughter and processing reco
 ## Open points and next step
 
 Request a releasable production record for a named line with throughput,
-brine percentage basis, powder assay, gross injection and bag drainage,
+brine percentage basis, gross injection and bag drainage,
 moulded and chilled weights, slicing trim, rejects, validated shelf life,
 saleable slice yield, paired assays, pack weights and utility and effluent logs. Reconcile
 the composition excess and quantify losses on that same lot before proposing
