@@ -61,7 +61,7 @@ The reaction balance omits carrier and wash water, catalyst, carbonate and exces
 
 ## Library overlap
 
-The open inventory already covers liquid epoxy demand. Mapping key `epoxy-resin-liquid` points to `epoxy-resin-liquid-bpa-epichlorohydrin` in [chemicals-organics-b3.yaml](../../lci/open/chemicals-organics-b3.yaml). It uses pure DGEBA stoichiometry (n = 0) and **ASSUMED** utilities of 1.5 kWh/kg steam heat and 0.15 kWh/kg electricity. The cured epoxy dataset `epoxy-resin-cured` in [polymers.yaml](../../lci/open/polymers.yaml) uses 0.88 kg liquid resin per kg cured resin. [Brief #892](892-carbon-fiber-composites.md) cites the same liquid resin estimate for composites.
+The open inventory already covers liquid epoxy demand. Mapping key `epoxy-resin-liquid` points to `epoxy-resin-liquid-bpa-epichlorohydrin` in [chemicals-organics-b3.yaml](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/chemicals-organics-b3.yaml). It uses pure DGEBA stoichiometry (n = 0) and **ASSUMED** utilities of 1.5 kWh/kg steam heat and 0.15 kWh/kg electricity. The cured epoxy dataset `epoxy-resin-cured` in [polymers.yaml](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/polymers.yaml) uses 0.88 kg liquid resin per kg cured resin. [Brief #892](892-carbon-fiber-composites.md) cites the same liquid resin estimate for composites.
 
 A validated process entry could replace the screening estimate behind that key while preserving downstream links. It would account for oligomers (mean n = 0.15), staged caustic use, ECH recovery losses and salt and wastewater flows, and replace assumed utilities with calculated separation and finishing duties.
 
