@@ -58,7 +58,7 @@ The commercial grade is that of **one seller**, Framochem, in its data sheet Nr 
 
 ### This brief's reference grade and delivery, as assumed
 
-- **Reference grade for screening: at least 98 wt% methyl chloroformate, with dimethyl carbonate below 1 wt%.** The 98 wt% is the purity the finishing column of (2) is designed to reach (col. 3, ll. 49–51, and the abstract); the carbonate limit is what (1, col. 4, ll. 16–17) reports for its continuous product. This is a **screening criterion built from two patents, not a market specification**, and it is looser than the commercial grade: product at 98 wt% does **not** meet the ≥99.0% of (15), and a carbonate content just below 1 wt% can exceed its 0.7% limit. A plant that sells the ester would need tighter finishing than (2) describes, and would take the limits of (15) for phosgene, HCl and methanol. Limits for water and methyl chloride stay **OPEN**; (2, col. 1, ll. 27–29) names all five as the major contaminants.
+- **Reference grade for screening: at least 98 wt% methyl chloroformate, with dimethyl carbonate below 1 wt%.** The 98 wt% is the purity the finishing column of (2) is designed to reach (col. 3, ll. 49–51, and the abstract); the carbonate limit is what (1, col. 4, ll. 16–17) reports for its continuous product. This is a **screening criterion built from two patents, not a market specification**, and **whether it meets the commercial grade is unverified**. The screening values are mass fractions; (15) gives its ≥99.0% gas-chromatography assay and its ≤0.7% dimethyl carbonate limit without stating the percentage basis. The numbers therefore cannot be compared directly: neither 98 wt% ester against ≥99.0%, nor carbonate below 1 wt% against ≤0.7%, shows that the product passes or fails. A plant that sells the ester would have to establish that basis, analyse its product on it, and tighten the finishing of (2) if the result falls short; it would also take the limits of (15) for phosgene, HCl and methanol. Limits for water and methyl chloride stay **OPEN**; (2, col. 1, ll. 27–29) names all five as the major contaminants.
 - **Delivery state: ASSUMED captive bulk liquid.** The ester leaves the plant of (2) as a liquid cooled back to 20 °C or less for storage (col. 3, ll. 60–63). This brief **ASSUMES** a captive, on-site consumer with no packaging step, because the phosgene is generated captively anyway. A plant that sells the ester instead would add drum filling: the sourced commercial package is the 200 kg polyethylene-lined metal drum of (15), with US transport subject to the rules of (8) and no air transport. That filling step is outside this boundary and not designed here.
 
 ## Routes and demonstrated scale
@@ -99,7 +99,7 @@ Checked against `coverage.yaml`, the folders under `processes/`, `lci/open/` and
 | Item | Basis | Status |
 | --- | --- | --- |
 | Functional unit | 1 t of contained methyl chloroformate | — |
-| Product | At least 98 wt% ester, carbonate below 1 wt%; screening grade for captive use, below the commercial ≥99.0% of (15) | (2, col. 3, ll. 49–51); (1, col. 4, ll. 16–17) |
+| Product | At least 98 wt% ester, carbonate below 1 wt%; screening grade for captive use; compliance with the commercial specification of (15) is unverified, as its percentage basis is not stated | (2, col. 3, ll. 49–51); (1, col. 4, ll. 16–17) |
 | Capacity | About 2.4 kt/a, the rate of (1, Example 1) at 8,000 h/a | **ASSUMED** hours |
 | Methanol feed | Liquid, taken as dry and pure | **ASSUMED** |
 | Phosgene feed | Gas, from `phosgene-1` (which delivers it as a liquid; the evaporator sits inside this boundary, as in `benzyl-chloroformate-1`) | **ASSUMED** |
@@ -159,7 +159,7 @@ Example 1 of (1) reports 325 kg/h of phosgene, 12,000 kg/h of circulating ester 
 | Input | Value | Status |
 | --- | --- | --- |
 | Withdrawn product | 300 kg/h | (1, col. 4, ll. 13–15) |
-| Ester in that product | 99 wt%, the rest dimethyl carbonate | **ASSUMED**, the "less than 1%" of (1, col. 4, ll. 16–17) used as if exact; above the 0.7% carbonate limit of the commercial grade (15) |
+| Ester in that product | 99 wt%, the rest dimethyl carbonate | **ASSUMED**, the "less than 1%" of (1, col. 4, ll. 16–17) used as if exact; compliance with the 0.7% carbonate limit of (15) is unverified, as its percentage basis is not stated |
 | Methanol, phosgene | 103 and 325 kg/h | (1, col. 3, ll. 36–41) |
 | Methyl chloride and water formation | None | **ASSUMED**, optimistic. (1, col. 3, ll. 23–25) states that the HCl formed does not attack the ester, and (col. 3, ll. 1–5) that the product carries little carbonate and methyl chloride; it reports no amount |
 | Ester lost with the vent | None | **ASSUMED**, optimistic. The overhead of the degassing column carries ester to a cooler (1, col. 4, ll. 11–13); no amount is given |
@@ -230,7 +230,7 @@ Option A is what a bulk plant would be expected to do, and `mdi-1` and `tdi-1` r
 2. A sourced yield or by-product amount. The case above assumes no methyl chloride, no water and no vent loss of the ester; each of these consumes feed in a real plant.
 3. The fate of the HCl in a real plant: acid strength, recovery and residual phosgene, or caustic demand.
 4. Reboiler, chiller and pump duties, and the annual operating hours behind any per-tonne energy figure.
-5. A finishing step shown to reach the commercial specification of (15), ≥99.0% with carbonate at most 0.7%, if the reference case is to sell the ester; the two-patent screening grade does not. Limits for water and methyl chloride, and a second seller's specification, are also missing.
+5. If the reference case is to sell the ester: the percentage basis of the commercial specification of (15), ≥99.0% by gas chromatography with carbonate at most 0.7%, and an analysis of the finished product on that basis. Until then it is unverified whether the two-patent screening grade complies. Limits for water and methyl chloride, and a second seller's specification, are also missing.
 6. A re-check of phosgene-free routes before a process is built.
 
 **For Tier 2** (flowsheet and simulation):
