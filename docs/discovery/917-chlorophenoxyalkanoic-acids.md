@@ -79,8 +79,8 @@ or crystallisation, washing, dichlorophenol recovery, drying and flaking; and, a
 neutralisation with dimethylamine or esterification with 2-ethylhexanol with solvent recovery.
 
 **Outside, taken at the battery limit:** the 2,4-dichlorophenol plant — chlorination of phenol is the
-subject of [#916](https://github.com/ChemE-as-Code/process-library/issues/916) and its isomer split is not
-restated here; chloroacetic acid (library process `chloroacetic-acid-1`); caustic soda; sulfuric or
+subject of the [chlorophenols brief](916-chlorophenols.md) ([#916](https://github.com/ChemE-as-Code/process-library/issues/916))
+and its isomer split and chlorination balance are not restated here; chloroacetic acid (library process `chloroacetic-acid-1`); caustic soda; sulfuric or
 hydrochloric acid; dimethylamine; 2-ethylhexanol; off-site effluent treatment and incineration; steam,
 power and cooling supply. **Formulation and packaging are excluded** — the emulsifiable concentrate and
 soluble-liquid blends that reach the farm are a formulation plant, not this one.
@@ -109,7 +109,7 @@ The outline restates [8, pp. 37–39], [1, pp. 3–7] and [16, Example 9] in our
 
 | Boundary stream | Proposed basis | Evidence |
 | --- | --- | --- |
-| 2,4-Dichlorophenol | Molten, fed to the reactor. Grade decides the product: EPA suspects phenol, 2-chlorophenol and 2,4,6-trichlorophenol in it as supplied | [16, Example 9]; impurity slate [10, p. V-13 of the 1985 edition, assumption 1]. Purity limits **OPEN** |
+| 2,4-Dichlorophenol | Molten, fed to the reactor. Grade decides the product: EPA suspects phenol, 2-chlorophenol and 2,4,6-trichlorophenol in it as supplied. The [chlorophenols brief](916-chlorophenols.md) pins a demonstrated 99.114 wt% assay with 3.17 kg/t of 2,4,6-trichlorophenol and 0.07 kg/t of free phenol carried in | [16, Example 9]; impurity slate [10, p. V-13 of the 1985 edition, assumption 1]; grade from [33]. **A contractual purity and the trace dioxin content stay OPEN on both sides of this battery limit** |
 | Chloroacetic acid | 80 wt% aqueous solution in the reference case, neutralised with caustic below 50 °C before it meets the phenolate | [16, Example 9]; the temperature limit from [17, Example 5, col. 5]. Dichloroacetic acid content matters: it gives a diaryloxyacetic by-product. Limit **OPEN** |
 | Caustic soda | 50 wt% solution. 2.32 mol per mol of product in the reference case against 2 stoichiometric (*calculated*) | [16, Example 9] |
 | Acidulant | Sulfuric acid in the reference case, "slight excess over the original alkali equivalent"; hydrochloric acid in the continuous Chinese variant | [16, col. 2]; [30, Example 3]. EPA describes acidification to about pH 1.0 [8, p. 38] |
@@ -283,6 +283,9 @@ This is the hazard that defines the product family, and the open evidence says i
 - Measured means at one Eastern European producer, 2008–2012: 102.7 pg TEQ/g in exported 2,4-D, 661.1 in
   2,4-D esters, and **116,365 pg TEQ/g in the 2,4-dichlorophenol feedstock** [5, Part III, Table III.4.8.9
   and text, pp. 321–322].
+- The [chlorophenols brief](916-chlorophenols.md) assigns no dioxin concentration or formation rate to that
+  step and lists the trace analysis as an open point. The measurement above is the number that makes it
+  load-bearing: on this evidence the acid plant inherits its dioxin burden rather than creating it.
 - EPA states the same causally: the purity of the dichlorophenol intermediate correlates strongly with the
   purity of the acid, and is controlled by temperature, residence time, programmed chlorine addition,
   agitation and optional distillation of the chlorophenol [7, pp. 82–84].
@@ -318,7 +321,8 @@ active ingredient.** The closest neighbour is the [mancozeb brief](1546-mancozeb
 | [`2-ethylhexanol-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/2-ethylhexanol-1) | 120 kt/a | Comfortable for the ester: 589 kg per tonne of acid equivalent |
 | [`anaerobic-wastewater-pretreatment-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/anaerobic-wastewater-pretreatment-1) | Possible effluent route | Chlorinated phenolics and a saline, acidic liquor. Fit **not assessed** |
 | [`chlorinated-residue-incineration-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/chlorinated-residue-incineration-1) | Possible residue route | Built for EDC/VCM ends. The reference site distils its high-COD stream instead of burning it [15] |
-| [#916](https://github.com/ChemE-as-Code/process-library/issues/916) | The 2,4-dichlorophenol feed | **Not in the library and no brief yet.** Taken as a purchased input here. Its isomer split and its dioxin content decide this product's quality |
+| [Chlorophenols brief](916-chlorophenols.md) ([#916](https://github.com/ChemE-as-Code/process-library/issues/916)) | The 2,4-dichlorophenol feed | No library process makes a chlorophenol. That brief selects direct chlorination of molten phenol and pins a demonstrated batch assay of 99.114 wt% 2,4-dichlorophenol; its chlorination balance is not restated here. **The two briefs join at the feed grade** (next row) |
+| The same brief's open points | Dioxins in the chlorophenol | It assigns no dioxin concentration or formation rate. Source [5] does, for a producer's feedstock, and that number is the reason this product's quality is decided upstream (see [Dioxins](#dioxins)) |
 | [#911](https://github.com/ChemE-as-Code/process-library/issues/911) | Chloroacetic acid | Covered by `chloroacetic-acid-1` |
 
 Three feeds would be bought at the battery limit; two of the three have a library producer.
@@ -332,7 +336,9 @@ Three feeds would be bought at the battery limit; two of the three have a librar
 2. The acidulant: sulfuric (sulfate liquor) or hydrochloric (chloride liquor). A decision for a person.
 3. Where the missing organic load goes: 113–125 kg/t of COD measured [8] against ~25 kg/t identified here.
 4. The dichlorophenol specification to buy, and how much free phenol the recipe may carry [19] against the
-   3 g/kg product limit [3].
+   3 g/kg product limit [3]. The [chlorophenols brief](916-chlorophenols.md) leaves the contractual minimum
+   and the buyer's acceptance limits open on its side too, so **this one is a joint decision with #916**:
+   whether the 2,4,6-trichlorophenol it carries in must be distilled out before this plant buys it.
 5. Water: wash, scrubber and cleanout quantities, and the dissolved product losses in the mother liquor.
 6. A second plant balance. The per-tonne table rests on one patent example.
 7. Batch or continuous, and the campaign structure — one plant makes 2,4-D, 2,4-DB, MCPA, MCPB and
@@ -390,7 +396,7 @@ figure was copied, and the diagram above is our own.
 | 30 | Nanjing Huibo Biotechnology, [CN 104529757 B](https://patents.google.com/patent/CN104529757B/en), 2016 | Examples 1–6 and claims | As 29, machine translation |
 | 31 | Xiangtan University and Anhui Huaxing Chemical, [CN 108440273 B](https://patents.google.com/patent/CN108440273B/en), 2021 | Description and claims | As 29. Continuous MCPA condensation; ranges only, no worked example, so no number from it is used above |
 | 32 | Ullmann's Encyclopedia, [Chlorophenoxyalkanoic Acids](https://doi.org/10.1002/14356007.a07_009) and [Chloroacetic Acids](https://doi.org/10.1002/14356007.a06_537.pub3) | **Not opened.** The route list and the uneconomic-oxidation note reach this brief through the cross-reference comments on issue #917 | Licensed encyclopedia: cited only, nothing read or copied |
-| 33 | Library files: `processes/chloroacetic-acid-1`, `chlor-alkali-1`, `methylamines-1`, `2-ethylhexanol-1`, and the named briefs | `process.yaml`, `README.md` and, for the caustic rate, `process/flowsheet.yaml` stream S46 | CC BY 4.0 |
+| 33 | Library files: `processes/chloroacetic-acid-1`, `chlor-alkali-1`, `methylamines-1`, `2-ethylhexanol-1`, and the [chlorophenols](916-chlorophenols.md) and [mancozeb](1546-mancozeb.md) briefs | `process.yaml`, `README.md` and, for the caustic rate, `process/flowsheet.yaml` stream S46; from the chlorophenols brief only its selected route, its product assay and its open points, not its balance | CC BY 4.0 |
 | 34 | `scripts/registry.py`, IUPAC 2021 abridged standard atomic weights | Molar masses: 2,4-D 221.033, 2,4-dichlorophenol 162.997, chloroacetic acid 94.494, NaOH 39.997, NaCl 58.440, Na2SO4 142.036, glycolic acid 76.051, dimethylamine 45.085, 2-ethylhexanol 130.231, the DMA salt 266.118, the 2-ethylhexyl ester 333.249 | CC BY 4.0 |
 
 **Not read, or deliberately not used**
