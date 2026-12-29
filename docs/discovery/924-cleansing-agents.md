@@ -184,6 +184,7 @@ Checked against `docs/discovery/`, `processes/`, `coverage.yaml`, `chemicals/che
 | [`fatty-alcohol-ethoxylates-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/fatty-alcohol-ethoxylates-1/DESIGN.md) | Surfactant | Design brief only |
 | `sodium-silicate`, `enzyme-preparation` in `lci/mappings.yaml` | Stand-ins | Open estimates exist. The silicate is water glass, not a detergent disilicate |
 | [`polypropylene-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/polypropylene-1/DESIGN.md) | Film resin | Film making is not included |
+| [`ldpe-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ldpe-1/DESIGN.md), [`lldpe-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/lldpe-1/DESIGN.md) | Potential polyethylene shrink-wrap resin suppliers | The specific polyethylene grade is **OPEN**, so neither is selected. Film making is not included |
 | Ethylenediamine in `chemicals/chemicals.yaml`, [`acetic-anhydride-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/acetic-anhydride-1) | Possible TAED feeds | No TAED process |
 | Sodium citrate, GLDA, TAED, copolymer, detergent tablets | Missing | No registry entry. A process entry would have to add them |
 
