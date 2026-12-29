@@ -221,8 +221,28 @@ about 0.67 kg/kg. The other rows have none. The two rows show the two outlets:
   the full 118 kg. The purge takes more water than the 12.6 kg formed in the bath, so nothing is evaporated there and
   4.5 kg of water is added.
 - **Return to the spin bath.** The same liquor replaces 5.7 kg of make-up, and its acid forms another 1.9 kg of sulfate
-  with caustic soda. Make-up falls to 117.8 − 5.7 − 1.9 = 110.2 kg. The spin bath must evaporate the extra water. The
-  liquor may also bring boric acid and dissolved PVA back, so whether a plant can do this is **OPEN**.
+  with caustic soda. Make-up falls to 117.8 − 5.7 − 1.9 = 110.2 kg. Evaporation rises to 4,242 kg, as shown
+  below. The liquor may also bring boric acid and dissolved PVA back, so whether a plant can do this is **OPEN**.
+
+**Water balance of the return case** (*calculated*, kg per tonne of fibre):
+
+| Step | Water, kg | Arithmetic |
+| --- | ---: | --- |
+| Acid bath: carried in by the fibre | 486.3 | 972.6 × 0.5 |
+| Acid bath: formed by neutralisation | 12.6 | (15.4 + 12.6) × 18.02 / 40.00 |
+| Acid bath: carried out by the fibre | −486.3 | 972.6 × 0.5 |
+| Acid bath: returned with the surplus liquor | −17.1 | 19.0 l × 0.902 kg/l |
+| **Acid bath: fresh water to add** | **4.5** | 17.1 − 12.6 |
+| Spin bath: solution water less fibre water | 4,224.7 | 4,711.0 − 486.3 |
+| Spin bath: returned liquor water | 17.1 | 12.6 formed + 4.5 added |
+| Spin bath: formed when the returned acid is neutralised | 0.5 | 1.3 × 2 × 18.02 / 98.08 |
+| **Total evaporation, all in the spin bath** | **4,242.3** | 4,224.7 + 17.1 + 0.5 |
+
+Over both baths, 4,711.0 + 12.6 + 4.5 + 0.5 = 4,728.6 kg enters or forms, and 4,242.3 + 486.3 = 4,728.6 kg leaves.
+
+**The 12.6 kg is already in the total**, because it leaves the acid bath as part of the 17.1 kg. Adding it again would
+give 4,254.9 kg. That total is right only if the acid bath also evaporates its 12.6 kg. It would then need 17.1 kg of
+fresh water instead of 4.5 kg, so the extra evaporation gains nothing.
 
 Use the purge row unless the return is shown to work.
 
