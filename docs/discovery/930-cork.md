@@ -3,7 +3,7 @@
 [Issue #930](https://github.com/ChemE-as-Code/process-library/issues/930) · P3 ·
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)
 
-**Recommendation: use the natural, one-piece punched wine stopper, 24 × 44 mm, as the reference case.** It is the only cork product found with an open, measured split of the bark into product and every by-product (1). A separate industrial site report gives yearly water, power and chemical use (2).
+**Recommendation: use the natural, one-piece punched wine stopper, 24 × 44 mm, visual Grade B, as the reference case.** It is the only cork product found with an open, measured split of the bark into product and every by-product (1). A separate industrial site report gives yearly water, power and chemical use (2).
 
 **In the measured lots, only about a tenth of the bark becomes stoppers.** The rest is mostly granulate for other cork products, so the treatment of by-products decides any footprint. Other sources give 19% and 27% on other bases, and the difference is not resolved (see [yield check](#check-of-the-yield)).
 
@@ -22,11 +22,31 @@ Numbers in parentheses such as (1) point to the [sources](#sources). **ASSUMED**
 | Mass | 3.31 g per piece, from 166.07 kg/m³ and 19.905 cm³ | *Calculated* from (1, section 2.4) |
 | Pieces | 302.5 per kg, or **about 302,500 per t** | *Calculated*; (1) rounds to 300 per kg |
 | Finish | Ink print, silicone and paraffin coating | (1, section 2.5.3) |
-| Moisture | 6% of dry mass | **ASSUMED**. A producer-commissioned study uses 5% at disposal (2, p. 41) |
+| Moisture | 6% of dry mass; delivered lots average 4–8% | Target 6 ± 2% (16, section 8.4), lot average (14). That the 6% is on dry mass is **ASSUMED** |
 | Packaging | 1,000 pieces in a plastic bag with sulfur dioxide, plus cardboard | (1, section 2.5.3) |
-| Visual grade and TCA limit | **OPEN** | No open specification was read |
+| Visual grade | **Grade B** of the Natural Cork Council (NCC) | Selected (14), see [grade](#selected-grade) |
+| Size tolerance | ±0.5 mm on diameter, ±1.0 mm on length | (14) |
+| Releasable TCA | Below 1.0 ng/L in every group soak, lot accepted at AQL 2.5 | Selected (15) |
 
-TCA is 2,4,6-trichloroanisole, the main cause of cork taint.
+TCA is 2,4,6-trichloroanisole, the main cause of cork taint. Releasable TCA is what a group of stoppers gives off into a wine soak. AQL is the acceptance quality limit of the ISO 2859 sampling plans.
+
+### Selected grade
+
+**Grade B is the middle of three visual grades that NCC members, US cork suppliers, use to sell wine corks** (14). Its main limits, in our words:
+
+| Feature | Grade B limit (14) |
+| --- | --- |
+| Porosity | Moderate; no hole or pore above 5 mm |
+| Cracks from the ends | Up to 18% of the length, closed |
+| Cracks in the body | Up to 25% of the length, closed |
+| Not allowed | Greenwood, deformed stoppers, lenticels or cross cracks that open on bending |
+| Tolerated | Very small chips, and side worm marks in the middle of the body |
+
+- **Why B?** It has no major visual flaw, so it suits a stopper sold without pore filling. Grade A allows pores up to 2 mm only. Grade C allows major cosmetic flaws, and stoppers with the most pores tend to be colmated instead (2, p. 15).
+- **Other names.** European trade uses about eight visual levels, such as Extra, Super and 1st to 4th (16, section 7). No open conversion to A, B and C was found. A sale is settled against an agreed reference sample in both systems.
+- **TCA.** The limit is the acceptance rule of the Cork Quality Council, another US supplier group, since the end of 2021 (15). The older 2007 buying guide allows 3 to 4 ng/L (16, section 8.11). One producer states below 0.5 ng/L for 99% of its treated natural stoppers and at most 1.0 ng/L for the rest (17).
+
+**The mass balance does not depend on the grade, but the output of Grade B does.** The stoppers in (1) are sorted into grades only after polishing, and the share of each grade is not given. The balance is therefore for 1 t of sorted stoppers of all grades. It is applied to Grade B by mass, because all grades pass the same steps (**ASSUMED**). If Grade B is a fraction *g* of the output, making 1 t of it takes 9,551 / *g* kg of bark and also yields (1 − *g*) / *g* t of other grades. ***g* is OPEN.**
 
 **Why not the other two products?** Both are real, saleable products, but neither has an open bark balance:
 
@@ -70,12 +90,19 @@ Electricity comes from the site's grid mix by default, as for other processes.
 
 | Item | Basis | Status |
 | --- | --- | --- |
-| Functional unit | 1 t of finished 24 × 44 mm stoppers, about 302,500 pieces. The tonne is cork at 6% moisture; coating and packaging are listed on top | Selected |
-| Capacity | 500 t/a, about 151 million pieces, from about 4,780 t/a of bark | **ASSUMED**, about a third of the output in (2) |
+| Functional unit | 1 t of finished 24 × 44 mm stoppers, about 302,500 pieces. The tonne is cork at 6% moisture; coating and packaging are listed on top. Inventory of the sorted output, applied to Grade B by mass | Selected |
+| Capacity | 500 t/a, about 151 million pieces, from about 4,780 t/a of bark | **ASSUMED**, about a third of the natural stoppers in (2); all visual grades together |
 | Bark | Reproduction cork planks from the third stripping onwards, seasoned, 2–5 cm thick (9) | Grade limits **OPEN** |
 | Bark moisture | 6% of dry mass, the air-dry value (9) | Selected |
 
-**Inside:** plank reception, seasoning, sorting, boiling, resting, cutting, punching, polishing, sorting, washing, drying, coating, packing, dust collection and the boiler, fired with cork waste and bought fuel.
+The plant has two sections, each with its own balance:
+
+| Section | Inside | Balance |
+| --- | --- | --- |
+| **A. Manufacturing** | Plank reception, seasoning, sorting, boiling, resting, cutting, punching, polishing, sorting, washing, drying, coating, packing and dust collection | [Manufacturing balance](#manufacturing-balance-section-a) |
+| **B. Boiler** | Burning of cork waste and bought fuel | [Boiler balance](#boiler-balance-section-b) |
+
+**Only cork waste and heat pass between the sections.** Cork waste is an output of A and an input of B. Combustion air, bought fuel, flue gas and ash belong to B only. Both sections are inside the plant, and [the whole plant](#whole-plant) adds them up.
 
 **Outside:** forest work and bark transport, use of granulate and thin planks, effluent treatment, ash disposal, making of chemicals and packaging.
 
@@ -91,9 +118,11 @@ bark planks ─►[1 Reception, seasoning]─►[2 Boiling]─►[3 Resting, sor
                                                              ▼
         thin planks, granulate, biomass, sawdust ◄──[5 Punching, polishing, sorting]
                                  │                           │
-                                 ▼                           ▼
-     bought fuel ─►[9 Cork-waste boiler]         [6 Washing, TCA control]◄── water, chemicals
-                                 │                    │      │
+                                 │                           ▼
+                                 │            [6 Washing, TCA control]◄── water, chemicals
+                                 ▼                    │      │
+bought fuel, air ─►[9 Cork-waste boiler]─► flue gas,  │      │
+                                 │         ash        │      │
                                  ▼                    │      ▼
                            heat to 2 and 7            │  [7 Drying]─► water vapour
                                                       ▼      │
@@ -103,7 +132,7 @@ bark planks ─►[1 Reception, seasoning]─►[2 Boiling]─►[3 Resting, sor
                                    SO2, plastic, cardboard ──┘
 ```
 
-This outline is our own arrangement. By-products leave from steps 3 to 5; they are drawn as one stream.
+This outline is our own arrangement. By-products leave from steps 3 to 5; they are drawn as one stream. Step 9 is section B; all other steps are section A.
 
 1. **Boiling.** About 1 h at 100 °C. In the measured lots the water was used for two boils in a row (1, section 2.5.1).
 2. **Resting.** Usually about 15 days, up to several months (1). A study of the two-piece variant aims at about 14% moisture (10, section 2.5.1).
@@ -143,7 +172,9 @@ Dry stoppers are 1,000 / 1.06 = 943.4 kg, so **dry bark is 943.4 / 0.1047 = 9,01
 
 The steps add up to 56.5 kg; the 0.1 kg difference is rounding.
 
-### Screening case
+### Manufacturing balance (section A)
+
+**Combustion is not in this table.** Biomass leaves section A as a solid by-product; [section B](#boiler-balance-section-b) burns it.
 
 Washing amounts are the site's yearly figures (2, p. 33) divided by its stopper output of 7,723.7 t × 0.325 = 2,510 t. The washing water is the whole site's water use, so it is an upper value for washing alone.
 
@@ -186,9 +217,61 @@ Washing amounts are the site's yearly figures (2, p. 33) divided by its stopper 
 | Granulate | Sold for agglomerated stoppers |
 | Thin planks | Sold for multi-piece stoppers |
 | Sawdust | Sold as filler for colmated stoppers, or burnt on site. The split is **OPEN** |
-| Biomass | Burnt on site (**ASSUMED** for all of it). It does not cover the cork waste burnt at the sites in (2) |
+| Biomass | Burnt on site in section B (**ASSUMED** for all of it). It does not cover the cork waste burnt at the sites in (2) |
 
 The first three outlets, and biomass as a fuel, are named in (1, section 1.2). The sites in (2) burn about 388 kg more cork waste per t of stoppers than the biomass share provides (see [energy](#energy)). Which by-product supplies it is **OPEN**; burning it would reduce the amounts sold.
+
+### Boiler balance (section B)
+
+Two cases, per t of stoppers. **Case 1** burns only the biomass of section A and is the base case. **Case 2** burns the fuel mix of the sites in (2), from the [fuel table](#fuel).
+
+| kg per t of stoppers | Case 1: own biomass | Case 2: site fuel mix |
+| --- | ---: | ---: |
+| Biomass from section A | 682.1 | 682.1 |
+| Further cork waste from section A | 0 | 387.9 |
+| Bought wood | 0 | 23.4 |
+| Bought propane | 0 | 46.2 |
+| Bought natural gas | 0 | 28.4 |
+| Dry combustion air | 6,330.0 | 11,969.3 |
+| **In** | **7,012.1** | **13,137.3** |
+| CO2, biogenic | 1,209.7 | 1,939.2 |
+| CO2, fossil | 0 | 216.9 |
+| Water vapour | 422.3 | 816.6 |
+| Nitrogen, with argon | 4,864.1 | 9,196.8 |
+| Oxygen left over | 489.5 | 925.6 |
+| Sulfur dioxide | 0.4 | 0.6 |
+| Ash | 26.0 | 41.7 |
+| **Out** | **7,012.0** | **13,137.4** |
+| Heat released, lower heating value | 3.40 MWh | 6.43 MWh |
+| Useful heat at 80% efficiency | 2.72 MWh | 5.15 MWh |
+
+All flows are *calculated*. The 0.1 kg differences are rounding. The basis:
+
+- **Fuel analysis, dry mass:** hydrogen 6.29%, nitrogen 0.46%, sulfur 0.03%, ash 4.34% and lower heating value 20.77 MJ/kg. These are means of three samples of cork granulate dust (18, Table 3). Using them for bark and stopper waste is **ASSUMED**.
+- **Carbon** is 55.14%, as in [biogenic carbon](#biogenic-carbon), so that carbon also closes between the sections. The dust samples average 51.7%, which would lower the biogenic CO2 by 6%. Oxygen is the remainder, 33.74%.
+- **Moisture:** 14% of dry mass, as for all by-products. The wet biomass then has 17.9 MJ/kg.
+- **Combustion is complete, with 50% excess air** (**ASSUMED**), which leaves about 7% oxygen in the dry flue gas. Air is 23.2% oxygen by mass. At 25% excess, case 1 needs 5,275 kg of air.
+- **Efficiency:** 80%, the middle of the 75–85% stated for biomass boilers (19, PDF p. 3).
+- **Bought fuels:** wood is treated like cork waste, propane as pure C3H8 at 46.4 MJ/kg, and gas as pure methane at 0.717 kg/m³ and 50 MJ/kg (**ASSUMED**). All of it is counted as burnt in the boiler, although (2) does not state its use.
+- **Not included, OPEN:** NOx, CO, dust, methane and N2O; boiler feed water, blowdown and treatment chemicals. The water and steam loop is taken as closed.
+
+In case 2 the further 387.9 kg must come from sawdust, granulate or thin planks. **Sales of these then fall by the same amount.** Section A does not change.
+
+### Whole plant
+
+Cork waste sent to the boiler is an internal stream here, so it drops out on both sides.
+
+| kg per t of stoppers | Case 1 | Case 2 |
+| --- | ---: | ---: |
+| Into section A | 35,344.8 | 35,344.8 |
+| Bought fuel | 0 | 98.0 |
+| Combustion air | 6,330.0 | 11,969.3 |
+| **In** | **41,674.8** | **47,412.1** |
+| Out of section A | 35,344.9 | 35,344.9 |
+| Less cork waste burnt | −682.1 | −1,070.0 |
+| Flue gas | 6,986.0 | 13,095.7 |
+| Ash | 26.0 | 41.7 |
+| **Out** | **41,674.8** | **47,412.3** |
 
 ### Check of the yield
 
@@ -269,16 +352,16 @@ Yearly fuel use in (2), *calculated* per t of stoppers:
 - **Stopper site:** 769,000 kg of cork waste, 49,300 kg of wood and 99,538 m³ of gas for 2,510 t of stoppers, colmated ones included.
 - Forklift diesel is left out. What the propane and gas are used for is not stated.
 
-**Can the biomass supply the heat? Not on this evidence.**
+**Can the biomass supply all the heat? Not on this evidence.**
 
 - **It is too little.** The two sites burn about 1,070 kg of cork waste per t of stoppers. The balance has 682 kg of biomass, or 64% of that. At a yield of 19% the gap remains: about 727 kg burnt against 340 kg.
 - **Bought fuel is still used**, on top of the cork waste.
 - **Sawdust could just close the gap in mass:** 682 + 409 = 1,091 kg. It would then not be sold, and the propane and gas would still be needed.
 - **Four Catalan companies fired their boilers with diesel**, about 440 kg per t of stoppers for two boils (*calculated* from (13, p. 90)).
 
-A design should therefore include bought fuel, or show by a heat balance that it can do without.
+A design should therefore include bought fuel, or show by a heat balance that it can do without. Case 1 is a mass balance for the biomass, not proof that it is enough.
 
-**Boiling alone** would need about 10.2 MJ of useful heat per kg of cork waste from 682 kg, or 6.5 MJ/kg from 1,070 kg (*calculated*). The heating value of cork waste, its moisture and the boiler efficiency are **OPEN**.
+**Boiling alone is covered.** Heating the boiling water once takes 1.93 MWh, and case 1 of the [boiler balance](#boiler-balance-section-b) gives 2.72 MWh. The 0.79 MWh left over must cover washing, drying, room heat and tank losses, whose demand is **OPEN**. The site fuel mix in case 2 gives 5.15 MWh, nearly twice as much.
 
 **Drying heat has no figure of its own.** The stoppers are dried in ovens or with sterilised air at the stopper site (2, p. 15). That site's 306 kg of cork waste, 20 kg of wood and 40 m³ of gas per t cover drying and every other fuel use there, so they are an upper value for fuel-fired drying. The share used for drying is **OPEN**.
 
@@ -297,7 +380,7 @@ A design should therefore include bought fuel, or show by a heat balance that it
 | **Out** | **4,968.4** |
 
 - **Accounting** follows [the system model](../system-model.md). The library's open climate method counts biogenic CO2 as 0. No uptake credit is taken here; the carbon content is reported separately.
-- **Burning the biomass** releases about 1,209 kg of biogenic CO2 per t (*calculated*, full combustion). Burning the 1,070 kg of cork waste of the sites in (2) would release about 1,896 kg, if it also holds 14% moisture (**ASSUMED**). Fossil CO2 from propane and natural gas comes on top and must be counted. Methane and N2O from the boiler still count and are **OPEN**.
+- **Burning the biomass** releases about 1,210 kg of biogenic CO2 per t (*calculated*, full combustion; case 1 of the [boiler balance](#boiler-balance-section-b)). Burning the 1,070 kg of cork waste of the sites in (2) would release about 1,896 kg, if it also holds 14% moisture (**ASSUMED**). The bought wood adds 42 kg. Fossil CO2 from propane and natural gas, about 217 kg in case 2, comes on top and must be counted. Methane and N2O from the boiler still count and are **OPEN**.
 - **Published values disagree for expanded board:** 64.55 wt% (4) against 44.6 wt% (*calculated* from 51.29 kg of carbon in 115 kg (11)). Stopper-grade cork needs its own measurement.
 - **Land use, soil carbon and bark regrowth are outside this brief. OPEN.**
 
@@ -316,7 +399,7 @@ A design should therefore include bought fuel, or show by a heat balance that it
 
 **For Tier 1** (sourced route, basis and mass balance):
 
-1. A bark and stopper specification: visual grade, moisture and TCA limit.
+1. A bark specification, and **the share of Grade B in the sorted stoppers**.
 2. The moisture basis of the shares in (1), and moisture data for each by-product.
 3. Dissolved solids, COD and phenols in raw boiling water, and the number of boils per filling.
 4. **Steam or heat, fuel, power, water and effluent per tonne** from one plant, split by step and between natural and colmated stoppers.
@@ -330,7 +413,7 @@ A design should therefore include bought fuel, or show by a heat balance that it
 
 1. Boiling and drying rates against plank thickness, to size tanks and stores.
 2. Heat balance with water reuse, heat recovery and drying air.
-3. Heating value, ash and emissions of cork dust in a boiler.
+3. Heating value and ash of the plant's own cork waste, and NOx, CO, dust, methane and N2O from its boiler.
 4. Loss at each cutting and punching step, by plank thickness and quality.
 5. Effluent treatment design for phenol-rich water.
 6. Dust collection, explosion protection and a hazard study.
@@ -355,5 +438,11 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 11 | Amorim Cork Solutions, [environmental product declaration HUB-0281](https://www.amorimcorkinsulation.com/xms/files/EPD_HUB-0281_2025_Amorim_Cork_Solutions_ICB_Expanded_Insulation_Corkboard.pdf), 2025 | Product data and biogenic carbon content |
 | 12 | This library: the process folders, `coverage.yaml` and `lci/open/` files named above | December 2026 |
 | 13 | J. Rives Boschmonart, doctoral thesis, Universitat Autònoma de Barcelona, 2011, [Environmental evaluation of the cork sector in Southern Europe (Catalonia)](https://ddd.uab.cat/pub/tesis/2011/hdl_10803_51440/jrb1de1.pdf), the work behind the Rives figures quoted in (1) | Printed pp. 76–90, 109–110, 157 and 168 (PDF page = printed page + 36). Only facts used; all rights with the author |
+| 14 | Natural Cork Council, [visual grading standards](https://natural-cork-council.squarespace.com/ncc-visual-grading) and [quality standards](https://natural-cork-council.squarespace.com/ncc-quality-standards) (dated 12 November 2023 or 11 December 2023; the date format is not stated) | Both pages. Supplier association; limits restated, no text copied |
+| 15 | Cork Quality Council, [Group cork soaks predict tainted wines](https://cdn.shopify.com/s/files/1/1158/6548/files/SPME-Screening_for_TCA2023.pdf), January 2023 | Pp. 1–3. Supplier association |
+| 16 | Natural Cork User Group, [International guide for buying cork stoppers for still wines](https://www.ivdp.pt/pt/docs/Guia%20Internacional%20ROLHAS(1).pdf), version 1, May 2007 | Sections 7 and 8.2–8.4, 8.11. Copyright of the group; only facts used |
+| 17 | Amorim Cork, [technical sheet for natural stoppers treated with Naturity](https://www.amorimcork.com/xms/files/Naturity_Xpur/FT_Natural_final.pdf), version 10/2020 | Specification table. Supplier information |
+| 18 | Montero et al., [Analysis of Pelletizing of Granulometric Separation Powder from Cork Industries](https://doi.org/10.3390/ma7096686), Materials 2014, 7, 6686, CC BY; [copy read](https://pmc.ncbi.nlm.nih.gov/articles/PMC5456161) | Section 2.2 and Table 3 |
+| 19 | Nepomuceno Pereira et al., [Energy use of cork residues in the Portuguese cork industry](https://fenix.ciencias.ulisboa.pt/downloadFile/844562369088030/EnergyuseofcorkresiduesinthePortuguesecorkindustry.pdf), conference paper, October 2017 | Introduction and Tables 5–6 |
 
 **Not read:** Ullmann, Cork (lead from the issue, not accessed); the journal papers by Rives et al. cited in (1), only the thesis; the papers on cork boiling water treatment, a lead for COD and phenol data.
