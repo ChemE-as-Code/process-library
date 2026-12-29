@@ -97,9 +97,10 @@ the other middle distillates ([H], p. 89), so two separate treated tanks are a s
 | Viscosity at 40 °C, mm²/s | 2.53 / 3.16 | 2.37 / 2.55 |
 | CFPP, °C | −7 / −5 | −24 / −25 |
 | Water, mg/kg | 117 / 19 | 234 / 22 |
-| Distilled at 250 °C / 350 °C, vol% (treated) | 20 / 93 | 25 / 98 |
+| Distilled at 250 °C, vol% | 20 / 20 | 13 / 25 |
+| Distilled at 350 °C, vol% | 94 / 93 | above 98 / 98 |
 
-Flash point, cloud point and lubricity of the treated components are not reported and are OPEN. The viscosity of the straight-run
+Flash point, cloud point and lubricity are not reported for any of the four oils and are OPEN. The viscosity of the straight-run
 oil rises by a quarter on treatment although its distillation hardly changes. [H] does not explain this, so the
 viscosity check below is weak.
 
@@ -156,6 +157,9 @@ interface losses are OPEN.
 | Cloud point, °C | – | OPEN | 3 | **OPEN** |
 | Flash point, °C | index of [J], below | OPEN | above 55 | **OPEN** |
 | Lubricity, µm | – | OPEN | 460 | **OPEN** |
+| Red dye, g per 1,000 L | set by the dose | 5.3 | 5.3 for the dye assumed | met by dosing |
+| Marker, g per 1,000 L | set by the dose | 12.5 | 12.5 | met by dosing |
+| FAME, vol% | none added | 0 at the header | 0.5 | passes at the header, pick-up in logistics OPEN |
 
 **The recipe is therefore not shown to be saleable heating oil.** Sulfur, density and heating value pass. The cold
 properties and the flash point still need measurements.
@@ -163,6 +167,8 @@ properties and the flash point still need measurements.
 **Heating value.** H = 59 − 15.78 × 0.8470 − 0.337 × 0.00089 = 45.63 MJ/kg, with density in t/m³ and sulfur in wt% ([E], p. 13).
 The older equation of the US National Bureau of Standards, 12,400 − 2,100 d² cal/g ([K], Table 20, p. 47), gives
 45.58 MJ/kg at 4.184 J/cal (sulfur ignored), within its stated 1 %. At 860 kg/m³ and 0.10 wt% sulfur the first formula gives the limit itself, 45.40.
+"Referred to 860 kg/m³" is read here as naming the density at which the limit was set, not as a correction of the result.
+The 45.4 MJ/kg is therefore applied unchanged to every blend (our reading, to be checked in the standard).
 
 **Viscosity.** Each component gets the index I = log ν / (log ν + 3), averaged by volume ([J], p. 55; log to base 10):
 0.8 × 0.1428 + 0.2 × 0.1193 = 0.1381, so ν = 3.02 mm²/s at 40 °C. The limit applies at 20 °C. [E], p. 14, gives two typical
@@ -180,27 +186,66 @@ components, so it passes if both exceed 55 °C. The laboratory cut at 150 °C is
 
 ### Sensitivity
 
-Every case is a full balance per tonne with the same doses. Total in and out agree within 0.001 kg in each.
+Every case is a full balance per tonne with the same doses. Total in and out agree within 0.001 kg in each. All limits that depend
+on the recipe are checked, with the rules of the table above. OPEN means that a component value is missing, so the case is
+**neither passed nor failed** on that property.
 
-| Case, vol% | Straight-run / other components, kg per t | Density | Sulfur, mg/kg | Heating value, MJ/kg | Result |
-| --- | --- | ---: | ---: | ---: | --- |
-| 100 % straight-run, no LCO | 999.8 / 0 | 829.0 | 5.0 | 45.92 | passes these three |
-| 10 % treated LCO | 890.2 / 109.6 | 838.0 | 7.0 | 45.78 | passes |
-| **20 % treated LCO (reference)** | **782.9 / 217.0** | **847.0** | **8.9** | **45.63** | **passes** |
-| 30 % treated LCO | 677.8 / 322.0 | 856.0 | 10.8 | 45.49 | passes, 4 kg/m³ of margin |
-| 34.4 % treated LCO | 631.8 / 368.0 | 860.0 | 11.6 | 45.43 | the density limit |
-| 40 % treated LCO | 574.9 / 424.9 | 865.0 | 12.7 | 45.35 | **fails density** |
-| 20 % **raw** LCO | 776.1 / 223.7 | 854.4 | 1,055 | 45.48 | **fails**, even the 1,000 mg/kg of any light heating oil |
-| 20 % treated LCO, 2 % raw gas oil | 763.2 / 217.0 treated LCO and 19.6 raw | 847.1 | 34 | 45.63 | passes |
-| 20 % treated LCO, 10 % hydrotreated kerosene | 685.9 / 217.3 treated LCO and 96.7 kerosene | 845.9 | at most 9.4 | 45.65 | passes, flash point OPEN |
+| Case, vol% | Straight-run / other components, kg per t | Result |
+| --- | --- | --- |
+| 100 % straight-run, no LCO | 999.8 / 0 | no failure except CFPP before additive |
+| 10 % treated LCO | 890.2 / 109.6 | as above |
+| **20 % treated LCO (reference)** | **782.9 / 217.0** | **as above** |
+| 30 % treated LCO | 677.8 / 322.0 | as above, 4 kg/m³ of density margin |
+| 34.4 % treated LCO | 631.8 / 368.0 | as above, at the density limit |
+| 40 % treated LCO | 574.9 / 424.9 | **fails density and heating value**, and CFPP before additive |
+| 20 % **raw** LCO | 776.1 / 223.7 | **fails sulfur**, even the 1,000 mg/kg of any light heating oil, and CFPP before additive |
+| 20 % treated LCO, 2 % raw gas oil | 763.2 / 217.0 treated LCO and 19.6 raw | no failure except CFPP before additive |
+| 20 % treated LCO, 10 % hydrotreated kerosene | 685.9 / 217.3 treated LCO and 96.7 kerosene | as above, but more properties OPEN |
 
+No case is shown to be saleable, because cloud point, flash point and lubricity are OPEN in all of them.
+
+Properties with a calculated value (failures in bold):
+
+| Case | Density, kg/m³ | Sulfur, mg/kg | Heating value, MJ/kg | Nitrogen, mg/kg (optional) | Water at the header, mg/kg | Distilled at 250 / 350 °C, vol% | Viscosity at 20 °C, mm²/s (weak basis) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Limit** | 815–860 | 50 | at least 45.4 | 140 | 200 | at most 65 / at least 85 | 6.00 |
+| No LCO | 829.0 | 5.0 | 45.92 | 16 | 19 | 20 / 93 | 5.0 to 5.2 |
+| 10 % LCO | 838.0 | 7.0 | 45.78 | 17 | 19 | 21 / 94 | 4.9 to 5.1 |
+| 20 % LCO (reference) | 847.0 | 8.9 | 45.63 | 18 | 20 | 21 / 94 | 4.7 to 5.0 |
+| 30 % LCO | 856.0 | 10.8 | 45.49 | 19 | 20 | 22 / 95 | 4.6 to 4.8 |
+| 34.4 % LCO | 860.0 | 11.6 | 45.43 | 19 | 20 | 22 / 95 | 4.6 to 4.8 |
+| 40 % LCO | **865.0** | 12.6 | **45.35** | 20 | 20 | 22 / 95 | 4.5 to 4.7 |
+| 20 % raw LCO | 854.4 | **1,055** | 45.48 | 77 | 67 | 19 / at least 94 | 4.7 to 4.9 |
+| 2 % raw gas oil | 847.1 | 34 | 45.63 | 20 | 22 | 21 / 94 | 4.7 to 4.9 |
+| 10 % kerosene | 845.9 | at most 9.4 | 45.65 | OPEN | OPEN | at most 29 / 95 | OPEN |
+
+Properties that no case resolves:
+
+| Property | Limit | All nine cases |
+| --- | --- | --- |
+| CFPP without flow improver, °C | −10 to −12 | **fails**: −5 as the worse component (ASSUMED), since each case contains treated straight-run oil |
+| CFPP with flow improver, °C | −10 to −12 | OPEN, response not measured |
+| Cloud point, °C | 3 | OPEN, no component data |
+| Flash point, °C | above 55 | OPEN, no component data. Raw oils keep the light ends below 150 °C and kerosene adds more, so those three cases need the check most |
+| Lubricity, µm | 460 | OPEN, no component data |
+
+Dye, marker and FAME do not depend on the recipe: dye and marker are dosed alike, and no case adds FAME.
+
+- **Heating value at 40 % LCO:** 59 − 15.78 × 0.8650 − 0.337 × 0.00126 = 45.35 MJ/kg, 0.05 below the limit. By this formula the blend
+  reaches 45.4 MJ/kg at 861.8 kg/m³ or 36.5 vol% LCO, just after the density limit at 34.4 vol%. Density thus binds first, and every
+  recipe above 36.5 vol% fails both. The shortfall is smaller than the 1 % accuracy stated for the older equation of [K], so a
+  measured value could differ. The density failure does not depend on it.
 - **Density, not sulfur, limits the LCO.** The greatest share is (860 − 829) / (919 − 829) = 34.4 vol%. Against diesel's 845 kg/m³ it
   would be 17.8 vol%. The reference blend is 2 kg/m³ too dense for diesel, which is the reason to sell it as heating oil.
 - **Raw gas oil:** the 50 mg/kg limit is reached with 3.2 vol% of the 1,300 mg/kg oil, in place of treated oil. With the 0.49 wt% sulfur of
   `refinery-distillation-1` it is 0.85 vol% (at an ASSUMED 832 kg/m³). A leak of raw feed into the treated tank therefore matters.
 - **Library diesel instead of the treated oil of [H]:** with the 9.9 mg/kg of `hydrotreating-1` and an ASSUMED 829 kg/m³, the blend has 12.7 mg/kg.
+  That entry predicts neither density nor cold flow, so every other property of this variant is OPEN.
 - **Kerosene:** 817.9 kg/m³ and below 10 mg/kg, the hydrotreated sample of [L], p. 70, as in [brief 956](956-aviation-turbine-fuel-blending.md).
-  It is a means to improve the cold properties, but its lower flash point has to be checked first.
+  It is a means to improve the cold properties, but its lower flash point has to be checked first. The distillation entry uses the
+  range of the study's second sample, 176 to 287 °C (p. 71): all of it is distilled at 350 °C, and at 250 °C it is counted
+  as fully distilled, the worst case. The first sample freezes at −43.1 °C (p. 70), so it is not the worse component for the CFPP.
+  Its nitrogen, water and viscosity were not found and stay OPEN.
 
 ## Energy and vapour loss
 
@@ -287,11 +332,11 @@ reproduced.
 | **E** Institut für Wärme und Oeltechnik, [brochure on Heizöl EL](https://www.bbs-gt.de/fileadmin/user_upload/IWO_Broschuere_Heizoel_EL.pdf), June 2018, copy hosted by a school | pp. 9, 11, 13–14, 16–17, 19–22 | No open licence found. Single facts, heating value formula restated |
 | **F** US Department of Energy, [Northeast Home Heating Oil Reserve, Petroleum Distillate Sales Provisions](https://www.energy.gov/sites/default/files/2025-11/NEHHOR%20Petroleum%20Distillate%20Sales%20Provisions.pdf), 2025 | Provision B.14; Exhibit B, specification for grade 164 (page numbered 26) | US government publication; the exhibit is a pipeline operator's specification. Single limits as facts |
 | **G** BAFA, [Amtliche Mineralöldaten, December 2024](https://www.bafa.de/SharedDocs/Downloads/DE/Energie/Mineraloel/moel_amtliche_daten_2024_12.pdf?__blob=publicationFile&v=3), report of 16 July 2025 | Section 4.1, p. 7; section 5.3, p. 14; row "Heizöl, leicht", cumulated January to December | German federal statistics. Licence not stated in the file, single figures as facts |
-| **H** Blažek and Maxa, [Comparison of raw materials and products from hydrotreating of straight run gas oil and light cycle oil](https://doi.org/10.35933/paliva.2012.03.04), Paliva 4 (2012) 3, 88–93 (in Czech) | p. 89; Table 1, p. 90; Table 4, p. 91 | The journal site states CC BY 4.0 for its articles; this 2012 file carries no notice. Values restated |
+| **H** Blažek and Maxa, [Comparison of raw materials and products from hydrotreating of straight run gas oil and light cycle oil](https://doi.org/10.35933/paliva.2012.03.05), Paliva 4 (2012) 3, 88–93 (in Czech) | p. 89; Table 1, p. 90; Table 4, p. 91 | The journal site states CC BY 4.0 for its articles; this 2012 file carries no notice. Values restated |
 | **I** Ahlers and others, BASF, [US 8,642,521 B2](https://patentimages.storage.googleapis.com/b7/3e/07/b820fc30f37eb3/US8642521.pdf), 4 February 2014 | Col. 1, l. 50–53; col. 15, Examples d and e, Table 8 | US patent text, typically free of copyright under the USPTO terms. Facts only |
 | **J** Bowden and Erwin, Southwest Research Institute, [Investigation of sources, properties, and preparation of distillate test fuels](https://ntrs.nasa.gov/citations/19840005264), NASA CR-168227, 1983 | Appendix A, p. 55, viscosity and flash point indices | NASA record: public use permitted. Equations restated. Written for jet fuel, used here for gas oil |
 | **K** Cragoe, [Thermal properties of petroleum products](https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub97.pdf), NBS Miscellaneous Publication 97, 1929 | Table 20, p. 47 | US government publication |
-| **L** Kittel and Kadleček, [Synergy of blending hydrotreated and hydrocracked kerosene in the production of jet fuel](https://doi.org/10.35933/paliva.2022.02.01), Paliva 14 (2022) 2, 68–73 | p. 70, set 1, values as restated in brief 956 | CC BY 4.0 |
+| **L** Kittel and Kadleček, [Synergy of blending hydrotreated and hydrocracked kerosene in the production of jet fuel](https://doi.org/10.35933/paliva.2022.02.01), Paliva 14 (2022) 2, 68–73 | p. 70, set 1, values as restated in brief 956; p. 71, distillation range of set 2 | CC BY 4.0 |
 | **M** US EPA, [AP-42 Section 7.1, Liquid Storage Tanks](https://www.epa.gov/sites/default/files/2020-10/documents/ch07s01.pdf), October 2024 | Equation 1-24, p. 7.1-23; Equation 1-37, pp. 7.1-28 to 7.1-29; Table 7.1-2, p. 7.1-100 | US government document |
 | **N** DESNZ and DEFRA, [UK Government GHG conversion factors 2026](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026), revised flat file | "WTT- fuels", tonnes, ids 11_101_1013_15_1 and 11_101_1014_15_1 | Open Government Licence v3.0 |
 | **O** European Union, [Regulation (EC) No 1272/2008, consolidated 1 September 2025](http://publications.europa.eu/resource/celex/02008R1272-20250901) | Annex VI, Table 3, index numbers 649-224-00-6 and 649-225-00-1 | EU legal text, reuse under Decision 2011/833/EU |
