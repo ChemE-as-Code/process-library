@@ -57,7 +57,7 @@ The best-documented case is ASARCO's plant at El Paso, Texas, on the site of a c
 | How did it work? | ASARCO's patent smelts copper–silver–antimony (tetrahedrite) concentrate with sodium salts, leaches the matte and electrowins the antimony. The copper-bearing residue goes to a copper smelter (13, flowsheet). EPA lists El Paso as an electrowinning plant (14, Exhibit 1). That the plant followed this patent is our inference |
 | How large was it? | **No more than about 1,000 t/a.** All US plants together made 539–1,121 short tons of antimony metal a year in 1982–1985, or 490–1,020 t (12, 1986, p. 117; conversion *calculated*). El Paso was only one of them, so its own output was lower; the figure is OPEN |
 
-- **A second source gives 1,100 short tons a year (998 t)** for 1978–1986, and names copper anode sludge as the feed (15, p. 7-1). It cites a trade website. The tonnage is as large as the whole US metal output, so it can at most be a capacity. The feed contradicts the Bureau of Mines. We use neither.
+- **A second source gives 1,100 short tons a year (998 t)** for 1978–1986, and names copper anode sludge as the feed (15, p. 7-1). It cites a trade website. The tonnage nearly equals the best US total for all metal plants, so it looks like a capacity, not an output. The feed contradicts the Bureau of Mines. We use neither.
 - **What this proves:** antimony was recovered commercially from copper–silver concentrate, *ahead of* copper smelting. It does not prove recovery from smelter dust, anode slime or refinery electrolyte. We found no plant output for those streams, so their scale stays OPEN.
 
 ## Boundary
@@ -172,9 +172,9 @@ Per 1 kg Sb in ingot, *calculated* from the concentrate assay.
 
 #### Gas strength
 
-**Reference case: 3.8% SO₂** (*calculated*), per kg Sb in ingot, for the gas leaving the charge. It rests on these assumptions, all **ASSUMED**:
+**Reference case: 3.8% SO₂** (*calculated*), per kg Sb in ingot, for the gas leaving the charge. It rests on these conditions, **ASSUMED** unless a source is given:
 
-- Coke is 0.75 kg with 85% carbon, and all of it burns to CO₂.
+- Coke is 0.75 kg (9, background) with 85% carbon, and all of it burns to CO₂.
 - All stibnite sulfur leaves as SO₂ and all antimony as Sb₂O₃. Sulfur in the coke is neglected.
 - Combustion air has 20.95% O₂, with no enrichment. It is exactly the amount needed: no excess and no air leaking in.
 - The gas is dry. CO₂ from limestone is left out; with 0.49 kg CaCO₃ the result is 3.76%.
