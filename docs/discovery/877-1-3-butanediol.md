@@ -8,11 +8,13 @@ Unreviewed discovery brief. No process ID, tier or maturity is claimed.
 trimer, and hydrogenation over Raney nickel.** The library already makes the acetaldehyde, and one Daicel patent
 example gives stream compositions from the aldol reactor to the hydrogenated crude [1, Example 1].
 
-- That example needs about **1,700 kg acetaldehyde and 42 kg hydrogen per tonne**. The theoretical minimum is 978 kg
-  and 22 kg.
+- That example needs about **1,700 kg acetaldehyde and 42 kg hydrogen per tonne**, with an **ASSUMED** 98 %
+  acetaldehyde recovery. The theoretical minimum is 978 kg and 22 kg.
 - **Two losses explain most of the gap:** 257 kg of by-product ethanol, and 305 kg of 1,3-butanediol lost in
   the distillation cuts.
 - **Settle the trimer cracking step first.** It sets the ethanol make and the size of the acetaldehyde recycle.
+- **The balance is open by 52 kg (2.6 %).** The aldol crude in the patent holds less water than was
+  charged with the feed and the caustic soda.
 
 These are laboratory results, not plant data. **ASSUMED** marks our own choices, *Calculated* marks arithmetic on this
 page, and **OPEN** marks what we could not source. Numbers in brackets point to the [sources](#sources). "10:18" means
@@ -83,24 +85,28 @@ three into ethanol [1, 1:66–2:8]. Cracking it first returns that acetaldehyde 
 
 Conditions are from Daicel's Example 1 [1, 10:18–11:18] unless another source is given.
 
-1. **Aldol reaction.** Acetaldehyde with 10 % water and a little 0.5 % caustic soda, 20 °C, 7 h. The general range is
-   10–30 °C [1, 5:2–3]. Pressure is **OPEN**. The crude holds 24.9 % free acetaldehyde and 63.7 % aldoxane, so about
-   72 % of the acetaldehyde has reacted (*Calculated*).
-2. **Neutralisation.** Dilute acetic acid to pH 6.2, then 2 h standing. Mineral acid is avoided because it attacks the
-   equipment [1, 5:4–8].
-3. **Trimer cracking.** 80 °C, 760 Torr, 86 min in a continuous flash evaporator. The distillate is 46.5 % of the feed.
-4. **Acetaldehyde recovery.** A column with 20–30 plates and a reflux ratio of 0.5–2.0 [1, column 6]. A side draw and
+1. **Aldol reaction.** 500 g of a 90/10 mixture of acetaldehyde and water is cooled to 15–20 °C. Then 10 g of 0.5 %
+   caustic soda is added dropwise, and the mixture is held at 20 °C for 7 h. The general range is 10–30 °C
+   [1, 5:2–3]. Pressure is **OPEN**.
+2. **Hold before neutralisation.** The mixture stands for 2 h before any acid is added. The patent gives no temperature for
+   this hold: **OPEN**. Aldol and dehydration reactions can continue here, so the crude analysis reflects about 9 h
+   before neutralisation, not 7 h.
+3. **Neutralisation and second hold.** Dilute acetic acid to pH 6.2, then another 2 h standing. The strength and amount
+   of the acid are **OPEN**. Mineral acid is avoided because it attacks the equipment [1, 5:4–8]. The crude analysis is
+   taken after this step.
+4. **Trimer cracking.** 80 °C, 760 Torr, 86 min in a continuous flash evaporator. The distillate is 46.5 % of the feed.
+5. **Acetaldehyde recovery.** A column with 20–30 plates and a reflux ratio of 0.5–2.0 [1, column 6]. A side draw and
    decanter take out crotonaldehyde. Refined acetaldehyde, with less than 0.1 % crotonaldehyde, goes back to step 1.
-5. **Hydrogenation.** Raney nickel at 15 % of the liquid, 120 °C, 80 kg/cm², 30 min, batch. A continuous version ran at
+6. **Hydrogenation.** Raney nickel at 15 % of the liquid, 120 °C, 80 kg/cm², 30 min, batch. A continuous version ran at
    135 °C, 140 atm and 80 min in a suspended-catalyst bubble column [2, Example 3-1]. The feed is slightly acidified
    there to protect the catalyst.
-6. **Catalyst filtration and alcohol removal.** Ethanol and butanol go overhead. A later patent first raises the pH to
+7. **Catalyst filtration and alcohol removal.** Ethanol and butanol go overhead. A later patent first raises the pH to
    11 with caustic soda [2, Example 4-1]. Column conditions for this step: **OPEN**.
-7. **Water removal.** Below 100 Torr, preferably 20–60 Torr, with fresh water fed at the top to carry out odorous
+8. **Water removal.** Below 100 Torr, preferably 20–60 Torr, with fresh water fed at the top to carry out odorous
    impurities [1, 9:21–25 and 9:45–48].
-8. **Salt removal.** Thin-film evaporator. About 5 % of the feed leaves with the salts [3, Example 1].
-9. **Heavy-ends column.** 150 °C at the bottom, 20 Torr at the top, 20 plates [2, Example 4-1].
-10. **Light-ends column.** 115 °C at the bottom, 15 Torr at the top, reflux ratio 1.5 [2, Example 2-1]. The product
+9. **Salt removal.** Thin-film evaporator. About 5 % of the feed leaves with the salts [3, Example 1].
+10. **Heavy-ends column.** 150 °C at the bottom, 20 Torr at the top, 20 plates [2, Example 4-1].
+11. **Light-ends column.** 115 °C at the bottom, 15 Torr at the top, reflux ratio 1.5 [2, Example 2-1]. The product
     leaves at the bottom in [3, Example 1].
 
 **Optional odour treatment.** After the heavy-ends column, 0.2 % caustic soda at 120 °C for 20 min, then a second
@@ -124,12 +130,14 @@ ethanol.
 | Distillation yield of odourless product | 76.6 % | [1, 11:16–17] |
 | Meaning of that yield | Diol in product per diol in the hydrogenated crude | **ASSUMED**; the patent does not define it or say whether it is assay-corrected |
 | Crotonaldehyde in the cracker distillate | 3.6 % of the acetaldehyde | **ASSUMED**, from the unrefined recycle of Comparative Example 1 [1, Table 1] |
-| Acetaldehyde recovered from the distillate | 98 % | **ASSUMED**; about 85 % in the laboratory (*Calculated*) |
-| Water in the recycled acetaldehyde | 10 % | [1, Table 1, Example 1] |
+| Acetaldehyde recovered from the distillate | 98 % | **ASSUMED**; about 85 % in the [laboratory](#laboratory-acetaldehyde-recovery) (*Calculated*) |
+| Aldol charge: acetaldehyde / water / 0.5 % caustic soda solution | 450 / 50 / 10 g | [1, Example 1] |
+| Water in the recycled acetaldehyde | 10 % | **ASSUMED** equal to the fresh charge. Table 1 gives 12 % for Example 2, which used recovered acetaldehyde |
 
 ### How the numbers follow
 
-All *Calculated*, in kg per tonne of product. "Other" is counted as acetaldehyde.
+All *Calculated*, in kg per tonne of product. "Acetaldehyde equivalents" is the acetaldehyde needed to make a component:
+1 kg per kg of aldoxane or paraldol, and 1.257 kg per kg of crotonaldehyde. "Other" is **ASSUMED** to count 1 kg per kg.
 
 | Step | Calculation | Result |
 |---|---|---:|
@@ -148,33 +156,101 @@ All *Calculated*, in kg per tonne of product. "Other" is counted as acetaldehyde
 
 | In | kg | Out | kg |
 |---|---:|---|---:|
-| Acetaldehyde | 1,697.9 | 1,3-Butanediol product | 1,000.0 |
+| Fresh acetaldehyde | 1,697.9 | 1,3-Butanediol product | 1,000.0 |
 | Hydrogen consumed | 42.1 | 1,3-Butanediol in distillation cuts | 305.5 |
-| Water to the aldol step | 202.9 | Ethanol | 256.9 |
-| | | 1-Butanol | 29.9 |
-| | | Heavy ends | 29.7 |
+| Make-up water to the aldol step | 188.7 | Ethanol | 256.9 |
+| 0.5 % caustic soda solution | 66.7 | 1-Butanol | 29.9 |
+| Acetic acid, as pure | 0.5 | Heavy ends | 29.7 |
 | | | Other | 3.5 |
 | | | Water in the hydrogenated crude | 209.6 |
-| | | Water from the cracker distillate | 16.2 |
+| | | Water from the cracker distillate | 33.4 |
 | | | Crotonaldehyde cut, as pure | 48.0 |
 | | | Acetaldehyde lost in recovery | 26.6 |
-| **Total** | **1,942.9** | **Total** | **1,925.9** |
+| | | Sodium acetate and water of neutralisation | 0.8 |
+| **Total** | **1,995.9** | **Total** | **1,943.9** |
 
-**Open residual: 17.0 kg, or 0.9 % of the input.** It is not fitted to zero. It arises at the cracker, where the stated
-distillate mass is larger than the acetaldehyde, crotonaldehyde and water that the two analyses account for. A second check at
-the hydrogenation step finds 1,611 kg of acetaldehyde equivalents going in and 1,591 kg coming out, a gap of 1.3 %.
+**Open residual: 52.0 kg, or 2.6 % of the input.** It is not fitted to zero. Almost all of it is water missing at the
+aldol step.
 
-The overall yield on acetaldehyde is 57.6 % (*Calculated*: 977.6 / 1,697.9).
+**Left out of the boundary table:**
 
-**Left out of the table:**
-
-- Caustic soda 0.33 kg, neutralised by 0.50 kg acetic acid to 0.68 kg sodium acetate (*Calculated* from 10 g of 0.5 %
-  solution per 450 g acetaldehyde). The extra acid to reach pH 6.2 is **OPEN**.
+- Dilution water of the acetic acid and the extra acid to reach pH 6.2: **OPEN**. The table has only the 0.50 kg that
+  neutralises the 0.33 kg of caustic soda in the solution.
 - Wash water in the water column: about 232 kg in and out (*Calculated*), at 15 parts per 100 parts of feed
   [3, Example 1].
-- Hydrogen in excess. The patent charges 6 parts per 100 parts of acetaldols [2, Example 3-1], about 92 kg here. Recycle and purge
-  are **OPEN**.
+- Hydrogen in excess. The patent charges 6 parts per 100 parts of acetaldols [2, Example 3-1], about 92 kg here. Recycle
+  and purge are **OPEN**.
 - Raney nickel make-up: **OPEN**.
+
+### Water at the aldol step
+
+The charge is scaled from 450 g acetaldehyde, 50 g water and 10 g caustic solution to 3,003.5 kg of acetaldehyde. All
+*Calculated*.
+
+| Water | g in Example 1 | kg/t |
+|---|---:|---:|
+| With the recycled acetaldehyde | | 145.1 |
+| Make-up | | 188.7 |
+| Subtotal, 90/10 charge | 50.00 | 333.7 |
+| In the caustic solution (99.5 % of 10 g) | 9.95 | 66.4 |
+| Formed with crotonaldehyde | 0.39 | 2.6 |
+| **Expected in the crude** | **60.34** | **402.7** |
+| Reported in the crude, 10.46 % | 52.53 | 350.6 |
+| **Unexplained** | **7.8** | **52.2** |
+
+- **The water is short by 13 %.** Water in the dilute acid would make the gap larger; its amount is **OPEN**.
+- **The analysis and the charge disagree.** The charge, without acid, holds 88.2 % acetaldehyde and
+  11.8 % water. The crude analysis gives 89.6 % acetaldehyde equivalents and 10.5 % water. Analytical error,
+  evaporation or water counted in another component could explain this. The patent does not say.
+- **Effect of the choice of basis.** The table matches acetaldehyde. If the total mass of charge and crude is matched
+  instead, fresh acetaldehyde falls from 1,698 to 1,652 kg, but then 46 kg of acetaldehyde equivalents appear from
+  nowhere and 46 kg of water is still missing.
+
+### Other residuals
+
+| Step | Difference | Meaning |
+|---|---:|---|
+| Cracker | −0.2 kg | Rounding. The step closes **by construction**: the distillate composition is found by difference, so this is no independent check. It includes 17.3 kg of water formed with 67 kg of crotonaldehyde |
+| Hydrogenation, acetaldehyde equivalents | 1,611 kg in, 1,591 kg out | 20 kg, or 1.3 %, missing from the products |
+| Hydrogenation, water | 189 kg in, 210 kg out | 20 kg of extra water that the listed reactions do not explain |
+
+The two hydrogenation differences cancel in the total mass, so the boundary table does not show them.
+
+### Conversion and selectivity
+
+The patent states no selectivity. These values are *Calculated* from its analyses, as shares of acetaldehyde equivalents.
+
+| Step | Quantity | Value |
+|---|---|---:|
+| Aldol, both holds included | Conversion of acetaldehyde: 1 − 24.88 / 89.62 | 72.2 % |
+| | Selectivity to aldoxane: 63.74 / (89.62 − 24.88) | 98.5 % |
+| | Selectivity to crotonaldehyde / other | 0.6 / 1.0 % |
+| Hydrogenation, per equivalent in the cracker bottoms | To 1,3-butanediol / ethanol / 1-butanol | 79.2 / 15.2 / 2.2 % |
+| | To heavies and other / not accounted for | 2.1 / 1.3 % |
+| Whole process, with recycle | 1,3-Butanediol formed per fresh acetaldehyde | 75.2 % |
+| | 1,3-Butanediol in the product per fresh acetaldehyde (977.6 / 1,697.9) | 57.6 % |
+
+The aldol values assume that the crude analysis is complete, although its water does not match the charge. The whole-process
+values also depend on the assumed 98 % recovery. Selectivity in a continuous plant, and its change with conversion,
+temperature and catalyst age: **OPEN**.
+
+### Laboratory acetaldehyde recovery
+
+Example 1 collects 192 g of refined acetaldehyde. All steps are *Calculated*.
+
+| Step | Calculation | Result |
+|---|---|---:|
+| Crude, without the unknown acid | 500 + 10 | 510 g |
+| Distillate | 0.465 × 510 | 237.2 g |
+| Acetaldehyde in the distillate | 510 × 1,332.2 / 3,351.4, from the table above | 202.7 g |
+| Acetaldehyde in the refined product, at 10 % water (**ASSUMED**) | 0.90 × 192 | 172.8 g |
+| **Recovery** | 172.8 / 202.7 | **85 %** |
+
+- The patent gives no water content for the 192 g. At 12 % water the recovery is 83 %; if it were dry, 95 %.
+- Scaling to the 450 g charged instead of the 510 g total gives 87 %.
+- The 202.7 g also depends on the **ASSUMED** crotonaldehyde content of the distillate.
+- Samples and handling losses are not reported. The 85 % is one laboratory batch, so the balance uses an
+  **ASSUMED** 98 % for a plant and shows 85 % as a sensitivity.
 
 ### Where the hydrogen goes
 
@@ -197,8 +273,9 @@ One input is changed at a time. All results are *Calculated*.
 | **Reference** | **1,698** | **42** | **257** |
 | Distillation yield 65.0 % [1, Example 3] | 2,001 | 50 | 303 |
 | Distillation yield 90 % [2, Example 4-1] | 1,445 | 36 | 219 |
-| Acetaldehyde recovery 85 % | 1,871 | 42 | 257 |
+| Acetaldehyde recovery 85 %, the laboratory value | 1,871 | 42 | 257 |
 | Acetaldehyde recovery 99.5 % (**ASSUMED**) | 1,678 | 42 | 257 |
+| Aldol step matched on total mass instead of acetaldehyde | 1,652 | 42 | 257 |
 | Crotonaldehyde 1 % of the acetaldehyde (**ASSUMED**) | 1,656 | 42 | 257 |
 
 The 90 % figure is the recovery of a 99.2 % distillate from the heavy-ends column. That example has no light-ends column, so it is
@@ -233,7 +310,7 @@ Examples 1 and 2. Its table gives 220 and 186 (*Calculated*). This brief uses th
 | Crotonaldehyde cut | 48 | Sale or incineration; composition **OPEN** |
 | Heavy ends | 30 | Fuel or incineration, with the salts |
 | Sodium acetate | 0.7 | Leaves with the heavy ends |
-| Waste water | about 458 | Crude water, distillate water and wash water; organic load **OPEN** |
+| Waste water | about 475 | Crude water 210, distillate water 33 and wash water 232; up to 52 more if the missing aldol water is real. Organic load **OPEN** |
 | Spent Raney nickel | **OPEN** | Metal recovery |
 
 **Allocation question.** If ethanol, butanol or crotonaldehyde is sold, the plant has several products. Whether to use
@@ -244,25 +321,33 @@ system expansion or an allocation by mass, energy or price is left to the proces
 No open source gives measured energy use. Steam, power, cooling and vacuum duty are therefore **OPEN**. The figures below
 are a screening estimate.
 
-**Heat to evaporate the main streams: about 5.5–6.8 GJ/t.** Each duty is mass × enthalpy of vaporisation. A column with a
-stated reflux ratio R is multiplied by (1 + R).
+**Heat to evaporate the main streams: about 5.6–6.9 GJ/t** (*Calculated*, with the assumptions below). Each duty is
+mass × enthalpy of vaporisation × (1 + R), where R is the reflux ratio.
 
-| Duty | Evaporated, kg | GJ/t |
-|---|---|---:|
-| Cracker overhead | 1,332 acetaldehyde, 161 water, 48 crotonaldehyde | 1.17 |
-| Acetaldehyde column, R = 0.5–2.0 | 1,306 acetaldehyde | 1.15–2.29 |
-| Alcohol column, no reflux | 257 ethanol, 30 butanol | 0.24 |
-| Water column, no reflux | 442 water | 1.00 |
-| Salt evaporator | 1,306 diol | 0.92 |
-| Heavy-ends column, no reflux | 1,306 diol | 0.92 |
-| Light-ends column, R = 0.5–2.0 | 131 diol, a 10 % cut | 0.14–0.28 |
+| Duty | Evaporated, kg | Reflux ratio R | GJ/t |
+|---|---|---|---:|
+| Cracker overhead | 1,332 acetaldehyde, 178 water, 48 crotonaldehyde | 0, **ASSUMED** | 1.21 |
+| Acetaldehyde column | 1,306 acetaldehyde | 0.5–2.0 [1, column 6] | 1.15–2.29 |
+| Alcohol column | 257 ethanol, 30 butanol | 0, **ASSUMED** | 0.24 |
+| Water column | 442 water | 0, **ASSUMED** | 1.00 |
+| Salt evaporator | 1,306 diol | 0, **ASSUMED** | 0.92 |
+| Heavy-ends column | 1,306 diol | 0, **ASSUMED** | 0.92 |
+| Light-ends column | 131 diol, a 10 % cut, **ASSUMED** | 0.5–2.0, **ASSUMED**; one example uses 1.5 [2, Example 2-1] | 0.14–0.28 |
 
-Not included: preheating, the heat of cracking, reflux where the ratio is not known, water that boils with the alcohols, and heat
-integration. The true demand could be well above this range.
+No source supports these simplifications. All are **ASSUMED**:
 
-**Heat released by reaction: about 2.3 GJ/t.**
+- Reflux is zero where no ratio was found. Real columns need reflux, so these duties are lower limits.
+- All diol goes overhead in the salt evaporator and the heavy-ends column, and none is lost before the light-ends column.
+- Overheads are pure: water that boils with the alcohols or with the recycled acetaldehyde is left out.
+- Enthalpies of vaporisation are taken at the temperatures listed below, not at the operating temperatures and pressures.
+- Heat losses, preheating, the heat of cracking and heat integration are zero.
 
-| Overall reaction, liquid phase at 298 K | kJ/mol | kmol/t | GJ/t |
+The true demand could be well above this range. It must not be used as an inventory value.
+
+**Heat released by reaction: about 2.3 GJ/t** (*Calculated*). **ASSUMED:** all species are pure liquids at 298 K except
+hydrogen gas, mixing heat is zero, and the reactions for by-product heavies and crotonaldehyde are left out.
+
+| Overall reaction | kJ/mol | kmol/t | GJ/t |
 |---|---:|---:|---:|
 | 2 C₂H₄O + H₂ → 1,3-butanediol | −116.6 | 14.49 | −1.69 |
 | C₂H₄O + H₂ → ethanol | −84.8 | 5.58 | −0.47 |
@@ -313,7 +398,7 @@ acetaldehyde storage, inerting, and Raney nickel handling.
 
 1. **Cracker design:** the trade-off between ethanol, crotonaldehyde and product odour.
 2. **Definition of the 76.6 % distillation yield** and where the lost diol goes.
-3. **Aldol kinetics and heat release** in a continuous reactor.
+3. **Aldol kinetics, selectivity and heat release** in a continuous reactor, and the **missing 52 kg of water** in Example 1.
 4. **Acetaldehyde recovery** and crotonaldehyde content of the recycle in continuous operation.
 5. **Hydrogen** excess, recycle and purge, and **catalyst** life.
 6. **Plant capacity**, and the route used at each named site.
@@ -347,12 +432,26 @@ and may be off by a line or two.
 | 8 | [US 8,445,733 B1](https://patents.google.com/patent/US8445733B1/en), 1,3 Butylene glycol with reduced odor, Oxea Bishop, 2013: Background and Summary | As 1 |
 | 9 | Daicel, [Materials business briefing](https://pdf.irpocket.com/C4202/xoA3/tx0r/cZFl/t0nI.pdf), 21 August 2026, p. 24 | As 7 |
 | 10 | Caleb Bell and contributors, [chemicals 1.5.2](https://pypi.org/project/chemicals/1.5.2/) and [thermo 0.6.1](https://pypi.org/project/thermo/0.6.1/) | MIT licence, run for this brief |
-| 11 | ILO and WHO, [ICSC 0009, Acetaldehyde](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=0009), 2003 | Open, read. Reuse terms not checked; single facts only |
+| 11 | ILO and WHO, [ICSC 0009, Acetaldehyde](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=0009), 2003 | Open, read. Terms: see [ICSC reuse](#icsc-reuse-terms) |
 | 12 | US Coast Guard, [CHRIS sheet AAD, acetaldehyde](https://cameochemicals.noaa.gov/chris/AAD.pdf), June 1999, items 4.1 and 4.2 | US government work, read |
 | 13 | ILO and WHO, [ICSC 0241, Crotonaldehyde](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=0241) | As 11 |
 | 14 | US Coast Guard, [CHRIS sheet CTA, crotonaldehyde](https://cameochemicals.noaa.gov/chris/CTA.pdf), June 1999, items 3.13 and 5.5 | As 12 |
 | 15 | NOAA, [CAMEO Chemicals, hydrogen](https://cameochemicals.noaa.gov/chemical/8729) | As 12 |
 | 16 | ILO and WHO, [ICSC 1182, 1,3-Butanediol](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=1182), 1997 | As 11 |
+
+### ICSC reuse terms
+
+Checked on 2026-12-29 for sources 11, 13 and 16.
+
+- **The cards:** each one carries "© ILO and WHO 2021" and "All rights reserved". None names an open licence.
+- **ILO:** its [rights and permissions page](https://www.ilo.org/rights-and-permissions) applies CC BY 4.0 to works
+  published from 3 May 2023, unless otherwise indicated. Earlier works do not get that licence automatically, and the
+  copyright notice of each work decides. The cards' notice is dated 2021 (the years in the source table are their
+  review dates), so CC BY 4.0 is not claimed.
+- **WHO:** its [copyright page](https://www.who.int/about/policies/publishing/copyright) uses CC BY-NC-SA 3.0 IGO for its
+  open publications and asks for permission for commercial use. That would not fit this library's CC BY 4.0 either.
+- **Result:** the cards are not openly licensed. This brief restates a few single facts in its own words, with the
+  source. It copies no card text, layout or data set. Any wider use needs permission from ILO and WHO.
 
 Ullmann's article on [butanediols, butenediol and butynediol](https://doi.org/10.1002/14356007.a04_455.pub2) is named
 only as the coverage record. Nothing in this brief is taken from it.
