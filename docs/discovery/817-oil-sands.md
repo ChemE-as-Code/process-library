@@ -111,43 +111,98 @@ rejected in froth treatment is **ASSUMED**.
 
 ## Mass balance per m³ of bitumen
 
-Year 2025, divided by 16,472,116 m³ delivered.
+Year 2025, divided by 16,472,116 m³ delivered. Two balances are given, because
+they answer different questions:
 
-**ASSUMED inputs.**
+| Balance | Boundary | In minus out | Share of input |
+| --- | --- | ---: | ---: |
+| 1. Extraction only | Extraction and froth treatment. Process water comes in, tailings water goes out | −0.7 kg | −0.004% |
+| 2. Full Kearl site | Boundary A: mine, plants, tailings ponds and water recycle | **+552 kg** | **+4.8%** |
+
+**Balance 1 does not show that the Kearl data close.** Only balance 2 covers
+boundary A, and it stays open. Its whole residual is water.
+
+**ASSUMED inputs, both balances.**
 
 - Ore holds 11.93 wt% bitumen [1] and 4.07 wt% water [2, p. 30]. Solids are the
   rest, 84.00 wt%. The operator's own three values add up to 100.99%.
-- Water has a density of 1,000 kg/m³ and the froth solvent 630 kg/m³.
+- Water has a density of 1,000 kg/m³, the froth solvent 630 kg/m³ and the
+  pipeline diluent 729 kg/m³ (derived above).
 - Bitumen that is in the ore but not in production leaves with the tailings.
 - Water and solids in the dilbit are left out. The limit in [5] would be about
   7 litres.
+- Totals are formed before rounding.
+
+**Not in either balance.** Natural gas (68.0 m³, about 46 kg at an ASSUMED
+0.68 kg/m³), fleet diesel, combustion air, stack gas, flocculant and other
+chemicals. Stack gas and chemicals are not reported in [1] or [2]. Overburden
+stays on the site and its tonnage is **OPEN**.
+
+### Balance 1: extraction only
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Ore | 9,826.5 | Dilbit | 1,287.9 |
+| Ore processed | 9,826.5 | Dilbit | 1,288.0 |
 | *of which bitumen* | *1,172.3* | *of which bitumen* | *1,002.0* |
 | *of which water* | *399.9* | *of which diluent* | *285.8* |
 | *of which solids* | *8,254.3* | *of which froth solvent* | *0.1* |
 | Warm process water | 9,695.2 | Solids to tailings | 8,254.3 |
-| Pipeline diluent | 285.8 | Water to tailings | 10,095.8 |
-| Froth solvent make-up | 1.3 | Bitumen left in tailings | 121.1 |
-| | | Bitumen flared or wasted | 49.2 |
-| | | Solvent flared or wasted | 0.9 |
-| | | Solvent burned as fuel | 0.2 |
-| **Total** | **19,808.8** | **Total** | **19,809.5** |
+| Pipeline diluent received | 285.8 | Water to tailings | 10,095.8 |
+| Pipeline diluent drawn from stock | 0.3 | Bitumen left in tailings | 121.1 |
+| Froth solvent received | 1.3 | Bitumen flared or wasted | 49.2 |
+| | | Froth solvent flared or wasted | 0.9 |
+| | | Froth solvent burned | 0.2 |
+| | | Pipeline diluent burned | 0.2 |
+| **Total** | **19,809.1** | **Total** | **19,809.8** |
 
-**In minus out: −0.7 kg, or −0.004% of input.** This mostly closes by
-construction: solids, bitumen in tailings and diluent mass are found by
-difference. The independent checks are weaker:
+Stock changes of bitumen (0.01 kg drawn) and froth solvent (0.02 kg added) are
+in the totals but too small to list. The −0.7 kg is the rounding of ore water
+to 6.6 million m³ in [2].
+
+This closes **by construction**. Solids and bitumen in tailings are found by
+difference, the diluent density is fitted to the blend, and the operator's
+water to tailings is the sum of the two water inputs. The independent checks
+are weaker:
 
 - The regulator reports 161.9 Mt of ore at 11.93% [1, p. 30], the operator
   163.9 Mt at 11.98% [2, p. 30]. The second pair gives **1.7% more bitumen**
-  in the ore and lowers recovery from 89.7% to 88.2%.
+  in the ore and lowers recovery from 89.7% to 88.2%. The ore tonnage alone
+  differs by 124 kg per m³.
+- With the operator's 84.94 wt% solids in place of the difference, solids would
+  be 92 kg higher.
 - Directive 082 uses a plant recovery factor of 90 wt% for ore at or above
-  11 wt% bitumen [8, p. 3]. Both results are close to it. The directive applies
-  the factor with other criteria, so this is not a compliance check.
+  11 wt% bitumen [8, p. 3]. Both recoveries are close to it. The directive
+  applies the factor with other criteria, so this is not a compliance check.
 - Of the bitumen in the ore, **85.5% is delivered**, 4.2% is flared or wasted
   and 10.3% stays in tailings.
+
+### Balance 2: full Kearl site
+
+Recycled water is now internal. Tailings, and the water stored in them, stay on
+the site and count as outputs. The water flows are those of [2, p. 28].
+
+| In | kg | Out or stored | kg |
+| --- | ---: | --- | ---: |
+| Ore processed, with its water | 9,826.5 | Dilbit | 1,288.0 |
+| River water | 267.1 | Solids in tailings | 8,254.3 |
+| Groundwater | 285.3 | Water stored in tailings | 1,329.5 |
+| Net rain and snow | 928.8 | Bitumen left in tailings | 121.1 |
+| Pipeline diluent received | 285.8 | Bitumen flared or wasted | 49.2 |
+| Pipeline diluent drawn from stock | 0.3 | Froth solvent flared or wasted | 0.9 |
+| Froth solvent received | 1.3 | Froth solvent and diluent burned | 0.5 |
+| **Total** | **11,595.2** | **Total** | **11,043.5** |
+| | | **Residual, not accounted for** | **551.7** |
+
+**The residual is +551.7 kg, or 4.8% of the input.** It is the 9.1 million m³ of
+water in the next section (552.4 kg), less the 0.7 kg of rounding from
+balance 1. It is left open and is not assigned to any stream. Rounding in the
+published water flows can explain about ±12 kg of it. The ore and solids
+differences listed under balance 1 come on top and are hidden here too, because
+solids are found by difference.
+
+The mine dug 160.6 Mt and the plants processed 161.9 Mt [1, p. 30]. The 1.2 Mt
+between them (75 kg per m³) is read as ore drawn from stockpiles (**ASSUMED**).
+It enters both ways as ore and does not change the residual.
 
 **Froth solvent.** This is the stream reported as "Diluent Naphtha"
 [1, p. 32], read here as the froth treatment solvent (**ASSUMED**). Make-up is
@@ -156,9 +211,32 @@ wasted, 0.34 burned and 0.17 delivered, and stock rises by 0.03. How much of
 the 1.48 litres reaches the tailings is **OPEN**, as are the solvent's
 identity and its circulation rate.
 
-**Pipeline diluent.** The full 0.392 m³ leaves with the product. Boundary A
-recovers none. A model that ends at dry bitumen after diluent return would
-need a diluent recovery unit and its energy.
+**Pipeline diluent.** All flows are from [1, p. 31], under "Synthetic Crude
+Oil":
+
+| 2025 | m³ | Litres per m³ of bitumen |
+| --- | ---: | ---: |
+| Received | 6,459,663.1 | 392.157 |
+| Drawn from stock (18,032.5 at the start, 11,687.4 at the end) | 6,345.1 | 0.385 |
+| **Available** | **6,466,008.2** | **392.542** |
+| Delivered in dilbit | 6,460,548.1 | 392.211 |
+| Burned as fuel | 5,459.8 | 0.331 |
+| **Used** | **6,466,007.9** | **392.542** |
+
+The two sides agree to 0.3 m³, which is rounding in the report. Losses,
+metering differences and inventory adjustments are reported as zero. Three
+points follow:
+
+- Deliveries exceed receipts by 885 m³. That is stock drawdown less fuel, not
+  diluent made on site.
+- **A steady-state model should buy 0.3925 m³ of diluent**: 0.3922 delivered
+  plus 0.0003 burned, with no stock change.
+- Fuel and stock vary by year. Fuel was 10,667 m³ in 2023 and 5,702 in 2024.
+  Stock rose by 127 m³ in 2023 and fell by 2,907 in 2024 [1].
+
+Apart from this fuel, all diluent leaves with the product. Boundary A recovers
+none. A model that ends at dry bitumen after diluent return would need a
+diluent recovery unit and its energy.
 
 ## Water balance per m³ of bitumen
 
@@ -179,11 +257,27 @@ The operator publishes an estimated balance for 2025 [2, p. 28].
 | **Stored in tailings** | **21.9** | **1.33** |
 
 **Residual: 31.0 − 21.9 = 9.1 million m³, or 0.55 m³ per m³. That is 29% of the
-water entering and about 5% of the water circulating.** The recycle pond
-receives 164.4 + 1.0 and sends out 155.2, which leaves 10.2. The river uses
-(4.5 + 1.0) exceed the withdrawal by 1.1. The report does not explain either
-gap. Pond stock changes and other water users are possible causes, so this is
-**OPEN**.
+water entering and about 5% of the water circulating.** Checking each part of
+the operator's balance shows where it arises:
+
+| Part of the site | In | Out or stored | In minus out, million m³ | kg per m³ |
+| --- | --- | --- | ---: | ---: |
+| River intake | 4.4 withdrawn | 4.5 to utilities, 1.0 to recycle pond | −1.1 | −67 |
+| Utilities | 4.5 + 155.2 | 159.7 | 0.0 | 0 |
+| Extraction | 159.7 + 6.6 | 166.3 | 0.0 | 0 |
+| Tailings | 166.3 + 4.7 + 15.3 | 164.4 returned, 21.9 stored | 0.0 | 0 |
+| Recycle pond | 164.4 + 1.0 | 155.2 | +10.2 | +619 |
+| **Whole site** | | | **+9.1** | **+552** |
+
+So two flows are unresolved: 10.2 million m³ that reach the recycle pond with no
+stated use, and 1.1 million m³ of river water used beyond the withdrawal. They
+partly cancel, so the net figure understates the gap. The report explains
+neither. Pond stock changes and other water users are possible causes, so both
+are **OPEN**.
+
+The zero for tailings is not a check, because storage is found by difference.
+For the same reason, an error in rain, snow or groundwater would change the
+stored water and not the residual.
 
 "Stored in tailings" is itself a difference in the report. It is mostly not
 free water on the ponds, which fell from 21.1 to 19.0 million m³ between the
@@ -210,7 +304,8 @@ in 2025. A single year is not a typical value.
 | --- | ---: | ---: | --- |
 | Natural gas burned | 66.9 m³ | 2.49 | [1, p. 32] |
 | Natural gas flared or wasted | 1.2 m³ | 0.04 | [1, p. 32] |
-| Diluent and froth solvent burned | 0.67 L | 0.03 | [1, pp. 31–32] |
+| Pipeline diluent burned | 0.33 L | 0.01 | [1, p. 31] |
+| Froth solvent burned | 0.34 L | 0.01 | [1, p. 32] |
 | Electricity used | 98.3 kWh | 0.35 | [1, p. 30] |
 | *of which purchased* | *65.9 kWh* | *0.24* | [1, p. 30] |
 | *of which generated on site* | *32.4 kWh* | *0.12* | [1, p. 30] |
@@ -218,8 +313,9 @@ in 2025. A single year is not a typical value.
 | Mine fleet fuel | not reported | about 0.38 | Estimate below |
 
 - Gas is converted at 37.3 MJ/m³, an approximate general value [10], taken
-  here as a higher heating value (**ASSUMED**). The liquid fuels use the
-  factors for synthetic crude and naphtha in [10].
+  here as a higher heating value (**ASSUMED**). Both liquid fuels use
+  35.17 GJ/m³, which [10] gives for pentanes plus and for naphtha. That fits
+  the reading of the diluent as a light stream.
 - Gas used for on-site power is already in the gas row. Do not count it twice.
 - **Fleet fuel** is estimated from 26.4 kg of CO₂ (2024, next section), with
   diesel at 86.5 wt% carbon, 840 kg/m³ (both **ASSUMED**) and 38.68 GJ/m³
@@ -309,8 +405,8 @@ boundary C.
    temperatures for one paraffinic plant.
 2. Slurry and separation temperatures, to replace the heat check with a heat
    balance.
-3. The 9.1 million m³ water residual, and one definition of runoff and
-   recycle.
+3. The two unresolved water flows (10.2 and 1.1 million m³, net 552 kg per m³
+   of bitumen), and one definition of runoff and recycle.
 4. Composition of the material reported as flared or wasted bitumen.
 5. Fleet fuel and overburden tonnage.
 6. Tailings pond CH₄ separate from other fugitive emissions, and the solvent
@@ -322,7 +418,8 @@ boundary C.
 ## Source register
 
 All sources were accessed on 28 December 2026. Facts are restated in our own
-form. No table or figure is copied.
+form. No table or figure is copied. Sources 1, 2 and 10 were read again on
+29 December 2026.
 
 | No. | Source | Read | Access and reuse |
 | --- | --- | --- | --- |
@@ -335,7 +432,7 @@ form. No table or figure is copied.
 | 7 | AER, [decision 20180716A](https://static.aer.ca/prd/documents/decisions/2018/20180716A.pdf) on the Kearl tailings plan, 2018 | Pages 22 and 44 | As source 1 |
 | 8 | AER, [Directive 082](https://static.aer.ca/prd/documents/directives/Directive082.pdf), 2016 | Pages 1–5 | As source 1 |
 | 9 | AER, [2025 water use data](https://static.aer.ca/prd/documents/reports/2025WaterUseData.xlsx) | Oil sands mining sheet, Kearl | As source 1 |
-| 10 | Canada Energy Regulator, [conversion tables](https://apps.cer-rec.gc.ca/Conversion/conversion-tables.aspx) | Energy contents | Government web page, terms not checked. Approximate values. |
+| 10 | Canada Energy Regulator, [conversion tables](https://apps.cer-rec.gc.ca/Conversion/conversion-tables.aspx) | Energy contents of natural gas, pentanes plus, naphtha and diesel | [CER terms and conditions](https://www.cer-rec.gc.ca/en/terms-conditions.html), dated 7 July 2022 and read on 29 December 2026. **Not an open licence.** Free non-commercial reproduction if accuracy is checked, title and author are named, and the copy is marked as unofficial and not endorsed; commercial redistribution needs written permission. Only three factors are used, as cited facts. The page calls its factors general information without warranty. |
 | 11 | Baray et al., [Atmos. Chem. Phys. 18, 7361 (2018)](https://doi.org/10.5194/acp-18-7361-2018) | Abstract and sections 3.2–3.3, in part | CC BY 4.0 |
 | 12 | AER, [ST53 in situ production summary 2025](https://static.aer.ca/prd/documents/sts/ST53/ST53_2025.xls) | Bitumen and steam sheets, rows marked commercial SAGD | As source 1 |
 | 13 | AER, [water use performance](https://www.aer.ca/node/68), 2025 highlights | In full | As source 1 |
