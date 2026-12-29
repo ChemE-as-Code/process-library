@@ -17,11 +17,22 @@ product streams before any additional finishing.
 
 | Configuration | Reported scale and result [2] | Decision |
 | --- | --- | --- |
+| Conventional esterification with mineral acid or resin to near equilibrium, then azeotropic distillation and separate purification columns, paragraphs 0002–0003 | Demonstrated throughput **OPEN**. Product usually up to 98% ester. | Reject because the reported purity leaves a larger gap to 99.5% and the description gives no throughput for sizing. |
 | Direct reactive distillation with supplementary alcohol, paragraph 0028 | 32 g/h at 94.5 wt% | Reject for the larger purification load. |
-| Resin prereactor followed by reactive distillation, paragraph 0030 | 2.20 kg/h partially reacted feed to column, 1.91 kg/h bottoms at 99.4 wt%, including 0.06 wt% acid | Select because both the origin of the column feed and residual acid are quantified. |
+| Resin prereactor followed by reactive distillation, paragraph 0030 | 2.20 kg/h partially reacted feed to column, 1.91 kg/h bottoms at 99.4 wt%, including 0.06 wt% acid | Select as the flowsheet reference only. The prereactor feed to the column and residual acidity give a basis for evaluating the wash. |
 | Mixed feed with organic distillate withdrawal, paragraph 0031 | 1.62 kg/h bottoms at 99.5 wt% | Retain as a separation benchmark. Acid was undetected but the detection limit is unclear. |
 
-These runs establish laboratory throughput. They do not establish commercial
+**Acid balance check.** Even if every mole of free acid becomes ester,
+the paragraph 0030 feed supplies at most
+2200 × (0.5732/116.16 + 0.1416/60.055) = 16.04 mol/h of ester
+(1.864 kg/h, using unrounded moles). The bottoms contain
+1.91 × 0.994 = 1.899 kg/h, about 1.9% above that ceiling.
+Measurement scatter is **ASSUMED**. Derive no yield from this run.
+Paragraph 0031 passes the same check at 13.88 mol/h in the bottoms
+against a 14.06 mol/h ceiling. Its unspecified acid detection limit
+makes it less useful for assessing the wash against the acidity limit.
+
+The three reactive runs establish laboratory throughput. They do not establish commercial
 deployment of the selected train or compliance after finishing.
 
 ## Battery limits
@@ -75,17 +86,28 @@ makeup are **OPEN**, so actual fresh demand remains unresolved.
 
 ## Library overlap and rejected products
 
-Checked process manifests in `processes/`, `coverage.yaml` and
-`chemicals/chemicals.yaml` [3]. The registry identifies substances
+Checked process manifests in `processes/`, `coverage.yaml`,
+`chemicals/chemicals.yaml` and `lci/open/` [3]. The registry identifies substances
 independently of whether a production route exists.
 
 | Candidate | Process and coverage evidence | Registry distinction or disposition |
 | --- | --- | --- |
-| n-Butyl acetate | Only solvent use and recovery in `penicillin-g-1`, no production entry | `n-butyl-acetate` (CAS 123-86-4) exists. Feed identities `acetic-acid` and `n-butanol` connect to `acetic-acid-1` and `oxo-butanols-1`. |
+| n-Butyl acetate | Solvent use and recovery in `penicillin-g-1`. Tier-0 production inventory in `lci/open/`, no dedicated process manifest. | `n-butyl-acetate` (CAS 123-86-4) exists. Feed identities `acetic-acid` and `n-butanol` connect to `acetic-acid-1` and `oxo-butanols-1`. |
+| 2-Ethylhexyl acetate | No production manifest found | Defer pending a demonstrated route and product assay for this longer-chain ester. |
+| Isobutyl acetate | No production manifest found | [2] also covers this branched isomer. Defer because it requires isobutanol and a separate product specification. |
 | Ethyl and vinyl acetates | `ethyl-acetate-1`, `vinyl-acetate-1` already covered | Separate `ethyl-acetate` and `vinyl-acetate` products |
 | Acrylates and methyl methacrylate | `acrylate-esters-1`, `methyl-methacrylate-1` already covered | Butyl acrylate shares the alcohol but has a different acid component. |
 | Polyester polyols and fuel esters | `polyester-polyols-1`, `biodiesel-1` already covered | Polymeric diol and fatty methyl ester mixture have different product specifications. |
 | Higher vinyl esters | [Existing discovery brief](1539-higher-vinyl-esters.md) | Vinyl laurate is a separate candidate. |
+
+[Coverage candidates](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/coverage/candidates.yaml) lists
+`n-butyl-acetate` as covered by `n-butyl-acetate-esterification` in
+[the Tier-0 inventory](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/chemicals-organics-b3.yaml).
+Per tonne of neat ester, it assigns 516.98 kg glacial acetic acid and
+638.11 kg n-butanol. Scaling to 995 kg ester gives 514.40 and 634.92 kg,
+respectively, close to the screen's 514.42 and 634.89 kg consumed
+with slightly different molar masses. The screen adds 5 kg of alcohol
+in the product, bringing fresh n-butanol to 639.89 kg.
 
 ## Open points and priority
 
@@ -99,5 +121,5 @@ equilibrium model against column and decanter data before estimating them.
 ## Sources
 
 1. Solvent Wistol, [n-butyl acetate technical data](https://solventwistol.pl/assets/solvent/media/files/47c1e0ab-68bd-4f77-a292-a6a48dea8878/n-butyl-acetate-tds-2020-01-02.pdf), quality criteria and applications.
-2. [US20020183545A1](https://patents.google.com/patent/US20020183545A1/en), apparatus and experimental paragraphs 0028–0031.
-3. Repository snapshot for this brief, process manifests, coverage roadmap and chemicals registry as listed above.
+2. [US20020183545A1](https://patents.google.com/patent/US20020183545A1/en), conventional route in paragraphs 0002–0003, apparatus and experiments in paragraphs 0028–0031.
+3. Repository snapshot for this brief, process manifests, coverage roadmap, chemicals registry and open LCI files as listed above.
