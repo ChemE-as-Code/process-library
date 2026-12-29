@@ -5,10 +5,13 @@
 
 **Proposed brief, unreviewed.** No process ID is reserved. Calculation maturity is not assessed.
 
-**Recommendation.** Use the laboratory precipitation route to estimate starch demand for the inclusion host itself.
-Keep discovery priority pending. The example gives about **3.99 t dry starch per tonne of crystals**
-(*calculated* below), but neither industrial deployment nor compliance with the food specification is verified.
-The key release question is how much complexing solvent remains after drying.
+**Recommendation.** Prefer solvent-free membrane conversion and aqueous crystallisation for present-day
+screening. Example I of [US 4,477,568](https://patents.google.com/patent/US4477568A/en) reports 42% crystalline
+beta on starch, equivalent to **2.38 t starch/t crystals** (*calculated*, 1/0.42, **ASSUMED** dry basis).
+It avoids complexant handling and gives a higher reported yield than [2], though feed and enzyme differ.
+Keep priority pending plant data, membrane throughput, concentration duty and food-grade assays.
+Use the trichloroethylene (TCE) route only as a historical yield data source. Its detailed balance below
+illustrates the burden of that batch and cannot serve as a present-day process reference.
 
 ## Product
 
@@ -20,10 +23,41 @@ The key release question is how much complexing solvent remains after drying.
 
 ## Routes and demonstrated scale
 
-- Trichloroethylene precipitation followed by aqueous crystallisation gave 107 g mixed cyclodextrins and then 75.2 g dried beta crystals from 300 g soluble starch [2, p. 16, lines 18–32]. Select this bench batch because it weighs both isolation stages.
-- Toluene is also identified as a precipitant [2, p. 15, lines 8–15]. Demonstrated batch size and isolated yield for that alternative are **OPEN**. No scale or recovery is transferred between solvents.
+[WACKER’s 2009 annual report, p. 95](https://cache.pressmailing.net/content/c4fb93ae-26e7-40d5-9fdb-2c5fd5beb3e0/DE000WCH8881-JA-2009-NA-E-00.pdf#page=95)
+reports expanded production at Eddyville and capacity up to **7,500 t/a** across cyclodextrin types.
+It gives neither beta-only output nor the process used, so it validates no specific route or yield.
 
-## Boundary
+| Route | Demonstration and isolation evidence | Industrial scale |
+| --- | --- | --- |
+| Solvent-free (no organic complexant) | US 4,477,568, example I above used an Amicon 202 ultrafiltration reactor for 48 h at 60 °C with about 20% potato starch solids. Total rings in permeate were 58.5% on starch, crystalline beta 42%. Feed mass **OPEN**. | **OPEN** |
+| TCE | Bench batch of 300 g soluble starch gave 107 g mixed rings and 75.2 g dried beta (25.07% on starch). Both isolation stages are weighed [2, p. 16, lines 18–32]. | **OPEN** |
+| Toluene | Alternative precipitant [2, p. 15, lines 8–15]. Batch size and isolated yield **OPEN**. It still requires solvent removal and residue testing. | **OPEN** |
+| Limonene | [US 4,738,923](https://patents.google.com/patent/US4738923A/en), first conversion example, reports 24% beta on starch hydrolysate. Limonene acts as a complexant, so this is a separate route. | **OPEN** |
+
+Other aqueous results use different bases. [US 4,384,898](https://patents.google.com/patent/US4384898A/en),
+example 1, removed 45 g beta crystals from 240 g potato starch (*calculated* 18.75% as reported)
+before resin separation. Its 92.5% recovery concerns mixed rings in the column feed.
+[US 5,658,390](https://patents.google.com/patent/US5658390A/en), table 1, reports about 90 g
+dried crystals (98.97% non-branched beta) from 250 g digest carbohydrate, without a corresponding starch charge.
+
+## TCE hazards and regulation
+
+The screening case charges **23.3 t TCE/t product** with zero recovery credited. Repeated or prolonged
+exposure can cause [kidney cancer](https://www.cancer.gov/about-cancer/causes-prevention/risk/substances/trichloroethylene).
+The E 459 residue limit establishes neither worker protection nor permission to use TCE.
+
+- **EU.** [Regulation (EU) 348/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0348)
+  added TCE to REACH Annex XIV, entry 15 (carcinogen category 1B). After the 21 April 2016 sunset,
+  covered uses require authorisation unless an exemption or transitional provision applies. Coverage for this site and use is **OPEN**.
+- **US, 29 December 2026.** EPA’s [17 December 2024 TSCA rule, 89 FR 102568, 2024-29274](https://www.govinfo.gov/app/details/FR-2024-12-17/2024-29274)
+  phases out TCE with interim worker protections. [EPA’s chronology](https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-trichloroethylene-tce)
+  records September 2025 extensions for nuclear fuel processing and wastewater disposal and a May 2026
+  postponement of section 6(g) exemption conditions pending judicial review. Appeals were consolidated
+  in the Third Circuit. EPA announced reconsideration and [extended specific deadlines on 23 December 2026](https://www.govinfo.gov/content/pkg/FR-2026-12-23/html/2026-26112.htm).
+  For beta-cyclodextrin precipitation and associated specified wastewater disposal the prohibition deadline
+  moved from 18 December 2026 to **31 December 2027**. Workplace protections continue during transition.
+
+## Historical TCE batch boundary
 
 Start with purchased soluble starch. Specify partially hydrolysed feed to match [1, p. 167] (**ASSUMED** feed equivalence).
 Upstream starch preparation and enzyme production are excluded. See the [starch and glucose chain](729-glucose-syrup-dextrose.md)
@@ -55,7 +89,10 @@ The scale factor F = 1,000/75.2 kg per reported gram, also L per reported mL.
 after 24 and 48 h respectively [2, p. 14, table 8]. Conversion in the isolation batch is **OPEN**.
 Its recovered mixed yield is *calculated* as 107/300 = 35.67% of starch. Crystallisation and washing
 recover 75.2/107 = 70.28% of mixed solids, giving 75.2/300 = 25.07% overall (*calculated*).
-Beta-specific crystallisation recovery is **OPEN** because the precipitate lacks a batch assay.
+The rings formed were nearly 95% beta, 2–3% alpha and 0.6–3% gamma [2, p. 15, lines 16–20].
+**ASSUMED** transfer of the 95% beta fraction to the isolated mixed precipitate gives indicative
+beta-specific crystallisation recovery of **75.2/(107 × 0.95) ≈ 74%** (*calculated*).
+Selective precipitation could change that fraction. The batch assay remains **OPEN**.
 
 **Closure and effluents.** Assign all unrecovered starch equivalents before crystallisation to a syrup-bearing
 filtrate and all subsequent losses to combined mother liquor and wash (**ASSUMED**). Dry outputs are
@@ -77,8 +114,21 @@ Assume 2.33 MJ/kg evaporation, 75% dryer heat utilisation and saturated steam at
 delivering 2.16 MJ/kg with saturated condensate returned at pressure. With no distribution losses,
 *calculated* boiler heat transferred to steam is 1,211.44 × 2.33/0.75 = **3,764 MJ**,
 or 3,764/2.16 ≈ 1,743 kg steam. At **ASSUMED** 85% boiler efficiency fuel heat is
-3,764/0.85 ≈ 4,428 MJ. Solvent evaporation and recovery, liquor heating, refrigeration and power
-are **OPEN**, so this estimate covers only water drying.
+3,764/0.85 ≈ 4,428 MJ.
+
+On the same boiler-to-steam basis, **ASSUMED** no heat recovery, lossless indirect heating,
+constant heat capacities of 4.18 kJ/(kg·K) for water and enzyme solution and 1.5 for dry solids.
+Using Q = Σ(m × heat capacity) × temperature rise, *calculated* per tonne of product as follows.
+
+| Duty | Boiler heat (GJ/t) |
+| --- | --- |
+| Broth inactivation, 40 to 100 °C | [(79,787.23 + 1,994.68) × 4.18 + 3,989.36 × 1.5] × 60 / 10⁶ = **20.87** |
+| Redissolution, 25 to 100 °C | (6,648.94 × 4.18 + 1,422.87 × 1.5) × 75 / 10⁶ = **2.24** |
+| Both dryers | **3.76** |
+| Subtotal | **26.87** |
+
+Broth heating dominates these duties. Drying accounts for about 14% of the subtotal.
+Initial dissolution, holding losses, solvent evaporation and recovery, refrigeration and power remain **OPEN**.
 
 ## Open points
 
