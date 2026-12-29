@@ -150,12 +150,25 @@ The 3.5 kg comes from the defaults. They put more sulfur and ash into the anode 
 | --- | --- | ---: | --- |
 | Pitch volatiles | 47.3 kg C × 3.664 | 173 | Feed carbon |
 | Packing coke | 15 × 95.5% = 14.3 kg C × 3.664 | 52 | Consumable carbon |
-| Natural gas | 121.3 Nm³ × 31.65 MJ × 56.1 kg/GJ | 215 | Fuel carbon (58.8 kg C) |
+| Natural gas | 121.3 Nm³ × 31.65 MJ/Nm³ ÷ 1,000 MJ/GJ × 56.1 kg CO₂/GJ | 215 | Fuel carbon (58.8 kg C) |
 | **Total** | | **441** | |
 
+- **3.664 kg CO₂ per kg C** is *calculated*, the molar mass of CO₂ over that of carbon: (12.011 + 2 × 15.999) / 12.011 = 44.009 / 12.011 = 3.664. The atomic weights are the C and O rows of [14]. It assumes complete oxidation to CO₂. The aluminium industry protocol uses the rounded ratio 44/12 = 3.667 [3, p. 24–31 of the PDF file].
+- **31.65 MJ/Nm³** is the net calorific value of natural gas used in [1, section 2.3.3, p. 35, with footnote 26; again in footnote 32, p. 40]. The report applies it to Dutch aluminium cast houses. Its use for the anode plant is ours, but it reproduces the report's own 3.83 GJ for 121.3 Nm³ to within 0.3% [1, Table 3, p. 26].
+- **56.1 kg CO₂/GJ**, on the same net basis, is in [1, footnote 32, p. 40], which cites the Dutch Emissions Authority (2014, p. 98; not opened). It equals the IPCC default of 56,100 kg CO₂/TJ for natural gas in manufacturing industries [15, Table 2.3, p. 2.18]. The gas actually burned in Rotterdam may differ.
 - **Check:** Rotterdam reported 144,368 t of CO₂ for 333,523 t of anodes in 2017, or 433 kg/t. Vlissingen reported 450 kg/t [1]. The calculated total is 2% above the first figure, but its gas use comes from the 2012 report, for which [1] quotes 540 kg/t.
 - **Assumption:** all volatiles burn to CO₂. The slip as CO, tar and hydrocarbons is small in mass but matters for toxicity.
-- **All of this carbon is fossil.** The 976 kg in the anode is not emitted here. The smelter emits it, so it must not be counted twice.
+- **All of this carbon is fossil.** The 976.0 kg of carbon in the gross anode is not emitted here, and the smelter does not emit all of it either: part comes back in the butts.
+
+**Where the gross anode carbon goes** (*calculated*, per t of gross anode). Butts are about 20% of the original anode [2, p. 382]. They are taken at the anode's 97.6% carbon, **ASSUMED**; the butt assay is **OPEN**.
+
+| Anode carbon at the smelter | Calculation | kg C |
+| --- | --- | ---: |
+| Gross anode delivered | 1,000 kg × 97.6% | 976.0 |
+| Returned in butts | 200 kg × 97.6% | 195.2 |
+| **Net, consumed in the cells** | 976.0 − 195.2 | **780.8** |
+
+Only the net 780.8 kg can leave the smelter as carbon emissions. That is at most 2,861 kg of CO₂ (780.8 × 3.664), if none leaves as dust or other solids. These emissions belong to the smelter's inventory, not to this plant's 441 kg. Of the returned carbon, the Rotterdam recipe takes 137.8 kg back into new anodes. The other 57.4 kg, in 58.8 kg of butts, needs another outlet, which is **OPEN**; see the next section.
 
 ### Butts and the link to `aluminium-1`
 
@@ -237,9 +250,9 @@ All sources below were opened on 29 December 2026. Facts are restated in our own
 
 | No. | Source | Used for | Access and licence |
 | --- | --- | --- | --- |
-| 1 | [Kortes and van Dril, Decarbonisation options for the Dutch aluminium industry, PBL and ECN part of TNO (2019)](https://pbl.nl/downloads/pbl-2019-decarbonisation-options-for-the-dutch-aluminium-industry-3479pdf) | Recipes, energy, CO₂, plant output | Free. Parts may be reproduced if the source is stated. It cites company reports that we did not open |
+| 1 | [Kortes and van Dril, Decarbonisation options for the Dutch aluminium industry, PBL and ECN part of TNO (2019)](https://pbl.nl/downloads/pbl-2019-decarbonisation-options-for-the-dutch-aluminium-industry-3479pdf) | Recipes, energy, CO₂, plant output, heating value and CO₂ factor of natural gas | Free. Parts may be reproduced if the source is stated. It cites company reports that we did not open |
 | 2 | [Cusano et al., BREF for the Non-Ferrous Metals Industries, EUR 28648 EN (2017)](https://doi.org/10.2760/8224) | Steps, pitch loss, packing coke, emissions, European output. Printed page numbers | Free. Reproduction authorised with acknowledgement; third-party tables inside keep their own rights |
-| 3 | [International Aluminium Institute, Aluminium Sector Greenhouse Gas Protocol (2006)](https://ghgprotocol.org/sites/default/files/aluminium_1.pdf) | Default assays and calculation method | Free, no open licence found; facts only |
+| 3 | [International Aluminium Institute, Aluminium Sector Greenhouse Gas Protocol (2006)](https://ghgprotocol.org/sites/default/files/aluminium_1.pdf) | Default assays, calculation method, 44/12 ratio | Free, no open licence found; facts only |
 | 4 | [Osei et al., Cradle-to-gate LCA of prebaked anode production, ICSOBA (2024)](https://doi.org/10.71659/icsoba2024-el004) | Alternative pitch loss, calcining, tar yield, PAH. Its background data come from ecoinvent; none of those or its impact results are used | Free, no open licence found; facts only |
 | 5 | [Khaji and Al Qassemi, Role of anode manufacturing processes in net carbon consumption, ICSOBA (2015)](https://icsoba.org/assets/files/publications/2015/Papers/CB05%20-%20Role%20of%20anode%20manufacturing%20processes%20in%20net%20carbon%20consumption.pdf) | Captive plant, coke assays | Free, no open licence found; facts only |
 | 6 | [Lang et al., Development of China's anode industry in 2024, ICSOBA (2025)](https://doi.org/10.71659/icsoba2025-kn006) | Chinese output and exports. The authors work for an anode maker | Free, no open licence found; facts only |
@@ -250,3 +263,5 @@ All sources below were opened on 29 December 2026. Facts are restated in our own
 | 11 | [Metals 7, 98 (2017)](https://www.mdpi.com/2075-4701/7/3/98) | Pitch coking value | Open access, CC BY 4.0 |
 | 12 | [PBL and TNO, Decarbonisation options for the Dutch carbon black industry (2020)](https://www.pbl.nl/sites/default/files/downloads/pbl-2020-decarbonistation-options-for-the-dutch-carbon-black-industry_3884_0.pdf#page=4) | Scope check of the link in #889 | Free; no value used |
 | 13 | [Commission Implementing Decision (EU) 2016/1032](https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj), read in the [INERIS copy](https://aida.ineris.fr/sites/aida/files/documents-bref/NFM_BATC_CELEX_32016D1032_EN_TXT_Corr.pdf) | Emission limits, BAT 61 | EU legal text, free; facts only |
+| 14 | [IUPAC Commission on Isotopic Abundances and Atomic Weights, Abridged Standard Atomic Weights 2024](https://ciaaw.org/abridged-atomic-weights.htm) | Atomic weights of C and O | Web page, no open licence found; facts only |
+| 15 | [IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 2, Stationary Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf), read in the [web archive copy](https://web.archive.org/web/2023/https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_2_Ch2_Stationary_Combustion.pdf) | Check of the CO₂ factor of natural gas | Free. The reuse terms could not be read (the page blocks automated access); one factor used, no table copied |
