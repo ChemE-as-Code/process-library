@@ -24,7 +24,7 @@ Numbers in brackets refer to the [source register](#source-register). **ASSUMED*
 | Price | 2,500 USD/kg in 2025, estimated; 1,281 in 2024 | [2, p. 1] |
 | Capacity | 20 t/a of contained Ge | **ASSUMED**, below the scale of the companies listed next |
 
-**Conversions.** Atomic weights are those used in the [#790 brief](790-germanium-recovery.md): Ge 72.630, O 15.999, Cl 35.45, H 1.008. This gives M(GeO₂) = 104.628, M(GeCl₄) = 214.43 and M(HCl) = 36.458 kg/kmol.
+**Conversions.** Atomic weights are the CIAAW abridged standard values [15]: Ge 72.630, O 15.999, Cl 35.45, H 1.0080 and As 74.922. The [#790 brief](790-germanium-recovery.md) uses the same source for Ge and O. This gives M(GeO₂) = 104.628, M(GeCl₄) = 214.43 and M(HCl) = 36.458 kg/kmol.
 
 ### Product forms
 
@@ -177,7 +177,7 @@ Per kg Ge in product, *calculated* from the balance.
 | Scrubber water | 14.2 L | 13.17 L per kg Ge chlorinated [4, p. 5276] |
 | Sodium chlorate | **OPEN** | 0.47 kg per kg As(III) by stoichiometry; arsenic in the feed is unknown |
 
-**Consistency of the acid.** The still needs 2.14 + 6.28 = 8.42 kg HCl. As 33 wt% acid that is 25.5 kg, which brings 17.1 kg of water, and the reaction adds 0.5 kg. This fits 21.5 L of 8 mol/L acid at an **ASSUMED** density of 1.13 kg/L, which holds about 18 kg of water. So 20 L/kg is close to what fresh 33 wt% acid gives without extra water. The larger EPA flow means a leaner feed, more water, or both; the study does not say.
+**Consistency of the acid.** The still needs 2.14 + 6.28 = 8.42 kg HCl. The purchased acid is **ASSUMED** to be 33 wt% HCl, the product strength of the library's `hydrogen-chloride-1` ([D-001 and D-002](https://github.com/ChemE-as-Code/process-library/blob/main/processes/hydrogen-chloride-1/DESIGN.md)); no germanium source read gives a purchase strength. That is 8.42 / 0.33 = 25.5 kg of acid, which brings 17.1 kg of water, and the reaction adds 0.5 kg. This fits 21.5 L of 8 mol/L acid at an **ASSUMED** density of 1.13 kg/L, which holds about 18 kg of water. So 20 L/kg is close to what fresh 33 wt% acid gives without extra water. The larger EPA flow means a leaner feed, more water, or both; the study does not say.
 
 **Chloride account.** The 2.14 kg HCl bound in the still leaves as 2.05 kg from hydrolysis and 0.08 kg with the GeCl₄ lost in between (difference by rounding). Chlorination and hydrolysis together use no hydrogen chloride, so purchased acid only replaces what leaves in liquors.
 
@@ -186,14 +186,14 @@ Per kg Ge in product, *calculated* from the balance.
 1. **Acid recovery decides the reagent use.** Without recovery the plant buys 8.42 + 1.44 = 9.86 kg HCl. Neutralising all of it needs about 10 kg of Ca(OH)₂. At 63 L/kg of still liquor and the same acidity, also ASSUMED for that plant, the figures are about 23 and 24 kg. The patent recovers acid from both the still liquor and the hydrolysis liquor [7, col. 7, lines 29–32], but gives no yield.
 2. **The filtrate cannot go straight back.** At 18.87 L/kg Ge it holds about 2.9 mol/L HCl, below the 5.5 mol/L at which GeCl₄ formation already suffers. It must first be strengthened, or its germanium precipitated.
 3. **Spent column acid has an outlet.** The patent allows it to be used in chlorination [10, col. 6, lines 1–3]. It is weaker than the still needs, so it raises the liquor volume. The balance takes no credit for it.
-4. **Chlorine is far in excess.** At 0.3 g As per litre of crude GeCl₄, arsenic needs about 0.5 g of chlorine per kg Ge, against 0.95 kg fed. Unless it is recirculated, the rest goes to the scrubber and needs about 1.1 kg of NaOH.
+4. **Chlorine is far in excess.** Two arsenic cases from the column patent, with all arsenic **ASSUMED** trivalent: 0.3 g As per litre of crude GeCl₄, the top of the range in its Example 1 and the feed of its Example 2 [10, col. 6, lines 43–45 and 56–58], needs about 0.5 g of chlorine per kg Ge. The 20 g/L upper limit of Example 3, the run that supplies our flows [10, col. 6, lines 70–71], needs about 31 g (*calculated*, 1.62 L × g As/L × 70.90 / 74.922). The feed is 0.95 kg. Neither case is an assay of our feed, whose arsenic is **OPEN**. Unless it is recirculated, the rest goes to the scrubber and needs about 1.1 kg of NaOH.
 5. **Feed grade dominates the solids.** At 0.3–7 % Ge the feed rises to 359–15 kg per kg Ge, with the reference yield ASSUMED unchanged. A process model needs separate cases for rich and lean concentrate.
 
 ## Energy
 
 **OPEN: steam, electricity, refrigeration and cooling per kg Ge.** Two partial figures only:
 
-- **Heat floor by our arithmetic, not a plant figure.** Heating 21.5 L of still liquor by 80 K takes 5.8 MJ at an **ASSUMED** 3 kJ/(kg K). Drying a cake with an **ASSUMED** 30 % moisture takes 1.6 MJ at an **ASSUMED** 2.6 MJ per kg of water. Evaporation of acid in the still, column reboil, acid recovery and losses are missing and may be larger.
+- **Heat floor by our arithmetic, not a plant figure.** Heating 21.5 L of still liquor by 80 K takes 5.8 MJ at an **ASSUMED** 3 kJ/(kg K) and the 1.13 kg/L assumed above. The 80 K runs from an **ASSUMED** 20 °C feed to the 100 °C distillation temperature of the patent [7, col. 8, lines 9–10]; the patent gives no feed temperature. Drying a cake with an **ASSUMED** 30 % moisture takes 1.6 MJ at an **ASSUMED** 2.6 MJ per kg of water. Evaporation of acid in the still, column reboil, acid recovery and losses are missing and may be larger.
 - **Site size.** EPA puts one water treatment option at 7,496 kWh/a and about 3 % of a typical plant's electricity [4, p. 5302]. This implies about 250,000 kWh/a for such a plant (*calculated*). Its output is not given and may include gallium and metal, so no figure per kg can be derived.
 
 ## Metal add-on
@@ -214,7 +214,7 @@ Not in the balance. Reduction needs 0.056 kg H₂ per kg Ge by stoichiometry. US
 | Item | Use |
 |---|---|
 | [Germanium recovery, #790](790-germanium-recovery.md) | Supplies the concentrate. Its allocation to zinc, lead and germanium is still open and carries over to the feed here |
-| `hydrogen-chloride-1` | Acid for the still and column. Arsenic and metal limits to be checked |
+| `hydrogen-chloride-1` | Hydrochloric acid, 33 wt%, for the still and column. Arsenic and metal limits to be checked |
 | `demineralised-water-1` | Hydrolysis water; may need polishing for 99.999 % GeO₂ |
 | `chlor-alkali-1` | Chlorine, and sodium hydroxide for the scrubber |
 | `sodium-chlorate-1`, `hydrated-lime-1` | Arsenic oxidation, neutralisation |
@@ -251,10 +251,11 @@ Facts and single values only, in our own words. No tables, figures or text are r
 | 7 | Lebleu et al. (Penarroya), [US 4,090,871](https://patents.google.com/patent/US4090871A/en) (1978) | Description; cols. 7–8 on the page scan | As [5] |
 | 8 | Theuerer (Bell Telephone Laboratories), [US 2,811,418](https://patents.google.com/patent/US2811418A/en) (1957) | In full; col. 3 on the page scan | As [5] |
 | 9 | Bohrer et al. (Lucent), [US 6,337,057](https://patents.google.com/patent/US6337057B1/en) (2002) | Abstract and cols. 1–4 | As [5] |
-| 10 | Ernst and Muro (American Metal Climax), [US 3,102,786](https://patents.google.com/patent/US3102786A/en) (1963) | Description; cols. 6–7 on the page scan | As [5] |
+| 10 | Ernst and Muro (American Metal Climax), [US 3,102,786](https://patents.google.com/patent/US3102786A/en) (1963) | Description; cols. 3–7 on the page scan | As [5] |
 | 11 | Xu et al., *A Review of Germanium Recovery from Zinc Smelting Residues: From Enrichment to High-Purity Preparation*, Separations 13, 235 (2026), [10.3390/separations13080235](https://doi.org/10.3390/separations13080235) | §4.1 | CC BY 4.0 |
 | 12 | Abgrall et al., *The Processing of Enriched Germanium for the Majorana Demonstrator*, [arXiv 1707.06255](https://arxiv.org/abs/1707.06255) (2017) | §§4–5 | No open licence (arXiv distribution licence). One figure cited as a caution, not used in the balance |
 | 13 | Python package [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, table `rho_data_CRC_inorg_l_const`: 0.000114 m³/mol for GeCl₄, credited there to the CRC Handbook | One value | MIT licence for the package |
 | 14 | [40 CFR Part 421, Subpart P](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-421/subpart-P), § 421.182 | Limits for the germanium streams | US government work |
+| 15 | CIAAW, [abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | Ge, O, Cl, H, As | No open licence assumed. Facts only |
 
 [Ullmann's, Germanium and Germanium Compounds](https://doi.org/10.1002/14356007.a12_351) and the Kirk-Othmer article of the same name are discovery pointers from the issue. Neither was opened and no value comes from them.
