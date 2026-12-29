@@ -325,9 +325,13 @@ actually in is set by the toluene solution it is fed in (7.2 wt% [1]) and by the
 reports no vapour-liquid data, no vent stream and no operating pressure per example. The reagent's volatility
 and toxicity make the handling of any vapour space a question for a HAZOP, but nothing here supports a
 statement about how much isocyanate vaporises or is vented (**OPEN**). And the isocyanate is listed as
-incompatible with amines [5] while
-the catalyst of [1] is an amine-functional resin: the reaction is deliberate, but the same chemistry on wetted
-or flooded resin is the allophanate and polymerisation pathway the patent spends its tables on.
+incompatible with water and with amines, and is usually supplied with a polymerisation inhibitor [5], while
+the catalyst of [1] is an amine-functional resin and the regenerant of [1] is aqueous: contact with both is
+deliberate and routine here. What [1] does report is that the allophanate by-product in the product solution
+depends strongly on which regeneration treatment the bed last saw (0.04-0.2% after the preferred ammonium
+chloride / ammonium hydroxide, 4.3-9.5% after the others; Tables II and III). It reports no polymerisation and
+no runaway, and no source read here establishes one for a wetted or flooded bed, so whether the incompatibility
+has any consequence on this resin is a question for a HAZOP with its own evidence (**OPEN**).
 
 ## Open questions
 
