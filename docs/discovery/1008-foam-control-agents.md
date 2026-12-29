@@ -31,7 +31,7 @@ foam **control** only. The terms antifoam and defoamer are used as synonyms here
 | --- | --- |
 | **Silicone antifoam emulsion, 10% compound** | **Selected.** The recipe adds up as printed and was tested in a pilot plant [1, 6:18–49] |
 | Silicone antifoam emulsion, about 31.5% compound | Variant. Less water to ship, but the laboratory recipe needs more emulsifier [2, 13:21–37] |
-| Mineral-oil defoamer for pulp mills | Variant. Water-free recipe below [5, 1:48–57] |
+| Mineral-oil defoamer for pulp mills | Variant. Water-free recipe below [5, 1:49–58] |
 | Fatty-alcohol emulsions and solid defoamers | Not selected. Sold commercially [6, PDF p. 36], but we found no open recipe |
 
 ## Product
@@ -57,7 +57,7 @@ performance is similar.
 | **Emulsion compounding** | Disperses the compound in water with emulsifiers | Pilot plant for this recipe, size not given [1, Table 4]. Commercial for the product type, see below | **Reference** |
 | **Silica hydrophobing in the silicone fluid** | Heats silica and fluid at 150 °C | Laboratory batch of 1,502 parts [2, 12:14–31]. Described as the general process for such compounds [1, 4:9–19] | **Reference**, as the first section |
 | Silica hydrophobing with a silazane | Hexamethyldisilazane reacts with the silica surface and releases ammonia [4, 3:1–3] | Recipe in parts only [3, 5:15–29]. Treated fumed silica is made at Waterford, New York [7, p. 23] | Variant. It adds a reactive feed and an ammonia vent |
-| Oil-based blending | Mills treated silica into mineral oil and adds soap | Recipe in parts only [5, 1:48–57]. Offered by a commercial producer [6, PDF p. 36] | Variant |
+| Oil-based blending | Mills treated silica into mineral oil and adds soap | Recipe in parts only [5, 1:49–58]. Offered by a commercial producer [6, PDF p. 36] | Variant |
 
 **Why this selection:** emulsion compounding is the only route with a complete recipe, a stated pilot test and evidence
 of commercial plants. Making the compound on site uses only bought fluid, silica and a little oleic acid.
@@ -183,7 +183,7 @@ All changed inputs are **ASSUMED**. The silica cases stay within the range in [1
 
 These use other recipes, scaled the same way.
 
-| Per tonne of product, kg | Reference [1, 5:60–6:14] | Older recipe [1, Table 1, 5:43–50] | About 31.5% compound [2, 13:21–37] |
+| Per tonne of product, kg | Reference [1, 5:60–6:14] | Older recipe [1, Table 1, 5:42–50] | About 31.5% compound [2, 13:21–37] |
 | --- | ---: | ---: | ---: |
 | Antifoam compound | 100.0 | 115.0 | 315.3 |
 | Sorbitan monostearate | 11.0 | 66.0 | 82.5 |
@@ -201,7 +201,7 @@ These use other recipes, scaled the same way.
 water charge of 195 parts [3, 5:37]. That would give about 11% compound (*calculated*). With 19.5 parts, the listed
 charges add up to 99.8 and the compound is 30.1%. So 195 is probably a misprint, but we cannot confirm it.
 
-**Mineral-oil defoamer** [5, 1:48–57]. The patent's charges add up to 105.1 parts:
+**Mineral-oil defoamer** [5, 1:49–58]. The patent's charges add up to 105.1 parts:
 
 | Feed | Patent charge, parts | Per tonne, kg |
 | --- | ---: | ---: |
@@ -212,8 +212,8 @@ charges add up to 99.8 and the compound is 30.1%. So 195 is probably a misprint,
 | **Total** | **105.1** | **1,000.0** |
 
 This product contains no water and needs no emulsion step. In the patent's test it held down foam in pulping liquor at
-least as well as a commercial silicone defoamer at equal dose [5, 1:58–72]. A second test shows why the silica must repel
-water: heat-treated silica stopped the foam, untreated silica did not [5, 2:28–52].
+least as well as a commercial silicone defoamer at equal dose [5, 1:59–72]. A second test shows why the silica must repel
+water: heat-treated silica stopped the foam, untreated silica did not [5, 2:28–53].
 
 ## Energy
 
