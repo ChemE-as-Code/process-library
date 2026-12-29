@@ -8,7 +8,7 @@
 
 - **Main feeds:** 760 kg chloroacetic acid, 432 kg sodium cyanide, 1,038 kg ethanol and 2,209 kg sulfuric acid.
 - **Yield: 77.6%** on chloroacetic acid. It rests on one production-size batch from a 1949 patent.
-- **Waste sets the design.** The batch leaves about 3.0 t of mixed sodium, ammonium and acid salts per tonne of ester.
+- **Waste sets the design.** Before neutralisation, the acid liquor holds **2.435 t of salts plus 0.566 t of free sulfuric acid** per tonne of ester. This is not the final waste: neutralisation is inside the boundary. With caustic soda (**ASSUMED**) it would leave about 3.6 t of dissolved neutral salts.
 - **Cyanide enters an acid step.** Any cyanide left in the salt cake can leave as HCN.
 
 Numbers in brackets point to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks missing data. Patents are cited as column:line, counted from the margin numbers where these are printed. Tonnes are metric.
@@ -59,7 +59,7 @@ World malonate capacity was put at more than 20,000 t/a, with China at 12,000 t/
 ## Boundary and process chain
 
 **In:** chloroacetic acid, sodium cyanide, caustic soda, sulfuric acid, ethanol, extraction solvent make-up, water and utilities.
-**Out:** diethyl malonate, acid salt liquor, wash liquor, condensate, distillation residue, vent gas after scrubbing.
+**Out:** diethyl malonate, neutralised salt liquor, wash liquor, condensate, distillation residue, vent gas after scrubbing.
 **Inside:** neutralisation, cyanation, evaporation, reaction, extraction, washing, solvent and ethanol recovery, distillation, vent scrubbing, cyanide destruction and neutralisation of the acid liquor.
 **Outside:** making the feeds, final disposal of the salt, and biological treatment.
 
@@ -157,18 +157,35 @@ The patent reports "about 90 percent" because it divides by an assumed 90% purit
 | Chlorine | 285.2 | 285.2 |
 | Sulfur | 722.2 | 722.2 |
 
-**How to read it.** The table closes by construction, because the losses are set by difference. It checks our stoichiometry, not the plant. Feeds count as 100%. The salts are written as hydrogensulfates and NaCl by convention; the real speciation is **OPEN**. Left out: water carried by the feeds, dilution and wash water, wash caustic, drying salt and solvent losses. Product impurities are not itemised.
+**How to read it.** The table closes by construction, because the losses are set by difference. It checks our stoichiometry, not the plant. Feeds count as 100%. The salts are written as hydrogensulfates and NaCl by convention; the real speciation is **OPEN**. The outputs are the inventory **before** the acid liquor is neutralised; [the salt section](#ammonium-and-sodium-salts) gives the state after it. Left out: neutralisation caustic, water carried by the feeds, dilution and wash water, wash caustic, drying salt and solvent losses. Product impurities are not itemised.
 
 ### Yield improvement case
 
-Returning the alkaline wash liquor to the next batch esterifies the monoester. A three-batch laboratory series averaged 87.8% [5, p. 2 right, lines 1–19]. The pooled, distilled product held 94.5% DEM [5, p. 2 right, lines 30–36]. Taking that assay for the series (**ASSUMED**) gives 82.9% contained.
+Returning the alkaline wash liquor to the next batch esterifies the monoester. In a laboratory series of three batches at 2 mol each, the yields were 77.3%, 85.2% and 90.4% [5, p. 2 left, line 38 to right, line 9].
 
-With its charges of 1.00 mol NaCN, 2.25 mol H2SO4 and 2.35 mol ethanol per mol, one tonne needs 726 kg of chloroacetic acid, 377 kg of sodium cyanide and 1,696 kg of sulfuric acid (*calculated*, other inputs as above). Acid use falls more than feed use. This case has a different recipe, so it does not isolate the effect of the recycle.
+**The reported average of 87.8% includes a fourth operation.** The third batch's wash liquor was made strongly alkaline, evaporated to dryness and heated again with ethanol and sulfuric acid. This gave another 33.8 g of ester, or 10.6% on one batch [5, p. 2 right, lines 9–19]. The patent does not state the ethanol, acid and caustic used there. **Those inputs are OPEN.**
+
+The product, pooled with that of Example 2 and distilled, held 94.5% DEM [5, p. 2 right, lines 30–36]. We take that assay for the whole series (**ASSUMED**). Each batch was charged with 1.00 mol NaCN, 2.25 mol H2SO4 and 2.35 mol ethanol per mol of chloroacetic acid.
+
+| kg per 1,000 kg DEM (*calculated*, other inputs as in the reference case) | Reference case | Three batches, recovery left out | Three batches plus recovery |
+| --- | --- | --- | --- |
+| Contained yield before step 8 | 79.2% | 79.6% | 82.9% |
+| Chloroacetic acid | 760 | 756 | 726 |
+| Sodium cyanide | 432 | 392 | 377 |
+| Sulfuric acid | 2,209 | 1,766 | 1,696 **+ recovery charge, OPEN** |
+| Ethanol | 1,038 | 866 | 832 **+ recovery charge, OPEN** |
+
+- **Of the two series columns, only the first matches its product with all the acid and ethanol used.** It needs 20% less acid than the reference case at almost the same yield. That saving comes from the smaller acid charge per batch, not from the recycle. The column gives no credit for the monoester left in the last wash liquor.
+- **The last column gives lower limits for acid and ethanol, so it proves no saving.** If the recovery took the same charge as a full batch, the totals would be 2,261 kg of acid and 1,109 kg of ethanol, both above the reference case. That is an illustration, not a forecast. The acid saving vanishes once the recovery takes 91% of a batch charge.
+- The caustic in the wash liquors is also **OPEN** in all columns. It consumes acid when the liquor returns.
+- The series has a different recipe from the reference case, so the comparison does not isolate the effect of the recycle. A plant that recycles continuously would not need the separate recovery, but its steady-state yield is **OPEN**.
 
 ### Ammonium and sodium salts
 
 - The nitrogen leaves as ammonium, equal to **516 kg of ammonium sulfate per tonne** of DEM (*calculated*). It is mixed with sodium salts and organics, so we take no by-product credit.
-- Neutralising the whole acid liquor to neutral sulfates would take 1,132 kg of NaOH per tonne (*calculated*). This follows from the 2.8 mol/mol acid charge.
+- **Before neutralisation** the liquor holds 463 kg of NaCl, 1,074 kg of sodium hydrogensulfate and 898 kg of ammonium hydrogensulfate: 2,435 kg of salts. The 566 kg of free sulfuric acid comes on top.
+- **After neutralisation** with caustic soda (**ASSUMED**) to neutral sulfates, this becomes 463 kg of NaCl, 2,645 kg of sodium sulfate and 516 kg of ammonium sulfate: **3,624 kg of salts**, dry basis. It takes 1,132 kg of NaOH and forms 510 kg of water (*calculated*).
+- The final waste is larger than this salt figure: it also carries water, organics and spent scrubbing, washing and cyanide-destruction reagents. Its mass and composition are **OPEN**. Another base, such as lime, would change them.
 - If all free acid drove HCl out of the salt, 211 kg/t of HCl would form (*calculated*). That is a stoichiometric illustration, not a forecast. The measured release is **OPEN**.
 
 ## The alternatives in numbers
@@ -186,7 +203,7 @@ With its charges of 1.00 mol NaCN, 2.25 mol H2SO4 and 2.35 mol ethanol per mol, 
 | High boilers | – | 30 |
 | **Total** | **1,567** | **1,551** |
 
-The open residual is 16 kg/t. This route makes about one sixth of the salt of the reference case and handles no cyanide. Its weak points are the cobalt and the base:
+The open residual is 16 kg/t. This route makes 487 kg of neutral salt per tonne, about one seventh of the 3.6 t/t that the reference case leaves after neutralisation. It handles no cyanide. Its weak points are the cobalt and the base:
 
 - The run charged 13 kg of cobalt per tonne of DMM (*calculated*), so the catalyst must be recycled.
 - A patent recycle loses 6% of the cobalt to the aqueous phase in one step (*calculated* from [12, 5:42–50]) and reaches 80% in the next [12, 5:60].
@@ -219,7 +236,7 @@ Feed dilution therefore changes this duty by a factor of 2.6. Starting from conc
 
 1. **HCN on acidification.** Unused cyanide equals 28 kg of HCN per tonne of DEM in the reference case (*calculated* from ASSUMED cyanation). How much leaves as gas and how much hydrolyses is **OPEN**. The US workplace limit is 10 ppm [14]. Treat step 4 as an HCN-releasing step: closed equipment, a caustic scrubber and gas detection. Test the cake for free cyanide before adding acid, and keep acid and cyanide storage apart.
 2. **Iron cyanide.** The patents report Prussian blue when the reaction runs in iron stills. It stabilises emulsions and is hard to remove [4, 2:26–34]. It also shows that cyanide reaches the acid step. The material of construction is **OPEN**.
-3. **Acid salt liquor.** About 3.0 t/t of NaCl, hydrogensulfates and free acid, plus monoester and ethanol. Its cyanide content is **OPEN**. The [cyanide-detoxification-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/cyanide-detoxification-1) brief covers a different feed, so its dose does not transfer.
+3. **Acid salt liquor.** Before neutralisation: 2.435 t/t of NaCl and hydrogensulfates and 0.566 t/t of free acid, plus monoester and ethanol. After neutralisation with caustic (**ASSUMED**): about 3.6 t/t of neutral salts in water, which is what leaves the boundary. Its cyanide content is **OPEN**. The [cyanide-detoxification-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/cyanide-detoxification-1) brief covers a different feed, so its dose does not transfer.
 4. **Hydrogen chloride** can leave with the vent. Scrub it separately from HCN if possible.
 5. **Exotherm.** The first reaction is exothermic [4, 2:51–53]. No heat of reaction or calorimetry was found.
 6. **Flammable solvents:** ethanol and toluene under reflux with strong acid. Ethyl chloride and diethyl ether as by-products are **not assessed**.
@@ -234,7 +251,7 @@ Feed dilution therefore changes this duty by a factor of 2.6. Starting from conc
 | [chloroacetic-acid-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/chloroacetic-acid-1) | Supplies 3.0 kt/a, 10% of its 30 kt/a |
 | [sodium-cyanide-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/sodium-cyanide-1) | Supplies 1.7 kt/a, 3.5% of its 50 kt/a |
 | [ethanol-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/ethanol-1) | Supplies up to 4.2 kt/a; 1.5 kt/a of this is excess to recover |
-| [sulfuric-acid-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/sulfuric-acid-1), [chlor-alkali-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/chlor-alkali-1) | Supply 8.8 kt/a of acid and at least the 1.3 kt/a of caustic for step 1 |
+| [sulfuric-acid-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/sulfuric-acid-1), [chlor-alkali-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/chlor-alkali-1) | Supply 8.8 kt/a of acid, 1.3 kt/a of caustic for step 1 and 4.5 kt/a to neutralise the acid liquor, if caustic is used |
 | [methanol-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/methanol-1), [carbon monoxide brief](893-carbon-monoxide.md) | Feeds for DMM by carbonylation |
 | [hydrogen-cyanide-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-cyanide-1) | Only for the HCN variant of the shared block in #1648 |
 | [malononitrile-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/malononitrile-1) | No link: it starts from acetonitrile and cyanogen chloride |
@@ -250,7 +267,8 @@ Feed dilution therefore changes this duty by a factor of 2.6. Starting from conc
 | Cyanation yield and free cyanide in the cake | Sets the HCN load |
 | Split of the 17.8% loss: monoester, malonic acid, amide, acetic acid | Sets the recycle and the wastewater load |
 | Yield, extraction and washing with toluene | The recipe was run with benzene |
-| Composition of the acid liquor and vent | Waste route, scrubber and materials |
+| Ethanol, acid and caustic for wash liquor recovery in [5] | Decides whether the recycle case saves acid |
+| Composition of the acid liquor, neutralised liquor and vent | Waste route, scrubber and materials |
 | Distillation to 99% and its recovery | 98% is ASSUMED |
 | Ethanol and solvent recovery duties, electricity | No energy total is possible |
 | Heat of reaction, thermal stability | Cooling and relief |
@@ -262,7 +280,7 @@ Feed dilution therefore changes this duty by a factor of 2.6. Starting from conc
 
 1. A shared sodium cyanoacetate block with #1648, with one agreed cyanide excess.
 2. The diethyl malonate block at 500 kg/h: a block flow diagram that closes C, N, Na, Cl, S, water, ethanol and solvent.
-3. The hydrochloric acid variant on the same basis, compared on salt per tonne.
+3. The hydrochloric acid variant on the same basis, compared on salt per tonne after neutralisation.
 4. Dimethyl malonate by carbonylation and the free acid, as separate entries.
 
 A person still has to confirm the reference product, the capacity, toluene as solvent, and the hand-over with #1648.
@@ -309,7 +327,13 @@ def balance(y, g, x, d, r, a, e):
     return [n*v for v in feeds], n*sum(feeds), [n*v for v in outs], n*sum(outs)
 print(balance(1, 0, 0, 1, 1, 2, 2))                                  # full yield
 print(balance(0.97, 0.015, 0.097, 0.792, 0.98, 2.8, 2.8))            # reference case
-print(balance(0.97, 0.015, 0, 0.829, 0.98, 2.25, 2.35))              # improvement case
+print(balance(0.97, 0.015, 0, 0.796, 0.98, 2.25, 2.35))              # recycle, recovery left out
+print(balance(0.97, 0.015, 0, 0.829, 0.98, 2.25, 2.35))              # recovery product in, its reagents not
+# reference case: caustic, then NaCl, (NH4)2SO4, Na2SO4 and water after neutralisation
+o = balance(0.97, 0.015, 0.097, 0.792, 0.98, 2.8, 2.8)[2]
+b, a2, f = o[8]/nahs, o[9]/ahs, o[10]/acid
+k = b + a2 + 2*f
+print(k*naoh, o[7], a2/2*(2*ahs-acid), (b+a2/2+f)*(2*Na+S+4*O), k*water)
 ```
 
 </details>
