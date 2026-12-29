@@ -54,7 +54,11 @@ opened here, and this brief does not restate them.
 | **A. EDC + chlorine** | **Industrial.** One US plant made TCE as main product, with PCE as by-product; 54 kt/a TCE capacity in 1983 [4, p. 24 and Table 3]. It was Dow at Freeport, Texas [4, Table 5]. Olin announced in January 2021 that it would close its Freeport TCE unit within the year [7]; that this is the same unit is ASSUMED | Pilot plant with flow rates, about 43 to 52 kg/h TCE (*calculated* from [2, Examples 1 and 2]) | **Reference case** |
 | **B. EDC + HCl or chlorine + oxygen** (oxychlorination) | **Industrial.** One US plant made both products, 180 kt/a TCE and PCE together in 1983 [4, Table 4]; PPG at Lake Charles, Louisiana [4, Table 5]. Present status OPEN | Laboratory beds, 3.4 to 15 cm [8, 9] | Alternative. Already the route of `tetrachloroethylene-1` |
 | **C. Acetylene + chlorine**, then dehydrochlorination of tetrachloroethane | **Industrial**, once the main US route, with no US plant left in the late 1980s [4, p. 17]. **Not only historical:** a Chinese plant in Inner Mongolia sampled for a 2023 paper uses it to make PCE, with commercial TCE among its products [3, §§2.2, 2.5 and 3.2]. Capacity OPEN | Liquid-phase dehydrochlorination over activated carbon at 225 °C, laboratory [10, Example 1] | Regional variant. Needs acetylene, which the paper's plant type makes from calcium carbide [3, §1] |
-| **D. PCE + hydrogen** | Not found | See `tetrachloroethylene-1`, route E | Not pursued: starts from PCE |
+| **D. PCE + hydrogen** (hydrodechlorination) | **Laboratory to bench.** Single tube with 1.5 L of catalyst and 0.96 kg/h PCE, about 0.3 kg/h TCE (*calculated*, see below) [11, Example 1]; tube of 1.27 cm outer diameter with 20 cm³ of catalyst, up to 1.6 g/h TCE (*calculated*) [12, Examples 1 and 2]. Industrial deployment **OPEN** | Copper with rhodium on carbon, 195 °C, 6 bar(a): 40 % conversion held for 900 h [11, Examples 1 to 10]. Copper with platinum and tin on carbon, 200 °C: 73.7 % conversion, 95.5 % selectivity to TCE [12, Table 1] | Not pursued: starts from PCE, so it needs a PCE plant first. Also route E of `tetrachloroethylene-1` |
+
+**Scale of route D.** The 0.3 kg/h is 5.8 mol/h PCE × 0.40 × 131.38 g/mol. It is **ASSUMED** that the 40 %, which the source
+gives "by weight", is the share of PCE turned into TCE. The 1.6 g/h is the highest productivity in Tables 1 and 2 of [12], 78.4 kg/(m³ h), times 20 cm³.
+No source read names a pilot or industrial plant for this route.
 
 **Status of current plants.** No source read names a plant that runs route A or B today. The issue's note "deployment unverified"
 therefore stands for present operation, while past industrial operation is sourced.
@@ -229,7 +233,7 @@ This brief changes none of these files.
 
 **Data to find**
 
-4. Plants that make TCE today, with route and capacity, above all in China.
+4. Plants that make TCE today, with route and capacity, above all in China, and whether route D was ever run industrially.
 5. The cause of the 4.2 % chlorine gap, and plant yields including losses.
 6. Steam, power, cooling and refrigeration.
 7. Vapour-liquid equilibria for TCE with the dichloroethylenes, EDC, carbon tetrachloride, 1,1,2-trichloroethane and PCE, and for PCE with 1,1,1,2-tetrachloroethane.
@@ -256,6 +260,8 @@ reproduced, and the diagram is our own. Citing a patent implies no right to prac
 | 8 | [US 5,004,849](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5004849), catalytic oxychlorination, Vulcan Chemicals, 1991 | Columns 1-2 and 9-18 | Free to read |
 | 9 | [US 4,463,200](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4463200), perchloroethylene by oxychlorination, 1984 | Columns 11-14, Tables IB to IV | Free to read |
 | 10 | [US 3,631,207](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/3631207), tri- and tetrachloroethylene, Detrex, 1971 | Columns 3-4 | Free to read |
+| 11 | [US RE34,761 E](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/RE34761), Process for the preparation of trichloroethylene, Wacker-Chemie, reissued 1994 | Columns 1-4, with Examples 1 to 10, and Fig. 1 | Free to read |
+| 12 | [US 5,476,979 A](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5476979), Processes for converting chlorinated alkenes to useful, less chlorinated alkenes, Dow, 1995 | Columns 5-8, with Examples 1 and 2 | Free to read |
 
 **Not read:** Ullmann, [Chloroethanes and Chloroethylenes](https://doi.org/10.1002/14356007.o06_o01.pub2), licensed; no value here comes from it.
 Library facts come from the `process.yaml`, `README.md` and `DESIGN.md` files of the entries named, and from the data files listed above.
