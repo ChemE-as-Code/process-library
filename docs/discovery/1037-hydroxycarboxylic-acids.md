@@ -14,7 +14,8 @@ assessment gives a material balance for its expansion to 10,000 t/a [1].
 - **Glycolic and malic acid are already taken.** Both have briefs in the library, so this one picks another member.
 - **One tonne of DMPA takes 572 kg of propionaldehyde**, a molar yield of 76% (*calculated* from [1]).
 - **The balance is a design basis, not measured operation.** It covers the enlarged plant, not the one running today.
-- **About 4.8 t of wastewater leaves per tonne.** What it contains is **OPEN**.
+- **About 4.8 t of untreated wastewater leaves the boundary per tonne.** What it contains is **OPEN**. Treating it, and
+  burning the off-gas, lies outside the balance.
 
 **ASSUMED** marks a value chosen here, *calculated* our own arithmetic, and **OPEN** a value not found. Numbers in
 brackets refer to the [source register](#source-register). Pages of source 1 are the printed ones; add 14 for the PDF
@@ -65,10 +66,16 @@ The theoretical acid number is 56,106 / 134.13 = 418 (*calculated*), the value P
 
 | | Streams and steps |
 | --- | --- |
-| **Inside** | Condensation, neutralisation, oxidation, vacuum concentration, crystallisation, centrifuging, liquor recovery, drying, off-gas incineration, wastewater pretreatment |
+| **Inside** | Condensation, neutralisation, oxidation, vacuum concentration, crystallisation, centrifuging, liquor recovery, drying |
 | **Feeds** | Propionaldehyde (99%), formaldehyde (37%), hydrogen peroxide (35%), triethylamine, formic acid, purified water |
-| **Outlets** | DMPA, wastewater, off-gas, distillation residue |
-| **Outside** | Making the feeds, final wastewater treatment, packaging, polyurethane |
+| **Outlets** | DMPA, and three untreated streams: raw wastewater, raw off-gas, distillation residue |
+| **Outside, upstream** | Making the feeds |
+| **Outside, downstream** | Off-gas incineration, dust filter and washing of the dryer air, wastewater pretreatment and final treatment, residue disposal, packaging, polyurethane |
+
+**Why the boundary stops before treatment.** The plant balance has no fuel, combustion air or treatment chemicals going
+in, and no flue gas or sludge coming out. We therefore read its waste streams as they leave the process, before
+treatment (**ASSUMED**; the report does not say so). All balances below use the same boundary.
+[After the boundary](#after-the-boundary) describes how the streams are treated, without quantities.
 
 ## Routes and demonstrated scale
 
@@ -119,19 +126,33 @@ All conditions are from [1, pp. 23–24].
 | 5. Centrifuge | Cake washed with a little purified water |
 | 6. Liquor recovery | Mother liquor concentrated and cooled. Crystals go back to step 4, the rest to wastewater |
 | 7. Drying | Air heated with steam in a vibrating bed, or a double-cone dryer |
-| 8. Off-gas | Burnt in a regenerative thermal oxidiser. Dryer air is filtered and washed |
+
+### After the boundary
+
+These treatment steps are outside the mass balance.
+
+| Stream | Downstream handling at Selon |
+| --- | --- |
+| Raw off-gas from steps 1 to 6 | Burnt in a regenerative thermal oxidiser, then released [1, pp. 23–24] |
+| Dryer air, step 7 | Bag filter, then a water washing tower, then released [1, p. 24] |
+| Raw wastewater | Pretreated on site, then piped to the main works' treatment plant [1, p. 18] |
+| Distillation residue | **OPEN** |
+
+A model that includes treatment must add its inputs (fuel, combustion air, washing water, chemicals) and its outputs
+(flue gas with carbon dioxide and water, treated water, sludge). All these amounts are **OPEN**.
 
 ## Mass balance
 
 ### Plant data
 
-The report's table for 10,000 t/a [1, pp. 25–26], divided by 10,000:
+The report's table for 10,000 t/a [1, pp. 25–26], divided by 10,000. Wastewater and off-gas are the raw streams, before
+any treatment:
 
 | In | kg/t | Out | kg/t |
 | --- | ---: | --- | ---: |
 | Propionaldehyde | 572.0 | **DMPA** | **1,000.0** |
-| Formaldehyde solution | 1,543.5 | Wastewater | 4,822.5 |
-| Hydrogen peroxide solution | 1,183.0 | Off-gas | 73.0 |
+| Formaldehyde solution | 1,543.5 | Wastewater, raw | 4,822.5 |
+| Hydrogen peroxide solution | 1,183.0 | Off-gas, raw | 73.0 |
 | Formic acid | 1.5 | Distillation residue | 32.5 |
 | Triethylamine | 3.0 | | |
 | Purified water | 2,625.0 | | |
@@ -140,6 +161,9 @@ The report's table for 10,000 t/a [1, pp. 25–26], divided by 10,000:
 **The feed masses are solutions.** The balance table does not say so. The feed list does, with 37% formaldehyde and 35%
 peroxide [1, pp. 20–21], and its totals equal this table plus that of the small sister product, dimethylolbutyric acid
 [1, p. 28]. For formaldehyde, 15,435 + 1,088 = 16,523 t/a.
+
+**Not in the table:** drying air and purge nitrogen. Both are left out of our balance too, on the assumption that they
+pass through without reacting (**ASSUMED**). Water that the air picks up in the dryer is not listed separately either.
 
 ### Yield
 
@@ -216,21 +240,27 @@ Use 54–86% as the sensitivity range. The plant value lies inside it.
 | Electricity, whole site | 5,495,000 kWh/a [1, p. 38] | About 540 kWh (*calculated*) |
 | Cooling water, 32 to 37 °C | 600 m³/h circulating [1, p. 42] | Not converted |
 | Nitrogen | 50 m³/h at normal conditions [1, p. 21] | Not converted |
-| Reaction heats, refrigeration duty, off-gas fuel | **OPEN** | **OPEN** |
+| Reaction heats, refrigeration duty | **OPEN** | **OPEN** |
 
 - **Basis:** both products together, 10,200 t/a. Steam is 5 × 7,000 / 10,200. The 7,000 h/a is the report's load factor
   for electricity, **ASSUMED** to hold for steam.
 - **These are design loads, not metered use.** The electricity rows for single areas add up to more than the printed
   total. We use the total because it matches 785 kW × 7,000 h.
+- **The electricity is wider than the boundary.** The site total also covers wastewater treatment, listed at 21 kW
+  [1, p. 38], or 21 × 7,000 / 10,200 = 14 kWh/t (*calculated*). The site also has off-gas fans, two of 15 kW
+  [1, p. 37]; their share of the total is not given. We keep the total as an upper value for the process.
+- **Fuel for the thermal oxidiser** is outside the boundary, and its amount is **OPEN**.
 - **Plausibility:** about 4.6 t of water per tonne must be evaporated or leave as liquor. In single-effect evaporation,
   3.4 t of steam would remove most but not all of it.
 
 ## By-products, wastes and hazards
 
-| Stream | Amount | Handling and gaps |
+Amounts are at the process boundary, before treatment. The handling named here happens outside it.
+
+| Stream | Amount | Downstream handling and gaps |
 | --- | ---: | --- |
-| Wastewater | 4.8 t/t | Pretreated, then sent to the site's treatment plant [1, p. 18]. Organic load **OPEN** |
-| Off-gas | 73 kg/t | Burnt. Its split into aldehydes, oxygen and vapour is **OPEN** |
+| Raw wastewater | 4.8 t/t | Pretreated, then sent to the site's treatment plant [1, p. 18]. Organic load **OPEN** |
+| Raw off-gas | 73 kg/t | Burnt [1, pp. 23–24]. Its split into aldehydes, oxygen and vapour is **OPEN** |
 | Distillation residue | 32.5 kg/t | Composition and disposal **OPEN** |
 | Triethylamine | 3.0 kg/t | Leaves as formate salt. No recovery is described |
 
@@ -268,11 +298,13 @@ replace it as dilution water, if its quality allows.
 4. Solubility of DMPA in water against temperature, which sets crystal recovery and liquor recycle.
 5. Heats of reaction for both steps, for cooling and relief design.
 6. Capacity and route at Perstorp.
-7. Whether DMPA should have its own issue, as glycolic and malic acid do.
+7. Inputs and outputs of off-gas incineration and wastewater pretreatment, needed before either can move inside the
+   boundary.
+8. Whether DMPA should have its own issue, as glycolic and malic acid do.
 
 **Next deliverable:** after review of the product and route, a block flow diagram and stream table for one 5,000 t/a line
-(**ASSUMED**, the size of Selon's planned second workshop [1, p. 10]). It should close water, carbon and nitrogen around
-the liquor recycle. Points 2 and 4 come first.
+(**ASSUMED**, the size of Selon's planned second workshop [1, p. 10]). It should use the boundary above and close
+water, carbon and nitrogen around the liquor recycle. Points 2 and 4 come first.
 
 ## Source register
 
