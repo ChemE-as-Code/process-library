@@ -2,15 +2,16 @@
 
 **#1005 · Coverage #174 · Keep P3.** A seller offers fluorosulfuric acid
 (fluorosulfonic acid, CAS 7789-21-1, HSO₃F) at 99% in 50 kg drums [1, 2].
-The offer establishes a market outlet. Deployment of the proposed process
-at a named plant remains unverified.
+US EPA Chemical Data Reporting (CDR) gives a national production band of
+**1,000,000 to <5,000,000 lb** for calendar year 2020 [10]. This aggregate
+includes imports and establishes neither plant capacity nor production route.
 
 ## Route evidence
 
 | Feed and route | Demonstrated scale | Producer and site | Capacity and year | Evidence |
 | --- | --- | --- | --- | --- |
-| HF + SO₃ in circulating product acid | Industrial practice described qualitatively | Neither identified for this route | No open capacity or operating year found | [3, 4] |
-| HF + oleum as a direct source of free SO₃ | OPEN, no demonstration located | Unknown | No open capacity or operating year found | Screening alternative only. [4] discusses oleum and product acid separately in glass treatment. |
+| HF + SO₃ in circulating product acid | Patent example, 362 g/s (1.303 t/h) | No operating plant identified | Capacity and operating year OPEN | US 3,957,959 [3, 4:37–65] |
+| Oleum-derived SO₃ + HF | Patent disclosure, commercial scale OPEN | Unknown | OPEN | US 2,430,963 [9] distills SO₃ from oleum and absorbs it in product acid. Direct oleum feed remains unverified. |
 
 Select the first route for **merchant production**. It has a documented
 reaction and cooling arrangement. Feeding oleum directly would also bring
@@ -20,8 +21,13 @@ production method or throughput.
 
 **Functional unit** — 1 t net at filling, 20 × 50 kg drums, excluding tare.
 Interpret the listed purity as 99 wt% HSO₃F (ASSUMED mass basis).
-Free HF is unspecified, **OPEN** for release testing and ASSUMED 0 wt%
-only for the calculation below. The package size is a commercial observation,
+At exactly 99%, a tonne contains 990 kg HSO₃F and 10 kg of unspecified
+material. Kaiser [4, Table 3] gives a technical grade requiring at least
+98.0% HSO₃F and limiting H₂SO₄ to 2.0% and SO₃ to 0.2% by mass.
+The listing clears the acid minimum but gives no evidence that either
+impurity limit is met. If both specifications apply, at most 2 kg of
+the 10 kg could be SO₃. Free HF remains OPEN.
+The package size is a commercial observation,
 with transport qualification still OPEN.
 
 ## Process boundary
@@ -35,35 +41,46 @@ with transport qualification still OPEN.
   Captive alkylation and spent-acid regeneration are excluded because this
   case sells fresh acid and accepts no returns.
 
-Feed both reagents to stirred acid and recirculate through a cooler [3].
-The net draw to assay and filling, and collection of process and filling
-vents in a scrubber, are ASSUMED boundary choices. Internal circulation
-cancels at steady state.
+In the patent example [3, 4:37–59], liquid SO₃ enters circulating acid
+at 19 °C. Adding anhydrous liquid HF raises the temperature to 34 °C.
+The cooler returns the stream to 19 °C before the product and recycle
+split. Assay, filling and vent collection in a scrubber are ASSUMED
+downstream steps.
 
-## Balance per tonne
+## Balance per tonne of patent draw
 
-HF + SO₃ → HSO₃F [4]. Using rounded atomic weights [5] in kg/kmol,
-HF = 1.008 + 18.998 = 20.006, SO₃ = 32.06 + 3 × 16.00 = 80.06
-and HSO₃F = 100.066. Neither process reference specifies a feed excess.
-Actual excess of either reagent is OPEN.
+The example feeds 290 g/s SO₃ and 72 g/s HF and withdraws 362 g/s
+of product [3, 4:40–59]. Internal circulation cancels at steady state.
+Normalizing by the draw gives the following mass balance.
 
-For a reproducible limiting case, ASSUME complete conversion of HF,
-no losses and all unassigned assay mass as unreacted SO₃. SO₃ is a
-reported impurity [3]. Its allocation here is illustrative.
+- HF = 1,000 × 72 / 362 = 198.90 kg/t.
+- SO₃ = 1,000 × 290 / 362 = 801.10 kg/t.
+- Total residual = 198.90 + 801.10 − 1,000 = **0.00 kg/t**.
 
-- Product acid = 1,000 × 0.99 = 990 kg, or 990 / 100.066 = 9.8935 kmol.
-- HF input = 990 × 20.006 / 100.066 = 197.93 kg.
-- SO₃ reacted = 990 × 80.06 / 100.066 = 792.07 kg.
-  With 10 kg carried into product, feed = 802.07 kg
-  (ASSUMED 100 × 10 / 792.07 = 1.26% excess).
-- Reaction boundary residual = 197.93 + 802.07 − 990 − 10 = **0.00 kg/t**.
-  For the full boundary add scrubber inputs and any carrier gas, subtract
-  treated gas and blowdown, and reconcile actual feed losses. That residual
-  is OPEN. No capture efficiency or measured release follows from ideal closure.
+For HF + SO₃ → HSO₃F [4], use 20.006 kg/kmol HF and 80.06 kg/kmol
+SO₃ [5]. Assuming pure feeds and complete HF conversion, stoichiometric
+SO₃ demand is (72 / 362) × 1,000 × 80.06 / 20.006 = 795.94 kg/t.
+Using unrounded values, the feed excess is **5.17 kg/t**, or **0.65%**
+of demand, leaving an ideal 994.83 kg/t HSO₃F.
 
-Reaction enthalpy (MJ/t), cooling duty (MJ/t), cooling water (t/t),
-pump and agitator electricity (kWh/t) and scrubber consumption (kg/t)
-are all **OPEN**. The cooler description alone gives no heat balance.
+The patent reports 0.35 wt% excess SO₃ in product [3, 4:59–65], or
+3.50 kg/t. The component discrepancy is **5.17 − 3.50 = 1.67 kg/t**.
+Rounded rates or feed impurities could contribute. Adjusted feeds gave
+0.90 wt% [3, 5:2–4]. Both results exceed the technical limit of 2 kg/t.
+The example therefore cannot establish a tonne of conforming filled
+product. Finishing yield, vent losses and the overall residual including
+scrubber inputs, treated gas and blowdown remain OPEN.
+
+## Cooling estimate
+
+Line 5 carries 13,900 g/s of circulating acid solution after SO₃ addition
+[3, 4:37–47]. Including the 72 g/s HF added before cooling [3, 4:47–59]
+gives (13,900 + 72) / 362 = 38.60 t through the cooler per tonne drawn.
+With constant heat capacity **ASSUMED** at 1.0 kJ/(kg·K) for screening,
+sensible heat removed is 38,600 × 1.0 × (34 − 19) / 1,000 ≈ **579 MJ/t**.
+The estimate scales directly with heat capacity. Reaction enthalpy,
+measured duty, cooling water (t/t), electricity (kWh/t) and scrubber
+consumption (kg/t) remain OPEN.
 
 ## Regulatory screening
 
@@ -78,13 +95,15 @@ and sulfate loads and permitted disposition are OPEN. The transport entry
 ## Open points
 
 1. Confirm producer, operating site, route, year and demonstrated output.
-2. Obtain assay basis, free HF and SO₃ limits, other impurities and packaging documentation.
-3. Reconcile feed assays, excess, conversion and vent losses with an operating balance.
-4. Source reaction heat with phase and temperature basis and obtain measured utility duties.
+2. Verify the seller’s assay basis, impurity limits, free HF and packaging documentation.
+3. Reconcile feed precision and purity with the SO₃ discrepancy and quantify finishing losses.
+4. Verify solution heat capacity, reaction enthalpy and measured utility duties.
 5. Establish applicable local rules, vent data and effluent treatment records.
 
-Reconsider P3 once a plant record connects this grade to a route and
-provides enough data to close the operating balance.
+Keep P3. The patent quantifies throughput and the EPA data establish
+national volume, but no plant record links the route to the listed grade.
+Reconsider when site data close the balance through filling and confirm
+the product assay.
 
 ## Source register and reuse
 
@@ -92,10 +111,10 @@ provides enough data to close the operating balance.
    Identity only, subject to [contributor-specific terms](https://pubchem.ncbi.nlm.nih.gov/docs/downloads).
 2. [ChemicalBook, Hefei TNJ entry for CAS 7789-21-1](https://www.chemicalbook.com/ProdSupplierGNCB7728488.htm).
    Supplier claim only. Commercial listing, rights retained.
-3. [Chemcess, production and properties](https://chemcess.com/fluorosulfuric-acid-properties-production-and-uses/).
-   Secondary account, facts only, rights retained. No independent plant verification.
-4. [A. Kaiser, glass polishing, equations 14–15](https://oa.tib.eu/renate/bitstreams/2123ab90-622e-4d5f-a44f-3d09a2df6def/download#page=2).
-   Open repository copy, reaction fact only, no redistribution assumed.
+3. [US 3,957,959, USPTO PDF](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/3957959).
+   Patent example, printed column:line references. Process facts only.
+4. [A. Kaiser, glass polishing, Table 3 and equations 14–15](https://oa.tib.eu/renate/bitstreams/2123ab90-622e-4d5f-a44f-3d09a2df6def/download#page=2).
+   Open repository copy, grade and reaction facts only, no redistribution assumed.
 5. [CIAAW abridged atomic weights](https://ciaaw.org/abridged-atomic-weights.htm).
    Rounded elemental facts only, calculations original.
 6. [40 CFR 68.130, Table 1](https://www.law.cornell.edu/cfr/text/40/68.130).
@@ -103,5 +122,8 @@ provides enough data to close the operating balance.
 8. [49 CFR 172.101, Fluorosulfonic acid](https://www.law.cornell.edu/cfr/text/49/172.101).
    Entries 6–8 use US federal regulatory facts only, public domain in the US.
    No publisher annotations reused.
-9. [Ullmann, Fluorosulfuric Acid](https://doi.org/10.1002/14356007.a11_431.pub2).
-   Licensed discovery pointer only, unused for any value or process evidence.
+9. [US 2,430,963, USPTO PDF](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/2430963).
+   Patent process facts only.
+10. [US EPA CDR public data](https://www.epa.gov/chemical-data-reporting/access-cdr-data).
+    2024 CDR Nationally Aggregated Production Volumes CSV, CAS 7789-21-1,
+    2020 column. US federal data, national band only.
