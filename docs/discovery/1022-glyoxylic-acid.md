@@ -214,8 +214,9 @@ mass, not printed, is 548 g if worked back from the 0.84% glyoxal left. Then, of
 - So this run leaves almost no room for N₂O. The patent says the same in words [6, 6:15–20].
 
 **Plant nitric acid.** Whether the plant data fit the reference is **OPEN**, because the prospectus does not give the
-strength of the nitric acid as bought. Hongyuan also uses nitric acid to make 2-methyl-5-nitroimidazole [1, pp. 108,
-179]. The comparison is therefore made in pure HNO₃, for a mass fraction *w* in the purchased solution:
+strength of the nitric acid as bought. Hongyuan also nitrates 2-methylimidazole to 2-methyl-5-nitroimidazole with a mixed
+acid [1, p. 109]. We take its nitric acid to come from the same purchases (**ASSUMED**). The comparison is made in pure
+HNO₃, for a mass fraction *w* in the purchased solution:
 
 - HNO₃ left per tonne of acid = (*w* × purchase − 0.496 × nitroimidazole output) / acid output.
 - 0.496 t/t is the theoretical need, one mol of HNO₃ per mol of nitroimidazole (63.012 / 127.103).
@@ -233,7 +234,8 @@ an example, the strength **ASSUMED** for the reference feed.
 - **Reference:** the purchases cover it only if the acid bought was at least 58–62% HNO₃, depending on the year.
 - **200 kg N₂O case:** this needs at least 85–90% HNO₃.
 - **The real limits are probably higher.** Nitration uses more than the theoretical amount unless its excess is recovered,
-  and any other use of nitric acid on the site adds to the need. Stock changes are ignored and could act either way.
+  and any other use of nitric acid on the site adds to the need. The metronidazole line also prepares a mixed acid, whose
+  composition is not given [1, p. 109]. Stock changes are ignored and could act either way.
 
 **Plant glyoxal.** Glyoxal made but not sold, less the theoretical need of the same imidazole, is 1.16–1.23 t per tonne
 of acid (*calculated* from [1, pp. 179, 304] and output in [14, p. 109], as 40% solution, **ASSUMED**). The reference
