@@ -102,7 +102,7 @@ Limit     96.084 / 132.115 = 0.7273 kg furfural per kg pentosan
 number that we think is printed on the wrong basis.
 
 Reference [6, Table 1, printed p. 627] gives 0.595 kg furfural per kg *xylan*, from a book by Zeitsch that we did not
-read. Taken literally, this is 82% of the limit. We read it as a share of the limit instead, for two reasons:
+read. Taken literally, this is 82% of the limit. We read it as a share of the limit instead, for three reasons:
 
 - A patent on a later furfural process says that industrial reactors, Rosenlew's included, do not exceed 60% [12, col. 1, ll. 17–23].
 - The same table gives 0.489 kg acetic acid per kg furfural, or 484 kg per tonne of product. At 82%, the bagasse of [13]
@@ -270,10 +270,11 @@ Checked on 29 December 2026.
 | `coverage.yaml`, chemicals registry | No entry for furfural | New product. Entries wait for an accepted brief |
 | `lci/open/` | No furfural or bagasse activity; bagasse is only listed as a candidate in `coverage/candidates.yaml`. [`chemicals-feeds-c1.yaml`][feeds] uses THF as a proxy for 2-methyltetrahydrofuran because the furfural route is not modelled | A furfural process could later replace that proxy |
 | [Furfuryl alcohol, #1603](../processes/1603-furfuryl-alcohol.md) | Takes 1.02 t of furfural per t. **Its feed asks for at most 0.1 wt% water and 0.01 mol/L acid. Our grade allows 0.2 wt% and 0.02 mol/L** | Agree on one grade, or add drying and acid removal on one side. Its 40,000 t/a plant needs about twice our capacity |
+| [Furan, #1013](1013-furan.md) | Takes 1.46 t of furfural per t. Buys 98.5% furfural and distils it on site | Our 99.0% grade meets that purity. All three briefs should use one specification |
 | [Levulinic acid, #1639](1639-levulinic-acid.md) | Makes 49 kg of crude furfural per t, so about 490 t/a at its 10,000 t/a. Lists furfuryl alcohol as another feed for levulinic acid | A small by-product, outside this boundary. No shared unit |
 | [`bioethanol-sugarcane-1`][be-design] | Burns all its bagasse, at the same heating value as here | Reuse its boiler data. The same bagasse cannot feed both |
 | [Dissolving pulp, #898](898-dissolving-wood-pulp.md) | Treats furfural as a separate variant | Route D would connect there |
-| Sugar #1160, cane ethanol #1478, xylitol #707, furan #1013 | Separate issues | Feed supply, competing use of xylan, and a derivative |
+| Sugar #1160, cane ethanol #1478, xylitol #707 | Separate issues | Feed supply and competing use of xylan |
 
 **Allocation.** Bagasse, residue and both steam levels cross the boundary. We propose to count bagasse in and residue out by
 fuel value, and to report the steam credit separately (**ASSUMED**).
@@ -296,11 +297,11 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 5. Electricity of an operating plant.
 6. Furfural losses, and effluent flow and treatment.
 7. Composition and pentosan content of the coarse fraction.
-8. One furfural grade shared with #1603.
+8. One furfural grade shared with #1603 and #1013.
 
 **Next deliverable:** a block flow diagram with a balanced stream table for the reactor, waste heat boilers and azeotrope
-column. It should close heat as well as mass and give the low-pressure steam as a result, to compare with 7.5 t/t. It needs points 1 to 4 settled or
-accepted as ASSUMED by a reviewer.
+column. It should close heat as well as mass and give the low-pressure steam as a result, to compare with
+7.5 t/t. It needs points 1 to 4 settled or accepted as ASSUMED by a reviewer.
 
 ## Source register
 
