@@ -96,31 +96,49 @@ the [table above](#which-of-the-three-chloroacetaldehydes), not here.
 
 - US 2,478,741: 2.5 lb/min of chloral is 108,000 lb over a 30-day month against the stated capacity
   of 90,600 lb/month, so the plant is described at about 84% of continuous running (*calculated*).
-  The stated feeds give 0.196 gal/min × 3.785 L/gal × 0.789 kg/L = 0.585 kg/min of ethanol, that is
-  0.52 kg per kg of chloral against a theoretical 0.313 (46.069/147.387), and 3.21 lb/min of
+  The stated feeds give 0.196 gal/min × 3.785 L/gal × 0.790 kg/L = 0.586 kg/min of ethanol, that
+  is 0.517 kg per kg of chloral against a theoretical 0.313 (46.069/147.387), and 3.21 lb/min of
   chlorine, that is 1.28 kg per kg of chloral against a theoretical 1.92 (4 × 70.90/147.387)
-  (*calculated*). **The chlorine feed is below the stoichiometric minimum**, so the published rates
-  do not describe one consistent steady state and no yield may be read off them; the capacity and
-  the equipment sizes are used here only as evidence that the route ran at that scale.
+  (*calculated*). The density is 0.790 kg/L for pure ethanol at 20 °C, evaluated here from the
+  `chemicals` package, version 1.5.2, by the DIPPR equation 105 (`chemicals.dippr.EQ105`) with the
+  coefficients its `rho_data_Perry_8E_105_l` table holds for CAS 64-17-5, which come from Perry's
+  Chemical Engineers' Handbook, 8th edition (21). That the feed is pure ethanol at 20 °C is
+  **ASSUMED**: the patent calls it alcohol and gives neither its strength nor its temperature. A
+  denatured or watered alcohol would move the ethanol figure by a few per cent either way and
+  would not change the conclusion, which rests on the chlorine shortfall: **the chlorine feed is
+  below the stoichiometric minimum**, so the published rates do not describe one consistent steady
+  state and no yield may be read off them. The capacity and the equipment sizes are used here only
+  as evidence that the route ran at that scale.
 - US 3,499,935 Example 1: in 4,878 + 1,115 = 5,993 lb/h, out 6,583 lb/h of crude liquid before any
   hydrogen chloride leaves (*calculated*), so the example's rates do not close either and are used
   only as scale evidence.
 
 **Why not the vinyl chloride route**, although it is the one most often repeated in trade
 literature. The comparison that matters is between liquors of the same kind, not between a reaction
-liquor and a finished grade:
+liquor and a finished grade, and a liquor is not water.
 
-| Basis, per t of contained MCA (*calculated*) | Water in that stream |
-| --- | ---: |
-| Reaction liquor at the 5 wt% ceiling of the older description (3) | 19.0 t |
-| Reaction liquor at the above-10 wt% claimed by CN 112778113 A (17) | under 9.0 t |
-| Reaction liquor of the vinyl acetate route | **OPEN** — no concentration is stated; (3) describes the solutions only as concentrated |
-| Finished 45 wt% product (1) | 1.22 t |
+A stated wt% of MCA fixes the mass of the rest of the liquor, not the mass of water in it: the
+vinyl chloride route makes 2 mol of hydrogen chloride per mol of MCA, which is 0.929 t per t of
+contained MCA (2 × 36.458/78.495, *calculated*), and that acid, the dissolved 1,1,2-trichloroethane
+and any unconverted chlorine are part of the liquor too. Whether the acid leaves the chlorinator in
+the liquor or as gas is **OPEN**, so the water column below is an upper bound when it stays
+dissolved and equals the non-MCA column when it all leaves as gas.
 
-So the honest statement is narrower than the earlier one in this brief: the vinyl chloride route is
-sourced as making a dilute liquor (5 wt%, or above 10 wt% in the 2020 application), while for the
-vinyl acetate route the liquor strength is unknown and only the sold grade, 45 wt%, is known. The
-1.22 t is not a reaction-liquor figure and must not be compared with the 19 t directly.
+| Stream, per t of contained MCA (*calculated*) | Stream, t | Non-MCA, t | Water, t, HCl dissolved |
+| --- | ---: | ---: | ---: |
+| Reaction liquor at the 5 wt% ceiling of the older description (3) | 20.0 | 19.0 | at most 18.1 |
+| Reaction liquor at the above-10 wt% claimed by CN 112778113 A (17) | under 10.0 | under 9.0 | at most 8.1 |
+| Reaction liquor of the vinyl acetate route | **OPEN** | **OPEN** | **OPEN** |
+| Finished 45 wt% product (1) | 2.222 | 1.222 | 1.22 |
+
+The vinyl acetate route's liquor strength is not stated anywhere — (3) describes the solutions only
+as concentrated — and its non-MCA load is not water either: that route makes 0.465 t of hydrogen
+chloride and 0.765 t of acetic acid per t of MCA at the stoichiometric minimum (*calculated*, from
+the table below). The sold 45 wt% grade is a finished product, not a reaction liquor, and its
+acidity is **OPEN** (1), so its 1.22 t of water is not comparable with the 18.1 t above. What can
+be said is only this: the vinyl chloride route is sourced as making a dilute liquor, 5 wt% in the
+encyclopedia description and above 10 wt% in the 2020 application, while for the vinyl acetate
+route the liquor strength is unknown.
 
 **On distillation.** The same source states that the solution from the vinyl acetate route *is*
 purified by distillation (3), and that the anhydrous polymer reverts to monomer on distillation
@@ -135,9 +153,9 @@ concentration rises (3), (17, §[0005]–[0007]); Wacker's own acetal patent cal
 operation with vinyl chloride uneconomical because of the safety measures the highly toxic feed
 needs, and notes the trichloroethane it brings (6, col. 1:12–16 and 1:26–30).
 
-**Removed from an earlier draft of this brief:** an unattributed Chinese-language secondary account
-of a 40–45 °C, 6–7 h batch to a 9–10 wt% liquor. It had no traceable primary source and nothing
-from it is used here; the published application (17) stands in its place.
+**Removed from an earlier draft of this brief:** a set of batch operating conditions for this route
+taken from an unattributed Chinese-language secondary account. It had no traceable primary source,
+so none of its figures are repeated here; the published application (17) stands in its place.
 
 ## Product and grade
 
@@ -283,7 +301,7 @@ Stoichiometric minima per t of contained product (*calculated*; same atomic mass
 | Route | Feed | Chlorine, kg | HCl co-product, kg | Note |
 | --- | --- | ---: | ---: | --- |
 | Vinyl acetate (selected) | 1,096.8 kg vinyl acetate | 903.2 | 464.5 | Plus 765.0 kg acetic acid |
-| Vinyl chloride | 796.2 kg VCM | 903.2 | 928.9 | Twice the acid. Its **reaction liquor** carries 19 t of water per t of MCA at the 5 wt% limit of (3), or under 9 t at the above-10 wt% claimed in (17); the liquor strength of the vinyl acetate route is **OPEN**, so the two cannot be compared on water |
+| Vinyl chloride | 796.2 kg VCM | 903.2 | 928.9 | Twice the acid. At the 5 wt% limit of (3) its **reaction liquor** is 20 t per t of MCA, of which at most 18.1 t is water once the 0.929 t of HCl is counted; at the above-10 wt% of (17), under 10 t of liquor and at most 8.1 t of water. The liquor strength of the vinyl acetate route is **OPEN** |
 | Aqueous acetaldehyde | 561.2 kg acetaldehyde | 903.2 | 464.5 | Cheapest feed on mass; selectivity is the whole problem — uncatalysed two-stage chlorination runs to a crude of 84.5% DCA and 13.2% MCA (15, col. 1:60–67), the opposite of what is wanted here |
 | **Chloral** from acetaldehyde | 298.9 kg acetaldehyde | 1,443.2 | 742.1 | Per t of chloral; the sulfuric acid for dehydration is extra and **OPEN** |
 
@@ -357,10 +375,13 @@ All of these are sourced; none is a design conclusion.
 - **US waste and release rules.** Chloroacetaldehyde is listed in 40 CFR 261.33 as acute hazardous
   waste **P023** when a discarded commercial chemical product, intermediate or off-specification
   material (20). The 1,000 lb (454 kg) figure is its **CERCLA reportable quantity** under
-  40 CFR 302.4 — the release above which the National Response Center must be notified — **not a
-  threshold quantity**: it is not an EPCRA section 302 threshold planning quantity, and no TPQ or
-  CAA 112(r) threshold quantity is listed for it (20), (7). Chloral is a different listing again:
-  waste code U034 with a CERCLA reportable quantity of 5,000 lb (2,270 kg) (20).
+  40 CFR 302.4, **not a threshold quantity**: it is not an EPCRA section 302 threshold planning
+  quantity, and no TPQ or CAA 112(r) threshold quantity is listed for it (20), (7). The duty it
+  carries is in 40 CFR 302.6(a): the person in charge of the vessel or facility must notify the
+  National Response Center immediately on knowledge of a release of a quantity **equal to or
+  exceeding** the reportable quantity **in any 24-hour period** — so it is a release at the
+  1,000 lb figure, not only above it, and the quantity is summed over 24 hours (20). Chloral is a
+  different listing again: waste code U034 with a reportable quantity of 5,000 lb (2,270 kg) (20).
 
 ## What is still missing
 
@@ -453,4 +474,5 @@ source is reproduced, and no value from a licensed database is used.
 | 17 | Zhu Fachao, Lin Daobing and Mi Fuyuan, [CN 112778113 A](https://patents.google.com/patent/CN112778113A/en), *Device and method for producing chloroacetaldehyde*, Inner Mongolia Yize Pharmaceutical Co. and others, filed 31 December 2020, published 11 May 2021 (the published application PDF was read from a public mirror on 2026-12-29; patents.google.com answered 503) | Background on the chlorine/vinyl chloride route and its trichloroethane by-product (§[0002]–[0007]); two-tower apparatus and flows (§[0066]–[0078]); claimed concentration and selectivity (abstract, §[0112]) | Chinese published application; facts restated in our own words, nothing copied. The flows cited are the application's own trial values, not a plant |
 | 18 | Chloritech Industries, Vadodara, [company page](http://chloritech.com/about.php) and [chloral anhydrous page](http://chloritech.com/Chloral-Anhydrous.php), read 2026-12-29 | Stated capacity of 6,000 t/a of chloral, founded 1977, glass-lined bulk chlorination; the anhydrous chloral specification | Supplier pages: **self-reported supplier evidence**; the pages name no route. Facts cited, nothing copied |
 | 19 | PubChem, [Dichloroacetaldehyde, CID 6576](https://pubchem.ncbi.nlm.nih.gov/compound/6576), "Use and Manufacturing", read 2026-12-29 | Grades (solid hydrate min 82%, aqueous min 65%), the acetaldehyde/paraldehyde route, uses (trichlormethiazide, mitotane), the 1977 US volume of 10–50 million lb from an ITC/EPA review | US government database; the entries used are HSDB records citing Ullmann (5th ed.), Kirk-Othmer and ITC/USEPA Information Review 222 (1981) |
-| 20 | US eCFR, [40 CFR 302.4](https://www.ecfr.gov/current/title-40/section-302.4) (designation of hazardous substances and reportable quantities) and [40 CFR 261.33](https://www.ecfr.gov/current/title-40/section-261.33) (discarded commercial chemical products), full XML of the 1 December 2026 edition, read 2026-12-29 | Chloroacetaldehyde 107-20-0: P023, RQ 1,000 lb (454 kg). Chloral 75-87-6: U034, RQ 5,000 lb (2,270 kg) | US federal regulation, public domain |
+| 20 | US eCFR, [40 CFR 302.4](https://www.ecfr.gov/current/title-40/section-302.4) (designation of hazardous substances and reportable quantities), [40 CFR 302.6](https://www.ecfr.gov/current/title-40/section-302.6) (notification requirements) and [40 CFR 261.33](https://www.ecfr.gov/current/title-40/section-261.33) (discarded commercial chemical products), full XML of the 1 December 2026 edition, read 2026-12-29 | Chloroacetaldehyde 107-20-0: P023, RQ 1,000 lb (454 kg). Chloral 75-87-6: U034, RQ 5,000 lb (2,270 kg). The notification duty of 302.6(a): immediate notice to the National Response Center for a release equal to or exceeding the RQ in any 24-hour period | US federal regulation, public domain |
+| 21 | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, C. Bell and contributors, *Chemical properties component of Chemical Engineering Design Library (ChEDL)*, 2016–2026 (the version this library pins in `.github/workflows/validate.yml`): `chemicals.dippr.EQ105` with the `rho_data_Perry_8E_105_l` coefficients for CAS 64-17-5, run 2026-12-29 | Liquid ethanol density, 0.790 kg/L at 20 °C (17,155 mol/m³ × 46.068 g/mol) | MIT-licensed package; the coefficients are DIPPR-105 fits published in Perry's Chemical Engineers' Handbook, 8th edition, used here as a property value with its method named |
