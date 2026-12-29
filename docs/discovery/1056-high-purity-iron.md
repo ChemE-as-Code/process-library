@@ -1,0 +1,64 @@
+# High-purity iron
+
+Proposed, unreviewed discovery brief for [#1056](https://github.com/ChemE-as-Code/process-library/issues/1056) and [coverage tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174). It reserves no process ID and claims no maturity.
+
+## Product and customer
+
+Use **one metric tonne of dry MAIRON SHG-1 electrolytic iron flake**, inspected and packed at the plant gate, excluding packaging mass. Toho Zinc specifies at least 99.95% purity for the flake family. For SHG-1, maximum concentrations in ppm include oxygen 150, carbon 30, phosphorus and sulfur 20 each, nitrogen 15 and hydrogen 10 [A]. Whether Fe is determined by difference or on a metals basis is OPEN.
+
+Toho lists rare-earth magnets as an application [A]. This supports screening the flake as a melt charge for [rare-earth magnets](1636-rare-earth-magnets.md). The buyer's minimum Fe and allowable impurities remain OPEN. As that brief notes, `iron-steel-1` delivers crude steel. Direct substitution would bypass purification and leave carbon and residual metals uncontrolled against the flake specification. Even use as an anode requires an assay and evidence of impurity rejection.
+
+## Route evidence
+
+| Route | Demonstrated scale and date | Capacity and plans |
+| --- | --- | --- |
+| Electrorefining of raw iron | Toho Zinc began refining at Fujioka, Japan, in 1967 [B]. Commercial flake is listed [A]. | Site capacity and annual SHG-1 output OPEN. |
+| Carbonyl decomposition | BASF records industrial powder production at Ludwigshafen, Germany, from 1924 [C]. | Current capacity and grade split OPEN. |
+| Electric arc reduction of ore with natural gas | Hertha Metals reports a continuous Texas pilot at roughly 1 t/day on natural gas only and shipments of samples. Hydrogen is a future option [D]. Pilot start year and dedicated high-purity throughput OPEN. | Chalyx construction began in October 2026 [D, I]. Hertha targets 2027 for 10,000 t/yr of high-purity iron (announced, not operating) [D]. The July interview projects first output in early 2028 [E]. Mining Weekly reports planned commissioning in late 2027 and commercial production in early 2028 [I]. The company’s 300,000–500,000 tons/year goal by end 2030 [E] (ton basis OPEN) is not high-purity iron capacity. Hertha targets 500,000 t/yr in 2030 at a separate commercial iron and steel mill [D]. |
+
+Select **electrorefining** because a producer documents the feed class, finishing sequence and saleable impurity limits. The detailed cell design below remains unverified for Fujioka. Leave sponge carbonylation, CO recycle and decomposition through powder collection to [iron pentacarbonyl](1598-iron-pentacarbonyl.md). Stop at flake before powder milling or classification. Other powder routes and powder performance belong to [iron and steel powder](1672-iron-and-steel-powder.md).
+
+## Plant boundary
+
+Toho describes raw iron electrolysis and shows cathode crushing, grinding, inspection and packaging on the flake branch [B]. The following operating details are ASSUMED for screening.
+
+- Receive raw metallic iron, prepare soluble anodes and supply electricity, water, iron-ammonium sulfate bath makeup [F], pH reagents and packaging. Feed grade and bath composition are OPEN.
+- Circulate and filter electrolyte, return clarified liquor and purge a bleed to control dissolved impurities. Strip, rinse and dry cathodes before flake finishing. Recycle clean offcuts internally.
+- Dispatch packed flake. Account separately for spent bleed, wash effluent, anode slime, filter cake, rejected fines and hydrogen-bearing cell exhaust after mist removal. Stream rates and treatment duties are OPEN.
+- Exclude upstream ironmaking and utility production, external waste treatment, transport and alloy melting. No hydrogen anneal is shown on the flake branch [B]. Exclude it pending confirmation of the gas specification after drying. If needed, add furnace heat, hydrogen makeup, water vapour and purge gas before inspection.
+
+## Screening calculations per tonne
+
+ASSUMED aqueous ferrous chemistry gives anode Fe → Fe²⁺ + 2e⁻ and cathode Fe²⁺ + 2e⁻ → Fe. Net transfer moves iron from anode to cathode. Competing cathodic reduction 2H⁺ + 2e⁻ → H₂ consumes charge.
+
+**Calculated iron balance.** Treat the purity floor as bulk Fe mass fraction for this case only. ASSUMED net Fe recovery of 98% allows a small loss to purge and solids despite liquor recycle. Actual yield is OPEN. At steady inventory, counting any Fe in makeup with fresh feed and assuming all deposited Fe ships after internal recycle:
+
+- Product Fe = 1,000 × 0.9995 = 999.500 kg.
+- Fresh Fe = 999.500 / 0.98 = 1,019.898 kg. Gross raw iron mass requires its assay and the makeup split.
+- Combined Fe loss = 1,019.898 × 0.02 = 20.398 kg. Distribution among outlets is OPEN.
+- Residual = 1,019.898 − 999.500 − 20.398 = 0.000 kg Fe by construction.
+
+**Calculated DC electricity.** Use two electrons per Fe from the assumed half-reaction, molar mass 55.845 g/mol [G] and rounded Faraday constant 96,485 C/mol [H]. ASSUMED cell voltage 1.2 V allows for resistance and electrode overpotentials in a same-metal cell. ASSUMED cathodic current efficiency 90% allows competing hydrogen evolution independently of material recovery.
+
+- Deposited amount = 999,500 / 55.845 = 17,897.75 mol Fe.
+- Cell work = 17,897.75 × 2 × 96,485 × 1.2 / (0.90 × 3,600,000) = **1,279 kWh/t flake**.
+
+This falls within the 1,000–1,600 kWh/t refined iron reported for iron-ammonium sulfate purification [F]. That teaching reference gives no plant or meter boundary. Agreement cannot validate the assumptions. Rectifier losses, bath heating, pumping, drying and finishing electricity remain OPEN beyond the DC estimate.
+
+## Recommendation
+
+Keep **P3**. A commercial product and a plausible customer are identifiable. Before raising priority, obtain a buyer specification, producer assay basis, site throughput, anode and bleed analyses, measured recovery and matched cell voltage, current efficiency and plant energy records.
+
+## Source register
+
+For A–G and I use only factual observations in original wording and own arithmetic. Treat each page as copyright protected with no redistribution licence assumed. H supplies a US government physical constant only. No source artwork or tables are reproduced.
+
+- **A** — [Toho Zinc, MAIRON Flake](https://www.toho-zinc.co.jp/eng/business/electronic/iron/mf.html), purity bullet, applications, chemical components table (SHG-1 standards column) and packing table.
+- **B** — Toho Zinc [history](https://www.toho-zinc.co.jp/eng/company/history.html), Fujioka start entry, [FAQ](https://www.toho-zinc.co.jp/eng/business/electronic/iron/techterm.html), manufacture answer, and [production diagram](https://www.toho-zinc.co.jp/eng/business/electronic/iron/flow.html), flake branch.
+- **C** — [BASF chronology](https://www.basf.com/es/es/who-we-are/historia/chronology/1925-1944/1934), magnetic tape entry, paragraph on induction coils.
+- **D** — [Hertha Metals](https://herthametals.com/), continuous pilot and sample shipment statements, natural gas and hydrogen section, pilot, Chalyx and commercial mill capacity panels, and October 2026 Fastmarkets groundbreaking headline in News.
+- **E** — [National Defense](https://www.nationaldefensemagazine.org/articles/2026/7/28/highpurity-iron-producer-addressing-rare-earth-magnet-gap), dateline, opening furnace description and Chalyx groundbreaking paragraph.
+- **F** — [EEEGUIDE, electrolytic refining](https://www.eeeguide.com/refining-of-metals-by-electrolysis/), iron purification paragraph, electrolyte and specific energy.
+- **G** — [CIAAW, iron](https://ciaaw.org/iron.htm), standard atomic weight recommendation.
+- **H** — [NIST CODATA constants table](https://physics.nist.gov/cuu/Constants/Table/allascii.txt), Faraday constant row.
+- **I** — [Mining Weekly, 12 October 2026](https://www.miningweekly.com/article/us-high-purity-iron-producer-hertha-metals-starts-commercial-plant-build-in-texas-2026-10-12), opening paragraph on Chalyx groundbreaking and paragraph on commissioning and commercial production.
