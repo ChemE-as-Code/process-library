@@ -19,12 +19,22 @@ of the selected route remain unverified.
   and separation water. **OPEN** whether this rate was sustained at a plant.
 - **Oleum followed by pressurised benzene vapour stripping** [3]. The
   authors report batch trials with 25% oleum in the initial sulfonation
-  at 60–80 °C. Charges are given in relative parts. **OPEN** absolute
+  at 60–80 °C. The preferred stripping conditions are 170–190 °C and
+  90–150 psig for 1–3 h. The proposed continuous process leaves about
+  2 wt% sulfuric acid in the final reactor effluent. Charges are given
+  in relative parts. **OPEN** absolute
   batch size and industrial throughput. Continuous operation is proposed.
 
 Choose the SO₃ route because the same example connects fresh feed, recycle
 and acid assay to an aqueous separation. Retain the oleum route as a variant.
 Its water removal step and residual acid would need their own balance.
+
+Claim 1 of [2] gives −10 to 10 °C for sulfonation. Pure benzene freezes
+near 5.5 °C [5], so the usable range for the benzene mixture is **OPEN**.
+Claim 2 specifies 5–50% of the stoichiometric SO₃ requirement for total
+hydrocarbon, including recycle. The carrier gas contains about 9 vol% SO₃
+[2]. In example 2 the *calculated* SO₃/total benzene ratio is
+(506 / 80) / ((494 + 988) / 78) ≈ 0.33 mol/mol, within that range.
 
 ## Gate and functional unit
 
@@ -38,13 +48,16 @@ and any organic bleed as waste. Both rates are **OPEN**.
 **ASSUMED** free sulfuric acid leaves in the solution, with no separate
 spent-acid export. Track diphenyl sulfone as the sulfone by-product
 (identity **ASSUMED** from the translated assay [2] and the species in [3]).
-It may accumulate in recycled benzene. Its partition and any need for
-removal before sale are **OPEN**.
+The patent [2] says by-products do not dissolve in the product and remain
+in the returned hydrocarbon, circulating at a constant amount without
+disposal. This conflicts with the **0.5 wt% sulfone** reported in the
+example 2 product. Actual partition and any need for removal are **OPEN**.
 
 ## Screening balance
 
 All rates below are in kg/h from [2] unless marked *calculated*.
-Treat the 98 wt% assay as applying to crude material before dilution.
+Apply the example 2 assay to crude material before dilution (98 wt%
+benzenesulfonic acid, 1.5 wt% free H₂SO₄ and 0.5 wt% sulfone).
 **ASSUMED** all crude material and added water enter the aqueous outlet,
 with complete recovery of excess benzene and no gas losses.
 
@@ -66,11 +79,24 @@ For an independent ideal check use C₆H₆ + SO₃ → C₆H₅SO₃H [2].
 - *Calculated* ideal consumption per kg solution is 0.49 × 78 / 158
   ≈ 0.242 kg benzene and 0.49 × 80 / 158 ≈ 0.248 kg SO₃.
 
+For the full assay, count one mole of SO₃ per mole of each component
+and two moles of benzene per mole of diphenyl sulfone (C₁₂H₁₀O₂S).
+The *calculated* requirements per 1,000 kg/h crude are as follows.
+
+| Component | Crude component (kg/h) | SO₃ required (kg/h) | Benzene required (kg/h) |
+| --- | ---: | ---: | ---: |
+| Benzenesulfonic acid | 980 | 980 × 80 / 158 ≈ 496.2 | 980 × 78 / 158 ≈ 483.8 |
+| Free H₂SO₄ | 15 | 15 × 80 / 98 ≈ 12.2 | 0 |
+| Diphenyl sulfone | 5 | 5 × 80 / 218 ≈ 1.8 | 5 × 156 / 218 ≈ 3.6 |
+| **Total from unrounded values** | **1,000** | **≈ 510.3** | **≈ 487** |
+| Fresh feed [2] | | 506 | 494 |
+
 Gross mass closes by assumption (*calculated* 0.247 + 0.253 + 0.500 =
-1.000 kg). **The component balance does not close.** The example does
-not resolve water consumed in SO₃ hydration, dissolved benzene, sulfone
-recycle or vent losses. The difference between fresh and ideal inputs
-cannot establish conversion. These estimates are unsuitable for design.
+1.000 kg). **The reported feed and assay are inconsistent on SO₃.**
+Benzene losses could account for the roughly 7 kg/h benzene surplus.
+Neither benzene losses nor venting can explain the 4.3 kg/h SO₃
+shortfall. Whether rounding or the assay basis explains it is **OPEN**.
+These estimates cannot establish conversion or support design.
 
 ## Library overlap
 
@@ -93,13 +119,18 @@ republish patent text, translations or illustrations is assumed.
 1. [MX2010012742A](https://patents.google.com/patent/MX2010012742A/en),
    background on aromatic acid catalysts in foundry mould production.
 2. [SU564807A3](https://patents.google.com/patent/SU564807A3/en),
-   process description on gas cleanup and hydrocarbon return, example 2
-   on benzene feed, SO₃, separation water and crude assay.
+   claims 1–2, gas composition, by-product recycle and example 2
+   on benzene feed, SO₃, separation water and crude assay. See also the
+   English family member [US3935237A](https://patents.google.com/patent/US3935237A/en)
+   for the recycle description.
 3. [US3636090A](https://patents.google.com/patent/US3636090A/en),
-   trial description surrounding Table I for initial conditions, impurities,
+   preferred stripping conditions, final continuous effluent and Table I
+   for initial conditions, impurities,
    batch operation and proposed continuous variant.
 4. Repository process READMEs named above and the H acid brief, scope
    descriptions only, repository design material under CC BY 4.0.
+5. [NIST Chemistry WebBook, benzene](https://webbook.nist.gov/cgi/cbook.cgi?ID=C71432&Mask=4),
+   fusion temperature.
 
 **Next deliverable** — A component balance tied to a measured aqueous assay
 and a foundry buyer's impurity limits, with phase analyses and purge flows
