@@ -1,6 +1,6 @@
 # Gluconic acid: 50 wt% D-gluconic acid solution from glucose
 
-**Proposed first flowsheet for [#1020](https://github.com/ChemE-as-Code/process-library/issues/1020)** (P2, [tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)): submerged *Aspergillus niger* oxidation of glucose with caustic soda dosing to sodium gluconate, then mycelium removal, decolourisation, clarification, evaporation and cation exchange to the free acid. Candidate name `gluconic-acid-1`; **no process ID is reserved**.
+**Proposed first flowsheet for [#1020](https://github.com/ChemE-as-Code/process-library/issues/1020)** (P2, [tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)): submerged *Aspergillus niger* oxidation of glucose with caustic soda dosing to sodium gluconate, then mycelium removal, decolourisation, clarification, evaporation, an assumed separation of the unconverted syrup sugars and cation exchange to the free acid. Candidate name `gluconic-acid-1`; **no process ID is reserved**.
 
 **This brief is unreviewed. Maturity is not assessed and no validation status is claimed.** Numbers in parentheses point to the source register at the end, which also states each source's reuse terms. Every design value without a source is marked **ASSUMED** (a modelling choice) or **OPEN** (missing evidence). Nothing is copied from a third-party table, figure or text.
 
@@ -15,7 +15,7 @@ The functional unit is **1 t of 50 wt% aqueous D-gluconic acid solution** at the
 | Food-grade identity (E 574) | The additive is defined as a water solution holding both the acid and its delta-lactone; assay not less than 49.0% as gluconic acid; reducing matter not more than 2.0% as D-glucose; residue on ignition not more than 1.0%; chloride not more than 350 mg/kg; sulphate not more than 240 mg/kg; sulphite not more than 20 mg/kg (7, Annex Part 2, entry E 574) | Selected release criteria for the model |
 | Not this product | Sodium gluconate (E 576), glucono-delta-lactone (E 575) | Separate entries in the same Annex (7). They are **separate products in the balance**, as the issue asks |
 
-**Why the lactone matters for the balance.** The assay is expressed *as gluconic acid*, so lactone counts at its acid equivalent. At 5 wt% lactone the tonne therefore holds 444.94 kg of free acid and 50.00 kg of lactone — 494.94 kg of dissolved solids meeting a 500 kg assay — together with 505.06 kg of water, of which 5.06 kg was released when that lactone formed (*calculated*, with M = 178.14 and 196.155 kg/kmol from (10)). The overall balance below carries all three lines, because the lactonisation water shifts the evaporator duty.
+**Why the lactone matters for the balance.** The assay is expressed *as gluconic acid*, so lactone counts at its acid equivalent. At 5 wt% lactone the tonne therefore holds 444.94 kg of free acid and 50.00 kg of lactone — 494.94 kg of dissolved solids meeting a 500 kg assay — together with 505.06 kg of water, of which 5.06 kg was released when that lactone formed (*calculated*, with M = 178.14 and 196.155 kg/kmol from (10)). The overall balance below carries all three lines so that the composition the label claims is explicit. It does **not** change the evaporation demand: at a fixed acid-equivalent assay and a fixed tonne of product, lactonisation only moves mass between the lines of the product stream, as shown under the product split below.
 
 **Sodium gluconate is an intermediate here, not a product.** It is the species actually made in the fermenter and the species the dominant commercial route sells; this brief converts all of it to the free acid. A plant that sells both splits the liquor after the evaporator (3-way split in (4), col. 2 l. 42–50) and would need a co-product allocation.
 
@@ -37,8 +37,8 @@ The functional unit is **1 t of 50 wt% aqueous D-gluconic acid solution** at the
 | --- | --- |
 | In | Glucose syrup (see the overlap section), sodium hydroxide solution, inorganic nutrients and urea, antifoam, inoculum, sterile air, process and wash water, activated carbon, ion-exchange resin make-up, regenerant acid, cleaning chemicals |
 | Utilities | Steam, electricity (air compression, agitation, pumps), cooling water in; condensate, warmed cooling water and losses out |
-| Out | 1 t of 50 wt% acid solution; mycelium cake, incinerated or re-used as inoculum (4, col. 2 l. 28–32; 5, col. 3 l. 31); spent carbon; evaporator condensate; fermenter off-gas (CO₂, spent air, moisture); sodium-salt regenerant effluent and column rinse; off-cuts of the exchange column that are recycled or purged |
-| Inside the gate | Medium make-up and sterilisation, inoculum train, production fermentation with caustic dosing, mycelium filtration and washing, decolourisation, clarification, evaporation, cation exchange and its regeneration, product make-down and storage |
+| Out | 1 t of 50 wt% acid solution; mycelium cake, incinerated or re-used as inoculum (4, col. 2 l. 28–32; 5, col. 3 l. 31); spent carbon; evaporator condensate; fermenter off-gas (CO₂, spent air, moisture); sodium-salt regenerant effluent and column rinse; off-cuts of the exchange column that are recycled or purged; the sugar purge liquor carrying the unconverted syrup sugars (**ASSUMED** step, see the balance) |
+| Inside the gate | Medium make-up and sterilisation, inoculum train, production fermentation with caustic dosing, mycelium filtration and washing, decolourisation, clarification, evaporation, the **ASSUMED** separation of the unconverted syrup sugars, cation exchange and its regeneration, product make-down and storage |
 | Excluded (**ASSUMED**) | Starch hydrolysis to glucose, caustic and acid manufacture, resin and carbon manufacture, effluent treatment, packing and distribution, and the sodium gluconate and lactone finishing lines |
 
 The sequence follows the prior-art industrial flowsheet of (4): fermentation, broth filtration, decolorizer, clarifier, evaporator, then either spray drying to technical sodium gluconate, crystallisation to a pure salt, or a **cation exchanger** to remove sodium ions when a 50% gluconic acid solution is wanted (4, col. 2 l. 23–50). A 2022 review gives the same chain — the cells are taken out of the culture liquid by sterile centrifuging or vacuum filtering, and the clear liquid then passes filtration, precipitation, colour removal, neutralisation, evaporation and crystallisation to reach a 98% technical sodium gluconate, while the free acid is won by running the concentrated salt solution over a cation exchanger (2, §2.1 Production Status and Recent Progress, PDF p. 5). Two further points in the same patent matter for the model: how fast gluconate is forming can be read off the caustic dosing rate, and a batch may be finished in as little as 19 hours (4, col. 2 l. 17–20); the cells removed at the broth filter are either burnt or sent back round (4, col. 2 l. 28–32), which is the fate assumed for the cake in the boundary table.
@@ -66,7 +66,7 @@ All of the industrial-scale entries come from one study of 200 m³ bioreactors (
 | Effect of re-using the mycelium (same patent) | A press-cake inoculum cut the batch from 28.5 h to 16 h, taking glucose from 23.2% to 0.3%, which the patent describes as saving twelve hours | (5), col. 4 l. 34–49 |
 | Agitator power, industrial aeration rate, sterilisation duty, mycelium cake mass and moisture | **OPEN** | |
 
-**Reference case for the balance (ASSUMED):** molar yield 0.92, the middle of the sourced 0.90–0.94 range; full neutralisation during fermentation; all sodium removed by a cation exchanger regenerated with sulfuric acid; medium water from the 1952 patent's mass recipe; biomass set by the nitrogen in the medium; feed syrup at the reference grade of [#729](https://github.com/ChemE-as-Code/process-library/issues/729); 5 wt% lactone in the product.
+**Reference case for the balance (ASSUMED):** molar yield 0.92, the middle of the sourced 0.90–0.94 range; full neutralisation during fermentation; all sodium removed by a cation exchanger regenerated with sulfuric acid; medium water from the 1952 patent's mass recipe; biomass set by the nitrogen in the medium; feed syrup at the reference grade of [#729](https://github.com/ChemE-as-Code/process-library/issues/729); a separation that sends all of the unconverted syrup sugars to waste; 5 wt% lactone in the product.
 
 ## Mass balance per tonne of product
 
@@ -140,15 +140,26 @@ Added here: the syrup that carries the glucose, the water that dilutes it, the m
 | Product solution | | 1,000.00 | free gluconic acid 444.94, glucono-δ-lactone 50.00, water 505.06 |
 | Carbon dioxide | | 54.95 | |
 | Dry mycelium | | 2.14 | cake moisture is counted in the water line |
-| Other sugars, unconverted | | 23.52 | leave in the liquor |
+| Other sugars, unconverted, to the sugar purge | | 23.52 | **ASSUMED** separation keeps them out of the product, see below |
 | Phosphate and mineral residues | | 0.92 | H₃PO₄ 0.31, MgSO₄·7H₂O 0.33, KH₂PO₄ 0.28 |
 | Sodium sulfate in regenerant effluent | | 181.03 | |
-| Water to condensate, cake moisture, effluent and rinses | | 1,056.83 | **by difference** |
+| Water to condensate, cake moisture, sugar purge, effluent and rinses | | 1,056.83 | **by difference** |
 | **Total** | **2,319.39** | **2,319.39** | |
 
 **Closure residual** (*calculated*) = **0.00 kg**, with the water line taken by difference, so that line is not itself a check. It can still be re-derived the other way round: the water entering (syrup 213.48, make-up 1,172.55 and caustic carrier 101.95, together 1,487.99) plus the water the reactions make (68.84, as in the table above) plus the 5.06 kg released when part of the acid lactonises is 1,561.89 kg, and taking out the 505.06 kg that leaves in the product gives **1,056.83 kg**, the by-difference line to the last digit shown. Both routes use the same inputs, so this checks the arithmetic, not the assumptions. Throughout both tables the displayed figures are rounded while the totals carry the unrounded values, so a column may not re-add exactly in the last digit.
 
-**The product split.** At 5 wt% lactone the tonne holds 444.94 kg of free acid, 50.00 kg of glucono-δ-lactone and 505.06 kg of water (*calculated*). The lactone stands for 55.06 kg of acid equivalent, which is why the assay of 500 kg as gluconic acid is met by only 494.94 kg of dissolved solids; the missing 5.06 kg is the water that lactonisation released, and it appears in the product's own water. A lactone-free product of the same assay would hold 500.00 kg of acid and 500.00 kg of water, and would need 5.06 kg more water removed upstream.
+**The product split.** At 5 wt% lactone the tonne holds 444.94 kg of free acid, 50.00 kg of glucono-δ-lactone and 505.06 kg of water (*calculated*). The lactone stands for 55.06 kg of acid equivalent, which is why the assay of 500 kg as gluconic acid is met by only 494.94 kg of dissolved solids; the missing 5.06 kg is the water that lactonisation released, and it appears in the product's own water.
+
+**Lactonisation does not move the evaporator duty.** A lactone-free product of the same assay would hold 500.00 kg of acid and 500.00 kg of water. In the 5 wt% lactone case, 55.06 kg of that acid has turned into 50.00 kg of lactone plus 5.06 kg of water *inside the product*, so the tonne holds 494.94 kg of solids and 505.06 kg of water — of which only 500.00 kg came from upstream (*calculated*). The water the plant has to take out ahead of the product is therefore **500.00 kg short of the broth water in both cases**, and the 5.06 kg row in the water table below cancels exactly against the extra 5.06 kg in the product water row. Lactone content matters for the assay, for the label and for the lactone–acid equilibrium the finishing step must hold, not for how much water is evaporated.
+
+**The unconverted syrup sugars need a separation, and this balance assumes one.** A DX 95.5 syrup brings 23.52 kg of non-glucose sugars per tonne of product (*calculated*). *A. niger*'s glucose oxidase does not convert them and they are not ionic, so the cation exchanger passes them with the acid, and nothing in the sourced flowsheet of (4) removes them. Left alone they would end up in the product, and the balance has to say which of the two cases it models:
+
+| Treatment of the 23.52 kg | Product composition per tonne | Water to remove | Food-grade release |
+| --- | --- | ---: | --- |
+| **Selected (ASSUMED): a separation rejects them to a waste liquor** | acid 444.94, lactone 50.00, water 505.06 | 1,056.83 kg | Reducing matter from this term 0; only the residual glucose of the batch remains, **OPEN** |
+| Variant: no separation, they stay in the liquor | acid 444.94, lactone 50.00, other sugars 23.52, water 481.54 | 1,080.35 kg | Reducing matter **2.35 wt% as D-glucose**, above the 2.0% limit of E 574 (7); the tonne would not release as food grade |
+
+The selected case is the one carried in the table above. The **ASSUMED** step is a polishing separation on the concentrated liquor — a chromatographic or membrane cut of the sugars from the gluconate — placed before the cation exchanger so that the sugars do not reach the product. No source read here names such a step on a gluconic acid plant, so the step itself is **OPEN**. A perfect split is **ASSUMED**: all 23.52 kg to waste, no gluconate lost with it. **OPEN**: which separation a plant actually uses, its sugar rejection, the gluconate it carries over (which would raise the glucose feed above 499.15 kg), and the water that leaves with the purge, which is inside the by-difference water line and whose share of it is not resolved here. The second route to the same release is a cleaner feed rather than a separation: at the fixed 499.15 kg of glucose, a syrup of **DX 96.2 or better** brings the non-glucose sugars to 20.0 kg or less and so under the 2.0% limit on its own (*calculated*), at a syrup cost this brief does not price. No source read here states which of the two the industry takes; this is a modelling choice, not evidence.
 
 **What the balance leaves out.** Air other than the oxygen consumed; the water and liquor held in the mycelium cake; the resin rinse and the dilution the exchange column adds; cleaning chemicals; carbon and resin make-up; residual glucose at the end of the batch (0.037% of the broth in a patent example, (5), col. 4 l. 10–11); and any keto-acid by-products. Each is **OPEN**.
 
@@ -175,11 +186,13 @@ The water inventory comes straight from the overall balance above, so it rests o
 | Added as make-up to reach the medium strength | 1,172.6 | difference between the medium water and the syrup water |
 | In with 50 wt% caustic | 102.0 | **ASSUMED** delivered strength; the 10 M solution used in (1), §2.1 would bring about 207 kg instead |
 | Made by neutralisation, respiration and growth, less urea hydrolysis | 68.8 | stoichiometry |
-| Made by lactonisation in the product | 5.1 | at 5 wt% lactone |
-| Leaves in the product | −505.1 | 1 t at 50 wt% |
-| **To remove, or to leave with the cake, effluent and rinses** | **1,056.8** | |
+| Made by lactonisation in the product | 5.1 | at 5 wt% lactone; **cancels against the next row**, see below |
+| Leaves in the product | −505.1 | 1 t at 50 wt%, i.e. 500.0 kg of upstream water plus the 5.1 kg the lactone released |
+| **To remove, or to leave with the cake, the sugar purge, effluent and rinses** | **1,056.8** | |
 
-**The evaporator's share of that 1,056.8 kg is not yet fixed.** Water leaving with the mycelium cake and with the spent liquor reduces it; the dilution the ion-exchange column adds, which must then be taken out again, increases it. Both are **OPEN**, so the figure below is an illustration of the duty's size, not a bound in either direction.
+**The two lactone rows cancel.** The 5.1 kg made by lactonisation is also part of the 505.1 kg leaving in the product, so the net draw on the upstream water is 500.0 kg, the same as for a lactone-free product of the same assay (*calculated*). The lactone content therefore sets the product's composition, not the water the plant must remove.
+
+**The evaporator's share of that 1,056.8 kg is not yet fixed.** Water leaving with the mycelium cake, with the assumed sugar purge and with the spent liquor reduces it; the dilution the ion-exchange column adds, which must then be taken out again, increases it. All are **OPEN**, so the figure below is an illustration of the duty's size, not a bound in either direction.
 
 Steam, on a **boiler-heat** basis throughout. Saturated steam at 6 bar absolute carries 2,756.3 kJ/kg and feedwater at 80 °C 335.5 kJ/kg, so the boiler supplies **2,420.8 kJ per kg of steam** (*calculated* with `chemicals` 1.5.2, module `iapws`, function `iapws95_properties`, i.e. the IAPWS-95 formulation of Wagner and Pruß 2002 — not read here) (10). Steam per kg of water evaporated is **ASSUMED**.
 
@@ -221,7 +234,7 @@ Neutralisation of 2.549 kmol of acid with caustic adds its own heat of neutralis
 | `lci/open/chemicals-organics-b3.yaml` | `gluconic-acid-fermentation-glucose`, a Tier-0 estimate whose reference product is, like this brief's, the acid counted in a 50 wt% solution, with an **ASSUMED** 0.90 kg/kg yield on glucose and oxygen from air | Same product basis as this brief. Its yield is a *mass* ratio against a mass maximum of 1.089 kg/kg; the reference case here is a *molar* yield of 0.92, which is 1.00 kg acid per kg glucose (*calculated*), so the two differ by about 11%. A process entry would replace the estimate |
 | `lci/open/coverage/candidates.yaml` | rank 889, `gluconic-acid`, 0.15 Mt/a and 2.5 kg CO₂e/kg, both **ASSUMED**, `covered_by` the Tier-0 activity | The volume assumption is of the same order as the projection in (2) but is not sourced there |
 | Glucose feed | [#729](https://github.com/ChemE-as-Code/process-library/issues/729) (glucose syrup and crystalline dextrose, discovery brief only) and the Tier-0 `glucose-corn-wet-milling` in `lci/open/chemicals-feeds-c1.yaml` | The syrup is **far more concentrated than the medium**, not less: 67.8 wt% glucose at 71% DS and DX 95.5, against about 26.5 wt% in the medium, so the plant dilutes the syrup about 2.6-fold. Per tonne of product that is 736.2 kg of syrup plus 1,172.6 kg of make-up water (*calculated*, see the overall balance). Link the feed **per kg of glucose**, as #729 recommends, and carry the dilution water on this plant's side of the fence |
-| Non-glucose sugars in the syrup | 4.5% of the syrup's dry substance at DX 95.5 (#729) | 23.5 kg per tonne of product, i.e. 4.2% of the gluconate made (*calculated*). Glucose oxidase does not convert them, so they stay in the liquor, load the exchange column and leave in the effluent. A higher-DX feed would shrink this term; the trade-off against syrup cost is **OPEN** |
+| Non-glucose sugars in the syrup | 4.5% of the syrup's dry substance at DX 95.5 (#729) | 23.5 kg per tonne of product, i.e. 4.2% of the gluconate made (*calculated*). Glucose oxidase does not convert them and they are not ionic, so they travel with the acid through the exchange column unless a separation takes them out. The balance **ASSUMES** such a separation and sends all 23.5 kg to a waste liquor; without it the product's reducing matter would be 2.35 wt% as D-glucose, above the 2.0% limit of E 574. A feed of DX 96.2 or better reaches the limit without the separation; the trade-off against syrup cost is **OPEN** |
 | Caustic soda | `chlor-alkali-1` | 101.95 kg of 100% NaOH per tonne of product |
 | Sulfuric acid | `sulfuric-acid-1` | Regenerant; the excess factor is **OPEN** |
 | Neighbouring fermentations | [#923](https://github.com/ChemE-as-Code/process-library/issues/923) citric acid and [#713](https://github.com/ChemE-as-Code/process-library/issues/713) xanthan gum briefs; `l-lysine-1`, `lactic-acid-1`, `penicillin-g-1` | #923 shares the organism, the aerobic fermenter, the carbon and ion-exchange polishing steps,; its medium preparation and mycelium handling should be reused. The #923 brief records that the same producer's Pernhofen installation also makes gluconate; the report it cites for that was not read here |
@@ -234,20 +247,21 @@ Neutralisation of 2.549 kmol of acid with caustic adds its own heat of neutralis
 1. The split of the 8% non-product glucose at plant scale. This brief fixes the biomass term from the medium nitrogen (2.14 kg/t) and puts the rest on respiration; a measured carbon balance would show how much is really keto-acid by-product and residual sugar.
 2. Broth concentration in wt% at a plant, against the 26 wt% this balance derives, and the water held in the mycelium cake, the washes and the resin rinse. Each tonne of water the fermenter does not carry is about 1 GJ of boiler heat off the evaporator at three effects.
 3. The regenerant excess factor, rinse volume and first-cut recovery at plant scale, and what happens to the sodium-bearing off-cuts.
-4. Whether the sold 5% lactone content is of the solution or of the dissolved acid, and the crystallisation or evaporation conditions that set it.
-5. Which acidification step today's producers actually use — ion exchange, electrodialysis or another — and at what scale.
+4. How producers keep the unconverted syrup sugars out of the product: the separation this brief assumes (and its sugar rejection and gluconate carry-over), a higher-DX feed, or something else. The 23.5 kg/t at DX 95.5 is 2.35 wt% of the tonne, above the 2.0% reducing-matter limit of E 574, so one of them is needed.
+5. Whether the sold 5% lactone content is of the solution or of the dissolved acid, and the crystallisation or evaporation conditions that set it.
+6. Which acidification step today's producers actually use — ion exchange, electrodialysis or another — and at what scale.
 
 **Tier 2 — equipment, utilities and emissions**
 
-6. Industrial working volume, aeration rate, vessel pressure, agitator power and k_La for the 200 m³ class of vessel.
-7. Measured heat of reaction in aqueous phase and the fermenter cooling duty, against the estimate above.
-8. Sterilisation and evaporation duties, the number of effects, and whether a second concentration follows the exchanger.
-9. Off-gas composition and flow, condensate load, and the organic and sulfate load of the combined effluent.
-10. A reference plant capacity and annual operating hours, without which no kWh/t or kg/t conversion in this brief can be checked against a plant.
+7. Industrial working volume, aeration rate, vessel pressure, agitator power and k_La for the 200 m³ class of vessel.
+8. Measured heat of reaction in aqueous phase and the fermenter cooling duty, against the estimate above.
+9. Sterilisation and evaporation duties, the number of effects, and whether a second concentration follows the exchanger.
+10. Off-gas composition and flow, condensate load, and the organic and sulfate load of the combined effluent.
+11. A reference plant capacity and annual operating hours, without which no kWh/t or kg/t conversion in this brief can be checked against a plant.
 
 ## Next bounded deliverable
 
-A reference-case data sheet for the fermentation section alone: working volume, batch schedule, air rate, oxygen transfer and cooling duty for a 200 m³ vessel, with every value sourced or declared ASSUMED, as the input to a `process.yaml` draft. The recovery train should follow only once the questions in Tier 1 items 2 and 3 are answered, because the water and salt loads dominate the inventory and currently rest on an assumed medium strength rather than a plant measurement.
+A reference-case data sheet for the fermentation section alone: working volume, batch schedule, air rate, oxygen transfer and cooling duty for a 200 m³ vessel, with every value sourced or declared ASSUMED, as the input to a `process.yaml` draft. The recovery train should follow only once the questions in Tier 1 items 2, 3 and 4 are answered, because the water and salt loads dominate the inventory and currently rest on an assumed medium strength rather than a plant measurement.
 
 ## Source register
 
