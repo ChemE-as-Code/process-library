@@ -126,8 +126,10 @@ inventory (NaOH 50 wt%, 2.4 kg/kg in all).
 
 **D-017 LCI.** Cradle-to-gate per kg thiamine chloride hydrochloride at the plant gate, economic allocation to the methanol (D-014). Linked to library
 producers: acrylonitrile-1, ammonia-1, chlor-alkali-1 (chlorine, caustic soda 50 wt%), acetic-acid-1, ethanol-1, hydrogen-peroxide-1,
-hydrogen-chloride-1 (33 wt% acid); steam and tempered hot water as heat delivered; the salt cake to inert-waste-landfill; the CO2 vent a fossil
-emission. Gaps: methyl formate, sodium methoxide, 2-chloroaniline, acetamidine hydrochloride, 3-pentanone, butanol, acetylbutyrolactone, ethyl acetate,
+hydrogen-chloride-1 (33 wt% acid) and sodium-methoxide-1 (30 wt% solution in methanol, by solution mass).
+The Atlas build links `feed:NAOMEF` even though the standalone `lca/gaps.csv` lists sodium methoxide as a gap.
+Steam and tempered hot water count as heat delivered, the salt cake goes to inert-waste-landfill and the CO2 vent counts as a fossil
+emission. Gaps: methyl formate, 2-chloroaniline, acetamidine hydrochloride, 3-pentanone, butanol, acetylbutyrolactone, ethyl acetate,
 carbon disulfide, anhydrous HCl, the scrubber and incineration. See `lca/README.md`. The product key `product:THCL` is the link for cocarboxylase-1.
 
 **D-018 Structure of the energy streams.** One utility stream per step that uses it (not per block): MP steam on the columns, evaporators, dryer and hot
@@ -136,11 +138,11 @@ whose reaction heat is unknown carry no cooling stream.
 
 **D-019 Screening chain: a footprint with its gaps and range (2026-12-10).** The library's own LCA (`lca/results.md`) keeps no total while gaps remain
 (ADR 0029). A screening footprint, labelled as such, is built in a scratch copy by `scripts/lca_chain.py` and written to `lca/screening/` (the pattern of
-tris-1): the eight library producers of D-017 are linked as datasets and, recursively, what their own `lca/mappings.yaml` link (propylene-pdh-1,
+tris-1): the original eight feed links of D-017 are linked as datasets and, recursively, what their own `lca/mappings.yaml` link (propylene-pdh-1,
 sulfuric-acid-1, sulfur-recovery-1, methanol-1, ethylene-1, hydrogen-1, nitric-acid-1, formaldehyde-1, acetylene-1, asu-1, 1-4-butanediol-1; a link back
 to a dataset on the path is a cycle and stays a gap); their unlinked utilities get open factors of their kind (electricity of China, Ember 2025,
 0.528 kg CO2e/kWh; gas-boiler steam, DESNZ 2026 / 0.9; natural gas upstream only where the dataset carries its combustion CO2; process water and
-wastewater, DESNZ). The ten purchased chemicals no library process makes get stoichiometric Tier 0 proxies (core's tier defaults after Hischier et al. 2005:
+wastewater, DESNZ). The ten purchased chemicals in this separate screening calculation get stoichiometric Tier 0 proxies (core's tier defaults after Hischier et al. 2005:
 95 % yield per step, 0.3333 kWh electricity and 0.5556 kWh heat per kg and step, ASSUMED), whose reactants link to the library copies (acetonitrile as
 acrylonitrile-1's by-product, benzene as ethylene-1's pyrolysis gasoline, anhydrous HCl as the HCl of hydrogen-chloride-1's acid, 1,4-butanediol for
 the butyrolactone) or to open factors (carbon monoxide as tris-1's syngas estimate); 1-butanol takes the published ESIG/OSPA oxo-alcohol eco-profile

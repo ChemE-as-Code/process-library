@@ -20,3 +20,4 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2026-10-28 | equipment/equipment-list.yaml, piping/line-list.yaml, process/flowsheet.yaml | 16 items of the PFD with duty notes; SP101 link removed (a line branch); line list stays empty until P&IDs | Case scope step 5 |
 | 2026-10-28 | process/materials.yaml, reactions.yaml, flowsheet.yaml, simulation.yaml, design-basis.yaml, BFD.xml, PFD.xml, scripts/balance.py | Design basis, 11 components, 6 reactions, 4-block / 17-step PFD with 29 material and 19 energy streams and four recycles, balance script; every block and step balance closes | Case scope steps 1-3 (D-001..D-011) |
 | 2026-10-28 | all | Scaffold from cheme init and the process template | Start of formic-acid-1 |
+| 2026-12-29 | LCI | Link the 30 wt% solution to sodium-methoxide-1 | Matching solution mass basis (#1737) |
