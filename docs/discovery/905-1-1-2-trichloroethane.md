@@ -87,26 +87,31 @@ finished monomer. Revisit B if an open selectivity is found.
 ## Process of the reference case
 
 ```text
- EDC ---------> [1 Chlorinator, 118 C ] --gas--> [2 Condenser] --> [3 Absorber, ] --> HCl gas
- chlorine ----> [  343 kPa(a)         ]              |             [ 112-TCA    ]     to recovery
- ethylene ----> [                     ] <--- EDC ----+                   |
-     ^                    |                                              |
-     |                    | liquid, 18 wt% 112-TCA                       |
-     |                    v                                              |
-     +---- EDC ---- [4 EDC column] <------- (via degassing) -------------+
-                          |
-                          v
-                   [5 Product column] --> 112-TCA --> [6 Storage]
-                          |
-                          v
-              tetra- and pentachloroethane --> incineration
+             +------------ EDC + 112-TCA ---- [3b Separation drum] <--- EDC + 112-TCA ---+
+             |                                                                           |
+             v                                                                           |
+ EDC ----> [1 Chlorinator ] ---- gas ----> [2 Condenser] ---- gas ----> [3a Absorber] ---+
+ Cl2 ----> [  118 C       ] <--- EDC ---- [            ]                   ^      |
+ C2H4 ---> [  343 kPa(a)  ]                                                |      +--> HCl gas
+             ^          |                                                  |           to recovery
+             |          | liquid, 18 wt% 112-TCA                           |
+             |          v                                                  |
+             +- EDC - [4 EDC column] ---- crude 112-TCA (bottoms) ---------+
+                                                 |
+                                                 v
+                                        [5 Product column] --> 112-TCA --> [6 Storage]
+                                                 |
+                                                 v
+                                  tetra- and pentachloroethane --> incineration
 ```
 
 1. **Chlorinator.** About 118 °C (245 °F) and 343 kPa(a) (35 psig) in a nickel-clad vessel, with chlorine, EDC and ethylene fed near the bottom [5, 4:48-65]. The liquid stays rich in EDC, because
    112-TCA reacts on to heavier compounds. Ethylene uses up the last chlorine and keeps the rate up [5, 3:9-24 and 5:71-6:2].
 2. **Condenser.** Cools the gas to 54 to 77 °C and returns most of the EDC [5, 5:26-30]. The gas left holds 89.1 mol% hydrogen chloride, 7.3 % EDC, 3.2 % ethylene and 0.4 % ethane [5, 5:36-41].
-3. **Absorber.** 112-TCA takes up the remaining EDC [5, 4:8-14]. Conditions are OPEN.
-4. **EDC column.** Returns 5.25 kg EDC per kg of product (12 600 against 2400 lb/h) [5, 5:10-20]. Pressure, reflux and duty are OPEN.
+3. **Absorber loop.** Crude 112-TCA **from the bottom of the EDC column** takes up almost all of the remaining EDC [5, 4:7-13 and 4:37-40]. Hydrogen chloride and the other gases leave at the top
+   [5, 4:40-42]. The liquid, EDC with the absorbent, gives off most of its dissolved hydrogen chloride in a separation drum and then returns **to the chlorinator**, not to the EDC column
+   [5, 4:42-44 and drawing]. The source gives no flow for this loop: **OPEN**, as are its conditions. That the gas from the drum joins the hydrogen chloride stream is ASSUMED.
+4. **EDC column.** Its bottoms feed both the product column and the absorber. Overhead it returns 5.25 kg EDC per kg of product (12 600 against 2400 lb/h) [5, 5:10-20]. Pressure, reflux and duty are OPEN.
 5. **Product column.** 112-TCA overhead, tetra- and pentachloroethane at the bottom [5, 4:29-36].
 6. **Storage.** ASSUMED: closed tank, vent to the thermal oxidiser.
 
@@ -123,7 +128,7 @@ the iron left in its distilled product is OPEN.
 |---|---|
 | **Feeds** | EDC, dry chlorine gas, polymer-grade ethylene, utilities |
 | **Reactor** | Step 1 at 118 °C and 343 kPa(a) |
-| **Hydrogen chloride** | Steps 2 and 3 inside. The gas leaves at the gate for recovery, after removal of organics (ASSUMED: carbon bed or similar) |
+| **Hydrogen chloride** | Steps 2 and 3 inside, with the 112-TCA loop from the EDC column through the absorber to the reactor. The gas leaves at the gate for recovery, after removal of organics (ASSUMED: carbon bed or similar) |
 | **Drying and columns** | No drying (see above). EDC column and product column inside |
 | **Product** | 112-TCA, at least 99.75 %, at the storage outlet |
 | **Heavy ends** | Tetra- and pentachloroethane, to incineration with acid recovery |
@@ -147,10 +152,17 @@ R4   C2H2Cl4 +   Cl2 -> C2HCl5  +   HCl      side
 ideal, R1 only:  EDC 741.8 + chlorine 531.5 = 112-TCA 1000.0 + HCl 273.3 kg
 ```
 
-**Selectivity.** The reactor liquid holds 18.0 wt% 112-TCA, 1.06 % tetra- and 0.02 % pentachloroethane [5, 5:1-6]. In moles this is **95.5 % 112-TCA**, 4.5 % tetra- and 0.07 %
-pentachloroethane of the products formed (*calculated*).
+**Selectivity: an ASSUMED screening approximation.** The source states no selectivity. This brief **assumes** that the products form in the same proportion as they stand in the reactor liquid: 18.0 wt% 112-TCA, 1.06 %
+tetra- and 0.02 % pentachloroethane [5, 5:1-6]. In moles that is **95.5 % 112-TCA**, 4.5 % tetra- and 0.07 % pentachloroethane (*calculated*).
+
+- The composition is a "typical" one, and it is a stock in the reactor, not a measured production rate.
+- The two ratios are equal at steady state only if the recycles return the products in that same proportion. The absorber loop, drawn from the bottoms, nearly does. The EDC recycle returns some 112-TCA and
+  hardly any heavier compounds. At its upper value of about 126 lb/h (see below) the result would be 95.3 % (*calculated*).
+- Every figure below that rests on the 95.5 %, including the hydrogen chloride and heavy ends, is therefore a **screening estimate**.
 
 **Ethylene.** The example feeds 0.223 mol per mol chlorine. The off-gas carries 3.16 mol ethylene per 89.11 mol hydrogen chloride, so 0.195 mol per mol chlorine reacts (*calculated* from [5, 4:60-66 and 5:36-41]).
+
+**Balance on the assumed selectivity of 95.5 %** (*calculated*)
 
 | In | kg/t | Out | kg/t |
 |---|---:|---|---:|
@@ -162,7 +174,7 @@ pentachloroethane of the products formed (*calculated*).
 | **Total** | **1367.7** | **Total** | **1367.7** |
 | | | **Residual, in − out** | **0.0** |
 
-The table closes **by construction**, because the feeds follow from the products by atom balance. It does not prove the yield. It leaves out the 2 mol% ethane in the ethylene
+The table closes **by construction**, because the feeds follow from the assumed products by atom balance. It does not prove the selectivity or the yield. The absorber loop and the EDC recycle are internal and do not appear. It leaves out the 2 mol% ethane in the ethylene
 and all losses from vents, columns and leaks, which are **OPEN, not zero**.
 
 **Checks against the example's own flows** [5, 4:60-66 and 5:18-20]
@@ -171,13 +183,18 @@ and all losses from vents, columns and leaks, which are **OPEN, not zero**.
 |---|---:|---:|---:|
 | EDC per chlorine, mol/mol | 0.575 | 0.580 | −0.8 % |
 | Hydrogen chloride from the feeds and from the products, lbmol/h | 21.07 (products) | 20.94 (feeds) | +0.6 % |
-| 112-TCA from the feeds, lbmol/h | 19.23 | 17.99 recovered | **−6.4 %** |
+| 112-TCA from the feeds at 95.5 %, lbmol/h | 19.23 | 17.99 recovered | **−6.4 %** |
 
-- **The gap of 6.4 % is OPEN.** The example also contradicts itself: 15 377 lb/h of liquid with 18.0 % 112-TCA carry 2768 lb/h, but only about 2400 lb/h are recovered, and the EDC recycle holds less than about 126 lb/h.
-- **Use a range.** Dividing the example's feeds by its recovered product gives 622 kg EDC, 768 kg chlorine and 68 kg ethylene per t. Take 580 to 622, 723 to 768 and 64 to 68 kg/t as the two cases. The
+- **The liquid and product flows do not contradict each other.** 15 377 lb/h of liquid with 18.0 % 112-TCA carry 2768 lb/h to the EDC column, against about 2400 lb/h of product [5, 4:72 and 5:1-20]. The difference,
+  about 368 lb/h, goes to the two recycles and any losses. The EDC recycle holds usually less than about 1 %, so up to about 126 lb/h [5, 5:14-17]. The other 242 lb/h or more can be absorbent on its way back
+  to the reactor. The source does not quantify that loop, so this is a **possible reading, not a measured flow**. The 2768 lb/h is a gross flow and must not be read as production.
+- **The gap of 6.4 % is a separate matter and stays OPEN.** It compares the feeds with the product across the whole unit, and an internal loop cannot explain it. Possible causes are the assumed selectivity, 112-TCA lost
+  with the heavy ends or vents, and the rounded flows ("about", "approximately"). More heavy ends alone fit poorly: at a selectivity of 89.3 %, which would close the gap with tetrachloroethane, the reactions would need about 5 % more chlorine
+  than was fed (*calculated*).
+- **Use a range.** Dividing the example's feeds by its recovered product gives 622 kg EDC, 768 kg chlorine and 68 kg ethylene per t. Take 580 to 622, 723 to 768 and 64 to 68 kg/t as two cases, the first on the assumed selectivity. The
   real use of a plant may lie outside them.
 
-**Where the chlorine goes** (*calculated*, kg Cl per t)
+**Where the chlorine goes**, on the assumed selectivity (*calculated*, kg Cl per t)
 
 | In | | Out | |
 |---|---:|---|---:|
@@ -217,7 +234,7 @@ waste in the US, code U227 [1, p. 39]. OPEN: exposure limits, chlorine release, 
 
 ## Library links
 
-Capacity is not set. For scale, the last column uses the 8.7 kt/a of the example [5] and the lower case of the balance, *calculated*.
+Capacity is not set. For scale, the last column uses the 8.7 kt/a of the example [5] and the case with the assumed selectivity, *calculated*.
 
 | Entry | Link | At 8.7 kt/a |
 |---|---|---:|
@@ -237,14 +254,14 @@ The registry has `1-1-2-trichloroethane`. `lci/mappings.yaml` has no entry for i
 **For a person to decide**
 
 1. Is a separate entry worth building? The alternative is a merchant case inside `vinylidene-chloride-1`, which has the same first step.
-2. If yes, a purpose-made unit (route A) or recovery from heavy ends (route R)? A has the purified product and a full balance. R has the commercial example, matches how the compound arises today and uses a
+2. If yes, a purpose-made unit (route A) or recovery from heavy ends (route R)? A has the purified product and a screening balance on an assumed selectivity. R has the commercial example, matches how the compound arises today and uses a
    stream the library burns.
 3. How are 112-TCA and hydrogen chloride allocated?
 
 **Data to find**
 
 4. Any plant that makes 112-TCA on purpose, with route and capacity, above all outside the US.
-5. The cause of the 6.4 % gap in the example, and plant losses.
+5. A measured selectivity for route A, the flow of the absorber loop, the cause of the 6.4 % gap in the example, and plant losses.
 6. A yield for route B.
 7. Purification of the 76.5 mol% cut of route R.
 8. Steam, power and cooling; vapour-liquid equilibria for EDC, 112-TCA and the tetrachloroethanes; kinetics of R1 to R4 with oxygen and iron.
@@ -263,7 +280,7 @@ the printed ones. EPA documents and the CDR data are US government works. The te
 | 2 | US EPA (2026), [2024 Chemical Data Reporting, public data files](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip) | Rows of the compounds named; national bands, manufacturing and industrial-use files |
 | 3 | US EPA (June 2025), [Risk evaluation for 1,1-dichloroethane](https://www.epa.gov/system/files/documents/2025-06/01.-1-1-dichloroethane-.-risk-evaluation-.-public-release-.-hero-.-june-2025.pdf) | In part: pp. 47 and 54 |
 | 4 | [US 5,382,727](https://patentimages.storage.googleapis.com/pdfs/US5382727.pdf), Concurrent production of trichloroethane isomers, PPG, 1995 | Columns 1-2 |
-| 5 | [US 3,344,197](https://patentimages.storage.googleapis.com/pdfs/US3344197.pdf), Production of 1,1,2-trichloroethane from 1,2-dichloroethane and chlorine, Pittsburgh Plate Glass, 1967 | In full; the tables on the page image |
+| 5 | [US 3,344,197](https://patentimages.storage.googleapis.com/pdfs/US3344197.pdf), Production of 1,1,2-trichloroethane from 1,2-dichloroethane and chlorine, Pittsburgh Plate Glass, 1967 | In full; the tables, column 4 and the drawing on the page images |
 | 6 | [Commission Regulation (EC) No 552/2009](https://www.legislation.gov.uk/eur/2009/552/annex), Annex XVII of REACH | Entries 32 to 38 |
 | 7 | [US 3,919,337](https://patentimages.storage.googleapis.com/pdfs/US3919337.pdf), Preparation of 1,1,2-trichloroethane, Diamond Shamrock, 1975 | In full |
 | 8 | [US 2,174,737](https://patentimages.storage.googleapis.com/pdfs/US2174737.pdf), Preparation of 1,1,2-trichloroethane, Dow, 1939 | Page 1 and top of page 2 |
