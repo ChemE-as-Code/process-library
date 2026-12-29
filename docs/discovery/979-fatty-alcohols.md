@@ -195,16 +195,24 @@ at 39.7 bar and 60 °C. The discharge pressure is **ASSUMED** equal to the fresh
 **220 kWh/t** at 75% efficiency (**ASSUMED**). The stand-in's 450 kWh/t for the whole plant is of the
 same order.
 
-**Heat.** Two evaporation duties set a floor, using heats of vaporisation at 25 °C from [11]:
+**Heat.** This is an illustrative estimate of two gross evaporation duties, using heats of vaporisation
+at 25 °C from [11]. It is not a steam demand:
 
 | Duty | Arithmetic | MJ/t |
 | --- | --- | ---: |
 | Dry methanol vapour to esterification (line 21) | 200 × 5.177/96.6 × 37.6 | 403 |
 | Alcohol evaporated once in the vacuum column | 3.918 × 91.9 + 1.259 × 105.4 | 493 |
-| **Sum** | | **896** |
+| **Sum, gross and illustrative** | | **896** |
 
-The stand-in's 1.5 MWh/t is 5,400 MJ/t, about six times this floor. The floor leaves out reflux, both
-methanol columns, feed heating and all losses, so it neither confirms nor rejects that value. Actual
+The 896 MJ/t is not a lower bound on external heating, for two reasons:
+
+- The heats of vaporisation are for 25 °C, not for the temperatures at which the plant evaporates these
+  streams. They generally fall as temperature rises.
+- The sources do not specify heat recovery. Heat from condensing vapours, hot product streams or the
+  reaction could supply part of these duties.
+
+The estimate also leaves out reflux, both methanol columns, feed heating and all losses, which would add
+to the demand. It therefore neither confirms nor rejects the stand-in's 1.5 MWh/t (5,400 MJ/t). Actual
 steam demand is **OPEN**.
 
 **Reaction heat** is about 0.4 GJ/t released overall, from −76.4 kJ/mol for C12 and −77.6 kJ/mol for
@@ -224,7 +232,7 @@ patent shows 9 °C (205 to 214 °C). Do not size the reactor or heat exchange fr
 
 1. **Plant evidence:** the route and current output of a named methyl ester plant, including whether the
    Batam expansion was built.
-2. **Energy:** measured steam and electricity for a 41 bar plant.
+2. **Energy:** measured steam and electricity for a 41 bar plant, and its heat recovery.
 3. **Specification:** total alcohol, alkane and aldehyde limits for the chosen grade.
 4. **Yield:** Table 1 of [1] is an approximate design case, not plant data. It needs a second source.
 5. **Catalyst:** life, consumption and disposal, and hydrogen purge.
