@@ -7,6 +7,7 @@
 
 - **Scale is shown.** In 1991, 23 plants with 1.8 million t/a in total ran the liquid-phase process of Institut Français du Pétrole (IFP) (1).
 - **Feed use is the same as in `cyclohexane-1`.** Benzene agrees within 0.1% and hydrogen within about 1%. The differences are in steam, compression and catalyst.
+- **Steam is compared gross only.** This case raises 0.55 kWh per kg, `cyclohexane-1` 0.66. After its own LP steam use, `cyclohexane-1` exports 0.61 net. The net export of this case is **OPEN** until the stabiliser duty is known ([details](#gross-and-net-steam)).
 - **The patent example does not carry over directly.** At its 200 °C and 40 kg/cm², our estimate needs 43% excess hydrogen to carry the product out as vapour. The example uses 30% ([details](#hydrogen-excess-and-temperature)).
 
 No process ID is selected or reserved. Calculation maturity and review are both **not assessed**. This is an unreviewed discovery brief, not a design.
@@ -85,13 +86,15 @@ This outline is our own arrangement of the steps in (5). Steam levels are set [b
 | Gas phase | Developed by Arco, DSM, Toray, Houdry and UOP (6, col. 1). Capacity by plant is **OPEN** | About 30 bar (6). Heat removed by steam raising or recycled cyclohexane (10) | Covered by `cyclohexane-1` |
 | Recovery from petroleum fractions | Operated by Humble Oil, Shell and Atlantic Richfield (6, col. 1). Capacity is **OPEN** | Distillation alone gave 85% purity, and nearly 98% with isomerisation of methylcyclopentane (6, col. 1) | [Compared below](#petroleum-route) |
 
-- **US plants in 1993** held 30–100 million gallons a year each (10, Table 5-3), or about 88,000–293,000 t/a (*calculated* at 0.774 kg/L). The report does not say which route each plant used.
+- **US plants in 1993** held 30–100 million gallons a year each (10, Table 5-3), or about 88,000–293,000 t/a (*calculated* with 3.785 L per US gallon and 0.774 kg/L, the density of liquid cyclohexane at 25 °C (16)). The report does not say which route each plant used.
 - **European capacity** was 1.372 million t/a in 2013 (11, p. 189), not split by route.
 - **Benzene hydrogenation dominates.** It supplied about 80–85% in the 1980s (6, col. 1). A producer now calls the petroleum share small and of lower purity (12).
 
 ## Mass balance per tonne
 
-**Reaction:** C₆H₆ + 3 H₂ → C₆H₁₂. One tonne of pure cyclohexane needs 928.1 kg of benzene and 71.9 kg of hydrogen.
+**Reaction:** C₆H₆ + 3 H₂ → C₆H₁₂. One tonne of pure cyclohexane needs 928.1 kg of benzene and 71.9 kg of hydrogen (*calculated*: 1,000 / 84.159 = 11.882 kmol, times 78.112 and 3 × 2.0159).
+
+**Molar masses, kg/kmol:** benzene 78.112, hydrogen 2.0159, cyclohexane and methylcyclopentane 84.159, toluene 92.138, methylcyclohexane 98.186 and nitrogen 28.013, all as in `cyclohexane-1` (17); n-hexane 86.175 (16). The carbon balance uses 12.011 for carbon.
 
 ### Assumptions
 
@@ -107,7 +110,7 @@ This outline is our own arrangement of the steps in (5). Steam levels are set [b
 | Purge | 4% of the separator gas | **ASSUMED**, equal to `cyclohexane-1` |
 | Stabiliser | One flash at 40 °C and 3.2 bar | **ASSUMED**; stands in for a column |
 
-Phase equilibrium uses the Peng-Robinson equation (`thermo` 0.6.1) with all interaction parameters at zero. It has not been checked against data for hydrogen in cyclohexane, so the purge and light ends are rough.
+Phase equilibrium uses the Peng-Robinson equation (16) with all interaction parameters at zero. It has not been checked against data for hydrogen in cyclohexane, so the purge and light ends are rough.
 
 ### Screening case
 
@@ -151,7 +154,7 @@ These rows are per tonne of contained cyclohexane, without impurities.
 
 ## Hydrogen excess and temperature
 
-The product leaves the slurry reactor as vapour, so gas must carry it out. The excess needed at least (*calculated*, same model):
+The product leaves the slurry reactor as vapour, so gas must carry it out. The excess needed at least (*calculated*, same model, for pure hydrogen and complete conversion):
 
 | Pressure | 200 °C | 210 °C | 220 °C |
 | --- | ---: | ---: | ---: |
@@ -173,37 +176,79 @@ The finishing reactor heats up as it converts the remaining benzene (*calculated
 
 ## Heat of reaction and steam
 
-**Reaction heat: 205.3 kJ/mol at 25 °C as gas, or 2.44 GJ per tonne** (*calculated* with the formation enthalpies of `cyclohexane-1`).
+**Reaction heat: 205.3 kJ/mol at 25 °C as gas, or 2.44 GJ per tonne.** *Calculated* from the gas formation enthalpies in `cyclohexane-1` (17): benzene +83.18, cyclohexane −122.08 and hydrogen 0 kJ/mol. Then 205.26 / 84.159 = 2.439 GJ/t.
 
-| Heat, per tonne | GJ | Level | Use |
+| Heat, per tonne | GJ | Level | Possible use |
 | --- | ---: | --- | --- |
-| Slurry reactor | 1.70 | 210 °C | Steam up to 10 bar (180 °C), leaving 30 K for heat transfer |
-| Effluent, from 224 to 169 °C | 0.30 | Condensing from 201 °C | Steam at 6 bar (159 °C), with a 10 K approach |
+| Slurry reactor | 1.70 | 210 °C | Steam up to 10 bar (180 °C) |
+| Effluent, from 224 to 169 °C | 0.29 | Condensing from 201 °C | Steam at 6 bar (159 °C) |
 | Effluent, from 169 to 40 °C | 0.45 | Below 169 °C | Cooling water, or benzene preheating |
 | **Total** | **2.45** | | |
 
-- **Steam: 0.55 kWh per kg of product**, of which 0.47 at up to 10 bar.
-- **Preheating the benzene to 150 °C** with the effluent moves 0.19 GJ/t into the slurry reactor and raises steam to 0.61 kWh/kg.
-- **Losses, blowdown and stabiliser heat are not included** and are **OPEN**.
-- **Power: 16.4 kWh/t** (*calculated*): 13.5 for hydrogen make-up from 28.5 to 40.2 bar, 1.1 for recycle, 1.8 for the benzene pump. Efficiencies are **ASSUMED** as in `cyclohexane-1`. The slurry pump is **OPEN**.
+### How the duties are calculated
+
+All duties are *calculated* per tonne of product for the [screening case](#screening-case). They are enthalpy differences between streams, not a sum of separate reaction, latent and sensible heats.
+
+- **Enthalpy of a stream:** formation enthalpy at 25 °C, plus ideal-gas heat to its temperature, plus the Peng-Robinson departure for its phase and pressure. The first two come from (16) and (17). Heats of vaporisation are therefore inside the duties.
+- **Slurry reactor:** enthalpy of the benzene, make-up and recycle gas, minus that of the vapour leaving at 210 °C with 98.5% of the benzene converted. All feeds enter at 40 °C and reactor pressure, with the benzene liquid. The reaction heat thus first warms the feeds and evaporates the product; 1.70 GJ is what is left for steam.
+- **Finishing reactor:** adiabatic, so its heat leaves with the effluent at 224 °C.
+- **Effluent:** the whole stream, product and gas, cooled at 40 kg/cm² from 224 to 169 °C and then to 40 °C.
+- **Check:** the total should be close to the reaction heat, because feeds and products are both at 40 °C. The 1,002.2 kg of cyclohexane formed gives 2.44 GJ against 2.45 GJ, within 0.1% before rounding. The rows of the table add to 2.44 only because each is rounded.
+
+### Heat-recovery assumptions
+
+| Item | Value | Basis |
+| --- | --- | --- |
+| Feed temperature | 40 °C | Hydrogen as delivered by `hydrogen-1`; **ASSUMED** for benzene, equal to `cyclohexane-1` (17, D-003); recycle at separator temperature |
+| Compression heat | Not credited | **ASSUMED**. With it the slurry duty would be 1.75 GJ, or 0.016 kWh/kg more steam (*calculated*) |
+| Steam from the slurry cooler | 10 bar, 30 K below the slurry | **ASSUMED**. The heat-transfer area is **OPEN** |
+| Steam from the effluent | 6 bar, 10 K approach at the cold end | **ASSUMED**, the level and approach of `cyclohexane-1` (17, D-008) |
+| Saturation temperatures | 179.9 °C at 10 bar, 158.8 °C at 6 bar | IAPWS-95 steam equation (16); pressures absolute |
+| Benzene preheating | From 40 to 150 °C, against the effluent below 169 °C | **ASSUMED** |
+| Heat losses, blowdown, pressure drop | None | **ASSUMED**; real values are **OPEN** |
+
+Steam is counted as the heat passed to the water, at 1 kWh = 3.6 MJ. Heating the feed water is not deducted.
+
+- **Gross steam: 0.553 kWh per kg of product**, of which 1.697 / 3.6 = 0.471 at up to 10 bar and 0.294 / 3.6 = 0.082 at 6 bar.
+- **With benzene preheating: 0.605 kWh/kg.** The effluent then returns 0.19 GJ/t to the slurry reactor.
+- **These are gross values.** They leave out losses and any steam used inside the plant.
+
+### Gross and net steam
+
+Net export is the steam raised minus the steam used inside the plant.
+
+| Per kg of product, kWh | `cyclohexane-1` | This case |
+| --- | ---: | ---: |
+| Steam raised (gross) | 0.660 | 0.553; 0.605 with preheating |
+| LP steam used by the stabiliser heater | 0.045 | **OPEN** |
+| **Net export** | **0.615** | **OPEN** |
+
+- **`cyclohexane-1`:** its simulation gives 8,255.7 kW raised at 6 bar and 562.8 kW of LP steam at 4.5 bar, for 12,511.7 kg/h of product (17). The net figure is on energy only. That design imports the LP steam and exports all it raises (D-008); using its own steam for the heater is still an open item there (I-03).
+- **This case:** the mass balance uses one unheated flash in place of the stabiliser, so it gives no steam demand. A zero would be wrong, and 0.045 cannot be carried over: that value belongs to a single heated flash in another flowsheet. Net export stays **OPEN** until a stabiliser column with its reboiler duty is calculated.
+
+### Power
+
+**Power: 16.5 kWh/t** (*calculated*): 13.6 for hydrogen make-up from 28.5 to 40.2 bar, 1.1 for recycle from 37.2 to 40.2 bar, and 1.8 for the benzene pump from 1.5 to 39.2 bar. Efficiencies are **ASSUMED** as in `cyclohexane-1` (17, D-010): compressors 75%, pump 65%, motors 95%. The pump uses a benzene density of 857 kg/m³ at 40 °C (16). The slurry pump is **OPEN**.
 
 ## Comparison with `cyclohexane-1`
 
-Per kg of cyclohexane product, with hydrogen counted as pure H₂ and steam as heat raised, before any use inside the plant. Values for `cyclohexane-1` come from its `README.md` and `DESIGN.md` (D-008, D-013, D-015).
+Per kg of cyclohexane product, with hydrogen counted as pure H₂ and steam as heat. Gross steam is before any use inside the plant, net steam after it. Values for `cyclohexane-1` come from its `README.md` and `DESIGN.md` (D-008, D-013, D-015); its net steam is *calculated* [above](#gross-and-net-steam).
 
 | Quantity | `cyclohexane-1`, gas phase | This case, liquid phase |
 | --- | ---: | ---: |
 | Benzene feed, kg | 0.931 | 0.931 |
 | Hydrogen, kg | 0.0746 | 0.0738 |
-| Steam raised, kWh | 0.660 at 6 bar | 0.554: 0.472 at up to 10 bar, 0.082 at 6 bar |
-| Steam with feed preheating, kWh | included above | 0.606 |
-| Power, kWh | 0.0038 | 0.0164 |
+| Gross steam raised, kWh | 0.660 at 6 bar | 0.553: 0.471 at up to 10 bar, 0.082 at 6 bar |
+| Gross steam with feed preheating, kWh | included above | 0.605 |
+| LP steam used, kWh | 0.045 at 4.5 bar | **OPEN**, stabiliser duty not calculated |
+| **Net steam export, kWh** | **0.615** | **OPEN** |
+| Power, kWh | 0.0038 | 0.0165 |
 | Power with hydrogen supplied at loop pressure, kWh | 0.0038 | 0.0030 |
 | Hydrogen at the reactor inlet, times stoichiometric | 1.75 | 1.40 |
 | Product purity, wt% | 99.86 | 99.95, from purer benzene |
 
 - **Feeds cannot justify a second entry.** Both are set by the same reaction. The small hydrogen gap comes from the smaller gas loop.
-- **Steam is a trade of amount against level.** The gas-phase case preheats its feed with the effluent and raises all steam at 6 bar. The licensor claims more steam for the liquid phase than for gas-phase plants (7). Our screening does not show this against `cyclohexane-1`.
+- **Gross steam is a trade of amount against level.** The gas-phase case preheats its feed with the effluent and raises all steam at 6 bar. The licensor claims more steam for the liquid phase than for gas-phase plants (7). Our screening does not show this against `cyclohexane-1` on gross steam. On net steam no comparison is possible yet.
 - **Power depends on the hydrogen supply.** `cyclohexane-1` runs at 28 bar and needs no make-up compressor. At 28 kg/cm² this case would not need one either.
 
 **Verdict: a variant of `cyclohexane-1`.** Feeds, product, boundary and co-product are the same. A separate process would be justified only with plant data for the slurry reactor and its catalyst use. Whether to build the variant is a decision for a person.
@@ -267,7 +312,7 @@ A Phillips patent gives a worked balance for naphtha, linked to a cracker (14, t
 1. Measured solubility and vapour-liquid data for hydrogen and cyclohexane at 200–225 °C, to settle the hydrogen excess.
 2. Reaction rates and gas-liquid mass transfer in the slurry.
 3. Circulation rate, heat-transfer area and pump power of the cooling loop.
-4. A stabiliser column with its heat demand.
+4. A stabiliser column with its reboiler duty, to settle the net steam export.
 5. The best pressure: 28 kg/cm² saves compression, but its effect on reaction rate is unknown.
 6. A way to model the slurry reactor. `cyclohexane-1` rejected this route partly because DWSIM's conversion reactor has no two-phase model (D-001).
 
@@ -292,5 +337,7 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 13 | Texaco Chemical, [US 5,189,233](https://patents.google.com/patent/US5189233A/en), 1993 | Whole patent |
 | 14 | Phillips Petroleum, [US 3,406,217](https://patents.google.com/patent/US3406217A/en), 1968 | Whole patent |
 | 15 | Esso Research and Engineering, [US 2,846,485](https://patents.google.com/patent/US2846485A/en), 1958 | Whole patent |
+| 16 | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo) 0.6.1, C. Bell and contributors, MIT licence | Run on 29 December 2026. Peng-Robinson with the packages' critical constants, ideal-gas heat capacities, molar mass and formation enthalpy of n-hexane, IAPWS-95 steam. Liquid densities at 1 atm by method `HEOS_FIT`: cyclohexane 774.0 kg/m³ at 25 °C, benzene 857.5 kg/m³ at 40 °C |
+| 17 | This library, [`cyclohexane-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/cyclohexane-1) | `process/materials.yaml` for molar masses and formation enthalpies, which come from `chemicals` 1.5.2; `lca/dataset.yaml` for steam raised, LP steam and product flow; `DESIGN.md` for the decisions cited as D- and I- |
 
-**Not used:** Ullmann and Kirk-Othmer were not opened. No value was taken from a licensed database.
+**Not used:** Ullmann and Kirk-Othmer were not opened. No licensed database was opened. Some property values in (16) trace back to licensed handbooks; they are used as single facts, as in `cyclohexane-1`.
