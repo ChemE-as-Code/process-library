@@ -21,10 +21,12 @@ The gap is a branched C3 primary amine. Select **monoisopropylamine (MIPA, propa
 
 | Feed and chemistry | Demonstrated scale and decision |
 | --- | --- |
-| Acetone reductive amination | Industrial use reported [I, acetone discussion]. Bench fixed bed with 212 mm catalyst depth [P, examples 1–2]. Select for its measured reactor performance and separate secondary-amine conversion test. Commercial throughput of this particular configuration remains unverified. |
-| Isopropanol amination in hydrogen | Also described as industrial [I, isopropanol discussion], without a plant rate. Retain as an alternative given its substantial diisopropylamine fraction and unresolved recovery duty. |
+| Acetone reductive amination | The supplier describes an industrial copper–nickel–clay process at normal pressure and 150–220 °C [I, acetone discussion]. This differs from the Ni/Al₂O₃ bench bed at 0.8 MPa and 110 °C [P, examples 1–2, 212 mm catalyst depth]. I does not establish commercial deployment of P’s two-bed scheme. |
+| Isopropanol amination | G names Alkyl Amines Chemicals Limited as applicant (p. 1) and India’s sole MIPA producer (p. 7). It identifies ammonia and isopropyl alcohol as MIPA raw materials (p. 12, para. 35). The same site produces diisopropylamine, and capacity is shared and redacted (p. 20). I describes amination in hydrogen but does not tie those conditions to this producer. |
 | Nitrile hydrogenation | No applicable scale. Direct reduction of R–CN gives R–CH₂NH₂, so propionitrile would give the straight-chain isomer. |
 | Ammonolysis of 2-chloropropane | Concept only in this screen. No verified MIPA run or plant scale found. Would require a chloride outlet and evidence on competing elimination. |
+
+**Reference choice.** Isopropanol has the stronger evidence of commercial use. For the material balance, retain the acetone route because P reports main-bed selectivities and separately tests conversion of recycled diisopropylamine and isopropanol to MIPA (examples 2 and 4). G gives no corresponding product split or recovery data for the named producer. The acetone case therefore lets us examine the effect of recycle on net feed demand while leaving plant performance unverified.
 
 ## Battery limits
 
@@ -74,7 +76,11 @@ Using formula masses in kg/kmol (C 12.011, H 1.008, O 15.999, N 14.007), multipl
 
 Residual (in minus out) is −0.01 kg/t after rounding and zero before rounding.
 
+The ideal minimum rounds to **983 kg acetone and 288 kg ammonia per tonne of MIPA**. P claims about 1 t acetone per tonne of MIPA (description before example 1), roughly 17 kg above the minimum. I reports 1,390 kg acetone and 450 kg ammonia per tonne with DIPA co-formed (acetone discussion). On a MIPA-only basis these figures would exceed the minimum by 407 kg acetone and 162 kg ammonia, with acetone consumption about 390 kg above P’s claim. I leaves the product basis and co-product allocation unclear, so these differences cannot be assigned to losses alone.
+
 ## Open questions
+
+- What tonne of product does I use, and how much of the consumption gap with P and the ideal balance reflects DIPA co-production versus feed losses in purges or separation? Obtain fresh-feed and outlet measurements on a common contained-MIPA basis.
 
 - Can a plant operator verify throughput, catalyst life, purge composition and hydrogen makeup for the two-bed scheme?
 - Confirm the selectivity basis and measure tertiary amine accumulation. If DIPA or triisopropylamine is isolated for sale, what recoveries, grades and allocation between those co-products and MIPA can be supported?
@@ -84,6 +90,6 @@ Residual (in minus out) is −0.01 kg/t after rounding and zero before rounding.
 
 Public access only. No open reuse licence assumed for any source. Only factual observations are used here. The diagram and balance are original.
 
-- **G** — [Directorate General of Trade Remedies, India, MIPA final findings](https://www.dgtr.gov.in/sites/default/files/2026-02/FF_MIPA_English%20NCV%20Signed.pdf#page=6), government trade report, product scope.
-- **I** — [Wuxi Weiheng Chemical, Synthetic Methods and Use of Isopropylamine](https://www.whamine.com/synthetic-methods-and-use-of-isopropylamine.html), supplier publication, qualitative deployment evidence only.
+- **G** — [Directorate General of Trade Remedies, India, MIPA final findings](https://www.dgtr.gov.in/sites/default/files/2026-02/FF_MIPA_English%20NCV%20Signed.pdf#page=6), government trade report, product scope, producer, raw materials and shared capacity.
+- **I** — [Wuxi Weiheng Chemical, Synthetic Methods and Use of Isopropylamine](https://www.whamine.com/synthetic-methods-and-use-of-isopropylamine.html), supplier blog, industrial route descriptions and consumption figures of uncertain basis.
 - **P** — [CN1130621A, Process for producing isopropyl amine](https://patents.google.com/patent/CN1130621A/en), published patent, English machine translation. Check the original before design, particularly the alcohol labels in the translation.
