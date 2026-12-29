@@ -19,6 +19,11 @@ numbers.
 notice, US government publications, and MIT- or CC BY-licensed material, plus this library. Company
 pages, market reports, news articles and encyclopedias support qualitative statements only; where
 they were the only place a number was found, the number is left out and the item is **OPEN**.
+Pure-component property values computed by an open-source package from tables it bundles are used
+as **single facts with their source**, following
+[ADR 0037](../adr/0037-package-property-values-are-single-facts.md): the package, its version, the
+method and the underlying compilation are named, the compilation is not read or copied here, and
+such values are not called open data.
 
 ## Product, grade and demonstrated service
 
@@ -56,7 +61,7 @@ remaining 1000(1 − *w*) g of impurities need their own account.
 | --- | --- | --- | --- |
 | **1,4-Butanediol (BDO), gas phase, supported Cu, hydrogen carrier gas** | Bench-continuous only in the open sources read: a 300 ml heated reactor with two vaporisers, three condensers and a 50 l (STP)/h circulating-gas pump, fed 42–125 g/h of BDO (3, col. 3 ll. 59–67 and col. 4 ll. 1–5). Commercial scale **OPEN** (the US sites of (1b) do not report routes); Ullmann (6) calls this the most important industrial route, qualitatively | 210 °C, about 1 bar absolute; conversion >99.7 % with 99 % selectivity to GBL, held for at least one week (3, col. 4, ll. 23–37). A second patent gives conversion **and** the split between GBL and THF (2, col. 8, ll. 3–6) | **Selected** |
 | Maleic anhydride (MA) or succinic anhydride, vapour phase, Cu/Cr | Pilot: a 1 inch tube with a 3 m bed, 2320 g of catalyst, 160–235 g/h of MA, run to 776 h on stream (4, col. 3 ll. 44–50 and col. 4 ll. 1–26) | 237–272 °C at 5 bar, H<sub>2</sub>/MA 70–129 mol/mol, complete MA conversion, molar GBL yield 94–96 % with succinic anhydride, THF and "others" as the rest (4, col. 4, ll. 8–26) | Variant. Best open pilot data of the three, but no commercial unit evidenced |
-| Dimethyl maleate (maleate-ester) hydrogenolysis, GBL drawn off as a co-product of BDO/THF | Licensed at large scale per licensor literature (7); capacity, split between BDO, THF and GBL, and all operating data **OPEN** — no openly licensed source found | None collected under the rule for numbers | Not selected. Multi-product allocation with no open data; it is also the BDO variant `1-4-butanediol-1` already rejected for the same reason |
+| Dimethyl maleate (maleate-ester) hydrogenolysis, GBL drawn off as a co-product of BDO/THF | Offered as a licensed technology that makes BDO, THF and GBL in one train, under the DAVY name, by the licensor's own current catalogue page (7a); a trade report of 2023 names a single BDO plant under construction in China on that licence (7b), which is qualitative evidence of commercial scale. The plant's own capacity, the BDO/THF/GBL split and every operating datum are **OPEN**: both are copyrighted company or trade material, so no number is taken from them | None collected under the rule for numbers | Not selected. Multi-product allocation with no open data; it is also the BDO variant `1-4-butanediol-1` already rejected for the same reason |
 | Reppe acetylene chain (acetylene + formaldehyde → butynediol → BDO), then dehydrogenation | Historical and current as the *upstream* of row 1; covered in this library by `acetylene-1`, `formaldehyde-1` and `1-4-butanediol-1` | — | Not a separate GBL route: it is how the BDO feed of row 1 is made |
 | Bio-based: fermentation to poly(4-hydroxybutyrate) then depolymerisation; hydrogenation of fermentation succinic acid | No commercial plant, per the encyclopedia cross-reference (6), qualitative only | None collected | Not selected. Scale **OPEN** |
 
@@ -128,7 +133,8 @@ molecule of unidentified by-product):
 4. BDO unconverted: 11.92219 − 11.86138 = 0.06080 mol → **5.480 g**
 5. THF: 0.0017 × 11.86138 = 0.02016 mol → **1.454 g**; its water, one per THF: 0.02016 × 18.01528 = **0.363 g**
 6. Hydrogen: 2 × 11.61585 = 23.2317 mol → **46.832 g**
-7. BDO going to unidentified by-products: 0.0190 × 11.86138 = 0.22537 mol → **20.310 g**
+7. BDO going to unidentified by-products: 0.0190 × 11.86138 = 0.22537 mol → **20.310 g**, carried
+   out as one lumped stream of the same mass under **ASSUMED L-1** below
 
 | Stream (per kg GBL) | In | Out |
 | --- | ---: | ---: |
@@ -138,12 +144,22 @@ molecule of unidentified by-product):
 | Tetrahydrofuran | | 1.454 g |
 | Water of the THF reaction | | 0.363 g |
 | Unconverted BDO | | 5.480 g |
-| **Sum** | **1074.439 g** | **1054.129 g** |
+| Unidentified by-products, lumped (**ASSUMED**, see below) | | 20.310 g |
+| **Sum** | **1074.439 g** | **1074.439 g** |
 
-**Residual = 1074.439 − 1054.129 = 20.310 g per kg of GBL (1.89 % of the feed).** It is open, and it
-is exactly the BDO that step 7 sends to products the patent does not identify; the hydrogen and
-oxygen those products carry cannot be assigned without their identity, so no line is written for
-them. Closing the balance would need the composition of the unidentified fraction — see
+**The balance closes on an assumption, not on evidence.** The last line is the 20.310 g of BDO that
+step 7 sends to products the patent does not identify (1.89 % of the feed). It is carried out as a
+single lumped stream under **ASSUMED L-1: the unidentified products retain every atom of the BDO
+that formed them** — no further hydrogen or water is split off inside the lump. That assumption, and
+nothing measured, is what makes the two columns equal.
+
+**The composition stays uncertain, and so does the lump's mass.** If the unidentified molecules were
+in fact dehydrogenated like GBL (2 H<sub>2</sub> each) the lump would weigh 19.401 g and the
+hydrogen line would rise to 47.741 g (*calculated*, +1.94 %); if they were dehydrated like THF (one
+H<sub>2</sub>O each) the lump would weigh 16.250 g with 4.060 g more water. So the lumped outlet is
+**16.2 to 20.3 g per kg of GBL** and the net hydrogen **46.8 to 47.7 g per kg**, with the BDO feed
+unchanged at 1074.439 g in every case. An inventory must not treat the 20.310 g as a known stream:
+its identity, phase and route to treatment are **OPEN** — see
 [what is still needed](#what-is-still-needed).
 
 ### Stoichiometric cross-check
@@ -161,9 +177,11 @@ This matters for the library: `n-methyl-2-pyrrolidone-1`'s LCA proxy uses exactl
 1.0468 kg BDO per kg GBL, so it understates the diol by 1.3–2.6 % and leaves no room for the THF,
 water and unidentified by-products.
 
-For comparison, the maleic-anhydride route of row 2 would need, ideally,
-98.05688 / 86.08924 = **1.1390 kg MA per kg GBL** with 3 × 2.01588 / 86.08924 = **0.0702 kg hydrogen
-consumed** and 2 × 18.01528 / 86.08924 = **0.4185 kg water made**; at the 96.8 % molar yield of the
+For comparison, the maleic-anhydride route of row 2 runs
+C<sub>4</sub>H<sub>2</sub>O<sub>3</sub> + 3 H<sub>2</sub> → C<sub>4</sub>H<sub>6</sub>O<sub>2</sub>
++ H<sub>2</sub>O (atom-balanced, written here: **one** water per GBL, not two). Ideally it would
+need 98.05688 / 86.08924 = **1.1390 kg MA per kg GBL** with 3 × 2.01588 / 86.08924 = **0.0702 kg
+hydrogen consumed** and 18.01528 / 86.08924 = **0.2093 kg water made**; at the 96.8 % molar yield of the
 445 h row of (4, col. 4, l. 18) it would need **1.1767 kg MA per kg GBL** (*calculated*). That route
 *consumes* hydrogen where the selected route *exports* it — the decisive difference for an inventory.
 
@@ -174,14 +192,25 @@ consumed** and 2 × 18.01528 / 86.08924 = **0.4185 kg water made**; at the 96.8 
 **OPEN**. Allocation between GBL and that hydrogen is a decision for the process entry; the existing
 proxy in `lci/mappings.yaml` allocates by mass.
 
-**Reaction heat, indicative.** With ideal-gas formation enthalpies at 298.15 K from the `chemicals`
-package (5), method `CRC` (the compilation itself was not read here): BDO(g) −428.7,
-GBL(g) −366.5, H<sub>2</sub>(g) 0.0, THF(g) −184.1, H<sub>2</sub>O(g) −241.822 kJ/mol.
+**Reaction heat, indicative.** Ideal-gas formation enthalpies at 298.15 K, each a single value
+queried from the `chemicals` package (5) and used under
+[ADR 0037](../adr/0037-package-property-values-are-single-facts.md) as a fact from the compilation
+the package carries it from, which was **not read here**: BDO(g) −428.7, GBL(g) −366.5,
+THF(g) −184.1 kJ/mol by method `CRC` (underlying work: the CRC Handbook of Chemistry and Physics);
+H<sub>2</sub>O(g) −241.822 and H<sub>2</sub>(g) 0.0 kJ/mol by the package's default `ATCT_G`
+(the Active Thermochemical Tables of Argonne National Laboratory, also not read here; the `CRC`
+values, −241.8 and 0.0, agree).
 
 - Dehydrogenation: −366.5 + 2 × 0.0 − (−428.7) = **+62.2 kJ/mol**, that is
   62.2 / 0.08608924 = **+722.5 kJ per kg of GBL** (*calculated*) — endothermic.
 - The THF side reaction: −184.1 + (−241.822) − (−428.7) = **+2.8 kJ/mol** (*calculated*), negligible
   beside the main one at 0.17 % selectivity.
+
+**Method spread.** The two values that decide the answer come from one compilation, so the figure is
+only as firm as that choice. Repeating the main reaction with the package's `WEBBOOK` values
+(BDO −426.23, GBL −368.21 kJ/mol, carried from the NIST Chemistry WebBook, also not read here)
+gives **+58.0 kJ/mol**, that is **+674 kJ per kg of GBL** (*calculated*), about 7 % below the `CRC`
+figure. Take the reaction heat as roughly 0.67–0.72 MJ per kg of GBL, indicative only.
 
 That is a reaction enthalpy at 298.15 K, not a duty. **OPEN:** the vaporisation of BDO, the sensible
 heat to reaction temperature, the heat carried by the circulating gas, the condenser and column
@@ -200,8 +229,10 @@ market.
 
 ## What is still needed
 
-- **OPEN — the unidentified 1.90 %.** Identity and yields of the by-products other than THF, so the
-  residual above can be closed and the heavy-ends stream sized.
+- **OPEN — the unidentified 1.90 %.** Identity, phase and yields of the by-products other than THF.
+  The balance above closes only through **ASSUMED L-1**; measured identities would fix the lumped
+  outlet somewhere in 16.2–20.3 g per kg of GBL, settle the net hydrogen to ±2 %, and let the
+  heavy-ends stream be sized and routed to treatment.
 - **OPEN — plant scale and specification.** A site capacity and a sales specification from an openly
   licensed source. CDR gives the national band only (1a), and every US site claims CBI (1b).
 - **OPEN — the carrier-gas loop.** Recycle ratio, purge rate and composition, hydrogen purity and
@@ -253,19 +284,36 @@ Every row states what its terms allow. Only rows 1–5 carry numbers used above.
    confirmed on a zoomed render of page 3, column 4. Used for the maleic-anhydride route row: pilot
    size, conditions and molar yields.
 5. **`chemicals` 1.5.2**, Caleb Bell and contributors, MIT licence,
-   <https://github.com/CalebBell/chemicals> (used 2026-12-29). Functions `search_chemical` (molar
-   masses) and `Hfg` (ideal-gas formation enthalpy at 298.15 K). `Hfg` returned method `CRC`, that
-   is values the package carries from the CRC Handbook of Chemistry and Physics; that compilation
-   was not read here, and the enthalpies are therefore used only for the indicative reaction heat,
-   not for a duty.
+   <https://github.com/CalebBell/chemicals> (queried 2026-12-29). Functions `search_chemical` (molar
+   masses) and `Hfg` (ideal-gas formation enthalpy at 298.15 K). Methods and underlying works, as
+   [ADR 0037](../adr/0037-package-property-values-are-single-facts.md) requires: `CRC` for BDO, GBL
+   and THF (the CRC Handbook of Chemistry and Physics), `ATCT_G` for water and
+   hydrogen (the Active Thermochemical Tables, Argonne National Laboratory), `WEBBOOK` for the BDO
+   and GBL cross-check (the NIST Chemistry WebBook). **None of those compilations was read here, and
+   no table, row set or coefficient from them is reproduced**: only the single values printed above
+   were queried, and they are facts cited to their compilation, not open data. The enthalpies are
+   used only for the indicative reaction heat, not for a duty. Access: open-source package queried;
+   single values, facts only.
 6. **Ullmann's Encyclopedia of Industrial Chemistry, "Butyrolactone"**,
    <https://doi.org/10.1002/14356007.a04_495.pub2>. Copyright Wiley; reached through the issue's
    cross-reference comment. Qualitative only — which routes exist, which is described as the most
    important, and that the bio-based routes have no commercial plant. **No number, table, figure or
    wording is taken from it.**
-7. Butanediol-process licensor pages for the maleate-ester route. Copyrighted company material, no
-   open licence; read only to confirm that such a route is licensed. **No number used**, so the
-   capacities and product splits they state stay **OPEN**.
+7. The maleate-ester route's licensor, named so the claim can be checked. Copyrighted company and
+   trade material, no open licence; read only to confirm that the route is offered and built.
+   **No number is taken from either**, so capacities and product splits stay **OPEN**:
+   (7a) **Honeywell Technologies (Chemical Technologies, the former Johnson Matthey Catalyst
+   Technologies, which holds the DAVY butanediol process)**, process-technology catalogue page
+   *Chemicals Process Technology & Catalysts*, entry "Butanediol and Derivatives — BDO, THF, GBL and
+   DMS", <https://www.honeywell.com/us/en/lp/ct/overview/chemicals> (read 2026-12-29). The former
+   Johnson Matthey page for the same process,
+   <https://matthey.com/products-and-markets/chemicals/process-licensing/butanediol-products-bdo-gbl-thf-dms>,
+   now redirects to that owner's site (checked 2026-12-29);
+   (7b) M. Cozier, *World's largest butanediol facility to use Johnson Matthey technology*, SCI News
+   (Society of Chemical Industry), 2023-06-08,
+   <https://soci.org/news/2023/6/worlds-largest-butanediol-facility-to-use-johnson-matthey-technology>
+   (read 2026-12-29): a licensed DAVY butanediol plant under construction in China, BDO with THF and
+   GBL from maleic anhydride.
 8. This library: `processes/1-4-butanediol-1`, `processes/thf-1`, `processes/maleic-anhydride-1`,
    `processes/n-methyl-2-pyrrolidone-1` (DESIGN.md D-003, D-010 and open input I-04),
    `lci/mappings.yaml` (`gamma-butyrolactone` estimate proxy), `coverage.yaml` and
