@@ -7,9 +7,10 @@
 
 **Recommendation: model a furfural plant attached to a sugar mill, with a continuous steam-stripped bagasse reactor.**
 The Sezela mill in South Africa is the model. One tonne of furfural takes about **19.3 t of wet bagasse** and **33 t of
-reactor steam**. About **15.7 t of wet residue** goes back to the mill boilers.
+reactor steam**. About **15.7 t of wet residue** leaves the reactors, of which 7.9 t is dry matter. Sezela dries the
+residue before it returns to the mill boilers, so **the mass that reaches the boilers is lower and still OPEN**.
 
-**Bagasse is not a free feed.** The residue returns about 82% of the fuel value of the bagasse, but raising the reactor
+**Bagasse is not a free feed.** As it leaves the reactors, the residue holds about 82% of the fuel value of the bagasse, but raising the reactor
 steam uses most of that. The plant also gives low-pressure steam back. An older generic case lists 7.5 t per tonne of
 furfural [14, Table 3], which would offset only about a sixth of the mill's net fuel loss. The value for Sezela or a
 modern plant is the main open point.
@@ -86,7 +87,7 @@ furfuryl alcohol.
 | Fines | Out | Mill boilers |
 | Reactor steam, power, make-up water | In | Mill |
 | Low-pressure steam | Out | Mill |
-| Residue | Out | Mill boilers |
+| Residue, after the drier | Out | Mill boilers. Dry mass 7.9 t per t; moisture **OPEN** |
 | Furfural | Out | Market or furfuryl alcohol plant |
 | Light ends | Out | Diacetyl plant or fuel |
 | Acidic effluent | Out | Treatment |
@@ -143,13 +144,16 @@ Dry residue         9,633 − 1,361 − (431 − 129) − 50 − 43 − 8 = 7,87
 | In, kg per t product | | Out, kg per t product | |
 | --- | ---: | --- | ---: |
 | Pentosan | 2,288 | Product | 1,000 |
-| Other dry bagasse | 7,345 | Residue, dry | 7,870 |
-| Water in bagasse | 9,633 | Water in residue | 7,870 |
+| Other dry bagasse | 7,345 | Residue at the reactor outlet, dry matter | 7,870 |
+| Water in bagasse | 9,633 | Water in that residue, before the drier | 7,870 |
 | Reactor steam | 32,752 | Water in effluent | 39,249 |
 | Stripping steam | 4,495 | Acetic acid in effluent | 431 |
 | | | Formic acid in effluent | 50 |
 | | | Light ends | 43 |
 | **Total** | **56,513** | **Total** | **56,513** |
+
+**The table stops at the reactor flash, before the residue drier.** The stream returned to the mill has the same dry matter
+and less water. See the [fuel account](#steam-power-and-the-mills-fuel).
 
 **The table closes by construction and proves nothing on its own.** Residue is obtained by difference from the dry
 matter, and effluent water by difference from the water. The checks below are independent.
@@ -162,7 +166,7 @@ Inputs to the table:
 - **Formic acid and light ends.** 0.050 and 0.043 kg per kg furfural [6, Table 1], taken from the dry bagasse (**ASSUMED**).
 - **Unconverted pentosan stays in the residue as humins** (**ASSUMED**). Analysis of real Sezela residue supports the
   first half: it found no hemicellulose, so no pentosan is left as such [16, p. 107, Table 4].
-- **Residue moisture is 50%** (**ASSUMED**), before the drier. A simulation has 40–50% [16, p. 133], an older case 63%
+- **Residue moisture is 50% at the reactor outlet** (**ASSUMED**), before the drier. A simulation has 40–50% [16, p. 133], an older case 63%
   [14, Table 3].
 - **Not included:** furfural lost in distillation, with the residue or in the vents (**OPEN**); scrubber make-up water;
   water removed in the residue drier; fines.
@@ -174,7 +178,7 @@ Inputs to the table:
 | Furfural in the reactor vapour | 2.7 wt% | Less than 5 wt% [6, printed p. 626] |
 | Acetic acid in the effluent | 1.1 wt% | 1.5% at Sezela [3, p. 5]. Same size, but ours is lower. Without the stripping steam it would be 1.2% |
 | Total live steam | 37.2 t/t | 35 t/t in the older bagasse case [14, Table 3] |
-| Residue moisture from a heat balance | 50% | 50% assumed, see below |
+| Residue moisture at the reactor outlet, from a heat balance | 50% | 50% assumed, see below |
 | Cellulose share of cellulose plus lignin and humins in the residue | 53% | 57% in Sezela residue [16, p. 107, Table 4] |
 | Bagasse needed at 19,500 t/a | 376,000 t/a wet, 69% of the mill's bagasse | Feasible. 34 t/t [15] would need 663,000 t/a, more than the mill makes |
 | Reactor steam at 19,500 t/a | 118 t/h, 36% of the mill's steam | 330 t/h in total [3, p. 2] |
@@ -206,35 +210,67 @@ How the longer checks work:
 | Item | GJ per t product |
 | --- | ---: |
 | Coarse bagasse diverted: 19.27 t at 7.565 GJ/t [18] | −145.7 |
-| Residue returned: 15.74 t at 7.6 GJ/t | +120.0 |
+| Residue at the reactor outlet, before the drier: 15.74 t at 7.62 GJ/t | +120.0 |
 | Fuel for reactor steam | −103.8 |
-| **Net, before credit for low-pressure steam** | **−129.5** |
+| **Net without drying, before credit for low-pressure steam** | **−129.5** |
 | Heat in the reactor vapour, upper limit | about +76 |
 | Of which used by the azeotrope column | −10 |
 | **Comparison: 7.5 t of low-pressure steam returned, older generic case [14, Table 3]** | **+20.5** of fuel saved |
 | Net with that credit | −109.0 |
 
-- The residue value is the bagasse value less that of the furfural, acids and light ends, 30.1 GJ. It leaves out reaction
-  heat and takes the light ends as methanol (**ASSUMED**). Formation enthalpies are from [17].
-- **The residue returns 82% of the fuel value.** The project note claims 95% [15, p. 6], without a basis. The older case gives
-  52% (*calculated*: 18.2 t of residue at 5.442 GJ/t against 25 t of bagasse).
 - The vapour limit is 34.8 t of water at about 2.2 GJ/t. It is heat, not fuel, so it cannot be added to the net directly.
 - **One figure for the returned steam exists.** Source [14] lists 7.5 t of saturated steam at 125 °C per tonne of furfural
   among the products, and its text calls low-pressure steam a surplus. That steam holds 7.5 × 2.188 = 16.4 GJ of latent heat
   [17], about a fifth of the vapour limit. Raising it in a boiler at 0.80 would take 16.4 ÷ 0.80 = 20.5 GJ of fuel, 16% of
   the 129.5 GJ net loss (*calculated*, condensate heat left out).
 - We use this only as a comparison. The case is generic, dates from 1986 and uses 35 t of steam per tonne. It does not say
-  whether the plant's own distillation is already supplied.
+  whether the plant's own distillation and residue drying are already supplied.
 - The share returned at Sezela or a modern plant is **OPEN**. So is what it replaces: the mill uses exhaust steam for sugar
   heating, and the credit counts only when boiler fuel is saved.
 - **Sezela also burns coal.** If diverted bagasse is replaced by coal, the product carries fossil CO₂. A dataset must state
   this choice.
 
+### Residue fuel value
+
+The products are taken from the dry matter, so the moisture of each stream has to be corrected separately. The latent heat of
+water at 25 °C is 2.442 GJ/t [17].
+
+```text
+Bagasse, wet          19.27 t × 7.565                     = 145.7 GJ
++ its water           9.633 t × 2.442                     =  23.5
+= bagasse dry matter                                      = 169.3
+− furfural, acids, light ends                             =  30.1
+= residue dry matter  7.870 t at 17.69 GJ/t               = 139.2
+− residue water       7.870 t × 2.442                     =  19.2
+= residue at 50%      15.74 t at 7.62 GJ/t                = 120.0 GJ
+```
+
+The bagasse value less 30.1 GJ would give only 115.7 GJ. The other 4.3 GJ is the smaller amount of water in the residue:
+(9.633 − 7.870) × 2.442. The product term leaves out reaction heat and takes the light ends as methanol (**ASSUMED**).
+Formation enthalpies are from [17].
+
+**What reaches the boilers.** Sezela dries the residue with low-pressure steam [2, p. 16], but gives no moisture. The two dried
+cases are **ASSUMED** illustrations, not limits. The dry matter stays at 7.87 t and 139.2 GJ:
+
+| Residue to the boilers | Mass, t | Water removed, t | Fuel value, GJ | Share of the bagasse value | Net with the mill, GJ | Least drying heat, GJ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **50% water: no drying, used in the account above** | **15.7** | **0** | **120.0** | **82%** | **−129.5** | **0** |
+| 40% water | 13.1 | 2.6 | 126.4 | 87% | −123.1 | 6.4 |
+| 30% water | 11.2 | 4.5 | 130.9 | 90% | −118.6 | 11.0 |
+
+- **Drying is not free fuel.** The gain in fuel value equals the least heat the drier needs. That heat comes from low-pressure
+  steam that the mill then does not receive. Drying helps only if this steam would have been wasted.
+- **All residue is counted as burned** (**ASSUMED**). Sezela stores the excess [2, p. 13], and how much of it is burned is
+  **OPEN**.
+- The project note claims that the residue keeps 95% of the bagasse value [15, p. 6], without a basis. On ours, that needs
+  almost fully dry residue. The older case gives 52% (*calculated*: 18.2 t of residue at 63% water and 5.442 GJ/t against 25 t
+  of bagasse at 7.565 GJ/t).
+
 ## Sensitivity
 
 The full balance was rerun for each row. Every value in the first column is **ASSUMED**.
 
-| Case | Wet bagasse, t | Reactor steam, t | Wet residue, t | Acetic acid in effluent | Residue fuel value returned |
+| Case | Wet bagasse, t | Reactor steam, t | Residue at reactor outlet, t | Acetic acid in effluent | Residue fuel value before drying, share of bagasse |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Reference** | **19.3** | **32.8** | **15.7** | **1.1%** | **82%** |
 | Yield 50% of the limit | 22.9 | 39.0 | 19.3 | 1.1% | 85% |
@@ -243,7 +279,7 @@ The full balance was rerun for each row. Every value in the first column is **AS
 | Pentosan 21% of dry bagasse | 21.8 | 37.0 | 18.2 | 1.1% | 84% |
 | Pentosan 27.1% | 16.9 | 28.7 | 13.4 | 1.1% | 80% |
 | Steam 1.4 kg per kg feed | 19.3 | 27.0 | 15.7 | 1.3% | 82% |
-| Residue moisture 63% | 19.3 | 32.8 | 21.3 | 1.3% | 73% |
+| Residue moisture 63% at the reactor outlet | 19.3 | 32.8 | 21.3 | 1.3% | 73% |
 
 Yield matters most: it moves bagasse and steam together.
 
@@ -290,7 +326,8 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 
 1. **Low-pressure steam returned to the mill at Sezela or a modern plant**, its pressure, and what it replaces there. The only
    figure found is the 7.5 t/t of the older generic case [14].
-2. Measured yield, coarse fraction, fines and residue flow at Sezela or another operating plant.
+2. Measured yield, coarse fraction, fines and residue flow at Sezela or another operating plant, with the
+   residue moisture before and after the drier and the share burned.
 3. The original yield and steam basis in Zeitsch's book, to confirm or reject our reading of [6].
 4. Acid use. The Sezela documents mention only steam. A thesis sentence on industrial residues mentions 3 wt% sulfuric acid, but
    it is unclear whether that covers Sezela or only the second plant named there [16, p. 97].
@@ -299,8 +336,8 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 7. Composition and pentosan content of the coarse fraction.
 8. One furfural grade shared with #1603 and #1013.
 
-**Next deliverable:** a block flow diagram with a balanced stream table for the reactor, waste heat boilers and azeotrope
-column. It should close heat as well as mass and give the low-pressure steam as a result, to compare with
+**Next deliverable:** a block flow diagram with a balanced stream table for the reactor, waste heat boilers, residue drier
+and azeotrope column. It should close heat as well as mass and give the low-pressure steam as a result, to compare with
 7.5 t/t. It needs points 1 to 4 settled or accepted as ASSUMED by a reviewer.
 
 ## Source register
