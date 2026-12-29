@@ -14,7 +14,7 @@ Toho lists rare-earth magnets as an application [A]. This supports screening the
 | --- | --- | --- |
 | Electrorefining of raw iron | Toho Zinc began refining at Fujioka, Japan, in 1967 [B]. Commercial flake is listed [A]. | Site capacity and annual SHG-1 output OPEN. |
 | Carbonyl decomposition | BASF records industrial powder production at Ludwigshafen, Germany, from 1924 [C]. | Current capacity and grade split OPEN. |
-| Electric arc reduction of ore with natural gas or hydrogen | Hertha Metals reports a continuous Texas pilot around 1 t/day and sample shipments [D]. Start year and dedicated high-purity throughput OPEN. | The July 2026 interview [E] projects first Chalyx output in early 2028 and a company goal of 300,000–500,000 tons/year by end 2030. Ton basis OPEN. Neither figure establishes operating commercial capacity. |
+| Electric arc reduction of ore with natural gas | Hertha Metals reports a continuous Texas pilot at roughly 1 t/day on natural gas only and shipments of samples. Hydrogen is a future option [D]. Pilot start year and dedicated high-purity throughput OPEN. | Chalyx construction began in October 2026 [D, I]. Hertha targets 2027 for 10,000 t/yr of high-purity iron (announced, not operating) [D]. The July interview projects first output in early 2028 [E]. Mining Weekly reports planned commissioning in late 2027 and commercial production in early 2028 [I]. The company’s 300,000–500,000 tons/year goal by end 2030 [E] (ton basis OPEN) is not high-purity iron capacity. Hertha targets 500,000 t/yr in 2030 at a separate commercial iron and steel mill [D]. |
 
 Select **electrorefining** because a producer documents the feed class, finishing sequence and saleable impurity limits. The detailed cell design below remains unverified for Fujioka. Leave sponge carbonylation, CO recycle and decomposition through powder collection to [iron pentacarbonyl](1598-iron-pentacarbonyl.md). Stop at flake before powder milling or classification. Other powder routes and powder performance belong to [iron and steel powder](1672-iron-and-steel-powder.md).
 
@@ -51,13 +51,14 @@ Keep **P3**. A commercial product and a plausible customer are identifiable. Bef
 
 ## Source register
 
-For A–G use only factual observations in original wording and own arithmetic. Treat each page as copyright protected with no redistribution licence assumed. H supplies a US government physical constant only. No source artwork or tables are reproduced.
+For A–G and I use only factual observations in original wording and own arithmetic. Treat each page as copyright protected with no redistribution licence assumed. H supplies a US government physical constant only. No source artwork or tables are reproduced.
 
 - **A** — [Toho Zinc, MAIRON Flake](https://www.toho-zinc.co.jp/eng/business/electronic/iron/mf.html), purity bullet, applications, chemical components table (SHG-1 standards column) and packing table.
 - **B** — Toho Zinc [history](https://www.toho-zinc.co.jp/eng/company/history.html), Fujioka start entry, [FAQ](https://www.toho-zinc.co.jp/eng/business/electronic/iron/techterm.html), manufacture answer, and [production diagram](https://www.toho-zinc.co.jp/eng/business/electronic/iron/flow.html), flake branch.
 - **C** — [BASF chronology](https://www.basf.com/es/es/who-we-are/historia/chronology/1925-1944/1934), magnetic tape entry, paragraph on induction coils.
-- **D** — [Hertha Metals](https://herthametals.com/), pilot facility panel and sample shipment statement.
+- **D** — [Hertha Metals](https://herthametals.com/), continuous pilot and sample shipment statements, natural gas and hydrogen section, pilot, Chalyx and commercial mill capacity panels, and October 2026 Fastmarkets groundbreaking headline in News.
 - **E** — [National Defense](https://www.nationaldefensemagazine.org/articles/2026/7/28/highpurity-iron-producer-addressing-rare-earth-magnet-gap), dateline, opening furnace description and Chalyx groundbreaking paragraph.
 - **F** — [EEEGUIDE, electrolytic refining](https://www.eeeguide.com/refining-of-metals-by-electrolysis/), iron purification paragraph, electrolyte and specific energy.
 - **G** — [CIAAW, iron](https://ciaaw.org/iron.htm), standard atomic weight recommendation.
 - **H** — [NIST CODATA constants table](https://physics.nist.gov/cuu/Constants/Table/allascii.txt), Faraday constant row.
+- **I** — [Mining Weekly, 12 October 2026](https://www.miningweekly.com/article/us-high-purity-iron-producer-hertha-metals-starts-commercial-plant-build-in-texas-2026-10-12), opening paragraph on Chalyx groundbreaking and paragraph on commissioning and commercial production.
