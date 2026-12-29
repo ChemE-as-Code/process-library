@@ -8,12 +8,12 @@ The functional unit is **one tonne of finished, bare 40-denier elastane yarn on 
 
 | Route | How the strand forms | Demonstrated scale and limits |
 | --- | --- | --- |
-| Dry | Hot gas evaporates solvent from extruded dope. | Phoenix lists a used dry-spinning plant rated at 6,300 TPY for 10–1,680 denier yarn [C]. Whether TPY means short or metric tons per year is OPEN. |
+| Dry | Hot gas evaporates solvent from extruded dope. | The 1994 patent estimated that dry-spinning variants accounted for about 80% of all spandex production [F, col. 9, lines 2–6]. Phoenix lists a used dry-spinning plant rated at 6,300 TPY for 10–1,680 denier yarn [C]. Whether TPY means short or metric tons per year is OPEN. |
 | Wet | A nonsolvent bath coagulates dissolved polymer, leaving solvent to separate from bath liquor. | Yarn trials including 140 denier [D]. Plant throughput OPEN. |
-| Melt | Thermoplastic polyurethane solidifies on cooling without a spinning solvent. | Commercial melt-spun spandex reported for MOBILON [E]. The marketed article there is tape. Comparable bare-yarn scale OPEN. |
+| Melt | Thermoplastic polyurethane solidifies on cooling without a spinning solvent. | The 1994 patent reported limited use of melt spinning [F, col. 8, lines 51–55]. Sun Fashion markets MOBILON Spandex as melt-spun elastic yarn made without DMAc [E]. Plant throughput and equivalence to bare 40-denier yarn remain OPEN. |
 | Reaction | Extruded prepolymer reacts with diamine in a bath, coupling chain extension to filament formation [F]. | Demonstrated scale OPEN. The route description supplies no basis here for sizing a line. |
 
-Select **dry spinning** because [B] connects measured reactant charges to a tested yarn at the saleable count. Phoenix lists 168 spinning cells and a solvent recovery unit at the same plant [C]. Operating history, recovery performance and commercial deployment of this exact recipe remain OPEN.
+Select **dry spinning** because [B] connects measured reactant charges to a tested yarn at the saleable count. The 1994 patent also supports this choice, reporting that dry-spinning variants accounted for about 80% of spandex production while melt spinning saw limited use [F]. Phoenix lists 168 spinning cells and a solvent recovery unit at the same plant [C]. Operating history, recovery performance and commercial deployment of this exact recipe remain OPEN.
 
 ## Purchased feeds and plant boundary
 
@@ -27,7 +27,7 @@ Include gas heating, solvent capture, purification and recycle. ASSUMED configur
 
 ## Recipe and equivalents
 
-All charges below are from [B, Example 7]. Calculations use ASSUMED nominal molar masses in g/mol of 1000 for bifunctional PTMEG, 250.25 for MDI [G for identity], 60.10 for EDA, 116.21 for MPMD and 73.14 for diethylamine, with 42.02 g per mol NCO groups. Count each primary or secondary amine group once for chain growth or stopping.
+All charges below are from [B, Example 7]. The recipe used Isonate 125MDR. Dow’s ISONATE 125 M [G] serves only as a proxy for MDI identity. Calculations use ASSUMED nominal molar masses in g/mol of 1000 for bifunctional PTMEG, 250.25 for MDI, 60.10 for EDA, 116.21 for MPMD and 73.14 for diethylamine, with 42.02 g per mol NCO groups. Count each primary or secondary amine group once for chain growth or stopping.
 
 - Capping gives 2 × 250.0/1000 = 0.5000 mol OH and 2 × 93.88/250.25 = 0.75029 mol NCO. Calculated NCO/OH = 1.50058. Complete OH consumption leaves 0.25029 mol NCO.
 - The reported 2.962 wt% NCO gives (250.0 + 93.88) × 0.02962/42.02 = 0.24240 mol available, 0.00789 mol below prediction.
@@ -66,7 +66,7 @@ Letters identify sources throughout. Only factual observations and original calc
 - B — [US 9567694 B2](https://patentimages.storage.googleapis.com/9a/c1/4b/4f7ed7ab2a1a6f/US9567694.pdf), Example 7, col. 12 lines 54–65 through col. 13 lines 1–15, spinning in col. 15 lines 46–58 and Table 3. Published patent, facts only, no patent licence inferred.
 - C — [Phoenix Equipment, Spandex Plant 6,300 TPY, stock 306](https://www.phxequip.com/plant/132/spandex-plant-6-300-tpy), description of the 1994 plant, rated capacity, yarn range and equipment inventory. Seller listing, no open licence assumed.
 - D — [DE 1669555 B2](https://patents.google.com/patent/DE1669555B2/en), wet spinning discussion and Example 2. Published patent, facts only, no patent licence inferred.
-- E — [Sun Fashion, MOBILON](https://sunfashion.co.jp/english/product/mobilon-elastomer/), manufacturing and melt spinning discussion. Vendor material, no open licence assumed.
-- F — [US 5340902 A](https://patents.google.com/patent/US5340902A/en), col. 8 lines 43–51, prepolymer conversion by diamine bath or melt extrusion. Published patent, facts only, no patent licence inferred.
+- E — [Sun Fashion, MOBILON](https://sunfashion.co.jp/english/product/mobilon-elastomer/), “MOBILON Spandex” section. Vendor material, no open licence assumed.
+- F — [US 5340902 A](https://patents.google.com/patent/US5340902A/en), 1994, col. 8, lines 43–55 (prepolymer conversion and limited melt spinning) and col. 9, lines 2–6 (dry-spinning share). Published patent, facts only, no patent licence inferred.
 - G — [Dow, ISONATE 125 M](https://www.dow.com/en-us/pdp.isonate-125-m-isocyanate.78292z.html), product description of the MDI blend (about 97% 4,4′-MDI and 3% 2,4′-MDI). Vendor material, no open licence assumed.
 - H and I — NIOSH Pocket Guide, [MDI](https://www.cdc.gov/niosh/npg/npgd0413.html) and [DMAc](https://www.cdc.gov/niosh/npg/npgd0218.html), Exposure Routes, Symptoms and Target Organs. US federal government works, public domain in the US.
