@@ -252,14 +252,21 @@ Formation enthalpies are from [17].
 **What reaches the boilers.** Sezela dries the residue with low-pressure steam [2, p. 16], but gives no moisture. The two dried
 cases are **ASSUMED** illustrations, not limits. The dry matter stays at 7.87 t and 139.2 GJ:
 
-| Residue to the boilers | Mass, t | Water removed, t | Fuel value, GJ | Share of the bagasse value | Net with the mill, GJ | Least drying heat, GJ |
+| Residue to the boilers | Mass, t | Water removed, t | Fuel value, GJ | Share of the bagasse value | Net with the mill, drying heat not deducted, GJ | Illustrative evaporation heat at 25 °C, GJ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **50% water: no drying, used in the account above** | **15.7** | **0** | **120.0** | **82%** | **−129.5** | **0** |
 | 40% water | 13.1 | 2.6 | 126.4 | 87% | −123.1 | 6.4 |
 | 30% water | 11.2 | 4.5 | 130.9 | 90% | −118.6 | 11.0 |
 
-- **Drying is not free fuel.** The gain in fuel value equals the least heat the drier needs. That heat comes from low-pressure
-  steam that the mill then does not receive. Drying helps only if this steam would have been wasted.
+- **The last column is not a drier duty.** It is the water removed times 2.442 GJ/t, the latent heat of water at 25 °C [17].
+  It takes liquid water at 25 °C to vapour at 25 °C (evaporation temperature **ASSUMED**), for example 2.62 t × 2.442 = 6.4 GJ.
+- **It matches the gain in fuel value only by convention.** The lower heating value also counts water as vapour at 25 °C, so
+  both use the same number. This does not fix what a real drier needs, and the column is neither a minimum nor a maximum.
+- **The drying duty is OPEN.** It depends on how hot the residue arrives from the reactor flash, the evaporation temperature
+  and pressure, the heating of solids and any drying air, heat losses, and heat recovered from the vapour. Residue that
+  arrives hot brings part of the heat with it, so the steam demand can be below or above the figures shown.
+- **Drying is not free fuel.** Sezela's drier takes low-pressure steam [2, p. 16], which must be charged to the gain once the
+  duty is known. The net effect depends on that duty and on what the steam would otherwise replace, so it is **OPEN** too.
 - **All residue is counted as burned** (**ASSUMED**). Sezela stores the excess [2, p. 13], and how much of it is burned is
   **OPEN**.
 - The project note claims that the residue keeps 95% of the bagasse value [15, p. 6], without a basis. On ours, that needs
@@ -327,7 +334,7 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 1. **Low-pressure steam returned to the mill at Sezela or a modern plant**, its pressure, and what it replaces there. The only
    figure found is the 7.5 t/t of the older generic case [14].
 2. Measured yield, coarse fraction, fines and residue flow at Sezela or another operating plant, with the
-   residue moisture before and after the drier and the share burned.
+   residue moisture and temperature before and after the drier, the drier's steam use, and the share burned.
 3. The original yield and steam basis in Zeitsch's book, to confirm or reject our reading of [6].
 4. Acid use. The Sezela documents mention only steam. A thesis sentence on industrial residues mentions 3 wt% sulfuric acid, but
    it is unclear whether that covers Sezela or only the second plant named there [16, p. 97].
