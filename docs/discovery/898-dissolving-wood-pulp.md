@@ -49,7 +49,7 @@ steam or hot water before an alkaline cook. Acid sulfite does both in one acidic
 
 | | Prehydrolysis kraft | Acid sulfite |
 | --- | --- | --- |
-| **Demonstrated scale** | LD Celulose, Brazil. 500,000 t/a at start-up in April 2022 [4]; the company now states 600,000 t/a [2]. The permit study describes prehydrolysis followed by a kraft cook in 14 batch digesters [5, pp. 33–34] | Sappi Saiccor, South Africa. Expansion to 890,000 t/a [6]. An acid magnesium bisulfite cook in batch digesters [7, pp. 51–52] |
+| **Demonstrated scale** | LD Celulose, Brazil. 500,000 t/a nominal, started up in April 2022 [4; 9, PDF p. 4]. The live company website gives 600,000 t/a [2, introduction and "Our Business"]; see the note below. The permit study describes prehydrolysis followed by a kraft cook in 14 batch digesters [5, pp. 33–34] | Sappi Saiccor, South Africa. Expansion to 890,000 t/a [6]. An acid magnesium bisulfite cook in batch digesters [7, pp. 51–52] |
 | Status of that figure | Company and supplier statements of capacity; actual output **OPEN** | Company statement of capacity; actual output **OPEN** |
 | Alpha-cellulose | 94–96% in general [1, p. 3] | 90–92% in general [1, p. 3]; above 91% at Lenzing, Austria, from beech [8, p. 372] |
 | Dry wood per ADt | 2.52 t at the gate, without bark (calculated from [1], below) | About 2.6 t for viscose pulp in one mill [8, p. 391] |
@@ -59,9 +59,15 @@ steam or hot water before an alkaline cook. Acid sulfite does both in one acidic
 | Chemical recovery | Recovery boiler, causticizing and lime kiln return sodium and sulfur | With a magnesium base, burning the spent liquor returns the chemicals to new cooking liquor [7, p. 52] |
 | Hemicellulose outlet | Prehydrolysate, difficult to use because of sticky lignin and, in steam processes, neutralisation [1, p. 43] | Acetic acid and furfural are sold from the condensates at one mill [8, p. 372] |
 
+**LD Celulose capacity.** The company's own figures disagree. Its English web page stated
+500,000 t/a in an [archived copy of 13 June 2024](https://web.archive.org/web/20240613004117/https://ldcelulose.com.br/en/about-us),
+and the live page read on 2026-12-29 states 600,000 t/a [2]. The 2025 green bond report states
+a nominal 500,000 t/a [9, PDF p. 4]. No source found explains the increase, so this brief uses
+500,000 t/a and leaves the higher figure **OPEN**.
+
 **Selected: prehydrolysis kraft**, for four reasons:
 
-1. It is proven at 500,000 t/a or more with eucalyptus, the feed chosen here.
+1. It is demonstrated in a 500,000 t/a mill with eucalyptus, the feed chosen here.
 2. Its usual purity covers the 94% specification. The sulfite figures found do not.
 3. An open study gives a complete mill balance. No equally complete open balance was found for sulfite.
 4. `kraft-pulp-1` already contains the recovery cycle.
@@ -205,7 +211,7 @@ estimates divided by 540,000 t/a, the capacity assumed at that time [5, Table 3,
 - **Sodium and sulfur make-up.** Case 2 adds 12.0 kg Na and 3.3 kg S per ADt to the liquor loop (calculated from 18 t/d NaOH and 21 t/d Na₂SO₄). No purge that balances them is given, so this loop is **OPEN**.
 - **Electricity.** Case 2 makes 1,658, uses 888 and sells 770 kWh/ADt [1, App. X]. The LD Celulose review expects use of 1,100 kWh/ADt and sales of 675,000 MWh/a [3, p. 13], or 1,350 kWh per tonne (calculated). The co-product is therefore uncertain by almost a factor of two.
 - **Steam.** 19.0 GJ/ADt, of which evaporation takes 7.3 [1, p. 58]. It all comes from the two boilers.
-- **Kiln fuel.** Not given in [1]. LD Celulose expects about 100,000 Nm³/d of natural gas [3, p. 13], or 70 Nm³ per tonne (calculated, 352 days). The review also gives 90,000 t/a of CO₂ for this gas. Pure methane would give only about 72,000 t in 365 days (calculated), so the two figures do not agree.
+- **Kiln fuel.** Not given in [1]. LD Celulose expects about 100,000 Nm³/d of natural gas [3, p. 13], or 70 Nm³ per tonne (calculated: 100,000 × 352 / 500,000). The 352 production days a year come from the permit study [5, section 5.6, p. 28]. Applying them to the 500,000 t/a project is **ASSUMED**, because that study was written for 540,000 t/a. The review also gives 90,000 t/a of CO₂ for this gas. Pure methane would give only about 72,000 t in 365 days (calculated), so the two figures do not agree.
 
 **Biogenic carbon, upper bound.** With **ASSUMED** 50% carbon in dry wood and bark, 1,351 kg C
 enters per ADt. The pulp keeps 400 kg, counted as pure cellulose. If all the rest were burnt it would
@@ -257,13 +263,14 @@ All sources were opened on 2026-12-29. Only facts and numbers were taken from th
 table or figure was copied.
 
 1. E. Kärkkäinen, [Industrial production of different prehydrolysis kraft dissolving pulp grades](https://aaltodoc.aalto.fi/server/api/core/bitstreams/d66a866f-2c12-491e-bd31-106d83a8f45c/content), master's thesis, Aalto University, 2021. A design study of hypothetical mills, not plant data. Case 2: main text pp. 57–58, Table 15 on p. 53, App. III–IV on PDF pp. 104–105 (read as images), App. X on PDF pp. 112–113. Free to read; no reuse licence was found in the repository record, so treated as all rights reserved.
-2. LD Celulose, [About us](https://ldcelulose.com.br/en/about-us), sections "Our Business" and "Production Cycle". Company statement. Free to read, no reuse licence seen.
+2. LD Celulose, [About us](https://ldcelulose.com.br/en/about-us), English page. Capacity: introduction ("LD Celulose, sustainable from the start") and "Our Business", field "Tons per Year". Bleaching sequence and moisture: "Production Cycle", steps 3 and 4. Company statement on a page that can change without notice. Free to read, no reuse licence seen.
 3. IDB Invest, [Environmental and Social Review Summary, LD Celulose](https://idbinvest.org/sites/default/files/2020-03/LD%20Celulose%20S.A.%20-%20Environmental%20and%20Social%20Review%20Summary%20-%202020-03-06.pdf), 6 March 2020, pp. 1 and 12–13. Forecasts before construction. Public disclosure, no reuse licence seen.
 4. Valmet, [LD Celulose's new mill meets the needs for sustainable dissolving pulp](https://www.valmet.com/insights/articles/pulp/ld-celuloses-new-mill-meets-the-needs-for-sustainable-dissolving-pulp/), 24 May 2023. Statement of an equipment supplier. Free to read, no reuse licence seen.
 5. Pöyry for LD Celulose, [Environmental Impact Study, Volume I, Project Characterization](https://idbinvest.org/sites/default/files/2020-03/VOLUME%20I%20PROJECT%20CHARACTERIZATION_EN.pdf), 2018. Pages 28–30, 33–41 and 73–78 read. Permit estimates for 540,000 t/a. Public disclosure, no reuse licence seen.
 6. Sappi, [Saiccor Mill expansion and upgrade](https://www.sappi.com/sappi-saiccor-expansion-and-upgrade), read in an Internet Archive copy. Company statement. No reuse licence seen.
 7. WSP for Sappi Southern Africa, [Proposed Furfural Plant, Sappi Saiccor Mill, draft basic assessment report](https://www.wsp.com/-/media/service/south-africa/2023-documents/sappi-saiccor-furfural-plant/41102061_30102023_sappi-saiccor-furfural-plant_dbar_final.pdf), October 2023, sections 3.3–3.4, pp. 51–53. Public consultation document, no reuse licence seen.
 8. M. Suhr et al., [Best Available Techniques Reference Document for the Production of Pulp, Paper and Board](https://doi.org/10.2791/370629), EUR 27235 EN, 2015, sections 4.1.1.3 and 4.2.2.1–4.2.2.3, pp. 372 and 391–393. Read in an Internet Archive copy. Reuse allowed with acknowledgement under [Decision 2011/833/EU](https://eur-lex.europa.eu/eli/dec/2011/833/oj), except for third-party material.
+9. LD Celulose, [Green Bonds Report 2025](https://ldcelulose.com.br/fileadmin/user_upload/gb_ld_celulose_eng_spreads.pdf), PDF p. 4, company profile. Company statement. Free to read, no reuse licence seen.
 
 Library records used, at the time of writing: `coverage.yaml`, `lci/open/pulp-paper.yaml`,
 `lci/open/wood-products.yaml`, `processes/kraft-pulp-1`, `processes/viscose-staple-1` and the
