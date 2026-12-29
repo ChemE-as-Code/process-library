@@ -43,6 +43,10 @@ emulsifier. Its label states the strength and names the manufacturer. The label 
 | Antipruritics (D04) | Cream, lotion or gel | As above |
 | Antiseptics (D08) | Iodine ointment or solution | Reactive or corrosive ingredients and other materials of construction |
 | Anti-acne preparations (D10) | Gel | A polymer gel base, and a heat-sensitive active in some products |
+| Other dermatological preparations (D11) | Medicated shampoo with a suspended selenium compound (D11AC03) [1] | A water-based surfactant blend instead of a melted base: purified water, thickener to keep the powder suspended, pH control, slow mixing to limit foam, and bottle filling. The selenium compound needs dust containment and separate collection of wash water |
+
+D11 is a mixed group. It also holds, for example, antihidrotics, wart preparations and non-steroid agents for dermatitis
+[1], so the shampoo stands for one product type and not for the whole group.
 
 The last column is our own process judgement. Demonstrated scale for each group is **OPEN**.
 
@@ -261,7 +265,7 @@ was found or claimed for company pages, labels, patents or the 1972 article, whi
 
 | No. | Source | Location used | Type and reuse |
 | --- | --- | --- | --- |
-| 1 | WHO Collaborating Centre for Drug Statistics Methodology, [ATC/DDD Index, D02AB](https://atcddd.fhi.no/atc_ddd_index/?code=D02AB), 2026 | Group code and name | Web page. Code only |
+| 1 | WHO Collaborating Centre for Drug Statistics Methodology, [ATC/DDD Index, D02AB](https://atcddd.fhi.no/atc_ddd_index/?code=D02AB), 2026; also [D11A](https://atcddd.fhi.no/atc_ddd_index/?code=D11A) and [D11AC](https://atcddd.fhi.no/atc_ddd_index/?code=D11AC) | Group codes, names and scope | Web pages. Codes and scope only |
 | 2 | DailyMed, [Quality Choice Zinc Oxide 20 % ointment](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=262f8cab-c7b8-b07e-e063-6294a90a1289), NDC 83324-052, version 1, 5 November 2024 | Active and inactive ingredients, strength, package, manufacturer | Company label on a US government site. Facts only |
 | 3 | DailyMed, [CVS Zinc Oxide ointment](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d67533b1-ae3f-4c9a-a6c9-a742290c90e9), 11 November 2024 | As above | As above |
 | 4 | Connecticut DEEP, [Draft permit SP0002442, Sheffield Pharmaceuticals](https://19january2021snapshot.epa.gov/sites/static/files/2017-06/documents/draftctsp0002442permit.pdf), 2017, archived by US EPA | PDF p. 6, section 4(E); PDF p. 13, nature of business; PDF p. 15, zinc oxide paragraph | State agency document. Facts only. Final version not read |
