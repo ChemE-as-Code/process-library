@@ -68,7 +68,7 @@
 | **Spray drying and dry addition** | P&G London Plant, West Thurrock (1, p. 2–3) | About 500,000 t/a, including dishwashing liquid and exported surfactant paste | Permitted operation, December 2020. Current output **OPEN** |
 | Same | P&G full-scale tower used for tests (3, section 2.1) | Diameter and rate not published. The authors scaled them out | Published 2016 |
 | Same | Patent example (2, col. 8 l. 56) | 1,640 kg/h slurry, so 1.3 t/h tower powder and 2.2 t/h finished powder (*calculated*) | Test. Site not named |
-| **Liquid blending and filling** | P&G Amiens, France (4, slides 9–10) | Tonnage **OPEN** | Reported 2013. The site was moving its powders elsewhere and had planned to take down three floors of the old tower |
+| **Liquid blending and filling** | P&G Amiens, France (4, slides 9–10) | Tonnage **OPEN** | Reported 2013. The site was moving its powders elsewhere and planned to take down part of the old tower |
 | **Agglomeration in a mixer, then fluidised bed** | Patent example (6, col. 10 l. 58–67, col. 11 l. 1–17) | 2,800 kg/h fed to one commercial mixer. Agglomerates of 750 g/l | Test. Industrial use **OPEN** |
 
 **Why spray drying:** it is the only route here with a named plant, a closed recipe and measured dryer data together. **Against it:** agglomeration needs less water, and the US lost half of its detergent towers between 1970 and about 1993 (7, section 6.8.1.2).
@@ -203,7 +203,15 @@ A carton and its share of the outer case weigh 5 g per 85 g wash (5, table 7). T
 - **Fuel equals hot-air heat here.** The burner is **ASSUMED** to lose nothing, on a lower-heating-value basis. West Thurrock uses gas-fired hot air (1, p. 3).
 - **Air flow:** 675 MJ over 247 K gives about 2,600 kg/t, or 2,200 m³/t at 0 °C with the water vapour. Inlet is 272 °C (3, table 2). Ambient 25 °C and 1.05 kJ/(kg·K) are **ASSUMED**. At 50 mg/m³ this carries 0.11 kg of dust.
 
-**Comparison only.** One audited US plant that lists laundry detergent among five product types used 27 kWh of electricity and 0.56 GJ of gas per tonne (*calculated* from 11, record WV0690). The audit does not say whether it makes powder or liquid, so it does not fill the gap.
+**Comparison only.** One audited US plant lists laundry detergent among five product types (11, record WV0690). It used 27 kWh of electricity and 0.56 GJ of gas per tonne:
+
+| Step | *Calculated* |
+| --- | --- |
+| Output | 292,327,620 lb × 0.45359237 kg/lb = 132,598 t |
+| Electricity | 3,612,777 kWh / 132,598 t = 27 kWh/t |
+| Gas | 70,154 MMBtu × 1.05506 GJ/MMBtu / 132,598 t = 0.56 GJ/t |
+
+The record does not say whether the plant makes powder or liquid, so it does not fill the electricity gap, and no other number here uses it.
 
 ## Library overlap
 
@@ -269,7 +277,7 @@ Facts are restated in our own words. Patents show what was described, not freedo
 8. [US 8,377,862 B2, Spray-drying process](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8377862). Column 6. Same terms as (2). Context.
 9. `chemicals` 1.5.2 (MIT), module `iapws`: latent heat of water at 90 °C from the IAPWS-95 saturation functions by the Clapeyron equation, 2.282 MJ/kg. Atomic masses from `elements.periodic_table`. The underlying work, Wagner and Pruß 2002, was not read.
 10. [Implementing Regulation (EU) 2018/2066, Annex VI](https://www.legislation.gov.uk/eur/2018/2066/annex/VI), natural gas, 56.1 t CO₂/TJ. EU law, reusable under Decision 2011/833/EU.
-11. US Department of Energy, [Industrial Assessment Centers database](https://itac.university/download), record WV0690, 2025: 292,327,620 lb product, 3,612,777 kWh, 70,154 MMBtu gas. The output unit is as coded in the database. No licence statement was checked. Context.
+11. US Department of Energy, Office of Energy Efficiency and Renewable Energy, *Industrial Assessment Centers Database* (creators J. Smegal and M. Muller), [record WV0690](https://itac.university/assessment/WV0690), fiscal year 2025, read in the [full download](https://itac.university/download) of 29 December 2026, sheet ASSESS. **CC BY 4.0**, as stated in the dataset's [OpenEI record](https://data.openei.org/submissions/281) and its [data.gov metadata](https://catalog.data.gov/harvest_record/79016560-87ea-48ca-8812-864ab8d62b3a/raw), both read 29 December 2026. That metadata names the live database download as part of the licensed dataset. The download page itself states no licence. Changes made: units converted and divided by output. Used for the comparison only.
 12. Health and Safety Executive, [EH40/2005 Workplace exposure limits](https://www.hse.gov.uk/pubns/priced/eh40.pdf), 2020. Table 1 (p. 19). **Open Government Licence v3.0.**
 13. [Managing the Risk of Occupational Allergy in the Enzyme Detergent Industry](https://pmc.ncbi.nlm.nih.gov/articles/PMC4806342/), 2015. Non-commercial licence, so no number is taken from it. Context.
 14. [Regulation (EU) No 259/2012, annex](https://www.legislation.gov.uk/eur/2012/259/annex), entry 1. EU law, terms as (10).
