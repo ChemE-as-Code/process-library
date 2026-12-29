@@ -10,8 +10,9 @@ The Sezela mill in South Africa is the model. One tonne of furfural takes about 
 reactor steam**. About **15.7 t of wet residue** goes back to the mill boilers.
 
 **Bagasse is not a free feed.** The residue returns about 82% of the fuel value of the bagasse, but raising the reactor
-steam uses most of that. How much low-pressure steam the plant gives back decides the energy result, and we found no
-figure for it. It is the main open point.
+steam uses most of that. The plant also gives low-pressure steam back. An older generic case lists 7.5 t per tonne of
+furfural [14, Table 3], which would offset only about a sixth of the mill's net fuel loss. The value for Sezela or a
+modern plant is the main open point.
 
 Numbers in brackets refer to the [source register](#source-register). Page numbers are those of the PDF file unless
 "printed" is stated. **ASSUMED** marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks what we
@@ -106,6 +107,9 @@ read. Taken literally, this is 82% of the limit. We read it as a share of the li
 - A patent on a later furfural process says that industrial reactors, Rosenlew's included, do not exceed 60% [12, col. 1, ll. 17–23].
 - The same table gives 0.489 kg acetic acid per kg furfural, or 484 kg per tonne of product. At 82%, the bagasse of [13]
   holds acetyl groups for only 314 kg. Other reactions could add some acid, but we found no figure for them.
+- The older bagasse case lists 550 kg acetic acid from 12.5 t of dry bagasse [14, Table 3], close to the 560 kg that full
+  acetyl release would give (*calculated*). At that rate, 484 kg needs about 11 t of dry bagasse, while a yield of 82% would
+  use only 7.0 t.
 
 | Evidence for yield | Share of the limit |
 | --- | ---: |
@@ -207,13 +211,22 @@ How the longer checks work:
 | **Net, before credit for low-pressure steam** | **−129.5** |
 | Heat in the reactor vapour, upper limit | about +76 |
 | Of which used by the azeotrope column | −10 |
+| **Comparison: 7.5 t of low-pressure steam returned, older generic case [14, Table 3]** | **+20.5** of fuel saved |
+| Net with that credit | −109.0 |
 
 - The residue value is the bagasse value less that of the furfural, acids and light ends, 30.1 GJ. It leaves out reaction
   heat and takes the light ends as methanol (**ASSUMED**). Formation enthalpies are from [17].
 - **The residue returns 82% of the fuel value.** The project note claims 95% [15, p. 6], without a basis. The older case gives
   52% (*calculated*: 18.2 t of residue at 5.442 GJ/t against 25 t of bagasse).
-- The vapour limit is 34.8 t of water at about 2.2 GJ/t. The share that reaches the mill as useful steam is **OPEN**. The mill
-  uses exhaust steam for sugar heating, so this credit counts only when it replaces boiler steam.
+- The vapour limit is 34.8 t of water at about 2.2 GJ/t. It is heat, not fuel, so it cannot be added to the net directly.
+- **One figure for the returned steam exists.** Source [14] lists 7.5 t of saturated steam at 125 °C per tonne of furfural
+  among the products, and its text calls low-pressure steam a surplus. That steam holds 7.5 × 2.188 = 16.4 GJ of latent heat
+  [17], about a fifth of the vapour limit. Raising it in a boiler at 0.80 would take 16.4 ÷ 0.80 = 20.5 GJ of fuel, 16% of
+  the 129.5 GJ net loss (*calculated*, condensate heat left out).
+- We use this only as a comparison. The case is generic, dates from 1986 and uses 35 t of steam per tonne. It does not say
+  whether the plant's own distillation is already supplied.
+- The share returned at Sezela or a modern plant is **OPEN**. So is what it replaces: the mill uses exhaust steam for sugar
+  heating, and the credit counts only when boiler fuel is saved.
 - **Sezela also burns coal.** If diverted bagasse is replaced by coal, the product carries fossil CO₂. A dataset must state
   this choice.
 
@@ -274,7 +287,8 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 
 ## Open points
 
-1. **Low-pressure steam returned to the mill**, with its pressure and what it replaces.
+1. **Low-pressure steam returned to the mill at Sezela or a modern plant**, its pressure, and what it replaces there. The only
+   figure found is the 7.5 t/t of the older generic case [14].
 2. Measured yield, coarse fraction, fines and residue flow at Sezela or another operating plant.
 3. The original yield and steam basis in Zeitsch's book, to confirm or reject our reading of [6].
 4. Acid use. The Sezela documents mention only steam. A thesis sentence on industrial residues mentions 3 wt% sulfuric acid, but
@@ -285,7 +299,7 @@ accounts for about 16,000 of the 18,000 ppm COD (*calculated*), so the effluent 
 8. One furfural grade shared with #1603.
 
 **Next deliverable:** a block flow diagram with a balanced stream table for the reactor, waste heat boilers and azeotrope
-column. It should close heat as well as mass and give the low-pressure steam as a result. It needs points 1 to 4 settled or
+column. It should close heat as well as mass and give the low-pressure steam as a result, to compare with 7.5 t/t. It needs points 1 to 4 settled or
 accepted as ASSUMED by a reviewer.
 
 ## Source register
@@ -307,7 +321,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 11 | Patil et al., [Structured Catalysts for Continuous Biphasic Furfural Synthesis from Biorefinery Feedstock](https://doi.org/10.1021/acssuschemeng.5c05251), *ACS Sustainable Chemistry & Engineering*, 2025. Abstract and Introduction read | Route F, industrial yield | CC BY 4.0 |
 | 12 | [US 6,743,928 B1](https://patents.google.com/patent/US6743928B1/en), Process for the manufacture of furfural | Limits on industrial yield and steam. The patent argues for a rival process | US patent text, facts only |
 | 13 | Templeton et al., [Long-term variability in sugarcane bagasse feedstock compositional methods](https://doi.org/10.1186/s13068-016-0621-z), *Biotechnology for Biofuels*, 2016 | Feed composition | CC BY 4.0 |
-| 14 | J. M. Paturau, [Alternative uses of sugarcane and its byproducts in agroindustries](https://www.fao.org/4/s8850e/s8850E03.htm), in *Sugarcane as feed*, FAO Animal Production and Health Paper 72, consultation of July 1986 | Power, comparison case | All rights reserved, facts only |
+| 14 | J. M. Paturau, [Alternative uses of sugarcane and its byproducts in agroindustries](https://www.fao.org/4/s8850e/s8850E03.htm), in *Sugarcane as feed*, FAO Animal Production and Health Paper 72, consultation of July 1986 | Power, returned low-pressure steam, comparison case | All rights reserved, facts only |
 | 15 | S. Lowitt, [Furfural and furfuryl alcohol plant (biochemicals)](https://www.tips.org.za/images/Furfural_and_furfuryl_alcohol_plant_biochemicals_-_post_covid_industrial_development_projects.pdf), Trade & Industrial Policy Strategies, 2020. Read from the Internet Archive copy | Comparison values | No open licence stated, facts only |
 | 16 | R. N. Ntimbani, [Technical and economic aspects of furfural and ethanol co-production from sugarcane bagasse and harvest residues](https://scholar.sun.ac.za/server/api/core/bitstreams/aa02c28e-f80a-4c7a-9713-d6837c985fa0/content), PhD dissertation, 2021. Chapters 4 and 5 read in part, from the Internet Archive copy | Steam ratio, Sezela residue, laboratory yields | © Stellenbosch University, facts only |
 | 17 | [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals), module `iapws` (IAPWS-95) and liquid formation enthalpies from its CRC data. The underlying works were not read | Steam enthalpies, heating values, molar masses | MIT licence for the package |
