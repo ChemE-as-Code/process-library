@@ -29,9 +29,10 @@ ASSUMED values are ours and need replacing.
   the EU's 2008 candle case it was about 50 % of the output of the producers in the Community industry
   ([C], recital 112).
 - **Cup mass, calculated:** base and wall area 25.9 cm² (37 × 13 mm) × 0.080 mm × 2.70 g/cm³ = 0.56 g. The
+  density is ASSUMED, a round value for aluminium; the foil alloy is OPEN. The
   thickness is ASSUMED within a foil supplier's 0.068 to 0.090 mm [D], which gives 0.47 to 0.63 g. The rim is ignored.
-- **Fill check, calculated:** 11.3 g at 0.893 g/cm³ ([E], Table 3, sample 58–62) is 12.7 cm³, against a cup
-  volume of 14.0 cm³. The mass is plausible.
+- **Fill check:** the charge fits the cup as solid wax but **not as one hot pour**, so the reference case fills in
+  two stages. See [Filling in two stages](#filling-in-two-stages).
 - **Sizes vary.** The same supplier sells 7.5 and 8.3 g tealights [A], and a machine builder gives 38 mm by
   17 mm as usual [F1]. Results per candle hold only for the stated mass.
 
@@ -43,7 +44,7 @@ The rates are **supplier claims** for machines on sale. They are not measured pl
 
 | Route | How it works | Largest rate found | Use |
 | --- | --- | --- | --- |
-| **Melt filling** (selected) | Molten wax is dosed into wicked cups on a cooling conveyor | 150,000 tealights/h, fills of 8 to 60 g [F2] | Tealights, glass and grave lights |
+| **Melt filling** (selected) | Molten wax is dosed into wicked cups on a cooling conveyor, here in two stages | 150,000 tealights/h, fills of 8 to 60 g [F2] | Tealights, glass and grave lights |
 | Powder pressing | Wax is sprayed to powder, pressed, wicked and pushed into the cup | 225,000 tealights/h with linked presses, 75,000 per press [F3, F4] | Tealights, votives |
 | Moulding (casting) | Wax solidifies in a cooled mould and is ejected | 8,500 candles/h, rotary machine [F5] | Household candles, pillars, votives |
 | Drawing | An endless wick passes repeatedly through molten wax and a die | 12,000 candles/h [F6] | Household and taper candles |
@@ -79,7 +80,7 @@ rates, and has the better public operating data: a patent gives 7 to 28 MPa, 1 t
 
 - **Functional unit:** 1,000 packed tealights at the factory gate. Results per tonne of wax are given as well.
 - **Inside:** wax receipt and heated storage, melting, filtering, cup sorting, fitting of wick and sustainer,
-  filling, cooling, inspection, remelting of rejected wax, packing.
+  two-stage filling, cooling, inspection, remelting of rejected wax, packing.
 - **Cup:** the finished aluminium cup is an **input inside the product system**. Its aluminium must be counted. Cup
   stamping and its punching scrap happen at the cup supplier (ASSUMED) and are OPEN.
 - **Wick:** bought ready-made and pre-waxed.
@@ -88,8 +89,36 @@ rates, and has the better public operating data: a patent gives 7 to 28 MPa, 1 t
   footprint.
 - **Wax delivery:** solid slabs in the reference case (ASSUMED). Molten delivery by heated tanker is the variant.
 
-Steps: wax → melting tank (80 °C, ASSUMED) → filter → dosing into wicked cups → cooling conveyor → inspection →
-packing. Rejected candles go to a melt-out step that returns the wax to the melting tank.
+Steps: wax → melting tank (80 °C, ASSUMED) → filter → first pour into wicked cups → cooling
+conveyor → second pour → cooling conveyor → inspection → packing. Rejected candles go to a melt-out step that returns the wax to the melting tank.
+
+### Filling in two stages
+
+The densities are 0.782 g/cm³ for liquid wax at 80 °C and 0.893 g/cm³ for solid wax at 7.5 °C ([E], Table 3, sample
+58–62). The cup holds 14.0 cm³ by its outer size (37 × 13 mm) and 13.8 cm³ inside the 0.080 mm wall. Everything in
+the table is calculated, and the 85/15 split is **ASSUMED**.
+
+| State | Arithmetic | Volume, cm³ | Fits 13.8 cm³? |
+| --- | --- | ---: | --- |
+| Whole charge as liquid | 11.3 / 0.782 | 14.45 | **No**, 0.7 too much (0.5 above the 14.0 outer volume) |
+| Stage 1, 85 %, liquid | 9.605 / 0.782 | 12.28 | Yes, 89 % full |
+| Stage 1 after solidifying | 9.605 / 0.893 | 10.76 | Yes |
+| Stage 2, 15 %, liquid on solid stage 1 | 10.76 + 1.695 / 0.782 | 12.92 | Yes, 94 % full |
+| Whole charge as solid | 11.3 / 0.893 | 12.65 | Yes, 92 % full |
+
+- **Condition:** stage 1 must be partly solid before stage 2 is poured. Counting solid and liquid wax at the two
+  densities above, at least 44 % of the stage 1 mass must have solidified just to stay below the brim. The reference
+  case assumes full solidification, which leaves 0.85 cm³ free.
+- **Largest single pour:** 13.8 cm³ × 0.782 g/cm³ = 10.8 g, brim-full. A single-pour line would need a smaller charge
+  or a taller cup.
+- **Limits of the check:** wax just below its melting point is less dense than at 7.5 °C, so the real margin after
+  stage 1 is smaller. Wick and sustainer volume and the shape of the rim are ignored.
+- **Equipment:** the filling line in [F2] passes the cups through several filling stations, which suits staged filling.
+  Its stated 8 to 60 g range is not said to be per pour or per candle. If it is per pour, the 1.7 g top-up needs
+  another dosing unit (OPEN).
+
+Staging moves no wax across the boundary and does not change the total charge, so the balance and the duties below
+stay the same. It does lengthen the cooling conveyor, by an amount that is OPEN.
 
 ## Mass balance (calculated)
 
@@ -202,8 +231,8 @@ downstream consumer of that entry.
 **Blocking a Tier 2 entry**
 
 1. A named melt filling plant with annual output, line rate and operating hours.
-2. Filling temperature, number of filling steps, cooling time and cooling medium. Paraffin shrinks on solidifying:
-   sample 58–62 in [E] changes volume by 12.4 % between 7.5 and 80 °C (Table 3).
+2. Filling temperature, real split between the pours, solid share before the second pour, cooling time and cooling
+   medium. Sample 58–62 in [E] loses 12.4 % of its liquid volume between 80 and 7.5 °C (Table 3).
 3. Whether wax arrives molten or solid, and the tank heat losses.
 4. A wax specification with viscosity and penetration, and the product standards (EN 15426, EN 15493 and EN 15494
    were not consulted).
@@ -222,7 +251,7 @@ open licence was checked or claimed for the company pages and reports; single fa
 | **D** Mingtai, [Aluminum foil for tea lights](https://m.mingtai-al.com/Aluminum-Foil-for-tea-lights.html) | Thickness | Supplier claim |
 | **E** Ukrainczyk, Kurajica and Šipušić, [Thermophysical Comparison of Five Commercial Paraffin Waxes](https://hrcak.srce.hr/file/83716), Chem. Biochem. Eng. Q. 24 (2), 2010 | Table 1, p. 130; Tables 2 and 3, p. 134 | Journal article, free to read |
 | **F1** Herrhammer, [Tealights and grave lights](https://www.herrhammer.de/en/types-of-candles/tealights-cemetery-candles/) | Size, history of the routes | Supplier claim |
-| **F2** Herrhammer, [Tealight casting line TGA](https://www.herrhammer.de/en/machines/filling/tealight-casting-line-tga/) | Rate, filling weight, cooling belt | Supplier claim |
+| **F2** Herrhammer, [Tealight casting line TGA](https://www.herrhammer.de/en/machines/filling/tealight-casting-line-tga/) | Rate, filling weight, filling stations, cooling belt | Supplier claim |
 | **F3** Herrhammer, [Rotary press RPM](https://www.herrhammer.de/en/products/rotary-pressing/production-line-for-50000-or-75000-tealights-per-hour/) | Rate | Supplier claim |
 | **F4** Herrhammer, [Press center RPM](https://www.herrhammer.de/en/products/rotary-pressing/press-plant-for-150000-or-225000-tealights-per-hour/) | Rate | Supplier claim |
 | **F5** Herrhammer, [All machines](https://www.herrhammer.de/en/products/) | Casting and dipping rates | Supplier claim |
