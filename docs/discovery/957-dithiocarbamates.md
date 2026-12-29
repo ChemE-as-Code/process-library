@@ -8,19 +8,26 @@ the [source register](#source-register), which also records each source's reuse 
 **OPEN** marks a quantity no source read here supplies.
 
 **Proposed decision: take the aqueous sodium salt, sodium dimethyldithiocarbamate at about 40 wt% in
-water, as the reference product of the dithiocarbamate family.** It is made in one stirred aqueous
-step from dimethylamine, carbon disulfide and caustic soda, it is sold as that solution (no
-filtration, no dryer, no milling), and the solution itself is the article of commerce: EPA registers
-it as a microbiocide for cooling towers, paper mills and beet sugar mills at 41.00 wt% active
-ingredient [3], and EPA's Chemical Data Reporting database names three US manufacturing sites for the
-substance [1].
+water, as the reference product of the dithiocarbamate family.** It is sold as that solution (no
+filtration, no dryer, no milling): EPA registers it as a microbiocide for cooling towers, paper mills
+and beet sugar mills at 41.00 wt% active ingredient [3], and EPA's Chemical Data Reporting database
+names three US sites that report manufacturing the substance as a liquid in that concentration band
+[1]. The route proposed for it — dimethylamine, carbon disulfide and caustic soda in one stirred
+aqueous step — is the route of the only published recipe found, a 500 mL laboratory batch [2].
 
 Three findings matter most:
 
-- **The one published recipe closes to the sold concentration.** A patent example charges water, 60 %
-  aqueous dimethylamine, carbon disulfide and 50 % caustic soda and reports 40–41 % activity [2,
-  col. 18:28–46]. Recomputed here from its own charge masses, the product solution is **40.47 wt%**
-  (*calculated*) — so the balance below is anchored, not fitted.
+- **Industrial deployment of the selected route is OPEN, and the issue's "unverified" stays
+  unverified.** The substance is demonstrably manufactured in the United States [1], but **no source
+  read here states which route any of those sites runs**, and the only recipe found is a laboratory
+  one [2, col. 18:28–46]. See [Scale](#scale-commercial-volumes-and-route-evidence-kept-apart), where
+  commercial volume and route evidence are listed separately and neither is read as the other.
+- **The recipe and the sold strength are consistent.** The patent charges water, 60 % aqueous
+  dimethylamine, carbon disulfide and 50 % caustic soda and reports 40–41 % activity [2,
+  col. 18:28–46]. Recomputed from its own charge masses at full conversion, the solution would be
+  **40.47 wt%** (*calculated*), and the registered product is 41.00 wt% [3, p. 3] — so the balance
+  below is built on a recipe that lands at a real commercial strength. What that agreement does and
+  does not prove is set out [under the balance](#what-the-agreement-with-the-assay-does-not-prove).
 - **No water is removed and no salt is co-produced.** One mole of reaction makes one mole of water and
   nothing else; the only by-products of a clean run are the water of reaction and the small excess of
   amine. That makes this the cheapest member of the family to model and the right first entry.
@@ -33,29 +40,64 @@ Three findings matter most:
 Ullmann's *Dithiocarbamic Acid and Derivatives* is a family article: the issue needs one chain
 selected. The chain chosen here is the shortest one that ends at a sold grade.
 
-| Candidate first product | Route | Demonstrated scale | Decision |
-|---|---|---|---|
-| **Sodium dimethyldithiocarbamate solution, ~40 wt%** | dimethylamine + CS2 + NaOH, one aqueous step | US national aggregate **2,500,000 – <4,000,000 lb/a** reported for each of 2020, 2021, 2022 and 2023, i.e. **1.13–1.81 kt/a** (*calculated*, 1 lb = 0.45359237 kg); three named US manufacturing sites [1] | **Reference case** |
-| Metam sodium (sodium *methyl*dithiocarbamate) | methylamine + CS2 + NaOH, same step | Metam sodium and metam potassium are together the most used soil fumigants in the United States by weight; crops using over a million pounds a year of metam sodium are potatoes (31.7 million lb), carrots (9 million lb), tomatoes (7 million lb), onions (1.7 million lb) and peanuts (1.1 million lb), on 2002–2004 survey data [4, p. 17] | **Largest variant.** Same reactor, a different amine; it is also the feed of brief [#1709](1709-isothiocyanates.md) |
-| Thiram (tetramethylthiuram disulfide) | this solution, then oxidation, filtration, washing, drying | US national aggregate 850,000 – <1,000,000 lb for 2023 and 4,000,000 – <5,500,000 lb for 2022 [1] | Variant; adds an oxidant, a filter and a dryer |
-| Ziram (zinc dimethyldithiocarbamate) | this solution, then precipitation with a zinc salt | US national aggregate **207,084 lb** for 2023 and 245,458 lb for 2022 [1] | Variant; adds a zinc feed and a solid train |
-| Mancozeb and the EBDC fungicides | ethylenediamine + CS2 + NaOH, then two metals | covered by brief [#1546](1546-mancozeb.md) | **Out of scope here by the issue plan** |
-| Potassium dimethyldithiocarbamate | as the reference, with KOH | no CDR entry found for CAS 128-03-0 [1]; **OPEN** | Variant, scale unevidenced |
+| Candidate first product | Route | Decision |
+|---|---|---|
+| **Sodium dimethyldithiocarbamate solution, ~40 wt%** | dimethylamine + CS2 + NaOH, one aqueous step | **Reference case**, on product grounds: it is a sold grade with a registered service [3], it needs no solids handling, and both organic feeds are in the library |
+| Metam sodium (sodium *methyl*dithiocarbamate) | methylamine + CS2 + NaOH, same step | **Largest variant by volume.** Same reactor, a different amine; it is also the feed of brief [#1709](1709-isothiocyanates.md) |
+| Thiram (tetramethylthiuram disulfide) | this solution, then oxidation, filtration, washing, drying | Variant; adds an oxidant, a filter and a dryer |
+| Ziram (zinc dimethyldithiocarbamate) | this solution, then precipitation with a zinc salt | Variant; adds a zinc feed and a solid train |
+| Mancozeb and the EBDC fungicides | ethylenediamine + CS2 + NaOH, then two metals | **Out of scope here by the issue plan**; covered by brief [#1546](1546-mancozeb.md) |
+| Potassium dimethyldithiocarbamate | as the reference, with KOH | Variant |
 
-Two cautions on the scale evidence. First, **CDR is a TSCA database**: a substance made solely for
-pesticidal use under FIFRA is not reported there, so the 2.5–4 million lb band for the sodium salt
-counts non-pesticidal manufacture and is a **lower bound** on what the US plants make. Second, the
-metam figures in [4] are *use* on crops, not production, and they are a 2002–2004 average; they
-establish that the methyl analogue is made at tens of kilotonnes a year, not what any one plant makes.
+The routes in the middle column are the chemistry each product implies, not a statement that any
+named plant runs it; the evidence for that is the subject of the next section.
 
-**Named US manufacturing sites for the sodium salt**, all reporting the substance as a liquid at
-30 % – <60 % concentration, which matches the ~40 % sold grade [1]:
+## Scale: commercial volumes and route evidence kept apart
 
-| Site | Location | Activity | 2023 volume as reported |
-|---|---|---|---|
-| Tessenderlo Kerley, Inc. | Kennewick, WA | Manufacture | CBI (withheld) |
-| Buckman Laboratories Incorporated | Cadet, MO | Manufacture | CBI (withheld) |
-| Tiarco Chemical Dalton | Dalton, GA | Manufacture | **838,885 lb** (380.5 t, *calculated*) |
+Two different questions are often run together in a brief, and here they have different answers.
+
+### a. Commercial volume of the substance
+
+These figures say how much of a substance is made or imported. They say nothing about how it is made.
+
+| Substance (CAS where a source read here gives one) | Figure | What the figure is |
+|---|---|---|
+| Sodium dimethyldithiocarbamate (128-04-1) | **2,500,000 – <4,000,000 lb** for each of 2020, 2021, 2022 and 2023, i.e. 1.13–1.81 kt/a (*calculated*, 1 lb = 0.45359237 kg) | CDR *per-chemical nationally aggregated production volume*, which the database dictionary defines as a calculated value or range built from site volumes that are themselves **domestic manufacture plus imports** [1, dictionary p. 2] |
+| Thiram (137-26-8) | 850,000 – <1,000,000 lb for 2023; 4,000,000 – <5,500,000 lb for 2022 | same column, same definition [1] |
+| Ziram (137-30-4) | 207,084 lb for 2023; 245,458 lb for 2022 | same column; an exact value rather than a band [1] |
+| Potassium dimethyldithiocarbamate (128-03-0) | **OPEN** | absent from all four CDR files [1] |
+| Metam sodium | potatoes 31.7, carrots 9, tomatoes 7, onions 1.7 and peanuts 1.1 million lb of active ingredient a year; metam sodium and metam potassium together the most used US soil fumigants by weight | **Use on crops**, not production, averaged over 2002–2004 survey data [4, p. 17] |
+
+None of these is read here as "US production": the CDR column mixes domestic manufacture with
+imports by its own definition and neither file splits the aggregate band into the two [1, dictionary
+p. 2], and the metam figures are agricultural use in a given year. **No capacity figure for any
+plant was found, for any member of the family.**
+
+### b. Sites that report manufacturing the reference substance
+
+This is the closest thing to deployment evidence found, and it is about the substance, not the route.
+All three rows carry ACTIVITY = *Manufacture*, physical form *Liquid*, and a maximum concentration
+band of 30 % – <60 %, which brackets the ~40 % sold grade [1]:
+
+| Site | Location | Volume as reported for 2023 |
+|---|---|---|
+| Tessenderlo Kerley, Inc. | Kennewick, WA | CBI (withheld), as are 2020–2022 |
+| Buckman Laboratories Incorporated | Cadet, MO | CBI (withheld), as are 2020–2022 |
+| Tiarco Chemical Dalton | Dalton, GA | **838,885 lb domestic** (380.5 t, *calculated*), with 15,868 lb exported; 983,944 lb in 2022, 1,090,635 lb in 2021 and 930,091 lb in 2020 |
+
+### c. Demonstrated scale of the selected route: OPEN
+
+**No source read for this brief documents the dimethylamine + carbon disulfide + caustic soda route
+operating at industrial scale.** The route evidence is one 500 mL laboratory flask in a patent whose
+subject is corrosion inhibition, not manufacture [2, col. 18:28–46]. CDR records that the three sites
+above manufacture the substance, but it carries no process, route or technology field at all. The
+issue's deployment evidence therefore stays **unverified for the selected route**, and the brief
+claims no industrial deployment of it. The same holds for every variant in the table above: the
+thiram, ziram and metam volumes are substance volumes, and no route evidence for them was read here.
+
+Closing this is the first task of whoever takes the brief further: a permit file, an environmental
+report or a technical description for one of the three named sites would convert the route from
+plausible to demonstrated.
 
 ## The saleable grade and its service
 
@@ -106,8 +148,9 @@ the solid salts are a second section on top of it.
 
 ## Reference sequence
 
-The sequence is the patent's own, and it is a batch [2, col. 18:28–46]. Whether a plant of the size
-implied by [1] runs it batchwise or continuously is **OPEN**.
+The sequence is the patent's own, and it is a 500 mL laboratory batch [2, col. 18:28–46]. **Whether
+any plant runs it, and batchwise or continuously, is OPEN**: the sequence below is the chemistry a
+plant would have to carry out, scaled on nothing but that flask.
 
 | Step | Operation | Evidence |
 |---|---|---|
@@ -143,15 +186,33 @@ from those masses (*calculated* throughout):
 
 - carbon disulfide 0.49908 mol, sodium hydroxide 0.50004 mol, dimethylamine 0.51903 mol;
 - **carbon disulfide is limiting**; the amine excess is **4.00 %** and the caustic excess **0.19 %**;
-- product 71.47 g in a 176.60 g batch = **40.47 wt%**, against the 40–41 % the patent reports
-  [2, col. 18:46]. The recipe and the reported assay therefore agree, and **no yield loss is visible
-  in it**: the patent states no yield (see the caveat below).
+- at full conversion of the limiting reagent, product 71.47 g in a 176.60 g batch = **40.47 wt%**,
+  against the 40–41 % activity the patent reports [2, col. 18:46]. **The patent states no yield.**
+
+#### What the agreement with the assay does not prove
+
+The computed 40.47 wt% and the reported 40–41 % are consistent, and that is all. The computed figure
+**assumes** what a yield would measure, so the agreement cannot be read back as evidence of complete
+conversion:
+
+- the assay is a concentration, a ratio of product to the mass actually in the flask, so a loss that
+  removes product and its own mass together — carbon disulfide or amine leaving as vapour past the
+  condenser — moves the numerator and the denominator the same way and is largely invisible in it;
+- the reported range, 40–41 %, is a full percentage point wide, about 2.5 % of the value, which is
+  itself wider than several of the losses a plant would care about;
+- "acid decomposition analysis" [2, col. 18:46] measures what the method measures; neither its
+  procedure nor its uncertainty is given, and no replicate is reported.
+
+So the balance below is **not** a demonstrated-yield balance. It is the stoichiometric balance of a
+sourced recipe whose product strength matches a commercial grade, and its yield assumption is
+declared as such in the next paragraph.
 
 ### Per tonne of product solution and per tonne of active substance
 
-Scaling that batch. **Yield is taken as quantitative on carbon disulfide (ASSUMED)**, because the
-patent's own assay leaves no room for a loss; a real plant will lose amine and carbon disulfide to the
-vent and the wash, which is the first thing a measured balance should correct.
+Scaling that batch. **Yield is taken as quantitative on carbon disulfide: ASSUMED**, because no
+source read here gives a yield for this reaction. A real plant will lose carbon disulfide and amine
+to the vent and the wash, so every feed row below is a **lower bound** on what it would buy, and
+measuring that loss is the first correction a Tier 1 inventory needs.
 
 | | kg per t of 40.47 wt% solution | kg per t of active substance |
 |---|---:|---:|
@@ -162,19 +223,25 @@ vent and the wash, which is the first thing a measured balance should correct.
 | Carbon disulfide | 215.18 | 531.69 |
 | Caustic soda, 50 wt% | 226.50 | 559.67 |
 | *of which NaOH* | *113.25* | *279.83* |
-| **Total in** | **1000.00** | **2470.90** |
+| **Total in** (sum of the four feed rows as printed) | **1000.01** | **2470.95** |
 | **Out** | | |
 | Sodium dimethyldithiocarbamate | 404.70 | 1000.00 |
 | Water (feed water + solution water + water of reaction) | 589.98 | 1457.81 |
 | Free dimethylamine (the 4.00 % excess) | 5.10 | 12.59 |
 | Free sodium hydroxide (the 0.19 % excess) | 0.22 | 0.54 |
-| **Total out** | **1000.00** | **2470.90** |
-| **Residual (in − out)** | **0.000** | **0.00** |
+| **Total out** (sum of the four product rows as printed) | **1000.00** | **2470.94** |
+| **Residual (in − out), as printed** | **+0.01** | **+0.01** |
 
-The residual is nil **by construction**: no stream here is obtained by difference, every row is a
-molar quantity times a molar mass, so the closure proves the arithmetic and nothing else. The
-independent checks are the element balances and the assay, below. One tonne of active substance
-leaves in **2.471 t of solution** at this strength (*calculated*).
+**The residual is rounding, and the balance is exact before it.** Both columns are the same quantity
+scaled two ways: the exact totals are **1000.0000 kg** per tonne of solution and **2470.9395 kg**, so
+**2470.94 kg**, per tonne of active substance, on both sides. Rounding each row to 0.01 kg leaves the
+feed column one hundredth high on both bases. One tonne of active substance leaves in **2470.94 kg of
+solution** at this strength (*calculated*), i.e. 2.47094 t.
+
+The exactness is **by construction**: no stream here is obtained by difference, every row is a molar
+quantity times a molar mass, so the closure proves the arithmetic and nothing else. The checks that
+are not circular are the element balances below, and the limits of the assay comparison are set out
+above.
 
 **Ideal stoichiometry, for comparison:** 1 t of active substance needs 314.82 kg of dimethylamine,
 531.69 kg of carbon disulfide and 279.30 kg of sodium hydroxide and makes 125.80 kg of water of
@@ -183,17 +250,26 @@ than that, and exactly the stoichiometric carbon disulfide.
 
 ### Element checks
 
-Per tonne of solution (*calculated*):
+Per tonne of solution, **computed from the rounded kilogram rows printed in the table above**, so that
+a reader can repeat every line with those numbers. Atomic masses: S 32.065, Na 22.9898, N 14.0067,
+from the same package [6].
 
-| Element | In | Out | Check |
-|---|---:|---:|---|
-| Sulfur | 181.237 kg, all from the carbon disulfide (215.18 × 2 × 32.065 / 76.1407) | 181.231 kg, all in the product (404.70 × 2 × 32.065 / 143.2062) | **Closes** to 0.006 kg, which is the rounding of the table rows above. No sulfur leaves in any other form: there is no sulfide, thiosulfate or elemental sulfur in this reaction, unlike in the oxidation steps of the thiuram and isothiocyanate variants |
-| Sodium | 65.095 kg from the caustic (113.25 × 22.9898 / 39.9971) | 64.969 kg in the product plus 0.126 kg as free caustic | **Closes** to 65.096 kg |
-| Nitrogen | 41.165 kg from the amine (132.50 × 14.0067 / 45.0837) | 39.583 kg in the product plus 1.584 kg as free amine | **Closes** to 41.167 kg |
+| Element | In | Out | Difference |
+|---|---|---|---|
+| Sulfur | **181.237 kg**, all from the carbon disulfide: 215.18 × 2 × 32.065 / 76.1407 | **181.231 kg**, all in the product: 404.70 × 2 × 32.065 / 143.2062 | −0.006 kg. No sulfur leaves in any other form: there is no sulfide, thiosulfate or elemental sulfur in this reaction, unlike in the oxidation steps of the thiuram and isothiocyanate variants |
+| Sodium | **65.094 kg** from the caustic: 113.25 × 22.9898 / 39.9971 | **65.095 kg** = 64.969 in the product (404.70 × 22.9898 / 143.2062) + 0.126 as free caustic (0.22 × 22.9898 / 39.9971) | +0.001 kg |
+| Nitrogen | **41.165 kg** from the amine: 132.50 × 14.0067 / 45.0837 | **41.167 kg** = 39.583 in the product (404.70 × 14.0067 / 143.2062) + 1.584 as free amine (5.10 × 14.0067 / 45.0837) | +0.002 kg |
 
-**Assay cross-check**, the one check that is not circular: the recomputed strength, 40.47 wt%, sits
-inside the 40–41 % the patent measured by acid decomposition [2, col. 18:46] and just under the
-41.00 % of the registered product [3, p. 3]. Three independent statements of the same number.
+Every difference is below 0.01 kg in 65 to 181 kg, i.e. under 0.004 %, and comes from the rounding of
+the mass rows, not from an unaccounted stream. On the active-substance basis the same three checks
+scale by 2.47094 and read: sulfur 447.819 in against 447.816 out, sodium 160.842 against 160.847
+(160.536 + 0.310), nitrogen 101.720 against 101.719 (97.808 + 3.911) kg per tonne of active substance
+(*calculated*).
+
+**These element checks are not independent evidence either**: they test the arithmetic of a balance
+built from one reaction equation, and they would close just as well if the real plant lost a tenth of
+its carbon disulfide to the vent. What would be independent is a measured yield or a measured feed
+rate from a plant; neither was found, and that is recorded as the first Tier 1 gap.
 
 ### What the balance does not show
 
@@ -274,6 +350,10 @@ process has been made here.**
 
 ## Missing data
 
+**Before either tier: route evidence.** A document tying one of the three named sites [1] — or any
+other plant — to this reaction would settle what §c leaves **OPEN**. Until it exists, every number
+below the recipe describes a chemistry, not an operating plant.
+
 **For a Tier 1 (screening) inventory:**
 
 1. Reaction enthalpy and batch heat capacity, hence the cooling duty.
@@ -283,7 +363,8 @@ process has been made here.**
    unit and its fuel).
 4. Wash water per batch and its fate.
 5. Plant capacity and operating hours. Nothing here fixes either: the only site volume in the open is
-   838,885 lb/a at one site [1], which is a *reported volume*, not a capacity.
+   838,885 lb of domestic volume reported by one site for 2023 [1], which is a *reported volume* for
+   one year, not a capacity, and not evidence of this route.
 6. Whether the amine arrives anhydrous (as `methylamines-1` makes it) or as a 60 % solution, and the
    dilution step if the former.
 
@@ -305,9 +386,11 @@ process has been made here.**
 - Is the ~40 % sodium salt solution the right first entry, or should the library go straight to a
   solid (thiram or ziram) so that the filter and dryer are covered too?
 - Should the reference amine be dimethylamine (library feed present, biocide service documented) or
-  methylamine (much larger tonnage as metam sodium [4], and it feeds [#1709](1709-isothiocyanates.md))?
-- Is a single-batch patent example enough to anchor a reference case when the plant mode (batch or
-  continuous) and capacity are both unsourced?
+  methylamine (far larger agricultural use volume as metam sodium [4, p. 17], and it feeds
+  [#1709](1709-isothiocyanates.md))?
+- **Is a brief whose route has no industrial evidence (§c) worth carrying forward at all, or should
+  #957 stay a family pointer until a plant document is found?** A 500 mL flask is the whole of the
+  process evidence here, and the plant mode and capacity are unsourced as well.
 - Should `methylamines-1` grow an aqueous amine grade, or should this process carry the dilution?
 
 ## Next deliverable
@@ -323,7 +406,7 @@ Facts are restated in our own words. No table, figure or passage is reproduced.
 
 | No. | Source | What was read | Reuse position |
 |---|---|---|---|
-| 1 | US EPA, *2024 Chemical Data Reporting public database* (CSV release, [access page](https://www.epa.gov/chemical-data-reporting/access-cdr-data), file `2024-cdr-public-csv-data.zip`, April 2026) | *Nationally Aggregated Production Volumes* for CAS 128-04-1, 137-26-8 and 137-30-4; *Manufacture-Import Information* rows for 128-04-1 (three sites, concentration band, physical form); *Industrial Processing and Use Information* rows for 128-04-1. CAS 128-03-0 is absent from all four files | Work of the US federal government; no copyright asserted |
+| 1 | US EPA, *2024 Chemical Data Reporting public database* (CSV release, [access page](https://www.epa.gov/chemical-data-reporting/access-cdr-data), file `2024-cdr-public-csv-data.zip`, April 2026) | *Nationally Aggregated Production Volumes* for CAS 128-04-1, 137-26-8 and 137-30-4; *Manufacture-Import Information* rows for 128-04-1 (three sites, activity, domestic and import columns, exported volume, concentration band, physical form); *Industrial Processing and Use Information* rows for 128-04-1; and **p. 2 of the `2024 CDR Public Database Dictionary.pdf` inside the same archive**, for the definitions of the production-volume columns. CAS 128-03-0 is absent from all four CSV files. The database carries no route, process or technology field | Work of the US federal government; no copyright asserted |
 | 2 | E. C. Ward et al. (Nalco), *Sulfur based corrosion inhibitors*, [US 8,123,982 B2](https://patents.google.com/patent/US8123982B2/en), granted 28 February 2012 | Example 1 in full, col. 18:22–46, read from the patent scan at `patentimages.storage.googleapis.com/pdfs/US8123982.pdf`, page 26; line numbers taken from the printed 5/10/…/65 markers in the gutter of that page. Example 2 (the diethyl salt) seen but not used | Patent note below |
 | 3 | US EPA Office of Pesticide Programs, Antimicrobials Division, *Notice of Pesticide Registration and accepted label, SDDC, EPA Reg. No. 45728-29*, registrant Taminco, Inc., stamped [12 June 2009](https://www3.epa.gov/pesticides/chem_search/ppls/045728-00029-20090612.pdf) | PDF pages 1, 3 and 4 (label pages 1 and 2 of 3): registration notice, ingredient statement, precautionary and environmental hazard statements, directions for use and Table 1. PDF page 5 not read | Work of the US federal government; the label text was submitted by the registrant, so only facts are restated |
 | 4 | US EPA, Biological and Economic Analysis Division, memorandum *Overview of the Use and Usage of Soil Fumigants*, [15 June 2005](https://archive.epa.gov/pesticides/reregistration/web/pdf/soil_fumigant_use.pdf) | PDF p. 2 (cover memorandum), p. 5 (list of tables and figures) and **p. 19 = document p. 17**, "Metam Sodium and Potassium — Use and Usage". Tables 1 to 3 and Figures 4 and 5 not read | Work of the US federal government; no copyright asserted |
