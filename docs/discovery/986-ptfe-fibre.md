@@ -170,8 +170,18 @@ heating, motors or heat recovery:
 
 All of these are **OPEN**. The yarn's own heat setting and twisting are left out because they do not serve the staple.
 
-The heat capacities (1.0 for PTFE, 2.2 for oil), the heat of evaporation (250 kJ/kg), the heat of melting (82 kJ/kg)
-and the 370 °C are ASSUMED. The check and the site figure differ by a factor of 38 and cover different products, so
+**Temperatures used**
+
+| Temperature | Status |
+| --- | --- |
+| 20 °C, resin and oil at the start | ASSUMED, room temperature. The heat for ageing at 50 °C is left out, and the paste is taken to cool again before oil removal |
+| 20 °C, film before stretching | ASSUMED. The film is wound up after oil removal [1, p. 26], and is taken to cool fully on the roll. The report gives no temperature. Film stretched while still at 300 °C would not need the 78 kWh |
+| 215 °C, oil evaporation | ASSUMED as one temperature for the whole oil: the middle of the reported boiling range, (201 + 230) / 2 = 215.5 °C [1, p. 25], rounded down. In reality the oil evaporates over a range |
+| 300 °C, oil removal and stretching | Plant values [1, pp. 25–26]; the report says "about" for stretching |
+| 300 to 370 °C, sintering option | ASSUMED: sintering follows stretching without cooling, and 370 °C is the lower end of the matrix-spinning range in [9, Example I] |
+
+The heat capacities (1.0 for PTFE, 2.2 for oil), the heat of evaporation (250 kJ/kg) and the heat of melting (82 kJ/kg)
+are also ASSUMED. The check and the site figure differ by a factor of 38 and cover different products, so
 **neither should be used as an inventory value.**
 
 ## The alternative: matrix spinning
