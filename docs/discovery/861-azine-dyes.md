@@ -10,7 +10,8 @@ Discovery brief for [#861](https://github.com/ChemE-as-Code/process-library/issu
 - **Aniline: 1.29 kg charged, about 0.76 kg net** if 95% of the excess is recovered.
 - **Salt: about 0.46 kg of sodium chloride** once the acid liquors are neutralised.
 - **Process water: 14.6 kg**, before the filter wash.
-- **The dye yield is the main unknown.** No plant yield was found, and the one laboratory example supports anything from 43% to 91%.
+- **Caustic soda: 0.31 kg as NaOH**, nearly all of it for neutralisation before aniline recovery.
+- **The assay-corrected dye yield is OPEN.** No source found gives one, so 90% is only a scaling assumption. It is not a measured or bounded value.
 
 Labels: *calculated* is our own arithmetic, **ASSUMED** is an estimate for review, **OPEN** has no source yet. Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line, or page and column where the columns are not numbered.
 
@@ -51,8 +52,9 @@ Nigrosine is sold in several forms. Only the first is modelled:
 | Functional unit | 1 kg of dry spirit-soluble nigrosine powder, counted as 100% dye hydrochloride | Choice |
 | Strength | No standard strength was found. Dilution to a commercial strength is excluded | **OPEN** |
 | Impurities | One commercial spirit grade held 0.96% iron, 5.56% chlorine and 3.21% aniline [6, Table 1, row SB]. The balance leaves out the iron and aniline | Evidence only |
+| Yield | Dry dye, corrected for assay, per nitrobenzene fed. 90% is **ASSUMED** for scaling | **OPEN** |
 | Plant scale, site, hours | No operating plant with a stated capacity was found | **OPEN** |
-| Feeds | Aniline, nitrobenzene, 20 °Bé hydrochloric acid, iron, 47 °Bé caustic soda, water [2] | Purities **OPEN** |
+| Feeds | Aniline, nitrobenzene, 20 °Bé hydrochloric acid, iron, 47 °Bé caustic soda, water [2]. More caustic is needed for the added recovery step [4] | Purities **OPEN** |
 
 **Inside:** iron liquor preparation, melt reaction with reflux and water removal, acid drowning, decanting and washing, alkali treatment, filtration, drying, grinding, neutralisation of the liquors, and steam stripping to recover aniline.
 
@@ -115,52 +117,122 @@ Charges from [2], in pounds as printed:
 
 - Nitrobenzene: 600 / 123.11 = 4.874 lbmol.
 - Theoretical dye: 4.874 × 3/7 × 657.2 = **1,373 lb**. Source [2] reports no yield.
-- Dye at 90% yield (**ASSUMED**): **1,235 lb**, or 560 kg. Every charge is divided by this figure.
+- Dye at 90% yield (**ASSUMED**, assay-corrected value **OPEN**): **1,235 lb**, or 560 kg. Every charge is divided by this figure.
 - Aniline used: 4.874 × 2 × 93.13 = 908 lb. The other 687 lb is excess.
+
+The balance is built in two steps, then summed over the declared boundary. Values are in kg/kg dye.
+
+### Step 1: melt, drowning, wash and alkali treatment
+
+This is the recipe of [2]. Its liquors are an internal stream, not a discharge.
 
 | In | kg/kg dye | Out | kg/kg dye |
 | --- | ---: | --- | ---: |
 | Aniline | 1.291 | **Dye** | **1.000** |
 | Nitrobenzene | 0.486 | Dye equivalent lost | 0.111 |
-| HCl, melt | 0.124 | Water distilled from the melt | 0.456 |
+| HCl, melt, with free acid of the iron liquor | 0.124 | Water distilled from the melt | 0.456 |
 | HCl, drowning | 0.204 | Excess aniline, in the liquors | 0.556 |
 | Iron(II) chloride | 0.035 | HCl held by that aniline | 0.195 |
 | Sodium hydroxide | 0.011 | Ammonium chloride | 0.090 |
 | Water in acids and caustic | 0.771 | Iron(II) chloride | 0.035 |
-| Water added | 14.569 | Sodium chloride | 0.016 |
+| Water added | 14.570 | Sodium chloride | 0.016 |
 | | | Water in the liquors | 15.031 |
 | **Total** | **17.491** | **Total** | **17.491** |
 
 The sums agree to within 0.001 from rounding. **ASSUMED** to close the balance:
 
 - All nitrobenzene follows the equation above. The 10% loss stands for tar, soluble by-products and fine dye, whose split is **OPEN**.
-- All excess aniline is shown in the liquors. In practice some leaves with the distilled water.
-- All iron stays dissolved until neutralisation. The filter wash and the hydrogen from the iron liquor are left out.
+- All excess aniline is shown in the liquors. In practice some leaves with the distilled water, which also goes to step 2.
+- All iron stays dissolved until neutralisation. The filter wash is left out because its quantity is **OPEN**.
+
+### Step 2: neutralisation and aniline recovery
+
+The liquors and the distilled water are neutralised with caustic soda and stripped with steam [4]. The recovered aniline returns to the melt.
+
+| In | kg/kg dye | Out | kg/kg dye |
+| --- | ---: | --- | ---: |
+| Excess aniline | 0.556 | Aniline recovered, 95% (**ASSUMED**) | 0.528 |
+| HCl held by that aniline | 0.195 | Aniline not recovered | 0.028 |
+| Ammonium chloride | 0.090 | Ammonia | 0.029 |
+| Iron(II) chloride | 0.035 | Iron(II) hydroxide, dry | 0.025 |
+| Sodium chloride from step 1 | 0.016 | Sodium chloride | 0.460 |
+| Water: distilled from the melt, and liquors | 15.487 | Water | 15.985 |
+| Sodium hydroxide | 0.304 | | |
+| Water with that caustic, at 45% NaOH | 0.371 | | |
+| **Total** | **17.055** | **Total** | **17.055** |
+
+Caustic demand, in lbmol per batch (*calculated*):
+
+| Neutralised | NaOH |
+| --- | ---: |
+| Aniline hydrochloride (C6H5NH3Cl → C6H5NH2) | 6.61 |
+| Ammonium chloride (NH4Cl → NH3) | 2.09 |
+| Iron(II) chloride (FeCl2 → Fe(OH)2) | 0.68 |
+| **Total, step 2** | **9.38** |
+
+**ASSUMED:** exactly stoichiometric caustic, complete release of ammonia, no oxidation of the iron, and dry recovered aniline. The lost dye equivalent passes through unchanged and is left out of this table. If its hydrochloride were neutralised too, up to 0.007 kg more NaOH would be needed. Stripping steam is **OPEN**: live steam would add its condensate to the effluent, a reboiler would not.
+
+### Overall balance over the declared boundary
+
+Iron liquor preparation is inside the boundary, so iron and its acid enter here instead of iron(II) chloride. Recovered aniline (0.528) is internal and appears on neither side.
+
+| In | kg/kg dye | Out | kg/kg dye |
+| --- | ---: | --- | ---: |
+| Aniline, make-up (1.291 − 0.528) | 0.763 | **Dye** | **1.000** |
+| Nitrobenzene | 0.486 | Dye equivalent lost | 0.111 |
+| HCl: melt 0.119, iron liquor 0.026, drowning 0.204 | 0.349 | Aniline not recovered | 0.028 |
+| Iron, all dissolved | 0.015 | Ammonia | 0.029 |
+| Sodium hydroxide: recipe 0.011, recovery 0.304 | 0.315 | Sodium chloride | 0.460 |
+| Water in acids | 0.758 | Iron(II) hydroxide, dry | 0.025 |
+| Water in caustic | 0.385 | Hydrogen from the iron liquor | 0.001 |
+| Water added | 14.570 | Water, liquid and dryer vapour | 15.986 |
+| **Total** | **17.639** | **Total** | **17.639** |
+
+The water leaving is the 15.712 fed, plus 0.142 from the reaction and 0.132 from neutralisation. Totals use unrounded values, so sums of the rows can differ by 0.002.
+
+Element check over the same boundary, in kg/kg dye (*calculated*):
+
+| Element | In | Out |
+| --- | ---: | ---: |
+| Nitrogen | 0.170 | 0.170 (dye and loss 0.142, ammonia 0.024, aniline 0.004) |
+| Chlorine | 0.339 | 0.339 (sodium chloride 0.279, dye and loss 0.060) |
+| Sodium | 0.181 | 0.181 |
+| Iron | 0.015 | 0.015 |
+
+Not in the balance because no quantity was found: filter wash, stripping steam, and moisture, iron and aniline held in the product.
+
+### Acid check
 
 **Closure only checks the arithmetic, but the acid charge is a useful independent check.** The model needs 11.6 lbmol of HCl to hold the dye, the excess aniline and the ammonia as salts. The recipe supplies 11.1 lbmol, or 96%, and tells the operator to add more if the liquor is not acid [2, p. 2 left, 26–32].
 
-### Yield check
+### Yield evidence
 
-One laboratory example reports a product mass: 140 mL of aniline, 40 mL of nitrobenzene, 25 g of ferric chloride and 5.5 g of concentrated acid gave 100 g of "condensate" after 14 h at 180 °C [6, 12:57–63]. With **ASSUMED** densities of 1.02 and 1.20 g/mL, the nitrobenzene limit is 110 g of dye hydrochloride (*calculated*).
+**The assay-corrected yield of dye hydrochloride is OPEN.** Source [2] reports no product mass. The one laboratory example with masses [6, 12:57–13:4] does not settle it:
 
-| Reading | Arithmetic | Yield |
-| --- | --- | ---: |
-| The 100 g is all dry dye | 100 / 110 | 91% |
-| Only the 47 g isolated after sulfuric acid treatment is dye | 47 / 110 | 43% |
+| Reported mass | What it is | Why it is not a hydrochloride yield |
+| --- | --- | --- |
+| 100 g of "condensate", from 140 mL of aniline, 40 mL of nitrobenzene, 25 g of ferric chloride and 5.5 g of concentrated acid | Crude product of the condensation reaction | No work-up or assay is given. It may hold unreacted aniline, iron salts and tar |
+| 47 g of dried black solid, after stirring the condensate in 10% sulfuric acid, filtering and washing | Isolated sulfate-treated product | It is another salt, and the treatment and wash can remove dye as well as impurities |
 
-**The source is inconsistent.** It reports the 47 g as a 94% yield [6, 13:1–4], which fits a 50 g input and not the 100 g it says was treated. Half of the condensate may have been aniline, or only half was used. The 43% also compares a sulfate with a chloride, and the ferric chloride can oxidise too, by up to 7% of the nitrobenzene's capacity (*calculated*). Treat both figures as limits, not as plant yields.
+For scale only: 40 mL of nitrobenzene (density **ASSUMED** 1.20 g/mL) corresponds to 110 g of dye hydrochloride in our model (*calculated*). **Dividing either mass by 110 g gives no yield, and no upper or lower limit to one.**
+
+The source's own "94% yield" for the 47 g is also not a synthesis yield. Its other examples calculate yield as solid recovered over nigrosine treated [6, 12:14–55]. On that basis 47 g fits a 50 g input, not the 100 g stated, and the source does not explain the difference.
+
+To close this point: dry product mass from a known nitrobenzene charge, with assays for dye, chloride, iron, aniline and moisture.
 
 ### Sensitivity
 
-Values in kg/kg dye, *calculated*:
+Values in kg/kg dye, *calculated*. The yields are **ASSUMED** test values, not a range found in a source:
 
 | Case | Nitrobenzene | Aniline charged | Aniline net | Lost dye equivalent | Sodium chloride |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Reference: 90% yield, 95% aniline recovery** | **0.49** | **1.29** | **0.76** | **0.11** | **0.46** |
-| Yield 100%, the limit | 0.44 | 1.16 | 0.69 | 0 | 0.41 |
-| Yield 43% | 1.02 | 2.70 | 1.60 | 1.33 | 0.96 |
+| Yield 100%, the stoichiometric limit of the model | 0.44 | 1.16 | 0.69 | 0 | 0.41 |
+| Yield 80% | 0.55 | 1.45 | 0.86 | 0.25 | 0.52 |
+| Yield 70% | 0.62 | 1.66 | 0.98 | 0.43 | 0.59 |
 | Aniline recovery 90% | 0.49 | 1.29 | 0.79 | 0.11 | 0.46 |
 | Aniline recovery 99% | 0.49 | 1.29 | 0.74 | 0.11 | 0.46 |
+| No aniline recovery | 0.49 | 1.29 | 1.29 | 0.11 | 0.46 |
 
 The 95% recovery is **ASSUMED**; no source gives a figure.
 
@@ -168,9 +240,9 @@ The 95% recovery is **ASSUMED**; no source gives a figure.
 
 Per kg of dye in the reference case, *calculated*:
 
-- **Liquor:** about 15 kg of water from drowning, washing and the alkali step. The filter wash comes on top and is **OPEN**.
+- **Water leaving:** 16.0 kg, including the distilled water, the caustic solution and a small part that leaves as dryer vapour. The filter wash comes on top and is **OPEN**.
 - **Caustic for aniline recovery:** 0.30 kg of NaOH, far more than the 0.011 kg in the dye recipe.
-- **Salt:** 0.46 kg of sodium chloride after neutralisation, about 3 wt% of the liquor.
+- **Salt:** 0.46 kg of sodium chloride after neutralisation, about 3 wt% of the water leaving.
 - **Iron sludge:** 0.025 kg as dry iron(II) hydroxide. Wet mass and adsorbed dye are **OPEN**.
 - **Ammonia:** 0.029 kg, released on neutralisation and likely to follow the aniline to the stripper overhead.
 - **Aniline not recovered:** 0.028 kg, to effluent, vents or product.
@@ -190,7 +262,7 @@ Per kg of dye in the reference case, *calculated*:
 | --- | --- |
 | `aniline-1` | **Direct feed**, about 0.76 kg/kg net |
 | `nitrobenzene-1` | **Direct feed**, 0.49 kg/kg. Also the feed of `aniline-1` |
-| `chlor-alkali-1` | Caustic soda, about 0.32 kg/kg as NaOH including recovery |
+| `chlor-alkali-1` | Caustic soda, about 0.31 kg/kg as NaOH including recovery |
 | `ferric-chloride-1` | Makes iron(III) chloride solution. This recipe uses iron(II) chloride made on site |
 | `n-n-dimethylaniline-1` | No link here. Feed of the Methylene Blue route |
 | `m-phenylenediamine-1` | No link to this dye |
@@ -203,7 +275,7 @@ Per kg of dye in the reference case, *calculated*:
 
 In order of importance:
 
-1. **Yield:** dry dye per batch from a plant, with its aniline, iron and moisture content.
+1. **Assay-corrected yield:** dry dye per batch from a plant, with its dye, chloride, aniline, iron and moisture content.
 2. **Aniline recovery:** the fraction recovered, stripping steam use, and aniline left in the dye and effluent.
 3. **By-products:** what the lost organics are, and whether ammonia forms as the model says.
 4. **Dye composition:** whether one stand-in molecule is enough for the grade chosen.
@@ -211,7 +283,7 @@ In order of importance:
 6. **Safety:** reaction heat, and self-heating of the hydrochloride powder.
 7. **Energy:** heating to 180 °C, boiling two dilute batches, stripping and drying. None is quantified.
 
-**Next step:** a batch block flow diagram for route A with aniline recycle, once a reviewer accepts the product, the stand-in molecule and the 90% yield.
+**Next step:** a batch block flow diagram for route A with aniline recycle, once a reviewer accepts the product, the stand-in molecule and 90% as a provisional yield.
 
 ## Source register
 
@@ -224,7 +296,7 @@ Sources were read on 2026-12-29, the patents as page images. Facts are restated 
 | 3 | Y. Maekawa (Orient Chemical Industries), [US 4,056,530](https://patents.google.com/patent/US4056530A/en), 1977 | Production volume, batch practice, routes B and D | Patent, expired |
 | 4 | W. Maurer, J. Zimmer (Bayer AG), [US 4,376,859](https://patents.google.com/patent/US4376859A/en), 1983 | Route C, aniline recovery, water-soluble form | Patent, expired |
 | 5 | F. V. Randvere, L. M. Konzelman (American Cyanamid), [US 4,212,971](https://patents.google.com/patent/US4212971A/en), 1980 | Route E | Patent, expired |
-| 6 | [US 6,395,809 B1](https://patents.google.com/patent/US6395809B1/en), nigrosine compound | Dye formula, laboratory yield, impurities | Patent; facts only |
+| 6 | [US 6,395,809 B1](https://patents.google.com/patent/US6395809B1/en), nigrosine compound | Dye formula, laboratory product masses, impurities | Patent; facts only |
 | 7 | [US 4,624,709](https://patents.google.com/patent/US4624709A/en), nigrosine dyes | Average molar mass of a commercial base | Patent, expired |
 | 8 | [US 1,896,244](https://patents.google.com/patent/US1896244A/en), nigrosines from nitrodiphenylamines | Ammonia release, xylidine variant | Patent, expired |
 | 9 | [US 8,541,152 B2](https://patents.google.com/patent/US8541152B2/en), magnetic toner | Spread of molar mass | Patent; facts only |
