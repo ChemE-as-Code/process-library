@@ -3,6 +3,9 @@
 [Issue #958](https://github.com/ChemE-as-Code/process-library/issues/958) · P3 · Discovery only, unreviewed. No process ID reserved.
 
 **Select electrocoagulation followed by granular activated carbon for discharge screening.**
+The salt-reuse pilot [3] used 40.0 kWh/m³ for a different treatment train.
+That figure cannot be transferred to electrocoagulation, whose electricity
+demand remains **OPEN**. The selection rests on discharge evidence.
 The Medellín study [1] measures the same wastewater before and after each step.
 Electrocoagulation alone brought COD below the selected limit. Carbon polishing
 reduced the reported *Artemia salina* immobilisation from 45% to 0% [1].
@@ -28,8 +31,13 @@ The following screen compares the final sample [1] with selected requirements.
 | pH | 6–9 | 8 |
 | COD, mg O₂/L | ≤400 | 235 |
 | Five-day BOD, mg O₂/L | ≤200 | 61 |
+| Chloride, mg Cl⁻/L | ≤1,200 | 590 |
+| Adsorbable organic halogens (AOX), mg/L | Analyse and report | OPEN |
 | Suspended solids, mg/L | ≤50 | OPEN. Total solids cannot establish this result. |
 | True colour at 436, 525 and 620 nm | Analyse and report in inverse metres | 3.1, 2.0 and 1.3 respectively |
+
+The cell treats chloride-bearing wastewater. Measure AOX after polishing
+because the chloride result alone cannot quantify halogenated organics.
 
 Use the wavelength results in [1, Table 1] because the conclusion's overall
 colour reduction differs from the method-specific results. Confirm the actual
@@ -41,7 +49,7 @@ representative monitoring before claiming compliance.
 | Route | Actual dyehouse wastewater | Model dye only |
 | --- | --- | --- |
 | Electrocoagulation then adsorption | Bench reactor of 100 mL and stirred 100 mL polishing tests with coconut granular carbon [1]. Colour fell from 60 to 48 mg Pt-Co/L across carbon alone. | In a synthetic Reactive Black 5 test summarised in [1], electrocoagulation removed visible colour but left 61% of COD. Subsequent carbon treatment eliminated the reported toxicity response. Secondary evidence only. |
-| Graphite electrooxidation, carbon column, then nanofiltration | Company outlet pilot [3]. Mean colour removal was 99.37% across the train and recovered salt water went back to dyeing. Throughput and carbon's separate contribution are OPEN here. | Laboratory synthetic reactive dye baths [4] gave up to 98% dye removal on the H50 membrane. Filtration came first and the concentrate underwent electrochemical treatment. This reversed sequence cannot validate the pilot. |
+| Graphite electrooxidation, carbon column, then nanofiltration | The pilot [3] treated wastewater from five textile companies with 60 min of electrooxidation. The train used 40.0 kWh/m³ at an operating cost of 2.2 US$/m³. Mean colour removal was 99.37% across the train and recovered salt water went back to dyeing. Throughput and carbon's separate contribution are OPEN here. | Laboratory synthetic reactive dye baths [4] gave up to 98% dye removal on the H50 membrane. Filtration came first and the concentrate underwent electrochemical treatment. This reversed sequence cannot validate the pilot. |
 
 The pilot addresses salt reuse. Its abstract gives insufficient matched
 stream data for the Medellín balance. For a reuse case, assay both membrane
@@ -76,8 +84,10 @@ and sampling error. No salt recovery credit. A total salt balance remains OPEN.
 The selected batch charge of 20 g/L for 1 h [1] corresponds to 20 kg carbon
 in contact per functional unit. Fresh makeup, electrode consumption, pH and
 conductivity adjustment reagents, cell electricity, mixing and filtration
-power are OPEN. Resolve the current density discrepancy in [1] between
-Figure 6 and the conclusions before estimating power.
+power are OPEN. The abstract of [1] reports electrocoagulation at pH 5.4,
+conductivity 2 mS/cm and current density 14 mA/cm² for 11 min. The Figure 6
+caption also gives 14 mA/cm², while the conclusions (section 4) give
+15 mA/cm². Verify the applied current density before estimating power.
 
 **ASSUMED handling** separates coagulation sludge from filtered carbon.
 Collect drainage for retreatment and characterise both solids for contaminants
@@ -113,16 +123,16 @@ Their production wastes cannot supply missing dyehouse measurements.
 ## Source register
 
 1. GilPavas and Correa-Sanchez, [indigo wastewater experiments](https://www.sciencedirect.com/science/article/pii/S2214714420301859).
-   Full text consulted in part. Sections 2.1–2.3, 2.6 and 2.8, Table 1,
+   Abstract and selected full text. Sections 2.1–2.3, 2.6 and 2.8, Table 1,
    discussion around Figures 5–6 and section 4. Experimental facts and own
    calculations only. The Reactive Black 5 comparison comes from their
    discussion of Chang et al., reference 25, whose original was not reviewed.
 2. Colombian environment ministry, [Resolution 631 of 2015](https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_minambienteds_0631_2015.htm),
-   Article 13, first parameter group, textile products column and final true
-   colour row. Public regulatory facts for screening only.
+   Article 13, textile products column. The [ministry PDF, page 16](https://www.minambiente.gov.co/wp-content/uploads/2021/11/resolucion-631-de-2015.pdf#page=16)
+   shows the blank tobacco cell before the textile chloride limit and confirms
+   the AOX reporting requirement. Public regulatory facts for screening only.
 3. Yildirim et al., [Environmental Research 234, 116283](https://pubmed.ncbi.nlm.nih.gov/37286123/),
-   abstract only. Pilot sequence, scale category, combined performance and
-   reuse only.
+   abstract only. Pilot scope, operating conditions, energy, cost, performance and reuse.
 4. [Materials 9, 490](https://www.mdpi.com/1996-1944/9/6/490),
    abstract, reuse experiments around Tables 3–5 and conclusions. Open paper
    read in part. Synthetic experiment facts only.
