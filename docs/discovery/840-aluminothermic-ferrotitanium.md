@@ -32,7 +32,8 @@ The checkout has `processes/silicon-metal-1` for submerged-arc silicon.
 already scopes ferroniobium. [#1472](1472-chromium-metal.md),
 [#1592](1592-ferroboron-boron-master-alloys.md) and [#799](799-vanadium.md)
 cover chromium, boron alloys and the vanadium chain respectively.
-No ferrotitanium production entry was found in either directory.
+The [manganese metal brief](1649-manganese-metal.md) also covers an
+aluminothermic variant. No ferrotitanium production entry was found in either directory.
 
 ## Gate and material checks
 
@@ -68,22 +69,33 @@ net batch heat and utility demand remain **OPEN**.
 **Calculated comparison on equal contained Ti.** Ideal Al demand is
 0.302 × 53.964/47.867 = 0.340 kg/kg alloy. At ≥95% Al [A], materials
 section, the powder supplies ≥0.7438 × 0.95 = 0.707 kg Al, at least
-0.707/0.340 ≈ 2.08 times that benchmark. The charge must also account
-for unrecovered Ti, other oxides, booster and 0.095 kg Al retained in
-the alloy. Net Al oxidized is **OPEN**.
+0.707/0.340 ≈ 2.08 times that benchmark. This ratio does not imply a twofold
+Al excess. [A], sections 4.2–4.3 and Table 5, defines the 1425.9 g of
+recycled Al in sample 1 as one equivalent for the reducible oxides in
+the charge. **Calculated** demand for ilmenite, Fe₂O₃, chlorate and SiO₂
+totals about 1.38 kg Al per batch against at least 1.4259 × 0.95 ≈
+1.35 kg supplied. The alloy retains 0.095 kg Al/kg alloy. Net Al
+oxidized is **OPEN**.
 
-**Recovery discrepancy.** Treating the 87.31% ilmenite in [A], Table 2
-as the sole Ti carrier gives a calculated Ti recovery of
-0.302/(1.8922 × 0.8731 × 47.867/151.709) = 57.9%.
-[A], conclusions, reports 60.6–68.9% across the series. Request a
-batch-specific total Ti assay and recovery denominator before fitting losses.
+**Ti recovery.** [A], Eq. (2), p. 9, defines recovery as Ti in alloy /
+(Ti in alloy + Ti in slag). On this basis, sample 1 at one equivalent
+of Al gave 60.6% ([A], section 4.3 and Fig. 11).
+
+**Calculated** on a feed-Ti basis, recovery is
+0.302/(1.8922 × 0.8731 × 47.867/151.709) = 57.9%, assuming the
+87.31% ilmenite in [A], Table 2, carries all feed Ti. Per batch,
+the alloy contains 1.917 × 0.302 ≈ 0.579 kg Ti. Eq. (2) therefore
+implies 0.579 × (1/0.606 − 1) ≈ 0.376 kg Ti in slag. Of the roughly
+0.999 kg feed Ti, about 0.044 kg (4%) remains unaccounted for.
 
 **Slag check.** The calculated charge remainder is 6.000/1.917 − 1 =
 2.130 kg/kg alloy before ignition material, air exchange and refractory
-pickup. It includes losses to the hood. Actual slag weight and composition
+pickup. It includes losses to the hood. Slag weight and direct slag assay
 are **OPEN**. Weigh slag and captured dust separately and assay alumina,
-lime, residual Ti and Fe before assigning a coproduct credit. The binary
-slag design in [A], Fig. 9 discussion, is a flux target.
+lime, residual Ti and Fe before assigning a coproduct credit. The 30 wt% CaO
+binary slag design in [A], Fig. 9 discussion, applies to the Table 3
+booster series. Sample 1 used CaO at 16.6 wt% of concentrate ([A],
+section 4.3).
 
 ## Sources and reuse
 
