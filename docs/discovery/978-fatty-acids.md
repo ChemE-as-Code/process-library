@@ -10,9 +10,14 @@ Unreviewed. No process ID reserved. Calculation maturity and validation are unas
 Target a bulk distilled cut containing **at least 99 wt% lauric acid (C12)**.
 [IS 10931, foreword §0.2](https://law.resource.org/pub/in/bis/S06/is.10931.1984.pdf)
 identifies coconut oil as a source and repeated fractionation as a path to 99% purity.
-[Lee H. Smith, product sheet p. 1, description and specifications](https://leehsmith.com/docs/spec_lauric-acid.pdf)
-documents a marketed 99% flake grade including hydrogenation. We target its nominal
-purity only. Bulk delivery and the mass basis are **ASSUMED**. Buyer limits on colour,
+Gianazza §6 (PDF p. 15) reports 98–99% purity for individual coconut acid
+fractions including C12, reaching 99.5% in some cases. We use 99 wt% as
+the design minimum and evaluate the balance at that limit.
+
+[Lee H. Smith, product sheet p. 1, typical composition and specifications](https://leehsmith.com/docs/spec_lauric-acid.pdf)
+lists a typical composition of 98.5% C12, 0.5% C10 and 0.5% C14 for its
+hydrogenated “99%” flakes and specifies no minimum C12 content.
+Bulk delivery and the mass basis are **ASSUMED**. Buyer limits on colour,
 unsaturation and adjacent homologues without hydrogenation remain **OPEN**.
 
 The search across `processes/`, `docs/discovery/`, `coverage.yaml` and
@@ -31,17 +36,17 @@ pending an upstream entry (#977).
 
 ## Route evidence
 
-[Gianazza, Fatty Acid Technology](https://www.gianazzainternational.com/wp-content/uploads/2020/05/Fatty-Acid-Technology.pdf)
+[Gianazza, Fatty Acid Technology](https://www.gianazzainternational.com/wp-content/uploads/2024/11/Fatty-Acid-Technology.pdf)
 is the equipment reference below. Its plant captions give separate capacities.
 A named site demonstrating the complete coconut-to-C12 train is **OPEN**.
 
 | Operation | Demonstrated scale and decision |
 | --- | --- |
-| Continuous high-pressure countercurrent splitting, Colgate–Emery type | Gianazza §3.1, UNITOWER plant caption, 120 t/d, site **OPEN**. [CPM, Fat Splitting Column, opening paragraph](https://onecpm.com/product/fat-splitting-column/) identifies the process family and catalyst-free operation. |
+| Continuous high-pressure countercurrent splitting, Colgate–Emery type | Gianazza §3.1 (PDF p. 8), UNITOWER plant caption, 120 t/d, site **OPEN**. [CPM, Fat Splitting Column, opening paragraph](https://onecpm.com/product/fat-splitting-column/) identifies the process family and catalyst-free operation. |
 | Twitchell splitting | Site and rate **OPEN**. Would need a reagent and removal balance. |
-| Batch autoclave splitting | Site and rate **OPEN**. Batch schedule and vessel count unresolved. |
+| Batch autoclave splitting | Gianazza §3.2 (PDF p. 9) recommends batch plants up to 30 t/d. Site and actual rate **OPEN**. Batch schedule and vessel count unresolved. |
 | Saponification followed by acidulation | Site and rate **OPEN**. Neutralising the soap introduces a salt outlet. |
-| Fractional distillation after splitting | Gianazza §6.1, distillative fractionation plant caption, 180 t/d, site and C12 throughput **OPEN**. |
+| Fractional distillation after splitting | Gianazza §6.1 (PDF p. 16), distillative fractionation plant caption, 180 t/d, site and C12 throughput **OPEN**. |
 | Microbial production | Non-commercial option for this screen only. Scale **OPEN** ([issue review](https://www.sciencedirect.com/science/article/pii/S0960852425009964)). |
 
 Select continuous splitting followed by repeated vacuum fractionation. The equipment
@@ -65,6 +70,10 @@ The two capacities above do not establish an integrated plant rate.
 Use saturated C12 equivalents for the average molecular mass of all acids, including
 the combined shorter and longer cuts. This approximation preserves a separate cut yield.
 Assume 49.5 mass% C12 in recovered acids and complete C12 recovery into a 99% cut.
+For comparison, the coconut profile in the [soap brief](1688-soap.md) gives
+48 mass% C12 and a mean acid molar mass of 206.52 g/mol. Using 49.5% reduces
+the mixed acids required, while using 200.32 g/mol increases the calculated
+glycerol per tonne of acids.
 The oil assay and column recoveries are **OPEN**. Thus *calculated* mixed acids
 = 1,000 × 0.99 / 0.495 = 2,000 kg. The other cuts carry 1,000 kg after
 10 kg of non-C12 acids accompany the product.
@@ -74,11 +83,13 @@ Using **ASSUMED** rounded atomic masses C 12.011, H 1.008 and O 15.999,
 the *calculated* acid amount is 2,000 / 200.322 = 9.98393 kmol.
 Reaction water = 9.98393 × 18.015 = 179.86 kg and glycerol =
 9.98393 × 92.094 / 3 = 306.49 kg. Oil by difference = 2,126.63 kg.
+The ideal glycerol yield is 306.49 / 2,126.63 = 14.4% of oil mass, above
+the 12–13% Gianazza reports for lauric feedstock (§3.2, PDF p. 9, yield).
 
 **ASSUMED** 1,450 kg excess water including condensed injection steam.
 All excess reports to sweet water, giving *calculated* 306.49 / 1,756.49 =
-17.4 wt% glycerol, within Gianazza §3.1, products quality and yield, continuous
-splitting range (CONTIPERCOL and UNITOWER). Concentrate to **ASSUMED** 80 wt% glycerol with complete retention.
+17.4 wt% glycerol, within Gianazza §3.2’s typical 15–20% range for continuous
+splitting (PDF p. 9, CONTIPERCOL and UNITOWER). Concentrate to **ASSUMED** 80 wt% glycerol with complete retention.
 Neglect pitch, vents, filtration losses and separate flash losses for closure only.
 Actual rates are **OPEN**.
 
@@ -98,8 +109,8 @@ Defer allocation across glycerol and acid cuts until yields and destinations are
 ## Splitting steam check
 
 Select 250 °C and 50 bar gauge (CPM opening paragraph), approximately 51 bar absolute.
-Gianazza §3.1, specific requirements for UNITOWER, gives a typical tallow basis of
-160 kg high-pressure steam per tonne of fat. **ASSUMED** transfer to coconut oil gives
+Gianazza §3.2 (PDF p. 9), specific requirements for UNITOWER, gives a typical tallow basis of
+160 kg of 60 bar steam per tonne of fat. **ASSUMED** transfer to coconut oil gives
 2.12663 × 160 = 340.26 kg direct steam per tonne of cut. **ASSUMED** 60 bar absolute and 300 °C,
 with boiler feedwater at 100 °C at delivery pressure. *Calculated* enthalpies from
 `iapws` 1.5.4, `IAPWS97(P=6, T=... ).h` (MPa, K), at 573.15 and 373.15 K
