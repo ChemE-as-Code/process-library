@@ -77,7 +77,7 @@ also be closed inside the library.
 | --- | --- | --- |
 | `1-4-butanediol-1` (Reppe BDO, 100 kt/a, concept) | Supplies the feed of the selected route | A downstream unit that consumes BDO and exports hydrogen |
 | `thf-1` (THF by BDO dehydration) | Competing consumer of the same BDO; THF is also the small by-product of the selected route | Nothing duplicated: different reaction, different catalyst |
-| `n-methyl-2-pyrrolidone-1` | Consumes GBL as a bought feed. Its LCA stands GBL up as a stoichiometric estimate proxy (`gamma-butyrolactone` in `lci/mappings.yaml`: BDO → GBL + 2 H<sub>2</sub>, 1.0468 kg BDO per kg GBL, hydrogen allocated by mass) and its DESIGN.md lists a library GBL producer as open input I-04 | A sourced BDO demand **2.6 % above** that stoichiometric proxy (see the balance below), and a by-product list the proxy has no room for |
+| `n-methyl-2-pyrrolidone-1` | Consumes GBL as a bought feed. Its LCA stands GBL up as a stoichiometric estimate proxy (`gamma-butyrolactone` in `lci/mappings.yaml`: BDO → GBL + 2 H<sub>2</sub>, 1.0468 kg BDO per kg GBL, hydrogen allocated by mass) and its DESIGN.md lists a library GBL producer as open input I-04 | A BDO demand worked out from a patent bench example, **2.64 % above** that stoichiometric proxy (see the balance and its cross-check below; not a plant figure), and by-products the proxy has no room for |
 | [Brief 737, 2-pyrrolidone](737-2-pyrrolidone.md) | Takes delivered GBL "pending #880" and names ammonia amidation as its route | This brief is the producer that brief waits for |
 | `maleic-anhydride-1` | Feed of route row 2 | Only relevant if row 2 is chosen later |
 | `thiamine-1` | Uses acetylbutyrolactone, an unlinked input made from GBL | Out of scope here; the condensation step is a separate process |
@@ -140,7 +140,7 @@ molecule of unidentified by-product):
 | --- | ---: | ---: |
 | 1,4-Butanediol fed | 1074.439 g | |
 | GBL product | | 1000.000 g |
-| Hydrogen (net, to the purge) | | 46.832 g |
+| Hydrogen (net under **L-1**, to the purge) | | 46.832 g |
 | Tetrahydrofuran | | 1.454 g |
 | Water of the THF reaction | | 0.363 g |
 | Unconverted BDO | | 5.480 g |
@@ -153,13 +153,24 @@ single lumped stream under **ASSUMED L-1: the unidentified products retain every
 that formed them** — no further hydrogen or water is split off inside the lump. That assumption, and
 nothing measured, is what makes the two columns equal.
 
-**The composition stays uncertain, and so does the lump's mass.** If the unidentified molecules were
-in fact dehydrogenated like GBL (2 H<sub>2</sub> each) the lump would weigh 19.401 g and the
-hydrogen line would rise to 47.741 g (*calculated*, +1.94 %); if they were dehydrated like THF (one
-H<sub>2</sub>O each) the lump would weigh 16.250 g with 4.060 g more water. So the lumped outlet is
-**16.2 to 20.3 g per kg of GBL** and the net hydrogen **46.8 to 47.7 g per kg**, with the BDO feed
-unchanged at 1074.439 g in every case. An inventory must not treat the 20.310 g as a known stream:
-its identity, phase and route to treatment are **OPEN** — see
+**The composition stays uncertain, and so do the lump's mass and the net hydrogen.** Two other
+scenarios show how the split moves with the assumption (*calculated*; the BDO feed stays at
+1074.439 g because the conversion and selectivities are held fixed):
+
+| Illustrative scenario for the unidentified 1.90 %, per kg GBL | Lump | Net hydrogen | Extra water |
+| --- | ---: | ---: | ---: |
+| **L-1**, all atoms of the BDO retained (used above) | 20.310 g | 46.832 g | 0 g |
+| Dehydrogenated like GBL, 2 H<sub>2</sub> lost per BDO | 19.401 g | 47.741 g | 0 g |
+| Dehydrated like THF, one H<sub>2</sub>O lost per BDO | 16.250 g | 46.832 g | 4.060 g |
+
+**These are illustrative scenarios, not bounds.** The patent does not identify the products, so other
+chemistry can fall outside all three rows. Hydrogenolysis to n-butanol, for example
+(C<sub>4</sub>H<sub>10</sub>O<sub>2</sub> + H<sub>2</sub> → C<sub>4</sub>H<sub>10</sub>O +
+H<sub>2</sub>O, atom-balanced, written here as an illustration and not reported by the source),
+would *consume* hydrogen and put the net figure below 46.832 g. The 1.90 % is also a difference
+between reported figures, so it carries their measurement error. The range of the lumped outlet and
+of the net hydrogen is therefore **OPEN**. An inventory must not treat the 20.310 g as a known
+stream: its identity, phase and route to treatment are **OPEN** — see
 [what is still needed](#what-is-still-needed).
 
 ### Stoichiometric cross-check
@@ -168,14 +179,25 @@ An ideal plant, 100 % conversion and 100 % selectivity: 90.121 / 86.08924 = **1.
 GBL**, making 2 × 2.01588 / 86.08924 = **0.04683 kg hydrogen per kg GBL** (*calculated*).
 
 The balance above needs 1.07444 kg BDO per kg GBL, **2.64 % above** the stoichiometric ideal
-(*calculated*: 1.07444 / 1.04683 − 1). The same arithmetic on the other open case
-(3, col. 4, ll. 23–37: >99.7 % conversion, 99 % selectivity) gives 1.06059 kg BDO per kg GBL,
-**1.31 % above** ideal. So the open evidence brackets the BDO demand at roughly **1.31 % to 2.64 %
-over stoichiometry**; a plant figure is **OPEN**.
+(*calculated*: 1.07444 / 1.04683 − 1). That is one bench example, not a plant figure.
+
+The other open case (3, col. 4, ll. 23–37) reports 99 % selectivity but only a **limit** on
+conversion, >99.7 %. At that selectivity, and on the same basis (unconverted BDO not returned), it
+gives an upper limit (*calculated*):
+
+- at 99.7 % conversion, 1.04683 / (0.997 × 0.99) = 1.06059 kg BDO per kg GBL. The reported conversion
+  is higher, so the demand is **below 1.06059 kg/kg, less than 1.31 % above ideal**;
+- complete conversion would give 1.04683 / 0.99 = 1.05741 kg/kg, 1.01 % above ideal. This is the
+  arithmetic limit at exactly 99 % selectivity, not a measured demand.
+
+So the second case shows that a demand below the 2.64 % of the balance was reached on the bench. It
+does not demonstrate a lower bound on BDO demand, and the two cases do not bracket a plant: the plant
+figure is **OPEN**.
 
 This matters for the library: `n-methyl-2-pyrrolidone-1`'s LCA proxy uses exactly the ideal
-1.0468 kg BDO per kg GBL, so it understates the diol by 1.3–2.6 % and leaves no room for the THF,
-water and unidentified by-products.
+1.0468 kg BDO per kg GBL. The demand is 2.64 % above the proxy in the balance case, and above it by
+less than 1.31 % in the second case at its stated selectivity. The size of the shortfall for a real
+plant is **OPEN**. The proxy also leaves no room for the THF, water and unidentified by-products.
 
 For comparison, the maleic-anhydride route of row 2 runs
 C<sub>4</sub>H<sub>2</sub>O<sub>3</sub> + 3 H<sub>2</sub> → C<sub>4</sub>H<sub>6</sub>O<sub>2</sub>
@@ -188,9 +210,10 @@ hydrogen consumed** and 18.01528 / 86.08924 = **0.2093 kg water made**; at the 9
 ## Hydrogen and heat
 
 **Hydrogen is a co-product, not a feed, of the selected route:** 46.832 g per kg of GBL
-(*calculated*, step 6), minus whatever stays in the circulating gas and the purge losses, which are
-**OPEN**. Allocation between GBL and that hydrogen is a decision for the process entry; the existing
-proxy in `lci/mappings.yaml` allocates by mass.
+from the GBL reaction (*calculated*, step 6). The hydrogen made or consumed in forming the
+unidentified by-products, and the losses from the loop and its purge, are **OPEN**. Allocation
+between GBL and that hydrogen is a decision for the process entry; the existing proxy in
+`lci/mappings.yaml` allocates by mass.
 
 **Reaction heat, indicative.** Ideal-gas formation enthalpies at 298.15 K, each a single value
 queried from the `chemicals` package (5) and used under
@@ -230,9 +253,10 @@ market.
 ## What is still needed
 
 - **OPEN — the unidentified 1.90 %.** Identity, phase and yields of the by-products other than THF.
-  The balance above closes only through **ASSUMED L-1**; measured identities would fix the lumped
-  outlet somewhere in 16.2–20.3 g per kg of GBL, settle the net hydrogen to ±2 %, and let the
-  heavy-ends stream be sized and routed to treatment.
+  The balance above closes only through **ASSUMED L-1**. Measured identities **and amounts** are
+  needed to replace the lumped outlet, to correct the net hydrogen and water for these reactions, and
+  to size the heavy-ends stream and route it to treatment. How closely the hydrogen would then be
+  known depends on those measurements and on the loop losses, and is not estimated here.
 - **OPEN — plant scale and specification.** A site capacity and a sales specification from an openly
   licensed source. CDR gives the national band only (1a), and every US site claims CBI (1b).
 - **OPEN — the carrier-gas loop.** Recycle ratio, purge rate and composition, hydrogen purity and
