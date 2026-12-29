@@ -26,24 +26,26 @@ Multiply grams by 1000/6.7 for kg/t. ASSUMED densities in g/mL are 1 for water a
 | --- | ---: | ---: |
 | 4-Nitroaniline | 3.1 g | 462.7 |
 | Sodium nitrite | 1.5 g | 223.9 |
-| Coupler | 9.3 g | 1,388.1 |
+| Coupler (ASSUMED) | 4.3 g (0.026 mol) | 641.8 |
 | Tamol NNOK | 0.5 g | 74.6 |
 | Metered water | 50 + 100 + 50 mL | 29,850.7 |
 | HCl liquor | 11 + 10 mL | 3,416.4 |
 | Bicarbonate liquor | 150 mL | 22,388.1 |
-| **Quantified input** | | **57,804.5** |
+| **Quantified input** | | **57,058.2** |
 
-**Yield conflict.** Using ASSUMED rounded formula masses in g/mol, the coupler charge is 9.3/165.23 = 0.0563 mol versus 0.026 mol printed. Either exceeds the amine (3.1/138.12 = 0.0224 mol). Nitrite limits nominal production to (1.5/69.00) × 314.34 = 6.83 g. The weighed crude gives 98.0% apparent recovery against theory versus 82% reported [1]. At 82% on nitrite the crude would contain about 836 kg active/t. Assay, yield denominator and actual coupler charge remain OPEN.
+**Coupler charge.** The printed 9.3 g (0.0563 mol, 1,388.1 kg/t) is very probably a misprint for 4.3 g. Using ASSUMED rounded formula masses in g/mol, 4.3/165.23 = 0.0260 mol matches the printed 0.026 mol [1]. The Disperse Orange 25 preparation on the same page uses 4.4 g (0.0252 mol) of the analogous coupler. The balance assumes 4.3 g and retains the printed 9.3 g as the alternative. Confirmation of the actual charge remains OPEN.
+
+**Yield basis.** The source uses the printed coupler moles as the yield denominator [1]. The theoretical mass on that basis is 0.026 × 314.34 = 8.17 g, so 6.7/8.17 = 82.0%, matching the reported yield. The coupler is in excess under either charge. The amine supplies 3.1/138.12 = 0.0224 mol and nitrite limits nominal production to (1.5/69.00) × 314.34 = 6.83 g. The 6.7 g dried cake gives 98.0% apparent crude recovery on nitrite. Crude dye assay remains OPEN.
 
 **Salt and acid.** ASSUMED complete productive consumption of nitrite gives 3.245 kmol/t extent before isolation, hence 189.6 kg NaCl/t and equal molar net HCl demand. Of 615.0 kg HCl/t charged, 13.62 kmol/t acid equivalents remain before neutralization. Converting all remaining chloride to sodium salt would give 985.7 kg/t total NaCl and 599.5 kg/t CO2 (ASSUMED formula masses HCl 36.46, NaCl 58.44, CO2 44.01 and NaHCO3 84.01 kg/kmol). This consumes only 1,144.4 of 3,134.3 kg/t bicarbonate. The nominal addition therefore fails to explain the acidic endpoint. Verify volume, strength, amine protonation and quench before assigning actual salts.
 
-**Residual.** Quantified input less 1,000 kg crude leaves 56,804.5 kg/t across filtrate, washings, vapour, gases and losses, including salts. Add unreported ice, wash water and quench mass one for one. In the illustrative CO2 case 56,205.0 kg/t plus those additions remains after gas removal. Dye loss and retained dispersant are OPEN.
+**Residual.** Quantified input less 1,000 kg crude leaves 56,058.2 kg/t across filtrate, washings, vapour, gases and losses, including salts. Add unreported ice, wash water and quench mass one for one. In the illustrative CO2 case 55,458.7 kg/t plus those additions remains after gas removal. Dye loss and retained dispersant are OPEN.
 
 ## Library and qualification gaps
 
 Checked process folders, coverage.yaml and lci/open/ by product. Sodium nitrite, HCl and bicarbonate have coverage through `sodium-nitrite-1`, `hydrogen-chloride-1` (33 wt%, dilute) and `sodium-bicarbonate-1`. Open inventories include `sodium-bicarbonate-soda-ash-carbon-dioxide` and `sulfamic-acid-urea-oleum`. No dedicated sulfamic acid process or standalone open HCl or nitrite inventory identified. No direct process, coverage or open inventory match found for either aromatic feed or Tamol NNOK. Check [#1499](1499-naphthalenesulfonate-formaldehyde-condensates.md) for a dispersant candidate once grade equivalence is verified.
 
-- **Tier 1 OPEN** — reconcile charges, assay and yield, measure quench, wash, ice, cake moisture and liquor composition. Heating, cooling and cake drying energy OPEN pending heat capacities, reaction heats, evaporation and dryer efficiency. Milling energy outside scope and OPEN.
+- **Tier 1 OPEN** — confirm the actual coupler charge and assay the crude dye, measure quench, wash, ice, cake moisture and liquor composition. Heating, cooling and cake drying energy OPEN pending heat capacities, reaction heats, evaporation and dryer efficiency. Milling energy outside scope and OPEN.
 - **Tier 2 OPEN** — establish representative batch size, cycle and heat transfer data, filtration flux, drying curve, utility peaks and independent plant validation.
 - **Hazard review OPEN** — obtain diazonium stability and decomposition data, aromatic amine exposure limits and containment requirements, dry dye dust exposure and explosibility tests, and coloured effluent treatability data including residual amines and salt tolerance. The laboratory temperatures establish no safe scale-up limit.
 
