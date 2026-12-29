@@ -4,16 +4,14 @@ Keep [#1065](https://github.com/ChemE-as-Code/process-library/issues/1065) at **
 
 ## Route evidence
 
-Company reports establish commercial use qualitatively. Reusable capacity and actual throughput figures are OPEN for every route. Area conversion also needs usable width.
+Actual throughput and usable coating width are OPEN for each route. Converting linear capacity to area requires that usable width.
 
 | Route | Named operation | Implication |
 | --- | --- | --- |
-| Wet polyurethane (PU) | Hyundai Chemical, Korea, Plant 1 [H]. Production line using PU in dimethylformamide (DMF), bath coagulation, washing and drying. Hyundai reports shared capacity [C]. | Requires a water and DMF separation balance. |
-| Dry solvent PU | Hyundai Chemical Plant 2 [H]. Commercial release-paper skin coating, lamination and maturation within the same company capacity [C]. Dry output and solvent identity OPEN. | Verify oven vapour capture and residual solvent independently of the wet baths. |
-| Waterborne PU | Zhejiang ZAKER, Lishui contact address [Z]. Reports in-house production and sales. | Water removal and any co-solvents need their own inventory. |
-| PVC plastisol transfer | Mayur Uniquoters describes transfer coating at Jaitpura and Dhodhsar [M, J]. | Only Jaitpura is reported fully utilised. Site recipe and grade allocation OPEN. |
-
-Mayur’s 3.5 million linear m/month [M] is **installed capacity** (Jaitpura 1.70 + Dhodhsar 1.80 [J]). This clarification of the company claim supplies no throughput input.
+| Wet polyurethane (PU) | Hyundai Chemical, Korea, Plant 1 [H]. Production line using PU in dimethylformamide (DMF), bath coagulation, washing and drying. Hyundai reports company capacity of 350,000 m/month [C]. The page does not allocate it between the wet and dry plants. Wet/dry split OPEN. | Requires a water and DMF separation balance. |
+| Dry solvent PU | Hyundai Chemical Plant 2 [H]. Commercial release-paper skin coating, lamination and maturation [H]. Dry allocation of the 350,000 m/month company capacity [C] and solvent identity OPEN. | Verify oven vapour capture and residual solvent independently of the wet baths. |
+| Waterborne PU | Zhejiang ZAKER, Lishui contact address [Z]. Reports a first 3,000 m order in 2016, large-scale production at an independent factory in 2022 and cumulative production and sales exceeding 10 million m. Annual output OPEN. | Water removal and any co-solvents need their own inventory. |
+| PVC plastisol transfer | Mayur Uniquoters describes transfer coating with installed capacity of 1.70 (Jaitpura) + 1.80 (Dhodhsar) = 3.5 million linear m/month [J, M]. | Only Jaitpura is reported fully utilised. Site recipe and grade allocation OPEN. |
 
 Select **PVC transfer** because [V] describes the sequence from mixing to backing attachment and [G] identifies a commercial upholstery application.
 
@@ -21,7 +19,7 @@ Select **PVC transfer** because [V] describes the sequence from mixing to backin
 
 Tissu markets skai Gemini as “Non Feu M2” with fire resistance M2 [G]. Use this as a qualitative performance target. The screening recipe has no demonstrated rating. Actual flame-retardant identity, loading and composite test results are OPEN.
 
-The functional unit is **1 m² of inspected, trimmed roll**, excluding packaging. ASSUMED finished mass is 655 g/m² with an ASSUMED 81% compound / 19% polyester split by mass. This gives 530.55 g retained compound including adhesive and 124.45 g backing.
+The functional unit is **1 m² of inspected, trimmed roll**, excluding packaging. Tissu’s Gemini product description [G] lists 655 ± 85 g/m² (Poids), 81% PVC compound / 19% polyester by mass (Composition) and 140 cm width (Largeur). Calculated from [G] at nominal mass, the backing weighs 655 × 0.19 = 124.45 g and the retained compound weighs 655 × 0.81 = 530.55 g. The model includes adhesive in the compound.
 
 From the exposed surface inward, assume a grained PVC face, expanded PVC foam, adhesive and polyester cloth. For context only, [G] lists 1.1 ± 0.2 mm overall and [V] describes about 0.1 mm face and 1 mm foam in a generic process. These separate references cannot establish backing thickness by subtraction. Model thicknesses and measured masses of all layers are OPEN. The balance pools the first three layers.
 
@@ -44,7 +42,7 @@ Grams per functional unit. ASSUMED uniform trim equivalent to 2% of saleable are
 | In | Flame retardant | 16 | ASSUMED budget only |
 | In | Adhesive | 10.161 | Remainder after other additions |
 | In | Filler | 0 | ASSUMED omitted |
-| Out | Finished roll share | 655 | ASSUMED |
+| Out | Finished roll share | 655 | Nominal 655 g/m² × 1 m² [G] |
 | Out | Composite trim | 13.1 | 655 × 0.02 |
 | Out | Net stack emissions | 1 | ASSUMED foaming gas, negligible DINP loss |
 
@@ -60,7 +58,7 @@ REACH Annex XVII entry 52 [R] prohibits DINP use above 0.1% by weight of plastic
 
 ## Supply and next decision
 
-[PVC](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pvc-1) is suspension resin, leaving dispersion-grade paste resin open. [PET](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pet-1) stops before fibre spinning and fabric conversion. [Phthalic anhydride](https://github.com/ChemE-as-Code/process-library/tree/main/processes/phthalic-anhydride-1) is a possible DINP precursor. Other gaps include DINP manufacture, formulated additives, adhesive and reusable release stock.
+[PVC](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pvc-1) is suspension resin. The [paste-grade PVC brief](1666-paste-pvc.md) covers the dispersion resin input. No process folder makes it yet. [PET](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pet-1) stops before fibre spinning and fabric conversion. [Phthalic anhydride](https://github.com/ChemE-as-Code/process-library/tree/main/processes/phthalic-anhydride-1) is a possible DINP precursor. Other gaps include DINP manufacture, formulated additives, adhesive and reusable release stock.
 
 For PU alternatives, [MDI](https://github.com/ChemE-as-Code/process-library/tree/main/processes/mdi-1) and [polyester polyols](https://github.com/ChemE-as-Code/process-library/tree/main/processes/polyester-polyols-1) are possible precursors. Coating resin formulation remains open. [DMF](https://github.com/ChemE-as-Code/process-library/tree/main/processes/dmf-1) could supply wet-route makeup. [Dispersion manufacture](1517-polyurethane-dispersions.md) ends upstream of coating. [Tanning](755-leather-tanning.md) converts hides and shares no feed boundary here.
 
@@ -68,11 +66,11 @@ Next deliver a reusable converter trial sheet reconciling weighed layer addition
 
 ## Source register
 
-Commercial sources G, H, C, Z, M, J and V retain copyright. No open licence assumed. Use these sources only as attributed qualitative evidence. The reported thicknesses and capacity clarification above are excluded from model inputs. All numerical recipe choices are assumptions or calculations.
+Commercial sources G, H, C, Z, M, J and V retain copyright. No open licence assumed. The balance uses the nominal mass and composition reported by [G] to calculate retained masses. Reported thicknesses, width and production scale provide context. The PVC/DINP split, additive and adhesive allocation, trim and emissions are modelling assumptions.
 
-- G — [Tissu, Gemini](https://www.tissu.com/skai/6928-simili-cuir-skai-gemini-non-feu-m2-skai.html), fire classification and overall thickness.
+- G — [Tissu, Gemini](https://www.tissu.com/skai/6928-simili-cuir-skai-gemini-non-feu-m2-skai.html), product description (Composition, Poids, Largeur), overall thickness and fire classification.
 - H — [Hyundai Chemical capabilities](https://www.hyundaichemical.com/capabilities), wet and dry plant descriptions. C — [company overview](https://www.hyundaichemical.com/), Production Capacity.
-- Z — [ZAKER waterborne leatherette](https://www.zakernm.com/product/waterbased-leatherette/), introductory order history and footer address.
+- Z — [ZAKER waterborne leatherette](https://www.zakernm.com/product/waterbased-leatherette/), introductory order history, factory scale, cumulative production and sales and footer address.
 - M — [Mayur overview](https://www.mayuruniquoters.com/overview.php), opening production paragraph. J — [plants](https://www.mayuruniquoters.com/our-plant.php), Jaitpura and Dhodhsar sections.
 - V — [Vestolit artificial leather](https://www.vestolit.com/wp-content/uploads/2022/10/Vestolit_BR_Artificial-Leather_web_EN_2022-10.pdf), Manufacturing, plastisol preparation through backing attachment.
 - R — European Union, [Regulation (EC) No 552/2009](https://eur-lex.europa.eu/eli/reg/2009/552/oj/eng/pdf#page=20), CELEX 32009R0552, Annex replacing REACH Annex XVII, entry 52, paragraphs 1 and 2, paraphrased above. The [EUR-Lex copyright notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html) permits commercial and non-commercial reuse of legal documents unless otherwise specified under Decision 2011/833/EU.
