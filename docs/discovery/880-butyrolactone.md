@@ -59,17 +59,39 @@ remaining 1000(1 − *w*) g of impurities need their own account.
 
 | Route | Demonstrated scale in the sources read | Process evidence | Decision |
 | --- | --- | --- | --- |
-| **1,4-Butanediol (BDO), gas phase, supported Cu, hydrogen carrier gas** | Bench-continuous only in the open sources read: a 300 ml heated reactor with two vaporisers, three condensers and a 50 l (STP)/h circulating-gas pump, fed 42–125 g/h of BDO (3, col. 3 ll. 59–67 and col. 4 ll. 1–5). Commercial scale **OPEN** (the US sites of (1b) do not report routes); Ullmann (6) calls this the most important industrial route, qualitatively | 210 °C, about 1 bar absolute; conversion >99.7 % with 99 % selectivity to GBL, held for at least one week (3, col. 4, ll. 23–37). A second patent gives conversion **and** the split between GBL and THF (2, col. 8, ll. 3–6) | **Selected** |
-| Maleic anhydride (MA) or succinic anhydride, vapour phase, Cu/Cr | Pilot: a 1 inch tube with a 3 m bed, 2320 g of catalyst, 160–235 g/h of MA, run to 776 h on stream (4, col. 3 ll. 44–50 and col. 4 ll. 1–26) | 237–272 °C at 5 bar, H<sub>2</sub>/MA 70–129 mol/mol, complete MA conversion, molar GBL yield 94–96 % with succinic anhydride, THF and "others" as the rest (4, col. 4, ll. 8–26) | Variant. Best open pilot data of the three, but no commercial unit evidenced |
-| Dimethyl maleate (maleate-ester) hydrogenolysis, GBL drawn off as a co-product of BDO/THF | Offered as a licensed technology that makes BDO, THF and GBL in one train, under the DAVY name, by the licensor's own current catalogue page (7a); a trade report of 2023 names a single BDO plant under construction in China on that licence (7b), which is qualitative evidence of commercial scale. The plant's own capacity, the BDO/THF/GBL split and every operating datum are **OPEN**: both are copyrighted company or trade material, so no number is taken from them | None collected under the rule for numbers | Not selected. Multi-product allocation with no open data; it is also the BDO variant `1-4-butanediol-1` already rejected for the same reason |
+| **1,4-Butanediol (BDO), gas phase, supported Cu, hydrogen carrier gas** | Bench-continuous only in the open sources read: a 300 ml heated reactor with two vaporisers, three condensers and a 50 l (STP)/h circulating-gas pump, fed 42–125 g/h of BDO (3, col. 3 ll. 59–67 and col. 4 ll. 1–5). Commercial scale **OPEN** (the US sites of (1b) do not report routes); Ullmann (6) calls this the most important industrial route, qualitatively | **Two separate bench experiments, in two different patents; no single one reports all four of conversion, GBL selectivity, the THF split and a hold time.** (3), Example 1: 210 °C, about 1 bar absolute, conversion >99.7 % (a limit, not a measured value) with 99 % selectivity to GBL, held at least one week; no THF split reported (3, col. 4, ll. 23–37). (2), Example 1: another patent's catalyst in another window — 270 °C, 4 kg/cm²G, 4 mol H<sub>2</sub> per mol BDO, WHSV 3.0 h<sup>-1</sup> (2, col. 7, ll. 13–21, 36–44 and 63–68) — giving 99.49 % conversion with 97.93 % selectivity to GBL and 0.17 % to THF, with no time on stream reported (2, col. 8, ll. 3–6). The two are not one operating point and are not combined into one here | **Selected**, on the library and inventory grounds below, not on better data than row 2 |
+| Maleic anhydride (MA) or succinic anhydride, vapour phase, Cu/Cr | Pilot: a 1 inch tube with a 3 m bed, 2320 g of catalyst, 160–235 g/h of MA, run to 776 h on stream (4, col. 3 ll. 44–50 and col. 4 ll. 1–26) | 237–272 °C at 5 bar, H<sub>2</sub>/MA 70–129 mol/mol, complete MA conversion, molar GBL yield 94–96 % with succinic anhydride, THF and "others" as the rest (4, col. 4, ll. 8–26) | Variant. **The best-instrumented and longest open run of any row**: one experiment that reports conversion, the product yields *and* 776 h on stream at a larger bed than either bench rig of row 1. No commercial unit evidenced |
+| Dimethyl maleate (maleate-ester) hydrogenolysis, GBL drawn off as a co-product of BDO/THF | **None demonstrated in the sources read.** What they show is an *offer* and a *construction*, neither of which is GBL made: the licensor's current catalogue page offers the technology, which makes BDO, THF and GBL in one train, under the DAVY name (7a), and a trade report of 2023 names a single BDO plant under construction in China on that licence (7b). A licence on offer is not an operating unit; a plant under construction in 2023 is not reported as producing, and the report's product is BDO, with THF and GBL named as co-products of the technology rather than as output demonstrated at that site. **Operating scale OPEN**, as are the plant's capacity, the BDO/THF/GBL split and every operating datum: both sources are copyrighted company or trade material, so no number is taken from them | None collected under the rule for numbers | Not selected. No demonstrated GBL production and no open data, on top of a multi-product allocation; it is also the BDO variant `1-4-butanediol-1` already rejected for the same reason |
 | Reppe acetylene chain (acetylene + formaldehyde → butynediol → BDO), then dehydrogenation | Historical and current as the *upstream* of row 1; covered in this library by `acetylene-1`, `formaldehyde-1` and `1-4-butanediol-1` | — | Not a separate GBL route: it is how the BDO feed of row 1 is made |
 | Bio-based: fermentation to poly(4-hydroxybutyrate) then depolymerisation; hydrogenation of fermentation succinic acid | No commercial plant, per the encyclopedia cross-reference (6), qualitative only | None collected | Not selected. Scale **OPEN** |
 
-**Why row 1.** It is the only route for which an open source gives a *continuous* operation with
-conversion, selectivity to GBL, the THF by-product and a stated hold time, and it attaches directly
-to an existing library producer of the feed. Row 2 is the better-instrumented pilot and should be
-revisited if a maleic-anhydride chain is preferred: `maleic-anhydride-1` exists, so that chain could
-also be closed inside the library.
+**Why row 1 — and what it is *not* chosen for.** Row 1 does not have the better experimental
+evidence, and this brief does not claim it does. Its two cases are **different experiments in
+different patents**, each incomplete on its own: (3) Example 1 holds a run for at least a week but
+reports conversion only as the limit >99.7 % and gives no THF split, while (2) Example 1 gives the
+conversion and the GBL/THF split but at another catalyst, temperature and pressure and with no time
+on stream. Quoting the hold time of (3) beside the selectivity of (2) would describe an experiment
+neither patent ran, so the two are kept apart throughout this brief: the balance below uses (2)
+Example 1 alone, and (3) is used for the process concept, the operating window and a separate
+cross-check. Row 2 is the single best-instrumented open run of the three — one experiment with
+complete MA conversion, 94–96 % molar GBL yield *and* 776 h on stream (4) — so on data quality and
+run length it leads.
+
+The selection rests on three things that *are* evidenced:
+
+- **It closes inside the library.** The feed comes from `1-4-butanediol-1`, the THF by-product and
+  the GBL consumer (`n-methyl-2-pyrrolidone-1`, and brief 737 behind it) already exist, so the
+  entry can be built on library upstreams instead of a bought feed.
+- **Hydrogen direction.** The route *exports* about 0.0468 kg of hydrogen per kg of GBL where row 2
+  *consumes* about 0.0702 kg/kg ideally (*calculated*, see the balance). For an inventory that is
+  the decisive structural difference between the two, independent of either one's data quality.
+- **One reaction, one product.** A single dehydrogenation step with hydrogen as the only co-product
+  avoids the multi-product allocation of row 3, and Ullmann (6) calls this the most important
+  industrial route, qualitatively.
+
+Row 2 remains the open variant on better data and should be revisited if a maleic-anhydride chain is
+preferred: `maleic-anhydride-1` exists, so that chain could also be closed inside the library. That
+choice is left to a person — see [what is still needed](#what-is-still-needed).
 
 ## Overlap with what the library already has
 
@@ -185,8 +207,10 @@ The other open case (3, col. 4, ll. 23–37) reports 99 % selectivity but only a
 conversion, >99.7 %. At that selectivity, and on the same basis (unconverted BDO not returned), it
 gives an upper limit (*calculated*):
 
-- at 99.7 % conversion, 1.04683 / (0.997 × 0.99) = 1.06059 kg BDO per kg GBL. The reported conversion
-  is higher, so the demand is **below 1.06059 kg/kg, less than 1.31 % above ideal**;
+- at 99.7 % conversion, 1.04683 / (0.997 × 0.99) = 1.06059 kg BDO per kg GBL, which is
+  1 / (0.997 × 0.99) − 1 = **1.314 % above ideal** (*calculated*). The reported conversion is
+  higher, so the demand is **below 1.06059 kg/kg, that is less than 1.314 % above ideal**. Note
+  that 1.314 % rounds up, not down: the case does not establish a demand below 1.31 %;
 - complete conversion would give 1.04683 / 0.99 = 1.05741 kg/kg, 1.01 % above ideal. This is the
   arithmetic limit at exactly 99 % selectivity, not a measured demand.
 
@@ -196,7 +220,7 @@ figure is **OPEN**.
 
 This matters for the library: `n-methyl-2-pyrrolidone-1`'s LCA proxy uses exactly the ideal
 1.0468 kg BDO per kg GBL. The demand is 2.64 % above the proxy in the balance case, and above it by
-less than 1.31 % in the second case at its stated selectivity. The size of the shortfall for a real
+less than 1.314 % in the second case at its stated selectivity. The size of the shortfall for a real
 plant is **OPEN**. The proxy also leaves no room for the THF, water and unidentified by-products.
 
 For comparison, the maleic-anhydride route of row 2 runs
