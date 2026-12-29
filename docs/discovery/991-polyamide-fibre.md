@@ -10,8 +10,8 @@ takes about **984 kg of chips** and **14 kg of spin finish**. The yarn also take
 "1 kg of chips per kg of fibre" is close.
 
 **Energy is the main gap.** The EU reference document gives 8.0–8.5 GJ/t in total, but does not split it into
-electricity and heat. It therefore cannot confirm the 1.5 kWh/kg of electricity in our open `nylon-fibre` activity. It
-does show that the activity's zero heat input needs checking.
+electricity and heat or say whether it is delivered or primary energy. It therefore cannot confirm the 1.5 kWh/kg of
+electricity in our open `nylon-fibre` activity. It does show that the activity's zero heat input needs checking.
 
 Numbers in brackets refer to the [source register](#source-register), with printed page numbers unless stated.
 **ASSUMED** marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source.
@@ -209,15 +209,25 @@ than 90%". The rest includes lower-grade bobbins as well as waste, so the waste 
 say whether electricity is counted as delivered or as primary energy. Other chapters of the same document do count
 primary energy, at 40% efficiency for electricity [10, Table 3.9, note 3, p. 62].
 
-**Melting is a small part.** Heating PA6 from 40 to 270 °C and melting it takes about 0.67 MJ/kg, or **0.19 kWh/kg**
-(*calculated*). That is 8% of the total.
+**Melting needs little heat, but its share of the total is OPEN.** Heating PA6 from 40 to 270 °C and melting it takes
+about 0.67 MJ/kg, or **0.19 kWh/kg** (*calculated*). This is the heat the polymer absorbs, without extruder losses. Its
+share depends on what the 8.0–8.5 GJ/t counts:
+
+| If the 8.0–8.5 GJ/t is… | Melting, in the same terms | Share (*calculated*) | Left for everything else |
+| --- | ---: | ---: | ---: |
+| Delivered energy | 0.67 MJ/kg | About 8% | 7.3–7.8 MJ/kg, delivered |
+| Primary energy, with electric melting at 40% efficiency (**ASSUMED**) | 1.67 MJ/kg | About 20–21% | 6.3–6.8 MJ/kg, primary |
+
+Neither row is a finding: the source does not say which applies. The heat itself comes from:
 
 - Heating: the liquid heat capacity of [13], 0.1526 T + 223.95 J/(mol K), from 313 to 543 K gives 66,530 J/mol, or
   588 kJ/kg at 113.16 g/mol. Using it for the solid too is a simplification (**ASSUMED**).
 - Melting: 26.0 kJ/mol for full crystals [13] × 35% crystallinity (**ASSUMED**) = 80 kJ/kg.
 
-**The rest must go to moving and conditioning air, compressed air, hot rolls, winders and losses.** All process areas are
-air-conditioned [10, p. 147]. One nylon plant in South Carolina saved 15 million kWh a year on compressed air alone
+**How the rest divides is OPEN.** Likely users are moving and conditioning air, compressed air, hot rolls, winders and
+equipment losses. If the total is primary energy, the rest also includes losses in power generation. No source we read
+gives a split, so the remainder must not be assigned to any of these. All process areas are air-conditioned
+[10, p. 147]. One nylon plant in South Carolina saved 15 million kWh a year on compressed air alone
 [14, p. 1]. It gives no yarn output, so we cannot turn that into kWh/kg.
 
 ### Test of the open `nylon-fibre` activity
@@ -271,8 +281,10 @@ Yarn is the only product here. If waste is sold or recycled, follow the [system 
   [10, p. 152]. Fire risk from oil deposits in ducts is **not assessed**.
 - **Oligomers** can deposit near the spinneret and in ducts. Amounts and cleaning are **OPEN**.
 - **Wastewater** is mostly from the fume scrubbers and suits biological treatment that also removes nitrogen
-  [10, p. 151]. US rules name PA6 fibre plants and limit five-day oxygen demand to 18 mg/l as a monthly average for
-  direct discharge [17].
+  [10, p. 151]. The US rules cover PA6 fibres [17]. For existing direct dischargers, 40 CFR 414.31 limits the **mass** of
+  five-day oxygen demand (BOD5) discharged: process wastewater flow × a listed concentration. For the monthly average,
+  that calculation factor is 18 mg/L, so each m³ of process wastewater allows 18 g of BOD5. It is not in itself a cap on
+  the concentration. The limit per tonne of yarn is **OPEN**, because the process wastewater flow is.
 - **Hot melt at 270 °C, fast rolls and winders** can burn or entangle. Safeguards are **not assessed**.
 - **Noise and nitrogen.** Noise inside the plant and the risk of oxygen loss around silos are **not assessed**.
 - **Microfibre release** is **not assessed**.
@@ -280,7 +292,7 @@ Yarn is the only product here. If waste is sold or recycled, follow the [system 
 ## Open points
 
 1. Electricity and heat per kg for PA6 FDY, split by melting, air handling, compressed air, rolls and winders.
-2. Whether the BREF totals are delivered or primary energy.
+2. Whether the BREF totals are delivered or primary energy. This also decides the share of melting.
 3. Weighed waste by type (start-up, pack change, yarn breaks) and its outlet.
 4. Quench air flow and temperature, and nitrogen use.
 5. Finish content of the yarn before warping, spin finish recipe, strength of the emulsion and loss on hot rolls.
@@ -312,7 +324,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 14 | US Department of Energy, [Compressed Air System Optimization at a Synthetic Textile Plant](https://pubdb.bfe.admin.ch/en/publication/download/5206), May 2001. Solutia, Greenwood. PDF page number | Compressed air | US government publication |
 | 15 | Regulation (EC) No 1272/2008, entry for ε-caprolactam, read through [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/7768#section=GHS-Classification) | Hazard classes | EU law, reuse under Decision 2011/833/EU |
 | 16 | [Directive 2000/39/EC](https://www.legislation.gov.uk/eudr/2000/39/annex), Annex | Exposure limit | EU law, reuse under Decision 2011/833/EU |
-| 17 | [40 CFR 414.30 and 414.31](https://www.ecfr.gov/current/title-40/part-414/subpart-C), Other Fibers | Effluent limit | US regulation |
+| 17 | [40 CFR 414.30 and 414.31](https://www.ecfr.gov/current/title-40/part-414/subpart-C), Other Fibers | Flow-based mass limit on BOD5 | US regulation |
 
 **Set aside, no values used:**
 
