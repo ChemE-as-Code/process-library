@@ -6,12 +6,13 @@ Numbers in parentheses point to the [source register](#source-register). **ASSUM
 
 **Recommended first model:** scrubber liquor from a molybdenite roaster, ion exchange, and crystallisation of ammonium perrhenate (APR). Hydrogen reduction to metal powder is a separate second dataset.
 
-Four findings matter most:
+Five findings matter most:
 
 1. **The host is about 2,400 times larger than the product.** One kg Re in APR needs about 2.4 t of molybdenite concentrate at 500 ppm Re (*calculated*).
 2. **Gas capture is the weak point in the evidence.** No open source read here gives a measured scrubber capture. The screen assumes 95%.
 3. **Neutralising the liquor could dominate the reagents.** The best documented ion-exchange test ran at pH 12. With acid liquor this may need about 130 kg NaOH per kg Re (*calculated* from two sources, an upper case).
 4. **Allocation decides the footprint.** Rhenium carries about 0.03% of the shared roasting burden by mass, but 4–5% by value (*calculated*).
+5. **Electricity is an estimate, not a measurement.** The screen uses 11 kWh per kg Re for APR and 13 kWh per kg Re for the reduction, both **ASSUMED**. The first depends mainly on how dilute the scrubber liquor is.
 
 ## Two products, two functional units
 
@@ -58,7 +59,7 @@ World mine production was about 81 t Re in 2025, with 30 t from Chile (1, p. 2).
 
 | Route | Evidence | Decision |
 | --- | --- | --- |
-| Strong-base resin, thiocyanate elution, evaporative crystallisation | Laboratory tests on liquor from a commercial roaster, with closed-cycle results (6, Example IV). Developed by Kennecott (7, p. 1028) | **Reference for the balance**, because it is the only source here with a connected set of data |
+| Strong-base resin, thiocyanate elution, evaporative crystallisation | Laboratory tests on liquor from a commercial roaster, with closed-cycle results (6, Example IV). Developed by Kennecott (7, p. 1028) | **Reference for the balance**, because it is the only source here with loading, elution and crystallisation data on plant liquor. They come from [different operating points](#resin-operating-point) |
 | Quaternary amine extraction, thiocyanate strip | Four stages extract 98.6% from a plant liquor (6, Example III) | Variant |
 | Resin with ammonia elution | 97.3% desorbed by 6 vol% ammonia on resin D990 (8) | **Preferred improvement.** It avoids thiocyanate. The liquor and cycle data need checking |
 | Tertiary amine extraction, ammonia strip | Up to 99.6% of Re in one stage after removing Mo (8) | Variant. It works in acid, so it may avoid the neutralisation |
@@ -85,7 +86,7 @@ The thiocyanate data are more than 50 years old. Current plants may use another 
 | Concentrate grade | 500 ppm Re | **ASSUMED**, the middle of the typical 200–800 ppm (3, §1) |
 | Volatilisation in the roaster | 90% | Industrial description, 1971 (7, p. 1028). A laboratory roast at 600 °C gave 89.3%, and 98.0% after an acid leach of the concentrate (10). Calcium and potassium hold rhenium in the calcine (3, §2.1.1) |
 | Scrubber capture | 95% | **ASSUMED**. Measured value OPEN |
-| Ion exchange, loading | 99.8% | Laboratory column on plant liquor, before breakthrough at 55.5 g Re per L resin (6, Example IV) |
+| Ion exchange, loading | 99.8% | Laboratory column on plant liquor, up to breakthrough at 55.5 g Re per L resin (6, Example IV). Holds only if loading stops there; see [operating point](#resin-operating-point) |
 | Ion exchange, elution | 100% | "Virtually" complete in the closed cycles (6). Rhenium left on the resin stays in the loop |
 | Crystallisation, with recycle | 98% | Kennecott process description (7, p. 1028). One pass gives only 85.0–87.4% (6, Table 6), so the mother liquor must be recycled |
 | Recrystallisation | No net loss | **ASSUMED**; the mother liquor returns to the evaporator, as the patent proposes (6) |
@@ -141,24 +142,56 @@ For metal powder, divide by 0.99. For copper concentrate at 10–50 ppm Re, at l
 - Nos at full load would give 43,000 t × 500 ppm × 0.836 = 18 t/a Re. The 40 t/a company capacity also serves other feeds and Molynor, so the two are compatible.
 - Langeloth at 40 million lb/a Mo is about 36,300 t/a concentrate at 50 wt% Mo, or 15 t/a Re at 500 ppm. Its 5 t/a rhenium unit would match an average of only 165 ppm at full load. Its feed is low in rhenium, partly treated, or limited by the rhenium unit; which one is OPEN.
 
+## Resin operating point
+
+The patent (6, Example IV) does not report one connected cycle. It gives three operating points, and no single one has a full set of data:
+
+| Point | Resin loading, g Re/L | Rhenium in the column effluent | What was measured there |
+| --- | ---: | --- | --- |
+| A. Breakthrough | 55.5 | 0.2% of the feed so far | Loading recovery of 99.8%. **No elution** |
+| B. Overloaded | 89.7 | 43.8% of the feed concentration at the end | Elution profile (Table 5) |
+| C. Closed cycles | 49.9–62.2 | 0.12–0.19 g/L at cut-off, from a feed of 0.29–0.36 g/L | Near-complete elution, and 85.0–87.4% crystallised per pass (Table 6). No eluate volumes |
+
+A and B cannot be combined as they stand. A single column loaded to point B would recover only about 90% (*calculated*, **ASSUMED** linear rise of the effluent from A to B), not 99.8%.
+
+**Reference: load to point A, and extrapolate the elution from point B at constant bed volumes.**
+
+- At B, 335 mL of eluant passed 23 mL of resin: 14.6 bed volumes. The rich fractions 1–4 took 9.87 bed volumes and held 98.4% of the rhenium.
+- The reference uses the same bed volumes at A (**ASSUMED**). The rich eluate is then weaker: 55.5 × 0.984 / 9.87 = **5.5 g/L Re**, not the 9.3 g/L measured at B.
+- **Why bed volumes:** the eluant carries about 30 mol thiocyanate per mol Re at B, so supply of thiocyanate does not limit the elution. The volume that strips a fuller bed should also strip a less loaded one. The estimate is therefore on the high side for eluant and steam.
+- **Support from C:** its loadings lie on both sides of 55.5 g/L, and elution was virtually complete. Its crystallisation yield is therefore used at A. Its effluent cut-offs are far above breakthrough, so the 99.8% does not apply to C.
+- Eluted rhenium at B adds up to 104% of the stated loading. The volumes here are scaled to the loading, not to the eluted sum.
+
+**Low case: two columns in series.** The first column is loaded to B and the second catches its slip. This could join the higher loading with 99.8% recovery and use the Table 5 profile without extrapolation. The patent did not test it, so the recovery is **ASSUMED**.
+
+| Per 1 kg Re in APR, *calculated* | Reference, A | Low case, B in series |
+| --- | ---: | ---: |
+| Resin eluted per cycle | 18.4 L | 11.4 L, plus the second column |
+| Eluant | 268 L | 166 L |
+| Ammonium thiocyanate circulating, 1 mol/L | 20.4 kg | 12.6 kg |
+| Rich eluate | 181 L at 5.5 g/L | 112 L at 8.9 g/L |
+| Evaporator heat | 114 kWh | 70 kWh |
+
+All rows start from 1.0204 kg Re eluted. Mother liquor returns as eluant, as in the patent, so its rhenium raises the eluate strength and not the volume to evaporate. The strengths above exclude this returned rhenium. An elution test at 55.5 g/L would replace the extrapolation.
+
 ## Reagents and utilities
 
 Per 1 kg Re in APR, *calculated* unless noted.
 
 | Item | Amount | Basis |
 | --- | ---: | --- |
-| Scrubber liquor treated | 3.2 m³ | At 0.32 g/L Re in plant liquor (6). A review gives only 5–70 mg/L for scrubber liquor (8), which means 15–204 m³ |
+| Scrubber liquor treated | 3.2 m³ | At 0.32 g/L Re in plant liquor (6). The 2001 BREF gives 0.2–1.5 g/L after recirculation (14, §8.1.9.1), or 0.7–5.1 m³. A review gives only 5–70 mg/L (8), or 15–204 m³ |
 | Molybdenum in that liquor | 24 kg | At 7.5 g/L Mo (6). About 2% of the Mo fed; it must go back to the host |
 | Caustic soda, 100% | up to 130 kg | Neutralises 50 g/L H₂SO₄ (3, §2.1.1) in 3.2 m³. **Upper case:** acid and rhenium strengths come from different sources |
 | Sodium sulfate formed | up to 231 kg | From the same case |
 | Chlorine, or another oxidant | OPEN | The tests oxidised the liquor fully with chlorine (6). Dissolved SO₂ and Mo(V) set the demand |
-| Resin in use | 18.4 L per cycle | At 55.5 g/L loading. Life and replacement are OPEN |
+| Resin in use | 18.4 L per cycle | Point A, 55.5 g/L loading. Life and replacement are OPEN |
 | Ammonium thiocyanate, make-up | at least 0.42 kg | One mole leaves with the barren liquor per mole of Re loaded. Bleed and rinse losses are OPEN |
-| Ammonium thiocyanate, circulating | 11.8 kg | 1 mol/L in 155 L eluant (6, Table 5) |
+| Ammonium thiocyanate, circulating | 20.4 kg | 1 mol/L in 268 L eluant, extrapolated to point A. Low case 12.6 kg |
 | Ammonia bound in APR | 0.091 kg | Comes from the thiocyanate here, or from ammonia in the ammonia-eluted variants |
-| Water evaporated | about 124 L | Rich eluate at 9.3 g/L Re (6, Table 5, fractions 1–4) and 86.3% per pass, the mean of Table 6. Neglects the water left in the mother liquor |
-| Evaporator heat | about 78 kWh | Single effect at 2,257 kJ/kg, no heat recovery. Sensible heat excluded |
-| Electricity | OPEN | No metered value found |
+| Water evaporated | about 181 L | The whole rich eluate, extrapolated to point A. Low case 112 L. Neglects the water left in the mother liquor (high side) and the recrystallisation water, which is OPEN |
+| Evaporator heat, as steam | about 114 kWh | Single effect at 2,257 kJ/kg, no heat recovery. Low case 70 kWh. Sensible heat excluded |
+| Electricity | **11 kWh**, range 5–21 | **ASSUMED**, built up [below](#electricity). Excludes the evaporator heat |
 
 **Do not book the caustic without a check.** Either measure free acid and rhenium in one liquor, or choose an acid-side extraction. Until then report the balance with and without it.
 
@@ -170,11 +203,42 @@ Per 1 kg Re in APR, *calculated* unless noted.
 | Hydrogen, laboratory flow | 2.2 m³, about 5 times the minimum | *Calculated* from 60 g APR, 0.5 L/min and 3 h at up to 700 °C (9). Plant excess and recycle are OPEN |
 | Ammonia and water in the off-gas | 0.091 kg and 0.387 kg | *Calculated* |
 | APR | 1.455 kg | At 99% yield, **ASSUMED** |
-| Furnace electricity | OPEN | – |
+| Electricity | **13 kWh**, range 4–26 | **ASSUMED**, by analogy with tungsten, [below](#electricity) |
 
 The stoichiometric mass closes: 1.4405 + 0.0379 = 1.0000 + 0.0915 + 0.3870 kg, within rounding.
 
-**Temperature:** full conversion is reported at 700 °C for 3 h (9), and below 375 °C in thermogravimetry (11). A patent used 950 °C and measured about 99.995% purity (12, Examples 1 and 2). The first model can take one stage at 700 °C.
+**Temperature:** full conversion is reported at 700 °C for 3 h (9), and below 375 °C in thermogravimetry (11). A patent used 950 °C and measured about 99.995% purity (12, Examples 1 and 2). The 2001 BREF describes two stages, at about 300–350 °C to the dioxide and 800 °C to the metal (14, §8.1.9.2). The first model can take one stage at 700 °C.
+
+### Electricity
+
+No metered value for either rhenium step was found. The BREF has a rhenium section but no energy figure for it (14, §8.2.1). Both values below are therefore screening estimates, per kg contained Re, for use until plant data exist.
+
+**APR recovery: 11 kWh per kg Re in APR.** Every specific input is **ASSUMED**; the volumes and heat come from the reference case above.
+
+| Load | Assumption | kWh per kg Re |
+| --- | --- | ---: |
+| Pumping liquor and eluant | 5 bar in total over 3.5 m³, 50% efficiency | 1.0 |
+| Agitation for oxidation and pH adjustment | 0.5 kW/m³ for 2 h | 3.2 |
+| Filtration | 1 kWh per m³ liquor | 3.2 |
+| Cooling water and condenser for the evaporator | 2% of the 114 kWh heat | 2.3 |
+| Crystalliser, centrifuge and dryer | Lump sum | 1.0 |
+| **Total** | | **10.6, used as 11** |
+
+- **Range 5–21 kWh:** half and double the total (**ASSUMED**), for the uncertain specific inputs.
+- **Liquor strength matters more.** Pumping, agitation and filtration grow with the volume. With the other inputs unchanged, the total is about 5 kWh at 1.5 g/L Re, 15 kWh at 0.2 g/L, 37 kWh at 70 mg/L and 470 kWh at 5 mg/L (*calculated*).
+- **Do not count the evaporator twice.** Its 114 kWh is steam. If it is heated electrically instead, the total becomes about 125 kWh per kg Re, before heater losses.
+- Chlorine supply, ventilation, off-gas scrubbing and treatment of the bleed are not included.
+
+**Reduction to metal: 13 kWh per kg Re in powder.**
+
+- **Analogy:** the BREF gives 3,500–12,000 kWh/t for tungsten carbide production (14, Table 8.1), which a published life cycle study reads as the energy from ammonium paratungstate to carbide powder (15, §3.4). That is 3.7–12.8 kWh per kg contained W (*calculated*).
+- **Why it fits:** both routes reduce an ammonium salt or its oxide with hydrogen in a furnace, and the hydrogen need is close: 0.033 kg/kg for W from WO₃ and 0.038 kg/kg for Re (*calculated*).
+- **Where it does not fit:** the tungsten figure is energy, not stated to be electricity only, and it includes carburisation. Rhenium furnaces are far smaller and lose more heat per kg.
+- **Choice:** the top of the tungsten range, taken as all electric (**ASSUMED**). The range runs from the low tungsten value to double the choice (**ASSUMED**).
+- **Check:** heating the laboratory hydrogen flow to 700 °C takes only about 0.5 kWh per kg Re (*calculated*). Furnace losses and batch size would set the real demand, so it must be measured.
+- Making the hydrogen is not included; hydrogen enters as its own input.
+
+**Chain:** 1.0101 × 10.6 + 13 = about **24 kWh electricity per kg Re in powder**, from scrubber liquor and without the host.
 
 ## Product quality
 
@@ -221,17 +285,18 @@ These points are our engineering judgement unless a source is given.
 - Scrubber liquor also carries arsenic and selenium (6, col. 1). Their split and outlet are OPEN.
 - Hydrogen furnaces need inert purging. The off-gas holds ammonia as well as hydrogen.
 - Re₂O₇ is volatile, so air entering a hot furnace costs product.
-- Emission limits are OPEN. The EU non-ferrous metals BREF could not be retrieved for this brief.
+- For rhenium production the 2001 BREF lists dust below 10 mg/Nm³ after bag filters, and below 5 mg/Nm³ where fine powder is handled (14, Table 8.9). That edition is superseded, so current emission limits are OPEN.
 
 ## Open points
 
 1. Measured scrubber capture and rhenium slip to the acid plant.
 2. One full liquor assay: Re, Mo, free acid, SO₂, As, Se and Fe.
 3. The purification route a named plant uses today, with its eluant.
-4. Oxidant, resin or extractant make-up, and all electricity.
-5. Hydrogen excess, furnace energy and yield at plant scale.
+4. Oxidant, and resin or extractant make-up. Metered electricity for APR recovery, to replace the ASSUMED 11 kWh/kg Re.
+5. Hydrogen excess and yield at plant scale. Metered furnace electricity, to replace the ASSUMED 13 kWh/kg Re.
 6. Commercial APR and powder specifications.
 7. The price basis for APR, and prices for sulfuric acid.
+8. An elution profile at a loading of 55.5 g/L, or a test of two columns in series.
 
 ## Next deliverable
 
@@ -239,7 +304,7 @@ These points are our engineering judgement unless a source is given.
 
 ## Source register
 
-Read on 2026-12-28. Facts are restated with their source; no text, table or figure is copied.
+Read on 2026-12-28; sources 14 and 15, and the tables of source 6, on 2026-12-29. Facts are restated with their source; no text, table or figure is copied.
 
 | No. | Source | Read status and terms |
 | --- | --- | --- |
@@ -256,6 +321,8 @@ Read on 2026-12-28. Facts are restated with their source; no text, table or figu
 | 11 | [Zeng et al., Materials 16(17), 5936 (2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10488601/) | Read by extracts. Thermogravimetry on 31.5 mg. CC BY 4.0 |
 | 12 | [US 6,039,920 (2000)](https://patents.google.com/patent/US6039920A/en) | Examples read. Public patent, facts only |
 | 13 | [USGS, Mineral Commodity Summaries 2026, Molybdenum](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-molybdenum.pdf) | Price table read. Public domain |
+| 14 | [European Commission, BREF for the Non Ferrous Metals Industries, December 2001, archived copy](https://web.archive.org/web/2012id_/http://eippcb.jrc.ec.europa.eu/reference/BREF/nfm_bref_1201.pdf) | §§8.1.9 and 8.2.1 and the rhenium rows of Table 8.9 read. Superseded edition, facts only |
+| 15 | [Furberg et al., Journal of Cleaner Production 209, 1126–1138 (2019), cemented carbide LCA](https://research.chalmers.se/publication/507067/file/507067_Fulltext.pdf) | Energy statements in §§3.3–3.5 read. Facts only |
 | – | [Ullmann's, Rhenium and Rhenium Compounds](https://doi.org/10.1002/14356007.a23_199) | Discovery pointer from the issue. Not read here, no value used |
 
 Patent status and freedom to operate were not checked.
