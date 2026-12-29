@@ -11,7 +11,8 @@ tungsten carbide (WC) and sells it milled with cobalt and wax as ready-to-press 
 
 **Why this part.** The library already has a [cemented carbide brief, #1609](1609-cemented-carbides.md), which starts from
 purchased WC. The step from APT to WC is missing: that brief leaves it to #887 and #1263. This brief fills the gap and
-stops where pressing starts.
+stops where pressing starts. **The two briefs meet at the screened WC, before milling**, not at our finished powder: the
+grades differ (see [Handover to #1609](#handover-to-1609)).
 
 **Three gaps matter most.** Gas use (hydrogen and nitrogen), plant electricity per step and solvent recovery have no measured,
 plant-level source. The mass balance rests on one 370 kg patent batch.
@@ -42,7 +43,7 @@ The issue covers a whole field. We compared its members by what the library alre
 | Material | Status in the library | Decision here |
 | --- | --- | --- |
 | **WC-Co, powder stage** | No brief covers APT to WC | **Selected** |
-| WC-Co, milling to sintered parts | [Brief #1609](1609-cemented-carbides.md) | Takes over after our gate |
+| WC-Co, milling to sintered parts | [Brief #1609](1609-cemented-carbides.md) | Takes screened WC, before our mill. See [the handover](#handover-to-1609) |
 | Ti(C,N) cermets | [Brief #962](962-cermets.md) | Separate product |
 | Diamond grit | [Brief #778](778-industrial-diamond.md) | Separate, high-pressure batch process |
 | Boron nitride, boron carbide | [#747](747-boron-nitride.md), [#746](746-boron-carbide.md) | Separate |
@@ -53,12 +54,14 @@ The issue covers a whole field. We compared its members by what the library alre
 
 | Brief | Its scope | Difference |
 | --- | --- | --- |
-| [#1609](1609-cemented-carbides.md) | Purchased WC to sintered parts, 6% Co, ethanol and polyethylene glycol | We make the WC. Milling and drying appear in both, because they define a saleable powder. We use a 10% Co grade with heptane and paraffin, which #1609 lists as its main variant |
+| [#1609](1609-cemented-carbides.md) | Purchased WC to sintered parts, 6% Co, ethanol and polyethylene glycol | We make the WC. Milling and drying appear in both, because they define a saleable powder. We use a 10% Co grade with VC, heptane and paraffin. #1609 lists hydrocarbon and paraffin as its main variant, but for the milling liquid and wax only, not for this grade |
 | [#962](962-cermets.md) | Ti(C,N) inserts, sintered under nitrogen and CO | WC is only a purchased additive there. No carburising |
 | [#1494](1494-molybdenum-metal-powder.md) | Molybdenum trioxide to molybdenum powder | Same furnace type and hydrogen loop, other metal. It stops at the metal, we go on to the carbide |
 | [#800](800-tungsten-concentrate.md) | Scheelite ore to concentrate | Upstream. Concentrate to APT is still **OPEN** ([#1263](https://github.com/ChemE-as-Code/process-library/issues/1263)) |
 
-If #1609 becomes a process, it should buy this powder or share one milling unit model, so that milling is not counted twice.
+If #1609 becomes a process, its reference case should take screened WC from this one and do its own milling. The two can share
+one milling unit model, each with its own recipe. Only a case with a compatible formulation can buy the finished powder, and
+it must then leave out milling and drying, so that they are not counted twice.
 
 ## Routes and demonstrated scale
 
@@ -88,6 +91,8 @@ powder (*calculated*), and the ammonia moves to the supplier.
 - **Inside:** APT calcination with ammonia scrubber, reduction with hydrogen loop, blending with carbon black, carburising,
   screening, wet milling, spray drying with solvent recovery, dust filters.
 - **Outside, upstream:** APT, cobalt, VC, carbon black, paraffin, heptane, hydrogen and nitrogen production.
+- **Handover point inside the boundary:** screened WC before wet milling, for users with their own recipe such as
+  [#1609](#handover-to-1609).
 - **Outside, downstream:** pressing, wax removal, sintering, grinding, coating and scrap recycling.
 
 **What the next step does with the powder**, for orientation only. The patent parts were pre-sintered at 1,200 °F (649 °C)
@@ -169,8 +174,35 @@ the product is 96.2% of the tungsten in the APT. Hydrogen covers 0.70 kg for the
 Purged and burned hydrogen, wear of the milling balls and moisture are left out. So is **nitrogen, whose consumption is OPEN**
 (see [below](#nitrogen-and-dissociated-ammonia)).
 
-**Handover to #1609.** That brief needs 959.79 kg of WC per tonne of sintered parts. With our yields this is 1,323 kg of APT
-(959.79 × 0.9389 / 0.995 × 815 / 558).
+### Handover to #1609
+
+**The reference grade of [#1609](1609-cemented-carbides.md) cannot use our finished powder directly.** Cobalt, inhibitor and
+pressing aid are fixed in our mill, and they do not match:
+
+| Property | Our ready-to-press powder | Reference grade of #1609 |
+| --- | --- | --- |
+| Cobalt | 10 wt% | 6 wt% |
+| Grain-growth inhibitor | 0.3 wt% VC | 0.3 wt% Cr, added as Cr₃C₂ |
+| Pressing aid | Paraffin, 2 kg per 100 kg | PEG, 2 wt% on powder |
+| Milling liquid | Heptane | Ethanol |
+| WC size | 1.25 µm particles before milling | Grain about 0.8 µm |
+
+**Interface: screened WC, after carburising and before wet milling.** #1609 then adds its own cobalt, Cr₃C₂, PEG and ethanol,
+and carries its own milling and drying. Our cobalt, VC, paraffin, heptane, milling and drying do not belong to that supply.
+The WC must also suit the grade: whether our 1.25 µm carbide mills down to the grain size of #1609, and which oxygen and
+carbon limits apply, is **OPEN**.
+
+**APT behind that WC: 1,323 kg per tonne of accepted sintered parts** (*calculated*). This is an upstream WC calculation, not
+a demand for our powder:
+
+- #1609 needs 959.79 kg of WC at its mill. That figure already holds its own losses in milling, pressing and inspection.
+- 959.79 / 0.995 × 0.9389 × 815 / 558 = 1,323 kg. This adds only our screening loss (**ASSUMED**) and the yield of the patent
+  batch. Our filter dust after milling is not in it.
+- It assumes that a finer carbide would have the same yield as the patent batch (**ASSUMED**).
+
+**Direct supply of ready-to-press powder** is only for a compatible formulation: parts specified with 10% Co, 0.3% VC and
+paraffin, and a furnace that removes paraffin. The hydrocarbon and paraffin variant of #1609 is not enough on its own, because
+its grade stays at 6% Co with Cr₃C₂. For a compatible grade the handover is at our gate, and the user starts at pressing.
 
 ### Checks against plant data
 
@@ -379,13 +411,14 @@ The grade matters more than the losses.
 | Where 2.8% of the tungsten goes, and the recycle of dust and oversize | Yield |
 | Furnace time and boat load | Furnace count |
 | Oxygen, free carbon and granule limits of a commercial grade | Specification |
+| Size, oxygen and carbon limits of the WC for the #1609 grade | Handover to #1609 |
 | Concentrate to APT | Life cycle result |
 | Plant output of WC powder at any named site | Capacity |
 
 **Next step:** a block flow diagram with the balance above as its stream table and the hydrogen loop drawn explicitly.
 
 **Questions for the reviewer:** APT or purchased blue oxide as the feed; 10% Co with heptane, or the 6% Co ethanol grade of
-#1609; one process for powder and parts, or two that share the milling unit.
+#1609; one process for powder and parts, or two that meet at the screened WC and share a milling unit model.
 
 ## Source register
 
