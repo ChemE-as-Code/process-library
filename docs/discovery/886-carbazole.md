@@ -79,16 +79,21 @@ All values are from (1), embodiment 1, unless noted. Percentages are by mass.
 
 Every flow is the patent flow divided by 210 × 0.96 = 201.6 kg/h.
 
-**ASSUMED:** the 4% impurity in each product is phenanthrene or other constituents; solvent loss and make-up are zero; the feed rate excludes recycled solids.
+**ASSUMED:** the feed rate excludes recycled solids.
 
-| Component, t | Crude anthracene | Carbazole product | Anthracene product | All residues, by difference |
-| --- | ---: | ---: | ---: | ---: |
-| Carbazole | 1.310 | 1.000 | 0.000 | 0.310 |
-| Anthracene | 1.548 | 0.000 | 1.295 | 0.252 |
-| Phenanthrene and others | 3.095 | 0.042 | 0.054 | 3.000 |
-| **Total** | **5.952** | **1.042** | **1.349** | **3.562** |
+**OPEN**, because the example does not report them: which constituents make up the 4% impurity in each product, how the feed components divide among the outlets beyond the two product assays, and solvent losses and make-up. No value, zero included, is assigned to any of them.
 
-The totals close because the residues are found by difference. The residue is 60% of the feed, and its split between phenanthrene fraction, bottoms and vapour is **OPEN**.
+| Item, t | Crude anthracene | Carbazole product | Anthracene product |
+| --- | ---: | ---: | ---: |
+| Carbazole | 1.310 | 1.000 | OPEN |
+| Anthracene | 1.548 | OPEN | 1.295 |
+| Phenanthrene and others | 3.095 | OPEN | OPEN |
+| Impurities as one sum, 4% of the product | – | 0.042 | 0.054 |
+| **Total** | **5.952** | **1.042** | **1.349** |
+
+**Aggregate residual, a calculated difference:** 5.952 − 1.042 − 1.349 = **3.562 t**, or 60% of the feed (from unrounded flows). It is not a measured stream, so it does not show that the balance closes. It covers the phenanthrene fraction, bottoms, vapour and losses of feed material, less any solvent left in the products. Solvent leaving with the residues would come on top. Its composition and its split are **OPEN**.
+
+By the same subtraction, 0.310 t of carbazole and 0.252 t of anthracene do not reach their own product. Part of each may sit in the other product as impurity, so these are not residue flows.
 
 **Where the yield is lost:**
 
@@ -104,7 +109,7 @@ The totals close because the residues are found by difference. The residue is 60
 
 - **The yields are consistent.** The flows and assays reproduce the stated 76.4% for carbazole and 83.7% for anthracene.
 - **The column does not close.** Its feed is 970 kg/h, but the overhead and side draw add up to 670 kg/h. The other 300 kg/h (1.49 t per tonne) must be bottoms and light vapour, which the patent mentions without flows.
-- **The recycle is unclear.** Carbazole in the crystallisation liquor goes back to the wash. At steady state it can leave only with the phenanthrene residue, the anthracene product, the bottoms or the vapour, so the split of the 0.310 t is **OPEN**.
+- **The recycle is unclear.** Carbazole in the crystallisation liquor goes back to the wash. At steady state it can leave only with the phenanthrene residue, the anthracene product, the bottoms or the vapour, so the destination of the 0.310 t is **OPEN**.
 - **The general claim is higher.** The same patent claims a carbazole yield above 85% elsewhere in its text. The balance uses the example.
 
 ### Cross-check with a second flow sheet
@@ -166,10 +171,11 @@ The status of phenanthrene decides much of the result. With mass allocation, car
 
 - **OPEN:** paired assays of oil, crude anthracene and drained oil from one plant.
 - **OPEN:** flows and assays of column bottoms, vapour and phenanthrene residue.
-- **OPEN:** solvent losses, heat, vacuum, cooling and electricity.
+- **OPEN:** impurity distribution in both products, including residual solvent.
+- **OPEN:** solvent losses and make-up, heat, vacuum, cooling and electricity.
 - **OPEN:** stage yields and energy use of melt crystallisation at plant scale.
 - **OPEN:** solid-liquid equilibrium of anthracene, carbazole and phenanthrene. The three form mixed crystals (12), so a simple eutectic model would mislead.
-- **OPEN:** current world volume. Market reports were too inconsistent to use. An old US figure says only that output probably exceeded 454 kg/a in 1972 and 1974 (13).
+- **OPEN:** current world volume. Market reports were too inconsistent to use.
 - **Not assessed:** toxicity and exposure (coal-tar aromatics, benzene in crude benzol, DMF), fire, and dust hazards.
 
 **Next deliverable:** one plant stream sheet or environmental permit for a combined anthracene and carbazole unit, with feed assay, both product flows, residues and solvent make-up. The Shanxi plant is the first candidate.
@@ -190,6 +196,5 @@ Patents were read as machine text or machine translation on Google Patents, not 
 10. [Yongdong Chemical, 2024 share-issue feasibility report](http://static.cninfo.com.cn/finalpage/2024-12-25/1222128776.PDF), in Chinese, project section. Public company filing.
 11. [US3407209A](https://patents.google.com/patent/US3407209A/en), description. Share of anthracene oil in tar.
 12. [US2885406A](https://patents.google.com/patent/US2885406A/en), Gesellschaft für Teerverwertung, filed 1956. Description, solidification behaviour.
-13. [HSDB record on carbazole, via PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/6854#section=U.S.-Production). US National Library of Medicine, one fact used.
-14. [IUPAC/CIAAW abridged atomic weights](https://ciaaw.org/abridged-atomic-weights.htm). Molar masses for the stoichiometry: carbazole 167.211, diphenylamine 169.227 and KOH 56.105 g/mol.
-15. [Ullmann's Carbazole](https://doi.org/10.1002/14356007.a05_059.pub2), licensed discovery pointer only. Not consulted, and no value taken from it.
+13. [IUPAC/CIAAW abridged atomic weights](https://ciaaw.org/abridged-atomic-weights.htm). Molar masses for the stoichiometry: carbazole 167.211, diphenylamine 169.227 and KOH 56.105 g/mol.
+14. [Ullmann's Carbazole](https://doi.org/10.1002/14356007.a05_059.pub2), licensed discovery pointer only. Not consulted, and no value taken from it.
