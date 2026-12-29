@@ -1,9 +1,6 @@
 # thiamine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys (<kind>:<id>).
-# Linked here (DESIGN.md D-017): acrylonitrile, ammonia, chlorine, caustic soda, acetic acid, ethanol,
-# hydrogen peroxide and hydrochloric acid to their library producers (kg for kg of the grade each
-# dataset exports), MP steam as heat delivered (kWh). The shared lci/mappings.yaml links water,
-# electricity, cooling water and wastewater. The rest are reported as gaps (lci/gaps.json).
+# NAOMEF counts the full solution mass, as does sodium-methoxide-1.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:ACNF": {dataset: {path: processes/acrylonitrile-1/lca/dataset.yaml, product: "product:ACNP"}, source: "the Atlas producer acrylonitrile-1, acrylonitrile 99.75 wt%; kg for kg (D-005)"}
@@ -17,7 +14,7 @@ exchanges:
   "feed:MPS": {use: steam-heat, source: "MP steam of the solvent recoveries counted as heat delivered (kWh), D-015"}
   "feed:HWT": {use: steam-heat, source: "tempered hot water for the CS2 steps, heated by steam through an exchanger, counted as heat delivered (kWh), D-015"}
   "product:SOLIDW": {use: inert-waste-landfill, source: "the sodium chloride cake of the acetamidine liberation (100 % NaCl in the model, ASSUMED inert) to landfill (waste treatment without recovery stays in the system)"}
-  "feed:NAOMEF": {use: sodium-methoxide-30, source: "Sodium methoxide 30 wt-% in methanol counted by mass of the solution (composition NAOME 0.3, MEOH 0.7)."}
+  "feed:NAOMEF": {dataset: {path: processes/sodium-methoxide-1/lca/dataset.yaml, product: "product:NAOMEP"}, source: "sodium-methoxide-1 D-014, 30 wt% sodium methoxide in methanol, kg for kg of solution"}
   # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.
