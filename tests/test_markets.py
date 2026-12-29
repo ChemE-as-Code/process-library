@@ -370,3 +370,19 @@ def test_a_transport_leg_with_an_unknown_entry_fails(library: Path, tmp_path: Pa
         distribution=[{"mode": "lorry", "use": "no-such-lorry", "distance": {"value": 50, "unit": "km", "status": "assumed", "source": "fixture: a lorry"}}]))
     report = build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture")
     assert any("uses unknown technosphere entry 'no-such-lorry'" in e for e in report.errors)
+
+
+@pytest.mark.parametrize(
+    "process, feed",
+    [("dmf-1", "feed:CAT"), ("formic-acid-1", "feed:CAT"), ("thiamine-1", "feed:NAOMEF")],
+)
+def test_sodium_methoxide_links_by_mass_of_30_percent_solution(process, feed):
+    path = KIT / "processes" / process / "lca" / "mappings.yaml"
+    link = yaml.safe_load(path.read_text(encoding="utf-8"))["exchanges"][feed]
+    assert link["dataset"] == {
+        "path": "processes/sodium-methoxide-1/lca/dataset.yaml",
+        "product": "product:NAOMEP",
+    }
+    assert "content" not in link
+    assert "use" not in link
+    assert link["source"]

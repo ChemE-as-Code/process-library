@@ -1,15 +1,5 @@
 # dmf-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
-# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
-# (<kind>:<id>); an entry may only `use` a technosphere entry of the shared lci/mappings.yaml,
-# give a `chemical` slug, `atlas: false` or a `properties_reason`.
-#
-# dmf-1's preliminary gate-to-gate LCI leaves the raw materials and waste
-# treatments unlinked on purpose (lca/lca.yaml `missing:`, DESIGN.md D-012): the shared
-# vocabulary has no entries for dimethylamine, carbon monoxide, sodium methoxide, DMF or the
-# waste treatments (incineration of hazardous solid and liquid waste, thermal oxidation of a
-# vent gas); they are listed in DESIGN.md for the consolidated shared-files PR.
-# The only overrides are unit fixes: the steam utilities are counted as heat delivered (kWh),
-# while the registry slug `steam` counts kg (as hda-1 and nitric-acid-1 do).
+# Steam is counted as delivered heat (kWh). CAT counts kg of 30 wt% solution.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the C-201 reboiler, counted as heat delivered (kWh)"}
@@ -26,6 +16,4 @@ exchanges:
   "product:PURGE": {use: incineration-c45, source: "incineration of the methanol purge (the first route named); 38.1 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
   "product:RESID": {use: incineration-c45, source: "incineration of the DMF column residue; 49.1 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
   "feed:CO": {atlas: false, chemical: carbon-monoxide, source: "carbon monoxide 99.5 mol%; atlas: false, the library producer co2-electrolysis-bpm-1 is a bench and pilot cell, not an industrial CO supply"}
-  # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
-  # every composition or amount guessed is marked ASSUMED in the entry it uses.
-  "feed:CAT": {use: sodium-methoxide-30, source: "sodium methoxide 30 wt% in methanol (composition NAOME 0.3, MEOH 0.7), counted by mass of the solution, as the shared entry does"}
+  "feed:CAT": {dataset: {path: processes/sodium-methoxide-1/lca/dataset.yaml, product: "product:NAOMEP"}, source: "sodium-methoxide-1 D-014, 30 wt% sodium methoxide in methanol, kg for kg of solution"}

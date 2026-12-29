@@ -14,7 +14,7 @@ builds, in build/chain/ (a scratch copy, never the committed files), the chain t
    cooling water, process water, wastewater, natural gas (upstream only where the dataset carries its combustion CO2,
    combustion plus upstream otherwise), methanol-1's syngas (tris-1's estimate); propane and ethane by the natural-gas
    upstream factor (PROXY). Everything else stays a gap and is listed;
-2. ten purchased chemicals no library process makes get a stoichiometric proxy dataset (PROXIES below: Tier 0 after
+2. purchased chemicals can use a stoichiometric proxy dataset (PROXIES below: Tier 0 after
    Hischier et al. 2005 as core's tier defaults: 95 % yield per step, 0.3333 kWh electricity and 0.5556 kWh heat per
    kg and step, ASSUMED), whose reactants link to the library copies or to open factors; 1-butanol takes the published
    ESIG/OSPA eco-profile (2.48 kg CO2-eq/kg, EF 3.0, Europe, 2018) as a PROXY for a Chinese supply;
@@ -342,6 +342,8 @@ def main() -> int:
     dest.mkdir(parents=True, exist_ok=True)
     chain = Chain(dest)
     own = yaml.safe_load((ROOT / "lca" / "mappings.yaml").read_text(encoding="utf-8"))["exchanges"]
+    # D-019 keeps the LINKS proxy for this feed in the screening baseline.
+    own.pop("feed:NAOMEF", None)
     for key, m in own.items():
         if "dataset" in m:
             chain.copy(m["dataset"]["path"].split("/")[1])
