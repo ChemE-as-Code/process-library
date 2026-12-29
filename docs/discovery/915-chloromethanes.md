@@ -18,7 +18,7 @@ What the evidence supports:
 | --- | --- | --- | --- |
 | **Chloroform** | 990,395 t of HCFC-22 went to feedstock use in 2024 [2, table 5.1, p. 55]. That needs about **1,367 kt of chloroform** (*calculated*). In the US, HCFC-22 took 85% of chloroform in 1981 [3, p. 9] | The brief `tetrafluoroethylene-1` needs 23.9 kt/a at its 10 kt/a scale | **Reference case** |
 | Dichloromethane | 104.7–119.7 kt/a made in or imported to the US, 2012–2015 (*calculated* from pounds) [4, table 1-2, p. 45]. World volume: **OPEN** | `polycarbonate-1` buys 0.16 kg/h, about 1.3 t/a | **Variant A.** The US restricted its uses in 2024 [5] |
-| Methyl chloride | One producer raised capacity by over 30% for silicones, surfactants and other uses [6] | `methylchlorosilanes-1` and others | Already covered; **Variant B** draws some as product |
+| Methyl chloride | One producer announced in 2019 a planned capacity expansion of over 30% for silicones, surfactants and other uses; completion not verified [6] | `methylchlorosilanes-1` and others | Already covered; **Variant B** draws some as product |
 | Carbon tetrachloride | 343,035 t of feedstock use in 2024 [2, table 5.1, p. 55] | None found | Co-product only, never a target |
 
 The chloroform figure is a stoichiometric minimum: 119.369 / 86.465 kg per kg HCFC-22, for feedstock use only and without losses. All chloromethanes together were 2,785 kt in 2014, from 35 plants with 3,785 kt/a capacity [7, table 1].
@@ -38,7 +38,7 @@ The chloroform figure is a stoichiometric minimum: 119.369 / 86.465 kg per kg HC
 
 | Route | Demonstrated scale | Chlorine and HCl | Decision |
 | --- | --- | --- | --- |
-| **Methanol to methyl chloride, then chlorination** | **Industrial.** The listed plant: 80 t/d of chloroform and dichloromethane, built 1990 [1]. In the early 1980s this was the more widely used US route [3, p. 8] | HCl is reused, but chloroform still leaves a surplus [9, col. 1, ll. 50–59] | **Reference** |
+| **Methanol to methyl chloride, then chlorination** | **Industrial.** The listed plant: 80 t/d of chloroform and dichloromethane, built 1990 [1]. In the early 1980s this was the more widely used US route [3, p. 8] | HCl is reused, but chloroform still leaves a surplus [9, col. 1, ll. 50–59], unless enough methyl chloride is sold | **Reference** |
 | Methane chlorination | **Industrial.** One US plant in the early 1980s, for a third of its output [3, pp. 11 and 19]. EPA's model plant is 200 kt/a [3, p. A-1] | At most half the chlorine ends in the product [9, col. 1, ll. 29–39] | Named alternative |
 | Methane oxychlorination or a perchloroethylene loop | **None shown.** The patent describes the loop without a worked example [9, cols. 3–4] | Would consume HCl | Not selected |
 
@@ -72,7 +72,7 @@ The methanol route needs less than half the chlorine and makes less carbon tetra
 | Functional unit | 1 t of chloroform, liquid, in storage at the plant gate | Choice |
 | Capacity | 23.9 kt/a over 8,000 h/a, or 3.0 t/h | **ASSUMED**, to match `tetrafluoroethylene-1`. The listed plant made about 23.7 kt/a (*calculated*, 325 d/a) |
 | Feeds in | Methanol, dry chlorine, 96% sulfuric acid, caustic for scrubbing, utilities | Choice |
-| Products out | Chloroform; dichloromethane; carbon tetrachloride; HCl surplus | Every route makes several at once |
+| Products out | Chloroform; dichloromethane; carbon tetrachloride; HCl surplus | Every route makes several at once. The HCl surplus holds for the reference, which sells no methyl chloride |
 | Wastes out | Dilute acid, spent sulfuric acid, inert purge, heavy ends, scrubber brine | Heavy ends and brine: **OPEN** |
 | Internal | Methyl chloride, recycled HCl, recycled lower chloromethanes | |
 
@@ -107,7 +107,13 @@ Steps 1 and 2 are `chloromethane-1`. The sequence follows the public description
  R2  CH3Cl  + Cl2 -> CH2Cl2 + HCl      R4  CHCl3  + Cl2 -> CCl4  + HCl
 ```
 
-R1 uses one HCl per carbon. Making dichloromethane returns one, so it is balanced. **Chloroform returns two and carbon tetrachloride three, so a chloroform plant always has HCl to sell.**
+R1 uses one HCl per carbon. Making dichloromethane returns one, so it is balanced. Chloroform returns two and carbon tetrachloride three, a net gain of one and two. **Methyl chloride that is sold returns none, a net loss of one.** With full conversion, in moles of product sold:
+
+```text
+ net HCl = chloroform + 2 x carbon tetrachloride - methyl chloride
+```
+
+**The plant therefore has HCl to sell only if it exports less methyl chloride than chloroform plus twice the carbon tetrachloride.** The reference exports none, so it has a surplus. The EPA methanol-route plant sells as much methyl chloride as chloroform by mass, or 2.4 times as much in moles, so it must [buy HCl](#route-choice) (*calculated*).
 
 ## Screening balance
 
@@ -125,7 +131,7 @@ R1 uses one HCl per carbon. Making dichloromethane returns one, so it is balance
 | **Total out** | **1,959.4** | **4,492.0** | **1,699.0** |
 | **Product split by mass**, chloroform / dichloromethane / carbon tetrachloride, % | 82.0 / 7.9 / 10.1 | 33.3 / 64.0 / 2.7 | 95.1 / 0 / 4.9 |
 
-EPA's methyl chloride product is left out of its column, because `chloromethane-1` covers it.
+EPA's methyl chloride product is left out of its column, because `chloromethane-1` covers it. The HCl surplus shown for that slate below therefore holds only without methyl chloride sales; with them, the plant must buy HCl. In the reference, selling about 379 kg of methyl chloride per t of chloroform would use up the surplus (*calculated*: 311.6 / 0.8226), which limits **Variant B**.
 
 **Whole plant**, with steps 1 and 2 at the coefficients of `chloromethane-1` (per kg methyl chloride: 0.6461 methanol, 0.8226 HCl, 0.0522 sulfuric acid in; 0.4470 dilute acid, 0.0689 spent acid, 0.0050 purge out):
 
@@ -136,7 +142,7 @@ EPA's methyl chloride product is left out of its column, because `chloromethane-
 | In: 96% sulfuric acid | 27.1 | 82.9 | 22.9 |
 | **Total in** | **1,802.3** | **4,012.1** | **1,566.3** |
 | Out: three chloromethanes | 1,219.5 | 3,000.0 | 1,051.5 |
-| Out: HCl surplus, dry | 311.6 | 183.6 | 285.7 |
+| Out: HCl surplus, dry, without methyl chloride sales | 311.6 | 183.6 | 285.7 |
 | Out: dilute acid, about 21% | 232.7 | 711.0 | 196.6 |
 | Out: spent sulfuric acid | 35.9 | 109.6 | 30.3 |
 | Out: inert purge | 2.6 | 7.9 | 2.2 |
