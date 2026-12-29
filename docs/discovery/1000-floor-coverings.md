@@ -9,11 +9,10 @@ scrap and the heat required during extended curing.
 | Route | Plant and evidence year | Demonstrated scale and capacity | Decision |
 | --- | --- | --- | --- |
 | Calendered linoleum on jute | Forbo, Krommenie/Assendelft, Netherlands, 2006 [B, C] | Reported annual output in the tens of millions of m². Exact nameplate and grade split OPEN. | Select for the documented sequence from oil oxidation through roll winding and the matching product family in A. |
-| Heterogeneous PVC sheet | Tarkett, Otradny, Russia, 2021–22 catalogue [D] | Four heterogeneous lines. Site maximum 114 million m²/year across all PVC products. | Defer because the site figure includes homogeneous and modular products and gives no individual coating line balance. |
-| Homogeneous PVC flooring | Same site and period [D] | One commercial line sharing the above site total. Separate capacity OPEN. | Defer until a grade and its milling or pressing sequence can be tied to that line. |
+| Heterogeneous PVC sheet | Tarkett, Backa Palanka, Serbia, 2021–22 catalogue [D] | 30 million m²/year at a heterogeneous-only plant. | Defer pending a coating line balance. |
+| Homogeneous PVC flooring | Tarkett, Otradny, Russia, same catalogue [D] | One commercial homogeneous line. Site maximum 114 million m²/year includes four heterogeneous lines and modular products. | Separate capacity OPEN. Defer until a grade and its milling or pressing sequence can be tied to that line. |
 
-These dates identify evidence, not commissioning years. Do not add the two PVC
-figures or use the Dutch site output to size a single machine.
+These dates identify evidence years. Use site figures only for plant scale.
 
 ## Product and gate
 
@@ -27,12 +26,16 @@ Exclude packaging tare from both denominators.
   pigments, woven jute and lacquer [A], plus air, utilities and packing
   supplies. Meter internal returns separately.
 - **Inside** — Heat and oxidise the oil, compound the binder with powders,
-  calender onto jute, hang the web in drying towers for 2–4 weeks, lacquer,
-  inspect and wind [B]. Include cooling, edge trimming, cutting to roll
-  length, recovery of suitable scrap and packing (ASSUMED layout). No
-  plastisol spreading, PVC gelling oven or embossing step is specified for
+  calender onto jute and cure in drying towers [A, B]. Use about **14 days**
+  to reach the required hardness [A, p. 6] because A covers the selected
+  sheet. This matches the low end of the **2–4 weeks** reported in the
+  2006 factory visit [B]. Use four weeks to test tower capacity sensitivity.
+  Apply the finish, inspect, trim edges, cut to length and wind rolls.
+  Reuse trimmings and rejects [A, pp. 5–7]. Cooling and packing arrangements
+  are ASSUMED. No plastisol spreading, PVC gelling oven or embossing
+  step is specified for
   this case.
-- **Out** — Packed rolls, rejected material and unrecovered trim, exhaust
+- **Out** — Packed rolls, any unrecovered waste, exhaust
   from oxidation, curing and finishing, collected dust and any cleaning
   effluent. Record packaging separately on both sides.
 - **Outside** — Oil extraction, rosin recovery, filler and plasticiser
@@ -55,28 +58,46 @@ mass is 0.03p kg/m² or 10p kg/t.
 
 Composition residual = 3.00 − (0.90 + 1.41 + 0.09 + 0.27 + 0.33)
 = **0 kg/m²**, or 1,000 − (300 + 470 + 30 + 90 + 110) = **0 kg/t**.
-The 890 kg/t attributed to new ingredients in the product excludes the
-new material that must replace returned scrap in the next pass.
+The 11% internal share describes retained material. It does not measure
+edge trim or fresh makeup. A (pp. 5–7) identifies internal regrind and
+documents reuse of both trimmings and rejected sheet.
 
-For a separate **ASSUMED steady-state illustration**, let 11% of gross web
-mass be recovered as edge trim and reground, with uniform composition,
-complete recovery and no other mass changes. Then gross throughput is
-3 / 0.89 = 3.371 kg/m² (1,123.60 kg/t). Return is gross less sales,
-0.371 kg/m² (123.60 kg/t). Fresh makeup is 3.000 kg/m² (1,000 kg/t).
-The return cancels at the gate. The 110 kg/t retained in saleable sheet
-cannot establish the actual trim rate or even the source of all regrind.
-The real gate residual remains OPEN pending measured oxygen uptake,
-volatile and moisture losses, purge, rejects and inventory change.
+### Production balance for 2.5 mm sheet
+
+A (PDF p. 33, Tables 6–8) gives the following masses per m².
+
+- Surface, intermediate and jute layers plus wet lacquer total
+  2.110 + 0.610 + 0.240 + 0.035 = **2.995 kg/m²**. The lacquer includes
+  0.021 kg/m² water and 0.014 kg/m² dispersion.
+- Product plus waste total 3.000 + 0.364 = **3.364 kg/m²**.
+- The listed input minus output residual is **−0.369 kg/m²** (−123 kg/t).
+  Waste represents 0.364 / 3.364 = **10.82%** of listed output.
+  The edge trim fraction alone remains unknown.
+
+The same page lists 0.3468 kg/m² of linoleum for recycling. This is
+0.0172 kg/m² less than total waste. The difference alone cannot establish
+a purge rate. Reconcile returns across passes before counting them in
+a gross balance. Internal returns cancel at the gate. Check oxygen uptake,
+moisture and volatile losses, external waste and inventory changes before
+assigning the residual.
+
+Table 9 lists 0.0568 kg/m² of corrugated board boxes and 0.0231 kg/m² of
+kraftliner paper for both thicknesses. Record **0.0799 kg/m²** separately
+as packaging input and outgoing tare.
 
 ## Utilities and release limits
 
-Electricity for drives, fans and recovery is **OPEN** in kWh/m² and kWh/t.
-Oxidiser and curing oven heat are **OPEN** in MJ/m² and MJ/t.
-Multiply each area intensity by 1,000 / 3 for the tonne basis.
-Sum direct fuel heat and allocated boiler fuel heat. For steam services
-sum steam mass times the steam-to-return enthalpy drop and divide by boiler
-efficiency once. Omit that estimate if metered boiler input already covers
-those services. A's life-cycle indicators cannot isolate these duties.
+A (PDF p. 33, Table 8) reports identical production utilities per m² for
+2.0 and 2.5 mm sheet using 2016 foreground data. For 2.5 mm sheet, multiply
+unrounded area intensities by 1,000 / 3 m²/t.
+
+| Utility | Per m² | Per tonne of finished sheet |
+| --- | ---: | ---: |
+| Electricity | 7.33 MJ/m² ÷ 3.6 MJ/kWh ≈ 2.04 kWh/m² | ≈ 679 kWh/t |
+| Heat from natural gas | 13.55 MJ/m² | ≈ 4,517 MJ/t |
+
+Only the split among the oxidiser, curing rooms and other operations
+remains **OPEN** for these utilities.
 
 Site limits for stack VOCs, plasticiser releases and effluent are **OPEN**.
 A lists no separate plasticiser charge. This supplies no zero-emission
@@ -91,15 +112,15 @@ limits. No release factors are inferred.
    the applicability of the historical recipe at Assendelft.
 2. Weigh fresh charges, oxygen gain, trim, other returns, rejects and
    packed net output over a campaign spanning the tower residence time.
-3. Obtain submetered electricity, heater fuel, steam and condensate data
-   with the same production denominator.
+3. Use submetered electricity, fuel, steam and condensate data to allocate
+   the declared totals among the oxidiser, curing rooms and other operations.
 4. Obtain the site permit, coating safety data and dust assessment. Check
    exhaust and wastewater limits, averaging periods and monitoring points.
 
 ## Source register and reuse
 
-- **A** — [Forbo, Marmoleum Sheet EPD, November 2017, product definition and Table 2](https://forbo.blob.core.windows.net/forbodocuments/809324/Marmoleum%20Sheet%202%20%26%202.5%20mm-EPD.pdf#page=5).
-  Historical grade and ingredient facts only.
+- **A** — [Forbo, Marmoleum Sheet EPD, issued 5 January 2018](https://forbo.blob.core.windows.net/forbodocuments/809324/Marmoleum%20Sheet%202%20%26%202.5%20mm-EPD.pdf#page=5).
+  The bound LCA report dates from November 2017. See pp. 5–7 for operations and PDF p. 33 for production and packaging.
 - **B** — [MT/Sprout, Made in holland – Forbo, 9 February 2006](https://mtsprout.nl/leiderschap/management/made-in-holland-forbo).
   Factory visit, output range and operations.
 - **C** — [Forbo, Assendelft factory](https://www.forbo.com/flooring/en-uk/about-us/organisation/assendelft/p4k6fx).
