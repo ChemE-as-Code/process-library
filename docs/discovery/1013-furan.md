@@ -9,9 +9,10 @@
 tonne of furan needs about **1,458 kg of furfural** and gives about **413 kg of carbon monoxide**. The minimum set by
 the reaction is 1,411 kg of furfural.
 
-**Two gaps matter most.** The yield comes from a laboratory tube with 2 g of catalyst, not from a plant. Furan is made
-commercially from furfural over palladium, but no source we read says whether the US plant runs in the gas or the liquid
-phase.
+**Two gaps matter most.** The yield comes from a laboratory tube with 2 g of catalyst; for industry we found only "above
+80%" [6, section 1]. And the phase used at the present US plant is unconfirmed. A Chinese research institute wrote in
+2009 that advanced processes abroad, including in the US, use the gas phase over palladium [6, section 1]. That supports
+our choice, but it is second-hand and names no plant.
 
 Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line. **ASSUMED**
 marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric.
@@ -33,15 +34,20 @@ distributes it, and also uses it as a reactant [2].
 
 | Route | Conditions and yield | Demonstrated scale | Decision |
 | --- | --- | --- | --- |
-| **Furfural, gas phase, palladium or platinum** | 270–330 °C, with hydrogen. Furan selectivity 92.5–98.7% over 1,128 h [3, Table 4, cols. 9–10] | Laboratory in the patents. A 50,000 t/a plant is a likely but unconfirmed case, see below | **Reference** |
+| **Furfural, gas phase, palladium or platinum** | 270–330 °C, with hydrogen. Furan selectivity 92.5–98.7% over 1,128 h [3, Table 4, cols. 9–10] | Industrial use in the former USSR and the US, reported second-hand in 2009 without plant or tonnage [6, section 1]. Laboratory in the patents. A 50,000 t/a plant is a possible but unconfirmed case, see below | **Reference** |
 | Furfural, liquid phase, palladium with a mild base | About 215 °C and 67 psig (4.6 bar gauge) [4, 3:73–4:1]. About 99% yield or better [4, 4:31–33] | Laboratory in the patents. Commercial use **OPEN** | Main alternative |
-| Furfural and steam over zinc–iron or zinc–manganese chromite | 420–425 °C. 85–90% of the furfural fed becomes furan [5, p. 2, left 15–36 and right 3–32] | Described in 2009 as the process then used in China, without tonnage [6] | Not selected: lower yield, chromium waste and wastewater [6] |
+| Furfural and steam over zinc–iron or zinc–manganese chromite | 420–425 °C. 85–90% of the furfural fed becomes furan [5, p. 2, left 15–36 and right 3–32] | Described in 2009 as the process then used in China, without tonnage [6, section 1] | Not selected: lower yield, chromium waste and wastewater [6, section 1] |
 | Butadiene, partial oxidation | Molybdenum–bismuth catalyst named [7, p. 13 of the PDF] | **OPEN**. We found no plant | Not selected |
 
 ### What is known about commercial scale
 
 - **United States, past.** Production was 10–50 million lb/a from 1986 to 1998 [1, p. 1], or 4,500–22,700 t/a
   (*calculated*). The same page says commercial production uses palladium on charcoal. It does not give the phase.
+- **Phase used abroad, as seen from China in 2009.** The Institute of Coal Chemistry states that advanced processes
+  abroad, naming the former USSR and the US, all decarbonylate furfural in the gas phase over palladium. It says the
+  catalyst can be regenerated and the yield is above 80% [6, section 1]. **Limits:** the statement is second-hand, comes
+  from a page offering the institute's own process, and names no plant or tonnage. It does not confirm what the Memphis
+  plant does today.
 - **United States, now.** Production plus imports was 1–5 million lb in each year from 2020 to 2023 [8], or 450–2,270 t
   (*calculated*). PennAKem is the only site named as a manufacturer. Its own volume is withheld, and the data set does
   not report the route.
@@ -52,6 +58,8 @@ distributes it, and also uses it as a reactant [2].
 
 ### Why the gas phase
 
+- **Reported industrial use.** It is the only palladium route for which we found a statement of industrial use that names
+  the phase [6, section 1], with the limits given above.
 - **Matched data.** One published run gives temperature, conversion and a full product split for each sample
   [3, Table 4, cols. 9–10].
 - **Regeneration in place.** Carbon is burned off inside the reactor [3, 10:33–43; 12, 5:25–40].
@@ -59,8 +67,9 @@ distributes it, and also uses it as a reactant [2].
 
 **The liquid phase is a serious competitor.** It needs about 2% less furfural, uses no hydrogen, and gives nearly pure
 CO [4, 3:16–18; 13, 3:70–4:2]. Its weak point is the catalyst: a batch lasted about 60 h before the rate fell to 10%
-[4, 4:15–18 and 4:33–35]. A slurry must then be pumped out and its palladium recovered. If the Memphis plant proves to
-run in the liquid phase, **revisit this choice**.
+[4, 4:15–18 and 4:33–35]. A slurry must then be pumped out and its palladium recovered. The 2009 statement [6, section 1]
+points to the gas phase in the US. If the Memphis plant's permit or operator shows that it runs in the liquid phase
+instead, **revisit this choice**.
 
 ## Feed
 
@@ -179,7 +188,11 @@ of. Carbon on the catalyst is not counted.
 - **Other gas-phase work.** Quaker Oats reports 95–100% yield with 1 mol of hydrogen per mol at 300 °C
   [12, 3:47–58]. BASF reports a mean selectivity of 90% on platinum [16, 4:20–22], rising to 95% with caesium
   [16, 4:38–39]. Our 96.8% is inside this range but near its upper end.
-- **A bound, not a value.** Another Quaker example gives conversion only as "more than 99%" [12, 4:26–29]. We do not
+- **Industrial yield: a lower bound only.** Advanced processes abroad are said to give a yield "above 80%"
+  [6, section 1], against our laboratory selectivity of 96.8%. The two do not conflict, but **industrial yield may be
+  lower than ours**. A yield of exactly 80% would need 1,411.5 / 0.80 = 1,764 kg of furfural per tonne, so the statement
+  only says that demand is below that. The page does not say whether the yield counts recycled furfural.
+- **Another bound, not a value.** Another Quaker example gives conversion only as "more than 99%" [12, 4:26–29]. We do not
   use it as an input.
 
 ### Sensitivity
@@ -201,8 +214,9 @@ Selectivity moves the result more than recovery does. Conversion hardly matters 
 ## Off-gas
 
 **Reference fate: burned as fuel on site (ASSUMED).** Shell's patent lists recycling, fuel use or another reaction such
-as water–gas shift as options [14, 5:29–34]. What a real plant does is **OPEN**. Venting is not proposed, because the
-gas is toxic and flammable.
+as water–gas shift as options [14, 5:29–34]. The Chinese institute also names fuel gas as a use
+of the tail gas [6, section 3]. What a real plant does is **OPEN**. Venting is not proposed, because the gas is toxic
+and flammable.
 
 | Per tonne of furan | 2 mol H₂ per mol (reference) | 1 mol H₂ per mol |
 | --- | ---: | ---: |
@@ -271,9 +285,10 @@ per tonne can be derived**. They do show that vent losses are a real design issu
 
 ## Open points
 
-1. Phase, catalyst and yield at an operating plant. PennAKem's air permit
-   ([no. 00274-01TV](https://permitsearch.epa.gov/oms-permit-hub/permit/18670367-1cbc-ef11-b8e8-001dd8001877)) is the best
-   lead. We could not open its text.
+1. Confirmation of phase, catalyst and yield at a named operating plant. Source [6] reports the gas phase over palladium
+   for the US, but second-hand, in 2009 and without a plant. PennAKem's air permit
+   ([no. 00274-01TV](https://permitsearch.epa.gov/oms-permit-hub/permit/18670367-1cbc-ef11-b8e8-001dd8001877)) is the
+   best lead for Memphis. We could not open its text.
 2. Whether the Qidong plant makes furan as an intermediate.
 3. Steam, power, cooling and fuel per tonne.
 4. Lowest hydrogen ratio that keeps the catalyst alive, and whether the off-gas is recycled.
@@ -296,7 +311,7 @@ text is typically free of copyright, according to the US patent office (USPTO).
 | 3 | Li and Ozer, DuPont, [US 8,404,871 B2](https://patents.google.com/patent/US8404871B2/en), Vapor-phase decarbonylation process, 26 March 2013 | Reference reaction, catalyst, regeneration | US patent text |
 | 4 | Dunlop and Huffman, Quaker Oats, [US 3,257,417](https://patents.google.com/patent/US3257417A/en), Process for producing furan by decarbonylating furfural, June 1966 | Liquid phase | US patent text |
 | 5 | Whitman, [US 2,374,149](https://patents.google.com/patent/US2374149A/en), Method of preparing furan, April 1945. Page, column side and line | Chromite route | US patent text |
-| 6 | Institute of Coal Chemistry, Chinese Academy of Sciences, [Furfural to furan and THF](http://www.sxicc.cas.cn/kycg/cgzh/huagong/200908/t20090811_2363480.html), 11 August 2009, in Chinese | Chinese practice in 2009 | All rights reserved, facts only |
+| 6 | Institute of Coal Chemistry, Chinese Academy of Sciences, [Furfural to furan and THF](http://www.sxicc.cas.cn/kycg/cgzh/huagong/200908/t20090811_2363480.html), 11 August 2009, in Chinese | Chinese practice in 2009; second-hand statement on gas-phase palladium processes in the former USSR and the US, with catalyst regeneration and yield above 80% (section 1); tail gas as fuel (section 3) | All rights reserved, facts only |
 | 7 | US National Toxicology Program, [Technical Report 402](https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr402.pdf), Toxicology and Carcinogenesis Studies of Furan | Butadiene route | US government publication |
 | 8 | US EPA, [2024 Chemical Data Reporting, public data](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip), CAS 110-00-9, nationally aggregated volume and site tables | Present US volume, named site | US government data |
 | 9 | Covation Biomaterials, [First commercial plant for bioTHF and bioPTMEG reaches mechanical completion](https://www.prnewswire.com/news-releases/covation-biomaterials-first-commercial-plant-for-biothf-and-bioptmeg-reaches-mechanical-completion-xatryxbrand-unveiled-for-new-non-food-bioptmeg-302747124.html), 20 April 2026 | Capacity in Qidong | Company copyright, facts only |
