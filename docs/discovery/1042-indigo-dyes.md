@@ -8,12 +8,17 @@
 **Recommendation: model synthetic indigo sold as a dry powder with 94–98% dye, made from aniline, formaldehyde and
 hydrogen cyanide through phenylglycine and a sodium amide melt.** This is the Heumann–Pfleger route.
 
-- **Sodium metal is the key feed.** One tonne of indigo needs about **450 kg of sodium**, and none of it ends up in the dye.
-  It leaves as about 1 t of sodium carbonate, or as surplus caustic (*calculated*).
-- **The plant makes more ammonia than it uses,** about 150 kg per tonne of indigo (*calculated*). It should not need fresh
-  ammonia if recovery works.
+- **The reference balance is the theoretical demand.** We found no yield for the classic batch melt, so it is **OPEN**, and a
+  real plant needs more feed than stated here.
+- **Sodium metal is the key feed.** One tonne of indigo needs about **350 kg of sodium in theory**, and none of it ends up in
+  the dye. It leaves as about 0.8 t of sodium carbonate, or as surplus caustic (*calculated*).
+- **The plant makes more ammonia than it uses,** about 130 kg per tonne of indigo in theory (*calculated*). It should not need
+  fresh ammonia if recovery works.
+- **A different, continuous process gives a feel for real losses.** With its patent yield, the figures become about 450 kg of
+  sodium, 1.0 t of sodium carbonate and 150 kg of ammonia (*calculated*). This is a
+  [separate calculation](#separate-calculation-continuous-process-without-added-alkali), not our reference.
 - **Drying the caustic for reuse is probably the largest heat demand:** roughly 40 GJ per tonne in a single evaporation stage
-  (*calculated* from old patent ratios).
+  (*calculated* from old patent ratios, not from a yield).
 - **Main gaps:** a yield for the classic batch melt, measured utilities, and a sodium metal process in the library.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated* our
@@ -52,7 +57,7 @@ own arithmetic, and **OPEN** what we could not source. Tonnes are metric.
 | **Phenylglycine salt and sodium amide in molten alkali**, with phenylglycine from aniline, formaldehyde and cyanide | BASF's only route from 1926 to at least 1997, when its capacity was about 7,000 t/a [7, p. 127]. Also Buffalo Color, United States, until about 2003 [1, pp. I-6, I-7] [8, PDF pp. 21–22] | **Reference** |
 | Same melt, starting from bought phenylglycinonitrile | Reported by a Chinese producer in the 2005–06 trade case, with sodium metal and potassium hydroxide [1, p. IV-5] | Same process with a smaller boundary |
 | Same melt, phenylglycine from chloroacetic acid and an iron salt | The Chinese route in the 2000 trade case [1, pp. I-6, I-7] | Not selected. A patent names the iron sludge and waste water as problems [9, background] |
-| Same reaction without added alkali, continuous | Patent examples with about 9 t of salt, from a Chinese producer [10, Examples 1–4]. Plant use **OPEN** | Not selected, but **it supplies our yield** |
+| Same reaction without added alkali, continuous | Patent examples with about 9 t of salt, from a Chinese producer [10, Examples 1–4]. Plant use **OPEN** | Not selected. Its yield is used only in a separate calculation |
 | **2-Anilinoethanol** (N-(2-hydroxyethyl)aniline), fused with alkali and lime at 280 °C | BASF "ethylene indigo", 1909–1924 with interruptions [7, p. 126]. Tonnage of this route **OPEN** | Not selected. No current plant found |
 | Phenylglycine-o-carboxylic acid (from anthranilic acid) | Industrial at BASF, abandoned in 1925 [7, p. 126]. A 1979 patent claims 90–93% yield without sodium amide [11, description] | Not selected. No current plant found |
 | *Biosynthetic:* engineered *E. coli* fed with tryptophan | 3,000 L fermenter, 911 mg of indigo per litre [12, abstract] | Separate process, much smaller scale |
@@ -96,7 +101,7 @@ M is sodium or potassium.
 | 5. Quench and oxidation | NaOM + H₂O → NaOH + MOH, then 2 C₈H₆NONa + O₂ → C₁₆H₁₀N₂O₂ + 2 NaOH | 80–90 °C, air [7, p. 127] |
 | 6. Caustic recovery | 2 NaOH + CO₂ → Na₂CO₃ + H₂O | Carbon dioxide, evaporation to about 50 °Bé, cooling to 50 °C, carbonate filtered off, then evaporation and dehydration [20, p. 1, lines 28–41] |
 
-**Whole plant,** with 2 mol of sodium per mole of salt and full yield:
+**Whole plant,** with 2 mol of sodium per mole of salt and full yield (the basis of the reference balance):
 2 C₆H₇N + 2 CH₂O + 2 HCN + 4 Na + O₂ + 2 CO₂ → C₁₆H₁₀N₂O₂ + 2 NH₃ + 2 H₂ + 2 Na₂CO₃.
 
 ### Three loops that decide the design
@@ -112,11 +117,54 @@ M is sodium or potassium.
 
 ## Balance per tonne of contained indigo
 
-### Basis
+**Two bases, never mixed:**
+
+- **Reference: theoretical demand** of the selected batch melt. Its yield is **OPEN**, so every step has full yield.
+- **Separate calculation:** patent yields, with the melt yield of a *different*, continuous process.
 
 Molar masses in g/mol [23]: aniline 93.126, CH₂O 30.026, HCN 27.025, Na 22.990, O₂ 31.999, CO₂ 44.010, H₂O 18.015,
 indigo 262.263, NH₃ 17.031, H₂ 2.016, Na₂CO₃ 105.988, nitrile 132.163, phenylglycine 151.163, sodium salt 173.144,
 potassium salt 189.253.
+
+The salt is taken as sodium and potassium salt 1:1 by moles, 181.199 g/mol (**ASSUMED**; the alkali charge in
+[17, Example 1] has this ratio). This changes only the mass of salt inside the plant, not the feeds or products.
+
+### Reference balance: theoretical demand
+
+**Basis:** the whole-plant equation above, 100% yield in every step, 2 mol of sodium per mole of salt [7, p. 127], all
+sodium removed as carbonate, and no losses.
+
+- **Indigo:** 1,000 / 262.263 = 3.813 kmol, from 2 × 3.813 = 7.626 kmol of indoxyl.
+- **Salt:** 7.626 kmol = 1,382 kg, made and used inside the plant.
+- **Aniline, formaldehyde, HCN:** 7.626 kmol each.
+- **Sodium:** 2 × 7.626 = 15.252 kmol. It forms 595 kg of sodium amide.
+- **Ammonia:** 7.626 kmol from hydrolysis leaves as surplus. The 15.252 kmol (260 kg) used for the amide is all released again
+  in the melt.
+- **Hydrogen, carbonate, CO₂:** 15.252 / 2 = 7.626 kmol each.
+- **Oxygen:** 3.813 kmol.
+- **Water:** 7.626 (step 2) + 15.252 (sodium to NaOH) − 7.626 (step 1) − 7.626 (oxidation) − 7.626 (step 6) = 0.
+
+| In | kmol | kg | Out | kmol | kg |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Aniline | 7.626 | 710.2 | **Indigo** | 3.813 | **1,000.0** |
+| Formaldehyde, 100% | 7.626 | 229.0 | Ammonia, surplus | 7.626 | 129.9 |
+| Hydrogen cyanide | 7.626 | 206.1 | Hydrogen | 7.626 | 15.4 |
+| Sodium | 15.252 | 350.6 | Sodium carbonate | 7.626 | 808.3 |
+| Oxygen from air | 3.813 | 122.0 | Organic residue | 0 | 0 |
+| Carbon dioxide | 7.626 | 335.6 | | | |
+| Water, net reacted | 0 | 0 | | | |
+| **Total** | | **1,953.5** | **Total** | | **1,953.6** |
+
+- **Residual: 0.0 kg before rounding.** The totals differ by 0.1 kg because each row is rounded.
+- **Elements, kmol in and out:** C 68.63, H 76.26, N 15.25, O 30.50, Na 15.25.
+- **Left out:** formalin water, wash water, nitrogen in the air, the circulating caustic and the 42 kg of other matter in the powder.
+- **Formalin:** the 30% solution of [17, Example 1] would be 763 kg and bring 534 kg of water.
+- **Not a plant forecast:** a real plant also makes organic residue and needs more of each feed. The amounts are **OPEN**.
+
+### Separate calculation: continuous process without added alkali
+
+**This is not the reference melt.** It shows how far one set of patent yields moves the result. Patent [10] says that the
+classic batch melt converts less than its own continuous process [10, description], but gives no number.
 
 | Input | Value | Source |
 | --- | ---: | --- |
@@ -124,32 +172,22 @@ potassium salt 189.253.
 | Yield of indigo on salt | 85.5% | *Calculated* from [10, Example 1]: 5,570 kg of indigo from 9,000 kg of mixed salt. The patent says 86% |
 | Sodium per mole of salt | 2.19 mol | *Calculated* from [10, Example 1]: 2,500 kg of sodium |
 | Formaldehyde and HCN per mole of aniline | 1.00 mol each | [17, Example 1]: 120 and 108 parts |
-| Potassium to sodium in the salt | 1:1 by moles | **ASSUMED**. The alkali charge in [17, Example 1] has this ratio |
 | Salt and indigo purity in [10] | 100% | **ASSUMED**. Not stated |
-| Handling losses, potassium loss | None | **ASSUMED**. Potassium loss is **OPEN** |
+| Handling losses | None | **ASSUMED** |
 
-**Two weak points.** The melt yield comes from the continuous process *without* added alkali. The same patent says that the
-classic batch melt converts less [10, description], but gives no number, so **the yield of the reference melt is OPEN**.
 Patent [17] also states 695 parts of pure salt and 96% yield, which does not match its own 712 parts at 96% purity (684 parts).
 We use the lower figure.
 
-### Arithmetic
-
 - **Yield check, step 1–2:** 372 / 93.126 = 3.995 kmol of aniline. Full yield is 3.995 × 181.199 = 723.8 parts. 683.5 / 723.8 = 94.4%.
 - **Yield check, melt:** 9,000 / 181.199 = 49.67 kmol of salt. Full yield is 49.67 / 2 × 262.263 = 6,513 kg. 5,570 / 6,513 = 85.5%.
-- **Indigo:** 1,000 / 262.263 = 3.813 kmol, from 7.626 kmol of indoxyl.
-- **Salt:** 7.626 / 0.855 = 8.919 kmol = 1,616 kg, made and used inside the plant.
+- **Salt:** 7.626 / 0.855 = 8.919 kmol = 1,616 kg.
 - **Aniline, formaldehyde, HCN:** 8.919 / 0.9443 = 9.445 kmol each.
-- **Sodium:** 2.19 × 8.919 = 19.533 kmol. It forms 762 kg of sodium amide.
-- **Ammonia:** 8.919 kmol from hydrolysis. The 19.533 kmol (333 kg) used for the amide is all released again in the melt and quench.
-- **Hydrogen, carbonate, CO₂:** 19.533 / 2 = 9.767 kmol each.
-- **Oxygen:** 3.813 kmol.
+- **Sodium:** 2.19 × 8.919 = 19.533 kmol. **Hydrogen, carbonate, CO₂:** half of it, 9.767 kmol each.
+- **Ammonia:** 8.919 kmol from hydrolysis.
 - **Residue:** 9.445 − 8.919 = 0.526 kmol, counted as nitrile, and 8.919 − 7.626 = 1.293 kmol, counted as phenylglycine.
   Both forms are **ASSUMED**. Real residue holds aniline, N-methylaniline and decomposition products.
-- **Water used by the reactions:** 8.919 (step 2) + 19.533 (sodium to NaOH) + 1.293 (salt to acid) − 9.445 (step 1) − 7.626
-  (oxidation) − 9.767 (step 6) = 2.907 kmol.
-
-### Reference case
+- **Water:** 8.919 (step 2) + 19.533 (sodium to NaOH) + 1.293 (salt to acid) − 9.445 (step 1) − 7.626 (oxidation) − 9.767
+  (step 6) = 2.907 kmol.
 
 | In | kmol | kg | Out | kmol | kg |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -162,35 +200,36 @@ We use the lower figure.
 | Water, net reacted | 2.907 | 52.4 | | | |
 | **Total** | | **2,471.8** | **Total** | | **2,471.7** |
 
-- **Residual: 0.0 kg before rounding.** The totals differ by 0.1 kg because each row is rounded.
-- **Elements, kmol in and out:** C 85.33, H 100.27, N 18.89, O 39.51, Na 19.53. They close because the residue is found by
-  difference, so this checks the arithmetic, not a plant.
-- **Left out:** formalin water, wash water, nitrogen in the air, the circulating caustic and the 42 kg of other matter in the powder.
-- **Formalin:** the 30% solution of [17, Example 1] would be 945 kg and bring 662 kg of water.
+The residual is 0.0 kg before rounding. Elements, kmol in and out: C 85.33, H 100.27, N 18.89, O 39.51, Na 19.53. They close
+because the residue is found by difference, so this checks the arithmetic, not a plant.
 
 ### How the result moves
 
-All cases *calculated* with the same method, in kg per tonne of indigo.
+All cases *calculated*, in kg per tonne of indigo.
 
 | Case | Aniline | Sodium | Surplus NH₃ | Na₂CO₃ | Residue |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Theory: 100% yields, 2 mol Na | 710 | 351 | 130 | 808 | 0 |
-| **Reference: 85.5% melt yield, 2.19 mol Na** | **880** | **449** | **152** | **1,035** | **265** |
+| ***Selected batch melt, full yield*** | | | | | |
+| **Reference: theoretical demand, 2 mol Na** | **710** | **351** | **130** | **808** | **0** |
+| 1930 batch recipe, 3.03 mol Na charged | 710 | 531 | 130 | 1,224 | 0 |
+| ***Continuous process, 94.4% salt yield*** | | | | | |
+| 85.5% melt yield, 2.19 mol Na [10, Example 1] | 880 | 449 | 152 | 1,035 | 265 |
 | Shorter reaction, 80.6% melt yield [10, Example 2] | 933 | 476 | 161 | 1,098 | 351 |
 | Potassium salt, 87.0%, 2.22 mol Na [10, Example 4] | 864 | 447 | 149 | 1,031 | 241 |
-| 1930 recipe, 3.03 mol Na, reference yields | 880 | 621 | 152 | 1,432 | 265 |
 
-The last row takes its sodium amide from 5 parts of amide per 8 parts of potassium salt [24, p. 1, last paragraph, to p. 2, lines 1–4].
+The 1930 recipe charges 5 parts of sodium amide per 8 parts of potassium salt [24, p. 1, last paragraph, to p. 2, lines 1–4].
+It gives the sodium charge, not a yield.
 
 ### Checks
 
-- **Sodium:** the BASF scheme uses 2 mol of amide per mole of salt [7, p. 127], close to the 2.19 mol here.
+- **Sodium:** the reference takes 2 mol of amide per mole of salt from the BASF scheme [7, p. 127]. The continuous process charges
+  2.19 mol [10, Example 1].
 - **By-products of a real project:** the Brother Chemical figures [15] give 0.75 t of sodium carbonate and 0.05 t of ammonia per
-  tonne of indigo (*calculated*). Both are below our 1.04 t and 0.15 t. The direction fits a plant that also sells or
-  loses caustic and ammonia, but the reason is **OPEN**.
+  tonne of indigo (*calculated*). Both are below even our theoretical 0.81 t and 0.13 t, and lower yields would
+  widen the gap. The direction fits a plant that also sells or loses caustic and ammonia, but the reason is **OPEN**.
 - **Potassium top-up instead of carbonate:** a 5,000 t/a plant is said to add about 4.2 t of potassium hydroxide a day
-  [21, background]. At 330 days (**ASSUMED**) this is **277 kg per tonne of indigo** (*calculated*). The 19.5 kmol of sodium
-  would then leave as caustic, equal to 781 kg of NaOH.
+  [21, background]. At 330 days (**ASSUMED**) this is **277 kg per tonne of indigo** (*calculated*). The 15.3 kmol of
+  sodium in the reference would then leave as caustic, equal to 610 kg of NaOH (781 kg in the separate calculation).
 
 ## Wastes and by-products
 
@@ -198,50 +237,54 @@ The last row takes its sodium amide from 5 parts of amide per 8 parts of potassi
 | --- | --- | --- |
 | **Sodium carbonate** | Contaminated with organic matter and of little value in 1934 [20, p. 1, lines 42–46] | No credit in the base case. Sulfur dioxide gives sodium sulfite instead [20, p. 1, lines 55–81] |
 | **Ammonia** | Melt gas can hold 50% or more hydrogen and 1–5% other gases, such as methane and N-methylaniline [18, Example] | Absorption or direct return to the amide reactor. Surplus use **OPEN** |
-| **Hydrogen** | 20 kg per tonne from the amide step. Side reactions in the melt add more, amount **OPEN** | Vent, flare or fuel **OPEN** |
-| **Residual aniline** | At the 0.6% and 0.4% limits above, the dye carries up to 6 kg of aniline and 4 kg of N-methylaniline per tonne (*calculated*) | Part of the residue row. The split between product, water and gas is **OPEN** |
+| **Hydrogen** | 15 kg per tonne from the amide step in theory (20 kg in the separate calculation). Side reactions in the melt add more, amount **OPEN** | Vent, flare or fuel **OPEN** |
+| **Residual aniline** | At the 0.6% and 0.4% limits above, the dye carries up to 6 kg of aniline and 4 kg of N-methylaniline per tonne (*calculated*) | Not in the theoretical balance, which has no residue. The split between product, water and gas is **OPEN** |
 | **Waste water** | Buffalo site: 61 mg/L of aniline, 21 mg/L of N-methylaniline and 4.1 mg/L of total cyanide on average [8, PDF pp. 27–28] | The site also made alkylanilines, so this is not a figure for indigo alone. Load per tonne **OPEN** |
 
 ## Energy and utilities
 
 No measured plant figure was found. A study that searched for an inventory of indigo production also found none [25, section 4.2].
 
-| Item, per tonne of indigo | Value | Basis |
-| --- | ---: | --- |
-| Evaporating the caustic liquor once | **about 42 GJ** | *Calculated* below. An illustration, not a plant value |
-| Drying the phenylglycine salt | 3.5 GJ | *Calculated*: 650 parts of water per 683.5 parts of pure salt [17, Example 1] × 1,616 kg = 1,537 kg of water |
-| Heat released making sodium amide | 1.5 GJ | *Calculated*: 19.533 kmol × 78.2 kJ/mol at 25 °C, from the [sodium amide brief](1697-sodium-amide.md) |
-| Electricity for sodium, outside the boundary | 4.5 MWh | *Calculated*: 449 kg × 10 kWh/kg, from the [hydrides brief](1032-hydrides.md) |
-| Other reaction heats, melt heating, powder drying | **OPEN** | |
-| Electricity on site, cooling water, nitrogen, process and wash water | **OPEN** | |
+| Item, per tonne of indigo | Reference, theoretical | Continuous process, separate | Basis |
+| --- | ---: | ---: | --- |
+| Evaporating the caustic liquor once | **about 42 GJ** | Not applicable: no added alkali | *Calculated* below. An illustration, not a plant value |
+| Drying the phenylglycine salt | 3.0 GJ | 3.5 GJ | *Calculated*: 650 parts of water per 683.5 parts of pure salt [17, Example 1] × 1,382 kg (1,616 kg) = 1,314 kg (1,537 kg) of water |
+| Heat released making sodium amide | 1.2 GJ | 1.5 GJ | *Calculated*: 15.252 kmol (19.533 kmol) × 78.2 kJ/mol at 25 °C, from the [sodium amide brief](1697-sodium-amide.md) |
+| Electricity for sodium, outside the boundary | 3.5 MWh | 4.5 MWh | *Calculated*: 351 kg (449 kg) × 10 kWh/kg, from the [hydrides brief](1032-hydrides.md) |
+| Other reaction heats, melt heating, powder drying | **OPEN** | **OPEN** | |
+| Electricity on site, cooling water, nitrogen, process and wash water | **OPEN** | **OPEN** | |
+
+Values in brackets in the last column belong to the separate calculation.
 
 **Caustic evaporation:**
 
 1. A melt example holds 1,700 parts of NaOH and 1,250 parts of KOH per 850 parts of indoxyl [22, p. 2, left column, lines 34–36].
-2. Our 7.626 kmol of indoxyl is 1,015 kg, so the melt holds 1,015 × 2,950 / 850 = 3,524 kg of hydroxides. Using this ratio is **ASSUMED**.
+2. The reference 7.626 kmol of indoxyl is 1,015 kg, so the melt holds 1,015 × 2,950 / 850 = 3,524 kg of hydroxides. Using this ratio is **ASSUMED**.
 3. The indigo filtrate holds about 16% mixed caustic [20, p. 1, lines 64–66]: 22.0 t of liquor with 18.5 t of water.
 4. At 2,256.5 kJ/kg, the latent heat of water at 100 °C [23], this takes 41.7 GJ.
 
-At 10% caustic [24, p. 2, lines 5–6] the result is 72 GJ, and at 17% [21, description, step A] it is 39 GJ. Boiling-point
-rise and wash water would add to this. Several evaporation stages would cut it, and one patent reuses heat between two stages
+At 10% caustic [24, p. 2, lines 5–6] the result is 72 GJ, and at 17% [21, description, step A] it is 39 GJ. The melt
+yield does not enter, because the ratio is per part of indoxyl. Boiling-point rise and wash water would add to this. Several evaporation stages would cut it, and one patent reuses heat between two stages
 [9, embodiment]. **The caustic concentration is therefore the first number to get from a plant.**
 
 ## Library links
 
 A text search of `coverage.yaml`, `processes/`, `lci/open/` and `docs/discovery/` found **no indigo process, dataset or brief**.
 
+Amounts are the theoretical demand per tonne of indigo, with the separate calculation in brackets.
+
 | Stream | Library entry | Relation |
 | --- | --- | --- |
-| Aniline, 880 kg | `aniline-1` | Supplies the main carbon feed |
-| Formaldehyde, 284 kg | `formaldehyde-1`, or `formaldehyde-silver-1` | Supplies the feed as 50% formalin, stronger than the 30% in [17] |
-| Hydrogen cyanide, 255 kg | `hydrogen-cyanide-1` | Supplies the reference feed |
+| Aniline, 710 kg (880 kg) | `aniline-1` | Supplies the main carbon feed |
+| Formaldehyde, 229 kg (284 kg) | `formaldehyde-1`, or `formaldehyde-silver-1` | Supplies the feed as 50% formalin, stronger than the 30% in [17] |
+| Hydrogen cyanide, 206 kg (255 kg) | `hydrogen-cyanide-1` | Supplies the reference feed |
 | Cyanide salts instead of HCN | `sodium-cyanide-1` and the [potassium cyanide brief](936-potassium-cyanide.md) | Not used here. Buffalo used mixed sodium and potassium cyanide [8, PDF p. 21] |
 | Chloroacetic acid | `chloroacetic-acid-1` | Not used here. Feed of the older Chinese route |
 | Ethylene oxide | `ethylene-oxide-1` | Not used here. A possible feed for 2-anilinoethanol |
 | Potassium hydroxide make-up | `potassium-hydroxide-1` | Needed in the top-up case |
 | Ammonia | `ammonia-1` | Start-up only, if recovery works |
 | Sodium carbonate | `soda-ash-1` | Possible credit as a sensitivity, only if the quality allows it |
-| **Sodium metal, 449 kg** | [#1241](https://github.com/ChemE-as-Code/process-library/issues/1241) | **Gap.** No process and no open dataset of its own |
+| **Sodium metal, 351 kg (449 kg)** | [#1241](https://github.com/ChemE-as-Code/process-library/issues/1241) | **Gap.** No process and no open dataset of its own |
 
 - **[Sodium amide, #1697](1697-sodium-amide.md):** that brief covers a merchant plant and names the indigo melt as an integrated
   variant. Here the amide is made on site. Do not count its ammonia twice.
@@ -268,7 +311,8 @@ gas; air entering the melt; cyanide in acidified waste water; aniline exposure; 
 
 ## Open points
 
-1. **Melt:** yield, batch time and pressure of a classic batch melt with added alkali.
+1. **Melt:** yield, batch time and pressure of a classic batch melt with added alkali. The yield turns the theoretical demand
+   into a plant balance.
 2. **Caustic loop:** hydroxide per tonne of indigo, liquor strength, potassium loss, and the choice between carbonate and top-up.
 3. **Utilities:** measured steam, fuel, electricity and water. A Chinese environmental report would be the best source.
 4. **Ammonia and hydrogen:** real melt gas composition and recovery.
@@ -281,7 +325,7 @@ gas; air entering the melt; cyanide in acidified waste water; aniline exposure; 
 ## Next deliverable
 
 A **block flow diagram with a stream register** for 1,000 kg of contained indigo, with separate balances for sodium, potassium,
-ammonia and aniline. The caustic loop should be a parameter study over liquor strength (10–17%) and number of evaporation stages.
+ammonia and aniline. It starts from the theoretical demand, with the yields as open parameters. The caustic loop should be a parameter study over liquor strength (10–17%) and number of evaporation stages.
 
 ## Priority recommendation
 
@@ -304,14 +348,14 @@ found no open licence for the text.
 | 7 | Schmidt, H., [Indigo – 100 years of industrial synthesis](http://asso-acit.fr/wp-content/uploads/2018/12/BASF-100-ans-de-synth%C3%A8se-industrielle-INDIGO.pdf), Chemie in unserer Zeit 31 (1997) 121–128, English version. Pages 126–128 read | Route history, scale, step temperatures | Copyright VCH. Facts only |
 | 8 | Buffalo Color Corporation, [Part 373 permit application](https://extapps.dec.ny.gov/data/DecDocs/915012/Application.HW.915012.1986-05-09.PART-373_PERMIT.pdf), New York State Department of Environmental Conservation, May 1986. PDF pp. 20–28 read | Plant steps, recovery, waste water | Public record. No open licence stated. Facts only |
 | 9 | [CN 1191307 C](https://patents.google.com/patent/CN1191307C/en), 2005, machine translation | Problems of the iron route, two-stage evaporation | As [5] |
-| 10 | [CN 101591286 B](https://patents.google.com/patent/CN101591286B/en), Jiangsu Taifeng Chemical, 13 April 2011, Chinese text and machine translation | Yield, sodium use | As [5] |
+| 10 | [CN 101591286 B](https://patents.google.com/patent/CN101591286B/en), Jiangsu Taifeng Chemical, 13 April 2011, Chinese text and machine translation | Yield and sodium use, separate calculation only | As [5] |
 | 11 | [DE 2729073 A1](https://patents.google.com/patent/DE2729073A1/en), BASF, 11 January 1979, German | Anthranilic route without amide | As [5] |
 | 12 | Han, G. H. et al., [Bio-indigo production in two different fermentation systems using recombinant *Escherichia coli* cells](https://doi.org/10.1016/j.procbio.2010.10.015), Process Biochemistry (2010). Abstract read | Scale of the biosynthetic route | Copyright Elsevier. Facts only |
 | 13 | Archroma, [Archroma and Stony Creek Colors partnership](https://www.archroma.com/press-releases/archroma-and-stony-creek-colors-to-enter-strategic-partnership-to-produce-indigold-high-performance-plant-based-pre-reduced-indigo-at-scale), 2022, read in part | Plant-based grade | As [3] |
 | 14 | Wuxin Group, [Technical Guide for Industrial Indigo Production in India](https://www.wuxin-group.com/knowledge/technical-guide-for-industrial-indigo-production-in-india.html), read in part | Plant capacity | Copyright Wuxin. Facts only |
 | 15 | Inner Mongolia Brother Chemical, [soil and water conservation monitoring report for the 20,000 t/a vat indigo project](https://oss.yanshougs.com/upload/20210430/2bd8f190852a97984eee4ef4a016bd75.pdf), Chinese. **Read only as a search engine extract; the file did not load** | Plant capacity, by-products | No open licence found. Facts only |
 | 16 | T.EVO, [DyStar to close down German indigo plant](https://www.tevonews.com/dyes-finishing-news/3431-dystar-to-close-down-german-indigo-plant), 24 April 2023. First paragraphs read | Closure plan | Copyright T.EVO. Single fact |
-| 17 | Distler, H. and Steingruber, E., [EP 0036161 B1](https://patents.google.com/patent/EP0036161B1/en), BASF, 10 August 1983, German | Nitrile and hydrolysis data, yield | As [5] |
+| 17 | Distler, H. and Steingruber, E., [EP 0036161 B1](https://patents.google.com/patent/EP0036161B1/en), BASF, 10 August 1983, German | Nitrile and hydrolysis data. Yield in the separate calculation only | As [5] |
 | 18 | Tolksdorf, E., [DE 2638223 A1](https://patents.google.com/patent/DE2638223A1/en), BASF, 9 March 1978, German | Sodium amide, melt gas | As [5] |
 | 19 | [21 CFR 74.102](https://www.ecfr.gov/current/title-21/section-74.102), paragraph (a)(1), FD&C Blue No. 2 | Melt under ammonia pressure | US government work |
 | 20 | Aydelotte, C. J., Caverly, W. R. and Wright, W. H., [US 1,982,241](https://patents.google.com/patent/US1982241A/en), Du Pont, 27 November 1934 | Caustic recovery | As [5] |
