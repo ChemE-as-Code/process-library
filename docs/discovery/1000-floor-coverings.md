@@ -48,7 +48,7 @@ Use A's rounded product shares as an **ASSUMED retained-mass recipe** for
 this thickness. Group by operation. For a share of p percent, the retained
 mass is 0.03p kg/m² or 10p kg/t.
 
-| Charge group | Share calculation (%) | kg/m² | kg/t |
+| Retained group | Share calculation (%) | kg/m² | kg/t |
 | --- | ---: | ---: | ---: |
 | Binder (linseed oil + tall oil + gum rosin) | 19 + 9 + 2 | 0.90 | 300 |
 | Wood flour + calcium carbonate | 24 + 23 | 1.41 | 470 |
@@ -64,6 +64,19 @@ documents reuse of both trimmings and rejected sheet.
 
 ### Production balance for 2.5 mm sheet
 
+Use A's declared fresh charges for makeup (PDF pp. 32–33, Tables 4–5).
+The following comparison with the assumed retained recipe uses kg/m².
+
+| Group | Fresh charges in surface and intermediate layers | Fresh total | Assumed retained |
+| --- | --- | ---: | ---: |
+| Binder | Linseed oil (0.4767 + 0.0980) + tall oil (0.2370 + 0.0384) + gum rosin 0.0657 | 0.9158 | 0.90 |
+| Wood flour + calcium carbonate | Wood flour 0.7093 + limestone (0.5368 + 0.1280) | 1.3741 | 1.41 |
+
+Table 5 starts on PDF p. 32 and ends on p. 33. Its last row, 0.3468 kg/m²
+of linoleum for recycling, is already included in the declared 0.610 kg/m²
+intermediate layer. The recipe sums to 0.1280 + 0.0980 + 0.0384 + 0.3468
+= 0.6112 kg/m². Use the declared layer total for the balance.
+
 A (PDF p. 33, Tables 6–8) gives the following masses per m².
 
 - Surface, intermediate and jute layers plus wet lacquer total
@@ -74,12 +87,16 @@ A (PDF p. 33, Tables 6–8) gives the following masses per m².
   Waste represents 0.364 / 3.364 = **10.82%** of listed output.
   The edge trim fraction alone remains unknown.
 
-The same page lists 0.3468 kg/m² of linoleum for recycling. This is
-0.0172 kg/m² less than total waste. The difference alone cannot establish
-a purge rate. Reconcile returns across passes before counting them in
-a gross balance. Internal returns cancel at the gate. Check oxygen uptake,
-moisture and volatile losses, external waste and inventory changes before
-assigning the residual.
+**Gate balance.** Assume the internal return comes from the declared
+0.364 kg/m² of waste. Cancel it on both sides.
+
+- Fresh inputs = 2.995 − 0.3468 ≈ **2.648 kg/m²**.
+- Outputs = 3.000 + (0.364 − 0.3468) ≈ **3.017 kg/m²**.
+- Residual = 2.648 − 3.017 = **−0.369 kg/m²**.
+
+The remaining 0.0172 kg/m² of waste depends on that assumption.
+Check oxygen uptake, moisture and volatile losses, external waste and
+inventory changes before assigning the residual.
 
 Table 9 lists 0.0568 kg/m² of corrugated board boxes and 0.0231 kg/m² of
 kraftliner paper for both thicknesses. Record **0.0799 kg/m²** separately
@@ -110,8 +127,10 @@ limits. No release factors are inferred.
 
 1. Confirm current grade specification, line capacity, operating hours and
    the applicability of the historical recipe at Assendelft.
-2. Weigh fresh charges, oxygen gain, trim, other returns, rejects and
-   packed net output over a campaign spanning the tower residence time.
+2. Confirm how much declared waste returns as regrind. Track trim,
+   rejects, external waste, oxygen uptake, drying losses and inventory
+   changes over a campaign spanning the tower residence time to explain
+   the −0.369 kg/m² residual.
 3. Use submetered electricity, fuel, steam and condensate data to allocate
    the declared totals among the oxidiser, curing rooms and other operations.
 4. Obtain the site permit, coating safety data and dust assessment. Check
@@ -120,7 +139,7 @@ limits. No release factors are inferred.
 ## Source register and reuse
 
 - **A** — [Forbo, Marmoleum Sheet EPD, issued 5 January 2018](https://forbo.blob.core.windows.net/forbodocuments/809324/Marmoleum%20Sheet%202%20%26%202.5%20mm-EPD.pdf#page=5).
-  The bound LCA report dates from November 2017. See pp. 5–7 for operations and PDF p. 33 for production and packaging.
+  The bound LCA report dates from November 2017. See pp. 5–7 for operations and PDF pp. 32–33 for layer recipes, production and packaging (Tables 4–9).
 - **B** — [MT/Sprout, Made in holland – Forbo, 9 February 2006](https://mtsprout.nl/leiderschap/management/made-in-holland-forbo).
   Factory visit, output range and operations.
 - **C** — [Forbo, Assendelft factory](https://www.forbo.com/flooring/en-uk/about-us/organisation/assendelft/p4k6fx).
