@@ -3,9 +3,9 @@
 [Issue #908](https://github.com/ChemE-as-Code/process-library/issues/908) · P3 ·
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)
 
-**Recommendation: use a liquid long-chain grade as the reference case, made from C20–C30 n-paraffin wax with 44 wt% chlorine, by thermal chlorination without a solvent to remove.** It is the only one of the three chain-length classes that is not listed as a persistent organic pollutant. That does not make it harmless: the Environment Agency (England) considers long-chain grades very persistent and has open concerns about bioaccumulation (1, pp. 11–12).
+**Recommendation: use a liquid long-chain grade as the reference case, made from C20–C30 n-paraffin wax with 44 wt% chlorine, by thermal chlorination without a solvent to remove.** It is the only one of the three chain-length classes with no listing as a persistent organic pollutant, under the Stockholm Convention or in the EU. That does not make it harmless: the Environment Agency (England) considers long-chain grades very persistent and has open concerns about bioaccumulation (1, pp. 11–12).
 
-**The plant in the linked permit does not demonstrate this grade.** Its permit names only short-chain and medium-chain feeds, both now listed.
+**The plant in the linked permit does not demonstrate this grade.** Its permit names only short-chain and medium-chain feeds. Products from both are now restricted, within the [definitions below](#regulatory-status).
 
 No process ID is selected or reserved. Calculation maturity and review are both **not assessed**. This is an unreviewed discovery brief, not a design.
 
@@ -19,11 +19,13 @@ All legal texts were read on 29 December 2026.
 
 | Class | Stockholm Convention | EU, Regulation 2019/1021, Annex I | Great Britain | Usable as reference? |
 | --- | --- | --- | --- | --- |
-| Short chain, C10–C13 | Annex A (elimination) with exemptions, decision SC-8/11 of 2017 (2) | Banned. Allowed below 1 wt% in mixtures and 0.15 wt% in articles (3) | Not checked separately | **No** |
+| Short chain, C10–C13 | Annex A (elimination) with exemptions, decision SC-8/11 of 2017. **Covers only straight chains with more than 48 wt% chlorine** (22) | Banned, with **no chlorine threshold in the entry**. Allowed below 1 wt% in substances or mixtures and 0.15 wt% in articles (3) | Not checked separately | **No** |
 | Medium chain, C14–C17 | Annex A with exemptions, decision SC-12/10 of 2025 (4). In force one year after the notice of 16 December 2025 for Parties that did not object or opt out | Banned with time-limited exemptions. General trace limit 0.1 wt% (5) | Banned with exemptions from 16 December 2026. Trace limit 3 wt% in mixtures (6) | **No** |
 | Long chain, C18 and above | Not among the listed chlorinated paraffins (2) | No entry of its own found in (3) or (5) | Not in the 2026 amendment (6) | **Yes, with the limit below** |
 
-- **The ban covers manufacture**, not only use, unless an exemption applies (5, recital on Article 3).
+- **The short-chain definitions differ.** A C10–C13 product with 48 wt% chlorine or less is outside the Stockholm definition, but the EU entry names C10–C13 chloroalkanes without a chlorine limit. A short-chain product at the 44 wt% chosen here would therefore still be restricted in the EU. Falling outside the Stockholm definition does not make it a usable reference.
+- **The 1 wt% figures are different rules.** In the EU, material below 1 wt% is exempt from the ban (3). In the Convention, the allowance for unintentional trace contamination does not apply to mixtures with 1 wt% or more (22, note vii).
+- **The EU ban covers manufacture**, not only use, unless an exemption applies (5, recital on Article 3).
 - **Which Parties objected to SC-12/10 was not checked. OPEN.**
 - **Other lists were not checked:** the REACH candidate list (the ECHA page refused access), US TSCA, China and India. **OPEN.**
 - **The status can change.** The Environment Agency report is a scientific review, not a formal evaluation. It asks for more data, first on C18–C20 grades (1, pp. 12–13).
@@ -99,11 +101,11 @@ Checked against the process files, `coverage.yaml` and `lci/open/`. No process o
 
 | Entry | Relation |
 | --- | --- |
-| `linear-paraffins-1` | **Does not fit.** It makes C10–C13, which would give a banned short-chain product |
+| `linear-paraffins-1` | **Does not fit.** It makes C10–C13, which would give a short-chain product: banned in the EU at any chlorine content, and listed under Stockholm above 48 wt% chlorine |
 | `lube-base-oils-1` | **Not a wax source as built.** It converts the wax into oil |
 | `lci/open`: paraffin wax from slack wax | Possible Tier 0 feed dataset. Based on vacuum gas oil as a stand-in; chain length not matched |
 | `linear-alpha-olefins-1` | Has a C20+ olefin cut. Olefins are also used as feed in the USA (1, p. 18), but chlorine then adds to the double bond, so the balance below does not apply |
-| `chlor-alkali-1` | **Chlorine supply fits.** 12.5 t/h of dry gas at 400 kPa absolute; this case needs about 7% of it. The gas holds 1.8 vol% oxygen. Also supplies caustic soda |
+| `chlor-alkali-1` | **Chlorine quantity fits, pressure does not.** 12.5 t/h of dry gas at 400 kPa (4.0 bar) absolute; this case needs about 7% of it, but at more than the 5.5 bar absolute of stage 2. See [chlorine supply pressure](#chlorine-supply-pressure). The gas holds 1.8 vol% oxygen. Also supplies caustic soda |
 | `chlorine-from-hcl-1` | **Possible HCl outlet, not a drop-in.** It takes 11.0 t/h of anhydrous HCl; this case makes about 4% of that. Chlorine and organics in the gas need checking |
 | `hydrogen-chloride-1` | Makes the same product, 33% acid, on purpose. Template for the absorber, not a user |
 | `4-hydroxybenzoic-acid-1` | Example of a user of 33% hydrochloric acid |
@@ -121,9 +123,12 @@ Recycling all HCl through `chlorine-from-hcl-1` (1.030 kg of HCl per kg of chlor
 | Paraffin | C20–C30, at most 1–2% isoparaffins and under 100 ppm aromatics | Typical feed in North America and Western Europe (8, p. 1) |
 | C17 and shorter in the feed | Under 0.1 wt% | (1, p. 19); a tighter limit may be needed |
 | Chlorine | Dry gas, taken as pure in the balance | Purity limit **OPEN** |
+| Chlorine pressure | Above 5.5 bar absolute at the stage 2 inlet; `chlor-alkali-1` delivers 4.0 bar absolute | Mismatch. Compression or another supply pressure is **OPEN** |
 | Iron | Keep to trace level: ferric chloride slows the reaction and darkens the product (12, cols. 1 and 5) | Limit **OPEN** |
 
 **Inside:** wax melting, two chlorination stages with external coolers, gas–liquid separation, stripping, stabiliser dosing, product storage, HCl absorption, caustic scrubber.
+
+**Not yet placed:** a chlorine compressor, if one is needed.
 
 **Outside:** wax and chlorine production, final treatment of effluent and spent caustic, users of the acid.
 
@@ -149,6 +154,22 @@ This outline is our own arrangement. Two stages follow from the 45% reached afte
 3. **Stripping.** Batch evidence: cool to 85 °C while a little chlorine still flows, then blow air for 90 min. This left 65 ppm acidity, as HCl (10, cols. 2–3).
 4. **Stabiliser.** Added after stripping. One patent allows up to about 5% (12, col. 7), so the dose depends on the use.
 5. **Vents and effluent.** Main vent after the scrubber, tank vents, spent caustic, cleaning water. Flows are **OPEN** except those below.
+
+### Chlorine supply pressure
+
+**Chlorine from `chlor-alkali-1` cannot flow into the reactor as proposed.** It arrives at 4.0 bar absolute. Fresh chlorine enters stage 2, which runs at about 5.5 bar absolute in the patent (9).
+
+- **Shortfall:** at least 1.5 bar, a pressure ratio of about 1.4 (*calculated*). The pipe, control valve, gas distributor and liquid head above it add to this; their losses are **OPEN**.
+- **Stage 1 is no way around it.** At about 4.1 bar absolute it is also above the supply pressure.
+- **Backflow:** the reactor is at the higher pressure, so HCl and organics could flow back into the chlorine line.
+
+**How to close the gap is OPEN.** No option is selected:
+
+| Option | What must be settled |
+| --- | --- |
+| Compress the chlorine at this plant | Compressor type, power, outlet temperature and materials for dry chlorine |
+| Take chlorine at a higher pressure | Whether `chlor-alkali-1` can deliver more than its 4.0 bar absolute, or another source such as vaporised liquid chlorine, with its larger inventory hazard |
+| Run the reactors at lower pressure | Chlorine uptake, residence time and chlorine slip. The patent data in this brief do not cover it |
 
 ## Mass balance per tonne
 
@@ -216,7 +237,7 @@ All *calculated* per t of product:
 | Propane → 2-chloropropane | −133 |
 | Chloroethane → 1,2-dichloroethane | −107 |
 
-Heating of the wax, stripping, pumping and the heat of absorbing HCl are **OPEN**.
+Heating of the wax, stripping, pumping, any chlorine compression and the heat of absorbing HCl are **OPEN**.
 
 ## Hazards to address in a design
 
@@ -224,6 +245,7 @@ Heating of the wax, stripping, pumping and the heat of absorbing HCl are **OPEN*
 
 - **Exotherm.** The reaction is exothermic and heat removal is important (14, section 3.2.1). Loss of cooling or circulation while chlorine flows, and unreacted chlorine building up in the liquid, need their own study. No runaway data were found.
 - **Chlorine with organics.** Most combustibles burn in chlorine, flammable gases form explosive mixtures with it, and it can ignite steel at 100 °C when rust or carbon is present (18). The reactor runs hotter than that, so materials and metal temperature are critical. The patent prefers carbon steel, while calling nickel or glass-lined equipment common practice (9, col. 4). **This must not be adopted without independent evidence.**
+- **Backflow into the chlorine line.** The reactor pressure is above the proposed supply pressure. Loss of a compressor or of supply pressure needs its own study.
 - **Toxic gases.** US workplace ceilings are 1 ppm for chlorine and 5 ppm for hydrogen chloride (19). Levels immediately dangerous to life or health are 10 ppm and 50 ppm (18).
 - **Inventory.** US process safety rules start at 1,500 lb (680 kg) of chlorine and 5,000 lb (2,268 kg) of anhydrous HCl (20). At 0.90 t/h, the chlorine threshold equals about 45 min of feed (*calculated*).
 - **Decomposition.** Chlorinated paraffins start to lose HCl at about 200 °C (11, p. 8, note b). Hot spots and heater surfaces must stay well below that.
@@ -240,6 +262,7 @@ Heating of the wax, stripping, pumping and the heat of absorbing HCl are **OPEN*
 4. Evidence of a commercial plant making this grade: mode of operation, capacity and consumption.
 5. Yield, wax loss with the off-gas, and chlorine slip after two stages.
 6. Steam, power and cooling demand.
+7. How chlorine reaches more than 5.5 bar absolute: compression, or a source at another pressure.
 
 **For Tier 2** (flowsheet and simulation):
 
@@ -258,7 +281,7 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | --- | --- | --- |
 | 1 | Environment Agency, [PBT properties of Long Chain Chlorinated Paraffins](https://assets.publishing.service.gov.uk/media/62d52af7d3bf7f285d975437/Persistent__Bioaccumulative_and_Toxic__PBT__properties_of_Long_Chain_Chlorinated_Paraffins__LCCPs__-_report.pdf), July 2022 | Summary, sections 1.1–1.6, 8.4 and 9 |
 | 2 | Stockholm Convention, [chemicals added since 2009](https://www.pops.int/TheConvention/ThePOPs/TheNewPOPs/tabid/2511/Default.aspx) | Decision list and table |
-| 3 | [Regulation (EU) 2019/1021](https://eur-lex.europa.eu/eli/reg/2019/1021/oj/eng), original 2019 text | Annex I, entry for C10–C13. Later amendments not checked, except (5) |
+| 3 | [Regulation (EU) 2019/1021](https://eur-lex.europa.eu/eli/reg/2019/1021/oj/eng), original 2019 text and [consolidated text of 30 September 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02019R1021-20260930) | Annex I, entry for C10–C13, the same in both |
 | 4 | UN depositary notification [C.N.672.2025](https://treaties.un.org/doc/Publication/CN/2025/CN.672.2025-Eng.pdf), 16 December 2025, with decision SC-12/10 | Notice, PDF p. 1; decision, from PDF p. 24 |
 | 5 | [Delegated Regulation (EU) 2026/2035](https://eur-lex.europa.eu/eli/reg_del/2026/2035/oj/eng), 11 September 2026 | Recitals and annex |
 | 6 | [The Persistent Organic Pollutants (Amendment) Regulations 2026](https://www.legislation.gov.uk/uksi/2026/1257/made), UK SI 2026/1257 | Regulations 1–3, entry for medium-chain grades |
@@ -277,5 +300,6 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 19 | 29 CFR 1910.1000, [Table Z-1](https://www.law.cornell.edu/cfr/text/29/1910.1000) | Entries for chlorine and hydrogen chloride; Cornell copy |
 | 20 | 29 CFR 1910.119, [Appendix A](https://www.law.cornell.edu/cfr/text/29/1910.119) | Entries for chlorine and anhydrous hydrochloric acid; Cornell copy |
 | 21 | This library: the process folders, `coverage.yaml` and `lci/open/` files named above | December 2026 |
+| 22 | UN depositary notification [C.N.766.2017](https://treaties.un.org/doc/Publication/CN/2017/CN.766.2017-Eng.pdf), 18 December 2017, with decision SC-8/11 | Decision in English, PDF p. 18 |
 
 **Not read:** Ullmann and Kirk-Othmer, both titled Chlorinated Paraffins (leads from the issue, not accessed); the Environment Agency's 2009 risk evaluation, cited only through (1); Chinese patents on continuous chlorination (the site refused access); the permit application, which would describe the Runcorn process.
