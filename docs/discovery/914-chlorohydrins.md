@@ -17,7 +17,27 @@ Numbers in parentheses such as (1) point to the [sources](#sources). **ASSUMED**
 
 The liquor stays visible as an intermediate: 1.67 t of PCH in 40.3 t of liquor per tonne of PO (*calculated* below).
 
-**Functional unit:** 1 t of propylene oxide (CAS 75-56-9) at the plant gate, counted as pure. The sales specification is **OPEN**.
+**Functional unit:** 1 t of propylene oxide (CAS 75-56-9), counted as pure, at the plant gate in liquid product that meets the grade below.
+
+### Product grade and service
+
+**Reference grade: the propylene oxide sold by Manali Petrochemicals, Chennai, India.** It is a published specification from a producer that uses this route: a 2023 study for the plant says the company makes PO by the chlorohydrin route with milk of lime (20, sections 1 and 2). The company's 2025–26 accounts report PO sales separately from glycol and polyol sales (21, note 27, p. 159), while the same report describes PO as consumed on site for glycol and polyols (21, p. 82). It is thus sold in part; the sold tonnage is **OPEN**.
+
+| Property | Limit (19, table "Specifications") |
+| --- | ---: |
+| Purity | at least 99.90 wt% |
+| Water | at most 200 ppm by weight |
+| Aldehydes, as propanal | at most 50 ppm by weight |
+| Acidity, as acetic acid | at most 50 ppm by weight |
+| Non-volatile matter | at most 2.0 mg per 100 ml |
+| Colour | at most 10 APHA |
+
+- **Service:** chemical intermediate for polyols and for glycols (19, section "Applications"). The sheet also lists smaller uses, which are not covered here.
+- **Effect on the balance:** at the purity limit, 1 t of contained PO is 1.001 t of product with at most 1.0 kg of other substances, of which at most 0.2 kg is water (*calculated*). This is below the uncertainty of the balance, which stays per tonne of pure PO.
+- **Comparison between routes:** LyondellBasell's European grade asks for at least 99.97 wt% and at most 0.02 wt% water (22, table "Specification Limits"). `propylene-oxide-1` models 99.985 wt% PO with about 100 ppm of water (its `DESIGN.md`, D-002), inside both purity and water limits. Comparing routes per tonne of PO assumes the buyer accepts either grade (**ASSUMED**).
+- **Chloride has no limit in the Manali sheet.** The residual chlorinated organics, and whether a polyol maker accepts them, are **OPEN**.
+- **The sheet names Indian Standard IS 13702:1993 as its basis, but that standard is for food-grade propylene glycol** (23). The limits are therefore used as the producer's own, not as a national standard.
+- The grade comes from a plant that uses lime. Applying it to the caustic case is **ASSUMED**.
 
 ## What the library already covers
 
@@ -37,20 +57,23 @@ The liquor stays visible as an intermediate: 1.67 t of PCH in 40.3 t of liquor p
 | Chlorohydrin route | Evidence of scale | Decision |
 | --- | --- | --- |
 | **Propylene, chlorine and water to PCH, then PO** | **Industrial, large.** Dow raised its Stade PO plant from 550 to 590 kt/a in 2004 and said it continued to use chlorohydrin technology (5). In China the route peaked in 2017 at more than 2 Mt/a of PO (6, section on the transition from peak production) | **Selected** |
+| – in Germany | **Industrial, large.** A 2025 review says German PO is made only by this route and gives 630 kt/a at Stade (Dow), 210 kt/a at Cologne (INEOS Oxide) and 120 kt/a at Ludwigshafen (BASF) (24, sections 2.1 and 2.1.1) | Supports the selection; the base is not stated per plant |
 | – with caustic soda | **Industrial.** A 1981 UNIDO mission report says Dow at Freeport, Texas, used caustic soda (7, section A.3). A 2024 trade article gives 550 kt/a of PO capacity there, without naming the route (8) | **Reference case** |
-| – with milk of lime | **Industrial.** A 1975 patent calls milk of lime the normal agent (4, 2:30–34). The UNIDO report describes the lime plant at Tuzla (7, section A); its capacity was not found (**OPEN**). China's catalogue names the lime step for both PO and epichlorohydrin (9, p. 110, item 3) | Comparison case |
+| – with milk of lime | **Industrial.** A 1975 patent calls milk of lime the normal agent (4, 2:30–34). The UNIDO report describes the lime plant at Tuzla (7, section A); its capacity was not found (**OPEN**). Manali Petrochemicals ran two lime-based plants in 2023, and Tamilnadu Petroproducts a third PO plant by the chlorohydrin route (20, sections 1 to 3); capacities are **OPEN**. China's catalogue names the lime step for both PO and epichlorohydrin (9, p. 110, item 3) | Comparison case |
 | Propylene with chloride-free hypochlorous acid | **Bench only in the source read:** a 2-litre reactor (3, 36:27–31), 97–98 % PCH selectivity (3, 37:1–14, Table 3) | Variant for less DCP |
-| Allyl chloride to dichlorohydrins, then epichlorohydrin | Industrial; plant scale not screened here | Covered by `epichlorohydrin-1` |
+| Allyl chloride to dichlorohydrins, then epichlorohydrin | **Industrial, large.** An EPA report calls this the commercial route in the United States (25, section 3, p. 5). It names two producers, Dow at Freeport and Shell at Norco (25, section 3, p. 8, and section 4, p. 24), and puts 1984 consumption at about 140 kt of crude epichlorohydrin (25, section 3, Table 3, p. 9). A 2025 review names INOVYN at Rheinberg and Raschig at Ludwigshafen as German producers by this route (24, section 2.3.1). See the note below | Covered by `epichlorohydrin-1` |
 | Glycerol and hydrogen chloride to dichlorohydrins, then epichlorohydrin | **Industrial.** 100 kt/a of epichlorohydrin at Map Ta Phut, Thailand (10) | Not covered; belongs to the epichlorohydrin entry |
 | Ethylene to ethylene chlorohydrin, then ethylene oxide | **Historical.** 75 % of ethylene oxide in 1950, then displaced by direct oxidation (11, p. 150) | Rejected: obsolete |
 
-**The route is in decline.**
+**Reading the epichlorohydrin figure.** The 140 kt/a covers both US producers together and is consumption, not capacity; the report adds that about 5 % of US production was exported (25, section 3, p. 10). The report also says that Shell's process for the crude product differed from its general flow scheme, without details (25, section 4, p. 14). Capacities of single plants are **OPEN**.
+
+**The PO route is in decline in the United States and China.**
 
 - Dow's 2025 annual report records the shutdown of a PO and propylene glycol plant at Freeport (12, p. 44).
 - China's 2024 catalogue restricts chlorohydrin PO plants (9, p. 87). It also lists the *lime* step for elimination with the date 31 December 2025, except where fresh water is at most 15 t and waste residue at most 100 kg per tonne of product (9, p. 110, item 3).
 - A market report puts the route at 15.3 % of Chinese PO capacity in 2025, down from nearly 60 % in 2015 (13).
 
-Which plants run today, and with which base, is **OPEN**. An entry would describe a legacy route for comparison, not a recommended new plant.
+The sources above name plants in Germany and India, but their status in late 2026 was not checked, and no plant now running on caustic was confirmed (**OPEN**). An entry would describe a legacy route for comparison, not a recommended new plant.
 
 **Why caustic is the reference.** An open patent gives a complete feed list and yield for the caustic step (4, 6:64 to 7:29), while no equally complete lime example was found. The base also matches the library: electrolysis makes two moles of NaOH per mole of chlorine, which is what the route needs (14, 1:52–67). `chlor-alkali-1` could supply both. This choice does not rest on lower impact: the chloride load is the same with either base.
 
@@ -68,8 +91,8 @@ Which plants run today, and with which base, is **OPEN**. An entry would describ
 
 1. **Hypochlorination.** Chlorine dissolves in water to hypochlorous and hydrochloric acid, and the former adds to propylene (11, p. 150). The tower runs at about 50 °C (11, p. 150). Chlorohydrin is kept below 6 % to limit by-products (11, p. 151).
 2. **Saponification and stripping.** Base neutralises the hydrochloric acid and closes the ring. In the reference example the liquor and caustic enter at 90 °C and leave the stripper at 105 °C and pH 12 (4, 7:4–18). PO must leave quickly, because it hydrolyses to propylene glycol (4, 1:15–33).
-3. **Distillation.** Water and by-products are removed from the crude oxide (11, p. 151). Conditions are **OPEN**.
-4. **Brine treatment.** The organics must be removed before discharge or reuse. Performance is **OPEN**.
+3. **Distillation.** Water and by-products are removed from the crude oxide (11, p. 151). At Manali PO goes overhead, and DCP and water leave at the bottom and are decanted (20, section 2). Pressure, reflux and the cut needed for the grade are **OPEN**.
+4. **Brine treatment.** The organics must be removed before discharge or reuse. Manali settles and filters the lime solids, cools the brine, treats it biologically and pumps it to the sea (20, section 3). Performance is **OPEN**.
 
 **Inside:** the four steps, lime slaking in the comparison case, vent scrubbing and PO storage.
 
@@ -136,6 +159,7 @@ Differences of 1 kg are rounding. The brine is found by difference, and a separa
 
 - A 1985 patent gives 2 t of calcium chloride in 43 t of waste water, with 0.1–0.2 t of DCP, per tonne of PO (17, 1:48–52). The balance gives 2.00 t of salt and 0.143 t of DCP. Its larger lime brine follows from slaking all lime with fresh water; at 6 wt% PCH it falls to 43.7 t.
 - Another patent, citing a 1978 article, gives more than 40 kg of water per kg of PO (3, 3:36–46).
+- The study for Manali gives about 4.5 % calcium chloride in the saponifier waste water (20, section 2). The balance gives 3.5 %, and 4.6 % at 6 wt% PCH. The plant's liquor strength is not stated, so this supports the range and not one row.
 - The EU reference document gives about 40 t of waste water and 2 t of salt, as recorded in `propylene-oxide-1` (`DESIGN.md`, SRC-3). It was not re-read: the publisher's site was unavailable on 2026-12-29.
 
 **Dilution sets the volume, not the salt** (*calculated*)
@@ -164,6 +188,7 @@ Selectivity is held constant in this table, although it falls as strength rises.
 - **Glycol does not explain the lost PCH.** About 0.004 % glycol in the discharge (4, 7:16–18) is only 0.1 % of the PCH, but 1.5 % is missing (*calculated*). The balance books all of it as glycol, so 20 kg/t is an upper estimate. The true fate is **OPEN**.
 - **Selectivity.** The tower alone gave 95.1 % PCH (2, Table 1, Comparative Example 1). With all by-product counted as DCP (**ASSUMED**), propylene falls to 799 kg, chlorine to 1,316 kg and DCP to 103 kg per tonne; chloride falls only to 1.25 t (*calculated*). The patent is inconsistent for its Example 1: 95.5 % in the text (2, 12:57–59) and 96.5 % in Table 1.
 - **Older plant data are higher.** US figures of 1980 give 0.94 t of propylene, 1.59 t of chlorine and 1.09 t of lime per tonne (11, Fig. 4.58, p. 154), against 0.84, 1.39 and 1.11 t here. A design should test this range.
+- **Chlorine agrees with a recent review**, which gives about 1.35 t per tonne of PO (24, section 2.1.1) against 1.39 t here.
 - **The stoichiometric minimum** is 725 kg of propylene, 1,221 kg of chlorine and 1.22 t of chloride per tonne (*calculated*). Better selectivity cannot remove the brine.
 
 ## Energy
@@ -194,12 +219,12 @@ Selectivity is held constant in this table, although it falls as strength rises.
 
 ## Open items before a process folder
 
-1. A plant operating today, with its capacity and base.
+1. The capacity, base and present status of one named plant. Manali (lime) is the best lead.
 2. PCH selectivity against liquor strength and temperature, for a stated reactor type.
 3. A lime saponifier example with yield, steam and solids.
-4. PO distillation: vapour–liquid data, by-product cuts and specification.
+4. PO distillation: vapour–liquid data, by-product cuts to reach the reference grade, and residual chlorinated organics.
 5. Brine organics, AOX, oxygen demand and treatment performance; energy to reuse the salt.
-6. Outlet of DCP and the ethers: sale, chlorine recovery or incineration.
+6. Outlet of DCP and the ethers: sale (Manali stores its DCP for marketing; 20, section 2), chlorine recovery or incineration.
 7. Heat of reaction and the vent rate and composition.
 
 **Stop rule:** if items 1 and 5 cannot be sourced, keep this route as a comparison inventory for `propylene-oxide-1` and do not build a plant model.
@@ -228,5 +253,12 @@ US patents were read as page scans or from their text layer. Only facts are rest
 | 16 | Prohaska, T. et al. (2022), [Standard atomic weights of the elements 2021](https://doi.org/10.1515/pac-2019-0603), Pure Appl. Chem. 94, 573 | Molar masses | Facts only |
 | 17 | Nielsen, K. A. (1985), [US 4,560,451](https://patents.google.com/patent/US4560451A/en), Electrolytic process for the production of alkene oxides | Waste water, salt and DCP per tonne; limits of brine reuse | US patent |
 | 18 | German Waste Water Ordinance, [Annex 22](https://www.gesetze-im-internet.de/abwv/anhang_22.html), in German | AOX basis | Official text |
+| 19 | Manali Petrochemicals Limited (April 2021), [Technical data sheet: Propylene oxide](https://www.manalipetro.com/wp-content/uploads/2021/08/MPL-52.pdf), revision 4 | Reference grade and service | Copyrighted company sheet; limits restated as facts |
+| 20 | CSIR-National Environmental Engineering Research Institute (April 2023), Feasibility studies for implementation of ZLD concept, project proposal, Annexure 1 (PDF pages 16 to 22) of Manali Petrochemicals' [compliance report for Plant II](https://www.manalipetro.com/wp-content/uploads/2023/07/Manali-Petrochemicals-Limited-Plant-II-MoEF-EXPANSION-EC-compliance-report-Oct-2022-to-Mar-2023-June-30-002.pdf), 30 June 2023 | Route, base, brine and treatment at Manali | Public compliance filing without a stated licence; facts only |
+| 21 | Manali Petrochemicals Limited (2026), [Annual report 2025-26](https://nsearchives.nseindia.com/corporate/MPLSECTL_04092026175506_SE_AnnualReport_Finalsd.pdf) | PO is sold and used on site | Copyrighted; two facts, no figures used |
+| 22 | Lyondell Chemical Company (15 April 2024), [Europe sales specification: Propylene oxide](https://www.lyondellbasell.com/globalassets/lyb/our-solutions/products/chemicals/propylene-oxide/sales-specification-europe-lyb.pdf), version 7 | Comparison grade | Copyrighted company sheet; two facts |
+| 23 | Bureau of Indian Standards, [IS 13702:1993, Propylene glycol, food grade – Specification](https://law.resource.org/pub/in/bis/S06/is.13702.1993.pdf) | Title and scope only | Copyrighted standard; no values used |
+| 24 | Schwan, J. et al. (2025), [Rethinking chlorine: essential chemical or replaceable risk?](https://doi.org/10.1002/cssc.202402697), ChemSusChem 18, e202402697 | German PO plants, chlorine demand, epichlorohydrin sites by the allyl chloride route | Open access, CC BY 4.0 |
+| 25 | US Environmental Protection Agency (September 1985), [Locating and estimating air emissions from sources of epichlorohydrin](https://www.epa.gov/sites/default/files/2020-11/documents/epichlorohydrin.pdf), EPA-450/4-84-007j | Scale of the allyl chloride route | Free EPA publication, written by a contractor; no copyright notice found in it. Facts only |
 
 The encyclopedia entries named in the issue were not opened, and no value from them or from a licensed database is used.
