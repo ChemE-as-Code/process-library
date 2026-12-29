@@ -8,7 +8,7 @@ maturity and review are **not assessed**.
 
 **Recommendation: model batch air blowing of a soft vacuum residue blend to
 roofing coating-grade bitumen.** One tonne of product needs about 1,040 kg of
-charge and 806 kg of air, and sends about 846 kg of off-gas to scrubbing and
+charge and 738 kg of air, and sends about 778 kg of off-gas to scrubbing and
 incineration. Straight-run paving bitumen has the larger market, but it is
 already a stream of `refinery-distillation-1`. Blowing is the reacting step the
 library lacks.
@@ -90,7 +90,7 @@ all four can run on one refinery.
 | Charge blend | 90 % vacuum residue, 10 % vacuum gas oil by mass | ASSUMED. Blending short residue with a heavy distillate is conventional [3, col. 3 ll. 63–65], the ratio is not given |
 | Temperature | 205 °C rising to 260 °C in about 1.5 h, then held (hold ASSUMED) | [1, col. 9 ll. 26–29] |
 | Blowing time | about 6 h | [1, col. 9 ll. 29–31] |
-| Air | 0.60 Nm³/kg charge | Calculated below from [1, col. 9 ll. 22–31] |
+| Air | 0.549 Nm³/kg charge | Calculated below from [1, col. 9 ll. 22–31], converted from 25 °C |
 | Blow loss | 3.85 % of charge | [2, Table 1, run A1] |
 | Oxygen taken up | 67 g/kg charge | ASSUMED, extrapolated below from [3, Table 2] |
 | Catalyst | none | ASSUMED. Some feeds need one [6, p. 58612], and a chlorinated one adds HCl to the flue gas |
@@ -105,27 +105,34 @@ and a Californian one did not under any condition tried [11, pp. 12–13]. A
 measured blowing curve for the chosen crude is the first benchmark to obtain.
 
 **Air.** The converter held 2,724 kg. Air ran at 2,300 L/min for 10 min and
-4,600 L/min for the remaining 350 min:
+4,600 L/min for the remaining 350 min. The patent defines STP as 25 °C and 1 atm
+[1, col. 4 ll. 1–3] and gives both air flows at STP [1, col. 9 ll. 22–26].
+Nm³ in this brief means 0 °C and 101.325 kPa:
 
 ```text
-(2,300 × 10 + 4,600 × 350) / 1,000 = 1,633 m³
-1,633 / 2,724 = 0.60 m³/kg, taken at 0 °C and 101.325 kPa (ASSUMED, "STP" is not defined)
+(2,300 × 10 + 4,600 × 350) / 1,000 = 1,633 m³ at 25 °C and 1 atm
+1,633 / 2,724 = 0.5995 m³/kg at 25 °C and 1 atm
+0.5995 × 273.15 / 298.15 = 0.5492 Nm³/kg
 ```
 
 | Source | Air, m³/kg | What it describes |
 | --- | --- | --- |
 | [7, Table 3.32, p. 163] | 0.07–0.30 | Overhead flow of refinery units, per kg of feed |
-| [1], reference | 0.60 | 2.7 t batch, 38 to 105 °C |
+| [1], reference | 0.549 (Nm³) | 2.7 t batch, 38 to 105 °C |
 | [2, Table 1, run A1] | 2.25 | 2.3 kg laboratory still, no plates, to 108 °C |
 | [2, Table 1, run A3] | 1.26 | The same still with perforated plates, to 109 °C |
+
+Patent [2] states no temperature or pressure for its air volumes, so its rows
+are as printed. The BREF figure is taken as Nm³ (ASSUMED).
 
 Small stills use oxygen poorly, so laboratory air rates must not be scaled up.
 
 **Oxygen taken up.** The stirred pilot run at 250 °C received 100 L/kg of air.
 Its off-gas held 5.7, 8.1 and 9.5 % oxygen at 0, 50 and 100 L/kg, while the
 softening point rose from 39.1 to 59.3 °C [3, Table 2, run 1]. Taking the off-gas
-analysis as dry, ignoring product gases, and averaging between the points
-(all ASSUMED):
+analysis as dry, ignoring product gases, averaging between the points, and
+taking the litres at 0 °C and 1 atm, which the patent does not state (all
+ASSUMED):
 
 ```text
 uptake = 14.2 L O₂/kg = 20.3 g/kg for 20.2 °C, or 1.00 g/kg per °C
@@ -135,24 +142,25 @@ uptake = 14.2 L O₂/kg = 20.3 g/kg for 20.2 °C, or 1.00 g/kg per °C
 The jet-ejector run in the same patent, at its last reading of 1.4 % oxygen,
 gives 28.3 g/kg for its 19.6 °C rise if that reading held throughout (ASSUMED),
 or 1.44 g/kg per °C and hence 97 g/kg. This is the high case. Neither run went
-beyond 60 °C, so the straight-line extrapolation is the weakest step here.
+beyond 60 °C, so the straight-line extrapolation is the weakest step here. If
+the litres in [3] were also at 25 °C, both uptakes would be 8 % lower.
 
 ## Mass balance per tonne of product
 
 ```text
 charge = 1,000 / (1 − 0.0385) = 1,040.0 kg
-air    = 1,040.0 × 0.5995 m³/kg / 22.414 × 28.96 = 805.6 kg (dry air ASSUMED)
+air    = 1,040.0 × 0.5492 Nm³/kg / 22.414 × 28.96 = 738.0 kg (dry air ASSUMED)
 ```
 
 | In, kg | | Out, kg | |
 | --- | --- | --- | --- |
 | Vacuum residue | 936.0 | Oxidised bitumen | 1,000.0 |
-| Vacuum gas oil flux | 104.0 | Nitrogen and argon | 619.1 |
-| Air | 805.6 | Oxygen, unreacted | 116.6 |
+| Vacuum gas oil flux | 104.0 | Nitrogen and argon | 567.2 |
+| Air | 738.0 | Oxygen, unreacted | 100.9 |
 | | | Water formed | 66.9 |
 | | | Carbon dioxide | 9.6 |
 | | | Oil vapour and mist | 33.4 |
-| **Total** | **1,845.6** | **Total** | **1,845.6** |
+| **Total** | **1,778.0** | **Total** | **1,778.0** |
 
 The residual is 0.0 kg, but **by construction**: oil vapour is obtained by
 difference, so the closure is not a check on the data. It includes the small
@@ -162,7 +170,7 @@ The oxygen split is ASSUMED: 85 % to water, 10 % to carbon dioxide and 5 % bound
 in the product. Patent [4, col. 2 ll. 28–33] names water, carbon dioxide and
 light hydrocarbons as by-products without amounts. The 69.9 kg taken up then
 gives 66.9 kg of water, 9.6 kg of CO₂ and 3.5 kg of bound oxygen. Total off-gas,
-845.6 kg, does not depend on this split.
+778.0 kg, does not depend on this split.
 
 **Independent check on the oil.** AP-42 gives uncontrolled emissions for a
 coating blow of 12 kg filterable particulate and 1.7 kg organic compounds per
@@ -182,18 +190,18 @@ vacuum residue per tonne of crude:
 936.0 kg residue comes with 936.0 × 316.4 / 208.6 = 1,419.8 kg gas oil
 atmospheric residue = 936.0 + 1,419.8 = 2,355.8 kg
 gas oil left after fluxing = 1,419.8 − 104.0 = 1,315.8 kg
-overall: 2,355.8 + 805.6 = 1,000.0 + 1,315.8 + 845.6 = 3,161.4 kg
+overall: 2,355.8 + 738.0 = 1,000.0 + 1,315.8 + 778.0 = 3,093.8 kg
 ```
 
 ### Sensitivity
 
 | Case | Charge, kg | Air, kg | Off-gas, kg | Oil, kg | Batch-average oxygen in off-gas, vol% wet |
 | --- | --- | --- | --- | --- | --- |
-| Reference | 1,040.0 | 805.6 | 845.6 | 33.4 | 12.3 |
-| Air 0.30 m³/kg, top of the BREF range | 1,040.0 | 403.1 | 443.2 | 33.4 | 4.7 |
-| Oxygen uptake 97 g/kg | 1,040.0 | 805.6 | 845.6 | 30.5 | 8.8 |
-| Loss 2.96 % [2, run A6] | 1,030.5 | 798.2 | 828.7 | 23.9 | 12.3 |
-| Loss 6.49 % [2, Table 2, run B1] | 1,069.4 | 828.3 | 897.7 | 62.6 | 12.3 |
+| Reference | 1,040.0 | 738.0 | 778.0 | 33.4 | 11.6 |
+| Air 0.30 Nm³/kg, top of the BREF range | 1,040.0 | 403.1 | 443.2 | 33.4 | 4.7 |
+| Oxygen uptake 97 g/kg | 1,040.0 | 738.0 | 778.0 | 30.5 | 7.8 |
+| Loss 2.96 % [2, run A6] | 1,030.5 | 731.3 | 761.8 | 23.9 | 11.6 |
+| Loss 6.49 % [2, Table 2, run B1] | 1,069.4 | 758.9 | 828.3 | 62.6 | 11.6 |
 
 The loss range is that of the unplated runs in [2, Tables 1–4]. A separate study
 found from under 0.5 to 10 %, depending mostly on the flux and on stirring
@@ -206,8 +214,8 @@ extrapolated oxygen uptake. Diluting those averages to 5 vol% gives:
 
 | Case | Batch-average oxygen, vol% wet | Batch-average dilution steam, kg per tonne of product |
 | --- | --- | --- |
-| Reference, 0.60 m³/kg | 12.3 | about 780 |
-| Air 0.30 m³/kg, same uptake | 4.7 | 0, as the average is already below 5 vol% |
+| Reference, 0.549 Nm³/kg | 11.6 | about 650 |
+| Air 0.30 Nm³/kg, same uptake | 4.7 | 0, as the average is already below 5 vol% |
 
 Both steam figures are batch-average dilution calculations, not steam
 requirements. The limit applies at every moment of the blow, and an average below
@@ -218,7 +226,7 @@ steam requirement of both cases stays **OPEN** until time-resolved off-gas data
 are available.
 
 A lower air rate with good gas distribution lowers the average oxygen if the
-uptake holds, which is untested here. The reference keeps 0.60 because it is
+uptake holds, which is untested here. The reference keeps 0.549 Nm³/kg because it is
 measured for this feed and end point.
 
 ## Capacity check
@@ -226,8 +234,9 @@ measured for this feed and end point.
 100,000 t/a of product is 104,000 t/a of charge, or 13.0 t/h. In 40 t batches
 that is 7.8 a day, or 2.6 per vessel. Six hours of blowing each leaves 8.4 h a day
 per vessel for filling, heating, draining and cleaning. AP-42 reports four to six
-batches a day for a typical plant and 1–10 h per blow [12, p. 11.2-1]. One vessel
-under air needs about 4,050 Nm³/h.
+batches a day for a typical plant and 1–10 h per blow [12, p. 11.2-1]. At
+the reference's steady rate, one 40 t vessel under air needs about 3,710 Nm³/h
+(4,600 L/min per 2,724 kg, converted from 25 °C).
 
 ## Energy
 
@@ -237,18 +246,18 @@ under air needs about 4,050 Nm³/h.
 | Steam raised | 100–200 kg | [7, §3.4, p. 163] |
 | Steam as boiler heat | 242–484 MJ | × 2,421 kJ/kg |
 | Steam as boiler fuel | 269–538 MJ | ÷ 0.90 boiler efficiency (ASSUMED) |
-| Heating off-gas from 70 to 800 °C | about 700 MJ | Calculated below |
+| Heating off-gas from 70 to 800 °C | about 640 MJ | Calculated below |
 
 - **Steam.** The conversion is for saturated steam at 5 bar gauge from water at
   80 °C (both ASSUMED), with enthalpies from CoolProp [13]. The BREF does not say
   whether its tonne is feed or product.
-- **Blower check.** Compressing 806 kg of air from 15 °C and 1.013 bar to
+- **Blower check.** Compressing 738 kg of air from 15 °C and 1.013 bar to
   2 bar gauge, the vessel bottom pressure in [7, p. 51], at 75 % efficiency
-  (ASSUMED) takes 141 kJ/kg, or 32 kWh per tonne. This falls within the BREF
-  range but leaves little for pumps, another sign that 0.60 m³/kg is high.
+  (ASSUMED) takes 141 kJ/kg, or 29 kWh per tonne. This falls within the BREF
+  range but leaves little for pumps, another sign that 0.549 Nm³/kg is high.
 - **Incinerator.** BAT is thermal oxidation above 800 °C, wet scrubbing of the
   overhead, or both [7, BAT 23, p. 601]. Heating the gas in the balance, without
-  its oil and added water, takes about 700 MJ [13]. The 70 °C start follows the
+  its oil and added water, takes about 640 MJ [13]. The 70 °C start follows the
   71 °C filter temperature in [1, col. 8 ll. 65–67]. The 14.3 kg of organics from
   AP-42 would supply about 570 MJ at 40 MJ/kg (ASSUMED). Fuel use, heat recovery
   and the furnace's own flue gas losses are OPEN.
@@ -308,7 +317,7 @@ the issue were not used for any value here.
 
 | No. | Source | Reuse status |
 | --- | --- | --- |
-| 1 | [US 6,383,464 B1](https://patents.google.com/patent/US6383464B1/en), reducing sulfur-oxide emissions from asphalt air blowing. Col. 8–9 and table, checked on the scan | US patent text, facts only |
+| 1 | [US 6,383,464 B1](https://patents.google.com/patent/US6383464B1/en), reducing sulfur-oxide emissions from asphalt air blowing. Col. 4, 8–9 and table, checked on the scan | US patent text, facts only |
 | 2 | [US 10,703,980 B2](https://patents.google.com/patent/US10703980B2/en), asphalt blow still with sectionalized columns. Col. 1–2, 7–10, Tables 1–4 | US patent text, facts only |
 | 3 | [US 9,447,327 B2](https://patents.google.com/patent/US9447327B2/en), asphalt oxidation using liquid jet ejection. Col. 3–8, Tables 1–2, read on the scan | US patent text, facts only |
 | 4 | [US 4,001,091 A](https://patents.google.com/patent/US4001091A/en), asphalt blowing vessel. Col. 1–4 | US patent text, facts only |
