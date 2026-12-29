@@ -106,15 +106,18 @@ scrap, pig iron, alloys                        new sand, clay, coal dust, water
 | --- | --- | --- |
 | Melt loss, on all metal charged | 1.5% | Used for well-run induction melting [6, p. 24] |
 | Castings lost as grinding dust | 1% of good castings | **ASSUMED** |
-| Active element recovered from carburiser, FeSi and FeMn | 90% | **ASSUMED** |
-| Inoculant | 0.20% of the liquid iron, as FeSi75 | [2, Table 1] |
+| Active element recovered from carburiser, FeSi (inoculant included) and FeMn | 90% | **ASSUMED** |
+| Inoculant, amount | 0.20% of the liquid iron | Figure from [2, Table 1], which gives it as a share of the charge. Applying it to the liquid iron is **ASSUMED** |
+| Inoculant, grade | FeSi75 | **ASSUMED**. The source says only FeSi [2, Section 2] |
 | Steel scrap | 0.10% C, 0.10% Si, 0.30% Mn, 0.03% P+S, 0.50% dirt and oxide | **ASSUMED** |
 | Foundry pig iron | 4.2% C, 1.5% Si, 0.5% Mn, 0.08% P+S | **ASSUMED** |
-| FeSi75 | 75% Si, 24% Fe, 1% other | **ASSUMED**, silicon from the name |
+| FeSi75, furnace addition and inoculant | 75% Si, 24% Fe, 1% other | **ASSUMED**, silicon from the name |
 | FeMn80 | 80% Mn, 18.5% Fe, 1.5% C | **ASSUMED**, manganese from the name |
 | Carburiser | 99% C, 1% ash | **ASSUMED** |
 
 Returns have the analysis of the product and are taken as free of sand. Oxygen taken up by the slag is left out.
+
+**Basis of the inoculant percentage.** The source lists the inoculant in % by mass of the charge materials, although it is added to the iron stream and not to the furnace. The seven entries for melt 2, inoculant included, add up to 100.00% (*calculated*). We apply the 0.20% to the 1,666.7 kg of liquid iron, which gives 3.33 kg. On the source's basis, 0.20% of furnace charge plus inoculant, it would be 3.40 kg. The difference of 0.07 kg does not matter here.
 
 ### How the loop follows
 
@@ -132,7 +135,7 @@ Returns have the analysis of the product and are taken as free of sand. Oxygen t
 | Carburiser | 27.19 | 0 | 26.92 | 0 | 0 | 0 | 0.27 |
 | FeSi75 to the furnace | 13.79 | 3.31 | 0 | 10.34 | 0 | 0 | 0.14 |
 | FeMn80 | 4.74 | 0.88 | 0.07 | 0 | 3.79 | 0 | 0 |
-| Inoculant, FeSi75 | 3.33 | 0.80 | 0 | 2.50 | 0 | 0 | 0.03 |
+| Inoculant, **ASSUMED** FeSi75 | 3.33 | 0.80 | 0 | 2.50 | 0 | 0 | 0.03 |
 | **In** | **1,043.42** | **977.82** | **36.81** | **16.85** | **7.20** | **0.41** | **4.34** |
 | Good castings | 1,000.00 | 944.41 | 33.30 | 15.20 | 6.64 | 0.45 | 0 |
 | Grinding dust | 10.00 | 9.44 | 0.33 | 0.15 | 0.07 | 0.00 | 0 |
@@ -156,7 +159,19 @@ The same assumptions were applied to the actual charge of melt 2, which held 52.
 | Si | 1.21% | 1.52% | −0.31 points |
 | Mn | 0.87% | 0.664% | +0.21 points |
 
-**The real melt had more silicon and carbon, and less manganese, than our feeds would give.** Richer pig iron, silicon picked up from the furnace lining, or returns of another analysis could explain the silicon. **The 17.1 kg of FeSi75 is therefore uncertain and probably high:** the published melt used only 0.32% of FeSi75, against about 1.0% here.
+**The real melt had more silicon and carbon, and less manganese, than our feeds would give.** Richer pig iron, silicon picked up from the furnace lining, or returns of another analysis could explain the silicon.
+
+The silicon additions compare as follows, all in % of furnace charge plus inoculant:
+
+| Addition | Melt 2 | Status for melt 2 | This balance (*calculated*) |
+| --- | ---: | --- | ---: |
+| FeSi75 to the furnace | 0.12% | Published [2, Table 1] | 0.81% (13.8 kg) |
+| FeSi inoculant to the iron stream | 0.20% | Published [2, Table 1], grade not stated | 0.20% (3.3 kg) |
+| Both together | 0.32% | *Calculated* sum, not a published figure | 1.01% (17.1 kg) |
+
+**The 13.8 kg of FeSi75 to the furnace is therefore uncertain and probably high:** it is almost seven times the published share. The inoculant is the same in both by choice.
+
+The predicted silicon counts the inoculant as FeSi75, which is **ASSUMED**. A grade with 65% silicon would lower the prediction by only about 0.02 points, so the grade does not explain the gap.
 
 ### Where the melt loss goes
 
