@@ -32,31 +32,34 @@ Methyl chloroformate is selected on process evidence rather than on volume: it i
 
 Methyl chloroformate is C2H3ClO2, CAS 79-22-1, molar mass 94.494 g/mol (*calculated* from the atomic masses in (9)); (2, col. 1, ll. 10–11) states 94.50 and a boiling point of 71.4 °C.
 
-**It is sold and used.** (2, col. 1, ll. 5–8) calls it an intermediate for pharmaceuticals, agrichemicals and plastics; (1, col. 3, ll. 32–34) names plant protection agents and dyestuffs. The CDR industrial use file reports both esters with the industrial function category "Intermediate", processed as a reactant, in the sector "All Other Basic Organic Chemical Manufacturing" (6). A current manufacturer page offers methyl chloroformate as a product for crop protection, pharmaceutical and fine-chemical synthesis and for polymerisation initiation, without a specification or a pack size (14).
+**It is sold and used.** (2, col. 1, ll. 5–8) calls it an intermediate for pharmaceuticals, agrichemicals and plastics; (1, col. 3, ll. 32–34) names plant protection agents and dyestuffs. The CDR industrial use file reports both esters with the industrial function category "Intermediate", processed as a reactant, in the sector "All Other Basic Organic Chemical Manufacturing" (6). Two manufacturers offer it by name: Framochem, with a public data sheet that states a guaranteed specification and a package (15), and LANXESS, for crop protection, pharmaceutical and fine-chemical synthesis and for polymerisation initiation (14).
 
 ### The traded grade and package, as sourced
 
-These are the values an outside source gives for the material as it is sold and shipped. They are **not** this brief's design assumptions.
+These are the values an outside source gives for the material as it is sold and shipped. They are **not** this brief's design assumptions. The commercial grade and package come from a seller's data sheet (15); the transport rules in (8) only say what is permitted, not what is sold.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Grade of purity in trade | **97+%** | (13), shipping information §7.1 |
+| Commercial assay | **≥99.0% by gas chromatography**, guaranteed value | (15), p. 2 |
+| Commercial impurity limits | Dimethyl carbonate ≤0.7%, phosgene ≤0.2%, HCl ≤0.1%, methanol ≤0.1%, ethyl chloroformate ≤0.05% | (15), p. 2 |
+| Commercial package | **200 kg in a polyethylene-lined metal drum** | (15), p. 2 |
+| Older generic purity | 97+%, no supplier named | (13), shipping information §7.1 |
 | Storage temperature | Ambient | (13), §7.2 |
 | Inert atmosphere | No requirement | (13), §7.3 |
 | Venting | Pressure–vacuum | (13), §7.4 |
 | Transport name and class | UN 1238, class 6.1, packing group I, labels 6.1, 3 and 8 | (8), §172.101 table; same class and group in (13), §§8.1–8.3 |
 | Inhalation hazard | Special provision 1: poisonous by inhalation, **Hazard Zone A** | (8), §172.101 column 7 with §172.102(c)(1) |
-| Packaging authorised | No exceptions; non-bulk under §173.226, bulk under §173.244 | (8), §172.101 columns 8A–8C |
+| Packaging permitted by US rules (not a commercial pack) | No exceptions; non-bulk under §173.226, bulk under §173.244 | (8), §172.101 columns 8A–8C |
 | By air | **Forbidden** on passenger and on cargo aircraft | (8), §172.101 columns 9A–9B |
 | By water | Vessel stowage D, with stowage codes 21, 40, 53, 58 and 100 | (8), §172.101 column 10 |
 | US waste and release status | RCRA waste number U156; EPA reportable quantity 1,000 lb | (13), §§8.6 and 8.8 |
 
-The traded 97+% of (13) is a June 1999 compilation and names no supplier; it is the only purity found for the material as sold. No analytical specification (assay method, water, acidity or impurity limits) was found in any openly licensed source, and no pack size: (13) describes bulk shipping only, and the manufacturer's data sheets behind (14) need an account.
+The commercial grade is that of **one seller**, Framochem, in its data sheet Nr 2010 K of August 2018 (15); whether other sellers guarantee the same is **OPEN**, as the LANXESS data sheets behind (14) need an account. The sheet does not say whether its percentages are by mass or by peak area, and sets no limit for water or methyl chloride. It asks for a new check of HCl and methanol after prolonged storage. The 97+% of (13) is a June 1999 compilation that describes bulk shipping only; it is kept for comparison and is not the grade used here for the commercial product. Whether the 200 kg drum meets §173.226 for US transport was not checked.
 
 ### This brief's reference grade and delivery, as assumed
 
-- **Reference grade for screening: at least 98 wt% methyl chloroformate, with dimethyl carbonate below 1 wt%.** The 98 wt% is the purity the finishing column of (2) is designed to reach (col. 3, ll. 49–51, and the abstract); the carbonate limit is what (1, col. 4, ll. 16–17) reports for its continuous product. Both patent figures sit above the traded 97+% of (13), so a plant meeting them would meet the traded grade, but this is a **screening criterion built from two patents, not a market specification**. Water, methanol, methyl chloride, HCl and residual phosgene limits stay **OPEN**; (2, col. 1, ll. 27–29) names exactly those as the major contaminants.
-- **Delivery state: ASSUMED captive bulk liquid.** The ester leaves the plant of (2) as a liquid cooled back to 20 °C or less for storage (col. 3, ll. 60–63). This brief **ASSUMES** a captive, on-site consumer with no packaging step, because the phosgene is generated captively anyway. A plant that sells the ester instead would have to carry the package of the table above — non-bulk or bulk packagings under §173.226 or §173.244, and no air transport — and that case is **OPEN** here.
+- **Reference grade for screening: at least 98 wt% methyl chloroformate, with dimethyl carbonate below 1 wt%.** The 98 wt% is the purity the finishing column of (2) is designed to reach (col. 3, ll. 49–51, and the abstract); the carbonate limit is what (1, col. 4, ll. 16–17) reports for its continuous product. This is a **screening criterion built from two patents, not a market specification**, and it is looser than the commercial grade: product at 98 wt% does **not** meet the ≥99.0% of (15), and a carbonate content just below 1 wt% can exceed its 0.7% limit. A plant that sells the ester would need tighter finishing than (2) describes, and would take the limits of (15) for phosgene, HCl and methanol. Limits for water and methyl chloride stay **OPEN**; (2, col. 1, ll. 27–29) names all five as the major contaminants.
+- **Delivery state: ASSUMED captive bulk liquid.** The ester leaves the plant of (2) as a liquid cooled back to 20 °C or less for storage (col. 3, ll. 60–63). This brief **ASSUMES** a captive, on-site consumer with no packaging step, because the phosgene is generated captively anyway. A plant that sells the ester instead would add drum filling: the sourced commercial package is the 200 kg polyethylene-lined metal drum of (15), with US transport subject to the rules of (8) and no air transport. That filling step is outside this boundary and not designed here.
 
 ## Routes and demonstrated scale
 
@@ -96,7 +99,7 @@ Checked against `coverage.yaml`, the folders under `processes/`, `lci/open/` and
 | Item | Basis | Status |
 | --- | --- | --- |
 | Functional unit | 1 t of contained methyl chloroformate | — |
-| Product | At least 98 wt% ester, carbonate below 1 wt% | (2, col. 3, ll. 49–51); (1, col. 4, ll. 16–17) |
+| Product | At least 98 wt% ester, carbonate below 1 wt%; screening grade for captive use, below the commercial ≥99.0% of (15) | (2, col. 3, ll. 49–51); (1, col. 4, ll. 16–17) |
 | Capacity | About 2.4 kt/a, the rate of (1, Example 1) at 8,000 h/a | **ASSUMED** hours |
 | Methanol feed | Liquid, taken as dry and pure | **ASSUMED** |
 | Phosgene feed | Gas, from `phosgene-1` (which delivers it as a liquid; the evaporator sits inside this boundary, as in `benzyl-chloroformate-1`) | **ASSUMED** |
@@ -156,7 +159,7 @@ Example 1 of (1) reports 325 kg/h of phosgene, 12,000 kg/h of circulating ester 
 | Input | Value | Status |
 | --- | --- | --- |
 | Withdrawn product | 300 kg/h | (1, col. 4, ll. 13–15) |
-| Ester in that product | 99 wt%, the rest dimethyl carbonate | **ASSUMED**, the "less than 1%" of (1, col. 4, ll. 16–17) used as if exact |
+| Ester in that product | 99 wt%, the rest dimethyl carbonate | **ASSUMED**, the "less than 1%" of (1, col. 4, ll. 16–17) used as if exact; above the 0.7% carbonate limit of the commercial grade (15) |
 | Methanol, phosgene | 103 and 325 kg/h | (1, col. 3, ll. 36–41) |
 | Methyl chloride and water formation | None | **ASSUMED**, optimistic. (1, col. 3, ll. 23–25) states that the HCl formed does not attack the ester, and (col. 3, ll. 1–5) that the product carries little carbonate and methyl chloride; it reports no amount |
 | Ester lost with the vent | None | **ASSUMED**, optimistic. The overhead of the degassing column carries ester to a cooler (1, col. 4, ll. 11–13); no amount is given |
@@ -216,8 +219,8 @@ Option A is what a bulk plant would be expected to do, and `mdi-1` and `tdi-1` r
 - **Loss of cooling.** The reaction is complete in 1–5 min in (1, col. 2, ll. 28–29) and is exothermic (above), the vessels run near ambient, and warming drives dissolved phosgene out of the liquid: (2, col. 4, ll. 48–51) states that higher temperatures drive off most of the phosgene before it reacts. A relief and vent-capacity screening of the kind `benzyl-chloroformate-1` runs for its batch reactor is needed; none exists for a continuous loop.
 - **Scrubbing is the last barrier.** Both outlets of the vent (absorber or caustic scrubber) must destroy phosgene as well as absorb HCl. `phosgene-1` and `benzyl-chloroformate-1` both end in a caustic scrubber, and `phosgene-1` adds a thermal oxidiser.
 - **Water ingress.** Water hydrolyses the chloroformate (3, col. 2, ll. 42–45) and is named among the contaminants of the crude (2, col. 1, ll. 27–29). (13, §5.1) states that the ester reacts slowly with water, evolving hydrogen chloride, and that the reaction can be hazardous if the water is hot. A wet product therefore carries acid; (13, §5.2) adds that it corrodes rubber. Materials of construction are **OPEN**.
-- **Toxicity and containment class.** EPA-credited values in (7): a concentration of 1 mg/L (190 ppm) was lethal to humans in 10 minutes, and the final AEGL-3 values are 12 ppm (10 min) and 6.7 ppm (60 min). (13, §3.7) grades it 4 by ingestion, with an oral LD50 below 50 mg/kg in the rat. US transport rules put it in the most severe inhalation class, **Hazard Zone A**, forbid it on aircraft and allow no packaging exceptions (8, and the [grade and package table](#the-traded-grade-and-package-as-sourced) above). What that implies for a plant's inventory, siting and detection is **not assessed** here.
-- **Flash point: the two public sheets disagree.** (7) gives 54 °F (12 °C), credited to US EPA 1998; (13, §4.1) gives 76 °F open cup and 73 °F closed cup (24 and 23 °C). The EPA value of 12 °C falls inside the 11–16 °C band the loop of (2) runs at, while the CHRIS closed-cup value of 23 °C lies above it; both are below the about 71 °C of the finishing column. Which one holds decides whether the loop itself handles a liquid above its flash point, so the value is **OPEN** until a measured source settles it.
+- **Toxicity and containment class.** EPA-credited values in (7): a concentration of 1 mg/L (190 ppm) was lethal to humans in 10 minutes, and the final AEGL-3 values are 12 ppm (10 min) and 6.7 ppm (60 min). (13, §3.7) grades it 4 by ingestion, with an oral LD50 below 50 mg/kg in the rat; the seller's sheet gives 60 mg/kg (15). US transport rules put it in the most severe inhalation class, **Hazard Zone A**, forbid it on aircraft and allow no packaging exceptions (8, and the [grade and package table](#the-traded-grade-and-package-as-sourced) above). What that implies for a plant's inventory, siting and detection is **not assessed** here.
+- **Flash point: the public sheets disagree.** (7) gives 54 °F (12 °C), credited to US EPA 1998; (13, §4.1) gives 76 °F open cup and 73 °F closed cup (24 and 23 °C); (15) gives 18 °C closed cup. The EPA value of 12 °C falls inside the 11–16 °C band the loop of (2) runs at, while the closed-cup values of 18 and 23 °C lie above it; all are below the about 71 °C of the finishing column. Which one holds decides whether the loop itself handles a liquid above its flash point, so the value is **OPEN** until a measured source settles it.
 
 ## What is still missing
 
@@ -227,7 +230,7 @@ Option A is what a bulk plant would be expected to do, and `mdi-1` and `tdi-1` r
 2. A sourced yield or by-product amount. The case above assumes no methyl chloride, no water and no vent loss of the ester; each of these consumes feed in a real plant.
 3. The fate of the HCl in a real plant: acid strength, recovery and residual phosgene, or caustic demand.
 4. Reboiler, chiller and pump duties, and the annual operating hours behind any per-tonne energy figure.
-5. An analytical specification from a seller or a regulation, to replace the two-patent screening grade: (13) gives only a traded purity of 97+%, with no assay method, impurity limits or pack size.
+5. A finishing step shown to reach the commercial specification of (15), ≥99.0% with carbonate at most 0.7%, if the reference case is to sell the ester; the two-patent screening grade does not. Limits for water and methyl chloride, and a second seller's specification, are also missing.
 6. A re-check of phosgene-free routes before a process is built.
 
 **For Tier 2** (flowsheet and simulation):
@@ -260,6 +263,7 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 9 | CIAAW/IUPAC 2021 abridged standard atomic weights, as recorded in this library's `chemicals/chemicals.yaml` (`source:` of the molar-mass entries). The CIAAW table itself was not read here | C 12.011, H 1.008, O 15.999, Cl 35.45 | Library file, CC BY 4.0 |
 | 11 | This library: `coverage.yaml`, `chemicals/chemicals.yaml`, and the process folders and briefs named above | December 2026 | CC BY 4.0 |
 | 13 | US Coast Guard, Chemical Hazards Response Information System (CHRIS), [data sheet for methyl chloroformate](https://cameochemicals.noaa.gov/chris/MHC.pdf), June 1999, served by NOAA CAMEO Chemicals | Shipping information §§7.1–7.4, hazard classifications §§8.1–8.8, reactivity §§5.1–5.2, flash point §4.1 | US government data; the CAMEO [terms](https://cameochemicals.noaa.gov/help/reference/terms_and_conditions.htm) reserve data of named third parties, none of which is used |
+| 15 | Framochem (a VanDeMark company), [Data sheet Nr 2010 K, Methyl chloroformate](https://framochem.com/wp-content/uploads/2024/12/TDS_Methyl-Chloroformate.pdf), August 2018 | Specification, packaging, flash point, oral LD50 and storage advice, p. 2 | No open licence stated. Facts only, restated in our own form with the source |
 
 ### Sources of qualitative statements only
 
