@@ -80,7 +80,7 @@ would release 9.4 kg of hydrogen per tonne of mixture, 27 % of what the first st
 | Route | Demonstrated scale found | Data found | Decision |
 | --- | --- | --- | --- |
 | **CDT to cyclododecane; air oxidation with boric acid; hydrolysis** | Industrial: "common industrial process" according to a competitor's patent [5, col. 1 ll. 28–38]; also described as the known route in [6, ¶0003]. **Capacity of any plant: OPEN** | Nine continuous laboratory runs with conversion and selectivity, five of them with by-products [1]; boron loop [4]; hydrogenation [3] | **Reference case** |
-| CDT with nitrous oxide to cyclododecadienone, then hydrogenation to the ketone | Commercial: BASF, Ludwigshafen, started in 2009. About 30 kt/a **for cyclododecanone and cyclopentanone together** [9]. BASF announced its closure for the first half of 2025 [8]; completion not verified | Continuous laboratory run: 2000 g/h CDT, 280 °C, 100 bar, 95 % selectivity [7, Example 7, col. 18] | Variant. Gives ketone, not the mixture |
+| CDT with nitrous oxide to cyclododecadienone, then hydrogenation to the ketone | Commercial: BASF, Ludwigshafen, started in 2009. About 30 kt/a **for cyclododecanone and cyclopentanone together** [9]. BASF announced its closure for the first half of 2025 [8]; completion not verified | Continuous laboratory run: 2000 g/h CDT, 280 °C, 100 bar, 95 % selectivity [7, Example 7, col. 18]; about 10 % conversion per pass (*calculated*) | Variant. Gives ketone, not the mixture |
 | CDT to cyclododecene, then nitrous oxide | **OPEN** | Same patent family [5] | Not selected |
 | CDT epoxidation with oxygen, then hydrogenation to the alcohol | Laboratory: 40.5 g batches. Selectivity 91–96 % at 81–92 % conversion [6, Examples 1–4] | No plant data | Variant. No cyclododecane or boron loop, but pure oxygen over a hydrocarbon at 100–115 °C |
 | CDT epoxidation with a peroxide | The #938 cross-reference reports a recent commercial start with *tert*-butyl hydroperoxide. **No open source read here confirms it: OPEN** | None | Watch: it could displace the reference case |
@@ -89,12 +89,15 @@ would release 9.4 kg of hydrogen per tonne of mixture, 27 % of what the first st
 **Why the boric acid route?** It is the only one that makes the alcohol-rich mixture directly, is described as
 industrial, and has an open product slate with a measured material balance. Its weaknesses are known: low conversion,
 large recycles and boron waste that is hard to dispose of [5, col. 1 ll. 41–62]. **It is an established
-route, not the best available one.** The nitrous oxide route avoids all three, but depends on a neighbour's
-off-gas: BASF announced the end of adipic acid and cyclododecanone at Ludwigshafen together [8].
+route, not the best available one.** The nitrous oxide route avoids the boron loop and its waste, but **not** the low
+conversion or the large recycle. It also depends on a neighbour's off-gas: BASF announced the end of adipic acid
+and cyclododecanone at Ludwigshafen together [8].
 
-In BASF's continuous run, 209 g/h of dienone from 2000 g/h of CDT is 10 % conversion per pass, and 76 % of the nitrous
-oxide fed ends up in product (*calculated*). The floor per tonne of ketone is 890 kg CDT, 241 kg nitrous
-oxide and 22 kg hydrogen (*calculated* from the stoichiometry).
+In BASF's continuous run, 209 g/h of dienone from 2000 g/h of CDT at 95 % selectivity is 10 % conversion per pass
+(*calculated*), close to the 10.9 % of the reference case. The unreacted CDT is distilled off and recycled [7,
+Example 7]: about 8.4 t per tonne of ketone (*calculated*, quantitative hydrogenation **ASSUMED**), against 8.0 t
+of cyclododecane in the reference case. Of the nitrous oxide fed, 76 % ends up in product (*calculated*). The floor
+per tonne of ketone is 890 kg CDT, 241 kg nitrous oxide and 22 kg hydrogen (*calculated* from the stoichiometry).
 
 ## Boundary and process outline
 
@@ -221,9 +224,10 @@ Degussa patent quotes 75–80 % yield at 25–30 % conversion [2, col. 1 ll. 42�
 
 ### Air
 
-The oxygen above corresponds to 494 kg of dry air per tonne (*calculated*, 20.95 mol% oxygen) if all of it
-reacted. That is a floor. The real air rate, and so the off-gas and its cyclododecane load, is **OPEN**: [1] gives
-gas flows but not the reactor hold-up.
+The oxygen above corresponds to 494 kg of dry air per tonne (*calculated*) if all of it reacted. The oxygen
+fraction of dry air, 20.95 mol%, and its molar mass, 28.96 g/mol, are **ASSUMED** standard values. The 494 kg is a
+floor. The real air rate, and so the off-gas and its cyclododecane load, is **OPEN**: [1] gives gas flows but not
+the reactor hold-up.
 
 ### Boron loop
 
@@ -254,7 +258,7 @@ balance. Real use and saponification yield are **OPEN**.
 | **Peroxides** | One patent starts from cyclododecane enriched with alkyl peroxides, about 75 ppm active oxygen [2, col. 2 l. 65 ff.]. They may concentrate in distillation residues | Limit **OPEN** |
 | **Exothermic hydrogenation** | The heat release drives polymerisation and isomerisation in conventional catalysts [3, col. 1 ll. 37–47] | Heat duty **OPEN** |
 | **CDT storage** | A fire at Evonik's CDT plant in Marl on 31 March 2012 killed two employees [10] | It was the CDT plant (#939), but the same material is stored here |
-| **Boric acid** | On the EU candidate list since 18 June 2010 as toxic for reproduction, category 1B [11] | Seen only as a search extract: confirm the current status and concentration limits |
+| **Boric acid** | Harmonised EU classification toxic for reproduction, category 1B, H360FD; on the REACH candidate list since 18 June 2010, decision ED/30/2010 [11, section 2.1, p. 1] | As stated by ECHA in 2015. Current status and concentration limits not checked: **OPEN** |
 | **Boron waste** | Described as difficult to dispose of [5, col. 1 ll. 47–50] | Amount and form **OPEN** |
 | **Freezing** | Cyclododecane melts at 64 °C [3, col. 5 ll. 47–49]. Lines, vents and condensers plug | Trace heating throughout |
 | **Oxidation off-gas** | Nitrogen, residual oxygen, cyclododecane vapour, probably light organics and carbon oxides | Composition **OPEN**. Treatment is needed |
@@ -305,7 +309,7 @@ the diagram is our own. No patent clearance is implied.
 | 8 | BASF, [news release P269/24e](https://www.basf.com/dam/jcr:fed08c74-f3e9-4cf6-94a0-9d2fd4578a8a/basf/www/global/documents/en/news-and-media/news-releases/2024/08/P269e_Structural_Adjustments.pdf), 29 August 2024 | In full. An announcement, not proof that the closure was carried out |
 | 9 | chemeurope.com, [BASF starts up a new production facility for intermediates](https://www.chemeurope.com/en/news/110230), 2009 | In full. Reprints company information |
 | 10 | Evonik, [Fire at the CDT plant](https://publications.evonik.com/en/media/press-releases/corporate/fire-at-the-cdt-plant-on-the-grounds-of-the-marl-chemicals-park-106518.html), 2012 | In full |
-| 11 | ECHA documents on boric acid, found by web search | **Search extract only**; the documents themselves were not opened |
+| 11 | European Chemicals Agency (ECHA), [Background document for boric acid](https://echa.europa.eu/documents/10162/df9cfcf1-9c94-4d05-87cf-46dc1c5f3dfd), 6th recommendation for Annex XIV, 1 July 2015 | In full (5 pages), in the [archived copy of 19 June 2022](https://web.archive.org/web/20220619002332/https://echa.europa.eu/documents/10162/df9cfcf1-9c94-4d05-87cf-46dc1c5f3dfd), because ECHA's site refused automated access. Not an open licence: only the regulatory facts are restated |
 | 12 | This library: [`dodecanedioic-acid-1/DESIGN.md`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/dodecanedioic-acid-1/DESIGN.md) | Sections 1–10. CC BY 4.0 |
 
 Molar masses (g/mol, IUPAC 2021 abridged weights): cyclododecatriene 162.276, cyclododecane 168.324, cyclododecanol
