@@ -11,11 +11,13 @@ production and use at work is prohibited in the EU above 0.1 % w/w [13, Annex II
 reference design. DCB is the diphenyl base that is still made at scale, and it is sold as the dihydrochloride.
 
 - **What is commercially produced and what is only demonstrated are two different lists.** Commercial
-  production of the salt is documented by permits and output figures: 5,000 t/a approved at one Chinese site,
-  which actually made 880.7 t in 2022 [10, Tables 3.1-1 and 3.1-3]; four 1,000 t/a lines approved per phase at
-  another, 4,000 t/a of salt per phase [9]; a 30,000 t/a design basis in a filed feasibility study [8]; a national US volume of 1–10 million
-  lb/a reported for the salt for 2012–2015 and 2.62 kt imported in 2018 [11, §§5.2.1–5.2.2]; and an EU
-  high-production-volume listing at 10–50 kt [15, §1.6]. **Every flowsheet number in this brief, by contrast,
+  production of the salt is documented at one Chinese site, Taizhou, with 5,000 t/a approved and 880.7 t actually
+  made in 2022 [10, Tables 3.1-1 and 3.1-3]; by a national US volume of 1–10 million lb/a reported for the salt
+  for 2012–2015 and 2.62 kt imported in 2018 [11, §§5.2.1–5.2.2]; and by an EU high-production-volume listing at
+  10–50 kt [15, §1.6]. Two further Chinese projects are **planned capacity, not production**: at Yantai, four
+  1,000 t/a lines in each of two phases, 4,000 t/a of salt per phase, whose environmental impact assessment (EIA)
+  was approved on 2025-04-02 [20, pp. 1–2] and for which we found no record of construction, a discharge permit or
+  operation; and a 30,000 t/a design basis in a filed feasibility study [8]. **Every flowsheet number in this brief, by contrast,
   comes from a patent example at laboratory or pilot scale** — the largest being a 1,100 lb (about 500 kg)
   hydrogenation batch [4, Example 2] and a 2.8 L continuous rearrangement cascade [1, Example]. No open source
   gives a commercial flowsheet with its own balance.
@@ -64,7 +66,7 @@ the dried salt [1, col. 5, ll. 1–2].
 | Feed | 2-Chloronitrobenzene (ONCB), ≥ 99 % | [7]; library co-product is 99.2 % [L1] |
 | Inside the boundary | Reduction, phase split, o-chloroaniline wash, rearrangement, salt precipitation, filtration, solvent recovery, acid handling, waste gas and waste water pretreatment | Defined |
 | Outside | ONCB, hydrogen, caustic, HCl and H₂SO₄ manufacture; catalyst manufacture; diazotisation to pigments (#1209) and azo dyes (#863) | Defined |
-| Scale | 4,000 t/a as four 1,000 t/a lines approved per phase [9]; 5,000 t/a approved at a second site, 880.7 t made there in 2022 [10] | Sourced |
+| Scale | Operating site (Taizhou): 5,000 t/a approved, 880.7 t made in 2022 [10]. Planned site (Yantai): 4,000 t/a per phase as four 1,000 t/a lines, EIA approved, operation not evidenced [20] | Sourced |
 | Operating hours | 7,200 h/a, four shifts | [8, §1.1.7] |
 
 **Free base ↔ dihydrochloride.** 326.05 / 253.13 = 1.288, so 1 t of free base is 1.288 t of salt and 1 t of salt
@@ -99,7 +101,7 @@ acid-catalysed benzidine rearrangement of DHB to DCB, isolated as a salt.
 
 | Reduction route | What the sources show | What was actually run | Decision |
 |---|---|---|---|
-| **Catalytic hydrogenation**, noble metal + quinone co-catalyst, aqueous caustic + aromatic solvent | 84 % DHB and 10 % o-chloroaniline on ONCB, 60 °C, 3→6 bar, 5 h, catalyst reused ≥ 10 times, dechlorination ≤ 4 % with Pd, ≤ 1.7 % with Pt and ≤ 0.7 % with sulfited Pt [3, Examples 1–3, col. 3, l. 36 to col. 4, l. 68] | **Laboratory**: 2 L autoclave, 630 g ONCB [3, col. 3, ll. 38–52]. **Pilot**: a 1,100 lb-ONCB batch (about 500 kg), 20 h at 65–70 °C and about 33 psia (2.3 bar(a)), repeated over several runs [4, Example 2, col. 3, l. 43 to col. 4, l. 14]. **Commercial**: the route implied by the permitted Chinese lines, each with its own hydrogen supply, 1,000 Nm³/h at one of them [9, 10] | **Reference** |
+| **Catalytic hydrogenation**, noble metal + quinone co-catalyst, aqueous caustic + aromatic solvent | 84 % DHB and 10 % o-chloroaniline on ONCB, 60 °C, 3→6 bar, 5 h, catalyst reused ≥ 10 times, dechlorination ≤ 4 % with Pd, ≤ 1.7 % with Pt and ≤ 0.7 % with sulfited Pt [3, Examples 1–3, col. 3, l. 36 to col. 4, l. 68] | **Laboratory**: 2 L autoclave, 630 g ONCB [3, col. 3, ll. 38–52]. **Pilot**: a 1,100 lb-ONCB batch (about 500 kg), 20 h at 65–70 °C and about 33 psia (2.3 bar(a)), repeated over several runs [4, Example 2, col. 3, l. 43 to col. 4, l. 14]. **Commercial**: the route implied by the hydrogen supply at the operating Taizhou site, 1,000 Nm³/h [10]. **Planned**: the Yantai project includes a hydrogen supply station [20, p. 1] | **Reference** |
 | Hydrogenation with a hydrogen-donating solvent (tetralin) | 91.5 % DHB, 7.5 % o-chloroaniline, 0.8 % dechlorination, 5 h; hydrogen draw falls to about theory from the second batch, against 1.5 × theory without the donor solvent [6, col. 6, ll. 22–52; col. 7, ll. 1–59] | Laboratory: 1 L autoclave, 315 g ONCB [6, col. 7, ll. 2–15] | Variant worth a sensitivity case |
 | Hydrogenation over a base-metal (nickel) catalyst | 70–80 % DHB, 40–50 °C, 0.6 MPa, 10–15 h; catalyst reused > 20 times [5, Examples 1–2] | Laboratory: 1 L batch and a 3 × 1 L cascade [5, Examples 1–2] | Not selected: lower yield |
 | **Zinc dust with caustic soda** | Named as *the* commercial route by a US agency profile, which attributes the statement to the encyclopedia record of #868; the hydrazo compound is then rearranged with dilute HCl or H₂SO₄ [11, §5.2.1]. Named as a main industrial method in China [5, §Background] | **OPEN** — no open flowsheet, no stoichiometric or sludge data found | Not selected; see below |
@@ -112,10 +114,11 @@ producer. We found **no open source with the zinc charge, the caustic strength, 
 content**, so a Tier 2 balance cannot be written for it. The hydrogenation route has a complete, citable chain of
 *demonstrations*: charge, temperature, pressure, time, yield, by-product split and dechlorination [3, 4, 6], and
 a rearrangement example with acid strength, residence time and overall yield [1]. It also has *commercial*
-corroboration of a different kind — capacities, a produced tonnage, a co-product registration and abatement
-trains in two Chinese environmental permits [9, 10] — but those permits carry no consumption figures, and the one
-consumption table we have [8, Table 2-6] belongs to a feasibility study, not to an operating plant. **A patent
-example is not commercial evidence, and a permit is not a balance.**
+corroboration of a different kind from the Taizhou EIA report — an approved capacity, a produced tonnage and a
+co-product registration [10]. The Yantai EIA approval adds only planned capacity and planned abatement [20]. Neither
+document gives us consumption figures, and the one consumption table we have [8, Table 2-6] belongs to a
+feasibility study, not to an operating plant. **A patent example is not commercial evidence, an approval is not
+operation, and neither is a balance.**
 
 *Calculated* cross-check of the pilot batch [4, Example 2]: 1,100 lb of ONCB is 3.167 kmol, whose theory is 884 lb
 of DHB; the 696–731 lb obtained per run, averaging about 715 lb, is therefore about **81 % of theory**, and the
@@ -147,8 +150,8 @@ none is backed by an operating record.
    [3, col. 3, ll. 14–17; col. 3, ll. 60–62].
 3. **Phase split**; the organic phase holds DHB and o-chloroaniline [3, col. 3, ll. 18–27].
 4. **Acid wash of the organic phase** with 5 % hydrochloric acid, which takes out the o-chloroaniline
-   [3, col. 3, ll. 22–24; col. 3, l. 67 to col. 4, l. 2]. In a plant permit this amine appears as a registered
-   saleable co-product [10, Table 3.1-1].
+   [3, col. 3, ll. 22–24; col. 3, l. 67 to col. 4, l. 2]. At the Taizhou site this amine is an approved
+   co-product [10, Table 3.1-1].
 5. **Rearrangement**, as the table above: 62 % H₂SO₄, 6.1 mol/mol DHB, 36–40 °C, 60 min
    [1, col. 3, ll. 30–34; col. 4, ll. 21–40].
 6. **Dilution to 40 % H₂SO₄ and heating to 90–95 °C** until everything dissolves, then solvent separation; the
@@ -161,18 +164,20 @@ none is backed by an operating record.
 9. **Spent acid work-up**: the patent points to conventional acid reconcentration and reuse
    [1, col. 3, ll. 25–27; col. 5, ll. 3–5]. The design basis buys 50 kg of 98 % H₂SO₄ per tonne
    [8, Table 2-6], which only makes sense with reconcentration.
-10. **Waste gas**: in one permitted plant the toluene-rich vent goes through membrane separation, three-stage
-    caustic scrubbing and an RTO with carbon injection, bag filter, SCR and a final caustic wash; the acid vent
-    gets two-stage caustic scrubbing; the dust vent a bag filter [9].
-11. **Waste water**: Fenton oxidation plus triple-effect evaporation of the high-salt stream in that plant [9].
+10. **Waste gas**: the abatement planned for the Yantai project, as its EIA approval sets it out, would send the
+    toluene-rich vent through membrane separation, three-stage caustic scrubbing and an RTO followed by carbon
+    injection, bag filter, SCR and a final caustic wash; the workshop's acid vent through two-stage caustic
+    scrubbing; and the dust vent through a bag filter [20, pp. 3–4]. No operating record of this train was found.
+11. **Waste water**: the same project plans Fenton oxidation plus triple-effect evaporation of the high-salt
+    stream [20, pp. 5–6], likewise not evidenced in operation.
     The design basis reports the DCB workshop effluent at COD ≈ 10,000 mg/L and ammonia-N ≈ 6,800 mg/L, 88 m³/d,
     treated physico-chemically and then biologically [8, Table 4-1].
 
 ## Screening balance
 
 Everything below is **per tonne of dry DCB·2HCl**. Reagents that arrive as solutions are split into the active
-compound and its water, because that water is a real stream: the permitted plant's tank farm holds 32 % liquid
-caustic and 30 % hydrochloric acid [9], and the design basis buys 30 % liquid caustic, 98 % sulfuric acid and
+compound and its water, because that water is a real stream: the tank farm proposed for the Yantai project is for 32 %
+liquid caustic and 30 % hydrochloric acid [9], and the design basis buys 30 % liquid caustic, 98 % sulfuric acid and
 30 % hydrochloric acid [8, Table 2-6].
 
 ### Theoretical minimum
@@ -244,7 +249,7 @@ and 3–4 % HCl in a university technology offer sized for 100–300 t/a [7], an
   by-product spectrum: o-chloroaniline takes 3 H₂ per mol (4.6 kg/t at 97.2 kg of amine, *Calculated*),
   dechlorination and solvent hydrogenation take the rest. One patent reports the hydrogen draw falling to about
   theory from the second batch when a hydrogen-donating solvent is used, against 1.5 × theory without it
-  [6, col. 6, ll. 44–52]. The permitted site's own hydrogen unit cannot be used as a check: it serves the whole
+  [6, col. 6, ll. 44–52]. The Taizhou site's own hydrogen unit cannot be used as a check: it serves the whole
   works, and its 3.17 million m³ of 2022 output [10, Table 3.1-3] would be 3,600 Nm³ per tonne of DCB if it were
   all attributed to this product, about eight times the design basis (*Calculated*).
 
@@ -289,9 +294,9 @@ table, and say so.
 | Need | Library entry | Note |
 |---|---|---|
 | 2-Chloronitrobenzene | [`chloronitrobenzenes-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/chloronitrobenzenes-1/DESIGN.md) | Co-product stream OCNP, **99.2 wt% ortho**, 0.7 % para, 0.1 % dinitro, molten, 1.52 t/h [L1]. That meets the ≥ 99 % feed grade the technology offer names [7]. 1.52 t/h is about 11 kt/a at 7,200 h/a, enough for roughly 9.5 kt/a of dry DCB salt (*Calculated*) |
-| Hydrogen | `hydrogen-1`, `hydrogen-pem-electrolysis-1` | Permitted plants pair a DCB line with a 1,000 Nm³/h hydrogen unit [10] |
-| Caustic soda | `chlor-alkali-1` | 213.9 kg/t as 100 %: 171 kg as flake and 42.9 kg in a 30 % solution [8], the permitted site's tanks holding 32 % [9]. The library entry delivers 50 wt% caustic, so neither form matches exactly; 100.1 kg/t of water comes with the liquid part |
-| Hydrochloric acid | `hydrogen-chloride-1` (33 wt%), `chlorinated-residue-incineration-1` (30 wt%) | 440.7 kg/t as 100 %; the 30 wt% grade of the second entry is the strength both the patent and the permits use [1, 8, 9] |
+| Hydrogen | `hydrogen-1`, `hydrogen-pem-electrolysis-1` | The Taizhou project pairs its DCB line with a 1,000 Nm³/h hydrogen unit [10] |
+| Caustic soda | `chlor-alkali-1` | 213.9 kg/t as 100 %: 171 kg as flake and 42.9 kg in a 30 % solution [8], against 32 % in the tanks proposed at Yantai [9]. The library entry delivers 50 wt% caustic, so neither form matches exactly; 100.1 kg/t of water comes with the liquid part |
+| Hydrochloric acid | `hydrogen-chloride-1` (33 wt%), `chlorinated-residue-incineration-1` (30 wt%) | 440.7 kg/t as 100 %; the 30 wt% grade of the second entry is the strength used in the patent [1] and the feasibility study [8] and proposed for the Yantai tanks [9] |
 | Sulfuric acid | `sulfuric-acid-1` | 98.5 wt%; 49 kg/t make-up, the ≈ 2.1 t/t loop is internal |
 | **Aromatic solvent** (toluene, xylenes, solvent naphtha) | `btx-1`, also `p-xylene-1` and `toluene-disproportionation-1` for xylenes | `btx-1` delivers toluene at 99.88 wt% and mixed xylenes (C8 aromatics with ethylbenzene) at 99.86 wt%; "Solvent Naphtha" is an m-xylene/ethylbenzene mixture [1, col. 2, ll. 59–63], so the mixed-xylenes stream is the closest library match. 50 kg/t of make-up |
 | **Decolourising carbon** | `activated-carbon-1` | A library producer exists, but it makes **granular** carbon from hard coal; the 189 kg/t here is a powdered decolourising grade, so the grade, not the existence of a producer, is the gap |
@@ -332,9 +337,10 @@ to address with its own HAZOP:
   electrolytic oxidation, carbon adsorption and incineration for waste water, and **incineration only** for
   non-waste-water [11, §5.2.4].
 - **Effluent load.** COD ≈ 10,000 mg/L and ammonia-N ≈ 6,800 mg/L from the DCB workshop in the design basis
-  [8, Table 4-1]. The Yantai site treats its high-salt water by Fenton oxidation plus triple-effect evaporation and
-  its vents through an RTO [9], and the Taizhou permit sets an explicit 0.1 ng TEQ/m³ dioxin limit for that RTO's
-  off-gas [10, Table 2.3-7].
+  [8, Table 4-1]. The Yantai project plans Fenton oxidation plus triple-effect evaporation for its high-salt
+  water and an RTO for its organic vents [20, pp. 3–6]; these are approved plans, not demonstrated performance. The
+  Taizhou EIA report applies an explicit 0.1 ng TEQ/m³ dioxin limit to the off-gas of the Taizhou site's own RTO
+  [10, Table 2.3-7].
 
 ## Open points
 
@@ -359,8 +365,11 @@ to address with its own HAZOP:
 10. **The zinc and formaldehyde–hydrazine routes** have no open flowsheet at all, although one agency profile
     still calls zinc the commercial route [11] — on the authority of the encyclopedia record of #868.
 11. **No consumption figures from an operating plant.** Everything per-tonne here comes from one feasibility
-    study; the two permits give capacities, outputs and abatement, not inputs.
-12. **The cake**: whether the 6–8 % moisture of the patent example is what a plant ships, and whether the product
+    study. From the Taizhou EIA report we have capacity and output [10], and from the Yantai EIA approval only
+    planned capacity and abatement [20]; neither gives us inputs.
+12. **Status of the Yantai project**: its EIA is approved [20], but whether it has been built, holds a discharge
+    permit or has passed its completion acceptance is **OPEN**.
+13. **The cake**: whether the 6–8 % moisture of the patent example is what a plant ships, and whether the product
     is dried at all.
 
 ### What a Tier 2 entry would still need
@@ -385,7 +394,8 @@ text and drawings of a patent are typically not subject to copyright restriction
 copyright notice as allowed by 37 CFR 1.71(d)–(e) and 1.84(s). No such notice was found in the patents listed
 here. This concerns reuse of the text, not the right to practise the invention.
 
-The numbers in brackets run in the order the body cites them, so sources 16–18 appear in the second table below.
+The numbers in brackets are labels, not a reading order: sources 16–18 appear in the second table below, and
+source 20 was added last.
 
 ### Sources of numbers
 
@@ -399,7 +409,7 @@ The numbers in brackets run in the order the body cites them, so sources 16–18
 | 6 | Toyo Ink Mfg Co Ltd, [US 5,808,154 A, Process for the production of an aromatic hydrazo compound](https://patents.google.com/patent/US5808154A/en), priority 1989-04-05, granted 1998-09-15 | Chlorine elimination col. 6, ll. 18–21; hydrogen balance of the donor solvent col. 6, ll. 22–52; Example 1 col. 7, ll. 1–45; comparative example 1 col. 7, ll. 46–59; Example 2 col. 7, l. 60 to col. 8, l. 4 | US patent, see above |
 | 7 | Dalian University of Technology, Office of Science and Technology, [technology offer: 3,3'-dichlorobenzidine (DCB) by hydrogenation](https://scidep.dlut.edu.cn/info/1092/22416.htm), page dated 2019-12-05, in Chinese | Conditions (0.8 % Pd/C, < 100 °C, < 1.0 MPa, 10 h; rearrangement < 50 °C then 30 % HCl < 95 °C), 70 % overall yield, feed grades, 7 t/t of acidic effluent at 32–40 % H₂SO₄ and 3–4 % HCl, equipment list and 100 and 300 t/a investment figures. The page offers **laboratory results**, with pilot or production equipment lists available on request, so it is not a plant record | Public web page, read in the original. Single facts only, in our own words |
 | 8 | Ningxia Lanfeng Fine Chemical Co., [feasibility study for a 75,000 t/a fine-chemicals project](https://pdf.dfcfw.com/pdf/H2_AN201203280005081598_1.pdf), filed 2012, in Chinese | §1.1.7 operating hours; §1.3.3 product specification; §2.3.2 with Table 2-6 (per-tonne consumption for 30,000 t/a of DCB salt), the 84 % synthesis-rate arithmetic and Table 2-7 (balance); §4.2 route and equipment; Table 4-1 effluent; §6.2.2 solid waste; §9.5.2 energy; Table 12-7 cost items. Printed section and table numbers | Public filing, read in the original. Facts only; its balance table is reported as inconsistent, not reproduced |
-| 9 | Yantai Municipal Government, [EIA pre-approval notice for Shandong Xianqiao New Materials](https://www.yantai.gov.cn/art/2025/3/26/art_43294_3245690.html), 2025-03-26, in Chinese | Phases 1 and 2 each with a DCB workshop of four 1,000 t/a lines, 4,000 t/a of salt per phase; hydrogen supply station and an on-site nitrogen plant among the utilities; tank farm with 3 × 300 m³ o-nitrochlorobenzene, toluene, 2 × 98 m³ 32 % liquid caustic and 3 × 98 m³ 30 % hydrochloric acid tanks; the vent treatment train (membrane separation, three-stage caustic wash, RTO with carbon injection, bag filter, SCR and a final caustic wash) and the two-stage caustic wash of the acid vents; Fenton oxidation plus triple-effect evaporation of the high-salt waste water | Public government notice, read in the original. Facts only |
+| 9 | Yantai Municipal Government, [notice of intended EIA approval for Shandong Xianqiao New Materials](https://www.yantai.gov.cn/art/2025/3/26/art_43294_3245690.html), 2025-03-26, in Chinese | **A proposal under public comment until 2025-04-01, neither a final approval nor evidence of operation**; the decision is source 20. Cited only for the proposed tank contents, which the decision does not list. Phases 1 and 2 each proposed with a DCB workshop of four 1,000 t/a lines, 4,000 t/a of salt per phase; hydrogen supply station and an on-site nitrogen plant among the utilities; tank farm with 3 × 300 m³ o-nitrochlorobenzene, toluene, 2 × 98 m³ 32 % liquid caustic and 3 × 98 m³ 30 % hydrochloric acid tanks; the vent treatment train (membrane separation, three-stage caustic wash, RTO with carbon injection, bag filter, SCR and a final caustic wash) and the two-stage caustic wash of the acid vents; Fenton oxidation plus triple-effect evaporation of the high-salt waste water | Public government notice, read in the original. Facts only |
 | 10 | Taizhou Qianjin Chemical (a subsidiary of Zhejiang Hisun Pharmaceutical), [EIA report for a 2,000 t/a DB70 and 1,200 t/a No. 60 Red revamp](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3519/site/attach/0/db31791b2eee468ea93657b647518c51.pdf), undated report, 2022 output data, in Chinese | Table 3.1-1: 5,000 t/a DCB salt approved with 486 t/a o-chloroaniline and a 1,000 Nm³/h hydrogen unit. Table 3.1-3: 2022 output of 880.728 t DCB, 97.56 t o-chloroaniline and 3,173,941 m³ of hydrogen for the whole works. Table 2.3-7 air limits including dioxins; Table 3.4-2 hazardous waste | Public EIA document, read in the original. Facts only |
 | 11 | ATSDR, [Toxicological Profile for 3,3'-Dichlorobenzidine](https://www.atsdr.cdc.gov/toxprofiles/tp108-c5.pdf), June 2022, Chapter 5, §§5.2.1–5.2.4 | Production, import and disposal: zinc-dust route, the dihydrochloride as the commercial form, the 2016 CDR aggregate of 1–10 million lb/a for the salt in 2012–2015 (manufacture or import, not separable; the named reporters import or are confidential), 2,618,639 kg imported in 2018 from India and China, and the waste-treatment technologies. **Its route statement is attributed there to the encyclopedia record of #868 and to a 1989 trade-association document**, so it is not independent of that record | US government work |
 | 12 | [29 CFR 1910.1003](https://www.ecfr.gov/current/title-29/section-1910.1003) (13 carcinogens) with [29 CFR 1910.1007](https://www.ecfr.gov/current/title-29/section-1910.1007), current eCFR text read 2026-12-29 | §1910.1007 refers 3,3'-dichlorobenzidine and its salts to §1910.1003; §1910.1003(a)(2)(i)–(ii) the 0.1 % and 1.0 % mixture exemptions; (b) definitions of closed, isolated and open-vessel systems; (c)–(d) regulated areas, the closed/isolated-system categories, washing and showering, respirators and the ban on dry sweeping | US government work |
@@ -407,6 +417,7 @@ The numbers in brackets run in the order the body cites them, so sources 16–18
 | 14 | REACH Annex XVII as assimilated in the UK, [entries and appendices](https://www.legislation.gov.uk/eur/2006/1907/annex/XVII) | Entry 13 (benzidine and its salts, 0.1 % limit for placing on the market) and Appendix 8 No. 10 (3,3'-dichlorobenzidine in the azocolourant amine list) | Open Government Licence, read. **Point-in-time UK copy**; the current EU consolidated text was not reachable for this brief and should be checked before any compliance claim |
 | 15 | IARC, [Some Aromatic Amines, Organic Dyes, and Related Exposures](https://www.ncbi.nlm.nih.gov/books/NBK385437/), Monographs Vol. 99, Lyon, 2010, §1.6 | How the diphenyl bases are made (three stages: reduction to the hydrazo compound, benzidine rearrangement, isolation; alkaline reduction with zinc dust, electrolytic or catalytic for o-tolidine), the dihydrochloride as the stable commercial form, and the EU high-production-volume listing of DCB·2HCl at 10–50 kt. **Its route statements are attributed there to the encyclopedia record of #868**, so they are not independent of it | Read. Facts only, in our own words |
 | 19 | Health Canada and Environment Canada, [Priority Substances List assessment report: 3,3'-Dichlorobenzidine](https://www.canada.ca/content/dam/hc-sc/migration/hc-sc/ewh-semt/alt_formats/hecs-sesc/pdf/pubs/contaminants/psl1-lsp1/3-dichlorobenzidine/3-dichlorobenzidine-eng.pdf), 1993 | §2.1 identity and properties; §2.3.1 photodegradation to monochlorobenzidine and benzidine, half-life under 10 minutes in sunlight | Canadian government work |
+| 20 | Yantai Municipal Bureau of Ecology and Environment, [EIA approval 烟环审〔2025〕13号 for phases 1 and 2 of the Shandong Xianqiao New Materials project](https://www.yantai.gov.cn/api-gateway/jpaas-web-server/front/document/file-download?fileUrl=/cms_files/jcms1/web1/site/attach/0/6d2465b8b1e1409bb6d1fa1aab4199fe.pdf), 2025-04-02, in Chinese; listed in the bureau's [notice of decisions](https://www.yantai.gov.cn/art/2025/4/2/art_43294_3247121.html) of the same date | pp. 1–2: one DCB workshop of four 1,000 t/a lines and 4,000 t/a of salt in each phase, hydrogen supply station, nitrogen plant; pp. 3–4: vent treatment; pp. 5–6: Fenton oxidation plus triple-effect evaporation; pp. 8–9: discharge-permit formalities still due before start-up, acceptance after completion, and renewed review if construction is decided more than five years after approval. **It approves the environmental assessment of a planned project; it does not show construction or operation**, and a web search on 2026-12-29 found no record of either | Public government decision, read in the original. Facts only |
 | L1 | This library: `processes/chloronitrobenzenes-1/process/flowsheet.yaml` stream OCNP and `DESIGN.md`; the manifests of `btx-1`, `activated-carbon-1`, `asu-1`, `anthraquinone-1`, `chlor-alkali-1`, `hydrogen-chloride-1`, `sulfuric-acid-1` and `chlorinated-residue-incineration-1`, December 2026 | Feed grade and rate; the library producers named in [Library links](#library-links) | This repository, CC BY 4.0 |
 
 ### Sources of context and of options not selected
