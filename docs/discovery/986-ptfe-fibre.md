@@ -86,6 +86,8 @@ There is no carrier polymer, coagulation bath, wash water or salt in this route.
 | | | **Oil not explained** | **9.1** |
 | **Total** | **1,020.0** | **Total** | **1,020.0** |
 
+The printed outputs add up to 1,019.9 kg because each row is rounded.
+
 **Residual: 9.1 kg of oil**, 55 % of the oil bought. It may be oil held in the fibre, drum residues, leaks, lower
 recovery than stated, or a rounded purchase figure. All of this is **OPEN**. If the purchase figure is right and all of
 it is lost in oil removal, recovery is 89 %, not 95 %.
