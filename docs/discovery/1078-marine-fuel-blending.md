@@ -96,12 +96,12 @@ corrections is OPEN.
 
 All values are from [G], Example 6 (Table XII, col. 30).
 
-| Component | Specific gravity | Viscosity, mm²/s | Sulfur, wt% | Flash point, °C | Pour point, °C | Al + Si, mg/kg |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Vacuum residue | 0.962 | 510 | 1.35 | 67.8 | 9 | 15 |
-| FCC slurry oil | 1.072 | 168 | 0.30 | 65.5 | 0 | 182 |
-| Low-sulfur VGO | 0.903 | 20.9 | 0.04 | 110 | 30 | 4 |
-| Tank heel | 0.973 | 60 | 0.415 | 96.7 | −9 | 14 |
+| Component | Specific gravity | Viscosity, mm²/s | Sulfur, wt% | Vanadium, mg/kg | Carbon residue, wt% | Al + Si, mg/kg | Flash point, °C | Pour point, °C |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vacuum residue | 0.962 | 510 | 1.35 | 72 | 16.5 | 15 | 67.8 | 9 |
+| FCC slurry oil | 1.072 | 168 | 0.30 | 2 | 4.3 | 182 | 65.5 | 0 |
+| Low-sulfur VGO | 0.903 | 20.9 | 0.04 | 1 | 0.1 | 4 | 110 | 30 |
+| Tank heel | 0.973 | 60 | 0.415 | 13 | 3.9 | 14 | 96.7 | −9 |
 
 - Specific gravity (60 °F) is used as density in kg/L. The error is about 0.1 %.
 - The patent table does not state the temperature of the component viscosities. **ASSUMED 50 °C**, the
@@ -137,6 +137,12 @@ not in the balance.
 The indices are 37.58, 34.74 and 27.31. The mean is 0.2426 × 37.58 + 0.2257 × 34.74 + 0.5317 × 27.31 = 31.48,
 so ν = 59.5 mm²/s.
 
+Vanadium, carbon residue and catalyst fines use the same mass shares:
+
+- Vanadium: 0.2426 × 72 + 0.2257 × 2 + 0.5317 × 1 = 18.5 mg/kg.
+- Carbon residue: 0.2426 × 16.5 + 0.2257 × 4.3 + 0.5317 × 0.1 = 5.03 wt%.
+- Aluminium + silicon: 0.2426 × 15 + 0.2257 × 182 + 0.5317 × 4 = 46.8 mg/kg.
+
 ### Comparison with the limits
 
 "Measured" is the certified analysis of the patent blend with its heel ([G], Table XIII). Adding the heel to our
@@ -147,7 +153,7 @@ calculation changes no result in the table by more than 1.5 %.
 | Sulfur, wt% | 0.417 | 0.401 | 0.50 | passes |
 | Density, kg/m³ | 951 | 954 (from 16.9 °API) | 991.0 | passes |
 | Viscosity at 50 °C, mm²/s | 59.5 | 62.51 | 380 | passes |
-| Vanadium, mg/kg | 18 | 19 | 350 | passes |
+| Vanadium, mg/kg | 18.5 | 19 | 350 | passes |
 | Carbon residue, wt% | 5.0 | 2.54 | 18.00 | passes, sources disagree |
 | Aluminium + silicon, mg/kg | 47 | 11.4 | 60 | passes, **sources disagree** |
 | Flash point, °C | no rule used | 110 | 60 | passes as measured |
@@ -161,12 +167,32 @@ calculation changes no result in the table by more than 1.5 %.
 
 - **Catalyst fines.** The slurry oil alone brings 0.2257 × 182 = 41 mg/kg, but the finished blend was measured at 11.4. Settling
   in the tank or a different slurry batch could explain it. Design for the calculated value until this is resolved.
+- **Carbon residue.** The vacuum residue alone brings 0.2426 × 16.5 = 4.0 wt%, more than the 2.54 measured in the blend. The patent gives
+  the same 16.5 wt% and 72 mg/kg vanadium for the residue in Examples 5, 6 and 7, although Example 5 uses atmospheric residue. These may be
+  typical values and not analyses of the batches used.
 - **Flash point.** The measured 110 °C equals the best component, although two components are below 68 °C. The
   component and blend data may not be from the same samples.
-- **Viscosity rule.** It was also tested on two other blends. For [G], Example 7, it gives 87 against 77.86 mm²/s measured (+12 %).
+- **Viscosity rule.** It was also tested on two other blends. For [G], Example 7, it gives 87 against 77.86 mm²/s measured (+12 %, inputs below).
   For 10 wt% slurry oil in hydrotreated residue, with components of 525.2 and 129.31 mm²/s, it gives 147 against 142 (+3 %) ([H], Table 1).
 - **Example 5 of the patent was rejected as the reference.** It uses atmospheric residue. Its component data give 0.54 wt% sulfur
-  (*calculated*), against 0.299 reported, and its shares add up to only 97.8 vol%.
+  (*calculated*, inputs below), against 0.299 reported, and its shares add up to only 97.8 vol%.
+
+**Inputs of the two check calculations** ([G], Example 5: Table X, col. 29; Example 7: Table XIV, col. 31). Mass share = volume share × specific
+gravity, divided by the sum over all components. For Example 5 this also scales the 97.8 vol% to 100 %.
+
+| Example | Component | vol% | Specific gravity | Mass share (*calculated*) | Property used |
+| --- | --- | ---: | ---: | ---: | --- |
+| 5 | Atmospheric residue | 23.0 | 1.0 | 0.2398 | 1.74 wt% sulfur |
+| 5 | FCC slurry oil | 28.0 | 1.1 | 0.3211 | 0.34 wt% sulfur |
+| 5 | Low-sulfur VGO | 46.8 | 0.9 | 0.4391 | 0.04 wt% sulfur |
+| 7 | Vacuum residue | 16.7 | 0.966 | 0.1648 | 510 mm²/s, index 37.58 |
+| 7 | FCC slurry oil | 34.4 | 1.072 | 0.3766 | 168 mm²/s, index 34.74 |
+| 7 | Low-sulfur VGO | 25.6 | 0.903 | 0.2361 | 24 mm²/s, index 27.93 |
+| 7 | Tank heel | 23.3 | 0.935 | 0.2225 | 51.1 mm²/s, index 30.94 |
+
+- Example 5: 0.2398 × 1.74 + 0.3211 × 0.34 + 0.4391 × 0.04 = 0.544 wt% sulfur.
+- Example 7: 0.1648 × 37.58 + 0.3766 × 34.74 + 0.2361 × 27.93 + 0.2225 × 30.94 = 32.75, so ν = 87 mm²/s. As above, 50 °C is
+  ASSUMED for the component viscosities.
 
 The blend is far thinner than RMG 380 allows. It could also be tested against a lower viscosity category.
 
@@ -224,9 +250,22 @@ ASSUMED. With 0.5 or 2 W/(m² K) the result is 19 or 75 MJ/t, and it grows in pr
 
 Together this is **about 75 MJ/t of heat**. The steam or hot oil system and its efficiency are OPEN.
 
-**Pumping: 1.2 kWh/t.** Energy per movement is V × Δp / η, with V = 1 / 0.951 = 1.051 m³/t, Δp = 5 bar and η = 0.50 (both ASSUMED):
-1.051 × 5×10⁵ / 0.50 / 3.6×10⁶ = 0.292 kWh/t. Four movements are counted (ASSUMED): transfer to the blend tank, two tank volumes of circulation, and
-loading. With 3 or 10 bar the total is 0.7 or 2.3 kWh/t. Unloading uses the ship's pumps. Laboratory, lighting and vapour treatment are OPEN.
+**Pumping: 278 kW while a pump runs, 1.2 kWh/t.** All inputs are ASSUMED: flow
+Q = 1,000 m³/h, Δp = 5 bar and overall efficiency η = 0.50 from electricity to oil.
+
+- **Power:** P = Q × Δp / η = (1,000 / 3,600) × 5×10⁵ / 0.50 = 278,000 W = **278 kW**.
+- **Duration:** the 5,000 t batch is 5,000 / 0.951 = 5,258 m³, so one movement takes 5.26 h. Four movements are counted (ASSUMED): transfer to
+  the blend tank, two tank volumes of circulation, and loading. One after the other they take 21.0 h.
+- **Energy:** 278 kW × 21.0 h = 5,840 kWh per batch, or 1.17 kWh/t.
+
+| Δp, bar | Power at 500 m³/h, kW | Power at 1,000 m³/h, kW | Power at 2,000 m³/h, kW | Energy, kWh/t |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 83 | 167 | 333 | 0.70 |
+| **5** | 139 | **278** | 556 | **1.17** |
+| 10 | 278 | 556 | 1,111 | 2.34 |
+
+The flow sets the power and the duration, but not the energy per tonne as long as Δp stays the same. In a real pipe Δp rises with flow. Unloading
+uses the ship's pumps. Laboratory, lighting and vapour treatment are OPEN.
 
 ## Emissions and wastes
 
