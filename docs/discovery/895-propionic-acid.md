@@ -50,7 +50,7 @@ Propionic acid is C3H6O2, CAS 79-09-4.
 | By-product of naphtha oxidation to acetic acid | Named as a source of propionic acid (3, col. 1, ll. 41–46). Scale **OPEN** | None collected | Not selected |
 | Sugar fermentation | Laboratory data only. No commercial plant found | 0.54 g/g of glucose at 97 g/L (7, Table 1, first row) | Not selected |
 
-**Why oxidation rather than the Reppe route.** Oxidation is the only route found with open data from a running plant. It works at 75 °C and 2.2 MPa (1, [0077]), without nickel carbonyl, and its feed already has a [brief](835-propionaldehyde.md). The price is more ethylene and a need for hydrogen, compared [below](#ethylene-use-of-the-two-main-routes).
+**Why oxidation rather than the Reppe route.** Oxidation is the only route found with open data from a running plant. It works at 75 °C and 2.2 MPa (1, [0077]), without nickel carbonyl, and its feed already has a [brief](835-propionaldehyde.md). Both routes need the same ethylene by stoichiometry; oxidation also needs hydrogen, to make its feed. Which route uses more ethylene in operation is **OPEN**, because no Reppe operating yield was found ([below](#ethylene-use-of-the-two-main-routes)).
 
 **Sources disagree about which route leads.** A review of 2017 calls the Reppe process predominant and propionaldehyde oxidation less common (5, section 1). A BASF patent calls aldehyde oxidation widely used and important for C3 to C5 acids (1, [0003]), and an Eastman patent calls hydroformylation followed by air oxidation the traditional process (10, "Background of the invention"). The split of world capacity between routes is **OPEN**.
 
@@ -58,7 +58,7 @@ Propionic acid is C3H6O2, CAS 79-09-4.
 
 **By-product recovery cannot supply this market.** `acetic-acid-1` sends 1.35 kg of heavy ends per t of acid to incineration, 33 wt% of it propionic acid (its DESIGN.md, product table, line HEAVY). That is 0.45 kg per t, or about 220 t/a at its 504 kt/a (*calculated*), well below 1% of the plant in (1). The content behind it is itself an assumption of that design.
 
-**Fermentation** is limited by chemistry as well as by scale. 3 C6H12O6 → 4 C3H6O2 + 2 C2H4O2 + 2 CO2 + 2 H2O gives at most 0.55 g/g without extra reducing power (*calculated*). At 0.54 g/g and 97 g/L, 1 t of acid needs 1.85 t of glucose and leaves about 10 m³ of broth to separate (*calculated*, no recovery losses).
+**Fermentation** has no commercial-scale evidence here, and its yield depends on the pathway. With acetic acid as co-product, 3 C6H12O6 → 4 C3H6O2 + 2 C2H4O2 + 2 CO2 + 2 H2O gives 0.55 g/g of glucose (*calculated*). That limit holds for this stoichiometry only. The review in (5, section 2) puts the theoretical maximum higher, at 0.7 g/g (1.71 mol/mol), if another pathway, such as the pentose phosphate pathway, supplies extra reducing power. At 0.54 g/g and 97 g/L, 1 t of acid needs 1.85 t of glucose and leaves about 10 m³ of broth to separate (*calculated*, no recovery losses).
 
 ### The report linked in the issue
 
@@ -262,7 +262,7 @@ Only facts are used, restated in our own form; no text, table or figure is repro
 | 2 | BASF, [US 8,575,379 B2, Process and device for the oxidation of organic compounds](https://patents.google.com/patent/US8575379B2/en), 5 November 2013 | Gas space, col. 7; Examples 1–5, cols. 10–12 | US patent, see above |
 | 3 | Dow Global Technologies, [US 10,144,693 B2, Catalyst for the gas phase production of carboxylic acids](https://patents.google.com/patent/US10144693B2/en), 4 December 2018 | Background, col. 1; Tables 1 and 2, cols. 6–7 | US patent, see above |
 | 4 | Monsanto, [US 4,111,982 A, Coproduction of acetic and propionic acids](https://patents.google.com/patent/US4111982A/en), 5 September 1978 | Examples 1–4 | US patent, see above |
-| 5 | Gonzalez-Garcia and others, [Microbial Propionic Acid Production](https://doi.org/10.3390/fermentation3020021), Fermentation 3 (2017) 21 | Section 1. One author worked for a Dow company | CC BY 4.0 |
+| 5 | Gonzalez-Garcia and others, [Microbial Propionic Acid Production](https://doi.org/10.3390/fermentation3020021), Fermentation 3 (2017) 21 | Section 1; theoretical fermentation yield in section 2. One author worked for a Dow company | CC BY 4.0 |
 | 6 | US EPA, [2024 Chemical Data Reporting public data](https://www.epa.gov/chemical-data-reporting/access-cdr-data) | National volumes, manufacture and import, and industrial use files, by CAS number | US government data |
 | 7 | Ranaei and others, [Propionic Acid: Method of Production, Current State and Perspectives](https://doi.org/10.17113/ftb.58.02.20.6356), Food Technology and Biotechnology 58 (2020) | Table 1, first row | CC BY 4.0 |
 | 8 | [Commission Regulation (EU) No 231/2012](https://eur-lex.europa.eu/eli/reg/2012/231/oj/eng), 9 March 2012 | Annex, entry E 280 | EU law, reusable with acknowledgement (Decision 2011/833/EU) |
