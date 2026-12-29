@@ -8,12 +8,12 @@ The functional unit is **one tonne of finished, bare 40-denier elastane yarn on 
 
 | Route | How the strand forms | Demonstrated scale and limits |
 | --- | --- | --- |
-| Dry | Hot gas evaporates solvent from extruded dope. | A seller reports operation of an integrated plant rated around 4,500 t/year [C]. This is nominal capacity. The specific recipe below reached laboratory yarn [B]. |
+| Dry | Hot gas evaporates solvent from extruded dope. | Phoenix lists a used dry-spinning plant rated at 6,300 TPY for 10–1,680 denier yarn [C]. Whether TPY means short or metric tons per year is OPEN. |
 | Wet | A nonsolvent bath coagulates dissolved polymer, leaving solvent to separate from bath liquor. | Yarn trials including 140 denier [D]. Plant throughput OPEN. |
 | Melt | Thermoplastic polyurethane solidifies on cooling without a spinning solvent. | Commercial melt-spun spandex reported for MOBILON [E]. The marketed article there is tape. Comparable bare-yarn scale OPEN. |
 | Reaction | Extruded prepolymer reacts with diamine in a bath, coupling chain extension to filament formation [F]. | Demonstrated scale OPEN. The route description supplies no basis here for sizing a line. |
 
-Select **dry spinning** because [B] connects measured reactant charges to a tested yarn at the saleable count and [C] independently documents industrial operation with solvent recovery. Commercial deployment of this exact recipe remains OPEN.
+Select **dry spinning** because [B] connects measured reactant charges to a tested yarn at the saleable count. Phoenix lists 168 spinning cells and a solvent recovery unit at the same plant [C]. Operating history, recovery performance and commercial deployment of this exact recipe remain OPEN.
 
 ## Purchased feeds and plant boundary
 
@@ -21,7 +21,7 @@ Select **dry spinning** because [B] connects measured reactant charges to a test
 - Buy monomeric MDI ([mdi-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/mdi-1), isomer specification OPEN), ethylenediamine (EDA, [ethyleneamines-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/ethyleneamines-1)) and 2-methyl-1,5-pentanediamine (MPMD, separate supply OPEN). Exclude their manufacture and that of diethylamine, finish and solvent.
 - [Prepolymers #1516](1516-polyurethane-prepolymers.md) shares the dry nitrogen capping step but uses 2.6 mol MDI/mol glycol and sells the intermediate. Here the calculated ratio is about 1.50. Include capping once on site and transfer directly to dissolution. Omit stripping and blocking.
 
-In [B], Example 7, react neat glycol and molten MDI under nitrogen at 90 °C for 120 min. Dissolve the NCO-ended intermediate in N,N-dimethylacetamide (DMAc). Mix in the diamine extenders and monofunctional diethylamine stopper in DMAc, then stir for 15 min. The diamines form urea links in the polyurethane chain. Hold the dope, filter and meter to a spinneret (filtration ASSUMED). The trial used nitrogen entering at 400 °C and take-up at 667 yd/min [B, col. 15]. Apply lubricant and wind onto tubes.
+In [B], Example 7, react neat glycol and molten MDI under nitrogen at 90 °C for 120 min. Dissolve the NCO-ended intermediate in N,N-dimethylacetamide (DMAc). Mix in the diamine extenders and monofunctional diethylamine stopper in DMAc, then stir for 15 min. The diamines form urea links in the polyurethane chain. Hold the dope, filter and meter to a spinneret (filtration ASSUMED). The trial used 15 lb/h of nitrogen entering the cell at 400 °C, cell wall temperatures of 210–290 °C across heating zones and take-up at 667 yd/min [B, col. 15]. Apply lubricant and wind onto tubes.
 
 Include gas heating, solvent capture, purification and recycle. ASSUMED configuration is cooling and condensation of cell exhaust, polishing the gas before recirculation, and distilling condensate to return dry DMAc to dope and reagent preparation. Purge treatment, water ingress and recycle purity are OPEN.
 
@@ -50,7 +50,7 @@ ASSUMED screening case takes finish at 1 wt% of finished yarn, other additives a
 
 The first five rows sum to 352.680282 g. Multiply each recipe mass including 748.209718 g DMAc by (1000 − 10)/352.680282 to obtain kg/t. The ideal addition balance closes with 990 + 10 = 1000 kg yarn and 2100.28 kg solvent leaving the cell, zero mass residual by construction despite the equivalents discrepancy.
 
-**Calculated evaporation and recovery inlet load** = 2100.28/1000 = **2.10028 kg DMAc/kg yarn**. For net reusable fraction R of evaporated DMAc, return 2.10028 × R kg/kg and buy 2.10028 × (1 − R) kg/kg at steady state. R, actual recovery, losses and their split among vents, wastewater and still bottoms are OPEN. Gross evaporation cannot be counted as an air emission. Plant heat and electricity are OPEN. The laboratory gas temperature alone cannot establish heater, chilling or distillation duties.
+**Calculated evaporation and recovery inlet load** = 2100.28/1000 = **2.10028 kg DMAc/kg yarn**. For net reusable fraction R of evaporated DMAc, return 2.10028 × R kg/kg and buy 2.10028 × (1 − R) kg/kg at steady state. R, actual recovery, losses and their split among vents, wastewater and still bottoms are OPEN. Gross evaporation cannot be counted as an air emission. Plant heat and electricity are OPEN. Use the trial flow and temperatures as starting points for gas loop sizing. Plant gas circulation, exhaust conditions and recycle fraction are still needed to estimate heater, chilling or distillation duties.
 
 ## Exposure, emissions and priority
 
@@ -64,9 +64,9 @@ Letters identify sources throughout. Only factual observations and original calc
 
 - A — [Dongguan Letswin Textile Technology, Spandex Yarn 40D](https://www.letswintex.com/spandex-yarn-40d.html), product description and Specs. Commercial listing, no open licence assumed.
 - B — [US 9567694 B2](https://patentimages.storage.googleapis.com/9a/c1/4b/4f7ed7ab2a1a6f/US9567694.pdf), Example 7, col. 12 lines 54–65 through col. 13 lines 1–15, spinning in col. 15 lines 46–58 and Table 3. Published patent, facts only, no patent licence inferred.
-- C — [American Plant & Equipment, G-2069-B](https://americanplantandequipment.com/machine/G-2069-B), plant description and nominal capacity. Seller account, no open licence assumed.
+- C — [Phoenix Equipment, Spandex Plant 6,300 TPY, stock 306](https://www.phxequip.com/plant/132/spandex-plant-6-300-tpy), description of the 1994 plant, rated capacity, yarn range and equipment inventory. Seller listing, no open licence assumed.
 - D — [DE 1669555 B2](https://patents.google.com/patent/DE1669555B2/en), wet spinning discussion and Example 2. Published patent, facts only, no patent licence inferred.
 - E — [Sun Fashion, MOBILON](https://sunfashion.co.jp/english/product/mobilon-elastomer/), manufacturing and melt spinning discussion. Vendor material, no open licence assumed.
 - F — [US 5340902 A](https://patents.google.com/patent/US5340902A/en), col. 8 lines 43–51, prepolymer conversion by diamine bath or melt extrusion. Published patent, facts only, no patent licence inferred.
-- G — [Dow, ISONATE 125 M](https://www.dow.com/en-us/pdp.isonate-125-m-isocyanate.78292z.html), Technical Content listing for 125MDR. Vendor material, no open licence assumed.
+- G — [Dow, ISONATE 125 M](https://www.dow.com/en-us/pdp.isonate-125-m-isocyanate.78292z.html), product description of the MDI blend (about 97% 4,4′-MDI and 3% 2,4′-MDI). Vendor material, no open licence assumed.
 - H and I — NIOSH Pocket Guide, [MDI](https://www.cdc.gov/niosh/npg/npgd0413.html) and [DMAc](https://www.cdc.gov/niosh/npg/npgd0218.html), Exposure Routes, Symptoms and Target Organs. US federal government works, public domain in the US.
