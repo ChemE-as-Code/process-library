@@ -12,12 +12,13 @@ and dry recovery data are prerequisites for a design.
 
 | Tetrafluoroethylene (TFE) route | Demonstrated scale and outlet | Evidence |
 | --- | --- | --- |
-| Aqueous suspension | Gujarat Fluorochemicals (GFL), Dahej, India, commercial granular resin. Site established 2007, PTFE production documented in FY 2017–18. Shared PTFE capacity 16,000 t/y in an undated supplier account. | [1, 2] |
-| Aqueous emulsion | Same Dahej plant (2007), commercial fine powder and aqueous dispersion. Included in the same 16,000 t/y portfolio. Emulsion start year OPEN. | [1, 2] |
+| Aqueous suspension | Gujarat Fluorochemicals (GFL), Dahej, India (established 2007). Commercial granular resin. | [1] |
+| Aqueous emulsion | Same Dahej plant, commercial fine powder and aqueous dispersion. Emulsion start year OPEN. | [1] |
+| Both routes combined | GFL reported 16,200 t of PTFE capacity in 2017–18 and PTFE sales of 10,257 t in FY2017 and 12,478 t in FY2018. | [1] |
 
-The dated report establishes the site history. The supplier identifies both
-routes but gives no capacity year or line split. Counting the total twice or
-assigning it to a single grade would overstate the evidence.
+GFL’s 2017–18 annual report confirms both routes at Dahej. The sales figures
+cover all PTFE grades and do not measure production. The suspension/emulsion
+split of capacity and sales remains **OPEN**.
 
 **Select suspension** because the batch example [3] distinguishes discharged
 resin from reactor deposits and the granular product has a published moulding
@@ -94,8 +95,10 @@ pending post-wash moisture and exhaust conditions. Count steam drying once
 in the steam total. Sintering heat is outside the functional unit.
 
 **Historical surfactant constraint.** APFO is the ammonium salt of PFOA.
-The EU POPs Regulation [5], consolidated 28 August 2023, Annex I PFOA entry
-point 1, applies the Article 4(1)(b) unintentional trace exception at or below
+Delegated Regulation (EU) 2025/1399 [2] amended the Annex I PFOA entry
+after the 28 August 2023 consolidation of the EU POPs Regulation. In the
+30 September 2026 consolidation [5], point 1 still applies the Article 4(1)(b)
+unintentional trace exception at or below
 0.025 mg/kg for PFOA or its salts in substances, mixtures or articles.
 This exception cannot justify deliberate dosing. The charge per tonne gives
 no residual concentration or compliance assurance. Verify the applicable
@@ -108,8 +111,7 @@ inferred from the product threshold or batch deficit.
 
 ## Open points
 
-1. Obtain a dated line capacity, batch schedule and current formulation with
-   dispersant identity and evidence of grade qualification.
+1. Obtain dated PTFE capacity per production line at Dahej.
 2. Measure dry cake and deposit solids, TFE conversion, recovery and purge,
    wash demand, additive partition and milling yield.
 3. Obtain cooling and utility measurements, steam states and dryer balance.
@@ -118,16 +120,16 @@ inferred from the product threshold or batch deficit.
 
 ## Source register
 
-1. [GFL annual report 2017–18, pp. 26–28](https://www.bseindia.com/bseplus/AnnualReport/500173/5001730318.pdf#page=30).
-   Corporate publication, site and history facts only.
-2. [Vikas Elastochem Agencies, GFL portfolio](https://www.vikaselastochem.com/gfl.html).
-   Third-party distributor page, route and capacity facts only.
+1. [GFL annual report 2017–18](https://www.bseindia.com/bseplus/AnnualReport/500173/5001730318.pdf#page=23).
+   PDF p. 23 (capacity), pp. 29–31 (site history, routes and grades) and
+   p. 34 (printed p. 31, PTFE sales).
+2. [Commission Delegated Regulation (EU) 2025/1399](https://eur-lex.europa.eu/eli/reg_del/2025/1399/oj/eng), Annex.
 3. [US 4,189,551, Example 1](https://patentimages.storage.googleapis.com/62/f5/12/3ce0820ba3e354/US4189551.pdf#page=3).
    Public patent disclosure, factual charges and observations only. Locators
    are column:line. No rights to practise a process inferred.
 4. [Chemours, PTFE resin product information, granular 7AX](https://www.chemours.com/es/-/media/files/teflon/teflon-ptfe-resins-product-info.pdf#page=1).
    Manufacturer copyright, individual typical properties only.
-5. [EU Regulation 2019/1021, consolidated 28 August 2023, p. 22](https://eur-lex.europa.eu/legal-content/en/TXT/PDF/?uri=CELEX%3A02019R1021-20230828#page=22).
+5. [EU Regulation 2019/1021, consolidated 30 September 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02019R1021-20260930), Annex I, PFOA entry, point 1.
    EUR-Lex, EU legal material, threshold paraphrased with attribution.
 
 The issue's Henry et al. review is third-party copyright with no reuse
