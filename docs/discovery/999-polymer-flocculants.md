@@ -13,6 +13,10 @@ too [1].
 **One tonne of solution takes about 395 kg of allyl chloride, 114 kg of dimethylamine and 202 kg of 50% caustic soda.** It
 also leaves about 154 kg of wet salt. These figures combine three patents, not measurements from one plant.
 
+**Reaching 40% without an evaporator rests on an assumption.** One patent example dilutes to about 35% solids before the
+last reaction step, which is too thin for this product. We assume less dilution, to 45% solids. The
+[finishing section](#finishing-reaching-40-polymer) gives the evidence, the water balance and the evaporator alternative.
+
 **The main gaps are electricity, reaction heat, and what happens to the salt and the organic waste.**
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated*
@@ -37,7 +41,7 @@ for paper mill water [2]. Australian drinking water guidance calls it a primary 
 | Polymer | Homopolymer of DADMAC, CAS 26062-79-3 | [2] |
 | Strength | **40% polymer in water** | Selected. Solutions are sold at 10–60%, but above 40% they are hard to pump [3] |
 | Viscosity | At least 10 cP in a 15% solution at 25 °C | Flocculant entry in [2]. A second entry, for paper pigments, asks for at least 1,000 cP at 40% |
-| Molar mass | 10⁵ to 10⁶ | [3]. Patent examples give weight averages of 344,000–589,000 [4, Table 1, col. 13] |
+| Molar mass | 10⁵ to 10⁶ | [3]. Patent examples give weight averages of 322,000–589,000 [4, Table 1, col. 13, and 13:41–43] |
 | Charge | One positive charge per monomer unit, or 6.2 mol/kg of polymer | *Calculated*, 1,000 / 161.67 |
 | Nitrogen, dry | 8.66 ± 0.4% | [2]. Theory gives 8.66% (*calculated*) |
 | Residual monomer | At most 1% of the polymer | [2] |
@@ -98,9 +102,10 @@ conditions. The order is ours, and the conditions come from patents.
 | Stripping | Excess allyl chloride boils off and is kept for reuse | Up to 66 °C [5, 7:11–19] |
 | Impurity stripping | Water is added and boiled off under vacuum. It takes allyl alcohol and allyldimethylamine with it | 60–66 °C, 120 mm Hg [5, 7:19–22] |
 | Salt removal | Centrifuges take out solid salt | Units listed in [1, p. 7]. Liquor holds 63% monomer and 1% salt [10, 4:61–63] |
-| Polymerisation | Persulfate is fed slowly under nitrogen | 80 °C at the start, then 90–100 °C, 346 min [4, 12:12–17] |
-| Finishing | The batch is diluted, then metabisulfite is added | 90 °C, over 99% conversion [4, 12:17–23] |
-| Blending | Water sets the strength | 40% polymer |
+| Polymerisation | Persulfate is fed slowly under nitrogen | 80 °C at the start, then 90–100 °C, 354 min [4, 13:28–33] |
+| First dilution | A little water is added and the batch is held hot | **45% solids, ASSUMED**. 90 °C, about 30 min [4, 13:34–35] |
+| Finishing | Metabisulfite solution is added and the batch is held again | 90 °C, 20 min feed and 30 min hold [4, 13:35–39]. Over 99% conversion is **ASSUMED** at this strength |
+| Blending | The last water sets the strength | 42.7% down to 40.0% polymer (*calculated*) |
 
 The overall reaction makes one mole of salt per mole of monomer:
 
@@ -139,6 +144,37 @@ is not given. **If the reaction was complete (ASSUMED):**
 fits a 60% solution. The feeds and the reaction then supply 2,198 g of water, and the liquor would need 2,310 g. The gap
 is 5%, before any water lost in stripping. So the figures fit only roughly.
 
+### Finishing: reaching 40% polymer
+
+Water can only thin the batch. **A 40% product therefore needs at least 42.0% solids before metabisulfite**
+(*calculated* for our recipe). Solids here means polymer, salt and aids. The patent has two different examples [4]:
+
+| | Example 1 | Example 7 |
+| --- | --- | --- |
+| Dilution before metabisulfite | To about 35% solids [12:17–18] | None mentioned [13:34–36] |
+| Solids before metabisulfite | About 35% | At most 54.9% (*calculated* below) |
+| Conversion reported | Above 99% [12:21–23] | Above 99% [13:37–39] |
+| Dilution afterwards | To about 20% solids [12:24–25] | To 20.0% solids [13:39–40] |
+| Can it give 40% polymer by adding water? | **No** | Probably, see below |
+
+**Example 7, solids.** The charge and the persulfate weigh 741.6 g and hold 407.0 g of solids [4, 13:25–30], or 54.9%.
+The water that carries the persulfate and metabisulfite is not stated, so the true figure is lower. To fall to 40% polymer
+after metabisulfite, that water would have to be 254 g for 9 g of the two salts. That is unlikely, but the patent does not
+rule it out.
+
+**Reference case: 45% solids before metabisulfite (ASSUMED).** It lies between the two examples. The patent also names base
+polymer solutions of about 35 to 60% solids [4, 9:47–52]. **No source shows over 99% conversion at exactly 45%.** We infer
+it from the two examples, and three limits apply:
+
+- Both examples are laboratory batches, with a little diallylamine in the polymer.
+- High strength alone does not ensure high conversion. With an azo initiator and no metabisulfite, batches that started at
+  47–67% monomer reached 86–98% [12, Table 1, col. 6].
+- At exactly 99% conversion the solution holds 4.0 kg of monomer per 400 kg, which is the 1% limit in [2]. There is no
+  margin.
+
+**If a trial at 45% falls short of 99%, use the 35% route with an evaporator.** Its cost is in the
+[material balance](#water-through-finishing) and under [energy](#energy).
+
 ## Material balance
 
 All values are *calculated* per 1,000 kg of 40% solution.
@@ -150,8 +186,11 @@ All values are *calculated* per 1,000 kg of 40% solution.
 - Allyl chloride use is 2.041 mol per mol, from the pilot batch.
 - The salt cake keeps 2.04% of the liquor, from the laboratory batch.
 - The pilot batch stripped 50 lb of water for 86.4 lb of DADMAC made (*calculated* at full yield), or 0.579 kg/kg.
-- Polymerisation aids follow Example 1 of [4, Table 1, col. 12, and 12:14–20]. We leave out its diallylamine and acid,
-  which serve a later cross-linking step.
+- Polymerisation aids and the water charged with the monomer follow Example 7 of [4, 13:25–36], scaled by 400 / 396.0 kg of
+  monomer. We leave out its diallylamine and acid, which serve a later cross-linking step.
+- Persulfate and metabisulfite are fed as 20% solutions (**ASSUMED**). The patent does not state their strength.
+- The batch is diluted to 45% solids before metabisulfite (**ASSUMED**), and to 40% polymer after it.
+- No water is lost during polymerisation (**ASSUMED**). The patent kettle has a condenser [4, 13:23–24].
 
 **Main steps**
 
@@ -173,10 +212,11 @@ All values are *calculated* per 1,000 kg of 40% solution.
 | Caustic soda, 50% | 202.0 | |
 | Wash water | 119.5 | 119.5 |
 | Water to the monomer section | 323.1 | |
-| Water to dilute the polymer | 358.0 | |
-| Ammonium persulfate | 4.6 | |
-| Sodium metabisulfite | 2.0 | |
-| EDTA, disodium salt | 0.5 | |
+| Water from polymerisation to blending | 355.2 | |
+| Ammonium persulfate | 5.1 | |
+| Sodium metabisulfite | 4.0 | |
+| EDTA, tetrasodium salt, 40% solution | 0.4 | |
+| Sodium lauryl sulfate | 0.4 | |
 | **PolyDADMAC solution, 40%** | | **1,000.0** |
 | Wet salt cake | | 154.4 |
 | Water stripped with impurities | | 236.2 |
@@ -186,12 +226,41 @@ All values are *calculated* per 1,000 kg of 40% solution.
 **The residual is zero by construction.** The water feeds and the organics are found by difference, so this checks the
 arithmetic, not a plant.
 
-- **The solution holds** 400.0 kg of polymer, 586.5 kg of water, 6.3 kg of salt and 7.1 kg of aids.
+- **The solution holds** 400.0 kg of polymer, 584.0 kg of water, 6.3 kg of salt and 9.7 kg of aids.
 - **The cake holds** 141.3 kg of salt, 8.3 kg of DADMAC and 4.8 kg of water.
 - **Allyl chloride also circulates.** The reactor is charged with 491.4 kg, and 96.9 kg is stripped and reused. The
   Pearlington permit lists waste tanks with unreacted allyl chloride [1, p. 9], so real reuse may be lower.
-- **Fresh water** is 800.5 kg. Of this, 355.7 kg leaves as wastewater from washing and stripping.
+- **Fresh water** is 797.8 kg. Of this, 355.7 kg leaves as wastewater from washing and stripping.
 - **Not included:** nitrogen, water for vent scrubbers and cleaning. All **OPEN**.
+
+### Water through finishing
+
+This splits the 355.2 kg of water from the table above. All values are *calculated* per 1,000 kg of product.
+
+| Stage | Water added, kg | Batch, kg | Solids, % | Polymer or monomer, % |
+| --- | ---: | ---: | ---: | ---: |
+| Liquor from salt removal | – | 634.9 | 64.0 | 63.0 |
+| Charge, with EDTA and lauryl sulfate | 119.7 | 755.4 | 53.9 | 53.0 |
+| After persulfate solution | 20.3 | 780.8 | 52.8 | 51.2 |
+| **After first dilution (ASSUMED)** | **134.7** | **915.5** | **45.0** | **43.7** |
+| After metabisulfite solution | 16.2 | 935.7 | 44.5 | 42.7 |
+| After blending | 64.3 | 1,000.0 | 41.6 | 40.0 |
+| **Sum** | **355.2** | | | |
+
+The batch also gains 9.9 kg of aids: 0.8 kg with the charge, 5.1 kg of persulfate and 4.0 kg of metabisulfite. So
+634.9 + 355.2 + 9.9 = 1,000.0 kg.
+
+**Alternative: dilute to 35% solids as in Example 1, then evaporate.**
+
+| Stage | Water added, kg | Batch, kg | Solids, % | Polymer, % |
+| --- | ---: | ---: | ---: | ---: |
+| After persulfate solution | as above | 780.8 | 52.8 | 51.2 |
+| After dilution to 35% solids | 396.3 | 1,177.1 | 35.0 | 34.0 |
+| After metabisulfite solution | 16.2 | 1,197.3 | 34.7 | 33.4 |
+| **After evaporation** | **−197.3** | 1,000.0 | 41.6 | 40.0 |
+
+This adds 552.5 kg of water instead of 355.2 kg. The extra 197.3 kg leaves as condensate, so total wastewater rises from
+355.7 to 553.0 kg. The feeds and the wet salt do not change.
 
 ### Sensitivity
 
@@ -221,7 +290,20 @@ the product weighs 1,333 kg and holds 10.8% salt (*calculated*). That is within 
 | Heating the batches | **OPEN** | Reaction heat may cover part of it |
 | Electricity | **OPEN** | Stirring, centrifuges, vacuum, chilling and pumps |
 
-The first two values add up to 0.59 before rounding.
+The first two values add up to 0.59 before rounding. The reference case has no evaporator, so finishing adds no
+evaporation heat.
+
+**If the 35% route is needed,** the evaporator adds these duties (*calculated*):
+
+| Item | Per tonne of solution | Basis |
+| --- | ---: | --- |
+| Heat to evaporate water | 0.46 GJ | 197.3 kg × 2,345 kJ/kg at 65 °C [11]. One stage under vacuum (**ASSUMED**), as pure water |
+| **Sum with the two duties above** | **1.05 GJ** | Heat delivered, up from 0.59 GJ |
+| Cooling to condense the vapour | 0.46 GJ | Same heat. About 11 t of cooling water at a 10 K rise (**ASSUMED**) |
+| Electricity for vacuum and circulation | **OPEN** | Depends on viscosity, which we could not source |
+
+We take no credit for the heat already in the 90 °C batch. A second evaporator stage could cut the steam, but the thick
+solution may not allow it.
 
 **A rough comparison with the site.** The three gas boilers at Pearlington are rated at 63.6 million Btu/h together
 [1, p. 7]. Running flat out all year, they would burn 588 TJ. Divided by the monomer limit, that is 2.9 GJ per tonne of
@@ -292,12 +374,13 @@ monomer, about 9% of the Pearlington limit.
 5. How much stripped allyl chloride can be reused before impurities build up.
 6. Whether water stripping at 0.58 kg/kg is typical. It sets most of the known heat demand.
 7. Actual output at Pearlington, and whether its limit counts pure monomer or solution.
-8. Viscosity and residual monomer of a 40% product made with this recipe. The patent measured a 20% solution with a little
-   diallylamine in the polymer.
+8. Conversion and residual monomer when metabisulfite is added at 45% solids. **This decides whether an evaporator is
+   needed.** Viscosity at 45–53% solids and 90 °C, and of the 40% product, is also open. The patent measured viscosity only
+   after dilution to about 20% solids or less.
 9. The limits in EN 1408, and doses for sewage and sludge.
 
 **Priority: keep P3, but it is ready for a concept model.** The library already makes the three main feeds, the chemistry
-is simple and the plant type is documented. Points 1 to 4 decide how far the results can be trusted.
+is simple and the plant type is documented. Points 1 to 4 and 8 decide how far the results can be trusted.
 
 ## Source register
 
@@ -308,7 +391,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 1 | Mississippi Department of Environmental Quality, [Air permit 1000-00042, Polychemie Inc., Pearlington](https://opcgis.deq.state.ms.us/ensearchonline/get_doc.aspx?dt=finalp&id=1872852), issued 20 May 2024, modified 22 September 2026 | Equipment, limits, boilers, vents | State public record, no open licence stated. Facts only |
 | 2 | [21 CFR 176.170](https://www.ecfr.gov/current/title-21/section-176.170), table in paragraph (a)(5), two entries for CAS 26062-79-3 | Product specification, dose | US regulation |
 | 3 | National Health and Medical Research Council, [Australian Drinking Water Guidelines, polyDADMAC fact sheet](https://guidelines.nhmrc.gov.au/australian-drinking-water-guidelines/part-5/treatment-chemicals/polydiallyldimethylammonium-chloride), version 3.9 | Strength, molar mass, limits | Australian Government copyright. Licence not confirmed, facts only |
-| 4 | [US 6,323,306 B1](https://patents.google.com/patent/US6323306B1/en), Preparation of water-soluble cross-linked cationic polymers, 2001 | Polymerisation recipe and conditions | US patent text, generally free of copyright under USPTO terms. Facts only |
+| 4 | [US 6,323,306 B1](https://patents.google.com/patent/US6323306B1/en), Preparation of water-soluble cross-linked cationic polymers, 2001 | Polymerisation and finishing recipe, conversion, solids | US patent text, generally free of copyright under USPTO terms. Facts only |
 | 5 | W. E. Hunter and T. P. Sieder, Nalco Chemical Company, [US 4,151,202](https://patents.google.com/patent/US4151202A/en), Preparation of diallyl dimethyl ammonium chloride and polydiallyl dimethyl ammonium chloride, 1979 | Pilot batch, washing, stripping, salt-containing variant | As source 4 |
 | 6 | US EPA Region 4, [Consent agreement RCRA-04-2010-4008(b), Polychemie, Inc.](https://yosemite.epa.gov/oa/rhc/epaadmin.nsf/Filings/5673FB725F0D46D48525773C001B89FB/$File/CAFO.pdf), 2010 | Start year, waste class | US government document |
 | 7 | [US 6,605,674 B1](https://patents.google.com/patent/US6605674B1/en), Structurally-modified polymer flocculants, 2003 | Emulsion recipe | As source 4 |
@@ -316,7 +399,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 9 | US EPA, [2024 Chemical Data Reporting public data](https://www.epa.gov/chemical-data-reporting/access-cdr-data), CAS 7398-69-8 | US volumes, sites | US government data |
 | 10 | [US 3,461,163](https://patents.google.com/patent/US3461163A/en), Synthesis of dimethyl diallyl ammonium chloride, 1969 | Salt cake, liquor composition | As source 4 |
 | 11 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2: IAPWS-95 saturation functions, `Riedel`, molar masses | Heats of evaporation, molar masses | MIT |
-| 12 | [US 5,248,744](https://patents.google.com/patent/US5248744A/en), Process of polymerizing diallyldialkyl ammonium compounds with azo catalyst, 1993 | Runaway batch | As source 4 |
+| 12 | [US 5,248,744](https://patents.google.com/patent/US5248744A/en), Process of polymerizing diallyldialkyl ammonium compounds with azo catalyst, 1993 | Runaway batch, conversion at high strength | As source 4 |
 | 13 | [40 CFR 141.111](https://www.ecfr.gov/current/title-40/section-141.111) | Drinking water polymer rule | US regulation |
 | 14 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Workplace limits | US regulation |
 | 15 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Process safety thresholds | US regulation |
