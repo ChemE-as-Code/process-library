@@ -18,7 +18,7 @@
 | **Spray-dried powder** | Named plant (1), full recipe from slurry to finished powder (2), measured full-scale tower (3) | **Selected** |
 | Liquid | Named plant (4). Two model recipes that do not state a sum: 70.22% and 61.69% water (5, table 52) | Second choice. It is blending and filling, with no dryer. Its burden sits in the surfactants |
 | Compact powder by agglomeration | Patent example at 2,800 kg/h of feed (6). No named plant found | Variant. The finished recipe has 22.8% unspecified minor ingredients |
-| Tablet | One site covers laundry and dishwasher tablets together, see the [tablet brief](924-cleansing-agents.md) | Not selected. Pressing is covered there |
+| Tablet | Named plant with a capacity for laundry and dishwasher tablets together (17), also in the [tablet brief](924-cleansing-agents.md). No laundry tablet recipe was looked for | Not selected. Pressing is covered there |
 
 **Powder is the smaller market in the EU.** Apparent consumption in 2010 was 3.10 kg of laundry powder and 10.03 kg of laundry liquid per person (5, table 1). We chose powder because it has a real unit operation to model and the best open data, not because it leads the market.
 
@@ -70,10 +70,11 @@
 | Same | Patent example (2, col. 8 l. 56) | 1,640 kg/h slurry, so 1.3 t/h tower powder and 2.2 t/h finished powder (*calculated*) | Test. Site not named |
 | **Liquid blending and filling** | P&G Amiens, France (4, slides 9–10) | Tonnage **OPEN** | Reported 2013. The site was moving its powders elsewhere and planned to take down part of the old tower |
 | **Agglomeration in a mixer, then fluidised bed** | Patent example (6, col. 10 l. 58–67, col. 11 l. 1–17) | 2,800 kg/h fed to one commercial mixer. Agglomerates of 750 g/l | Test. Industrial use **OPEN** |
+| **Tablet pressing** | Dalli-De Klok, Heerde, the Netherlands (17) | Nearly 45,000 t/a, **laundry and dishwasher tablets combined** | Nameplate capacity, on the company page archived 14 August 2024. The live page of 29 December 2026 still names both products but gives no tonnage. Actual output and the laundry share are **OPEN** |
 
 **Why spray drying:** it is the only route here with a named plant, a closed recipe and measured dryer data together. **Against it:** agglomeration needs less water, and the US lost half of its detergent towers between 1970 and about 1993 (7, section 6.8.1.2).
 
-The full-scale test tower and the patent are both from P&G. No independent producer confirms the numbers.
+The full-scale test tower and the patent are both from P&G. No independent producer confirms the numbers. The Heerde plant shows that tablets are made at industrial scale. It does not show how much of that is laundry detergent: the page describes only dishwasher tablets and anti-lime tablets for washing machines in detail.
 
 ## Reported operation
 
@@ -229,7 +230,7 @@ Checked against `docs/discovery/`, `processes/`, `coverage.yaml`, `chemicals/che
 | Citric acid | [Brief #923](923-citric-acid.md) and an open estimate | No process |
 | Phosphonate | [Brief #1657](1657-phosphonate-scale-inhibitors.md) | No process |
 | TAED, suds suppressor, perfume, photobleach | None | Supply gap |
-| Phosphate builder | [`sodium-tripolyphosphate-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/sodium-tripolyphosphate-1/DESIGN.md) | **Not used here**, see the phosphorus limit below |
+| Phosphate builder | [`sodium-tripolyphosphate-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/sodium-tripolyphosphate-1/DESIGN.md) | **Not in this recipe.** The EU limit on total phosphorus leaves room for a small amount only, see below |
 
 **Scope against neighbouring briefs**
 
@@ -243,9 +244,9 @@ Checked against `docs/discovery/`, `processes/`, `coverage.yaml`, `chemicals/che
 ## Safety and regulation
 
 - **Enzyme dust can cause allergy of the airways.** The UK limit for subtilisins, a group of detergent proteases, is **0.00004 mg/m³** over 8 hours, and they are marked as sensitisers (12, table 1). The recipe brings in about 240 g of active protease per tonne (*calculated*: 4.3 kg × 56 mg/g). Industry guidance is to use coated enzyme granules, not powders, in dry products (13). Dosing and packing need enclosure and extraction. No design was made here.
-- **Phosphorus.** EU law requires less than **0.5 g of phosphorus per wash** in consumer laundry detergents, since 30 June 2013 (14). Regulation (EU) 2026/405 keeps this limit and replaces the older law from 23 September 2029 (15, Annex III).
-- **This recipe is below the limit.** 4.45 kg/t of phosphonate at 30.1% phosphorus gives 0.11 g per 85 g wash (*calculated*, taking HEDP as C₂H₈O₇P₂).
-- **Tripolyphosphate cannot be the builder.** The limit equals 2.0 g of it per wash, or 2.3% of an 85 g dose (*calculated*). US state rules were not checked.
+- **Phosphorus limit.** EU law requires less than **0.5 g of total phosphorus per wash**, at the recommended dose, in consumer laundry detergents, since 30 June 2013 (14). Regulation (EU) 2026/405 keeps this limit and replaces the older law from 23 September 2029 (15, Annex III). The limit counts phosphorus from **all** ingredients. It does not ban tripolyphosphate or any other single ingredient.
+- **This recipe is below the limit.** The phosphonate supplies **0.114 g of phosphorus per wash**: 4.45 kg/t × 85 g = 0.378 g of HEDP, at 30.1% phosphorus (*calculated*, taking HEDP as C₂H₈O₇P₂). The other ingredients are **ASSUMED** to hold no phosphorus.
+- **Tripolyphosphate could be added only in a small amount.** The HEDP leaves 0.5 − 0.114 = 0.386 g of phosphorus. At 25.3% phosphorus (Na₅P₃O₁₀), that is less than **1.53 g of tripolyphosphate per wash, or 1.8% of the 85 g dose** (*calculated*). Without any HEDP it would be less than 1.98 g, or 2.3%. Whether so little helps as a builder was not assessed. US state rules were not checked.
 - **Exhaust air.** The West Thurrock tower has limits of 50 mg/m³ for dust, 250 for volatile organics, 200 for nitrogen oxides and 50 for sulfur oxides (1, table S3.1).
 - **Not assessed:** dust explosion, self-heating of powder deposits in the tower, percarbonate decomposition, HLAS and caustic burns. The whole West Thurrock site falls under major-accident rules (1, p. 3). The permit does not link this to the powder line.
 
@@ -257,6 +258,7 @@ Checked against `docs/discovery/`, `processes/`, `coverage.yaml`, `chemicals/che
 - **OPEN:** rejects, packing loss and cleaning water.
 - **OPEN:** strength of the silicate, polymer and phosphonate solutions as delivered. This sets how much fresh water is needed.
 - **OPEN:** tonnage of any named liquid detergent or agglomeration plant.
+- **OPEN:** actual output of the Heerde tablet plant and its share of laundry tablets.
 - **OPEN:** operating hours, capacity and washing performance.
 
 **Next deliverable:** the annual energy and water reports that the West Thurrock permit requires (1, table S4.3), or a similar plant record with powder tonnage. With one of these, a process entry with slurry mixer, tower, cyclones and dry mixer is justified. Sulfonation should be its own entry, because liquids and other cleaners need it too (#1252).
@@ -283,3 +285,4 @@ Facts are restated in our own words. Patents show what was described, not freedo
 14. [Regulation (EU) No 259/2012, annex](https://www.legislation.gov.uk/eur/2012/259/annex), entry 1. EU law, terms as (10).
 15. [Regulation (EU) 2026/405](https://eur-lex.europa.eu/eli/reg/2026/405/oj/eng) of 11 February 2026. Read in the [Spanish Official Journal text](https://www.boe.es/doue/2026/405/L00001-00059.pdf), Annex III and the final provisions. EU law, terms as (10).
 16. [Ullmann's Encyclopedia](https://doi.org/10.1002/14356007), Laundry Detergents, licensed discovery pointer only. Not read, and nothing taken from it.
+17. Dalli Group, [Heerde site page](https://web.archive.org/web/20240814015302/https://www.dalli-group.com/en/locations/dalli-de-klok-b.v.-heerde-niederlande.html), archived 14 August 2024, and the [live page](https://www.dalli-group.com/en/locations/dalli-de-klok-b.v.-heerde-niederlande.html), in German. Both read 29 December 2026. The company's own statement. No open licence established. Context: the capacity enters no calculation.
