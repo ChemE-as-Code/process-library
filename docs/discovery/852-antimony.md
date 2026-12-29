@@ -10,7 +10,7 @@ Five findings matter most:
 
 1. **The route is proven at scale.** One Chinese producer is reported at 40,000 t/a by this route (1, §2.1.3).
 2. **Each kg Sb brings up to 0.83 kg SO₂** (*calculated*), so sulfur capture belongs inside the boundary.
-3. **The coke burden dilutes the SO₂.** At 0.75 kg coke per kg Sb the dry gas cannot exceed about 3.8 vol% SO₂ (*calculated*). Published values run from below 0.5% to 5%.
+3. **The coke burden dilutes the SO₂.** At 0.75 kg coke per kg Sb the dry gas holds about 3.8 vol% SO₂ (*calculated*), if the coke burns fully to CO₂ in exactly the air needed. This is a reference case, not a limit: see the [assumptions](#gas-strength). Published values run from below 0.5% to 5%.
 4. **Coke sets the energy use.** It supplies almost 80% of an estimated 0.93 t coal equivalent per tonne Sb (*calculated*).
 5. **No metered plant balance was found.** The figures come from a review, a design standard, regulatory limits and patents.
 
@@ -32,7 +32,7 @@ World mine production was about 110,000 t Sb in 2025: China 40,000 t, Russia 32,
 | Route | Demonstrated scale | Verdict |
 | --- | --- | --- |
 | Blast-furnace volatilisation, then reverberatory reduction and refining | Xikuangshan, China, 40,000 t/a (1, §2.1.3). Described as the main Chinese process in 2008 (3, p. 29) | **Selected** |
-| Oxygen-enriched side-blown bath, then reduction | Commercial test unit from 2013, 2.2 m² furnace (1, §2.1.4, Table 6). Current output OPEN | *Variant*, and the preferred improvement because its gas can feed an acid plant |
+| Oxygen-enriched side-blown bath, then reduction | Commercial test unit from 2013, 2.2 m² furnace (1, §2.1.4, Table 6). Current output OPEN | *Variant*, and the preferred improvement because of its richer gas, reported at 10–20% SO₂ (1, Table 6) |
 | Volatilising roast in a rotary kiln, then reduction | Industrial, for 15–25% Sb feed (1, §2.1.1). Tonnage OPEN | *Variant* for low-grade feed |
 | Cyclone smelting, then reduction | Vinto, Bolivia. Needs at least 60% Sb (1, §2.1.5). Tonnage OPEN | *Variant* for rich feed |
 | Sintering and blast-furnace reduction of lead–antimony (jamesonite) concentrate | 33% of Chinese antimony output in 2018, from Guangxi (1, §2.3.1) | *Variant*. It makes lead too, so it needs its own boundary |
@@ -40,11 +40,25 @@ World mine production was about 110,000 t Sb in 2025: China 40,000 t, Russia 32,
 | Alkaline sulfide leach and electrowinning | Three US plants in the 1980s (4, pp. 2061–2063). A Chinese 11,000 t/a plant was trialled in 1978 and not continued: 1.1–1.2 t NaOH and 2,857 kWh DC per t cathode (3, p. 30) | *Rejected* as reference, on reagent and power use |
 | Trioxide by oxidising the metal | Practised at two of eight US plants in the 1980s (4, p. 2067). Oman lists 20,000 t/a combined metal and trioxide capacity (1, Table 5) | **Selected** for the second dataset |
 | By-product antimony from lead smelting | US secondary output 3,500 t in 2025, against 700 t primary (2, p. 1). It leaves mostly as antimonial lead | *Rejected* here. It belongs with lead, [#1063](https://github.com/ChemE-as-Code/process-library/issues/1063) |
-| By-product antimony from copper smelting | Named in the issue. Tonnage OPEN | *Rejected* here. See the [primary copper brief](777-primary-copper-smelting.md) |
+| By-product antimony from copper smelting | Commercial, now closed: ASARCO's antimony metal plant at the El Paso copper smelter, about 1981–1986, at most about 1,000 t/a ([evidence](#antimony-from-copper-smelting)). Current output OPEN | *Rejected* here: a copper–silver feed, and no operating plant found. See also the [primary copper brief](777-primary-copper-smelting.md) |
 
 **Read the 40,000 t/a with care.** It equals the whole USGS estimate for Chinese mining in 2025. It may describe an earlier year, or a smelter that also buys concentrate.
 
 **A US plant for comparison.** US Antimony at Thompson Falls, Montana, was permitted in 2017 with three reduction and six fuming furnaces, all on bag filters (5, p. 10). In 2022 it treated intermediate products from Canada and Mexico (6). It is therefore not a model for sulfide smelting.
+
+### Antimony from copper smelting
+
+The best-documented case is ASARCO's plant at El Paso, Texas, on the site of a copper smelter.
+
+| Question | Evidence |
+| --- | --- |
+| Was it commercial? | Yes. The US Bureau of Mines reports some metal from the new plant in 1981 (12, 1981, p. 94) and lists it as a primary producer in 1983, 1984 and 1985 (12, 1983, p. 104; 1984, p. 110; 1985, p. 134). ASARCO announced its indefinite closure on 2 May 1986 (12, 1986, p. 116) |
+| What was the feed? | Concentrate from ASARCO's Coeur mine in Idaho (12, 1977, p. 136; 1986, p. 116) |
+| How did it work? | ASARCO's patent smelts copper–silver–antimony (tetrahedrite) concentrate with sodium salts, leaches the matte and electrowins the antimony. The copper-bearing residue goes to a copper smelter (13, flowsheet). EPA lists El Paso as an electrowinning plant (14, Exhibit 1). That the plant followed this patent is our inference |
+| How large was it? | **No more than about 1,000 t/a.** All US plants together made 539–1,121 short tons of antimony metal a year in 1982–1985, or 490–1,020 t (12, 1986, p. 117; conversion *calculated*). El Paso was only one of them, so its own output was lower; the figure is OPEN |
+
+- **A second source gives 1,100 short tons a year (998 t)** for 1978–1986, and names copper anode sludge as the feed (15, p. 7-1). It cites a trade website. The tonnage is as large as the whole US metal output, so it can at most be a capacity. The feed contradicts the Bureau of Mines. We use neither.
+- **What this proves:** antimony was recovered commercially from copper–silver concentrate, *ahead of* copper smelting. It does not prove recovery from smelter dust, anode slime or refinery electrolyte. We found no plant output for those streams, so their scale stays OPEN.
 
 ## Boundary
 
@@ -156,9 +170,31 @@ Per 1 kg Sb in ingot, *calculated* from the concentrate assay.
 | Patent background (9) | 1–2%, and below 0.5% elsewhere in the same text |
 | Side-blown bath with 60–70% oxygen (1, Table 6) | 10–20% |
 
-Our balance explains the spread. Coke at 0.75 kg (85% carbon, **ASSUMED**) and stibnite together need 72.5 mol O₂ per kg Sb and give 13.0 mol SO₂. With no excess air, the dry gas holds **3.8% SO₂**. A total of 1.9 times that air gives 2%, and 7.5 times gives 0.5%. The low values therefore point to air drawn in at the furnace top, and 5% would need no more than 0.5 kg coke per kg Sb.
+#### Gas strength
 
-An acid plant becomes realistic only with oxygen enrichment and less coal. Full conversion would give 1.27 kg H₂SO₄ per kg Sb (*calculated*).
+**Reference case: 3.8% SO₂** (*calculated*), per kg Sb in ingot, for the gas leaving the charge. It rests on these assumptions, all **ASSUMED**:
+
+- Coke is 0.75 kg with 85% carbon, and all of it burns to CO₂.
+- All stibnite sulfur leaves as SO₂ and all antimony as Sb₂O₃. Sulfur in the coke is neglected.
+- Combustion air has 20.95% O₂, with no enrichment. It is exactly the amount needed: no excess and no air leaking in.
+- The gas is dry. CO₂ from limestone is left out; with 0.49 kg CaCO₃ the result is 3.76%.
+
+The oxygen need is then 19.5 mol for stibnite and 53.1 mol for coke, 72.5 mol in total. The dry gas holds 13.0 mol SO₂, 53.1 mol CO₂ and 273.7 mol N₂.
+
+Changing one assumption at a time gives:
+
+| Change | SO₂ in dry gas, *calculated* |
+| --- | ---: |
+| Total air 1.5 / 1.9 / 7.5 times the need | 2.5% / 2.0% / 0.5% |
+| Half / all of the coke carbon leaves as CO, with air cut to match | 4.5% / 5.4% |
+| Coke 0.6 / 0.5 / 0.4 kg | 4.5% / 5.1% / 5.9% |
+| Oxygen in the blast 25% / 30% / 60%, same coke | 4.6% / 5.5% / 11.3% |
+
+Air dilution can explain the low published values, and incomplete combustion or less coke the high ones. No source gives the gas flow, so which one applies is OPEN. CO that burns above the charge with extra air brings the gas back towards the reference case.
+
+**What this means for an acid plant.** Oxygen enrichment and lower coke use each raise the gas strength on their own. We found no evidence that acid production needs both, or strictly needs either: source 3 calls 3–5% usable for acid (p. 46). The side-blown bath reports 10–20% SO₂ with 60–70% oxygen and a coal rate of 13–16% (1, Table 6). It changes both at once, so it does not show which one is necessary.
+
+Lime scrubbing stays the reference because no steady, undiluted blast-furnace gas is documented, not because acid is ruled out. The lowest gas strength an acid plant would accept here is OPEN. Full conversion would give 1.27 kg H₂SO₄ per kg Sb (*calculated*).
 
 ## Energy
 
@@ -204,7 +240,7 @@ These are questions for the dataset author. This brief does not decide them.
 | Blast-furnace slag | Is it a waste or a cement feed? Its leaching behaviour is OPEN |
 | Gypsum | Can it be sold with its arsenic and antimony content? If not, it is a waste of 2.2 kg per kg Sb |
 | Arsenic slag | Hazardous. After antimony recovery the arsenic must be precipitated and stabilised for landfill (7, §9.3). See the [arsenic trioxide brief](1584-arsenic-trioxide.md) |
-| Sulfuric acid | Only for the oxygen-enriched variant. Is it a co-product or a treatment output? |
+| Sulfuric acid | Only if the gas goes to an acid plant instead of lime scrubbing. Is it a co-product or a treatment output? |
 
 No avoided-burden credit is taken in any figure above.
 
@@ -235,7 +271,7 @@ No avoided-burden credit is taken in any figure above.
 3. Measured gas flow and SO₂ at the furnace outlet and after the scrubber.
 4. Metered electricity and reverberatory fuel.
 5. The split of the 0.036 kg Sb of other losses, and recovery from arsenic slag.
-6. Current output of oxygen-enriched plants.
+6. Current output of oxygen-enriched plants, and of plants that recover antimony from copper smelter or refinery streams.
 7. The current Chinese energy limit. A 2014 standard (GB 21349) exists, but its text and status were not verified.
 8. Purchase specifications for ingot and trioxide, with impurity limits.
 
@@ -260,6 +296,10 @@ Read on 2026-12-29. Facts are restated in our own words; no text, table or figur
 | 9 | [CN112176202B](https://patents.google.com/patent/CN112176202B/zh), oxygen-enriched side-blown antimony smelting, in Chinese | Coke use and gas strength in current practice | Patent; facts only |
 | 10 | [CN112410581B](https://patents.google.com/patent/CN112410581B/zh), China ENFI, metal from antimony oxide powder, in Chinese | Reverberatory coal use | Patent; facts only |
 | 11 | [Commission Implementing Decision (EU) 2016/1032](https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj), read in the [UK copy](https://www.legislation.gov.uk/eudn/2016/1032/data.htm?view=plain) | Monitoring | Facts only |
+| 12 | US Bureau of Mines, *Minerals Yearbook*, Vol. I, Metals and Minerals, "Antimony" chapter, editions [1977](https://archive.org/details/pub_usgov-minerals-yearbook_1977_1), [1981](https://archive.org/details/pub_usgov-minerals-yearbook_1981_1), [1983](https://archive.org/details/pub_usgov-minerals-yearbook_1983_1), [1984](https://archive.org/details/pub_usgov-minerals-yearbook_1984_1), [1985](https://archive.org/details/pub_usgov-minerals-yearbook_1985_1) and [1986](https://archive.org/details/pub_usgov-minerals-yearbook_1986_1). Printed page numbers | El Paso operation, feed, closure; US metal output | US government work |
+| 13 | [US 3,969,202](https://patents.google.com/patent/US3969202A/en), Albrethsen, Hollander and Wetherill, ASARCO, 13 July 1976 | Process for copper–antimony concentrate | Patent; facts only |
+| 14 | US EPA, [Identification and Description of Mineral Processing Sectors and Waste Streams](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/part3.pdf), antimony section, Exhibit 1 | Type of plant at El Paso | US government work |
+| 15 | Malcolm Pirnie for the Texas Custodial Trust, [Review of ASARCO El Paso Smelting Processes](http://www.recastingthesmelter.com/wp-content/themes/recastingasarco/downloads/site_documents/Review-of-ASARCO-El-Paso-Smelting-Processes-Report-FINAL.pdf), October 2010 | Site history; its tonnage is quoted only to reject it | No open licence seen; facts only |
 
 Patent backgrounds argue against the older process, so their figures for it may be unfavourable.
 
