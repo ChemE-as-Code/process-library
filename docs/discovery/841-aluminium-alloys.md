@@ -163,7 +163,15 @@ The second inventory adds slag treatment and returns its salt and metal [1, Tabl
 | Ammonium sulfate, kg | 0 | 46 |
 | Slag leaving the site, kg | 760 | 0 |
 
-The fresh salt figure rests on the source's assumption that 90% of the salt is returned [1, Section 2.2]. The added energy equals about 1,780 MJ per tonne of slag (*calculated*), just below the EU range of 1,900–3,845 MJ/t for full recovery [4, p. 422].
+The fresh salt figure rests on the source's assumption that 90% of the salt is returned [1, Section 2.2].
+
+**The added energy is about 2,023 MJ per tonne of slag, inside the EU range** of 1,900–3,845 MJ/t for full recovery [4, p. 422]. It is *calculated* from Tables A-1 and A-2 [1], both per tonne of fresh feed, with the gas and electricity of Table A-1 swapped as explained [above](#energy):
+
+- **Gas:** 917 − 670.72 = 246.28 kWh.
+- **Electricity:** 116 − 63.88 = 52.12 kWh.
+- **Sum:** 298.40 kWh, or 1,074 MJ, for 530.99 kg of slag. Dividing gives 2,023 MJ/t.
+
+This difference covers the whole recovery option. It includes remelting the 36 kg of metal concentrate returned to the furnace [1, Section 2.2], so slag treatment alone uses somewhat less.
 
 ## Emissions and hazards
 
