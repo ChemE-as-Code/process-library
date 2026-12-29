@@ -185,9 +185,9 @@ of [10, Table 9.9, p. 157].
 | Yarn with 4% water and 1.5% finish | 977 | 16.5 |
 
 **Finish loss is held at the reference 1.5 kg/t in every case (ASSUMED)**: 14 − 12.5 = 1.5, of which 0.6425 kg goes to
-air and 0.8575 kg to wastewater. Finish applied is therefore the finish on the yarn plus 1.5 kg: 11 + 1.5 = 12.5 kg, 10
-+ 1.5 = 11.5 kg and 15 + 1.5 = 16.5 kg in the last three rows. All lie outside the 13–15 kg/t for PA6 textile fibre [10,
-Table 9.4, p. 155] but inside the 5–22.4 kg/t for all polyamide textile yarn [10, Table 9.9, p. 157]. The real loss
+air and 0.8575 kg to wastewater. Finish applied is therefore the finish on the yarn plus 1.5 kg: 11 + 1.5 = 12.5 kg,
+10 + 1.5 = 11.5 kg and 15 + 1.5 = 16.5 kg in the last three rows. All lie outside the 13–15 kg/t for PA6 textile fibre
+[10, Table 9.4, p. 155] but inside the 5–22.4 kg/t for all polyamide textile yarn [10, Table 9.9, p. 157]. The real loss
 probably changes with the dose; how is **OPEN**. It does not affect the chip demand.
 
 **Waste matters most, and the sources disagree.** The 130 kg is material sent to recycling from spinning and warping
