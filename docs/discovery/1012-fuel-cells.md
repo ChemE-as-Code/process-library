@@ -28,7 +28,7 @@ puts present industrial capacity below 2,000 stacks a year [1, p. 1].
 
 | Step | Option | Demonstrated scale found | Evidence limit |
 | --- | --- | --- | --- |
-| Catalyst layer | **Catalyst-coated membrane (CCM)**: ink coated on the membrane, or on a film and transferred | Toyota coated catalyst in patches on the membrane for the Mirai stack [2, p. 130]. Reported output was about 3,000 cars a year in 2016 [2, p. 88] | A cost study citing a Toyota talk and a newspaper. Plant and line data OPEN |
+| Catalyst layer | **Catalyst-coated membrane (CCM)**: ink coated on the membrane, or on a film and transferred | Toyota coated catalyst in patches on the membrane for the Mirai stack [2, p. 130]. Reported output was about 3,000 cars a year in 2016 [2, p. 88] | A cost study citing a Toyota talk and a newspaper. It reports patch coating as shown only at 1,000–3,000 systems a year, not at high volume [2, p. 130]. Plant and line data OPEN |
 | | Catalyst-coated substrate, also called gas diffusion electrode: ink coated on the diffusion layer, then pressed to the membrane | BASF Fuel Cell coated cloth 1.17 m wide and about 300 m long, and sold a product from the programme in March 2012 [3, pp. 1, 50] | High-temperature membrane product, not this stack type. Annual output OPEN |
 | Bipolar plate | **Flexible graphite**, embossed, resin-impregnated and glued | Described as the only known plates with more than 25,000 h of service [4, p. 24] | Plates made per year OPEN |
 | | Coated metal, stamped and welded or gasketed | Titanium plates in the Mirai stack [2, p. 90]: 370 cells × 3,000 stacks ≈ 1.1 million cells a year (calculated) | Same source limits as the first row. The reference design in [2] is steel, not titanium |
@@ -120,7 +120,10 @@ The reference ink is the patent example [6, ¶0055]. It uses 87 g of 67 wt% Pt/C
 (58.29 g Pt, 28.71 g carbon) and 117 g of dispersion at 21.3 % solids (24.92 g
 ionomer), diluted to 12 % solids. The solids are 111.9 g, so the liquid is
 111.9 × 0.88 ÷ 0.12 = 820.8 g, or 14.08 g per g Pt. Use of this ink at the loading
-of [1] is **ASSUMED**. The patent coated 0.5 and 0.1 mg Pt/cm² [6, ¶0056–0057].
+of [1] is **ASSUMED**. The patent coats only the anode directly on
+the membrane, at 0.1 mg Pt/cm² [6, ¶0057]. The cathode, at 0.5 mg Pt/cm², is coated
+on a release film and transferred by hot lamination [6, ¶0056, ¶0058]. The film is
+not counted below.
 
 | Coating step, g/kW net | In | Out |
 | --- | ---: | ---: |
@@ -189,8 +192,8 @@ as are the hydrogen use and the power returned during conditioning.
 ## Safety and emissions
 
 **Not assessed.** Points the sources raise: volatile or explosive solvents need
-control [5, p. 18], and the patent mixes catalyst into the alcohol ink at −2 °C
-under nitrogen [6, ¶0055]. **OPEN:** ignition risk of dry Pt/C with alcohol vapour,
+control [5, p. 18], and the patent mixes catalyst into the alcohol ink at about
+2 °C under nitrogen [6, ¶0055]. **OPEN:** ignition risk of dry Pt/C with alcohol vapour,
 exhaust concentration against explosion limits, hydrogen handling at the test
 stands, exposure to platinum and carbon dust, and fluorinated releases from ionomer
 scrap and from burning it.
@@ -222,7 +225,7 @@ carry no open licence that we found.
 | 3 | De Castro, Tsou, Liu, BASF Fuel Cell, [High Speed, Low Cost Fabrication of Gas Diffusion Electrodes](https://doi.org/10.2172/1093566), 2013 | pp. 1 and 50 (PDF pages): coated width and length | Contractor report for DOE; facts only |
 | 4 | James, Huya-Kouadio, Houchins, Gomez, Strategic Analysis, [Mass Production Cost Estimation, 2017–2021 final report](https://doi.org/10.2172/2309724), December 2021 | p. 24 (PDF page): plate choice and service life | Contractor report for DOE; facts only |
 | 5 | Wei et al., Lawrence Berkeley National Laboratory, [A Total Cost of Ownership Model for Low Temperature PEM Fuel Cells](https://doi.org/10.2172/1163271), LBNL-6772E, October 2014 | pp. 18, 24–25, 40–41, 47: abatement, oven power, plate masses | National laboratory report; facts only |
-| 6 | Prugh and Tannenbaum, DuPont, [US 2009/0169950 A1, Production of catalyst coated membranes](https://patents.google.com/patent/US20090169950A1/en), 2 July 2009 | ¶0055–0058: ink, loadings, drying | US patent text, typically free of copyright; no right to practise implied |
+| 6 | Prugh and Tannenbaum, DuPont, [US 2009/0169950 A1, Production of catalyst coated membranes](https://patents.google.com/patent/US20090169950A1/en), 2 July 2009 | ¶0055–0058: ink, loadings, drying, cathode transfer | US patent text, typically free of copyright; no right to practise implied |
 | 7 | US DOE, [Program Record 23002, Heavy-Duty Fuel Cell System Cost – 2022](https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/23002-hd-fuel-cell-system-cost-2022.pdf), May 2023 | p. 2; Table 1, p. 3; Table 2, p. 9: membrane, loading, plate mass | DOE document; public-domain policy |
 | 8 | Zimmerer, Quarz, Janning, Scharfer, Schabel, [Optimizing Drying Parameters for Crack-Free Catalyst Layers in PEM Fuel Cell Production](https://doi.org/10.1002/ceat.70192), Chem. Eng. Technol. 49(3), e70192, Wiley, 2026 | Secs. 2.1 and 3.2: ink, dryer recirculation | CC BY |
 | 9 | Mauger, Neyerlin, Yang-Neyerlin, More, Ulsh, [Gravure Coating for Roll-to-Roll Manufacturing of PEM Fuel Cell Catalyst Layers](https://doi.org/10.1149/2.0091813jes), J. Electrochem. Soc. 165(11), F1012–F1018, ECS, 2018 | Experimental section: ink | CC BY 4.0 |
