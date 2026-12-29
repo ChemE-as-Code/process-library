@@ -10,9 +10,13 @@ test-tube-shaped part that a bottler later heats and blows into a bottle. The pl
 them, melts them, moulds them and ships packed preforms. The functional unit is **1,000 preforms (23.5 kg) at the plant
 gate**.
 
-**Making 1,000 preforms takes about 24.5 kg of PET and about 21 kWh of electricity.** The PET figure rests on a 4%
-moulding loss from a European Commission report. The electricity figure is the 2025 audit of a US plant that makes 2.5
-billion preforms a year. That audit does not give the preform weight, which is the main gap.
+**Making 1,000 preforms takes about 23.5 kg of new PET and about 21 kWh of electricity.** The moulds take about 24.5 kg
+of melt. The extra 0.98 kg is rejects, which the plant grinds and feeds back. The reference plant has such a
+reprocessing unit [1, p. 18]. If no rejects were fed back, the plant would need up to 24.5 kg of new PET. The size of
+the loop rests on a 4% moulding loss from a European Commission report, not on data from the reference plant.
+
+The electricity figure is the 2025 audit of a US plant that makes 2.5 billion preforms a year. That audit does not give
+the preform weight, which is the main gap.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated*
 marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric. Patents are cited as column:line.
@@ -70,7 +74,8 @@ differ in size, so **the energy column does not rank the options**.
 ## Boundary and process chain
 
 **In:** bottle-grade PET chips, colour, electricity, gas, make-up water and packaging.
-**Out:** packed preforms, rejected preforms and purgings, water vapour, exhaust air and cooling-water blowdown.
+**Out:** packed preforms, water vapour, exhaust air, cooling-water blowdown and a trace of PET for outside recycling.
+**Loop inside the boundary:** rejected preforms and purgings are ground and fed back.
 **Outside:** PET production, bottle blowing, caps, labels, filling, distribution and end of life.
 
 | Step | What happens | Reference value |
@@ -82,6 +87,7 @@ differ in size, so **the energy column does not rank the options**.
 | Moulding | Melt is injected into a cooled mould with many cavities | [1, p. 10]. Cavities and cycle time **OPEN** |
 | Cooling | Preforms finish cooling in chilled holders outside the mould | [1, p. 10] |
 | Packing | Preforms drop on a belt and fill boxes or cages | [1, pp. 10–11] |
+| Regrinding | Waste material is shredded and returned to the process | [1, p. 18]. We return it ahead of the dryer (**ASSUMED**) |
 
 **Line size check.** 70,000 t/a over 14 lines and 8,760 h is 571 kg/h per line, or 24,300 preforms an hour at 23.5 g.
 The plant works around the clock all year [4]. Stops and mould changes lower the average, so a running line makes more.
@@ -104,7 +110,8 @@ All values are *calculated* per 1,000 good preforms.
 - **Product:** 23.5 kg [1, p. 8], taken as dry PET.
 - **Moulding loss:** 4% [12, p. 11]. We read this as 4% of the PET entering the moulding step (**ASSUMED**). The source
   is a dataset description, not a plant measurement.
-- **Fate of rejects:** all are sold for recycling and none are reground (**ASSUMED**).
+- **Fate of rejects:** all are ground and fed back ahead of the dryer. This follows the reference plant, but the full
+  return is **ASSUMED**. The regrind is taken as dry (**ASSUMED**).
 - **Chip moisture:** 0.25% as delivered, which is a sales limit and so a high value [11, p. 1]. After drying, 20 ppm of
   the dry PET [8, 2:12–14].
 - **Colour:** left out, amount **OPEN**.
@@ -112,18 +119,38 @@ All values are *calculated* per 1,000 good preforms.
 **Steps**
 
 1. PET melted: 23.5 / (1 − 0.04) = **24.479 kg**.
-2. Rejects: 24.479 − 23.500 = **0.979 kg**.
-3. Water with the chips: 24.479 × 0.0025 / 0.9975 = **0.0614 kg**.
-4. Water left after drying: 24.479 × 20 / 1,000,000 = **0.0005 kg**. The other **0.0609 kg** goes to the dryer air.
+2. Rejects, ground and fed back: 24.479 − 23.500 = **0.979 kg**.
+3. New PET: 24.479 − 0.979 = **23.500 kg**.
+4. Water with the new chips: 23.500 × 0.0025 / 0.9975 = **0.0589 kg**.
+5. Water left after drying: 24.479 × 20 / 1,000,000 = **0.0005 kg**. The other **0.0584 kg** goes to the dryer air.
 
-| kg | In | Preforms | Rejects | Dryer air | Left in the melt |
+| kg | In | Preforms | Dryer air | Left in the melt | Internal loop, not in the totals |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PET, dry | 24.479 | 23.500 | 0.979 | 0 | 0 |
-| Water | 0.0614 | 0 | 0 | 0.0609 | 0.0005 |
-| **Total** | **24.540** | **23.500** | **0.979** | **0.061** | **0.0005** |
+| PET, dry | 23.500 | 23.500 | 0 | 0 | 0.979 |
+| Water | 0.0589 | 0 | 0.0584 | 0.0005 | 0 |
+| **Total** | **23.559** | **23.500** | **0.058** | **0.0005** | **0.979** |
 
 **The balance closes by construction**, because the feed is found from the outputs. It does not test the data. Per tonne
-of preforms the plant needs 1,042 kg of dry PET. Dust and volatile losses are not included and are **OPEN**.
+of preforms the plant needs 1,000 kg of new dry PET and melts 1,042 kg. Dust and volatile losses are not included and
+are **OPEN**.
+
+**What the reference plant declares about rejects**
+
+- **They are reused.** Novapet has installed a reprocessing centre that shreds waste material and returns it to the
+  process. It saves up to 400 t of raw material [1, p. 18]. The declaration gives no period for the 400 t. It does not
+  say how much of it comes from moulding.
+- **Almost nothing leaves for recycling.** The core stage, which includes the moulding plant, sends out 5.66 × 10⁻⁸ kg
+  of material for recycling per preform [1, p. 17]. That is about 0.00006 kg per 1,000 preforms, against 0.979 kg of
+  rejects in our balance. We leave this trace out of the table.
+- **What 400 t means.** If it is per year, it is 400 / 70,000 = **0.6%** of the output in [4] (**ASSUMED**, the years
+  may differ). That is 0.134 kg per 1,000 preforms.
+- **This does not match our 4% loss.** At 70,000 t/a, a 4% loss is about 2,920 t/a of rejects, or seven times the 400 t.
+  The loss at this plant may be well below 4%, or some rejects may be reused by another path. The declaration does not
+  settle this. The new PET per preform is the same either way, as long as the rejects are fed back.
+- **The product is still declared free of recycled material** [1, p. 15]. We read this as not counting the plant's own
+  regrind (**ASSUMED**).
+
+**Other flows**
 
 - **There is no edge trim.** Preforms are moulded one by one, so losses are rejects, start-up parts and purgings. Their
   split is **OPEN**.
@@ -134,15 +161,21 @@ of preforms the plant needs 1,042 kg of dry PET. Dust and volatile losses are no
 
 ### Sensitivity
 
-| Case | Dry PET in, kg | Rejects leaving, kg | PET per tonne of preforms, kg |
-| --- | ---: | ---: | ---: |
-| **Reference: 4% loss, no regrind** | **24.479** | **0.979** | **1,042** |
-| 4% loss, all of it reground and fed back | 23.500 | 0 | 1,000 |
-| 2% loss, no regrind (**ASSUMED**) | 23.980 | 0.480 | 1,020 |
-| 1% loss, no regrind (**ASSUMED**) | 23.737 | 0.237 | 1,010 |
+| Case | New dry PET, kg | Melt, kg | Reground, kg | Rejects leaving, kg | New PET per tonne of preforms, kg |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Reference: 4% loss, all reground** | **23.500** | **24.479** | **0.979** | **0** | **1,000** |
+| 400 t/a reground, no other loss (**ASSUMED**) | 23.500 | 23.634 | 0.134 | 0 | 1,000 |
+| Upper case: 4% loss, no regrind | 24.479 | 24.479 | 0 | 0.979 | 1,042 |
+| 2% loss, no regrind (**ASSUMED**) | 23.980 | 23.980 | 0 | 0.480 | 1,020 |
+| 1% loss, no regrind (**ASSUMED**) | 23.737 | 23.737 | 0 | 0.237 | 1,010 |
 
-In the regrind case 0.979 kg still goes round, so the melt stays at 24.479 kg. The regrind rate at a real plant is
-**OPEN**. Regrind has lost some viscosity, which can make it unfit for drinks bottles [5, 3:59–63].
+**The cases without regrind differ from the reference plant.** That plant returns waste to the process [1, p. 18] and
+declares only about 0.00006 kg per 1,000 preforms as material for recycling [1, p. 17]. The upper case is a cautious
+figure for a plant that sells all its rejects.
+
+**The reground share is about 0.6% of output if the 400 t is per year** (**ASSUMED**, see above). The exact rate and the
+causes of rejects are **OPEN**. Regrind has lost some viscosity, which can make it unfit for drinks bottles
+[5, 3:59–63]. The declaration does not say how the plant deals with this.
 
 ## Energy and water
 
@@ -204,9 +237,9 @@ This brief changes none of these files.
 
 | Interface | Use |
 | --- | --- |
-| `pet-1` and `pet-bottle-grade-atlas` | Main feed, 24.5 kg per 1,000 preforms |
+| `pet-1` and `pet-bottle-grade-atlas` | Main feed, 23.5 kg per 1,000 preforms. Up to 24.5 kg if no rejects are reground |
 | [Beverages brief](872-beverages.md) | A customer. It buys two PET preforms per litre of drink |
-| `bhet-pet-glycolysis-1` | Possible outlet for rejects. It takes post-consumer flake, so fit is **OPEN** |
+| `bhet-pet-glycolysis-1` | No flow in the reference case, because rejects are reground. Possible outlet for up to 0.98 kg per 1,000 preforms at a plant without regrind. It takes post-consumer flake, so fit is **OPEN** |
 | `polypropylene-1`, `polyethylene-1` | Feeds for the film and HDPE container options, not used here |
 | `plastic-injection-moulded-part` | A different product, see [Electricity](#electricity) |
 
@@ -225,7 +258,8 @@ This brief changes none of these files.
 ## Open points
 
 1. Preform weight at the audited US plant, or electricity metered at a plant with known weights.
-2. Reject rate, its causes, and the share reground.
+2. Exact reject and regrind rates at the reference plant, and the causes of rejects. The declared 400 t needs its period
+   and origin, because it is far below the 4% loss used here.
 3. Electricity by machine: dryer, screw, clamp, chiller and compressed air.
 4. Mould cavities, cycle time and melt temperature for the 23.5 g preform.
 5. Colour dose and any acetaldehyde scavenger.
@@ -243,7 +277,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 
 | No. | Source | Used for | Reuse |
 | --- | --- | --- | --- |
-| 1 | Novapet S.A., [Environmental Product Declaration S-P-07872, PET preform W29/25, 112 mm, 23.5 g, Blue Aix](https://www.environdec.com/library/epd7872), 26 April 2023. Data for 2020 | Product, steps, packaging, primary energy, water | Owned by the company, no open licence. Single facts only |
+| 1 | Novapet S.A., [Environmental Product Declaration S-P-07872, PET preform W29/25, 112 mm, 23.5 g, Blue Aix](https://www.environdec.com/library/epd7872), 26 April 2023. Data for 2020 | Product, steps, packaging, primary energy, water, reuse of rejects (p. 18), material sent for recycling (p. 17) | Owned by the company, no open licence. Single facts only |
 | 2 | Franklin Associates for NAPCOR, [Life cycle assessment of predominant U.S. beverage container systems](https://multisteps.com.au/media/2024/10/Franklin-Associates_Life-Cycle-Assessment-For-PET-Container_2023.pdf), 4 February 2023 | Bottle weights | No open licence. Single facts only |
 | 3 | US Department of Energy, Industrial Assessment Centers database, records [MU0063](https://itac.university/assessment/MU0063), [MS0409](https://itac.university/assessment/MS0409), [NC0412](https://itac.university/assessment/NC0412), [LE0465](https://itac.university/assessment/LE0465), [AM0724](https://itac.university/assessment/AM0724), [MA0752](https://itac.university/assessment/MA0752) and [CO0582](https://itac.university/assessment/CO0582) | Plant output, electricity, gas, water | [CC BY 4.0](https://catalog.data.gov/dataset/industrial-assessment-centers-database) |
 | 4 | Novapet, [Industrial plants](https://novapet.com/en/facilities/industrial-plants/) | Barbastro output, lines and working time | Company copyright, facts only |
