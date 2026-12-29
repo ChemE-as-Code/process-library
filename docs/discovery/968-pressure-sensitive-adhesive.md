@@ -5,8 +5,9 @@
 Industrial deployment. No process ID is reserved. Calculation maturity and review are **not assessed**.
 
 **Recommendation.** Model a solvent-free hot-melt pressure-sensitive adhesive (PSA)
-sold in wrapped blocks to packaging-tape coaters. Start with the batch blend in
-[A, Example 13]. It couples a complete recipe to melt viscosity and tests on
+sold in wrapped blocks to packaging-tape coaters. Patent [A] describes continuous
+twin-screw mixing as normal commercial practice. Use batch mixing for the
+reference case because [A, Example 13] links a complete recipe to melt viscosity and tests on
 oriented polypropylene tape. The main scale-up question is how much mixing
 power and cooling the formulator needs per tonne of saleable blocks.
 
@@ -17,7 +18,7 @@ marks missing evidence. Letters refer to the [source register](#source-register)
 
 | Route | Demonstration | Decision |
 | --- | --- | --- |
-| Hot melt from styrene–isoprene–styrene (SIS), styrene–butadiene–styrene (SBS), tackifiers, oil and antioxidant | Laboratory blend in a 4 L blender [A, Examples 11–13]. Henkel identifies an industrial plant in Guadalupe, Mexico designed for both pressure-sensitive and other hot melts [S]. | Select the laboratory formulation. The plant announcement establishes industrial scale only. Its recipe, mixer and PSA capacity remain **OPEN**. |
+| Hot melt from styrene–isoprene–styrene (SIS), styrene–butadiene–styrene (SBS), tackifiers, oil and antioxidant | Laboratory blend in a 4 L blender [A, Examples 11–13]. Patent [A] describes continuous twin-screw mixing as normal commercial practice. Henkel identifies an industrial plant in Guadalupe, Mexico designed for both pressure-sensitive and other hot melts [S]. | Select the batch trial because it reports both formulation and performance. The plant announcement establishes industrial scale only. Its recipe, mixer and PSA capacity remain **OPEN**. |
 | Solvent-borne acrylic | Bench samples of acrylic solution with acid and/or aluminium cross-linker [B, Example 1, A.4]. The 1 L flask in A.1 is for polymer synthesis. | Separate case buying polymer solution. Account for solvent shipped and establish when to add cross-linker. |
 | Waterborne acrylic emulsion | Laboratory premix with 100 g of N-580 plus wetting agent, stabiliser and defoamer [C, Example 1, Premix 2]. [D, Example 2] identifies the emulsion and tests tackified blends. | Separate case buying latex. Track water and dry solids separately. Industrial blend throughput for both acrylic cases is **OPEN**. |
 
@@ -54,10 +55,19 @@ materials list preceding Examples 1–10 in [A].
 | Phenolic antioxidant, Irganox 1076 | 0.452 | 4.52 |
 | **Total** | **100.000** | **1,000.00** |
 
-**Mixing.** Use the 4 L blender trial at 145 °C for 45 min [A, Examples
-11–13]. This is batch mixing time. Industrial mixer geometry, cycle time,
-continuous residence time, inert blanketing and specific electricity,
-heating and cooling demands are **OPEN**.
+**Mixing.** The reference batch uses a 4 L blender at 145 °C for 45 min
+[A, Examples 11–13]. The patent gives a general mixing range of 130–180 °C.
+For batch mixing, charge both polymers with 20% of the tackifier, gradually
+add the remaining tackifier, then add the oil and antioxidant [A, mixing
+description immediately before the Examples].
+
+In the same passage, [A] reports that most commercial manufacturers use a
+continuous twin-screw extruder with a typical total mixing time (residence
+time) of 1.5–2.0 min. They melt the elastomers first, normally blending in
+the antioxidant at this stage, then add the tackifiers followed by the oil.
+This is the patent's account of commercial practice, not Henkel plant data.
+Industrial mixer geometry, batch cycle time, inert blanketing and specific
+electricity, heating and cooling demands are **OPEN**.
 
 **Grade targets (ASSUMED adoption of trial results).** Aim for melt viscosity
 of 60,000 mPa·s at 175 °C after 2 h [A, Table 2, Example 13, viscosity row
