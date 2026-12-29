@@ -10,12 +10,12 @@ Select unmodified liquid diglycidyl ether of bisphenol A (DGEBA) with its low ol
 
 ## Routes and demonstrated scale
 
-Westlake continued operating the liquid and solid resin units at Pernis after its July 2024 decision to mothball upstream allyl chloride and epichlorohydrin units. It approved site closure in June 2025 and stopped resin operations in October 2025 (2). This establishes historical industrial production. The site recipe, grade split and liquid-only throughput are **OPEN**. EPA also distinguishes US basic liquid resin manufacture from blending (3). Its combined facility size range includes wet-strength resins and cannot size this train.
+Westlake continued operating the liquid and solid resin units at Pernis after its July 2024 decision to mothball upstream allyl chloride and epichlorohydrin units. It approved site closure in June 2025 and stopped resin operations in October 2025 (2). Westlake reports combined Pernis capacity for base epoxy resins and intermediates of about 675 million lb/a (about 306 kt/a, *calculated*) (2). This figure does not isolate liquid resin capacity. The site recipe, grade split and liquid-only throughput are **OPEN**. EPA also distinguishes US basic liquid resin manufacture from blending (3). Its combined facility size range includes wet-strength resins and cannot size this train.
 
 | Route | Demonstration and limit | Decision |
 | --- | --- | --- |
-| Quaternary ammonium coupling followed by staged caustic treatment (4) | Worked example reports intermediate salt separation and chloride analysis. Reactor size and production rate **OPEN**. | Select for its explicit salt separation and second treatment before finishing. Grade attainment **OPEN**. |
-| Gradual caustic addition with water removal (5) | Flask experiment with ECH return, decanting, distillation and filtration. Charge given in relative parts. | Alternative liquid route. The low EEW objective gives insufficient evidence for the selected grade. |
+| Quaternary ammonium coupling followed by staged caustic treatment (4) | Table 1 reports 9,400–9,900 cP at 25 °C (9.4–9.9 Pa·s, *calculated*), 50–100 ppm hydrolysable chloride and 1,500–1,900 ppm total chloride. Reactor size and production rate **OPEN**. | Select for intermediate salt separation and low hydrolysable chloride after staged treatment. Viscosity falls below the selected 11–14 Pa·s range, so the example does not demonstrate the D.E.R. 331 grade. |
+| Gradual caustic addition with water removal (5) | Flask example 1 reports EEW 190 g/eq, viscosity 10,700 cP and 0.68 wt% hydrolysable chlorine (6,800 ppm, *calculated*). | EEW meets the target. Set aside because hydrolysable chlorine is much higher and salt filtration comes after distillation. Route (4) removes salt before the second caustic treatment. |
 | Advancement of liquid DGEBA with additional bisphenol A (6) | Bench fusion test with about 10 g precatalysed resin. The disclosed higher grades span roughly 500–7,000 g/eq. Industrial scale of this recipe **OPEN**. | Reject both intermediate and high EEW grades. Chain extension consumes the selected outlet. |
 | Direct aqueous caustic synthesis of solid resin (taffy) (7) | Patent disclosure. Batch size and commercial deployment of the recipe **OPEN**. | Reject because solid resin requires a different endpoint and finishing basis. |
 
@@ -55,13 +55,19 @@ Each repeat adds one BPA and one glycidyl link, so the net balance is (*calculat
 
 Residual (*calculated*, inputs minus outputs) **0.00 kg/t** at displayed precision. At **ASSUMED** 8 mol gross ECH per mol BPA, reactor feed is 2,221.99 kg/t including 1,702.72 kg/t excess (*calculated*). Perfect recovery **ASSUMED** makes fresh makeup equal consumption. Actual makeup must also replace purge, vent and aqueous losses.
 
-The reaction balance omits carrier and wash water, catalyst, carbonate and excess caustic. The patent uses additional alkali in finishing (4). Whole-plant closure, salt partition, purge composition, recovery duty, residence times and measured yield are **OPEN**. Obtain paired EEW, viscosity and chloride tests on finished material before fixing recycle and caustic rates.
+For comparison, the example in (4) feeds 21.5 wt% BPA in ECH, or about 9.0 mol ECH per mol BPA (*calculated* as 78.5/21.5 × 228.29/92.52), versus the **ASSUMED** 8. The two caustic charges total 0.89 + 0.58 = 1.47 mol NaOH per phenolic OH. With two OH groups per BPA, this gives about 353 kg dry NaOH/t (*calculated* as 685.33/228.29 × 2 × 1.47 × 40.00), about 129 kg/t above the theoretical 224.50 kg/t.
+
+The reaction balance omits carrier and wash water, catalyst, carbonate and excess caustic. Whole-plant closure, salt partition, purge composition, recovery duty, residence times and measured yield are **OPEN**. Obtain paired EEW, viscosity and chloride tests on finished material before fixing recycle and caustic rates.
 
 ## Library overlap
 
+The open inventory already covers liquid epoxy demand. Mapping key `epoxy-resin-liquid` points to `epoxy-resin-liquid-bpa-epichlorohydrin` in [chemicals-organics-b3.yaml](../../lci/open/chemicals-organics-b3.yaml). It uses pure DGEBA stoichiometry (n = 0) and **ASSUMED** utilities of 1.5 kWh/kg steam heat and 0.15 kWh/kg electricity. The cured epoxy dataset `epoxy-resin-cured` in [polymers.yaml](../../lci/open/polymers.yaml) uses 0.88 kg liquid resin per kg cured resin. [Brief #892](892-carbon-fiber-composites.md) cites the same liquid resin estimate for composites.
+
+A validated process entry could replace the screening estimate behind that key while preserving downstream links. It would account for oligomers (mean n = 0.15), staged caustic use, ECH recovery losses and salt and wastewater flows, and replace assumed utilities with calculated separation and finishing duties.
+
 | Existing process | Interface |
 | --- | --- |
-| `bisphenol-a-1` | [#510](https://github.com/ChemE-as-Code/process-library/issues/510) covers the feed. The `coverage.yaml` bisphenol-a note identifies polycarbonate as a consumer and leaves epoxy demand uncovered. Start at finished BPA. |
+| `bisphenol-a-1` | [#510](https://github.com/ChemE-as-Code/process-library/issues/510) covers the feed. The open liquid resin estimate already draws finished BPA from this process. |
 | `epichlorohydrin-1` | Take fresh ECH after allyl chloride conversion and lime ring closure. Only makeup crosses the gate. |
 | `chlor-alkali-1` | Receive membrane-cell caustic solution. Keep electrolysis and chlorine allocation upstream. |
 | `epoxidized-soybean-oil-1` | Performic acid epoxidation of oil produces a different material. No shared resin outlet. |
@@ -71,7 +77,7 @@ The reaction balance omits carrier and wash water, catalyst, carbonate and exces
 1. Dow, [Liquid Epoxy Resins](https://www.nmt.edu/academics/mtls/faculty/mccoy/docs2/chemistry/DowEpoxyResins.pdf), Table 1 and discussion of average repeat count.
 2. Westlake, [2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1262823/000126282326000016/wlk-20251231.htm), Pernis Facility Closure.
 3. US EPA, [1994 proposed rule](https://www.govinfo.gov/content/pkg/FR-1994-05-16/html/94-10973.htm), source categories.
-4. [US8461286B2](https://patents.google.com/patent/US8461286B2/en), liquid resin separation options and example.
+4. [US8461286B2](https://patents.google.com/patent/US8461286B2/en), liquid resin separation options, example and Table 1.
 5. [US4132718A](https://patents.google.com/patent/US4132718A/en), examples 1–13.
 6. [US4732958A](https://patents.google.com/patent/US4732958A/en), fusion products and storage stability experiments.
 7. [US8399692B2](https://patents.google.com/patent/US8399692B2/en), direct synthesis of higher molecular weight resins.
