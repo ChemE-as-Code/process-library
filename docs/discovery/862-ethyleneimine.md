@@ -282,7 +282,7 @@ The sulfation is taken as complete, which is **ASSUMED**; its real yield is **OP
 | | | Water formed, 3 mol/mol | 1,565.5 |
 | **Total** | **6,927.4** | **Total** | **6,927.4** |
 
-The balance closes by construction and excludes process water and excess caustic. At 100% yield the salt
+The balance closes by construction (rounded lines re-add to within 0.1) and excludes process water and excess caustic. At 100% yield the salt
 would still be 3,292 kg/t. The reaction solution holds 10–25 mass% of the ester's sodium salt (4, col. 2, l.
 33–36), so 4,725 kg of that salt means **19 to 47 t of solution per tonne of EI** to be heated to 160–210 °C (4,
 col. 2, l. 42–43). The effluent carries the sulfate, excess caustic and organic by-products (4, col. 5, l. 1–3).
