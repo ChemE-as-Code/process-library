@@ -158,28 +158,57 @@ Glycol left in the product is set at 5 kg (**ASSUMED**, within the 1.5% limit). 
 
 ### Whole process
 
-This is after the off-gas has been burned.
+The boundary includes the off-gas burner, so the gas leaves as stack gas, after combustion.
 
 | In | kg/t solution | Out | kg/t solution |
 | --- | ---: | --- | ---: |
 | Ethylene glycol | 580.0 | **40% solution** | **1,000.0** |
 | Oxygen used | 396.5 | Carbon dioxide | 188.1 |
 | Nitrogen with it | 1,305.9 | Nitrogen | 1,305.9 |
-| Make-up water | 282.1 | Water vapour in the purge | 65.9 |
+| Make-up water | 286.0 | Water vapour in the stack gas | 69.8 |
 | Sodium hydroxide | 3.2 | Sodium glycolate in wastewater | 7.8 |
-| **Total** | **2,567.7** | **Total** | **2,567.7** |
+| **Total** | **2,571.6** | **Total** | **2,571.6** |
 
 **The balance closes by construction**: CO₂, oxygen and make-up water come from the carbon, oxygen and hydrogen balances.
 The product holds 400 kg of glyoxal, 585.7 kg of water, 9.3 kg of glycolaldehyde and 5.0 kg of glycol.
 
-**Water.** The reactions form 368 kg and the solution needs 586 kg. The purge is taken as saturated at 40 °C and
-110 kPa (**ASSUMED**; vapour pressure 7.38 kPa [18]).
+**Water before and after the burner** (*calculated*, kg/t solution; sums can differ by 0.1 from rounding):
+
+| Water in the process, before the burner | In | Out |
+| --- | ---: | ---: |
+| Formed by the reactions | 362.7 | |
+| Formed when alkali neutralises the acids | 1.4 | |
+| Make-up water | 286.0 | |
+| In the 40% solution | | 585.7 |
+| **Vapour in the purge, saturated** | | **64.5** |
+| **Total** | **650.2** | **650.2** |
+
+| Water in the burner | kg/t solution |
+| --- | ---: |
+| Vapour arriving with the purge | 64.5 |
+| Formed by burning 8.9 kg of formaldehyde, CH₂O + O₂ → CO₂ + H₂O | 5.3 |
+| **Vapour in the stack gas** | **69.8** |
+
+- **Saturation applies to the purge, not to the stack gas.** It is taken at 40 °C and 110 kPa (**ASSUMED**; vapour
+  pressure 7.38 kPa [18]). The dry purge gas is 49.8 kmol: nitrogen, carbon oxides and formaldehyde.
+- **Water formed in the burner is lost up the stack.** It cannot supply the absorber, so the same 5.3 kg appears in both
+  the make-up and the stack gas. Over the whole process, 368 kg forms from the glycol: 362.7 + 5.3 kg.
 
 **ASSUMED simplifications:**
 
 - No glyoxal is lost after the reactor, and no excess oxygen leaves.
-- All water formed stays in the process. Hydrogen and formaldehyde in the purge form theirs in the burner instead, which
-  raises the make-up. In the silver run below, hydrogen was 0.3% of the reactor gas by weight.
+- All 8.9 kg of formaldehyde leaves with the purge and burns completely. The up to 0.1 kg allowed in the product is
+  ignored.
+- Carbon monoxide is already CO₂ when it reaches the purge. The burner gets its own dry air, just enough for the
+  formaldehyde: 9.5 kg of oxygen and 31.2 kg of nitrogen, both counted in the table. If 47 kg of CO burned there too
+  (see [Off-gas](#off-gas)), its air would also bypass the purge. Purge water, stack water and make-up would each fall
+  by about 4 kg.
+- **No hydrogen forms, so the reference case counts no water from it.** Any hydrogen that did form would burn to water in
+  the burner. Each kilogram would take 8.9 kg of water out of the process and add it to the stack gas, and the make-up
+  would rise to match. In the silver run below, hydrogen was 0.3% of the reactor gas by weight. At the same ratio to
+  glycol, that is about 9 kg of hydrogen and 81 kg of water per tonne of solution, before a small drop in purge water.
+  The amount in a plant with promoter is **OPEN**.
+- Process air is dry.
 - Rinse and regeneration water is not counted. Its amount is **OPEN**.
 
 ### Check against a measured gas analysis
@@ -292,7 +321,7 @@ for glyoxal existed.
 ## Open points
 
 1. Steam use, heat recovery and support fuel per tonne.
-2. Measured by-products and purge gas of a silver plant with promoter and recycle.
+2. Measured by-products and purge gas, including hydrogen, of a silver plant with promoter and recycle.
 3. Water-to-glycol ratio and recycle rate in the plant.
 4. Effect of CO on a silver catalyst.
 5. How the formaldehyde limit of 0.01% is met. The older unit reached only "less than 0.1%" [8, 11:53–54].
