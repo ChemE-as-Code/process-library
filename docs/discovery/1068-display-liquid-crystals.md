@@ -5,14 +5,15 @@
 
 **Recommendation: select one single compound, CAS 208338-50-5, but defer the process folder.** Two open patents
 together give weighed charges from a cyclohexanone to the purified, display-tested compound (1, 2). All of it is laboratory
-work, on 10 to 100 g. We found no source that says which route a plant uses, or how much it makes.
+work, on 10 to 100 g. We found no source that says which route a plant uses, how much it makes, or that the compound is sold at
+display grade.
 
 Three findings matter most:
 
 - **The balance is heavy.** One kilogram of purified product takes 12.6 kg of reagents, before solvents, and 263 L of
   organic solvent in the volumes the patents state (*calculated*).
-- **The best-documented route starts from halon-1202.** The EU lists it as an ozone-depleting substance (5). It uses 2.2 kg per
-  kilogram of product and converts only about half of it.
+- **The best-documented route starts from halon-1202.** The EU lists it as an ozone-depleting substance (5). The recipe charges 2.2 kg
+  per kilogram of product. The isolated intermediate accounts for 54% of that; how much really reacts is **OPEN**.
 - **Purification decides the grade.** The same compound, handled in air, had 17 times lower resistivity in the test mixture (2).
 
 This is a proposed, unreviewed discovery brief, not a design. Maturity is **not assessed** and no process ID is reserved.
@@ -29,7 +30,7 @@ Numbers in parentheses point to the [sources](#sources); "60:15" means column 60
 | Purity | At least 99.9% by gas chromatography, area ratio | **ASSUMED** as the specification; 99.92% was reached (2, 19:44–47) |
 | Electrical test | 2.0 × 10¹² Ω·m for a mixture with 20% of the compound (2, 19:47–67) | One measured result, not a specification |
 | Phase behaviour | Crystal to nematic at 43.5 °C, nematic to isotropic at 103.0 °C (1, 60:51–53) | The same values in a second patent (3, 94:35–37) |
-| Producer's sales specification | Not found | **OPEN** |
+| Commercial saleability | No sales specification, sales volume or commercial supply at this purity established | **OPEN** |
 
 **Feed:** 4-(trans-4-propylcyclohexyl)cyclohexanone, C15H26O, bought in. **Outlet:** the dryer after the last crystallisation.
 
@@ -62,8 +63,8 @@ different feeds, so they do not rank the routes.
 - **The companies disagree.** Merck says older routes like A, and through a thioester as in B, have low reaction rates, unsatisfactory yields and complicated work-up
   (4, 1:46–67). Chisso claims a high yield for A (1, 4:1–8). Both are patent applicants arguing for their own method.
 
-**Industrial scale is OPEN.** The compound has a REACH registration (6), so there is a trade in the EU. We did not find its tonnage,
-a named plant, or a capacity for a single mesogen. The patent owners Chisso, DIC and Merck are not proof of a plant.
+**Industrial scale is OPEN.** PubChem lists the compound as a REACH registered substance (6). That does not show present
+manufacture, sales or display-grade supply, and we did not open the dossier. We did not find a tonnage, a named plant, or a capacity for a single mesogen. The patent owners Chisso, DIC and Merck are not proof of a plant.
 
 ## Boundary
 
@@ -100,15 +101,19 @@ The patent does not name the by-products. Its charge of 2 mol of phosphine per m
 
 ## Yield per step
 
-| Step | Charged | Isolated | Molar yield | Corrected for purity? |
+| Step | Charged | Isolated | Molar yield, gross | Purity information |
 | --- | --- | --- | ---: | --- |
-| 1 | 35 g ketone | 33 g | 81.8% | No, purity not stated |
-| 2 | 10.0 g | 16.2 g | 99.8% | No, purity not stated |
-| 3 | 10.0 g | 7.3 g | 75.5% | No, purity not stated |
-| 4 | 7.3 g | 5.1 g | 69.5% | No, purity not stated |
+| 1 | 35 g ketone | 33 g | 81.8% | Not stated |
+| 2 | 10.0 g | 16.2 g | 99.8% | Not stated |
+| 3 | 10.0 g | 7.3 g | 75.5% | Not stated |
+| 4 | 7.3 g | 5.1 g | 69.5% | Not stated |
 | **1 to 4** | | | **42.8%** | |
-| 5 | 100 g at 99.90% | 82 g at 99.92% | 82.0% | Yes, but by area ratio |
+| 5 | 100 g at 99.90% | 82 g at 99.92% | 82.0% | 99.90% in, 99.92% out, area ratio |
 | **1 to 5** | | | **35.1%** | |
+
+**No yield here is corrected for purity**, and the balance uses these gross values. For step 5, 82 g / 100 g = 82.0%. Applying the two area
+ratios as if they were mass fractions (**ASSUMED**) gives 82 × 0.9992 / (100 × 0.9990) = 82.02%. That would lower the reagent use by
+only 0.02%. Steps 1 to 4 cannot be corrected.
 
 **Joining steps 4 and 5 is ASSUMED.** They come from two companies. Step 5 started from material that was already 99.90% pure, and
 patent 1 does not say how pure its product was. If it was less pure, the real yield is lower or an extra crystallisation is needed.
@@ -128,11 +133,11 @@ follow from the equations above and the isolated yields.
 | Tris(diethylamino)phosphine | 5.233 | Hexaethylphosphoramide, (Et2N)3PO | 1.516 |
 | Bromine | 0.930 | Potassium bromide | 1.032 |
 | 3,4,5-Trifluorophenol | 1.028 | Potassium hydrogen carbonate | 0.868 |
-| Potassium carbonate | 1.578 | Halon-1202 not converted | 1.015 |
-| Hydrogen, stoichiometric | 0.006 | Phosphine not converted | 2.385 |
-| | | Bromine not converted | 0.012 |
-| | | Trifluorophenol not converted | 0.386 |
-| | | Potassium carbonate not converted | 0.379 |
+| Potassium carbonate | 1.578 | Halon-1202, charge not accounted for | 1.015 |
+| Hydrogen, stoichiometric | 0.006 | Phosphine, charge not accounted for | 2.385 |
+| | | Bromine, charge not accounted for | 0.012 |
+| | | Trifluorophenol, charge not accounted for | 0.386 |
+| | | Potassium carbonate, charge not accounted for | 0.379 |
 | | | Organics lost in step 1, as ketone | 0.285 |
 | | | Organics lost in step 2, as feed | 0.003 |
 | | | Organics lost in step 3, as dibromide | 0.586 |
@@ -140,11 +145,13 @@ follow from the equations above and the isolated yields.
 | | | Product lost in step 5 | 0.220 |
 | **Total in** | **12.564** | **Total out** | **12.563** |
 
-The residual of 0.001 kg is rounding. **The balance closes by construction**, because everything not isolated is counted as
-unconverted feed. It does not prove where the losses go:
+The residual of 0.001 kg is rounding. **The balance closes by construction**, because all material not isolated is booked
+as the feed it came from. It does not show what reacted or where the losses go:
 
-- "Not converted" is a stoichiometric excess. In the reactor, excess halon-1202 and phosphine probably react with each other, so the
-  real residues are **OPEN**.
+- "Charge not accounted for" is the charge minus what the isolated product of that step needs by the equations. **It is not a measured
+  residue.** Neither patent reports a conversion or analyses the leftovers, so the actual conversion of every reagent is **OPEN**.
+- For halon-1202, 2.223 − 1.208 = 1.015 kg/kg is not accounted for. It may have formed side products or lost intermediate, or may be left
+  over. The amount that would need recovery or destruction is therefore **OPEN**.
 - Water quenches the phosphine dibromide. Its final form in the waste is **OPEN**.
 - "Organics lost" may be side products, material left on the columns or mother liquor.
 
@@ -210,7 +217,8 @@ ions, and a resistivity limit set by a panel maker, are **OPEN**.
   falls under it. How the proposed EU restriction would treat this use is **OPEN**.
 - **Halon-1202** has an ozone-depletion potential of 1.25 and is in Annex I, Group III, of Regulation (EU) 2024/590. Production, sale and use are
   prohibited (5, Art. 4(1)), with an exemption for feedstock (5, Art. 6(1)). Feedstock must be entirely converted, with insignificant emissions
-  (5, Art. 3(1)). A process with this much excess may not qualify. This needs legal advice.
+  (5, Art. 3(1)). Whether this process qualifies is **OPEN**, because neither
+  the conversion nor the emissions are known.
 - **Solvents and bromine.** The EU classifies 1,2-dichloroethane as able to cause cancer, dimethylformamide as able to damage the unborn child and
   bromine as fatal if inhaled (11).
 - **Phosphorus waste.** Hexaethylphosphoramide and the phosphine have not been checked. They are the largest waste group by mass.
@@ -242,13 +250,14 @@ feed, reactor or purification step.
 2. Is there a matched example of route C for this compound, with the fluoride charge stated?
 3. How pure is the product of step 4, and does one crystallisation reach 99.9%?
 4. How much solvent do the synthesis columns use, and can distillation or crystallisation replace them?
-5. How much solvent, halon-1202 and palladium is recovered?
+5. How much halon-1202 really reacts, what does the rest become, and how much solvent and palladium is recovered?
 6. What are electricity, heating and cooling per kilogram?
 7. Who makes the ketone and the trifluorophenol, and by which route?
-8. What limits do panel makers set for resistivity and for single ions?
+8. Is the compound sold at display grade, by whom and to what specification? What limits do panel makers set for resistivity and for
+   single ions?
 
 **Priority: keep P3 and defer.** The product and its chemistry are clear, but a model would scale up flask data. Its result would depend mainly
-on solvent volumes and recovery rates that nobody has published.
+on solvent volumes and recovery rates that we did not find.
 
 **Next deliverable:** a short source search for questions 1 and 2. If it finds a kilogram-scale recipe, draw a batch block flow diagram with
 solvent recovery. If it does not, close the issue with this brief as the record.
@@ -265,6 +274,8 @@ PBR, PO, KBR, KHC = map(M, ("C12H30Br2N3P", "C12H30N3OP", "KBr", "CHKO3"))
 
 y = [33/OL/(35/KET), 16.2/DB/(10/OL), 7.3/EN/(10/DB), 5.1/P/(7.3/EN)]
 print("yields", y, "1-4", y[0]*y[1]*y[2]*y[3], "1-5", y[0]*y[1]*y[2]*y[3]*.82)
+print("step 5 gross", 82/100, "area-corrected", 82*.9992/(100*.9990))
+print("halon-1202 in isolated step 1 product, share of charge", 33/OL/(49.7/HAL))
 print("moles", 35/KET, 49.7/HAL, 117/PH, 10/OL, 6.3/BR, 10/DB, 4.3/PHE, 6.6/K, 7.3/EN)
 print("route B", .336*.423, "route C", .602*.455)
 
@@ -274,6 +285,7 @@ def balance(rec):                                      # rec: recovery of step 5
     n1, n2, n3, n4 = ol/OL, db/DB, en/EN, crude/P       # kmol made in each step
     i = dict(ketone=35*b1, halon=49.7*b1, phosphine=117*b1, bromine=6.3*b2,
              phenol=4.3*b3, K2CO3=6.6*b3, H2=n4*H2)
+    # below: charge minus the need of the isolated product, not a measured residue
     o = dict(product=1, dibromide=n1*PBR, oxide=n1*PO, KBr=2*n3*KBR, KHCO3=2*n3*KHC,
              halon=i["halon"] - n1*HAL, phosphine=i["phosphine"] - 2*n1*PH,
              bromine=i["bromine"] - n2*BR, phenol=i["phenol"] - n3*PHE, K2CO3=i["K2CO3"] - 2*n3*K,
@@ -305,7 +317,7 @@ the page scans.
 4. [US 6,787,062](https://patents.google.com/patent/US6787062B2/en) (Merck, 7 September 2004), Producing liquid crystals with CF2O bond.
 5. [Regulation (EU) 2024/590](https://eur-lex.europa.eu/eli/reg/2024/590/oj) on substances that deplete the ozone layer, Articles 3, 4 and 6 and
    Annex I. EU law may be reused under Decision 2011/833/EU.
-6. PubChem, [compound 11350229](https://pubchem.ncbi.nlm.nih.gov/compound/11350229): identity, CAS number and a pointer to the ECHA registration
+6. PubChem, [compound 11350229](https://pubchem.ncbi.nlm.nih.gov/compound/11350229): identity, CAS number and its listing as a REACH registered substance
    (EC 606-647-0). ECHA allows reuse with acknowledgement; only this single fact is used. The ECHA dossier was not opened.
 7. Health and Safety Executive (UK), March 2023,
    [Analysis of the most appropriate regulatory management options: annexes, PFAS](https://www.hse.gov.uk/REACH/assets/docs/pfas-rmoa-annexes.pdf), p. 3.
