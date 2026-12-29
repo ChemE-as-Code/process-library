@@ -15,7 +15,7 @@ water together, and none gives the retort energy. If either appears, open an ent
 | --- | --- |
 | **Refined liquid mercury, at least 99.9 wt% Hg, from retorted hazardous waste** | **Selected.** It has a buyer, a documented feed and a gas-cleaning step that can be calculated. 99.9% is the purity after one distillation of primary metal [1, p. 441], **ASSUMED** here for recovered metal |
 | Mercury distilled several times | Later finishing option. Two recyclers advertise 99.9995% [2, 3]. These are company claims without an assay method |
-| Treatment into mercury sulfide for disposal | **Alternative outlet** for the same metal, and the required one for the large EU sources below. It is a waste service, not a product. Kept outside the boundary |
+| Treatment into mercury sulfide for disposal | **Alternative outlet** for the same metal. The large EU sources below must use it or a comparable conversion. It is a waste service, not a product. Kept outside the boundary |
 | Primary mercury from cinnabar | Rejected for a new design: the Minamata Convention does not allow new mines and ends existing ones |
 
 ## Routes, scale and status
@@ -41,27 +41,51 @@ Gold and smelter by-products belong to their host processes.
 
 Read on 2026-12-29. This is a reading of the texts, not legal advice.
 
-| Topic | Minamata Convention [14] | European Union, Regulation 2017/852 as amended to July 2024 [15] | United States |
+| Topic | Minamata Convention [14] | European Union, Regulation 2017/852 consolidated 20 March 2026 [15] | United States |
 | --- | --- | --- | --- |
-| Mining | No new primary mines. Existing ones may run up to 15 years after entry into force for the Party, for restricted uses only (Art. 3(3) and (4)) | Mercury extracted from cinnabar ore in the Union is waste (Art. 11(d)) | None mined as a principal product since 1992 [4]. No federal mining ban was looked for: **OPEN** |
+| Mining | No new primary mines. Existing ones may run up to 15 years after entry into force for the Party, for restricted uses only (Art. 3(3) and (4)) | Mercury extracted from cinnabar ore in the Union is waste (Art. 11(d)) | **Treaty duty, no domestic ban found.** The United States is a Party [34], so Art. 3(3) forbids it to allow a new primary mine. Federal law still regulates such mines instead of banning them, see below |
 | Export | Only with written consent, for an allowed use or interim storage (Art. 3(6)) | Prohibited (Art. 3(1)) | Prohibited since 2013, 15 U.S.C. 2611(c)(1). Narrow essential-use exemption in (c)(4). Five compounds prohibited since 2020, (c)(7) [16] |
 | Import | Non-Party must certify the source (Art. 3(8)) | Prohibited except as waste for disposal, or with written consent for an allowed use (Art. 4(1)) | 25,765 lb of elemental mercury reported for 2024 [13, Table 2] |
-| Recovered mercury | Only for a use allowed to the Party, or for sound disposal (Art. 11(3)(b)). Excess mercury from closed chlor-alkali plants may not be recovered or re-used (Art. 3(5)(b)) | Mercury from chlor-alkali, natural gas cleaning, non-ferrous mining and smelting, and cinnabar is waste and may not be reclaimed (Art. 11) | Retorting is the required treatment for inorganic waste at or above 260 mg/kg Hg, 40 CFR 268.40, code D009 [17] |
-| Disposal | Environmentally sound management (Art. 11(3)(a)) | Conversion to sulfide before permanent storage (Art. 13(3)). The derogation for temporary liquid storage ended on 1 January 2026 (Art. 13(1)), unless extended under Art. 13(2), which was not checked | The Department of Energy must provide long-term storage, 42 U.S.C. 6939f(a) [18]. A storage contract was awarded in November 2024 [4]. Whether it accepts mercury: **OPEN** |
+| Recovered mercury | Only for a use allowed to the Party, or for sound disposal (Art. 11(3)(b)). Excess mercury from closed chlor-alkali plants may not be recovered or re-used (Art. 3(5)(b)) | Mercury from chlor-alkali, natural gas cleaning, non-ferrous mining and smelting, and cinnabar is waste and may not be reclaimed (Art. 11) | Retorting is the required treatment for inorganic waste **at or above** 260 mg/kg total Hg, including residues of retorting itself, 40 CFR 268.40, code D009 [17] |
+| Disposal | Environmentally sound management (Art. 11(3)(a)) | Conversion before permanent disposal, plus solidification for above-ground sites (Art. 13(3)). Temporary storage as a liquid **ended on 1 January 2026** (Art. 13(1)) and was not extended, see below | The Department of Energy must provide long-term storage, 42 U.S.C. 6939f(a) [18]. A storage contract was awarded in November 2024 [4]. Whether it accepts mercury: **OPEN** |
+
+**United States mining, checked on 2026-12-29.**
+
+- **Treaty.** The United States accepted the Convention on 6 November 2013 and is still listed as a Party. The Convention entered into force on 16 August 2017 [34]. Art. 3(3) forbids a Party to allow
+  primary mining that was not under way on its territory at that date [14]. Mercury has not been a principal mine product there since 1992 [4], so any primary mercury mine would be new (our reading).
+- **Federal law.** The mercury provisions read here cover federal sales, export and storage, not mining: 15 U.S.C. 2605(f) and 2611(c) [16], 42 U.S.C. 6939f [18].
+  The general mining law opens valuable mineral deposits on federal land, "except as otherwise provided", and names no exclusion for mercury, 30 U.S.C. 22 and 43 CFR 3830.11 [31].
+- **Rules for mercury mines are still in force.** Discharges from mercury ore mines and mills are limited by 40 CFR 440.40–440.43 (mine drainage: 0.002 mg/L Hg daily maximum, 0.001 mg/L 30-day average) [32].
+  Air emissions of mercury ore processing are limited to 2.3 kg Hg per 24 h, 40 CFR 61.52(a) [33].
+- **Result.** We found no federal statute or rule that itself prohibits primary mercury mining. The bar is the treaty duty. How an agency would apply it to a permit, and state mining law, are **OPEN**.
+  By-product mercury from gold mines is not primary mercury mining and continues [4].
+
+**European Union disposal, checked on 2026-12-29.**
+
+- **Liquid storage is closed.** Landfills may not accept liquid waste, Directive 1999/31/EC Art. 5(3)(a) [35]. Art. 13(1) of the mercury regulation made an exception for temporary storage of liquid mercury waste.
+  Delegated Regulation (EU) 2022/2526 set its end at 1 January 2026 [15].
+- **No extension found.** Art. 13(2) lets the Commission extend the period by up to three years. The consolidated text still shows the 2026 end date. The Publications Office database lists four amending acts,
+  the latest being (EU) 2026/55. Only (EU) 2022/2526 changes Art. 13. The others concern dental amalgam and mercury-added products [15].
+- **What remains allowed.** Holding waste for less than one year before disposal, or as a general rule less than three years before treatment, is not landfill under Directive 1999/31/EC Art. 2(g) [35].
+  Permits for such holding are a national matter and were not checked.
+- **Permanent disposal.** Only converted mercury, kept apart from other waste, in adapted salt mines or equivalent deep hard rock. Above ground it must also be solidified, in a dedicated facility of equivalent safety (Art. 13(3)).
+  Operators keep registers and issue certificates (Art. 14) [15].
+- **Large sources.** Mercury from the four sources in Art. 11 must be disposed of and may not be reclaimed. Conversion means turning the liquid into mercury sulfide or a compound that is
+  at least as stable, no more soluble in water and no more hazardous (Art. 2) [15].
 
 **May the selected product still be sold?**
 
 - **United States: yes, domestically.** EPA counts mercury recovered from waste as a commodity unless its holder has decided to store or discard it
   [13, p. 14], and domestic sales were reported for 2024. Federal agencies may not sell it, 15 U.S.C. 2605(f) [16]. State restrictions are **OPEN**.
 - **European Union: only from other wastes and only for permitted uses.** Mercury from lamps or amalgam is outside the list in Art. 11, but the uses are
-  limited by Arts. 5, 7, 8 and 10. Dental use has been restricted to strict medical need since 1 January 2025 (Art. 10(2a)). Size of the remaining market: **OPEN**.
+  limited by Arts. 5, 7, 8 and 10. Dental use has been restricted to strict medical need since 1 January 2025, and a derogation for some Member States ended on 30 June 2026 (Art. 10(2a)). Size of the remaining market: **OPEN**.
 - **Export from either: no**, apart from the narrow exemption named above.
 
 So the reference site must be in the United States, sell there, and exclude mercury from closed chlor-alkali plants.
 
 ## Boundary and basis
 
-- **Feed:** drummed inorganic hazardous waste above 260 mg/kg Hg (code D009, high-mercury inorganic subcategory [17]), such as filter sludge.
+- **Feed:** drummed inorganic hazardous waste at or above 260 mg/kg total Hg (code D009, high-mercury inorganic subcategory [17]), such as filter sludge.
   Lamps need separate pre-treatment and are excluded.
 - **Mercury content: 44 kg per tonne of waste as received (ASSUMED).** EPA gives about 4.4% for mercuric sulfide sludge from chlor-alkali water treatment,
   mostly water and diatomaceous earth [19, p. 28954]. This sludge is only a **composition proxy**, because no open assay of a merchant D009 mix was found.
@@ -125,7 +149,7 @@ saturated vapour, no droplets, total pressure 101.325 kPa. The concentration on 
 
 No source closes this balance. Three partial views follow.
 
-### A. Laboratory, all outlets measured
+### A. Laboratory, four outlets measured
 
 Arsenic-rich wastewater sludge with 1,755 mg/kg Hg and 47% moisture [10, Table 1]. We read this basis as wet: 989 g holds the 1,735.58 mg charged.
 Per tonne of sludge, *calculated* from [10, Tables 5 and 6]:
@@ -139,35 +163,67 @@ Per tonne of sludge, *calculated* from [10, Tables 5 and 6]:
 | **Not accounted for (open residual)** | **362** | **20.6** | **518** | **29.5** |
 | Feed | 1,755 | 100 | 1,755 | 100 |
 
+The same runs per **1 kg of recovered mercury** (*calculated* from the milligram values in the same tables):
+
+| Outlet | Example 2, g Hg | Example 3, g Hg |
+| --- | ---: | ---: |
+| Recovered metal | 1,000 | 1,000 |
+| Retort residue | 49.9 | 49.0 |
+| Filter dust | 99.6 | 86.4 |
+| Wastewater | 0.96 | 0.78 |
+| Spent carbon | not reported, in the residual | not reported, in the residual |
+| Air | not reported, in the residual | not reported, in the residual |
+| **Open residual, by difference** | **298.8** | **476.0** |
+| Feed | 1,449.3 | 1,612.2 |
+
 Example 3 charged 1,749.84 mg, which is 0.997 kg at the Table 1 assay (*calculated*). Air and carbon were not reported for these runs. A run with 70.58 g of pure mercury
 also lost track of 22.9% and found only 0.02% in the vent gas [10, Example 1], so the gap is probably not vent loss. Holdup in the equipment is possible but not shown.
 **These are not plant recoveries.**
 
 ### B. Screening balance for the reference case
 
-Per **1 t of waste as received**, both outlets set at their limits. *Calculated*, with metal **by difference**:
+**Threshold.** 260 mg/kg is inclusive: inorganic residue at **or above** 260 mg/kg total Hg stays in the high-mercury subcategory and must be retorted again. Only residue **below** 260 mg/kg can leave,
+and it must then meet the leaching standard [17]. The balance therefore uses 250 mg/kg (**ASSUMED**), not 260.
+
+Per **1 t of waste as received**, air at the limit and residue just inside it. *Calculated*, with metal **by difference**:
 
 | Stream | Basis | kg Hg |
 | --- | --- | ---: |
 | Feed | 44 kg/t (**ASSUMED**) | 44.000 |
-| Residue | 750 kg/t (**ASSUMED**) at 260 mg/kg, above which the residue must be retorted again [17] | 0.195 |
+| Residue | 750 kg/t (**ASSUMED**) at 250 mg/kg (**ASSUMED**) | 0.188 |
 | Air | 8,116 m³/t at 23 mg/dscm. 221 m³/h × 6,500 h / 177 t, flow taken as dry (**ASSUMED**) | 0.187 |
 | Wastewater | 206 kg/t (all other mass loss taken as water, **ASSUMED**) at 0.15 mg/L, the D009 wastewater standard [17]. Scrubber water not included | 0.00003 |
 | Spent carbon | Returned to the retort, so no net outlet at steady state (**ASSUMED**). Capture and loading **OPEN** | 0 |
-| **Metal plus everything not identified** | **By difference** | **43.62** |
+| **Metal plus open residual** | **By difference** | **43.63** |
 
-- 43.62 kg is 99.1% of the feed, but it is an **upper case, not a recovery**. It closes by construction and hides sludge, holdup and distillation residue.
-- Per **1 kg of mercury**, on that basis: 22.9 kg of waste, 17.2 kg of residue, 4.5 g Hg to residue and 4.3 g Hg to air.
+43.63 kg is 99.1% of the feed, but it is an **upper case, not a recovery**. It closes by construction and hides filter dust, sludge, holdup and distillation residue.
+To show what may be hidden, the next table splits it with the laboratory recoveries of view A. Using them for a plant is **ASSUMED**, and the split is a scenario, not a prediction.
+
+Per **1 kg of recovered mercury**, *calculated*:
+
+| Stream | Upper case, residual set to zero | 69.0% recovery | 62.0% recovery |
+| --- | ---: | ---: | ---: |
+| Waste treated, kg | 22.9 | 32.9 | 36.7 |
+| Mercury in feed, g | 1,008.6 | 1,449.3 | 1,612.9 |
+| Recovered metal, g Hg | 1,000 | 1,000 | 1,000 |
+| Retort residue, g Hg | 4.30 | 6.18 | 6.87 |
+| Air, g Hg | 4.28 | 6.15 | 6.84 |
+| Wastewater, g Hg | 0.0007 | 0.0010 | 0.0011 |
+| Spent carbon, net, g Hg | 0 (**ASSUMED**) | 0 (**ASSUMED**) | 0 (**ASSUMED**) |
+| **Open residual, by difference, g Hg** | **0 by construction** | **436.9** | **599.2** |
+
+- **The real open residual of a plant is OPEN.** Per tonne of waste the scenarios leave 0, 13.27 and 16.35 kg Hg unidentified. If carbon leaves the site instead of returning, its mercury is part of that residual.
+- Residue mass is 17.2 kg per kg of mercury in the upper case. At the exclusive bound of 260 mg/kg the residue would hold 0.195 kg/t and the metal line would be 43.62 kg/t, so the choice of 250 hardly matters at this grade.
 - The gas volume matters. With the ends of the EPA ranges, 4,869 to 18,936 m³/t, air takes 0.11 to 0.44 kg/t at the same limit. The ends are paired by us (**ASSUMED**).
-- The condenser alone would pass 8,116 × 15.5 mg = 0.126 kg/t to the carbon bed at 21.1 °C.
+- The condenser alone would pass 8,116 × 15.5 mg = 0.126 kg/t to the carbon bed at 21.1 °C, or 2.9 g per kg of mercury in the upper case. That is an internal recycle, not an outlet.
 
 | Feed grade (rest unchanged) | By difference, kg/t | Share of feed |
 | --- | ---: | ---: |
-| 44,000 mg/kg | 43.62 | 99.1% |
-| 5,500 mg/kg | 5.12 | 93.1% |
-| 1,755 mg/kg | 1.37 | 78.2% |
+| 44,000 mg/kg | 43.63 | 99.1% |
+| 5,500 mg/kg | 5.13 | 93.2% |
+| 1,755 mg/kg | 1.38 | 78.7% |
 
-At 260 mg/kg the two losses would exceed the feed, so the limits cannot describe operation at low grade. The plant's service there is waste treatment, not metal.
+At a feed of 260 mg/kg, the lowest grade for which retorting is required, the two losses would exceed the feed, so the limits cannot describe operation at low grade. The plant's service there is waste treatment, not metal.
 
 **Residue check.** A demonstration at Brookhaven treated 3,050 lb of soil and other waste at 650–700 °C under vacuum and left about 2,360 lb. The seven drums ended at 0.41–8.1 mg/kg Hg
 [22, pp. 12–13]. Well below 260 mg/kg is therefore possible for soil. The report gives no mass of recovered metal.
@@ -233,7 +289,7 @@ Atomic masses are from `chemicals` 1.5.2 [25]: Hg 200.59, S 32.065, O 15.9994, N
 - **Workplace limits.** United States: ceiling of 1 mg per 10 m³, that is 0.1 mg/m³, 29 CFR 1910.1000 Table Z-2 [29]. European Union: indicative 0.02 mg/m³ as an 8-hour average for mercury and divalent
   inorganic compounds, with biological monitoring [30]. Meeting a limit does not show that an exposure is harmless.
 - **Scale.** Air saturated at 20 °C holds 14.1 mg/m³ [20, Table 4], about 700 times the European value. Any open mercury surface, including spills and residue unloading, needs enclosure and extraction.
-- **Residues.** Retort residue below 260 mg/kg must also pass 0.20 mg/L in the leaching test, 40 CFR 268.40 [17]. Arsenic, cadmium and lead may remain or carry over: the laboratory sludge blocked a condenser
+- **Residues.** Retort residue at or above 260 mg/kg total Hg must be retorted again. Below 260 mg/kg, D009 residue must meet 0.20 mg/L in the leaching test and the § 268.48 standards, 40 CFR 268.40 [17]. Arsenic, cadmium and lead may remain or carry over: the laboratory sludge blocked a condenser
   with arsenic trioxide [10, Comparative Example].
 - **Not assessed:** worker exposure, releases during upsets, vacuum loss with air ingress, combustible feeds.
 
@@ -245,7 +301,8 @@ Atomic masses are from `chemicals` 1.5.2 [25]: Hg 200.59, S 32.065, O 15.9994, N
 4. Assays of merchant D009 waste, its moisture and the chemical form of its mercury.
 5. Carbon type, loading and replacement, and caustic use.
 6. Assay of the sold metal and the split between sale and disposal.
-7. Names and output of present Chinese mines, and of smelters that sell mercury.
+7. How the treaty duty on new mines is applied in United States permits, and state mining and mercury sales law.
+8. Names and output of present Chinese mines, and of smelters that sell mercury.
 
 **Next step:** request the state air and hazardous waste permit files for the two Bethlehem Apparatus sites (Hellertown and Bethlehem, Pennsylvania). They are the most likely public source for points 1 to 4.
 If they hold a feed assay and fuel use, open a concept-level entry for the vacuum oven, condenser and carbon train. Otherwise keep #1082 parked at P3.
@@ -270,10 +327,10 @@ All accessed on 2026-12-29. Facts and single values only, in our own words. "US 
 | 12 | [40 CFR part 63, subpart IIIII](https://www.ecfr.gov/current/title-40/part-63/subpart-IIIII), text of 1 December 2026 | US work |
 | 13 | EPA, *Inventory of Mercury Supply, Use, and Trade in the United States, 2026 Report* (reporting year 2024), [PDF](https://www.epa.gov/system/files/documents/2026-11/2026-mercury-inventory-report_03.31.2026_final_0.pdf) | US work. Replaces the 2020 report linked in the issue, which was not opened |
 | 14 | *Minamata Convention on Mercury*, text in UK Treaty Command Paper [Cm 9538](https://assets.publishing.service.gov.uk/media/5a81dc8f40f0b623026998eb/Misc_4.2017_Cm_9538_WEB_Minamata.pdf), 2017 | Open Government Licence. Later decisions of the Parties were not checked |
-| 15 | [Regulation (EU) 2017/852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0852-20240730), consolidated text of 30 July 2024, including Regulation (EU) 2024/1849 | EU law, reuse under Decision 2011/833/EU. Later amendments were not checked |
-| 16 | [15 U.S.C. 2611](https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap53-subchapI-sec2611.htm) and [2605](https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap53-subchapI-sec2605.htm), 2023 edition | US work |
+| 15 | [Regulation (EU) 2017/852](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02017R0852-20260320), consolidated text of 20 March 2026, including Delegated Regulations (EU) 2022/2526, 2023/2049 and 2026/55 and Regulation (EU) 2024/1849. List of amending acts from the [Publications Office database](https://publications.europa.eu/webapi/rdf/sparql) | EU law, reuse under Decision 2011/833/EU. Consolidated texts have no legal effect of their own |
+| 16 | [15 U.S.C. 2611](https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap53-subchapI-sec2611.htm) and [2605](https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap53-subchapI-sec2605.htm), 2024 edition | US work |
 | 17 | [40 CFR 268.40](https://www.ecfr.gov/current/title-40/section-268.40) (D009 entries) and [268.42](https://www.ecfr.gov/current/title-40/section-268.42) (RMERC), text of 1 December 2026 | US work |
-| 18 | [42 U.S.C. 6939f](https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap82-subchapIII-sec6939f.htm), 2023 edition | US work |
+| 18 | [42 U.S.C. 6939f](https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap82-subchapIII-sec6939f.htm), 2024 edition | US work |
 | 19 | EPA, advance notice on mercury-bearing wastes, [64 FR 28949](https://www.govinfo.gov/content/pkg/FR-1999-05-28/html/99-13659.htm), 28 May 1999 | US work. The 1989 background document it cites was not read |
 | 20 | Huber ML, Laesecke A, Friend DG, *The Vapor Pressure of Mercury*, [NISTIR 6643](https://www.nist.gov/document/nistir-6643pdf), April 2006 | US work |
 | 21 | [Implementing Decision (EU) 2016/1032](https://eur-lex.europa.eu/eli/dec_impl/2016/1032/oj), BAT 11 and Table 1 | EU law, as 15 |
@@ -286,6 +343,11 @@ All accessed on 2026-12-29. Facts and single values only, in our own words. "US 
 | 28 | Regulation (EC) No 1272/2008, Annex VI entry for mercury as reproduced by [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/23931#section=GHS-Classification) | EU law, as 15. The regulation itself was not opened |
 | 29 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Tables Z-1 and Z-2, text of 1 December 2026 | US work |
 | 30 | [Directive 2009/161/EU](https://eur-lex.europa.eu/eli/dir/2009/161/oj), Annex | EU law, as 15 |
+| 31 | [30 U.S.C. 22](https://www.govinfo.gov/content/pkg/USCODE-2024-title30/html/USCODE-2024-title30-chap2-sec22.htm), 2024 edition, and [43 CFR 3830.11](https://www.ecfr.gov/current/title-43/section-3830.11), text of 1 December 2026 | US work |
+| 32 | [40 CFR part 440, subpart D](https://www.ecfr.gov/current/title-40/part-440/subpart-D), Mercury Ore Subcategory, text of 1 December 2026 | US work |
+| 33 | [40 CFR part 61, subpart E](https://www.ecfr.gov/current/title-40/part-61/subpart-E), §§ 61.50–61.52, text of 1 December 2026 | US work |
+| 34 | United Nations Treaty Collection, [Minamata Convention, chapter XXVII-17](https://treaties.un.org/Pages/ViewDetails.aspx?src=IND&mtdsg_no=XXVII-17&chapter=27&clang=_en), status as at 29 December 2026 | No open licence. Party status and dates only, no calculation uses it |
+| 35 | [Directive 1999/31/EC](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:01999L0031-20240804) on landfill, Arts. 2(g) and 5(3)(a), consolidated text of 4 August 2024 | EU law, as 15 |
 
 **Read and set aside, no values used.** Science Applications International Corporation, *Waste Specific Evaluation of RMERC Treatment Standard*, 1998, a contractor report hosted by
 [EPA](https://archive.epa.gov/epawaste/hazard/web/pdf/rmerc2.pdf). It lists merchant retort sites, but its reuse terms are not stated.
