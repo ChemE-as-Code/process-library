@@ -52,7 +52,7 @@ The DMM and DEM impurities were reported by the German producer, which uses the 
 | Hydrolysis of an ester to the free acid | Batch of 320 lb (145 kg) of DEM in sulfuric acid [7, p. 3 left, lines 18–28]. Over ion-exchange resin: laboratory, 400 g of DMM [2, 6:57–65] | Selected basis for a later free-acid block |
 | Fermentation of glucose by engineered yeast | Pilot: 1,500 L and 9,000 L fermenters, to an intermediate product [8, p. 1] | Watch. A published 7,950 t/a design is a simulation that its authors could not validate [9, §2.1] |
 
-World malonate capacity was put at more than 20,000 t/a, with China at 12,000 t/a [1, pp. 6, 11]. These are estimates for 2000, and the regional figures add up to more than the total. **Current producers, routes and capacities are OPEN.** In the US data, every DEM site row that states an activity reports imports; one small site reports both import and manufacture [6]. The data never name a route.
+World malonate capacity was put at more than 20,000 t/a, with China at 12,000 t/a [1, pp. 6, 11]. These are estimates for 2000; the regional figures add up to 26,600 t/a (*calculated*). **Current producers, routes and capacities are OPEN.** In the US data, every DEM site row that states an activity reports imports; one small site reports both import and manufacture [6]. The data never name a route.
 
 **Reference capacity: 4,000 t/a of DEM (ASSUMED)**, or 500 kg/h over 8,000 h (**ASSUMED**). That is about the whole US volume and half the German capacity above. At the 1949 batch size it would take about 10,500 batches a year, so the reactor needs a scale-up that no source here supports.
 
