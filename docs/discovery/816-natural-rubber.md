@@ -1,10 +1,10 @@
-# Natural rubber: field latex to 60% latex concentrate
+# Natural rubber: collection station to 60% latex concentrate
 
 [Issue #816](https://github.com/ChemE-as-Code/process-library/issues/816) ·
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174) · P2.
 No process ID is reserved. Calculation maturity and review: **not assessed**.
 
-**Recommendation: model centrifuged latex concentrate at 60% dry rubber content (DRC), low-ammonia grade, with skim crepe rubber as co-product.** The inventory comes from three audited factories in Sri Lanka [1]. The scale reference is Thailand, where Sri Trang runs nine latex concentrate plants [2].
+**Recommendation: model centrifuged latex concentrate at 60% dry rubber content (DRC), low-ammonia grade, with skim crepe rubber as co-product.** The boundary starts at the collection station. The factory inventory comes from three audited factories in Sri Lanka [1]; the station's ammonia dose and the split of water from non-rubber solids come from other sources and are marked. The scale reference is Thailand, where Sri Trang runs nine latex concentrate plants [2].
 
 **ASSUMED** marks our own choices, *Calculated* marks results of the script on this page, and **OPEN** marks what we could not source. Numbers in brackets point to the [source register](#source-register).
 
@@ -12,17 +12,21 @@ No process ID is reserved. Calculation maturity and review: **not assessed**.
 
 ## Basis and boundary
 
-- **Functional unit:** 1 t of dry rubber contained in latex concentrate. It is sold as 1,652 kg of liquid, so 652 kg of water and non-rubber solids are carried along and never counted as product.
+- **Functional unit:** 1 t of dry rubber contained in latex concentrate. It is sold as 1,652 kg of liquid, so 652 kg of water, non-rubber solids and ammonia are carried along and never counted as product.
 - **Two bases, never mixed.** "Per t DRC" means per tonne of dry rubber in the concentrate. "As sold" means per tonne of liquid at about 60% DRC. Sources that report as sold are divided by 0.60 here (ASSUMED DRC).
-- **Inside:** reception and bulking of field latex, preservation, magnesium removal and settling, centrifuging, final ammonia adjustment and storage; skim coagulation, milling and air drying; washing.
-- **Outside:** the plantation, tapping, ammonia dosing at collection, and transport to the factory. The gate is field latex as received. Rubber trees need their own agricultural entry, with land use and biogenic carbon. The transport figure is 227 t·km per t DRC [1, Table 1], to be added as a separate activity.
+- **Inside, at the collection station:** reception of fresh latex and its first ammonia dose.
+- **Inside, on the road:** bowser transport from station to factory, 227 t·km per t DRC [1, Table 1], a mean of 62 km (*Calculated*). The source counts transport "to the factory"; that it starts at a station is ASSUMED. The fuel is **OPEN**.
+- **Inside, at the factory:** reception and bulking of field latex, preservation, magnesium removal and settling, centrifuging, final ammonia adjustment and storage; skim coagulation, milling and air drying; washing.
+- **Outside:** the plantation, tapping, any anticoagulant put in the tapping cup, and transport from tree to station. The gate is **fresh latex, without ammonia, as received at the collection station**. Rubber trees need their own agricultural entry, with land use and biogenic carbon.
+- **Two latex streams, two names.** *Fresh latex* enters the station. *Field latex* is the same latex with the station's ammonia in it, as weighed at the factory.
+- **Station power, wash water and latex loss** were not found (**OPEN**). They are set to zero (ASSUMED), so the station adds only ammonia.
 - **Wastewater treatment** is a linked process. The balance stops at raw wastewater.
 
-**Sequence** [1, pp. 2–3]. Ammonia is first added when the latex is collected, before transport. At the factory, bulk the latex with TMTD, zinc oxide, lauric soap and diammonium phosphate (DAP). The DAP precipitates magnesium as a sludge. Centrifuge into concentrate at about 60% DRC and skim latex at 3–6% DRC. Set the ammonia to about 0.2% (low) or 0.7% (high grade). Coagulate the skim with sulfuric acid, press, dry in air and mill to crepe.
+**Sequence** [1, pp. 2–3]. Dose ammonia when the latex is collected, before transport. At the factory, bulk the latex with TMTD, zinc oxide, lauric soap and diammonium phosphate (DAP). The DAP precipitates magnesium as a sludge. Centrifuge into concentrate at about 60% DRC and skim latex at 3–6% DRC. Set the ammonia to about 0.2% (low) or 0.7% (high grade). Coagulate the skim with sulfuric acid, press, dry in air and mill to crepe.
 
 ## Balance per tonne of DRC
 
-All values are the mean of factories A, B and C [1, Table 1] unless marked. That table is headed "1 tonne of concentrated latex", but its product line is 1,000 kg dry, and the text gives 1 t of rubber in concentrate as the unit [1, p. 3]. It is therefore already on our basis.
+The next two tables are the factory step: the mean of factories A, B and C [1, Table 1] unless marked. The collection station follows under [Ammonia](#ammonia-from-the-collection-station-to-the-product). Table 1 of [1] is headed "1 tonne of concentrated latex", but its product line is 1,000 kg dry, and the text gives 1 t of rubber in concentrate as the unit [1, p. 3]. It is therefore already on our basis.
 
 ### Dry rubber
 
@@ -36,14 +40,14 @@ All values are the mean of factories A, B and C [1, Table 1] unless marked. That
 
 So 88.3% of the rubber reaches the concentrate, 9.1% the skim crepe and 2.6% the wastewater (*Calculated*). Each factory also closes to within 0.01 kg. Such a close match suggests that one term was found by difference (our reading), so **this is not independent proof of the loss**.
 
-### Total mass, water included
+### Total mass, factory step
 
 | In | kg/t DRC | Range over factories |
 | --- | ---: | --- |
-| Field latex, wet | 3,648.2 | 3,415–3,974 |
+| Field latex, wet, with the station's ammonia | 3,648.2 | 3,415–3,974 |
 | Process and wash water | 6,977.3 | 5,763–8,523 |
 | Sulfuric acid, for skim only | 20.2 | 16.0–24.7 |
-| Ammonia | 6.3 | 2.1 and 10.5; factory C gave no figure |
+| Ammonia dosed at the factory | 6.3 | 2.1 and 10.5; factory C gave no figure |
 | DAP | 5.1 | 3.1–6.9 |
 | Lauric acid | 0.9 | 0.3–1.2 |
 | TMTD | 0.4 | 0.2–0.7 |
@@ -64,17 +68,69 @@ So 88.3% of the rubber reaches the concentrate, 9.1% the skim crepe and 2.6% the
 - **Acid** is counted as 100% H₂SO₄ (ASSUMED).
 - **No other coagulant is used.** Formic acid belongs to the sheet route below.
 
-### Water and non-rubber solids
+### Ammonia from the collection station to the product
 
-The sources do not split water from dissolved non-rubber solids (proteins, sugars, salts). Both are one lump here; the split is **OPEN**.
+Source [1] says ammonia is added at collection but gives no dose, and does not say whether its ammonia line covers it [1, pp. 2, 5]. The boundary there is the factory plus transport [1, p. 3]. We therefore keep two lines.
 
-| Step (*Calculated*) | kg/t DRC |
-| --- | ---: |
-| Lump entering with field latex | 2,516 |
-| Lump leaving in concentrate | 652 |
-| Skim latex: field latex less concentrate and sludge | 1,984 |
-| Skim serum: skim latex less crepe, plus acid | 1,901 |
-| Remaining wastewater, mainly washing | 6,934 |
+| Ammonia, as 100% NH₃ (ASSUMED) | kg/t DRC | Basis |
+| --- | ---: | --- |
+| Dosed at the collection station | **7.3** | 0.2% of field latex: ASSUMED, the middle of the 0.1–0.3% customary at field stations [11] |
+| Dosed at the factory | **6.3** | [1, Table 1], read as factory dosing only (ASSUMED) |
+| **Total into the boundary** | **13.6** | *Calculated* |
+| Out in concentrate | 3.3 | 0.2% of 1,652 kg, low-ammonia grade |
+| Out in wastewater, sludge salts and air | 10.3 | By difference; the split is **OPEN** |
+
+**Three rules prevent double counting:**
+
+1. **Mass.** The 3,648.2 kg weighed at the factory already contain the station's ammonia. Fresh latex at the gate is therefore 3,648.2 − 7.3 = **3,640.9 kg**, and the factory table does not list the 7.3 kg again.
+2. **Purchase.** Each kilogram is bought once: 7.3 kg at the station and 6.3 kg at the factory. A model that starts from field latex with an ammonia burden must drop the station line.
+3. **Reported dose.** If a plant's figure turns out to include collection, use that figure as the total and do not add the station line.
+
+**Is the reported dose factory-only?** The evidence is mixed. Factory A's 2.1 kg is 0.06% of its field latex. That is below the customary station dose and below the 3.3 kg in its own concentrate, so it can hardly include collection. Factory B's 10.5 kg is 0.31%, close to the 0.30% that one trial reached with field and factory dosing together [12, Example II], so it may include it.
+
+| Case (*Calculated*) | Station | Factory | Total, kg/t DRC |
+| --- | ---: | ---: | ---: |
+| Reported dose already includes collection | within the total | within the total | 6.3 |
+| Station dose 0.1% | 3.6 | 6.3 | 9.9 |
+| **Base: station dose 0.2%** | **7.3** | **6.3** | **13.6** |
+| Station dose 0.3% | 10.9 | 6.3 | 17.2 |
+
+A review gives a much lower short-term field dose of 0.01–0.05% [16, p. 215]. At 0.05% the total is 8.1 kg, inside this range. If the station doses a solution, its water is also part of the 3,648.2 kg, and fresh latex falls by the same amount.
+
+### Water balance, separate from non-rubber solids
+
+| Composition used | Value | Basis |
+| --- | ---: | --- |
+| Non-rubber solids in fresh latex | 3.54% | Total solids less DRC, mean of four Thai clones, range 2.65–4.42% [13, Table 3]. Using it for Sri Lankan latex of 31% DRC is ASSUMED; the clones had 24–42% |
+| Non-rubber solids in concentrate | 1.45% | ASSUMED, the middle of the typical 1.2–1.7% for the low-ammonia grade [14] |
+| Skim crepe and sludge | no water | ASSUMED; the moisture of both is **OPEN** |
+| Water | the rest | By difference |
+
+"Non-rubber solids" below also holds the added chemicals: 20.2 kg of acid and 6.7 kg of DAP, lauric acid, TMTD and zinc oxide. "Dry rubber" is what DRC measures, so it keeps the proteins that coagulate with the rubber.
+
+| Stream, kg/t DRC (*Calculated*) | Dry rubber | Water | Non-rubber solids | Ammonia | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| In: fresh latex at the station | 1,132.2 | 2,379.8 | 128.9 | 0 | 3,640.9 |
+| In: ammonia at the station | 0 | 0 | 0 | 7.3 | 7.3 |
+| In: ammonia at the factory | 0 | 0 | 0 | 6.3 | 6.3 |
+| In: other chemicals | 0 | 0 | 26.9 | 0 | 26.9 |
+| In: process and wash water | 0 | 6,977.3 | 0 | 0 | 6,977.3 |
+| **Total in** | **1,132.2** | **9,357.0** | **155.8** | **13.6** | **10,658.6** |
+| Out: concentrate | 1,000.0 | 625.2 | 24.0 | 3.3 | 1,652.5 |
+| Out: skim crepe rubber | 103.1 | 0 | 0 | 0 | 103.1 |
+| Out: sludge | 0 | 0 | 11.8 | 0 | 11.8 |
+| Out: water vapour | 0 | 63.0 | 0 | 0 | 63.0 |
+| Out: wastewater | 29.2 | 8,675.4 | 120.0 | 10.3 | 8,834.9 |
+| **Total out** | **1,132.2** | **9,363.6** | **155.8** | **13.6** | **10,665.2** |
+| **Residual, in − out** | **0.0** | **−6.6** | **0** | **0** | **−6.6** |
+
+- **Water closes to −6.6 kg, or −0.07% of the water input.** The factories give −11.1 (A), −8.8 (B) and −6.1 kg (C, without its missing ammonia dose).
+- **This is not an independent check of the split.** Solids and ammonia in the wastewater are found by difference, so all of the total residual falls on water. How [1] obtained its wastewater mass is not stated.
+- **Where the water goes.** Of the 2,380 kg in fresh latex, 625 kg leave in the concentrate and 1,755 kg in the skim latex. After 63 kg of vapour (ASSUMED to come from the crepe), 1,692 kg stay in the serum. With 6,977 kg of process water this predicts 8,669 kg of water in the wastewater, against 8,675 kg from the reported stream.
+- **Effect of the range.** With 2.65% or 4.42% solids in fresh latex, its water is 2,412 or 2,348 kg. The water total moves by only 0.35% and the residual does not move.
+- **Independent test: serum solids.** The split puts 120 kg of solids into about 1.9 m³ of serum, or 63 g/L. Measured serum has 41–50 g/L [15, Table 2.1]. The low case gives 46 g/L and the high case 80 g/L. The true solids content is thus probably near the low end; a paired measurement of field latex should replace the mean.
+
+**Volumes for the effluent section** (*Calculated*). Skim latex is field latex less concentrate and sludge: 1,984 kg. Serum is skim latex less crepe, plus acid: 1,901 kg. These neglect 13 kg of other additives and the 63 kg of vapour. The remaining wastewater, mainly from washing, is 6,934 kg.
 
 The skim latex then holds 5.2% rubber if only the recovered crepe is counted, and 6.7% if all lost rubber is added. The factories report 3–6% [1, p. 3]. This supports their statement that the loss arises mainly in washing [1, p. 7].
 
@@ -83,7 +139,7 @@ The skim latex then holds 5.2% rubber if only the recovered crepe is counted, an
 | Per t DRC | This balance [1] | Three Thai factories [3], ÷ 0.60 | Literature model [4], ÷ 0.60 |
 | --- | ---: | ---: | ---: |
 | Field latex, kg | 3,648 | 3,476 | 3,617 at 35% DRC |
-| Ammonia, kg | 6.3 | 25.7 | 7.2 |
+| Ammonia, kg | 6.3 factory; 13.6 with the station | 25.7 | 7.2 |
 | TMTD, kg | 0.39 | 0.98 | 0.47 |
 | DAP, kg | 5.1 | 3.0 | 3.6 |
 | Sulfuric acid, kg | 20.2 | not listed | 7.2 |
@@ -91,7 +147,7 @@ The skim latex then holds 5.2% rubber if only the recovered crepe is counted, an
 | Electricity, kWh | 104 | 92 | 156 |
 
 - **Ammonia depends on the grade.** Low-ammonia concentrate holds 3.3 kg of NH₃ and high-ammonia concentrate 11.6 kg (*Calculated*). The Thai set includes high-ammonia latex [3, pp. 1650–1651], so do not average the two.
-- **Factory A's dose looks incomplete.** Its 2.1 kg is less than the 3.3 kg that low-ammonia concentrate contains. Some ammonia is added at collection [1, p. 2]; whether the reported dose includes it is **OPEN**. Start the first model at 6.3 kg and test 3–11 kg.
+- **Whether [3] and [4] include the station dose is OPEN**, so neither tests our total. Start the first model at 13.6 kg and test 6.3–17.2 kg.
 - **The literature model does not close.** It takes in 760 kg of rubber per tonne as sold and lets out 656 kg, a gap of 14% (*Calculated*). Use it as a check, not as a base.
 - **The Thai field latex** would need 32.6% DRC to supply the same rubber, inside the 30–35% range that source gives [3, p. 1644].
 
@@ -121,7 +177,7 @@ The skim latex then holds 5.2% rubber if only the recovered crepe is counted, an
 - **Sulfate check.** The acid alone supplies 19.8 kg of sulfate, or 10,400 mg/L in the serum. The Thai analysis gives 11,367 mg/L. Dose, volume and analysis agree within 10%. That analysis is of laboratory-coagulated skim, not a plant sample [6, p. 69].
 - **Wash water is not included.** The 29 kg of lost rubber would add up to 96 kg of COD if fully oxidised (*Calculated*). Traps recover much of it for a lower crepe grade [1, p. 7]; the fraction is **OPEN**.
 - **Do not use the 1.28 kg of COD in [1, Table 2] as the raw load.** It belongs to an emission inventory that includes background processes.
-- **Nitrogen has an open source term.** Ammonia and DAP bring in 6.3 kg of N, and low-ammonia concentrate takes out 2.7 kg. The serum holds 10–13 kg. Latex protein and ammonia added before the gate must supply the rest. Their split is **OPEN**.
+- **Nitrogen now nearly closes.** Ammonia from both dosing points and DAP bring in 12.3 kg of N, and low-ammonia concentrate takes out 2.7 kg. The remaining 9.5 kg compares with 10–13 kg in the serum. Latex protein must supply the rest, and more if ammonia is lost to air; both are **OPEN**.
 - **Treatment duty.** Thai limits quoted in [6, Table 2] are 120 mg/L COD, 20 mg/L BOD and 100 mg/L TKN. Met in 8.8 m³, they allow 1.1, 0.18 and 0.88 kg per t DRC. Even the lower raw loads then need removals of 98%, 99% and 91%. Check the limits in force before design.
 - **Treatment sludge.** Activated sludge plants at Thai factories make 28 kg of dewatered sludge per tonne of concentrate [8, p. 55], about 47 kg per t DRC. It averages 88.5% moisture and 3% zinc in dry matter [8, pp. 51, 55].
 
@@ -137,6 +193,7 @@ The skim latex then holds 5.2% rubber if only the recovered crepe is counted, an
 | --- | ---: |
 | Field latex | 44,200 t/a, or 147 t/d |
 | Separators at 500 L/h | 15 running, plus spares for cleaning |
+| Ammonia, station and factory | 164 t/a |
 | Skim crepe rubber | 1,250 t/a |
 | Electricity | 1,260 MWh/a |
 | Raw wastewater | 356 m³/d |
@@ -163,7 +220,7 @@ Skim is made in the centrifuge, together with the concentrate. Its later steps c
 
 | Step | Proposal |
 | --- | --- |
-| Reception, preservation, centrifuging | Mass of **dry rubber**: 90.7% concentrate, 9.3% skim crepe |
+| Collection station and its ammonia, transport, reception, preservation, centrifuging | Mass of **dry rubber**: 90.7% concentrate, 9.3% skim crepe |
 | Skim coagulation, milling, drying; acid; serum treatment | Subdivide and give to skim crepe where data allow |
 | Final ammonia dose and storage | Concentrate only |
 
@@ -175,7 +232,7 @@ Skim is made in the centrifuge, together with the concentrate. Its later steps c
 
 | Flow | Entry | Note |
 | --- | --- | --- |
-| Ammonia | `ammonia-1`, or `ammonium-hydroxide-1` | Check whether the plant doses gas or solution |
+| Ammonia | `ammonia-1`, or `ammonium-hydroxide-1` | Two separate inputs, station and factory. Check whether each doses gas or solution |
 | Sulfuric acid | `sulfuric-acid-1` | Skim coagulation |
 | DAP | `diammonium-phosphate-1`, `diammonium-hydrogen-phosphate` | Fertiliser grade; purity need **OPEN** |
 | Lauric acid | `lauric-acid` | Registry entry only |
@@ -183,7 +240,7 @@ Skim is made in the centrifuge, together with the concentrate. Its later steps c
 | Formic acid | `formic-acid-1` | Smoked sheet variant only |
 | Wastewater | `utility-wwtp`, `high-cod-wastewater` | High sulfate can give hydrogen sulfide in anaerobic stages |
 
-The registry has no TMTD, zinc oxide or natural rubber. Proposed slugs are `tetramethylthiuram-disulfide`, `zinc-oxide`, `natural-rubber-field-latex`, `natural-rubber-latex-concentrate` (grades `la` and `ha`) and `skim-crepe-rubber`. This brief adds none.
+The registry has no TMTD, zinc oxide or natural rubber. Proposed slugs are `tetramethylthiuram-disulfide`, `zinc-oxide`, `natural-rubber-field-latex` (fresh, without ammonia), `natural-rubber-latex-concentrate` (grades `la` and `ha`) and `skim-crepe-rubber`. This brief adds none.
 
 **Related issues:** #1345 (industrial latex), #1381 (synthetic polyisoprene), #1231 (rubber compounding), #809 (synthetic rubbers).
 
@@ -191,7 +248,7 @@ The registry has no TMTD, zinc oxide or natural rubber. Proposed slugs are `tetr
 
 **Not assessed.** Points for the later study:
 
-- **Ammonia** is released from field latex, storage tanks and skim before coagulation. No measured emission was found (**OPEN**).
+- **Ammonia** is handled at the collection station as well as the factory, and is released from field latex, storage tanks and skim before coagulation. No measured emission was found (**OPEN**).
 - **Hydrogen sulfide** can form where sulfate-rich serum turns anaerobic. Anaerobic treatment raised sulfide from 14 to 235 mg/L in one study [7, Table 1].
 - **TMTD** can form nitrosamines that stay in rubber products [4, p. 967]. TMTD-free preservation is a grade variant.
 - **Centrifuges** run at 7,300 rpm [5] and are opened by hand for cleaning.
@@ -202,15 +259,17 @@ The registry has no TMTD, zinc oxide or natural rubber. Proposed slugs are `tetr
 | Missing | Why it matters |
 | --- | --- |
 | Metered wastewater flow and strength at one factory | The COD, BOD and nitrogen loads combine three sources |
-| Ammonia by dosing point, and ammonia lost to air | The two reported doses differ by a factor of five |
-| Water and non-rubber solids in field latex and skim | Needed for a real water balance and for nitrogen |
+| Measured ammonia dose at the station, and whether the reported factory dose includes it | The total ranges from 6.3 to 17.2 kg per t DRC |
+| Ammonia lost to air | 10.3 kg per t DRC leave by an unknown split |
+| Power, wash water and latex loss at the station; bowser fuel | Set to zero or left out here |
+| Total solids and DRC of the same field latex, skim and sludge | The water split rests on Thai clones and on ASSUMED values |
 | Independent measurement of lost rubber | The balance closes too well to test it |
 | Rubber recovered in the traps | Up to 96 kg of COD per t DRC depends on it |
 | Why power differs fourfold between factories | It dominates several impact categories [1, p. 7] |
 | ISO 2004 limits | The current text was not read |
 | Plant energy data for block rubber | Needed before comparing concentrate with dry rubber |
 
-**Next deliverable:** a block flow diagram and a stream table with separate rubber, water, non-rubber and ammonia columns. A person should first confirm the low-ammonia grade and the treatment of skim serum.
+**Next deliverable:** a block flow diagram and a stream table that carries the four columns above through each step. A person should first confirm the low-ammonia grade and the treatment of skim serum.
 
 <details>
 <summary>Script for the calculated values</summary>
@@ -263,13 +322,42 @@ print("dry t/a", dry, "field t/a", dry*m["field_wet"]/1000, "field t/d /300", dr
 # Allocation, smoked sheet
 print("mass share dry, as sold", 1000/(1000 + m["skim"]), m["cl_wet"]/(m["cl_wet"] + m["skim"]), "price ratio as sold, dry", 5.29/4.24, 4.24/0.6/5.29, "economic", m["cl_wet"]*4.24/(m["cl_wet"]*4.24 + m["skim"]*5.29))
 print("firewood GJ/t", .55*15, 1.51*15)
+# Collection station, ammonia ledger and water split
+LATEX_NRS = (2.65, 3.54, 4.42)      # % total solids less dry rubber: low, mean, high of four clones [13]
+def split(g, nrs=3.54, dose=0.2, inclusive=False):
+    field, cl = g("field_wet"), g("cl_wet")
+    nh3_c = field*dose/100                                   # already inside the field latex weighed at the factory
+    nh3_f = g("nh3") - (nh3_c if inclusive else 0)           # inclusive: reported dose covers collection too
+    fresh = field - nh3_c
+    solids = fresh*nrs/100
+    w_field = fresh - g("field_dry") - solids
+    chem = sum(g(k) for k in ("dahp", "lauric", "tmtd", "zno", "acid"))
+    cl_nrs, cl_nh3 = cl*0.0145, cl*0.002
+    w_cl = cl - 1000 - cl_nrs - cl_nh3
+    ww_nrs = solids + chem - cl_nrs - g("sludge")
+    ww_nh3 = nh3_c + nh3_f - cl_nh3
+    w_ww = g("ww") - g("loss") - ww_nrs - ww_nh3             # water in the reported wastewater
+    w_in = w_field + g("water")
+    w_skim = w_field - w_cl
+    serum = field - cl - g("sludge") - g("skim") + g("acid")
+    return dict(fresh=fresh, nh3_c=nh3_c, nh3_f=nh3_f, nh3=nh3_c + nh3_f, solids=solids, w_field=w_field, chem=chem, cl_nrs=cl_nrs,
+                cl_nh3=cl_nh3, w_cl=w_cl, ww_nrs=ww_nrs, ww_nh3=ww_nh3, w_ww=w_ww, w_in=w_in, w_out=w_cl + g("vapour") + w_ww,
+                w_res=w_in - w_cl - g("vapour") - w_ww, w_skim=w_skim, w_serum=w_skim - g("vapour"), serum_TS=ww_nrs/serum*1000)
+for x in LATEX_NRS:
+    print("latex solids %", x, {k: round(v, 1) for k, v in split(m.get, x).items()})
+for n in range(3):
+    s = split(lambda k: D[k][n] or 0); print("ABC"[n], "water in, out, residual", round(s["w_in"], 1), round(s["w_out"], 1), round(s["w_res"], 1), "NH3 % of field latex", 100*(D["nh3"][n] or 0)/D["field_wet"][n])
+for d in (0.05, 0.1, 0.2, 0.3):
+    s = split(m.get, dose=d); print("dose %", d, "collection", round(s["nh3_c"], 2), "total", round(s["nh3"], 2))
+s = split(m.get); n_nh3 = s["nh3"]*14.007/17.031; n_dap = m["dahp"]*2*14.007/132.06
+print("N in with collection", n_nh3 + n_dap, "less concentrate", n_nh3 + n_dap - s["cl_nh3"]*14.007/17.031, "NH3 t/a", dry*s["nh3"]/1000, "km", 226.97/m["field_wet"]*1000)
 ```
 
 </details>
 
 ## Source register
 
-Read on 2026-12-28, in the parts named. Facts are restated in our own words; no figure or text is copied.
+Sources 1–10 were read on 2026-12-28 and 11–16 on 2026-12-29, in the parts named. Facts are restated in our own words; no figure or text is copied.
 
 | No. | Source | Used | Reuse |
 | --- | --- | --- | --- |
@@ -283,5 +371,11 @@ Read on 2026-12-28, in the parts named. Facts are restated in our own words; no 
 | 8 | Wanseng, Danteravanich and Chevakidagarn, [Excess sludge of concentrated latex factories](https://doi.org/10.14456/ennrj.2017.12), Environ. Nat. Resour. J. 15 (2017) 51–61 | Pages 51, 53–55 | No open licence found in the PDF; facts only |
 | 9 | Sri Trang, [Latex product page](https://www.sritranggroup.com/en/business/natural-rubber/latex) | Grades and DRC | Copyright; facts only |
 | 10 | Sangkarat (2005), [Resource management of smoked sheet cooperatives](https://kb.psu.ac.th/psukb/bitstream/2553/3439/12/275660_ab.pdf), thesis, Prince of Songkla University | English abstract, PDF pages 3–4; full thesis not read | No open licence found; facts only |
+| 11 | Ten Broeck (Goodyear), [US patent 2,888,505](https://patents.google.com/patent/US2888505A/en) (1959) | Description: customary ammonia dose at field collection stations. Old, but the only station figure found | Patent text; facts only |
+| 12 | Sekaran and Morris, [US patent 2,932,678](https://patents.google.com/patent/US2932678A/en) (1960) | Example II: field latex dosed in field and factory | Patent text; facts only |
+| 13 | Lehman et al., [Influence of non-rubber components](https://doi.org/10.3390/polym14091759), Polymers 14 (2022) 1759 | Table 3: total solids and DRC of four clones | CC BY 4.0. Differences and mean calculated by us |
+| 14 | Interlabshop, [LATZ data sheet](https://www.labshop.nl/wp-content/uploads/2019/06/O7720-Latex-Melk-TDS.pdf), version 08 (2020) | Page 1: non-rubber solids. Distributor data | Copyright; facts only |
+| 15 | Sama (2015), [Two-stage co-digestion of skim latex serum](https://www.oas.psu.ac.th/book/048/files/basic-html/page26.html), thesis, Prince of Songkla University | Table 2.1, total solids, which it takes from two 2014 papers | No open licence found; facts only |
+| 16 | Adhikari et al., [Preservatives for natural rubber latex](https://ikm.org.my/publications/malaysian-journal-of-chemistry/xcesfile.php?abs=J0044-14b361a), Malays. J. Chem. 25(3) (2023) 212–220 | Short-term field dose | No open licence found in the PDF; facts only |
 
 **Not read.** [Ullmann, Rubber, 2. Natural](https://doi.org/10.1002/14356007.a23_225) is a licensed pointer only; no value comes from it. ISO 2004, the supplementary tables of [1], and FAO production statistics were not read. US patent 2,626,969, listed in #816, was not used.
