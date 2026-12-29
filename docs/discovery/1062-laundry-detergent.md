@@ -70,7 +70,7 @@
 | Same | Patent example (2, col. 8 l. 56) | 1,640 kg/h slurry, so 1.3 t/h tower powder and 2.2 t/h finished powder (*calculated*) | Test. Site not named |
 | **Liquid blending and filling** | P&G Amiens, France (4, slides 9–10) | Tonnage **OPEN** | Reported 2013. The site was moving its powders elsewhere and planned to take down part of the old tower |
 | **Agglomeration in a mixer, then fluidised bed** | Patent example (6, col. 10 l. 58–67, col. 11 l. 1–17) | 2,800 kg/h fed to one commercial mixer. Agglomerates of 750 g/l | Test. Industrial use **OPEN** |
-| **Tablet pressing** | Dalli-De Klok, Heerde, the Netherlands (17) | Nearly 45,000 t/a, **laundry and dishwasher tablets combined** | Nameplate capacity, on the company page archived 14 August 2024. The live page of 29 December 2026 still names both products but gives no tonnage. Actual output and the laundry share are **OPEN** |
+| **Tablet pressing** | Dalli-De Klok, Heerde, the Netherlands (17) | Nearly 45,000 t/a, **laundry and dishwasher tablets combined** | Nameplate capacity, on the company page archived 14 August 2024. The live page of 29 December 2026 still names tablets for dishwashers and washing machines, but gives no tonnage. Actual output and the laundry share are **OPEN** |
 
 **Why spray drying:** it is the only route here with a named plant, a closed recipe and measured dryer data together. **Against it:** agglomeration needs less water, and the US lost half of its detergent towers between 1970 and about 1993 (7, section 6.8.1.2).
 
