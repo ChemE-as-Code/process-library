@@ -7,7 +7,7 @@ This is an unreviewed brief. It reserves no process ID. Calculation maturity and
 Four findings shape the model:
 
 - **1 t of refined oil takes about 1,040 kg of crude, non-degummed oil** (*calculated* from a refining loss measured at a 600 t/d plant [1]).
-- **About 79% of that loss is not neutral oil.** Phospholipids and free fatty acids explain 2.8 of the 3.5 points of loss (*calculated*). The feed analysis therefore matters more than the separator.
+- **About 79% of that loss is not neutral oil.** Phospholipids and free fatty acids explain 2.8 of the 3.5 points of loss (*calculated*). This is for the American oil. For the poorest feed in [1], from Uruguay, the share is 56%. The model needs the feed analysis, not one fixed loss.
 - **Deodorising needs about 0.49 GJ of heat per tonne** with 75% heat recovery (*calculated*, screening). Most of it is steam for the vacuum system, not heat for the oil.
 - **The library's open activity for refined soybean oil probably leaves deodorising out.** Its whole steam use is 215 MJ/t [2]. An EU reference document gives 420–1,120 MJ/t for the steam of deodorising alone [3]. See the energy section.
 
