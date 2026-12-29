@@ -52,8 +52,9 @@ reference balance. The Louisville cover alone does not establish gas disposition
 All masses below are calculated in kg unless marked otherwise. Use **ASSUMED**
 rounded atomic masses Ca 40, C 12 and O 16 kg/kmol. Treat the furnace tonne
 as a dispatched tonne (**ASSUMED** no sizing loss). For a transparent limiting
-case, assign the non-carbide part of the product to 150 kg CaO and 50 kg
-inert matter (**ASSUMED**). Treat non-CaO lime and non-fixed coke mass as
+case, assign the non-carbide part of the product to 102 kg CaO and all 98 kg
+of inerts (**ASSUMED**), consistent with [C] stating that charge impurities
+remain in the product. Treat non-CaO lime and non-fixed coke mass as
 Ca- and C-free inerts and paste as pure carbon (**ASSUMED**).
 
 - [A], Table 2, gives 1,450 kg combined charge. **ASSUMED** split using
@@ -64,13 +65,13 @@ Ca- and C-free inerts and paste as pure carbon (**ASSUMED**).
 - CaO + 3 C → CaC₂ + CO [C]. At 80% assay, 1,000 × 0.80 / 64 = 12.5 kmol
   carbide consumes 700 kg CaO and 450 kg C, producing 800 kg CaC₂ and
   350 kg CO.
-- Unassigned material is 912 − 700 − 150 = 62 kg CaO equivalent,
-  440 + 17 − 450 = 7 kg C and 98 − 50 = 48 kg inerts. **Residual before
+- Unassigned material is 912 − 700 − 102 = 110 kg CaO equivalent
+  and 440 + 17 − 450 = 7 kg C. **Residual before
   assignment is 117 kg/t**. This is a bookkeeping stream, not a measured dust rate.
 
 | Check | Input | Product + gas + unassigned | Difference |
 | --- | ---: | ---: | ---: |
-| Ca | 912 × 40/56 = 651.43 | 500 + 150 × 40/56 + 0 + 62 × 40/56 = 651.43 | 0 |
+| Ca | 912 × 40/56 = 651.43 | 500 + 102 × 40/56 + 0 + 110 × 40/56 = 651.43 | 0 |
 | C | 440 + 17 = 457 | 300 + 150 + 7 = 457 | 0 |
 | Total | 950 + 500 + 17 = 1,467 | 1,000 + 350 + 117 = 1,467 | 0 |
 
@@ -80,15 +81,22 @@ and measure gas composition and solids before assigning the discrepancy.
 
 ## Comparison with Tier 0
 
-Calculated per tonne from [D]'s per-kg inputs. Electricity covers the furnace
+Tier 0 values are scaled to one tonne from [D]'s per-kg inputs.
+EPA [C] reports approximate lime and coke inputs alongside the paste range.
+Together they total 1,674 kg/t, 224 kg/t above [A]'s 1,450 kg/t charge.
+EPA coke use is about 37% above the 500 kg/t used here. The reason for
+the difference remains open. The 950/500 kg split lacks independent support
+and leaves only a 7 kg/t carbon surplus even with paste included.
+
+Electricity covers the furnace
 only here. Auxiliary loads and grid losses remain open.
 
-| Input | This screen | Tier 0 | Reason for difference |
-| --- | ---: | ---: | --- |
-| Lime, kg | 950 | 950 | Matched by construction. The estimate targets 94% CaO and substitutes 93.6% quicklime from `lime-1`. At 96% the screen supplies 19 kg more CaO than the target. |
-| Coke, kg | 500 | 550 | Holding lime fixed leaves 50 kg less coke in [A]'s total charge. Tier 0 specifies dry coke with 10% ash but uses an as-fired proxy. Ash alone cannot establish fixed C. |
-| Paste, kg | 17 | 20 | Opposite ends of [C]'s range. Actual electrode consumption is unresolved. |
-| Electricity, kWh | 3,000 | 3,150 | [A], Table 2, typical furnace duty is 150 below the estimate's midpoint of 3,000–3,300. |
+| Input | This screen | Tier 0 | EPA [C] | Reason for difference |
+| --- | ---: | ---: | ---: | --- |
+| Lime, kg | 950 | 950 | 991 | Matched by construction. The estimate targets 94% CaO and substitutes 93.6% quicklime from `lime-1`. At 96% the screen supplies 19 kg more CaO than the target. |
+| Coke, kg | 500 | 550 | 683 | Holding lime fixed leaves 50 kg less coke in [A]'s total charge. Tier 0 specifies dry coke with 10% ash but uses an as-fired proxy. Ash alone cannot establish fixed C. |
+| Paste, kg | 17 | 20 | 17–20 | Opposite ends of [C]'s range. Actual electrode consumption is unresolved. |
+| Electricity, kWh | 3,000 | 3,150 | — | [A], Table 2, typical furnace duty is 150 below the estimate's midpoint of 3,000–3,300. |
 
 ## Evidence still needed
 
@@ -110,12 +118,14 @@ database values were extracted.
 
 - **[A]** [McCaffrey et al., furnace scale-up](https://pyro.co.za/InfaconXIV/158-McCaffrey.pdf).
   Introduction and Louisville operating description for deployment, feed,
-  tapping and assay. Table 2 and preceding discussion for calculated furnace
-  cases, power and feed quality.
+  tapping and assay. The text calls the balance table Table 2. On printed
+  p. 161 it is captioned “Table 9: Mass and Energy Balances”. See that table
+  and the preceding discussion for calculated furnace cases, power and feed quality.
 - **[B]** [IIGAS, calcium carbide](https://iigas.com/products/calcium-carbide/).
   Gas yield by size for acetylene service. Supplier summary only, no standard consulted.
 - **[C]** [US EPA, AP-42 fourth edition, §8.4.1](https://www.epa.gov/system/files/documents/2024-04/ap42_4thed_orig.pdf#page=669).
-  General reaction, electrode range and open versus closed gas handling.
+  General reaction, lime and coke consumption, impurity retention,
+  electrode range and open versus closed gas handling.
 - **[D]** Repository data under CC BY 4.0. See the named coverage records and
   process folders above, `lci/open/coverage/candidates.yaml` under calcium carbide
   and `lci/open/inorganics-gases-fertilisers.yaml` under the Tier 0 ID, inputs
