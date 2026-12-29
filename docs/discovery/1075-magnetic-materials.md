@@ -29,8 +29,8 @@ Five findings matter most:
 - **Steel balls may be a hidden iron feed.** One plant buys 30 kg of balls per tonne of magnet [1, p. 6] but
   leaves them out of its balance [1, p. 7]. If they wear into the slurry, the strontium has to be corrected.
 - **Fuel CO₂ from calcining is about eleven times the carbonate CO₂** (*calculated*: 458 against 40 kg/t).
-- **From purchased calcine onward, one plant uses 2,160 kWh per tonne** (*calculated* from [1, p. 6]). The split
-  between milling, sintering and grinding is **OPEN**.
+- **From purchased calcine onward, one plant uses 2,160 kWh per tonne** (*calculated* from [1, p. 6]). Fine milling takes about 280 kWh
+  of it, estimated from the heat in the mill cooling water. The rest is not split.
 
 ## Product and functional unit
 
@@ -264,20 +264,52 @@ so it is 8 / 25.7 = 31% water. The pressed parts carry 3 m³/d, or 3 / 20.7 = 14
 | Sinomag, whole company, 2018 | 101.349 GWh / 24,572 t | 4,125 |
 | Sinomag, whole company, 2019 | 100.263 GWh / 22,684 t | 4,420 |
 
-- **Use 2,160 kWh/t for steps 3 to 8.** Whether it is metered or estimated for full load is not stated.
+- **Use 2,160 kWh/t for the plant from fine milling to the finished part** (steps 3 to 8, without crushing kiln clinker). Tianyuan buys its
+  calcine already ground to 5 µm [1, p. 6]. Whether the figure is metered or estimated for full load is not stated.
 - The Sinomag figures also cover its own calcine, commutators and other sites. They are a comparison and
   not a bound.
 - Electricity for steps 1 and 2 (mixing, kiln drive, fans) is **OPEN**.
-- The split of the 2,160 kWh over milling, pressing, sintering and grinding is **OPEN**. Neither the mill nor the
-  kiln is metered separately in these records.
+- No record meters the mill or the kiln separately. Milling is estimated below; the split of the rest over pressing, sintering and
+  grinding is **OPEN**.
+
+### Milling electricity
+
+**Use 280 kWh per tonne of magnet for fine wet milling, or 210 kWh per tonne of milled solids** (*calculated* from **ASSUMED** and plant inputs).
+It covers 5 µm calcine and recycle to press slurry. It is part of the 2,160 kWh and must not be added to it.
+
+No open source gives metered electricity for milling ferrite. The Tianyuan equipment list names six mills but no motor power
+[1, p. 9]. Its water balance offers another way: nearly all shaft power of a mill turns into heat, and that heat leaves with the cooling water and the slurry.
+
+| Step (*calculated*, per t of magnet) | Arithmetic | kWh |
+|---|---|---:|
+| Heat removed by evaporating mill cooling water | 4 m³/d / 13.33 t/d = 300 kg [1, p. 8]; × 2,430 kJ/kg at 30 °C [8] = 729 MJ | 202 |
+| Heat carried off by the slurry | (1,330 kg × 0.652 + 1,125 kg × 4.18) kJ/K × 30 K = 167 MJ | 46 |
+| Shaft power | Sum | 249 |
+| **Electricity** | 249 / 0.90 | **277** |
+| Per tonne of milled solids | 277 / 1.33 | 208 |
+
+- **ASSUMED:** all 4 m³/d evaporates in the cooling tower of the mills, at 30 °C; the slurry warms by 30 K; motor and drive efficiency is 90%.
+- The slurry holds 15 m³/d of water [1, p. 8], or 1,125 kg per tonne. The solids take the heat capacity of hematite at 25 °C,
+  104.05 / 159.69 = 0.652 kJ/(kg K) [10, p. 198].
+- The water figure is a whole number. Values of 3.5 and 4.5 m³/d would give 248 and 305 kWh.
+- **Neither end is a bound.** Heat lost from the shell or taken up by the tower air would raise the result. Leaks, or other equipment on the same cooling loop, would lower it.
+
+**Cross-check with other minerals.** A study of stirred mills cites 300 kWh/t for grinding calcium carbonate from 6.8 to 1.8 µm (attributed there to Yang et al., 2017, not read
+here). Its own laboratory tests on copper ore needed 1,025–1,500 kWh/t to reach about 1 µm [13, "Introduction" and
+"Effect of initial feed size and ore characteristics"]. On 1.33 t of solids that is 400 and 1,360–2,000 kWh per tonne of magnet (*calculated*). The minerals, feed sizes and mills differ, and the
+ferrite size of about 0.85 µm is an average and not an 80% passing size. **Use 400 kWh/t as the sensitivity case.** The laboratory values are not
+used: they show that this estimate may be too low, and that only a metered mill can settle it.
+
+**Still OPEN:** crushing and coarse milling of kiln clinker to 5 µm, and wet milling of the raw mix in step 1. Both are inside the
+boundary, outside the 2,160 kWh and not covered by the 280 kWh.
 
 **What sintering needs at least in useful heat** (*calculated*), without heat recovery:
 
 - Solids: 1,327.5 kg (magnet, sludge and rejects) from 25 to 1,250 °C. Hematite data stand in for ferrite (**ASSUMED**):
   114.68 J/(mol K) × 1,523.15 K / 159.69 g/mol = 1,094 kJ/kg, interpolated in [10, p. 198]. This gives 1,452 MJ.
 - Water: 225 kg × (4.18 × 75 + 2,256.5) kJ/kg = 578 MJ, with evaporation at 100 °C and 1 atm [8].
-- **Total 2,030 MJ or 564 kWh, 26% of the 2,160 kWh.** Losses, kiln furniture, milling, pressing and grinding
-  share the rest.
+- **Total 2,030 MJ or 564 kWh, 26% of the 2,160 kWh.** Milling takes about 280 kWh, or 13%. Kiln losses, kiln furniture, pressing, grinding,
+  part drying and services share the other 1,320 kWh or so.
 - With the 21% water of the Zhongke parts, the water is 353 kg and the total rises to 655 kWh.
 
 ### Calciner fuel
@@ -356,10 +388,23 @@ A dataset must carry the carbonate CO₂ and the fuel CO₂ as separate flows.
 | | `iron-oxide-pigment-red-from-copperas` in `lci/open` | Pigment by another route. Do not use it as a stand-in without a note |
 | Strontium carbonate, 138 kg | [Celestite and strontium carbonate, #802](802-strontium.md): same 98% grade | 4,000 t/year of magnet takes 553 t/year, 5.5% of the 10,000 t/year plant there. Ba, S and particle size are **OPEN** in both briefs |
 | | `strontium-carbonate` in `lci/open`, 3.2 kg CO₂e/kg | A screening value of 442 kg CO₂e per tonne of magnet (*calculated*), about the size of the calciner fuel |
-| Cobalt oxide, 3 kg | [Cobalt refining, #776](776-cobalt-refining.md) | That brief ends at cobalt sulfate. **No producer** of the oxide |
-| SiO₂, Al₂O₃ and CaO; steel balls; release agent; diamond wheels | Not checked one by one | Small, except the balls |
+| Alumina, 1.48 kg Al₂O₃ | [`alumina-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/alumina-1/DESIGN.md) | **Conditional link.** Smelter grade: 99.0% Al₂O₃, 0.40% Na₂O, 0.60% loss on ignition (its D-002). Take 1.49 kg; it brings 6 g of Na₂O. Needs milling to a fine powder, which that process does not do. The sodium limit of the ferrite is **OPEN** |
+| Calcium oxide, 4.93 kg CaO | [`lime-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/lime-1/DESIGN.md) | **Conditional link.** Commercial quicklime at 93.6% CaO, with 1.6% MgO, 1.5% CO₂ and other stone oxides. Link by CaO content: 4.93 / 0.936 = 5.27 kg. It is crushed and screened, not a fine powder. It heats up and turns to hydroxide in the wet mill. The MgO limit is **OPEN** |
+| | Calcium carbonate instead | Used by [7, col. 10 ll. 20–27]. 8.8 kg gives the same CaO and adds 3.9 kg of carbonate CO₂ (*calculated*). A different feed from `lime-1` |
+| Silica, 4.93 kg SiO₂ | **No process folder.** `silica-quartz-quarrying-crushing` and `silica-precipitated-water-glass-sulfuric-acid` in `lci/open` | Screening data only. Crushed sand is far too coarse. Precipitated silica is nearer in fineness, but its purity is not stated. The grade used by the plants is **OPEN** |
+| Cobalt oxide, 2.96 kg CoO | **No process folder.** `cobalt-oxide` in `lci/open`; brief [#776](776-cobalt-refining.md) ends at cobalt sulfate | The entry is for CoO and leaves out the oxidation step. At its 6.528 kg CO₂e/kg the feed adds 19 kg CO₂e per tonne of magnet (*calculated*). Purity is **OPEN** |
+| Steel balls, up to 30 kg | **No producer.** `iron-steel-1` ends at crude steel slabs; `steel-casting` in `lci/open` is a generic stand-in | Alloy, hardness and chromium content **OPEN**. Chromium and manganese would enter the magnet with the wear |
+| Diamond grinding wheels | **No producer.** [#778](778-industrial-diamond.md) covers the grit only; [#1413](1413-bonded-coated-abrasives.md) starts with a vitrified alumina wheel | Consumption **OPEN** |
+| Mould release emulsion, 0.25 kg | **No producer found** | 1 t per 4,000 t [1, p. 6]; composition **OPEN** |
+| Filter cloth for pressing, about 5 kg | **No producer.** `nonwoven-polypropylene` in `lci/open` is a possible stand-in | 80 t per 16,000 t of new solids at Zhongke [2, pp. 29–30]; the fibre is **OPEN**. It leaves as waste and is outside the balance above |
+| Natural gas, 8.16 GJ | [`natural-gas-processing-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/natural-gas-processing-1), or `natural-gas-supply` in `lci/open` | About 227 m³ at the **ASSUMED** 36 MJ/m³. Use the supply entry, which fits a pipeline customer |
+| Electricity and fresh water | `electricity-mv` and `water-tap` in `lci/open` | 2,160 kWh plus the open steps; 1.58 m³ plus the kiln feed slurry. Choose the grid by site |
 | Press and sinter steps | [Rare-earth magnets, #1636](1636-rare-earth-magnets.md) | Shared: alignment, part geometry, grinding loss. Different: ferrite is milled in water and sintered in air, so it needs no inert gas |
 | Ferrite powder | [Ferrites, #1340](https://github.com/ChemE-as-Code/process-library/issues/1340) and the powder gap in [#1045](1045-information-storage-materials.md) | Steps 1 to 3 could be shared. Agree which issue owns the calcine |
+
+**Feeds without a process folder in the library:** iron oxide of ferrite grade, strontium carbonate, silica, cobalt oxide, steel balls, diamond wheels, mould
+release and filter cloth. The first two have briefs. Silica and cobalt oxide have screening entries in `lci/open`. Balls and cloth have only a
+possible stand-in, and wheels and mould release have nothing usable. No entry above is confirmed as ferrite grade.
 
 `coverage.yaml` has no entry for ferrites or magnets, and no library process consumes ferrite magnets today.
 
@@ -370,7 +415,8 @@ product, so give steps 1 and 2 their own dataset.
 ## Open points
 
 1. **Kiln feed:** solids content and metered fuel per tonne of calcine. The 8.3 GJ/t comes from company purchases.
-2. **Electricity per step**, above all milling and sintering, and any figure for steps 1 and 2.
+2. **Metered electricity per step.** For fine milling, a meter reading with feed and product size, to replace the 280 kWh/t estimate. For
+   sintering, pressing and grinding, the split of the rest. For clinker milling and steps 1 and 2, any figure.
 3. **Steel balls:** yearly make-up without the first fill, and the share that ends in the product.
 4. **Sludge:** dry mass, share from grinding, and the part geometry that sets it.
 5. **Recipe of a current commercial grade**, with lanthanum and cobalt if used, matched to its properties.
@@ -383,7 +429,7 @@ product, so give steps 1 and 2 their own dataset.
 
 **Keep P3, and call it ready for a block flow diagram.** The route runs at large scale, the feeds link to two briefs, and one plant
 gives matched material, water and electricity data. Two things hold it back: no library process uses the product yet, and calciner fuel and power
-per step are not metered. Raise the priority if an electric motor or appliance process is added.
+per step are estimates or open. Raise the priority if an electric motor or appliance process is added.
 
 **Next bounded deliverable:** a block flow diagram with a stream table for steps 1 to 8 at 4,000 t/year. It closes Fe, Sr, CO₂ and water and shows the
 sludge loop and ball wear as streams. No process folder before that is reviewed.
@@ -405,12 +451,13 @@ Chinese texts were read in the original.
 | 5 | Anhui Sinomag Technology (April 2026), [annual report 2025](http://notice.10jqka.com.cn/api/pdf/d31418b31dbae8b7.pdf), in Chinese | p. 10 | No open licence found. Capacity only |
 | 6 | New York State Department of Environmental Conservation (2025), [air permit 6-4012-00013/02002, Hoosier Magnetics, Renewal 1, Mod 1](https://extapps.dec.ny.gov/data/dar/afs/permits/640120001302002_r1_1.pdf) | Description; items 17.2 and 24.1; conditions 1-22 and 1-23 | State government record, terms not checked. Facts only |
 | 7 | [US 8,512,590 B2](https://patents.google.com/patent/US8512590B2/en), Rotating machine, bonded magnet, magnet roll, and method for producing sintered ferrite magnet, 2013 | Cols. 8–10; cols. 9–10 on the page image | US patent. General ranges only; its own magnets contain lanthanum and cobalt |
-| 8 | [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals) by C. Bell and contributors: `elements.periodic_table` for atomic masses; `iapws` (IAPWS-95) for the 2,256.5 kJ/kg latent heat of water | Package data; the underlying IAPWS release was not read | MIT |
+| 8 | [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals) by C. Bell and contributors: `elements.periodic_table` for atomic masses; `iapws` (IAPWS-95) for the latent heat of water, 2,256.5 kJ/kg at 1 atm and 2,430 kJ/kg at 30 °C | Package data; the underlying IAPWS release was not read | MIT |
 | 9 | Amato et al. (2023), [Life Cycle Assessment of Rare Earth Elements-Free Permanent Magnet Alternatives](https://doi.org/10.1021/acssuschemeng.3c02984), ACS Sustainable Chemistry & Engineering | Article, not its supporting information | CC BY 4.0. **Check only**; its background data come from a commercial database and are not used |
 | 10 | Robie and Hemingway (1995), [Thermodynamic Properties of Minerals and Related Substances, USGS Bulletin 2131](https://pubs.usgs.gov/bul/2131/report.pdf) | pp. 187, 198, 226, 280 | US Government work |
 | 11 | [29 CFR 1910.1053](https://www.ecfr.gov/current/title-29/section-1910.1053), respirable crystalline silica | Paragraph (c) | US Government work |
 | 12 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000) | Table Z-1, cobalt entry | US Government work |
-| 13 | Ullmann's, [Magnetic Materials](https://doi.org/10.1002/14356007.a16_001) | Not read here, scope note in #1075 only | Licensed. Discovery pointer, no data used |
+| 13 | Elbendari and Ibrahim (2025), [Optimizing key parameters for grinding energy efficiency and modeling of particle size distribution in a stirred ball mill](https://doi.org/10.1038/s41598-025-87229-8), Scientific Reports 15, 3374 | Introduction, results and conclusion | CC BY 4.0. **Check only**, other minerals |
+| 14 | Ullmann's, [Magnetic Materials](https://doi.org/10.1002/14356007.a16_001) | Not read here, scope note in #1075 only | Licensed. Discovery pointer, no data used |
 
 The supplier page named in #1075 was not read and is not used. A European project report on ferrite magnets
 ([PASSENGER D4.3](https://zenodo.org/records/12188980)) could not be downloaded; it may hold process data and is worth reading first.
