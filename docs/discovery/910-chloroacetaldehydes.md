@@ -8,11 +8,15 @@ and no process ID is selected or reserved. This is a discovery brief, not a desi
 product, a route and a boundary, and lists what is still missing.
 
 **Recommendation: take the 45 wt% aqueous solution of monochloroacetaldehyde, made by chlorinating
-vinyl acetate in water and hydrolysing the chlorinated ester, as the reference case.** It is the only
-member of the family for which a current producer, a published grade and a named route could be
-sourced from open material. Chloral (trichloroacetaldehyde) is the plausible second case and has
-better public volume data, but its largest historical use (DDT) is gone and its route data here is
-older; dichloroacetaldehyde has no sourced commercial product at all.
+vinyl acetate in water and hydrolysing the chlorinated ester, as the reference case.** It is the
+member of the family whose current traded grade, named route and library feeds are all sourced.
+**The selection is not based on the better scale evidence**: for the selected route the only scale
+statement is a supplier's own product page (1), whereas the chloral and DCA routes have patent
+descriptions of operating plants with stated equipment sizes and feed rates (13), (14). Chloral
+(trichloroacetaldehyde) is the plausible second case and has both the larger published volume (2)
+and that plant-level route data, but its largest historical use (DDT) is gone (2); for
+dichloroacetaldehyde no current producer or traded grade could be sourced, only historical grades
+and a 1977 US volume estimate (19).
 
 Numbers in parentheses such as (1) point to the [sources](#sources). **ASSUMED** marks a choice
 without a source, **OPEN** a gap, *calculated* a value derived in this brief. t is a metric tonne,
@@ -21,26 +25,40 @@ trichloroacetaldehyde (CAS 75-87-6).
 
 ## Which of the three chloroacetaldehydes
 
-| Candidate | Saleable form found | Commercial evidence | Decision |
-| --- | --- | --- | --- |
-| **Monochloroacetaldehyde** | 45 wt% aqueous solution, drummed (230 kg net), CAS 107-20-0 (1) | A named supplier sells it today, calls itself one of the largest producers worldwide, states a scale of more than 500 t and states backward integration to vinyl acetate and chlorine (1) | **Selected** |
-| Chloral (trichloroacetaldehyde) | Technical grade, 94–99 wt%, water the main impurity (2) | US production volume reported to EPA's CDR: 1,445,159 lb in 2023, about 656 t (*calculated* at 453.592 g/lb), and 1.5–2.0 million lb in 2020–2022 (2). IARC, through the same record, counts 14 producing companies in China, 7 in India and one each in Brazil, France, Japan, Mexico, Russia and the US (2) | **Second case**, not selected |
-| Dichloroacetaldehyde | None found | No producer, grade or volume found in open sources | Not selected |
-| Anhydrous monochloroacetaldehyde | Not found as a traded grade | Described only as made by azeotropic drying of the hemihydrate or by depolymerising its polymer at 145 °C with an acid catalyst (3) | Not selected: a specialty step, no market evidence |
+Two different kinds of evidence are kept apart in this brief and in the tables below:
 
-**Why MCA and not chloral.** Chloral has the larger published volume, but the open route data found
-for it is a dictionary-level description (chlorination of ethanol or of acetaldehyde, sulfuric acid
-dehydration, distillation (2)), with no conditions, conversions or yields; its demand dropped with
-the DDT bans (2, uses) and its remaining merchant uses are trichloroacetic acid, chloral hydrate and
-insecticides (2). MCA, in contrast, has a living product with a stated grade, a stated scale, a
-stated route (vinyl acetate and chlorine) and a described process chemistry (1, 3). The library also
-already carries both its feeds, `vinyl-acetate-1` and `chlor-alkali-1`.
+- **Supplier evidence** — a company's own product or corporate page: it shows that a grade is
+  offered for sale and what the company says about its own scale. It is self-reported, undated in
+  the sense that it carries no reporting period, and it does **not** show which route the company
+  runs unless the page says so.
+- **Verified route deployment** — a source outside the seller that describes a specific route
+  running at a stated scale: a patent that gives equipment sizes and feed rates for a plant, a
+  regulatory filing, or a government volume return. This is what a design basis needs.
+
+| Candidate | Saleable form found | Supplier evidence | Verified route deployment | Decision |
+| --- | --- | --- | --- | --- |
+| **Monochloroacetaldehyde** | 45 wt% aqueous solution, drummed (230 kg net), CAS 107-20-0 (1) | Wacker Chemie's product page: on sale today; the company describes itself as among the largest producers worldwide, states a scale of more than 500 t, says the product is made in campaigns and says it is backward integrated to vinyl acetate and chlorine (1). All of this is the seller's own statement; the page gives no period for the 500 t and names no plant | **None for the vinyl acetate route.** No patent example, filing or government volume for it was found: **OPEN**. The same company's acetal patent (6) is by an inventor at Burghausen and claims an improved process for making the dimethyl acetal from vinyl acetate and chlorine on an industrial scale, so the feed pair is in that company's hands, but it is evidence about the acetal, not about MCA, and it gives bench quantities only. For the competing vinyl chloride route a 2020 Chinese application describes continuous operation of a two-tower plant, but only at the gram-per-minute rates of its own trials (17) | **Selected** |
+| Chloral (trichloroacetaldehyde) | Technical grade, 94–99 wt%, water the main impurity (2); a current supplier's grade is ≥99.0 wt% assay with ≤0.30 wt% DCA and ≤0.02 wt% water (18) | Chloritech Industries (Vadodara, India) states a capacity of 6,000 t/a of chloral and publishes that specification; the pages name no route (18) | **Yes, for both chloral routes.** Ethanol chlorination: US 2,478,741 describes the process as run in a plant of about 90,600 lb of chloral per month, 41.1 t/month (*calculated*), with three chlorinators of 1,400/1,400/2,140 gal and an 800 gal acidulator (13, col. 6:38–53). Acetaldehyde chlorination: US 3,499,935 Example 1 runs three parallel chlorinators on 4,878 lb/h of chlorine and 1,115 lb/h of acetaldehyde (14, col. 7:16–30). US CDR volumes: 1,445,159 lb in 2023, about 656 t (*calculated* at 453.592 g/lb), and 1.5–2.0 million lb in 2020–2022 (2) | **Second case**, not selected |
+| Dichloroacetaldehyde | No current grade found. Historically a solid hydrate of at least 82% anhydrous product and an aqueous solution of at least 65% (19) | **None found.** No current producer page, price list or distributor grade was found: **OPEN** | **Yes, historically.** DCA was made as the feed for the DDT analogue DDD, by two-stage chlorination of acetaldehyde or paraldehyde at 75–80 °C, with a typical crude of 84.5% DCA, 13.2% MCA, 2.0% chloral and 0.3% other chlorinated impurities (15, col. 1:15–32 and 1:60–67). US 3,499,935's plant-scale example (14, col. 7:16–40) makes DCA and chloral together. A 1977 US volume of 10–50 million lb is reported through an EPA review (19). Whether any of this survives today is **OPEN**: a 1995 Kureha patent states that producing DCA by chlorinating acetaldehyde was not being practised, because the chlorinated aldehydes cannot be separated efficiently (16, col. 1:25–34) | Not selected |
+| Anhydrous monochloroacetaldehyde | Not found as a traded grade | None found | Described only as made by azeotropic drying of the hemihydrate or by depolymerising its polymer at 145 °C with an acid catalyst (3); no scale given: **OPEN** | Not selected: a specialty step, no market evidence |
+
+**Why MCA and not chloral.** This is a choice about the product and the library, not about the
+weight of evidence. Chloral has the larger published volume (2), a named current capacity (18) and
+plant-level route descriptions in the patent literature (13), (14); its demand dropped with the DDT
+bans and its remaining merchant uses are trichloroacetic acid, chloral hydrate and insecticides (2).
+MCA was chosen because it has a traded grade on sale today, with a stated strength and packaging
+(1), a named route whose chemistry is described step by step (3), and both feeds already in the
+library (`vinyl-acetate-1`,
+`chlor-alkali-1`). **The cost of that choice is that the selected route has no verified deployment
+evidence at all**, so its yield, conditions and plant size are assumptions in this brief; the chloral
+case would start from better-sourced numbers. The chloral route data is older (1949 and 1970 US
+patents) and would need checking against present-day practice.
 
 **It is a product, not only an intermediate.** The supplier sells it as a building block for
 heterocycles (thiazoles, thiophenes, thiadiazoles, furans, triazines), for the amino acids cysteine
 and serine, for pharmaceuticals such as sulfathiazole and for the pesticides fenfuram and thidiazuron
 (1). Independently, it is listed as the raw material for 2-aminothiazole and as a bark-removal aid
-(3). The underlying encyclopedia entry quoted in that record also names statine intermediates,
+(3). The underlying encyclopedia entry cited by that record also names statine intermediates,
 2,5-dihydroxy-1,4-dithiane, dyestuffs and the dialkyl acetals used for agrochemicals and fragrances
 (3). No open source gives the split of consumption between these uses: **OPEN**.
 
@@ -55,27 +73,71 @@ used as such here.** Only the title and bibliographic record were read (4); the 
 
 ## Routes and demonstrated scale
 
+Each route gets its own line of demonstrated-scale evidence, or **OPEN** where none was found.
+"Demonstrated scale" here means a source that names equipment sizes, feed rates or a capacity for
+that specific route; a seller's statement about its own output is listed as supplier evidence in
+the [table above](#which-of-the-three-chloroacetaldehydes), not here.
+
 | Route | Net chemistry | Demonstrated scale | Decision |
 | --- | --- | --- | --- |
-| **Chlorine and vinyl acetate in water, then hydrolysis of the 1,2-dichloroethyl acetate intermediate** | C4H6O2 + Cl2 + H2O → ClCH2CHO + CH3COOH + HCl | One named producer states more than 500 t and backward integration to vinyl acetate and chlorine (1). Described as giving concentrated aqueous solutions in nearly quantitative yield, the ester intermediate hydrolysed at raised temperature and the solution purified by distillation (3) | **Selected** |
-| Chlorine and vinyl chloride fed together into water at about 20 °C | C2H3Cl + Cl2 + H2O → ClCH2CHO + 2 HCl | No plant or capacity found. Described as nearly quantitative **only while the product stays below about 5 wt% in the reaction liquor**; above that, 1,1,2-trichloroethane forms in growing amounts, so the route yields a dilute solution (3) | Not selected, see below |
-| Chlorination of aqueous acetaldehyde with catalyst and temperature control to stop at the mono stage | CH3CHO + Cl2 → ClCH2CHO + HCl | Laboratory/patent claim only. A Chinese application, CN 102108045 A, claims control of catalyst, chlorine amount and temperature to suppress the di- and tri-chlorinated products, and argues the vinyl chloride route costs more and uses a toxic feed (5) | Variant. The patent text could not be read (see [what could not be read](#what-was-read-and-what-could-not-be-read)) |
-| Chlorination of dry acetaldehyde or paraldehyde | as above | Not a production route for the mono compound: described as giving only a low yield of MCA (3) | Rejected |
-| Chlorination in an alcohol, giving the dimethyl or diethyl acetal | C4H6O2 + Cl2 + 2 CH3OH → ClCH2CH(OCH3)2 + … | Patent literature exists for the acetals from vinyl acetate in methanol and from vinyl chloride in ethanol; only titles and search snippets could be read (6) | Different product (the acetal). Out of scope here |
-| Pyrolysis of chloroethylene carbonate with quaternary ammonium salts | — | Described as high yield, no scale given (3) | Not selected |
-| By-product of the Wacker route to acetaldehyde and of ethylene oxychlorination | — | Real but tied to another plant's output; see [library links](#links-to-the-library) | Not a supply route |
-| **Chloral:** stepwise chlorination of acetaldehyde or of ethanol, sulfuric acid dehydration, distillation | CH3CHO + 3 Cl2 → CCl3CHO + 3 HCl | Commercial, see the table above (2). No conditions, conversions or yields found in open sources | Second case |
+| **MCA: chlorine and vinyl acetate in water, then hydrolysis of the 1,2-dichloroethyl acetate intermediate** | C4H6O2 + Cl2 + H2O → ClCH2CHO + CH3COOH + HCl | **OPEN.** No equipment size, feed rate or capacity for this route was found in any source outside the seller. The chemistry is described only qualitatively: concentrated aqueous solutions in nearly quantitative yield, the ester intermediate hydrolysed at raised temperature, the solution purified by distillation (3). The supplier statement of more than 500 t and of backward integration (1) is self-reported and carries no period | **Selected** |
+| MCA: chlorine and vinyl chloride fed to water | C2H3Cl + Cl2 + H2O → ClCH2CHO + 2 HCl | **Laboratory/trial scale only.** CN 112778113 A describes continuous operation of two packed towers at ambient pressure and 15–25 °C, with chlorine first absorbed in water to hypochlorous acid and vinyl chloride contacted with that liquor in the second tower, product liquor partly drawn off and partly recycled; its stated flows are 0.41–0.45 g/min of chlorine, 0.39–0.42 g/min of vinyl chloride and about 3.5 g/min of make-up water, with recycle 45–46 times the draw-off (17, description §[0066]–[0078]). It claims above 10 wt% MCA and above 95% selectivity (17, abstract and §[0112]). No plant or capacity: **OPEN**. The older encyclopedia description of chlorine and vinyl chloride fed together at about 20 °C puts the ceiling at about 5 wt% before 1,1,2-trichloroethane grows (3) | Not selected, see below |
+| MCA: chlorination of aqueous acetaldehyde with catalyst and temperature control to stop at the mono stage | CH3CHO + Cl2 → ClCH2CHO + HCl | **None: OPEN.** The only lead is CN 102108045 A, whose text could still not be read (5). Against it, the plant-scale acetaldehyde chlorinations that were read make DCA and chloral, not MCA, and treat MCA as the impurity to be suppressed (15, col. 1:60–73), (14, col. 7:16–40) | Variant, not selected |
+| MCA: chlorination of dry acetaldehyde or paraldehyde | as above | Not a production route for the mono compound: described as giving only a low yield of MCA (3) | Rejected |
+| MCA acetals: chlorination of vinyl acetate in an alcohol | C4H6O2 + Cl2 + 2 CH3OH → ClCH2CH(OCH3)2 + CH3COOH + HCl; with the excess methanol present the acid is esterified, so the form actually reported is C4H6O2 + Cl2 + 3 CH3OH → ClCH2CH(OCH3)2 + CH3COOCH3 + HCl + H2O (both balanced here) | **Bench scale, with yields.** US 4,440,959 (Wacker-Chemie, Burghausen) feeds 2.0 mol of vinyl acetate and 2.0 mol of chlorine simultaneously over one hour into 324 ml of methanol at 0–2 °C, distils off the low boilers, neutralises with 34 g of calcium oxide at 40–50 °C and fractionates the organic layer to 223.1 g of the dimethyl acetal, 89.5% of theory, or 92.1% with a methyl acetate extraction of the lower layer (6, col. 3:20–44). The patent states that 4–6 mol of methanol are used per mol of vinyl acetate, that 0–10 °C is preferred, and that hydrogen chloride and about 50–80 wt% of the methyl acetate by-product leave with the low boilers (6, col. 2:24–46). No plant: **OPEN** | Different product (the acetal). Out of scope here |
+| MCA: pyrolysis of chloroethylene carbonate with quaternary ammonium salts | — | **None: OPEN.** Described as high yield, no conditions, equipment or scale given (3) | Not selected |
+| MCA: by-product of the Wacker route to acetaldehyde and of ethylene oxychlorination | — | Real but tied to another plant's output; see [library links](#links-to-the-library) | Not a supply route |
+| **DCA: two-stage chlorination of acetaldehyde or paraldehyde** | CH3CHO + 2 Cl2 → CHCl2CHO + 2 HCl | **Plant scale, historical.** Stoichiometric chlorine and paraldehyde in a first reactor at about 75–80 °C, the partly chlorinated product finished with excess chlorine in a second vessel; typical crude 84.5% DCA, 13.2% MCA, 2.0% chloral, 0.3% other chlorinated impurities, the product being the feed for the DDT analogue DDD (15, col. 1:15–32 and 1:60–67). The same chemistry at plant rates, with antimony trichloride and a three-column separation, is in (14, col. 7:16–40). Whether it still runs anywhere is **OPEN** (16, col. 1:25–34) | Not selected (no current product) |
+| DCA: co-production with chloral, separating the hydrate by crystallisation | as above, then CHCl2CHO + H2O → CHCl2CH(OH)2 | **Bench scale, with a split.** Kureha's US 5,426,240 chlorinates 500 g of paraldehyde in a 3 L flask for 14 h to a chlorination degree of 2.3, distils 90–100 °C, crystallises the hydrate at 7–8 °C and chlorinates the mother liquor on to chloral: about 12% of the paraldehyde to DCA hydrate and about 83% to chloral, utilisation 95% (16, col. 3:10–52 and col. 4:7–10). No plant: **OPEN** | Not selected |
+| **Chloral: chlorination of ethanol, acidulation with sulfuric acid, distillation** | C2H5OH + 4 Cl2 → CCl3CHO + 5 HCl (the chloral alcoholate and hydrate formed first are split by the sulfuric acid) | **Plant scale.** US 2,478,741 describes a continuous plant whose stated capacity is about 90,600 lb of chloral per month, 41.1 t/month (*calculated*), with three stirred chlorinators (1,400, 1,400 and 2,140 gal) in series counter-current to chlorine, an 800 gal acidulator fed 96% sulfuric acid, two fractionating columns, an HCl absorber making 36% acid and a caustic tower making hypochlorite; alcohol 0.196 gal/min, chlorine 3.21 lb/min, sulfuric acid 0.126 gal/min, chloral recovered at 2.5 lb/min (13, col. 6:38–53), the third chlorinator held at 122–195 °F (150 °F preferred), the acidulator at 175–195 °F and hydrogen chloride made at about 5 mol per mol of chloral, all at col. 5:3–30, and the HCl and caustic absorbers at col. 6:1–37. Arithmetic check below | **Second case** |
+| Chloral: chlorination of acetaldehyde or paraldehyde over a chlorination catalyst | CH3CHO + 3 Cl2 → CCl3CHO + 3 HCl | **Plant scale.** US 3,499,935 Example 1: three chlorinators in parallel on 4,878 lb/h of chlorine and 1,115 lb/h of acetaldehyde, about 1.5 wt% antimony trichloride, 80 °C held by internal coils and by condensing the vapour, crude drawn at 6,583 lb/h, then three vacuum columns (14, col. 7:16–40 and col. 8:1–20). The crude analysis is printed as 0.511 chloral, 0.087 DCA and 0.399 high boilers under a "weight percent" heading; the three sum to 0.997, so they are read here as mass fractions, 51.1%, 8.7% and 39.9% (*calculated*). Example 2 gives the reactor volume: two chlorinators of 3,500 gal combined, fed 14,600 lb of chlorine and 3,360 lb of acetaldehyde over 7 h (14, col. 8:21–40) | Second case, alternative |
+
+**Arithmetic checks on the two chloral plant records.** Neither can be used as a closed balance:
+
+- US 2,478,741: 2.5 lb/min of chloral is 108,000 lb over a 30-day month against the stated capacity
+  of 90,600 lb/month, so the plant is described at about 84% of continuous running (*calculated*).
+  The stated feeds give 0.196 gal/min × 3.785 L/gal × 0.789 kg/L = 0.585 kg/min of ethanol, that is
+  0.52 kg per kg of chloral against a theoretical 0.313 (46.069/147.387), and 3.21 lb/min of
+  chlorine, that is 1.28 kg per kg of chloral against a theoretical 1.92 (4 × 70.90/147.387)
+  (*calculated*). **The chlorine feed is below the stoichiometric minimum**, so the published rates
+  do not describe one consistent steady state and no yield may be read off them; the capacity and
+  the equipment sizes are used here only as evidence that the route ran at that scale.
+- US 3,499,935 Example 1: in 4,878 + 1,115 = 5,993 lb/h, out 6,583 lb/h of crude liquid before any
+  hydrogen chloride leaves (*calculated*), so the example's rates do not close either and are used
+  only as scale evidence.
 
 **Why not the vinyl chloride route**, although it is the one most often repeated in trade
-literature: the 5 wt% ceiling on the product concentration (3) sets the water that must leave with
-the product. Per tonne of contained MCA that is 19 t of water in the product liquor at 5 wt%,
-against 1.22 t at 45 wt% (*calculated*). Concentrating an aldehyde–water system of this kind by
-plain distillation is not available as an option, because the solution is the product form. The
-route also feeds a carcinogenic gas (vinyl chloride) and, per the same source, makes
-1,1,2-trichloroethane as soon as the concentration rises. One Chinese-language secondary account
-describes a batch operation at 40–45 °C for 6–7 h to a 9–10 wt% liquor with trichloroethane
-separated afterwards; that account has no verifiable primary source and **its numbers are not used
-here**.
+literature. The comparison that matters is between liquors of the same kind, not between a reaction
+liquor and a finished grade:
+
+| Basis, per t of contained MCA (*calculated*) | Water in that stream |
+| --- | ---: |
+| Reaction liquor at the 5 wt% ceiling of the older description (3) | 19.0 t |
+| Reaction liquor at the above-10 wt% claimed by CN 112778113 A (17) | under 9.0 t |
+| Reaction liquor of the vinyl acetate route | **OPEN** — no concentration is stated; (3) describes the solutions only as concentrated |
+| Finished 45 wt% product (1) | 1.22 t |
+
+So the honest statement is narrower than the earlier one in this brief: the vinyl chloride route is
+sourced as making a dilute liquor (5 wt%, or above 10 wt% in the 2020 application), while for the
+vinyl acetate route the liquor strength is unknown and only the sold grade, 45 wt%, is known. The
+1.22 t is not a reaction-liquor figure and must not be compared with the 19 t directly.
+
+**On distillation.** The same source states that the solution from the vinyl acetate route *is*
+purified by distillation (3), and that the anhydrous polymer reverts to monomer on distillation
+(3), (7). No source read here says that an aqueous MCA liquor cannot be concentrated by
+distillation; that claim is withdrawn. What is sourced is that above about 50 wt% in water the
+insoluble hemihydrate separates (7), so a concentration target above that is ruled out, and that
+the material is heat sensitive and polymerises (7). Whether a dilute liquor can be brought to
+45 wt% economically, and at what column duty, is **OPEN**.
+
+The route also feeds a carcinogenic gas (vinyl chloride) and makes 1,1,2-trichloroethane as the
+concentration rises (3), (17, §[0005]–[0007]); Wacker's own acetal patent calls industrial
+operation with vinyl chloride uneconomical because of the safety measures the highly toxic feed
+needs, and notes the trichloroethane it brings (6, col. 1:12–16 and 1:26–30).
+
+**Removed from an earlier draft of this brief:** an unattributed Chinese-language secondary account
+of a 40–45 °C, 6–7 h batch to a 9–10 wt% liquor. It had no traceable primary source and nothing
+from it is used here; the published application (17) stands in its place.
 
 ## Product and grade
 
@@ -93,14 +155,17 @@ here**.
 **The water is part of the product, not an impurity to remove.** Above about 50 wt% the solution
 throws an insoluble hemihydrate (7); the pure aldehyde polymerises on standing and is recovered as
 monomer only on distillation (3, 7). A 45 wt% grade therefore sits just below the hemihydrate limit.
-A specification sheet with assay limits, acidity and colour could not be obtained: **OPEN**.
+A specification sheet with assay limits, acidity and colour could not be obtained for the MCA
+solution: **OPEN**. For the second case there is one: a current supplier publishes an anhydrous
+chloral grade of at least 99.0 wt% assay, at most 0.30 wt% DCA, at most 0.02 wt% water and at most
+0.20 wt% acidity as HCl (18).
 
 ## Proposed basis and battery limits
 
 | Item | Basis | Status |
 | --- | --- | --- |
 | Functional unit | 1 t of contained MCA, sold as 2.222 t of 45 wt% solution | Grade from (1) |
-| Capacity | 2,000 t/a of contained MCA | **ASSUMED**, chosen as a few times the one published scale statement of "more than 500 t" (1), which does not even say whether it is annual |
+| Capacity | 2,000 t/a of contained MCA | **ASSUMED**, chosen as a few times the one published scale statement, the supplier's own "more than 500 t" (1), which names no period. No independent capacity for this route exists: **OPEN**. For scale, the sourced chloral plants are 41.1 t/month of chloral in 1949 (13, col. 6:38–53) and 6,000 t/a claimed by a current supplier (18) |
 | Feeds | Vinyl acetate (taken as pure), chlorine (gaseous, taken as pure), demineralised process water | **ASSUMED** purities |
 | Operating mode | Continuous chlorination and hydrolysis | **ASSUMED**; (3) describes the chemistry, not the equipment |
 
@@ -163,7 +228,7 @@ acid outlet a design question, not a detail.
 
 | Input | Value | Status |
 | --- | --- | --- |
-| Yield on vinyl acetate | 95 mol% to MCA | **ASSUMED**. The only sourced statement is "nearly quantitative" for concentrated solutions from vinyl acetate (3); no number was found |
+| Yield on vinyl acetate | 95 mol% to MCA | **ASSUMED**. The only sourced statement for this route is the qualitative "nearly quantitative" of (3); no number was found. For comparison, not as evidence for this route: the same feed pair in methanol gives 89.5–92.1% to the dimethyl acetal (6, col. 3:20–44), and the vinyl chloride route is claimed at above 95% selectivity in a 2020 application (17, abstract) |
 | Rest of the vinyl acetate | 5 mol% to DCA by reaction 3 | **ASSUMED** proxy for over-chlorination and condensation products; DCA is the by-product the chemistry makes first |
 | Chlorine | Stoichiometric for reactions 1–3, no excess, no vent loss | **ASSUMED**, optimistic |
 | Product solution | 45 wt% MCA | (1) |
@@ -218,8 +283,8 @@ Stoichiometric minima per t of contained product (*calculated*; same atomic mass
 | Route | Feed | Chlorine, kg | HCl co-product, kg | Note |
 | --- | --- | ---: | ---: | --- |
 | Vinyl acetate (selected) | 1,096.8 kg vinyl acetate | 903.2 | 464.5 | Plus 765.0 kg acetic acid |
-| Vinyl chloride | 796.2 kg VCM | 903.2 | 928.9 | Twice the acid, and 19 t of product water at the 5 wt% limit (3) |
-| Aqueous acetaldehyde | 561.2 kg acetaldehyde | 903.2 | 464.5 | Cheapest feed on mass; selectivity is the whole problem (3), (5) |
+| Vinyl chloride | 796.2 kg VCM | 903.2 | 928.9 | Twice the acid. Its **reaction liquor** carries 19 t of water per t of MCA at the 5 wt% limit of (3), or under 9 t at the above-10 wt% claimed in (17); the liquor strength of the vinyl acetate route is **OPEN**, so the two cannot be compared on water |
+| Aqueous acetaldehyde | 561.2 kg acetaldehyde | 903.2 | 464.5 | Cheapest feed on mass; selectivity is the whole problem — uncatalysed two-stage chlorination runs to a crude of 84.5% DCA and 13.2% MCA (15, col. 1:60–67), the opposite of what is wanted here |
 | **Chloral** from acetaldehyde | 298.9 kg acetaldehyde | 1,443.2 | 742.1 | Per t of chloral; the sulfuric acid for dehydration is extra and **OPEN** |
 
 ## Energy
@@ -266,15 +331,20 @@ All of these are sourced; none is a design conclusion.
 - **Polymerisation and the hydrate.** The material is listed as a polymerisable compound and
   polymerises on standing; above 50 wt% in water it forms an insoluble hemihydrate; it is sensitive
   to heat and incompatible with acids and with oxidising agents (7). The anhydrous polymer reverts to
-  monomer on distillation (3). These are the reasons the sold form is a sub-50 wt% aqueous solution
-  and why plain distillation cannot simply concentrate it.
+  monomer on distillation (3). The hemihydrate limit is why the sold form is a sub-50 wt% aqueous
+  solution. Heat sensitivity and polymerisation make any thermal concentration step a question for
+  the design rather than a given; (3) does say the product solution of the selected route is
+  purified by distillation, so distillation of the aqueous system is not excluded by the sources.
 - **Materials.** The supplier names iron, steel, zinc and light metals as unsuitable for storage and
   piping, and glass, enamel and titanium as suitable (1). Hot hydrochloric and acetic acid in the
   same aqueous phase is the harder materials problem; no sourced material selection for the reaction
   and distillation sections was found: **OPEN**.
 - **Vinyl chloride.** Any variant on the vinyl chloride route handles a known human carcinogen as a
   gaseous feed; see `vcm-1` for how the library already treats it. This is one reason the vinyl
-  acetate route is preferred here (and (5) makes the same argument about feed toxicity).
+  acetate route is preferred here. An independent source makes the same argument: Wacker's acetal
+  patent calls industrial operation on vinyl chloride uneconomical because of the safety measures
+  the highly toxic feed requires (6, col. 1:26–30). CN 102108045 A is said to argue the same, but
+  only its snippet was seen (5).
 - **Chloral.** IARC placed chloral and chloral hydrate in Group 2A, probably carcinogenic to humans,
   in Volume 106 (2014), upgraded from earlier evaluations on genotoxicity evidence; this is from the
   summary of that volume, not from the monograph itself, which could not be downloaded here (10).
@@ -283,20 +353,32 @@ All of these are sourced; none is a design conclusion.
   agent, and is very toxic to aquatic life) (3), (7), so the aqueous effluent cannot go straight to a
   biological plant. Alkaline treatment before biological treatment is the approach named in the
   encyclopedia scope notes of #910; it was not verified against a primary source here and is
-  **OPEN**. Under US rules it carries RCRA waste code P023 and appears on EPA's consolidated
-  list of lists with a 1,000 lb threshold quantity (7).
+  **OPEN**.
+- **US waste and release rules.** Chloroacetaldehyde is listed in 40 CFR 261.33 as acute hazardous
+  waste **P023** when a discarded commercial chemical product, intermediate or off-specification
+  material (20). The 1,000 lb (454 kg) figure is its **CERCLA reportable quantity** under
+  40 CFR 302.4 — the release above which the National Response Center must be notified — **not a
+  threshold quantity**: it is not an EPCRA section 302 threshold planning quantity, and no TPQ or
+  CAA 112(r) threshold quantity is listed for it (20), (7). Chloral is a different listing again:
+  waste code U034 with a CERCLA reportable quantity of 5,000 lb (2,270 kg) (20).
 
 ## What is still missing
 
 **For a Tier 1 entry** (sourced route, basis and mass balance):
 
 1. A sourced yield and by-product spectrum for the vinyl acetate route. Today the yield is an
-   assumption behind a qualitative "nearly quantitative" (3).
+   assumption behind a qualitative "nearly quantitative" (3), and the only measured yields for
+   chlorine on vinyl acetate found anywhere are for the acetal product (6, col. 3:20–44).
+   The liquor strength leaving the chlorinator is **OPEN** as well, so the duty of any
+   concentration step cannot be bounded.
 2. Reaction conditions: chlorinator temperature and pressure, the hydrolysis temperature and
    residence time, and whether the two steps are separate vessels.
 3. The form and concentration of the acid outlet, and whether acetic acid is recovered, sold,
    recycled to `vinyl-acetate-1` or neutralised.
-4. A capacity for a real plant. The only figure found is "more than 500 t" with no period (1).
+4. A capacity, equipment list or feed rate for a real plant on the **vinyl acetate** route. The
+   only figure found is the supplier's own statement of more than 500 t, with no period (1);
+   everything plant-level found in this screen belongs to the chloral and DCA routes (13), (14),
+   (18).
 5. Registry entries in `chemicals/chemicals.yaml` for MCA, DCA and chloral.
 6. A product specification sheet with assay and impurity limits.
 
@@ -316,9 +398,12 @@ All of these are sourced; none is a design conclusion.
 
 ## What was read and what could not be read
 
-**Read in full here:** the supplier product page (1); the PubChem records for MCA and chloral,
-including their HSDB-derived manufacturing and use sections (2), (3), (7); the CAMEO Chemicals
-datasheet (7); the PubMed bibliographic record of (4); and the library files named above.
+**Read in full here:** the supplier product page (1); the PubChem records for MCA, DCA and chloral,
+including their HSDB-derived manufacturing and use sections (2), (3), (19); the CAMEO Chemicals
+datasheet (7); the PubMed bibliographic record of (4); the five US patent scans and the Chinese
+published application listed below (6), (13), (14), (15), (16), (17); the Chloritech product and
+company pages (18); the eCFR texts of 40 CFR 302.4 and 261.33 (20); and the library files named
+above.
 
 **Not read:**
 
@@ -328,11 +413,14 @@ datasheet (7); the PubMed bibliographic record of (4); and the library files nam
 - The IARC monographs on chloral and chloral hydrate: every PDF and NCBI Bookshelf page tried was
   blocked (a reCAPTCHA page or an HTML error page came back instead of the document). The IARC facts
   used here come from the PubChem record (2) and from the volume summary (10).
-- Any patent full text. Google Patents answered 503 or 429 to every request from this machine, the
-  mirrors tried were blocked, and the patent PDFs that could be downloaded are page images with no
-  text layer and no OCR tool available here. CN 102108045 A (5) and the acetal patents (6) are
-  therefore cited from search-result snippets and their titles only, and no number from them is used
-  in the balance.
+- CN 102108045 A (5). patents.google.com answered 503 to every request from this machine and the
+  web archive holds no copy, so this application is still cited by title only and no number from it
+  is used. Patent full texts that **were** read, from the scans at
+  `patentimages.storage.googleapis.com`: US 2,478,741 (13), US 3,499,935 (14), US 3,150,189 (15),
+  US 5,426,240 (16) and US 4,440,959 (6), all read as page images and cited by column and line. The
+  other acetal patents of (6) — US 4,642,389, US 4,642,390, US 4,130,592 — were downloaded but only
+  skimmed; no number from them is used. CN 112778113 A (17) was read from the published application
+  PDF and is cited by description paragraph.
 - EPA CDR aggregated production volume for CAS 107-20-0: the PubChem record carries CDR volumes for
   chloral but none for MCA, and the CDR database itself was not queried. US volume for MCA is
   **OPEN**; the only figures found are SRI estimates of under 454 kg for 1972 and 1975 (3), which are
@@ -346,15 +434,23 @@ source is reproduced, and no value from a licensed database is used.
 
 | No. | Source | Read | Reuse |
 | --- | --- | --- | --- |
-| 1 | Wacker Chemie AG, [Chloroacetaldehyde 45 % Solution (CLACH)](https://www.wacker.com/h/en-us/c/chloroacetaldehyde-45-solution-clach/p/000000148), read 2026-12-29 | Product, properties, scale, backward integration, applications, packaging and storage sections | Supplier product page; facts cited, nothing copied |
+| 1 | Wacker Chemie AG, [Chloroacetaldehyde 45 % Solution (CLACH)](https://www.wacker.com/h/en-us/c/chloroacetaldehyde-45-solution-clach/p/000000148), read 2026-12-29 | Product, properties, the scale statement of more than 500 t, backward integration, applications, packaging and storage sections | Supplier product page: **self-reported supplier evidence**, not verified route deployment. Facts cited, nothing copied |
 | 2 | PubChem, [Chloral, CID 6407](https://pubchem.ncbi.nlm.nih.gov/compound/6407), "Use and Manufacturing" section, read 2026-12-29 | Uses, methods of manufacture, impurities, CDR aggregated volumes 2020–2023, the IARC company counts | US government database; the entries used are HSDB and CDR records, which cite Kirk-Othmer, Hawley, Merck Index, Ullmann and IARC |
 | 3 | PubChem, [Chloroacetaldehyde, CID 33](https://pubchem.ncbi.nlm.nih.gov/compound/33), "Use and Manufacturing" and "Experimental Properties", read 2026-12-29 | Methods of manufacture (vinyl chloride in water with its 5 wt% limit, vinyl acetate in water with the ester intermediate, dry acetaldehyde, carbonate pyrolysis, depolymerisation), uses, 45 wt% commercial form, properties, SRI volumes | Same. The manufacturing entries cite the Ullmann article (11); restated in our own words |
 | 4 | Y. Shen and others, [Formation of chloroacetamides and chloroacetonitriles from chloroacetaldehydes and monochloramine reactions in drinking water](https://pubmed.ncbi.nlm.nih.gov/40916286/), J. Hazard. Mater. 497 (2025) 139731, doi:10.1016/j.jhazmat.2025.139731 | Bibliographic record only | Cited, not used as production evidence |
 | 5 | [CN 102108045 A](https://patents.google.com/patent/CN102108045A/zh), a synthesis method for monochloroacetaldehyde | Search-result snippet only; the document could not be opened | Patent document; no number from it is used |
-| 6 | US 4,642,389, US 4,642,390, US 4,440,959, US 4,130,592, EP 0 081 856 (chloroacetaldehyde acetals from vinyl acetate or vinyl chloride in alcohols) | Titles and search-result snippets only | Patent documents; cited as leads, not used |
+| 6 | W. Deinhammer, [US 4,440,959 A](https://patents.google.com/patent/US4440959A/en), *Process for the manufacture of chloroacetaldehyde dimethyl acetal*, Wacker-Chemie GmbH, granted 3 April 1984 (scan read at `patentimages.storage.googleapis.com/pdfs/US4440959.pdf`, 2026-12-29). Leads only, not read: US 4,642,389, US 4,642,390, US 4,130,592, EP 0 081 856 | Read in full as page images: background on the vinyl chloride and vinyl ether routes (col. 1), process conditions (col. 2:24–46), the single Example (col. 3:20–44) | USPTO text and drawings are generally free of copyright (37 CFR 1.71(d)/(e), 1.84(s) excepted); facts restated in our own words, nothing copied. Patent expiry is a patent-law fact, not a copyright licence |
 | 7 | NOAA, [CAMEO Chemicals, 2-chloroethanal](https://cameochemicals.noaa.gov/chemical/2867), read 2026-12-29 | General description, reactivity (polymerisable, hemihydrate above 50 %), physical properties, IDLH, AEGLs, PACs, UN number, EPA list-of-lists entries | US government data; the third-party values it reserves (USCG, NTP) are credited where used |
 | 8 | Standard atomic weights (IUPAC), as used throughout the library | C 12.011, H 1.008, O 15.999, Cl 35.45 | Reference values |
 | 9 | NIOSH Pocket Guide entry for chloroacetaldehyde and the OSHA chemical data page for it | **Not reachable from here**; the 1 ppm ceiling comes from search snippets | To be verified before use |
 | 10 | IARC Monographs Volume 106 (2014) and its summary in *The Lancet Oncology* 13 (2012) 1192–1193 | Group 2A classification of chloral and chloral hydrate, via search snippets of the summary; the monograph PDFs were blocked | Classification cited only |
 | 11 | R. Jira and others, [Chloroacetaldehydes](https://doi.org/10.1002/14356007.a06_527.pub2), Ullmann's Encyclopedia of Industrial Chemistry | **Not accessed.** Named as the underlying source of (3) and as the validation target for the VLE in a later tier | Paywalled; nothing reproduced |
 | 12 | This library: `coverage.yaml`, `chemicals/chemicals.yaml`, `processes/vinyl-acetate-1/`, `processes/vcm-1/`, `processes/acetaldehyde-1/`, `processes/chlor-alkali-1/` | December 2026 | CC BY 4.0 |
+| 13 | A. Brothman, [US 2,478,741 A](https://patents.google.com/patent/US2478741A/en), *Manufacture of chloral*, Graver Tank & Mfg. Co., granted 9 August 1949 (scan read at `patentimages.storage.googleapis.com/pdfs/US2478741.pdf`, 2026-12-29) | Continuous ethanol-chlorination plant: capacity, chlorinator and acidulator sizes, feed rates (col. 6:38–53); temperatures and HCl make (col. 5:3–30); absorbers (col. 6:1–37) | As (6) |
+| 14 | W. R. King, [US 3,499,935 A](https://patents.google.com/patent/US3499935A/en), *Production of dichloroacetaldehyde and trichloroacetaldehyde*, FMC Corporation, granted 10 March 1970 (scan read at `patentimages.storage.googleapis.com/pdfs/US3499935.pdf`, 2026-12-29) | Example 1 plant rates and crude composition (col. 7:16–40), column conditions (col. 8:1–20), Example 2 reactor volume and charge (col. 8:21–40) | As (6) |
+| 15 | D. D. Centola and N. Racsok, [US 3,150,189 A](https://patents.google.com/patent/US3150189A/en), *Production of dichloroacetaldehyde*, FMC Corporation, granted 22 September 1964 (scan read at `patentimages.storage.googleapis.com/pdfs/US3150189.pdf`, 2026-12-29) | DDD end use and the two-stage 75–80 °C chlorination (col. 1:15–32); typical crude composition and the 3 °C boiling-point gap to MCA (col. 1:60–73) | As (6) |
+| 16 | T. Wakasugi, T. Miyakawa and F. Suzuki, [US 5,426,240 A](https://patents.google.com/patent/US5426240A/en), *Process for the co-production of dichloroacetaldehyde hydrate and chloral*, Kureha Chemical Industry Co., granted 20 June 1995 (scan read at `patentimages.storage.googleapis.com/pdfs/US5426240.pdf`, 2026-12-29) | State of the DCA art (col. 1:13–34); chlorination degree and liquor composition (col. 2:16–30); Example 1 (col. 3:10–52) and its split (col. 4:7–10) | As (6) |
+| 17 | Zhu Fachao, Lin Daobing and Mi Fuyuan, [CN 112778113 A](https://patents.google.com/patent/CN112778113A/en), *Device and method for producing chloroacetaldehyde*, Inner Mongolia Yize Pharmaceutical Co. and others, filed 31 December 2020, published 11 May 2021 (the published application PDF was read from a public mirror on 2026-12-29; patents.google.com answered 503) | Background on the chlorine/vinyl chloride route and its trichloroethane by-product (§[0002]–[0007]); two-tower apparatus and flows (§[0066]–[0078]); claimed concentration and selectivity (abstract, §[0112]) | Chinese published application; facts restated in our own words, nothing copied. The flows cited are the application's own trial values, not a plant |
+| 18 | Chloritech Industries, Vadodara, [company page](http://chloritech.com/about.php) and [chloral anhydrous page](http://chloritech.com/Chloral-Anhydrous.php), read 2026-12-29 | Stated capacity of 6,000 t/a of chloral, founded 1977, glass-lined bulk chlorination; the anhydrous chloral specification | Supplier pages: **self-reported supplier evidence**; the pages name no route. Facts cited, nothing copied |
+| 19 | PubChem, [Dichloroacetaldehyde, CID 6576](https://pubchem.ncbi.nlm.nih.gov/compound/6576), "Use and Manufacturing", read 2026-12-29 | Grades (solid hydrate min 82%, aqueous min 65%), the acetaldehyde/paraldehyde route, uses (trichlormethiazide, mitotane), the 1977 US volume of 10–50 million lb from an ITC/EPA review | US government database; the entries used are HSDB records citing Ullmann (5th ed.), Kirk-Othmer and ITC/USEPA Information Review 222 (1981) |
+| 20 | US eCFR, [40 CFR 302.4](https://www.ecfr.gov/current/title-40/section-302.4) (designation of hazardous substances and reportable quantities) and [40 CFR 261.33](https://www.ecfr.gov/current/title-40/section-261.33) (discarded commercial chemical products), full XML of the 1 December 2026 edition, read 2026-12-29 | Chloroacetaldehyde 107-20-0: P023, RQ 1,000 lb (454 kg). Chloral 75-87-6: U034, RQ 5,000 lb (2,270 kg) | US federal regulation, public domain |
