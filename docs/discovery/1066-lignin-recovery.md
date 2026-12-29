@@ -9,12 +9,15 @@ matched set of measurements before process design.
 
 | Route | Demonstration and status at the source date |
 | --- | --- |
+| Kraft liquor, Charleston, SC | Acidification since 1942, reported capacity 20,000 t/y. Operating at the time of the 2019 review [H, pp. 2310, 2334]. |
 | Kraft liquor, LignoBoost | Plymouth started in 2013 at 25,000 t/y capacity. Sunila started in 2015 at 50,000 t/y capacity [V, plant sections]. Sunila operated commercially from 2015 to the May 2023 standstill. Stora Enso decided on permanent closure in September 2023 [S]. |
 | Kraft liquor, LignoForce | Oxygen treatment before CO₂ precipitation. Commercial at Hinton from 2016, rated 10,500 t/y [H, pp. 2328, 2331]. |
 | Kraft liquor, sequential liquid lignin recovery and purification | Pressurised separation of a lignin-rich liquid phase reached pilot scale in the review. Commercial throughput OPEN [H, pp. 2332–2334]. |
-| Spent sulfite liquor | Commercial lignosulfonate. LignoTech South Africa reported 180,000 dry t/y capacity in 2018 [D, lignosulfonate row and source 10]. |
+| Spent sulfite liquor | Commercial lignosulfonate. LignoTech South Africa reported 180,000 dry t/y capacity in 2018 and planned a cut to 130,000 dry t/y from 2021. Later status was not checked [D, lignosulfonate row and source 10]. |
 
-These are historical scale observations. Current operation elsewhere is OPEN.
+Hubbe et al. counted Charleston, LignoBoost and LignoForce in industrial
+production in 2019 [H, p. 2334]. Select LignoBoost because Sunila documents
+both drying and final powder solids [V]. Current operation elsewhere is OPEN.
 The soluble lignosulfonate in [vanillin](812-vanillin.md) and
 [dispersants](955-dispersants.md) requires its own sulfite mill supply model.
 It cannot be supplied directly by this washed kraft powder.
@@ -31,7 +34,7 @@ solubility before qualifying a grade. Sunila contractual limits are OPEN.
 
 Take partly concentrated black liquor from the kraft evaporation train.
 Precipitate with CO₂, filter, resuspend the cake in acidified water, add
-sulfuric acid and filter and wash again [H, pp. 2330–2331]. Include internal
+sulfuric acid to reach pH 2 to about 4, then filter and wash again [H, pp. 2330–2331]. Include internal
 wash recycle. Send lean primary filtrate and net acidic wash liquor back to
 mill evaporation at separate tie-ins (ASSUMED routing, mixing points OPEN).
 Include cake storage, ring drying with lime kiln exhaust and nitrogen conveying
@@ -43,8 +46,9 @@ dryer exhaust, dust and process vents separately.
 ## Screening balance
 
 All masses are kg per functional unit. Apply developer averages [T, slides 13,
-21] to dry product (ASSUMED transfer to this grade). Assume **one third**
-feed solids for an intermediate draw, neat chemical equivalents, no solids
+21] to dry product (ASSUMED transfer to this grade). Use **40% feed solids** from the
+LignoBoost diagram [H, Fig. 5, p. 2331]. LignoForce shows 30–40% [H, Fig. 6,
+p. 2332]. Assume neat chemical equivalents, no solids
 loss in drying and 96% powder solids. Use 65% cake solids [V, Sunila].
 The extra evaporation estimate of 2 m³/t [T, slide 20] represents water
 returned to the mill. Assume 1,000 kg/m³ and supply cake water in addition.
@@ -52,25 +56,25 @@ Actual wash demand, acid dilution and water partition are OPEN.
 
 | Input | Calculation | kg |
 | --- | --- | ---: |
-| Wet black liquor | 1,000 / 240 t of liquor solids × 1,000 / (1/3) | 12,500 |
+| Wet black liquor | 1,000 / 0.240 / 0.40 | 10,416.67 |
 | CO₂ | T, slide 13 | 220 |
 | H₂SO₄ | T, slide 13, fresh plus spent equivalent | 175 |
 | Net wash and reslurry water | 2 × 1,000 + (1,000 / 0.65 − 1,000) | 2,538.46 |
-| **Total in** | Sum | **15,433.46** |
+| **Total in** | Sum | **13,350.13** |
 
-Feed splits into 4,166.67 kg solids (12,500 / 3) and 8,333.33 kg water
+Feed splits into 4,166.67 kg solids (1,000 / 0.240) and 6,250 kg water
 (by difference). Cake carries 538.46 kg water before drying.
 
 | Outlet or difference | Calculation | kg |
 | --- | --- | ---: |
 | Powder including moisture | 1,000 / 0.96, including 41.67 water by difference | 1,041.67 |
 | Water transferred to dryer gas | 1,000 / 0.65 − 1,000 / 0.96 | 496.79 |
-| Lean and wash liquor before reagent contributions | 12,500 − 1,000 + 2,000 | 13,500 |
-| **Accounted out** | Sum | **15,038.46** |
-| **Unassigned mass** | 15,433.46 − 15,038.46 | **395** |
+| Lean and wash liquor before reagent contributions | 10,416.67 − 1,000 + 2,000 | 11,416.67 |
+| **Accounted out** | Sum | **12,955.13** |
+| **Unassigned mass** | 13,350.13 − 12,955.13 | **395** |
 
 The residual equals the reagent inputs (220 + 175). If entirely retained
-in liquor, combined return would be 13,500 + 395 = 13,895 kg.
+in liquor, combined return would be 11,416.67 + 395 = 11,811.67 kg.
 This is a limiting calculation. Measure dissolved salts, carbon release,
 entrainment and the filtrate split to close the balance. Carrier gases
 cancel on an ASSUMED unchanged dry gas basis. Electricity, drying heat and
@@ -81,8 +85,13 @@ gas flows are **OPEN**.
 In `processes/kraft-pulp-1/DESIGN.md`, D-003 assigns 27% of dry wood to
 a coniferyl alcohol lignin surrogate. D-004 retains some in pulp. D-001
 sends extractives to combustion with liquor. Insert a draw and return
-between the 15% and 80% solids endpoints of D-007 [K]. Check dissolved
-lignin availability separately from total organics before applying the yield.
+between the 15% and 80% solids endpoints of D-007 [K]. On the mill basis, 1 kg of the original 27 kg
+lignin per 100 kg dry wood remains after oxygen delignification. With 2,045 kg
+dry wood and 1,689 kg black liquor solids per air-dry tonne of pulp [K,
+D-003 to D-005], the gross estimate before washing losses [K, D-006] is about 2,045 × 0.26 / 1.689 = 315 kg
+of lignin on a wood basis per tonne of liquor solids. The screening yield
+of 240 kg dry product/t liquor solids represents about 76% of that inventory
+before correcting for product ash and other non-lignin solids.
 
 At fixed pulp production, removing combustible solids reduces boiler heat
 input. Recalculate liquor heating value (D-011), steam generation, evaporation
