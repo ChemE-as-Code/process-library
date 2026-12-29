@@ -212,13 +212,14 @@ print(f"in {into:.1f}  out {out:.1f}  residual {abs(into - out):.3f} kg/t")
 | [#1523 brief](1523-hydrocarbon-resins.md), hydrocarbon resins | Same chemistry and similar equipment, but a petroleum feed. **A resin flowsheet should be built once and reused.** This brief owns only the coke-oven feed and the benzofuran content. |
 | `chemicals/chemicals.yaml` | Has `coal-tar` and `crude-benzole`. It has no entry for benzofuran, indene or the resin. |
 
-**Feed supply is the main question.** The Hazardous Substances Data Bank gives about 0.01% benzofuran in coal tar (17). With
-1.4 Mt/a of coke from `coke-oven-1`, that is only 5 t/a of benzofuran in the tar, enough for about 24 t/a of this resin
-(*calculated*). A 5,000 t/a unit would need 1,050 t/a.
+**Feed availability is OPEN, and it is the main question.** No suitable assay was found that gives the benzofuran and indene
+content of a coke plant's tar or crude benzole together with the yield of the cut. On the demand side, a 5,000 t/a unit would
+take in 1,050 t/a of benzofuran (*calculated* from the balance above). Whether `coke-oven-1` could supply any given share of
+that is not known.
 
-Another source points the other way: the handbook gives about 6% for indene and benzofuran together in dewatered tar (11). The
-two do not fit easily, and neither covers the benzole, whose content is unknown. **Until an analysis settles this, no link from
-`coke-oven-1` to a resin plant can be sized.**
+The handbook gives an average of about 6% for indene and benzofuran together in dewatered tar, with more indene than
+benzofuran (11). It is a weak source and names no method, sample or exact split, so the figure sizes nothing here. **Until an
+assay settles this, no link from `coke-oven-1` to a resin plant can be sized.**
 
 ## Co-products and allocation
 
@@ -299,8 +300,6 @@ Only facts were taken from these sources, in our own words. Patents were read as
 15. [US EPA, carbofuran reregistration document](https://archive.epa.gov/pesticides/reregistration/web/pdf/carbofuran_red.pdf), PDF
     pp. 13 and 15.
 16. [DE 3818914 A1](https://patents.google.com/patent/DE3818914A1/de), German version of (2), feed analysis in Example 1.
-17. [PubChem, benzofuran, CID 9223](https://pubchem.ncbi.nlm.nih.gov/compound/1-benzofuran), Hazardous Substances Data Bank
-    entry, methods of manufacturing. The entry credits Ullmann's Encyclopedia; the figure was taken from the public entry.
 
 Atomic weights in the script are the abridged IUPAC values. [Ullmann's Encyclopedia](https://doi.org/10.1002/14356007) is the
 discovery pointer of the issue and was not consulted.
