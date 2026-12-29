@@ -62,24 +62,27 @@ whether that line was in the first stage. AlzChem makes the hydrochloride in Ger
 | Ammonium chloride | 99.5% | [1, PDF p. 61] |
 
 **Inside:** feed mixing, melt kettles, dissolving, filtration, pH correction, evaporation, crystallisation,
-centrifuging, drying, bagging, mother-liquor loop, off-gas scrubbing.
+centrifuging, drying, bagging, mother-liquor loop, and acid, caustic and water scrubbing of the kettle and pH-correction
+off-gas. The balance therefore ends at **air after the scrubbers** and at **spent scrubber liquor**, not at the vent.
 
-**Outside:** both feeds, acid and caustic, steam raising, wastewater treatment, cake disposal, high-purity grades.
+**Outside:** making the feeds, acid and caustic; steam raising; treatment of the purge and scrubber liquor; cake disposal;
+high-purity grades. The design also sends the scrubbed gas, mixed with metformin off-gas, to a solvent adsorber and thermal
+oxidiser [1, PDF p. 84]. That unit serves the metformin solvents and is outside.
 
 ```text
  dicyandiamide   ammonium chloride
         |               |
         v               v
-   [1 Mix + melt, 170-200 C, batch] ----> NH3 + HCl --> [scrubbers] --> air
-        |                                                    |
-        v                                                    +--> wastewater
+   [1 Mix + melt, 170-200 C, batch] ----> NH3 + HCl --> [8 Scrubbers] --> air
+        |                                  acid, NaOH, water ^   |
+        v                                                        +--> spent liquor
    [2 Crush + dissolve, 60-70 C] <--- water, condensate <---------+
         |            ^                                            |
         v            |                                            |
    [3 Filter] --> insoluble cake (triazines)                      |
         |            |                                            |
         v            |                                            |
-   [4 pH to about 8: HCl, then NaOH] --> filter --> salt residue  |
+   [4 pH to about 8: HCl, then NaOH] --> filter --> salt residue  |   (HCl vent to 8)
         |            |                                            |
         v            |                                            |
    [5 Vacuum evaporator, 60-70 C] -- condensate ------------------+
@@ -124,6 +127,8 @@ evaporators and four 10 m³ crystallisers [1, PDF pp. 64–65].
 | Softened water | 126.25 | 50.5 |
 | Steam | 808.33 | 323.3 |
 
+The report does not say whether the acid and caustic include the scrubbers, which are shared with the metformin lines.
+
 The feeds hold 2.004 mol of ammonium chloride per mol of dicyandiamide. The report claims 98.6% reaction of the
 dicyandiamide and lists 17 kg of ammonium chloride decomposed per 1,675 kg charged [1, PDF p. 76].
 
@@ -140,7 +145,10 @@ amount [1, PDF p. 101].
 | Yield in the melt, on dicyandiamide | 94.1% | *Calculated* from [2, p. 4, left, lines 8–20]: 764 parts charged, 98% recovered at 96% purity. **ASSUMED** to hold for the melt; it was measured in liquid ammonia |
 | Rest of the dicyandiamide | All to melamine-type solids | **ASSUMED**. Melamine has the same composition, so the mass is unchanged. Heavier triazines would release ammonia |
 | Ammonium chloride fed and decomposed | 2.004 mol/mol; 1.21% of the feed | *Calculated* from [1, PDF pp. 60, 84] |
-| Acid, caustic, and acid vented | As the design; 0.2 kg HCl vented | [1, PDF pp. 60, 84] |
+| Acid and caustic for pH correction | As the design; 0.2 kg HCl goes to the scrubbers | [1, PDF pp. 60, 84]. **ASSUMED** to exclude scrubber use |
+| Scrubbers | Remove 99% of both gases | Design value [1, PDF p. 84] |
+| Scrubber reagents | 31% hydrochloric acid for the ammonia, 50% caustic for the hydrogen chloride, exact stoichiometry | **ASSUMED**. The report does not name the acid; excess and blowdown are **OPEN** |
+| Scrubber water | Left out on both sides: it enters and leaves unchanged | Flow **OPEN** |
 | Dissolved salts in the mother liquor | 10 wt% | **ASSUMED** limit, set by the purge |
 | Guanidine hydrochloride in that liquor | 2.28 kg per kg of water | Solubility at 20 °C [1, PDF p. 62], **ASSUMED** to hold at 25 °C with salts present |
 | Water in the filter cake | 30 wt%, no product lost with it | **ASSUMED** |
@@ -149,50 +157,61 @@ amount [1, PDF p. 101].
 
 | In | kg |
 | --- | ---: |
-| Dicyandiamide, 99.5% | 546.5 |
-| Ammonium chloride, 99.5% | 696.8 |
-| Hydrochloric acid, 31% | 10.1 |
-| Caustic soda, 50% | 4.1 |
-| Make-up water | 125.1 |
-| **Total** | **1,382.6** |
+| Dicyandiamide, 99.5% | 546.3 |
+| Ammonium chloride, 99.5% | 696.6 |
+| Hydrochloric acid, 31%, pH correction | 10.1 |
+| Caustic soda, 50%, pH correction | 4.1 |
+| Make-up water | 124.9 |
+| Hydrochloric acid, 31%, scrubbers | 18.3 |
+| Caustic soda, 50%, scrubbers | 12.9 |
+| **Total** | **1,413.1** |
 
 | Out | kg |
 | --- | ---: |
 | **Product** (980 guanidine hydrochloride, 15 salts, 5 water) | **1,000.0** |
 | Wet filter cake (32.1 dry) | 45.8 |
-| Mother-liquor purge | 292.0 |
+| Mother-liquor purge | 291.4 |
 | Water from the dryer | 36.2 |
-| Ammonia to the scrubber | 2.7 |
-| Hydrogen chloride to the scrubber | 5.9 |
-| **Total** | **1,382.6** |
+| Spent scrubber liquor, without its water flow | 39.7 |
+| To air after scrubbing: 0.03 ammonia, 0.06 hydrogen chloride | 0.1 |
+| **Total** | **1,413.1** |
 
-**The purge** holds 182.7 kg of guanidine hydrochloride, 80.1 kg of water, 22.4 kg of ammonium chloride and 6.8 kg of
+Rounded lines may differ from the totals by 0.1 kg.
+
+**The purge** holds 182.3 kg of guanidine hydrochloride, 80.0 kg of water, 22.4 kg of ammonium chloride and 6.8 kg of
 other salts.
+
+**Inside the scrubbers:** 2.67 kg of ammonia and 5.92 kg of hydrogen chloride arrive. With the reagents, the captured 99%
+leaves as 8.3 kg of ammonium chloride, 9.4 kg of sodium chloride and 21.9 kg of water from the reagents and the reaction,
+which add up to the 39.7 kg above.
 
 | Element | In, kg | Out, kg | Residual |
 | --- | ---: | --- | ---: |
-| Nitrogen | 543.9 | 434.1 product, 86.2 purge, 21.4 cake, 2.2 vent | 0.0 |
-| Chlorine | 462.6 | 372.3 product, 84.5 purge, 5.8 vent | 0.0 |
-| Carbon | 155.3 | 123.2 product, 23.0 purge, 9.2 cake | 0.0 |
+| Nitrogen | 543.7 | 434.1 product, 86.0 purge, 21.4 cake, 2.2 scrubber liquor, 0.02 air | 0.0 |
+| Chlorine | 467.9 | 372.3 product, 84.4 purge, 11.2 scrubber liquor, 0.06 air | 0.0 |
+| Carbon | 155.3 | 123.2 product, 22.9 purge, 9.2 cake | 0.0 |
+| Sodium | 4.9 | 0.4 product, 0.8 purge, 3.7 scrubber liquor | 0.0 |
 
 Elements in the 0.5% feed impurities are not counted. **The zero residuals follow from the assumptions**: make-up water and
-the purge are found by difference. They check the arithmetic, not a plant. Residuals use unrounded values.
+the purge are found by difference, and the scrubber liquor is the sum of what enters it. They check the arithmetic, not a
+plant. Residuals use unrounded values.
 
 **Overall yield on dicyandiamide is 79.3%**: 94.1% in the melt, less the product lost in the purge.
 
 ### Sensitivity
 
-Each row is a full balance that closes. Make-up water is adjusted; no stream is negative.
+Each row is a full balance that closes, scrubbers included. Ammonium chloride is the feed only. Make-up water and scrubber
+reagents move with the case; no stream is negative.
 
 | Case | Dicyandiamide, kg | Ammonium chloride, kg | Dry cake, kg | Purge, kg | Nitrogen in purge, kg |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Reference** | **546** | **697** | **32** | **292** | **86** |
+| **Reference** | **546** | **697** | **32** | **291** | **86** |
 | Melt yield 98.6%, as the design | 441 | 563 | 6 | 0 | 0 |
-| Melt yield 89.2% [2, p. 4, left, lines 23–31] | 780 | 994 | 84 | 947 | 282 |
+| Melt yield 89.2% [2, p. 4, left, lines 23–31] | 779 | 994 | 84 | 946 | 282 |
 | Ammonium chloride at 1.93 mol/mol | 465 | 571 | 27 | 15 | 4 |
-| 5% salts allowed in the liquor | 722 | 920 | 42 | 842 | 253 |
-| 20% salts allowed in the liquor | 494 | 630 | 29 | 127 | 36 |
-| Solubility 2.0 kg/kg [6, col. 2, solubility list] | 542 | 691 | 32 | 289 | 82 |
+| 5% salts allowed in the liquor | 721 | 920 | 42 | 839 | 252 |
+| 20% salts allowed in the liquor | 494 | 629 | 29 | 126 | 36 |
+| Solubility 2.0 kg/kg [6, col. 2, solubility list] | 542 | 691 | 32 | 288 | 82 |
 
 - In the 98.6% case the product carries only 11 kg of salts, so nothing needs purging. Dryer water is held at the
   reference value.
@@ -202,9 +221,31 @@ Each row is a full balance that closes. Make-up water is adjusted; no stream is 
 
 ### Mother-liquor recycle
 
-The recycle depends on how much crystallises per pass, which is **OPEN**. As an illustration, take 60% per pass
-(**ASSUMED**). The crystalliser then receives 1,633 kg of guanidine hydrochloride per tonne, 653 kg stays in the liquor,
-183 kg leaves in the purge and 471 kg returns. The purge would be 28% of the liquor.
+**Some of the product never crystallises.** The wet crystals carry mother liquor into the dryer, and its dissolved
+hydrochloride ends up in the product. Our salt limits fix how much:
+
+| Step, per t of product | Calculation | kg |
+| --- | --- | ---: |
+| Liquor on the crystals | 15 salts / 10% | 150.0 |
+| of which water | 135 / 3.28 | 41.2 (36.2 to the dryer, 5.0 in the product) |
+| of which dissolved hydrochloride | 135 × 2.28 / 3.28 | 93.8 |
+| Hydrochloride that crystallises | 980 − 93.8 | 886.2 |
+
+The recycle then depends on the share that crystallises per pass, which is **OPEN**. Two illustrations, both **ASSUMED**:
+
+| Guanidine hydrochloride, kg per t | 40% per pass | 60% per pass |
+| --- | ---: | ---: |
+| Fed to the crystalliser (886.2 / share) | 2,215.4 | 1,476.9 |
+| Left dissolved | 1,329.2 | 590.8 |
+| – carried out on the crystals, into the product | 93.8 | 93.8 |
+| – purged | 182.3 | 182.3 |
+| – **recycled** | **1,053.1** | **314.6** |
+| Recycled mother liquor, total mass | 1,683 | 503 |
+| Purge as a share of the liquor leaving the centrifuge | 15% | 37% |
+
+**Check:** the melt supplies 1,162.3 kg (980 in the product and 182.3 in the purge). Adding the recycle gives the
+crystalliser feed in both columns. Above about 76% per pass (886.2 / 1,162.3) the recycle would be negative, so the
+reference purge could not be met.
 
 ## Energy
 
@@ -222,19 +263,20 @@ larger liquor loop needs more steam or a multi-stage evaporator.
 
 | Stream | Design, per t (*calculated*) | Reference case |
 | --- | ---: | ---: |
-| Ammonia to the scrubber | 2.2 kg | 2.7 kg |
-| Hydrogen chloride to the scrubber | 4.8 kg | 5.9 kg |
+| Ammonia into the scrubbers | 2.2 kg | 2.7 kg |
+| Hydrogen chloride into the scrubbers | 4.8 kg | 5.9 kg |
 | Ammonia to air at 99% removal | 0.02 kg | 0.03 kg |
 | Hydrogen chloride to air at 99% removal | 0.05 kg | 0.06 kg |
+| Nitrogen in the spent scrubber liquor | not stated | 2.2 kg |
 | Nitrogen in the purge | none stated | 86 kg |
 | Dry filter cake | not stated | 32 kg |
 
 - Design loads are 5.4 t/a of ammonia and 12.1 t/a of hydrogen chloride [1, PDF p. 84]. The 99% is a design value for
   acid, caustic and water scrubbing, not a measurement [1, PDF p. 84].
 - **Nitrogen in water is the main environmental question.** Guanidine hydrochloride is 44 wt% nitrogen (*calculated*).
-  An untreated purge of the reference size would carry about 216 t of nitrogen a year at 2,500 t/a. How well guanidine
+  An untreated purge of the reference size would carry about 215 t of nitrogen a year at 2,500 t/a. How well guanidine
   breaks down in a treatment plant is **OPEN**.
-- Scrubber liquor adds up to 2.2 kg of nitrogen per tonne in the reference case.
+- The first two rows are flows inside the boundary. Only the air, liquor, purge and cake rows leave it.
 - The process reactions form no CO₂. Steam and electricity do, outside the boundary.
 
 **The report does not fully agree with itself:**
@@ -269,7 +311,7 @@ larger liquor loop needs more steam or a multi-stage evaporator.
 | `lci/open`: `dicyandiamide-calcium-carbide-cyanamide` | **Usable for screening.** It assumes 100% yield and states no purity, so it does not confirm the 99.5% grade |
 | `lci/open`: `ammonium-chloride-from-ammonia-hydrogen-chloride` | **Usable for screening.** Made for purpose, no purity stated |
 | `glycine-1` | **Does not fit as it is.** Its ammonium chloride co-product is 96.2%, with organic impurities; this case needs 99.5% |
-| `hydrogen-chloride-1` | **Fits.** It makes 33% acid; dilute to 31% |
+| `hydrogen-chloride-1` | **Fits** for pH correction and scrubbing. It makes 33% acid; dilute to 31% |
 | `chlor-alkali-1` | Caustic soda; check the strength against 50% |
 | `ammonium-nitrate-1` | **Not a feed here.** It would serve guanidine nitrate |
 | `urea-1` | **Not a feed here.** It would serve the urea route, or melamine |
@@ -311,11 +353,13 @@ PDF page numbers count from the first page of the file. Chinese texts are our ow
 | 9 | Schmidt and others, Chemie Linz, [US 3,952,057](https://patents.google.com/patent/US3952057A/en), 1976 | Whole patent | As source 2 |
 | 10 | Ningxia Qianyang, [notice on acceptance monitoring of the Dongming cyanamide project](http://www.nxqyxc.com/nd.jsp?fromColId=107&id=29) (in Chinese) | Project description | No open licence found; facts only |
 | 11 | [US 2,287,597](https://patents.google.com/patent/US2287597A/en), Manufacture of melamine, 1942 (British priority 1939) | p. 1, right column, Example 1 | As source 2 |
-| 12 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, module `iapws` (IAPWS-95; Wagner and Pruß 2002, not read here) | Latent heat of water | MIT |
+| 12 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, module `iapws` (IAPWS-95; Wagner and Pruß 2002, not read here) | Latent heat of water | MIT: reuse allowed with the copyright and licence notice |
 | 13 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Ammonia, hydrogen chloride | US regulation, public domain |
 | 14 | [Regulation (EC) No 1272/2008](https://eur-lex.europa.eu/eli/reg/2008/1272/oj), Annex VI, read through PubChem ([5742](https://pubchem.ncbi.nlm.nih.gov/compound/5742), [7955](https://pubchem.ncbi.nlm.nih.gov/compound/7955)) | Guanidinium chloride, melamine | EU law; reuse allowed with source (Decision 2011/833/EU) |
+| 15 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, module [`elements`](https://chemicals.readthedocs.io/chemicals.elements.html), `periodic_table`. Its documentation names [RDKit](https://www.rdkit.org) as the origin of the data (not read here) | Atomic masses | MIT, as source 12 |
 
-**Atomic masses:** H 1.008, C 12.011, N 14.007, O 15.999, Na 22.990, Cl 35.45.
+**Atomic masses** used for every *calculated* mass [15], in g/mol: H 1.00794, C 12.0107, N 14.0067, O 15.9994,
+Na 22.98977, Cl 35.453.
 
 **Not used for any value:** Ullmann,
 [Guanidine and Derivatives](https://doi.org/10.1002/14356007.a12_545.pub2), known only through the issue comments. Not
