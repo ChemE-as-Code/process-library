@@ -8,7 +8,7 @@ Per m² of blanket (1.5 kg):
 
 - **Ethanol governs the inventory.** About **20 kg circulates**, or 13 kg per kg of blanket. The ageing and silylation baths hold most of it.
 - **TEOS brings its own ethanol.** Hydrolysis releases 2.07 kg/m². Above about **90 % recovery** the plant has ethanol to sell; below that it must buy some.
-- **The dryer takes about 103 kg of CO2**: 3.7 kg to fill the extractor and 99 kg of flow. About 1.7 kg is lost, so 98.4 % is recycled.
+- **The dryer takes about 103 kg of CO2**: 3.8 kg to fill the extractor and 99 kg of flow. About 1.7 kg is lost, so 98.4 % is recycled.
 - **The CO2 loop needs about 19.5 MJ of heat and 1.8 kWh of electricity.** Purifying the recovered ethanol is not included and could need a similar amount of heat.
 
 **ASSUMED** marks our own choices, *Calculated* marks arithmetic on this page, and **OPEN** marks what no source we read settles. Numbers in brackets refer to the [sources](#sources).
@@ -75,7 +75,7 @@ Overall: Si(OC2H5)4 + 2 H2O → SiO2 + 4 C2H5OH
 - Water fed is 0.810 kg. The reaction uses 0.405 kg and 0.405 kg is left.
 - The silyl groups need 0.084 kg of HMDS and release 0.009 kg of ammonia. A 2–10 vol% bath [11, Example 1] holds about 0.13–0.64 kg, so unused HMDS must be reused. How well that works is **OPEN**.
 
-**The commercial gel must be denser than the patent gel.** The fibre fills 0.26 L of the 10 L envelope, which leaves 9.74 L of gel. The target density in [10] is 40 kg/m³, which would give only 0.39 kg of aerogel, or 26 % of the blanket. The declaration requires at least 40 %. The reference case therefore uses 69 kg of silica per m³ of gel.
+**The commercial gel must be denser than the patent gel.** The fibre fills 0.26 L of the 10 L envelope (2.54 kg/L, **ASSUMED**), which leaves 9.74 L of gel. The target density in [10] is 40 kg/m³, which would give only 0.39 kg of aerogel, or 26 % of the blanket. The declaration requires at least 40 %. The reference case therefore uses 69 kg of silica per m³ of gel.
 
 ### Closure of net flows
 
@@ -92,7 +92,7 @@ Overall: Si(OC2H5)4 + 2 H2O → SiO2 + 4 C2H5OH
 
 ### Ethanol: the number that sets the inventory
 
-The gel holds 9.43 L of liquid. After allowing for residual water, that is 7.09 kg of ethanol: 5.02 kg charged as solvent and 2.07 kg from TEOS. Each bath is 85 % of the gel volume (8.3 L, 6.5 kg), the middle of the range in [11]. Liquid densities are 0.785 kg/L for ethanol and 1.0 kg/L for water, with no volume change on mixing (**ASSUMED**).
+The gel holds 9.43 L of liquid: 9.74 L of gel less 0.31 L of silica (2.2 kg/L, **ASSUMED**). After allowing for residual water, that is 7.09 kg of ethanol: 5.02 kg charged as solvent and 2.07 kg from TEOS. Each bath is 85 % of the gel volume (8.3 L, 6.5 kg), the middle of the range in [11]. Liquid densities are 0.785 kg/L for ethanol and 1.0 kg/L for water, with no volume change on mixing (**ASSUMED**).
 
 Each bath is treated as fresh, fully mixed ethanol that reaches equilibrium with the gel (**ASSUMED**). With bath-to-pore-liquid ratio *r* = 0.88, the water falls by a factor of 1 + *r* per bath.
 
@@ -127,11 +127,16 @@ The 396 kg is taken as flow only, with the initial fill added to it (**ASSUMED**
 
 | Extractor volume, L | Start of drying | End of drying |
 | --- | ---: | ---: |
-| Vessel | 70.0 | 70.0 |
-| Solids (silica, silyl groups, fibre, additives) | 2.7 | 2.7 |
-| Liquid in the gel, 4 × 9.43 L | 37.7 | 0 |
-| **Open to CO2** | **29.6** | **67.3** |
-| **CO2 held at 80 °C and 170 bar (506 kg/m³), kg** | **15.0** | **34.1** |
+| Vessel | 70.00 | 70.00 |
+| Fibre and silica, 4 × (0.26 + 0.31) L | 2.28 | 2.28 |
+| Liquid in the gel, 4 × 9.43 L | 37.72 | 0 |
+| *Roll envelope at the start, 4 m² × 10 mm* | *40.00* | |
+| **Open to CO2** | **30.00** | **67.72** |
+| **CO2 held at 80 °C and 170 bar (506 kg/m³), kg** | **15.2** | **34.3** |
+
+**Wet-roll volume (ASSUMED).** The wet roll has the same 40 L envelope as the dry one: 10 mm thick, with no shrinkage and no free liquid between the layers. With 7.4 kg/m² of liquid it weighs 8.9 kg/m², or 0.89 kg/L (*Calculated*).
+
+**Silyl groups and additives are given no volume of their own (ASSUMED)**, here and in the ethanol balance. At about 1.5 kg/L (**ASSUMED**), their 0.66 kg per batch would fill 0.44 L. That space lies inside the envelope, so it would replace liquid, not add to the 40 L. The initial fill and the CO2 supplied would not change; the final inventory would fall by 0.2 kg and the make-up by about 0.01 kg per batch.
 
 Swelling and thermal expansion of the liquid, and any CO2 that dissolves in it during filling, are neglected (**ASSUMED**). They change the initial fill, not the final inventory.
 
@@ -139,35 +144,35 @@ Swelling and thermal expansion of the liquid, and any CO2 that dissolves in it d
 
 | Step | In | Out |
 | --- | ---: | ---: |
-| Initial fill | 15.0 | |
+| Initial fill | 15.2 | |
 | Flow during drying | 396.0 | |
 | Leaves with the extracted liquid at 170 bar | | 376.9 |
-| Pressure release, 170 to 65 bar | | 25.9 |
+| Pressure release, 170 to 65 bar | | 26.0 |
 | Pressure release, 65 to 20 bar | | 6.1 |
-| Final vent from 20 bar (31.8 kg/m³) | | 2.1 |
-| **Total** | **411.0** | **411.0** |
+| Final vent from 20 bar (31.8 kg/m³) | | 2.2 |
+| **Total** | **411.2** | **411.2** |
 
 The flow leaving is 396.0 kg less the 19.1 kg that stays behind to replace the liquid.
 
 **Recovery routing.** CO2 condenses at 17 °C only above 53 bar; at 20 bar it would need about −20 °C [14]. Each stream is therefore brought to 65 bar before the condenser:
 
-1. **First separator, 65 bar and 40 °C.** It takes the drying flow and the release down to 65 bar. Its gas, 378.0 kg, goes straight to the condenser.
-2. **Second separator, 20 bar and 25 °C.** Liquid from the first is let down here and gives off 20.3 kg of CO2. The 6.1 kg released below 65 bar joins it.
-3. **Recompressor, 20 to 65 bar.** It lifts these 26.4 kg to the condenser.
-4. **Condenser, 65 bar and 17 °C.** All 404.3 kg of recovered CO2 becomes liquid. Make-up joins it, and a pump raises the total to 170 bar.
+1. **First separator, 65 bar and 40 °C.** It takes the drying flow and the release down to 65 bar. Its gas, 378.2 kg, goes straight to the condenser.
+2. **Second separator, 20 bar and 25 °C.** Liquid from the first is let down here and gives off 20.2 kg of CO2. The 6.1 kg released below 65 bar joins it.
+3. **Recompressor, 20 to 65 bar.** It lifts these 26.3 kg to the condenser.
+4. **Condenser, 65 bar and 17 °C.** All 404.5 kg of recovered CO2 becomes liquid. Make-up joins it, and a pump raises the total to 170 bar.
 
 The CO2 dissolved in the ethanol follows from measured CO2–ethanol equilibrium [15]: mole fractions of 0.467 at 65 bar and 40 °C (interpolated) and 0.138 at 20 bar and 25 °C (scaled in proportion to pressure from 27.9 bar). For 29.6 kg of liquid per batch, treated as ethanol, that is 24.8 kg and 4.5 kg of CO2. The 4.5 kg left after the second separator is counted as lost.
 
 | Recovery balance | kg per batch |
 | --- | ---: |
-| Condensed from the first separator | 378.0 |
-| Condensed after recompression | 26.4 |
-| **Recycled** | **404.3** |
-| Final vent | 2.1 |
+| Condensed from the first separator | 378.2 |
+| Condensed after recompression | 26.3 |
+| **Recycled** | **404.5** |
+| Final vent | 2.2 |
 | Lost in recovered ethanol | 4.5 |
 | **Make-up (equals losses)** | **6.7** |
 
-**Closure: 404.3 + 6.7 = 411.0 kg supplied.** Single lines are rounded. Make-up is 1.66 kg/m² and recycle is **98.4 %** of the CO2 supplied. Without the recompressor, 33 kg per batch would be lost and recycle would fall to 92 %. The drying flow is 13 kg of CO2 per kg of liquid removed (7.4 kg/m²).
+**Closure: 404.5 + 6.7 = 411.2 kg supplied.** Single lines are rounded. Make-up is 1.67 kg/m² and recycle is **98.4 %** of the CO2 supplied. Without the recompressor, 33 kg per batch would be lost and recycle would fall to 92 %. The drying flow is 13 kg of CO2 per kg of liquid removed (7.4 kg/m²).
 
 Ethanol vapour carried into the condensed CO2 is not counted. It returns to the extractor and limits how dry the gel can get, so its amount is **OPEN**.
 
@@ -177,15 +182,15 @@ The duties follow the routing above, for one batch of 4 m². CO2 enthalpies come
 
 | Step | CO2, kg | Duty, MJ per batch | Per m² |
 | --- | ---: | ---: | ---: |
-| Heat both separators | 408.8 | 18.9 | 4.7 MJ heat |
-| Recompress, 20 to 65 bar | 26.4 | 2.4 | 0.16 kWh |
-| Pump, 65 to 170 bar | 411.0 | 7.2 | 0.50 kWh |
-| Reheat to 80 °C | 411.0 | 55.5 | 13.9 MJ heat |
+| Heat both separators | 409.0 | 18.9 | 4.7 MJ heat |
+| Recompress, 20 to 65 bar | 26.3 | 2.4 | 0.16 kWh |
+| Pump, 65 to 170 bar | 411.2 | 7.2 | 0.50 kWh |
+| Reheat to 80 °C | 411.2 | 55.5 | 13.9 MJ heat |
 | Net enthalpy brought in by the CO2 streams | | 0.7 | |
 | **Total into the recovery loop** | | **84.7** | |
-| Condense at 65 bar and 17 °C | 404.3 | −84.7 | 21.2 MJ cooling, 1.18 kWh |
+| Condense at 65 bar and 17 °C | 404.5 | −84.7 | 21.2 MJ cooling, 1.18 kWh |
 | **Loop closure** | | **0.0** | |
-| Hold the extractor at 80 °C during release (outside the loop) | 31.9 | 3.4 | 0.9 MJ heat |
+| Hold the extractor at 80 °C during release (outside the loop) | 32.1 | 3.4 | 0.9 MJ heat |
 | **Utilities** | | | **19.5 MJ heat, 1.8 kWh** |
 
 The net enthalpy line is the CO2 leaving the extractor plus make-up, less the CO2 returned and the dissolved loss. The condenser duty includes cooling the recompressed gas from 138 °C.
