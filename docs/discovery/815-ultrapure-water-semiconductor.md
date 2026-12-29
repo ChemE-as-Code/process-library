@@ -4,244 +4,248 @@
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174) · P2.
 No process ID is reserved. Calculation maturity and review: **not assessed**.
 
-**Recommendation: model a plant of 160 m³/h that turns city water into ultrapure water (UPW) by two-pass reverse osmosis (RO), electrodeionisation (EDI), a regenerable mixed bed and a polishing loop.** The basis is a metered snapshot of a working semiconductor UPW plant [1]. It covers everything up to the UPW storage tank. The polishing loop was not metered, so its values here are assumptions.
+**Recommendation: model a plant of 160 m³/h that turns city water into ultrapure water (UPW) by two-pass reverse osmosis (RO), electrodeionisation (EDI), a regenerable mixed bed and a polishing loop.** The recoveries come from a measured two-pass RO pilot [1], patents on semiconductor water plants [2, 4] and an EDI study [3].
 
-**Main result.** One m³ of UPW needs about **1.49 m³ of city water** and **3.6–3.9 kWh of electricity**. The largest reject is the first-pass RO concentrate, 0.43 m³.
+**Main result.** One m³ of UPW needs about **1.47 m³ of city water** and an estimated **2.0–2.7 kWh of electricity**. The largest reject is the first-pass RO concentrate, 0.42 m³. This is a calculated design case. We found no openly licensed set of meter readings for a complete fab UPW plant, so a **plant-measured balance is OPEN**.
 
-**ASSUMED** marks our own choices, *Calculated* marks results of the script on this page, and **OPEN** marks what we could not source. Numbers in brackets point to the source register. Page numbers of [1] are printed ones.
+**ASSUMED** marks our own choices, *Calculated* marks results of the script on this page, and **OPEN** marks what we could not source openly. Numbers in brackets point to the source register. **Every sourced number comes from a CC BY paper, a US patent or EU law.** The one exception is the plant capacity, taken as scale evidence from a producer [S1]. Other sources without an open licence are listed apart and give no values.
 
 ## Routes
 
 | Route | Evidence | Decision |
 | --- | --- | --- |
-| **Two-pass RO, EDI, mixed bed, polishing loop** | Metered flows, pressures and power [1, pp. B24–B27] | **First model** |
-| Two-pass RO with caustic before the first pass, for boron | Patent example at pH 10.5, with 80% and 90% recovery in the two passes [2, col. 18, ll. 19–52] | Variant when boron controls the design |
+| **Two-pass RO, EDI, mixed bed, polishing loop** | Two-pass RO before EDI, UV and final filters, mixed bed optional [2, col. 23, ll. 20–31]; second pass at pH 10–10.5 in a pilot [1, p. 8] | **First model** |
+| Two-pass RO with caustic before the first pass, for boron | Example at pH 10.5, with 80% and 90% recovery [4, col. 18, ll. 19–52] | Variant when boron controls the design |
+| Softening, degassing, then RO at high pH | 90% recovery and more, without antiscalant [2, cols. 27 and 29] | Variant for water rich in silica |
 | Single RO and regenerated mixed bed | `demineralised-water-1`, below 1 µS/cm | Existing entry. Boiler-feed quality, not UPW |
-| Fab rinse water as part of the feed | Common in Singapore fabs [3, pp. 6 and 9–10] | Second model; see [reclaim](#fab-reclaim-loop) |
+| Fab rinse water as part of the feed | See [reclaim](#fab-reclaim-loop) | Second model |
 
-**Scale.** A producer describes a 160 m³/h UPW plant for a 200 mm fab in Singapore [4]. The metered plant sent 162.8 m³/h to its UPW tank. They are different plants. We use the Singapore case for scale only and take no quality or balance figure from it.
+**Scale.** A producer describes a 160 m³/h UPW plant for a 200 mm fab in Singapore [S1]. We use it for scale only and take no quality or balance figure from it.
 
 ## Basis and boundary
 
 - **Functional unit:** 1 m³ of UPW delivered to the fab distribution ring.
-- **Capacity:** 160 m³/h for 8,760 h/a, or 1.40 million m³/a. Continuous running is **ASSUMED**.
+- **Capacity:** 160 m³/h for 8,760 h/a, or 1.40 million m³/a. Both are **ASSUMED**; the size matches [S1].
 - **Inside:** all stages in the table below, their pumps, dosing, filter backwash, mixed-bed regeneration and membrane cleaning (CIP).
 - **Outside:** city water supply, fab piping, point-of-use filters, hot UPW, wastewater treatment and the fab reclaim loop.
 
-| Stage | Duty | Data |
+| Stage | Duty | Data for the model |
 | --- | --- | --- |
-| 1. Multimedia filters | Suspended solids | Metered [1] |
-| 2. Two heat exchangers | 16 °C to 24 °C | Metered [1] |
-| 3. Antiscalant and biocide, cartridge filters, sodium bisulfite | Scaling, fouling, chlorine | Metering-pump power only [1] |
-| 4. First-pass RO, two stages | Bulk salts | Metered [1] |
-| 5. RO tank, sodium hydroxide dosing | pH before the second pass | Conductivity only [1] |
-| 6. Second-pass RO, two stages | Remaining salts, silica, organics | Metered [1] |
-| 7. EDI | Ions, without regenerant | Metered [1] |
-| 8. Primary mixed bed, 1 µm filters | To 17.8 MΩ·cm [1, p. 232] | Metered; regeneration **OPEN** |
-| 9. UPW tank and loop pumps | Recirculation | **ASSUMED** |
-| 10. UV oxidation at 185 nm | Organic carbon | Dose from a patent [5] |
-| 11. Membrane degasser | Dissolved oxygen | **OPEN** |
-| 12. Non-regenerated mixed-bed cartridges | Last ions | Resin life **OPEN** |
-| 13. Ultrafiltration (UF), final filter of the plant | Particles | Reject **ASSUMED** |
+| 1. Multimedia filters | Suspended solids | Backwash 3% of the filter feed, **ASSUMED** |
+| 2. Heat exchanger | Steady RO temperature | Duty **OPEN** |
+| 3. Sodium bisulfite, cartridge filters | Free chlorine | Dose *Calculated* |
+| 4. Mixing point: filtered water, second-pass concentrate, EDI concentrate; then antiscalant | Scaling | Dose per m³ of the **mixed** RO feed |
+| 5. First-pass RO, two stages | Bulk salts | Recovery 75% [2, 3] |
+| 6. Sodium hydroxide dosing | Ionises boron and silica | pH 10–10.5 [1] |
+| 7. Second-pass RO | Remaining salts, silica, boron | Recovery 90% [4] |
+| 8. EDI | Ions, without regenerant | Recovery 90% [3] |
+| 9. Primary mixed bed | Last bulk ions | Effluent **ASSUMED**; regenerant **OPEN** |
+| 10. UPW tank and loop pumps | Recirculation | **ASSUMED** |
+| 11. UV oxidation at 185 nm | Organic carbon | Dose from a patent [5] |
+| 12. Membrane degasser, non-regenerated mixed-bed cartridges | Oxygen, last ions | Resin life **OPEN** |
+| 13. Ultrafiltration (UF), final filter of the plant | Particles | Reject 2%, **ASSUMED** |
 
-The order of stages 1–9 follows the plant [1, Figures 1–3, pp. B5–B7]. The order of 10–13 follows a patent layout that also puts a peroxide-removal catalyst after the UV unit [5, col. 14, ll. 34–41]. UF is the last step before the ring. Filters at the tools stay outside.
+The order of stages 4–9 follows [2] and [4]. That the EDI concentrate also returns to the mixing point is **ASSUMED**. UF comes last in [2] and [5]. The order within the loop varies between patents, and one adds a catalyst that removes peroxide after the UV unit [5, col. 14, ll. 34–41].
 
 ## Raw water
 
-Three things are kept apart here: the name of the metered plant's supply, the grade we set for the model, and one measured analysis.
-
 | Item | Value | Status |
 | --- | --- | --- |
-| Supply of the metered plant | "Industrial city water" [1, pp. B1 and B8] | Sourced name. The thesis gives no supplier, water source or quality standard: **OPEN** |
-| **Raw-water grade of the model** | **Municipal drinking water within Directive (EU) 2020/2184, Annex I** [13] | Grade and limits sourced; the choice is **ASSUMED** |
-| Design composition | The analysis below | Measured, one sample. Not a grade and not a limit |
+| **Raw-water grade of the model** | **Municipal drinking water within Directive (EU) 2020/2184, Annex I** [6] | Grade and limits sourced; the choice is **ASSUMED** |
+| Design composition | City tap water in Ulsan, Korea, the feed of a laboratory UPW unit [7, Table 3, pp. 5–6] | Measured, mean of three samples. Not a grade and not a limit |
+| Hard case | A US city water tested for a future semiconductor plant [2, Table 1, col. 16, ll. 50–63] | Measured in a pilot test |
 
-**Grade limits** that bear on this plant [13, Annex I, Parts B and C]: conductivity 2,500 µS/cm at 20 °C, pH 6.5–9.5, chloride 250, sulfate 250, sodium 200, nitrate 50, copper 2.0, fluoride 1.5 and boron 1.5 mg/L (2.4 mg/L in some regions).
+**Grade limits** that bear on this plant [6, Annex I, Parts B and C]: conductivity 2,500 µS/cm at 20 °C, pH 6.5–9.5, chloride 250, sulfate 250, sodium 200, nitrate 50, copper 2.0, fluoride 1.5 and boron 1.5 mg/L (2.4 mg/L in some regions).
 
-- **The grade is wide.** Water at these limits would be far saltier than the design composition. The balance on this page holds for the analysis, not for every water within the grade.
+- **The grade is wide.** Water at these limits would be far saltier than both analyses.
 - **The grade leaves gaps.** It sets no limit for hardness, silica or silt density index, and no number for organic carbon or turbidity. Inlet limits for these, and for free chlorine, are **OPEN**.
-- **Does the plant's supply meet the grade? OPEN.** The major ions, copper, fluoride and boron in the analysis are within the limits. The detection limit of 0.1 mg/L is too coarse to test lead, cadmium, antimony, nickel, chromium and manganese. Microbiology is not reported.
 
-### Measured inlet analysis
+### Measured inlet analyses
 
-The first model uses the analysis of the water that feeds the metered plant [1, Table 6-1, p. 147].
+| Property | Design composition [7] | Hard case [2] |
+| --- | ---: | ---: |
+| pH | 7.3 | 8.0 |
+| Conductivity | 68.5 µS/cm | **OPEN** |
+| Sodium | 6.47 mg/L | 29.9 mg/L |
+| Potassium | 2.19 mg/L | 6.4 mg/L |
+| Calcium | 14.48 mg/L | 34 mg/L |
+| Magnesium | 3.26 mg/L | 5.3 mg/L |
+| Chloride | 17.23 mg/L | 12.1 mg/L |
+| Nitrate | 1.71 mg/L | 0.74 mg/L |
+| Sulfate | 11.23 mg/L | 46.1 mg/L |
+| Silica as SiO₂ | **OPEN** | 67 mg/L |
+| Boron | **OPEN** | 0.083 mg/L |
+| Organic carbon | 1.65 mg/L, dissolved | 0.64 mg/L |
+| Bicarbonate, by difference (*Calculated*) | 35 mg/L | 139 mg/L |
+| Free chlorine, solids, silt density index | **OPEN** | **OPEN** |
 
-| Property | Value | | Property | Value |
-| --- | ---: | --- | --- | ---: |
-| Conductivity, 25 °C | 580 µS/cm | | Chloride | 20 mg/L |
-| pH | 7.8 | | Sulfate | 46 mg/L |
-| Calcium | 93 mg/L | | Nitrate | 13 mg/L |
-| Magnesium | 6.9 mg/L | | Fluoride | 1 mg/L |
-| Sodium | 10 mg/L | | Alkalinity as CaCO₃ | 210 mg/L |
-| Potassium | 1.8 mg/L | | Silicon as Si | 3.2 mg/L |
-| Boron | below 0.5 mg/L | | Copper, total | 1.7 mg/L |
-| Organic carbon | **OPEN** | | Free chlorine, solids | **OPEN** |
-
-- **Charge check** (*Calculated*). Without copper, cations sum to 5.69 meq/L and anions to 5.98 meq/L, a difference of −2.5% of their total.
-- **Two samples, not one.** On the day of the flow snapshot, the derived feed conductivity was 411 µS/cm [1, p. B24]. Do not combine that salt load with the analysis above.
-- **Hard water.** At the snapshot's concentration factor of 3.39, the concentrate would hold about 315 mg/L calcium, 868 mg/L bicarbonate and 23 mg/L silica as SiO₂ (*Calculated*, with complete salt rejection ASSUMED). A scaling calculation is **OPEN**.
+- **Bicarbonate is not measured.** It is the anion charge missing in each analysis: 0.58 meq/L (1.33 cations less 0.75 anions) and 2.28 meq/L (3.60 less 1.31). A charge balance is therefore no check here.
+- **One doubt.** The conductivity of the Korean water looks low for its listed ions. We do not use it in any calculation.
+- **Silica limits the recovery.** The patent keeps silica in a conventional RO concentrate below about 150 mg/L [2, col. 10, ll. 43–50]. The base case concentrates the filtered water 3.43 times (*Calculated*, complete rejection ASSUMED). So **the 75% first pass suits water with up to about 44 mg/L silica**. The hard case would reach 230 mg/L and needs a lower recovery or the high-pH variant.
+- A full scaling calculation, with hardness and bicarbonate, is **OPEN**.
 
 ## Outlet specification
 
-**Proposed grade: ASTM D5127-13, Type E-1.3**, for line widths of 0.065–0.032 µm at the point of distribution. The 2015 semiconductor roadmap (ITRS 2.0) is the cross-check. We chose the grade ourselves; it is not the specification of the metered plant.
+**Proposed named grade: ASTM D5127, Type E-1.3.** Its limits are in a paid copyright document, so its **numbers are OPEN here** and must be read in the standard [S2]. Until then the model uses the working targets below. They come from patents and a CC BY paper. They are **not** the limits of the ASTM grade.
 
-| Parameter | ASTM Type E-1.3 [6, Table 1] | ITRS 2.0, year 2015 [7, Table YE3, printed p. 8] |
-| --- | ---: | ---: |
-| Resistivity, 25 °C | 18.2 MΩ·cm | Left out as not limiting [7, PDF p. 43] |
-| Total organic carbon | 1 µg/L | below 1 µg/L, immersion lithography |
-| Dissolved oxygen | 10 µg/L | below 10 µg/L |
-| Total silica | 0.5 µg/L | below 0.3 µg/L |
-| Boron | 0.050 µg/L (50 ppt) | below 50 ppt |
-| Particles | 500 per litre above 0.05 µm, on-line | Another point and size; see [particles](#particles) |
+| Parameter | Working target | Source |
+| --- | ---: | --- |
+| Resistivity | above 18.0 MΩ·cm | [8, Table 1, col. 27] |
+| Total organic carbon | below 1 µg/L | [8, Table 1, col. 27] |
+| Total silica | below 0.75 µg/L | [8, Table 1, col. 28] |
+| Boron | below 0.05 µg/L (50 ppt) | [9, col. 1, ll. 60–63]; [1, p. 12] gives 0.05–1 µg/L |
+| Particles above 0.05 µm | below 100 per litre | [8, Table 1, col. 27, and col. 13, ll. 14–18] |
+| Dissolved oxygen | **OPEN** | The product value printed in [8] exceeds its inlet value, so we do not use it |
+| Metals, bacteria | **OPEN** | |
 
-- **The points of measurement differ.** ASTM applies at the point of distribution. The roadmap sets silica at the point of connection, carbon, oxygen and particles at the tool entry, and boron at the point of process.
-- **ASTM calls its numbers guidelines**, and boron an operating signal for the ion-exchange beds. The current edition is the 2013 text reapproved in 2018. SEMI F63 is the sister guide; we did not read it.
-- **What is shown to be reached.** The metered plant reaches 17.8 MΩ·cm after its primary loop, and 18.2 MΩ·cm is given as typical for its supply [1, p. 232]. Carbon, boron, silica, oxygen and particles in the UPW are not reported. That the proposed train meets this grade is **OPEN**.
-- **Boron and silica are the test.** From the analytical limit of 0.5 mg/L, boron would have to fall by a factor of up to 10,000. Silica must fall by about 23,000 to reach the roadmap value (*Calculated*).
+- **What is shown to be reached.** After conventional RO and ion exchange, a pilot on the hard-case water had 0.43 µg/L silica and 5.9 µg/L organic carbon; boron was not detectable [2, Table 3, col. 17]. A polishing train with UV, degasser and UF reached 1.4 µg/L organic carbon and 1.5 µg/L oxygen [5, Table 1, col. 15].
+- **So organic carbon is not yet shown to meet the target.** That the proposed train meets all targets together is **OPEN**.
+- **Boron is hard to stop.** The pilot of [1] removed 80% or more at pH 10.5 over both passes [1, p. 12]. From 0.083 mg/L, boron must fall by a factor of about 1,700 (*Calculated*). EDI and the mixed beds must do most of this.
 
 ### Particles
 
-**The delivery boundary is the outlet of the final UF, where UPW enters the distribution ring.** We take this as ASTM's point of distribution (**ASSUMED**). The ring, the tool connection and the point-of-use filters lie downstream.
+**The delivery boundary is the outlet of the final UF, where UPW enters the distribution ring.** The ring, the tool connection and the point-of-use filters lie downstream.
 
 | Point | Requirement | Status |
 | --- | --- | --- |
 | Raw-water inlet | Particles, solids and silt density index | **OPEN**: neither limit nor measurement found |
-| **UPW delivery boundary** | **At most 500 particles per litre above 0.05 µm, measured on-line** | **Specification of this brief**: ASTM Type E-1.3 [6, Table 1] |
-| UPW delivery boundary, 0.05 µm and smaller | Count limit | **OPEN**: Type E-1.3 gives none |
-| Tool entry, outside the boundary | 1,000 per litre above the critical size, 12 nm in 2015 | Roadmap target [7, Table YE3, printed p. 8]. **Not a specification of this plant** |
+| **UPW delivery boundary** | **Below 100 particles per litre at 0.05 µm** | **Working target of this brief**, from the product water of a patent example for a fab [8] |
+| UPW delivery boundary, ASTM Type E-1.3 limit | See the standard | **OPEN** here [S2] |
+| UPW delivery boundary, below 0.05 µm | Count limit | **OPEN** |
+| Tool entry, outside the boundary | Roadmap target for smaller particles [S3] | **Not a specification of this plant**; value not used |
 
-- **The two limits do not replace each other.** They differ in size and place. If counts rose with 1/d³, 500 per litre above 50 nm would mean about 36,000 above 12 nm (*Calculated*). The roadmap uses this rule for liquid chemicals and warns that a final filter can invalidate it [7, PDF p. 46]. So meeting Type E-1.3 does not show that the tool-entry target is met.
-- **Small particles can hardly be counted.** In 2015 the best counters reached 20 nm and detected only 2–5% of particles there [7, PDF p. 46].
-- **The roadmap is not fully consistent.** Its table sets the target at the tool entry; its note 26 also speaks of the point of process [7, PDF p. 27]. We follow the table.
-- **Performance is OPEN.** We have no particle count from the metered plant and no sourced retention for the UF.
+- **The delivery and tool-entry limits do not replace each other.** They differ in particle size and place.
+- **Performance is OPEN.** We have no open particle count from a running plant and no sourced retention for the UF.
 
 ## Water balance
 
-### Metered plant, up to the UPW tank
+### Sourced recoveries
 
-All flows are in m³/h and come from readings taken within about fifteen minutes [1, p. B2 and Table 1, pp. B24–B27]. Sums and recoveries are *Calculated*.
+| Stage | Base case | Evidence |
+| --- | ---: | --- |
+| First-pass RO | 75% | Normal recovery in a cost example for a UPW system of 1.5 million US gallons per day [2, col. 29, ll. 38–42]. The design of [3, p. 5] also uses 75%. Measured: 69.4% on treated wastewater [1, p. 8]. Patent example: 80% [4] |
+| Second-pass RO | 90% | Patent example [4, col. 18]. Measured: 92.1% [1, p. 8] |
+| EDI | 90% | Plant design [3, p. 5]. Measured in the pilot: 95.2% [3, p. 4] |
+| Final UF | 98% | **ASSUMED** |
 
-| Stage | In | Product | Reject | Recovery | Reject goes to |
-| --- | ---: | ---: | ---: | ---: | --- |
-| First-pass RO | 262.5 | 193.4 | 69.1 | 73.7% | Acid waste neutralisation, out |
-| Second-pass RO | 242.9 | 210.5 | 32.4 | 86.7% | First-pass inlet |
-| EDI | 212.9 | 195.1 | 17.8 | 91.6% | RO tank |
-| Primary mixed bed | 194.5 | 194.5 | – | – | – |
-| Split after 1 µm filters | 194.5 | 162.8 | 31.7 | – | RO tank, product-quality water |
-
-**Overall:** 234.2 in − 162.8 to the UPW tank − 69.1 concentrate = **2.3 m³/h residual, or 1.0% of the feed**. Net recovery is **69.5%**.
-
-- **Where the residual sits.** Three joints between separately metered stages do not match: +4.1 at the first-pass inlet, −2.4 between second pass and EDI, and +0.6 between EDI and mixed bed. They sum to 2.3. The author reports the first and last, and explains them by the sampling time [1, pp. B2–B3].
-- **One flow is not metered.** The 31.7 m³/h was derived by closing the RO tank [1, p. B16]. The 162.8 m³/h depends on it. The tank balance therefore proves nothing.
-- **Backwash, regeneration and cleaning are missing** from the snapshot.
+**The pilot figures agree with each other.** Recoveries of 69.4% and 92.1% give 63.9%. The metered monthly volumes give the same: 3,961 m³ of permeate from 6,194 m³ of RO feed [1, p. 8]. So these figures leave no room for a returned second concentrate, although the paper mentions concentrate recycling [1, p. 4]. The feed was the effluent of a sewage works, not city water. The 3,961 m³ are 132 m³ a day, although the paper names 206 m³/d as capacity.
 
 ### Per m³ of UPW delivered
 
-We scale the snapshot by 162.8 m³/h and add what it lacks. All results are *Calculated*.
+All results are *Calculated*. The internal flows follow from the recoveries, starting at the product:
 
-| In | m³ | Basis |
+| Internal flow | m³ | Step |
 | --- | ---: | --- |
-| **Fresh city water** | **1.4909** | Feed to the media filters, 1.5113, less the UF reject returned |
-| **Total** | **1.4909** | |
+| EDI product, make-up to the loop | 1.0204 | 1 / 0.98 |
+| Second-pass permeate = EDI feed | 1.1338 | 1.0204 / 0.90 |
+| First-pass permeate = second-pass feed | 1.2598 | 1.1338 / 0.90 |
+| **First-pass RO feed, after mixing** | **1.6797** | 1.2598 / 0.75 |
+| – of this, second-pass concentrate returned | 0.1260 | 1.2598 − 1.1338 |
+| – of this, EDI concentrate returned | 0.1134 | 1.1338 − 1.0204 |
+| – of this, filtered water | 1.4403 | 1.6797 − 0.1260 − 0.1134 |
+| Feed to the media filters | 1.4863 | (1.4403 + 0.0014) / 0.97 |
+| UF reject returned to the raw-water tank | 0.0204 | 1.0204 − 1 |
 
-| Out | m³ | Basis |
-| --- | ---: | --- |
-| **UPW delivered** | **1.0000** | Functional unit |
-| First-pass RO concentrate | 0.4331 | 69.1 / 162.8 × 1.0204 |
-| Media filter backwash | 0.0420 | 2.78% of the filter feed, ASSUMED as in `demineralised-water-1`, decision D-003 |
-| Membrane cleaning effluent | 0.0010 | ASSUMED; 1,400 m³/a |
-| Mixed-bed regeneration effluent | 0.0004 | ASSUMED; see [chemicals](#chemicals) |
-| **Total** | **1.4765** | |
-| **Residual, in − out** | **0.0144** | **1.0% of the input**, carried over from the metered plant |
+| Across the boundary | In, m³ | Out, m³ | Basis |
+| --- | ---: | ---: | --- |
+| **Fresh city water** | **1.4659** | | 1.4863 − 0.0204 |
+| **UPW delivered** | | **1.0000** | Functional unit |
+| First-pass RO concentrate | | 0.4199 | 1.6797 − 1.2598 |
+| Media filter backwash | | 0.0446 | 3% of 1.4863, ASSUMED |
+| Membrane cleaning effluent | | 0.0010 | ASSUMED; 1,400 m³/a |
+| Mixed-bed regeneration effluent | | 0.0004 | ASSUMED; see [chemicals](#chemicals) |
+| **Total** | **1.4659** | **1.4659** | |
+| **Residual, in − out** | | **0.0000 (0.0%)** | |
 
-**Steps.** The UF rejects an **ASSUMED** 2% of the make-up, so the tank needs 1 / 0.98 = 1.0204 m³. The RO plant then needs 234.2 / 162.8 × 1.0204 = 1.4679 m³ of filtered water. Regeneration and cleaning water, 0.0014 m³, are counted as filtered water. Dividing the sum by (1 − 0.0278) gives 1.5113 m³. The UF reject, 0.0204 m³, returns to the raw-water tank. Changes in stage recovery from this small return are neglected.
-
-- **Overall recovery is 67.1%**, with 0.48 m³ of wastewater per m³ of UPW.
-- **Internal recycles**, per m³ UPW: 0.203 second-pass concentrate, 0.112 EDI reject, 0.199 product water returned to the RO tank and 0.020 UF reject.
+- **The zero residual proves nothing about a plant.** The balance closes because the splits define it. The residual of a metered plant is **OPEN**.
+- **Overall recovery is 68.2%**, with 0.47 m³ of wastewater per m³ of UPW.
+- **At 160 m³/h** the plant takes 235 m³/h of city water, and the first pass sees 269 m³/h.
+- **Water for regeneration and cleaning** is counted as filtered water. Losses with samples and analysers are **OPEN**.
 - **Loop return flow** passes from the ring back to the UPW tank. It crosses no boundary.
-- **Water with samples and analysers** is **OPEN**.
 
-| Sensitivity, one change at a time (all inputs ASSUMED) | City water, m³/m³ |
+| Sensitivity, one change at a time | City water, m³/m³ |
 | --- | ---: |
-| Base case | 1.491 |
-| Backwash 1% or 5% of filter feed | 1.464 or 1.526 |
-| UF reject 1% or 5%, returned | 1.486 or 1.506 |
-| Cleaning effluent 0.005 m³ | 1.495 |
+| Base case | 1.466 |
+| Measured pilot recoveries: 69.4%, 92.1% and EDI 95.2% [1, 3] | 1.562 |
+| First pass 80% [4] | 1.358 |
+| Backwash 1% or 10% of the filter feed (ASSUMED) | 1.436 or 1.582 |
+| UF reject 1% or 5%, returned (ASSUMED) | 1.461 or 1.481 |
+| Cleaning effluent 0.005 m³ (ASSUMED) | 1.470 |
 
-**Outside checks.** One inventory of a power-device fab uses 1.5 L of tap water per litre of UPW [8, p. 40]. A study at a research fab uses 1.6 L [9, p. 11]. Both are model inputs taken from earlier work, not meter readings. The patent plant, with 80% and 90% recovery and the second concentrate returned, would reach 78% over its two RO passes (*Calculated*). The first pass is the place to save water, and hardness limits it.
+**Outside checks.** One inventory of a power-device fab uses 1.5 L of tap water per litre of UPW [10, Table A2, p. 40]. A study at a research fab uses 1.6 L [11, p. 11]. Both are model inputs taken from earlier work, not meter readings. The base case is close to them.
 
 ## Fab reclaim loop
 
-**Out of the boundary.** The base case has no fab reclaim, so its reclaim fraction is zero. Rejects recycled inside the plant are not reclaim.
+**Out of the boundary.** The base case has no fab reclaim, so its reclaim fraction is zero. Concentrates recycled inside the plant are not reclaim; they are 14% of the first-pass feed.
 
-- **Why out.** Its yield depends on how the fab separates its rinse water. No source here gives matching flow and quality data.
-- **How large it can be.** Wafer fabs in Singapore reported total water recycling rates of 23–65% in 2018, with an average of 45% [3, p. 6]. This is recycled water over recycled water plus consumption, for the whole site. It is not a recovery of the UPW plant.
+- **Why out.** Its yield depends on how the fab separates its rinse water. No open source here gives matching flow and quality data, so the yield is **OPEN**.
 - **How to add it.** Feed the reclaimed water to the raw-water tank as a second inlet, with its own treatment, power and organic load. City water then falls one for one.
-- **RO concentrate.** Singapore's guide names cooling towers, scrubbers and cleaning as uses for it [3, p. 10]. Such use is a credit at site level, not UPW recovery.
+- **RO concentrate** may serve other uses on the site [S4]. Such use is a credit at site level, not UPW recovery.
 
 ## Electricity and heat
 
 ### Electricity
 
-Power is metered at the drives and rectifiers [1, Table 1, pp. B24–B26]. The second column divides by 162.8 m³/h and multiplies by 1.0204.
+These are *Calculated* duties, not meter readings. Pump work is flow × pressure rise / efficiency, with an **ASSUMED** efficiency of 70%.
 
-| Use | kW | kWh/m³ UPW (*Calculated*) | Basis |
-| --- | ---: | ---: | --- |
-| First-pass pumps, to 10–13 bar | 161 | 1.01 | Metered |
-| Second-pass pumps, to about 21 bar | 222 | 1.39 | Metered |
-| EDI rectifiers and pumps | 87.8 | 0.55 | Metered; rectifiers from volts and amperes |
-| Transfer from the RO tank | 35.7 | 0.22 | Metered |
-| Dosing pumps | 1.8 | 0.01 | Metered |
-| **Up to the UPW tank** | **508.3** | **3.19** | |
-| Loop pumps | – | 0.31 | ASSUMED: 1.3 m³ circulated per m³ delivered, 6 bar rise, 70% efficiency |
-| UV oxidation | – | 0.14–0.36 | 0.11–0.28 kWh/m³ treated [5, cols. 14–15], times 1.3 |
-| Degasser vacuum, controls, backwash pumps | – | **OPEN** | |
-| **Total found** | | **3.6–3.9** | |
+| Use | kWh/m³ UPW | Basis |
+| --- | ---: | --- |
+| Raw-water and filter pumps | 0.18 | 1.486 m³ at 3 bar, ASSUMED |
+| First-pass pumps | 0.60–0.85 | 1.680 m³ at 9.0–12.8 bar, the pressures of an RO pilot on softened city water [2, col. 16, ll. 9–13] |
+| Second-pass pumps | 0.45–0.64 | 1.260 m³ at the same pressures, ASSUMED |
+| EDI, stack and pump | 0.33 | 0.328 kWh/m³ from an EDI pilot [3, pp. 5–6 and 11] × 1.020 m³ |
+| Loop pumps | 0.31 | ASSUMED: 1.3 m³ circulated per m³ delivered, 6 bar rise |
+| UV oxidation | 0.14–0.36 | 0.11–0.28 kWh/m³ treated [5, cols. 14–15], times 1.3 |
+| Degasser vacuum, controls, dosing, backwash pumps | **OPEN** | |
+| **Total found** | **2.0–2.7** | Lower bound of a real plant, since items are missing |
 
 - **UV dose.** The patent's first comparative example uses 0.28 kWh/m³ in each of two UV units and calls it excessive [5, col. 14, ll. 54–59]. Its Example 1 finds 0.11 kWh/m³ suitable [5, col. 15, ll. 24–28]. We count one unit.
-- **The pumps have room to improve.** Pressure rise times flow gives 31% efficiency for the first pass and 51% for the second (*Calculated*). A new design should not copy the first figure.
-- **The usual fab factor is much higher.** SEMI S23 is quoted at 9 kWh/m³ [8, p. 40; 9, p. 11] and 10.2 kWh/m³ [1, p. 10]. A Taiwanese benchmark is quoted at 9.55 kWh/m³ [1, p. 10]. We read none of the originals. Their boundaries are **OPEN**, so the gap to our 3.6–3.9 kWh/m³ is unexplained.
-- **A lower case exists.** A design for 90 m³/h of demineralised water by UF, single RO and EDI gives 0.94 kWh/m³, of which EDI takes 0.33 [10, p. 11]. It has no second pass or polishing loop.
+- **A measured pilot uses more.** UF and two-pass RO alone took 2.85 kWh/m³ [1, p. 10]. Its feed was treated wastewater, and its authors expect pilots to need two to ten times the energy of a large plant [1, p. 12].
+- **The usual fab factor is much higher.** Two CC BY papers use 9 kWh/m³, after the guide SEMI S23 [10, p. 40; 11, p. 11]. We did not read the guide. Its boundary is **OPEN**, so the gap to our 2.0–2.7 kWh/m³ is unexplained.
+- **A lower case exists.** A design for 90 m³/h of demineralised water by UF, single RO and EDI gives 0.94 kWh/m³ [3, p. 11]. It has no second pass or polishing loop.
 
 ### Heat
 
-The plant warms its feed from 16 °C to 24 °C [1, p. B24]. All values are *Calculated* from water at 4.18 kJ/(kg K) (ASSUMED constant).
-
-- **Preheater, 16 °C to 21 °C:** 8.5 kWh/m³ UPW, taken from the condenser water of the fab. It is waste heat.
-- **Hot-water exchanger, 21 °C to 24 °C:** 5.1 kWh/m³ from the feed side and 6.8 kWh/m³ from the heating side. The hot-water flow is itself a heat balance [1, p. B10], and temperatures are rounded to 1 K. Use the range.
-- **This heat is as large as the electricity.** Its source and the yearly average are **OPEN**. In warm climates it can fall to zero.
+RO plants often warm their feed. The inlet and RO temperatures, the heat source and the yearly average are **OPEN**. Each kelvin takes **1.7 kWh per m³ of UPW** (*Calculated*: 1.486 m³, 997 kg/m³ and 4.18 kJ/(kg K), constants ASSUMED). Warming by a few kelvin therefore needs more energy than all the pumps. Waste heat from the fab could supply it.
 
 ## Chemicals
 
-The plant names its chemicals but gives no doses. Biocide and antiscalant are fed at intervals, and bisulfite follows the measured chlorine [1, pp. B3 and B11].
+**Dosing bases.** Each dose refers to one named stream, because the RO feed holds recycled water.
+
+| Stream | m³ per m³ UPW | Doses that refer to it |
+| --- | ---: | --- |
+| Filtered water, before mixing | 1.4403 | Sodium bisulfite |
+| **First-pass RO feed, after mixing** | **1.6797** | **Antiscalant** |
+| Second-pass RO feed | 1.2598 | Sodium hydroxide |
 
 | Chemical, as 100% | g/m³ UPW (*Calculated*) | Basis |
 | --- | ---: | --- |
-| Sodium hydroxide before the second pass | 5–14 | From the rise in conductivity; see below |
-| Antiscalant | 8.8 | ASSUMED 6 mg/L of RO feed. One brackish-water RO plant used this dose [11, p. 3] |
-| Sodium bisulfite | 3.2 | ASSUMED 0.5 mg/L chlorine and three times the stoichiometric dose, which removed all chlorine in tests [11, p. 6] |
-| Hydrogen chloride, mixed bed | 1.1 | ASSUMED; see below |
-| Sodium hydroxide, mixed bed | 1.9 | ASSUMED; see below |
+| **Antiscalant**, as product | **10.1** | 6 mg/L × 1.6797 m³; see below |
+| Sodium hydroxide before the second pass | 10–35 | From the use in the pilot [1, p. 8]; see below |
+| Sodium bisulfite | 3.2 | 2.2 mg/L × 1.4403 m³; see below |
+| Hydrogen chloride and sodium hydroxide, mixed bed | **OPEN** | See below |
 | Biocide, cleaning acid and alkali | **OPEN** | |
-| Acid for pH control before the first pass | None | The plant shows no such dosing [1, Figure 1, p. B5] |
+| Acid for pH control before the first pass | **OPEN** | None in the base case, ASSUMED |
 
-- **Caustic.** Dosing raises conductivity from 8.2 to 29.9 µS/cm [1, p. B25]. If all of the rise is free NaOH (molar conductivity 248 S cm²/mol), the dose is 3.5 g/m³ of second-pass feed. If the NaOH turns dissolved CO₂ into bicarbonate (95 S cm²/mol), it is 9.2 g/m³. These are two simple readings, not strict limits. The ion conductivities are rounded textbook values at 25 °C, ASSUMED.
-- **Mixed bed.** Resin volume is ASSUMED at 20 m³/h per m³ of bed, or 9.7 m³ in service. Each bed is ASSUMED to be regenerated every 90 days with 40 kg HCl, 66 kg NaOH and 15 m³ of water per m³ of bed. The doses and rinse water are those of `demineralised-water-1`, decision D-005; its dilution water, about 2.4 m³ per m³ of bed, is left out. A 30-day cycle triples the values. EDI product carries very little salt, so the real cycle may be set by silica, boron or a maintenance plan.
-- **Bisulfite ratio.** NaHSO₃ + Cl₂ + H₂O → NaHSO₄ + 2 HCl, or 1.47 g per g of chlorine.
+- **Antiscalant.** One brackish-water RO plant used 6 mg/L [12, p. 3]. The review does not name the water it refers to. We **ASSUME** 6 mg per litre of first-pass feed, dosed after the mixing point.
+    - The 1.6797 m³ include 0.2394 m³ of recycled concentrate, or 14%. The dose equals 7.0 mg per litre of filtered water.
+    - A dose on filtered water alone would give 6 × 1.4403 = 8.6 g/m³ UPW and only 5.1 mg/L in the RO feed. We do not use this basis.
+    - No credit is taken for antiscalant returned with the second-pass concentrate, since the first pass is taken to reject it (ASSUMED).
+- **Caustic.** The pilot normally used 3.96 kg a day to bring the second-pass feed to pH 10.5, dosed as 45% liquid [1, p. 8]. The paper does not say whether the mass is liquid or pure NaOH, and it gives both 206 and 132 m³ of permeate a day. The four combinations give 8–28 g per m³ of second-pass feed. Free hydroxide alone at pH 10.5 is 12.6 g/m³ (*Calculated*, ideal solution at 25 °C), so the lowest reading is too small for that pH. The need for dissolved CO₂ is **OPEN**.
+- **Bisulfite.** Free chlorine is ASSUMED at 0.5 mg/L in the filtered water. The recycled streams are ASSUMED to hold none. Three times the stoichiometric dose removed all chlorine in tests [12, p. 6]. NaHSO₃ + Cl₂ + H₂O → NaHSO₄ + 2 HCl needs 1.47 g per g of chlorine, so the dose is 3 × 0.5 × 1.47 = 2.2 mg/L.
+- **Mixed bed.** Regenerant doses and the cycle are **OPEN**. `demineralised-water-1` has concept doses, but they rest on a website without an open licence, so we do not use them. Its feed is also saltier than EDI product. Only the effluent has an allowance: 8.2 m³ of resin (20 m³/h per m³ of bed), 15 m³ of water per m³ of bed and one regeneration in 90 days, all ASSUMED. That gives 0.0004 m³ per m³ of UPW. Silica or boron usually ends the run [2, col. 17, ll. 28–30].
 
 ## Effluents and wastes
 
 | Stream | Amount per m³ UPW | Known composition |
 | --- | ---: | --- |
-| First-pass concentrate | 0.433 m³ | 1,435–1,481 µS/cm in the snapshot [1, p. B25] |
-| Filter backwash | 0.042 m³ | Solids **OPEN** |
+| First-pass concentrate | 0.420 m³ | About 3.4 times the filtered water (*Calculated*); analysis **OPEN** |
+| Filter backwash | 0.045 m³ | Solids **OPEN** |
 | Regeneration and cleaning effluent | 0.0014 m³ | Acid, alkali and removed ions; analysis **OPEN** |
-| Salts leaving, mostly in the concentrate | about 0.66 kg | *Calculated*: 447 mg/L of main ions × 1.468 m³, with all rejected |
-| Spent resin, membranes, filters, UV lamps | **OPEN** | Lifetimes not found |
+| Salts from the city water, mostly in the concentrate | about 0.13 kg; hard case 0.40 kg | *Calculated*: 92 and 274 mg/L of listed ions with bicarbonate × 1.466 m³. Dosed chemicals come on top |
+| Spent resin, membranes, filters, UV lamps | **OPEN** | The study [3, p. 5] plans five years for membranes |
 
-**A check on salt.** Using conductivity as a stand-in for salt, the first-pass concentrate carries 4.5% more than the city water brings in (*Calculated*). Conductivity is not a conserved quantity, and the feed value was itself derived. Treat this as a rough check, not as closure.
-
-The concentrate goes to the fab's acid waste neutralisation [1, Figure 1, p. B5]. An EPA study also lists UPW reject among the wastewaters of several US fabs [12, Table 6, printed p. 14].
+An EPA study also lists UPW reject among the wastewaters of several US fabs [S5].
 
 ## Hazards and compliance
 
@@ -257,7 +261,7 @@ The concentrate goes to the fab's acid waste neutralisation [1, Figure 1, p. B5]
 
 | Flow or unit | Entry | Note |
 | --- | --- | --- |
-| Filters, first RO, mixed-bed regeneration | `demineralised-water-1` (#470) | Reuse its structure. Its product cannot stand in for UPW |
+| Filters, first RO, mixed-bed regeneration | `demineralised-water-1` (#470) | Reuse its structure, not its doses. Its product cannot stand in for UPW |
 | Hydrochloric acid, sodium hydroxide | `hydrogen-chloride-1`, `chlor-alkali-1` | Direct fit; convert to 33% and 50% solution |
 | Sodium bisulfite | `sodium-bisulfite` | Registry entry |
 | Ion-exchange resin | #1051 | Consumable; amount **OPEN** |
@@ -272,16 +276,17 @@ The concentrate goes to the fab's acid waste neutralisation [1, Figure 1, p. B5]
 
 | Missing | Why it matters |
 | --- | --- |
-| Metered polishing loop: UF reject, circulation, UV and pump power | The whole loop is ASSUMED here |
-| Boron, silica, carbon and oxygen by stage | Needed to show that the grade is reached |
-| Doses of caustic, antiscalant, bisulfite and biocide | Only bounds or assumptions exist |
-| Mixed-bed cycle, cleaning frequency and volumes | Set the regenerant and part of the effluent |
-| Boundary of the 9–10 kWh/m³ fab factor | More than twice our total |
-| Annual averages | The balance rests on one fifteen-minute snapshot |
-| Supplier and quality standard of the plant's "industrial city water" | The raw-water grade is our choice until this is known |
-| Raw-water carbon, chlorine, solids and silt density index: limits and data | Set filter duty, fouling and bisulfite |
-| Particle limit at 0.05 µm and below at the delivery boundary; UF retention | Type E-1.3 stops at 0.05 µm; the tool-entry target cannot stand in |
-| Lifetimes of resin, membranes and lamps | Consumables and solid waste |
+| **Openly licensed meter readings of a complete fab UPW plant** | Flows, closure and power here are calculated, not measured |
+| Polishing loop: UF reject, circulation, UV and pump power | The loop is mostly ASSUMED |
+| Limits of ASTM D5127 Type E-1.3 | The working targets are not the grade |
+| Boron, silica, carbon and oxygen by stage | Needed to show that the targets are reached |
+| Doses of caustic, antiscalant, bisulfite and biocide in a UPW plant | Only a pilot, another plant type or assumptions |
+| Mixed-bed regenerant doses and cycle, cleaning frequency and volumes | Set the acid and alkali use and part of the effluent |
+| Boundary of the 9 kWh/m³ fab factor | More than three times our total |
+| Feed temperature and heating duty | Could exceed the electricity |
+| Silica, boron, chlorine, solids and silt density index of the design water | Set recovery, filter duty, fouling and bisulfite |
+| Particle limit below 0.05 µm at the delivery boundary; UF retention | The tool-entry target cannot stand in |
+| Lifetimes of resin and lamps | Consumables and solid waste |
 
 **Next deliverable:** a block flow diagram with a stream table for water, salt, silica and boron. A person should first confirm the ASTM type and the raw-water grade.
 
@@ -289,76 +294,89 @@ The concentrate goes to the fab's acid waste neutralisation [1, Figure 1, p. B5]
 <summary>Script for the calculated values</summary>
 
 ```python
-# A. Plant snapshot, m3/h [1, Table 1, pp. B24-B27]
-city, f1 = 81.4 + 78.2 + 74.6, 130.9 + 131.6
-p1, r1 = 95.8 + 97.6, 35.1 + 34.0
-f2, p2, r2 = 81 + 79.4 + 82.5, 70.8 + 68.6 + 71.1, 10.2 + 10.8 + 11.4
-fe, pe, re = 72.8 + 70.1 + 70, 65.1 + 65.2 + 64.8, 7.7 + 4.9 + 5.2
-ix, back = 66.3 + 63.4 + 64.8, 31.7
-upw = ix - back
-res = city - upw - r1
-print("A", city, f1, p1, r1, f2, p2, r2, fe, pe, re, ix, upw)
-print("  gaps", city + r2 - f1, p2 - fe, pe - ix, "overall", res, 100*res/city)
-print("  recovery", p1/f1, p2/f2, pe/fe, upw/city, "tank", p1 + re + back - f2)
-# B. Per m3 of UPW delivered; bw, uf, regen, cip are ASSUMED
-def bal(bw=0.0278, uf=0.02, regen=0.0004, cip=0.001):
-    m = 1/(1 - uf)                                  # make-up to the UPW tank
-    ro, conc, ret = city/upw*m, r1/upw*m, m - 1
-    feed = (ro + regen + cip)/(1 - bw)              # to the media filters
-    fresh, wash = feed - ret, feed*bw
-    out = 1 + conc + wash + regen + cip
-    return dict(fresh=fresh, conc=conc, wash=wash, ret=ret, makeup=m, ro=ro, out=out, residual=fresh - out, pct=100*(fresh - out)/fresh, recovery=1/fresh)
-b = bal(); m = b["makeup"]; print("B", b)
-for k in (dict(bw=0.01), dict(bw=0.05), dict(uf=0.01), dict(uf=0.05), dict(cip=0.005)):
-    print("  ", k, bal(**k)["fresh"])
-# C. Electricity, kW, and heat
-kw = dict(first=86 + 75, second=72 + 77 + 73, edi=33.9 + 27.6 + 26.3, transfer=35.7, metering=3*0.6)
-tot = sum(kw.values()); print("C", kw, tot, {k: v/upw*m for k, v in kw.items()}, tot/upw, tot/upw*m)
-print("  pump efficiency", (130.9*(13.1 - 4.7) + 131.6*(10.0 - 4.7))/36/161, (81*16.6 + 79.4*17.6 + 82.5*16.5)/36/222)
-loop, uv = 1.3*600/0.70/3600, [1.3*x for x in (0.11, 0.28)]
-print("  loop pump", loop, "UV", uv, "total", [tot/upw*m + loop + x for x in uv])
-cp = 4.18*0.9975/3.6                                # kWh/(m3 K)
-print("  heat kWh/m3", "preheat", city*cp*5/upw*m, "hot, water side", city*cp*3/upw*m, "hot, heating side", 78*cp*12/upw*m)
-# D. Chemicals, g per m3 UPW
-for n, lam in dict(as_NaOH=50.1 + 198, as_NaHCO3=50.1 + 44.5).items():
-    dose = (29.9 - 8.2)/lam*40.0                    # g NaOH per m3 of second-pass feed
-    print("D", n, dose, dose*f2/upw*m)
-ro = b["ro"]; sbs = 104.06/70.90
-print("  antiscalant", 6*ro, "NaHSO3 per Cl2", sbs, "dose", 0.5*3*sbs*ro)
-bed = ix/20; vol = upw/m*24*90                      # m3 resin in service; m3 UPW per 90 d
-print("  bed", bed, "HCl", bed*40e3/vol, "NaOH", bed*66e3/vol, "effluent m3", bed*15/vol)
-# E. Raw water: meq/L, silica, concentrate at the snapshot's concentration factor
-cat = 93/20.039 + 6.9/12.1525 + 10/22.990 + 1.8/39.098
-an = 210/50.04 + 46/48.03 + 20/35.45 + 13/62.004 + 1/18.998
-hco3, sio2, cf = 210*61.017/50.04, 3.2*60.083/28.085, city/r1
-print("E", cat, an, 100*(cat - an)/(cat + an), hco3, sio2, "CF", cf, "Ca", 93*cf, "HCO3", hco3*cf, "SiO2", sio2*cf)
-salts = 93 + 6.9 + 10 + 1.8 + 20 + 46 + 13 + hco3; print("  salts", salts, salts*ro, "silica factor", sio2*1000/0.3)
-print("F patent recovery", 0.8*0.9/(1 - 0.8*0.1), "hours", 160*8760)
-print("G particles above 12 nm if N ~ 1/d^3", 500*(50/12)**3)
+# A. Water, m3 per m3 of UPW. r1, r2, re from sources; bw, uf, regen, cip ASSUMED
+def bal(r1=0.75, r2=0.90, re=0.90, bw=0.03, uf=0.02, regen=0.0004, cip=0.001):
+    make = 1/(1 - uf)                       # EDI product to the polishing loop
+    edi = make/re                           # second-pass permeate
+    f2 = edi/r2                             # first-pass permeate
+    f1 = f2/r1                              # first-pass feed, recycles included
+    c1, c2, ce, cu = f1 - f2, f2 - edi, edi - make, make - 1
+    filt = f1 - c2 - ce                     # filtered water to the first pass
+    media = (filt + regen + cip)/(1 - bw)   # feed to the media filters
+    fresh, wash = media - cu, media*bw
+    out = 1 + c1 + wash + regen + cip
+    return dict(fresh=fresh, media=media, wash=wash, filt=filt, f1=f1, c1=c1, f2=f2, c2=c2, edi=edi, ce=ce, make=make, cu=cu, out=out, residual=fresh - out, waste=out - 1, recovery=1/fresh)
+b = bal(); print("A", {k: round(v, 4) for k, v in b.items()})
+cases = {"pilot [1], EDI [3]": dict(r1=0.694, r2=0.921, re=0.952), "patent [2]": dict(r1=0.80),
+         "bw 1%": dict(bw=0.01), "bw 10%": dict(bw=0.10), "uf 1%": dict(uf=0.01), "uf 5%": dict(uf=0.05), "cip 0.005": dict(cip=0.005)}
+for k, v in cases.items():
+    c = bal(**v); print("  ", k, round(c["fresh"], 3), "RO feed", round(c["f1"], 3))
+print("  pilot check", 0.694*0.921, 3961/6194, 3961/7192, "m3/d", 3961/30)
+# B. Concentration factor and silica
+cf = b["filt"]/b["c1"]; print("B", "CF", cf, "silica 67 ->", 67*cf, "ceiling", 150/cf)
+# C. Raw-water charge balance, meq/L; masses from the package chemicals
+def meq(na, k, ca, mg, cl, no3, so4):
+    c = na/22.990 + k/39.098 + 2*ca/40.078 + 2*mg/24.305
+    a = cl/35.453 + no3/62.005 + 2*so4/96.063
+    return c, a, c - a, (c - a)*61.017
+tap = (6.47, 2.19, 14.48, 3.26, 17.23, 1.71, 11.23); us = (29.9, 6.4, 34, 5.3, 12.1, 0.74, 46.1)
+for n, w in (("tap", tap), ("US pilot", us)):
+    m = meq(*w); print("C", n, m, "ions", sum(w) + m[3], "g/m3 UPW", (sum(w) + m[3])*b["fresh"])
+# D. Electricity, kWh per m3 of UPW: flow x bar / 36 / efficiency
+eta = 0.70; bars = [130*0.0689476, 185*0.0689476]
+p = dict(raw=[b["media"]*3/36/eta]*2, first=[b["f1"]*x/36/eta for x in bars], second=[b["f2"]*x/36/eta for x in bars],
+         edi=[0.328*b["make"]]*2, loop=[1.3*6/36/eta]*2, uv=[1.3*0.11, 1.3*0.28])
+print("D bars", bars); [print("  ", k, v) for k, v in p.items()]; print("   total", [sum(v[i] for v in p.values()) for i in (0, 1)])
+print("   heat per K", b["media"]*997*4.18/3600)
+# E. Chemicals, g per m3 of UPW
+print("E antiscalant: on RO feed", 6*b["f1"], "on filtered water", 6*b["filt"], "share recycled", (b["c2"] + b["ce"])/b["f1"], "equivalent per m3 filtered", 6*b["f1"]/b["filt"])
+s = 104.061/70.906; print("  bisulfite ratio", s, "dose", 3*0.5*s, "per m3 UPW", 3*0.5*s*b["filt"])
+for n, frac in (("as 45% liquid", 0.45), ("as pure NaOH", 1.0)):
+    for q in (206, 3961/30):
+        d = 3960*frac/(q/0.921); print("  NaOH", n, round(q), "g/m3 second-pass feed", d, "g/m3 UPW", d*b["f2"])
+print("  free NaOH pH 10, 10.5", [10**(x - 14)*39.997*1000 for x in (10, 10.5)])
+bed = 160*b["make"]/20; vol = 160*24*90
+print("  bed", bed, "effluent", bed*15/vol)
+print("F hours", 160*8760, "city water m3/h", 160*b["fresh"], "RO feed m3/h", 160*b["f1"])
 ```
 
 </details>
 
 ## Source register
 
-Read on 2026-12-28, in the parts named. Facts are restated in our own words; no table, figure or text is copied.
+Read on 2026-12-28 and 2026-12-29, in the parts named. Facts are restated in our own words; no table, figure or text is copied.
+
+### Sources of numbers
 
 | No. | Source | Used | Reuse |
 | --- | --- | --- | --- |
-| 1 | Fitzsimons (2011), [A detailed study of desalination exergy models and their application to a semiconductor ultra-pure water plant](https://doras.dcu.ie/16388/), PhD thesis, Dublin City University | Printed pp. 10, 147, 232, B1–B27. Data of one unnamed plant | CC BY-NC-ND 3.0; facts only |
-| 2 | [US 11,655,162 B2](https://patents.google.com/patent/US11655162B2/en), boron removal | Column 18, Example 1 | US patent text; facts only |
-| 3 | PUB Singapore, [Best Practice Guide in Water Efficiency, Wafer Fabrication and Semiconductor Sector](https://www.pub.gov.sg/Documents/Water_Efficiency_Wafer_Fabrication_Semiconductor_v2.pdf), read in the web.archive.org copy | Printed pp. 6, 9, 10 (Table 1) | Government guide, no open licence found; facts only |
-| 4 | Veolia, [STMicroelectronics case study, Singapore](https://campaign.veoliawatertechnologies.co.uk/en-gb/stmicroelectronics-upw-case-study-singapore) | Capacity and wafer size, as reported in #815; page not re-read | Producer claim, no open licence; scale evidence only |
-| 5 | [US 8,480,906 B2](https://patents.google.com/patent/US8480906B2/en), pure water manufacturing | Column 14, ll. 34–59; column 15, Example 1 | US patent text; facts only |
-| 6 | ASTM, [D5127-13 catalogue page](https://store.astm.org/d5127-13.html) | Scope and Table 1 as shown there; the paid document was not read. [2018 reapproval](https://store.astm.org/d5127-13r18.html) | Copyright ASTM; a few limits as facts only |
-| 7 | [ITRS 2.0 (2015), Yield Enhancement](https://www.semiconductors.org/wp-content/uploads/2018/06/5_2015-ITRS-2.0-Yield-Enhancement.pdf) | Table YE3, printed pp. 7–8; PDF pp. 27, 43 and 46 | Published openly, no open licence found; facts only |
-| 8 | [Sustainability 18 (2026) 2663](https://doi.org/10.3390/su18052663), life cycle inventory of power semiconductors | Page 40 of 45 | CC BY 4.0 |
-| 9 | [Sustainable Chemistry 7 (2026) 8](https://doi.org/10.3390/suschem7010008), wet cleaning at imec | Page 11 | CC BY 4.0 |
-| 10 | [Water 16 (2024) 401](https://doi.org/10.3390/w16030401), EDI for petrochemical wastewater reuse | Page 11. A design estimate, not a running plant | CC BY 4.0 |
-| 11 | [Membranes 12 (2022) 170](https://doi.org/10.3390/membranes12020170), sulfites in RO plants | Pages 3 and 6. A review quoting other work | CC BY 4.0 |
-| 12 | US EPA (2022), [Electrical and Electronic Components, Detailed Study Report](https://www.epa.gov/system/files/documents/2023-01/11197_EEC%20Study%20Report_508.pdf) | Table 6, printed p. 14 | US government report; facts only |
-| 13 | [Directive (EU) 2020/2184](https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng), water for human consumption | Annex I, Parts B and C | EU legal text; limits as facts only |
+| 1 | Chan and Wu (2022), [Municipal-to-Industrial Water Reuse via Multi-Stage and Multi-Pass Reverse Osmosis Systems](https://doi.org/10.3390/w14030362), Water 14, 362, MDPI | Pages 3, 8, 10 and 12. Pilot plant in Tainan | CC BY 4.0 |
+| 2 | Mukhopadhyay (1999), [US 5,925,255](https://patents.google.com/patent/US5925255A/en), high efficiency reverse osmosis | Columns 10, 16, 17, 23, 27, 29 | US patent, see note |
+| 3 | dos Santos et al. (2024), [Electrodeionization for Wastewater Reuse in Petrochemical Plants](https://doi.org/10.3390/w16030401), Water 16, 401, MDPI | Pages 4–6 and 11. EDI pilot, and a plant design | CC BY 4.0 |
+| 4 | Nakamura et al., Organo (2023), [US 11,655,162 B2](https://patents.google.com/patent/US11655162B2/en), boron removal | Column 18, Example 1 | US patent, see note |
+| 5 | Kobayashi et al., Kurita (2013), [US 8,480,906 B2](https://patents.google.com/patent/US8480906B2/en), pure water manufacturing | Column 14, ll. 34–59; column 15, Table 1 and Example 1 | US patent, see note |
+| 6 | [Directive (EU) 2020/2184](https://eur-lex.europa.eu/eli/dir/2020/2184/oj/eng), water for human consumption | Annex I, Parts B and C | EU law, reuse under Decision 2011/833/EU |
+| 7 | Rho, Chon and Cho (2019), [An Autopsy Study of a Fouled Reverse Osmosis Membrane Used for Ultrapure Water Production](https://doi.org/10.3390/w11061116), Water 11, 1116, MDPI | Table 3, pp. 5–6 | CC BY 4.0 |
+| 8 | Coulter et al., Evoqua (2014), [US 8,741,155 B2](https://patents.google.com/patent/US8741155B2/en), providing ultrapure water | Column 13; Table 1, columns 27–28 | US patent, see note |
+| 9 | Godec et al. (2007), [US 7,264,737 B2](https://patents.google.com/patent/US7264737B2/en), control with boron detection | Column 1 | US patent, see note |
+| 10 | Guillemet, Pichon and Degrenne (2026), [An Open-Source Life Cycle Inventory (LCI) Model to Assess the Environmental Impacts of IGBT Power Semiconductor Manufacturing](https://doi.org/10.3390/su18052663), Sustainability 18, 2663, MDPI | Table A2, p. 40 | CC BY 4.0 |
+| 11 | Gocyla et al. (2026), [Reducing the Environmental Impact of Wet Chemical Processes for Advanced Semiconductor Manufacturing](https://doi.org/10.3390/suschem7010008), Sustainable Chemistry 7, 8, MDPI | Page 11 | CC BY 4.0 |
+| 12 | Maeda (2022), [Roles of Sulfites in Reverse Osmosis (RO) Plants and Adverse Effects in RO Operation](https://doi.org/10.3390/membranes12020170), Membranes 12, 170, MDPI | Pages 3 and 6. A review quoting other work | CC BY 4.0 |
 
-**Library values.** Backwash share, regenerant doses and rinse volume come from `processes/demineralised-water-1/DESIGN.md`, decisions D-003 and D-005. They are concept assumptions there too. Atomic masses in the script are rounded standard values.
+**US patents:** the [US Patent and Trademark Office](https://www.uspto.gov/terms-use-uspto-websites) states that the text and drawings of a patent are typically not subject to copyright, apart from marked parts under 37 CFR 1.71(d) and (e) and 1.84(s). Only single facts are restated.
 
-**Not read.** The full ASTM D5127, SEMI F63 and SEMI S23 are paid documents. [Ullmann, Ion Exchangers](https://doi.org/10.1002/14356007.a14_393.pub2) is a licensed pointer only; no value comes from it. A 2009 dissertation on the life cycle of a UPW plant (Supandy, University of Southern Queensland) could not be downloaded.
+**Molar masses** in the script are rounded from the open-source package `chemicals` 1.5.2 (MIT licence), function `MW` and its table of elements.
+
+### Named sources that give no model data
+
+| No. | Source | Role | Reuse |
+| --- | --- | --- | --- |
+| S1 | Veolia, [STMicroelectronics case study, Singapore](https://campaign.veoliawatertechnologies.co.uk/en-gb/stmicroelectronics-upw-case-study-singapore) | Scale evidence only: capacity and wafer size, as reported in #815; page not re-read | Producer claim, no open licence |
+| S2 | ASTM, [D5127](https://store.astm.org/d5127-13r18.html), guide for ultra-pure water in electronics | Name of the grade; the paid document was not read | Copyright ASTM |
+| S3 | [ITRS 2.0 (2015), Yield Enhancement](https://www.semiconductors.org/wp-content/uploads/2018/06/5_2015-ITRS-2.0-Yield-Enhancement.pdf) | Shows that a separate tool-entry target exists | No open licence found |
+| S4 | PUB Singapore, [Best Practice Guide in Water Efficiency, Wafer Fabrication and Semiconductor Sector](https://www.pub.gov.sg/Documents/Water_Efficiency_Wafer_Fabrication_Semiconductor_v2.pdf) | Reuse of RO concentrate, in words | No open licence found |
+| S5 | US EPA (2022), [Electrical and Electronic Components, Detailed Study Report](https://www.epa.gov/system/files/documents/2023-01/11197_EEC%20Study%20Report_508.pdf) | UPW reject as a fab wastewater, in words | US government report |
+
+**Set aside, no values used.** Fitzsimons (2011), [PhD thesis, Dublin City University](https://doras.dcu.ie/16388/), holds metered flows and power of a real semiconductor UPW plant. Its licence is CC BY-NC-ND 3.0, which is not open. An earlier version of this brief was built on it. A permission from the author, or an open copy of the data, would allow a measured balance.
+
+**Not read.** SEMI F63 and SEMI S23 are paid documents. [Ullmann, Ion Exchangers](https://doi.org/10.1002/14356007.a14_393.pub2) is a licensed pointer only; no value comes from it.
