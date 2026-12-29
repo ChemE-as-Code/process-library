@@ -11,7 +11,8 @@ made from purchased indium metal and tin oxide powder.** Recovery and refining o
 
 **Main findings**
 
-- **Grinding sets the indium demand.** In a patent example, only 65% of each sintered cylinder is left after grinding.
+- **Grinding sets the size of the scrap loop.** In a patent example, only 65% of each sintered cylinder is left after
+  grinding.
 - **Internal scrap return matters most.** Fresh indium is 0.78 kg per kg of ITO with return and 1.23 kg without
   (*calculated*, with **ASSUMED** losses).
 - **Bonding needs more indium.** The solder layer adds about 0.06–0.12 kg of indium per kg of ITO (*calculated*).
@@ -90,7 +91,7 @@ These are capacities quoted by USGS from a 2018 trade letter, not output. The po
 
 | Route | Evidence and scale | Decision |
 | --- | --- | --- |
-| **Spray drying, cold isostatic pressing, sintering in oxygen at normal pressure** | Used at both described plants [8, 9]. Single pieces of about 9.6 kg [14, 8:54 to 9:8] | **Reference** |
+| **Spray drying, cold isostatic pressing, sintering in oxygen at normal pressure** | Spray drying and pressing are used at both described plants [8, 9]. Single pieces of about 9.6 kg [14, 8:54 to 9:8] | **Reference** |
 | Casting into a filter mould, then sintering at 1,600 °C | 99.8–99.9% of theoretical density [7, columns 13–14]. The US plant also casts tiles [9] | Alternative. Same balance, other water duty |
 | Hot pressing | Scale **OPEN** | Not selected |
 
