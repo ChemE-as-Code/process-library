@@ -12,18 +12,21 @@ smelter feed and porous adsorbent balls respectively.
 [Porcelain insulators](782-technical-ceramics.md) already purchase calcined
 powder, while [synthetic mullite](1694-synthetic-mullite.md) combines
 hydrate with kaolin. The proposed gate fills the powder supply step.
-The named #1429 high-purity aluminium brief is absent from this checkout.
-Its title suggests metal, but its detailed boundary remains **OPEN**.
+[High-purity aluminium (#1429)](../processes/1429-high-purity-aluminium.md)
+refines smelter-grade metal to 99.99% Al. Its metal product does not
+overlap with calcined oxide powder.
 
 ## Route screen
 
-| Route from aluminium hydroxide | Demonstrated scale and evidence | Decision |
+| Route or product | Demonstrated scale and evidence | Decision |
 | --- | --- | --- |
 | Kiln calcination followed by grinding to normal-soda structural ceramic powder | Commercial. Alteo offers ground AC34 for structural bodies (B, p. 4) and describes industrial hydrate calcination and milling (A, p. 9). | **Selected** for a documented feed and saleable powder outlet. |
 | Calcination followed by jet milling for porous ceramics | Commercial. Alteo identifies the jet-milled ACBJ4C grade (B, p. 4) and industrial jet milling capability (A, p. 9). | Separate particle distribution and end use. |
 | Calcination followed by batch ball milling of low-soda powder | Commercial SB series for dense ceramics (B, p. 6). | Requires separate soda control and finer grinding data. |
+| Tabular (sintered) alumina | Commercial. Almatis opened a sintering plant at Falta (E). A separate literature inventory reports 1.05 t calcined alumina and 2044 MJ of coal per tonne of tabular alumina (F, Table 2, TA column). | Sintering converts calcined powder into refractory aggregate downstream of the selected gate. |
+| High-purity alumina for technical uses | Commercial. Sumitomo reported 1,600 tons/year of existing capacity in 2011 for over 99.99% pure alumina used for applications including LED sapphire substrates (G, p. 1). | The higher purity requires separate impurity controls beyond the structural powder specification. |
 
-**OPEN** plant throughput for each grade. Commercial evidence establishes
+**OPEN** plant throughput for each Alteo grade. Commercial evidence establishes
 the product families. The selected mill type, feed contract and performance
 of a particular integrated line remain unverified.
 
@@ -73,11 +76,17 @@ fuel gases sit outside the reaction balance. Direct CO₂ is fuel-only
 under the assumed carbonate-free, binder-free feed. Dehydration releases
 water. Fuel consumption and carbon content are needed to quantify CO₂.
 
+For smelter-grade context, [the Bayer process design](https://github.com/ChemE-as-Code/process-library/blob/main/processes/alumina-1/DESIGN.md)
+estimates 1.81 GJ/t for the dehydration reaction and cites about 4 GJ/t
+for older rotary kilns. Neither value establishes fuel use per tonne of
+accepted ceramic powder.
+
 ## Source register
 
 A–C are proprietary Alteo publications with no open licence assumed.
-Only qualitative facts are used. All numerical design choices above are
-assumptions or calculations using D.
+Only qualitative facts are drawn from A–C. The selected powder targets
+and balance inputs are assumed or calculated using D. The alternative
+route figures and smelter-grade energy estimates provide context only.
 
 - **A** — Alteo, [REal brochure](https://www.alteo-alumina.com/wp-content/uploads/2021/08/2024_Brochure-REal_260324.pdf#page=9),
   p. 9, calcination and grinding.
@@ -88,3 +97,9 @@ assumptions or calculations using D.
 - **D** — Caleb Bell and contributors, [chemicals 1.5.2](https://pypi.org/project/chemicals/1.5.2/),
   MIT licence. Queried `chemicals.elements.periodic_table`, field `MW`
   for Al (26.981538), O (15.9994) and H (1.00794).
+- **E** — Almatis, [Falta tabular alumina plant opening](https://www.almatis.com/en/whats-new/almatis-celebrates-official-opening-its-newly-expanded-tabular-alumina-facility-falta),
+  commercial sintering facility.
+- **F** — Badioli et al. (2026), [Life Cycle Assessment of Refractory Alumina Products](https://doi.org/10.3390/su18062790),
+  CC BY, Table 2, TA column, inputs per tonne of tabular alumina.
+- **G** — Sumitomo Chemical, [High-purity alumina capacity announcement](https://www.sumitomo-chem.co.jp/english/news/files/docs/20110623e.pdf),
+  June 2011, p. 1, existing capacity, purity and applications.
