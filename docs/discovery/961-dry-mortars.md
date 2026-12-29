@@ -12,7 +12,7 @@ without a source, and **OPEN** means no usable source was found.
 - **Product:** a grey or white cement tile adhesive of class C1 under EN 12004, in 25 kg paper bags.
 - **Route:** dry and screen sand, store all powders in silos, weigh, mix in batches, bag and palletise. There is
   no chemical reaction in the plant.
-- **Scale:** a named tile-adhesive and grout plant is permitted with a capacity of 100,000 t/a [1].
+- **Scale:** a named tile-adhesive and grout plant states a capacity of 100,000 t/a in its permit [1].
 - **Main input:** cement. Its upstream CO₂ is about 268 kg per tonne of mortar, against about 12 kg from the gas
   that dries the sand (*calculated* below).
 - **Main gaps:** a commercial recipe, metered electricity and measured losses.
@@ -35,7 +35,7 @@ without the invention's additive ([2], cols. 9–10, Table 2). That mix gave:
 | Slip | 5.40 mm | none for plain C1 |
 
 The recipe meets the two C1 limits that were reported. **It is not shown to be a certified C1 product**, and its slip
-is far above the 0.5 mm that CM 11 PLUS declares [3], so it is not a C1T product.
+is far above the 0.5 mm limit for reduced slip [3], so it is not a C1T product.
 
 ### Other classes, not selected
 
@@ -54,7 +54,7 @@ is far above the 0.5 mm that CM 11 PLUS declares [3], so it is not a C1T product
 | --- | --- | --- |
 | Saint-Gobain Weber, Telford, UK, permit of 2010 [1] | Tile adhesives, grouts and plasters. Capacity 100,000 t/a, 17 silos, batches up to 2,500 kg mixed for about 180 s, weighed filling of paper sacks, palletiser and hood (pp. 2–3) | Actual output, energy, recipe per product. The equipment list has **no sand dryer**, and sand arrives in silos |
 | CPI Mortars, Harlow, UK, permit of 2013 [5] | Undried sand hoppers, a Ventilex fluid-bed sand dryer with bag filter, cement silos, delivery by tanker or mobile silo (p. 4) | Throughput, dryer rating, fuel use. **No bagging** |
-| FINOMIX, Chania, Greece, brochure of 2024 [7] | Dry mortars including tile adhesives since 2008. States a capacity above 1,000 t/d (pp. 23–24) | Company statement only, no operating data |
+| FINOMIX, Chania, Greece, brochure of 2024 [7] | Dry-mortar plant running since 2008, range includes tile adhesives. States a capacity above 1,000 t/d (pp. 23–24) | Company statement only, no operating data |
 
 Each step is therefore shown at industrial scale. The combination of on-site sand drying **and** adhesive bagging
 in one plant is **ASSUMED** here. A plant that buys dried sand is an equally proven variant.
@@ -250,7 +250,7 @@ number from sources without a stated open licence, except for the recipe, which 
 
 1. Borough of Telford & Wrekin, [permit 08/00092/PPCB, Saint-Gobain Weber Ltd (Telford)](https://www.telford.gov.uk/media/s30ph5mx/0800092ppcb____weber_permit_final.pdf), 25 March 2010, pp. 2–6. No reuse licence stated. Used for scale and the site check only.
 2. Fengler, L. and Kiesewetter, R., [US 8,604,104 B2](https://patents.google.com/patent/US8604104B2/en), Cellulose ether composition for dry mortar formulations, Dow Global Technologies, 10 December 2013. Recipe in col. 9, lines 28–42, and Table 2, cols. 9–10. Table 1 prints the slip limit with a reversed sign, so the 0.5 mm limit is taken from [3].
-3. Henkel, [Ceresit CM 11 PLUS technical data sheet](https://datasheets.tdx.henkel.com/CERESIT-CM-11-PLUS-en_GL.pdf), April 2026, pp. 1–3. All rights reserved. Used for class and pack basis only.
+3. Henkel, [Ceresit CM 11 PLUS technical data sheet](https://datasheets.tdx.henkel.com/CERESIT-CM-11-PLUS-en_GL.pdf), April 2026, pp. 1–3, for class and pack basis. Slip limit of 0.5 mm from the [CM 11 sheet](https://datasheets.tdx.henkel.com/CERESIT-CM-11-en_GL.pdf), technical data. All rights reserved. No recipe data in either.
 4. [US 12,577,161 B2](https://patents.google.com/patent/US12577161B2/en), Dry mortar, in particular cementitious tile adhesive, Example 1, Table 1.
 5. Harlow Council, [permit EPR 3/18 CPI, CPI Mortars Limited](https://www.harlow.gov.uk/sites/default/files/documents/CPI%20Mortars%20current%20permit.pdf), 26 February 2013, p. 4. No reuse licence stated. Used for equipment only.
 6. Jodlbauer, F., Asen, F. and Kugel, M., [US 6,660,079 B2](https://patents.google.com/patent/US6660079B2/en), Dry mortars with improved processing properties, Wacker Polymer Systems and Brillux, 9 December 2003, test formulation from col. 4 to col. 5, line 5.
