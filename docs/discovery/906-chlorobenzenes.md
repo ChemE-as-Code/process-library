@@ -246,10 +246,12 @@ US workplace limits:
 
 - The stream diagram has only 0.6 kg/h of benzene in all vents. The measured load is about 2 kg per tonne of MCB in the first period
   (*calculated*: 10.7 kg/h at 121.5 t/d). The balance above may therefore understate benzene to the vent system.
+- Chlorine and HCl were almost absent at this inlet, while the diagram sends 12.8 and 14.4 kg/h to the vents. The inlet may lie
+  behind the alkali wash. The report does not say.
 - The second benzene value looks wrong in the source. Its concentration (1,040 mg/m³) and gas flow (1,210 m³/h) give 1.26 kg/h,
   not 12.6.
 - The same report found hydrogen chloride above the fence-line limit in the first campaign, and below it after repairs
-  [1, p. 41 and p. 49].
+  [1, pp. 41 and 49–50].
 
 EPA factors for a plant without vent controls are 0.52 kg benzene per tonne from the tail-gas scrubber and 0.32 kg/t from
 distillation vents [3, Table 5-12, p. 5-68], both unrated. For MCB they are 3.2 kg/t in total [2, Table 4-4, p. 4-10],
