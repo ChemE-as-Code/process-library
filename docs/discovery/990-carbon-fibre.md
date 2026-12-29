@@ -7,7 +7,7 @@ Discovery brief for [#990](https://github.com/ChemE-as-Code/process-library/issu
 
 | Precursor | Evidence of deployment | Fit to the downstream need |
 | --- | --- | --- |
-| Polyacrylonitrile (PAN) | Commercial continuous tow in the supplier catalogue [A]. Actual annual output OPEN. | Available sized in the large tow format used in [the spar-cap plank brief](892-carbon-fiber-composites.md). |
+| Polyacrylonitrile (PAN) | PAN accounts for more than 90% of high-performance carbon fibre [D, §3.1]. Commercial continuous tow in the supplier catalogue [A]. Actual annual output OPEN. | Available sized in the large tow format used in [the spar-cap plank brief](892-carbon-fiber-composites.md). |
 | Pitch | Commercial pitch tow derivatives sold as chopped and milled fibre [B]. Continuous grade throughput OPEN. | Thermal and friction applications in [B] do not establish suitability for continuous reinforcement. |
 | Rayon | Historical commercial production from 1959 [C]. Current production and annual tonnage OPEN. | No matching qualified grade identified. |
 
@@ -38,16 +38,37 @@ Check the polymer alone, cancelling unchanged size and treating electrolyte as s
 | C | 1.95 × 36 / 53 = 1.3245 | 0.98 × 0.95 = 0.9310 | 0.3935 |
 | N | 1.95 × 14 / 53 = 0.5151 | 0.98 × 0.05 = 0.0490 | 0.4661 |
 
-If all missing C left in the carbon-bearing gas group, that group would need 0.3935 / 0.6 = **65.6% C** by mass. The paper groups HCN with hydrocarbons and carbon oxides, and NH₃ with bulk gases. Without speciation, net nitrogen release above purge and air nitrogen, dissolved losses and solids, neither elemental residual can be verified. Do not assign the missing N to HCN by difference.
+### Off-gas reconciliation
+
+[D, Appendix A, Table A4] attributes the stabilisation and carbonisation profile to Schmidt and Watson based on Griffing and Overcash. Table A5 in the same appendix gives thermal destruction efficiencies by stage.
+
+| Species | Table A4 (kg/kg CF) | Table A5 stabilisation | Table A5 carbonisation |
+| --- | ---: | ---: | ---: |
+| HCN | 0.0157 | 95–99% | 95–99% |
+| NH₃ | 0.00116 | 95–99% | 95–99% |
+| CO | 0.00324 | 95–99% | 95–99% |
+| CO₂ | 1.013 | — | — |
+| C₂H₆ | 0.0000101 | — | 95–99% |
+
+A dash means no factor reported. Whether Table A4 represents exhaust before or after treatment is **OPEN**. Do not apply Table A5 to these masses or interpret them as stack releases. **CO₂ alone exceeds the entire 0.6 kg carbon-bearing gas group in [D, Table 1].** Keep the profiles separate.
+
+For a diagnostic only, credit all listed C and N to PAN. Using O = 16 and rounding after subtraction:
+
+- C in HCN, CO, CO₂ and ethane = 0.0157 × 12/27 + 0.00324 × 12/28 + 1.013 × 12/44 + 0.0000101 × 24/30 = **0.2846 kg C**, leaving **0.1089 kg C** unassigned.
+- N in HCN and NH₃ = 0.0157 × 14/27 + 0.00116 × 14/17 = **0.0091 kg N**, leaving **0.4570 kg N** unassigned.
+
+Closure requires distinguishing fuel carbon from polymer carbon, measuring net nitrogen release above purge and air nitrogen, and quantifying dissolved and solid losses.
 
 ## Energy per kg of fibre
 
-Both comparisons start with spun PAN and exclude precursor manufacture.
+The two conversion estimates start with spun PAN and exclude precursor manufacture.
 
-- **Oxidation and carbonisation** [E, Table 12, CF row and notes e–g] use 2.08 kg PAN per kg fibre, **20.1 kWh electricity** and **2.67 m³ natural gas**. At an **ASSUMED** lower heating value of 35.8 MJ/m³ on the reported volume basis, heat input = 2.67 × 35.8 = **95.6 MJ** of fuel. Electricity = 20.1 × 3.6 MJ/kWh (unit conversion) = **72.36 MJ**, combined input ≈ **168 MJ**. Useful heat and gas reference conditions are OPEN.
-- **Conversion through sizing** [D, §3.2 and Table 1] gives **170 MJ** combined electrical and thermal input and reports **11.2 MJ** recovered heat separately. Keep recovery separate until its use is known. The carrier split for this boundary is OPEN.
+- **Oxidation and carbonisation** [E, Table 12, CF row and notes e–g] use 2.08 kg PAN per kg fibre, **2.67 m³ natural gas for oxidation** and **20.1 kWh electricity for carbonisation** [E, printed p. 21]. At an **ASSUMED** lower heating value of 35.8 MJ/m³ on the reported volume basis, heat input = 2.67 × 35.8 = **95.6 MJ** of fuel. Electricity = 20.1 × 3.6 MJ/kWh (unit conversion) = **72.36 MJ**, combined input ≈ **168 MJ**. Useful heat and gas reference conditions are OPEN.
+- **Conversion through sizing** [D, §3.2 and Table 1] gives **170 MJ** combined electrical and thermal input and reports **11.2 MJ** recovered heat separately. Keep recovery separate until its use is known. [D, §3] assumes similar or slightly lower energy demand for 50K than for 12K/24K. The carrier split for this boundary is OPEN.
 
 The close totals do not establish the same efficiency. [E] assumes more precursor and identifies only the thermal processing stages in its CF row. Finishing and abatement coverage there is unclear. [D] includes auxiliaries and discusses exhaust treatment, with an industry panel estimate for smaller tows. Furnace loading, heating method and heat integration can all change purchased energy. Use [D] for screening and [E] as a separate carrier scenario, without averaging or adding the two.
+
+The [plank brief](892-carbon-fiber-composites.md) cites [Katsiropoulos et al., Table 1, carbon fibre production row, citing reference 22](https://www.mdpi.com/2226-4310/6/1/3) at **155 kWh/kg × 3.6 = 558 MJ/kg**, about 3.3 times the 168–170 MJ/kg conversion inputs above. Those inputs count final energy delivered to conversion. Table 1 leaves precursor inclusion and final versus primary energy **OPEN** for the 155 kWh/kg figure. Neither the upstream PAN burden nor an electricity primary energy factor can be inferred from the difference.
 
 ## What would close the plank inventory gap?
 
@@ -60,5 +81,6 @@ Before promotion, obtain line throughput and utilisation, stage yields and assay
 - [A] [Zoltek PX35 brochure](https://zoltek.com/wp-content/uploads/2021-PX35-Brochure-1-1.pdf#page=6), Continuous Tow, material overview. Supplier copyright, facts only.
 - [B] [Mitsubishi Chemical, short fibre products](https://www.m-chemical.co.jp/carbon-fiber/en/product/mid/), pitch product description. Supplier copyright, facts only.
 - [C] [American Chemical Society, High Performance Carbon Fibers](https://www.acs.org/education/whatischemistry/landmarks/carbonfibers.html), historical discussion of commercial rayon and PAN production. ACS copyright, facts only.
-- [D] Prenzel et al., [Bringing Light into the Dark](https://www.mdpi.com/2073-4360/16/1/12), §§3.1–3.2 and Table 1. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Calculations and grade extrapolation here are our own. No background database results used.
-- [E] [Argonne process analysis](https://publications.anl.gov/anlpubs/2014/09/107574.pdf#page=30), Table 12, printed p. 21, conversion fuel data attributed to Das. Public report, no open reuse licence assumed. Process facts only.
+- [D] Prenzel et al., [Bringing Light into the Dark](https://www.mdpi.com/2073-4360/16/1/12), §3, Table 1 and Appendix A, Tables A4–A5. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Calculations and grade extrapolation here are our own. No background database results used.
+- [E] [Argonne process analysis](https://publications.anl.gov/anlpubs/2014/09/107574.pdf#page=30), printed p. 21 and Table 12 on printed p. 22 (PDF p. 30), conversion fuel data attributed to Das. Public report, no open reuse licence assumed. Process facts only.
+- The [ScienceDirect paper linked in #990](https://www.sciencedirect.com/science/article/pii/S0959652622048661) was not read. No values were taken from it.
