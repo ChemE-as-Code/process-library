@@ -9,7 +9,7 @@ nitrite formulation to measured slice composition and a defined pack. Whole-musc
 ham also gives a clear receiving point and exposes the handling between cooking
 and sealing. Commercial deployment, plant identity and throughput are OPEN.
 The trial used three independent replicates per formulation (A §2.2).
-Use one batch yielding **1 t net finished ham** as the ASSUMED capacity basis
+Use one batch yielding **1 t chilled ham before slicing** as the ASSUMED capacity basis
 and functional unit. Batch frequency and annual capacity are OPEN.
 
 ## Boundary and route
@@ -33,53 +33,68 @@ The following conditions come from A §2.2 and Table 1.
 ## What a tonne contains
 
 Calculated from A Table 2, S2 at packing, multiplying each percentage by
-10 kg per percentage point, the tonne contains 644.2 kg moisture (64.42%),
+10 kg per percentage point, a representative tonne contains 644.2 kg moisture (64.42%),
 251.4 kg protein (25.14%), 104.5 kg fat (10.45%) and 18.2 kg NaCl (1.82%).
 These assays sum to 1018.3 kg. The **18.3 kg excess** prevents treating the
 means as a closed composition. Retain the individual water and salt results
 for screening and request paired analyses.
 
-### Illustrative batch balance
+### S2 batch balance
 
-All masses below are kg per net tonne. A §2.2 describes the basal brine
-without resolving its percentage denominator. The Table 2 caption gives a
-meat basis for the supplements. **ASSUMED** for sensitivity only, apply
-all additions to raw meat, take 80% finished yield on raw meat and charge
-100 kg water. Neither yield nor water pickup was established for S2.
+A supplementary Table S1 reports **80.5% technical yield** on raw meat and
+**28.7% cooking weight loss** on moulded mass. The printed yield formula
+starts with `100-%injection`, apparently a misprint for `100+%injection`.
+The minus sign would give at most 71.3% yield for nonnegative injection.
+Using the plus sign gives raw-meat yield = (1 + injection fraction) × 0.713.
+Thus **calculated injection** is 0.805 / 0.713 − 1 ≈ **12.9% of raw meat**,
+interpreted as net pickup through moulding. Yield on brined mass is 71.3%.
 
-| Charge | Basis from A §2.2 unless marked | Calculated kg |
+| Stream | Calculation | kg per chilled tonne |
 | --- | --- | ---: |
-| Pork | 1000 / 0.80 (ASSUMED yield) | 1250 |
-| Water | ASSUMED | 100 |
-| NaCl | 1.5% | 18.75 |
-| Glucose | 0.2% | 2.5 |
-| Ascorbic acid | 0.02% | 0.25 |
-| Flavours | 0.15% | 1.875 |
-| Olive extract preparation | 200 mg/kg, ASSUMED powder basis | 0.25 |
-| Sodium nitrite equivalent | 35 mg/kg as nitrite ion × 69/46 (ASSUMED rounded molar mass ratio) | 0.065625 |
+| Raw pork | 1000 / 0.805 | 1242.24 |
+| Retained brine | Moulded mass − raw pork | 160.29 |
+| Moulded mass | 1000 / 0.713 | 1402.52 |
+| Cook/chill loss | 28.7% of moulded mass | 402.52 |
+| Chilled ham before slicing | Moulded mass − cook/chill loss | 1000.00 |
 
-Calculated charge is 1373.690625 kg before any drainage. With full pickup
-ASSUMED, yield on brined mass is 1000 / 1373.690625 ≈ 72.8%.
-With no net steam uptake ASSUMED, **373.69 kg remains OPEN** across bag
-drainage, cook and chill loss, slicing trim and rejected product. Each
-split is OPEN. No casing is used. Bag waste, tray and lid mass, gas fill
-and packaging rejects are OPEN separately. Calculated tray demand averages
-1,000,000 / 70 ≈ 14,286 packs/t across batches.
+Calculations use unrounded masses. Bag drainage, slicing trim and rejects
+remain OPEN. Add drainage to retained brine for gross brine demand and
+deduct trim and rejects from chilled ham for saleable output. At 70 g per
+tray the theoretical maximum averages about 14,286 packs/t before losses.
+No casing is used. Bag waste, tray and lid mass, gas fill and packaging
+rejects are OPEN separately.
 
-For raw pork water fraction w and dry additions ASSUMED, water leaving
-outside the product must be 1250w + 100 − 644.2 kg (calculated, w OPEN).
-Added salt less product salt is 18.75 − 18.2 = 0.55 kg (calculated).
-Add incoming native chloride as NaCl equivalent and any carrier salt to
-that residual before comparing with measured purge and reject assays.
-Neither component split is verified.
+A §2.2 leaves the basal percentages ambiguous. For screening, **ASSUMED**
+raw-meat basis for those percentages, full retention of additions through
+moulding and dry ingredients other than water. A Table 2 specifies 200 mg
+of **phenols** per kg of meat, conflicting with a 200 mg powder dose.
+The extract is blended 1:1 with maltodextrin (A §2.1). That ratio alone
+does not give the phenol content. Let P be kg of powder including carrier
+(OPEN pending assay). The calculated 0.2484 kg phenols are included in P.
+
+| Retained brine component | Basis | Calculated kg |
+| --- | --- | ---: |
+| NaCl | 1.5% | 18.6335 |
+| Glucose | 0.2% | 2.4845 |
+| Ascorbic acid | 0.02% | 0.2484 |
+| Flavours | 0.15% | 1.8634 |
+| Olive powder | 0.2484 kg / phenol mass fraction | P |
+| Sodium nitrite equivalent | 35 mg/kg as nitrite ion × 69/46 (rounded molar mass ratio) | 0.06522 |
+| Brine water | 160.2885 − 23.2950 − P | 136.9935 − P |
+
+Assuming representative slice assays and no net steam uptake, calculated
+water loss through cooking and chilling is 1242.236w + 136.9935 − P − 644.2
+kg, where w is raw pork water fraction (OPEN). Added salt less chilled
+product salt is 18.6335 − 18.2 ≈ 0.434 kg. Include native chloride as NaCl
+equivalent and any carrier salt before comparing with measured losses.
 
 ## EU screening and controls
 
 For ordinary non-sterilised heat-treated meat, B category 08.3.2 sets
 80 mg added nitrite ion/kg from 9 October 2025. The scenario charges
-35 × 1250 = 43,750 mg ion. Calculated on the manufacturing mix this is
-43,750 / 1373.690625 ≈ 31.85 mg/kg, below the limit even using the
-smaller finished denominator (43.75 mg/kg). Confirm the supplier assay,
+35 × 1242.236 ≈ 43,478 mg ion. Calculated on the manufacturing mix this is
+43,478 / 1402.52 ≈ 31.00 mg/kg, below the limit even using the
+smaller chilled denominator (43.48 mg/kg). Confirm the supplier assay,
 dose expression and actual batch weights. The separate all-source residual
 ceiling of 45 mg ion/kg throughout shelf life requires measurements (OPEN).
 
@@ -91,9 +106,14 @@ for *Listeria monocytogenes*. Assess growth during storage and substantiate
 the applicable shelf-life criterion under D. The trial establishes neither
 a validated safety schedule nor compliance.
 
+A supplementary Table S2 reports sampling on days 0, 15 and 30. On day 30,
+S2 lactic acid bacteria reached 7.03 ± 0.03 log CFU/g, which the authors
+identify as the critical spoilage level. Validate the intended storage
+period before selecting reduced-nitrite S2. Shelf life remains OPEN.
+
 ## Utilities and interfaces
 
-Per net tonne, metered heating, refrigeration, electricity, service water,
+Per chilled tonne, metered heating, refrigeration, electricity, service water,
 wastewater volume and organic load (COD) are all OPEN. Ingredient water
 is separate. Thermal duties are also OPEN pending heat capacities, load
 profiles and evaporation data. Keep product duties separate from plant
@@ -113,7 +133,8 @@ meters including cleaning and cold storage.
 Accessed 2026-12-29. Only independently worded facts and calculations are used.
 
 - **A**. Dario Mercatante et al., [Brine Enriched with Olive Wastewater Phenols](https://doi.org/10.3390/antiox14091124),
-  *Antioxidants* (2025), §§2.1–2.3 and Tables 1–2. Authors retain copyright,
+  *Antioxidants* (2025), §§2.1–2.3 and Tables 1–2, plus
+  [supplementary Tables S1–S2](https://www.mdpi.com/article/10.3390/antiox14091124/s1). Authors retain copyright,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Batch scaling
   and assumptions are ours.
 - **B**. [EU 2023/2108](https://eur-lex.europa.eu/eli/reg/2023/2108/oj),
@@ -134,7 +155,8 @@ Kirk-Othmer’s *Meat Products* and the Agribalyse slaughter and processing reco
 ## Open points and next step
 
 Request a releasable production record for a named line with throughput,
-brine recipe and pickup, weights before and after chilling, saleable slice
-yield, paired assays, pack weights and utility and effluent logs. Reconcile
+brine percentage basis, powder assay, gross injection and bag drainage,
+moulded and chilled weights, slicing trim, rejects, validated shelf life,
+saleable slice yield, paired assays, pack weights and utility and effluent logs. Reconcile
 the composition excess and quantify losses on that same lot before proposing
 a process entry. Obtain independent safety and regulatory review.
