@@ -15,6 +15,9 @@ plant uses this route.
 3.8 t must be evaporated to hold the bath strength. This takes 8.5 GJ in a single effect. The main uncertainty is how
 much bath liquor the fibre carries out, because it sets the salt, acid and caustic demand.
 
+**The PVA powder also brings in about 15 kg of solvent per tonne of fibre**, mostly methanol. Where it leaves the plant is
+**OPEN**, see [residual volatiles](#residual-volatiles-in-the-powder).
+
 Numbers in brackets refer to the [source register](#source-register). Patents are cited by column and line. **ASSUMED**
 marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric.
 
@@ -73,7 +76,8 @@ The recipe in [1] was written for strong yarn, not cement staple. We combine it 
 ## Boundary and process chain
 
 **In:** PVA powder, boric acid, caustic soda, sulfuric acid, sodium sulfate, finish, water, steam and electricity.
-**Out:** packed fibre, polymer waste, rinse effluent, evaporator condensate and dryer exhaust.
+**Out:** packed fibre, polymer waste, rinse effluent, evaporator condensate, dryer exhaust and residual solvent from the
+powder.
 **Outside:** PVA manufacture, cement sheet, and acrylic fibre ([#994](https://github.com/ChemE-as-Code/process-library/issues/994)).
 
 | Step | What happens | Reference value |
@@ -97,7 +101,7 @@ The three draws multiply to 2 × 2.5 × 3.2 = 16, which matches the stated total
 | --- | --- | --- | --- |
 | Degree of hydrolysis | 99.5 mol% in the reference recipe [1, 8:50–51]. At least 98, better 99.5 [2, 7:39–42] | 98.5 mol% (`DESIGN.md`, D-003) | **Usable, not ideal.** Fibre of 10.7–11.6 g/denier was made from 98.5 mol% polymer, but in a bath with an ammonium salt, printed as sulfide and probably sulfate [3, 4:56–68 and 5:18–22] |
 | Degree of polymerisation | 1,750 in the reference recipe [1, 8:49–50]. At least 1,500 [2, 7:37–39] | Not stated. The process has no molar mass model | **OPEN**. Must be settled before linking |
-| Purity | **OPEN** | 98.17% polymer, 1.5% volatiles, 0.33% sodium acetate (D-003, D-007) | Used as it is |
+| Purity | **OPEN** | 98.17% polymer, 1.5% volatiles, 0.33% sodium acetate (D-003, D-007) | Used as it is. The volatiles are [solvent](#residual-volatiles-in-the-powder) |
 
 The bath may also convert the remaining 1.5 mol% of acetate units. That would take up to 13 kg of caustic soda per tonne
 of fibre (*calculated*: 972.6 kg / 44.68 kg/kmol × 0.015 × 40.0). It is not in the balance.
@@ -117,6 +121,9 @@ are that exact.
   0.902 kg of water per litre.
 - **Rinse:** three ideal countercurrent stages cut the salt to 0.5% of the PVA (both **ASSUMED**). The salt and acid left
   on the fibre, at most 4.9 and 1.1 kg, are not deducted.
+- **Residual volatiles:** none stays in the fibre, none reacts, and all that is not lost with the solution waste leaves
+  through an outlet of its own (**ASSUMED**). The real outlet is **OPEN**.
+- **Sodium acetate** in the powder leaves with the rinse effluent (**ASSUMED**).
 - Acid and caustic soda are counted at 100%. The nitric acid in the solution is **OPEN** and left out.
 
 ### Polymer
@@ -127,6 +134,32 @@ are that exact.
 4. Powder: 992.4 / 0.9817 = **1,010.9 kg**.
 5. Boric acid: 992.4 × 0.02 = **19.8 kg**.
 6. Solution: 992.4 / 0.17 = 5,837.9 kg. Water added: 5,837.9 − 1,010.9 − 19.8 = **4,807.1 kg**.
+
+### Residual volatiles in the powder
+
+`polyvinyl-alcohol-1` sets 1.5% volatiles as a design value (D-007), not a measurement. The split below is the
+composition of its powder stream S24 in `process/flowsheet.yaml`. Rounded rows can differ from the totals by 0.01.
+
+| kg per t of fibre | Share of the powder | In with 1,010.9 kg | In the 2% solution waste | Left to leave the plant |
+| --- | ---: | ---: | ---: | ---: |
+| Methanol | 1.290% | 13.04 | 0.26 | 12.78 |
+| Methyl acetate | 0.209% | 2.12 | 0.04 | 2.07 |
+| Water and acetaldehyde | 0.001% | 0.01 | 0.00 | 0.01 |
+| **Total volatiles** | **1.500%** | **15.16** | **0.30** | **14.86** |
+
+**Where the 14.9 kg goes is OPEN.** The balance shows it in a separate column so that it is not counted as clean water
+vapour or as rinse effluent. Methanol and methyl acetate are more volatile than water, so we expect them to leave mainly
+in the vents of hot dissolving and degassing and in the bath evaporator. Some may follow the fibre to the rinse and
+dryer. We found no data for the split. These limits each put all of it in one place (*calculated*):
+
+| If all of it goes to | Result |
+| --- | --- |
+| Air, from the vents of dissolving, degassing, baths and dryer | **14.9 kg of solvent vapour per tonne of fibre**, before any abatement |
+| Evaporator condensate | 14.86 / 3,757.9 = **4.0 g per kg of condensate**, of which 3.4 g is methanol. Its oxygen demand is about 22 kg of O₂ per tonne of fibre (1.50 kg per kg of methanol, 1.51 per kg of methyl acetate) |
+
+**The caustic bath may split the methyl acetate** into methanol and sodium acetate. If all 2.07 kg reacts, it takes
+1.1 kg of caustic soda and gives 0.9 kg of methanol and 2.3 kg of sodium acetate (*calculated*, one to one). Methanol
+would then be 13.7 kg. How much reacts is **OPEN**, and it is not in the balance.
 
 ### Spin bath
 
@@ -168,19 +201,20 @@ The fibre carries out more acid than it consumes, so squeezing before the rinse 
 
 ### Whole process
 
-| kg per t of fibre | In | Fibre | Polymer waste | Evaporator | Dryer | Rinse effluent |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| PVA | 992.4 | 943.4 | 49.0 | – | – | – |
-| Other matter in the powder | 18.5 | – | 0.4 | – | – | 18.1 |
-| Boric acid | 19.8 | 4.2 | 0.5 | – | – | 15.1 |
-| Finish | 4.9 | 4.7 | 0.1 | – | – | – |
-| Caustic soda | 104.9 | – | – | – | – | – |
-| Sulfuric acid | 128.6 | – | – | – | – | – |
-| Sodium sulfate | 246.6 | – | – | – | – | 432.8 |
-| Water for the solution | 4,807.1 | – | 96.1 | 3,757.9 | 972.6 | 27.7 |
-| Rinse water | 3,548.5 | – | – | – | – | 3,548.5 |
-| Moisture taken up from air | 49.1 | 47.6 | 1.5 | – | – | – |
-| **Total** | **9,920.4** | **1,000.0** | **147.7** | **3,757.9** | **972.6** | **4,042.3** |
+| kg per t of fibre | In | Fibre | Polymer waste | Evaporator water | Dryer water | Rinse effluent | Volatiles, outlet **OPEN** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PVA | 992.4 | 943.4 | 49.0 | – | – | – | – |
+| Residual volatiles in the powder | 15.2 | – | 0.3 | – | – | – | 14.9 |
+| Sodium acetate in the powder | 3.3 | – | 0.1 | – | – | 3.3 | – |
+| Boric acid | 19.8 | 4.2 | 0.5 | – | – | 15.1 | – |
+| Finish | 4.9 | 4.7 | 0.1 | – | – | – | – |
+| Caustic soda | 104.9 | – | – | – | – | – | – |
+| Sulfuric acid | 128.6 | – | – | – | – | – | – |
+| Sodium sulfate | 246.6 | – | – | – | – | 432.8 | – |
+| Water for the solution | 4,807.1 | – | 96.1 | 3,757.9 | 972.6 | 27.7 | – |
+| Rinse water | 3,548.5 | – | – | – | – | 3,548.5 | – |
+| Moisture taken up from air | 49.1 | 47.6 | 1.5 | – | – | – | – |
+| **Total** | **9,920.4** | **1,000.0** | **147.7** | **3,757.9** | **972.6** | **4,027.4** | **14.9** |
 
 **Residual: 0.0 kg on the full figures; the rounded columns differ by 0.1 kg.** This is no proof of the inputs, because
 make-up and evaporation are found by difference. In the water row, 4,807.1 kg enters and 47.2 kg forms in the two
@@ -188,7 +222,8 @@ neutralisations (19.5 + 27.7), which adds up to the 4,854.3 kg leaving. Sulfate 
 128.6 / 98.08 = 3.05 kmol in, and 432.8 / 142.04 = 3.05 kmol out.
 
 **The condensate could supply the rinse.** It is 3.76 t against 3.55 t of rinse water. Fresh water would then be mainly
-the 4.8 t for the solution. Whether the condensate is clean enough is **OPEN**.
+the 4.8 t for the solution. Whether the condensate is clean enough is **OPEN**: it may hold up to 4.0 g/kg of
+[residual solvent](#residual-volatiles-in-the-powder), which would then end in the rinse effluent or the dryer exhaust.
 
 ### Recovering the rinse salt
 
@@ -314,6 +349,9 @@ Fibre is the only product. If waste fibre or recovered sulfate is sold,
 - **Boron in the effluent** is about 2.6 kg/t. A patent notes that water with much boric acid needs a special treatment
   process [17, 1:61–66]. Limits and removal are **OPEN**.
 - **Sulfate** leaves at 433 kg/t without recovery. Discharge limits are **not assessed**.
+- **Solvent emissions are OPEN.** The powder releases up to 14.9 kg/t of methanol and methyl acetate to air, condensate or
+  effluent. Both are flammable and methanol is toxic (`polyvinyl-alcohol-1`, `README.md`). Vapour in the dissolver and
+  degassing vents, the need for abatement and condensate treatment are **not assessed**.
 - **Dissolved PVA** in the effluent is **OPEN**. The balance puts all PVA losses in the waste.
 - **Corrosives and heat.** Caustic soda and sulfuric acid baths stand next to each other, and mixing them releases heat.
   The solution, hot baths and 230 °C drawing add burn risks.
@@ -334,6 +372,8 @@ Fibre is the only product. If waste fibre or recovered sulfate is sold,
 7. Electricity, and heat for hot drawing.
 8. Output since 2010, the share of each spinning route, and whether any plant runs the selected one.
 9. A cement-grade fibre recipe with both bath data and room-temperature strength.
+10. Where the residual volatiles of the powder leave: vents, condensate, effluent or dryer. This also needs a measured
+    solvent content of the powder.
 
 **Priority: keep P3.** Making PVA fibre is commercial: output, capacity and cement grades are documented [4, 5, 9]. **That
 a plant uses the selected route is not verified.** The boric acid recipe comes from a patent example [1], and [2] only names
