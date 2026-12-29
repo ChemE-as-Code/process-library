@@ -35,15 +35,18 @@ an anion exchange resin in toluene** as the reference route. The feed is the pro
 - **The balance closes on the reaction and not on the losses.** Per tonne of contained carbaryl the reaction
   consumes **716.48 kg of 1-naphthol and 283.52 kg of methyl isocyanate** (*calculated*), and carbon and
   nitrogen close exactly. The 15% gap between charge and isolated product in [1] cannot be split between
-  dissolved product, the named allophanate by-product and vented isocyanate: the patent gives no mother-liquor
-  or vent analysis. The commercial chloroformate route is balanced separately, on stoichiometry only, to show
+  dissolved product, the named allophanate by-product and unreacted isocyanate: the patent gives no
+  mother-liquor or vent analysis. The commercial chloroformate route is balanced separately, on stoichiometry only, to show
   where its **352.34 kg of chlorine per tonne** goes. See
   [material balance](#material-balance-per-tonne-of-contained-carbaryl).
 - **A phosgene-free variant exists with its own numbers.** [3] makes the methyl isocyanate in situ from
   diphenyl carbonate and methylamine and feeds it straight to the carbamoylation, with charges and flows given
   in kg and kg/h. It is the carbamate-side counterpart of the phosgene-free isocyanate work noted for `mdi-1`.
-- **The reagent is the hazard, not the product.** Methyl isocyanate boils at 39-40 degC and has a flash point
-  of about -7 degC [5]; the reference bed runs at 74-94 degC [1]. Hazard facts are recorded in
+- **Both the reagent and the product are hazardous.** Methyl isocyanate is volatile and flammable (boiling
+  point 39-40 degC, flash point about -7 degC) and acutely toxic, with a NIOSH REL and OSHA PEL of 0.02 ppm
+  and an IDLH of 0.12 ppm [5]. Carbaryl itself is an insecticidal active ingredient with an occupational
+  limit of 5 mg/m3 TWA and an IDLH of 100 mg/m3 set on acute toxicity [6], and [7] prescribes caustic
+  destruction of its waste. Neither may be treated as a benign stream. Hazard facts are recorded in
   [safety-relevant facts](#safety-relevant-facts) as facts with sources, not as a design.
 
 Labels: *calculated* is our own arithmetic, **ASSUMED** is an estimate for review, **OPEN** has no source yet.
@@ -166,8 +169,8 @@ make-up and the ammonium chloride / ammonium hydroxide regenerant [1]; nitrogen 
 chilled water, steam and electricity.
 
 **Out:** dried technical carbaryl; a toluene-rich mother-liquor purge carrying dissolved carbaryl, residual
-1-naphthol and the allophanate; a vent containing unreacted methyl isocyanate, toluene vapour and inerts, to
-scrubbing; spent resin; the aqueous regenerant effluent; drier vapours.
+1-naphthol and the allophanate; a vent to scrubbing, whose flow and composition are unreported in [1]
+(**OPEN**); spent resin; the aqueous regenerant effluent; drier vapours.
 
 **Excluded:** manufacture of 1-naphthol, of methyl isocyanate and of toluene; manufacture of the resin;
 formulation and packing of the insecticide; utility generation; effluent treatment; scrubber liquor disposal.
@@ -187,8 +190,8 @@ that the carbamoylation can be modelled on sourced numbers without inventing an 
                    jacketed fixed bed, anion exchange resin
                    jacket 83-85 degC, bed 74-94 degC [1]
                               |
-            +-----------------+------------> vent: unreacted MIC,
-            |                                 toluene, inerts -> scrubber
+            +-----------------+------------> vent -> scrubber
+            |                                 (flow and composition OPEN)
      cooled crystalliser
             |
      filter or centrifuge
@@ -236,12 +239,12 @@ isocyanate equivalent (0.91468 kmol)** (*calculated*), so it carries **0.0583 km
 naphthol**.
 
 **That excess cannot be assigned.** Routed entirely to the allophanate, which takes two isocyanate per
-naphthol, it would be 15.05 kg of 1-naphthyl 2,4-dimethylallophanate per tonne (*calculated*) — but the bed
-runs about 35-55 degC above the isocyanate's boiling point of 39-40 degC [5], so an unmeasured part of the excess
-leaves in the vent instead, and [1] reports neither a vent analysis nor a mother-liquor composition for
-Examples I-IV. The rest of the lump is most plausibly carbaryl still dissolved in the toluene, which is what
+naphthol, it would be 15.05 kg of 1-naphthyl 2,4-dimethylallophanate per tonne (*calculated*) — but [1]
+reports neither a vent analysis nor a mother-liquor composition for Examples I-IV, so no part of the excess can
+be attributed to the allophanate, to unreacted isocyanate leaving the system or to any other sink. Part of the
+lump is carbaryl still dissolved in the toluene, which is what
 the second crop of Example III (91.2% against 85.3%) demonstrates and what a plant would recycle. **The split
-between dissolved product, allophanate and vented isocyanate is OPEN.** No yield on a recycled mother liquor
+between dissolved product, allophanate and unreacted isocyanate is OPEN.** No yield on a recycled mother liquor
 is reported, so the 85.3% figure must not be read as a plant yield.
 
 **Toluene circulation**, from the same feed composition: 74.8 / 18.0 = 4.156 kg toluene per kg naphthol
@@ -316,9 +319,13 @@ HAZOP behind them.
 | Carbaryl, alkaline decomposition | Decomposes quickly under alkaline conditions; [7] gives caustic treatment of waste at 2 lb flake caustic per 5 lb carbaryl held 24 h, solid waste landfilled with hydrated lime at 1:5, and reports dilute suspensions up to about 100 mg/L oxidised in laboratory activated-sludge units | [7], Sec. I.D |
 
 The last row is about disposing of product and washings, which is how [7] frames it; it is not a plant effluent
-limit and must not be read as one. Two of the other rows bear directly on the flowsheet. The reference bed runs at 74-94 degC [1] while the isocyanate
-boils at 39-40 degC [5], so the reagent is at least partly in the vapour phase in the bed and the vent is a
-primary release path, not a secondary one. And the isocyanate is listed as incompatible with amines [5] while
+limit and must not be read as one. Two of the other rows bear directly on the flowsheet. The reference bed runs
+at 74-94 degC [1], above the pure-component boiling point of methyl isocyanate [5]; what phase the reagent is
+actually in is set by the toluene solution it is fed in (7.2 wt% [1]) and by the pressure of the bed, and [1]
+reports no vapour-liquid data, no vent stream and no operating pressure per example. The reagent's volatility
+and toxicity make the handling of any vapour space a question for a HAZOP, but nothing here supports a
+statement about how much isocyanate vaporises or is vented (**OPEN**). And the isocyanate is listed as
+incompatible with amines [5] while
 the catalyst of [1] is an amine-functional resin: the reaction is deliberate, but the same chemistry on wetted
 or flooded resin is the allophanate and polymerisation pathway the patent spends its tables on.
 
