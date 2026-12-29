@@ -18,8 +18,9 @@ The composition reported for the COREX plant at Iscor's Pretoria works is 4.5% C
 | COREX | Hazira, India, 2 × 0.8 Mt/a, 2007 [B, Table 10.4] | Supplied off-gas to direct reduction modules in 2020 [X]. Later status **OPEN** | Commercial |
 | COREX C-3000 | Baosteel Luojing, Shanghai, two units of 1.5 Mt/a [B, Table 10.4] | Shut for high fuel use and raw material cost, moved to Bayi Steel, Xinjiang, from 2013. Production resumed in 2015 [S, §1]. A 2026 review lists the modified "Ouye" furnace as commercial [R, §3.2 and Table 1]. Its present capacity is **OPEN** | Commercial |
 | FINEX (fluidised beds and melter gasifier) | POSCO Pohang, South Korea, No. 3 at 2 Mt/a, built 2014 [Y]. No. 2 at 1.5 Mt/a [P] | No. 3 restarted in December 2025 after a fire [Y]. Closure of No. 2 planned [P] | Commercial |
-| HIsmelt (iron bath, hot blast) | Kwinana, Australia, 0.8 Mt/a design [B, p. 530]. Shandong Molong, China, above 2,000 t/d [R, §3.3] | Molong described as in stable operation [R, Table 1] | One Chinese industrial unit |
-| HIsarna (cyclone and iron bath) | IJmuiden, Netherlands, 8 t/h [G] | Pilot trials. Engineering approved for a demonstration plant of about 1 Mt/a at Jamshedpur, India [T] | **Pilot**, larger plant announced |
+| HIsmelt (iron bath, hot blast) | Kwinana, Australia, 0.8 Mt/a design [B, p. 530] | Operated 2005–2008 [H]. Care and maintenance announced in March 2009 [A] | Demonstration, stopped |
+| HIsmelt | Shandong Molong, China, design 80 t/h [H]. Above 2,000 t/d, year not stated [R, §3.3] | Started August 2016. About 60,000 t over 80 operating days in 2016, 180,000 t over 150 days in 2017 and 420,000 t over 280 days in 2018. Still running in February 2019 [H]. A 2026 review calls it stable without giving years [R, Table 1], so operating years after February 2019 are **OPEN** | One Chinese industrial unit |
+| HIsarna (cyclone and iron bath) | IJmuiden, Netherlands, 8 t/h nominal [G]. Campaign C reached 6 t/h and nearly 18 h of steady running [E] | Trial campaigns from 2011, with runs also reported in 2012 and 2013 [G]. Joint trials also took place in the few years before December 2025 [T]. Exact years, operating days and tonnage of the later campaigns are **OPEN**. No year of continuous production found. Engineering approved for a demonstration plant of about 1 Mt/a at Jamshedpur, India [T] | **Pilot**, larger plant announced |
 | HYFOR / Hy4Smelt (hydrogen fluidised beds and electric smelter) | Linz, Austria, 3 t/h of hot metal [I] | Construction began in September 2025. First production due at the end of 2027 [V]. A HYFOR pilot has run at Donawitz since 2021 [V] | **Demonstration under construction** |
 
 FINEX has the largest single unit, but we found no open set of its feeds, gas and slag. HIsarna and Hy4Smelt lack industrial operation. Hy4Smelt, the source named in the issue, replaces coal with hydrogen and electricity and makes no fuel gas for export. It needs its own case if it is ever modelled.
@@ -52,6 +53,7 @@ The columns describe **different plants and years**. Do not average or combine t
 | Slag, kg | 300 | mass not given | **OPEN** |
 | Export gas, Nm³ | 1,710 | 1,728 | **OPEN** |
 | CO / CO₂ / H₂, vol% | 45 / 32 / 16 | 41.4 / 21.8 / 21.7 | **OPEN** |
+| CH₄ in export gas, vol% | not reported, **ASSUMED** 0 | 1.0 [M, Table S14 and Figure S2] | **OPEN** |
 | Export gas heating value, GJ | 12.8 (*calculated* at 7.5 MJ/Nm³) | 13.7 (*calculated*) | **OPEN** |
 
 With lump ore, Pretoria reports 1,080 kg coal, 540 Nm³ oxygen, 450 kg slag and 1,750 Nm³ gas. Table 10.3 prints the heating value in MJ/t HM. We read it as MJ/Nm³ because p. 526 gives 7.5 MJ/Nm³ and the listed composition gives 7.41 (*calculated* [C]).
@@ -79,29 +81,36 @@ For Pretoria, 950 kg Fe in metal, an ASSUMED 0.2% loss to slag and ASSUMED 66% F
 
 ## Carbon balance and direct CO₂
 
-Molar volume is 22.414 Nm³/kmol and carbon in gas is Nm³ / 22.414 × 12.0107 × (CO + CO₂ + CH₄). All values are *calculated*, in kg C per t HM.
+Molar volume is 22.414 Nm³/kmol and carbon in gas is Nm³ / 22.414 × 12.0107 × (CO + CO₂ + CH₄), with volume fractions. All results are *calculated*, in kg C per t HM.
+
+**Methane.** The C-3000 model prints **1.0 vol% CH₄** [M, Table S14 and Figure S2], and the calculations use it. The Pretoria table does not report methane [B, Table 10.3]. It is **ASSUMED to be 0 vol%** here in the carbon, CO₂ and heating value calculations. The three reported gases sum to 93%, so methane could be part of the unstated 7%.
+
+- Pretoria gas carbon: 1,710 / 22.414 × 12.0107 × (0.45 + 0.32 + 0) = 705.6 kg
+- C-3000 gas carbon: 1,728 / 22.414 × 12.0107 × (0.414 + 0.218 + 0.010) = 594.5 kg
 
 | Term | Pretoria, pellets | C-3000 model |
 | --- | ---: | ---: |
 | Carbon in coal | **OPEN** (570 fixed C, volatile C not given) | 890 × 0.711 = 632.8 |
 | Carbon in flux | **OPEN** | 36.0 if carbonate, 0 if burnt lime |
-| Carbon in export gas | 705.6 | 594.5 |
+| Carbon in export gas | 705.6 (CH₄ ASSUMED 0) | 594.5 |
 | Carbon in hot metal | 45.0 | 43.5 |
 | Known carbon out | 750.6 | 638.0 |
 | In − out | **OPEN** | **+30.8 (4.6%)** or **−5.2 (−0.8%)** |
 
 - The model labels 307 kg as lime but gives assays for limestone and dolomite with about 43% ignition loss. The two residuals show both readings. The carbon balance is closer for burnt lime, which does not prove that reading. Flux identity is **OPEN**.
 - Pretoria would need 750.6 kg C from coal and flux together. If flux carbon were zero, the coal would hold 75% C and its volatile matter 181 kg C. Dust, sludge and slag carbon are **OPEN** and would raise the need.
+- Each 1 vol% CH₄ actually present in the Pretoria gas would add 1,710 × 0.01 / 22.414 × 12.0107 = 9.2 kg C to that need.
 
-**Direct CO₂ depends on where the export gas is burnt:**
+**Direct CO₂ depends on where the export gas is burnt.** Each fraction gives gas volume / 22.414 × fraction × 44.0095 kg CO₂, since CO, CO₂ and CH₄ each hold one carbon atom:
 
 | kg CO₂ per t HM | Pretoria, pellets | C-3000 model |
 | --- | ---: | ---: |
 | CO₂ already in the export gas | 1,074 | 740 |
-| CO₂ from burning its CO and CH₄ | 1,511 | 1,439 |
+| CO₂ from burning its CO | 1,511 | 1,405 |
+| CO₂ from burning its CH₄ | 0 (CH₄ ASSUMED 0) | 34 |
 | **Total including export gas combustion** | **2,585** | **2,178** |
 
-The totals **include** complete combustion of all export gas and exclude carbon in the metal, flares and stacks inside the boundary, oxygen, power and upstream supply. Without combustion, the first row still leaves within the gas and is released by the user unless captured. The model total moves with its printed gas composition and is no better than its carbon closure.
+The totals **include** complete combustion of all export gas and exclude carbon in the metal, flares and stacks inside the boundary, oxygen, power and upstream supply. Without combustion, the first row still leaves within the gas and is released by the user unless captured. Each 1 vol% CH₄ in the Pretoria gas would add 34 kg CO₂ to its total. The model total moves with its printed gas composition and is no better than its carbon closure.
 
 ## Slag, emissions and hazards
 
@@ -127,9 +136,9 @@ A later entry should end at hot metal, slag and export gas and link to these pro
 1. One campaign with matching burden, coal and flux assays, coke rate, oxygen, slag, dust, sludge and gas.
 2. Total coal carbon and flux at Pretoria. Flux identity, ore rate and slag mass for the C-3000 model. Its coal oxygen is printed as 49.5%, although the assay sums to about 100% only with 4.95%.
 3. Metered electricity split between the COREX unit, gas compression and air separation.
-4. Water vapour basis of the gas. The model lists 13.6% H₂O. The three gases listed for Pretoria sum to 93%, with the rest unstated.
+4. Water vapour basis of the gas. The model lists 13.6% H₂O. The three gases listed for Pretoria sum to 93%, with the rest, including any methane, unstated.
 5. Tapping temperature. The model prints 1,450 K for hot metal (1,177 °C), while `iron-steel-1` uses 1,470 °C.
-6. Current output and coke use at Toranagallu, Hazira and Bayi.
+6. Current output and coke use at Toranagallu, Hazira and Bayi. Molong's operating years after February 2019 and the dates and tonnage of HIsarna's later campaigns.
 7. A library decision on export gas and slag allocation.
 
 ## Priority recommendation
@@ -152,7 +161,10 @@ Accessed 29 December 2026. Facts are restated in our own words. No text, table o
 | X | [Midrex, 2020 operations summary](https://www.midrex.com/tech-article/midrex-direct-reduction-plants-2020-operations-summary/), read as a web archive copy | Saldanha and Hazira | No open licence found, facts only |
 | Y | [Yieh Corp, 16 December 2025](https://www.yieh.com/en/News/poscos-no-3-finex-plant-in-pohang-resumes-operations/158321) | FINEX No. 3 | Trade news, facts only |
 | P | [MEsteel, 18 December 2025](https://mesteel.com/news/posco-advances-hydrogen-steelmaking-plans-at-pohang-steelworks) | FINEX No. 2 | Trade news, facts only |
-| G | [Global Energy Monitor, HIsarna process](https://www.gem.wiki/HIsarna_process), 2024 archive copy | Pilot capacity | Secondary source, facts only |
+| G | [Global Energy Monitor, HIsarna process](https://www.gem.wiki/HIsarna_process), 2024 archive copy | Pilot capacity and first campaigns | Secondary source, facts only |
+| E | European Commission, [*Hisarna experimental campaigns B and C*](https://op.europa.eu/en/publication-detail/-/publication/2a1c611b-97f6-11e5-983e-01aa75ed71a1), final report, 2015. Only the publication page's abstract was read | Pilot rate and run length | CC BY 4.0 under the Commission legal notice, facts only |
+| H | Goodman, "Operation of the First HIsmelt Plant in China", AISTech 2019, doi:10.33313/377/063, read as an [archived author copy](https://web.archive.org/web/2024id_/https://www.researchgate.net/publication/333063447_Operation_of_the_First_HIsmelt_Plant_in_China). The author is a consultant (Smelt Tech Consulting) writing with the plant owner's permission | HIsmelt operating years and output | No open licence found, facts only |
+| A | [AIST, 27 March 2009](https://www.aist.org/partners-place-hismelt-plant-on-12-month-maintenance-plan-(1)) | Kwinana stop | Trade news, facts only |
 | T | [Tata Steel board statement, December 2025](https://www.tatasteel.com/newsroom/press-releases/india/2025/tata-steel-board-affirms-the-long-term-strategy-for-growth-in-india/), item 6 | HIsarna plan | No open licence found, facts only |
 | I | [INCITE, HYFOR / HY4SMELT](https://innovation-centre-for-industrial-transformation.ec.europa.eu/innovative-techniques/hydrogen-based-ultra-fine-ore-reduction-combined-continuous-powered-electric), 2025 archive copy | Hy4Smelt capacity | CC BY 4.0 under the Commission legal notice |
 | V | [voestalpine, 25 September 2025](https://www.voestalpine.com/group/en/media/press-releases/2025-07-29-voestalpine-hy4smelt-construction-on-Austrias-largest-climate-action-research-project-starts-at-the-voestalpine-site-in-Linz/) | Hy4Smelt schedule, HYFOR pilot | No open licence found, facts only |
