@@ -131,7 +131,7 @@ product must be 95% pure, as explained [below](#purity-sets-the-conversion).
 - **Glyoxal fed:** 14.22 / 0.78 = 18.23 kmol = 1,058 kg.
 - **Lost glyoxal:** 18.23 × (0.975 − 0.78) = 3.55 kmol, of which 3.27 to oxalic acid and 0.28 to CO₂.
 - **Electrons:** 2 × 14.22 + 4 × 3.27 + 6 × 0.28 = 43.2 kmol.
-- **N₂O:** 100 / 44.01 = 2.27 kmol, taking 18.2 kmol of electrons.
+- **N₂O:** 100 / 44.013 = 2.27 kmol, taking 18.2 kmol of electrons.
 - **NO:** (43.2 − 18.2) / 3 = 8.35 kmol = 250 kg.
 - **Nitric acid reacted:** 8.35 + 2 × 2.27 = 12.89 kmol = 812 kg.
 - **Nitric acid recovered:** 0.9 × 8.35 = 7.51 kmol = 473 kg, by 4 NO + 3 O₂ + 2 H₂O → 4 HNO₃.
@@ -213,12 +213,27 @@ mass, not printed, is 548 g if worked back from the 0.84% glyoxal left. Then, of
 - These products need 3.31 mol of electrons. The nitric acid supplies 3.30 mol if it all forms NO.
 - So this run leaves almost no room for N₂O. The patent says the same in words [6, 6:15–20].
 
-**Plant nitric acid.** Hongyuan bought 18,667, 14,465 and 12,390 t of nitric acid in 2019, 2020 and 2021 [1, p. 194]. It
-also nitrates 2-methylimidazole [1, pp. 108, 179]. After subtracting the theoretical need of that product (0.496 t/t),
-0.72, 0.73 and 0.68 t remain per tonne of acid (*calculated*, stock changes ignored). The real figure is lower, because
-nitration uses an excess. The strength as bought is **OPEN**. The
-reference needs 0.34 t of 100% acid, which fits if the purchased acid is 50% or stronger. The 200 kg N₂O case needs
-0.59 t, so it fits only at 80–86% strength or more, depending on the year.
+**Plant nitric acid.** Whether the plant data fit the reference is **OPEN**, because the prospectus does not give the
+strength of the nitric acid as bought. Hongyuan also uses nitric acid to make 2-methyl-5-nitroimidazole [1, pp. 108,
+179]. The comparison is therefore made in pure HNO₃, for a mass fraction *w* in the purchased solution:
+
+- HNO₃ left per tonne of acid = (*w* × purchase − 0.496 × nitroimidazole output) / acid output.
+- 0.496 t/t is the theoretical need, one mol of HNO₃ per mol of nitroimidazole (63.012 / 127.103).
+- Acid output is half the output of 50% solution.
+
+| Year | Nitric acid bought, t as solution | Nitroimidazole output, t | HNO₃ for nitration, t | Acid output, t | HNO₃ left at *w* = 60%, t/t of acid | *w* needed, reference (0.340 t/t) | *w* needed, 200 kg N₂O (0.588 t/t) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2019 | 18,667 | 7,562 | 3,749 | 20,815 | 0.36 | 58% | 86% |
+| 2020 | 14,465 | 6,644 | 3,294 | 15,233 | 0.35 | 59% | 85% |
+| 2021 | 12,390 | 6,247 | 3,097 | 13,597 | 0.32 | 62% | 90% |
+
+The first two data columns and the solution output are from [1, pp. 179, 194]; the rest is *calculated*. The 60% is only
+an example, the strength **ASSUMED** for the reference feed.
+
+- **Reference:** the purchases cover it only if the acid bought was at least 58–62% HNO₃, depending on the year.
+- **200 kg N₂O case:** this needs at least 85–90% HNO₃.
+- **The real limits are probably higher.** Nitration uses more than the theoretical amount unless its excess is recovered,
+  and any other use of nitric acid on the site adds to the need. Stock changes are ignored and could act either way.
 
 **Plant glyoxal.** Glyoxal made but not sold, less the theoretical need of the same imidazole, is 1.16–1.23 t per tonne
 of acid (*calculated* from [1, pp. 179, 304] and output in [14, p. 109], as 40% solution, **ASSUMED**). The reference
@@ -349,9 +364,23 @@ Read on 29 December 2026, in the parts cited. Facts are restated in our own word
 | 14 | Hongyuan and Minsheng Securities, [reply to the listing inquiry](http://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202211/RAS_202211_000183644EF28A3FE63750E64753413F.pdf), November 2022, in Chinese | Glyoxal output | Facts only |
 | 15 | IPCC AR6 WG1, Table 7.15, as recorded in `lci/methods/ipcc-ar6-gwp.yaml` | Climate factor of N₂O | Cited fact |
 | 16 | NOAA, [CAMEO Chemicals, glyoxylic acid](https://cameochemicals.noaa.gov/chemical/24048) | Preparation hazard | US government site, facts only |
+| 17 | CIAAW, [abridged standard atomic weights 2024](https://ciaaw.org/abridged-atomic-weights.htm), entries H, C, N and O | Molar masses | Cited facts; no open licence found |
 
-Molar masses in g/mol: glyoxal 58.036, glyoxylic acid 74.035, oxalic acid 90.034, its dihydrate 126.064, nitric acid
-63.012, NO 30.006, N₂O 44.013, CO₂ 44.009.
+**Molar masses** are our own sums of the CIAAW abridged standard atomic weights [17]: H 1.008, C 12.011, N 14.007 and
+O 15.999. Example: nitric acid = 1.008 + 14.007 + 3 × 15.999 = 63.012 g/mol.
+
+| Compound | Formula | g/mol |
+| --- | --- | ---: |
+| Glyoxal | C₂H₂O₂ | 58.036 |
+| Glyoxylic acid | C₂H₂O₃ | 74.035 |
+| Oxalic acid | C₂H₂O₄ | 90.034 |
+| Oxalic acid dihydrate | C₂H₆O₆ | 126.064 |
+| Nitric acid | HNO₃ | 63.012 |
+| Nitric oxide | NO | 30.006 |
+| Nitrous oxide | N₂O | 44.013 |
+| Carbon dioxide | CO₂ | 44.009 |
+| Water | H₂O | 18.015 |
+| 2-Methyl-5-nitroimidazole | C₄H₅N₃O₂ | 127.103 |
 
 The Ullmann chapter on [glyoxylic acid](https://doi.org/10.1002/14356007.a12_495.pub2) is a pointer from the issue. No
 value from it is used.
