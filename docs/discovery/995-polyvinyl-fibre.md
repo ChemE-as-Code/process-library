@@ -8,7 +8,8 @@
 **Recommendation: model high-tenacity polyvinyl alcohol (PVA) staple, cut to 6 mm for reinforcing cement sheet.** The
 route is wet spinning of a water solution with boric acid into an alkaline sodium sulfate bath. One tonne of fibre takes
 about **1.01 t of PVA powder**, **0.25 t of sodium sulfate**, **0.13 t of sulfuric acid** and **0.10 t of caustic
-soda** if the salt in the rinse water is not recovered.
+soda** if the salt in the rinse water is not recovered. PVA fibre is made commercially, but we could not verify that any
+plant uses this route.
 
 **Water removal decides the energy result.** The solution brings 4.7 t of water per tonne of fibre into the bath, and
 3.8 t must be evaporated to hold the bath strength. This takes 8.5 GJ in a single effect. The main uncertainty is how
@@ -47,7 +48,8 @@ feed that is already in the library. The chloride fibres have none of the three.
 | Solution in an organic solvent, spun into methanol | Named as a known way to strong fibre [2, 7:22–26] | Variant. Solvent recovery replaces salt recovery |
 | Dry spinning into hot air | Known for PVA [19, 1:20–24] | Not selected |
 
-The tonnage of each route is **OPEN**. The Japanese figures cover all of them.
+The tonnage of each route is **OPEN**. The Japanese figures are not split by route, so they show that PVA fibre is made
+commercially, not that the reference route is. We found no source that ties a plant to it.
 
 ## Product
 
@@ -200,13 +202,29 @@ loop, so a boron outlet is needed. Actual plant practice is **OPEN**.
 | Change from the reference (**ASSUMED** unless cited) | PVA powder, kg | Sodium sulfate, kg | Sulfuric acid, kg | Caustic soda, kg | Evaporation, kg |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Reference** | **1,011** | **247** | **129** | **105** | **3,758** |
-| Carry-over 0.5 kg/kg | 1,011 | 112 | 72 | 59 | 4,237 |
+| Carry-over 0.5 kg/kg, acid bath surplus purged to the effluent | 1,011 | 118 | 73 | 60 | 4,225 |
+| Carry-over 0.5 kg/kg, acid bath surplus returned to the spin bath | 1,011 | 110 | 73 | 60 | 4,242 |
 | Carry-over 2.0 kg/kg | 1,011 | 516 | 242 | 197 | 2,799 |
 | Solution at 15% PVA, as in [2, 10:41–43] | 1,011 | 247 | 129 | 105 | 4,521 |
 | Both losses halved | 985 | 243 | 127 | 103 | 3,701 |
 | Both losses doubled | 1,065 | 255 | 133 | 108 | 3,878 |
 
 **Less carry-over saves chemicals but raises evaporation**, because more water stays behind in the bath.
+
+**At half the carry-over the acid bath has too much sulfate.** The spin bath still loses 117.8 kg, which must be made
+up. The acid bath receives these 117.8 kg and forms 49.6 kg, but only 161.8 kg leave with the fibre. Its make-up is
+therefore zero, and a **surplus of about 5.7 kg/t** must leave another way. The surplus starts below a carry-over of
+about 0.67 kg/kg. The other rows have none. The two rows show the two outlets:
+
+- **Purge to the effluent.** The surplus leaves as 19.0 l of acid bath liquor with 1.3 kg of acid and 17.1 kg of water.
+  The acid is replaced, and neutralising it takes 1.1 kg of caustic soda. The surplus saves no make-up, so the plant buys
+  the full 118 kg. The purge takes more water than the 12.6 kg formed in the bath, so nothing is evaporated there and
+  4.5 kg of water is added.
+- **Return to the spin bath.** The same liquor replaces 5.7 kg of make-up, and its acid forms another 1.9 kg of sulfate
+  with caustic soda. Make-up falls to 117.8 − 5.7 − 1.9 = 110.2 kg. The spin bath must evaporate the extra water. The
+  liquor may also bring boric acid and dissolved PVA back, so whether a plant can do this is **OPEN**.
+
+Use the purge row unless the return is shown to work.
 
 ## Energy
 
@@ -294,11 +312,15 @@ Fibre is the only product. If waste fibre or recovered sulfate is sold,
 5. Polymer losses in spinning, drawing and cutting.
 6. Degree of polymerisation of the `polyvinyl-alcohol-1` product.
 7. Electricity, and heat for hot drawing.
-8. Output since 2010, and the share of each spinning route.
+8. Output since 2010, the share of each spinning route, and whether any plant runs the selected one.
 9. A cement-grade fibre recipe with both bath data and room-temperature strength.
 
-**Priority: keep P3.** The route is commercial and the feed exists in the library, so this is a sound candidate. But the
-tonnage is small, and salt and energy use rest on assumptions. Start a process folder once points 1, 2 and 6 are settled.
+**Priority: keep P3.** Making PVA fibre is commercial: output, capacity and cement grades are documented [4, 5, 9]. **That
+a plant uses the selected route is not verified.** The boric acid recipe comes from a patent example [1], and [2] only names
+the route as known. The sources on production do not say which route they cover. The feed exists in the library, so this
+is still a sound candidate, but as a patent-based design and not as a model of a known plant. The tonnage is also small,
+and salt and energy use rest on assumptions. Start a process folder once points 1, 2 and 6 are settled. Settle point 8
+before calling the route commercial.
 
 ## Source register
 
