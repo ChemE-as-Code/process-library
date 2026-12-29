@@ -17,12 +17,11 @@ certification or customer acceptance is implied.
 
 ## Routes and demonstrated scale
 
-- **Pressure swing adsorption (PSA).** L reports more than 1,000 PSA plants
-  delivered (paragraph beginning with its market position). Commercial scale
-  is clear for the family. Deployment of the specific rapid-cycle case in P
-  remains OPEN.
-- **Polymer membranes.** A, p. 1, reports use in 90 refineries across several
-  duties. Selective permeation needs a pressure difference. Permeate
+- **Pressure swing adsorption (PSA).** Linde (L) reports more than 1,000
+  conventional PSA plants delivered and single-train feed capacities above
+  400,000 Nm³/h (vendor claims).
+- **Polymer membranes.** In 2013, Air Products (A, p. 1) reported use
+  in 90 refineries across several duties. Selective permeation needs a pressure difference. Permeate
   recompression and CO slip at the proposed delivery conditions are OPEN.
 - **Cryogenic separation.** Condense heavier components and recover gaseous
   hydrogen. Demonstrated throughput for this service is OPEN. Refrigeration,
@@ -32,17 +31,25 @@ certification or customer acceptance is implied.
   or nitrogen. Demonstrated throughput and tolerance to this CO and heavier
   hydrocarbon load are OPEN.
 
-Choose rapid-cycle PSA because P links a specific refinery feed to a CO
-outlet, recovery and pressurised reject in the same example. Plant counts
-establish industrial use only, not performance guarantees.
+Choose rapid-cycle PSA for screening because P, Example 4 reports both
+low product CO and pressurised tail gas for this refinery feed. The patent
+states that conventional PSA cannot keep CO below 2 ppm while exhausting
+all tail gas at 40 psig (276 kPa gauge) in this case. Linde’s conventional
+PSA installations therefore do not demonstrate the selected rapid-cycle
+service. Commercial deployment for this duty remains OPEN.
 
 ## Process and boundary
 
-P, Example 4, Table 4 supplies the entire operating basis below. Take about
-0.97 million standard cubic feet per day at 300 psig and 101 °F. The standard
-volume reference conditions are OPEN. Cycle the beds through adsorption,
-pressure release, purge and repressurisation. Return hydrogen at 290 psig
-and collect the combined reject at 40 psig. Internal purge is included in
+P identifies the Example 1 results (Tables 1a/1b) as computer simulations.
+It does not specify whether the Example 4 results (Table 4) were measured
+or simulated. This remains OPEN. Use Table 4 as a screening case.
+
+Take 0.971 MMSCFD of feed (about 1,146 m³/h at the same standard conditions)
+at 300 psig (2,068 kPa gauge) and 101 °F (38.3 °C). The standard volume
+reference conditions are OPEN. Cycle the beds through adsorption, pressure
+release, purge and repressurisation. Return hydrogen at 290 psig (2,000 kPa
+gauge) and collect the combined reject at 40 psig (276 kPa gauge).
+Internal purge is included in
 net recovery. Outlet temperatures are OPEN.
 
 ASSUMED delivery of reject to a compatible refinery fuel header, subject to
@@ -59,11 +66,13 @@ for hydrogen, C1, C2, C3 and C4+ summing to 99.9% (*calculated*).
 ASSUMED CO entries are molar ppm following the Example 4 discussion.
 Hold CO at 50 ppm and normalise the other feed fractions as
 `x = (0.892, 0.033, 0.028, 0.020, 0.026) × 0.99995 / 0.999`.
-For product retain Table 4's methane and ethane at 100 ppm each and CO at
-1.1 ppm. ASSUMED zero heavier slip at displayed precision gives hydrogen
+Use Table 4’s 88% hydrogen recovery and 1.1 ppm CO in the product.
+Whether these values were measured or simulated remains OPEN.
+Retain product methane and ethane at 100 ppm each.
+ASSUMED zero heavier slip at displayed precision gives hydrogen
 by difference of 99.97989% (*calculated*). Rounded zeros cannot prove compliance.
 
-Use Table 4's 88% hydrogen recovery. Its heading gives 99.99% purity
+The Table 4 heading gives 99.99% purity
 while the hydrogen row gives 99.98%. The preceding Example 4 paragraph
 instead pairs 83.6% recovery with 99% purity. The flow check
 `0.760 × 0.9997989 / (0.971 × x_H2) = 87.65%` (*calculated*, same standard
@@ -112,7 +121,8 @@ model, a separate entry would duplicate existing splits. The reusable addition
 is an explicit impurity budget and a check against the receiving header.
 
 - `hydrogen-1` uses unsourced 0.88 (R, process.yaml lines 16–17 and 59).
-  The numerical match does not validate it. Its shifted reformate after
+  Whether Table 4’s matching 88% recovery was measured or simulated remains
+  OPEN. The match cannot validate the assumption. The shifted reformate after
   cooling and separation has 74.0 mol% hydrogen at a separator basis of
   313 K and 2950 kPa absolute (DESIGN.md D-007, lines 118–123).
   Carbon dioxide and water loading, hydrogen fraction and pressure cycle
@@ -130,7 +140,7 @@ External sources below are used for facts only. No reproduction licence
 assumed for any of them.
 
 - P — [US9175233B2](https://patents.google.com/patent/US9175233B2/en),
-  Example 4 and Table 4. Public patent disclosure, no patent rights inferred.
+  Example 1 (Tables 1a/1b) and Example 4 (Table 4). Public patent disclosure, no patent rights inferred.
 - L — [Linde HIPURE](https://www.linde-engineering.com/products-and-services/process-plants/adsorption-and-membrane-plants/hydrogen-recovery-and-purification),
   delivery paragraph before the recovery explanation. Vendor copyright.
 - A — [Air Products PRISM milestone](https://investors.airproducts.com/node/22681/pdf),
