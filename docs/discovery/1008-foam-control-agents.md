@@ -249,7 +249,8 @@ This brief changes none of these files.
 | `silicone-oil-polydimethylsiloxane` in `lci/open/chemicals-organics-b3.yaml` | **Main feed.** A screening estimate with ASSUMED energy. It builds on `methylchlorosilanes-1` |
 | `carboxymethylcellulose-sodium-monochloroacetic` in the same file, [brief for #719](719-carboxymethylcellulose.md) | Thickener |
 | `ethylene-oxide-1`, [sorbitol brief](702-sorbitol.md), [fatty acids brief](978-fatty-acids.md) | Raw materials of the two emulsifiers. The emulsifiers themselves are missing |
-| Fumed or precipitated silica | No own entry found. The silicone rubber entry uses quartz and assumed heat as a stand-in |
+| `silica-precipitated-water-glass-sulfuric-acid` in `lci/open/inorganics-gases-fertilisers.yaml` | **Feed, if precipitated silica is chosen.** A screening estimate for untreated silica. It leaves out washing water and effluent |
+| Fumed silica | No own entry: the precipitated silica entry does not cover it. The silicone rubber entry uses quartz and assumed heat as a stand-in |
 | [Sorbic acid brief](813-sorbic-acid.md) | Sorbic acid, a minor feed |
 | `lubricants-1` | **Possible user.** Its siloxane defoamer is an open gap, but it needs a grade in oil, not in water |
 | `dl-methionine-1` | **Possible user.** It lists 591 t/a of defoamer. The type is not checked here |
@@ -288,12 +289,14 @@ silicone fluid (*calculated*).
    test and fumed silica 0.89 mg/ml [2, Tables I and II, col. 12]. Less is better.
 7. Whether a grade near 30% is more typical of the market. It would cut the water shipped per kg of silicone by about 80%
    (*calculated* from the variant table).
-8. Data for the emulsifiers and the silica, which the library lacks.
+8. Data for the emulsifiers, and for fumed and surface-treated silica, which the library lacks. Precipitated silica has a
+   screening entry.
 9. Drum type, mass and reuse. One tonne fills about 4.8 drums of 208 L (*calculated* at 1,000 kg/m³, **ASSUMED**).
 
 **Priority: keep P3.** The process is simple and the recipe is complete, so a concept model is possible. Most of the
-footprint will probably come from the silicone fluid, but that depends on points 1, 2 and 8. The value for the library is
-closing the antifoam gaps listed above.
+footprint will probably come from the silicone fluid, but that depends on points 1, 2 and 8. If precipitated silica is
+chosen (point 6), only the emulsifiers of point 8 stay without data. The value for the library is closing the antifoam
+gaps listed above.
 
 ## Source register
 
