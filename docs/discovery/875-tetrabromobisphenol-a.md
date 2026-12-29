@@ -10,8 +10,8 @@ Five findings matter most:
 
 1. **Peroxide halves the bromine demand.** The reaction needs 0.588 kg Br₂ per kg TBBPA instead of 1.175 kg (*calculated*). The cited example charges 0.626 kg.
 2. **No hydrogen bromide co-product leaves.** Without peroxide it would be 0.595 kg per kg TBBPA (*calculated*).
-3. **Yield is known, conversion is not.** The example gives 96.7% isolated yield. Another 1.6% stays in the last mother liquor. Nobody measured leftover bisphenol A, so its conversion is at least 98.2% if the product is pure (*calculated*).
-4. **Full recycle does not hold the quality.** The colour passes a published quality target in batches 9 and 10, so the plant needs a mother-liquor bleed.
+3. **Yield is known, conversion is not.** The example gives 96.7% isolated yield. Another 1.6% stays in the last mother liquor. Nobody measured leftover bisphenol A, so its conversion is OPEN. It is at least 98.2% if the product is pure (*calculated*).
+4. **Full recycle does not hold the quality.** The colour is worse than a published quality target in batches 9 and 10, so the plant needs a mother-liquor bleed.
 5. **The best-documented operating plant uses another solvent.** Albemarle's site in Arkansas brominates in ethanol. We found no usable yield and by-product balance for it, so it stays a variant.
 
 ## Why this product
@@ -162,7 +162,7 @@ The table covers the whole ten-batch campaign: reaction, solvent, sulfite wash, 
 | Acetone from splitting | 1.2 | Assumed path |
 | **Total out** | **3,068.7** | |
 
-Rows are rounded, so they add up to 0.1–0.2 g more than the totals.
+Rows are rounded, so each side adds up to 0.1 g more than its total.
 
 **What the closure proves.** The totals agree by construction, because water, salts and leftover reagents come from stoichiometry. They do not confirm the example. The measured values leave three open amounts:
 
