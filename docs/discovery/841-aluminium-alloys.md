@@ -4,14 +4,14 @@
 
 **Recommendation: model the remelting of mixed scrap and dross in a rotary furnace under salt, with alloying and casting to AlSi9Cu3 ingot.** The reference data come from one European recycler's 2021 operation, published under CC BY [1]. Gas-atomised alloy powder is a real product, but no open source gives its gas and power use at plant scale.
 
-Numbers in brackets point to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated* marks results worked out here, and **OPEN** marks missing data. Masses are in kg per tonne of ingot unless stated.
+Numbers in brackets point to the [source register](#source-register). **ASSUMED** marks our own choices and unconfirmed readings of a source, *calculated* marks results worked out here, and **OPEN** marks missing data. The mass balance is per kg of ingot; energy, emissions and the recovery option are per tonne.
 
 **Main results:**
 
-- **Feed: 1,431 kg of scrap and dross per tonne of ingot** (*calculated* from a 69.9% yield [1, Table A-1]).
-- **Energy: about 3.8 GJ/t**, of which 3.5 GJ is natural gas. This needs one correction: the source appears to have swapped its gas and electricity figures ([see Energy](#energy)).
-- **Salt slag: 760 kg/t**, a hazardous residue almost as large as the product.
-- **The published balance does not close.** Outputs exceed inputs by 151 kg/t, or 9% of the input. This is left open, not adjusted.
+- **Feed: 1.431 kg of scrap and dross per kg of ingot** (*calculated* from a 69.9% yield [1, Table A-1]).
+- **Energy: about 3.8 GJ/t in total** (*calculated*). **The split is ASSUMED: 3.5 GJ/t of natural gas and 0.3 GJ/t of electricity.** It rests on our unconfirmed reading that the source swapped the two figures ([see Energy](#energy)). The total is the same either way.
+- **Salt slag: 0.760 kg per kg of ingot**, a hazardous residue almost as large as the product.
+- **The published balance does not close.** Outputs exceed inputs by 0.151 kg per kg of ingot, or 9% of the input. This is left open, not adjusted.
 - **Alloying additions are OPEN.** The source assumes that the scrap already has the product's composition.
 
 ## Routes and demonstrated scale
@@ -65,20 +65,30 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 
 **Furnace count.** The assumed capacity needs 4.8 t/h of feed (*calculated*). Tilting furnaces melt up to 7 t/h and hold up to 30 t [4, Table 4.28], so one large furnace could be enough. The 9 t furnace in the patent averaged 2.8 t/h over its scrap runs (*calculated* from [3, Table 2]), so two would be needed.
 
-## Balance per tonne of ingot
+## Mass balance per kg of ingot
 
-All values are *calculated* by dividing the plant inventory by its ingot output: 698.66 kg per tonne of feed [1, Table A-1].
+**Basis: 1 kg of AlSi9Cu3 ingot at the plant gate.** All values are *calculated* by dividing the plant inventory by its ingot output, 698.66 kg per tonne of feed [1, Table A-1], unless another source is given.
 
-| In | kg | Out | kg |
+| In | kg/kg ingot | Out | kg/kg ingot |
 | --- | ---: | --- | ---: |
-| Scrap and dross | 1,431.3 | AlSi9Cu3 ingot | 1,000.0 |
-| Sodium chloride | 140.3 | Salt slag | 760.0 |
-| Potassium chloride | 60.1 | Filter dust | 28.0 |
-| Calcium fluoride | 4.0 | | |
-| Lime | 1.0 | | |
-| **Sum** | **1,636.7** | **Sum** | **1,788.0** |
+| Scrap and dross | 1.4313 | AlSi9Cu3 ingot | 1.0000 |
+| Sodium chloride | 0.1403 | Salt slag, including its metal | 0.7600 |
+| Potassium chloride | 0.0601 | Filter dust | 0.0280 |
+| Calcium fluoride | 0.0040 | | |
+| Lime | 0.0010 | | |
+| Alloying additions | **OPEN** | | |
+| **Sum of known flows** | **1.6367** | **Sum of known flows** | **1.7880** |
 
-**Open residual: −151.3 kg (inputs minus outputs), or 9.2% of the input.** Fuel, oxygen, water and stack gas are left out of both sums. Alloying additions are missing from the inputs because the source omits them.
+**Open residual: −0.1513 kg per kg of ingot (inputs minus outputs), or 9.2% of the input.** Fuel, oxygen, water and stack gas are left out of both sums. Alloying additions are missing from the inputs because the source omits them.
+
+**Flows inside these totals, not to be added again:**
+
+| Flow | kg/kg ingot | Basis |
+| --- | ---: | --- |
+| Each of dross, bottom ash and shavings in the feed | 0.477 | *Calculated*, one third of the feed each [1, Section 2.2] |
+| Metal lost to the slag | At least 0.034 | *Calculated* from the metal recovered from the slag ([see Melt loss](#melt-loss)) |
+| Metal lost by oxidation | **OPEN** | Would leave as oxide in the slag and dust |
+| Skimmed dross returned to the furnace | 0.015–0.030 | EU range [4, p. 415]; the source gives no value for this plant |
 
 Likely contributors, none of them measured:
 
@@ -103,8 +113,8 @@ A process model should carry slag metal and oxidation as two separate losses. Th
 ### Alloying additions
 
 - **Reference plant: OPEN.** The source assumes that feed and product share one composition [1, Section 2.1].
-- **US average for scale:** 20 kg of silicon and 137 kg of primary aluminium per tonne of secondary alloy (*calculated* from [6, Table 5]). This covers all alloys, including wrought billet, so it is not a design value.
-- **Sensitivity:** if the melt held 6% silicon (**ASSUMED**), reaching 9% would take 32 kg of silicon per tonne of ingot: (0.09 − 0.06) / (1 − 0.06). Copper and dilution metal follow the same way once a feed analysis exists.
+- **US average for scale:** 0.020 kg of silicon and 0.137 kg of primary aluminium per kg of secondary alloy (*calculated* from [6, Table 5]). This covers all alloys, including wrought billet, so it is not a design value.
+- **Sensitivity:** if the melt held 6% silicon (**ASSUMED**), reaching 9% would take 0.032 kg of silicon per kg of ingot: (0.09 − 0.06) / (1 − 0.06). Copper and dilution metal follow the same way once a feed analysis exists.
 
 ### Checks
 
@@ -112,11 +122,11 @@ A process model should carry slag metal and oxidation as two separate losses. Th
 | --- | ---: | --- | --- |
 | Metal yield | 69.9% | 70.1–80.3% in five of six weighed scrap runs, 68.3% in the other; 47.6% and 39.2% for dross (*calculated* from [3, Table 2]) | Fits a mix of scrap and dross |
 | Metal yield | 69.9% | 30–85% for rotary furnaces at Norton [2, p. 23] | Inside |
-| Feed per tonne of metal | 1.43 t | 1.31 t for US secondary smelters in 2021 (*calculated* from [6, Table 3, p. 5.11]) | Higher, as expected from a dross-rich feed |
+| Feed per kg of metal | 1.43 kg | 1.31 kg for US secondary smelters in 2021 (*calculated* from [6, Table 3, p. 5.11]) | Higher, as expected from a dross-rich feed |
 | Salt per kg of non-metals | 0.48 | Below 0.5 for tilting and up to 1.1 for static furnaces [4, p. 389] | Points to a tilting furnace |
-| Salt per tonne of metal | 204 kg | 174 kg in the scrap runs (*calculated* from [3, Table 2]) | Similar |
-| Salt slag per tonne of metal | 760 kg | Up to 500 kg [4, Table 4.25, p. 414]; 450 kg in the scrap runs (*calculated* from [3, Table 2]) | **Above both** |
-| Filter dust per tonne of metal | 28 kg | Up to 35 kg [4, Table 4.25] | Inside |
+| Salt per kg of metal | 0.204 kg | 0.174 kg in the scrap runs (*calculated* from [3, Table 2]) | Similar |
+| Salt slag per kg of metal | 0.760 kg | Up to 0.500 kg [4, Table 4.25, p. 414]; 0.450 kg in the scrap runs (*calculated* from [3, Table 2]) | **Above both** |
+| Filter dust per kg of metal | 0.028 kg | Up to 0.035 kg [4, Table 4.25] | Inside |
 
 **The patent runs do not close either.** Over the six scrap runs, 3.5% of the charge is missing from the metal and slag. Single runs range from a 12% loss to a 0.4% gain (*calculated* from [3, Table 2]). They support yields, not a precise balance.
 
@@ -124,28 +134,28 @@ A process model should carry slag metal and oxidation as two separate losses. Th
 
 | Carrier | Per tonne of ingot | GJ/t |
 | --- | ---: | ---: |
-| Natural gas | 960 kWh | 3.46 |
-| Electricity | 91 kWh | 0.33 |
-| **Sum** | **1,051 kWh** | **3.79** |
+| Natural gas, **ASSUMED** | 960 kWh | 3.46 |
+| Electricity, **ASSUMED** | 91 kWh | 0.33 |
+| **Sum**, the same with or without the swap | **1,051 kWh** | **3.79** |
 | Diesel for vehicles | 1.5 kg | Not added |
 | Oxygen | 120 kg | Its production is outside |
 
-All values are *calculated* from [1, Table A-1], with the correction below. Whether the plant's gas figure uses the lower or higher heating value is **OPEN**. So is whether holding and casting are included.
+All values are *calculated* from [1, Table A-1]. **Which figure is gas and which is electricity is ASSUMED**, as explained below. As printed, the source would give 91 kWh of gas and 960 kWh of electricity. Whether the plant's gas figure uses the lower or higher heating value is **OPEN**. So is whether holding and casting are included.
 
-**The correction: gas and electricity are read as swapped.** Table A-1, for slag sent to landfill, prints 670.72 kWh of electricity and 63.88 kWh of gas per tonne of feed. Table A-2, for the same furnace plus slag treatment, prints 116 kWh of electricity and 917 kWh of gas. Two points support the swap:
+**The correction (ASSUMED): gas and electricity are read as swapped.** Table A-1, for slag sent to landfill, prints 670.72 kWh of electricity and 63.88 kWh of gas per tonne of feed. Table A-2, for the same furnace plus slag treatment, prints 116 kWh of electricity and 917 kWh of gas. Two points support the swap:
 
-- **Carbon dioxide.** Burning methane gives 0.197 kg of CO₂ per kWh (*calculated* from heats of formation [10], lower heating value). The gas figure as printed would give 13 kg, but the plant emits 170 kg per tonne of feed. After the swap, gas gives 132 kg. The other 37 kg could come from coatings, oil and diesel.
+- **Carbon dioxide.** Burning methane gives 0.197 kg of CO₂ per kWh (*calculated* from heats of formation [10], lower heating value). The gas figure as printed would give 13 kg, but the plant emits 170 kg per tonne of feed. After the **ASSUMED** swap, gas gives 132 kg. The other 37 kg could come from coatings, oil and diesel.
 - **Same furnace.** Adding slag treatment cannot plausibly raise gas use fourteenfold while cutting electricity by five sixths.
 
-**The swap is our reading, not a published erratum.** It should be confirmed with the authors.
+**The swap is our reading, not a published erratum.** Every value that depends on it is marked **ASSUMED**. It should be confirmed with the authors.
 
 **Comparison with other sources:**
 
-- **EU ranges:** 2–4.7 GJ/t for fixed rotary furnaces and 2–2.5 GJ/t for tilting ones, including auxiliary energy [4, Table 4.28]. The reference case is above the tilting range. Its low-grade feed and high salt use are possible reasons.
-- **Minimum heat:** 340 kWh/t to bring aluminium from 25 °C to 775 °C [9, Table K.1, p. 129]. The furnace gas is used at about 35% on this basis (*calculated*), which ignores the heat taken by salt and oxides.
+- **EU ranges:** 2–4.7 GJ/t for fixed rotary furnaces and 2–2.5 GJ/t for tilting ones, including auxiliary energy [4, Table 4.28]. The reference total of 3.79 GJ/t is above the tilting range, with or without the swap. Its low-grade feed and high salt use are possible reasons.
+- **Minimum heat:** 340 kWh/t to bring aluminium from 25 °C to 775 °C [9, Table K.1, p. 129]. The furnace gas is used at about 35% on this basis (*calculated* from the **ASSUMED** 960 kWh/t of gas), which ignores the heat taken by salt and oxides.
 - **Patent runs, not used for energy:** the scrap runs burnt 40 m³ of gas per tonne of metal [3, Table 2]. That is about 400 kWh at an **ASSUMED** 36 MJ/m³, almost the same as the 399 kWh/t minimum for metal and salt together (*calculated*: 340 kWh plus 10% per 100 kg of salt, the EU document's rule [4, p. 417]). Real furnaces also lose heat, so burning coatings or metal probably supplied part of the heat.
 
-**Oxygen check.** The 120 kg/t supplied is about 44% of what the gas needs for complete combustion (*calculated* for methane). The burners therefore also use air.
+**Oxygen check.** The 120 kg/t supplied is about 44% of what the gas needs for complete combustion (*calculated* for methane, from the **ASSUMED** 960 kWh/t of gas). The burners therefore also use air.
 
 ## Salt-slag recovery option
 
@@ -154,8 +164,8 @@ The second inventory adds slag treatment and returns its salt and metal [1, Tabl
 | Flow | Without recovery | With recovery |
 | --- | ---: | ---: |
 | Fresh NaCl and KCl, kg | 200 | 21 |
-| Natural gas, kWh | 960 | 1,269 |
-| Electricity, kWh | 91 | 161 |
+| Natural gas, kWh | 960 (**ASSUMED**) | 1,269 |
+| Electricity, kWh | 91 (**ASSUMED**) | 161 |
 | Direct CO₂, kg | 243 | 322 |
 | Process water, m³ | 0.72 | 1.48 |
 | Sulfuric acid, kg | 0 | 14 |
@@ -163,12 +173,14 @@ The second inventory adds slag treatment and returns its salt and metal [1, Tabl
 | Ammonium sulfate, kg | 0 | 46 |
 | Slag leaving the site, kg | 760 | 0 |
 
+**The gas and electricity without recovery are ASSUMED:** they use the unconfirmed swap in Table A-1 ([see Energy](#energy)). The values with recovery are as printed in Table A-2. The rise in each carrier is therefore **ASSUMED** too.
+
 The fresh salt figure rests on the source's assumption that 90% of the salt is returned [1, Section 2.2].
 
-**The added energy is about 2,023 MJ per tonne of slag, inside the EU range** of 1,900–3,845 MJ/t for full recovery [4, p. 422]. It is *calculated* from Tables A-1 and A-2 [1], both per tonne of fresh feed, with the gas and electricity of Table A-1 swapped as explained [above](#energy):
+**The added energy is about 2,023 MJ per tonne of slag, inside the EU range** of 1,900–3,845 MJ/t for full recovery [4, p. 422]. It is *calculated* from Tables A-1 and A-2 [1], both per tonne of fresh feed. The split between gas and electricity uses the **ASSUMED** swap; the sum does not depend on it:
 
-- **Gas:** 917 − 670.72 = 246.28 kWh.
-- **Electricity:** 116 − 63.88 = 52.12 kWh.
+- **Gas (ASSUMED):** 917 − 670.72 = 246.28 kWh.
+- **Electricity (ASSUMED):** 116 − 63.88 = 52.12 kWh.
 - **Sum:** 298.40 kWh, or 1,074 MJ, for 530.99 kg of slag. Dividing gives 2,023 MJ/t.
 
 This difference covers the whole recovery option. It includes remelting the 36 kg of metal concentrate returned to the furnace [1, Section 2.2], so slag treatment alone uses somewhat less.
@@ -198,9 +210,9 @@ This difference covers the whole recovery option. It includes remelting the 36 k
 
 ## Open points
 
-1. Confirmation from the authors of [1] that gas and electricity are swapped in Table A-1.
+1. Confirmation from the authors of [1] that gas and electricity are swapped in Table A-1. Until then the split stays **ASSUMED**.
 2. Analysis of each feed for silicon, copper, iron, magnesium and moisture, and the alloying additions that follow.
-3. The cause of the 151 kg/t residual, with measured slag mass, slag metal and oxidation loss for one campaign.
+3. The cause of the 0.151 kg/kg residual, with measured slag mass, slag metal and oxidation loss for one campaign.
 4. Energy for holding and casting, separate from melting, and the heating-value basis of the gas.
 5. Element limits of the product grade, from the standard.
 6. Dioxin emission of the reference plant.
