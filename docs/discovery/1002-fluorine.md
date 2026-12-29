@@ -16,7 +16,7 @@ application and offers it as a 100 t/a module.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated*
 marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric. Granted patents are cited as
-column:line where we read the page image, otherwise by paragraph number.
+column:line and published applications by paragraph.
 
 ## Product
 
@@ -32,7 +32,7 @@ The guaranteed purity of the gas from the on-site plant is **OPEN**. The electro
 nitrogen, with limits of 500 ppm HF, 160 ppm CF₄ and 400 ppm O₂ by volume [2, p. 9].
 
 **Main variant: cylinders.** Solvay fills pure F₂ at 28 bar [2, p. 9]. US rules allow at most 400 psig and 2.7 kg of F₂ per
-cylinder [3], so one tonne needs at least 370 cylinders (*calculated*). Cylinder filling, blending with nitrogen and return of empties would
+cylinder [3], so one tonne needs at least 371 cylinders (*calculated*: 1,000 / 2.7 = 370.4, rounded up). Cylinder filling, blending with nitrogen and return of empties would
 be added after the boundary below.
 
 ## Routes and demonstrated scale
@@ -71,7 +71,7 @@ The steps of the reference plant [1, paras. 0139–0145]:
 6. The towers are regenerated at 350–400 °C under nitrogen.
 7. The hydrogen is washed with dilute HF and then water, diluted with nitrogen and released.
 
-**Check of the plant size.** Another Solvay patent reports a 26-anode cell running at 5,382 A [11, para. 0015]. Six such cells at 95%
+**Check of the plant size.** Another Solvay patent reports a 26-anode cell running at 5,382 A [11, 3:8–11]. Six such cells at 95%
 current efficiency would make 21.7 kg/h, or 190 t/a (*calculated*). The application gives 12 kg/h on average and 20 kg/h at peak. So
 the cells fit the peak rate, and the plant would run at a little over half load. The application is not consistent: it also gives 415 kg/day
 [1, para. 0142], which is 151 t/a, and a footprint for a 150 t/a plant [1, para. 0128]. We use its nominal 100 t/a.
@@ -111,7 +111,7 @@ Current efficiency does not change these figures if the lost F₂ and hydrogen r
 
 - KF·2HF holds 40.8 wt% HF (*calculated*). Tested cells held 39.7–42.0% [13, pp. 10–11]. The reaction uses no potassium fluoride, so make-up
   covers only dust and discarded salt. We found no amount, and also no salt inventory per cell.
-- A 1955 US report says carbon anodes are not measurably consumed, even after long use [13, p. 9]. Anodes do break, and breakage makes CF₄ [11].
+- A 1955 US report says carbon anodes are not measurably consumed, even after long use [13, p. 9]. Anodes do break, and breakage can make CF₄ [11, 2:17–20].
   One cell was removed after 12 million Ah [13, p. 11]. At its measured 91.7% efficiency that is about 7.8 t of F₂ (*calculated*).
 
 ## Electricity
@@ -127,7 +127,7 @@ Two electrons are needed per F₂ molecule: 2 × 96,485 / 3,600 / 37.997 = 1.410
 | Three normal new cells at 3,560–4,000 A, K-25 plant, 1955 [13, p. 10] | 7.8–9.5 V | 94.5–98.2% |
 | Industrial cell described in a 1979 patent [9, 2:24–26] | About 10 V | About 90% |
 | Reference plant [1, para. 0139] | 8–12 V | Not given |
-| Usual practice, Solvay [11, para. 0004] | 8 to 10 or 11 V | Not given |
+| Usual practice, Solvay [11, 1:20–21] | 8 to 10 or 11 V | Not given |
 
 | Case, *calculated* | Voltage | Efficiency | MWh DC per t F₂ |
 | --- | ---: | ---: | ---: |
@@ -157,9 +157,9 @@ the feed and gases, and the heat of dissolving HF in the salt. The heat leaves a
 | Liquid nitrogen for the trap | **OPEN** | |
 | Regenerating the towers, cell heating at standstill, pumps, fans | **OPEN** | |
 
-**Nitrogen could be a large hidden input.** Linde dilutes the hydrogen below its explosion limit of 4 vol% [5]. Solvay dilutes with nitrogen but gives no
-ratio [1, para. 0141]. If nitrogen alone brought the hydrogen to 4 vol%, it would take 24 volumes per volume, or **17.7 t of nitrogen per tonne of
-F₂** (*calculated*). Dilution with air would avoid this. The real practice must be settled before any inventory.
+**Nitrogen could be a large hidden input.** Linde says it dilutes the hydrogen to below 4 vol% but does not name the gas [5]. Solvay dilutes with nitrogen
+[1, para. 0141], or more generally with inert gas [11, 11:38–39], but gives no ratio. If nitrogen alone brought the hydrogen to 4 vol%, it would take 24 volumes per volume, or **17.7 t of nitrogen per tonne of
+F₂** (*calculated*). The real practice must be settled before any inventory.
 
 ## Hydrogen: decision
 
@@ -172,17 +172,31 @@ A matching hydrogen price is **OPEN**. The 53 kg of hydrogen holds about 1.8 MWh
 
 ## Emissions, wastes and hazards
 
-**Not assessed.** This section lists what the sources show. It is not a safety review.
+**Not assessed.** This is not a safety review. The hazard and emission rules below are US regulations, cited as examples of what applies.
+Rules elsewhere were not checked. Amounts released are **OPEN** unless stated.
 
-- **HF and F₂ exposure.** US workplace limits are 0.1 ppm for F₂ and 3 ppm for HF, both as 8-hour averages [14].
-- **Major-accident rules.** The US process safety standard applies from 1,000 lb (454 kg) of F₂ or anhydrous HF [15]. The US risk management rule has
-  the same 1,000 lb threshold for each [16]. The brochure mentions HF tanks of 2 t [2, p. 8], so one tank exceeds both.
-- **Transport.** US rules class compressed F₂ as a toxic gas that is also oxidising and corrosive, and forbid it on aircraft [17].
-- **Hydrogen and F₂** react violently if they mix. The cells keep them apart with partitions that dip into the salt [9, 2:5–17].
-- **Scrubber waste.** If the 39.6 kg of HF were neutralised with lime, it would take 73 kg of Ca(OH)₂ and give 77 kg of CaF₂ (*calculated*). The real
-  outlet is **OPEN**.
+| Topic | What the regulation says |
+| --- | --- |
+| Worker exposure | 8-hour limits of 0.1 ppm for F₂ and 3 ppm for HF [14] |
+| Process safety | F₂ and anhydrous HF are listed as highly hazardous chemicals, each with a threshold of 1,000 lb (454 kg) [15] |
+| Accidental release | F₂ and HF are listed as toxic substances, each with a threshold of 1,000 lb [16] |
+| F₂ in transport | Toxic gas, also oxidising and corrosive. Forbidden on aircraft [17] |
+| HF in transport | Corrosive, also toxic [17] |
+| Hydrogen in transport | Flammable gas [17] |
+| Hydrogen near F₂ | Flammable gases may not share a road vehicle with toxic gases of hazard zone A, which includes F₂ [17; 18] |
+| HF to air | HF is a listed hazardous air pollutant [19] |
+| CF₄ to air | Listed greenhouse gas with a 100-year warming potential of 7,390 [20] |
+| Wastewater | Plants that make F₂ by HF electrolysis may not discharge process wastewater pollutants to navigable waters [21] |
+| Discarded chemicals | Discarded unused F₂ and HF are listed hazardous wastes, P056 and U134 [22] |
+
+What this means for the reference plant:
+
+- **HF storage.** The brochure mentions HF tanks of 2 t [2, p. 8]. One full tank exceeds the 1,000 lb threshold in both lists [15; 16].
+- **Hydrogen and F₂** leave the same cell. Partitions that dip into the salt keep them apart [9, 2:5–17].
+- **Scrubber liquor.** The US discharge ban [21] means that the outlet of the hydrogen scrubber must be modelled, not assumed to go to the sewer. If the 39.6 kg of HF
+  were neutralised with lime, it would take 73 kg of Ca(OH)₂ and give 77 kg of CaF₂ (*calculated*). The real outlet, and its waste class, are **OPEN**.
 - **Off-spec F₂** is destroyed with potassium hydroxide and thiosulfate [1, para. 0145]. The amount is **OPEN**.
-- **CF₄**, a strong greenhouse gas, appears when anodes fail. The amount released is **OPEN**.
+- **CF₄** can form when a carbon anode breaks or burns [11, 2:17–20]. The amount is **OPEN**.
 
 ## Links to the library
 
@@ -236,7 +250,12 @@ Read on 2026-12-29. All facts are restated in our own form. Patent status and fr
 | 14 | [29 CFR 1910.1000](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol6/xml/CFR-2023-title29-vol6-sec1910-1000.xml), Tables Z-1 and Z-2, 2023 edition | Exposure limits | US government work |
 | 15 | [29 CFR 1910.119](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol5/xml/CFR-2023-title29-vol5-sec1910-119.xml), Appendix A, 2023 edition | Threshold quantities | US government work |
 | 16 | [40 CFR 68.130](https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol17/xml/CFR-2023-title40-vol17-sec68-130.xml), 2023 edition | Threshold quantities | US government work |
-| 17 | [49 CFR 172.101](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol2/xml/CFR-2023-title49-vol2-sec172-101.xml), entry UN1045, 2023 edition | Transport class | US government work |
+| 17 | [49 CFR 172.101](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol2/xml/CFR-2023-title49-vol2-sec172-101.xml), Hazardous Materials Table, 2023 edition. Hazard zone A follows from special provision 1 in the F₂ entry | Transport classes of F₂ (UN1045), HF (UN1052) and hydrogen (UN1049) | US government work |
+| 18 | [49 CFR 177.848](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol2/xml/CFR-2023-title49-vol2-sec177-848.xml), segregation table, 2023 edition | Separation of flammable and toxic gases | US government work |
+| 19 | [42 U.S.C. 7412(b)(1)](https://www.govinfo.gov/content/pkg/USCODE-2022-title42/html/USCODE-2022-title42-chap85-subchapI-partA-sec7412.htm), 2022 edition | HF as hazardous air pollutant | US government work |
+| 20 | [40 CFR part 98, subpart A](https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98-subpartA.xml), Table A-1, 2023 edition | Warming potential of CF₄ | US government work |
+| 21 | [40 CFR part 415, subpart AN](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-415/subpart-AN), §§ 415.400–415.406, text of 1 July 2023 | Wastewater from F₂ production | US government work |
+| 22 | [40 CFR 261.33](https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol28/xml/CFR-2023-title40-vol28-sec261-33.xml), 2023 edition | Waste codes | US government work |
 
 The Ullmann and Kirk-Othmer chapters named in the issue were not read, and no value was taken from them. The issue thread's summary of the Ullmann chapter was used only
 as a pointer to topics.
