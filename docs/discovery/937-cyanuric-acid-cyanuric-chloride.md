@@ -4,7 +4,7 @@
 
 ## Answer
 
-- **Reference product:** cyanuric chloride (2,4,6-trichloro-1,3,5-triazine, C3Cl3N3, CAS 108-77-0), shipped either as a melt or as a free-flowing powder. (2) recovers both from one condensation train.
+- **Reference product:** cyanuric chloride (2,4,6-trichloro-1,3,5-triazine, C3Cl3N3, CAS 108-77-0), shipped either as a melt or as a free-flowing powder. (2) recovers both from one condensation train. The traded grade is 99 to 99.5 wt% (14); the patents of the reference route demonstrate no assay against it.
 - **Reference route:** hydrogen cyanide is chlorinated to cyanogen chloride, which is trimerised in the vapour phase over activated carbon and condensed. Both steps are exothermic; anhydrous hydrogen chloride is the stoichiometric co-product.
 - **Main result per tonne of product (ideal, no losses):** **439.7 kg HCN + 1,153.4 kg Cl2 → 1,000 kg cyanuric chloride + 593.1 kg HCl**. With the purge gas of the plant-scale example in (2) not recycled, the feeds rise to 444.1 kg HCN and 1,203.5 kg Cl2 (*calculated*, table below). The chlorination step alone releases about **391 kWh/t** (*calculated* from formation enthalpies).
 - **Demonstrated scale:** the recovery example of (2) runs at **981 kg/h of cyanuric chloride vapour**, about 7.85 kt/a at an **ASSUMED** 8,000 h/a (2, col. 5, lines 25-40). In the United States, EPA's 2024 Chemical Data Reporting cycle puts the national production volume of CAS 108-77-0 — which in CDR means domestic manufacture **plus** imports — in the band **100,000,000 to <500,000,000 lb** for each of 2020-2023, that is 45.4 to 227 kt/a at 1 lb = 0.45359237 kg, and names one domestic manufacturing site, Syngenta Crop Protection, St. Gabriel, Louisiana; every other US reporter of this substance reports import only, and the site volumes are confidential (7). How much of the band is made in the United States is therefore **OPEN**.
@@ -32,7 +32,7 @@ The issue names cyanuric acid and cyanuric chloride. They share the triazine rin
 
 | Decision | Reference case |
 | --- | --- |
-| Product | Cyanuric chloride as melt and as sprayed/desublimated powder. (2) reports particle size distributions for both forms, e.g. 93.7 wt% below 50 µm for the sprayed melt and 30 wt% below 50 µm for the desublimated solid of its Example 1 (2, col. 5, lines 41-44 and 60-67). A purity specification was **not found** in an open source: **OPEN** |
+| Product | Cyanuric chloride as melt and as sprayed/desublimated powder. (2) reports particle size distributions for both forms, e.g. 93.7 wt% below 50 µm for the sprayed melt and 30 wt% below 50 µm for the desublimated solid of its Example 1 (2, col. 5, lines 41-44 and 60-67). Saleable grade: **99 to 99.5 wt%** cyanuric chloride, the composition the OECD SIDS dossier gives for the traded substance (14); see the paragraph below the table for what that is and is not |
 | Feeds | Gaseous hydrogen cyanide and chlorine. (4) runs its chlorination on hydrogen cyanide with 0.5 wt% water and 0.15 wt% benzene and states a tolerance of 0.005 to 2 wt% water and up to 5,000 ppm benzene (4, col. 4, lines 52-55; col. 4, lines 30-33) |
 | Co-product | Hydrogen chloride, one mole per mole of ring carbon. (4) recovers it as a dry gas at the head of the absorption column (4, col. 5, lines 1-16). (3) also runs on cyanogen chloride made by chlorinating an *aqueous* hydrogen cyanide solution (3, col. 5, lines 32-35); that the hydrogen chloride then leaves as an aqueous acid is our inference, not a statement of (3), and the acid strength is **OPEN** |
 | Other inputs | Activated carbon catalyst, a solvent inventory in the recovery variants of (3) and (4), alkali for solvent and vent scrubbing, cooling, heating and electricity |
@@ -41,6 +41,10 @@ The issue names cyanuric acid and cyanuric chloride. They share the triazine rin
 | Basis | 1 t of cyanuric chloride leaving the recovery section, steady state |
 | Scale | 981 kg/h, 7.85 kt/a at an **ASSUMED** 8,000 h/a, from the example of (2). Not a market size |
 | Site | Generic, next to an HCN plant and a chlor-alkali plant. **ASSUMED** |
+
+**The grade, and what the patents do and do not show about it.** The OECD SIDS initial assessment report for CAS 108-77-0 — sponsored by Switzerland with Syngenta Crop Protection as the industry lead, discussed at SIAM 13 in November 2001 — gives the purity of the substance of commerce as **99 to 99.5 wt%** and a melting point of 145-146 °C, and states that the compound is used exclusively as an intermediate, in closed systems, for herbicides, optical brighteners, dyes and plastics additives (14, sections 1.2, 1.5, 1.6 and Table 1). That is a composition statement in a hazard dossier, not a purchase specification: it carries **no limit** on water, free acid, hydrolysed material (cyanuric acid, the impurity named for an off-specification lot in one of the dossier's own test-substance records, 14, section 5.7) or particle size. Those limits remain **OPEN**. Reagent catalogues sell smaller, lower grades — 98 wt% nominal, assayed by chloride titration, sold in 50 g to 1 kg packs for research use (15) — which are not the bulk intermediate this brief is about.
+
+The patents say something weaker and different. (2) describes the melt leaving its stripping column only as practically pure and quantifies just the carry-over the other way, under 0.1 wt% of product in the residual gas leaving the silo (2, col. 5, lines 36-38 and 53-56); (3) claims a yield near 100 % on the feeds to the cyanogen chloride step, which is a yield, not an assay (3, col. 5, lines 46-49). None of (1) to (4) reports an assay, an impurity analysis, a water content or a hydrolysed fraction for the recovered melt or powder. So the reference case has a target grade from (14) and **no evidence from the route's own sources that it is met** — distinguishing the two is the point of Tier 1 question 7.
 
 ```text
                      recycle gas (ClCN, Cl2)  <------------------+
@@ -130,7 +134,11 @@ Formation enthalpies at 298.15 K from the `chemicals` package 1.5.2 (MIT), funct
 
 ΔH = 135.740 − 92.173 − 129.291 = **−85.7 kJ per mol of ClCN**. At 16.431 kmol/t that is **−1,409 MJ/t = −391 kWh/t** of product (*calculated*, reaction only: no sensible heat, no losses, ideal gases at 298 K).
 
-**The heat of the trimerisation is OPEN.** No value from an openly licensed source was found. `chemicals` 1.5.2 offers a gas-phase value for cyanuric chloride only from the Joback group-contribution estimate (159.49 kJ/mol) and a solid-phase value only from the NIST WebBook; the Joback figure would make the trimerisation endothermic by about 248 kJ/mol, which contradicts the hot spot of 280 to 480 °C recorded in (1), so it is not used here. A measured or Active-Tables value is needed before any duty is modelled.
+### Heat of the trimerisation: sign known, magnitude OPEN
+
+The trimerisation **releases** heat. 3 ClCN(g) → C3Cl3N3(g) replaces three C≡N triple bonds with ring bonds, and the travelling temperature maximum of 280 to 480 °C in a bed cooled at 280 °C (1, Fig. 2) is a measured consequence of that: a bed whose only heat source is the reaction cannot run hotter than its coolant unless the reaction gives heat out. Anyone modelling this reactor must plan to remove heat, not supply it.
+
+**The magnitude is OPEN.** No measured value from an openly licensed source was found. `chemicals` 1.5.2 offers a gas-phase formation enthalpy for cyanuric chloride only as a Joback group-contribution estimate (159.49 kJ/mol), and a solid-phase value only from the NIST WebBook, which is not used here. With the Active-Tables ClCN value that estimate gives 159.49 − 3 × 135.740 = **−247.7 kJ per mol of product**, i.e. −82.6 kJ per mol of ClCN, close to the −85.7 kJ/mol of the chlorination step; at 16.431 kmol ClCN/t that would be −1,357 MJ/t = **−377 kWh/t** of product (*calculated*). Those two figures are quoted for order of magnitude only — a group-contribution estimate of a formation enthalpy is not a design value, and a reaction enthalpy formed as the difference of three large formation enthalpies, one of them estimated, is less reliable than any of them. A measured or Active-Tables formation enthalpy is needed before any cooling duty is sized; the latent heat of condensing the product (the melt leaves at 150-180 °C in (2)) is a further, separate duty with no open value either.
 
 ### What the data do not give
 
@@ -139,7 +147,7 @@ Formation enthalpies at 298.15 K from the `chemicals` package 1.5.2 (MIT), funct
 - **Utilities.** No electricity, cooling, steam or refrigeration figure for any of these plants was found. **OPEN**.
 - **Vent treatment.** (2) only says the gas goes to waste-gas purification and notes that the toxic components can be removed by conventional washing and, where appropriate, returned to the cyanogen chloride production (2, col. 4, lines 10-16). No scrubber duty, alkali consumption or vented concentration is given. In (4) the alkali used to clean the circulating solvent is 20-85 g/h of caustic soda, soda or potassium bicarbonate at 1.1 kg/h HCN (4, col. 6, lines 25-46, Examples 2-4), which is a solvent-loop figure and not a vent scrubber figure.
 - **Solvent losses** in the variants of (3) and (4). **OPEN**.
-- **Product specification**, water content and the particle-size window a buyer requires. **OPEN**.
+- **Assay of this route's product.** The traded grade is 99-99.5 wt% (14), but none of (1) to (4) reports an assay, a water content or an impurity analysis for the melt or the powder it makes, and no buyer's limits on water, free acid, hydrolysed material or particle size were found in an open source. **OPEN**.
 
 ## Library overlap
 
@@ -191,10 +199,10 @@ Process observations from the sources, restated:
 1. A second operator's description of either step, to lift the evidence off one company's patent family.
 2. Per-pass conversion of the trimerisation, the recycle ratio and the real purge rate.
 3. The fate of the 599 kg/t hydrogen chloride: dry gas, acid, or oxidation back to chlorine, and the allocation that follows.
-4. A measured heat of trimerisation and a reactor cooling scheme.
+4. A measured heat of trimerisation (the sign is settled, the magnitude is not) and a reactor cooling scheme.
 5. Utilities per tonne: electricity, cooling, heat to the vaporiser and the stripping column.
 6. The source of the carbon dioxide and nitrogen in the purge.
-7. A product specification and the melt/powder split a buyer accepts.
+7. An assay of the recovered melt and powder against the 99-99.5 wt% traded grade (14), the water, free-acid and particle-size limits that go with it, and the melt/powder split a buyer accepts.
 
 **Tier 2 (before any design):**
 
@@ -219,7 +227,9 @@ Read on 29 December 2026. US patents were read as page scans from `patentimages.
 9. [49 CFR 172.101](https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-49.xml?part=172&section=172.101), Hazardous Materials Table, eCFR XML of 1 January 2025, rows "Hydrogen cyanide, stabilized...", "Chlorine", "Cyanogen chloride, stabilized" and "Cyanuric chloride".
 10. [29 CFR 1910.1000](https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-29.xml?part=1910&section=1910.1000), Table Z-1, eCFR XML of 1 January 2025, rows "Hydrogen cyanide", "Chlorine", "Hydrogen chloride" and "Cyanides (as CN)".
 11. [40 CFR 68.130](https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-40.xml?part=68&section=68.130), Table 1, eCFR XML of 1 January 2025, rows "Chlorine", "Cyanogen chloride", "Hydrogen chloride (anhydrous)" and "Hydrochloric acid (conc 37% or greater)".
-12. `chemicals` 1.5.2 (Caleb Bell and contributors, MIT licence), `chemicals.reaction.Hfg` with method `ATCT_G` (Active Thermochemical Tables) for HCN, ClCN and HCl; `Hfg_methods` printed before use. Used only for the chlorination enthalpy. Its Joback estimate for cyanuric chloride and its NIST WebBook solid value were **not** used.
+12. `chemicals` 1.5.2 (Caleb Bell and contributors, MIT licence), `chemicals.reaction.Hfg` with method `ATCT_G` (Active Thermochemical Tables) for HCN, ClCN and HCl; `Hfg_methods` printed before use. Used for the chlorination enthalpy. Its Joback group-contribution estimate for cyanuric chloride (159.49 kJ/mol) is used only for the order of magnitude and the sign of the trimerisation, never as a design value; its NIST WebBook solid value is **not** used.
 13. Library files read for the overlap section: `coverage.yaml`, `chemicals/chemicals.yaml`, `lci/mappings.yaml`, `processes/hydrogen-cyanide-1/process.yaml`, `processes/chlor-alkali-1/process.yaml`, `processes/chlorine-from-hcl-1/process.yaml`, `processes/hydrogen-chloride-1/process.yaml`, `processes/sodium-cyanide-1/process.yaml`, `processes/malononitrile-1/DESIGN.md`, `processes/cyanide-detoxification-1/DESIGN.md`, `processes/alkali-cyanates-1/DESIGN.md`, `processes/urea-1/process.yaml`, `docs/discovery/1576-chlorinated-isocyanurates.md`.
+14. [OECD SIDS Initial Assessment Report, Cyanuric chloride, CAS 108-77-0](https://hpvchemicals.oecd.org/ui/handler.axd?id=010c74d4-72bf-46fd-88e7-1f2a494091a9), SIAM 13, Bern, 6-9 November 2001, sponsor country Switzerland, industry consortium led by Syngenta Crop Protection, submitted 25 September 2001, UNEP Publications. Section 1.2 (purity 99-99.5 wt% w/w), Table 1 (melting point 145-146 °C), sections 1.5 and 2 (more than 100,000 t/a produced worldwide at that date) and 1.6 (use exclusively as an intermediate), and section 5.7 (a 1966 test substance of 96.9 % purity whose impurity is named as cyanuric acid). Used for the product grade, the use pattern and the world production order of magnitude; no toxicity value from it is restated as a hazard assessment here (hazards are **not assessed** in this brief). The PDF text was extracted locally; figures are restated in our own words.
+15. [Thermo Scientific Chemicals catalogue page for cyanuric chloride, 98 %](https://www.thermofisher.com/order/catalog/product/L03442.0B), catalogue number L03442, read 29 December 2026: nominal 98 %, assay by chloride titration, white powder, 50 g to 1 kg packs, labelled research use only. Cited only to show that catalogue grades are below the traded bulk grade; a vendor listing is not a specification.
 
 Pointer only, **not read and no value taken**: [Ullmann's Encyclopedia, Cyanuric Acid and Cyanuric Chloride](https://doi.org/10.1002/14356007.a08_191.pub2) and [Kirk-Othmer, Cyanuric and Isocyanuric Acids](https://doi.org/10.1002/0471238961), both licensed. The scope notes in #937 and #1320 were used only to identify the products and the issue boundary.
