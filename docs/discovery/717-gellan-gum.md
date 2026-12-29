@@ -102,10 +102,27 @@ is 15 % [7]), so 900 kg of gum solids. Chain of reasoning, each step with its so
    15–18 % acyl range the factor is 85.5–87.9 %, i.e. 1,138–1,170 kg. (An earlier version of this
    brief subtracted the acyl content as a mass fraction, 15–18 %, which overstates the loss because
    it drops the hydrogen that replaces the acyl group.)
-3. **Titre.** 1.5 wt% of gum in the beer, the average reported for 20 L and 70 L fermenters on a
-   3 % glucose medium [1, col. 8, ln. 63–64], i.e. 15 g/L, taken as **native** gum because the
-   patent measures the beer before any deacylation. The beer is therefore **76.9 m³ per tonne of
-   product** (beer density **ASSUMED** 1.0 kg/L).
+3. **Titre. ASSUMED to be a pre-recovery broth titre.** 1.5 wt% of gum on a 3 % glucose medium is
+   the average the patent reports for its 20 L and 70 L fermenters [1, col. 8, ln. 63–64], i.e.
+   15 g/L; it is **native** gum, since Example 1 does not deacylate. Taking it as the concentration
+   *in the beer*, the beer is **76.9 m³ per tonne of product** (beer density **ASSUMED** 1.0 kg/L).
+   **That reading is ours and the patent does not establish it.** The sentence sits in the recovery
+   description of Example 1D, after the pasteurisation and the isopropanol precipitation, and no
+   assay of the beer before recovery is reported anywhere in the columns read. It may therefore
+   equally be an *isolated* yield — dry gum weighed out of the bag per volume of beer — in which
+   case the recovery loss is already inside it and the 90 % of step 1 **double counts it**.
+   On that alternative reading the 15 g/L is native gum *recovered* per volume of beer, which on
+   the deacylating route becomes 15 × 0.867 = 13.0 g of low-acyl gum recovered per litre, so the
+   900 kg of product solids need 900 / 13.0 = **69.2 m³ of beer per tonne of product**, and every
+   broth-proportional quantity in
+   this brief — sugar, medium solids and water, filter aid, air, the alcohol inventory and the
+   still duty — is **10 % lower** than the figures given, while the gum left in the mother liquor
+   becomes unquantifiable rather than 100 kg.
+   **The 50 % conversion cross-check of step 4 cannot settle which reading is right**: that figure
+   comes from the same patent and, if it too is stated on recovered gum, it scales with the titre
+   and stays at exactly 0.50 g/g under either reading. Until a source distinguishes the two, the
+   pre-recovery reading is carried as the base case because it is the conservative one for sizing,
+   and the 10 % band it opens is on top of every other uncertainty in §"Weakest numbers".
 4. **Sugar.** The medium charges 3.0 % glucose [1, col. 8, ln. 37], so **2,306 kg** per tonne of
    product. This is self-consistent with the patent's own statement of about 50 % conversion
    efficiency [1, col. 5, ln. 36–37]: 1,153 kg of native gum from 2,306 kg of glucose is exactly
@@ -117,6 +134,34 @@ is 15 % [7]), so 900 kg of gum solids. Chain of reasoning, each step with its so
    charged.
 6. **Medium water.** The made-up medium is **ASSUMED** to have the volume and density of the beer,
    so water is the rest of it: 76,859 − 2,306 − 307 = **74,246 kg**.
+
+**The same balance on a tonne of *dry* gum.** The basis above is a tonne of bagged product, which
+is 900 kg of gum solids at the ASSUMED 10 % water, so it is not a tonne of polymer. An LCI or a
+comparison with another gum needs the dry basis, and every quantity in this brief converts to it by
+the single factor 1/0.90 = **1.111**, because nothing but the product's own water sits between the
+two bases. Per **tonne of dry gum solids**:
+
+| Quantity | Per t of product (10 % water) | Per t of dry gum |
+| --- | ---: | ---: |
+| Low-acyl polymer to be recovered, in the beer | 1,000 kg | **1,111 kg** |
+| Native polymer before deacylation | 1,153 kg | **1,281 kg** |
+| Beer | 76.9 m³ | **85.4 m³** |
+| Glucose | 2,306 kg | **2,562 kg** |
+| Other medium solids | 307 kg | **341 kg** |
+| Medium water | 74.2 t | **82.5 t** |
+| KOH, saponification floor | 123 kg | **137 kg** |
+| Potassium glycerate and acetate to the liquor | 276 kg | **307 kg** |
+| Filter aid, at the laboratory dose | 769 kg | **854 kg** |
+| Stills bottoms, water | 73.9 t | **82.1 t** |
+| Alcohol circulating (2 vol 99 % … 3 vol CBM) | 120–161 t | **133–179 t** |
+| Distillate to be boiled | 140–189 t | **156–209 t** |
+| Still duty, on the assumptions of §"The alcohol loop" | 250–510 GJ | **280–570 GJ, i.e. 77–157 kWh/kg** |
+| Isopropanol make-up per 1 % of loop loss | 1.2–1.6 t | **1.3–1.8 t** |
+
+The dry-basis duty is the one to quote against any other gum's energy figure; the caveats of
+§"The alcohol loop" apply to it unchanged, and **no energy figure from this brief, on either basis,
+may be carried into an inventory**. The rest of this brief stays on the per-tonne-of-product basis,
+so that the in/out table below closes on streams that actually cross the battery limits.
 
 **Scope of the table.** It is a condensed-phase balance: the gas phase is excluded on **both**
 sides — sterile air in, fermenter vent gas out — and so is the circulating alcohol and the water
@@ -150,8 +195,9 @@ as **OPEN** on the out side:
 
 1,153 + 307 = 1,460, which is the residual exactly. **The water line, by contrast, closes by
 construction and is not a check**: the bottoms water is obtained as the medium water less the water
-retained in the press cake. An independent check of it comes from the loop instead, and is given in
-§"The alcohol loop".
+retained in the press cake. **No independent check of it is available in this brief** — the loop
+arithmetic of §"The alcohol loop" starts from the same by-difference medium water, so it tests the
+loop's own bookkeeping, not the water line.
 
 **Alkali is our own stoichiometry; the acid is not, and the earlier figure for it has been
 withdrawn.** Per tonne of product the 1,153 kg of native polymer in the beer carries, at 12 %
@@ -221,10 +267,20 @@ could add to this brief is a plant titre for a commercial gellan fermentation.**
 ## The alcohol loop, and why it is larger than xanthan's
 
 Per tonne of product, on the two precipitation ratios in the art, with no dilution of the beer.
-Every figure in this table is our own arithmetic on 76.9 m³ of beer carrying 1.15 t of gum and
-75.7 t of aqueous phase (the medium water with its dissolved solids), a press cake of 900 kg of
-solids retaining 522 kg of alcohol and 378 kg of water,
-99 wt% isopropanol **ASSUMED** 0.787 kg/L and the 85 wt% mixture **ASSUMED** 0.82 kg/L:
+**The stream that is precipitated is not the beer: it is the beer after deacylation,
+neutralisation and filtration**, and this table is reconciled with the mass balance above rather
+than carrying the native polymer through. Of the 1.15 t of native gum in the beer, the alkali
+leaves **1.00 t of low-acyl polymer** and transfers the other 0.15 t into the aqueous phase as
+part of the 276 kg of potassium acyl salts (the balance of which is the 123 kg of KOH). The
+treated stream is therefore 76,859 kg of beer + 123 kg of KOH = **76,982 kg, about 77.0 m³**,
+carrying **1.00 t of dissolved low-acyl polymer and 76.0 t of aqueous phase** — the medium water
+with its dissolved solids and the acyl salts. Two additions to it are **OPEN** and are left out:
+the neutralising acid and its salt, and the liquor the filter cake retains with the 769 kg of
+filter aid; they work in opposite directions and each is small against 77 t. The other inputs are
+a press cake of 900 kg of solids retaining 522 kg of alcohol and 378 kg of water,
+99 wt% isopropanol **ASSUMED** 0.787 kg/L and the 85 wt% mixture **ASSUMED** 0.82 kg/L. (The
+correction from the earlier version, which precipitated 1.15 t of polymer out of a 75.7 t aqueous
+phase, moves the mother liquor by 0.3 t in 196 t and changes no figure in the table.)
 
 | Route | Precipitant charged | Alcohol in the loop | Water riding it | Mother liquor | Distillate to be boiled |
 | --- | --- | ---: | ---: | --- | ---: |
@@ -238,18 +294,23 @@ can do is the 85:15 constant-boiling mixture the art itself names [5, col. 3, ln
 reaches the stills after the press cake takes 522 kg), and 160.2 t of alcohol means boiling
 188.5 t. The duty follows from that mass, not from the alcohol alone.
 
-**A loop check on the water, which the balance above could not provide.** On the CBM route the
-beer's aqueous phase (75.7 t, the beer less its gum) plus the 28.4 t riding the precipitant, less
-the 0.38 t held in the press cake, makes a mother liquor of 103.7 t of aqueous phase. The
-distillate takes 28.3 t of water back to the precipitator — which is the circulating water, and is
-why it appears on neither side of the balance — leaving **75.4 t** as bottoms. The condensed-phase
-balance, which gets the bottoms by difference, says 73.9 t of *water*. The two agree to 1.55 t, and
-that gap is itself identified: 0.68 t of it is dissolved solids the aqueous phase carries and the
-balance lists separately (307 kg of medium solids, 276 kg of potassium acyl salts, 100 kg of
-unrecovered gum), and the remaining 0.9 t is the metabolic water of the fermentation, the
-unconsumed sugar and any unfiltered debris — all of them **OPEN** items of the balance.
-**This is the only independent check on the water line in this brief**, and it is consistent to
-about 2 %.
+**Where the aqueous phase goes, which is bookkeeping and not a check.** On the CBM route the
+76.0 t of aqueous phase entering the precipitator plus the 28.4 t riding the precipitant, less the
+0.38 t held in the press cake, makes a mother liquor of 104.0 t of aqueous phase. The distillate
+takes 28.3 t of water back to the precipitator — which is the circulating water, and is why it
+appears on neither side of the balance — leaving **75.7 t** as bottoms, against the **73.9 t** of
+*water* the condensed-phase balance gets by difference.
+
+**That 1.8 t difference is not resolved here, and this arithmetic is not an independent check of
+the water line.** It is not independent because the 76.0 t it starts from is the medium water of
+step 6, which was itself obtained by difference from the same beer volume; the loop can therefore
+only confirm that the loop was added up consistently. Nor can the difference be quantified away:
+about 0.58 t of it is dissolved solids the balance lists separately (307 kg of medium solids and
+276 kg of potassium acyl salts), but the remaining **1.2 t is the unassigned part of the 1,153 kg
+of glucose that did not become gum**, which this arithmetic carries as liquid mass while the
+balance leaves it **OPEN**, split in unknown proportions between vented carbon dioxide, cells in
+the filter cake and metabolic water in the liquor. Until that split is sourced the residual stays
+a residual, and **the water line of the balance has no check in this brief at all**.
 
 Four consequences, all of them our own arithmetic:
 
@@ -263,15 +324,18 @@ Four consequences, all of them our own arithmetic:
   size of that extra section follows from the same arithmetic: the column's 140.3 t of overhead
   carries 21.0 t of water, of which only 1.2 t may return with a 99 wt% precipitant, so **19.8 t of
   water per tonne of product has to leave through the dehydration section**, and the column bottoms
-  fall from 75.4 t to 55.5 t by the same amount — the two streams still summing to the 75.3 t of
-  aqueous effluent the balance gives. **This is a flowsheet decision with a large capital and
-  energy difference, and no source read states which a plant uses.**
+  fall from 75.7 t to 55.8 t by the same amount — the two streams still summing to the same
+  75.6 t of aqueous effluent, residual and all, that the paragraph above arrives at. **This is a
+  flowsheet decision with a large capital and energy difference, and no source read states which a
+  plant uses.**
 - **The still duty, crudely estimated, is far larger than anything the rest of the flowsheet
   carries.** At an **ASSUMED** reflux ratio of 1–2, so a vapour load of (1 + R) times the
   distillate, and an **ASSUMED** mean latent heat of 0.9 MJ/kg — the same assumption the xanthan
   brief makes, so that the two briefs' duties are comparable — boiling 140.3 t costs **253–379 GJ**
-  and boiling 188.5 t costs **339–509 GJ** per tonne of product: **250–510 GJ/t overall, i.e.
-  70–140 kWh per kg of gum**, before the dehydration section of the 99 % route and before medium
+  and boiling 188.5 t costs **339–509 GJ** per tonne of product: **250–510 GJ/t of product, i.e.
+  70–140 kWh per kg of product, which is 280–570 GJ or 77–157 kWh per kg on the dry-gum basis
+  tabulated in §"Mass balance per tonne of product"**, before the dehydration section of the
+  99 % route and before medium
   sterilisation, fermenter heating and the dryer. The dryer itself is small against this: the press
   cake puts about 0.5 t of alcohol and 0.28 t of water per tonne of product through it
   [5, col. 3, ln. 3–4 and ln. 46–47, **ASSUMED** transferred from xanthan], roughly 1 GJ, though it
@@ -431,9 +495,14 @@ side).
 ## Weakest numbers
 
 1. **Recovery of 90 %** is ours, with no source. It sets the broth, the sugar and the alcohol
-   together.
+   together — and it may be **counted twice**, if the patent's 1.5 % is an isolated yield rather
+   than a broth titre (next item).
 2. **Titre of 15 g/L** is a 1980s pilot average [1, col. 8, ln. 63–64]; the two later readings found
    are 5–6 g/kg [4] and 4.45–9.43 g/L in flasks [8]. The whole balance scales inversely with it.
+   **Reading it as a pre-recovery broth concentration is ASSUMED**: the patent states it inside the
+   recovery description of Example 1D and assays no beer, so it may be dry gum recovered per volume
+   of beer, in which case the 90 % above double counts the recovery and every broth-proportional
+   figure in this brief is 10 % high (step 3 of the balance).
 3. **The 2–3 volumes of precipitant** are laboratory and early-plant ratios; applied to this titre
    they give a duty out of proportion to the rest of the flowsheet, which says that they, the
    titre, the recovery or the single-column assumption is unrepresentative of a plant — the brief
@@ -459,7 +528,8 @@ side).
 
 ## Open questions
 
-- What is a commercial titre, and what is the recovery from beer to bag?
+- What is a commercial titre, and what is the recovery from beer to bag? The two have to be
+  separated: the one figure this brief has, 1.5 % on the beer, may already be the product of both.
 - What precipitant strength and ratio does a plant actually run, and does it return 99 % alcohol
   (needing dehydration past the azeotrope) or the 85:15 constant-boiling mixture?
 - Is the beer concentrated before precipitation? Nothing read says so, and at 15 g/L it is the
@@ -516,7 +586,7 @@ fact was also checked against the running text of the Google Patents page for th
 
 | Key | Source | Read status and use | Reuse basis |
 | --- | --- | --- | --- |
-| 1 | [US 4,326,053](https://patents.google.com/patent/US4326053A/en), Kang *et al.*, Merck & Co., granted 1982, *Polysaccharide S-60 and bacterial fermentation process for its preparation* | Columns 3, 5, 8 and 9 read from the facsimile. Fermentation 25–35 °C, preferably 28–32 °C, pH 6–8, 2–4 days (col. 4, ln. 60–62; col. 5, ln. 29–32); sterilisation at up to about 121 °C (col. 5, ln. 26–28); conversion efficiency about 50 %, beer 4,000–8,000 cP (col. 5, ln. 36–37); Example 1 medium with 3.0 % glucose, 0.09 % NH₄NO₃, 0.05 % soy protein concentrate, phosphate, trace metals and 0.2 % corn steep liquor, with NaOH or KOH pH control (col. 8, ln. 30–45); fermentation complete in about 50 h (col. 8, ln. 53–55); pasteurisation 90–95 °C for 10–15 min, without which fibres do not form well, then 2 volumes of 99 % isopropanol per volume of beer (col. 8, ln. 57–63); average yields of 1.5 % gum on 3 % glucose in 20 L and 70 L fermenters (col. 8, ln. 63–64); tray drying 50–55 °C for up to one hour (col. 8, ln. 66–67); Example 2, the combined deacetylation and clarification: beer to pH 10 with KOH at 90–95 °C for 15 min, neutralised to pH 6–8 with dilute acid, 10 g/L of filter aid, pressure filtration at 20–30 psi on a 136 cm² unit, and precipitation of the filtrate immediately to prevent gelation (col. 9, ln. 20–34) | Patent note |
+| 1 | [US 4,326,053](https://patents.google.com/patent/US4326053A/en), Kang *et al.*, Merck & Co., granted 1982, *Polysaccharide S-60 and bacterial fermentation process for its preparation* | Columns 3, 5, 8 and 9 read from the facsimile. Fermentation 25–35 °C, preferably 28–32 °C, pH 6–8, 2–4 days (col. 4, ln. 60–62; col. 5, ln. 29–32); sterilisation at up to about 121 °C (col. 5, ln. 26–28); conversion efficiency about 50 %, beer 4,000–8,000 cP (col. 5, ln. 36–37); Example 1 medium with 3.0 % glucose, 0.09 % NH₄NO₃, 0.05 % soy protein concentrate, phosphate, trace metals and 0.2 % corn steep liquor, with NaOH or KOH pH control (col. 8, ln. 30–45); fermentation complete in about 50 h (col. 8, ln. 53–55); pasteurisation 90–95 °C for 10–15 min, without which fibres do not form well, then 2 volumes of 99 % isopropanol per volume of beer (col. 8, ln. 57–63); average yields of 1.5 % gum on 3 % glucose in 20 L and 70 L fermenters, stated at the end of the recovery description of Example 1D and not as an assay of the beer (col. 8, ln. 63–64); tray drying 50–55 °C for up to one hour (col. 8, ln. 66–67); Example 2, the combined deacetylation and clarification: beer to pH 10 with KOH at 90–95 °C for 15 min, neutralised to pH 6–8 with dilute acid, 10 g/L of filter aid, pressure filtration at 20–30 psi on a 136 cm² unit, and precipitation of the filtrate immediately to prevent gelation (col. 9, ln. 20–34) | Patent note |
 | 2 | [US 4,326,052](https://patents.google.com/patent/US4326052A/en), Kang *et al.*, Merck & Co., granted 1982, *Deacetylated polysaccharide S-60* | Columns 7, 8 and 9 read from the facsimile. Deacetylation of the dry polymer or of the broth at high pH, 90–100 °C for 10–45 min (col. 7, ln. 28–33); the deacetylated, non-clarified gum about 17 % protein, elemental N 2.67 % (col. 7, ln. 39 and ln. 50); the clarified material no more than about 2 % protein, elemental N 0.42 % (col. 7, ln. 67; col. 8, ln. 5); Example 3, the fermenter-scale route: liquor heated to 90 °C, pH to 10 with 25 % KOH, 15 min, neutralised with concentrated acid, drained hot and recovered with 2 volumes of 99 % IPA, dried at 55 °C and milled (col. 9, ln. 61–68) | Patent note |
 | 3 | [US 8,231,921 B2](https://patents.google.com/patent/US8231921B2/en), CP Kelco U.S., Inc., granted 2012, *High performance gellan gums and methods for production thereof* | Columns 2, 3, 4, 6, 7 and 8 read from the facsimile. The broth is pasteurised to kill viable cells (col. 2, ln. 11); blends of native and low-acyl gellan give intermediate textures (col. 2, ln. 20–23); the current commercial deacylation — strong alkali at high temperature on the broth, which strips acyl and lyses the cells, then acid and filtration, at the cost of molecular weight (col. 2, ln. 24–31); the commercial ceiling of about 290 g/cm² at 0.2 % (col. 2, ln. 33–36); acyl classes 15–18 %, under 2 %, and 2–15 % (col. 3, ln. 33–36); carbohydrate 2–4 wt%, nitrogen source 0.05–0.2 wt% (col. 4, ln. 49–51); the chemical/enzymatic clarification, summarised at col. 2, ln. 51–56 and detailed from col. 5, ln. 10; caustic choice, pH 9.5–12.5, 190–210 °F, acid back to pH 3.5–9 preferably 4–7, and the effect of treatment strength on grade and molecular weight (col. 7, ln. 22–46); worked example — pH 11.34, down to 5.59 with sulfuric acid, precipitation with three volumes of isopropanol/water azeotrope per volume of broth, tray drying and milling (col. 8, ln. 44–60) | Patent note |
 | 4 | [US 11,149,293 B2](https://patents.google.com/patent/US11149293B2/en), DSM IP Assets B.V. / Zhejiang DSM Zhongken Biotechnology, granted 2021, *Fermentation method for producing gellan gum* | Columns 2, 3 and 4 read from the facsimile. Retaining 3–50 %, preferably 5–10 %, of the broth as the seed for the next batch (col. 2, ln. 61–63); Example 1 fermentation medium, 15 g/kg glucose with soy protein isolate, phosphates, magnesium sulfate and antifoam, 7.5 L in a 12 L fermenter (col. 3, ln. 45–49); the process table — 30.0 ± 0.1 °C, 4 L/min for 0–12 h then 8 L/min, pH 7.0 ± 0.1, 600 → 1,000 rpm — which falls between col. 4, ln. 5 and ln. 13; 48 h batches and the results table, 5.04–5.97 g/kg, which falls between col. 4, ln. 36 and ln. 43. A patent table's rows are set tighter than the numbered line grid, so the tables are located by the lines their heading and end fall on, and the values by row and column heading | Patent note |
