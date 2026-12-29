@@ -39,7 +39,7 @@ Qianjiang Qingqiao Chemical has an *existing* 1,000 t/a unit. In June 2024 it an
 
 | Feed | Library source | Note |
 | --- | --- | --- |
-| Anthraquinone | `anthraquinone-1`, 2,500 t/a | At the capacity below, about 48% of its output (*calculated*) |
+| Anthraquinone | `anthraquinone-1`, 2,500 t/a | At the capacity below and the working charge of 1.19 kg/kg, about 48% of its output (*calculated*) |
 | Nitric acid | `nitric-acid-concentrated-1`, 608 kg/h of solution | Fits a concentrated acid; `nitric-acid-1` makes 60 wt% |
 | Sulfuric acid | `sulfuric-acid-1` | 98.5 wt% |
 | Dimethylformamide (DMF) | `dmf-1` | Make-up only |
@@ -84,19 +84,21 @@ The patent states the second basis, 1.5 mol of sulfide per nitro group (5, col. 
 
 ### Yield
 
-| Evidence | Yield on anthraquinone, mol% | Anthraquinone, kg/kg |
-| --- | ---: | ---: |
-| Isolated, whole chain with sulfite purification: 100 parts anthraquinone to 70 parts of 90% product (4, col. 2, ll. 15–30) | 58.8 | 1.56 |
-| Isolated, nitration and DMF wash only: 20.8 parts to 11 parts of 95–96% 1-nitro compound (6, col. 3, ll. 26–39) | 41.5 | 2.21 before reduction losses |
-| Best steps combined, see below | 77.0 | 1.19 |
-| Lower limit implied by the plant's nitric acid use | 74.9 | at most 1.23 |
+| Evidence | Basis | Yield, mol% | Anthraquinone, kg/kg |
+| --- | --- | ---: | ---: |
+| Isolated, whole chain with sulfite purification: 100 parts anthraquinone to 70 parts of 90% product (4, col. 2, ll. 15–30) | Charged | 58.8 | 1.56 |
+| Isolated, nitration and DMF wash only: 20.8 parts to 11 parts of 95–96% 1-nitro compound (6, col. 3, ll. 26–39) | Charged | 41.5 | 2.21 before reduction losses |
+| Best steps combined, see below | Charged | 77.0 | 1.19 |
+| Plant limit from its nitric acid use, see below | **Converted only** | at least 74.9 | at most 1.23 converted |
+| Plant feed charge | Charged | **OPEN** | **OPEN** |
 
 All yields are *calculated* from the masses in the sources.
 
 - **Best steps combined.** Nitration gives 80.7 mol% of the 1-isomer, from the composition in (3, Table 1, Example 1), if no organic matter is lost (**ASSUMED**). Purification keeps 96.1% (4, col. 2, Example 2) and reduction 99.3% (5, col. 7, ll. 31–33). This is a composite of three patents, not a demonstrated yield.
-- **Plant limit.** The plant consumes 1.336 mol of nitric acid per mol of product. Each converted anthraquinone takes at least one, so the yield on converted anthraquinone is at least 1/1.336. This trusts the report's figures and takes its product as 98.5 wt%.
+- **Plant limit, on converted anthraquinone only.** The plant consumes 1.336 mol of nitric acid per mol of product. Each converted anthraquinone takes at least one, so at most 1.336 mol, or 1.23 kg per kg of product, is converted. The yield on converted anthraquinone is therefore at least 1/1.336, or 74.9%. This trusts the report's figures and takes its product as 98.5 wt%.
+- **What the limit does not show.** Unconverted anthraquinone takes up no nitric acid, so the limit says nothing about it. The charge can exceed 1.23 kg/kg, and the yield on charged anthraquinone can be below 74.9%. The report gives neither the conversion nor any recovery of unconverted anthraquinone, so the plant's charge stays **OPEN**.
 
-**The working value is 77%, or 1.19 kg of anthraquinone per kg.** It meets the plant limit, but the open DMF wash is far below it. The plant's real charge is **OPEN**, since the report withholds it.
+**The working value is 77% on charged anthraquinone, or 1.19 kg charged per kg.** It is a patent composite and an **ASSUMED** design case, not an estimate of the plant's charge. In this case 1.18 kg/kg is converted, which is below the 1.23 kg/kg limit. That does not confirm the charge. The open DMF wash gives a far lower yield.
 
 ### Balance of the working case
 
@@ -113,7 +115,7 @@ All yields are *calculated* from the masses in the sources.
 
 Of the 1.489 kg of crude, 1.126 kg reaches the reduction as 1-nitroanthraquinone. The other **0.363 kg of nitro compounds and anthraquinone** is rejected in purification, for burning or recovery. Some of it would stay in the product as impurity.
 
-The mass closes because nitric acid was set from the product composition. It does not show that a plant performs this way. The plant reports less nitric acid consumed, 0.371 kg/kg, so it is probably more selective.
+The mass closes because nitric acid was set from the product composition. It does not show that a plant performs this way. The plant reports less nitric acid consumed, 0.371 kg/kg, so it probably forms fewer dinitro compounds per kg of product. This says nothing about its conversion or its anthraquinone charge.
 
 ### Plant loads from the environmental report
 
@@ -160,7 +162,7 @@ In (3, Example 1), each kg of anthraquinone meets 4.43 kg of sulfuric and 3.03 k
 
 ## Open questions
 
-1. The anthraquinone charge and yield of a running plant. The Qianjiang report (12) is the first place to look.
+1. The anthraquinone charge, conversion, recovery of unconverted anthraquinone and yield of a running plant. The Qianjiang report (12) is the first place to look.
 2. Whether the Ensheng unit has started, and which route the Qianjiang unit uses.
 3. Yield of the DMF purification at plant scale. The open example loses about half of the 1-nitro compound.
 4. Fate of the dinitro compounds: residue, or feed for diaminoanthraquinones.
