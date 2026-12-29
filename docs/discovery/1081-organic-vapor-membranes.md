@@ -7,7 +7,8 @@
 Select polypropylene (PP) resin degassing because the nitrogen sweep carries a
 recoverable propylene load and both components have a destination on site.
 Jacobs et al. [A, p. 8] report three operating PP recovery units at publication.
-A named site, its throughput and independent deployment verification remain **OPEN**.
+Baker [B, p. 13, Figure 7 caption] documents an installed PP plant unit recovering
+about 1,000 lb/h of hydrocarbons. Site name and independent verification remain **OPEN**.
 Use their performance example as a design basis only.
 
 ## Service and battery limits
@@ -34,8 +35,8 @@ Include refrigeration, aftercooling and liquid pumping. No vacuum pump is assume
 Import electricity, cooling water, modules and sieve replacements. Exclude the
 bin, polymerization, splitter and flare combustion.
 
-**Alternatives.** Condensation alone leaves volatile C3 in the nitrogen at the
-separator conditions [A, p. 8]. Lowering temperature further increases refrigeration
+**Alternatives.** Condensation alone recovers essentially no C3 from the
+fresh dry gas at these conditions (see dew-point check below). Lowering temperature further increases refrigeration
 lift. The membrane recycles enriched vapor so the condenser sees a higher organic
 partial pressure. Alternatively, pressure swing adsorption after condensation
 can return desorbed hydrocarbons to compression and deliver nitrogen from the beds
@@ -53,7 +54,7 @@ separator outlet is established. Baker's illustrative 10% hydrocarbon in nitroge
 case [B, p. 9] uses 10 bar feed and 1 bar permeate (*calculated* ratio 10).
 For this screen **ASSUME** both stages operate at 14 bar absolute (rounded
 compressor discharge, negligible losses) against 1.1 bar absolute, giving
-*calculated* ratio 12.7. No stage cut or area is inferred from overall recovery.
+*calculated* ratio 12.7. Module area remains OPEN.
 
 ## External component balance
 
@@ -84,24 +85,56 @@ and any water knockout are OPEN. This is upstream of destruction. Applicable
 air limit and compliance are OPEN pending jurisdiction, permit, flare performance
 and measured releases.
 
+## Dew point and first-stage recycle
+
+**ASSUME** all C3 behaves as propylene with saturation pressure 2.55 bar at
+−25 °C and the other dry gases behave as nitrogen. With ideal vapor and pure
+C3 liquid, saturated overhead at 14 bar has C3 mole fraction 2.55/14 = 0.182.
+Fresh dry gas has only 14.3/99.7 = 14.3 mol% C3 (partial pressure 2.01 bar).
+The ideal model predicts no liquid until membrane recycle enriches the feed.
+
+The first-stage residue feeding the polishing stage contains the dry external
+outputs other than liquid, totaling 79.388 kmol/h including 1.179 kmol/h C3.
+For recycle R in kmol/h, saturated overhead therefore requires mean permeate
+C3 fraction [0.18214 × (79.388 + R) − 1.179]/R. At 25% of wet fresh flow
+(R = 22.895 kmol/h), that requires 76.2 mol% C3.
+
+For a binary cross-flow estimate, **ASSUME** constant selectivity 29.2 [D],
+constant pressures and local permeate removal without mixing along the module.
+For local retentate flow F and C3 fraction x, solve the flux ratio for physical
+permeate fraction y using pressure ratio r = 14/1.1.
+
+    y/(1 − y) = 29.2 × (x − y/r) / [(1 − x) − (1 − y)/r]
+    d(Fx)/dF = y
+
+Integrate backward from F = 79.388 and Fx = 1.179 kmol/h, adding y × ΔF
+to Fx per ΔF = 0.0001 kmol/h until x reaches 2.55/14. The *calculated*
+overhead is 120.63 kmol/h, giving R = 41.24 kmol/h (**45.0%** of wet fresh
+flow) and mean permeate 50.4 mol% C3. This closes the lumped C3 balance
+conditional on the assumed external recoveries.
+
 ## Electrical screen
 
-All inputs here beyond the preceding basis are **ASSUMED**. Use ideal isothermal
-compression with equivalent electrical efficiency 0.70, gas constant 8.314
-kJ/(kmol K) and suction recycle equal to 25% of fresh molar flow for a load
-scenario. This recycle is independent of the external balance.
+**ASSUME** isothermal compression at 0.70 equivalent electrical efficiency,
+25 °C aftercooling, mean heat capacity 32 kJ/(kmol K), latent heat 400 kJ/kg
+and refrigeration COP 2. Neglect dryer mass removal and cold recovery for duty.
+For suction flow S = 91.58 + R in kmol/h, calculate electrical loads in kW.
 
-- Compressor power *calculated* as
-  1.25 × 91.58 × 8.314 × 298 × ln(14/1.1)/(3600 × 0.70) = **286 kW**.
-- For aftercooled gas at 25 °C, neglect dryer mass removal and cold recovery.
-  Use mean heat capacity 32 kJ/(kmol K), latent heat 400 kJ/kg and refrigeration
-  COP 2. Electrical demand *calculated* as
-  (1.25 × 91.58 × 32 × 50 + 501 × 400)/(3600 × 2) = **53 kW**.
+    Compressor = S × 8.314 × 298 × ln(14/1.1)/(3600 × 0.70)
+    Refrigeration = (S × 32 × 50 + 501 × 400)/(3600 × 2)
 
-Together these give *calculated* (286 + 53)/0.501 ≈ **677 kWh/t** before
-auxiliaries. The vendor reports 630 kW including refrigeration [A, Table IV].
-Actual recycle, compression path, dryer regeneration and refrigeration performance
-need reconciliation before sizing.
+| Recycle case | Compressor kW | Refrigeration kW | Sum kW | kWh/t liquid |
+|---|---:|---:|---:|---:|
+| 45% cross-flow estimate | 332 | 57 | 389 | 777 |
+| 25% non-closing lower bound | 286 | 53 | 339 | 677 |
+
+Divide by 0.501 t/h before auxiliaries. Use 389.44 kW at 45% recycle for
+intensity and retain the original rounded 339 kW for the lower bound. Table IV [A]
+reports **630 kW** without specifying electrical scope. Its refrigeration
+footnote applies to capital cost. Vendor power exceeds the original 339 kW
+screen by 291 kW (about 1.9 times the screen) and the revised estimate by
+241 kW (about 1.6 times). Reconcile metering boundaries, recycle, compression
+path, dryer regeneration and refrigeration performance before sizing.
 
 ## Integration and hazards
 
@@ -138,7 +171,7 @@ E is a federal reference with attributed third-party data, used for facts only.
 F is UK Crown guidance under Open Government Licence v3.0 except where indicated.
 
 - A. Jacobs, Gottschlich and Buehner, [DeWitt polyolefin recovery paper](https://www.mtrinc.com/wp-content/uploads/2018/08/dewitt.pdf), pp. 8–9.
-- B. Baker, [Vapor/gas separation](https://www.mtrinc.com/wp-content/uploads/2018/09/MT01-Fane-Memb-for-VaporGas_Sep-2006-Book-Ch.pdf), pp. 9 and 12.
+- B. Baker, [Vapor/gas separation](https://www.mtrinc.com/wp-content/uploads/2018/09/MT01-Fane-Memb-for-VaporGas_Sep-2006-Book-Ch.pdf), pp. 9 and 12–13.
 - C. [US 6576043 B2](https://patents.google.com/patent/US6576043B2/en), description of streams 59 and 3.
 - D. [PU–PVDF thin film composites](https://www.sciencedirect.com/science/article/abs/pii/S037673880800584X), Journal of Membrane Science 323, [indexed abstract](https://hero.epa.gov/reference/4433965/) only.
 - E. [NOAA CAMEO propylene](https://cameochemicals.noaa.gov/chemical/4355), explosive limits.
