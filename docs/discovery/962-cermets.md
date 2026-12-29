@@ -14,7 +14,7 @@ No process ID is reserved. Calculation maturity and review: **not assessed**.
 
 | Item | Selection | Basis |
 | --- | --- | --- |
-| Ceramic hard phase | Ti(C₀.₅₈N₀.₄₂), with NbC and WC that form a mixed carbonitride phase in sintering | [1, 5:7–10 and 5:23–25] |
+| Ceramic hard phase | Ti(C₀.₅₈N₀.₄₂), with NbC and WC that form a mixed carbonitride phase in sintering | [1, 5:7–10 and 5:24–26] |
 | Metal binder | Cobalt, no nickel added | [1, 1:13–14 and 5:11] |
 | Powder charge, wt% | 56.6 Ti(C,N), 11.7 NbC, 17.4 WC, 14.3 Co | [1, 5:7–11] |
 | Finished form | Dense insert, style TNMG160408-PF: triangular, with a central hole | [1, 5:12–13] |
