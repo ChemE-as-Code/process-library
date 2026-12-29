@@ -329,7 +329,7 @@ Everything but the yield is held constant, and the by-products keep their propor
 
 | Item | Per t of stoppers | Source |
 | --- | ---: | --- |
-| Heating the boiling water once, 15 to 100 °C | 1.93 MWh of heat | *Calculated*: 19,497 kg × 4.19 kJ/(kg K) × 85 K. The start temperature is **ASSUMED** |
+| Heating the boiling water once, 15 to 100 °C, water alone | 1.93 MWh of heat | *Calculated*: 19,497 kg × 4.19 kJ/(kg K) × 85 K. The start temperature is **ASSUMED** |
 | Cutting, punching, polishing, washing | 0.62 MWh of power | (1, Table 1, phase 2) |
 | Coating, printing, packing | 0.06 MWh of power | (1, Table 1, phase 3) |
 | Whole stopper production site | 2.56 MWh of power | *Calculated* from (2, p. 33), natural and colmated stoppers together |
@@ -361,7 +361,13 @@ Yearly fuel use in (2), *calculated* per t of stoppers:
 
 A design should therefore include bought fuel, or show by a heat balance that it can do without. Case 1 is a mass balance for the biomass, not proof that it is enough.
 
-**Boiling alone is covered.** Heating the boiling water once takes 1.93 MWh, and case 1 of the [boiler balance](#boiler-balance-section-b) gives 2.72 MWh. The 0.79 MWh left over must cover washing, drying, room heat and tank losses, whose demand is **OPEN**. The site fuel mix in case 2 gives 5.15 MWh, nearly twice as much.
+**Heating the boiling water is covered; the total boiling duty is OPEN.** Heating the water once takes 1.93 MWh, and case 1 of the [boiler balance](#boiler-balance-section-b) gives 2.72 MWh of useful heat. The site fuel mix in case 2 gives 5.15 MWh. The 1.93 MWh is for the water alone. It leaves out:
+
+- the sensible heat of the cork and the moisture it brings in,
+- evaporation from the tank,
+- heat losses while the tank is held at 100 °C.
+
+These add to the boiling duty, so the useful heat that remains for washing, drying and room heat is also **OPEN**. In case 1 it is less than the difference of 0.79 MWh, because the items above come off first.
 
 **Drying heat has no figure of its own.** The stoppers are dried in ovens or with sterilised air at the stopper site (2, p. 15). That site's 306 kg of cork waste, 20 kg of wood and 40 m³ of gas per t cover drying and every other fuel use there, so they are an upper value for fuel-fired drying. The share used for drying is **OPEN**.
 
@@ -412,7 +418,7 @@ A design should therefore include bought fuel, or show by a heat balance that it
 **For Tier 2** (flowsheet and simulation):
 
 1. Boiling and drying rates against plank thickness, to size tanks and stores.
-2. Heat balance with water reuse, heat recovery and drying air.
+2. Heat balance with the total boiling duty, water reuse, heat recovery and drying air.
 3. Heating value and ash of the plant's own cork waste, and NOx, CO, dust, methane and N2O from its boiler.
 4. Loss at each cutting and punching step, by plank thickness and quality.
 5. Effluent treatment design for phenol-rich water.
