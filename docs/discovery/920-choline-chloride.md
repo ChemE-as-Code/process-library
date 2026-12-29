@@ -39,8 +39,8 @@ drilling uses belong to the hydroxide and are not in scope here.
 
 | Route | Demonstrated scale | Open data | Verdict |
 | --- | --- | --- | --- |
-| **A. TMA·HCl + EO, continuous, in water** | **Industrial.** Named as, at the time, the only economical way to make choline chloride (1, 1:20–24) and as the best way (2, 1:11–14). A US plant at Verona, Missouri is described as making choline chloride, choline bitartrate and choline dihydrogen citrate from ethylene oxide, trimethylamine, hydrochloric acid and other materials (9, p. 3); a second US plant, St. Gabriel, Louisiana, is an "aqueous choline chloride plant", a joint venture operating since 1 July 2016 (10, p. 55) and the only site reporting **manufacture** of 67-48-1 to EPA (8, *Manufacture-Import*) | Two complete continuous runs: a 250 L + 100 L two-zone pressure plant at 45 kg/h EO (1, 4:15–75) and a 10 L stirred vessel with a falling-film stripper at 0.855 kg/h EO (2, 4:28 – 5:43) | **Reference case** |
-| **B. TMA + EO to choline base, then neutralise with an acid** | **Laboratory.** Parts-by-weight examples only (3, 3:17–45). Used for the salts that have no hydrogen halide: citrate, bitartrate, phosphate, stearate, folate (3, 3:17 – 4:30) | Choline base at 40–45 % after vacuum removal of the excess TMA (3, 3:42–43); a 5–15 % EO excess is needed to consume the TMA (3, 2:25–27) | Alternative, and the way to the **bitartrate**. For the chloride it adds a neutralisation without removing a step |
+| **A. TMA·HCl + EO, continuous, in water** | **Pilot to small plant for the continuous form; the feed combination is industrial.** (1, 1:20–31) calls trimethylamine + ethylene oxide + hydrochloric acid, at the time, the only economical way to choline chloride, but explicitly as **either** variant — TMA + EO to the base, then hydrochloric acid (route B), **or** TMA·HCl + EO (this route) — and adds that, as far as was known, **none of them had been carried out continuously**; (2, 1:8–11) calls TMA·HCl + EO the best way. The industrial evidence is for the shared feeds, not for a variant: the Verona, Missouri plant is described as using ethylene oxide, trimethylamine, hydrochloric acid and other materials to make choline chloride, choline bitartrate and choline dihydrogen citrate (9, p. 3), which names feeds and products only; the St. Gabriel, Louisiana "aqueous choline chloride plant", a joint venture operating since 1 July 2016 (10, p. 55), is the only site reporting **manufacture** of 67-48-1 to EPA (8, *Manufacture-Import*). The demonstrated scale of the selected continuous route is therefore the two patent plants below | Two complete continuous runs: a 250 L + 100 L two-zone pressure plant at 45 kg/h EO (1, 4:15–75) and a 10 L stirred vessel with a falling-film stripper at 0.855 kg/h EO (2, 4:28 – 5:43) | **Reference case** |
+| **B. TMA + EO to choline base, then neutralise with an acid** | **Industrial for the feed combination, laboratory for the published examples.** It is the other variant (1, 1:24–29) covered by the same "only economical method" statement, so it shares A's industrial evidence and A's gap: which variant the operating plants use is not stated anywhere read. The worked examples read here are parts-by-weight laboratory ones (3, 3:17–45), used for the salts that have no hydrogen halide: citrate, bitartrate, phosphate, stearate, folate (3, 3:17 – 4:30) | Choline base at 40–45 % after vacuum removal of the excess TMA (3, 3:42–43); a 5–15 % EO excess is needed to consume the TMA (3, 2:25–27) | Alternative, and the way to the **bitartrate**. For the chloride it adds a neutralisation without removing a step |
 | **C. TMA + ethylene chlorohydrin** | **Pilot or small plant.** A 42.5 lb (19.3 kg) chlorohydrin batch (4, 4:62) and a continuous proportionator (4, 5:36–60). Named in (1) as a known synthesis, not as the economical one (1, 1:14–24) | 1.05–1.2 mol TMA per mol chlorohydrin (4, 3:41); product 40–45 %, concentrated to 70 % (4, 2:39–40 and 2:54); yield 99.2 % of theory (4, 5:10–11) | Not pursued: it needs ethylene chlorohydrin, which the library does not make, and the chlorohydrin is the toxic impurity route A has to destroy. [Brief 914](914-chlorohydrins.md) covers the chlorohydrins and rejects the ethylene chlorohydrin route to ethylene oxide as obsolete |
 | **D. Monochloroacetic acid + TMA + EO to betaine and choline chloride together** | **Industrial batch.** A 2,000 gallon reactor (5,095 lb MCAA, 5,155 lb TMA, 1,735 lb EO, 830 lb NaOH; 11, 5:30–54) and a 6,000 gallon glass-lined reactor (14,900 lb of 80 % MCAA, 15,020 lb TMA, 5,856 lb EO, 277 lb of 32 % HCl, cycle time 18 h; 11, 5:55 – 6:18) | Glass-lined vessels to keep iron out (11, 4:6–9), pH and temperature windows per step (11, 4:10–30), TMA/MCAA molar ratio 2.05–2.1 : 1 (11, 3:55–60) | Alternative **co-production**. Not the reference: it makes two products at once and its own numbers do not close, see below |
 
@@ -50,6 +50,14 @@ drilling uses belong to the hydroxide and are not in scope here.
 (127 lb EO against 36.2 wt% of a 1,182 lb charge, 11, 5:1–27). Either the reported weight percentages include other
 quaternary salts, or a charge is misprinted; the cause was not resolved. **Use route D for scale and conditions only, not
 for a balance. OPEN.**
+
+**What the industrial evidence covers, and what it does not.** Routes A and B share the feed combination TMA + EO + HCl,
+and that combination is what the operating-plant sources show: (9, p. 3) lists the Verona site's feeds and its three
+choline products, nothing about which variant is run or whether the chloride is made continuously, and (10, p. 55) gives
+only the existence of an aqueous choline chloride plant. The 1968 statement that none of these methods had yet been run
+continuously (1, 1:29–31) applies to both variants alike. So: **industrial scale is established for the shared feed
+combination; the demonstrated scale of the selected continuous TMA·HCl route is the 250 L + 100 L plant of (1) and the
+10 L unit of (2); which variant and which mode — batch or continuous — today's plants use is OPEN.**
 
 **Scale of route A.** US reporting under TSCA gives a national production plus import volume for 67-48-1 of
 5,000,000 – <10,000,000 lb (**2.27–4.54 kt**, *calculated* at 1 lb = 0.45359237 kg) for each of 2021, 2022 and 2023, and
@@ -228,6 +236,16 @@ chlorohydrin and glycol below its 0.1 wt% detection limit (2, 6:1–5), which is
 must treat the chlorohydrin specification as a design constraint on the finishing zone, not as a given. **No open source
 read here reports a modern plant's chlorohydrin figure. OPEN.**
 
+**pH: route (2)'s product is off-specification as reported.** The chosen grade is pH **6.5–9.0** (5, p. 59). (2)'s
+77 wt% product is reported at 15 APHA and a **corrected pH of 10.0** (2, 6:1–8; the electrode in the reactor reads 11.5,
+corrected to 10.0, 2, 5:30–33), i.e. **above the grade window**, which is consistent with its deliberately alkaline
+operation — it holds the reaction chamber at pH 11–12 to reach 99–100 % conversion (2, 2:60–64). (1)'s product is
+pH 7.6 (1, 5:1–12), inside the window. So route (2) probably needs a small acid trim — hydrochloric acid, already on
+site — before storage, a step neither patent describes and which is not in the boundary or the balance above:
+**ASSUMED, and how much acid and where it goes is OPEN.** Whether acid added downstream of the stripper could re-form
+ethylene chlorohydrin, with whatever ethylene oxide is left, is **OPEN** too, so the trim is not independent of the limit
+above. (1)'s route raises no such question, which is one more argument in the choice of open decision 2.
+
 ## Hazards
 
 **Not assessed.** What the sources do show:
@@ -265,9 +283,13 @@ This brief changes none of those files.
 
 **For a person to decide**
 
-1. Is a choline chloride entry worth building? The case for it is that it is the only sourced industrial outlet for
-   `methylamines-1`'s trimethylamine, and that all three feeds are already in the library.
-2. Pressure and liquid-full (1), or atmospheric with a wetted gas space (2)?
+1. Is a choline chloride entry worth building? The case for it is that it would be a large, sourced industrial outlet for
+   `methylamines-1`'s trimethylamine — not the only one the brief names, since route D's betaine co-production also
+   quaternises TMA and the library already carries a betaine Tier-0 estimate on that chemistry — and that all three feeds
+   are already in the library.
+2. Pressure and liquid-full (1), or atmospheric with a wetted gas space (2)? Part of the same choice is the product pH:
+   (1) reports 7.6, inside the 6.5–9.0 grade window, while (2) reports a corrected 10.0 and so would need an acid trim
+   (ASSUMED, see the specification check).
 3. Buy 38 wt% acid and shrink the evaporator, or take the library's 33 wt% and pay the 147.6 kg/t evaporation?
 4. Stop at the solution, or include drying and the 60 % carrier grade as a second case?
 
