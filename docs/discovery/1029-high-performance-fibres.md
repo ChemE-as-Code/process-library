@@ -6,29 +6,32 @@
 **Proposed brief, unreviewed.** Calculation maturity is not assessed and no process ID is reserved.
 
 **Recommendation: model para-aramid (PPTA) filament yarn, 1,670 dtex, spun from bought polymer.** One tonne of yarn
-takes about **977 kg of polymer**, which is dissolved in **4.1 t of sulfuric acid**.
+takes about **977 kg of polymer**, which is dissolved in **4.1 t of sulfuric acid** (*calculated*
+[below](#polymer-and-acid)).
 
 **The acid loop is not closed, and that is the main finding.** Almost all the acid is recovered, but only as 96% acid.
-Spinning needs 100% acid, and oleum is added to get there. We calculate **1.5 t of oleum in and 1.6 t of surplus 96%
-acid out per tonne of yarn**. How that surplus is credited will strongly affect any footprint.
+Spinning needs about 100% acid, and oleum is added to get there [4, 2:6–12]. We calculate **1.5 t of oleum in and 1.6
+t of surplus 96% acid out per tonne of yarn**. How that surplus is credited will strongly affect any footprint.
 
 **Energy is known for one whole site, not for one tonne of yarn.** The site's 2019 use is public, but its 2019 output is
-not. It works out at 2.3 kWh of electricity and 6.8 kg of steam per kg if the site ran at its permitted capacity, and
-more if it did not.
+not [1, p. 64]. It works out at 2.3 kWh of electricity and 6.8 kg of steam per kg (*calculated*) if the site ran at its
+permitted capacity, and more if it did not.
 
-Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line, other documents
-by PDF page. **ASSUMED** marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not
-source. Tonnes are metric. PPTA is poly(p-phenylene terephthalamide).
+Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line, other
+documents by PDF page, and web articles by paragraph of the article text (¶). **ASSUMED** marks our own choices,
+*calculated* marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric; where a source
+writes "tons" without saying which, we take metric tonnes (**ASSUMED**). Molar masses are standard atomic-weight sums.
+PPTA is poly(p-phenylene terephthalamide).
 
 ## Product
 
 | Item | Reference case | Basis |
 | --- | --- | --- |
 | Yarn | Untwisted para-aramid filament yarn, standard modulus | Commercial class [3, p. 9] |
-| Linear density | 1,667 dtex (1,500 denier), 1,000 filaments | [2, Table III, Example XI, Tray F]. Commercial yarns start at 400 dtex [3, p. 9] |
+| Linear density | 1,667 dtex (1,500 denier), 1,000 filaments | [2, Table III, Example XI, Tray F, cols. 11–12]. Commercial yarns start at 400 dtex [3, p. 9] |
 | Tenacity | 2,050 mN/tex | *Calculated* from 23.2 g/denier [2, same row]. The commercial class spans 1,650–2,250 mN/tex [3, p. 9] |
 | Elongation at break | 3.8% | [2, same row]. Commercial class 3–5% [3, p. 9] |
-| Water | 4.5% | Midpoint (**ASSUMED**) of 2–7% for all grades [3, p. 15] |
+| Water | 4.5% | The moisture at which the patent states linear density [2, 4:48–50]. Commercial grades hold 2–7% [3, p. 15] |
 | Finish | 1.0% | **ASSUMED**. The plant applies a finish that contains alcohols [1, p. 37]. Recipe and amount are **OPEN** |
 | Polymer | 94.5% | *Calculated* by difference. Sulfur and sodium left in the yarn are neglected (**ASSUMED**) |
 | **Functional unit** | **1,000 kg of yarn on bobbins at the plant gate, at 4.5% water** | Bobbin not included |
@@ -37,11 +40,12 @@ source. Tonnes are metric. PPTA is poly(p-phenylene terephthalamide).
 
 | | **Para-aramid yarn** | Gel-spun polyethylene yarn |
 | --- | --- | --- |
-| Largest scale we could source | 40,000 t/a of yarn permitted at one site [1, p. 34] | 3,200 t/a planned at one site for the end of 2002 [6]. Later output **OPEN** |
+| Capacity reported as existing | 15,310 t/a at Kolon, South Korea, on completion of its expansion in December 2023 [8, ¶2]. The new lines were still in test runs [8, ¶3] | 2,400 t/a at Nippon Dyneema, Japan, before its 2011 expansion: *calculated* as 3,200 − 800 [17, p. 1] |
+| Capacity permitted or planned | 40,000 t/a of yarn requested in the permit for one site [1, p. 34]. How much is built is **OPEN** | 3,200 t/a at Nippon Dyneema, planned from December 2011 [17, p. 1] |
 | Solvent per kg of polymer | 4.2 kg of sulfuric acid, *calculated* from [2, 6:37–40] | 9.0 kg of decalin, *calculated* from 1,112 and 123 kg/h [5, 9:10–13] |
 | Solvent recovery | Three evaporation steps, then oleum [4, 2:29–43] | Condensed from nitrogen, over 99% recycled [5, 10:26–27] |
 | Plant energy | Site totals for 2019 [1, p. 64] | **OPEN** |
-| Effluent data | Site permit and yearly report [1, 7] | **OPEN** |
+| Effluent data | Site permit [1, pp. 47–53] and yearly report [7, p. 56] | **OPEN** |
 | Polymer in the library | Missing | Missing. `polyethylene-1` makes ordinary high-density polyethylene |
 | Decision | **Reference** | Second choice |
 
@@ -50,18 +54,39 @@ source. Tonnes are metric. PPTA is poly(p-phenylene terephthalamide).
 found is documented like this. That process has a good patent flowsheet and deserves its own brief once plant energy is
 found.
 
+### Polyethylene fibre: what existed and what was planned
+
+| Producer and site | Existing when reported | Planned expansion |
+| --- | --- | --- |
+| DSM, Heerlen, the Netherlands | 1,500 t/a in February 2001 [16, ¶4] | 2,600 t/a with a fourth line [16, ¶4]; then 3,200 t/a by the end of 2002 with a fifth line of 600 t/a [6, ¶1 and ¶4] |
+| DSM, Greenville, USA | 600–750 t/a, first yarn line, opened in May 2004 [18, ¶1] | One more unit, the company's tenth fibre line, announced in September 2006 [27, ¶1]; its size is **OPEN** |
+| Nippon Dyneema, Tsuruga, Japan | 2,400 t/a in January 2011, *calculated* [17, p. 1] | 800 t/a more from December 2011, for 3,200 t/a in total [17, p. 1] |
+
+We found no confirmation that the Heerlen and Tsuruga expansions reached the planned figures, so they are **not**
+counted as demonstrated. Current capacity and output are **OPEN**. The two totals of 3,200 t/a belong to different
+companies.
+
 ### Other fibres in this topic
 
-| Fibre | Demonstrated scale | Where it belongs |
-| --- | --- | --- |
-| Para-aramid, second producer | Kolon, South Korea: 15,310 t/a in total after the December 2023 expansion [8] | This brief |
-| Meta-aramid | About 20,000 t/a at DuPont and 7,000 t/a at Tayho, trade press, April 2019 [9] | [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353) |
-| Liquid-crystalline polyester | Kuraray, Saijo, Japan: 1,000 t/a since November 2007 [10] | [#1512](https://github.com/ChemE-as-Code/process-library/issues/1512) |
-| Copolyaramid; PBO; PBI; polyimide; PEEK and PPS fibres | **OPEN** | [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353), [#1216](https://github.com/ChemE-as-Code/process-library/issues/1216), [#1139](https://github.com/ChemE-as-Code/process-library/issues/1139), [#1151](https://github.com/ChemE-as-Code/process-library/issues/1151) |
-| Carbon fibre and its composites | Not covered here | [#990](https://github.com/ChemE-as-Code/process-library/issues/990) and the [composites brief, #892](892-carbon-fiber-composites.md) |
-| PTFE, glass, ceramic and metal fibres | Not covered here | Briefs [#986](986-ptfe-fibre.md), [#987](987-glass-fibre.md), [#988](988-ceramic-fibre.md), [#989](989-metal-fibres.md) |
+| Fibre | Demonstrated scale | Planned, or not confirmed | Where it belongs |
+| --- | --- | --- | --- |
+| Meta-aramid | About 20,000 t/a at DuPont and 7,000 t/a at Tayho, trade press, April 2019 [9, ¶4] | 12,000 t/a at Tayho [9, ¶4] | [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353) |
+| Copolyaramid | About 1,400 t/a at Teijin, Matsuyama, Japan, in June 2001: *calculated* as 2,000 − 600 [19, ¶4] | 2,000 t/a by November 2001 [19, ¶4]. Later capacity **OPEN** | [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353) |
+| Polyamide-imide | About 1,500 t/a at Kermel, Colmar, France, in 2005 [20, p. 4] | Later capacity **OPEN** | **No issue found** |
+| Polyimide | 2,000 t/a stated by Aoshen, China, in an undated company profile [21, introduction] | Evonik's plant in Austria is commercial [22, ¶1]; its tonnage is **OPEN** | [#1216](https://github.com/ChemE-as-Code/process-library/issues/1216) |
+| Polybenzimidazole (PBI) | **OPEN**. The Rock Hill plant, USA, has run since 1983, but its tonnage is not given [23, ¶1] | 50% more capacity, announced in November 2008 [23, ¶1] | **No issue found** |
+| Polyoxadiazole | 500 t/a at SvetlogorskKhimvolokno, Belarus, in March 2016 [24, ¶1] | None found | **No issue found** |
+| Polybenzoxazole (PBO) | 380 t/a at Chengdu Xinchen, China, started at the end of 2018, trade press; 200 t/a at Toyobo, Japan, in October 1998 [25, ¶1 and ¶2] | 1,000 t/a at Toyobo by 2008 [25, ¶3]. Not confirmed | **No issue found** |
+| Liquid-crystalline polyester | 1,000 t/a at Kuraray, Saijo, Japan, since November 2007 [10, ¶1] | None found | [#1512](https://github.com/ChemE-as-Code/process-library/issues/1512) |
+| PEEK, melt-spun | **OPEN**. We found polymer capacity only | **OPEN** | [#1139](https://github.com/ChemE-as-Code/process-library/issues/1139) |
+| PPS, melt-spun | **OPEN**. We found polymer capacity only | **OPEN** | [#1151](https://github.com/ChemE-as-Code/process-library/issues/1151) |
+| Cross-linked phenolic | **OPEN** | **OPEN** | **No issue found** |
+| Cross-linked melamine | **OPEN**. Start-up not confirmed | About 1,360 t/a at BASF, Enka, USA, planned for early 1996: *calculated* from 3 million lb [26, ¶2] | **No issue found** |
+| Carbon fibre and its composites | Not covered here | – | [#990](https://github.com/ChemE-as-Code/process-library/issues/990) and the [composites brief, #892](892-carbon-fiber-composites.md) |
+| PTFE, glass, ceramic and metal fibres | Not covered here | – | Briefs [#986](986-ptfe-fibre.md), [#987](987-glass-fibre.md), [#988](988-ceramic-fibre.md), [#989](989-metal-fibres.md) |
 
-Permitted, planned and reported capacities are not output. Actual output is **OPEN** for every fibre above.
+**Demonstrated** here means that a source reports the capacity as existing. It is not output, which is **OPEN** for
+every fibre above. Most figures are old, and the producers' own statements are unaudited.
 
 ## Boundary and feed
 
@@ -77,7 +102,7 @@ treatment is on the same site, so its ethanol demand is given [below](#effluent-
 [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353), with its diamine under
 [#1505](https://github.com/ChemE-as-Code/process-library/issues/1505). What a spinner needs to know:
 
-- Inherent viscosity of 5.6 dL/g for the reference yarn [2, Table III], and at least 4.0 [2, claim 1].
+- Inherent viscosity of 5.6 for the reference yarn [2, Table III, cols. 11–12], and at least 4.0 [2, 1:56–57].
 - It carries 0.20% of N-methyl-2-pyrrolidone (NMP) on average and 0.5% at most [1, p. 42].
 - Its water content is **OPEN**. We take it as dry (**ASSUMED**), and test 0.5% below.
 
@@ -88,21 +113,23 @@ treatment is on the same site, so its ethanol demand is given [below](#effluent-
 | Polymer handling | Air blows the powder into silos; filters catch dust [1, p. 36] | Air flow **OPEN** |
 | Acid make-up | 96% acid and oleum are mixed to about 100% [4, 2:6–7] | Oleum with 30% free SO₃ (**ASSUMED**), the permit's maximum [1, p. 15] |
 | Dope | Polymer dissolves in the acid | 19.4% polymer in 100.1% acid [2, 6:37–40] |
-| Spinning | Dope passes through a spinneret and an air gap | 70–80 °C [2, 6:43], 6.35 mm gap and 686 m/min [2, Table III] |
-| Coagulation | Cold, dilute acid sets the filaments | 0–5 °C, 0–4% acid [2, 6:46–48]. About 100 kg of liquid per kg of yarn [2, Table III] |
+| Spinning | Dope passes through a spinneret and an air gap | 70–80 °C [2, 6:43], 6.35 mm gap and 686 m/min [2, Table III, Example XI, cols. 11–12] |
+| Coagulation | Cold, dilute acid sets the filaments | 0–5 °C, 0–4% acid [2, 6:46–48]. 102 kg of liquid per kg of polymer [2, Table III, Example XI, cols. 11–12] |
 | Washing | Water removes the acid, preferably in counter-current [4, 2:2–3] | Leaves at 10–15% acid [4, 1:15–17] |
 | Neutralising | Caustic soda removes the last acid, then a second wash follows [1, p. 37] | 0.8% caustic soda in a related patent [11, 8:36–38] |
 | Drying, finish | Steam-heated rolls dry the yarn | Saturated steam at 160 °C [12, 5:46–47] |
-| Winding | Yarn on bobbins | 6.9 kg/h per thread line (*calculated*) |
+| Winding | Yarn on bobbins | 6.9 kg/h per thread line (*calculated* below) |
 | Acid recovery 1 | Vapour recompression, 10–15% to 20–25% acid | [4, 2:42–45] |
 | Acid recovery 2 | Triple-effect evaporator to 55–65%, then one stage to 78% | [4, 2:58–62] |
 | Acid recovery 3 | 78% to about 85%, then to 96%. Peroxide destroys organics | [4, 3:7–26] |
 
-Thread line output is 1,500 / 9,000 × 686 = 114 g/min. At 8,000 h/a (**ASSUMED**) that is 55 t/a, so a 10,000 t/a plant
-would run about 180 lines.
+Thread line output is 1,500 g / 9,000 m × 686 m/min = 114 g/min [2, Table III, Example XI]. At 8,000 h/a (**ASSUMED**)
+that is 55 t/a. An illustrative plant of 10,000 t/a (**ASSUMED**, not a real or proposed plant) would run about 180
+lines (*calculated*).
 
-**The coagulation liquid must be recirculated.** About 100 kg per kg of yarn passes the bath, but the wash acid leaving
-the process is only about 33 kg/kg (*calculated* below).
+**The coagulation liquid must be recirculated.** About 100 kg per kg of polymer passes the bath
+[2, Table III, Example XI, cols. 11–12], but the wash acid leaving
+the process is only about 33 kg per kg of yarn (*calculated* below).
 
 ## Material balance
 
@@ -113,20 +140,21 @@ All values are *calculated* per 1,000 kg of yarn, from unrounded numbers.
 | Item | Value | Basis |
 | --- | ---: | --- |
 | Waste yarn | 30 kg | **ASSUMED**, taken as dry polymer. The producer reports waste only for all its sites together [7, p. 55] |
-| Dope solvent | 100% acid | Rounded from 100.1% (**ASSUMED**) |
-| Wash acid | 12% | Value within the 10–15% range [4, 1:17 and Fig. 2] |
-| Recycled and surplus acid | 96% | Preferred value [4, 2:7–12]. The plant ships surplus acid at 78% and 96% [1, p. 36] |
+| Dope solvent | 100% acid | Rounded (**ASSUMED**) from 100.1% [2, 6:39–40] |
+| Wash acid | 12% | Chosen (**ASSUMED**) from the 10–15% range [4, 1:15–17]; also the feed in [4, Fig. 2] |
+| Recycled and surplus acid | 96% | Preferred value [4, 2:7–12], taken for both streams (**ASSUMED**). The plant ships surplus acid at 78% and 96% [1, p. 36] |
 | Acid lost to neutralising | 58.6 kg | From permit limits, see below. **An upper estimate** |
 | Water on yarn entering the dryer | 1 kg per kg of fibre | **ASSUMED** |
-| Sulfate effluent | 11.9 t | 60 m³/h × 8,760 h / 44,200 t. Upper estimate from the treatment capacity [1, p. 52] |
+| Sulfate effluent | 11.9 t | 60 m³/h [1, p. 52] × 8,760 h / 44,200 t, at 1 t/m³ (**ASSUMED**). Upper estimate |
 
 The divisor of 44,200 t/a is the permitted 40,000 t of yarn plus 4,200 t of sliver from the site's second spinning
 process [1, p. 34]. Both send acid effluent to the same treatment [1, pp. 47–48].
 
 ### Polymer and acid
 
-1. Polymer in yarn: 1,000 − 45 − 10 = **945 kg**. With 30 kg of waste and 0.2% NMP: 975 / 0.998 = **976.95 kg** of feed.
-2. Acid in the dope: 976.95 × 80.6 / 19.4 = **4,058.9 kg**.
+1. Polymer in yarn: 1,000 − 45 − 10 = **945 kg**. With 30 kg of waste and 0.2% NMP [1, p. 42]:
+   975 / 0.998 = **976.95 kg** of feed.
+2. Acid in the dope: 976.95 × 80.6 / 19.4 = **4,058.9 kg**, from the 19.4% dope [2, 6:37–40].
 3. Acid to recovery: 4,058.9 − 58.6 = **4,000.3 kg**, or 98.6% of the acid used.
 4. The 96% acid brings water: 0.04 kg/kg. SO₃ needed to bind it: 0.04 × 80.06 / 18.015 = 0.1778 kg/kg.
    At 30% free SO₃ that is 0.5925 kg of oleum per kg of 96% acid.
@@ -174,28 +202,31 @@ condensate returns as wash water [4, 2:23–25].
 
 ### Checks
 
-**Surplus acid: plausible, at the top of the range.** At 44,200 t/a our balance gives 71,500 t/a of surplus. The permit
-allows at most six trucks a day [1, p. 36], or 2,190 a year, so each would carry 33 t. That is a heavy load. The plant
-probably makes less yarn than permitted, uses less oleum per tonne, or both.
+**Surplus acid: plausible, at the top of the range.** At 44,200 t/a our balance gives 71,500 t/a of surplus. The
+permit allows at most six trucks a day [1, p. 36], or 2,190 over 365 days (**ASSUMED**), so each would carry 33 t
+(*calculated*). That is a heavy load. The plant probably makes less yarn than permitted, uses less oleum per tonne, or
+both.
 
 **Sulfate in the effluent: plausible.** The balance gives 4.8 g/L before treatment, against 0.35 g/L after it
 [1, p. 52].
 
-**Discharge: below the limit.** Emmen reported 258 t of sulfate to water in 2019 [7, p. 56]. The limit used above equals
-315 t/a.
+**Discharge: below the limit.** Emmen reported 258 t of sulfate to water in 2019 [7, p. 56]. The limit used above,
+36 kg/h [1, p. 53], equals 315 t/a (*calculated*).
 
 ### Sensitivity
 
-| Change from the reference | Polymer, kg | Oleum, kg | Surplus acid, kg |
-| --- | ---: | ---: | ---: |
-| **Reference** | **977** | **1,510** | **1,618** |
-| No waste yarn | 947 | 1,464 | 1,567 |
-| 100 kg of waste yarn | 1,047 | 1,619 | 1,739 |
-| Oleum with 20% free SO₃ | 977 | 1,910 | 2,018 |
-| Dope with 20% polymer | 977 | 1,454 | 1,556 |
-| Polymer with 0.5% water | 977 (dry) | 1,554 | 1,667 |
-| 10 kg of acid neutralised instead of 58.6 | 977 | 1,510 | 1,669 |
-| Surplus shipped at 78% | 977 | 1,510 | 1,992 |
+Every changed input below is **ASSUMED**. The last column says what guided the choice. Results are *calculated*.
+
+| Changed input (**ASSUMED**) | Polymer, kg | Oleum, kg | Surplus acid, kg | Guide for the input |
+| --- | ---: | ---: | ---: | --- |
+| **None: reference** | **977** | **1,510** | **1,618** | Inputs above |
+| No waste yarn | 947 | 1,464 | 1,567 | Lower limit |
+| 100 kg of waste yarn | 1,047 | 1,619 | 1,739 | Our own high case |
+| Oleum with 20% free SO₃ | 977 | 1,910 | 2,018 | Below the permit's 30% maximum [1, p. 15] |
+| Dope with 20% polymer | 977 | 1,454 | 1,556 | Used for a related copolymer [11, 9:29–30] |
+| Polymer with 0.5% water | 977 (dry) | 1,554 | 1,667 | Our own test value |
+| 10 kg of acid neutralised instead of 58.6 | 977 | 1,510 | 1,669 | Our own low case |
+| Surplus shipped at 78% | 977 | 1,510 | 1,992 | The plant ships both strengths [1, p. 36] |
 
 **Oleum strength matters most.** It decides how much acid circulates through the supplier rather than through the plant.
 
@@ -206,25 +237,26 @@ probably makes less yarn than permitted, uses less oleum per tonne, or both.
 The permit gives use for the whole Emmen site in 2019 [1, p. 64]. Its steam figure is printed as "300.00 ton"; we read
 it as 300,000 t (**ASSUMED**), because 300 t would not dry the yarn.
 
-| Carrier | Site, 2019 | Per kg at 44,200 t/a | Per kg at 23,000 t/a |
+| Carrier | Site, 2019 [1, p. 64] | Per kg at 44,200 t/a | Per kg at 23,000 t/a |
 | --- | ---: | ---: | ---: |
 | Electricity | 100,000 MWh | 2.3 kWh | 4.3 kWh |
 | Steam, 3 and 30 bar | 300,000 t | 6.8 kg | 13 kg |
 | Natural gas | 2.5 million Nm³ | 0.057 Nm³ | 0.11 Nm³ |
 
 The per-kg columns are *calculated*. The permit lists the 100,000 MWh without naming the carrier; we read it as
-electricity (**ASSUMED**). The lower divisor is the capacity announced in 2005 for the end of 2006 [13].
+electricity (**ASSUMED**). The lower divisor is a rounded capacity announced in April 2005 for the second half of 2006
+[13, ¶2 and ¶3]. Using it for 2019 is our illustration (**ASSUMED**).
 
 **Do not use these as yarn data yet.** Three things are mixed in:
 
-- **Output in 2019 is OPEN.** The permitted capacity dates from 2022, so the first column is a lower bound.
+- **Output in 2019 is OPEN.** The permitted capacity dates from 2022 [1, p. 34], so the first column is a lower bound.
 - **The site also makes** sliver, pulp, staple fibre and polyethylene tape [1, p. 34], and treats its own effluent.
 - **Steam appears to come from the industrial park**, which takes condensate back [1, p. 48]. How it is raised is
   **OPEN**.
 
 ### Does the process explain the steam?
 
-| Step | Water evaporated, kg per kg of yarn | Steam, kg per kg of yarn |
+| Step, acid strengths from [4, 2:42–62 and 3:7–26] | Water evaporated, kg per kg of yarn | Steam, kg per kg of yarn |
 | --- | ---: | ---: |
 | 12% to 22.5% acid, vapour recompression | 15.6 | None: runs on electricity |
 | 22.5% to 60%, three effects | 11.1 | 3.7 |
@@ -234,19 +266,20 @@ electricity (**ASSUMED**). The lower divisor is the capacity announced in 2005 f
 | Drying the yarn | 0.9 | 0.9 |
 | **Total** | **30.1** | **6.6** |
 
-This is our own estimate. It takes 1 kg of steam per kg of water in each single stage and a third of that in three
-effects (**ASSUMED**). It leaves out preheating, heat losses and the extra heat needed to separate water from strong
-acid, so it is **low**.
+This is our own estimate, *calculated* from the acid balance. Midpoints of the patent's ranges, 22.5% and 60%, are
+**ASSUMED**. That a fired heater drives the last step is read from the plant's two furnaces [1, p. 38]. The estimate
+takes 1 kg of steam per kg of water in each single stage and a third of that in three effects (**ASSUMED**). It leaves
+out preheating, heat losses and the extra heat needed to separate water from strong acid, so it is **low**.
 
 **Result: 6.6 kg/kg agrees with the site's lower bound of 6.8 kg/kg.** It supports reading the permit figure as
-300,000 t. It also shows where the heat goes: more than 80% is acid recovery, not spinning. The match does not prove the
-yarn value, since other products use steam as well.
+300,000 t. It also shows where the heat goes: 5.7 of the 6.6 kg, or 86%, is acid recovery, not spinning. The match
+does not prove the yarn value, since other products use steam as well.
 
 **Electricity by step is OPEN.** Vapour recompression, chilling the coagulation bath to 0–5 °C, pumping and air handling
 are the likely large users.
 
 **Footprint, for comparison only.** The producer declares 8.7 kg CO₂e per kg of average yarn, from cradle to factory
-gate and with polymer included [14]. It gives no split, so it cannot check the energy above.
+gate and with polymer included [14, p. 1]. It gives no split, so it cannot check the energy above.
 
 ## Effluent treatment
 
@@ -261,8 +294,8 @@ This brief changes none of these files.
 | Interface | Use |
 | --- | --- |
 | PPTA polymer | **Missing**, see [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353) |
-| `sulfuric-acid-1` | Makes 98.5% acid, **not oleum**. Could supply the acid part of the oleum |
-| Oleum | The open entry `oleum-32-from-so3-and-sulfuric-acid` has 32% free SO₃, close to our 30%. A plant that makes oleum is **missing** |
+| `sulfuric-acid-1` | Makes 98.5% acid ([process.yaml](https://github.com/ChemE-as-Code/process-library/blob/main/processes/sulfuric-acid-1/process.yaml), title), **not oleum**. Could supply the acid part of the oleum |
+| Oleum | The open entry `oleum-32-from-so3-and-sulfuric-acid` in `lci/open/chemicals-feeds-c2.yaml` has 32% free SO₃, close to our 30%. A plant that makes oleum is **missing** |
 | `chlor-alkali-1`, `hydrogen-peroxide-1` | Caustic soda and peroxide |
 | `ethanol-1` or `bioethanol-1` | Ethanol for sulfate removal |
 | `demineralised-water-1` | Wash water, if that quality is needed. The required quality is **OPEN** |
@@ -278,14 +311,15 @@ that says what happens to it. Follow the [system model](../system-model.md).
 - **Hot, strong acid and oleum.** The permit allows up to 323 t of oleum on site [1, p. 15]. Oleum releases SO₃ fume,
   which is scrubbed with 100% acid [1, p. 36]. The site falls under the Dutch major-accident rules, lower tier
   [1, p. 27].
-- **Acid mist.** The EU limit at work is 0.05 mg/m³ over eight hours for the thoracic fraction [15]. Workplace levels
+- **Acid mist.** The EU limit at work is 0.05 mg/m³ over eight hours for the thoracic fraction
+  [15, entry 7664-93-9 and note i]. Workplace levels
   are **OPEN**. In stack gas, the truck-loading scrubber exceeded the 3 mg/Nm³ limit for sulfuric acid [1, p. 36].
 - **Incompatible chemicals.** Acid, caustic soda and peroxide are stored on one site and react with heat if mixed
   [1, p. 63].
 - **NMP.** It arrives with the polymer and is listed as a substance of very high concern [1, p. 42]. The EU limit at
-  work is 40 mg/m³ over eight hours [15].
+  work is 40 mg/m³ over eight hours [15, entry 872-50-4].
 - **Hydrogen sulfide** forms in the sulfate treatment and is scrubbed [1, p. 39]. The EU limit at work is 7 mg/m³ over
-  eight hours [15].
+  eight hours [15, entry 7783-06-4].
 - **Sulfate in water.** The operator of the shared treatment plant cannot reach a target of 100 mg/L by itself, and the
   permit orders a study to cut the load [1, p. 53].
 - **Respirable fibre dust** from cutting and pulping, and fast rolls and winders, are **not assessed**.
@@ -302,7 +336,8 @@ that says what happens to it. Follow the [system model](../system-model.md).
 6. Water on the yarn before drying, and the finish recipe and amount.
 7. Electricity for vapour recompression and chilling.
 8. A PPTA polymer data set, including water content.
-9. Whether the final permit changed any value of the draft we read.
+9. Whether the final permit changed any value of the draft we read, and how much of the 40,000 t/a is built.
+10. Present capacity of the polyethylene fibre plants, and the scales marked **OPEN** in the fibre table.
 
 **Next deliverable.** Settle the polymer in [#1353](https://github.com/ChemE-as-Code/process-library/issues/1353) first.
 Then start one process folder for spinning and acid recovery, with a rigorous acid evaporation model in place of the
@@ -332,6 +367,18 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 | 13 | European Rubber Journal, [Teijin to expand Twaron capacity again](https://www.european-rubber-journal.com/article/2089122/teijin-to-expand-twaron-capacity-again), 2005. Trade press | Earlier capacity | Publisher copyright, facts only |
 | 14 | Teijin Aramid, [Twaron eco-datasheet](https://www.teijinaramid.com/sites/default/files/2024-02/Twaron_Eco-datasheet_Update_FEB2024.pdf), February 2024 | Footprint | Reproduction needs the company's consent. One figure cited, none used in a calculation |
 | 15 | [Directive 2009/161/EU](https://www.legislation.gov.uk/eudr/2009/161/annex), Annex | Exposure limits | EU law, reuse under Decision 2011/833/EU |
+| 16 | [DSM builds fourth Dyneema production line](https://www.chemeurope.com/en/news/1210/dsm-builds-fourth-dyneema-production-line-in-the-netherlands-and-second-dyneema-ud-production-line-in-the-usa.html), chemeurope.com, 8 February 2001 | Existing and planned polyethylene fibre capacity | Publisher copyright, facts only |
+| 17 | Toyobo, [Expansion plan of Dyneema at Nippon Dyneema](https://www.toyobo-global.com/news/pdf/2011/06/press12012011.pdf), 11 January 2011 | Existing and planned polyethylene fibre capacity | Company copyright, facts only |
+| 18 | [DSM Dyneema opens new production line in U.S.](https://www.chemeurope.com/en/news/37692/dsm-dyneema-opens-new-production-line-in-u-s.html), chemeurope.com, 18 May 2004 | Existing polyethylene fibre capacity | Publisher copyright, facts only |
+| 19 | [Teijin to boost production of para-linked aramid fibers](https://www.chemeurope.com/en/news/3566/teijin-to-boost-production-of-para-linked-aramid-fibers-to-secure-more-than-half-the-world-market.html), chemeurope.com, 20 June 2001 | Copolyaramid scale | Publisher copyright, facts only |
+| 20 | Société Chimique de France, [history of Kermel fibre](https://new.societechimiquedefrance.fr/wp-content/uploads/2021/05/b_5_500_000.vfx2_sav.pdf), in French | Polyamide-imide scale | No open licence found, facts only |
+| 21 | Jiangsu Aoshen Hi-Tech Materials, [company profile](https://www.chinaaseantrade.com/index.php?homepage=a2101051020036), undated, on a trade portal | Polyimide scale | Company copyright, facts only |
+| 22 | Evonik, [new production facility for P84 fibers](https://publications.evonik.com/en/media/press-releases/corporate/evonik-opens-new-production-facility-for-p84-fibers-106545.html), 17 June 2010 | Polyimide plant | Company copyright, facts only |
+| 23 | WBTV, [PBI Performance Products in Rock Hill expanding](https://www.wbtv.com/story/9371015/pbi-performance-products-in-rock-hill-expanding/), state press release of 18 November 2008 | PBI plant | Publisher copyright, facts only |
+| 24 | Belchemoil, [article on Arselon](https://belchemoil.by/news/staryj-sajt/takoj-udivitelnyj-arselon), 31 March 2016, in Russian. Trade press | Polyoxadiazole scale | Publisher copyright, facts only |
+| 25 | Polymer.cn, [PBO fibre starts production in China](http://www.polymer.cn/polymernews/2019-3-15/_20190315130522505.htm), 15 March 2019, in Chinese. Trade press | PBO scale | Publisher copyright, facts only |
+| 26 | WWD, [Swatches](https://wwd.com/fashion-news/textiles/swatches-hot-stuff-a-regal-deal-1157536/), 14 June 1994. Trade press | Melamine fibre plan | Publisher copyright, facts only |
+| 27 | DSM, [additional production capacity for Dyneema](https://www.pressreleasefinder.com/Dyneema/DYNPR072/en/), 27 September 2006 | Planned polyethylene fibre capacity | Company copyright, facts only |
 
 **Set aside, no values used:**
 
