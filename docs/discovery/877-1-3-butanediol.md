@@ -6,7 +6,7 @@ Unreviewed discovery brief. No process ID, tier or maturity is claimed.
 
 **Recommendation: model racemic 1,3-butanediol by aldol addition of acetaldehyde, thermal cracking of the cyclic
 trimer, and hydrogenation over Raney nickel.** The library already makes the acetaldehyde, and one Daicel patent
-example gives stream compositions from the aldol reactor to the hydrogenated crude [1, Example 1].
+example gives stream compositions from the aldol reactor to the hydrogenated crude [1, 10:17–11:18 and Table 1, 12:1–34].
 
 - That example needs about **1,700 kg acetaldehyde and 42 kg hydrogen per tonne**, with an **ASSUMED** 98 %
   acetaldehyde recovery. The theoretical minimum is 978 kg and 22 kg.
@@ -18,7 +18,7 @@ example gives stream compositions from the aldol reactor to the hydrogenated cru
 
 These are laboratory results, not plant data. **ASSUMED** marks our own choices, *Calculated* marks arithmetic on this
 page, and **OPEN** marks what we could not source. Numbers in brackets point to the [sources](#sources). "10:18" means
-column 10, line 18.
+column 10, line 18 of a US patent.
 
 ## Which butanediol
 
@@ -55,10 +55,10 @@ The allyl alcohol route to 1,4-butanediol is covered by the
 
 | Route | What the sources show | Decision |
 |---|---|---|
-| **Acetaldehyde aldol addition and hydrogenation** | Daicel states that this is the industrial route [1, 1:52–53]. Oxea also calls it conventional [8, Background], as does the US EPA [6] | **Reference** |
-| Sugar fermentation with engineered *E. coli* | Genomatica made more than 1,500 t in total through 2019 [6]. Yield, titre and annual capacity: **OPEN** | Variant; pure R product |
-| Hydration of 1,3-butylene oxide | Not completed as an industrial process [1, 1:45–47] | Not selected |
-| Propylene and formaldehyde (Prins) | Low yield [1, 1:48–49] | Not selected |
+| **Acetaldehyde aldol addition and hydrogenation** | Daicel states that this is the industrial route [1, 1:57–59]. Oxea also calls it conventional [8, 1:17–21], as does the US EPA [6] | **Reference** |
+| Sugar fermentation with engineered *E. coli* | Genomatica made "more than 1,500 tons" in total through 2019 [6]. The unit is as EPA prints it; the page does not say whether these are US short tons or metric tons, so it is not converted. Yield, titre and annual capacity: **OPEN** | Variant; pure R product |
+| Hydration of 1,3-butylene oxide | Not completed as an industrial process [1, 1:47–48 and 1:52–54] | Not selected |
+| Propylene and formaldehyde (Prins) | Low yield [1, 1:49–51 and 1:55–57] | Not selected |
 
 **Commercial evidence for the product.** Daicel makes it at Ohtake and Aboshi, and a new Aboshi plant started in
 August 2022 [7, p. 51]. A Daicel briefing of August 2026 estimates its own share of the world market at 29 % in 2025
@@ -79,38 +79,44 @@ plants and this route rests on the general statements in the patents. Plant capa
 | Side reaction | C₄H₈O₂ → C₄H₆O (crotonaldehyde) + H₂O; then C₄H₆O + 2 H₂ → C₄H₉OH (1-butanol) |
 
 **Aldoxane is the key.** The aldol product is mainly this trimer. Hydrogenating it directly turns one acetaldehyde in
-three into ethanol [1, 1:66–2:8]. Cracking it first returns that acetaldehyde to the aldol reactor.
+three into ethanol [1, 1:66–2:7]. Cracking it first returns that acetaldehyde to the aldol reactor.
 
 ## Process steps
 
-Conditions are from Daicel's Example 1 [1, 10:18–11:18] unless another source is given.
+Conditions are from Daicel's Example 1 [1, 10:17–11:18]. Each step gives the lines, and names any other source.
 
 1. **Aldol reaction.** 500 g of a 90/10 mixture of acetaldehyde and water is cooled to 15–20 °C. Then 10 g of 0.5 %
-   caustic soda is added dropwise, and the mixture is held at 20 °C for 7 h. The general range is 10–30 °C
-   [1, 5:2–3]. Pressure is **OPEN**.
-2. **Hold before neutralisation.** The mixture stands for 2 h before any acid is added. The patent gives no temperature for
-   this hold: **OPEN**. Aldol and dehydration reactions can continue here, so the crude analysis reflects about 9 h
-   before neutralisation, not 7 h.
-3. **Neutralisation and second hold.** Dilute acetic acid to pH 6.2, then another 2 h standing. The strength and amount
-   of the acid are **OPEN**. Mineral acid is avoided because it attacks the equipment [1, 5:4–8]. The crude analysis is
-   taken after this step.
-4. **Trimer cracking.** 80 °C, 760 Torr, 86 min in a continuous flash evaporator. The distillate is 46.5 % of the feed.
-5. **Acetaldehyde recovery.** A column with 20–30 plates and a reflux ratio of 0.5–2.0 [1, column 6]. A side draw and
-   decanter take out crotonaldehyde. Refined acetaldehyde, with less than 0.1 % crotonaldehyde, goes back to step 1.
-6. **Hydrogenation.** Raney nickel at 15 % of the liquid, 120 °C, 80 kg/cm², 30 min, batch. A continuous version ran at
-   135 °C, 140 atm and 80 min in a suspended-catalyst bubble column [2, Example 3-1]. The feed is slightly acidified
-   there to protect the catalyst.
-7. **Catalyst filtration and alcohol removal.** Ethanol and butanol go overhead. A later patent first raises the pH to
-   11 with caustic soda [2, Example 4-1]. Column conditions for this step: **OPEN**.
-8. **Water removal.** Below 100 Torr, preferably 20–60 Torr, with fresh water fed at the top to carry out odorous
-   impurities [1, 9:21–25 and 9:45–48].
-9. **Salt removal.** Thin-film evaporator. About 5 % of the feed leaves with the salts [3, Example 1].
-10. **Heavy-ends column.** 150 °C at the bottom, 20 Torr at the top, 20 plates [2, Example 4-1].
-11. **Light-ends column.** 115 °C at the bottom, 15 Torr at the top, reflux ratio 1.5 [2, Example 2-1]. The product
-    leaves at the bottom in [3, Example 1].
+   caustic soda is added dropwise, and the mixture is held at 20 °C for 7 h
+   [1, 10:19–30]. The general range is 10–30 °C [1, 5:1–2]. Pressure is **OPEN**.
+2. **Hold before neutralisation.** The mixture stands for 2 h before any acid is added [1, 10:33–35]. The patent gives
+   no temperature for this hold: **OPEN**. Aldol and dehydration reactions can continue here, so the crude analysis
+   reflects about 9 h before neutralisation, not 7 h.
+3. **Neutralisation and second hold.** Dilute acetic acid to pH 6.2, then another 2 h standing [1, 10:34–37]. The
+   strength and amount of the acid are **OPEN**. Mineral acid is avoided because it attacks the equipment [1, 5:3–7].
+   The crude analysis is taken after this step [1, 10:38–44].
+4. **Trimer cracking.** 80 °C, 760 Torr, 86 min in a continuous flash evaporator [1, 10:38–49; pressure from Table 1,
+   12:8]. The distillate is 46.5 % of the feed [1, 10:49–51].
+5. **Acetaldehyde recovery.** A column with 20–30 plates [1, 6:29–31] and a reflux ratio of 0.5–2.0 [1, 6:54–56].
+   Example 1 ran at ordinary pressure, about 20 °C at the top and 100 °C at the bottom [1, 10:58–67]. A side draw and
+   decanter take out crotonaldehyde [1, 6:3–11]. Refined acetaldehyde, with less than 0.1 % crotonaldehyde, goes back
+   to step 1 [1, 10:67–11:3].
+6. **Hydrogenation.** Raney nickel at 15 % of the liquid, 120 °C, 80 kg/cm², 30 min, batch [1, 11:4–9]. A continuous
+   version ran at 135 °C, 140 atm and 80 min in a suspended-catalyst bubble column [2, 29:43–57]. The feed is slightly
+   acidified there [2, 29:39–42] to protect the catalyst [2, 17:11–15].
+7. **Catalyst filtration and alcohol removal.** Ethanol and butanol go overhead [1, 11:10–11]. A later patent first
+   raises the pH to 11 with caustic soda [2, 31:38–41]. Column conditions for the Example 1 crude: **OPEN**. A crude
+   with much more butanol was distilled at ambient pressure, 120 °C at the bottom and a reflux ratio of 3 [2, 35:32–43].
+8. **Water removal.** Below 100 Torr, preferably 20–60 Torr [1, 9:44–46], with fresh water fed at the top to carry out
+   odorous impurities [1, 9:21–28].
+9. **Salt removal.** Thin-film evaporator [3, 3:65–66]. About 5 % of the feed volume leaves with the salts [3, 7:41–47].
+10. **Heavy-ends column.** 150 °C at the bottom, 20 Torr at the top, 20 plates [2, 31:46–52].
+11. **Light-ends column.** 115 °C at the bottom, 15 Torr at the top, reflux ratio 1.5 [2, 28:25–33]. The product
+    leaves at the bottom in [3, 8:2–6].
 
-**Optional odour treatment.** After the heavy-ends column, 0.2 % caustic soda at 120 °C for 20 min, then a second
-thin-film evaporator [3, Example 1]. Activated carbon is another option [8]. Neither is in the balance.
+**Optional odour treatment.** After the heavy-ends column, 0.2 % caustic soda at 120 °C with a retention time of 20 [3,
+7:56–61], then a second thin-film evaporator [3, 7:62–8:1 and 4:1–2]. The example prints no unit for the 20; minutes is
+our reading, from the general range of 5–120 minutes [3, 4:44–45]. Activated carbon is another option [8, 2:33–36].
+Neither is in the balance.
 
 ## Screening balance per tonne
 
@@ -124,15 +130,15 @@ ethanol.
 
 | Quantity | Value | Status |
 |---|---:|---|
-| Aldol crude: acetaldehyde / aldoxane / water / crotonaldehyde / other | 24.88 / 63.74 / 10.46 / 0.30 / 0.62 % | [1, Table 1, Example 1] |
-| Cracker bottoms: aldoxane / paraldol / water / crotonaldehyde / other | 54.50 / 31.35 / 10.56 / 1.63 / 1.95 % | As above |
-| Hydrogenated crude: diol / ethanol / water / butanol / heavies / other | 71.14 / 14.00 / 11.42 / 1.63 / 1.62 / 0.19 % | As above |
-| Distillation yield of odourless product | 76.6 % | [1, 11:16–17] |
+| Aldol crude: acetaldehyde / aldoxane / water / crotonaldehyde / other | 24.88 / 63.74 / 10.46 / 0.30 / 0.62 % | [1, 10:40–44 and Table 1, 12:14–20] |
+| Cracker bottoms: aldoxane / paraldol / water / crotonaldehyde / other | 54.50 / 31.35 / 10.56 / 1.63 / 1.95 % | [1, 10:52–57 and Table 1, 12:21–27] |
+| Hydrogenated crude: diol / ethanol / water / butanol / heavies / other | 71.14 / 14.00 / 11.42 / 1.63 / 1.62 / 0.19 % | [1, Table 1, 12:28–33] |
+| Distillation yield of odourless product | 76.6 % | [1, 11:14–16] |
 | Meaning of that yield | Diol in product per diol in the hydrogenated crude | **ASSUMED**; the patent does not define it or say whether it is assay-corrected |
-| Crotonaldehyde in the cracker distillate | 3.6 % of the acetaldehyde | **ASSUMED**, from the unrefined recycle of Comparative Example 1 [1, Table 1] |
+| Crotonaldehyde in the cracker distillate | 3.6 % of the acetaldehyde | **ASSUMED**, from the unrefined recycle of Comparative Example 1 [1, Table 1, 12:12–13] |
 | Acetaldehyde recovered from the distillate | 98 % | **ASSUMED**; about 85 % in the [laboratory](#laboratory-acetaldehyde-recovery) (*Calculated*) |
-| Aldol charge: acetaldehyde / water / 0.5 % caustic soda solution | 450 / 50 / 10 g | [1, Example 1] |
-| Water in the recycled acetaldehyde | 10 % | **ASSUMED** equal to the fresh charge. Table 1 gives 12 % for Example 2, which used recovered acetaldehyde |
+| Aldol charge: acetaldehyde / water / 0.5 % caustic soda solution | 450 / 50 / 10 g | [1, 10:19–28] |
+| Water in the recycled acetaldehyde | 10 % | **ASSUMED** equal to the fresh charge. Table 1 gives 12 % for Example 2, which used recovered acetaldehyde [1, 11:24–29 and 12:12] |
 
 ### How the numbers follow
 
@@ -177,8 +183,8 @@ aldol step.
 - Dilution water of the acetic acid and the extra acid to reach pH 6.2: **OPEN**. The table has only the 0.50 kg that
   neutralises the 0.33 kg of caustic soda in the solution.
 - Wash water in the water column: about 232 kg in and out (*Calculated*), at 15 parts per 100 parts of feed
-  [3, Example 1].
-- Hydrogen in excess. The patent charges 6 parts per 100 parts of acetaldols [2, Example 3-1], about 92 kg here. Recycle
+  [3, 7:36–38].
+- Hydrogen in excess. The patent charges 6 parts per 100 parts of acetaldols [2, 29:51–53], about 92 kg here. Recycle
   and purge are **OPEN**.
 - Raney nickel make-up: **OPEN**.
 
@@ -230,13 +236,13 @@ The patent states no selectivity. These values are *Calculated* from its analyse
 | Whole process, with recycle | 1,3-Butanediol formed per fresh acetaldehyde | 75.2 % |
 | | 1,3-Butanediol in the product per fresh acetaldehyde (977.6 / 1,697.9) | 57.6 % |
 
-The aldol values assume that the crude analysis is complete, although its water does not match the charge. The whole-process
-values also depend on the assumed 98 % recovery. Selectivity in a continuous plant, and its change with conversion,
-temperature and catalyst age: **OPEN**.
+The aldol values assume that the crude analysis is complete, although its water does not match the charge. The
+whole-process values also depend on the assumed 98 % recovery. Selectivity in a continuous plant, and its change with
+conversion, temperature and catalyst age: **OPEN**.
 
 ### Laboratory acetaldehyde recovery
 
-Example 1 collects 192 g of refined acetaldehyde. All steps are *Calculated*.
+Example 1 collects 192 g of refined acetaldehyde [1, 10:67–11:1]. All steps are *Calculated*.
 
 | Step | Calculation | Result |
 |---|---|---:|
@@ -271,19 +277,19 @@ One input is changed at a time. All results are *Calculated*.
 | Case | Acetaldehyde, kg | Hydrogen, kg | Ethanol, kg |
 |---|---:|---:|---:|
 | **Reference** | **1,698** | **42** | **257** |
-| Distillation yield 65.0 % [1, Example 3] | 2,001 | 50 | 303 |
-| Distillation yield 90 % [2, Example 4-1] | 1,445 | 36 | 219 |
+| Distillation yield 65.0 % [1, 11:51–58] | 2,001 | 50 | 303 |
+| Distillation yield 90 % [2, 31:54–55] | 1,445 | 36 | 219 |
 | Acetaldehyde recovery 85 %, the laboratory value | 1,871 | 42 | 257 |
 | Acetaldehyde recovery 99.5 % (**ASSUMED**) | 1,678 | 42 | 257 |
 | Aldol step matched on total mass instead of acetaldehyde | 1,652 | 42 | 257 |
 | Crotonaldehyde 1 % of the acetaldehyde (**ASSUMED**) | 1,656 | 42 | 257 |
 
-The 90 % figure is the recovery of a 99.2 % distillate from the heavy-ends column. That example has no light-ends column, so it is
-an optimistic limit. Its hydrogenated crude is also better: 85 % diol and 8 % ethanol, or about 94 kg of ethanol per
-tonne of diol formed, against 197 kg in the reference.
+The 90 % figure is the recovery of a 99.2 % distillate from the heavy-ends column [2, 31:46–55]. That example has no
+light-ends column, so it is an optimistic limit. Its hydrogenated crude is also better: 85 % diol and 8 % ethanol [2,
+31:33–36], or about 94 kg of ethanol per tonne of diol formed, against 197 kg in the reference.
 
 **More complete cracking means less ethanol.** The table applies the reactions above to four measured cracker bottoms
-[1, Tables 1 and 2].
+[1, Table 1, 12:6–27, and Table 2, 12:57–65].
 
 | Cracking conditions | Aldoxane / paraldol in bottoms, % | Ethanol per tonne of diol formed, kg |
 |---|---:|---:|
@@ -292,20 +298,25 @@ tonne of diol formed, against 197 kg in the reference.
 | Example 5: 85 °C, 760 Torr, 60 min | 34.8 / 41.7 | 183 |
 | Example 4: 85 °C, 470 Torr, 60 min | 13.4 / 63.7 | 63 |
 
-- The measured crudes hold less ethanol than the reactions predict. Some aldoxane probably cracks during hydrogenation.
-- Harder cracking may cost quality. The distillation yield fell to 65.0 % when the cracker ran at 85 °C [1, Example 3].
+- **The measured crudes hold less ethanol than the reactions predict; the cause is OPEN.** The patent gives no
+  explanation. For Example 1 the reactions give 341 kg of ethanol and 1,241 kg of diol per tonne of product; the measured
+  crude gives 257 kg and 1,306 kg (*Calculated*). Cracking of aldoxane during hydrogenation would not by itself explain
+  this: the acetaldehyde it releases also gives one ethanol per aldoxane when hydrogenated. Telling a further reaction,
+  a loss of acetaldehyde and an analytical error apart needs data that the patent does not report.
+- Harder cracking may cost quality. The distillation yield fell to 65.0 % when the cracker ran at 85 °C [1, 11:51–58].
 - Little water makes the bottoms too viscous or lets them crystallise, so about 20 % water is preferred
-  [1, Table 2 and column 7].
+  [1, 7:42–58 and Table 2, 12:62–66].
 
 **The patent is not fully consistent.** Its text gives 200 and 280 parts of alcohols per 1,000 parts of diol for
-Examples 1 and 2. Its table gives 220 and 186 (*Calculated*). This brief uses the table.
+Examples 1 and 2 [1, 11:16–18 and 11:32–33]. Its table [1, 12:28–33] gives 220 and 186 (*Calculated*). This brief uses
+the table.
 
 ## By-products and wastes
 
 | Stream | kg/t | Outlet |
 |---|---:|---|
 | Ethanol, wet | 257 | Possible sale after drying; aldehyde content **OPEN** |
-| 1-Butanol | 30 | Possible sale. Daicel treats and redistils it, and also converts it to butyl acetate [2, Examples 6-1 and 6-2] |
+| 1-Butanol | 30 | Possible sale. Daicel treats and redistils it, and also converts it to butyl acetate [2, 35:44–36:17 and 36:19–40] |
 | 1,3-Butanediol in the cuts | 305 | Partly recoverable by recycling or sale as a lower grade; split **OPEN** |
 | Crotonaldehyde cut | 48 | Sale or incineration; composition **OPEN** |
 | Heavy ends | 30 | Fuel or incineration, with the salts |
@@ -327,16 +338,17 @@ mass × enthalpy of vaporisation × (1 + R), where R is the reflux ratio.
 | Duty | Evaporated, kg | Reflux ratio R | GJ/t |
 |---|---|---|---:|
 | Cracker overhead | 1,332 acetaldehyde, 178 water, 48 crotonaldehyde | 0, **ASSUMED** | 1.21 |
-| Acetaldehyde column | 1,306 acetaldehyde | 0.5–2.0 [1, column 6] | 1.15–2.29 |
+| Acetaldehyde column | 1,306 acetaldehyde | 0.5–2.0 [1, 6:54–56] | 1.15–2.29 |
 | Alcohol column | 257 ethanol, 30 butanol | 0, **ASSUMED** | 0.24 |
 | Water column | 442 water | 0, **ASSUMED** | 1.00 |
 | Salt evaporator | 1,306 diol | 0, **ASSUMED** | 0.92 |
 | Heavy-ends column | 1,306 diol | 0, **ASSUMED** | 0.92 |
-| Light-ends column | 131 diol, a 10 % cut, **ASSUMED** | 0.5–2.0, **ASSUMED**; one example uses 1.5 [2, Example 2-1] | 0.14–0.28 |
+| Light-ends column | 131 diol, a 10 % cut, **ASSUMED** | 0.5–2.0 [3, 5:39–40]; one example uses 1.5 [2, 28:30] | 0.14–0.28 |
 
 No source supports these simplifications. All are **ASSUMED**:
 
-- Reflux is zero where no ratio was found. Real columns need reflux, so these duties are lower limits.
+- Reflux is zero where no ratio was found for this crude. Real columns need reflux, so these duties are lower limits. For
+  the alcohol column, the ratio of 3 used on a different crude [2, 35:41–43] would add 0.7 GJ/t (*Calculated*).
 - All diol goes overhead in the salt evaporator and the heavy-ends column, and none is lost before the light-ends column.
 - Overheads are pure: water that boils with the alcohols or with the recycled acetaldehyde is left out.
 - Enthalpies of vaporisation are taken at the temperatures listed below, not at the operating temperatures and pressures.
@@ -353,8 +365,8 @@ hydrogen gas, mixing heat is zero, and the reactions for by-product heavies and 
 | C₂H₄O + H₂ → ethanol | −84.8 | 5.58 | −0.47 |
 | 2 C₂H₄O + 2 H₂ → 1-butanol + H₂O | −228.7 | 0.40 | −0.09 |
 
-The split between the aldol reactor and the hydrogenation reactor is **OPEN**. It matters for safety, because the aldol reactor must
-stay near 20 °C.
+The split between the aldol reactor and the hydrogenation reactor is **OPEN**. It matters for safety, because the aldol
+reactor must stay near 20 °C.
 
 **Property methods.** Python packages `chemicals` 1.5.2 and `thermo` 0.6.1 [10].
 
@@ -368,8 +380,8 @@ stay near 20 °C.
 
 | Input or outlet | Library entry | Check |
 |---|---|---|
-| Acetaldehyde | `acetaldehyde-1` | 99.9 wt% with only water as impurity, which is **ASSUMED** there. Crotonaldehyde leaves in a side draw. Example 1 used feed with no detectable crotonaldehyde, so a limit must be added |
-| Hydrogen | `hydrogen-1` | 99.9 mol% at 2,850 kPa(a). Above the 99.5 % that Daicel prefers [2, "Hydrogen"], but it needs compression to 80–140 bar |
+| Acetaldehyde | `acetaldehyde-1` | 99.9 wt% with only water as impurity, which is **ASSUMED** there. Crotonaldehyde leaves in a side draw. Example 1 used feed with no detectable crotonaldehyde [1, 10:24–25], so a limit must be added |
+| Hydrogen | `hydrogen-1` | 99.9 mol% at 2,850 kPa(a). Above the 99.5 % that Daicel prefers [2, 8:33–35], but it needs compression to 80–140 bar |
 | Caustic soda | `chlor-alkali-1` | 50 wt% solution; dilute to 0.5 % |
 | Acetic acid | `acetic-acid-1` | Small amount |
 | Raney nickel | None | Used by other entries but no producer in the library |
@@ -388,17 +400,19 @@ These points come from the sources. This is not a safety assessment, and no clai
 | Acetaldehyde peroxides | Forms explosive peroxides in contact with air [11] |
 | Runaway reaction | May polymerise with acids or alkaline hydroxides when trace metals such as iron are present, with fire and explosion hazard [11]. Caustic soda is the catalyst here |
 | Crotonaldehyde | Fatal if inhaled or in contact with skin [13]. Immediately dangerous at 50 ppm; may polymerise or condense with heat release in contact with alkalis, amines or acids [14] |
-| Hydrogen | Flammable limits 4–75 % in air [15]. The reactor runs at 80 kg/cm² to 140 atm |
-| 1,3-Butanediol | Combustible, flash point 121 °C [16]. It decomposes above 200 °C, which spoils the odour [1, column 8] |
+| Hydrogen | Flammable limits 4–75 % in air [15]. The reactor runs at 80 kg/cm² [1, 11:8] to 140 atm [2, 29:55–56] |
+| 1,3-Butanediol | Combustible, flash point 121 °C [16]. It decomposes above 200 °C, which spoils the odour [1, 8:55–59] |
 
 A later study needs at least the aldol heat release and accumulation, loss of cooling, backflow of caustic into
 acetaldehyde storage, inerting, and Raney nickel handling.
 
 ## Open points
 
-1. **Cracker design:** the trade-off between ethanol, crotonaldehyde and product odour.
+1. **Cracker design:** the trade-off between ethanol, crotonaldehyde and product odour, and why the measured crudes hold
+   less ethanol than the reactions predict.
 2. **Definition of the 76.6 % distillation yield** and where the lost diol goes.
-3. **Aldol kinetics, selectivity and heat release** in a continuous reactor, and the **missing 52 kg of water** in Example 1.
+3. **Aldol kinetics, selectivity and heat release** in a continuous reactor, and the **missing 52 kg of water** in
+   Example 1.
 4. **Acetaldehyde recovery** and crotonaldehyde content of the recycle in continuous operation.
 5. **Hydrogen** excess, recycle and purge, and **catalyst** life.
 6. **Plant capacity**, and the route used at each named site.
@@ -422,14 +436,14 @@ and may be off by a line or two.
 
 | # | Source and passage | Access and reuse |
 |---|---|---|
-| 1 | [US 5,345,004](https://patents.google.com/patent/US5345004A/en), Process for the preparation of 1,3-butylene glycol, Daicel Chemical Industries, 1994: description, Examples 1–8, Tables 1 and 2 | Public US patent, read. Facts only; no open licence claimed |
-| 2 | [US 6,900,360 B2](https://patents.google.com/patent/US6900360B2/en), High-purity 1,3-butylene glycol, Daicel Chemical Industries, 2005: "Hydrogen" section, Examples 2-1, 3-1, 4-1, 6-1 and 6-2 | As 1 |
-| 3 | [US 6,376,725 B1](https://patents.google.com/patent/US6376725B1/en), 1,3-Butylene glycol of high purity, Daicel Chemical Industries, 2002: Example 1, column 7 to column 8 | As 1 |
+| 1 | [US 5,345,004](https://patents.google.com/patent/US5345004A/en), Process for the preparation of 1,3-butylene glycol, Daicel Chemical Industries, 1994: columns 1–13, with Examples 1–8 and Tables 1 and 2 | Public US patent, read. Facts only; no open licence claimed |
+| 2 | [US 6,900,360 B2](https://patents.google.com/patent/US6900360B2/en), High-purity 1,3-butylene glycol, Daicel Chemical Industries, 2005: 8:29–35, 17:11–15 and Examples 2-1, 3-1, 4-1, 6-1 and 6-2 in columns 27–36 | As 1 |
+| 3 | [US 6,376,725 B1](https://patents.google.com/patent/US6376725B1/en), 1,3-Butylene glycol of high purity, Daicel Chemical Industries, 2002: columns 3–5 and Example 1, 7:20–8:26 | As 1 |
 | 4 | JECFA, [Butan-1,3-diol specification](https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-066.pdf), FAO, revised 2004 | Open, read. Copyrighted, single facts only |
 | 5 | [21 CFR 173.220](https://www.govinfo.gov/link/cfr/21/173?sectionnum=220&link-type=xml), 1,3-Butylene glycol, US Government Publishing Office | US government work, read |
 | 6 | US EPA, [Green Chemistry Challenge: 2020 Greener Synthetic Pathways Award](https://www.epa.gov/greenchemistry/green-chemistry-challenge-2020-greener-synthetic-pathways-award), Genomatica | US government work, read |
 | 7 | Daicel, [Corporate summary for investors](https://www.daicel.com/en/ir/library/pdf/investor_2025_e.pdf), November 2025, p. 51 | Open, read. Copyrighted, single facts only |
-| 8 | [US 8,445,733 B1](https://patents.google.com/patent/US8445733B1/en), 1,3 Butylene glycol with reduced odor, Oxea Bishop, 2013: Background and Summary | As 1 |
+| 8 | [US 8,445,733 B1](https://patents.google.com/patent/US8445733B1/en), 1,3 Butylene glycol with reduced odor, Oxea Bishop, 2013: 1:17–21 and 2:33–36 | As 1 |
 | 9 | Daicel, [Materials business briefing](https://pdf.irpocket.com/C4202/xoA3/tx0r/cZFl/t0nI.pdf), 21 August 2026, p. 24 | As 7 |
 | 10 | Caleb Bell and contributors, [chemicals 1.5.2](https://pypi.org/project/chemicals/1.5.2/) and [thermo 0.6.1](https://pypi.org/project/thermo/0.6.1/) | MIT licence, run for this brief |
 | 11 | ILO and WHO, [ICSC 0009, Acetaldehyde](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=0009), 2003 | Open, read. Terms: see [ICSC reuse](#icsc-reuse-terms) |
