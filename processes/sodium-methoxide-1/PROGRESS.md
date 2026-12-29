@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-29 | LCI | Document consumer links and the open biodiesel dilution | Matching solution mass basis (#1737) |
 | 2026-12-23 | process/aspen/, process/simulation.aspen-plus.yaml, process/simulation-run.aspen-plus.*, DESIGN.md D-015, equipment/equipment-list.yaml | Aspen Plus cross-check of the DWSIM flowsheet (NRTL pair from VLE-IG written into the model): flows and compositions agree; E-101 and C-201 duties 4 to 6 % lower, DWSIM's methanol latent heat about 7 % high (property data, confirms D-009); sizing keeps DWSIM's | second simulator for the library (ADR 0110) |
 | 2026-12-16 | DESIGN.md D-006, D-009, D-013, I-07, I-09; equipment, design basis, lca, process.yaml, safety/README.md; coverage rank 188 | Review fixes: methanol property question settled against the tabulated thermo data (DWSIM 5.5 % high on the heat of vaporization, steam bias recorded), shortcut/rigorous difference reclassified as model choice, dew point reason corrected (pressure open), hazard text added, LF line endings, rebased on main (rank 188), CPC added | Independent review of the first commit |
 | 2026-12-16 | lca/ (lca.yaml, mappings.yaml, generated files), process.yaml | preliminary gate-to-gate LCI per kg of 30 wt% solution (`cheme assess lca --write`); Atlas links to chlor-alkali-1 (caustic soda), methanol-1 and steam-heat | D-010 |
