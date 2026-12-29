@@ -7,6 +7,8 @@
 | `oxo-butanols-1` | Homogeneous rhodium with triphenylphosphine and gas recycle supplies mixed aldehydes for hydrogenation. | Both isomers leave as alcohols [L]. |
 | `neopentyl-glycol-1` | Takes isobutyraldehyde (isobutanal) into an aldol reaction with formaldehyde. | Defines a receiving service at 99.9 wt% isobutanal [L, D-003]. |
 
+**Status** · [Issue #876](https://github.com/ChemE-as-Code/process-library/issues/876) · [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174) · Unreviewed discovery brief. Maturity and review not assessed. No process ID reserved.
+
 **Reference case.** Make isobutanal the principal product for transfer to the
 neopentyl glycol unit. At the reported reaction split [P], each tonne of iso
 formed brings only 0.62 t of normal aldehyde to place, versus 18.8 t in the
@@ -17,11 +19,14 @@ unverified for this catalyst.
 
 ## Route screen
 
-| Propylene + CO + hydrogen route | Scale documented in the open sources | Decision |
+| Route | Scale documented in the open sources | Decision |
 | --- | --- | --- |
 | Aqueous Rh, liquid phase separation | [A], example 3 reports 50 L of reacting mixture and 10 L/h of crude aldehyde. | Retain the existing normal-rich design as comparator. |
 | Homogeneous Rh, gas recycle | [G], reactor example specifies 42,000 L liquid inventory. Independent operating history at this scale is unverified. | Already represented upstream of the oxo butanols unit. |
-| Rh with a magnesium porphyrin and pyridyl phosphine | [P], examples 1 and 7 describe bench autoclave work using a 45 mL toluene procedure. No continuous demonstration established here. | Select the low-temperature batch for its measured iso majority. |
+| High-pressure cobalt oxo of propylene | Historical commercial use reported in [C]. Demonstrated scale **OPEN** (unverified). | No verified iso-majority split here to justify high-pressure operation. |
+| n-Butanol dehydrogenation over doped copper | [C] identifies alcohol dehydrogenation. Demonstrated scale **OPEN** (unverified). | Preserves the straight carbon chain and yields n-butanal, leaving the glycol unit without iso feed. |
+| Commercial Rh/phosphine oxo tuned for high iso production | Commercial use reported in [C]. Demonstrated scale **OPEN** (unverified). | Priority industrial comparator, but [C] gives no paired conversion and isomer split for a balance. |
+| Rh with a magnesium porphyrin and pyridyl phosphine | [P], examples 1 and 7 describe bench autoclave work with 45 mL toluene specified in example 1. No continuous demonstration established here. | Select the low-temperature batch for its measured iso majority. |
 
 ## Reported reaction conditions
 
@@ -39,7 +44,33 @@ The split changes during induction. At 3 h the ratio was still 1.00 [P,
 table 7]. Starting at 80 °C gave about 1.44 [P, example 8]. Applying the
 18 h split to a short continuous residence time would need new evidence.
 
+## Calculated reactor loading
+
+**ASSUMED** for example 7, use the example 1 charge of about 8 mg
+Rh(acac)(CO)2 and the same 45 mL toluene volume [P]. Take toluene density
+as 0.87 g/mL (assumed) and use the lossless aldehyde balance below.
+
+**Calculated** for the 18 h reaction [P, example 7 and table 7], the charge
+contains 0.008 g / (257.95 g/mol) = 31 µmol Rh. At 406 mol propylene/mol Rh,
+the iso output is 31 × 10⁻⁶ × 406 × 0.86 × 72.107 / (1 + 0.62) ≈
+**0.48 g isobutanal per batch**. This puts about 39 g of toluene and
+3.2 mg of elemental Rh (102.91 g/mol) in the reactor, or roughly
+**80 kg toluene per kg isobutanal** and **6.6 kg Rh inventory per tonne
+of isobutanal per batch**.
+
+Unchanged inventories cancel from the net balance, but the dilute charge
+ties up reactor volume and Rh for at least 18 h before turnaround. Keep
+this case as a bench reference for the iso split. An industrial choice
+requires evidence that higher concentrations retain that split, that Rh
+can be recovered repeatedly and that solvent recovery duties are acceptable.
+
 ## Proposed boundary
+
+**Feed specification.** Assume chemical-grade propylene with 99.5 mol%
+propylene and 0.5 mol% propane [L, n-butyraldehyde-1 D-003]. Use 1:1
+CO/H2 on a molar basis [P, example 7]. **ASSUMED** for the balance,
+the gas is 50 mol% CO and 50 mol% H2. Allowable inerts, moisture and
+catalyst poisons in the purchased feeds remain **OPEN**.
 
 Start with purchased propylene, CO and hydrogen at the unit inlet. Include
 solvent and catalyst make-up, inert gas, agitation, cooling and separation
@@ -102,4 +133,5 @@ An off-spec normal cut needs a rework or disposal balance.
 | P | [US20130324713A1](https://patents.google.com/patent/US20130324713A1/en), calculation definitions and examples 1, 7 and 8 | Public patent application. Facts only, no reuse licence assumed. |
 | A | [US4523036A](https://patents.google.com/patent/US4523036A/en), example 3 | Public patent. Facts only, no reuse licence assumed. |
 | G | [US4247486A](https://patents.google.com/patent/US4247486A/en), example and table 1 | Public patent. Facts only, no reuse licence assumed. |
-| L | Library design records in `processes/<id>/DESIGN.md` for the four entries above, especially `n-butyraldehyde-1` D-004 and `neopentyl-glycol-1` D-003 | Library designs and data, CC BY 4.0. Used for boundaries and receiving service. |
+| C | [Butanals issue comment](https://github.com/ChemE-as-Code/process-library/issues/876#issuecomment-7588618019), route summaries | Public comment used for leads only. Underlying licensed chapter not consulted. |
+| L | Library design records in `processes/<id>/DESIGN.md` for the four entries above, especially `n-butyraldehyde-1` D-003 and D-004 and `neopentyl-glycol-1` D-003 | Library designs and data, CC BY 4.0. Used for boundaries and receiving service. |
