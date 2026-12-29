@@ -25,7 +25,7 @@ liquid-phase cyclotrimerisation of 1,3-butadiene with titanium tetrachloride, et
 | --- | --- | --- |
 | Product | CDT, at least 99 wt%, liquid | Purity after distillation [2, Examples, cols. 5–7] |
 | Isomer | cis,trans,trans, about 99 % of the CDT isomers | *Calculated*: 93.4 of 94.2 selectivity points [3, Table V, col. 6] |
-| Bound chlorine | Below 10 to 250 ppm, by recipe | [2, Examples, cols. 5–7]. The buyer's limit is **OPEN** |
+| Bound chlorine | 230 ppm in the reference case; below 10 to 250 ppm by recipe | [2, Examples, cols. 5–7]. The buyer's limit is **OPEN** |
 | Functional unit | 1 t of contained CDT (at most 1.01 t of product) | **ASSUMED** |
 | Butadiene feed | At least 99.5 wt%; at most 20 ppm acetylenes, 500 ppm water, 500 ppm dimer and 5 ppm peroxides; 50–150 ppm TBC inhibitor (tert-butylcatechol) | A trade association's example specification [7, Table 1.5, p. 13], not a CDT producer's limit |
 | Capacity | 50 kt/a over 8,000 h/a | **ASSUMED**, about half of Marl |
@@ -150,12 +150,20 @@ EASC and 0.5 kg/h of benzene. All values below are *calculated*.
 | Water promoter | 110 ppm × 1,520 kg of reactor feed | 0.17 |
 | Benzene in circulation | 1,140.3 × 0.5 / 1.5 | 380 |
 | Benzene make-up | **OPEN**; each 1 % lost is 3.8 kg | **OPEN** |
-| Chlorine in the spent catalyst | 78.2 mol | 2.8 |
-| NaOH to neutralise that chlorine | 78.2 mol | 3.1 |
+| Chlorine fed with the catalyst | 1.363 mol TiCl4 × 4 + 24.26 mol EASC × 3 = 78.24 mol | 2.77 |
+| Chlorine leaving in the product, bound as chloro-CDT | 1,010.1 kg of 99 wt% product × 230 ppm = 6.55 mol | 0.23 |
+| Chlorine left for the quench, **at most** | 78.24 − 6.55 = 71.69 mol | 2.54 |
+| NaOH to neutralise the chlorine left, **at most** | 71.7 mol | 2.9 |
 | Further NaOH to hold the aluminium as aluminate | 48.5 mol | 1.9 |
 | Ethane, if every ethyl group is hydrolysed | 72.8 mol | 2.2 |
 
-These are stoichiometric minimums. The patent quench is far larger: 10 ml of 25 % ammonia and 50 ml of 20 %
+**Chlorine balance.** The product of Comparative Example 2 holds 230 ppm of chloride bound as monochloro-CDT
+[2, col. 6], read here as parts by mass of chlorine. That is 8.4 % of the chlorine fed (*calculated*), and caustic
+soda does not neutralise it. The 71.7 mol left is an **upper bound**: it assumes that all other chlorine becomes
+inorganic chloride. The patent gives no chlorine figure for the C8 cut or the heavy residue, so any chlorine bound
+there is **OPEN** and would lower the caustic need further.
+
+The caustic figures cover the reaction stoichiometry only, with no excess. The patent quench is far larger: 10 ml of 25 % ammonia and 50 ml of 20 %
 caustic soda per 500 g of butadiene [11, Examples 1-A and 2], or about 23 L and 114 L per tonne of CDT
 (*calculated*). It treated about 2.4 times our EASC charge. **Real quench use and wastewater volume are OPEN.**
 
@@ -197,7 +205,8 @@ organic phase. BASF mentions thermal use of this stream [8, col. 1]. Burning it 
 and C12H18). Its chlorine, titanium and aluminium content is **OPEN**.
 
 **Spent catalyst.** Per tonne of CDT, the metals are equivalent to about 3.8 kg of Al(OH)3 and 0.1 kg of TiO2, and
-the chlorine to 4.6 kg of NaCl (*calculated*). Whether they leave as sludge, brine or residue depends on the
+the chlorine left for the quench to at most 4.2 kg of NaCl (*calculated*, after the 0.23 kg of chlorine bound in the
+product). Whether they leave as sludge, brine or residue depends on the
 quench. The benzene content of the brine is **OPEN**.
 
 **Air.** At Marl the process off-gas goes to the site's fuel-gas network. The regular emissions from tanks, loading
@@ -276,9 +285,11 @@ clearance is implied.
 | 14 | IARC Monographs vol. 60, [4-vinylcyclohexene](https://www.inchem.org/documents/iarc/vol60/m60-08.html), 1994 | Evaluation, through a fetch summary | Facts only |
 | 15 | NOAA CAMEO Chemicals, [cyclododecatriene](https://cameochemicals.noaa.gov/chemical/3039) | Through a fetch summary | US Government work |
 | 16 | Library files: `coverage.yaml`, `chemicals/chemicals.yaml`, `processes/butadiene-1`, `processes/dodecanedioic-acid-1`, `processes/polybutadiene-1`, `processes/polyamide-12-1` | Relevant parts | CC BY 4.0 |
+| 17 | T. Prohaska and others, Standard atomic weights of the elements 2021 (IUPAC Technical Report), *Pure Appl. Chem.* 94 (2022) 573, as tabulated in `scripts/registry.py` (`ATOMIC_WEIGHTS`) | The library's table; the report itself was not opened | Facts only |
 
-Molar masses used (g/mol): CDT 162.276, TiCl4 189.67, EASC as Et3Al2Cl3 247.50, NaCl 58.44, NaOH 40.00, Al(OH)3 78.00,
-TiO2 79.87, ethane 30.07, TBC 166.22.
+Molar masses (g/mol) are *calculated* from the formulas with the IUPAC 2021 abridged standard atomic weights [17]:
+CDT 162.276, TiCl4 189.667, EASC as Et3Al2Cl3 247.500, NaCl 58.440, NaOH 39.997, Al(OH)3 78.003, TiO2 79.865,
+ethane 30.070, TBC 166.220, CO2 44.009, and chlorine as Cl 35.45.
 
 **Not read or not used**
 
