@@ -8,8 +8,8 @@ Per m² of blanket (1.5 kg):
 
 - **Ethanol governs the inventory.** About **20 kg circulates**, or 13 kg per kg of blanket. The ageing and silylation baths hold most of it.
 - **TEOS brings its own ethanol.** Hydrolysis releases 2.07 kg/m². Above about **90 % recovery** the plant has ethanol to sell; below that it must buy some.
-- **The dryer passes about 99 kg of CO2**, of which about 1.3 kg is lost. That is 98.8 % recycle.
-- **The CO2 loop needs about 18 MJ of heat and 1.6 kWh of electricity.** Purifying the recovered ethanol is not included and could need as much heat again.
+- **The dryer takes about 103 kg of CO2**: 3.7 kg to fill the extractor and 99 kg of flow. About 1.7 kg is lost, so 98.4 % is recycled.
+- **The CO2 loop needs about 19.5 MJ of heat and 1.8 kWh of electricity.** Purifying the recovered ethanol is not included and could need a similar amount of heat.
 
 **ASSUMED** marks our own choices, *Calculated* marks arithmetic on this page, and **OPEN** marks what no source we read settles. Numbers in brackets refer to the [sources](#sources).
 
@@ -55,9 +55,9 @@ Company filings give the sequence [2, Item 1]. Conditions come from LG Chem pate
 | 2. Casting and gelation | Sol and base catalyst cast into the batting; gels in about 10 min | [10, Example 3] |
 | 3. Ageing | Ammonia in ethanol, 50–70 °C, 1 h, 80–90 % of the sol volume | [11, Example 1] |
 | 4. Silylation | Hexamethyldisilazane (HMDS) in ethanol, 50–70 °C, 4 h, 80–90 % of the sol volume | [11, Example 1] |
-| 5. Supercritical drying | 80 °C, 170 bar, then stepwise pressure release to 20 bar | [12, Example 1] |
-| 6. Final drying | Circulating CO2 gas at 80 °C and 20 bar, 30 min | [12, Example 1] |
-| 7. CO2 recovery | Separation at 65 bar and 40 °C, then 20 bar; condensation at 17 °C; pumping to 170 bar | [10, Example 1] |
+| 5. Supercritical drying | 80 °C, 170 bar, then pressure release to 20 bar with the gas recovered | [12, Example 1]; gas recovery **ASSUMED** |
+| 6. Final drying | Circulating CO2 gas at 80 °C and 20 bar, 30 min; the last 20 bar is vented | [12, Example 1] |
+| 7. CO2 recovery | Separators at 65 bar and 40 °C, then 20 bar and 25 °C. Gas from the second is recompressed to 65 bar. All gas is condensed at 65 bar and 17 °C, then pumped to 170 bar | [10, Examples 1 and 2]; combination **ASSUMED** |
 | 8. Finishing | Trim and roll; 3 % trim loss | **ASSUMED** |
 
 **Solvent exchange has no separate block.** The ageing and silylation baths do this work, because each dilutes the water left in the gel. The cited patents send the silylated gel straight to the extractor.
@@ -121,31 +121,77 @@ The surplus needs an outlet, and 0.405 kg/m² of water must leave with it or by 
 
 One batch is a 4 m² roll in a 70 L extractor [12, Example 1 and test methods]. CO2 use is 396 kg per batch [13, Table 1]. That test used the same extractor size but did not state its roll area, so combining the two is **ASSUMED**. It also alternated the CO2 flow between two extractors; continuous flow used 792 kg.
 
-| Item | kg per batch | Basis |
-| --- | ---: | --- |
-| Fill: 67.3 L free volume at 506 kg/m³ (80 °C, 170 bar) | 34.1 | *Calculated*, density from [14] |
-| Flow during drying | 396.0 | [13] |
-| **Total to extractor** | **430.1** | |
-| Vented from 20 bar at 80 °C (31.8 kg/m³) | 2.1 | *Calculated* |
-| Lost with recovered ethanol, 0.1 kg per kg | 3.0 | **ASSUMED** |
-| **Recycled** | **425.0** | By difference |
+The 396 kg is taken as flow only, with the initial fill added to it (**ASSUMED**). The patent's flow of 5.5 L/min for 80 min is 440 L, which matches 396 kg at 0.9 kg/L and leaves no room for a fill.
 
-**Closure: 425.0 + 2.1 + 3.0 = 430.1 kg.** Make-up is 5.1 kg per batch, or 1.28 kg/m², and recycle is **98.8 %**. Venting from 60 bar instead would double the make-up to 2.6 kg/m². The flow is 13 kg of CO2 per kg of liquid removed (7.4 kg/m²).
+**The initial fill is not the final inventory.** At the start, the wet gel still holds its liquid, so CO2 fills only the space around the roll. During drying, CO2 replaces that liquid, and the extra inventory comes out of the flow.
+
+| Extractor volume, L | Start of drying | End of drying |
+| --- | ---: | ---: |
+| Vessel | 70.0 | 70.0 |
+| Solids (silica, silyl groups, fibre, additives) | 2.7 | 2.7 |
+| Liquid in the gel, 4 × 9.43 L | 37.7 | 0 |
+| **Open to CO2** | **29.6** | **67.3** |
+| **CO2 held at 80 °C and 170 bar (506 kg/m³), kg** | **15.0** | **34.1** |
+
+Swelling and thermal expansion of the liquid, and any CO2 that dissolves in it during filling, are neglected (**ASSUMED**). They change the initial fill, not the final inventory.
+
+**Extractor balance, kg per batch**
+
+| Step | In | Out |
+| --- | ---: | ---: |
+| Initial fill | 15.0 | |
+| Flow during drying | 396.0 | |
+| Leaves with the extracted liquid at 170 bar | | 376.9 |
+| Pressure release, 170 to 65 bar | | 25.9 |
+| Pressure release, 65 to 20 bar | | 6.1 |
+| Final vent from 20 bar (31.8 kg/m³) | | 2.1 |
+| **Total** | **411.0** | **411.0** |
+
+The flow leaving is 396.0 kg less the 19.1 kg that stays behind to replace the liquid.
+
+**Recovery routing.** CO2 condenses at 17 °C only above 53 bar; at 20 bar it would need about −20 °C [14]. Each stream is therefore brought to 65 bar before the condenser:
+
+1. **First separator, 65 bar and 40 °C.** It takes the drying flow and the release down to 65 bar. Its gas, 378.0 kg, goes straight to the condenser.
+2. **Second separator, 20 bar and 25 °C.** Liquid from the first is let down here and gives off 20.3 kg of CO2. The 6.1 kg released below 65 bar joins it.
+3. **Recompressor, 20 to 65 bar.** It lifts these 26.4 kg to the condenser.
+4. **Condenser, 65 bar and 17 °C.** All 404.3 kg of recovered CO2 becomes liquid. Make-up joins it, and a pump raises the total to 170 bar.
+
+The CO2 dissolved in the ethanol follows from measured CO2–ethanol equilibrium [15]: mole fractions of 0.467 at 65 bar and 40 °C (interpolated) and 0.138 at 20 bar and 25 °C (scaled in proportion to pressure from 27.9 bar). For 29.6 kg of liquid per batch, treated as ethanol, that is 24.8 kg and 4.5 kg of CO2. The 4.5 kg left after the second separator is counted as lost.
+
+| Recovery balance | kg per batch |
+| --- | ---: |
+| Condensed from the first separator | 378.0 |
+| Condensed after recompression | 26.4 |
+| **Recycled** | **404.3** |
+| Final vent | 2.1 |
+| Lost in recovered ethanol | 4.5 |
+| **Make-up (equals losses)** | **6.7** |
+
+**Closure: 404.3 + 6.7 = 411.0 kg supplied.** Single lines are rounded. Make-up is 1.66 kg/m² and recycle is **98.4 %** of the CO2 supplied. Without the recompressor, 33 kg per batch would be lost and recycle would fall to 92 %. The drying flow is 13 kg of CO2 per kg of liquid removed (7.4 kg/m²).
+
+Ethanol vapour carried into the condensed CO2 is not counted. It returns to the extractor and limits how dry the gel can get, so its amount is **OPEN**.
 
 ### Drying energy
 
-CO2 enthalpies come from [14], using the pressures in block 7. Pump efficiency of 70 % and a refrigeration coefficient of performance of 5 are **ASSUMED**. Heat recovery, ethanol evaporation, vessel heating and recompression of low-pressure gas are not counted.
+The duties follow the routing above, for one batch of 4 m². CO2 enthalpies come from [14]. **ASSUMED:** pump efficiency 70 %, compressor isentropic efficiency 75 %, refrigeration coefficient of performance 5, extractor held at 80 °C during pressure release, and make-up supplied as liquid at 65 bar and 17 °C. Heats of mixing, heat given up by the ethanol, heating of the vessel and roll, and heat recovery are not counted.
 
-| Step | kJ per kg CO2 | Per m² |
-| --- | ---: | ---: |
-| Pump, 65 to 170 bar | 17.6 | 0.48 kWh |
-| Heat to 80 °C | 135.0 | 13.4 MJ heat |
-| Heat in separator, to 40 °C | 48.1 | 4.8 MJ heat |
-| Condense at 17 °C | −200.7 | 19.9 MJ cooling, 1.10 kWh |
-| **Closure** | **0.0** | **18.1 MJ heat, 1.6 kWh** |
+| Step | CO2, kg | Duty, MJ per batch | Per m² |
+| --- | ---: | ---: | ---: |
+| Heat both separators | 408.8 | 18.9 | 4.7 MJ heat |
+| Recompress, 20 to 65 bar | 26.4 | 2.4 | 0.16 kWh |
+| Pump, 65 to 170 bar | 411.0 | 7.2 | 0.50 kWh |
+| Reheat to 80 °C | 411.0 | 55.5 | 13.9 MJ heat |
+| Net enthalpy brought in by the CO2 streams | | 0.7 | |
+| **Total into the recovery loop** | | **84.7** | |
+| Condense at 65 bar and 17 °C | 404.3 | −84.7 | 21.2 MJ cooling, 1.18 kWh |
+| **Loop closure** | | **0.0** | |
+| Hold the extractor at 80 °C during release (outside the loop) | 31.9 | 3.4 | 0.9 MJ heat |
+| **Utilities** | | | **19.5 MJ heat, 1.8 kWh** |
+
+The net enthalpy line is the CO2 leaving the extractor plus make-up, less the CO2 returned and the dissolved loss. The condenser duty includes cooling the recompressed gas from 138 °C.
 
 - **Final drying adds 5.2 kWh/m²**, measured on a 4 m² pilot roll [12, Table 1]. An oven at 180 °C took 18–22 kWh/m² in the same tests [12, Table 2]. Plant values are **OPEN**.
-- **Patent check.** An Aspen Plus simulation gives 0.031 Gcal (130 MJ) of heating per batch [10, Table 1, Example 1]. Ours is 73 MJ. The patent does not itemise its duties, so the gap is **OPEN**.
+- **Patent check.** An Aspen Plus simulation gives 0.031 Gcal (130 MJ) of heating per batch [10, Table 1, Example 1]. Ours is 78 MJ. The patent does not itemise its duties or give its total CO2 flow, so the gap is **OPEN**.
 - **Ethanol purification is OPEN.** Evaporating all 20.1 kg once would take about 17 MJ/m² at 850 kJ/kg [14]. This is a scale marker, not a design: reflux adds to it, direct reuse of bath liquor reduces it, and distillation alone stops at the ethanol–water azeotrope.
 - **Whole-product check.** The manufacturer has quoted 53.9 MJ/kg production energy, excluding the CO2 used for extraction [9, introduction]. That is 81 MJ/m² here. Its boundary differs from ours, so it is context, not validation.
 
@@ -157,8 +203,8 @@ All values are *Calculated* for 2.5 million m²/a after trimming.
 | --- | ---: |
 | TEOS | 6,030 t/a |
 | Ethanol circulating | 6.5 t/h |
-| CO2 circulating | 32 t/h |
-| CO2 make-up | 3,300 t/a |
+| CO2 supplied to the extractors | 33 t/h |
+| CO2 make-up | 4,300 t/a |
 | Total extractor volume | 28 m³ |
 
 Extractor volume uses the 255 min drying cycle [12, Table 1] plus 45 min for loading (**ASSUMED**), which gives 1,600 cycles a year. It keeps the pilot loading of 4 m² per 70 L. Keeping the pilot drying time in larger rolls is also **ASSUMED**.
@@ -170,14 +216,14 @@ Extractor volume uses the 255 min drying cycle [12, Table 1] plus 45 min for loa
 3. **Ethanol recovery:** whole-circuit figure, water and ammonia limits, and the purification duty.
 4. **Water limit before drying:** fixes the number of washes.
 5. **Silylation:** HMDS uptake, by-products and reuse.
-6. **CO2 losses:** gas dissolved in ethanol, and the pressure at which venting starts.
+6. **CO2 losses:** gas left in the ethanol after the second separator, the final vent pressure, and ethanol carried over in the recycled CO2.
 7. **Route B:** plant capacity and a solvent balance, needed for a fair comparison.
 
 **Model first:** the ethanol circuit with bath count as a variable, then the extractor and CO2 loop. Together they set the inventory, most utilities and the vessel volume.
 
 ## Sources
 
-Read on 28 December 2026. Only facts are used, in our own words and tables.
+Read on 28 and 29 December 2026. Only facts are used, in our own words and tables.
 
 | No. | Source | Used for |
 | ---: | --- | --- |
@@ -190,10 +236,11 @@ Read on 28 December 2026. Only facts are used, in our own words and tables.
 | 7 | [US 12,515,958 B2, Evonik](https://patents.google.com/patent/US12515958B2/en) | Example 4 |
 | 8 | [US 12,097,478 B2, LG Chem](https://patents.google.com/patent/US12097478B2/en) | Example 1 |
 | 9 | Dowson et al., Applied Energy 97 (2012) 396–404, [accepted manuscript](https://bura.brunel.ac.uk/bitstream/2438/6468/7/FullText.pdf) | Introduction and discussion |
-| 10 | [US 12,643,795 B2, LG Chem](https://patents.google.com/patent/US12643795B2/en) | Examples 1 and 3, Table 1 |
+| 10 | [US 12,643,795 B2, LG Chem](https://patents.google.com/patent/US12643795B2/en) | Examples 1 to 3, Table 1 |
 | 11 | [US 11,891,306 B2, LG Chem](https://patents.google.com/patent/US11891306B2/en) | Description and Example 1 |
 | 12 | [US 12,384,685 B2, LG Chem](https://patents.google.com/patent/US12384685B2/en) | Example 1, test methods, Tables 1 and 2 |
 | 13 | [US 11,365,125 B2, LG Chem](https://patents.google.com/patent/US11365125B2/en) | Example 1, Table 1 |
-| 14 | [CoolProp](http://www.coolprop.org/), open-source property library (MIT) | CO2 density and enthalpy, ethanol density and heat of vaporisation |
+| 14 | [CoolProp](http://www.coolprop.org/), open-source property library (MIT) | CO2 density, enthalpy and vapour pressure, ethanol density and heat of vaporisation |
+| 15 | Chiu, Lee and Lin, J. Chem. Eng. Data 53 (2008) 2393–2402, [NIST ThermoML record](https://trc.nist.gov/ThermoML/10.1021/je800371a.html) | CO2–ethanol phase boundaries at 298.17 and 313.14 K |
 
 **Not read:** the Ullmann and Kirk-Othmer articles named in the issue are pointers only. No value, table, figure or passage from them is used.
