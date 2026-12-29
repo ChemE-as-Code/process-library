@@ -8,8 +8,9 @@
 **Recommendation: model PTFE staple fibre made from purchased PTFE fine powder by paste extrusion, oil removal,
 stretching and mechanical splitting.** A Chinese plant of 300 t/a was commissioned with this route, and its public
 acceptance report gives the feeds, the conditions and measured air emissions [1]. That is better evidence than the
-patents available for the other routes. Three gaps matter most: about 9 kg of oil per tonne of fibre is unexplained,
-fibre-line energy is not metered separately, and the library has no dataset for the PTFE feed.
+patents available for the other routes. Four gaps matter most: the plant reports staple and yarn together, so
+staple-only figures rest on an allocation; about 9 kg of oil per tonne of fibre is unexplained; fibre-line energy is not
+metered separately; and the library has no dataset for the PTFE feed.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated*
 marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are metric unless stated.
@@ -26,7 +27,9 @@ marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are me
 | **Functional unit** | **1 t of packed staple fibre at the plant gate** | Felt making is outside |
 
 The reference plant also makes continuous yarn on a second line from the same film. Its report contradicts itself on the
-split: 200 t/a staple and 100 t/a yarn on page 8, the reverse on page 11. The balance below is for both together.
+split: 200 t/a staple and 100 t/a yarn on page 8, the reverse on page 11. Resin, oil and power are reported only for
+both products together. [From plant to functional unit](#from-plant-to-functional-unit) states how they are assigned to
+the staple.
 
 ## Routes and demonstrated scale
 
@@ -51,8 +54,8 @@ fibre waste, oil vapour, spent carbon. **Outside:** PTFE polymerisation, felt ma
 | Ageing | 50 °C, 24 h, electric | Room temperature, 2 days [3, Example 1] |
 | Extrusion and calendering | Film; pressure and thickness **OPEN** | Film of 5–300 µm before stretching [3] |
 | Oil removal (drying) | 300 °C, 2 min, electric, with a chilled condenser | 220 °C [4, example] |
-| Stretching | About 300 °C, 10 m/min, 400 % | 6 times at 350 °C [4, example] |
-| Splitting, crimping, cutting, opening | Mechanical | Needle rolls [3] |
+| Stretching (staple line only, as described) | About 300 °C, 10 m/min, 400 %. The vent goes to the roof | 6 times at 350 °C [4, example] |
+| Splitting, crimping, cutting, opening (staple line only) | Mechanical. Fibre waste arises at splitting, cutting and opening | Needle rolls [3] |
 | **Sintering** | **None reported.** The plant stays below the 327 °C it gives as the melting point | Semi-sintering between 327 °C and 337–347 °C, before stretching. Heat setting at 300–380 °C after it [3] |
 
 **Whether the reference fibre is sintered is OPEN.** The patent prefers semi-sintered or sintered film for stretching
@@ -69,7 +72,10 @@ fibre waste, oil vapour, spent carbon. **Outside:** PTFE polymerisation, felt ma
 
 There is no carrier polymer, coagulation bath, wash water or salt in this route.
 
-## Balance per tonne of fibre
+## Plant balance per tonne of combined fibre
+
+This balance covers **staple and yarn together**. One tonne here is one tonne of the plant's mixed output, not yet the
+functional unit.
 
 **Inputs.** The plant lists 301 t/a of PTFE resin and 5 t/a of white oil [1, p. 17] for 300 t/a of fibre [1, p. 11].
 
@@ -80,7 +86,7 @@ There is no carrier polymer, coagulation bath, wash water or salt in this route.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| PTFE fine powder | 1,003.3 | **Staple fibre and yarn** | 1,000.0 |
+| PTFE fine powder | 1,003.3 | **Staple fibre and yarn, combined** | 1,000.0 |
 | White oil, make-up | 16.7 | PTFE waste, by difference | 3.3 |
 | | | Oil not condensed, to filter and carbon | 7.5 |
 | | | **Oil not explained** | **9.1** |
@@ -90,7 +96,8 @@ The printed outputs add up to 1,019.9 kg because each row is rounded.
 
 **Residual: 9.1 kg of oil**, 55 % of the oil bought. It may be oil held in the fibre, drum residues, leaks, lower
 recovery than stated, or a rounded purchase figure. All of this is **OPEN**. If the purchase figure is right and all of
-it is lost in oil removal, recovery is 89 %, not 95 %.
+it is lost in oil removal, recovery is 89 %, not 95 %. Oil left in the film could also leave through the roof vent of
+the staple stretching machine, which the report describes as a heat vent only [1, p. 26].
 
 **How far to trust it**
 
@@ -104,24 +111,68 @@ it is lost in oil removal, recovery is 89 %, not 95 %.
   of fibre entering the beds, not 7.5 kg. The missing oil leaves by another path or was collected before the sampling
   point.
 
+## From plant to functional unit
+
+**Allocation, ASSUMED: by mass, with equal consumption.** Each tonne of packed staple is taken to use the same resin and
+oil as each tonne of yarn. The functional unit, 1 t of packed staple, therefore carries the numbers of the table above
+unchanged: 1,003.3 kg of resin, 16.7 kg of oil bought and 150.5 kg of oil in the paste. Fibre waste is sold, but gets no
+credit.
+
+- **Why this choice.** Both lines start from the same oil-free film [1, pp. 25–26], so resin and oil follow the mass of
+  film each line takes. No price, feed or waste figure is given per line, so neither an economic allocation nor separate
+  balances are possible. With equal consumption, the contradictory split does not change the result.
+- **What it hides.** Equal consumption means equal yield after the shared film. The lines differ there, as the next table
+  shows, so this is a modelling assumption and not a plant finding.
+
+| Section | Steps [1, pp. 25–27] | Treatment |
+| --- | --- | --- |
+| Shared | Mixing, ageing, extrusion and calendering, oil removal | Allocated by mass |
+| Staple only | Stretching at about 300 °C, splitting, crimping, cutting, opening, packing | Belongs wholly to the staple. **Loss and power not reported** |
+| Yarn only | Slitting, heat setting at 130 °C for 3 min, twisting, a second heat setting, winding, packing | Must not be charged to the staple. Not separable from the plant totals |
+
+**Staple finishing losses are excluded, not zero.** The report names fibre waste at splitting, cutting and opening
+[1, p. 26] but gives no amount, and its list of waste quantities has no line for fibre waste [1, p. 28]. The 3.3 kg in
+the balance is an average over both products and all steps. The effect on 1 t of packed staple is (*calculated*):
+
+| Case | PTFE, kg | Oil in the paste, kg |
+| --- | ---: | ---: |
+| Equal consumption, **reference** | 1,003.3 | 150.5 |
+| All 1 t/a of excess resin charged to staple, at 200 t/a of staple: 201 / 200 | 1,005.0 | 150.8 |
+| The same, at 100 t/a of staple: 101 / 100 | 1,010.0 | 151.5 |
+| Staple finishing loses 5 % of the film, an ASSUMED illustration: 1,000 / 0.95 | 1,052.6 | 157.9 |
+
+The second and third rows only redistribute the plant's own planning figure. The last row shows that a real finishing
+loss could matter more than the allocation. A process should therefore carry the staple finishing yield as an explicit
+parameter.
+
 ## Energy
 
 **Plant value: OPEN.** The whole site uses 2.1 million kWh/a [1, p. 17], but it also makes 1 million m²/a of glass-fibre
-filter fabric. Charging all of it to the fibre gives a ceiling of 7,000 kWh/t. The heat for the PTFE steps is electric.
+filter fabric. Charging all of it to the 300 t/a of staple and yarn gives 7,000 kWh per tonne of combined fibre. This is
+an upper limit for the average of the two products, not for the staple alone. The heat for the PTFE steps is electric.
 
-A lower check, *calculated* without heat losses, air heating, motors or heat recovery:
+A lower check for 1 t of packed staple, *calculated* with the equal-consumption assumption and without heat losses, air
+heating, motors or heat recovery:
 
-| Step, per tonne of fibre | kWh |
-| --- | ---: |
-| Heat the resin from 20 to 300 °C for oil removal: 1,003.3 kg × 1.0 kJ/(kg K) × 280 K | 78 |
-| Heat the oil to 215 °C and evaporate it: 150.5 kg × (2.2 kJ/(kg K) × 195 K + 250 kJ/kg) | 28 |
-| Reheat the film from 20 to 300 °C for stretching | 78 |
-| **Total** | **184** |
-| Option: sinter from 300 to 370 °C, 1,003.3 kg × (1.0 × 70 + 82) kJ/kg | +42 |
+| Step, per tonne of staple | Section | kWh |
+| --- | --- | ---: |
+| Heat the resin from 20 to 300 °C for oil removal: 1,003.3 kg × 1.0 kJ/(kg K) × 280 K | Shared | 78 |
+| Heat the oil to 215 °C and evaporate it: 150.5 kg × (2.2 kJ/(kg K) × 195 K + 250 kJ/kg) | Shared | 28 |
+| Reheat the film from 20 to 300 °C for stretching | Staple only | 78 |
+| **Total** | | **184** |
+| Option: sinter from 300 to 370 °C, 1,003.3 kg × (1.0 × 70 + 82) kJ/kg | Staple only | +42 |
+
+**Excluded from the 184 kWh:**
+
+- **Staple finishing:** the drives for stretching, splitting, crimping, cutting, opening and packing, and the shared
+  heating of any extra film that becomes finishing waste.
+- **Shared section:** mixing, the 24 h ageing at 50 °C, extrusion and calendering, the oil chiller and the exhaust fans.
+
+All of these are **OPEN**. The yarn's own heat setting and twisting are left out because they do not serve the staple.
 
 The heat capacities (1.0 for PTFE, 2.2 for oil), the heat of evaporation (250 kJ/kg), the heat of melting (82 kJ/kg)
-and the 370 °C are ASSUMED. The check and the ceiling differ by a factor of 38, so **neither should be used as an
-inventory value.**
+and the 370 °C are ASSUMED. The check and the site figure differ by a factor of 38 and cover different products, so
+**neither should be used as an inventory value.**
 
 ## The alternative: matrix spinning
 
@@ -190,7 +241,8 @@ or PFOS [14].
 
 | Jurisdiction | Status | What it means here |
 | --- | --- | --- |
-| EU, PFOA | **In force.** Trace limit of 0.025 mg/kg for PFOA and its salts in substances, mixtures and articles [15]. PTFE micropowders have their own limit of 1 mg/kg [16] | Applies to residues in the resin and fibre. Later amendments were not checked |
+| EU, PFOA | **In force.** Trace limit of 0.025 mg/kg for PFOA and its salts, and 1 mg/kg for PFOA-related compounds, in substances, mixtures and articles [15, Annex I, PFOA entry, points 1 and 2]. **The general 1 mg/kg exemption for PTFE micropowders, and for industrial goods containing them, expired on 18 August 2023.** The text keeps 1 mg/kg only for micropowders moved or treated to bring PFOA below 0.025 mg/kg [15, point 4] | The 0.025 mg/kg limit applies to residues in the resin and fibre. No higher micropowder limit can be used for them |
+| EU, long-chain acids (C9–C21 PFCAs) | **In force since 16 December 2026** [16]. Trace limit of 0.025 mg/kg for the sum of these acids and their salts [15, Annex I, PFCA entry, point 1]. PTFE micropowders made by irradiation or thermal degradation have higher limits, which tighten after 16 December 2030 [15, point 5] | The 0.025 mg/kg limit applies to the resin and fibre. The feed is fine powder, not such a micropowder (our reading), so the higher limits do not apply |
 | EU, PFHxA | **In force**, with staged dates. The textile bans cover clothing and other goods for the general public [17] | Industrial filter fibre does not appear to be a target (our reading) |
 | EU, all PFAS | **A proposal, not law.** The agency ECHA sent its committees' final opinions to the Commission on 14 December 2026. The Commission must now decide with the member states [18] | Polymers such as PTFE are PFAS under the proposal. Technical textiles were not assessed in detail, and a temporary exemption was recommended [19]. The outcome for filter fibre is **OPEN** |
 | US, federal | **Reporting rule in force**, submissions not yet open. They start on 31 January 2027 or earlier, 60 days after a pending rule takes effect [20] | Whether PTFE fibre falls under it was not determined |
@@ -214,7 +266,8 @@ ECHA's own pages refused access, so the EU proposal row rests on two secondary s
 2. Metered electricity for the fibre line.
 3. The 9.1 kg of unexplained oil, and residual oil in the fibre.
 4. Whether the staple is sintered, and at what temperature and time.
-5. Real fibre yield, and the split between staple and yarn.
+5. Resin, waste and power per line: the staple finishing yield, the drives of the staple line, and the true split between
+   staple and yarn. These would replace the equal-consumption assumption.
 6. Linear density, strength and shrinkage of the product sold.
 7. Fluorinated compounds in the oven exhaust.
 8. The Commission's decision on filter media in the EU proposal.
@@ -243,8 +296,8 @@ were read as Google Patents text, except [9], whose page 2 was also read as a sc
 | 12 | [US 5,820,984](https://patents.google.com/patent/US5820984A/en), 1998. Read in part | Drawbacks of viscose | US patent, facts only |
 | 13 | NIOSH, [Criteria for a recommended standard: decomposition products of fluorocarbon polymers](https://stacks.cdc.gov/view/cdc/19394), 1977. Printed page numbers. Read in part | Breakdown products | US government document |
 | 14 | Toray Fluorofibers (America), [About TFA](https://www.torayfluorofibers.com/about/) | Statement on PFOA and PFOS | No open licence found, facts only |
-| 15 | [Delegated Regulation (EU) 2020/784](https://eur-lex.europa.eu/eli/reg_del/2020/784/oj/eng) | PFOA limit | EU legal text, facts only |
-| 16 | [Delegated Regulation (EU) 2021/115](https://eur-lex.europa.eu/eli/reg_del/2021/115/oj/eng) | Limit for PTFE micropowders | EU legal text, facts only |
+| 15 | [Regulation (EU) 2019/1021 on persistent organic pollutants](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R1021-20261216), consolidated text of 16 December 2026, Annex I. Consolidated texts have no legal effect of their own. The micropowder end date comes from [Delegated Regulation (EU) 2023/866](https://eur-lex.europa.eu/eli/reg_del/2023/866/oj/eng) | PFOA and PFCA limits, expired micropowder exemption | EU legal text, facts only |
+| 16 | [Delegated Regulation (EU) 2026/1972](https://eur-lex.europa.eu/eli/reg_del/2026/1972/oj/eng), 7 September 2026 | Start date of the PFCA entry | EU legal text, facts only |
 | 17 | [Regulation (EU) 2024/2462](https://eur-lex.europa.eu/eli/reg/2024/2462/oj/eng) | PFHxA restriction | EU legal text, facts only |
 | 18 | The Acta Group, [note on the ECHA opinions](https://www.actagroup.com/echa-sends-final-rac-and-seac-opinions-on-proposed-pfas-restriction-to-the-ec/), 21 December 2026 | Status of the EU proposal | No open licence found, facts only |
 | 19 | Kemxpro, [article on the final PFAS opinions](https://www.kemxpro.com/en/resources/articles/pfas-european-court-of-auditors-special-report-31-2026-and-seac-s-final-opinion-on-the-uni), 2026 | Technical textiles in the EU proposal | No open licence found, facts only |
