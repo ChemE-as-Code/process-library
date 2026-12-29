@@ -106,10 +106,29 @@ None of these is stated to be a metered value.
 | Helium Brayton, up to 3 t/d [4, pp. 34–35] | 12–13.5 | Reported | Liquid nitrogen precooling. Its share is not stated |
 | Industrial liquefiers, US DOE [11, p. 3] | 10–20 | Reported range | Boundary not stated |
 | IDEALHY, 50 t/d [3, p. 13, Table 5] | 6.40 | **Projected** | Includes feed compression from 20 bar |
-| IDEALHY, whole plant [3, p. 13, Table 5] | 6.75 | **Projected** | Adds cooling, boil-off and other auxiliaries |
+| IDEALHY, whole plant [3, p. 13, Table 5] | 6.75 | **Projected** | Adds cooling system, tank boil-off and other auxiliaries [3, p. 12, Section 4.3] |
 
 The IDEALHY rows are *calculated* from the power list: 13,332 kW × 24 / 50,000 = 6.40, and 14,057 kW gives 6.75. The report prints 6.76 for the second.
-Its feed compressor takes 0.73 kWh/kg, so 5.67 is the value to compare with the rows without feed compression.
+Its feed compressor takes 1,520 kW, or 0.73 kWh/kg [3, p. 13, Table 5], so 5.67 is the value to compare with the rows without feed compression.
+
+**Storage and boil-off boundary of each figure.** Flash gas forms when the liquid is let down in pressure. Boil-off forms later, from heat leaking into the tank.
+"In" means that the source counts it in the figure. A tank or return line that is only drawn or described does not show that its load is counted.
+
+| Case | Storage tank | Tank boil-off |
+| --- | --- | --- |
+| Reference, 9.44 | In the flowsheet: product stream 121 is drawn from tank 14 [1, 9:1–28; Table 1]. Tank size and heat leak: **OPEN** | The design can return it to the low-pressure compressor [1, 10:44–49]. Table 1 lists no boil-off stream, so whether 9.44 counts it is **OPEN** |
+| Reference, grid, 10.28 (next section) | In, by our boundary. Size: **OPEN** | Return is in, by our boundary. The only allowance is an unknown share of the auxiliaries scaled from IDEALHY. The real load is **OPEN** |
+| Leuna, 11.9 | **OPEN** | The plant has an ejector that reliquefies boil-off and flash gas [8, p. 2700]. Whether 11.9 counts tank boil-off is **OPEN** |
+| Leuna, second figure, 10.3 | **OPEN** | **OPEN** |
+| Ingolstadt, 13.6 | The plant had a vacuum-insulated tank [5, p. 3]. Whether 13.6 counts it is **OPEN** | **OPEN**. The source describes recycling of flash gas only [5, p. 3] |
+| Praxair plants, 12.5–15 | **OPEN** | **OPEN** |
+| Improved 5 t/d hydrogen Claude, 10 | **OPEN** | **OPEN** |
+| Helium Brayton, 12–13.5 | **OPEN** | **OPEN** |
+| Industrial liquefiers, US DOE, 10–20 | **OPEN** | **OPEN**. The record's note on boil-off concerns its supply-chain cost model, not this range [11, p. 6, note 16] |
+| IDEALHY, 6.40, and 5.67 without feed compression | Out. The figure covers the liquefaction process only [3, pp. 12–13, Section 4.3, Table 5] | Out. The flash-gas cycle is in, at 100 kW [3, p. 13, Table 5]; the extra flow from tank boil-off is an auxiliary [3, p. 12, Section 4.3] |
+| IDEALHY whole plant, 6.75 | In: on-site storage of up to three weeks of production [3, pp. 11–12, Sections 4.1 and 4.3] | In, within the 725 kW of auxiliaries [3, p. iii; p. 12, Section 4.3; p. 13, Table 5]. Its own share and the boil-off rate are **OPEN** |
+
+Only the two IDEALHY figures have a stated boundary for boil-off. The others can therefore not be corrected to a common basis.
 
 **The two Leuna figures do not agree.** Neither source explains the gap of 1.6 kWh/kg. We use 11.9 because its nitrogen basis is stated.
 
@@ -167,15 +186,26 @@ The first two agree within 3%. The third differs by 6%, and we did not find out 
 
 ### Exergy efficiency
 
-| Case, *calculated* | Ideal work | Electricity | Efficiency |
+**States used.** The product is saturated liquid at the stated pressure in each case.
+
+| Case | Feed | Product | Surroundings *T*₀ |
+| --- | --- | --- | --- |
+| Reference | 31 bar, 305 K, 25% para [1, 12:54–57] | 1.38 bar, 97.5% para [1, Table 1, stream 121] | 305 K, **ASSUMED** |
+| Leuna | 24 bar [5, p. 5, Table 1]. 300 K **ASSUMED**, as the source gives only "below 313 K". 25% para **ASSUMED** | 1.3 bar, 95% para [5, p. 5, Table 1] | 300 K, **ASSUMED** |
+| IDEALHY, both rows | 20 bar, 293 K, 25% para [3, p. 5, Table 1] | 2 bar, 22.8 K, 98% para, the stated minimum [3, p. 5, Table 1; p. 11, Section 4.1] | 293 K, the ambient temperature assumed by the source [3, p. 5, Section 3.1.2] |
+
+IDEALHY, *calculated* with [12]: Δ*h* = −4,347.6 kJ/kg and Δ*s* = −48.130 kJ/(kg K), so *w* = 293 × 48.130 − 4,347.6 = 9,754 kJ/kg, or 2.71 kWh/kg.
+Its electricity is from [3, p. 13, Table 5].
+
+| Case, *calculated* | Ideal work, kWh/kg | Electricity, kWh/kg | Efficiency |
 | --- | ---: | ---: | ---: |
 | **Reference, compressor power** | 2.76 | 9.44 | **29%** |
 | **Reference, grid electricity** | 2.76 | 10.28 | **27%** |
-| Leuna, 24 bar feed, 95% para, 1.3 bar, feed and surroundings at 300 K (**ASSUMED**) | 2.75 | 11.9 | 23% |
-| IDEALHY process, 20 bar and 293 K feed, 98% para, 2 bar | 2.71 | 6.40 | 42% |
+| Leuna | 2.75 | 11.9 | 23% |
+| IDEALHY process | 2.71 | 6.40 | 42% |
 | IDEALHY whole plant | 2.71 | 6.75 | 40% |
 
-The source gives 23.6% for Leuna [5, p. 5]. Each row uses its own inlet and outlet, so the percentages can be compared better than the kWh values.
+The source gives 23.6% for Leuna [5, p. 5]. Each row uses its own inlet and outlet, so the percentages can be compared better than the kWh values. Differences in the storage and boil-off boundary remain.
 
 **Feed pressure is a hidden input.** Ideal isothermal compression to 31 bar at 305 K takes 0.16 kWh/kg from 20 bar and 1.20 kWh/kg from 1.01 bar
 (*calculated*, same method). Real compressors need more. A comparison of liquefiers must state the feed pressure.
@@ -248,15 +278,17 @@ The last rule does not cover hydrogen producers' own plants [17, (a)(2)(ii)]. It
 
 ## Links to the library
 
+The specifications are cited to fixed versions of the files, so the line numbers stay valid.
+
 | Entry | Relation |
 | --- | --- |
-| [`hydrogen-pem-electrolysis-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-pem-electrolysis-1) | **Best match as feed.** 49.7 t/d at 30 bar, at least 99.999%, about 5 ppm oxygen. It would supply two reference liquefiers. At 30 bar the ideal work changes by less than 1% |
-| [`hydrogen-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-1) | Feed only after more purification: 99.9% at 28.5 bar |
-| [`asu-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/asu-1) | Can supply the gaseous make-up nitrogen, about 230 kg/h. **It cannot supply the once-through variant:** that needs more than 7,900 kg/h of liquid nitrogen, and the plant sends only 470 kg/h to its storage tank (its `DESIGN.md`, stream 11) |
-| [#1034](https://github.com/ChemE-as-Code/process-library/issues/1034), hydrogen purification | Ends at 99.999% hydrogen near ambient temperature. The adsorbers at 80 K belong here, because they share the cold box |
+| [`hydrogen-pem-electrolysis-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-pem-electrolysis-1) | **Best match as feed.** 2,070.5 kg/h, or 49.7 t/d ([`DESIGN.md`, D-002, line 74](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/hydrogen-pem-electrolysis-1/DESIGN.md?plain=1#L74)), at 30 bar, at least 99.999 mol%, with about 5 ppm oxygen ([D-006, lines 148–149](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/hydrogen-pem-electrolysis-1/DESIGN.md?plain=1#L148-L149)). It would supply two reference liquefiers. At 30 bar the ideal work changes by less than 1% |
+| [`hydrogen-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-1) | Feed only after more purification: 99.9 mol%, rest nitrogen, at 28.5 bar and 313 K ([`DESIGN.md`, D-002, lines 36–37](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/hydrogen-1/DESIGN.md?plain=1#L36-L37)) |
+| [`asu-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/asu-1) | Can supply the gaseous make-up nitrogen, about 230 kg/h, from its product of 12,510 kg/h at 9.0 bar ([`DESIGN.md`, stream 9, line 89](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/asu-1/DESIGN.md?plain=1#L89)). **It cannot supply the once-through variant:** that needs more than 7,900 kg/h of liquid nitrogen, and the plant sends only 470 kg/h to its storage tank ([stream 11, line 91](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/asu-1/DESIGN.md?plain=1#L91)) |
+| [#1034](https://github.com/ChemE-as-Code/process-library/issues/1034), hydrogen purification | Its brief targets at least 99.97% hydrogen ([lines 11–12](https://github.com/ChemE-as-Code/process-library/blob/c227c36e3ba0a547bbec2b5436a68b0010f729f8/docs/discovery/1034-hydrogen-purification.md?plain=1#L11-L12)), delivered at 2,000 kPa gauge, or about 21 bar ([lines 50–51](https://github.com/ChemE-as-Code/process-library/blob/c227c36e3ba0a547bbec2b5436a68b0010f729f8/docs/discovery/1034-hydrogen-purification.md?plain=1#L50-L51)). That is below the purity and pressure of our feed, so it would need more purification and compression. The adsorbers at 80 K belong here, because they share the cold box |
 | [#1645](https://github.com/ChemE-as-Code/process-library/issues/1645), natural gas liquefaction | Separate product and plant. Mixed-refrigerant precooling could reuse its methods, but not its flowsheet |
 
-**Size of the step.** Liquefaction adds 10.3 kWh/kg to the 57.3 kWh/kg of `hydrogen-pem-electrolysis-1`, or 18%.
+**Size of the step.** Liquefaction adds 10.3 kWh/kg to the 57.31 kWh/kg of `hydrogen-pem-electrolysis-1` ([`DESIGN.md`, D-005, line 136](https://github.com/ChemE-as-Code/process-library/blob/bef7fb503a43399c9859281e5089719eeef4bcc4/processes/hydrogen-pem-electrolysis-1/DESIGN.md?plain=1#L136)), or 18%.
 
 The plant has one product, so no allocation is needed (`single-output` in the [system model](../system-model.md)). No library data were changed.
 
@@ -267,7 +299,7 @@ The plant has one product, so no allocation is needed (`single-output` in the [s
 3. Hydrogen losses from compressor seals, purge and regeneration, and how much of them is burnt.
 4. Nitrogen make-up and seal gas.
 5. Amount and life of catalyst and adsorbent.
-6. Size of the tank, real boil-off, and losses during loading.
+6. Size of the tank, real boil-off, and losses during loading. Also whether each published electricity figure counts the tank and its boil-off.
 7. Cycle used at the 27–50 t/d plants.
 8. The difference between the two Leuna figures.
 9. Part-load behaviour, which matters with electrolytic hydrogen.
@@ -301,7 +333,7 @@ found none stated in the document. Only single facts are used from such sources.
 | 5 | Essler, J. et al., [Report on technology overview and barriers, D1.1](https://www.idealhy.eu/uploads/documents/IDEALHY_D1-1_Report_Tech_Overview_and_Barriers_web2.pdf), EU grant 278177. Read as the copy on web.archive.org | Leuna and Ingolstadt | Public report. No open licence |
 | 6 | Cardella, U., Decker, L. and Klein, H., Economically viable large-scale hydrogen liquefaction, IOP Conf. Ser.: Mater. Sci. Eng. 171 (2017) 012013, [doi:10.1088/1757-899X/171/1/012013](https://doi.org/10.1088/1757-899X/171/1/012013) | Cycle use by size, design studies, costs | CC BY 3.0 |
 | 7 | Air Liquide Engineering & Technologies, [Hydrogen Liquefier, small to mid-scale](https://engineering-technologies.airliquide.com/technologies/hydrogen-syngas/hydrogen-liquefier-small-mid-scale), web page | Plants in operation, cycles offered | No open licence. Supplier's statements |
-| 8 | Al Ghafri, S. Z. S. et al., Hydrogen liquefaction: a review of the fundamental physics, engineering practice and future opportunities, Energy Environ. Sci. 15 (2022) 2690–2731, [doi:10.1039/D2EE00099G](https://doi.org/10.1039/D2EE00099G) | Plant list, Praxair energy use, tanks | CC BY 3.0 |
+| 8 | Al Ghafri, S. Z. S. et al., Hydrogen liquefaction: a review of the fundamental physics, engineering practice and future opportunities, Energy Environ. Sci. 15 (2022) 2690–2731, [doi:10.1039/D2EE00099G](https://doi.org/10.1039/D2EE00099G) | Plant list, Leuna boil-off ejector, Praxair energy use, tanks | CC BY 3.0 |
 | 9 | Kawasaki Heavy Industries, [press release](https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20261019_6788), 19 October 2026, the link in the issue | Plant under construction | No open licence. Company's statements |
 | 10 | Decker, L. (Linde), [Latest global trend in liquid hydrogen production](https://www.sintef.no/globalassets/project/hyper/presentations-day-1/day1_1430_decker_latest-global-trend-in-liquid-hydrogen-production_linde.pdf), HYPER closing seminar, Brussels, 10 December 2019 | World capacity, second Leuna figure | No open licence. Supplier's statements |
 | 11 | Connelly, E. et al., [DOE Hydrogen and Fuel Cells Program Record 19001](https://www.hydrogen.energy.gov/pdfs/19001_hydrogen_liquefaction_costs.pdf), Current status of hydrogen liquefaction costs, 9 September 2019 | Energy range, ideal work | US Department of Energy publication. Facts only |
