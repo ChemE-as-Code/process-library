@@ -187,7 +187,7 @@ overall: 2,355.8 + 805.6 = 1,000.0 + 1,315.8 + 845.6 = 3,161.4 kg
 
 ### Sensitivity
 
-| Case | Charge, kg | Air, kg | Off-gas, kg | Oil, kg | Oxygen in off-gas, vol% wet |
+| Case | Charge, kg | Air, kg | Off-gas, kg | Oil, kg | Batch-average oxygen in off-gas, vol% wet |
 | --- | --- | --- | --- | --- | --- |
 | Reference | 1,040.0 | 805.6 | 845.6 | 33.4 | 12.3 |
 | Air 0.30 m³/kg, top of the BREF range | 1,040.0 | 403.1 | 443.2 | 33.4 | 4.7 |
@@ -199,12 +199,27 @@ The loss range is that of the unplated runs in [2, Tables 1–4]. A separate stu
 found from under 0.5 to 10 %, depending mostly on the flux and on stirring
 [11, pp. 5–13].
 
-**The air rate decides the design.** The BREF says steam is injected in most
-units to hold oxygen in the vapour space below a limit of 5–6 vol% [7, §2.4, p. 51].
-The reference case would need about 780 kg of steam per tonne of product to reach
-5 %. At 0.30 m³/kg and the same uptake it needs none. A new plant would therefore
-aim for good gas distribution and the lower air rate. The reference keeps 0.60
-because it is measured for this feed and end point.
+**Steam injection is OPEN.** The BREF says steam is injected in most units to
+hold oxygen in the vapour space below a limit of 5–6 vol% [7, §2.4, p. 51]. The
+table gives only batch averages, before any steam is added, and they rest on the
+extrapolated oxygen uptake. Diluting those averages to 5 vol% gives:
+
+| Case | Batch-average oxygen, vol% wet | Batch-average dilution steam, kg per tonne of product |
+| --- | --- | --- |
+| Reference, 0.60 m³/kg | 12.3 | about 780 |
+| Air 0.30 m³/kg, same uptake | 4.7 | 0, as the average is already below 5 vol% |
+
+Both steam figures are batch-average dilution calculations, not steam
+requirements. The limit applies at every moment of the blow, and an average below
+it does not show that the peak is. In the pilot run above, off-gas oxygen rose
+from 5.7 to 9.5 % as blowing went on [3, Table 2, run 1]. The zero for the lower
+air rate therefore does not mean that case can run without steam. The actual
+steam requirement of both cases stays **OPEN** until time-resolved off-gas data
+are available.
+
+A lower air rate with good gas distribution lowers the average oxygen if the
+uptake holds, which is untested here. The reference keeps 0.60 because it is
+measured for this feed and end point.
 
 ## Capacity check
 
@@ -275,7 +290,8 @@ under air needs about 4,050 Nm³/h.
 
 1. reaction heat and an oxidation rate law, with softening point as the state
    variable. Pilot data in [3] and laboratory data in [2] and [11] can test one,
-2. measured off-gas composition: water, CO₂, CO, H₂S, SO₂ and oil,
+2. measured off-gas composition through the blow: oxygen against time, to set the
+   steam injection, and water, CO₂, CO, H₂S, SO₂ and oil,
 3. a property model with saturates, aromatics, resins and asphaltenes, since the
    refinery's four residue lumps cannot represent hardening,
 4. batch scheduling, or data for a continuous column.
