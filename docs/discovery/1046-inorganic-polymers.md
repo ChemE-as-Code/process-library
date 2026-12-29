@@ -10,8 +10,9 @@
 
 - **Feeds:** 269 kg of dry sand, 139 kg of soda ash and 652 kg of water, of which 100 kg enters as steam.
 - **Balance:** 1.7 kg more goes in than comes out. That is 0.4% of the dry feed.
-- **Furnace:** 2.1 GJ fired, with 0.25 GJ recovered as heat. The recovered heat covers most of the 0.28 GJ of dissolving steam.
-- **CO₂:** 58 kg from the carbonate, plus about 120 kg from fuel if the plant burns natural gas.
+- **Fuel:** 2.30 GJ in total. The furnace burns 2.11 GJ and gives back 0.25 GJ of heat. Dissolving needs 0.42 GJ, as steam and preheated water, so a boiler burns another 0.19 GJ.
+- **CO₂:** 58 kg from the carbonate, plus about 129 kg from fuel if the plant burns natural gas.
+- **Capacity and electricity are ASSUMED.** Both rest on one US audit that does not say whether its tonnage is solid glass or solution.
 - **Data gap:** the only full furnace record does not name its fuel. Its CO₂ and SO₂ point to some oil firing, so it is not a clean gas case.
 
 Numbers in brackets point to the [source register](#source-register). **ASSUMED** marks our own choices, *calculated* marks our arithmetic, and **OPEN** marks missing data. Percentages are by mass and tonnes are metric. "WR" is the weight ratio of SiO₂ to Na₂O. "Glass" means solid sodium silicate.
@@ -64,9 +65,9 @@ The BREF calls 37/40 the largest liquid grade in Germany [1, p. 438]. Limits for
 - **Germany:** Wurzen, Düsseldorf and Ludwigshafen make both solid glass and solution [1, Table 7.49, p. 436]. The list dates from 2001. Whether they still run is **OPEN**.
 - **PQ, Chester, Pennsylvania (US):** one sodium silicate furnace, two boilers and a spray dryer, in operation in 2025 [7, pp. 1-1 and 1-2]. Tonnage **OPEN**.
 - **Diatom US, South Carolina (US):** a 2023 construction permit for two gas-fired furnaces of 14.38 MMBtu/h each [8, p. 1]. Whether it was built is **OPEN**.
-- **A plant in Georgia (US), not named:** 36,500 short tons in 1995, running 8,760 h/a [9].
+- **A plant in Georgia (US), not named:** 36,500 short tons of "sodium silicate" in 1995, running 8,760 h/a [9]. The audit does not state the basis. We take it as solid glass (**ASSUMED**).
 
-**Reference capacity: 33,112 t/a of glass, or about 95,000 t/a of solution**, over 8,760 h/a. This is the output of the Georgia plant. It equals 91 t/d of glass, well inside the BREF's furnace range.
+**Reference capacity (ASSUMED): 33,112 t/a of glass, or about 95,000 t/a of solution**, over 8,760 h/a. This is the output of the Georgia plant, read as solid glass. If that output was solution, the same plant would make only 33,112 t/a of solution from about 11,500 t/a of glass. It equals 91 t/d of glass, well inside the BREF's furnace range.
 
 ## Boundary and process chain
 
@@ -163,25 +164,35 @@ The furnace record also lists 0.28 m³ of process water, 0.94 m³ of cooling wat
 | BREF benchmark for a continuous tank furnace | up to 5 | [1, p. 457] |
 | BREF revolving hearth plant | 3.96 | *Calculated*: 120 m³ of gas at 33 MJ/m³ [1, p. 448] |
 | Conventional furnaces, 1998 patent | 5.1–5.8 | 2,200–2,500 BTU/lb [6, col. 2, ll. 12–15] |
-| Georgia plant, 1995 | 6.9 | *Calculated*: 217,873 MMBtu over 36,500 short tons [9]. All gas used on site |
+| Georgia plant, 1995 | 6.9 (**ASSUMED** basis) | *Calculated*, with the output taken as solid glass: 217,873 MMBtu over 36,500 short tons [9]. All gas used on site |
 | Diatom design, 2023 | 4.0 | *Calculated*: 28.76 MMBtu/h over 9.92 short tons/h of feed [8, pp. 1 and 4], at 1.17 t of feed per tonne of glass |
 
 - **The tank furnace figures agree at about 5 to 6 GJ/t.** The Georgia figure is higher because it is a whole site. If it is on the higher heating value, it falls to about 6.2 GJ/t (**ASSUMED** ratio 0.90).
 - **Read the Diatom figure with care.** It compares burner rating with maximum feed rate, and it is a design value.
-- **The Georgia output must be solid glass.** The audit does not say so. Counted as a 34.8% solution, the plant would use about 20 GJ per tonne of glass, which no other source supports.
+- **The Georgia output is taken as solid glass (ASSUMED).** The audit does not say so. The reading is plausible, because a 34.8% solution would mean about 20 GJ per tonne of glass, far above every other source. That supports the assumption but does not prove it. Capacity and electricity below depend on it.
 
 ### Reference case, per tonne of solution
 
 | Item | Value | Basis |
 | --- | ---: | --- |
-| Fuel to the furnace | 2.11 GJ | 6,053 MJ × 0.34842. Treating the whole total as fuel is **ASSUMED** |
-| Heat recovered from the off-gas | 0.25 GJ | 708 MJ × 0.34842 |
-| Dissolving steam | 0.28 GJ | 0.1 t of steam, about 280 MJ [1, p. 445] |
-| Extra boiler fuel | 0.04 GJ | (280 − 247) MJ / 0.90 boiler efficiency (**ASSUMED**) |
-| **Total fuel** | **2.15 GJ** | Assumes that recovered heat can raise the dissolving steam (**ASSUMED**) |
-| Electricity | about 11 kWh | 1,068,875 kWh over 33,112 t of glass is 32.3 kWh/t [9], times 0.34842 |
+| Fuel to the furnace | 2.109 GJ | 6,053 MJ × 0.34842. Treating the whole total as fuel is **ASSUMED** |
+| Heat recovered from the off-gas | −0.247 GJ | 708 MJ × 0.34842, all used for dissolving (**ASSUMED**) |
+| Dissolving steam | 0.280 GJ | 0.1 t of steam, about 280 MJ [1, p. 445] |
+| Preheating the dissolving water | 0.139 GJ | 552 kg from 25 to 85 °C: 552 × (356.4 − 105.4) kJ/kg [12]. Start temperature **ASSUMED** |
+| Heat still needed from a boiler | 0.172 GJ | 280 + 139 − 247 MJ |
+| Boiler fuel | 0.191 GJ | 172 MJ / 0.90 boiler efficiency (**ASSUMED**) |
+| **Total fuel** | **2.30 GJ** | Furnace fuel plus boiler fuel |
+| Electricity (**ASSUMED**) | about 11 kWh | Output taken as solid glass: 1,068,875 kWh over 33,112 t of glass is 32.3 kWh/t [9], times 0.34842 |
 
-**The electricity figure is a whole-site value from 1995.** The audit does not say whether the plant dissolves its glass or how it filters its off-gas. For scale, the hydrothermal route uses 53 MJ, or 15 kWh, per tonne of its own solution [1, Table 7.56, p. 450]. A split between batching, fans, cooling and dissolving is **OPEN**.
+**The recovered heat is counted once.** Steam and water preheating together need 419 MJ, and the record gives only 247 MJ. The BREF draws an off-gas exchanger for the water [1, p. 445], but no source shows that it delivers heat beyond the 708 MJ. We therefore make up the gap with boiler fuel. The choice matters:
+
+| Case, per tonne of solution, natural gas | Boiler fuel, GJ | Total fuel, GJ | CO₂ with carbonate, kg |
+| --- | ---: | ---: | ---: |
+| A separate off-gas exchanger preheats all the water (unproven) | 0.04 | 2.15 | 178 |
+| **Reference: 247 MJ shared by steam and preheating** | **0.19** | **2.30** | **187** |
+| None of the recovered heat can be used | 0.47 | 2.57 | 202 |
+
+**The electricity figure is a whole-site value from 1995, on an ASSUMED product basis.** If the audited tonnage was solution, the figure would be 32 kWh per tonne of solution instead of 11. The audit also does not say whether the plant dissolves its glass or how it filters its off-gas. For scale, the hydrothermal route uses 53 MJ, or 15 kWh, per tonne of its own solution [1, Table 7.56, p. 450]. A split between batching, fans, cooling and dissolving is **OPEN**.
 
 ### Does the dissolving steam add up?
 
@@ -192,7 +203,7 @@ Yes, if the water is preheated (*calculated* with steam enthalpies from [12]):
 - Heating 348 kg of glass from 25 to 150 °C takes 44 MJ at 1.0 kJ/kg K (**ASSUMED**).
 - The need is 196 MJ, so 17 MJ is left for losses. Heat of dissolution is ignored.
 
-With water at 25 °C the need would be 334 MJ and the steam would fall short. The BREF scheme does preheat the water, to 80–90 °C with furnace off-gas [1, p. 445]. That heat comes on top of the steam, so the off-gas exchanger belongs inside the boundary.
+With water at 25 °C the need would be 334 MJ and the steam would fall short. The BREF scheme does preheat the water, to 80–90 °C with furnace off-gas [1, p. 445]. That is 139 MJ on top of the steam. It is included in the reference case above, and the off-gas exchanger belongs inside the boundary.
 
 ### CO₂ and the unknown fuel
 
@@ -208,7 +219,7 @@ With water at 25 °C the need would be 334 MJ and the steam would fall short. Th
 
 **Compared with the library's screening estimate.** It uses the same sand, soda ash and carbonate CO₂. It counts 5.34 GJ/t as natural gas, which gives 466 kg of direct CO₂ per tonne of glass against 540 kg in the record. The estimate states its gas assumption. It fits a gas-fired plant that can use the recovered heat, not the plant behind the record.
 
-**Reference case with natural gas:** 57.8 kg from the carbonate and 2.15 GJ × 56.1 = 120 kg from fuel, **178 kg of CO₂ per tonne of solution**. The recorded plant emits 188 kg from its furnace alone.
+**Reference case with natural gas:** 57.8 kg from the carbonate and 2.30 GJ × 56.1 kg/GJ = 129 kg from fuel, **187 kg of CO₂ per tonne of solution**. Of the fuel part, 118 kg comes from the furnace and 11 kg from the boiler. The recorded plant emits 188 kg from its furnace alone, before any boiler.
 
 ## Emissions and wastes
 
@@ -235,8 +246,8 @@ With water at 25 °C the need would be 334 MJ and the steam would fall short. Th
 | --- | --- |
 | [Sodium silicate, #1158](https://github.com/ChemE-as-Code/process-library/issues/1158) | **Same product and route.** One folder should serve both issues |
 | `sodium-silicate-solid-glass-furnace` in `lci/open/` | Screening estimate for the solid, on the same BREF table (sand 772.1 kg/t). Not a process, and it stops before dissolving |
-| `quartz-sand-1` | Sand supply. 25,600 t/a is needed (*calculated*), about 2.9 t/h of its 10 t/h. Its assumed sand holds 98.5% SiO₂ and 1% water, so its purity must be checked against the 99.7% used here |
-| `soda-ash-1`, `soda-ash-trona-1` | Soda ash supply, 13,200 t/a. `soda-ash-1` assumes 0.5% NaCl. The BREF gives 0.05–0.15% [1, p. 454], and chloride sets the HCl emission |
+| `quartz-sand-1` | Sand supply. 25,600 t/a is needed at the **ASSUMED** capacity (*calculated*), about 2.9 t/h of its 10 t/h. Its assumed sand holds 98.5% SiO₂ and 1% water, so its purity must be checked against the 99.7% used here |
+| `soda-ash-1`, `soda-ash-trona-1` | Soda ash supply, 13,200 t/a at the **ASSUMED** capacity. `soda-ash-1` assumes 0.5% NaCl. The BREF gives 0.05–0.15% [1, p. 454], and chloride sets the HCl emission |
 | `water-softening-1`, `utility-steam-ng-boiler` | Softened water and make-up steam |
 | [Synthetic zeolites, #759](759-synthetic-zeolites.md) | Buys silicate solution, in a different grade |
 | [Colloidal silica, #927](927-colloids.md) | Buys solid silicate and names #1158 as its missing feed |
@@ -247,8 +258,8 @@ With water at 25 °C the need would be 334 MJ and the steam would fall short. Th
 ## Before building the process
 
 1. **Agree that #1158 owns the folder**, and close #1046 as narrowed to it.
-2. **Fix the fuel.** Get one furnace record with its fuel named, or design the furnace from a heat balance for natural gas.
-3. **Measure or source the electricity**, split between furnace and dissolving.
+2. **Fix the fuel and the heat recovery.** Get one furnace record with its fuel named, or design the furnace from a heat balance for natural gas. Show how much off-gas heat reaches the steam and the water.
+3. **Confirm capacity and electricity.** Replace the ASSUMED solid-glass basis of the Georgia audit with a plant that states its product, and split the electricity between furnace and dissolving.
 4. **Settle the dissolving step:** water temperature, steam injected or not, cycle time, excess glass, and solution lost with the filter cake.
 5. **Close the two oxides** with real assays of sand, soda ash and glass, and with the dust composition.
 6. **Confirm the grade:** ratio, solids, iron and insolubles from a buyer's specification.
@@ -272,7 +283,7 @@ Read on 29 December 2026. Only facts were taken, restated in our own words and u
 | 6 | [US 5,785,940](https://patents.google.com/patent/US5785940A/en), *Silicate reactor with submerged burners*, 1998 | Col. 1–6. Energy of conventional furnaces | As source 3 |
 | 7 | PQ LLC, *Alternative RACT and Compliance Proposal, Chester, PA*, July 2025, published by the Pennsylvania Department of Environmental Protection. [PDF](https://files.dep.state.pa.us/RegionalResources/SERO/SEROPortalFiles/Community%20Info/RACT_III/PQ%20Significant%20Modification%20Application,%20July%202025.pdf) | Sections 1–3. Units on site, NOₓ limit | Company filing, no open licence stated. Single facts only; no value enters the balance |
 | 8 | South Carolina Department of Health and Environmental Control, *Statement of Basis, Diatom US Inc*, permit CP-50000109, 12 October 2023. [PDF](https://des.sc.gov/sites/des/files/media/document/BAQ_Diatom_StatementofBasis.pdf), read in the Internet Archive copy | In full. Burner rating, feed rate, dust, NOₓ | State document, no licence stated. Single facts for comparison; no value enters the balance |
-| 9 | US Department of Energy industrial assessment database, [assessment GT0570](https://iac.university/assessment/GT0570), Georgia Institute of Technology, 1995 | Full record. Output, hours, electricity, gas | Public database of a US government programme, no licence stated on the page. Facts only. The plant is not named |
+| 9 | US Department of Energy industrial assessment database, [assessment GT0570](https://iac.university/assessment/GT0570), Georgia Institute of Technology, 1995 | Full record. Output (product basis not stated), hours, electricity, gas | Public database of a US government programme, no licence stated on the page. Facts only. The plant is not named |
 | 10 | [US 2,251,515](https://patents.google.com/patent/US2251515A/en), *Manufacture of alkali metal silicate solutions*, Philadelphia Quartz Company, 1941 | Pp. 1–2. Dissolving pressure, time and excess glass | As source 3 |
 | 11 | [US 2,783,129](https://patents.google.com/patent/US2783129A/en), *Process for the production of clear aqueous solution of alkali metal silicate*, W. R. Grace, 1957 | Col. 1–2. Continuous dissolving | As source 3 |
 | 12 | Bell, C. et al., [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals), `periodic_table` and `iapws.iapws95_properties` | Atomic masses, water and steam enthalpies | MIT licence |
