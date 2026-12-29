@@ -22,7 +22,7 @@ Numbers in parentheses point to the [sources](#sources); "6:58" means column 6, 
 
 | | Cyclopentadiene (CPD), sold as its dimer DCPD | Cyclopentene |
 | --- | --- | --- |
-| On sale? | Yes: DCPD of at least 82, 92 or 94 wt% (2) | Yes: US output of 23–45 kt/a in each year 2020–2023 (3) |
+| On sale? | Yes: DCPD of at least 82, 92 or 94 wt% (2) | Traded: China imports it from the US and South Korea (7). US output was 23–45 kt/a in each year 2020–2023 (3), but its purity is not reported |
 | Feed | Steam-cracker C5 cut | DCPD, or the C5 cut directly |
 | Monomer | 0.5–2.3 kt/a in the US in 2023 (3); it dimerises in storage (4) | Not needed as a product |
 | Public balance | C5 cut to crude DCPD (5) | DCPD to product, all outlets given (1) |
