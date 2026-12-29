@@ -21,15 +21,28 @@ Tonnes are metric.
 
 | Item | Reference case | Basis |
 | --- | --- | --- |
-| Yarn | PA6 fully drawn yarn (FDY), 70 denier, 24 filaments | Spun and tested in [1, Table 3, col. 10] |
-| Linear density | 77.8 dtex | *Calculated*: 70 g per 9,000 m × 10/9. Commercial PA6 FDY is sold at 17–78 dtex [2, p. 8] |
-| Tenacity, elongation | At least 3.8 cN/dtex and 35%. Measured: 4.36 cN/dtex and 36% | [1, col. 10:35–38 and Table 3] |
+| Yarn | Commercial PA6 fully drawn yarn (FDY), as declared by Aquafil | [2, pp. 7–8]. Its polymer is recycled PA6; we take virgin PA6 to give the same yarn (**ASSUMED**) |
+| Linear density | 77.8 dtex, or 70 denier | *Calculated*: 70 g per 9,000 m × 10/9. The commercial range is 17–78 dtex [2, p. 8] |
+| Filaments | 24 | **ASSUMED**, from the patent analogue. The commercial count is given only as "various" [2, p. 8] |
+| Tenacity, elongation | **OPEN** for the commercial yarn | The patent analogue has 4.36 cN/dtex and 36% [1, Table 3, col. 10] |
 | Water | 3.5% | Midpoint (**ASSUMED**) of 3–4% [2, p. 13] |
-| Spin finish | 1.25% | Midpoint (**ASSUMED**) of 1.0–1.5% [2, p. 13]. The patent requires 0.8–1.2% [1, Table 4, col. 11] |
+| Spin finish | 1.25% | Midpoint (**ASSUMED**) of the commercial 1.0–1.5% [2, p. 13]. Not the patent's specification, see below |
 | Polymer | 95.25% | *Calculated* by difference. The commercial yarn has 93–96% [2, p. 13] |
 | Pigment, delustrant | None: bright, undyed yarn | **ASSUMED** |
 | Uses | Swimwear, underwear, sportswear, tights | [2, p. 7] |
 | **Functional unit** | **1,000 kg of yarn on bobbins at the plant gate, at 3.5% water**, bobbin not included | Actual mass, not invoiced mass |
+
+**The commercial yarn sets the product; the patent is only a spinning analogue.** We use the patent [1] for chip
+quality, melt temperature, speed and filament count, not for composition. The two finish specifications differ:
+
+| Yarn | Finish or oil content | Source |
+| --- | --- | --- |
+| **Commercial PA6 FDY, our reference** | **1.0–1.5%** | Declared composition [2, p. 13] |
+| Patent yarn, 70 denier, 24 filaments | 0.8–1.2% required, 0.8% measured | Chinese textile industry standard [1, col. 10:63–67, and Table 4, col. 11] |
+
+They overlap at 1.0–1.2%, so our 1.25% **would fail the patent's limit**. A yarn made to that limit needs its own finish
+figure; the [sensitivity](#sensitivity) includes one at 1.1%. The commercial yarn is declared after warping, on beams
+[2, p. 8]. Whether warping adds oil is **OPEN**.
 
 **Check the mass basis when comparing data.** EU textile law adds an agreed 5.75% moisture allowance to the dry mass of
 polyamide filament when fibre shares are stated [3, no. 30]. That is more water than the yarn above holds.
@@ -56,7 +69,7 @@ yarn and 12–15 GJ/t for staple fibre.
 
 ## Feed: do the library's polymers fit?
 
-| Property | [`polyamide-6-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/polyamide-6-1) chips | Chips spun in the reference | Fit |
+| Property | [`polyamide-6-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/polyamide-6-1) chips | Chips spun in the patent analogue | Fit |
 | --- | --- | --- | --- |
 | Water | 0.06% (**ASSUMED** there) [11, D-002] | 600 ppm = 0.06% [1, col. 10:7–9] | Yes |
 | Extractables | 0.45% (**ASSUMED** there) [11, D-002] | 0.6% [1, col. 10:7–9] | Yes |
@@ -89,7 +102,7 @@ into textile yarn held 1,250 ppm [9, Table 1, col. 5].
 | Winding | Bobbins of 10–20 kg [10, p. 147] | 4,500 m/min [1, Table 2, trial 2, col. 10] |
 
 Trial 2 spun 70 denier yarn with 42 filaments, not 24. We take its temperature and speed for the reference yarn
-(**ASSUMED**).
+(**ASSUMED**). The commercial yarn's own settings are **OPEN**.
 
 **Output per thread line** is 70 / 9,000 × 4,500 = 35.0 g/min, or **2.1 kg/h** (*calculated*). Over 8,000 h/a
 (**ASSUMED**) that is 16.8 t/a, so a 10,000 t/a plant would run about 600 thread lines.
@@ -149,7 +162,10 @@ treatment [10, Table 9.4, p. 155].
 - Finish: 0.8575 × 2.89 = 2.48 kg. The factor is for oleic acid (25.5 × 32.0 / 282.5), as a stand-in (**ASSUMED**).
 - Caprolactam: 0.071 × 2.12 = 0.15 kg. The factor is 7.5 × 32.0 / 113.2, with nitrogen left as ammonia.
 
-This is a plausibility check only: the finish recipe is unknown and most inputs are midpoints.
+This is a plausibility check only: the finish recipe is unknown and most inputs are midpoints. **It depends strongly on
+the finish content.** With 1.1% on the yarn and still 14 kg applied, 14 − 11 − 0.6425 = 2.36 kg would reach the
+wastewater. The COD would then be 2.3575 × 2.89 + 0.15 = 7.0 kg/t, far above the reported range. The agreement therefore
+does not prove the 1.25%.
 
 **Polymer use: consistent.** Our 0.984 t/t matches the 1.0 t/t in [10, Table 9.4, p. 155] and lies in the 0.95–1.07 t/t
 of [10, Table 9.9, p. 157].
@@ -164,13 +180,14 @@ of [10, Table 9.9, p. 157].
 | No waste | 954 | 14.0 |
 | 60 kg waste, the top of [10, Table 9.9, p. 157] | 1,014 | 14.0 |
 | 130 kg waste, from a commercial FDY declaration [2, p. 16] | 1,084 | 14.0 |
+| Yarn with 1.1% finish, within both finish specifications | 986 | 12.5 |
 | Yarn with 3% water and 1.0% finish | 992 | 11.5 |
 | Yarn with 4% water and 1.5% finish | 977 | 16.5 |
 
 **Finish loss is held at the reference 1.5 kg/t in every case (ASSUMED)**: 14 − 12.5 = 1.5, of which 0.6425 kg goes to
-air and 0.8575 kg to wastewater. Finish applied is therefore the finish on the yarn plus 1.5 kg: 10 + 1.5 = 11.5 kg and
-15 + 1.5 = 16.5 kg in the last two rows. Both lie outside the 13–15 kg/t for PA6 textile fibre
-[10, Table 9.4, p. 155] but inside the 5–22.4 kg/t for all polyamide textile yarn [10, Table 9.9, p. 157]. The real loss
+air and 0.8575 kg to wastewater. Finish applied is therefore the finish on the yarn plus 1.5 kg: 11 + 1.5 = 12.5 kg, 10
++ 1.5 = 11.5 kg and 15 + 1.5 = 16.5 kg in the last three rows. All lie outside the 13–15 kg/t for PA6 textile fibre [10,
+Table 9.4, p. 155] but inside the 5–22.4 kg/t for all polyamide textile yarn [10, Table 9.9, p. 157]. The real loss
 probably changes with the dose; how is **OPEN**. It does not affect the chip demand.
 
 **Waste matters most, and the sources disagree.** The 130 kg is material sent to recycling from spinning and warping
@@ -266,7 +283,7 @@ Yarn is the only product here. If waste is sold or recycled, follow the [system 
 2. Whether the BREF totals are delivered or primary energy.
 3. Weighed waste by type (start-up, pack change, yarn breaks) and its outlet.
 4. Quench air flow and temperature, and nitrogen use.
-5. Spin finish recipe, strength of the emulsion and loss on hot rolls.
+5. Finish content of the yarn before warping, spin finish recipe, strength of the emulsion and loss on hot rolls.
 6. Chip viscosity that matches the 18,000 g/mol in `polyamide-6-1`.
 7. Tonnage of a named plant making only PA6 FDY, and of any direct-spinning plant.
 
@@ -279,8 +296,8 @@ Read on 29 December 2026. Only facts were taken, restated in our own words. No t
 
 | No. | Source | Used for | Reuse |
 | --- | --- | --- | --- |
-| 1 | AdvanSix, [US 10,494,740 B2](https://patents.google.com/patent/US10494740B2/en), Dual-terminated polyamide for high speed spinning application, 3 December 2019 | Product, chips, spinning conditions | US patent text, typically free of copyright (USPTO) |
-| 2 | Aquafil, [EPD for ECONYL nylon textile filament yarns](https://web.archive.org/web/2022/https://www.aquafil.com/assets/uploads/EPD_ECONYL_NTF_2020.pdf), S-P-00278, revision 6, 7 May 2020, archived copy. PDF page numbers. The polymer is recycled PA6 | Yarn composition, waste, primary energy | Company copyright, facts only |
+| 1 | AdvanSix, [US 10,494,740 B2](https://patents.google.com/patent/US10494740B2/en), Dual-terminated polyamide for high speed spinning application, 3 December 2019 | Spinning analogue: chips, settings, yarn tests | US patent text, typically free of copyright (USPTO) |
+| 2 | Aquafil, [EPD for ECONYL nylon textile filament yarns](https://web.archive.org/web/2022/https://www.aquafil.com/assets/uploads/EPD_ECONYL_NTF_2020.pdf), S-P-00278, revision 6, 7 May 2020, archived copy. PDF page numbers. The polymer is recycled PA6 | Reference yarn and its composition, waste, primary energy | Company copyright, facts only |
 | 3 | [Regulation (EU) No 1007/2011](https://www.legislation.gov.uk/eur/2011/1007/annex/IX), Annex IX | Moisture allowance | EU law, reuse under Decision 2011/833/EU |
 | 4 | NUREL, [Company](https://nurel.com/en/fibers-division/company/) | Route scale | Company copyright, facts only |
 | 5 | Yiwu Huading Nylon, [2025 half-year report](http://static.cninfo.com.cn/finalpage/2025-08-19/1224503372.PDF), in Chinese | Route scale | Statutory filing, no open licence found, facts only |
