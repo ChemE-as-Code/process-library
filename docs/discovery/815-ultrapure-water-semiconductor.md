@@ -53,7 +53,7 @@ The order of stages 4–9 follows [2] and [4]. That the EDI concentrate also ret
 | --- | --- | --- |
 | **Raw-water grade of the model** | **Municipal drinking water within Directive (EU) 2020/2184, Annex I** [6] | Grade and limits sourced; the choice is **ASSUMED** |
 | Design composition | City tap water in Ulsan, Korea, the feed of a laboratory UPW unit [7, Table 3, pp. 5–6] | Measured, mean of three samples. Not a grade and not a limit |
-| Hard case | A US city water tested for a future semiconductor plant [2, Table 1, col. 16, ll. 50–63] | Measured in a pilot test |
+| Hard case | A city water, place not named, tested for a future semiconductor plant [2, Table 1, col. 16, ll. 50–63] | Measured in a pilot test |
 
 **Grade limits** that bear on this plant [6, Annex I, Parts B and C]: conductivity 2,500 µS/cm at 20 °C, pH 6.5–9.5, chloride 250, sulfate 250, sodium 200, nitrate 50, copper 2.0, fluoride 1.5 and boron 1.5 mg/L (2.4 mg/L in some regions).
 
@@ -319,8 +319,8 @@ def meq(na, k, ca, mg, cl, no3, so4):
     c = na/22.990 + k/39.098 + 2*ca/40.078 + 2*mg/24.305
     a = cl/35.453 + no3/62.005 + 2*so4/96.063
     return c, a, c - a, (c - a)*61.017
-tap = (6.47, 2.19, 14.48, 3.26, 17.23, 1.71, 11.23); us = (29.9, 6.4, 34, 5.3, 12.1, 0.74, 46.1)
-for n, w in (("tap", tap), ("US pilot", us)):
+tap = (6.47, 2.19, 14.48, 3.26, 17.23, 1.71, 11.23); hard = (29.9, 6.4, 34, 5.3, 12.1, 0.74, 46.1)
+for n, w in (("tap", tap), ("hard case", hard)):
     m = meq(*w); print("C", n, m, "ions", sum(w) + m[3], "g/m3 UPW", (sum(w) + m[3])*b["fresh"])
 # D. Electricity, kWh per m3 of UPW: flow x bar / 36 / efficiency
 eta = 0.70; bars = [130*0.0689476, 185*0.0689476]
