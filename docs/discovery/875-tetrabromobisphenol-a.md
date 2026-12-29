@@ -53,7 +53,7 @@ The example gives no assay. The balance below counts its dry product as pure TBB
 | --- | --- | --- |
 | **A. Bromine and peroxide in chlorobenzene, sulfite wash, mother liquor recycled** | The patent says peroxide bromination in chlorobenzene was already run on the industrial scale, without mother-liquor recycle (4, col. 2 l. 11–20). The recycle version was run at pilot scale (4, col. 4 l. 37–47). Tonnage and present use OPEN | **Selected** |
 | B. Bromine in ethanol, bromide brine sent back to bromine recovery | **Operating plant.** The 2022 air permit for Albemarle's Magnolia site describes it (5, PDF p. 93). USGS reported a 50,000 t/a TBBPA plant there in 2000, with a continuous process (6, p. 15.3). That the 2000 plant used ethanol is our inference | *Variant*, and the first alternative to work up |
-| C. Bromine in methanol, methyl bromide as co-product | Commercial in the 1990s (7, col. 1 l. 12–33; 8, col. 1 l. 17–30). Tonnage OPEN | *Rejected*: 0.4–0.5 kg methyl bromide per kg TBBPA (7, col. 1 l. 17–20), an ozone-depleting substance |
+| C. Bromine in methanol, methyl bromide as co-product | Commercial in the 1990s (7, col. 1 l. 12–33; 8, col. 1 l. 17–30). Tonnage OPEN | *Rejected*: up to 0.4–0.5 kg methyl bromide per kg TBBPA (7, col. 1 l. 17–20), an ozone-depleting substance |
 | D. Bromine and peroxide in methanol and water | Laboratory examples. Claims 0.002–0.010 kg methyl bromide per kg TBBPA (7, col. 2 l. 36–44) | *Variant* of B |
 | E. Hydrobromic acid and peroxide in chlorobenzene | Ten laboratory batches, 94.5% yield (4, Example 2) | *Variant* of A for sites with spare acid |
 | F. Sodium bromide, sodium bromate and hydrochloric acid in dichloromethane | Three recycled batches of 0.5 kg bisphenol A, 85.4% yield (9, Example 8) | *Rejected*: laboratory scale, and a sodium chloride effluent |
@@ -89,7 +89,7 @@ For orientation only: each 10,000 t/a of TBBPA would draw 6,260 t/a of bromine, 
 
 Molar masses in g/mol: bisphenol A 228.291, TBBPA 543.875, Br₂ 159.808, H₂O₂ 34.014, HBr 80.912, 2,4,6-tribromophenol 330.801.
 
-**Check of route C.** If all hydrogen bromide became methyl bromide, it would give 0.698 kg per kg TBBPA. The reported 0.4–0.5 kg is 57–72% of that, so the figure is plausible.
+**Check of route C.** If all hydrogen bromide became methyl bromide, it would give 0.698 kg per kg TBBPA. The reported upper range of 0.4–0.5 kg is 57–72% of that, so the figure is plausible.
 
 ## Mass balance
 
