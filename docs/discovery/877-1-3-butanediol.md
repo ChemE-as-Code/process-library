@@ -317,7 +317,7 @@ the table.
 |---|---:|---|
 | Ethanol, wet | 257 | Possible sale after drying; aldehyde content **OPEN** |
 | 1-Butanol | 30 | Possible sale. Daicel treats and redistils it, and also converts it to butyl acetate [2, 35:44–36:17 and 36:19–40] |
-| 1,3-Butanediol in the cuts | 305 | Partly recoverable by recycling or sale as a lower grade; split **OPEN** |
+| 1,3-Butanediol in the cuts | 305 | Partly recoverable by recycling or sale as a lower grade. Measured split **OPEN**; the [energy estimate](#energy) assumes one |
 | Crotonaldehyde cut | 48 | Sale or incineration; composition **OPEN** |
 | Heavy ends | 30 | Fuel or incineration, with the salts |
 | Sodium acetate | 0.7 | Leaves with the heavy ends |
@@ -332,7 +332,7 @@ system expansion or an allocation by mass, energy or price is left to the proces
 No open source gives measured energy use. Steam, power, cooling and vacuum duty are therefore **OPEN**. The figures below
 are a screening estimate.
 
-**Heat to evaporate the main streams: about 5.6–6.9 GJ/t** (*Calculated*, with the assumptions below). Each duty is
+**Heat to evaporate the main streams: about 5.4–6.6 GJ/t** (*Calculated*, with the assumptions below). Each duty is
 mass × enthalpy of vaporisation × (1 + R), where R is the reflux ratio.
 
 | Duty | Evaporated, kg | Reflux ratio R | GJ/t |
@@ -341,15 +341,31 @@ mass × enthalpy of vaporisation × (1 + R), where R is the reflux ratio.
 | Acetaldehyde column | 1,306 acetaldehyde | 0.5–2.0 [1, 6:54–56] | 1.15–2.29 |
 | Alcohol column | 257 ethanol, 30 butanol | 0, **ASSUMED** | 0.24 |
 | Water column | 442 water | 0, **ASSUMED** | 1.00 |
-| Salt evaporator | 1,306 diol | 0, **ASSUMED** | 0.92 |
-| Heavy-ends column | 1,306 diol | 0, **ASSUMED** | 0.92 |
-| Light-ends column | 131 diol, a 10 % cut, **ASSUMED** | 0.5–2.0 [3, 5:39–40]; one example uses 1.5 [2, 28:30] | 0.14–0.28 |
+| Salt evaporator | 1,240.2 diol | 0, **ASSUMED** | 0.88 |
+| Heavy-ends column | 1,111.1 diol | 0, **ASSUMED** | 0.79 |
+| Light-ends column | 111.1 diol | 0.5–2.0 [3, 5:39–40]; one example uses 1.5 [2, 28:30] | 0.12–0.24 |
+
+**Diol through the distillation.** The duties use the same 305.5 kg/t of lost diol as the
+[boundary balance](#boundary-balance). The patent gives only the total, so the split is **ASSUMED**; kg/t, *Calculated*.
+
+| Step | Diol in | Diol lost | Diol onward | Basis of the loss |
+|---|---:|---:|---:|---|
+| Alcohol and water columns | 1,305.5 | 0 | 1,305.5 | **ASSUMED** |
+| Salt evaporator | 1,305.5 | 65.3, in the bottoms | 1,240.2, overhead | 5 % of the feed, from the cut in [3, 7:41–47] |
+| Heavy-ends column | 1,240.2 | 129.1, in the bottoms | 1,111.1, overhead | By difference, 10.4 % of the feed |
+| Light-ends column | 1,111.1 | 111.1, overhead | 1,000.0, bottom product | 10 % of the feed, from the cut in [3, 8:2–6] |
+| **Total** | | **305.5** | | 1,305.5 − 1,000.0 |
+
+The cuts are treated as pure diol, by mass. The heavy-ends loss is fitted so that the balance closes, so it is no
+independent check. The patents take larger heavy-ends cuts, 15 % [2, 28:22–25] and 20 % [3, 7:48–53] of the feed, but
+those cuts also hold other material.
 
 No source supports these simplifications. All are **ASSUMED**:
 
 - Reflux is zero where no ratio was found for this crude. Real columns need reflux, so these duties are lower limits. For
   the alcohol column, the ratio of 3 used on a different crude [2, 35:41–43] would add 0.7 GJ/t (*Calculated*).
-- All diol goes overhead in the salt evaporator and the heavy-ends column, and none is lost before the light-ends column.
+- The diol loss is split as in the table above. Moving it to a later step raises the duties, and moving it to an earlier
+  step lowers them.
 - Overheads are pure: water that boils with the alcohols or with the recycled acetaldehyde is left out.
 - Enthalpies of vaporisation are taken at the temperatures listed below, not at the operating temperatures and pressures.
 - Heat losses, preheating, the heat of cracking and heat integration are zero.
@@ -398,10 +414,14 @@ These points come from the sources. This is not a safety assessment, and no clai
 |---|---|
 | Acetaldehyde fire | Boils at 20.2 °C and is extremely flammable [11]. Flash point −36 °F (−38 °C, closed cup), flammable limits 4–60 % in air [12] |
 | Acetaldehyde peroxides | Forms explosive peroxides in contact with air [11] |
-| Runaway reaction | May polymerise with acids or alkaline hydroxides when trace metals such as iron are present, with fire and explosion hazard [11]. Caustic soda is the catalyst here |
+| Acetaldehyde polymerisation | May polymerise with acids or alkaline hydroxides when trace metals such as iron are present, with fire and explosion hazard [11]. This is a contamination hazard, in storage as well as in the plant, and not the intended reaction |
+| Runaway aldol addition | The intended reaction, with caustic soda as catalyst. Acetaldehyde condenses with vigorous heat release in contact with strong bases [17]. The source does not name the aldol product or report a runaway. Evidence for a runaway under these conditions is **OPEN**: no heat-release rate, adiabatic temperature rise or onset temperature was found |
 | Crotonaldehyde | Fatal if inhaled or in contact with skin [13]. Immediately dangerous at 50 ppm; may polymerise or condense with heat release in contact with alkalis, amines or acids [14] |
 | Hydrogen | Flammable limits 4–75 % in air [15]. The reactor runs at 80 kg/cm² [1, 11:8] to 140 atm [2, 29:55–56] |
 | 1,3-Butanediol | Combustible, flash point 121 °C [16]. It decomposes above 200 °C, which spoils the odour [1, 8:55–59] |
+
+**The two acetaldehyde hazards are separate.** Keeping metals and contaminants out addresses the first. The second
+depends on cooling, caustic dosing and unreacted acetaldehyde in the reactor, even with clean feed.
 
 A later study needs at least the aldol heat release and accumulation, loss of cooling, backflow of caustic into
 acetaldehyde storage, inerting, and Raney nickel handling.
@@ -410,9 +430,10 @@ acetaldehyde storage, inerting, and Raney nickel handling.
 
 1. **Cracker design:** the trade-off between ethanol, crotonaldehyde and product odour, and why the measured crudes hold
    less ethanol than the reactions predict.
-2. **Definition of the 76.6 % distillation yield** and where the lost diol goes.
-3. **Aldol kinetics, selectivity and heat release** in a continuous reactor, and the **missing 52 kg of water** in
-   Example 1.
+2. **Definition of the 76.6 % distillation yield** and where the lost diol goes. The split used for the energy estimate is
+   **ASSUMED**.
+3. **Aldol kinetics, selectivity and heat release** in a continuous reactor, with calorimetry for a **runaway aldol
+   addition**, and the **missing 52 kg of water** in Example 1.
 4. **Acetaldehyde recovery** and crotonaldehyde content of the recycle in continuous operation.
 5. **Hydrogen** excess, recycle and purge, and **catalyst** life.
 6. **Plant capacity**, and the route used at each named site.
@@ -452,6 +473,7 @@ and may be off by a line or two.
 | 14 | US Coast Guard, [CHRIS sheet CTA, crotonaldehyde](https://cameochemicals.noaa.gov/chris/CTA.pdf), June 1999, items 3.13 and 5.5 | As 12 |
 | 15 | NOAA, [CAMEO Chemicals, hydrogen](https://cameochemicals.noaa.gov/chemical/8729) | As 12 |
 | 16 | ILO and WHO, [ICSC 1182, 1,3-Butanediol](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=1182), 1997 | As 11 |
+| 17 | NOAA, [CAMEO Chemicals, acetaldehyde](https://cameochemicals.noaa.gov/chemical/2269), Reactivity Profile | As 12 |
 
 ### ICSC reuse terms
 
