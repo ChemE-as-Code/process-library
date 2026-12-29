@@ -388,13 +388,17 @@ product and makes 0.99 kg of potassium cyanide in the liquor *(calculated: 0.411
 | Cyanide in the scrubbed vent to atmosphere | **0.5–2 g per t of 100 % product** for a well operated plant (26, Table 6.35 p. 267), with ammonia 0.7–3 g/t, NOx 100–500 g/t and VOC 0–0.01 g/t | Sourced, but as a plant total rather than as this unit's outlet. EPA gives no removal efficiency (19, §4.2.2) |
 | Acid scrubber for ammonia | not drawn above | Sourced (26, §6.5.2.6 p. 264); the ammonia make of this plant is **OPEN** |
 
-**The sourced emissions say the 0.1 % slip is conservative.** At the above-98 % abatement the
-BREF quotes, 0.5–2 g/t at the stack implies 25–100 g/t reaching the scrubber *(calculated)*,
-while the slip **ASSUMED** here puts 411 g/t there, four to sixteen times as much; carried
-through a 98 % scrubber it would release 8.2 g/t *(calculated)*, above the BREF band. The
-assumption therefore sits well above European best practice rather than below it, which is the
-safe side for a screening figure — but it stays an assumption, not a bound, and a design should
-replace it with a measured or modelled vent. On the water side the BREF's discharge to the
+**The 0.1 % slip does not reconcile with the sourced stack emissions, and the source says
+nothing about the slip itself.** At the above-98 % abatement the BREF quotes, 0.5–2 g/t at the
+stack implies 25–100 g/t reaching the scrubber *(calculated)*, while the slip **ASSUMED** here
+puts 411 g/t there, four to sixteen times as much; carried through a 98 % scrubber it would
+release 8.2 g/t *(calculated)*, four to sixteen times the BREF band rather than inside it. Read
+as a screening figure the assumption is therefore the pessimistic end — it oversizes the
+scrubber and the destruction duty rather than undersizing them — but that reading is ours, not
+the source's: (26) reports stack emissions for well operated plants and gives neither a slip
+nor a removal efficiency, and EPA gives none either (19, §4.2.2). The slip stays **ASSUMED**,
+it is not a bound in either direction, and a design must replace it with a measured or modelled
+vent before any of the dependent scrubber and detoxification figures on this page mean anything. On the water side the BREF's discharge to the
 treatment plant is 0.4–6 g of cyanide per t (26, Table 6.36 p. 269), but that section states
 those levels are **after** detoxification and before the biological plant, so it is not
 comparable with the 19 g of cyanide per t that (20) measured in a sodium plant's raw condensate;
@@ -619,7 +623,7 @@ or coverage entry for potassium cyanide exists.
 | --- | --- | --- |
 | `hydrogen-cyanide-1` | Feed, as delivered: liquid, 99.5 wt%, 283 K, phosphoric-acid stabilised | 0.411 t of HCN per t of product. At the capacity **ASSUMED** here that is 51 kg/h, about 1.5 % of that plant's 3.45 t/h *(calculated)* |
 | `potassium-hydroxide-1` | Feed: 50 wt% potassium hydroxide, the state that entry proposes. It also supplies the scrubber make-up if the scrubber is run on potash | 0.858 t of KOH, i.e. 1.716 t of 50 wt% solution, per t of product, plus a scrubber make-up that is **OPEN**; the illustration in [the vent scrubber](#the-vent-scrubber-unit-6-and-where-its-liquor-goes) spends 0.00085 t/t of it on the cyanide of an **ASSUMED** vent *(calculated)* |
-| `chlor-alkali-1` | **Not the right alkali.** It delivers sodium hydroxide; sodium in the liquor would end in the product. It is the supplier only if the vent scrubber is run on caustic soda, which is possible because that liquor leaves the plant to cyanide destruction rather than returning to the product | 0.60 kg of NaOH per t of product on the cyanide of the same **ASSUMED** vent *(calculated, 0.015065 kmol × 39.9971 g/mol)*; the make-up as fed is **OPEN** |
+| `chlor-alkali-1` | **Not the right alkali.** It delivers sodium hydroxide; sodium in the liquor would end in the product. It is the supplier only if the vent scrubber is run on caustic soda, which is possible because that liquor leaves the plant to cyanide destruction rather than returning to the product | 0.61 kg of NaOH per t of product on the cyanide of the same **ASSUMED** vent *(calculated, the clean-condensate case's 0.015219 kmol × 39.9971 g/mol)*; the make-up as fed is **OPEN** |
 | `potassium-chloride-1` | Upstream of `potassium-hydroxide-1`, not a direct feed | — |
 | `cyanide-detoxification-1` | Outlet **as this page draws it**: the evaporator condensate and the spent scrubber liquor. The sourced practice recycles both to the neutralisation and sends only a cyanide-lean stream to destruction (26, §§6.5.3.4–6.5.4.1), which would cut this link to the purge. That brief proposes peroxide oxidation of a dilute HCN stream from `hydrogen-cyanide-1` and warns that a molecular balance gives no free, WAD or total cyanide assay | 1.129 t of condensate per t of product, plus the spent scrubber liquor (flow **OPEN**). Together they carry the **ASSUMED** 0.41 kg of cyanide as HCN per t of product, less what the scrubbed vent releases — an assumed balance, not a sourced bound. How it divides between the two streams is **OPEN** for a potassium liquor; (20) measured about 0.02 kg/t in the condensate of a sodium plant with the arrangement drawn here |
 | `sodium-cyanide-1` | The sibling: the same neutralisation, evaporative crystallisation, drying and briquetting sequence for the sodium salt, at 6.25 t/h. EPA states the two processes differ only in the hydroxide (19, §4.3 p. 4-18), which is the strongest single ground for reading that entry's unit set across | Its HCN demand is 0.5515 t per t of NaCN *(calculated from the molar masses)* |
