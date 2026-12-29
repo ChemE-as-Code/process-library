@@ -267,11 +267,13 @@ floors (per kg of solution: caustic soda 50 wt% 0.444 kg, 0.222 kg as NaOH; meth
 composition and lie within rounding of the dataset (0.445 and 0.881 kg, 0.23 % and 0.31 % apart),
 so they discriminate nothing; they are no sanity bound.
 
-## D-014 Consumer link (2026-12-16)
-biodiesel-1, dmf-1, formic-acid-1 and thiamine-1 (issue #1737) take the product as feed or
-catalyst; this entry does not edit them. Linking their inventories to this dataset is a later
-change by their owners (the product's inventory key is product:NAOMEP, the unit kg of 30 wt%
-solution).
+## D-014 Consumer links (updated 2026-12-29)
+For #1737, dmf-1 and formic-acid-1 (`feed:CAT`) and thiamine-1 (`feed:NAOMEF`) link
+to `product:NAOMEP` kg for kg. All three count the full 30 wt% solution in methanol.
+
+The biodiesel-1 link remains open. Its `feed:CATF` counts kg of 25 wt% solution and
+keeps the `sodium-methoxide-25` proxy. A kg-for-kg link would supply too much methoxide.
+ADR 0043 covers component mass only. Dilution would also need to account for added methanol.
 
 ## D-015 The Aspen Plus cross-check (2026-12-23)
 An Aspen Plus V14 model of the DWSIM flowsheet (`process/aspen/sodium-methoxide-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`, record `process/simulation-run.aspen-plus.json` and `.md`; ADR 0109, 0110) was drafted by `cheme process aspen-input`; R-101 and E-102 stay out, as in DWSIM. NRTL with an ideal-gas vapour as in DWSIM. The methanol/water pair is written into the model as `PROP-DATA NRTL-1` exactly as the batch engine retrieved it from Aspen's VLE-IG databank (core#593: a COM run of the `.bkp` does not retrieve it), so a COM run gives the same result as the engine. C-201 (30 stages, feed 23) converged; its only warning is that the feed S7 (101.3 kPa(a)) enters below the stage pressure (115.5 kPa(a)), a convention of the case. Of 35 values, every flow and composition agrees within 0.0004 and every temperature within 0.3 K. Listed differences (ADR 0113):
