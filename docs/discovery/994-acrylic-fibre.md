@@ -4,9 +4,11 @@ Issue #994 · Coverage #174 · **Unreviewed. Calculation maturity is not assesse
 
 ## Route evidence and selection
 
-Both spinning methods reached commercial production. UNIDO (PDF pp. 32, 37, 39–40) associates wet spinning with carpet fibres and brands including Acrilan, and dry spinning with Orlon and Dralon. EPA (PDF p. 41) identifies US producers. Annual throughput by route is OPEN.
+Both spinning methods reached commercial production. UNIDO (PDF pp. 32, 37, 39–40) associates wet spinning with carpet fibres and brands including Acrilan, and dry spinning with Orlon and Dralon. EPA (PDF p. 41) identifies US producers.
 
-- **Wet spinning** transfers solvent into a liquid bath. DMAc (N,N-dimethylacetamide) has a worked coagulation and washing example in patent P, Example I. Demonstrated throughput for that formulation is OPEN. Other candidates include DMF (dimethylformamide), DMSO (dimethyl sulfoxide), aqueous sodium thiocyanate, zinc chloride and nitric acid (UNIDO pp. 12, 26, 28, EPA p. 37). Wet-line scale by individual solvent is OPEN. A salt bath would require reconcentration and impurity control specific to that salt.
+Matching trade names in UNIDO Table 4 (PDF p. 40) to estimated 1971 capacities in Table 7 (PDF pp. 59–61) shows commercial scale. Wet-spun Acrilan had estimated capacities of 100,000 t/a at Decatur and 27,000 t/a at Lingen. Dry-spun examples include Dralon at Leverkusen (120,000 t/a) and Orlon at Camden and Waynesboro (95,000 t/a combined). Some firms ran both processes (PDF p. 39), so these brand associations cannot establish actual output by route.
+
+- **Wet spinning** transfers solvent into a liquid bath. DMAc (N,N-dimethylacetamide) has a worked coagulation and washing example in patent P, Example I. Demonstrated throughput for that formulation is OPEN. Other candidates include DMF (dimethylformamide), DMSO (dimethyl sulfoxide), aqueous sodium thiocyanate, zinc chloride and nitric acid (UNIDO pp. 12, 26, 28, EPA p. 37). Torres (PDF pp. 36, 39–42) describes DMAc wet spinning at FISIPE in Portugal. Plant capacity grew from 12,500 t/a in 1976 to 23,000 t/a in 1980 and later 45,000 t/a. Individual line capacities and scale for the other solvents remain OPEN. A salt bath would require reconcentration and impurity control specific to that salt.
 - **Dry spinning** evaporates DMF into hot gas and returns condensed solvent (UNIDO p. 32, EPA p. 38). This commercial route favours finer apparel fibres. Gas handling and condensation would replace the coagulation bath in the recovery account.
 - **Polymer supply** can use aqueous suspension with polymer isolation or solution polymerisation with direct dope preparation (EPA pp. 36–38). Plant rates for each pairing with spinning are OPEN.
 
@@ -18,13 +20,20 @@ Include polymerisation. Take AN from [acrylonitrile-1](https://github.com/ChemE-
 
 1. Copolymerise in stirred water with heat removal. Strip residual AN from slurry, recover monomer for return, filter, wash and dry the polymer (EPA p. 36).
 2. Dissolve in DMAc, filter and deaerate the dope, then extrude through spinnerets into aqueous coagulant. Wash the tow and stretch it over rollers to orient the filaments (EPA pp. 36–38, UNIDO pp. 35–41).
-3. Apply finish, dry, crimp, stabilise, cut and bale (UNIDO pp. 41–44, EPA p. 38, sequence ASSUMED). Route bath bleed and wash liquor through monomer recovery and solvent distillation, returning DMAc to dissolution and reusable water to washing. Allow a contaminated water purge (EPA p. 38, P washing description, distillation ASSUMED).
+3. Apply finish, dry, crimp, stabilise, cut and bale (UNIDO pp. 41–44, EPA p. 38, sequence ASSUMED). Route bath bleed and wash liquor through monomer recovery (EPA p. 38, P washing description). Follow FISIPE’s four-effect distillation system to recover DMAc for dope preparation and water for spinning (Torres, PDF pp. 39–42). Allow a contaminated water purge (ASSUMED).
 
 ## Per tonne of dry polymer
 
 **Calculated reference account.** Assume complete net incorporation after recycle and no fibre rejects (ASSUMED ideal limit). Addition polymerisation needs 1000 × 0.93 = 930 kg AN and 1000 × 0.07 = 70 kg vinyl acetate. The polymer residual is 930 + 70 − 1000 = 0 kg by construction. Gross reactor feed, initiators, unrecovered monomer and actual yield are OPEN.
 
-P Example I uses 22 parts polymer to 78 parts solvent mixture containing 2% acetic acid. For an acid-free screening case substitute pure DMAc at the same solids fraction (ASSUMED). Dope contains 1000 × 78 / 22 = 3545.45 kg DMAc per tonne, excluding internal bath circulation. For illustration only, ASSUME 99% overall return of dope solvent at steady inventory. Return is 3545.45 × 0.99 ≈ 3510.00 kg and fresh make-up equals loss, 3545.45 − 3510.00 = 35.45 kg. Thus 930 + 70 + 35.45 − 1000 − 35.45 = 0 kg across these components. Actual make-up and its split among air, water, residues and product are OPEN. The example recovery fraction is a sensitivity assumption, unsuitable as an emission factor.
+P Example I uses 22 parts polymer to 78 parts solvent mixture containing 2% acetic acid. For an acid-free screening case substitute pure DMAc at the same solids fraction (ASSUMED). Dope contains 1000 × 78 / 22 = 3545.45 kg DMAc per tonne, excluding internal bath circulation.
+
+**Solvent balance.** EPA AP-42 §6.9 (PDF pp. 5–6, 1990) reports 94–98% recovery for organic-solvent fibre spinning. This dated range is not specific to DMAc acrylic. For screening, assume recovered solvent returns to the dope at steady inventory, so fresh make-up equals unrecovered DMAc.
+
+- At 98% recovery, 3474.5 kg/t returns and make-up is 3545.45 × 0.02 ≈ **70.9 kg/t**.
+- At 94% recovery, 3332.7 kg/t returns and make-up is 3545.45 × 0.06 ≈ **212.7 kg/t**.
+
+For make-up M in kg/t, the external component balance is 930 + 70 + M − 1000 − M = 0 kg/t at either endpoint. Actual losses and their split among air, water, residues and product are OPEN. The range cannot serve as an air emission factor.
 
 **Independent plant check.** Study S, Table 4 and its source note, reports company records per tonne of fibre. Moisture basis and spinning solvent are unresolved. Keep this comparison separate from the ideal recipe.
 
@@ -36,7 +45,7 @@ P Example I uses 22 parts polymer to 78 parts solvent mixture containing 2% acet
 
 S Table 4 gives 1320 / 1000 = **1.32 kWh/kg** electricity and 9.8 tonnes steam per tonne = **9.8 kg steam/kg** fibre. The [open screening activity](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/fibres-textiles.yaml) (`acrylic-fibre`, inputs) assumes 1.5 kWh/kg electricity and 2.5 × 3.6 = 9 MJ/kg steam heat. Plant electricity is (1.5 − 1.32) / 1.5 = 12% lower, supporting the order of magnitude. Matching the heat assumption would require 9 / 9.8 ≈ 0.92 MJ delivered per kg steam. Steam state, condensate return and the share attributable to recovery and drying are OPEN, so the heat figure cannot be verified.
 
-The patent supports the screening AN share for one formulation. The plant records confirm that omitting comonomer misses a purchased input. Add explicit vinyl acetate and net DMAc make-up in any future route model once losses are measured. Neither study establishes a replacement global energy factor.
+The patent supports the screening AN share for one formulation. The plant records confirm that omitting comonomer misses a purchased input. Include vinyl acetate and screen net DMAc purchases at **70.9–212.7 kg/t** in a future route model. Replace this range with measured make-up when available. Neither study establishes a replacement global energy factor.
 
 ## Hazards and decision
 
@@ -49,6 +58,8 @@ NIOSH flags AN inhalation toxicity, skin exposure and occupational cancer concer
 - [Aksa Akrilik, product overview](https://www.aksa.com/ca/docs/27A7AF5768F049BFBEF5B6B74CC27B/E9EAD6BF30FE409BA38717AE7F159F2A.pdf#page=26), staple length and fibre thickness by end use. Corporate copyright, no reuse licence assumed. Product facts only.
 - [UNIDO, Acrylic Fibres](https://downloads.unido.org/ot/48/06/4806596/00001-10000_09705.pdf#page=13). PDF p. 1 permits educational and research quotation and referencing with credit. No general republication licence assumed. Only independently expressed facts used.
 - [EPA, Locating and Estimating Air Emissions from Sources of Acrylonitrile](https://www.epa.gov/sites/default/files/2020-11/documents/acrylonitrile.pdf#page=36), acrylic fibre discussion, PDF pagination. US federal works generally public domain in the US. No third-party material reused.
+- [Catarina Branco Torres, Life Cycle Assessment of Raw White, Dyed and Pigmented Acrylic Fibres and Proposals for the Improvement of Environmental Performance](https://run.unl.pt/server/api/core/bitstreams/c5edf29f-3868-4fb0-9665-7146f541b060/content#page=36), NOVA University Lisbon, 2020. Copyright notice (PDF p. 5) allows noncommercial educational or research copying and distribution with credit to author and publisher. Only plant facts used in original wording.
+- [EPA AP-42 §6.9, Synthetic Fibers](https://www.epa.gov/sites/default/files/2020-10/documents/c06s09.pdf#page=5), September 1990, reformatted January 1995. US federal works generally public domain in the US. Recovery range only.
 - [P, US3558765A](https://patents.google.com/patent/US3558765A/en), description and Example I. Public patent disclosure, no blanket licence assumed for text or drawings. Recipe facts only.
 - [S, Identifying potential environmental impacts of waste handling strategies in textile industry](https://www.researchgate.net/publication/304990000_Identifying_potential_environmental_impacts_of_waste_handling_strategies_in_textile_industry), Table 4. Copyrighted article, no open licence assumed. Only foreground production facts from company records used. Licensed background inventories and assessment results excluded.
 - NIOSH [AN](https://www.cdc.gov/niosh/idlh/107131.html) (exposure limits and human data) and [DMAc](https://www.cdc.gov/niosh/npg/npgd0218.html) (exposure routes and target organs). US federal authorship generally public domain in the US. Hazard facts only.
