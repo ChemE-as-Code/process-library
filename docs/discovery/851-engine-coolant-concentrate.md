@@ -72,7 +72,7 @@ There is no synthesis step. The only chemistry is neutralisation of acids by bas
 | --- | ---: | ---: | ---: |
 | **Japanese industry model composition** (6, Table 2) | 89 | 2.69 | 8.31 |
 | Korsantin 100 (10, Table A6) | 92 | 3.0 | 5.0 |
-| Prestone patent, coolant A (11, Examples) | 95.1 | in the solutions | 4.85 as charged |
+| Prestone patent, coolant A (11, Examples) | 95.1 (balance) | not stated | 4.85 as listed |
 | Texaco dibasic-acid patent, stated ranges (12) | balance | not stated | 2.0–6.5, relative to glycol |
 | ARCO propylene glycol patent (9, Table 3) | 95.4 | 2.0 | 2.6 |
 
@@ -82,9 +82,18 @@ There is no synthesis step. The only chemistry is neutralisation of acids by bas
 
 ### Alternative with organic acids
 
-Coolant A in (11) is the best documented alternative: 2.05 wt% sebacic acid, 1.6% sodium hydroxide, 0.2% sodium tolyltriazole, 0.5% of a 40% sodium nitrate solution, 0.2% antifoam, 0.3% of a trade-named fatty-acid additive and 0.001% dye.
+Coolant A in (11) is the best documented alternative.
 
-The sodium hydroxide must be read as a 50% solution. Neutralising both acid groups takes 20.3 mol per 100 kg of concentrate. As a 50% solution, 1.6 kg supplies 20.0 mol; as pure sodium hydroxide it would supply twice that (*calculated*). The patent does not state the strength.
+**Published composition.** By weight of concentrate: 2.05% sebacic acid, 1.6% sodium hydroxide, 0.2% sodium tolyltriazole, 0.5% sodium nitrate marked as 40%, 0.2% antifoam, 0.3% of a trade-named additive (OCD-448) and 0.001% dye, with ethylene glycol as the balance. The patent gives no strength for the sodium hydroxide, although it gives one for the nitrate.
+
+**Dosing basis for the sodium hydroxide (ASSUMED, not from the patent).** The 1.6% can be read in more than one way; the table compares two readings. Neutralising both acid groups of the sebacic acid takes 20.3 mol of sodium hydroxide per 100 kg of concentrate (*calculated*).
+
+| Reading of 1.6 wt% | Sodium hydroxide, mol per 100 kg | Share of the neutralisation demand | Per tonne of concentrate |
+| --- | ---: | ---: | --- |
+| Pure sodium hydroxide | 40.0 | 197% | 16 kg |
+| 50 wt% solution | 20.0 | 99% | 8 kg, with 8 kg of water |
+
+All values in the table are *calculated*. This brief provisionally uses the 50% solution, because that amount nearly matches the acid. **The match does not establish the strength supplied:** the coolant may have been made with excess base, or with another strength. The strength stays **OPEN**, and a design based on this recipe must confirm it. The reference recipe and its balance below do not depend on it.
 
 ## Mass balance
 
@@ -174,6 +183,7 @@ The MEG column is *calculated* from the inventory of `ethylene-glycol-1`, an unr
 5. Sources for triazoles, sodium benzoate and sodium molybdate, or a justified cut-off.
 6. Measured freeze points of the inhibited mixture.
 7. Whether recycled MEG becomes its own entry. The same study lists 234 kWh/t for vacuum distillation of used antifreeze (10, Table A10).
+8. The sodium hydroxide strength behind the 1.6 wt% in coolant A of (11), if the organic-acid recipe is chosen.
 
 ## What an entry would still need
 
