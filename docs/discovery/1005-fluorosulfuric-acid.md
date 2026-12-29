@@ -2,16 +2,23 @@
 
 **#1005 · Coverage #174 · Keep P3.** A seller offers fluorosulfuric acid
 (fluorosulfonic acid, CAS 7789-21-1, HSO₃F) at 99% in 50 kg drums [1, 2].
-US EPA Chemical Data Reporting (CDR) gives a national production band of
-**1,000,000 to <5,000,000 lb** for calendar year 2020 [10]. This aggregate
-includes imports and establishes neither plant capacity nor production route.
+The 2024 US EPA Chemical Data Reporting (CDR) release lists national volumes of
+**1,000,000 to <5,000,000 lb** in 2020 and **0 lb** in each of 2021, 2022
+and 2023 [10]. These figures include imports. A reported 0 does not prove
+that production ceased because sites below the reporting threshold do not report.
 
 ## Route evidence
 
 | Feed and route | Demonstrated scale | Producer and site | Capacity and year | Evidence |
 | --- | --- | --- | --- | --- |
-| HF + SO₃ in circulating product acid | Patent example, 362 g/s (1.303 t/h) | No operating plant identified | Capacity and operating year OPEN | US 3,957,959 [3, 4:37–65] |
+| HF + SO₃ in circulating product acid | Patent example, 362 g/s (1.303 t/h) | No site linked to this route | Capacity and operating year OPEN | US 3,957,959 [3, 4:37–65] |
 | Oleum-derived SO₃ + HF | Patent disclosure, commercial scale OPEN | Unknown | OPEN | US 2,430,963 [9] distills SO₃ from oleum and absorbs it in product acid. Direct oleum feed remains unverified. |
+
+The 2024 CDR Manufacture-Import file lists one reporting site for this acid,
+Honeywell International’s Honeywell Delaware Plant in Claymont, DE. Its NAICS
+activity is “Manufacture” and its 2020 site volume is confidential (CBI).
+The 2020 CDR lists the same site [10]. Its route and capacity remain OPEN.
+Neither filing shows that the plant used the patent route.
 
 Select the first route for **merchant production**. It has a documented
 reaction and cooling arrangement. Feeding oleum directly would also bring
@@ -94,14 +101,16 @@ and sulfate loads and permitted disposition are OPEN. The transport entry
 
 ## Open points
 
-1. Confirm producer, operating site, route, year and demonstrated output.
+1. Confirm the Claymont plant’s route, capacity, operating years and
+   demonstrated output.
 2. Verify the seller’s assay basis, impurity limits, free HF and packaging documentation.
 3. Reconcile feed precision and purity with the SO₃ discrepancy and quantify finishing losses.
 4. Verify solution heat capacity, reaction enthalpy and measured utility duties.
 5. Establish applicable local rules, vent data and effluent treatment records.
 
-Keep P3. The patent quantifies throughput and the EPA data establish
-national volume, but no plant record links the route to the listed grade.
+Keep P3. The patent quantifies throughput and the EPA records identify
+a reporting site and a 2020 national volume band [10]. They do not establish
+current production or link the patent route to Claymont or the listed grade.
 Reconsider when site data close the balance through filling and confirm
 the product assay.
 
@@ -126,4 +135,5 @@ the product assay.
    Patent process facts only.
 10. [US EPA CDR public data](https://www.epa.gov/chemical-data-reporting/access-cdr-data).
     2024 CDR Nationally Aggregated Production Volumes CSV, CAS 7789-21-1,
-    2020 column. US federal data, national band only.
+    2020–2023 columns. Manufacture-Import files for the 2024 and 2020 CDR
+    cycles, same CAS, Honeywell Delaware Plant. US federal data.
