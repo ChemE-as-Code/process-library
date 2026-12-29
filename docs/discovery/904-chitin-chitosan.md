@@ -12,7 +12,7 @@ Numbers in parentheses such as (1) point to the [sources](#sources). **ASSUMED**
 **Three results shape the case:**
 
 - **Caustic is the main lever.** The plant uses 5.18 t of sodium hydroxide per t of chitosan for deacetylation, about 29 times what the reaction consumes. A patent example that reuses liquor needs 1.16 t of fresh caustic at the same chitin use.
-- **The reported acid does not neutralise the reported caustic.** The gap is equivalent to 2.6–4.3 t of hydrogen chloride per t of chitosan. How the plant closes it is **OPEN**.
+- **The reported acid does not neutralise the reported caustic.** Before any calcium hydroxide precipitates, the gap is equivalent to 4.3 t of hydrogen chloride per t of chitosan; complete precipitation, an ideal limit, would still leave 2.6 t. The real demand, and how the plant meets it, are **OPEN**.
 - **The route uses a lot of water.** Fresh water is 484 m³ per t of chitosan.
 
 ## Product and grade
@@ -199,16 +199,21 @@ All values in kmol per t of chitosan, *calculated*.
 | Sodium hydroxide, deacetylation | 129.5 | 29.1 |
 | Taken by acetate | −4.5 | −4.5 |
 | Excess acid from demineralisation, 98.3 − 44.5 | −53.8 | −53.8 |
-| **Alkali left** | **116.8** | **16.4** |
-| Most that dissolved calcium can take as Ca(OH)2 | −44.5 | −44.5 |
-| **Alkali left after calcium** | **72.2** | none |
+| **Alkali left before calcium precipitates** | **116.8** | **16.4** |
+| Upper bound on alkali removed as solid Ca(OH)2, from stoichiometry | 44.5 | 44.5 |
+| **Residual alkalinity after precipitation** | **OPEN**, not below 72.2 in this account | **OPEN** |
+| **Additional acid for neutralisation** | **OPEN** | **OPEN** |
 
-Precipitating calcium hydroxide by mixing the acid and alkaline effluents is described in (2, col. 8, ll. 1–20). It lowers the pH to about 10; final neutralisation is still needed.
+Precipitating calcium hydroxide by mixing the acid and alkaline effluents is described in (2, col. 8, ll. 1–20). The pH falls only to about 10, and the source still neutralises the water afterwards.
 
-- **As reported**, 72–117 kmol of alkali is left. That equals 2,634–4,257 kg of hydrogen chloride, or 8.2–13.3 t of 32% acid, on top of the 11.2 t reported. (1, section 3.2) names neutralisation but lists no reagent for it.
-- **With reuse**, the plant's own acid effluent could be enough.
+**The upper bound is not a prediction.** It assumes that every calcium ion leaves as solid Ca(OH)2, two hydroxide ions each. Precipitation is limited by solubility equilibrium: it stops while calcium and hydroxide are both still dissolved. How far it goes depends on dilution, temperature, salt content and other calcium salts, and on removing the solids before acid is added. None of this was calculated, so the amount precipitated is **OPEN**.
 
-Possible explanations are reuse of caustic outside the reported figure, acid left out of the inventory, alkali bound by dissolved protein, or carbon dioxide taken up from the air. None could be tested. **This is the most important question to settle before a design.**
+- **As reported**, 116.8 kmol of alkali is left before precipitation, equal to 4,257 kg of hydrogen chloride or 13.3 t of 32% acid. Even at the upper bound, 72.2 kmol would remain, equal to 2,634 kg or 8.2 t of 32% acid. These amounts would come on top of the 11.2 t reported. (1, section 3.2) names neutralisation but lists no reagent for it.
+- **With reuse**, 16.4 kmol is left before precipitation. The upper bound is larger than this, but that does not show that the alkali is removed: some stays in solution at equilibrium. The residual alkalinity and the additional acid are **OPEN**, and this account does not show that the plant's own acid effluent is sufficient.
+
+Settling this needs an equilibrium calculation on the mixed effluent, or a measured titration curve.
+
+Possible explanations for the gap in the reported data are reuse of caustic outside the reported figure, acid left out of the inventory, alkali bound by dissolved protein, or carbon dioxide taken up from the air. None could be tested. **This is the most important question to settle before a design.**
 
 ### Water and effluent
 
@@ -294,7 +299,7 @@ Sodium acetate has no producer or consumer entry in `processes/`. Until a buyer 
 
 **For Tier 1** (sourced route, basis and mass balance):
 
-1. How the plant neutralises its caustic, and whether 5.18 kg per kg is fresh caustic or bath charge.
+1. How the plant neutralises its caustic, and whether 5.18 kg per kg is fresh caustic or bath charge. Residual alkalinity after calcium hydroxide precipitation, and the additional acid, with and without caustic reuse.
 2. Moisture and strength behind the reported chitin, chitosan and caustic figures.
 3. DD, ash and viscosity of the plant's product, to replace the values from the patent trial.
 4. A measured shell analysis on the plant's feed: protein, chitin, carbonate, phosphate and fat.
