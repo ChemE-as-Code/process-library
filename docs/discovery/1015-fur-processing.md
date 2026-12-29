@@ -99,7 +99,7 @@ No analysis of a wet-salted woolskin was found. We assume 420 kg of water, 130 k
 | Other chemicals | – | 238.3 | 25.8 | – | 1.0 | 211.5 |
 | **Total** | **580.0** | **997.3** | **337.1** | **42.0** | **27.0** | **1,171.2** |
 
-In 1,577.3 kg, out 1,577.3 kg, **residual 0 kg**. **This closes by construction**: each row has one outlet found by difference. That is the product for the first three rows and chromium, and the effluent for suint, dirt, salt and other chemicals. The checks below are the real tests.
+In 1,577.3 kg, out 1,577.3 kg, **residual 0 kg**. Cells are rounded separately. **This closes by construction**: each row has one outlet found by difference. That is the product for the first three rows and chromium, and the effluent for suint, dirt, salt and other chemicals. The checks below are the real tests.
 
 | Where the fixed values come from | |
 | --- | --- |
