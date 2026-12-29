@@ -6,12 +6,12 @@
 
 Numbers in brackets point to the source register. **ASSUMED** marks our own choices, *calculated* marks results worked out here, and **OPEN** marks missing data.
 
-Four results shape the model, all per tonne of wet-salted skins:
+Four results shape the model, per tonne of wet-salted skins. **The water and chromium loads were measured per tonne of a mixed feed**, 80% wet-salted and 20% salt-dried sheepskin [1, Table V-4, p. 89]. Applying them to purely wet-salted skins is **ASSUMED** and probably overstates them, see [US plant basis](#us-plant-basis).
 
-- **Water: about 78.5 m³**, measured at one US tannery and published in 1982 [1, p. 93].
+- **Water: about 78.5 m³**, from one US tannery's figure per tonne of mixed feed, published in 1982 [1, p. 93]. About 71 m³ if corrected for the dried skins.
 - **Product: about 390 kg** of finished skins (*calculated* from an ASSUMED feed composition).
 - **Salt: about 840 kg leaves in the effluent** if the pickle and tanning baths are used once. European loads suggest about 330 kg, so bath reuse is the first question for a plant.
-- **Chromium: 7.4 kg reaches the raw effluent** [1, p. 113], 44% of the amount charged in the reference recipe.
+- **Chromium: about 7.4 kg reaches the raw effluent**, from the same tannery per tonne of mixed feed [1, p. 113]. That is 44% of the charge in the reference recipe, or 39% if corrected.
 
 ## Product and boundary
 
@@ -19,7 +19,7 @@ Four results shape the model, all per tonne of wet-salted skins:
 | --- | --- | --- |
 | Product | Tanned, oiled, dried and combed sheepskin, wool on, undyed | Choice. Uses include footwear, seat covers, hospital products and wool-lined coats [1, p. 48]. |
 | Feed | Wet-salted sheepskin with wool | Cured in salt only, unlike dewooled skins, which are pickled [1, p. 41] |
-| Functional unit | 1,000 kg of wet-salted skins as received | Weight basis of the US data [1] |
+| Functional unit | 1,000 kg of wet-salted skins as received | Choice. The US data are per tonne of a mixed feed as received, so their use here is an **ASSUMED** transfer. |
 | Skin weight | 4.5 kg wet-salted | **ASSUMED**, see below |
 | Skin area | 0.70 m² finished | **ASSUMED** |
 | Inside | Soaking, scouring, fleshing, degreasing, pickling, tanning, retanning, oiling, drying, mechanical finishing | Scope of #1015 |
@@ -27,7 +27,24 @@ Four results shape the model, all per tonne of wet-salted skins:
 
 **Conversion:** 1 t of feed = 222 skins = 156 m². One skin gives 1.76 kg of product (all *calculated*).
 
-**Skin weight check.** The EU reference document gives 275–410 l of water per skin [2, Table 3.8]. Divided by the US 78.5 l/kg, that implies 3.5–5.2 kg per skin. The two sources cover different plants, so this shows only that 4.5 kg is plausible.
+**Skin weight check.** The EU reference document gives 275–410 l of water per skin [2, Table 3.8]. Divided by the US 78.5 l/kg, that implies 3.5–5.2 kg per skin. The two sources cover different plants, so this shows only that 4.5 kg is plausible. The US figure also includes dried skins. Corrected for them, the range moves up to 3.9–5.8 kg, which still contains 4.5 kg.
+
+### US plant basis
+
+The one US tannery with usable data is number 500 in [1, Table V-4, p. 89]:
+
+| | Share |
+| --- | --- |
+| Raw material | 80% green-salted (wet-salted) wool sheepskin, 20% salt-dried sheepskin |
+| Products | 90% garment shearling suede, 10% seat covers, bed pads and blue (tanned, unfinished) skins |
+
+**Direction of the bias.** A dried skin weighs less than a wet-salted one, so a tonne of the mix holds more skins. If each skin needs the same treatment, loads per tonne of purely wet-salted feed are **lower** than the US figures.
+
+**Size of the bias (ASSUMED case).** Drying our assumed feed to 10% moisture leaves 580 / 0.90 = 644 kg per tonne, a dried-to-wet-salted weight ratio of 0.64. With the 80/20 split taken by weight, one tonne of mix equals 0.80 + 0.20 / 0.644 = 1.11 t of wet-salted skins. All US loads then fall by 10%. At a ratio of 0.8 they fall by 5%, and at 0.5 by 17%.
+
+**Limits.** The table does not say whether the split is by weight or by number. Dried skins can also need more soaking water [2, p. 87], which this case ignores. The product mix is mainly garment suede, not our undyed skin, and the effect of that is **OPEN**.
+
+The reference case keeps the published figures. The corrected case is in the [sensitivity table](#sensitivity).
 
 **What is left out, and why**
 
@@ -103,9 +120,9 @@ In 1,577.3 kg, out 1,577.3 kg, **residual 0 kg**. Cells are rounded separately. 
 
 | Where the fixed values come from | |
 | --- | --- |
-| Grease in effluent | Measured, 15.33 kg/t [1, p. 113]. That tannery type does not normally recover grease [1, p. 74]. |
-| Chromium in effluent | Measured, 7.4 kg Cr/t, or 10.8 kg as Cr₂O₃ [1, p. 113] |
-| Protein in effluent | 6.25 × organic nitrogen, from 4.01 kg total less 1.39 kg ammonia nitrogen [1, p. 113] |
+| Grease in effluent | US tannery, 15.33 kg/t of mixed feed [1, p. 113], transferred (**ASSUMED**). That tannery type does not normally recover grease [1, p. 74]. |
+| Chromium in effluent | US tannery, 7.4 kg Cr/t of mixed feed, or 10.8 kg as Cr₂O₃ [1, p. 113], transferred (**ASSUMED**) |
+| Protein in effluent | 6.25 × organic nitrogen, from 4.01 kg total less 1.39 kg ammonia nitrogen per tonne of mixed feed [1, p. 113], transferred (**ASSUMED**) |
 | Fleshings, dry waste, salt and chemicals left in the product | **ASSUMED**. The product keeps a quarter of the aluminium sulfate and synthetic tannin. |
 | Oil added | 7 g/l × 32.1 l × 222 skins = 50 kg of mixture, at 40% active oil (**ASSUMED**) |
 
@@ -117,7 +134,7 @@ In 1,577.3 kg, out 1,577.3 kg, **residual 0 kg**. Cells are rounded separately. 
 
 | kg per t of feed | In | Out |
 | --- | ---: | ---: |
-| Process water, 78.5 l/kg [1, p. 93] | 78,500 | |
+| Process water, 78.5 l/kg of mixed feed [1, p. 93], transferred (**ASSUMED**) | 78,500 | |
 | Water in the skins | 420 | |
 | Product at 14% moisture | | 55 |
 | Fleshings at 60% moisture (**ASSUMED**) | | 63 |
@@ -126,20 +143,23 @@ In 1,577.3 kg, out 1,577.3 kg, **residual 0 kg**. Cells are rounded separately. 
 | **Effluent**, by difference | | **78,445** |
 | **Total** | **78,920** | **78,920** |
 
-The five baths in the process chain add up to 195 l per skin, or **43.3 m³/t**. The other **35.2 m³/t** is **OPEN**: rinses after tanning, wet finishing and cleaning. A second US tannery reported 11.9 gal/lb against 9.4 for the reference plant [10, p. 34], which is 99 l/kg.
+The five baths in the process chain add up to 195 l per skin, or **43.3 m³/t**. The other **35.2 m³/t** (27.4 m³/t if corrected for the dried skins) is **OPEN**: rinses after tanning, wet finishing and cleaning. A second US tannery reported 11.9 gal/lb against 9.4 for the reference plant [10, p. 34], which is 99 l/kg.
 
 ### Effluent before treatment
 
-| kg per t of feed | US tannery [1, p. 113] | EU document [2, Table 3.8], at 4.5 kg per skin |
-| --- | ---: | ---: |
-| Water, m³ | 78.5 | 61–91 |
-| COD | 184.6 | 173–333 |
-| BOD₅ | 57.0 | 49–289 |
-| Suspended solids | 77.7 | 43 |
-| Oil and grease | 15.3 | 9–33 |
-| Total nitrogen (Kjeldahl) | 4.0 | 4.7 |
-| Chromium | 7.4 | 4.4 |
-| Chloride | not reported | 202 |
+| kg per t | US tannery, as published [1, p. 113] | US tannery, corrected (**ASSUMED** ratio 0.64) | EU document [2, Table 3.8] |
+| --- | ---: | ---: | ---: |
+| **Basis** | **Mixed feed, 80% wet-salted, 20% salt-dried** | **Wet-salted feed** | **Wool-on skins, at 4.5 kg each** |
+| Water, m³ | 78.5 | 70.7 | 61–91 |
+| COD | 184.6 | 166.2 | 173–333 |
+| BOD₅ | 57.0 | 51.3 | 49–289 |
+| Suspended solids | 77.7 | 70.0 | 43 |
+| Oil and grease | 15.3 | 13.8 | 9–33 |
+| Total nitrogen (Kjeldahl) | 4.0 | 3.6 | 4.7 |
+| Chromium | 7.4 | 6.7 | 4.4 |
+| Chloride | not reported | not reported | 202 |
+
+The reference case applies the first column to wet-salted feed (**ASSUMED**).
 
 The EU column includes dyeing. Whether the US plant dyed its skins is **OPEN**. Single US observations vary widely, for example 42–880 kg/t for COD.
 
@@ -149,9 +169,9 @@ The EU column includes dyeing. Whether the US plant dyed its skins is **OPEN**. 
 
 | Check | Result |
 | --- | --- |
-| **COD** | Our effluent gives 213 kg/t against 184.6 measured: **28.7 kg/t (16%) too high** |
-| **Suspended solids** | Dirt and wool fibre give 54 kg/t against 77.7 measured. Flesh and grease particles may explain the rest. |
-| **Chromium loss** | 44% of the charge. The EU document reports 30–50% lost in conventional long baths [2, §4.6.3.1]. |
+| **COD** | Our effluent gives 213 kg/t against 184.6 published for the mixed feed: **28.7 kg/t (16%) too high**. **The feed correction widens the gap**: 206 against 166.2, or 40 kg/t (24%) too high. |
+| **Suspended solids** | Dirt and wool fibre give 54 kg/t against 77.7 for the mixed feed, or 70.0 corrected. Flesh and grease particles may explain the rest. |
+| **Chromium loss** | 44% of the charge, or 39% corrected. The EU document reports 30–50% lost in conventional long baths [2, §4.6.3.1]. |
 | **Chromium in product** | 12.9 kg Cr₂O₃ is 3.8% of the dry product. No assay for sheepskin was found. |
 | **Salt** | Chloride equals 508 kg/t against 202 from the EU document. **This does not agree.** |
 
@@ -166,6 +186,7 @@ Each row recalculates the whole balance. All cases close to 0 kg with no negativ
 | Case | Product, kg/t | Chromium lost | Salt to effluent, kg/t | Effluent, m³/t | Heat, GJ/t |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Reference** | **392** | **44%** | **837** | **78.4** | **6.3** |
+| US loads corrected for dried skins, ratio 0.64 (see [US plant basis](#us-plant-basis)) | 397 | 39% | 837 | 70.6 | 6.4 |
 | Skin weight 3.5 kg | 415 | 34% | 1,041 | 78.4 | 7.7 |
 | Skin weight 5.5 kg | 377 | 53% | 707 | 78.5 | 5.5 |
 | Water 275 l per skin | 392 | 44% | 837 | 61.1 | 6.3 |
@@ -233,7 +254,7 @@ These statements describe the texts read, not legal advice.
 
 The patents used here list nonylphenol ethoxylates as detergents. The model should not.
 
-At 78.5 m³/t, 12 mg/l allows 0.94 kg of chromium per tonne. Raw effluent carries 7.4 kg, so about **87% must be removed or kept out of the water** (*calculated*).
+At 78.5 m³/t, 12 mg/l allows 0.94 kg of chromium per tonne. Raw effluent carries 7.4 kg on the same mixed-feed basis, so about **87% must be removed or kept out of the water** (*calculated*). The share does not depend on the feed correction, which lowers both figures alike.
 
 **EU policy, not law.** On 9 December 2026 the European Commission called for a voluntary end to fur farming by the end of 2033 and said that an EU ban is not justified at this stage. If the voluntary phase-out succeeds, it intends to propose a ban on farmed fur products, imports included [16]. The text read does not mention sheepskin.
 
@@ -243,7 +264,7 @@ At 78.5 m³/t, 12 mg/l allows 0.94 kg of chromium per tonne. Raw effluent carrie
 | --- | --- | --- | --- |
 | Feed | Wet-salted cattle hides | Greasy shorn wool | Wet-salted sheepskins |
 | Hair or wool | Dissolved with lime and sulfide | The product | Stays on the skin |
-| Water per t of feed | 18.3 m³ | 4.6 m³ | 78.5 m³ |
+| Water per t of feed | 18.3 m³ | 4.6 m³ | 78.5 m³, transferred from a mixed feed |
 | Chromium charge per t of feed | 22 kg Cr₂O₃ | none | 24.8 kg Cr₂O₃ |
 | Chromium leaving in the liquor | 25% | none | 44% |
 | Grease | Not stated | Partly recovered and sold | Not recovered |
@@ -274,7 +295,8 @@ This brief changes none of these files.
 5. The 35 m³/t of water outside the five baths.
 6. Fleshings, trimmings and clippings, weighed wet and dry.
 7. Tanning agents and scale of present-day producers, above all in China.
-8. The US direct-discharge limits, from the Federal Register text of 21 March 1988.
+8. **Weight of a salt-dried skin against a wet-salted one**, and whether the US 80/20 split is by weight. This sets how far the US loads overstate wet-salted feed.
+9. The US direct-discharge limits, from the Federal Register text of 21 March 1988.
 
 **Next bounded deliverable:** a batch recipe model per skin with salt, chromium, grease and water accounts. Start a process folder only once a plant record replaces the ASSUMED feed composition and settles the salt load.
 
@@ -284,8 +306,8 @@ All sources were accessed on 2026-12-29. Facts are restated in our own form. No 
 
 | # | Source | Licence and reuse |
 | --- | --- | --- |
-| 1 | [US EPA, Development Document for Effluent Limitations Guidelines, Leather Tanning and Finishing, EPA 440/1-82/016 (November 1982)](https://19january2021snapshot.epa.gov/sites/static/files/2018-03/documents/leather-tanning_dd_1982.pdf), pp. 41–42, 48, 73–74, 93, 113 (Table V-18) and 119 | US government work, no copyright notice seen. Data are older than the publication year. |
-| 2 | [European Commission JRC, BAT Reference Document for the Tanning of Hides and Skins (2013)](https://aida.ineris.fr/sites/aida/files/documents-bref/TAN_BREF_022013.pdf), Tables 3.8 (p. 62), 4.26 (p. 206) and 5.6 (p. 233), and pp. 19, 96, 101, 110, 151–153 and 215 | Commission document, reuse with acknowledgement under Decision 2011/833/EU. Table 3.8 is credited there to the IUE (2006), whose own terms were not checked. Facts only. |
+| 1 | [US EPA, Development Document for Effluent Limitations Guidelines, Leather Tanning and Finishing, EPA 440/1-82/016 (November 1982)](https://19january2021snapshot.epa.gov/sites/static/files/2018-03/documents/leather-tanning_dd_1982.pdf), pp. 41–42, 48, 73–74, 89 (Table V-4, raw materials and products), 93, 113 (Table V-18) and 119 | US government work, no copyright notice seen. Data are older than the publication year. |
+| 2 | [European Commission JRC, BAT Reference Document for the Tanning of Hides and Skins (2013)](https://aida.ineris.fr/sites/aida/files/documents-bref/TAN_BREF_022013.pdf), Tables 3.8 (p. 62), 4.26 (p. 206) and 5.6 (p. 233), and pp. 19, 87, 96, 101, 110, 151–153 and 215 | Commission document, reuse with acknowledgement under Decision 2011/833/EU. Table 3.8 is credited there to the IUE (2006), whose own terms were not checked. Facts only. |
 | 3 | [Danylkovych, Lishchuk and Romaniuk, Use of electrochemically activated aqueous solutions in the manufacture of fur materials, SpringerPlus 5, 214 (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4771650/), doi:10.1186/s40064-016-1784-6, Background | CC BY 4.0. The water figures come from an earlier work that was not read. |
 | 4 | [US 5,300,121, Process for the treatment of wool skins (1994)](https://patents.google.com/patent/US5300121A/en), cols. 1–7, read from the page images | US patent, text typically free of copyright under the USPTO terms of use. Facts only. |
 | 5 | [US 4,264,318, Water-insoluble aluminosilicates as tanning agents for the dressing of fur skin (1981)](https://patents.google.com/patent/US4264318A/en), cols. 17–19 | As source 4 |
