@@ -176,8 +176,8 @@ Not in the inventory (open): direct emissions to air from the thermal oxidation 
 (CO2 about 0.03 kg/kg DMF from its carbon; NOx), fugitive and storage-tank emissions of DMF,
 methanol and DMA (no equipment count or tank list yet; `emission_estimates:` need sourced
 factors), wastewater (none in the model: dry route, D-004), catalyst-solution transport,
-construction. Atlas build (`scripts/build_lci.py --strict`): dmf-1 builds with 7 reported gaps
-(DMA, CO, CAT, VENT, CAKE, PURGE, RESID); the utilities follow the shared utility vocabulary
+construction. Atlas build (`scripts/build_lci.py --strict`): `feed:CAT` links to
+`sodium-methoxide-1` by mass of the 30 wt% solution. In this build, the utilities follow the shared utility vocabulary
 through `process.yaml` slugs (electricity, cooling-water, steam with the `steam-heat` unit
 override in `lca/mappings.yaml`). The impurity entries of `process.yaml` carry no inventory
 key, so the CO feed is not linked to hydrogen.
@@ -272,7 +272,7 @@ taken equal to Q1 (D-013). Both deviations raise `cheme.process-sim-deviation` w
 A step simulated by DWSIM does not make the plant simulated: 95 % of the duty and every
 separation and the reactor remain short-cut estimates (D-006).
 
-## Missing shared registry and vocabulary entries (for the consolidated PR)
+## Original registry and vocabulary requests (historical)
 `chemicals/chemicals.yaml`: n,n-dimethylformamide (main product, CAS 68-12-2), dimethylamine
 (124-40-3), carbon-monoxide (630-08-0), methanol (67-56-1; also missing for methanol-1),
 sodium-methoxide (124-41-4, as a 30 wt% methanol solution grade), sodium-formate (141-53-7),
