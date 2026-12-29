@@ -346,7 +346,7 @@ column divides them by 2,493 t of hydroquinone and is **not** an allocated proce
 | Benzene | 1,652.0 | 0.30 |
 
 - **MIBK in wastewater:** 100,906 lb went off site to wastewater treatment, or 18 kg per tonne of hydroquinone.
-- **Hydroquinone waste:** 6,370 lb went off site for other treatment, or 2.6 kg per tonne.
+- **Hydroquinone waste:** 6,370 lb went off site for other treatment, or 1.2 kg per tonne (6,370 × 0.45359237 / 2,493).
 - **Acetone** is absent from these reports, so its loss is **OPEN**.
 
 | Stream | Per 1,000 kg of product | Route |
