@@ -195,9 +195,10 @@ The computed 40.47 wt% and the reported 40–41 % are consistent, and that is al
 **assumes** what a yield would measure, so the agreement cannot be read back as evidence of complete
 conversion:
 
-- the assay is a concentration, a ratio of product to the mass actually in the flask, so a loss that
-  removes product and its own mass together — carbon disulfide or amine leaving as vapour past the
-  condenser — moves the numerator and the denominator the same way and is largely invisible in it;
+- the assay is a concentration, a ratio of product to the mass actually in the flask, not a yield on
+  the charge; reading a conversion out of it would need the final batch mass as well, and the patent
+  reports none, so the charge masses alone cannot say how much of the carbon disulfide ended up in
+  the product;
 - the reported range, 40–41 %, is a full percentage point wide, about 2.5 % of the value, which is
   itself wider than several of the losses a plant would care about;
 - "acid decomposition analysis" [2, col. 18:46] measures what the method measures; neither its
@@ -257,12 +258,13 @@ from the same package [6].
 | Element | In | Out | Difference |
 |---|---|---|---|
 | Sulfur | **181.237 kg**, all from the carbon disulfide: 215.18 × 2 × 32.065 / 76.1407 | **181.231 kg**, all in the product: 404.70 × 2 × 32.065 / 143.2062 | −0.006 kg. No sulfur leaves in any other form: there is no sulfide, thiosulfate or elemental sulfur in this reaction, unlike in the oxidation steps of the thiuram and isothiocyanate variants |
-| Sodium | **65.094 kg** from the caustic: 113.25 × 22.9898 / 39.9971 | **65.095 kg** = 64.969 in the product (404.70 × 22.9898 / 143.2062) + 0.126 as free caustic (0.22 × 22.9898 / 39.9971) | +0.001 kg |
+| Sodium | **65.095 kg** from the caustic: 113.25 × 22.9898 / 39.9971 | **65.096 kg** = 64.969 in the product (404.70 × 22.9898 / 143.2062) + 0.126 as free caustic (0.22 × 22.9898 / 39.9971); the two parts as printed add to 65.095, the unrounded sum is 65.0955 | +0.001 kg |
 | Nitrogen | **41.165 kg** from the amine: 132.50 × 14.0067 / 45.0837 | **41.167 kg** = 39.583 in the product (404.70 × 14.0067 / 143.2062) + 1.584 as free amine (5.10 × 14.0067 / 45.0837) | +0.002 kg |
 
-Every difference is below 0.01 kg in 65 to 181 kg, i.e. under 0.004 %, and comes from the rounding of
+Every difference is below 0.01 kg in 65 to 181 kg; relative to the element flow each is under
+0.005 % (sulfur 0.003 %, sodium 0.001 %, nitrogen 0.005 %), and all three come from the rounding of
 the mass rows, not from an unaccounted stream. On the active-substance basis the same three checks
-scale by 2.47094 and read: sulfur 447.819 in against 447.816 out, sodium 160.842 against 160.847
+scale by 2.47094 and read: sulfur 447.819 in against 447.816 out, sodium 160.843 against 160.847
 (160.536 + 0.310), nitrogen 101.720 against 101.719 (97.808 + 3.911) kg per tonne of active substance
 (*calculated*).
 
@@ -327,10 +329,12 @@ process has been made here.**
   reproductive system [5]. NIOSH also lists **amines** among the incompatibilities of carbon disulfide
   [5] — which is the reaction this plant runs on purpose, and the reason the dose rate is the control.
 - **Release of carbon disulfide and amine from the product in acid.** A dithiocarbamate is the salt of
-  a weak acid that is itself unstable; the sold solution is held at pH 12.0–14.0 [2, col. 18:45], and
-  acidifying it reverses the reaction. The quantitative decomposition rate against pH is **OPEN**, and
-  it governs storage specification, spill response, the choice of what may share a drain, and the
-  wastewater pH limit. No source read here quantifies it.
+  a weak acid that is itself unstable, and acidifying the solution reverses the reaction. The only
+  pH read here is the patent's own 500 mL batch, checked at pH 12.0–14.0 [2, col. 18:45]; **the pH at
+  which the commercial product is held is OPEN**, and whether a plant works to that window is not
+  sourced. The quantitative decomposition rate against pH is **OPEN** too, and it governs storage
+  specification, spill response, the choice of what may share a drain, and the wastewater pH limit.
+  No source read here quantifies it.
 - **Residual carbon disulfide and amine in the product and in the vents.** The recipe leaves a 4.00 %
   amine excess in the solution (5.10 kg of free dimethylamine per tonne, *calculated*), and free amine
   in a finished biocide is both an odour and a nitrosamine question. **No measured residual carbon
