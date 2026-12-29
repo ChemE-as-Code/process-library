@@ -6,9 +6,11 @@ Discovery brief for [#871](https://github.com/ChemE-as-Code/process-library/issu
 
 **Main findings:**
 
+- **The dye has a documented commercial form.** A 1982 US patent dyes polyester blends with C.I. Disperse Blue 20 in its commercial form [10], and a Chinese supplier lists it as a powder [11].
 - **No operating plant was found.** The recipe is a laboratory example from a 1951 Sandoz patent [1]. Manufacture by this route is unverified at any scale.
 - **The balance does not close by stream.** The patent gives every charge up to the quench, the product mass and its analysis. It gives no liquor or gas figures, so everything else is one residual.
 - **Spent acid dominates.** The example leaves about **18.7 t of sulfuric acid equivalent per tonne of dye** (*calculated*).
+- **The patent figures may be reused.** The US patent office states the terms, and none of the patents used for numbers carries a copyright notice. See [reuse terms](#reuse-terms-for-the-numbers).
 - **The yield is about 80%** on dinitronaphthalene (*calculated*), for crude dye.
 
 Labels: *calculated* is our own arithmetic, **ASSUMED** is an estimate for review, **OPEN** has no source yet. Numbers in brackets refer to the [source register](#source-register). Patents are cited as column:line where a page scan was checked, otherwise by example.
@@ -19,13 +21,22 @@ Labels: *calculated* is our own arithmetic, **ASSUMED** is an estimate for revie
 | --- | --- | --- |
 | Compound | 5-Amino-3,7-dibromo-8-hydroxy-1,4-naphthoquinone-1-imine, C10H6Br2N2O2, 345.98 g/mol | Name from [2, Example 3]; mass *calculated* |
 | Trade identity | C.I. Disperse Blue 20, C.I. 56062, CAS 12222-74-1 | [3, 4] |
-| Use | Blue disperse dye for cellulose ester fibres [2, Example 2] and polyester [3] | Reported |
+| Class | Water-insoluble naphthoquinone dye | [12, paragraph 10] |
+| Use | Blue dye for cellulose ester fibres [2, Example 2] and for polyester in polyester/cotton fabric [10, 40:3–19] | Reported |
 | Form at the boundary | Dry crude powder, 44.6 wt% bromine and 7.9 wt% nitrogen | [1, 5:10–14] |
-| Sales form | A disperse dye is normally milled with a dispersant. Strength, dispersant and particle size | **OPEN** |
+| Sales form | Uniform blue powder for dyeing and printing polyester, packed in drums, cartons or bags | Supplier's product page [11] |
+| Dye strength, dispersant type and content, particle size of the sales form | No figure found | **OPEN** |
+
+### Evidence for the commercial form
+
+- **Used as a commercial product.** Example 80 of US 4,323,363 pads a polyester/cotton fabric with a liquor holding 20 g/l of C.I. Disperse Blue 20 among other dyes. It says the dyes were used in their commercial form [10, 40:3–14]. This is a dyer's recipe, independent of the dye's own patent. The patent was granted in 1982 and has a 1975 priority date.
+- **Offered for sale.** Hangzhou Enoch Chemical has a product page for "Disperse blue 20" that gives the form, the uses and the packing [11]. The page is undated, leaves the CAS number blank, and shares much of its wording with [3]. It shows an offer, not a stock, a volume or who makes the dye.
+
+Together they show that the dye was sold, and in what form. They do not show that it is still made, or by which route.
+
+**The boundary product is not yet the sales form.** The patent example ends at crude dye. The commercial powder needs a finishing step, normally milling with a dispersant and drying (**ASSUMED**). Its recipe is **OPEN**, so one tonne of crude dye here is not one tonne of commercial powder.
 
 **The link between the patent and the trade name is our inference.** PubChem's substance record names an aminodibromo-hydroxy-imino-naphthalenone without giving the bromine positions [4]. That matches the patent's compound. A dye listing describes the same route, from 1,5-dinitronaphthalene with sulfur, then bromine in fuming sulfuric acid [3]. No producer document confirms it.
-
-The same listing prints the formula with 16 hydrogen atoms, but its molar mass fits 6. We treat the 16 as a misprint.
 
 ### What this brief does not cover
 
@@ -42,12 +53,12 @@ The same listing prints the formula with 16 hydrogen atoms, but its molar mass f
 | Route | Process evidence | Demonstrated scale | Decision |
 | --- | --- | --- | --- |
 | **A. Dinitronaphthalene, sulfur and oleum, then bromine in the same acid** | Charges, times, temperatures, product mass and analysis [1, 4:63–5:14] | 50 g of feed. Larger scale **unverified** | **Reference** |
-| B. Isolate the intermediate, then brominate in acetic acid with sodium acetate | Charges for 37.6 g of intermediate, but no yield [1, 4:42–61] | Laboratory. A patent from before 1900 describes treating 500 kg of the intermediate's acid melt [5], see below | Variant. Far less acid in the bromination, but adds an isolation and a solvent loop |
+| B. Isolate the intermediate, then brominate in acetic acid with sodium acetate | Charges for 37.6 g of intermediate, but no yield [1, 4:42–61] | Laboratory. A German patent from before 1900 treats the acid melt in a larger batch [5], see below | Variant. Far less acid in the bromination, but adds an isolation and a solvent loop |
 | C. Reduce with tin instead of sulfur | 12 g of product from 10 g of feed [1, 5:39–56] | Laboratory | Rejected. Leaves tin in the acid |
 | D. Couple 1,5-dihydroxynaphthalene with a diazo compound, brominate, reduce, reoxidise | Several examples [2] | Laboratory | Rejected. More steps, and the examples reduce with tin chloride |
 | E. Chlorine in place of bromine | Dichloro product with 26.56% chlorine [1, 5:57–6:2] | Laboratory | A different dye |
 
-**The 500 kg figure.** German patent 101371 pours 500 kg of melt, equal to 15 kg of pure naphthazarin, into 2,500 litres of ice water [5]. It shows a works-size recipe for the first step only, from before 1900. It does not prove a plant ran, and it involves no bromine. It also points to a dilute melt: about 33 kg per kg of naphthazarin.
+**The German patent.** Patent 101371 describes working up the acid melt of the first step in a batch far larger than the laboratory examples [5]. It does not prove a plant ran, and it involves no bromine. Its figures are not quoted, because we did not establish reuse terms for it.
 
 **Other members of the class:**
 
@@ -55,7 +66,7 @@ The same listing prints the formula with 16 hydrogen atoms, but its molar mass f
 - **Arylamine condensation products** dye cellulose acetate greenish blue [7]. They start from the same intermediate.
 - **Benzoquinone vat dyes and dyes from dichloronaphthoquinone** are named in the issue's scope note, which calls the first group historical and the second minor. They were not researched further here.
 
-**Evidence of sale.** The listing [3] names two Chinese trading companies for "Disperse Blue GFL". It is undated and gives no volumes. The annual US production reports for synthetic organic chemicals might list the dye. The publisher's site refused access, so they were not read.
+**Evidence of production.** None was found. The annual US production reports for synthetic organic chemicals might list the dye, but the publisher's site refused access, so they were not read.
 
 ## Boundary
 
@@ -65,7 +76,7 @@ The same listing prints the formula with 16 hydrogen atoms, but its molar mass f
 | Inside | Reduction, bromination, quench, filtration, hot-water wash, drying, off-gas scrubbing | Choice made here |
 | Feeds | 1,5-Dinitronaphthalene, sulfur, 100% sulfuric acid, 40% oleum, bromine, water | [1]; purities **OPEN** |
 | Outside, but counted | Spent acid with its organics, wash water, off-gas | Each a stream to treatment or recovery |
-| Outside | Naphthalene nitration, spent acid regeneration, dispersion and packing | Choice made here |
+| Outside | Naphthalene nitration, spent acid regeneration, finishing to the commercial powder, packing | Choice made here |
 | Capacity, hours, site, utilities | None found | **OPEN** |
 
 ```text
@@ -141,7 +152,7 @@ Half the bromine leaves as hydrogen bromide even in the ideal case.
 
 ## The example, scaled to one tonne
 
-No openly licensed source with a complete balance was found. The table below is therefore the patent's own batch multiplied up, **not a fitted or design balance**.
+No source with a complete balance was found. The charges come from a US patent whose [reuse terms](#reuse-terms-for-the-numbers) are established. The table below is therefore the patent's own batch multiplied up, **not a fitted or design balance**.
 
 | Per tonne of dry crude dye | kg | Status |
 | --- | ---: | --- |
@@ -197,7 +208,7 @@ That would swamp every other flow, so acid regeneration or a lower acid ratio ha
 | Example | Acid plus oleum, kg per kg of dinitronaphthalene | Note |
 | --- | ---: | --- |
 | Reference [1, Example 2] | 24 | Dibromo dye, 80% yield |
-| Hair-dye intermediate [6, Example 4] | 15.2 | No bromination; yield not given |
+| Hair-dye intermediate [6, 13:37–42] | 15.2 | No bromination; yield not given |
 | Concentrated batch [1, Example 6] | 4.5 | Monobromo dye; yield not given |
 
 The last case shows the reduction may run in about a fifth of the acid. It does **not** show that the dibromo dye can be made that way.
@@ -215,7 +226,7 @@ The last case shows the reduction may run in about a fifth of the acid. It does 
 | Hydrated lime | `hydrated-lime-1` | Only if the acid is neutralised |
 | Acetic acid | `acetic-acid-1` | Route B only |
 
-**The dinitronaphthalene gap matters.** Nitrating naphthalene gives mostly the unwanted 1,8-isomer. In one patent example [8, Example 5], 40 g of naphthalene gave 23.0 g of 98.5% 1,5-isomer, a 33% yield. The crude also held about 36.7 g of 1,8-isomer. Scaled to one tonne of dye, that is about **1.34 t of naphthalene and 1.23 t of 1,8-dinitronaphthalene** (*calculated*). An entry needs an outlet or an allocation rule for this co-product.
+**The dinitronaphthalene gap matters.** Nitrating naphthalene gives mostly the unwanted 1,8-isomer. In one patent example [8, Table 1, Example 5], 40 g of naphthalene gave 23.0 g of 98.5% 1,5-isomer, a 33% yield. The crude also held about 36.7 g of 1,8-isomer. Scaled to one tonne of dye, that is about **1.34 t of naphthalene and 1.23 t of 1,8-dinitronaphthalene** (*calculated*). An entry needs an outlet or an allocation rule for this co-product.
 
 ## Hazards
 
@@ -227,7 +238,7 @@ The last case shows the reduction may run in about a fifth of the acid. It does 
 ## Open questions
 
 1. Is Disperse Blue 20 still made, by whom, and by this route? Start with the US production reports and Chinese plant permits.
-2. What is the sales specification, including dispersant content and strength?
+2. What are the strength and dispersant content of the commercial powder, and what is the finishing recipe? Ask the supplier in [11].
 3. Can the dibromo dye be made at the acid ratio of Example 6?
 4. How is the spent acid treated, given its bromide and organic content?
 5. Is hydrogen bromide recovered, or oxidised back to bromine in the acid?
@@ -235,22 +246,40 @@ The last case shows the reduction may run in about a fifth of the acid. It does 
 7. How much water do the quench and wash need?
 8. Who supplies 1,5-dinitronaphthalene, and where does the 1,8-isomer go?
 
-**Next step:** answer question 1 before any modelling. If no producer is found, keep this as a historical route. If one is, settle the acid ratio, then draw the block flow diagram.
+**Next step:** answer questions 1 and 2 before any modelling. If no producer is found, keep this as a historical route. If one is, settle the acid ratio, then draw the block flow diagram.
 
 ## Source register
 
-Only facts are used, restated in our own form. No text, table or figure is reproduced. None of these sources states an open licence.
+Only facts are used, restated in our own form. No text, table or figure is reproduced.
+
+### Reuse terms for the numbers
+
+Every process number here comes from a US patent, or is calculated from one or from standard atomic weights.
+
+- **Terms.** The US Patent and Trademark Office states that the text and drawings of a patent are typically not subject to copyright restrictions [13]. The exceptions are those in its rules, chiefly a copyright notice placed in the patent by the applicant.
+- **Check for the exception.** Such a notice has to appear in the patent itself [14]. The machine-read full text of [1], [2], [6], [7], [8] and [10] was searched in December 2026, and none contains one.
+- **What we use.** We take only measured facts (charges, temperatures, times, masses, analyses) and restate them in our own tables with a citation.
+- **Limits.** This is a statement by the patent office, not an open licence such as CC BY. It covers copyright, not the right to practise an invention. Patent status was not analysed.
+
+**No process number is taken from [3], [4], [5], [9], [11] or [12].** Their terms are restrictive or not established. They support only identity, form, use and the existence of a route.
+
+### Sources
 
 | No. | Source | Read | Reuse |
 | --- | --- | --- | --- |
-| 1 | Sandoz, [US 2,553,048 A, Halogenated naphthoquinone imides](https://patents.google.com/patent/US2553048A/en), 1951 | Description and Examples 1–10; columns 3–8 checked on page scans | Public patent; facts only |
-| 2 | Sandoz, [US 2,623,872 A, Bis-benzene-azo-1,5-dihydroxynaphthalenes](https://patents.google.com/patent/US2623872A/en), 1952 | Description, Examples 1–9, machine-read text | Public patent; facts only |
-| 3 | World Dye Variety, [Disperse Blue 20](http://www.worlddyevariety.com/disperse-dyes/disperse-blue-20.html), undated | Whole page. Weak secondary source; identity, route and trade name only | No licence stated; facts only, no property values used |
+| 1 | Sandoz, [US 2,553,048 A, Halogenated naphthoquinone imides](https://patents.google.com/patent/US2553048A/en), 1951 | Description and Examples 1–10; columns 3–8 checked on page scans | US patent, no copyright notice; numbers used under the terms in [13] |
+| 2 | Sandoz, [US 2,623,872 A, Bis-benzene-azo-1,5-dihydroxynaphthalenes](https://patents.google.com/patent/US2623872A/en), 1952 | Description, Examples 1–9, machine-read text | US patent, no copyright notice; numbers used under the terms in [13] |
+| 3 | World Dye Variety, [Disperse Blue 20](http://www.worlddyevariety.com/disperse-dyes/disperse-blue-20.html), undated | Whole page. Weak secondary source; identity, route and trade name only | No licence stated; identity facts only, no property or process values used |
 | 4 | PubChem, [substance records for CAS 12222-74-1](https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/name/12222-74-1/synonyms/TXT), December 2026 | Synonyms. No compound record with a structure was found under this number | Depositor data; identity facts only |
-| 5 | [DE 101371 C](https://patents.google.com/patent/DE101371C/en), undated in the copy read; cited in [DE 108551 C](https://patents.google.com/patent/DE108551C/en), in force from April 1899 (German) | Description, machine-read original and translation | Public patent; facts only |
-| 6 | Clairol, [US 3,516,778 A, Naphthoquinone imine compositions](https://patents.google.com/patent/US3516778A/en), 1970 | Description and Example 4, machine-read text | Public patent; facts only |
-| 7 | General Aniline Works, [US 2,183,870 A, Dyestuffs of the naphthalene series](https://patents.google.com/patent/US2183870A/en), 1939 | Description and example, machine-read text | Public patent; facts only |
-| 8 | [US 6,992,230 B2, Process for the production of 1,5-dinitronaphthalene](https://patents.google.com/patent/US6992230B2/en), 2006 | Description and Table 1, machine-read text | Public patent; facts only |
+| 5 | [DE 101371 C](https://patents.google.com/patent/DE101371C/en), undated in the copy read; cited in [DE 108551 C](https://patents.google.com/patent/DE108551C/en), in force from April 1899 (German) | Description, machine-read original and translation | Terms not established; no numbers used |
+| 6 | Clairol, [US 3,516,778 A, Naphthoquinone imine compositions](https://patents.google.com/patent/US3516778A/en), 1970 | Description and Example 4; column 13 checked on a page scan | US patent, no copyright notice; numbers used under the terms in [13] |
+| 7 | General Aniline Works, [US 2,183,870 A, Dyestuffs of the naphthalene series](https://patents.google.com/patent/US2183870A/en), 1939 | Description and example, machine-read text | US patent, no copyright notice; no numbers used |
+| 8 | [US 6,992,230 B2, Process for the production of 1,5-dinitronaphthalene](https://patents.google.com/patent/US6992230B2/en), 2006 | Description; Table 1 checked on a page scan | US patent, no copyright notice; numbers used under the terms in [13] |
 | 9 | Ullmann's Encyclopedia, [Benzoquinone and Naphthoquinone Dyes](https://doi.org/10.1002/14356007.a03_575.pub2) | Scope note on #871 only; article not accessed, no values used | Licensed; not used |
+| 10 | [US 4,323,363 A, Dyeing of mixed fibers](https://patents.google.com/patent/US4323363A/en), 1982 | Example 80, column 40, checked on a page scan | US patent, no copyright notice; numbers used under the terms in [13] |
+| 11 | Hangzhou Enoch Chemical, [Disperse blue 20 product page](https://enochdye.com/pigments/tds/?color439.html), undated, read December 2026 | Whole page | All rights reserved; form, use and packing type restated, no values used |
+| 12 | [EP 2 061 848 A1, Solvent-based ink composition](https://patents.google.com/patent/EP2061848A1/en) | Paragraph 10, which names the dye as a naphthoquinone dye | Terms not established; dye class only |
+| 13 | US Patent and Trademark Office, [Terms of use](https://www.uspto.gov/terms-use-uspto-websites), section on patent information, read December 2026 | Copyright and patent sections | Source: United States Patent and Trademark Office, www.uspto.gov |
+| 14 | [37 CFR 1.71, paragraphs (d) and (e)](https://www.law.cornell.edu/cfr/text/37/1.71), read December 2026 | Conditions for a copyright notice in a utility patent | US federal regulation; rule restated |
 
-**Leads dropped.** A shared copy of the encyclopedia article turned up in a search and was not opened. Supplier catalogue pages were not used for values, because their reuse terms are not established.
+**Leads dropped.** A shared copy of the encyclopedia article turned up in a search and was not opened. Fastness grades, densities and similar values on supplier and catalogue pages were not used, because their reuse terms are not established.
