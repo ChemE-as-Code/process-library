@@ -185,7 +185,7 @@ Use the plant values; the BREF range appears to cover baking only. Volatiles sup
 | Emission | Per t of anode | Status |
 | --- | --- | --- |
 | CO₂ | 441 kg | *Calculated* above |
-| SO₂ | 0.1–6.0 kg [2, Table 4.8, p. 395]; Rotterdam permit 1,100 t/a, or 2.93 kg [1, p. 31] | Depends on coke sulfur. Operating average **OPEN** |
+| SO₂ | 0.1–6.0 kg [2, Table 4.8, p. 395]; Rotterdam permit 1,100 t/a, or 2.93 kg [1, p. 31] | The Dutch plant averaged 250 mg/Nm³ after its oxidiser [2, Table 4.41, p. 441]. At 5,500 m³ of fume per t, typical of a modern open furnace [2, p. 436], that is about 1.4 kg (*calculated*, volume **ASSUMED** at normal conditions). Metered kg/t **OPEN** |
 | Fluorides | 0.01–0.1 kg [2, Table 4.8]; 0.01 kg in Rotterdam [1, Table 3] | Come from bath left on the butts |
 | Benzo(a)pyrene | 0.0015–3.0 g [2, Table 4.8] | A range of 2,000 to 1, so no midpoint is used |
 | Total PAH | 0.5 g from baking and 3.4 g from mixing, quoted second-hand from an industry survey [4, p. 813] | Original value and PAH list **OPEN** |
@@ -194,7 +194,7 @@ Use the plant values; the BREF range appears to cover baking only. Volatiles sup
 
 EU limits for baking at a stand-alone plant: BaP 0.001–0.01, HF at most 3 and dust 2–5 mg/Nm³ [13, Table 9]. That table sets no SO₂ limit.
 
-**Sulfur does not close yet.** The feeds bring 18.1 kg of sulfur per t with the default assays. If 2.93 kg of SO₂ leaves, taking 1.5 kg of sulfur with it, the anode holds 1.66% (*calculated*, leaving out sulfur from packing coke). That meets the 2% grade, but `aluminium-1` assumes 2.01%. Reaching 2.01% would need coke with about 2.4% sulfur.
+**Sulfur does not close yet.** The feeds bring 18.1 kg of sulfur per t with the default assays. If 2.93 kg of SO₂ leaves, taking 1.5 kg of sulfur with it, the anode holds 1.66% (*calculated*, leaving out sulfur from packing coke). That meets the 2% grade, and it is near the 1.5% yearly average that a stand-alone Dutch plant reported for 2011–2013 [2, p. 441]. `aluminium-1` assumes 2.01%, which would need coke with about 2.4% sulfur.
 
 **Vanadium may limit the feed.** Three cokes used at Al Taweelah hold 240, 50 and 190 ppm [5, Table 2]. Two of the three exceed the 150 ppm set for the product, so blending is likely.
 
