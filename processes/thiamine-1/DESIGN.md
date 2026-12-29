@@ -138,11 +138,12 @@ whose reaction heat is unknown carry no cooling stream.
 
 **D-019 Screening chain: a footprint with its gaps and range (2026-12-10).** The library's own LCA (`lca/results.md`) keeps no total while gaps remain
 (ADR 0029). A screening footprint, labelled as such, is built in a scratch copy by `scripts/lca_chain.py` and written to `lca/screening/` (the pattern of
-tris-1): the original eight feed links of D-017 are linked as datasets and, recursively, what their own `lca/mappings.yaml` link (propylene-pdh-1,
+tris-1): the script links the original eight feeds of D-017 plus anhydrous HCl and carbon disulfide as datasets and, recursively, what their own `lca/mappings.yaml` link (propylene-pdh-1,
 sulfuric-acid-1, sulfur-recovery-1, methanol-1, ethylene-1, hydrogen-1, nitric-acid-1, formaldehyde-1, acetylene-1, asu-1, 1-4-butanediol-1; a link back
 to a dataset on the path is a cycle and stays a gap); their unlinked utilities get open factors of their kind (electricity of China, Ember 2025,
 0.528 kg CO2e/kWh; gas-boiler steam, DESNZ 2026 / 0.9; natural gas upstream only where the dataset carries its combustion CO2; process water and
-wastewater, DESNZ). The ten purchased chemicals in this separate screening calculation get stoichiometric Tier 0 proxies (core's tier defaults after Hischier et al. 2005:
+wastewater, DESNZ). To preserve the D-019 baseline, screening deliberately keeps the `sodium-methoxide-30` proxy for `feed:NAOMEF`
+even though the library LCI links that feed to `sodium-methoxide-1`. The original screening used ten stoichiometric Tier 0 proxies (core's tier defaults after Hischier et al. 2005:
 95 % yield per step, 0.3333 kWh electricity and 0.5556 kWh heat per kg and step, ASSUMED), whose reactants link to the library copies (acetonitrile as
 acrylonitrile-1's by-product, benzene as ethylene-1's pyrolysis gasoline, anhydrous HCl as the HCl of hydrogen-chloride-1's acid, 1,4-butanediol for
 the butyrolactone) or to open factors (carbon monoxide as tris-1's syngas estimate); 1-butanol takes the published ESIG/OSPA oxo-alcohol eco-profile
