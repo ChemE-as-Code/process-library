@@ -35,7 +35,9 @@ A US patent calls 4.7–5.2 ft³/lb commercially saleable [P1, col. 12, ll. 4–
 | `coke-oven-1` | Metallurgical coke from coal | It ends at our feed. Its coke still needs a check against the ash, moisture and size limits below |
 | `silicon-metal-1` | Silicon in a semi-closed submerged-arc furnace | The nearest equipment pattern, but it burns its furnace gas under the hood instead of exporting CO |
 
-The open LCI data (`lci/open/inorganics-gases-fertilisers.yaml`) hold a screening estimate for calcium carbide. It is not a process design. Neighbouring topics are carbides ([#887](https://github.com/ChemE-as-Code/process-library/issues/887)) and cyanamides ([#935](https://github.com/ChemE-as-Code/process-library/issues/935)).
+The open LCI data (`lci/open/inorganics-gases-fertilisers.yaml`) hold a screening estimate for calcium carbide. It is not a process design. Cyanamides ([#935](https://github.com/ChemE-as-Code/process-library/issues/935)) are a neighbouring topic.
+
+**Second brief on this product.** The [brief for #887](887-calcium-carbide.md) also selects acetylene-grade carbide. It works from a published furnace scale-up balance and compares it with the screening estimate. This brief adds the EU closed-furnace data, US furnace records and the carbon balance. The two use different feed sets, so their residuals differ. A process design should cover both issues in one folder and reconcile the feeds first.
 
 ## Routes and demonstrated scale
 
