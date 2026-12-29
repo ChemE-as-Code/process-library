@@ -295,7 +295,7 @@ All sources were read on 2026-12-29. Facts are restated in our own form. No text
 | 9 | W. Prahl, F. Raschig GmbH, [US 1,963,761](https://patentimages.storage.googleapis.com/pdfs/US1963761.pdf), 1934 | pp. 1–2. Page 2 on the page image | As 6 |
 | 10 | E. H. Scremin and J. P. Eggert, Hooker Chemicals, [US 3,984,484](https://patentimages.storage.googleapis.com/pdfs/US3984484.pdf), 1976 | Front page only | As 6 |
 | 11 | J. R. Mares, Monsanto, [US 2,111,866](https://patentimages.storage.googleapis.com/pdfs/US2111866.pdf), 1938 | All. Page 1 on the page image | As 6 |
-| 12 | C. Bell and others, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, functions `Hfl` and `Hfg`, method `CRC` | Liquid benzene 49.1, MCB 11.1 and o-DCB −17.5, HCl gas −92.3 kJ/mol | MIT |
+| 12 | C. Bell and others, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, functions `Hfl` and `Hfg`, method `CRC` (table `CRC_standard_data`). Underlying work: *CRC Handbook of Chemistry and Physics*, not read here | Package queried: liquid benzene 49.1, MCB 11.1 and o-DCB −17.5, HCl gas −92.3 kJ/mol | MIT covers the `chemicals` package, not the underlying CRC data. Single values, facts only ([ADR 0037](../adr/0037-package-property-values-are-single-facts.md)) |
 | 13 | N. S. Alqahtani and others, [Energy Optimization through Heat and Power Integration on a Chlorobenzenes Production Plant](https://doi.org/10.3390/pr12030569), *Processes* 12, 569, 2024 | pp. 1–12 | CC BY 4.0 |
 | 14 | US OSHA, [29 CFR 1910.1028](https://www.ecfr.gov/current/title-29/section-1910.1028) | Paragraphs (b)–(d) | US federal regulation, public domain |
 | 15 | US OSHA, [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000) | Table Z-1 | As 14 |
