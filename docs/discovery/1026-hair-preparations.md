@@ -73,21 +73,29 @@ The Herb UK tonnage does not fit its own article. Mixing took three days and was
 | Step | What happens | Basis |
 | --- | --- | --- |
 | 1. Water treatment | Reverse osmosis and disinfection | **ASSUMED**. Water recovery 75% **ASSUMED** |
-| 2. Aqueous phase | Preservatives, betaine and other solubles stirred into the water for 30 min at 20–25 °C | (6, para. 95), 100 kg pilot tank |
-| 3. Surfactant paste | 70% laureth sulfate paste metered in through a high-shear or static mixer | (6, para. 95 and claims 7–9) |
+| 2. Aqueous phase | Preservatives, betaine and other solubles stirred into the water for 30 min at 20–25 °C | (6, p. 10, para. 95), 100 kg pilot tank |
+| 3. Surfactant paste | 70% laureth sulfate paste metered in through a high-shear or static mixer | (6, p. 10, para. 95 and claims 7–9) |
 | 4. pH | Citric acid. Target pH 5.0 **ASSUMED** | The preservatives need an acid product |
-| 5. Viscosity | Salt added as a solution, not dry | (7, p. 3). Target 5–15 Pa·s, the range preferred in another shampoo patent (8, col. 16) |
+| 5. Viscosity | Salt added as a solution, not dry | (7, p. 3). Target 5–15 Pa·s, the range preferred in another shampoo patent (8, col. 16, ll. 41–45) |
 | 6. Hold and release | pH, viscosity, appearance, microbial count | Time **OPEN** |
 | 7. Filling | Bottles filled, capped and labelled | Line speed and overfill **OPEN** |
 | 8. Cleaning | Rinse, wash, rinse, disinfect | Sequence **ASSUMED** |
 
-**The paste is the difficult step.** Diluted laureth sulfate forms gels, and it becomes an easy liquid only at 28% active matter or less (7, p. 2). There are three ways around this:
+**The paste is the difficult step.** Diluted laureth sulfate forms gels, and it becomes an easy liquid only at 28% active matter or less (7, p. 2). There are three ways around this.
 
-| Option | Evidence | Decision |
-| --- | --- | --- |
-| **Cold, with a high-shear mixer** | Shown at 11.2 kg/min of aqueous phase and up to 4.7 kg/min of paste (6, table 3) | **Reference**: nothing in this recipe has to be melted |
-| Hot, in a jacketed tank | A premix heated to 74 °C, then cooled to 35 °C (8, col. 15). The supplier suggests water at about 80 °C (7, p. 2) | Variant. Needed for pearlising waxes and similar ingredients |
-| Purchased 28% solution | The same patent uses one (6, table 1) | Variant. More water is shipped |
+### Routes and demonstrated scale
+
+| Route | Largest scale found | Annual output | Decision |
+| --- | --- | --- | --- |
+| **Cold, 70% paste through a high-shear mixer** | **Pilot:** 100 kg tank. The composition that was finished as product ran at 13.6 kg/min, 11.2 of aqueous phase and 2.40 of paste (6, p. 10, para. 95 and table 3, row 2) | **OPEN** | **Reference**: nothing in this recipe has to be melted |
+| Hot, in a heated tank | **One batch of 1,814 kg** (4,000 lb), partly heated to about 65 °C, cooled below 35 °C and sent to the packing line (17, col. 11, l. 54 to col. 12, l. 13) | **OPEN** | Variant. Needed for waxes and similar ingredients |
+| Purchased dilute solution | **The same 1,814 kg batch.** It took 363 kg (800 lb) of laureth sulfate at 27% active (17, col. 11, table 1; col. 12, ll. 3–5) | **OPEN** | Variant. More water is shipped |
+
+- **The two alternatives have the larger demonstrated batch.** We keep the cold route as reference because this recipe has no ingredient to melt. Its use at tonne scale is **OPEN**.
+- **The batch size is *calculated*:** the 15 charges in the example add up to exactly 4,000 lb, at 0.4536 kg/lb. The patent does not call it commercial production.
+- **That one batch shows both alternatives together.** Only its water, polymers and betaine were heated, 823 kg or 45% of the batch. The laureth sulfate went in after heating had stopped. A hot dilution of 70% paste at a stated scale is **OPEN**.
+- A second patent heats a laureth sulfate premix to about 74 °C and cools it to about 35 °C (8, col. 15, ll. 38–51). It gives no batch size, so its scale is **OPEN**. The paste supplier suggests water at about 80 °C (7, p. 2).
+- The cold pilot also used a 28% solution, next to the 70% paste (6, p. 9, table 2).
 
 ## Recipe
 
@@ -180,14 +188,20 @@ Each case changes one input and keeps cleaning water at 928.5 kg unless stated.
 | Item | Per tonne | Calculation |
 | --- | ---: | --- |
 | Blending, cold reference | 3.1 kWh | 1 kW/m³ for 3 h on 1.026 m³. Power and time **ASSUMED** |
-| Check: high-shear mixer | at most 2.9 kWh | Upper end of 10–10,000 J/kg (6, claim 10), on the whole batch |
+| Check: high-shear mixer | at most 2.9 kWh | Upper end of 10–10,000 J/kg (6, p. 10, claim 10), on the whole batch |
 | Process heat, cold reference | 0 | Feeds enter at room temperature |
-| Hot variant, dilution step only | 68 MJ | 287 kg at 25% active, 15 to 74 °C, 4.0 kJ/(kg K) |
+| Hot variant, dilution step only | 68 MJ | 287.2 kg at 25% active, 15 to 74 °C, 4.0 kJ/(kg K). See below |
 | Hot variant, whole batch | 242 MJ, then 160 MJ of cooling | 1,025.6 kg, 15 to 74 °C, then to 35 °C |
 | Hot cleaning water | up to 175 MJ | 928.5 kg, 15 to 60 °C, if all of it is hot |
 | Water treatment, pumps, filling, compressed air, room ventilation | **OPEN** | No source |
 
-Inlet temperature, heat capacity and the 60 °C are **ASSUMED**. The heats leave out losses and heat recovery. So **hot cleaning can need more heat than a hot dilution step**, and the cold route saves less than it seems.
+**Where the 25% comes from.** A patent states that conventional processing dilutes the paste to about 25% active before the other ingredients go in (6, p. 10, para. 94). It says so for laureth-1 sulfate and calls the case of laureth-3 sulfate similar. Using it for our paste, which has about two ethylene oxide units, is **ASSUMED**. The value fits the supplier's limit of 28% for a stable liquid (7, p. 2).
+
+- Active matter in the batch: 71.8 kg. Diluted mass: 71.8 / 0.25 = 287.2 kg, made of 102.6 kg paste and 184.6 kg water.
+- Heat: 287.2 × 4.0 × (74 − 15) = 67.8 MJ.
+- At 28% active the step takes 60.5 MJ, and at 20% it takes 84.7 MJ. The product balance does not change, because this water is part of the 816.2 kg of make-up water.
+
+The 74 °C and 35 °C are from (8, col. 15, ll. 38–51). Inlet temperature, heat capacity and the 60 °C are **ASSUMED**. The heats leave out losses and heat recovery. So **hot cleaning can need more heat than a hot dilution step**, and the cold route saves less than it seems.
 
 **Whole-site figures, for comparison only:**
 
@@ -208,9 +222,37 @@ The two electricity figures differ by a factor of ten. Neither describes a large
 | Concentration | 6.4 g/L | *Calculated* |
 | Anionic surfactant | 1.8 kg, or 1.9 g/L | *Calculated* |
 
-The theoretical demand uses one formula per ingredient: lauryl chains, two ethylene oxide units on the sulfate and on the other paste solids, and nitrogen leaving as ammonia. Cleaning agents are not included.
+### Oxygen demand calculation
 
-**Check against a real plant.** Three samples from a Polish cosmetics plant that mainly made detergents had a chemical oxygen demand of 9.4–13.6 g/L and 3.0–4.5 g/L of anionic surfactant (12, table 2). Our figures are about half of that. A loss of 5%, or half the cleaning water, would give about 12–13 g/L. **So real losses may be higher, or real water use lower, than assumed here.**
+We use the OECD formula without nitrification, so nitrogen leaves as ammonia (18, annex IV, p. 60). For a compound with c carbon, h hydrogen, n nitrogen, s sulfur, na sodium and o oxygen atoms:
+
+`ThOD = 16 × [2c + (h − 3n)/2 + 3s + na/2 − o] / M`, in kg of oxygen per kg.
+
+Potassium is counted like sodium, which is our extension. Molar masses are *calculated* with the IUPAC 2021 abridged atomic weights that `chemicals/chemicals.yaml` uses. **Each formula is ASSUMED** to stand for a commercial mixture, except for the single compounds from glycerine down.
+
+| Ingredient | Formula used | M, g/mol | ThOD, kg/kg | In 1 t of shampoo, kg | Oxygen, kg/t |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Laureth sulfate, C12 with 2 ethylene oxide units | C16H33NaO6S | 376.48 | 1.955 | 70.0 | 136.9 |
+| Other solids in the paste, as the unsulfated alcohol | C16H34O3 | 274.44 | 2.682 | 3.0 | 8.0 |
+| Betaine, lauric chain | C19H38N2O3 | 342.52 | 2.382 | 20.0 | 47.6 |
+| Coco glucoside, as lauryl glucoside | C18H36O6 | 348.48 | 2.204 | 8.0 | 17.6 |
+| Glycerine | C3H8O3 | 92.09 | 1.216 | 15.0 | 18.2 |
+| Sodium benzoate | C7H5NaO2 | 144.10 | 1.665 | 3.0 | 5.0 |
+| Potassium sorbate | C6H7KO2 | 150.22 | 1.491 | 1.5 | 2.2 |
+| Citric acid, anhydrous | C6H8O7 | 192.12 | 0.750 | 1.0 | 0.7 |
+| Salt | NaCl | – | 0 | 5.0 | 0 |
+| **Total** | | | | | **236.4** |
+
+- The lines are rounded, the total is not.
+- **Load:** 0.2364 kg/kg × 25.64 kg lost = 6.06 kg.
+- **Concentration:** 6.06 kg in 928.5 + 25.6 = 954.1 kg of wastewater, at 1 kg/L (**ASSUMED**), is 6.35 g/L.
+- **Anionic surfactant:** 7.0% of 25.64 kg is 1.79 kg, or 1.88 g/L.
+- The supplier gives 382 g/mol for its laureth sulfate with 2 ethylene oxide units (7, p. 1), close to our 376.
+- Cleaning agents are not included, so the real load is higher. A measured chemical oxygen demand can also fall below the theoretical one.
+
+### Check against a real plant
+
+Three samples from a Polish cosmetics plant that mainly made detergents had a chemical oxygen demand of 9.4–13.6 g/L and 3.0–4.5 g/L of anionic surfactant (12, table 2). Our figures are about half of that. A loss of 5%, or half the cleaning water, would give about 12–13 g/L. **So real losses may be higher, or real water use lower, than assumed here.**
 
 Two of those three samples had a biological oxygen demand below 12% of the chemical one (*calculated*). Coagulation removed 80–92% of the chemical demand with the better coagulants (12, p. 25). Pretreatment before a biological plant is therefore likely.
 
@@ -278,9 +320,9 @@ Facts are restated in our own words. No table, figure or text is copied. "No ope
 3. L'Oréal Paris, [2020 sustainability report](https://www.lorealparis.co.in/-/media/project/loreal/brand-sites/oap/apac/in/because-our-planet-is-worth-it/landing-page/pr-loreal-for-the-future---because-the-planet-is-worth-it.pdf), PDF page 17. No open licence.
 4. L'Oréal USA, [Florence plant announcement](https://www.3blmedia.com/news/loreal-usa-launches-innovative-approach-bottle-supply-florence-kentucky-plant), 24 October 2011. No open licence.
 5. Process Engineering, [Impellers help shampoo manufacturer to double capacity](https://processengineering.co.uk/article/2003528/shampoo-manufacturer). No open licence.
-6. [US 2011/0053826 A1](https://patents.google.com/patent/US20110053826A1/en), 2011. Tables 1–3, paragraphs 93–95, claims 7–10. Patent publication.
+6. Wise, [US 2011/0053826 A1](https://patents.google.com/patent/US20110053826A1/en), 3 March 2011, patent application. Tables 1 and 2 (p. 9), paragraphs 94 and 95, table 3 and claims 7–10 (all p. 10). [Patent terms](#patent-reuse-terms).
 7. BASF, [Texapon N 70 technical information](https://promo.basf.com/campaign/Projetos/CaringForYou/Documentos/Geral/Texapon%C2%AE%20N%2070.pdf), revision 12.2, 2015. No open licence.
-8. [US 8,361,448 B2](https://patents.google.com/patent/US8361448B2/en), 2013. Columns 15–16. Patent publication.
+8. Johnson et al., Procter & Gamble, [US 8,361,448 B2](https://patents.google.com/patent/US8361448B2/en), 29 January 2013. Hot premix: col. 15, ll. 38–51. Viscosity: col. 16, ll. 41–45. [Patent terms](#patent-reuse-terms).
 9. PCC Group, [ROKAmina K30 MB product sheet](https://www.products.pcc.eu/wp-content/uploads/import/product/broszura/917eb826-bf7e-48b6-b7f3-8546b749603d/rokamina-k30-mb_broszura_en.pdf). No open licence.
 10. WBCSD, [Circular water management case study: L'Oréal](https://docs.wbcsd.org/2017/09/Water/Circular_Water_Management_Case_study_LOREAL.pdf), 2017. PDF pages 2–3. No open licence.
 11. Schülke & Mayr, [EMAS environmental declaration 2022](https://www.schuelke.com/wMedia/docs/ueber-uns/nachhaltigkeit/Schuelke_EMAS-Environment-Declaration-2022.pdf), PDF page 2. No open licence.
@@ -289,3 +331,13 @@ Facts are restated in our own words. No table, figure or text is copied. "No ope
 14. Scientific Committee on Consumer Safety, [Notes of Guidance, 12th revision](https://health.ec.europa.eu/system/files/2023-12/sccs_o_273_final.pdf), SCCS/1647/22, 2023. Appendix 9 (pp. 148–149), which cites EN ISO 17516:2014. Licence not established.
 15. NBC, [report on the Oribe shampoo recall](https://www.nbcdfw.com/news/local/recall-alert/oribe-shampoo-recalled-pluralibacter-gergoviae-bacteria/4045668/), July 2026. No open licence.
 16. [Ullmann's Hair Preparations](https://doi.org/10.1002/14356007.a12_571.pub2), licensed discovery pointer only. Not read. No value, table, figure or wording taken from it.
+17. Brennan et al., Neutrogena, [US 6,200,937 B1](https://patents.google.com/patent/US6200937B1/en), 13 March 2001. Example 1: table 1 (col. 11), charges and temperatures (col. 11, l. 54 to col. 12, l. 13). [Patent terms](#patent-reuse-terms).
+18. OECD, [Test No. 301: Ready Biodegradability](https://www.oecd.org/content/dam/oecd/en/publications/reports/1992/07/test-no-301-ready-biodegradability_g1gh2913/9789264070349-en.pdf), 1992. Annex IV, section 2 (p. 60). Reuse terms not stated in the document. Only the formula is used, in our own notation.
+
+### Patent reuse terms
+
+This applies to sources 6, 8 and 17.
+
+- The US patent office states that the text and drawings of a patent are typically not subject to copyright, with limited exceptions under 37 CFR 1.71(d) and (e) and 1.84(s) ([USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites), "Patent information", read 29 December 2026). Those exceptions let an owner place a copyright notice in the patent.
+- We saw no such notice on the pages we cite, but did not check every page. We therefore use **single facts in our own words** and copy no text, table or drawing.
+- **This is not a licence to practise the inventions.** The patent office makes the same point. Whether each patent is still in force is **OPEN**.
