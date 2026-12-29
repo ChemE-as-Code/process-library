@@ -262,6 +262,9 @@ def test_jsonld_identifiers(fixture_build: Path, tmp_path: Path) -> None:
         (_asu_library(tmp_path), "cutoff", export_formats.atlas_uuid("process", code)),
     )
     for number, (library, model, expected) in enumerate(cases):
+        # openLCA's version form of the dataset's own semantic version (0.1.1 -> 00.01.001)
+        semantic = yaml.safe_load((library / "processes" / "asu-1" / "lca" / "dataset.yaml").read_text(encoding="utf-8")).get("version") or "0.1.0"
+        major, minor, patch = (int(part) for part in str(semantic).split("."))
         out = tmp_path / str(number)
         assert build_lci.build(library, out, "0.1.0", system_model=model).errors == []
         db = "cheme-as-code-atlas-0.1.0" + ("" if model == "cutoff" else "-substitution")
@@ -269,7 +272,7 @@ def test_jsonld_identifiers(fixture_build: Path, tmp_path: Path) -> None:
         asu = processes["Cryogenic air separation unit (500 t/d GOX)"]
         assert asu["@id"] == expected
         assert asu["defaultAllocationMethod"] == "PHYSICAL_ALLOCATION" and len(asu["allocationFactors"]) == 4 + 0  # exergy; no prices
-        assert asu["version"] == "00.01.000"
+        assert asu["version"] == f"{major:02d}.{minor:02d}.{patch:03d}"
 
 
 def test_multifunctional_file_carries_only_sourced_allocation_properties(tmp_path: Path) -> None:
