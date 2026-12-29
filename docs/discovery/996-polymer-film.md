@@ -39,16 +39,25 @@ lacks a producer for its BOPP backing.
 
 | Route | How the film is formed | Demonstrated scale | Decision |
 | --- | --- | --- | --- |
-| **Tenter frame** | Cast sheet, stretched lengthwise over rolls, then crosswise in an oven | One line rated at **81,200 t/a**, started June 2025 [2]. Another, 10.4 m wide, passed 600 m/min and **7,600 kg/h** [3] | **Reference** |
+| **Tenter frame** | Cast sheet, stretched lengthwise over rolls, then crosswise in an oven | One line rated at **81,200 t/a**, started June 2025 [2]. Another, 10.4 m wide, passed 600 m/min and **7,600 kg/h** [3]; film thickness **OPEN** | **Reference** |
 | Double bubble | Tube is cast, reheated and blown, stretching both ways at once | In commercial use at Innovia Films, which runs both bubble and tenter lines [4]. Output per line **OPEN** | Variant for balanced film |
 | Cast, not oriented | Melt is chilled on a roll and wound | One line of **22,000 t/a**, started March 2025 [5, PDF p. 7]. Another is rated at up to 2,300 kg/h gross [6] | Variant |
 | Blown | Tube of melt is inflated and air-cooled | Large three-layer lines typically give **1,000–3,000 kg/h** [7] | Variant for polyethylene |
 
 These are ratings and supplier statements, not audited production.
 
-**The record output was not reached on 17 µm film.** At 10.4 m and 600 m/min, 17 µm film gives
-10.4 × 600 × 60 × 0.0155 = 5,800 kg/h. Reaching 7,600 kg/h takes 20.3 g/m², or about 22 µm (*calculated*). A model must
-therefore set output and thickness together.
+**The film thickness behind the record output is OPEN.** The article [3] gives the line's width, speed and hourly output,
+but no thickness. It does not say that the speed and the output were reached together, or whether the output is wound
+film or melt. A thickness can only be inferred on conditions (all **ASSUMED**): both records held at the same time, the
+full 10.4 m was sold film, the line ran without a stop, and the film had the density of the reference grade.
+
+- Area made: 10.4 m × 600 m/min × 60 min/h = 374,400 m²/h.
+- 17 µm film at that rate: 374,400 × 0.0155 = 5,803 kg/h, less than the 7,600 kg/h reported.
+- If 7,600 kg/h is wound film: 7,600 / 374,400 = 20.3 g/m², and 20.3 / 0.912 = **about 22 µm**.
+- If 7,600 kg/h is melt with 15% edge trim: 7,600 × 0.85 / 374,400 = 17.3 g/m², or **about 19 µm**.
+
+These results (*calculated*) are not evidence of what the line ran. If the two records came from different runs, no
+thickness follows from them. A model should therefore set output, speed and thickness together from one run.
 
 ## Boundary and process chain
 
@@ -96,7 +105,20 @@ shown. Vapours and dust are left out, since their amounts are **OPEN**.
 recycled material and reports film made with about 22% [11]. That film was for capacitors, so this is not a check on
 packaging film.
 
-**Packaging** adds 95 kg per tonne, mostly wood (*calculated* from [1, p. 8]). It is not in the balance.
+### Packaging
+
+The declaration gives the distribution packaging per kg of this film [1, p. 8]. Per tonne of film (*calculated*, × 1,000):
+
+| Packaging | kg per kg of film | kg per t of film |
+| --- | ---: | ---: |
+| Wood: end boards, pallets, timber | 0.0854 | 85.4 |
+| Paper cores and cardboard discs | 0.0062 | 6.2 |
+| Polypropylene plugs and strapping | 0.0023 | 2.3 |
+| Polyethylene stretch film | 0.0011 | 1.1 |
+| **Total** | **0.0950** | **95.0** |
+
+Wood is 85.4 / 95.0 = 90% of the mass. A roll with its packaging therefore weighs 1,095 kg per tonne of film. Packaging
+is outside the balance above, and the source does not say how often pallets are reused (**OPEN**).
 
 ### Sensitivity
 
@@ -118,19 +140,57 @@ packaging film.
 
 | Step | Web temperature | kJ/kg | Mass, kg | MJ per t of film | kWh per t of film |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Melting | 25 to 240 °C | 600.6 | 1,267.6 | 761 | 211 |
+| Melting | 25 to 240 °C | 600.5 | 1,267.6 | 761 | 211 |
 | Reheating for lengthwise stretching | 90 to 137 °C | 109.4 | 1,265.0 | 138 | 38 |
 | Reheating in the oven | 126 to 165 °C | 98.0 | 1,265.0 | 124 | 34 |
 | **Total** | | | | **1,024** | **284** |
-| Removed at casting | 240 to 90 °C | 469.3 | 1,265.0 | 594 | 165 |
+| Removed at casting | 240 to 90 °C | 469.2 | 1,265.0 | 594 | 165 |
 
-*Calculated* with the polypropylene heat capacities and heat of fusion in `processes/polypropylene-1/scripts/balance.py`,
-which cites [12]. We keep its 50% crystallinity at every step (**ASSUMED**). The web is taken as uniform, although the
+All duties are *calculated*: MJ = kJ/kg × mass / 1,000, and kWh = MJ / 3.6. The web is taken as uniform, although the
 edges are thicker.
 
-**This is a floor, not a consumption.** It leaves out oven exhaust air, drive losses, fans, chillers, corona treatment
-and scrap recovery. The site figures below are nearly eight
-times larger, though they cover more than BOPP lines. Exhaust flow is **OPEN**.
+**Inputs.** The property data are those of [12], as coded in `processes/polypropylene-1/scripts/balance.py`. T is in K
+(°C + 273.15), and a mole is one C₃H₆ repeat unit.
+
+| Input | Value | Basis |
+| --- | --- | --- |
+| Heat capacity, amorphous and molten, J/(mol K) | c_a = 42.9561 + 0.151291 T | [12, eq. 9], 260–600 K |
+| Heat capacity, crystalline, J/(mol K) | c_c = −64.551 + 0.3837 T + 1.5912 × 10⁶ / T² | [12, eq. 5], 230–350 K. **Extrapolated** above 350 K |
+| Heat of fusion, fully crystalline, Δh_f | 6,940 J/mol | [12] |
+| Melting temperature, T_m | 460.7 K (187.5 °C) | [12], equilibrium value |
+| Crystallinity, w | 0.5 for pellets and web at every step | **ASSUMED** |
+| Molar mass of the repeat unit, M | 42.081 g/mol | `processes/polypropylene-1/process/materials.yaml` |
+
+**Equations.** Integrating the heat capacities from T₁ to T₂ gives, in J/mol:
+
+```text
+A(T1,T2) = 42.9561 (T2 - T1) + (0.151291 / 2) (T2² - T1²)
+C(T1,T2) = -64.551 (T2 - T1) + (0.3837 / 2) (T2² - T1²) - 1.5912e6 (1/T2 - 1/T1)
+
+Below T_m:    q = [w C(T1,T2) + (1 - w) A(T1,T2)] / M
+Through T_m:  q = {w [C(T1,Tm) + Δh_f] + (1 - w) A(T1,Tm) + A(Tm,T2)} / M
+```
+
+J/mol divided by g/mol gives J/g, which equals kJ/kg.
+
+| Step | T₁ to T₂, K | C, J/mol | A, J/mol | q, kJ/kg |
+| --- | --- | ---: | ---: | --- |
+| Melting, solid part | 298.15 to 460.70 | 15,055 | 16,313 | (0.5 × 15,055 + 0.5 × 16,313) / 42.081 = 372.7 |
+| Melting, fusion | at 460.70 | | | 0.5 × 6,940 / 42.081 = 82.5 |
+| Melting, melt part | 460.70 to 513.15 | | 6,117 | 6,117 / 42.081 = 145.4 |
+| **Melting, total** | 298.15 to 513.15 | | | 372.7 + 82.5 + 145.4 = **600.5** (unrounded sum) |
+| **Lengthwise reheating** | 363.15 to 410.15 | 4,441 | 4,768 | (0.5 × 4,441 + 0.5 × 4,768) / 42.081 = **109.4** |
+| **Oven reheating** | 399.15 to 438.15 | 4,102 | 4,145 | (0.5 × 4,102 + 0.5 × 4,145) / 42.081 = **98.0** |
+| Solid from 25 to 90 °C | 298.15 to 363.15 | 5,006 | 6,044 | (0.5 × 5,006 + 0.5 × 6,044) / 42.081 = 131.3 |
+| **Casting, removed** | 513.15 to 363.15 | | | 600.5 − 131.3 = **469.2** |
+
+**Limits of this method.** The oven step stays below T_m, so it has no heat of fusion. Real film partly melts and
+recrystallises near 165 °C, and that heat is left out. The casting value assumes the web reaches 50% crystallinity on the
+chill roll; a less crystalline web gives off less heat there.
+
+**This is the heat taken up by the film, not a consumption.** It leaves out oven exhaust air, drive losses, fans,
+chillers, corona treatment and scrap recovery. The site figures below are nearly eight times larger, though they cover
+more than BOPP lines. Exhaust flow is **OPEN**.
 
 ### Site energy of a film maker
 
@@ -214,7 +274,7 @@ Slit film is the only product. Exported scrap is treated as waste here; if it is
 3. Measured edge trim, slitting loss and exported scrap for thin packaging film.
 4. Seal-layer thickness and resin, and the slip and antiblock recipe.
 5. Melt flow rate of the `polypropylene-1` product.
-6. Output per line for the double-bubble route.
+6. Output per line for the double-bubble route, and the film thickness, speed and output of a tenter line from one run.
 7. Vapour, dust and ozone emissions.
 
 **Priority: keep P3 for a process folder**, until point 1 has data. **Raise the review of the existing LCI activity ahead
