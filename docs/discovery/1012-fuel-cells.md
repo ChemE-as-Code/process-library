@@ -82,8 +82,12 @@ and are not independent evidence. Gross power, 1.100 W/cm² × 160,000 cm² = 17
 agrees with its table.
 
 **Where the platinum goes (g per stack):** 56.0 on active area, 3.9 on the border
-and 4.5 in the 7 % yield loss, total 64.4. How much of the last two is recovered is
-**OPEN**. Virgin platinum supply is a gap, linked to
+and 4.5 in the 7 % yield loss, total 64.4. The border is **ASSUMED** to stay in the
+stack. For rejects, [5] assumes that a recovery firm returns 90 % of the platinum
+and that the other 10 % pays for the work [5, pp. 22, 26, 38]. This is a cost-model
+assumption, stated once as material and once as value, not a measured yield. Applied
+to the 4.5 g, it returns 4.1 g and leaves a net demand of 60.4 g per stack, or
+0.402 g/kW. The charge stays 0.430 g/kW. Measured recovery is **OPEN**. Virgin platinum supply is a gap, linked to
 [#1141](https://github.com/ChemE-as-Code/process-library/issues/1141).
 
 **Platinum depends on the design basis.** All three rows are active-area platinum
@@ -162,21 +166,37 @@ vapour a year, and at 2,000 stacks about 1.8 t. Burnt completely (**ASSUMED**), 
 vapour forms 11.6 g CO₂/kW, or 13.1 g if the undefined dispersion liquid were all
 propanol. Oxidiser fuel, exhaust flow and destruction efficiency are **OPEN**.
 
-## Coating and drying electricity
+## Electricity
 
-Values are nameplate power divided by full-speed web area, multiplied by 0.126 m²
-of membrane per kW. Continuous full-speed running at nameplate power and use of
-the full web width are **ASSUMED**. Starts, idling and clean-room air are left out.
+All figures are calculated from nameplate power and times in two cost models. None
+is metered. Running at nameplate power is **ASSUMED**. Starts, idling and clean-room
+air are left out.
+
+### Coating and drying
+
+Values are power divided by full-speed web area, multiplied by 0.126 m² of membrane
+per kW. Use of the full web width is **ASSUMED**.
 
 | Machine | Power, speed, web width | kWh/m², both sides | kWh/kW net |
 | --- | --- | ---: | ---: |
 | Horizontal, both sides at once [2, p. 127] | 500 kW, 25 m/min, 0.90 m | 0.370 | 0.047 |
+| Same, power from the machine-rate tables [2, p. 131] | 1,020 kW, 25 m/min, 0.91 m | 0.747 | 0.094 |
 | Vertical, both sides at once [2, p. 127] | 60 kW, 13 m/min, 0.50 m | 0.154 | 0.019 |
+| Same, power from the machine-rate tables [2, p. 131] | 121 kW, 13 m/min, 0.50 m | 0.310 | 0.039 |
 | One side at a time, two passes [2, p. 127] | 80 kW, 12 m/min, 0.30 m | 0.741 | 0.093 |
+| Same, power from the machine-rate tables [2, p. 131] | 87 kW, 12 m/min, 0.26 m | 0.929 | 0.117 |
 | Slot die and infrared oven, two passes [5, pp. 24–25] | 55 kW, 6 m/min, 0.45 m | 0.679 | 0.086 |
 
-On the horizontal machine, 455 of the 500 kW heats drying air [2, p. 127, note 87],
-which is 0.043 kWh/kW. Evaporating 6.05 g/kW takes at most 0.004 kWh/kW if all of it
+**Source [2] contradicts itself.** Its equipment table (p. 127) and its machine-rate
+tables (p. 131) give different power for what appear to be the same three machines,
+matched here by web width. The two larger machines differ by a factor of two, and
+the source gives no reason. The speeds are from p. 127, because p. 131 rounds them
+to 0.1 m/s. Use the range: **0.047–0.094 kWh/kW** for the horizontal line and
+0.02–0.12 for all machines.
+
+In the 500 kW case, 455 kW heats drying air [2, p. 127, note 87],
+which is 0.043 kWh/kW. The heater share of the 1,020 kW is not given.
+Evaporating 6.05 g/kW takes at most 0.004 kWh/kW if all of it
 is given water's latent heat (2,442 kJ/kg at 25 °C [10], an **ASSUMED** high
 estimate, since alcohols need less). So most dryer heat leaves with the air, and air
 recirculation matters more than the solvent's latent heat. The machines were
@@ -184,10 +204,83 @@ specified for other inks, so this comparison is indicative.
 
 One horizontal line would coat the 378,000 m² a year in about 280 h, against the
 3,360 operating hours in [1]. Coating is not the bottleneck at that scale, and
-line idling may dominate its real energy use.
+idling could add much to the coater's own energy use.
 
-Electricity for mixing, hot pressing, stacking, clean rooms and testing is **OPEN**,
-as are the hydrogen use and the power returned during conditioning.
+### Other steps
+
+| Step | Basis | Arithmetic | kWh/kW net |
+| --- | --- | --- | ---: |
+| Ink mixing and pumping | 4 kW [5, p. 142], running as long as the slot die (**ASSUMED**) | 4 ÷ 162 m²/h × 2 passes × 0.126 m² | 0.006 |
+| Coating inspection and web tension | 15 and 10 kW [5, pp. 143–144], same basis | 25 ÷ 162 × 2 × 0.126 | 0.039 |
+| Hot press, roll-fed | 16 kW, 95 s cycle [2, p. 150]; platen 1.0 × 1.5 m [2, p. 149] | 0.281 kWh/m² × 0.126 m², full platen **ASSUMED** | 0.036 |
+| Cutting and slitting | 18 kW, 1.3 m/s [2, p. 151]; 1.0 m web [2, p. 150] | 0.0038 kWh/m² × 0.126 m² | 0.0005 |
+| Framing with hot press, cell by cell | 17.5 kW, 30 s per cell for the press; other machines 2–15 kW, 2–20 s [5, pp. 37, 159–162] | 0.353 kWh per cell × 2.67 cells | 0.94 |
+| Sub-gasket and printed seal | 101 and 166 kW, line counts and utilisation at 500,000 systems a year [2, pp. 146–147] | See below; per kW of an 80 kW car stack | 0.24 |
+| Stack assembly, semi-automatic | 10 kW, 49.5 min per 100 kW stack [5, p. 57] | 10 × 0.825 ÷ 100 | 0.083 |
+| Stack assembly, automatic | 20 kW, 8.8 min per 100 kW stack [5, p. 57] | 20 × 0.147 ÷ 100 | 0.029 |
+| Stack assembly, semi-automatic, car stack | 7 kW, 21 min per 80 kW stack [2, pp. 166–167] | 7 × 0.35 ÷ 80 | 0.031 |
+| **Conditioning and testing** | **34 kW, 3 h, 100 kW system [5, p. 174]** | 34 × 3 ÷ 100 | **1.0** |
+| Conditioning, car stack | 2 kW for one stack, 3 kW for two, 9 kW for eight; 2 h; 80 kW stack [2, pp. 169–170] | 2 × 2 ÷ 80 to 9 × 2 ÷ (8 × 80) | 0.03–0.05 |
+
+- **Hot press.** If the platen must cover the 0.166 m² plate footprint instead of
+  the membrane area, the result is 0.047 kWh/kW.
+- **Framing.** The press is 0.39 of the 0.94 kWh/kW. Carrying the time per cell over
+  to this stack, and counting three equal roll cutters, are **ASSUMED**. Source [5]
+  needs 1,587 cells for 100 kW [5, p. 24], so its own stack would take 5.6 kWh/kW.
+  This line includes the hot press, so it replaces the roll-fed press and is not
+  added to it.
+- **Sub-gasket.** The printer uses 17 lines × 95.3 % × 166 kW and the former
+  2 lines × 78.7 % × 101 kW, over 3,360 h a year (**ASSUMED**; these hours reproduce
+  the number of assembly lines in [2, p. 167]). The divisor is 500,000 × 80 kW.
+- **Assembly.** The 40 kW in [5, p. 57] is for two automatic lines.
+- **Conditioning.** The 34 kW is a cost-model assumption for a 100 kW system, and
+  linear scaling to 150 kW is **ASSUMED**. The energy cost in the same table, at
+  0.1 $/kWh [5, p. 15], implies 1.2 kWh/kW up to 10,000 systems a year and 2.4 at
+  50,000. The source does not explain either gap. Elsewhere it says a load bank
+  serves three stacks at once [5, p. 58]. If the 34 kW covered all three, the result
+  would be 0.34. It does not say what draws the power.
+- **Conflict on conditioning.** The two models differ by a factor of 20 or more. The
+  2–9 kW in [2] may cover only the load bank's own supply. This is our reading, not
+  stated there. The number of stacks for the 2 kW case is **ASSUMED** to be one.
+
+**What this says about the main load.** Coating is not the main load in either model.
+With [5], conditioning and framing take about 1.0 and 0.9 of a listed total of
+2.1 kWh/kW, and coating takes 0.09. Its conditioning figure alone is about 9 to 50
+times the coating range. With [2], the listed total is only 0.35–0.49 kWh/kW, and
+framing (0.24) is the largest item. Meter conditioning and framing first. Metered
+use, clean-room load, leak testing and idling are **OPEN**, so neither total is a
+plant total.
+
+## Conditioning hydrogen and power returned
+
+No metered hydrogen use was found. The two models give very different amounts.
+
+| Basis | Arithmetic | g H₂/kW net |
+| --- | --- | ---: |
+| Flow in [5, p. 56]: 9.08 standard L/min for 100 kW, 3 h, 0.089 g/L | 9.08 × 180 × 0.089 ÷ 100 | 1.5 |
+| Cycling in [2, p. 169]: hydrogen stoichiometry 1.5, mean 0.43 A/cm², 2 h | Faraday's law, 400 cells of 400 cm² | 52 |
+| Same, at the lowest and highest current, 0.1 and 0.85 A/cm² | As above | 12–102 |
+| Rated power for 2 h at the 50 % efficiency used in [2, p. 169] and [5, p. 58] | 2 kWh ÷ 0.5 ÷ 33.3 kWh/kg | 120 |
+
+The mean current **ASSUMES** equal time in the six cycling steps, each at the middle of
+its range. The heating value, 33.3 kWh/kg (lower), follows from the formation
+enthalpy of water vapour [10]. Source [5] also lists 0.80, 0.91, 4.54 and
+22.7 standard L/min for 1, 10, 50 and 250 kW. From 10 kW up this is the same
+1.5 g/kW; at 1 kW it is 13 g/kW.
+
+The flow in [5] cannot carry a full-power test: 9.08 L/min at 50 % efficiency makes
+about 0.8 kW, under 1 % of the 100 kW rating. Use **52 g/kW as the provisional
+value**, with 12–102 g/kW as its range. At 20,000 stacks a year this is about 155 t
+of hydrogen. One third of the feed leaves unreacted at a stoichiometry of 1.5 without
+recirculation, and its venting or burning needs a design.
+
+**Power returned.** At the mean current and the 0.1–0.4 V per cell in [2, p. 169],
+the stack makes 0.09–0.37 kWh/kW over 2 h. The 50 % efficiency does not fit these low
+voltages, so the two bases should not be combined. Source [5] says it is
+often dumped into a resistor but could be sold [5, p. 58]. Source [2] expects only a small
+benefit from selling it, against considerable electrical equipment [2, p. 169]. No credit
+is taken.
+Measured hydrogen use and recovered power are **OPEN**.
 
 ## Safety and emissions
 
@@ -203,12 +296,16 @@ scrap and from burning it.
 1. Find a named low-temperature PEM stack plant with annual output, coating method
    and plate type.
 2. Establish whether the 0.5 kg/m² graphite figure is for one plate or two.
-3. Obtain metered electricity, clean-room load and conditioning hydrogen per stack.
-4. Source solvent exhaust flow, abatement fuel, cleaning solvent and any recovery.
-5. Source platinum recovery from rejects, and the supply split between new and
-   recycled metal.
-6. Decide the lifetime basis, which moves platinum from 0.37 to 0.92 g/kW.
-7. Weigh the diffusion layer, seals and end hardware to complete the stack mass.
+3. Obtain metered electricity, starting with conditioning (0.03–0.05 against
+   1.0 kWh/kW) and framing (0.24 against 0.94), then the clean-room load, for which
+   no figure was found.
+4. Obtain measured conditioning hydrogen (1.5 against 52 g/kW) and recovered power.
+5. Settle the coater power, for which [2] gives two sets of values.
+6. Source solvent exhaust flow, abatement fuel, cleaning solvent and any recovery.
+7. Replace the assumed 90 % platinum recovery with a measured yield, and source the
+   supply split between new and recycled metal.
+8. Decide the lifetime basis, which moves platinum from 0.37 to 0.92 g/kW.
+9. Weigh the diffusion layer, seals and end hardware to complete the stack mass.
 
 ## Source register
 
@@ -221,15 +318,15 @@ carry no open licence that we found.
 | No. | Source | Used for | Reuse status |
 | --- | --- | --- | --- |
 | 1 | US DOE, [Program Record 25001, 2030 Fuel Cell Stack Manufacturing Capacities](https://www.energy.gov/documents/record-25001-2030-fuel-cell-stack-manufacturing-capacities), 14 May 2026 | Tables 1–3, pp. 1 and 4: stack design, areas, yields, capacity | DOE document; public-domain policy |
-| 2 | James, Huya-Kouadio, Houchins, DeSantis, Strategic Analysis, [Mass Production Cost Estimation of Direct H2 PEM Fuel Cell Systems: 2018 Update](https://www.energy.gov/sites/prod/files/2019/12/f70/fcto-sa-2018-transportation-fuel-cell-cost-analysis.pdf), December 2018 | pp. 88–90, 127, 130, 148–149, 168 | Contractor report for DOE; facts only |
+| 2 | James, Huya-Kouadio, Houchins, DeSantis, Strategic Analysis, [Mass Production Cost Estimation of Direct H2 PEM Fuel Cell Systems: 2018 Update](https://www.energy.gov/sites/prod/files/2019/12/f70/fcto-sa-2018-transportation-fuel-cell-cost-analysis.pdf), December 2018 | pp. 88–90, 127, 130–131: scale and coaters; pp. 146–151: framing, hot press, cutting; pp. 166–170: assembly, conditioning | Contractor report for DOE; facts only |
 | 3 | De Castro, Tsou, Liu, BASF Fuel Cell, [High Speed, Low Cost Fabrication of Gas Diffusion Electrodes](https://doi.org/10.2172/1093566), 2013 | pp. 1 and 50 (PDF pages): coated width and length | Contractor report for DOE; facts only |
 | 4 | James, Huya-Kouadio, Houchins, Gomez, Strategic Analysis, [Mass Production Cost Estimation, 2017–2021 final report](https://doi.org/10.2172/2309724), December 2021 | p. 24 (PDF page): plate choice and service life | Contractor report for DOE; facts only |
-| 5 | Wei et al., Lawrence Berkeley National Laboratory, [A Total Cost of Ownership Model for Low Temperature PEM Fuel Cells](https://doi.org/10.2172/1163271), LBNL-6772E, October 2014 | pp. 18, 24–25, 40–41, 47: abatement, oven power, plate masses | National laboratory report; facts only |
+| 5 | Wei et al., Lawrence Berkeley National Laboratory, [A Total Cost of Ownership Model for Low Temperature PEM Fuel Cells](https://doi.org/10.2172/1163271), LBNL-6772E, October 2014 | p. 15: electricity price; p. 18: abatement; pp. 22, 26, 38: platinum recovery; pp. 24–25: coater, oven, cell count; pp. 40–41, 47: plates; pp. 37, 159–162: framing; pp. 56–58: assembly, hydrogen; pp. 142–144: mixing, inspection, web tension; p. 174: conditioning | National laboratory report; facts only |
 | 6 | Prugh and Tannenbaum, DuPont, [US 2009/0169950 A1, Production of catalyst coated membranes](https://patents.google.com/patent/US20090169950A1/en), 2 July 2009 | ¶0055–0058: ink, loadings, drying, cathode transfer | US patent text, typically free of copyright; no right to practise implied |
 | 7 | US DOE, [Program Record 23002, Heavy-Duty Fuel Cell System Cost – 2022](https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/23002-hd-fuel-cell-system-cost-2022.pdf), May 2023 | p. 2; Table 1, p. 3; Table 2, p. 9: membrane, loading, plate mass | DOE document; public-domain policy |
 | 8 | Zimmerer, Quarz, Janning, Scharfer, Schabel, [Optimizing Drying Parameters for Crack-Free Catalyst Layers in PEM Fuel Cell Production](https://doi.org/10.1002/ceat.70192), Chem. Eng. Technol. 49(3), e70192, Wiley, 2026 | Secs. 2.1 and 3.2: ink, dryer recirculation | CC BY |
 | 9 | Mauger, Neyerlin, Yang-Neyerlin, More, Ulsh, [Gravure Coating for Roll-to-Roll Manufacturing of PEM Fuel Cell Catalyst Layers](https://doi.org/10.1149/2.0091813jes), J. Electrochem. Soc. 165(11), F1012–F1018, ECS, 2018 | Experimental section: ink | CC BY 4.0 |
-| 10 | [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals), `iapws95_saturation` and `iapws95_properties` | Latent heat of water at 25 °C | MIT; IAPWS-95 formulation, original not read |
+| 10 | [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals), `iapws95_saturation`, `iapws95_properties` and `Hfg` | Latent heat of water at 25 °C; heating value of hydrogen from `Hfg` | MIT; IAPWS-95 and ATcT values, originals not read |
 
 The Ullmann and Kirk-Othmer entries named in the issue are pointers only. No value
 here comes from them.
