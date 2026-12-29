@@ -30,9 +30,10 @@ with a controlled impurity bleed, and conversion of cleaned SO₂ to sulfuric ac
 absorption. Export acid at tank outlet (sale strength OPEN). Keep zinc-bearing slag
 at the transfer to fuming and record any final discard separately. Count each parcel once.
 
-Dross bullion, cast anodes, electrorefine, remelt cathodes and cast pigs. Return anode
-scrap and recoverable lead dross internally. Track exported copper dross, refinery
-residues, gas-cleaning purge, wastewater solids and releases to air. Include slime
+Dross bullion, then soften it with oxygen to remove excess As and Sb (T4, PDF p. 25).
+Cast anodes, electrorefine, remelt cathodes and cast pigs. Return anode
+scrap and recoverable lead dross internally. Track the softening product, exported copper
+dross, refinery residues, gas-cleaning purge, wastewater solids and releases to air. Include slime
 processing through recovered silver and gold, with remaining minor-metal concentrates
 at handoff. Mining, flotation, external residue processing and acid use lie outside.
 
@@ -54,7 +55,7 @@ The acid capture fraction of 95% is ASSUMED. Using ASSUMED rounded formula masse
 of 98 for H₂SO₄ and 32 for S gives 351.5 × 98 / 32 = 1,076.47 kg pure acid
 equivalent, including oxygen and hydrogen from outside the concentrate. Required Pb
 recovery is 999.9 / 1,010.1 = 98.99% rounded. Neither residual is a measured emission.
-Close Pb across slag, dross, slime products, bleed and releases, and S across sulfides,
+Close Pb across slag, dross, the softening product, slime products, bleed and releases, and S across sulfides,
 sulfates and uncaptured gas. Gross mass and energy closure remain OPEN.
 
 - **OPEN per tonne** — coke and dryer fuel by type, oxygen purity and quantity,
@@ -86,8 +87,8 @@ candidate sampling points before claiming production.
 | Study | Additional information needed |
 | --- | --- |
 | Silver #798 | Anode slime Ag and Au split and payable silver after separation |
-| Bismuth #771 | Electrorefining sends Bi to anode slimes. Without Ca/Mg debismuthising, this route cannot supply the Kroll–Betterton dross (3–6 mass % Bi) specified in #771. That study needs either a pyrometallurgical refining variant of this host or a slimes-based feed with a verified Bi assay and recovery. |
-| Antimony #852 | Measure Sb distribution between dross, anode slimes and recycled solids. This route has no bullion softening step and supplies no softening slag. |
+| Bismuth #771 | Electrorefining sends Bi to anode slimes (T4, PDF p. 25). Without Ca/Mg debismuthising, this route cannot supply the Kroll–Betterton dross (3–6 mass % Bi) specified in #771. That study needs either a pyrometallurgical refining variant of this host or a slimes-based feed with a verified Bi assay and recovery. |
+| Antimony #852 | Oxygen softening removes some Sb with As, and anode slimes retain some Sb during electrorefining (T4, PDF p. 25). The destination, assay and amount of the softening product (As/Sb-bearing oxide or slag) remain OPEN. Measure the Sb split among the softening product, anode slimes and recycled solids before #852 can use the softening product as feed. |
 | Thallium #1690 | Tl enrichment and net withdrawal in dust or scrubber purge |
 | Germanium #790 | Ge in slag and fume crossing to zinc recovery |
 | Indium #793 | In transferred to zinc processing versus incoming zinc residues, to prevent double counting (T1) |
@@ -121,7 +122,8 @@ Keep P3 until it demonstrates concentrate-specific recovery and resolves both re
   Trail Operations, lead smelting and maintenance paragraphs. Operator copyright,
   process and maintenance facts only.
 - T4 — [BC Property File PF888919](https://propertyfile.gov.bc.ca/reports/PF888919.pdf#page=23),
-  KIVCET Furnace section. Rights retained by the original author, engineering facts only.
+  KIVCET Furnace section from PDF p. 23, bullion softening and Lead Refinery on PDF p. 25.
+  Rights retained by the original author, engineering facts only.
 
 For copyrighted sources the reuse basis is individual facts expressed independently.
 No rights to reproduce source text, illustrations or compilations are assumed.
