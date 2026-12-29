@@ -13,7 +13,7 @@ No process ID or dataset is proposed at this stage.
 | Sinter strand and coke blast furnace, Herculaneum, Missouri | Commercial, reduced to about 120,000 t refined lead/year capacity before closure in 2013 (E1, U) | Historical US baseline with separate roasting and reduction |
 | Direct top-submerged lance, Chanderiya, India | Commercial Ausmelt line listed at 50,000 t Pb/year capacity in FY 2018–19 (H) | Bath smelting alternative |
 | Imperial Smelting shaft furnace, Chanderiya | Commercial in the same report, 35,000 t Pb/year alongside 105,000 t Zn/year capacity (H) | Requires a joint zinc and lead model |
-| Direct KIVCET flash smelting, Trail, Canada | Operating complex produced 56,400 t refined Pb in 2022 despite furnace downtime (T2). Boiler work completed in 2024 (T3) | Actual site output includes secondary and zinc-circuit feeds |
+| Direct KIVCET flash smelting, Trail, Canada | The site produced 81,400 t refined Pb in 2021 and 56,400 t in 2022, when the furnace shut down (T2). Boiler work completed in 2024 (T3) | Actual site output includes secondary and zinc-circuit feeds |
 
 Choose the Trail sequence because the operator links bullion production to electrolytic
 refining and silver and gold recovery, and markets a defined primary grade. The site total
@@ -86,8 +86,8 @@ candidate sampling points before claiming production.
 | Study | Additional information needed |
 | --- | --- |
 | Silver #798 | Anode slime Ag and Au split and payable silver after separation |
-| Bismuth #771 | Bi retained in slimes versus lead and recoverable residue |
-| Antimony #852 | Sb distribution between dross, slimes and recycled solids |
+| Bismuth #771 | Electrorefining sends Bi to anode slimes. Without Ca/Mg debismuthising, this route cannot supply the Kroll–Betterton dross (3–6 mass % Bi) specified in #771. That study needs either a pyrometallurgical refining variant of this host or a slimes-based feed with a verified Bi assay and recovery. |
+| Antimony #852 | Measure Sb distribution between dross, anode slimes and recycled solids. This route has no bullion softening step and supplies no softening slag. |
 | Thallium #1690 | Tl enrichment and net withdrawal in dust or scrubber purge |
 | Germanium #790 | Ge in slag and fume crossing to zinc recovery |
 | Indium #793 | In transferred to zinc processing versus incoming zinc residues, to prevent double counting (T1) |
@@ -111,12 +111,12 @@ Keep P3 until it demonstrates concentrate-specific recovery and resolves both re
   material has no assumed reuse licence.
 - U — USGS [Scientific Investigations Report 2015–5114](https://pubs.usgs.gov/sir/2015/5114/sir20155114.pdf#page=9),
   domestic refinery capacity discussion, Herculaneum paragraph. Federal public domain.
-- H — Hindustan Zinc [annual report 2018–19](https://www.hzlindia.com/wp-content/uploads/HZL_Annual-Report-2018-19-1-1.pdf#page=40),
-  smelting capacity by technology, Chanderiya rows. Operator copyright, isolated capacity facts only.
+- H — Hindustan Zinc [annual report 2018–19](https://www.hzlindia.com/uploads/Annual_Report_FY_2019_c5ccc92e93.pdf#page=40),
+  PDF p. 40, smelting capacity by technology, Chanderiya rows. Operator copyright, isolated capacity facts only.
 - T1 — Teck [Other Metals](https://www.teck.com/products/other-metals), Refined Lead and Indium.
   Operator copyright, product facts only.
 - T2 — Teck [2022 management discussion](https://www.teck.com/media/2023-Managements-Discussion-and-Analysis.pdf#page=15),
-  Trail production comparison. Operator copyright, output fact only.
+  PDF p. 15, Trail production comparison. Operator copyright, output figures only.
 - T3 — Teck [annual information form](https://www.teck.com/media/AIF-2025.pdf#page=22),
   Trail Operations, lead smelting and maintenance paragraphs. Operator copyright,
   process and maintenance facts only.
