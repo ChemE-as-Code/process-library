@@ -18,12 +18,15 @@ without a source is **ASSUMED**, *calculated* here, or **OPEN**.
   one route that reduction cannot reach (#847's own scope note) is the only one with an open source
   that gives a *closable* balance with its recycles: US 4,675,444 (1).
 - **Per tonne of product: 1,171 kg of resorcinol** (86 mol% overall yield with the liquors recycled) and
-  **168 to 207 kg of ammonia**, against a stoichiometric minimum of 156 kg.
+  about **230 kg of fresh ammonia**, of which 189 kg reacts. The nitrogen in the product alone needs
+  156 kg; no upper bound is supported.
+- **One balance covers the whole process**: 2,630.8 kg/t in and out, closed by construction with
+  stated assumptions. The patent's own example leaves 14.9% of its input unreported.
 - **The single pass is much worse than the recycle**: the same patent's first example isolates only
-  **63.1 mol%** of the charged resorcinol, and almost the whole gap to 86 mol% is recovery of product
-  from the liquors, not chemistry.
-- **It is a wet process.** Fresh and added water is about **4.9 t per tonne of product**, and the three
-  liquors (reaction, wash, recrystallisation) are kept separate below.
+  **63.1 mol%** of the charged resorcinol, and most of the gap to 86 mol% is product and feed left in
+  the liquors, which the recycle returns.
+- **It is a wet process.** With the liquors recycled it still takes about **1.2 t of fresh water per tonne
+  of product**, and the mother liquors and wash streams are listed separately below.
 - **The route is demonstrated at plant scale**, but by one company: a producer's own account places a
   resorcinol-amination plant in commercial production from January 1989, expanded in 1990 (4).
   The competing nitrobenzene route is also in production today at 2,500 t/a at one named site (5).
@@ -96,8 +99,8 @@ output figure. None has an established licence and none is used here (see the re
 **Inside:** resorcinol and ammonia receipt and charging; the pressure amination reactor with its
 catalyst liquor; ammonia flash and recovery; crystallisation of the crude product from the catalyst
 liquor; centrifugation and washing; vacuum distillation of the washed cake; recrystallisation from
-water with a reductant; second centrifugation, washing and vacuum drying; the mother-liquor recycles
-and the purge.
+water with a reductant; second centrifugation, washing and vacuum drying; secondary crystallisation of
+the recrystallisation mother liquor; the liquor recycles and the purge.
 
 **Outside:** manufacture of resorcinol, ammonia and the molybdate catalyst; treatment of the purged
 liquors and of the distillation residue; catalyst reclamation from the burnt residue; packing and
@@ -114,7 +117,8 @@ catalyst ────┘   200 °C      140 °C         65 → 30 °C        + w
                                                                                            v
    water + reductant ─> recrystallisation ─> centrifuge + wash ─> vacuum dryer ─> 3-aminophenol
                              80→40 °C              │                  ~100 °C
-                                                   └─> recrystallisation mother liquor ─> part purged
+                                                   └─> recrystallisation mother liquor ─> secondary
+                                                        crystals to the still; waste liquor out
 ```
 
 ## Reported operation
@@ -142,16 +146,16 @@ patent states the process is for industrial production but gives no plant size.
 **Limits of this example.** It is a batch autoclave at laboratory scale. Residence-time distribution,
 agitation, heat-up and cool-down times, catalyst make-up per pass, catalyst loss, purge rate and all
 duties are absent. The patent also does not state how much ammonia remains dissolved in the reaction
-mother liquor, which is why the nitrogen balance below does not close on its data.
+mother liquor, which is why the nitrogen balance of Example 1 below does not close on its data.
 
 **Second source for the same reaction, different medium.** US 5,130,489 (2) runs resorcinol with
 *anhydrous* ammonia in an organic solvent over an aluminosilicate: its preferred embodiment reacts at
 220 ± 5 °C and 180–220 psig for 5 h, filters the catalyst hot, strips the solvent, flash-distils and
 recrystallises from n-butanol to 97–98% pure MAP (2, col. 4, l. 11–49). Over five runs with the
 recovered catalyst it reports **91% resorcinol conversion per pass and an ultimate yield of 88.6%**
-(2, col. 5, l. 11–13). That is a comparable ultimate yield at a lower temperature, at the cost of a
-solvent loop and a solid catalyst filtration. It is kept as a variant because the aqueous route's
-by-product water needs no recovery.
+(2, col. 5, l. 11–13). That is a comparable ultimate yield at a **higher** temperature (220 °C against 200 °C), with a
+solvent loop and a solid catalyst filtration on top. It is kept as a variant because the aqueous route
+needs no organic solvent.
 
 ## Proposed basis
 
@@ -163,14 +167,15 @@ by-product water needs no recovery.
 | Operating hours | 8,000 h/a | **ASSUMED**. No source found. Every per-hour figure derived later must state its sensitivity between 8,000 and 8,760 h |
 | Operation | Batch or semi-continuous train | **ASSUMED**. (1) states the amination may be run batchwise, semi-continuously or continuously (col. 3, l. 68) and its flow sheet is drawn continuous (col. 8, l. 41 to col. 9, l. 25) |
 | Resorcinol feed | Solid, purity not specified | **OPEN**; no open specification found. The library has no resorcinol entry (#1230) |
-| Ammonia feed | Aqueous, 27.5 wt% | (1), col. 9, l. 40–41. Anhydrous ammonia plus water would be equivalent; `ammonia-1` sells anhydrous |
+| Ammonia feed | Anhydrous make-up to the recycled liquor | (1), Example 2, col. 10, l. 28–33, adds fresh ammonia as gas; only the first charge (Example 1) used 27.5 wt% aqueous. `ammonia-1` sells anhydrous |
 | Catalyst | Ammonium paramolybdate, 35 parts per 110 parts of resorcinol in the first charge; 0.75 part fresh per 80.9 parts of resorcinol in the recycle pass | (1), col. 9, l. 41–42; col. 10, l. 29–30 |
 | Reductant in the recrystallisation | Sodium dithionite, 0.4 wt% of the recrystallisation water | (1), col. 10, l. 13–14 |
 | Reaction | 200 °C, 6 h, autogenous (33 → 22 kg/cm²(g)) | (1), col. 9, l. 43–45 |
 | Overall yield | 86 mol% on charged resorcinol | (1), col. 10, l. 50–51; recycled operation |
 | Single-pass isolated yield | 63.1 mol% | *calculated* below from (1), Example 1 |
 | Site | Generic, next to a resorcinol supply | **ASSUMED** |
-| Utilities, duties, catalyst loss, purge rates | — | **OPEN** |
+| Utilities and duties | — | **OPEN** |
+| Catalyst loss, purge rates | See the closed balance | **ASSUMED** there; no measured value |
 
 **On the yield figures.** The patent's 86 mol% is a molar yield on charged resorcinol for the recycled
 operation. It is not stated whether it is corrected for the product assay; the isolated yield computed
@@ -213,6 +218,10 @@ wash-step loss, no second wash liquor and no dryer vapour, and those are the thr
 mass must go. We do not claim an error in the source: these streams are simply not stated. They are
 carried as **OPEN** and no value is fitted to make them disappear.
 
+**Over the whole example:** in, 110 + 194 + 35 + 66 + 94.7 + 36.8 = 536.5 parts; out, 32.2 (ammonia gas) +
+192.3 + 54.2 + 98.5 (the three mother liquors) + 2.4 + 8.0 + 68.9 = 456.5 parts. **Residual 80.0 parts,
+14.9% of the input**: the three gaps above plus 0.1 of rounding in the flash split.
+
 **Reaction result, same example.**
 
 | Quantity | Arithmetic | Result |
@@ -225,105 +234,145 @@ carried as **OPEN** and no value is fitted to make them disappear.
 | **Recovery of the MAP formed** | 0.6301 / 0.8481 | **74.3%** |
 | Resorcinol to by-products | 0.9372 − 0.8481 | 0.0891 |
 
-The 22.9-point gap between this 63.1% and the recycled 86% is therefore almost entirely **recovery of
-MAP left in the liquors**, not chemistry: at the same conversion and selectivity, perfect recovery
-would give 0.938 × 0.905 = 84.9%, which is 21.8 of those 22.9 points. That is what the mother-liquor
-recycle of Example 2 buys.
+Of the MAP formed, a quarter is therefore left in the liquors, along with the 6.2% of the resorcinol that
+did not react. Returning them is what the recycle of Example 2 buys. Example 2 also reports a higher
+conversion on its fresh resorcinol (99.1 mol%) at nearly the same selectivity (91.2 mol%).
 
 **Nitrogen does not close on the published data.** The 53.35 parts of ammonia charged (194 × 0.275) are
 3.133 kmol-equivalents. The gas recovered, 32.2 parts, is at most 1.891 if taken as pure ammonia, so at
-most 1.242 was retained or reacted; the MAP formed alone accounts for 0.848, leaving 0.394 for the
+least 1.242 was retained or reacted; the MAP formed alone accounts for 0.848, leaving at least 0.394 for the
 by-products *and* for all the ammonia dissolved in the reaction mother liquor and in the recovered
 solution, neither of which (1) assays. Only 0.089 kmol of resorcinol went to by-products, so the N in
 them cannot exceed about 0.18. The balance is consistent but **under-determined**; the ammonia
 dissolved in the liquor is **OPEN** and a plant model needs it.
 
-### Per tonne of product, recycled operation
+### Closed process balance, recycled operation
 
-Basis: 998 kg of MAP in 1 t of product = 9.1452 kmol; overall yield 86 mol% (1).
+**One basis for every line: 1,000 kg of dried product (998 kg of MAP, 2 kg of water), recycled operation at
+steady state.** The boundary is the one drawn above. This is a *calculated* design balance; (1) reports
+no steady state. Its reported values and our assumptions are kept apart:
+
+| No. | Input to the balance | Value | Status |
+| --- | --- | --- | --- |
+| A1 | Overall yield | 86 mol% on fresh resorcinol | (1), col. 10, l. 50–51 |
+| A2 | Conversion and selectivity | 99.1 and 91.2 mol% on fresh resorcinol | (1), Example 2, col. 10, l. 28–51. Applying them to a steady state is **ASSUMED** |
+| A3 | Fresh ammonia | 15.9 parts per 80.9 parts of fresh resorcinol | (1), Example 2. That this one pass is the steady make-up is **ASSUMED** |
+| A4 | Fresh catalyst | 0.75 part per 80.9 parts of fresh resorcinol | (1), Example 2. That it equals the loss, and that the loss leaves whole in the still residue, is **ASSUMED** |
+| A5 | Work-up flows: recovered solution 61.4, washing mother liquor 54.2, crude distillate 78.9, residue 2.4, aqueous distillate 8.0, recrystallisation solvent 94.7, its mother liquor 98.5, crystal wash 36.8, ammonia gas 32.2, reaction mother liquor 192.3 | Example 1 parts × 1,000 / 68.9 = 14.514 kg per part | (1), Example 1. (1) does not restate them for Example 2 but says its work-up was the same and gave 69 parts; carrying them over is **ASSUMED** |
+| A6 | Still residue | Catalyst of A4 plus the dimer of R3 as the only heavy product; no MAP | **ASSUMED** |
+| A7 | Remaining by-product | m-Phenylenediamine (R2); it and the unconverted resorcinol distil over and leave in the final waste liquor | **ASSUMED** |
+| A8 | MAP formed but not sold | All in the final waste liquor | **ASSUMED** |
+| A9 | Secondary crystallisation | Pure MAP crystals; the waste liquor holds the same MAP-to-water ratio as the first recrystallisation mother liquor, so the rest of the water is evaporated | **ASSUMED** |
+| A10 | Reaction and washing mother liquors | Returned whole to the reactor and the crystalliser. Water formed in the reactor beyond what the washed cake carries out is bled from the flash condensate | **ASSUMED**. Example 2 returned only 150.7 of the 192.3 parts of reaction mother liquor and does not say where the rest went |
+| A11 | Final crystals | 5 wt% moisture to the dryer; the liquor on the crystals and the wash liquor are counted as water | **ASSUMED** |
+| A12 | Ammonia gas, flash condensate, aqueous distillate | Counted as pure ammonia, water and water | **ASSUMED**; (1) says the condensate holds a little ammonia |
+
+**Reaction and by-products**, in kmol/t:
 
 | Quantity | Arithmetic | Result |
 | --- | --- | ---: |
-| Fresh resorcinol | 9.1452 / 0.86 | 10.634 kmol = **1,170.9 kg** |
-| Resorcinol not in the product | 10.634 − 9.145 | 1.489 kmol |
-| Ammonia, stoichiometric minimum | 9.1452 × 17.031 | 155.8 kg |
+| MAP in the product | 998 / 109.126 | 9.145 |
+| Fresh resorcinol | 9.145 / 0.86 | 10.634 |
+| Unconverted resorcinol | 10.634 × (1 − 0.991) | 0.096 |
+| MAP formed | 10.634 × 0.991 × 0.912 | 9.611 |
+| MAP lost | 9.611 − 9.145 | 0.466 |
+| Resorcinol to by-products | 10.634 × 0.991 × 0.088 | 0.927 |
+| Dimer | (34.8 − 10.9) kg / 201.222 | 0.119, using 0.238 of resorcinol |
+| m-Phenylenediamine | 0.927 − 0.238 | 0.689 |
+| Ammonia reacted | 9.611 + 0.119 + 2 × 0.689 | 11.108 = 189.2 kg |
+| Water formed | 11.108 + 0.119 | 11.228 = 202.3 kg |
 
-The 1.489 kmol of resorcinol that does not reach the product leaves as by-products, in the purged
-liquors and in the burnt residue. **The split is OPEN**, so two bounding cases are carried:
+**Process-wide balance.** Only streams that cross the boundary appear here.
 
-**Case A — all of it as m-phenylenediamine (R2), the upper bound on ammonia:**
+| In | kg/t | Out | kg/t |
+| --- | ---: | --- | ---: |
+| Resorcinol | 1,170.9 | **Product** (998.0 MAP, 2.0 water) | **1,000.0** |
+| Fresh ammonia | 230.1 | Final waste liquor, from the recrystallisation mother liquor | 1,186.7 |
+| Fresh catalyst | 10.9 | Still residue (24.0 dimer, 10.9 catalyst) | 34.8 |
+| Fresh recrystallisation water | 679.3 | Water evaporated before the secondary crystallisation | 231.7 |
+| Crystal wash water | 534.1 | Dryer vapour | 50.5 |
+| Sodium dithionite | 5.5 | Flash condensate bled | 86.2 |
+| | | Unreacted ammonia lost, **by difference** | 40.9 |
+| **Total** | **2,630.8** | **Total** | **2,630.8** |
 
-| In | kmol | kg | Out | kmol | kg |
-| --- | ---: | ---: | --- | ---: | ---: |
-| Resorcinol | 10.634 | 1,170.9 | **3-Aminophenol in product** | 9.145 | **998.0** |
-| Ammonia | 12.123 | 206.5 | m-Phenylenediamine | 1.489 | 161.0 |
-| | | | Reaction water | 12.123 | 218.4 |
-| **Total** | | **1,377.4** | **Total** | | **1,377.4** |
+**Residual: 0.0 kg/t.** It is zero **by construction**: the ammonia loss is the difference between the
+fresh ammonia (A3) and the ammonia reacted, and the condensate bleed closes the water. Carbon
+(63.81 kmol/t in and out) and nitrogen (13.51 kmol/t, without the catalyst) also close. This tests the
+arithmetic, not the plant. The evidence for the real process is the measured residual of Example 1
+above: **80.0 of 536.5 parts, or 14.9%, unreported**.
 
-**Case B — all of it as the dimer (R3), the lower bound:**
+The final waste liquor is 1,045.3 water, 50.8 MAP, 74.5 m-phenylenediamine, 10.5 resorcinol and 5.5
+dithionite (counted as fed). Where the 40.9 kg of ammonia leaves, as vent gas or dissolved in the
+liquors, is **OPEN**.
 
-| In | kmol | kg | Out | kmol | kg |
-| --- | ---: | ---: | --- | ---: | ---: |
-| Resorcinol | 10.634 | 1,170.9 | **3-Aminophenol in product** | 9.145 | **998.0** |
-| Ammonia | 9.890 | 168.4 | Dimer, 3,3'-dihydroxydiphenylamine | 0.744 | 149.8 |
-| | | | Reaction water | 10.634 | 191.6 |
-| **Total** | | **1,339.3** | **Total** | | **1,339.4** |
+**Mother liquors and wash streams**, each on the same basis. None of these is added to the table above;
+the last column says where each goes.
 
-Residuals are −0.0 and −0.1 kg from rounding. **Both tables close by construction**: the outputs are
-derived from the reactions and the yield, so this checks the arithmetic only, not the patent's data.
-The 2 kg of water in the product (0.2 wt%, **ASSUMED**) is retained cake moisture and is not counted
-again in the reaction water.
+| Stream | kg/t | Content | Destination |
+| --- | ---: | --- | --- |
+| Reaction mother liquor | 2,791.0 | 508 catalyst (Example 1's charge); the rest is water and dissolved organics, not assayed | Reactor, whole (A10) |
+| Ammonia gas | 467.3 | Ammonia (A12) | Reactor |
+| Recovered solution (flash condensate) used as crude-cake wash | 891.1 | Water (A12) | Crude-cake wash |
+| Washing mother liquor | 786.6 | Not assayed | Crystalliser, whole, in place of fresh transfer water |
+| Aqueous still distillate | 116.1 | Water (A12) | Recrystallisation solvent |
+| Recrystallisation mother liquor | 1,429.6 | 1,277.0 water, 62.1 MAP, 74.5 m-phenylenediamine, 10.5 resorcinol, 5.5 dithionite | Secondary crystallisation |
+| Secondary crystals | 11.3 | MAP (A9) | Still |
+| Crystal wash liquor | 573.6 | Water (A11) | Recrystallisation solvent |
 
-**Carry forward: resorcinol 1,171 kg/t and ammonia 168–207 kg/t**, the range being the by-product split.
-The real value is inside this range and nearer the lower end if the heavy residue is mostly condensation
-products, which (4, p. 369) suggests. **Tar beyond the dimer is not modelled**; it would raise the
-resorcinol-equivalents per tonne of by-product and lower the ammonia, i.e. push towards Case B.
+**Each step closes on these streams:**
 
-### Water, liquors and recycles
+| Step | In, kg/t | Out, kg/t |
+| --- | --- | --- |
+| Reactor, flash and crystalliser | 1,170.9 resorcinol + 230.1 ammonia + 10.9 catalyst + 2,791.0 reaction mother liquor + 467.3 ammonia gas + 786.6 washing mother liquor = **5,456.8** | 467.3 ammonia gas + 891.1 recovered solution + 86.2 bleed + 40.9 ammonia lost + 2,791.0 reaction mother liquor + 1,180.3 crude cake = **5,456.8** |
+| Crude-cake wash | 1,180.3 + 891.1 = **2,071.4** | 1,284.8 washed cake + 786.6 = **2,071.4** |
+| Still | 1,284.8 + 11.3 secondary crystals = **1,296.1** | 1,145.1 crude MAP + 34.8 residue + 116.1 = **1,296.0** |
+| Recrystallisation | 1,145.1 + 679.3 fresh water + 5.5 dithionite + 573.6 + 116.1 = **2,519.6** | 1,429.6 + 1,090.0 wet crystals = **2,519.6** |
+| Crystal wash and dryer | 1,090.0 + 534.1 = **1,624.1** | 1,000.0 + 573.6 + 50.5 = **1,624.1** |
+| Secondary crystallisation | **1,429.6** | 11.3 + 231.7 + 1,186.7 = **1,429.7** |
 
-These lines are scaled from Example 1 by the isolated product, 1,000 / 68.9 = 14.514 kg per part.
-**They are on a different basis from the feed lines above**: Example 1 is a single pass, Example 2 the
-recycled one, and (1) does not restate the liquor masses for Example 2. The water *ratios* are the
-example's; the absolute level per tonne would fall as the recycle improves the yield.
+The differences of 0.1 are rounding. Two checks against (1) were not imposed: the crude distillate comes
+out at 92.6 wt% MAP, above the 90 wt% that (1) states (col. 7, l. 23–24), and the washed cake at 1,285
+kg/t is 3% below Example 1's 91.3 parts (1,325 kg/t). The crude cake before washing does **not** agree:
+1,180 kg/t here against 1,727 from the 119.0 parts found by difference above, mostly because the 34.9 parts
+missing from Example 1's wash step are not assigned to any stream.
 
-| Stream | parts | kg/t | Kind |
-| --- | ---: | ---: | --- |
-| Water entering with the 27.5% ammonia | 140.65 | 2,041 | Fresh |
-| Water added on transfer to the crystalliser | 66.0 | 958 | Fresh |
-| Recrystallisation water (with 0.4% dithionite) | 94.7 | 1,375 | Fresh |
-| Crystal wash water | 36.8 | 534 | Fresh |
-| **Fresh and added water** | | **4,908** | |
-| Flash condensate used to wash the crude cake | 61.4 | 891 | Internal |
-| Reaction mother liquor, with the catalyst | 192.3 | 2,791 | **Recycled** (1), col. 10, l. 28–33 |
-| Ammonia recovered as gas | 32.2 | 467 | **Recycled** (1), col. 9, l. 53–54 |
-| Washing mother liquor | 54.2 | 787 | Recycled to the crystallisation step (1), col. 4, l. 11–16 |
-| Recrystallisation mother liquor | 98.5 | 1,430 | Partly recycled, **partly purged**; the split is **OPEN** (1), col. 8, l. 5–14 and col. 9, l. 17–25 |
-| Aqueous distillate | 8.0 | 116 | Reusable as recrystallisation water (1), col. 8, l. 1–4 |
-| Distillation residue (with catalyst) | 2.4 | 35 | Burnt; catalyst recovered as the oxide |
-| Sodium dithionite | 0.38 | 5.5 | Consumed |
-| Catalyst inventory in the first charge | 35.0 | 508 | **Inventory, not consumption**; the make-up is 0.75 part per 80.9 parts of resorcinol in Example 2, i.e. about 11 kg/t if that rate holds, which **(1) does not state as a steady-state loss** |
+**What the balance shows about water.** Fresh water is 679.3 + 534.1 = **1,213 kg/t**. Example 1, run once
+through with aqueous ammonia, took in 337.8 parts of water for 68.9 parts of product. The reactor loop makes
+more water (202 kg/t) than the washed cake removes (116 kg/t), so **the loop needs a bleed even with dry
+feeds**; feeding 27.5% aqueous ammonia would add about 607 kg/t of water to it.
 
-**The water loop is where this process stands or falls.** Only the recrystallisation mother liquor is
-described as partly purged, so the purge rate sets both the resorcinol loss and the concentration of
-m-phenylenediamine and tar in the loop. It is **OPEN**, and no inventory can be built without it.
+### Ammonia demand
 
-### Sensitivity
+**No upper bound can be given.** Only one limit follows from stoichiometry alone: the nitrogen in the
+product needs 9.145 × 17.031 = **155.8 kg/t**. Everything above that depends on the by-products and on
+ammonia lost unreacted, and (1) measures neither.
+
+| Quantity | Ammonia, kg/t | Status |
+| --- | ---: | --- |
+| Nitrogen in the product | 155.8 | *Calculated*; the floor |
+| Reacted in the balance above | 189.2 | *Calculated* with A2, A6 and A7 |
+| **Fresh ammonia in the balance above** | **230.1** | Example 2's make-up (A3); one pass, not a measured steady state |
+
+At the same conversion and selectivity, the reacted ammonia would be 163.7 kg/t if the by-products held
+no nitrogen, 171.6 if all were dimer and 195.3 if all were m-phenylenediamine. These are
+**illustrations, not bounds**: they fix the yield terms and leave out unreacted ammonia. The fresh ammonia
+of Example 2 is above all three.
+
+### Sensitivity to yield
 
 | Case | Resorcinol, kg/t | Ammonia, kg/t |
-| --- | ---: | ---: |
-| **Reference (86 mol% overall, by-product split open)** | **1,171** | **168–207** |
-| Single pass, no recycle (63.1 mol% isolated, Example 1) | 1,596 | 220–253 |
-| Zeolite-in-solvent variant, 88.6% ultimate yield (2, col. 5, l. 11–13) | 1,136 | 166–196 |
-| Perfect recovery at Example 1's conversion and selectivity (84.9 mol%) | 1,186 | 170–211 |
+| --- | ---: | --- |
+| **Reference (86 mol% overall)** | **1,171** | **230 fresh, 189 reacted** |
+| Single pass, no recycle (63.1 mol% isolated, Example 1) | 1,596 | **OPEN** |
+| Zeolite-in-solvent variant, 88.6% ultimate yield (2, col. 5, l. 11–13) | 1,136 | **OPEN** |
+| All MAP formed recovered, at Example 2's conversion and selectivity (90.4 mol%) | 1,114 | **OPEN** |
 
-The single-pass ammonia is *calculated* from that example's own conversion and selectivity (14.494 kmol
-of resorcinol charged, 13.59 converted, 12.30 to MAP, 1.29 to by-products), not by scaling the yield
-gap: in a single pass most of the shortfall is MAP and resorcinol left in the liquors, which bind no
-ammonia. Unreacted ammonia, recovered and returned, is not in any of these figures.
+The floor of 155.8 kg/t holds for every case. The last line is a limit, not a design: about 4.4 points
+separate the 86 mol% from it, and the remaining 9.6 points are by-products and unconverted resorcinol.
 
-The last line is a bound, not a design: at Example 1's conversion and selectivity, perfect recovery
-would give 84.9 mol%, so **almost the whole gap from 63.1 to 86 mol% is recovery** (21.8 of 22.9
-points) and the recycle of Example 2 already captures it. Further gain must come from selectivity.
+**The 86 mol% is itself not a proven steady state.** It equals Example 2's product over Example 2's fresh
+resorcinol (69 × 0.998 / 109.126 against 80.9 / 110.111, 85.9%), so it credits MAP and resorcinol
+carried in with Example 1's liquor and secondary crystals. (1) shows one recycle, not a series.
 
 ## Energy and property notes
 
@@ -377,7 +426,7 @@ Checked on 2026-12-29 against `main` at commit `fa8f4b711`.
 | `nitrobenzene-1`, `aniline-1` (#578, #148) | Feeds of the **rejected** nitrobenzene route to this isomer. If that route is ever modelled it starts from `nitrobenzene-1`; the amination route does not touch them |
 | `m-phenylenediamine-1` | Makes the **by-product** of this route as its product, from benzene dinitration and hydrogenation. If a plant wanted to sell the by-product rather than purge it, that entry sets the specification to meet; nothing here is reusable for it |
 | `chloronitrobenzenes-1` | Mixed-acid nitration of chlorobenzene with isomer separation. Shares nothing with this route; relevant only to a 2-aminophenol entry via 2-chloronitrobenzene |
-| `ammonia-1` | **Feed** (anhydrous; the example uses 27.5% aqueous, so water would be added) |
+| `ammonia-1` | **Feed** (anhydrous, as the make-up in the balance; only the first charge needs aqueous ammonia) |
 | Resorcinol (#1230) | **Feed, and a gap**: no `coverage.yaml` entry and no process. This brief's reference case cannot be built end-to-end inside the library until #1230 lands |
 | [Hydrogenation and dehydrogenation sections](1452-hydrogenation-section.md) | **No overlap with the selected route** (no hydrogen is used). It remains the right reference for a 2-aminophenol entry, and its `aniline-1` row already flags that nitro reduction needs its own heat balance |
 | [Nitro and nitroso dyes](1662-nitro-nitroso-dyes.md) | Names #847 as related; the aminophenols there are dye intermediates. Agree ownership of any shared intermediate there before opening a child issue |
@@ -391,12 +440,12 @@ discovery brief covers an aminophenol as a product.
 
 ## Open questions
 
-1. **The by-product split** between m-phenylenediamine, the dimer and tar, which fixes the ammonia
-   demand between 168 and 207 kg/t and the composition of the purge.
-2. **The purge rate** of the recrystallisation mother liquor, and with it the true resorcinol loss and
-   the steady-state level of m-phenylenediamine in the loop.
-3. **Ammonia dissolved in the reaction mother liquor** — not assayed in (1), and the reason the nitrogen
-   balance is under-determined.
+1. **The by-product split** between m-phenylenediamine, the dimer and tar. The balance infers it from one
+   residue mass (A6, A7); it sets the ammonia reacted and the composition of the waste liquor.
+2. **The purge rates**: the final waste liquor (A8, A9) and the loop bleed (A10) are assumed, and with
+   them the MAP loss and the steady-state level of m-phenylenediamine in the loop.
+3. **Ammonia lost unreacted and dissolved in the liquors**: not assayed in (1). The 40.9 kg/t in the
+   balance is a difference, and the steady-state ammonia make-up is not measured.
 4. **Catalyst**: the steady-state molybdate make-up, the loss to the burnt residue, and whether the
    recovered oxide returns at full activity after more than the two passes shown.
 5. **The three unreported streams** of Example 1 (34.9, 2.0 and 43.0 parts): the wash loss, the still
