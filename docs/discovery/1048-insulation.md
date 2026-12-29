@@ -12,12 +12,22 @@ nominal density 60 kg/m³ and declared thermal conductivity 0.034 W/(m·K) [S].
 At nominal dimensions each square metre weighs 60 × 0.100 = 6 kg, so
 1,000 / 6 = **166.7 m²** before installation losses.
 
-Select coke-fired cupola melting and rotary fibre formation. ROCKWOOL reports
-potential capacity above 200,000 t/year at Bridgend, Wales, following expansion,
-and describes the operating equipment on Line 3 [B]. This establishes industrial
-scale for the route. Actual output, the share allocated to slabs and manufacture
-of this particular grade on that line remain **OPEN**.
+ROCKWOOL describes these operating stone-wool routes [B, p. 11].
+Capacities are **OPEN** where the report gives no figure for the installations.
 
+| Melting route | Demonstrated location | Reported capacity |
+| --- | --- | --- |
+| Coke-fired cupola | Bridgend, Wales | Potential site capacity above 200,000 t/year after expansion [B, pp. 8, 23] |
+| Mixed-fuel furnace using coke, natural gas and biogas | Denmark | **OPEN** |
+| Gas-only melting | USA | **OPEN** |
+| Electric arc melters | Norway, Russia and Canada | **OPEN** |
+
+Select the coke-fired cupola with rotary fibre formation because Bridgend
+documents both industrial scale and the operating equipment on Line 3 [B].
+Actual line output, the share allocated to slabs and manufacture of this
+particular grade on that line remain **OPEN**.
+
+Reject glass wool because its glass batch would require a separate melt balance.
 Limit the case to thermal insulation. Electrical insulators require separate
 material and service specifications. Reject EPS/XPS and PU because polymer
 foaming uses different feeds and equipment (see [foamed plastics](1006-foamed-plastics.md)
@@ -46,8 +56,11 @@ are **OPEN**. Fuel, air, carrier water and wrapping are outside this subtotal.
 - Set retained binder solids to 3% and oil to 0.5% for the calculation.
   With full retention, fresh binder solids = 0.03 × 1,000 = 30 kg and oil =
   5 kg. Mineral in saleable board = 1,000 − 30 − 5 = 965 kg.
-- Allow 20 kg of unfiberised mineral (shot) per tonne, returning 15 kg
-  to the melt and purging 5 kg. With other mineral losses set to zero,
+- EPA reports that unfiberised mineral (shot) can account for up to half
+  the mass of raw mineral wool [E, p. 11.18-2]. The **ASSUMED** 20 kg/t
+  covers only separated shot. All remaining shot stays in the board and
+  counts toward its 965 kg of mineral. Return 15 kg of separated shot
+  to the melt and purge 5 kg. With other mineral losses set to zero,
   gross charge = 965 + 20 = 985 kg and fresh rock = 985 − 15 = 970 kg.
 - Return 40 kg of shredded cured trim directly to web formation.
   Gross cut feed = 965 + 30 + 5 + 40 = 1,040 kg. Cutting yields
@@ -57,15 +70,22 @@ are **OPEN**. Fuel, air, carrier water and wrapping are outside this subtotal.
   Check rock loss on ignition, coke ash transfer, dust, binder volatilisation
   and moisture before using this as a plant balance.
 
-**Melt fuel.** EPA reports about 5–6 mass units of mineral per unit of coke [E].
+**Melt fuel.** EPA reports a mineral-to-coke mass ratio of about 5–6:1
+for US cupolas charged with slag and rock [E]. Transfer of this ratio to
+the basalt charge is **ASSUMED**.
 Applying that range to gross charge gives 985 / 6 to 985 / 5 =
 **164–197 kg coke/t board**. This excludes oven and afterburner gas.
-Site fuel analyses and metered gas per tonne are **OPEN**.
+ROCKWOOL reports existing natural gas use of 2,610,870 m³ for the Line 3
+areas studied for fuel switching [B, Table 4.2.1, p. 46]. Gas per tonne remains
+**OPEN** because actual output is unknown. Site fuel analyses are **OPEN**.
 
 For an emissions screen, EPA gives 0.8 kg NOₓ per tonne of total feed charged
 for an uncontrolled cupola (rating E) [E]. Including coke in the charge gives
 0.8 × (0.985 + 0.164 to 0.197) ≈ **0.92–0.95 kg NOₓ/t board** before
-controls. Bridgend stack performance requires site measurements.
+controls. Each additional kilogram of separated shot per tonne raises gross
+mineral charge by 1 kg. At fixed fuel ratio and emission factor, coke demand
+and estimated uncontrolled NOₓ scale in proportion to gross mineral charge.
+Bridgend stack performance requires site measurements.
 
 ## Source register
 
@@ -73,9 +93,10 @@ controls. Bridgend stack performance requires site measurements.
   p. 3, acoustic and thermal performance, and p. 5, dimensions.
   Manufacturer copyright, specification facts only.
 - [B] [IHA-2A-ROC, final feasibility report, February 2023](https://assets.publishing.service.gov.uk/media/6480879d103ca60013039b1e/iha-2a-roc-final-report.pdf),
-  pp. 8 and 23 for capacity, §3.3.2.1, pp. 34–35 for existing equipment.
+  pp. 8 and 23 for capacity, p. 11 for melting routes, §3.3.2.1, pp. 34–35
+  for existing equipment and Table 4.2.1, p. 46 for gas use.
   Public project report, facts only, no rights assumed over third-party material.
 - [E] [US EPA, AP-42 §11.18, Mineral Wool Manufacturing](https://www.epa.gov/sites/default/files/2020-10/documents/c11s18.pdf),
-  pp. 11.18-1 and 11.18-3 for feeds, fuel ratio and operations,
+  pp. 11.18-1 to 11.18-3 for feeds, fuel ratio, shot and operations,
   p. 11.18-8, Table 11.18-5, uncontrolled cupola for NOₓ.
   US federal work, public domain in the US. Individual facts used only.
