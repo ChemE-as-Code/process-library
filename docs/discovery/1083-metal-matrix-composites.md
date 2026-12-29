@@ -40,9 +40,17 @@ Numbers in brackets point to the [source register](#source-register). Patent loc
 
 ### From volume to mass fraction
 
-Densities in g/cm³ are SiC 3.23, Al 2.70 and Si 2.33 [8], and Fe 7.87, Mn 7.3 and Mg 1.74 [9]. Volumes are ASSUMED to add without voids.
+The density of SiC is 3.23 g/cm³ [8]. Those of the metals are molar mass divided by molar volume, both from one US Geological Survey table [9, pp. 5–9]:
 
-- Matrix: 100 / (87.75/2.70 + 10/2.33 + 1/7.87 + 0.65/7.3 + 0.60/1.74) = **2.677**
+| At 25 °C | Al | Si | Fe | Mn | Mg |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Molar mass, g/mol | 26.982 | 28.086 | 55.847 | 54.938 | 24.305 |
+| Molar volume, cm³/mol | 9.999 | 12.056 | 7.092 | 7.354 | 13.996 |
+| **Density, g/cm³** (*calculated*) | **2.70** | **2.33** | **7.87** | **7.47** | **1.74** |
+
+Volumes are ASSUMED to add without voids.
+
+- Matrix: 100 / (87.75/2.70 + 10/2.33 + 1/7.87 + 0.65/7.47 + 0.60/1.74) = **2.677**
 - Composite: 0.20 × 3.23 + 0.80 × 2.677 = 0.646 + 2.142 = **2.788**
 - SiC mass fraction: 0.646 / 2.788 = **23.17 wt%**
 
@@ -93,7 +101,7 @@ Molten aluminium attacks SiC: 4 Al + 3 SiC → Al₄C₃ + 3 Si. The carbide mak
 
 | Flow, kg | Metal | SiC | Total |
 | --- | ---: | ---: | ---: |
-| Fresh feed | 784.6 | 234.1 | 1,018.8 |
+| Fresh feed | 784.6 | 234.2 | 1,018.8 |
 | Returned rejects | 32.0 | 9.7 | 41.7 |
 | **Into the vessel** | **816.6** | **243.8** | **1,060.4** |
 | To dross and dust | 16.3 | 2.4 | 18.8 |
@@ -135,20 +143,68 @@ The form of the iron and manganese additions (master alloy or other) is OPEN.
 
 ## Energy
 
-**Theoretical heat, 25 °C to 718 °C** (*calculated* from NIST heat-capacity equations [16]):
+**Theoretical heat, 25 °C to 718 °C (298.15 K to 991.483 K)** (*calculated* from NASA enthalpy equations [16]):
 
-| Material in the vessel | kg | MJ/kg | MJ |
-| --- | ---: | ---: | ---: |
-| Aluminium, with Fe, Mn and Mg counted as Al | 735.0 | 1.131 | 831 |
-| Silicon, as liquid | 81.7 | 2.397 | 196 |
-| SiC, solid | 243.8 | 0.713 | 174 |
-| **Total** | | | **1,201 MJ = 334 kWh** |
+| Material in the vessel | kg | kJ/mol | g/mol | MJ/kg | MJ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aluminium, liquid | 716.6 | 30.683 | 26.982 | 1.137 | 815 |
+| Silicon, liquid below its melting point | 81.7 | 67.565 | 28.086 | 2.406 | 196 |
+| Iron, liquid below its melting point | 8.2 | 35.068 | 55.845 | 0.628 | 5 |
+| Manganese, liquid below its melting point | 5.3 | 37.822 | 54.938 | 0.688 | 4 |
+| Magnesium, liquid | 4.9 | 28.529 | 24.305 | 1.174 | 6 |
+| SiC, solid | 243.8 | 28.389 | 40.096 | 0.708 | 173 |
+| **Total** | **1,060.4** | | | | **1,199 MJ = 333 kWh** |
 
-Heat of mixing is neglected. Hot metal from a smelter would lower the total.
+Heat of mixing is left out of the total and estimated below. Hot metal from a smelter would lower the total.
+
+### How the enthalpies were calculated
+
+**Equation.** The NASA file gives coefficients a₁ to a₇ and b₁ for each substance and temperature range. With R = 8.31451 J/(mol K):
+
+H(T) = R × (−a₁/T + a₂ ln T + a₃T + a₄T²/2 + a₅T³/3 + a₆T⁴/4 + a₇T⁵/5 + b₁)
+
+The heat needed is H(T) − H(298.15 K). H(298.15 K) is zero for the elements and −73,000 J/mol for SiC.
+
+**Inside the valid range.** These records cover 991.48 K directly: `AL(L)` from 933.61 K, `Mg(L)` from 923 K, and `SiC(b)` from 298.15 to 3,105 K. The file has only the beta form of SiC. Using it for the abrasive (alpha) form is ASSUMED.
+
+**Outside the valid range.** Silicon, iron and manganese melt far above 718 °C, but here they dissolve in liquid aluminium. Their liquid records start at the melting point Tₘ. The liquid is therefore followed down from Tₘ, with its heat capacity ASSUMED constant:
+
+H(T) = H(Tₘ) − Cₚ × (Tₘ − T)
+
+| Record | Tₘ, K | H(Tₘ) of the liquid, J/mol | Cₚ of the liquid, J/(mol K) | H(991.483 K), J/mol |
+| --- | ---: | ---: | ---: | ---: |
+| `Si(L)` | 1,690 | 86,565 | 27.200 | **67,565** |
+| `Fe(L)` | 1,809 | 72,693 | 46.024 | **35,068** |
+| `Mn(L)` | 1,519 | 62,100 | 46.024 | **37,822** |
+
+For silicon: 86,565 − 27.200 × (1,690 − 991.483) = 67,565 J/mol, and 67,565 / 28.0855 = 2,406 J/g.
+
+**Why this is acceptable for silicon:**
+
+- **The end state is a real liquid.** Silicon is 9.9 atom% of the aluminium and silicon in the vessel. The US Bureau of Mines measured liquid alloys with 7.4 and 11.6 atom% silicon from 984 K and 971 K upwards [19, Table 2].
+- **The reference state is the usual one.** That study also takes pure liquid silicon as its reference at these temperatures [19, pp. 2 and 9].
+- **Counting silicon as a solid would be wrong.** It leaves out the heat of melting. Solid silicon at 991.48 K has 16,888 J/mol (`Si(cr)`, within its range), which would lower the total by 147 MJ.
+
+**How much the assumptions matter** (*calculated*):
+
+| Change | Effect on the 1,199 MJ total |
+| --- | ---: |
+| Take the heat of melting at 1,690 K (50,210 J/mol) as unchanged at 991.48 K, and add it to solid silicon: 67,098 J/mol | −1.4 MJ (−0.1%) |
+| Liquid silicon heat capacity 10% lower or higher over the whole 699 K | ±5.5 MJ (±0.5%) |
+| Heat of mixing from a critical review: −1,154 J/mol at 10 atom% silicon and 1,700 K [20, Table 21] | −34 MJ (−2.8%) |
+| Heat of mixing from the Bureau of Mines data: +190 to +420 cal/mol at 5–15 atom% silicon and 1,100 K [19, Table 5] | +23 to +52 MJ (+2% to +4%) |
+
+The mixing rows use the 29,466 mol of aluminium and silicon in the vessel, and 1 cal = 4.184 J.
+
+**The two sources disagree on the sign of the heat of mixing.** The review's values agree with calorimetry, including a measurement at 962 K that also found heat release [20, p. 120]. The Bureau of Mines derived its values indirectly, from how cell voltage changes with temperature. We therefore expect a small release of heat, but keep it out of the total. Mixing of iron, manganese and magnesium is also left out and OPEN.
+
+**The extrapolation is a minor uncertainty.** It changes the total far less than the missing plant data do.
+
+### Plant energy
 
 **Plant energy is OPEN.** Two figures for ordinary aluminium give a sense of scale and must not be added together:
 
-- Induction furnaces are typically over 90% efficient [14, p. 75]. At 90%, melting would take 334 / 0.90 = **371 kWh per tonne** (*calculated*). Stirring, vacuum pumps, holding and SiC drying are extra and OPEN.
+- Induction furnaces are typically over 90% efficient [14, p. 75]. At 90%, melting would take 333 / 0.90 = **370 kWh per tonne** (*calculated*). Stirring, vacuum pumps, holding and SiC drying are extra and OPEN.
 - Secondary ingot casting used about 2.5 kWh per kg in the United States, mostly from fuel [14, p. 77]. This covers whole plants without composite mixing.
 
 ## Library feeds and neighbouring briefs
@@ -200,15 +256,17 @@ Accessed 2026-12-29. Only single facts are used, in our own words. No text, tabl
 6. Materion, [*SupremEX 215XK* data sheet, 2023](https://hkvxni.files.cmp.optimizely.com/download/54086104ed1f11ee8e68025e5b46caea). Copyright; facts only.
 7. European Aluminium Association, [TALAT Lecture 2110.01, 1994](https://www.slideshare.net/slideshow/talat-lecture-211001-automobile-brake-rotor-lca-in-product-design/2318179), slides 13–15. The energy table could not be read reliably and is not used. Reuse terms not found; facts only.
 8. NIOSH Pocket Guide: [silicon carbide](https://www.cdc.gov/niosh/npg/npgd0555.html), [aluminium](https://www.cdc.gov/niosh/npg/npgd0022.html), [silicon](https://www.cdc.gov/niosh/npg/npgd0554.html). US federal work; no reuse statement on the pages.
-9. PubChem, density entries for [iron](https://pubchem.ncbi.nlm.nih.gov/compound/23925), [manganese](https://pubchem.ncbi.nlm.nih.gov/compound/23930) and [magnesium](https://pubchem.ncbi.nlm.nih.gov/compound/5462224). Terms depend on the original source; facts only.
+9. R. A. Robie and B. S. Hemingway, [*Thermodynamic Properties of Minerals and Related Substances at 298.15 K and 1 Bar Pressure and at Higher Temperatures*](https://pubs.usgs.gov/bul/2131/report.pdf), US Geological Survey Bulletin 2131, 1995, printed pp. 5 (Al), 7 (Fe), 8 (Mg, Mn) and 9 (Si). US federal work, public domain. It gives no separate reference for the volumes. Its predecessor, [Bulletin 1452](https://pubs.usgs.gov/bul/1452/report.pdf) (1978, reprinted 1979), says they come mainly from Bulletin 1248 (Robie and others, 1967, not read here) and later X-ray cell measurements.
 10. [US 4,759,995](https://patents.google.com/patent/US4759995A/en), early stir-casting patent with laboratory examples. Patent; facts only.
 11. [US 5,394,928](https://patents.google.com/patent/US5394928A/en), high-silicon matrix, Alcan. Patent; facts only.
 12. [US 4,992,241](https://patents.google.com/patent/US4992241A/en), recycling of composite scrap. Patent; facts only.
 13. [US 4,865,806](https://patents.google.com/patent/US4865806A/en), roasted carbide particles. Patent; facts only.
 14. US Department of Energy, [*U.S. Energy Requirements for Aluminum Production*, 2007](https://www.energy.gov/sites/prod/files/2013/11/f4/al_theoretical.pdf), printed pages. US federal report; facts only.
 15. Schuster et al., [*The Recycling and Reclamation of Metal-Matrix Composites*, SAE 930182, 1993](https://saemobilus.sae.org/content/930182). Abstract only, written by the producer. Copyright; facts only.
-16. NIST Chemistry WebBook: [aluminium](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7429905&Mask=2), [silicon](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440213&Mask=2), [silicon carbide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C409212&Mask=2) (alpha phase). Copyright US Secretary of Commerce; only our calculated results are shown.
+16. NASA Glenn Research Center, [`thermo.inp`](https://github.com/nasa/cea/blob/985fd33368b2334c4162a586c499e0ab41d12bd3/data/thermo.inp) in the CEA repository, version of 22 June 2026 (commit `985fd33`), Apache License 2.0. Records `AL(L)`, `Si(cr)`, `Si(L)`, `Fe(L)`, `Mn(L)`, `Mg(L)` and `SiC(b)`. The equation and R are documented in McBride, Zehe and Gordon, [NASA/TP-2002-211556](https://ntrs.nasa.gov/citations/20020085330), 2002, equations 1 and 2 and appendix A. The records name their own sources, not read here: Cox 1989 (Al), Gurvich 1991 (Si, SiC), Chase 1998 (Fe, Mn) and Alcock 1993 (Mg).
 17. UK Health and Safety Executive, [*Molten metals: safety topics*](https://www.hse.gov.uk/moltenmetals/safety-topics.htm). Open Government Licence v3.0.
 18. IARC, [Monograph 111, silicon carbide chapter](https://publications.iarc.who.int/download/mono111-03.pdf), 2017, PDF pp. 63–64. All rights reserved; facts only.
+19. S. C. Schaefer, [*Thermodynamics of the Al-Si System*](https://stacks.cdc.gov/view/cdc/233950), US Bureau of Mines Report of Investigations 7895, 1974, printed pages. US federal work, marked public domain by the repository.
+20. P. D. Desai, [*Thermodynamic Properties of Selected Binary Aluminum Alloy Systems*](https://srd.nist.gov/jpcrdreprint/1.555788.pdf), Journal of Physical and Chemical Reference Data 16, 109–124, 1987. Copyright; facts only. Used for the check on heat of mixing, not in the total.
 
 **Not read:** the Ullmann and Kirk-Othmer chapters and the ScienceDirect review named in the issue. Scope notes on the Ullmann chapter come from the issue comment.
