@@ -15,10 +15,10 @@ This is a mixture of C6 isomers, not pure n-hexane.
 
 | Property | Extraction-grade hexane (selected) | Source |
 | --- | --- | --- |
-| Boiling range | 64–70 °C in EU food law; 95 vol% within 64–70 °C in the JECFA specification | [E], [J] |
-| n-Hexane content | No limit in [E] or [J]. Typical 46 wt% in one commercial grade; above 40 wt% in a patent | [S], [B, Table 6] |
-| Sulfur | At most 5 mg/kg; typically below 0.5 mg/kg in the commercial grade | [J], [S] |
-| Benzene | At most 0.05 vol%; typically below 3 mg/kg in the commercial grade | [J], [S] |
+| Boiling range | 64–70 °C in EU food law; 95 vol% within 64–70 °C in the JECFA specification and in one refiner's sales specification | [E]; [J], [P] |
+| n-Hexane content | No limit in [E], [J] or [P]. Typical 46 wt% in one commercial grade; above 40 wt% in a patent | [S], [B, Table 6] |
+| Sulfur | At most 5 mg/kg; typically below 0.5 mg/kg in the commercial grade | [J], [P]; [S] |
+| Benzene | At most 0.05 vol%; typically below 3 mg/kg in the commercial grade | [J], [P]; [S] |
 
 EU law describes the product as essentially acyclic C6 hydrocarbons [E], yet the commercial grade
 holds 20 wt% naphthenes [S]. How much a buyer accepts is **OPEN**.
@@ -54,10 +54,13 @@ The drawback is that cyclohexane formed from benzene stays in the product.
 | --- | --- | --- |
 | IndianOil, Gujarat refinery, India | 28,000 t/a, hydrogenation, running since 2001 [I] | Capacity stated by the licensor, not output |
 | HMEL, Bhatinda refinery, India | 20,000 t/a, hydrogenation, running since 2012 [I] | As above |
-| CPCL, Chennai, India | 25,000 t/a [C] | Route not stated in detail |
+| CPCL, Chennai, India | 25,000 t/a [C] | Described only as a naphtha cut that is extracted and purified; hydrogenation not mentioned |
 | BPCL, Kochi refinery, India | 5,000 t/a, from a special naphtha cut [K] | News report from the launch; hydrogenation not mentioned |
 
-The feed of the two hydrogenation plants, raffinate or straight-run, is **OPEN**.
+**The company's own documents disagree.** The archived product page says that its food-grade hexane is made
+only at Chennai [C], while the undated leaflet calls the Gujarat unit running [I]. The page may be out of date,
+or may cover only one grade. Whether the Gujarat unit runs today is therefore **OPEN**. The feed of
+the two hydrogenation plants, raffinate or straight-run, is also **OPEN**.
 
 ## Boundary and operations
 
@@ -223,14 +226,14 @@ mass if the prices per kg differ by less than a factor of 5. Prices were not fou
 
 ## Recommendation and missing evidence
 
-**Keep P3 and proceed to a block flow diagram.** The product, the route and named plants are documented,
-hydrogen demand is checked against a matched run, and a design case gives column duties. Use
+**Keep P3 and proceed to a block flow diagram.** The product and the route are documented, with
+plant names and capacities from the licensor. Hydrogen demand is checked against a matched run, and a design case gives column duties. Use
 straight-run naphtha from `refinery-distillation-1` as the library feed once an assay with isomers, benzene
 and sulfur is available. Until then, use the raffinate of [H] and state that it is not the `btx-1` raffinate.
 
 Still **OPEN**, most important first:
 
-1. A feed analysis from a named plant, with C5, isomers, benzene and sulfur.
+1. A feed analysis from a named plant, with C5, isomers, benzene and sulfur, and proof that the plant runs today.
 2. Measured yield and energy use of a hexane unit, including the stripper.
 3. Vapour–liquid equilibrium of benzene and methylcyclopentane in the C6 mixture, to replace the assumed benzene split.
 4. Reactor heat removal, catalyst life and spent catalyst quantity.
@@ -245,16 +248,20 @@ All links were opened on 2026-12-30. Only facts are used, in our own words.
 | Key | Source and place used | Reuse terms |
 | --- | --- | --- |
 | [B] | [US 11,834,405 B2](https://patents.google.com/patent/US11834405B2/en), 2023, *Hexane as a by-product of isomerization unit using a dividing wall column*, col. 10 (polishing unit), Tables 1, 2 and 6 (cols. 9–14) | US patent text, no reuse licence assumed. Facts only |
-| [C] | [IndianOil, Food Grade Hexane page](https://web.archive.org/web/2024/https://iocl.com/food-grade-hexane), archived 2024, production and end-use sections | Company page, no open licence. Facts only |
+| [C] | [IndianOil, Food Grade Hexane page](https://web.archive.org/web/20241208104701/https://iocl.com/food-grade-hexane), archived 2024-12-08, production and end-use sections | Company page, no open licence. Facts only |
 | [E] | [Directive 2009/32/EC](https://www.legislation.gov.uk/eudr/2009/32/annex/I), Annex I, Part II, note on hexane | EU law, reuse under Decision 2011/833/EU |
 | [G] | [US 9,611,196 B2](https://patents.google.com/patent/US9611196B2/en), 2017, *Process for obtaining food grade hexane*, cols. 19–22 | As [B] |
 | [H] | [US 2005/0224395 A1](https://patents.google.com/patent/US20050224395A1/en), Indian Oil Corporation, 2005, ¶25, 28, 33–37, 39 (raffinate), 44–49 (Example 2) | As [B] |
 | [I] | [IndianOil and Engineers India, hexane technology leaflet](https://iocl.com/download/RND/F_2.pdf), p. 1 | Marked proprietary, not to be copied or used without permission. Cited only for plant names, capacities, feed types and the usual benzene content. **Confirm this use in review** |
 | [J] | [JECFA specification *Hexanes*](https://fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-225.pdf), 1998, p. 1, purity | FAO terms, not an open licence. Facts only |
 | [K] | [Governance Now, Kochi refinery hexane launch](https://www.governancenow.com/news/psu/bpcls-kochi-refinery-introduces-food-grade-quality-hexane--) | News article, no open licence. Facts only |
+| [P] | [BPCL, *Food Grade Hexane* data sheet](https://bharatpetroleum.in/images/files/Hexane-%20Food%20Grade_PDS.pdf), p. 1, items 3, 6 and 8. It states conformity with the Indian standard IS 3470:2017, which was not read here | Producer copyright. Facts only |
 | [S] | [Shell, *Hexane Extraction grade*, Q1252 data sheet](https://www.shell.com/content/dam/shell/assets/en/business-functions/chemical/documents/Shell%20TDS-Hexane%20Extraction%20grade.pdf), pp. 1–2, typical properties | Producer copyright. Facts only |
 | [T] | Python packages `chemicals` 1.5.2 and `thermo` 0.6.1 (C. Bell, MIT). Atomic weights: `periodic_table`. Vapour pressures: `VaporPressure`, method `WAGNER_MCGARRY` (McGarry, 1983, not read here). Benzene activity: `UNIFAC.from_subgroups`, default parameters. Formation enthalpies: `Hfg`, method `ATCT_G` (Active Thermochemical Tables, not read here), benzene 83.18 and cyclohexane −122.08 kJ/mol | MIT code. Single values used under [ADR 0037](../adr/0037-package-property-values-are-single-facts.md) |
 | [X] | [US 10,702,795 B2](https://patents.google.com/patent/US10702795B2/en), 2020, *Process for high purity hexane and production thereof*, Examples 1–10 | As [B] |
 
-Pointer only, not opened and not used for any value: the 2005 *Hydrocarbon Processing* case study on
-a dividing wall column for n-hexane at CEPSA.
+Pointers only, not opened and not used for any value:
+
+- The 2005 *Hydrocarbon Processing* case study on a dividing wall column for n-hexane at CEPSA.
+- The research annexures of IndianOil's annual reports for 2021-22 and 2022-23, and the current version of
+  page [C]. They may settle which hexane units run, but did not load on 2026-12-30.
