@@ -213,8 +213,23 @@ by the conveying air, which the mill must recover. Fabric filters are used exten
 A measured stack value is **OPEN**.
 
 **Dust explosion is the main hazard.** Flour and grain dust burn explosively when suspended in air. The US rule for grain
-handling facilities applies to flour mills [17, para. (b)]. It covers housekeeping, ignition sources, bucket elevators
-and bin entry. Design must also consider breathing exposure: the US limit for wheat, oat and barley grain dust is
+handling facilities, 29 CFR 1910.272, covers flour mills only in part [17, para. (b)]:
+
+| Paragraphs | Apply to a flour mill? | Content relevant here |
+| --- | --- | --- |
+| (a) to (n) | **Yes**, para. (b)(1) | Hot work permits (f), bin entry (g), written housekeeping programme for dust (j), filter collectors (l), preventive maintenance (m), removal of iron ahead of grinders (n) |
+| (o) to (q) | **No**, para. (b)(2): grain elevators only | Emergency escape (o), raw grain dryers (p), inside bucket elevators (q) |
+
+- **Bucket elevators in the mill.** The specific rules in (q), such as conductive belts, motion detection and belt
+  alignment, are not requirements of this section for a flour mill. The general maintenance duties in (m) are: they
+  include inspecting bucket elevators, and correcting hot bearings and slipping or misaligned belts on inside ones.
+- **Housekeeping.** The priority areas and the 1/8 inch dust limit in (j)(2) are also written for grain elevators only.
+- **Wheat storage on the site.** The rule defines a grain elevator as a facility that receives, handles, stores and ships
+  bulk raw grain [17, para. (c)]. Whether a mill's wheat silos fall under this is **OPEN**.
+- **Design choice.** The controls in (q) can still be used in a mill as good practice (**ASSUMED**), but not cited as
+  a duty under this section.
+
+Design must also consider breathing exposure: the US limit for wheat, oat and barley grain dust is
 10 mg/m³ over eight hours [18, Table Z-1]. Fumigation and allergens also need review.
 
 ## Allocation
@@ -294,8 +309,8 @@ All sources were read on 2026-12-30. Only facts and numbers are used, in our own
 | 1 | International Association of Operative Millers, conference slides, [*Key Performance Metrics for the Operative Miller*](https://www.iaom.org/wp-content/uploads/27ardentmills25sea.pdf), 2025 | Yields, moistures, ash, screenings | No open licence found; facts only |
 | 2 | [21 CFR 137.105](https://www.ecfr.gov/current/title-21/section-137.105), Flour, version of 1 December 2026 | Moisture limit | US federal regulation, public domain |
 | 3 | J. R. Gómez Sarduy et al., [*A New Energy Performance Indicator for Energy Management System of a Wheat Mill Plant*](https://www.econjournals.com/index.php/ijeep/article/view/6753), Int. J. Energy Econ. Policy 8(4), 2018, 324–330 | Capacity, moistures, electricity | Listed as CC BY-NC-SA 4.0; facts only |
-| 4 | US Department of Energy, Industrial Assessment Centers database, [KU0516](https://iac.university/assessment/KU0516), Kansas, 1999 | Capacity, energy | Public database; facts only |
-| 5 | As 4, [TA0094](https://iac.university/assessment/TA0094), Texas, 2005 | Capacity, electricity | As 4 |
+| 4 | US Department of Energy, Industrial Assessment Centers database, [KU0516](https://iac.university/assessment/KU0516), Kansas, 1999 | Capacity, energy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see the attribution below |
+| 5 | As 4, [TA0094](https://iac.university/assessment/TA0094), Texas, 2005 | Capacity, electricity | CC BY 4.0, as 4 |
 | 6 | US EPA, [AP-42 section 9.9.1, *Grain Elevators and Processes*](https://www.epa.gov/sites/default/files/2020-10/documents/c9s0909-1.pdf), April 2003 | Process steps, dust | US federal work, public domain in the USA |
 | 7 | Nebraska Wheat Board, [*Wheat: From Field to Flour*](https://nebraskawheat.gov/wp-content/uploads/2014/01/WheatFromFieldToFlour.pdf) | Tempering time | No open licence found; facts only |
 | 8 | UK Flour Millers, [*The milling process*](https://www.ukflourmillers.org/flour-milling/the-milling-process) | Number of rolls | As 7 |
@@ -306,11 +321,21 @@ All sources were read on 2026-12-30. Only facts and numbers are used, in our own
 | 13 | M. Moresi, [Foods 15 (2026) 4568](https://doi.org/10.3390/foods15244568), section 2.2.2 | Screenings, allocation practice | CC BY |
 | 14 | UK Flour Millers, [*Sustainability Strategy 2025*](https://www.ukflourmillers.org/uploads/ukfm/documents/UK-Flour-Millers-Sustainability-Strategy-Jun2025.pdf) | Electricity, fuel, waste | As 7 |
 | 15 | Miller Magazine, [*Tips in energy saving for flour millers*](https://millermagazine.com/en/blog/tips-in-energy-saving-for-flour-millers-5376) | Energy by use | As 7 |
-| 16 | As 4, [KU0147](https://iac.university/assessment/KU0147), Missouri, 1984 | Set aside | As 4 |
+| 16 | As 4, [KU0147](https://iac.university/assessment/KU0147), Missouri, 1984 | Electricity check, set aside | CC BY 4.0, as 4 |
 | 17 | [29 CFR 1910.272](https://www.ecfr.gov/current/title-29/section-1910.272), Grain handling facilities, version of 1 December 2026 | Dust explosion | As 2 |
 | 18 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), same version | Exposure limit | As 2 |
 | 19 | Associazione Granaria di Milano, [*Il mercato dei cereali*, 2 January 2024](https://www.granariamilano.it/wp-content/uploads/2024/01/Giall_-02012024-n%C2%B01-TABELLA.pdf) | Prices | No open licence found; single facts only |
 | 20 | USDA Agricultural Marketing Service, [*National Mill-Feeds and Miscellaneous Feedstuff Report*](https://www.ams.usda.gov/mnreports/AMS_3512.pdf), 18 December 2026 | Checked, no value used | As 6 |
+
+**Attribution for [4], [5] and [16].** J. Smegal and M. Muller, *Industrial Assessment Centers Database*, US Department
+of Energy, Office of Energy Efficiency and Renewable Energy; records KU0516, TA0094 and KU0147. Licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- **Where the licence is stated:** in the dataset's [OpenEI record](https://data.openei.org/submissions/281) and its
+  [data.gov metadata](https://catalog.data.gov/harvest_record/79016560-87ea-48ca-8812-864ab8d62b3a/raw). The metadata
+  lists the live assessment database as part of the dataset.
+- **Changes made:** pounds converted to tonnes, energy divided by output, natural gas converted from MMBtu to kWh and MJ,
+  output scaled to 24 h, and electricity also expressed per tonne of wheat.
 
 **Searched but not used.**
 
