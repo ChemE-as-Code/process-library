@@ -216,7 +216,7 @@ Heat at the process side only, per 1,000 kg of product. Property values are from
 | Heating C4 from 10 to 60 °C | 1,820 kg × 2.27 kJ/(kg K) × 50 K | 0.21 |
 | Vaporising C4 at 60 °C | 1,820 kg × 324 kJ/kg | 0.59 |
 | Heating polymer from 10 to 149 °C | 1,080 kg × 2.1 kJ/(kg K) (**ASSUMED**) × 139 K | 0.32 |
-| **Heating before heat recovery** | | **1.11** |
+| **Heating before heat recovery** | sum of unrounded values | **1.11** |
 
 The flash temperatures follow a reported C4 flash with a top at about 49 to 77 °C and a base at
 about 143 to 154 °C [12, 7:64–66]. At an **ASSUMED** coefficient of performance of 4, the
