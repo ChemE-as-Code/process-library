@@ -150,7 +150,9 @@ The real test is the 136.8 kg above.
 
 The 96.7% covers the wash and the extraction together, because [3, Example 2] starts from the gas. No separate
 wash loss is added. The patent gives NQ to two figures, so this recovery is uncertain by about 2 points for each
-rounded 2.4 (half a unit in the last digit). Phthalic acid recovery is **OPEN**: 1,808 kg is the amount formed, an upper limit for sale.
+rounded 2.4 (half a unit in the last digit). Phthalic acid recovery is **OPEN**. Its upper limit
+is the amount formed in the wash: 2,028.2 kg of phthalic acid per tonne of product, equivalent to 1,808.3 kg of phthalic
+anhydride.
 
 The crude weighs as much as the NQ in the gas because [3] reports 2.4 parts for both. The two 35.4 kg entries are
 equal for the same reason: one is NQ lost, the other is foreign matter in the crude. How much of that matter is
