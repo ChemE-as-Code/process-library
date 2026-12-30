@@ -28,7 +28,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 | Property | Reference | Basis |
 |---|---|---|
 | Grade | Industrial salt for membrane chlor-alkali cells | About 90% of Hengelo's output goes to chlor-alkali [1, p. 16] |
-| NaCl, dry basis | At least 99.9 wt% | 999.0 kg in the patent balance, *calculated* from [2, 5:6–7]. Typical vacuum salt has 99.95% [3, Table 2.3, p. 32] |
+| NaCl, dry basis | 99.9 wt% | 999.0 kg in the patent balance, *calculated* from [2, 5:6–7]. Typical vacuum salt has 99.95% [3, Table 2.3, p. 32] |
 | Sulfate, calcium, magnesium | 0.04%, 0.0012%, 0.0001% | Typical values, not limits [3, Table 2.3, p. 32] |
 | Moisture | 2.5 wt% after the centrifuge | [1, p. 12] |
 | Anticaking agent | **Left out of the balance** | Sodium ferrocyanide decahydrate at 2–20 ppm is usual [3, pp. 180–181]. AkzoNobel used iron(III) meso-tartrate for its own cells [3, p. 182] |
@@ -52,7 +52,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 | Decision | **Reference** | **Main variant** | Comparator; keep as background data | Comparator |
 
 - **Why vacuum salt.** European membrane plants mostly used it in 2011 [3, p. 32]. It is a chemical process with a flowsheet, while rock and solar
-  salt are mining and pond operations. It is also the only route with an open balance.
+  salt are mining and pond operations. It is also the only route for which we found an open balance.
 - **What speaks against it.** It is a small part of the US market: 9% of salt sold, against 44% brine, 38% rock salt and 9% solar [8, p. 1].
   It costs about five times as much as rock salt there, 260 against 54 USD/t [8, p. 1].
 - **Purity has a value downstream.** Brine filter sludge falls from 15–45 kg per tonne of chlorine with rock salt to
