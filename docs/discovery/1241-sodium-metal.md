@@ -3,7 +3,7 @@
 [Issue #1241](https://github.com/ChemE-as-Code/process-library/issues/1241) · P3 · Unreviewed discovery brief. Qualification pending.
 
 Select **MSSA S grade sodium metal in drums** at the factory gate.
-The [producer's sodium sheet](https://www.metauxspeciaux.fr/wp-content/uploads/2020/08/Sodium-M%C3%A9tal.pdf#page=2)
+MSSA withdrew the original sheet. The [archived sodium sheet](https://web.archive.org/web/20260219072444/https://www.metauxspeciaux.fr/wp-content/uploads/2020/08/Sodium-M%C3%A9tal.pdf#page=2)
 (p. 2, S grade column) lists 99.80% Na and calcium below 550 ppm.
 Use **1,000 kg of elemental Na contained in released metal**. At the listed
 mass fraction this means 1,000 / 0.998 = 1,002.0 kg net metal, excluding drums.
@@ -16,8 +16,10 @@ The [Savoie MSSA risk prevention plan](https://www.pombliere-saint-marcel.fr/wp-
 (approved 6 February 2014, presentation note, pp. 7–8, Table 1 and sodium
 and chlorine activities) documents industrial operation at Saint-Marcel.
 It connects salt electrolysis to both product lines across two works.
+The plan (p. 7) lists annual capacities of **28,000 t/yr of sodium** and
+**43,000 t/yr of chlorine**.
 **ASSUMED** for screening is the pairing of S grade with the documented drum
-line. **OPEN** are current throughput and grade-specific operating records.
+line. **OPEN** are actual throughput for each product and grade-specific operating records.
 
 1. Receive refined salt, dry it with propane, treat dryer exhaust and store
    the dry feed. Link salt refining to #1157 upstream. If starting from crude
@@ -35,8 +37,10 @@ line. **OPEN** are current throughput and grade-specific operating records.
    operating data). These are design leads pending site confirmation.
 4. Include chlorine water washing, sulfuric acid drying, compression,
    intersite pipeline transfer, liquefaction, purification and loading.
-   End at dispatch for both streams. Exclude onward freight and conversion
-   of chlorine to bleach or other derivatives.
+   The plan (p. 8) also describes sodium residue hydrolysis and absorption of
+   non-condensable chlorine gases in caustic soda to produce bleach.
+   Include these treatment steps. End at dispatch for both streams. Exclude onward freight and conversion
+   of saleable chlorine to bleach or other derivatives.
 
 ## Ideal balance and operating evidence
 
@@ -53,19 +57,29 @@ CIAAW atomic weights for [sodium](https://ciaaw.org/sodium.htm) and [chlorine](h
 - Charge = (1,000,000 / 22.98977) × 96,485.33 = **4.197 × 10⁹ C**
   or **1.166 million Ah** at unity current efficiency.
 
-L’Élémentarium (same section, cell operating characteristics) reports
-**10,000 kWh per tonne of sodium** for industrial electrolysis at 7 V and
-50 kA. For comparison, applying 7 V to the ideal charge gives about
-8,160 kWh. This comparison uses operating voltage and cannot establish
-a thermodynamic minimum or a site efficiency. **OPEN** are the meter
-boundary, assay basis, rectifier losses, current efficiency, metal recovery
-and auxiliary loads. Reconcile these before adding drying, cooling,
+L’Élémentarium (p. 1, Fabrication industrielle) reports consumption of
+about **2,600 kg NaCl, 25 kg CaCl₂ and 6 kg BaCl₂ per tonne of sodium**.
+The same section gives two ways to estimate current efficiency from
+generic operating data. Both estimates are **derived**.
+
+- At 50 kA, one cell produces 800 kg Na per day. The ideal charge for
+  that output divided by the charge supplied gives
+  0.8 × 1,166,000 Ah / (50,000 A × 24 h) ≈ **78%**.
+- At 7 V, the ideal charge requires about 8,160 kWh per tonne. Assuming
+  the reported 10,000 kWh/t represents cell electricity at that voltage,
+  the implied efficiency is 8,160 / 10,000 ≈ **82%**.
+
+The estimates disagree by about four percentage points. Neither establishes
+site performance. The 7 V calculation uses operating voltage and does
+not give a thermodynamic minimum. **OPEN** are site current efficiency,
+meter boundary, assay basis, rectifier losses, metal recovery and
+auxiliary loads. Reconcile these before adding drying, cooling,
 filtration and chlorine finishing utilities to a plant total.
 
 ## Inventory decisions still open
 
 - Close the salt and metal balances with delivered moisture and purity,
-  bath makeup and purge, graphite wear, sodium retained in calcium-rich
+  measured site bath makeup and purge rates, graphite wear, sodium retained in calcium-rich
   filter cake, recycle and residue treatment. Measure dryer fuel, dust,
   scrubber water and discharge, cooling duty and packaging per shipment.
 - Reconcile gross chlorine with internal use, vent treatment, losses and
