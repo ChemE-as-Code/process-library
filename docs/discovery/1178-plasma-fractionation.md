@@ -20,11 +20,10 @@ purity or medical claim, and none of it is a specification for a medicinal produ
 Scope this candidate as **industrial fractionation of pooled human source plasma by cold-ethanol
 (Cohn / Kistler-Nitschmann) precipitation with chromatographic polishing**, making albumin and
 intravenous immunoglobulin G as the driving products. That is the route the industry still runs:
-current methods "still derive from the cold ethanol precipitation process developed in the 1940s
-by Cohn" (6), ethanol fractionation "remains of widespread use among fractionators for albumin
-extraction" (6), and the Cohn-Oncley variant "is still the dominant method used by most companies
-today with minor modifications" while the Kistler-Nitschmann variant is run by one manufacturer
-and its licensees (1).
+today's methods descend from the cold-ethanol precipitation developed by Cohn in the 1940s, and
+ethanol fractionation remains in wide use among fractionators for recovering albumin (6). The
+Cohn-Oncley variant dominates, with minor modifications from company to company, while the
+Kistler-Nitschmann variant is run by one manufacturer and its licensees (1).
 
 **Out of scope, and out of the library:** blood and plasma collection, donor selection and
 testing, blood-component preparation in blood banks (a centrifugation and logistics chain, not a
@@ -69,16 +68,16 @@ would be a dedicated train and would multiply cycle demand by cycles per batch.
 Two boundary facts are worth recording because they are product properties and not logistics
 choices. Plasma for fractionation arrives and is held **frozen at −20 to −40 °C** (2), so the
 plant carries a deep-cold store inside its battery limit even though the cold chain to the gate is
-outside. And the fractionation itself must run cold throughout: the whole large-scale process
-"must take place in a cold room or in self-cooling machines", and the last Cohn step reaches
+outside. And the fractionation itself must run cold throughout: at industrial scale the whole
+sequence is housed in cold rooms or in self-cooled equipment, and the last Cohn step reaches
 **−8 °C in the reactor** (1).
 
 ## It is a multi-output process, and the hierarchy does not resolve it
 
 One pool feeds one shared precipitation train that yields albumin, IgG, cryoprecipitate-derived
 factor VIII and fibrinogen, a prothrombin complex, antithrombin and alpha-1-antitrypsin. New
-products have historically been "extracted from side-fractions generated from this initial process
-scheme" (6), which is the definition of a co-product, not of a waste. A later entry must state its
+products have historically been won from the side fractions that this precipitation scheme throws
+off (6), which makes them co-products rather than wastes. A later entry must state its
 allocation in `lca/README.md` ([ADR 0070](../adr/0070-a-multi-output-process-states-its-allocation-in-lca-readme.md)).
 
 Walking the hierarchy of [system-model.md](../system-model.md) §2, **without deciding it**:
@@ -96,11 +95,14 @@ Walking the hierarchy of [system-model.md](../system-model.md) §2, **without de
    present in plasma at 0.3 mg/L (2)). So the hierarchy's own text sends this process to a
    **curated rule**.
 
-The likely shape of that rule is economic allocation, because the price per gram of IgG and of
-albumin differ by far more than the factor of 5 the rule uses as its threshold; but **no open
-price series was found for either product**, so the ratio is **OPEN** and the rule is a reviewer's
-decision, not this brief's. What the brief does settle is that mass allocation would be
-indefensible here: albumin is about 85 % of the product mass and a small fraction of the value.
+Economic allocation is one candidate shape for that rule, on the expectation that the price per
+gram of IgG and of albumin differ widely; but **no open price series was found for either
+product**, so whether the ratio clears the factor of 5 the rule uses as its threshold is **OPEN**
+and unevidenced here. The brief therefore rules nothing in and nothing out, mass allocation
+included: the choice belongs to the curated allocation decision a reviewer makes once the prices
+are in hand. The one input that decision will want from the mass side is recorded above — albumin
+is about 85 % of the quantified product mass (25 of 29.3 kg, *calculated*) — and what that implies
+for allocation is for that decision, not for this brief.
 
 ## Screening balance per functional unit
 
@@ -110,30 +112,51 @@ disagree with each other where noted.
 
 ### What comes in with the plasma
 
-| protein | kg per 1,000 L | basis |
+**Basis, stated once and used throughout:** the individual protein concentrations of (2) are
+concentrations in **plasma itself**, and they sum to 57.1 g/L, which is consistent with the
+roughly **60 g/L of total protein in undiluted plasma** (1) and *not* with the 50 g/L that (2)
+sets as the **minimum specification for anticoagulated plasma for fractionation** — a floor on a
+diluted stream, not a composition. Taking 50 kg of total protein together with the component
+masses below would overstate the components by about 14 % and is the error an earlier draft of
+this brief made. The table therefore runs on **1,000 L of undiluted plasma, 60 kg of total
+protein**. The anticoagulant dilution factor that converts this to a litre of plasma as received
+at the plant is **OPEN**; on a 50 g/L as-received basis every component mass below would fall by
+about 17 % and every recovery fraction would rise by about the same relative amount.
+
+| protein | kg per 1,000 L of plasma | basis |
 | --- | ---: | --- |
-| Total protein | 50 | WHO specification for plasma for fractionation, 50 g/L after anticoagulant (2); undiluted plasma carries about 60 g/L (1) |
+| Total protein | 60 | undiluted plasma, about 60 g/L (1) |
 | Albumin | 40 | (2) |
 | Immunoglobulin G | 12.5 | (2) |
 | Fibrinogen | 3.0 | (2) |
 | Alpha-1-antitrypsin | 1.5 | (2) |
 | Antithrombin | 0.10 | (2) |
 | Factor VIII | 0.0003 | (2); about 700 to 1,000 IU of activity per litre (1, 2) |
+| **Listed above** | **57.1** | ***calculated*** sum of the six entries |
+| Not itemised here | about 2.9 | *calculated* by difference; other globulins, transferrin, haptoglobin, ceruloplasmin and the rest |
 
-Of the roughly 55 g of the 60 g of protein in a litre of plasma, all but a few grams has an
-established clinical use (1) — so almost everything in the feed is in principle a product, and
-what is lost is lost to the process and not to the raw material.
+Nearly all of the protein in a litre of plasma has an established clinical use (1) — so almost
+everything in the feed is in principle a product, and what is lost is lost to the process and not
+to the raw material.
 
 ### What leaves as product
 
 | product | per 1,000 L | recovery of what came in | source |
 | --- | ---: | ---: | --- |
-| Albumin | **25 kg** | **63 %** *calculated*, 25 / 40 | 25 g/L (8); 25 g/L industrial technical yield (11); 25.2 g/kg declared yield (12) — three independent statements agree |
-| Immunoglobulin G | **3.6 to 4.2 kg** | **29 to 34 %** *calculated*, 3.6/12.5 and 4.2/12.5 | 3.6 g/kg (12); "generally between 3.5 and 4.2 g/L plasma" (1); 3 to 5 g/L (8) |
+| Albumin | **25 kg** | **63 %** *calculated*, 25 / 40 | 25 g/L (8); 25 g/L industrial technical yield (11) |
+| Immunoglobulin G | **3.5 to 4.2 kg** | **28 to 34 %** *calculated*, 3.5/12.5 and 4.2/12.5 | about 3.5 to 4.2 g per litre of plasma (1); 3 to 5 g/L (8) |
 | Alpha-1-antitrypsin | 0.25 kg | 17 % *calculated*, 0.25 / 1.5 | (8) |
-| Factor VIII | 100 to 200 kIU | 10 to 20 % of the activity present | routine final recovery 100-200 IU/L, "about 80 % of the potential supply is spoiled" (1) |
+| Factor VIII | 100 to 200 kIU | 10 to 20 % of the activity present | routine final recovery 100-200 IU/L, with the greater part of the potential supply lost (1) |
 | Factor IX / prothrombin complex | about 275 kIU | — | (8) |
-| Antithrombin III | about 250 kIU | 250 IU/L (8); 250 IU/L technical yield (11) |
+| Antithrombin III | about 250 kIU | — | 250 IU/L (8); 250 IU/L technical yield (11) |
+
+**A unit the table deliberately does not convert:** (12) declares yields of **25.2 g of albumin
+and 3.6 g of IgG per kilogramme of plasma**. Those are per unit **mass**, where (1), (8) and (11)
+report per unit **volume**, and converting between them needs a plasma density that **no source
+read here states**. We do not assume one, so (12) is recorded as corroborating the order of
+magnitude only and is excluded from the recovery arithmetic above. **A sourced density for plasma
+as fractionated is OPEN**, and until it exists the per-kilogramme and per-litre literatures should
+not be pooled.
 
 **The disagreement to flag:** (8) gives 200 to 260 IU of factor VIII per litre where (1) gives 100
 to 200 IU/L as the routine *final* recovery after high-purity concentration. The two are probably
@@ -142,11 +165,22 @@ measuring different places in the train — cryoprecipitation alone recovers 300
 more (1). A later entry must say which step its number belongs to. Fibrinogen concentrate yield
 per litre of plasma was **not found in any openly citable source** and is **OPEN**.
 
-**Protein closure, *calculated*:** 25 + 4 + 0.25 = 29.3 kg of the 50 kg of protein entering
-leaves as these products, about **59 %**. The other ~20 kg leaves with the discarded pastes, the
-side fractions nobody has a product for, and the supernatants. That one line is the engineering
-character of this process, and it is why yield improvement, not throughput, drives the industry's
-investment (7).
+**Protein closure, *calculated* on the 60 kg basis set above.** Of the 60 kg of protein entering
+with 1,000 L of plasma:
+
+| fate | kg per 1,000 L | what it is |
+| --- | ---: | --- |
+| Quantified product | **29.3** (28.8 to 29.5) | albumin 25 + IgG 3.5-4.2 + alpha-1-antitrypsin 0.25; **49 %** of the feed protein |
+| Co-products whose mass is not quantified | **OPEN, bounded by about 3.1** | fibrinogen concentrate (feed fibrinogen 3.0 kg bounds it; its yield is unsourced) and antithrombin (feed 0.10 kg). Sold and measured in IU or as concentrate mass nobody publishes per litre |
+| Co-products whose mass is negligible | < 0.01 | factor VIII, factor IX and the prothrombin complex: real products, but milligramme-scale in protein mass (factor VIII enters at 0.3 mg/L (2)), so they cannot close the balance however much activity they carry |
+| Unaccounted: losses plus unlisted side fractions | **about 28, and at least 24.8** | discarded pastes, side fractions with no product at that plant, and supernatants. The lower bound takes every unquantified co-product at its ceiling |
+
+So **roughly half** the feed protein leaves as quantified product and **most of the remainder is
+loss, not unmeasured co-product** — the unquantified co-products can account for at most about
+3 kg of the ~31 kg gap, and that ceiling assumes a 100 % recovery they certainly do not achieve.
+Reading the whole gap as waste would be as wrong as reading it as product: the split between the
+two is itself **OPEN** and plant-specific. That line is the engineering character of this process,
+and it is why yield improvement, not throughput, drives the industry's investment (7).
 
 ### The ethanol and the process volume
 
@@ -159,8 +193,8 @@ investment (7).
 | Recovery | continuous distillation, 96 wt % distillate, about 1 wt % ethanol in the bottoms, reflux ratio 4.34, 23 ideal stages | modelled, not measured (5) |
 | **Net ethanol make-up** | **OPEN** | see below |
 
-The one published per-litre ethanol-consumption statement, (7), reports a reduction "from ca.
-2,000 litres of ethanol per litre of plasma to ca. 1,200 litres". **As printed the unit is wrong
+The one published per-litre ethanol-consumption statement, (7), reports a reduction from about
+2,000 to about 1,200 litres of ethanol per litre of plasma. **As printed the unit is wrong
 by three orders of magnitude** — the paired process-volume ratios in the same sentence imply about
 2.0 and 1.2 L of ethanol per litre of plasma. We do not use the figure. The underlying primary
 (Kistler and Nitschmann 1962) is paywalled and was not read. The simulation study (5) reports a
@@ -240,8 +274,8 @@ raises about product requirements defining the outlet.
 The streams leaving as waste are the ethanol-bearing supernatants and the distillation bottoms at
 about 1 wt % ethanol (5), the pastes with no product (in the modelled Finnish case, Fraction I and
 Fraction IV are both discarded (5)), spent filter aid, resin and membrane change-outs, and CIP
-effluent. "Treatment of waste, particularly ethanol and proteins, should be considered" (1); at
-one fractionator's site, alcoholic waste water accounts for almost 83 % of hazardous waste (13).
+effluent. Waste treatment, and the ethanol and protein load in particular, is something the
+process has to account for (1); at one fractionator's site, alcoholic waste water accounts for almost 83 % of hazardous waste (13).
 Under [ADR 0054](../adr/0054-wastes-link-by-their-route-to-treatment-or-recovery.md) each of these
 links by the route its dataset states first; the routes are **OPEN**.
 
@@ -255,7 +289,7 @@ links by the route its dataset states first; the routes are **OPEN**.
 | Caustic for pH adjustment | `processes/chlor-alkali-1`, as `monoclonal-antibody-1` books it. The modelled case adjusts pH with sodium hydroxide at several points (5). |
 | Process water | `processes/demineralised-water-1`; WFI and clean steam are a known understatement when booked as deionised water (`monoclonal-antibody-1` records this). |
 | Effluent | `utility-wwtp` only after the ethanol and protein load is established; the alcoholic fraction is likely a hazardous-waste route, not a sewer. |
-| Chromatography, virus filtration, UF/DF | `processes/monoclonal-antibody-1` already models ion exchange, low-pH virus inactivation, 20 nm virus filtration and 30 kDa UF/DF with buffer recipes, resin and membrane consumables and their disposal. **Reuse those blocks.** Its scale is the comparison point: 3,082 kg of water for injection per kg of antibody, 2,615 kg of it as chromatography buffers. Plasma fractionation makes 25 kg of albumin where that plant makes 2 kg of antibody a batch, so the buffer and WFI demand per batch is the question a later entry must answer, not the demand per kg. |
+| Chromatography, virus filtration, UF/DF | `processes/monoclonal-antibody-1` already models ion exchange, low-pH virus inactivation, 20 nm virus filtration and 30 kDa UF/DF with buffer recipes, resin and membrane consumables and their disposal. **Reuse those blocks.** Its scale is the comparison point: 3,082 kg of water for injection per kg of antibody, 2,615 kg of it as chromatography buffers. Plasma fractionation makes 25 kg of albumin where that plant makes 2 kg of antibody a batch, so the buffer and WFI demand per batch is the question a later entry must answer, not the demand per kg. **Buffer consumption per functional unit — per 1,000 L of plasma — is OPEN**: nothing read here reports it, and the antibody plant's per-kg figures cannot be carried across, because the buffer volume follows the column volumes and the number of cycles, not the mass of product. |
 | Medium, CIP and SIP | [#1460](1460-bioprocess-medium-cip-sip.md) scopes the cleaning and sterilisation service. There is no medium here — the feed is a purchased biological — but the CIP/SIP side applies in full. |
 | Downstream siblings | [#1611](1611-vaccine-manufacture.md) cites this candidate and shares the chromatography, virus-inactivation and sterile-filtration operations; [#1613](1613-recombinant-protein-microbial.md) shares the chromatographic train on a recombinant feed. |
 | Formulation and virus-inactivation reagents | **Not in `chemicals/chemicals.yaml`:** sodium caprylate (albumin, with pasteurisation at 60 °C for 10 h (7)), N-acetyl-DL-tryptophan, tri-n-butyl phosphate for solvent/detergent treatment, and the filter aids. `glycine`, `sodium-chloride`, `sucrose`, `polysorbate-80` and `tromethamine` already exist. Adding the missing four is a prerequisite for a Tier-1 entry. |
@@ -272,9 +306,21 @@ biopharmaceutical entry after `monoclonal-antibody-1`.
   load, cold-room air handling, WFI and purified-water consumption per batch, clean steam, and the
   distillation's reboiler duty. Nothing sourced. Metered, not calculated.
 - **Ethanol-water enthalpy of mixing**, for the cold balance.
+- **Chromatography buffer consumption per functional unit**, with it the water for injection and
+  purified water that go into making the buffers, and the resin and membrane cycle lives that set
+  them. Unsourced for fractionation; not transferable from `monoclonal-antibody-1` per kg of
+  product.
+- **Density of plasma as fractionated**, without which the per-kilogramme yield literature (12)
+  and the per-litre literature (1, 8, 11) cannot be compared.
+- **The anticoagulant dilution factor** between undiluted plasma and plasma as received, which
+  sets whether the feed basis is about 60 or about 50 g/L of protein and moves every recovery
+  fraction in this brief by about 17 % relative.
+- **The split of the unaccounted protein** between genuine losses and side fractions that a given
+  plant sells, which the closure table above can only bound.
 - **Fibrinogen concentrate yield** per litre of plasma.
 - **Prices** of albumin and IgG per gram, without which the allocation rule of §2 step 3 cannot
-  even be evaluated. Then the curated allocation decision itself, which is a reviewer's.
+  even be evaluated. Then the curated allocation decision itself, which is a reviewer's: this
+  brief excludes no allocation basis, mass included.
 - **Which side fractions are products and which are waste at a given plant.** This changes the
   allocation and the waste inventory more than any process parameter does, and it is a commercial
   decision, not an engineering one.
@@ -298,7 +344,7 @@ biopharmaceutical entry after `monoclonal-antibody-1`.
 | (9) Curling J, *Fractionation in a nutshell*, 4th IPFA/EBA Symposium on Plasma Collection and Supply, Leuven, 11-12 February 2026 | Publicly posted presentation, no licence stated. Plant-scale facts only. |
 | (10) [Heveran et al., *Transfusion*, 2026](https://doi.org/10.1111/trf.70495) | Version of record CC BY 4.0. **Blood components only; fractionation out of scope.** Only the scope statement is used; no per-unit value is taken, because the full text was not retrievable and secondary reports of its numbers disagreed. |
 | (11) [Bocciardo et al., *Blood Transfus* 2007;5(2):85-92](https://doi.org/10.2450/2007.0033-06), Table I | Free to read, all rights reserved. Yield values cited as facts, table not reproduced. |
-| (12) [Calizzani et al., *Blood Transfus* 2013;11(Suppl 4):s118-31](https://doi.org/10.2450/2013.018s) | Free to read, all rights reserved. Yield values cited as facts. |
+| (12) [Calizzani et al., *Blood Transfus* 2013;11(Suppl 4):s118-31](https://doi.org/10.2450/2013.018s) | Free to read, all rights reserved. Yield values cited as facts. Its yields are **per kilogramme of plasma** and are not converted to a volume basis here. |
 | (13) Kedrion, *Sustainability Report 2023* | Corporate report, all rights reserved. Qualitative statements and the hazardous-waste share only; the absolute energy and water figures carry no plasma denominator and are not used. |
 | (14) [EMA, Guideline on plasma-derived medicinal products](https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-plasma-derived-medicinal-products_en.pdf), EMA/CHMP/BWP/706271/2010, §§5.4 and 6 | © European Medicines Agency 2011, reproduction authorised with acknowledgement. Sets requirements, specifies no values. |
 | Cohn EJ et al., *J Am Chem Soc* 1946;68(3):459-475, [doi:10.1021/ja01207a034](https://doi.org/10.1021/ja01207a034); Kistler P, Nitschmann H, *Vox Sang* 1962;7:414-24 | **Paywalled, not read.** Cited as the primaries a later entry must obtain for the ethanol balance. |
