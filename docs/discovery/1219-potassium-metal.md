@@ -154,24 +154,32 @@ separation; a single equilibrium reactor cannot reach 92 %.
 
 No metered energy use of a potassium plant was found. **Plant heat, electricity, nitrogen and
 cooling per tonne are OPEN.** The figures below are calculated minimum heats from [14], with no
-reflux, heat loss, furnace efficiency or heat recovery.
+reflux, heat loss, furnace efficiency or heat recovery. Heat released on cooling is therefore not
+subtracted from the heat input.
 
-| Step at complete conversion | Enthalpy change, kJ/mol | MJ/kg K |
+| Heat input at complete conversion | Enthalpy change, kJ/mol | MJ/kg K |
 | --- | --- | ---: |
 | KCl from solid at 25 °C to melt at 882 °C | −359.35 + 436.49 = 77.14 | 1.97 |
 | Sodium from solid at 25 °C to vapour at 882 °C | 125.31 | 3.20 |
 | Reaction at 882 °C | 8.26 | 0.21 |
-| Potassium vapour cooled to its boiling point, 756.5 °C [5, p. 40] | 104.21 − 106.82 = −2.61 | −0.07 |
-| **Gross minimum heat input** | **208.10** | **5.32** |
+| **Gross minimum heat input** | **210.71** | **5.39** |
 
-Each MJ/kg value is the kJ/mol value divided by 39.098; the total is rounded once. Most of the heat leaves again: 2.04 MJ/kg
-when potassium condenses (104.21 − 24.61 = 79.60 kJ/mol), 0.63 when the metal cools and solidifies
-(24.61), and 2.01 in the hot NaCl (−332.60 + 411.26 = 78.66). The balance is the 0.65 MJ/kg reaction
-enthalpy.
+| Heat released, not credited | Enthalpy change, kJ/mol | MJ/kg K |
+| --- | --- | ---: |
+| Potassium vapour cooled from 882 °C to its boiling point, 756.5 °C [5, p. 40] | 104.21 − 106.82 = −2.61 | −0.07 |
+| Potassium condensed at its boiling point | 24.61 − 104.21 = −79.60 | −2.04 |
+| Potassium cooled and solidified, to 25 °C | −24.61 | −0.63 |
+| NaCl melt cooled and solidified, to 25 °C | −411.26 + 332.60 = −78.66 | −2.01 |
+| **Total released** | **−185.48** | **−4.74** |
+
+Each MJ/kg value is the kJ/mol value divided by 39.098; the totals are rounded once. Check:
+210.71 − 185.48 = 25.23 kJ/mol, the reaction enthalpy at 25 °C. The rising potassium vapour could
+heat the melt inside the column, but how much of its heat is used that way is OPEN.
 
 For the screening case, heating the unreacted KCl and allowing for the 97 % recovery gives
-(5.32 + 0.0871 × 1.97) / 0.97 = **5.7 MJ/kg K**. Each unit of reflux at the column top adds about
-2.0 MJ/kg K. The reflux ratio for 0.2 wt% sodium is OPEN and probably decides the energy use.
+(210.71 + 0.0871 × 77.14) / 39.098 / 0.97 = **5.73 MJ/kg K**, also without heat recovery. Each unit
+of reflux at the column top adds about 2.0 MJ/kg K. The reflux ratio for 0.2 wt% sodium is OPEN and
+probably decides the energy use.
 
 Sodium manufacture is outside the boundary but dominates electricity. A patent quotes at least
 10 kWh/kg of sodium for the Downs cell [3, col. 1, l. 42–44], although its earlier passage prints
@@ -211,7 +219,7 @@ change it.
 | Sodium reduction of KCl | Supported [3, col. 1, l. 29–31], [4, col. 3, l. 1–6], [6] |
 | Charge heated to about 850 °C | Supported: 843–882 °C [4, col. 3, l. 23–25 and 60–65] |
 | Complete conversion and no loss: 1.9332 kg potash, 0.588 kg Na | Contradicted for conversion: the patent's slag still holds 5–10 % KCl [4, col. 4, l. 7–11]. The screening case gives 2.17 kg potash (+12 %) and 0.608 kg Na (+3 %). The sodium increase and about 3 points of the potash increase come from the ASSUMED 97 % |
-| 15 MJ/kg furnace heat | Left open. It is 2.6 times the 5.7 MJ/kg minimum, so it is not impossible, but no plant figure confirms it |
+| 15 MJ/kg furnace heat | Left open. It is 2.6 times the 5.73 MJ/kg calculated minimum without heat recovery, so it is not impossible, but no plant figure confirms it |
 | 10 kWh/kg sodium | Order of magnitude supported, second-hand [3, col. 1, l. 41–44] |
 | No credit for slag NaCl or chlorine | Left open: no outlet confirmed |
 
