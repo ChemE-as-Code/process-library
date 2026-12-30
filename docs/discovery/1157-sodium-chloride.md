@@ -15,8 +15,9 @@ What the evidence supports:
   remainder, so our sodium line follows from charge balance and is no independent test. The water line is also our
   calculation: **2.86 t evaporated per tonne**, against 3.1 t in a Dutch study and 2.75–2.77 t in a second patent.
 - **Energy: about 0.84 t of steam and 71 kWh per tonne** [1, Figure 1, p. 15]. The study's own heat figure is 18% lower than this steam implies.
-- **The library's large salt users do not buy this product today.** `chlor-alkali-1` takes rock salt and `soda-ash-1` takes brine. The entry pays
-  off fully only if brine supply is a separate module.
+- **The library's large salt users do not buy this product today.** `chlor-alkali-1` takes rock salt and `soda-ash-1` takes brine. Supplying
+  brine to `soda-ash-1` needs a purification that runs without the evaporator. We have **no balance for that**: the patent's purification uses
+  returned mother liquor. See [below](#purified-brine-as-a-product-not-shown).
 - **Quick win:** two assumed electricity figures in the library can be replaced with sourced ones. See [below](#a-quick-win-in-the-background-data).
 
 Numbers in brackets point to the [source register](#source-register); "4:52" means column 4, line 52 of a patent. *Calculated* values come from
@@ -89,7 +90,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
    calcium as gypsum [2, 4:57–68].
 3. **Evaporation** in four effects at about 120, 95, 70 and 50 °C [1, p. 34].
 4. **Centrifuging** to 2.5% moisture [1, p. 12].
-5. **Mother liquor:** most returns to purification, and a small purge leaves [2, 5:9–15].
+5. **Mother liquor:** 94% by volume returns to purification, and a small purge leaves [2, 4:56–62 and 5:9–15].
 
 **Entering:** rock salt in the ground, water, lime, soda ash, carbon dioxide, steam, electricity, cooling water.
 
@@ -97,7 +98,29 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 
 **Outside:** raising steam, drilling wells, drying and packing, making the reagents, treating the purge, closing caverns.
 
-**Build it as two modules.** Steps 1 and 2 make a purified brine that `soda-ash-1` can use directly. Steps 3 to 5 make solid salt.
+**Build solid salt first, as one linked system.** Steps 2 to 5 form a loop, because the mother liquor of step 5 goes back to step 2. Purified brine for
+`soda-ash-1` is a possible second product, but steps 1 and 2 of this balance cannot simply be cut off to make it.
+
+### Purified brine as a product: not shown
+
+**The patent's purification depends on the evaporator.** For 1,000 kg of salt, 1.814 m³ of mother liquor returns to it [2, 4:56–62]. That liquor brings
+880 mol of sulfate, 85% of all sulfate entering the vessel, and 35% of the chloride in the purified brine. The sulfate helps to remove calcium as gypsum.
+
+| | Purified brine in the patent, with recycle | Raw brine alone, softened with lime and soda ash |
+|---|---:|---:|
+| Status | Ions from the patent [2, 4:68–5:5]; mass *calculated* | **ASSUMED** scheme, ideal; *calculated* |
+| NaCl | 24.7 wt% | 25.5 wt% |
+| Sodium sulfate | 2.1 wt% | 0.55 wt% |
+| Potassium chloride | 0.8 wt% | Not removed; about 0.07 wt% |
+| Soda ash per tonne of salt | 2.3 kg | 13.2 kg |
+
+- **Neither column reaches the 26 wt% NaCl that `soda-ash-1` assumes.** That value is an assumption there too (its D-003), not a measured supply.
+- **What 26 wt% would take:** from the right-hand column, removing about 76 kg of water or dissolving about 27 kg more salt, per 1,000 kg of vacuum salt in the
+  main balance. A stronger raw brine would also do it. None of these is in our balance.
+- **The right-hand column is a scoping estimate, not a design.** It assumes that lime removes all magnesium and soda ash all calcium, without excess reagent, gypsum or
+  brine lost with the sludge.
+- **OPEN:** a sourced standalone purification, its outlet strength, and the sulfate and calcium limits of the soda ash plant.
+- **Drawing brine from the loop** instead would carry its sulfate and potassium out, and would change the reagents, purge and evaporation given below.
 
 ## Mass balance
 
@@ -114,6 +137,8 @@ Hengelo, but **the patent names no plant**.
 | | | Purge liquor, 0.108 m³ | 134.42 |
 | | | **Water evaporated, by difference** | **2,859.12** |
 | **Total** | **4,046.16** | **Total** | **4,046.15** |
+
+**The table is for the whole loop.** The returned mother liquor, 1.814 m³ or about 2,258 kg, stays inside and is not shown. The reagents and sludge hold only with this recycle.
 
 The decimals are for checking the sums, not a claim of accuracy. The last digit differs by rounding.
 
@@ -246,7 +271,7 @@ For the whole works this is 67 kt/a of dry sludge. Dutch producers commonly put 
 | Entry | What it buys now | Per kg of its product | At its capacity | Relation |
 |---|---|---:|---:|---|
 | [`chlor-alkali-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/chlor-alkali-1/DESIGN.md) | **Rock salt**, 98.8% NaCl | 1.71 kg per kg Cl₂ | 171 kt/a | Could switch. Its D-003 names vacuum salt as an open alternative that makes primary brine treatment optional |
-| [`soda-ash-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/soda-ash-1/DESIGN.md) | **Purified brine**, 26 wt% | 5.78 kg brine, 1.50 kg NaCl | 1.93 Mt/a of brine | **Needs steps 1 and 2 only.** Drying salt for it would waste the steam |
+| [`soda-ash-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/soda-ash-1/DESIGN.md) | **Purified brine**, 26 wt% | 5.78 kg brine, 1.50 kg NaCl | 1.93 Mt/a of brine | **Possible brine customer, not shown.** It needs a [standalone purification](#purified-brine-as-a-product-not-shown) and a check of the 26 wt%. Making solid salt for it would waste the steam |
 | [`sodium-chlorate-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/sodium-chlorate-1/DESIGN.md) | Vacuum or rock salt, modelled as pure NaCl | 0.550 kg | 28 kt/a | Direct customer |
 | [`copper-i-chloride-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/copper-i-chloride-1/DESIGN.md) | **Vacuum salt**; its manifest says no library process makes it | 2.55 kg | 0.8 kt/a | Direct customer |
 | [`water-softening-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/water-softening-1/DESIGN.md) | Dry salt | 0.72 g per kg of water | Small | Dried variant |
@@ -290,10 +315,14 @@ The first figure is old and has no fuel in it. The second depends on depth and p
 8. **Phase equilibrium** of NaCl, Na₂SO₄ and KCl up to 120 °C, with boiling-point rise. Check first what `cheme` supports.
 9. **Rock salt:** mine recovery, fuel and recent electricity. **Solar salt:** pond area, pumping, harvest and washing energy.
 
+10. **Standalone brine purification** without returned mother liquor: scheme, reagents, sludge and remaining calcium, magnesium and sulfate, from a source.
+11. **The 26 wt% NaCl outlet** that `soda-ash-1` assumes: check it against a measured purified brine. The patent's brine has 24.7 wt% (*calculated*), so
+    a concentration or resaturation step may be needed.
+
 ## Next step and priority
 
-**Next bounded deliverable: a two-module block balance** (purified brine; vacuum salt) with four-effect and recompression cases. It must reproduce the ion table above, close the water loop to the
-wells and give steam within 0.7–1.4 t/t.
+**Next bounded deliverable: a block balance of the vacuum-salt loop,** with the mother-liquor recycle explicit and with four-effect and recompression cases. It must reproduce the
+ion table above, close the water loop to the wells and give steam within 0.7–1.4 t/t. A separate brine module for `soda-ash-1` waits for open points 10 and 11.
 
 **Priority: keep P3.** Salt is a basic feedstock, and this entry would replace a background estimate. But the main users already run on rock salt or brine. Raise it if `chlor-alkali-1` is to be
 compared on salt type. The background data fix does not have to wait for it.
@@ -327,6 +356,14 @@ print("brine", brine, rho, water, 100 * salts["NaCl"] / brine, "wt% Ca, SO4, Mg"
       [n * a / 10 / brine for n, a in ((Ca, mw(dict(Ca=1))), (SO4, mw(dict(S=1, O=4))), (Mg, mw(dict(Mg=1))))])
 print("reagents", reagents, "sludge", sludge, sum(sludge), "purge", purge, "evaporated", evap, "loss", 565 / Cl)
 Na = 17094 + .6 - 3.4                             # sodium in the salt by charge balance; 17,094 mol is all its chloride
+back = liquor(1.814, dict(NaCl=9490 - 621.5, Na2SO4=879.8, KCl=621.5, Na2CO3=17.1, NaOH=12.2, NaBr=9.8))    # returned mother liquor
+pure = brine + back[0] + sum(reagents) - sum(sludge)
+print("recycle kg", back[0], "volume, SO4, Cl shares", 1.814 / (1.814 + .108), 879.8 / (879.8 + SO4), 9490 / 27149, "purified brine kg", pure,
+      "wt% NaCl, Na2SO4, KCl", [100 * n * M[k] / pure for n, k in ((27149 - 661.9, "NaCl"), (932.2, "Na2SO4"), (661.9, "KCl"))])
+soda = (Ca + Mg) * M["Na2CO3"]                    # raw brine alone: lime for Mg, soda ash for all Ca, ideal
+alone, salt = brine + Mg * M["lime"] + soda - (Ca + Mg) * M["calcite"] - Mg * M["brucite"], (Cl - K) * M["NaCl"]
+print("alone: soda ash", soda, "brine kg", alone, "wt% NaCl, Na2SO4, KCl", [100 * x / alone for x in (salt, SO4 * M["Na2SO4"], K * M["KCl"])],
+      "to 26 wt%: water off, salt added", alone - salt / .26, (.26 * alone - salt) / .74)
 print("salt: NaCl, unidentified kg", (Na - .6) * M["NaCl"], 1000 - (Na - .6) * M["NaCl"] - 3.4 * M["KCl"] - .6 * M["NaBr"])
 print("OH in - out", 2 * 73.5 - 2 * 8.4 - 2 * 64.7 - .7)
 print("Na in, out", Cl + 2 * SO4 + Br - 2 * Ca - 2 * Mg - K + 2 * 21.8, Na + 565 + 2 * 52.4 + 2 * 1.0 + .7 + .6 - 37.0)
