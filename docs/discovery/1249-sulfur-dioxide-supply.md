@@ -104,7 +104,7 @@ Our concept therefore combines the split of the commissioned plant with the cond
 
 **Basis:**
 
-- Atomic masses in g/mol: S 32.06, O 15.999, H 1.008, N 14.007 [6]. So SO₂ is 64.058 and H₂SO₄ is 98.072.
+- Atomic masses in g/mol: S 32.065, O 15.9994, H 1.00794, N 14.0067 [6]. So SO₂ is 64.0638 and H₂SO₄ is 98.0785. The amounts below are calculated with these unrounded values.
 - Acid: 362 / 90 = 4.0222 t per tonne of SO₂, counted as 100% H₂SO₄ [1, Table II].
 - 99.7% of the SO₂ entering the converter becomes acid [1, Table II]. The other 0.3% is taken to leave in the tail gas (ASSUMED).
 - Steam: 26.3 t/h × 24 h/d / 90 t/d = 7.013 t per tonne of SO₂ [1, Table II]. All of it is exported, and the feedwater has the same mass (ASSUMED). Blowdown and steam used inside the plant, for example to deaerate the feedwater, are **OPEN**.
@@ -113,41 +113,41 @@ Our concept therefore combines the split of the commissioned plant with the cond
 - No SO₂ is lost from storage: displaced vapour returns to the process (ASSUMED).
 
 ```text
-SO2 as liquid      1000 / 64.058                 = 15.611 kmol
-Acid               4022.2 / 98.072               = 41.013 kmol
-SO2 to converter   41.013 / 0.997                = 41.136 kmol
-Sulfur burned      15.611 + 41.136               = 56.747 kmol = 1819.3 kg
-Dry air            56.747 / 0.13                 = 436.52 kmol
+SO2 as liquid      1000 / 64.0638                = 15.609 kmol
+Acid               4022.2 / 98.0785              = 41.010 kmol
+SO2 to converter   41.010 / 0.997                = 41.134 kmol
+Sulfur burned      15.609 + 41.134               = 56.743 kmol = 1819.5 kg
+Dry air            56.743 / 0.13                 = 436.49 kmol
 ```
 
 ### Whole plant
 
 | kg per tonne of liquid SO₂ | In | Out |
 | --- | ---: | ---: |
-| Sulfur | 1,819.3 | |
-| Oxygen in air | 2,926.2 | |
-| Nitrogen in air | 9,666.7 | |
+| Sulfur | 1,819.5 | |
+| Oxygen in air | 2,926.1 | |
+| Nitrogen in air | 9,665.8 | |
 | Moisture in air, removed in drying | 150.4 | |
-| Process water, *by difference* | 649.7 | |
+| Process water, *by difference* | 649.6 | |
 | **Liquid SO₂** | | **1,000.0** |
 | Sulfuric acid, as 100% H₂SO₄ | | 4,022.2 |
 | Water in the 98.5% acid | | 61.3 |
-| Tail gas: nitrogen | | 9,666.7 |
-| Tail gas: oxygen, *by difference* | | 454.3 |
+| Tail gas: nitrogen | | 9,665.8 |
+| Tail gas: oxygen, *by difference* | | 454.2 |
 | Tail gas: SO₂ not converted, *theoretical* | | 7.9 |
-| **Subtotal, process streams** | **15,212.3** | **15,212.3** |
+| **Subtotal, process streams** | **15,211.4** | **15,211.4** |
 | Boiler feedwater | 7,013.3 | |
 | Steam exported, 25 bar gauge and 250 °C | | 7,013.3 |
-| **Total, whole plant** | **22,225.6** | **22,225.6** |
+| **Total, whole plant** | **22,224.7** | **22,224.7** |
 
-The boiler water never mixes with the process streams. It adds 784.8 kg of hydrogen and 6,228.5 kg of oxygen to each side. The element check below covers the process streams only.
+The boiler water never mixes with the process streams. It adds 784.8 kg of hydrogen and 6,228.6 kg of oxygen to each side. The element check below covers the process streams only.
 
 | Element in process streams, kg | In | Out | Residual |
 | --- | ---: | ---: | ---: |
-| Sulfur | 1,819.32 | 1,819.32 | 0.00 |
-| Oxygen | 3,636.79 | 3,636.79 | 0.00 |
-| Hydrogen | 89.54 | 89.54 | 0.00 |
-| Nitrogen | 9,666.70 | 9,666.70 | 0.00 |
+| Sulfur | 1,819.47 | 1,819.47 | 0.00 |
+| Oxygen | 3,636.62 | 3,636.62 | 0.00 |
+| Hydrogen | 89.53 | 89.53 | 0.00 |
+| Nitrogen | 9,665.79 | 9,665.79 | 0.00 |
 
 **The total residual is 0.0 kg.** This shows that the arithmetic is consistent. It does not test the assumptions, because process water and oxygen close by difference and the feedwater is set equal to the steam.
 
@@ -159,14 +159,14 @@ Condensing from 13% to 4% SO₂ takes (0.13 − 0.04) / (1 − 0.04) = 0.09375 m
 | --- | ---: | ---: | ---: |
 | SO₂ | 1,386.7 | 1,000.0 | 386.7 |
 | Oxygen | 423.6 | – | 423.6 |
-| Nitrogen | 3,687.5 | – | 3,687.5 |
-| **Total** | **5,497.8** | **1,000.0** | **4,497.8** |
+| Nitrogen | 3,687.1 | – | 3,687.1 |
+| **Total** | **5,497.3** | **1,000.0** | **4,497.3** |
 
-The residual is 0.0 kg. The liquid is treated as pure SO₂. Dissolved gases, traces of SO₃ and the acid they form are **OPEN**.
+The residual is 0.0 kg. Rounded lines may differ from the totals by 0.1 kg. The liquid is treated as pure SO₂. Dissolved gases, traces of SO₃ and the acid they form are **OPEN**.
 
 ### Checks
 
-- **Sulfur use.** The plant can also make 500 t/d of acid and no SO₂ [1, Table II]. That needs 163.9 t/d of sulfur, against 163.7 t/d with SO₂ production (*calculated*). The furnace load is therefore the same, and **each tonne of liquid SO₂ replaces 1.53 t of acid**.
+- **Sulfur use.** The plant can also make 500 t/d of acid and no SO₂ [1, Table II]. That needs 164.0 t/d of sulfur, against 163.8 t/d with SO₂ production (*calculated*). The furnace load is therefore the same, and **each tonne of liquid SO₂ replaces 1.53 t of acid**.
 - **Condenser.** Pure SO₂ has a vapour pressure of 3.95 kPa at −65 °C [4]. At the ASSUMED 0.3 bar gauge this leaves at least 3.0% SO₂ in the gas. At atmospheric pressure (101.3 kPa), as in the commissioned plant, it leaves at least 3.9%. The 4% used by the paper is therefore possible in both cases, but with almost no margin at atmospheric pressure.
 
 ## Heat
@@ -262,7 +262,7 @@ All sources were read on 30 December 2026. Facts are restated in our own words a
 3. US Environmental Protection Agency, [*Sulfur Dioxide Supply Chain Profile*](https://www.epa.gov/system/files/documents/2023-03/Sulfur%20Dioxide%20Supply%20Chain%20Profile.pdf), EPA 817-F-22-051, December 2022. US government work. The capacity is the operator's own figure. The operator, INEOS Calabrian, has since been [sold to Ecovyst](https://www.ineos.com/news/shared-news/ineos-enterprises-completes-sale-of-ineos-calabrian-to-ecovyst/) (company news, used only for this fact).
 4. I. Bell and contributors, [CoolProp](https://github.com/CoolProp/CoolProp): vapour pressures of SO₂ and water, and steam enthalpies. MIT licence.
 5. [Cantera](https://cantera.org), file `nasa_gas.yaml`: gas enthalpies from NASA polynomials. BSD 3-clause licence. Heat of liquid sulfur at 140 °C: about 5 MJ/kmol above solid sulfur at 25 °C, ASSUMED, used only for the furnace temperature.
-6. IUPAC Commission on Isotopic Abundances and Atomic Weights, [*Abridged standard atomic weights*](https://ciaaw.org/abridged-atomic-weights.htm), rows H, N, O and S. No open licence is stated, so only these four facts are used. The openly licensed (MIT) table in [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 gives H 1.00794, N 14.0067, O 15.9994 and S 32.065, which agrees within 0.02%.
+6. C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) version 1.5.2, file [`chemicals/elements.py`](https://github.com/CalebBell/chemicals/blob/v1.5.2/chemicals/elements.py): atomic masses of H, N, O and S, used exactly as given there. [MIT licence](https://pypi.org/project/chemicals/1.5.2/).
 
 **Could not be read:** the European reference document on non-ferrous metals, because its site returned an outage page, and a Boliden product sheet on smelter SO₂ (not found at its address). European smelter production is therefore **OPEN**.
 
