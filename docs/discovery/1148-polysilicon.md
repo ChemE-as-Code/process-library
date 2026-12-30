@@ -2,7 +2,7 @@
 
 **Discovery brief for [#1148](https://github.com/ChemE-as-Code/process-library/issues/1148)** (trackers [#306](https://github.com/ChemE-as-Code/process-library/issues/306) and [#174](https://github.com/ChemE-as-Code/process-library/issues/174)). Unreviewed. No process ID is reserved, maturity is not assessed and no design is approved.
 
-**Recommendation.** Model solar-grade polysilicon rods from metallurgical silicon, with all silicon tetrachloride returned to trichlorosilane by hydrochlorination inside the plant. The balance below takes **1.16 kg of metallurgical silicon, 0.35 kg of dry HCl and 0.06 kg of hydrogen per kg of polysilicon**. Electricity is the dominant burden: at most **40 kWh/kg in the deposition reactors and 53 kWh/kg for the whole plant**, the 2024 Chinese limits for new plants [5].
+**Recommendation.** Model solar-grade polysilicon rods from metallurgical silicon, with all silicon tetrachloride returned to trichlorosilane by hydrochlorination inside the plant. The balance below takes **1.16 kg of metallurgical silicon, 0.35 kg of dry HCl, 0.06 kg of hydrogen and 0.36 kg of NaOH for the vent scrubber per kg of polysilicon**. Electricity is the dominant burden: at most **40 kWh/kg in the deposition reactors and 53 kWh/kg for the whole plant**, the 2024 Chinese limits for new plants [5].
 
 How to read the numbers: [n] points to the source register. **ASSUMED** is our choice. *Calculated* follows from the inputs shown. **OPEN** means no usable source was found. TCS is trichlorosilane (SiHCl3), STC is silicon tetrachloride (SiCl4).
 
@@ -22,7 +22,7 @@ How to read the numbers: [n] points to the source register. **ASSUMED** is our c
 
 **Inside:** hydrochlorination, dust and metal chloride removal, distillation, deposition, off-gas recovery, all recycles, rod crushing, and the scrubber for chlorosilane vents.
 
-**Outside:** production of silicon, HCl and hydrogen; treatment of the solid residue and scrubber liquor; etching; crystal growth and wafers. OCI describes etching for its plants [6]; its acid use and product loss are **OPEN**, and it belongs in the electronic variant at the latest.
+**Outside:** production of silicon, HCl, hydrogen and caustic soda; treatment of the solid residue and of the scrubber liquor, which crosses the boundary with its salt and silica; etching; crystal growth and wafers. OCI describes etching for its plants [6]; its acid use and product loss are **OPEN**, and it belongs in the electronic variant at the latest.
 
 ## Route choice
 
@@ -58,9 +58,9 @@ We checked it against the elements (*calculated*, kg per kg of product):
 | Section | Silicon, in − out | Chlorine, in − out |
 | --- | ---: | ---: |
 | Deposition: 41.00 TCS in; 1.00 Si, 27.44 TCS, 11.00 STC and 1.51 HCl out | −0.01 | 0.00 |
-| Whole plant: 1.06 Si and 0.58 STC in; 1.07 Si and 0.41 TCS out | 0.00 | **+0.16** |
+| Whole plant up to the scrubber inlet: 1.06 Si and 0.58 STC in; 1.07 Si and 0.41 TCS out | 0.00 | **+0.16** |
 
-Deposition closes, so we use its split. In the whole plant **0.16 kg of chlorine**, a third of the chlorine make-up, has no outlet in the figure. This is the open residual, tested as a case below.
+Deposition closes, so we use its split. In the whole-plant row **0.16 kg of chlorine**, a third of the chlorine make-up, has no outlet in the figure. This is the open residual, tested as a case below.
 
 ### Our balance
 
@@ -72,26 +72,47 @@ Two reactions describe deposition: SiHCl3 + H2 → Si + 3 HCl, and SiHCl3 + HCl 
 
 Inputs taken from [1], Fig. 6, p. 70: silicon dust lost 0.07 kg, TCS lost to the scrubber 0.41 kg, hydrogen lost 0.07 kg. Make-up chlorine enters as dry HCl instead of the paper's STC (**ASSUMED**). All iron, aluminium and calcium leave as FeCl3, AlCl3 and CaCl2, which is the upper bound for their chlorine (**ASSUMED**).
 
+**Overall balance over the battery limits, scrubber included** (*calculated*). The 0.41 kg of TCS sent to the scrubber is an internal stream, so it does not appear here.
+
 | kg per kg of polysilicon | In | Out |
 | --- | ---: | ---: |
 | Metallurgical silicon | 1.1635 | |
 | Hydrogen chloride, dry, make-up | 0.3525 | |
 | Hydrogen, make-up | 0.0633 | |
+| Sodium hydroxide, as 100% NaOH | 0.3632 | |
 | Polysilicon | | 1.0000 |
 | Silicon dust, unreacted | | 0.0700 |
 | Metal chlorides | | 0.0293 |
-| TCS to the scrubber | | 0.4100 |
-| Hydrogen losses | | 0.0700 |
-| **Total** | **1.5793** | **1.5793** |
+| Sodium chloride, in scrubber liquor | | 0.5307 |
+| Silica, in scrubber liquor | | 0.1819 |
+| Water formed in the scrubber | | 0.0545 |
+| Hydrogen: 0.0700 process losses + 0.0061 from the scrubber | | 0.0761 |
+| **Total** | **1.9425** | **1.9425** |
 
 | Element, kg | In | Out |
+| --- | ---: | --- |
+| Silicon | 1.1550 | 1.0000 product + 0.0700 dust + 0.0850 silica |
+| Chlorine | 0.3428 | 0.3219 sodium chloride + 0.0208 metal chlorides |
+| Hydrogen | 0.0822: 0.0633 make-up + 0.0097 in HCl + 0.0092 in NaOH | 0.0761 hydrogen gas + 0.0061 in water |
+| Sodium | 0.2088 | 0.2088 sodium chloride |
+| Oxygen | 0.1453 | 0.0969 silica + 0.0484 water |
+| Iron, aluminium, calcium | 0.0085 | 0.0085 metal chlorides |
+
+**The scrubber on its own** (SiHCl3 + 3 NaOH → SiO2 + 3 NaCl + H2 + H2O, assumed complete and with silica as the only silicon product, **ASSUMED**):
+
+| kg per kg of polysilicon | In | Out |
 | --- | ---: | ---: |
-| Silicon | 1.1550 | 1.0000 product + 0.0700 dust + 0.0850 vent |
-| Chlorine | 0.3428 | 0.3219 vent + 0.0208 metal chlorides |
+| TCS in the vent gas | 0.4100 | |
+| Sodium hydroxide | 0.3632 | |
+| Sodium chloride | | 0.5307 |
+| Silica | | 0.1819 |
+| Water formed | | 0.0545 |
+| Hydrogen | | 0.0061 |
+| **Total** | **0.7732** | **0.7732** |
 
-Both close **by construction**, because silicon and HCl make-up are found by difference. This is not evidence that a plant performs this way. Crushing loss, slim-rod preparation and the liquid lost with the slurry are not counted and are **OPEN**.
+The paper's own caustic figure is 0.36 kg ([1], Table 1, p. 76). The water that carries the caustic and any caustic in excess enter and leave with the liquor. They would add equally to both sides, and their amounts are **OPEN**.
 
-**Scrubber**, for the 0.41 kg of TCS (SiHCl3 + 3 NaOH → SiO2 + 3 NaCl + H2 + H2O): 0.363 kg of NaOH gives 0.531 kg of NaCl, 0.182 kg of silica, 0.006 kg of hydrogen and 0.055 kg of water. The paper's own caustic figure is 0.36 kg ([1], Table 1, p. 76). Water and excess caustic are **OPEN**.
+Differences of 0.0001 in the element table are rounding. The balances close **by construction**: silicon, HCl and hydrogen make-up are found by difference, and NaOH follows from the reaction. This is not evidence that a plant performs this way. Crushing loss, slim-rod preparation, the liquid lost with the slurry and the inert nitrogen are not counted and are **OPEN**.
 
 ### Recycles
 
@@ -112,21 +133,21 @@ These flows, not the feeds, set the size of the plant.
 
 Each row changes one input and solves the whole balance again (*calculated*). All changed inputs are **ASSUMED** unless a source is given.
 
-| Case | Silicon feed | HCl make-up | Hydrogen make-up | TCS to deposition | STC to hydro-chlorination |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Reference** | **1.164** | **0.353** | **0.063** | **41.0** | **49.2** |
-| Unplaced chlorine of [1] also lost, as 0.167 kg HCl | 1.164 | 0.520 | 0.063 | 41.0 | 49.2 |
-| Vent loss halved to 0.205 kg TCS | 1.121 | 0.186 | 0.066 | 41.0 | 48.6 |
-| Vent loss doubled to 0.82 kg TCS | 1.249 | 0.685 | 0.057 | 41.0 | 50.3 |
-| Silicon dust halved to 0.035 kg | 1.128 | 0.352 | 0.063 | 41.0 | 49.2 |
-| STC formed 14 kg ([3], p. 33) | 1.164 | 0.353 | 0.063 | 41.0 | 58.7 |
-| Single-pass yield 10% ([1], p. 58) | 1.164 | 0.353 | 0.063 | 48.2 | 49.2 |
-| Single-pass yield 20% ([1], p. 58) | 1.164 | 0.353 | 0.063 | 24.1 | 49.2 |
-| Hydrochlorination gives 23.9 mol% TCS, as in [1], Fig. 6 | 1.164 | 0.353 | 0.063 | 41.0 | 66.9 |
-| 1 kg of STC sold | 1.330 | 1.214 | 0.040 | 41.0 | 48.2 |
-| Make-up as 0.409 kg STC instead of HCl | 1.095 | 0 | 0.073 | 41.0 | 49.6 |
+| Case | Silicon feed | HCl make-up | NaOH | Hydrogen make-up | TCS to deposition | STC to hydro-chlorination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Reference** | **1.164** | **0.353** | **0.363** | **0.063** | **41.0** | **49.2** |
+| Unplaced chlorine of [1] also lost, as 0.167 kg HCl to the scrubber | 1.164 | 0.520 | 0.546 | 0.063 | 41.0 | 49.2 |
+| Vent loss halved to 0.205 kg TCS | 1.121 | 0.186 | 0.182 | 0.066 | 41.0 | 48.6 |
+| Vent loss doubled to 0.82 kg TCS | 1.249 | 0.685 | 0.726 | 0.057 | 41.0 | 50.3 |
+| Silicon dust halved to 0.035 kg | 1.128 | 0.352 | 0.363 | 0.063 | 41.0 | 49.2 |
+| STC formed 14 kg ([3], p. 33) | 1.164 | 0.353 | 0.363 | 0.063 | 41.0 | 58.7 |
+| Single-pass yield 10% ([1], p. 58) | 1.164 | 0.353 | 0.363 | 0.063 | 48.2 | 49.2 |
+| Single-pass yield 20% ([1], p. 58) | 1.164 | 0.353 | 0.363 | 0.063 | 24.1 | 49.2 |
+| Hydrochlorination gives 23.9 mol% TCS, as in [1], Fig. 6 | 1.164 | 0.353 | 0.363 | 0.063 | 41.0 | 66.9 |
+| 1 kg of STC sold | 1.330 | 1.214 | 0.363 | 0.040 | 41.0 | 48.2 |
+| Make-up as 0.409 kg STC instead of HCl | 1.095 | 0 | 0.363 | 0.073 | 41.0 | 49.6 |
 
-Vent loss decides the reagent use. Yield and conversion decide the equipment size and the distillation duty.
+Vent loss decides the use of HCl and NaOH. Yield and conversion decide the equipment size and the distillation duty.
 
 **Outside check on chlorine.** The make-up is 0.27 mol of chlorine atoms per mol of product silicon. A closed-loop patent claims a range from about 2:1 down to 1:5 ([9], 10:10–20). Our value lies near the tight end. The patent deposits in a fluidised bed, so this is only an indication.
 
@@ -162,7 +183,8 @@ Four cautions:
 ## Water, waste and emissions
 
 - **Water.** OCI used 5,516,000 m³ in 2024 and discharges about 3,144 m³/d of industrial wastewater [6]. *Calculated* over capacity: 158 and 33 m³/t. Both cover the whole site with its chlor-alkali plants.
-- **Solids.** Silicon dust, metal chlorides and scrubber silica, 0.28 kg/kg in total before water (*calculated*). OCI sends alkaline sludge from wastewater treatment to its own landfill [6].
+- **Scrubber liquor.** It carries 0.53 kg of sodium chloride and 0.18 kg of silica per kg of product, the salt being 10.6 kt/a (*calculated*). Its treatment is outside the boundary.
+- **Solids.** Silicon dust, metal chlorides and the silica from that liquor, 0.28 kg/kg in total before water (*calculated*). OCI sends alkaline sludge from wastewater treatment to its own landfill [6].
 - **Direct process CO2.** None from the reactions above. Emissions follow the electricity and the silicon feed.
 - **Nitrogen, cooling and refrigeration.** All are needed inside the boundary; amounts are **OPEN**.
 
@@ -183,7 +205,7 @@ Flows are for 20,000 t/a (*calculated*). All fits are **unconfirmed**.
 | --- | --- | --- |
 | `silicon-metal-1` | Silicon feed | 2,909 kg/h, 97% of its 3,000 kg/h. Grinding is missing; boron and phosphorus are not specified |
 | `hydrogen-chloride-1` | HCl make-up, 881 kg/h | **Does not fit as it is**: its product is 33 wt% acid and this plant needs dry gas. Take the gas before its absorber, or add drying |
-| `chlor-alkali-1` | Chlorine for that HCl | 6.9 kt/a of chlorine, about 7% of its 100 kt/a |
+| `chlor-alkali-1` | Chlorine for that HCl; caustic soda for the scrubber | 6.9 kt/a of chlorine, about 7% of its 100 kt/a. NaOH 908 kg/h (7.3 kt/a, as 100%), about 6% of the 14,104 kg/h its cells make |
 | `hydrogen-1`, `hydrogen-pem-electrolysis-1` | Hydrogen make-up, 158 kg/h | Small against both; `hydrogen-pem-electrolysis-1` makes 2,071 kg/h. Purity limits for deposition are **OPEN** |
 | [Silicon tetrachloride, #1695](1695-silicon-tetrachloride.md) | Make-up instead of HCl, or outlet for surplus | 0.409 kg/kg as make-up. It leaves the hydrogenation step to #1148 |
 | [Monosilane, #1696](1696-monosilane-disilane.md) | Takes TCS, returns STC with boron and phosphorus bleeds | This plant must accept those impurities; limits **OPEN** |
@@ -227,7 +249,7 @@ Web sources were read on 2026-12-30. Only facts and numbers are used, in our own
 | [9] | [US 9,394,180 B2](https://patents.google.com/patent/US9394180B2/en), *Production of polycrystalline silicon in substantially closed-loop systems*, 2016 | As [4]. Make-up ratio only |
 | [10] | Bernreuter Research, *The accident at OCIM's polysilicon plant shouts for more safety*, [article](https://www.bernreuter.com/newsroom/polysilicon-news/article/the-accident-at-ocim-s-polysilicon-plant-shouts-for-more-safety/) | All rights reserved; facts of the accident only |
 | [11] | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130) and [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | US federal regulations, public domain |
-| [12] | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, `chemicals.elements.periodic_table` | MIT. Atomic masses for every calculation: Si 28.0855, H 1.00794, Cl 35.453 |
+| [12] | [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, `chemicals.elements.periodic_table` | MIT. Atomic masses for every calculation: Si 28.0855, H 1.00794, Cl 35.453, Na 22.98977, O 15.9994, Fe 55.845, Al 26.98154, Ca 40.078 |
 
 **Set aside, no values used**
 
