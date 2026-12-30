@@ -8,9 +8,11 @@
 
 Per tonne of contained n-propanol (*calculated*, [mass balance](#mass-balance)):
 
-- **Feeds: 970 kg of propionaldehyde and 34.4 kg of hydrogen.** The stoichiometric need is 966 kg and 33.5 kg.
-- **Reaction by-products are small: about 1 kg**, mostly propyl propionate. No ether was detected in the reference run.
-- **Water matters more than by-products.** It leaves as an azeotrope that carries about 2.5 kg of n-propanol per kg of water. In the reference case that is 21 kg of product to recover.
+- **Feeds: 972 kg of propionaldehyde and 34.5 kg of hydrogen.** The stoichiometric need is 966 kg and 33.5 kg.
+- **Conversion per pass 90.5%, selectivity 99.7%**, from a measured laboratory analysis on the selected catalyst. Unconverted aldehyde, 102 kg, returns to the reactor.
+- **Conversion and selectivity of the plant-size run are OPEN.** Its analysis does not report unconverted aldehyde.
+- **Reaction by-products are small: about 3 kg**, mainly propyl propionate. No ether was found.
+- **Water matters more than by-products.** It leaves as an azeotrope that carries about 2.5 kg of n-propanol per kg of water. With the water content of the plant-size run, that is 21 kg of product to recover.
 - **Heat released: 1.15 GJ**, all species as gases at 25 °C.
 - **Steam, power, catalyst life and purge composition are OPEN.**
 
@@ -24,7 +26,7 @@ Numbers in parentheses such as (1) point to the [source register](#source-regist
 | --- | --- | --- |
 | Other names | 1-Propanol, propan-1-ol | 2-Propanol, propan-2-ol |
 | CAS number | 71-23-8 | 67-63-0 |
-| Feed | Propionaldehyde, 99.9 wt% on a water-free basis in the reference run (1, p. 13, ll. 15–16), and hydrogen | C3 cut with 92 mol% propylene, and water (7) |
+| Feed | Propionaldehyde, 99.9 wt% on a water-free basis in the plant-size run (1, p. 13, ll. 15–16), and hydrogen | C3 cut with 92 mol% propylene, and water (7) |
 | Route | Hydrogenation of the aldehyde; the aldehyde comes from ethylene | Direct hydration of propylene over an acidic resin (7) |
 | Product purity | **At least 99.9 wt%** after distillation (2, p. 4, ll. 7–9) | 99.96 wt% (7) |
 | Minimum purity for EU biocide use | 995 g/kg (3) | 99% by weight (4) |
@@ -73,8 +75,8 @@ So the *substance* is made commercially. The *selected configuration* is shown o
 
 ### Process steps
 
-1. **Evaporate and mix.** The preferred ratio is 20–30 mol of hydrogen per mol of aldehyde (1, p. 9). The reference run had **23.5** (*calculated* below).
-2. **Hydrogenate.** C2H5CHO + H2 → C3H7OH. Reference run: 113 °C inlet, 124 °C shell, 150 °C peak, 50 psig, or about 4.5 bar(a) (1, p. 13, ll. 20–24).
+1. **Evaporate and mix.** The preferred ratio is 20–30 mol of hydrogen per mol of aldehyde (1, p. 9). The plant-size run had **23.5** (*calculated* below).
+2. **Hydrogenate.** C2H5CHO + H2 → C3H7OH. Plant-size run: 113 °C inlet, 124 °C shell, 150 °C peak, 50 psig, or about 4.5 bar(a) (1, p. 13, ll. 20–24).
 3. **Condense and recycle.** Crude alcohol condenses; the excess hydrogen is compressed and returned (1, p. 12).
 4. **Purge.** The cycle gas held 87% hydrogen (1, p. 13, l. 23) and 0.62 vol% ethane, formed from ethylene dissolved in the aldehyde (1, p. 14). The other inerts are **OPEN**.
 5. **Distil.** (2, p. 4, ll. 9–16) describes one column with four outlets. Aldehyde leaves near the top. Ether and the water azeotropes leave below it. n-Propanol is drawn lower down, at about 97.3 °C. Propyl propionate leaves with the heavy ends.
@@ -87,7 +89,8 @@ So the *substance* is made commercially. The *selected configuration* is shown o
 | n-Propanol | Storage | Product |
 | Excess hydrogen | Recycle to the reactor | (1, p. 12) |
 | Purge gas: hydrogen, ethane, inerts | Fuel | **ASSUMED** |
-| Light ends: aldehyde, any ether, some alcohol | Fuel. Returning the aldehyde to the reactor is an option | **ASSUMED** |
+| Unconverted aldehyde | Return to the reactor. The patent allows this (1, p. 12, ll. 13–17) | Complete return is **ASSUMED** |
+| Other light ends: any ether, dissolved gases | Fuel; amount **OPEN** | **ASSUMED** |
 | Azeotrope cut | Drying unit; dry alcohol returns to the product | **ASSUMED** |
 | Water from the drying unit | Wastewater treatment | **ASSUMED** |
 | Heavy ends: propyl propionate, 2-methylpentanol, some alcohol | Fuel | **ASSUMED** |
@@ -106,9 +109,46 @@ For 1,000 kg of n-propanol, or 16.640 kmol:
 
 The reaction makes no water and no other product.
 
-### What the reference run shows
+### Which performance data exist
 
-All inputs are from (1, p. 13, ll. 18–29).
+(1) gives three kinds of data for the copper–zinc oxide catalyst:
+
+| Data | Conversion of aldehyde | Selectivity to n-propanol | Status |
+| --- | ---: | ---: | --- |
+| **Laboratory test, Experiment 1** (1, p. 18, ll. 1–17; p. 19, table, column 1) | **90.5%** | **99.7%** | *Calculated* below from the measured product. **Base case** |
+| Patent's statement for the process (1, p. 7, ll. 13–19) | Up to 99.99% | Not stated. The alcohol yield is "over 99%" | General claim, not tied to a run |
+| Plant-size run, Example 1 (1, p. 13, ll. 18–29) | **OPEN** | **OPEN** | Unconverted aldehyde is not reported, and 0.08 wt% of the product is unnamed. Used only for an [illustrative case](#illustrative-case-the-plant-size-run) |
+
+Selectivity here is the aldehyde that became n-propanol divided by all aldehyde converted.
+
+### Base case: conversion and selectivity from the measured test
+
+Experiment 1 ran at 160 °C and 60 psig in a stirred laboratory reactor with 64 cm³ of catalyst. The feeds were 99.8 wt% propionaldehyde and 99.9 vol% hydrogen (1, p. 18, ll. 2–14). The liquid product was analysed by gas chromatography:
+
+| Component (1, p. 19, table, column 1) | wt% | Aldehyde equivalent, mol per 100 g |
+| --- | ---: | ---: |
+| Propionaldehyde | 9.22 | 9.22 / 58.079 = 0.1587 |
+| n-Propanol | 90.33 | 90.33 / 60.095 = 1.5031 |
+| Heavies, "primarily propyl propionate" (table, note a) | 0.26 | 2 × 0.26 / 116.158 = 0.0045 |
+| Propyl ether | 0 | 0 |
+| Water | 0.16 | – |
+| **Sum** | **99.97** | **1.6663** |
+
+- **Conversion** = 1 − 0.1587 / 1.6663 = **90.5%**
+- **Selectivity** = 1.5031 / (1.5031 + 0.0045) = **99.7%**
+- **Yield in one pass** = 1.5031 / 1.6663 = **90.2%**
+
+The aldehyde and the alcohol were both measured, so neither figure depends on naming a missing component. Three limits remain:
+
+- Heavies are counted as propyl propionate only (**ASSUMED**). Counting them all as 2-methylpentanol gives the same 99.7%. So does adding the missing 0.03 wt% to the ester.
+- The table lists 0 mol% ethane in the vent gas but does not report aldehyde vapour there. Any such loss is **OPEN**.
+- It is a small back-mixed reactor. Plant conversion per pass is **OPEN**.
+
+**Cross-check on another catalyst.** The three cobalt runs also report unconverted aldehyde, at 175–347 ppm (2, p. 5, Table 1). With the listed ether, ester, C6 alcohol and dipropyl propylal as by-products, they give 99.96–99.98% conversion and 99.91–99.95% selectivity (*calculated*). They support a high selectivity but do not describe the selected catalyst.
+
+### Hydrogen use
+
+Experiment 1 gives a hydrogen feed but no recycle, so the hydrogen demand comes from the plant-size run (1, p. 13, ll. 18–23).
 
 | Quantity | Value | How obtained |
 | --- | ---: | --- |
@@ -116,29 +156,57 @@ All inputs are from (1, p. 13, ll. 18–29).
 | Make-up hydrogen | 126.5 lbmol/h | 48,000 ft³/h / 379.48 ft³/lbmol |
 | **Hydrogen per aldehyde** | **1.021 mol/mol** | 126.5 / 123.8 |
 | Cycle hydrogen per aldehyde | 23.5 mol/mol | 1,270,000 × 0.87 / 379.48 / 123.8 |
-| n-Propanol capacity | 3.38 t/h, 27 kt/a | 123.8 lbmol/h at full conversion; 8,000 h/a **ASSUMED** |
+| n-Propanol capacity, upper limit | 3.38 t/h, 27 kt/a | 123.8 lbmol/h if all aldehyde became n-propanol; 8,000 h/a **ASSUMED** |
 
-- **The gas volume basis is not stated.** 379.48 ft³/lbmol is for 60 °F and 1 atm (**ASSUMED**). At 0 °C (359.05 ft³/lbmol) the hydrogen ratio would be 1.079. Both agree with the hydrogen efficiency of over 90% that the patent claims (1, p. 7).
+- **The gas volume basis is not stated.** 379.48 ft³/lbmol is for 60 °F and 1 atm (**ASSUMED**). At 0 °C (359.05 ft³/lbmol) the hydrogen ratio would be 1.079. Both agree with the hydrogen efficiency of over 90% that the patent claims (1, p. 7, ll. 7–9).
 - The aldehyde rate is taken as water-free, and the make-up gas as pure hydrogen (**ASSUMED**). The patent states neither.
 
-The product analysis, without water, was 99.81 wt% n-propanol, 0.08 wt% propyl propionate, and 0.03 wt% 2-methylpentanol and unknowns. These add up to 99.92 wt%. Water was 0.93 wt% and came mainly from the feed.
+### Assumptions for both cases
 
-### Assumptions
-
-1. **The missing 0.08 wt% is unconverted propionaldehyde.** **ASSUMED**; the patent does not name it. It gives a conversion of 99.92% and a selectivity of 99.88% (both *calculated*). For comparison, the patent claims conversion of up to 99.99% and alcohol yield over 99% for the process in general (1, p. 7).
-2. The 0.03 wt% is all 2-methylpentanol. **ASSUMED**.
-3. By-products form from aldehyde as follows. Neither equation is given in the patent.
+1. By-products form from aldehyde as follows. Neither equation is given in the patent.
     - 2 C3H6O → C6H12O2 (propyl propionate)
     - 2 C3H6O + 2 H2 → C6H14O + H2O (2-methylpentanol)
-4. The 0.93 wt% of water is a share of the whole crude, water included. **ASSUMED**.
-5. The light and heavy ends each carry their own mass of n-propanol. **ASSUMED**.
-6. The water drawn off contains 0.1 mol% n-propanol, the bottoms purity target in the brief for #2036. Its entrainer loss is left out. **ASSUMED**.
-7. All hydrogen not consumed leaves in the purge. **ASSUMED**.
-8. The 0.1 wt% of unnamed feed impurity, about 1 kg, is left out, as are dissolved ethylene and ethane. Their amounts are **OPEN**.
+2. Make-up hydrogen is 1.021 mol per mol of fresh aldehyde. What is not consumed leaves in the purge. **ASSUMED**.
+3. The heavy ends carry their own mass of n-propanol. **ASSUMED**.
+4. The water drawn off contains 0.1 mol% n-propanol, the bottoms purity target in the brief for #2036. Its entrainer loss is left out. **ASSUMED**.
+5. Water content is a share of the whole crude, water included. **ASSUMED**.
+6. Unnamed feed impurities, dissolved ethylene and ethane are left out. Their amounts are **OPEN**.
 
-### Result per 1,000 kg of contained n-propanol
+### Base case result per 1,000 kg of contained n-propanol
+
+**All unconverted aldehyde returns to the reactor (ASSUMED).** The reactor then receives 1,074.5 kg of aldehyde: 972.1 kg fresh and 102.4 kg returned. The returned stream stays inside the boundary, so it is not in the table.
 
 | Stream | Total, kg | C, kg | H, kg | O, kg | Contents |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Propionaldehyde, fresh | 972.13 | 603.11 | 101.23 | 267.80 | Contained aldehyde |
+| Water in the feed | 1.78 | 0.00 | 0.20 | 1.58 | From the 0.16 wt% in the product |
+| Hydrogen | 34.46 | 0.00 | 34.46 | 0.00 | 1.021 mol per mol |
+| **In** | **1,008.37** | **603.11** | **135.89** | **269.38** | |
+| Product | 1,001.00 | 599.59 | 134.29 | 267.12 | 1,000 kg n-propanol, 1.00 kg water |
+| Water draw | 0.78 | 0.00 | 0.09 | 0.69 | 0.77 kg water, under 0.01 kg n-propanol |
+| Heavy ends | 5.77 | 3.52 | 0.69 | 1.56 | 2.89 kg propyl propionate, 2.89 kg n-propanol |
+| Purge hydrogen | 0.82 | 0.00 | 0.82 | 0.00 | |
+| **Out** | **1,008.37** | **603.11** | **135.89** | **269.38** | |
+
+**Closure: 0.00 kg in total and for C, H and O.** Printed rows can differ from the totals by 0.01 kg. The feeds are calculated from the outlets, so this checks the arithmetic, not the plant.
+
+**The overall yield is 99.4%** of the fresh aldehyde: (1,000 / 60.095) / (972.13 / 58.079).
+
+**Effect of the return.** Without it, 114 kg of aldehyde per tonne would leave with the light ends. If that cut also carried its own mass of n-propanol (**ASSUMED**), the plant would need 1,197 kg of aldehyde and the yield would fall to 80.7%. At this conversion the return is essential.
+
+### Illustrative case: the plant-size run
+
+**Conversion and selectivity of this run are OPEN.** This case shows what they would be under one assumption, and what a higher water content does.
+
+The product analysis, without water, was 99.81 wt% n-propanol, 0.08 wt% propyl propionate, and 0.03 wt% 2-methylpentanol and unknowns (1, p. 13, ll. 26–29). These add up to 99.92 wt%. Water was 0.93 wt% and came mainly from the feed (1, p. 13, l. 29 to p. 14, l. 1).
+
+Further assumptions, all **ASSUMED**:
+
+- The missing 0.08 wt% is unconverted propionaldehyde. The patent does not name it. This alone gives the 99.92% conversion and 99.88% selectivity behind the table.
+- The 0.03 wt% is all 2-methylpentanol.
+- The aldehyde is not returned. It leaves with its own mass of n-propanol.
+
+| Stream, per 1,000 kg of contained n-propanol | Total, kg | C, kg | H, kg | O, kg | Contents |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Propionaldehyde | 970.27 | 601.95 | 101.03 | 267.29 | Contained aldehyde |
 | Water in the feed | 9.37 | 0.00 | 1.05 | 8.32 | |
@@ -151,11 +219,11 @@ The product analysis, without water, was 99.81 wt% n-propanol, 0.08 wt% propyl p
 | Purge hydrogen | 0.77 | 0.00 | 0.77 | 0.00 | |
 | **Out** | **1,014.04** | **601.95** | **136.48** | **275.61** | |
 
-**Closure: 0.00 kg in total and for C, H and O.** Printed rows can differ from the totals by 0.01 kg. The feeds are calculated from the outlets, so this checks the arithmetic, not the plant.
+It closes to 0.00 kg in the same way, with a yield of 99.6%. **Do not use it as plant performance.**
 
-**The overall yield is 99.6%** of the aldehyde fed: (1,000 / 60.095) / (970.27 / 58.079).
+**The two cases need almost the same fresh aldehyde**, 972 and 970 kg. The difference is inside the plant: the base case returns about 102 kg of aldehyde per tonne.
 
-**Dipropyl ether is zero here** because none was detected (1, p. 14). The detection limit is **OPEN**.
+**Dipropyl ether is zero in both cases**: 0 wt% in Experiment 1 (1, p. 19, table) and not detected in the plant-size run (1, p. 14, l. 1). The detection limits are **OPEN**.
 
 ### Water decides the recovery
 
@@ -163,14 +231,14 @@ n-Propanol and water boil together at 360.90 K when the n-propanol mole fraction
 
 0.432 × 60.095 / (0.568 × 18.015) = **2.54 kg of n-propanol per kg of water**
 
-In the reference case 8.42 kg of water leaves this way, with 21.4 kg of n-propanol. The cut is 29.8 kg per tonne of product.
+In the base case only 0.77 kg of water leaves this way, with 2.0 kg of n-propanol. With the water content of the plant-size run it is 8.42 kg of water with 21.4 kg of n-propanol, a cut of 29.8 kg per tonne of product.
 
-The next table shows what happens if that cut is **not** recovered. It uses the same analysis without water in every row, so only the water changes (*calculated*).
+The next table shows what happens if that cut is **not** recovered. Every row uses the water-free analysis and assumptions of the illustrative case, so only the water changes (*calculated*).
 
 | Water in the crude | Basis | n-Propanol in the cut, kg/t | Aldehyde fed, kg/t | Yield |
 | ---: | --- | ---: | ---: | ---: |
-| 0.16 wt% | Cobalt runs 1 and 3 (2, Table 1) | 1.5 | 972 | 99.5% |
-| 0.93 wt% | Reference run (1) | 21.9 | 991 | 97.5% |
+| 0.16 wt% | Experiment 1 (1, p. 19, table); cobalt runs 1 and 3 (2, Table 1) | 1.5 | 972 | 99.5% |
+| 0.93 wt% | Plant-size run (1, p. 13, l. 29) | 21.9 | 991 | 97.5% |
 | 4 wt% | Low end of water added with nickel (2, p. 2, ll. 23–25) | 116 | 1,083 | 89.3% |
 | 10 wt% | High end, same source | 391 | 1,350 | 71.6% |
 
@@ -185,6 +253,7 @@ The next table shows what happens if that cut is **not** recovered. It uses the 
 
 | Case | Dipropyl ether | Propyl propionate | Source |
 | --- | --- | --- | --- |
+| Cu–ZnO, Experiment 1 at 90.5% conversion | 0 wt% | 0.26 wt% heavies, mainly this ester | (1, p. 19, table, column 1) |
 | Cu–ZnO, plant-size run | Not detected | 0.08 wt%, water-free | (1, pp. 13–14) |
 | Cobalt slurry, 3 runs | 27–131 ppm | 47–55 ppm | (2, p. 5, Table 1) |
 | Nickel, 8 laboratory tests at 62–94% conversion | 0–23.18 wt% | 0.08–0.64 wt% heavies, mainly this ester | (1, p. 19, table, tests 2–6, 8, 9 and 11) |
@@ -214,14 +283,14 @@ Checked on 30 December 2026 on this branch, based on `main` at `b693dda9b`.
 | Separation from benzene | [Brief for #2034](2034-propanol-benzene-psd.md) | Not needed on this route. It applies to dry alcohol–benzene mixtures |
 | Isopropanol | `isopropanol-1` | Separate product, no shared stream |
 
-**The aldehyde grade does not match.** The brief for #835 assumes 99.0 wt% aldehyde with 0.84 wt% 2-methyl-2-pentenal and 0.16 wt% water. The reference run used 99.9 wt% on a water-free basis.
+**The aldehyde grade does not match.** The brief for #835 assumes 99.0 wt% aldehyde with 0.84 wt% 2-methyl-2-pentenal and 0.16 wt% water. The plant-size run used 99.9 wt% on a water-free basis.
 
-- If all of that 2-methyl-2-pentenal became 2-methylpentanol, it would add about **8.5 kg of heavy ends per tonne**, against 1.1 kg of by-products in the balance above. *Calculated:* 966.5 / 0.990 × 0.0084 × 102.175 / 98.143.
-- The water would be lower, about 1.6 kg against 9.4 kg.
+- If all of that 2-methyl-2-pentenal became 2-methylpentanol, it would add about **8.5 kg of heavy ends per tonne**, against 2.9 kg of by-products in the base case. *Calculated:* 966.5 / 0.990 × 0.0084 × 102.175 / 98.143.
+- The water would be about 1.6 kg, close to the 1.8 kg of the base case and well below the 9.4 kg of the plant-size run.
 
 The owner of #1222 and the owner of this process should agree on one specification.
 
-**Drying duty, for scale only.** The brief for #2036 gives 3.04 GJ per tonne of dry alcohol. For the 21.4 kg in the cut that is about 0.07 GJ per tonne of product. The feed composition differs, so this is an illustration.
+**Drying duty, for scale only.** The brief for #2036 gives 3.04 GJ per tonne of dry alcohol. For the 21.4 kg in the cut at the plant-size run's water content, that is about 0.07 GJ per tonne of product. The feed composition differs, so this is an illustration.
 
 **Chemicals registry:** `propionaldehyde` and `isopropanol` have entries. n-Propanol has none and will need one with the process folder.
 
@@ -231,7 +300,7 @@ The owner of #1222 and the owner of this process should agree on one specificati
 - **Exposure.** The US workplace limit is 200 ppm, or 500 mg/m³, as an 8-hour average (13).
 - **Propionaldehyde** has a lower flash point and can form peroxides; see the [hazards in the brief for #835](835-propionaldehyde.md#hazards-to-address-in-a-design).
 - **Hydrogen** is flammable and circulates at about 24 mol per mol of aldehyde. A leak or a loss of cooling in this loop is the first scenario to study.
-- **Exothermic reaction.** Peak temperature was 26 °C above the shell in the reference run (1, p. 13, ll. 21–24). Behaviour after loss of cooling: **OPEN**.
+- **Exothermic reaction.** Peak temperature was 26 °C above the shell in the plant-size run (1, p. 13, ll. 21–24). Behaviour after loss of cooling: **OPEN**.
 - **Reduced copper catalyst.** Its behaviour in air on unloading was not looked up: **OPEN**.
 
 This list is a starting point, not a hazard review.
@@ -240,7 +309,7 @@ This list is a starting point, not a hazard review.
 
 1. A sales specification for n-propanol: water, ester, ether, aldehyde and acidity.
 2. The aldehyde specification, agreed with #1222, above all its water content.
-3. The identity of the unassigned 0.08 wt% in the reference run.
+3. Conversion per pass and selectivity at plant size, including the identity of the unassigned 0.08 wt% in the plant-size run.
 4. The gas volume basis and purity of the make-up hydrogen in (1), which set the purge.
 5. Dissolved ethylene in the aldehyde, and the inerts that make up the rest of the cycle gas.
 6. Catalyst life, replacement rate and tolerance to sulphur.
