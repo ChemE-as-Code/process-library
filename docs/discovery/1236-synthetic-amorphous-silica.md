@@ -20,7 +20,7 @@ Numbers in brackets point to the [source register](#source-register). Patent loc
 | --- | --- | --- |
 | Silicon feed | Sodium silicate solution | Silicon tetrachloride or methyltrichlorosilane |
 | Reaction | Neutralisation with sulfuric acid in water at 76–90 °C [2] | Hydrolysis in a hydrogen–air flame at 1,200–1,600 °C [1, p. 262] |
-| Co-product or waste | Sodium sulfate in wastewater, 0.61 t/t | Hydrogen chloride, 2.4 t/t, recovered ([#1097](1097-nanostructured-materials.md)) |
+| Co-product or waste | Sodium sulfate in wastewater, 0.61 t/t | Hydrogen chloride. **Formed:** 2.44 t/t from silicon tetrachloride or 1.80 t/t from methyltrichlorosilane. **Recovered:** 2.37 t/t in the silicon tetrachloride case, at 97% recovery, with the other 3% assumed to go to a caustic scrubber; not calculated for methyltrichlorosilane ([#1097](1097-nanostructured-materials.md)) |
 | Main energy use | Drying the filter cake | Hydrogen fuel, silane evaporation, HCl recovery |
 | Typical total energy | 15–24 GJ/t, silica gel included [1, Table 5.11, p. 275] | 15–18 GJ/t [1, Table 5.6, p. 273] |
 | Typical purity | Above 95% SiO₂ [1, Table 5.2, p. 258] | Above 99.8% SiO₂ [1, Table 5.1, p. 258] |
