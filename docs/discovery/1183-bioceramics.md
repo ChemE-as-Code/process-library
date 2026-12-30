@@ -50,7 +50,7 @@ The Ullmann chapter (6) was used only through the scope notes in #1183, to list 
 
 There is no saleable co-product. Whether scrap can return to a medical-grade powder is **OPEN**.
 
-**Where the powder is mixed matters.** CeramTec's patent mills the oxides in water and spray dries them (9, para. 27). The Suzhou report lists powder mixing with a small dust emission (1, p. 78), and its water balance shows no water for a slurry (1, p. 56). So the boundary here starts at press-ready powder.
+**Where the powder is mixed matters.** CeramTec's patent mills the oxides in water and spray dries them (9, para. 27, p. 5:41–51). The Suzhou report lists powder mixing with a small dust emission (1, p. 78), and its water balance shows no water for a slurry (1, p. 56). So the boundary here starts at press-ready powder.
 
 ```text
  alumina + zirconia --> [dry mix] --> [isostatic press] --> [turn soft blank] --> turnings, dust
@@ -69,10 +69,10 @@ There is no saleable co-product. Whether scrap can return to a medical-grade pow
 
 | Step | What a source says | What stays open |
 | --- | --- | --- |
-| Order of steps | CeramTec: mill, spray dry, press, turn, pre-fire, HIP, fire in air, grind and polish, temper (9, para. 27) | This patent covers a related ZTA. It does not say it is the recipe of the sold head |
-| Press | Axial or isostatic (9, para. 27). In Suzhou the pressing coolant circulates in a sealed pressure vessel and does not touch the blank (1, p. 92), which fits isostatic pressing (our reading) | Pressure, cycle time |
-| Turn | The blank is cut close to its final shape, allowing for shrinkage (9, para. 27) | Turning loss at a plant with recycling |
-| Sinter | Pre-fire to about 98% of full density, until the remaining pores are closed (9, para. 27). Laboratory ZTA: 1,450–1,600 °C for 2 h in air, heated at 3 K/min (7, section 2.2 and tables 2–4) | Plant temperature and cycle |
+| Order of steps | CeramTec: mill, spray dry, press, turn, pre-fire, HIP, fire in air, grind and polish, temper (9, para. 27, p. 5:38 to p. 6:12) | This patent covers a related ZTA. It does not say it is the recipe of the sold head |
+| Press | Axial or isostatic (9, para. 27, p. 5:55). In Suzhou the pressing coolant circulates in a sealed pressure vessel and does not touch the blank (1, p. 92), which fits isostatic pressing (our reading) | Pressure, cycle time |
+| Turn | The blank is cut close to its final shape, allowing for shrinkage (9, para. 27, p. 5:57–58) | Turning loss at a plant with recycling |
+| Sinter | Pre-fire to about 98% of full density, until the remaining pores are closed (9, para. 27, p. 6:1–2). Laboratory ZTA: 1,450–1,600 °C for 2 h in air, heated at 3 K/min (7, section 2.2 and tables 2–4) | Plant temperature and cycle |
 | HIP | About 1,200 atmospheres and above 1,400 °C for medical ceramics (10, section 2.3). Laboratory ZTA: 1,300 °C, 200 MPa, 2 h in argon (7, section 2.3) | Whether Suzhou uses HIP: its process section is redacted |
 | Grind and polish | Diamond grinding, then polishing. A hip part can need up to 60 machining steps (11, "Manufacturing techniques") | Stock removed |
 | Inspect | A fluid pressurises the taper bore. 100% of the parts can be tested without destroying them (10, section 2.3) | Proof-test reject rate |
@@ -217,7 +217,7 @@ Facts are restated in our own words, and no table, figure or text is reproduced.
 6. [Ceramics, Bioceramics](https://doi.org/10.1002/14356007.p06_p01), *Ullmann's Encyclopedia of Industrial Chemistry*. Licensed. Classification only, from the notes in #1183.
 7. Thakur et al., [Optimizing woodcutting with zirconia-toughened alumina](https://doi.org/10.1016/j.heliyon.2025.e41785), *Heliyon* 11 (2025) e41785. CC BY 4.0. Laboratory cutting tools.
 8. US FDA, [Summary of Safety and Effectiveness Data, P150030](https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150030b.pdf), 2016. US government publication.
-9. [EP 2 513 010 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP2513010NWB1/document.html), CeramTec. Paragraph 27, in German. No open licence for the text.
+9. [EP 2 513 010 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP2513010NWB1/document.html), CeramTec. In German. Paragraph 27, **page 5, line 38 to page 6, line 12** of the [printed patent (PDF)](https://data.epo.org/publication-server/rest/v1.2/patents/EP2513010NWB1/document.pdf). The patent is printed in one full-width text column without column numbers, so the exact place is given as page:line, counted with the printed line numbers in the margin. No open licence for the text.
 10. Kurtz, [Ceramics encyclopedia, chapter 2](https://biomed.drexel.edu/orthoceramics/Encyclopedia/chapter2.html), Drexel University Implant Research Center, 2020. No open licence.
 11. Turger et al., [Manufacturing conditioned roughness and wear of biomedical oxide ceramics](https://doi.org/10.1186/1475-925X-12-84), *BioMedical Engineering OnLine* 12 (2013) 84. CC BY 2.0.
 12. Naglieri et al., [Elaboration of Alumina-Zirconia Composites](https://doi.org/10.3390/ma6052090), *Materials* 6 (2013) 2090. CC BY 3.0.
