@@ -61,15 +61,19 @@ Deliver **1 L of drained, ligand-coupled medium**, sieved and packed. Packing in
 is **ASSUMED** (the storage volume is **OPEN**; the comparable example in [F] ends its washes in buffered
 saline with sodium azide, not in ethanol).
 
-Inside the gate: dissolving and derivatising the agarose; emulsion gelation in toluene with an
-ethyl-cellulose emulsifier; solvent and water washing; bromination; the two cross-linking steps;
-sieving; bisepoxide activation; ligand coupling; blocking with thioglycerol; the buffer and water
-washes; and, as a sub-boundary, the **fermentation and recovery of the ligand**.
+| | Limit |
+| --- | --- |
+| Start | Agarose, toluene, ethyl cellulose, the activating and cross-linking reagents (allyl glycidyl ether, epichlorohydrin, bromine water, the bisepoxide), caustic, sodium sulfate, borohydride, acetate and formate, acetic acid, thioglycerol, ethanol, buffer salts, process and wash water, and the ligand fermentation's medium, all delivered to the site |
+| Inside | Dissolving and derivatising the agarose; emulsion gelation in toluene with an ethyl-cellulose emulsifier; solvent and water washing; bromination; the two cross-linking steps; sieving; bisepoxide activation; ligand coupling; blocking with thioglycerol; the buffer and water washes; and, as a sub-boundary, the **fermentation and recovery of the ligand** |
+| Utilities | Steam or other heating for the 95 °C agarose solution and the 60 °C emulsion hold, cooling for the gelation, agitation, pumping, and the fermenter's air, heating and cooling — every one of them **OPEN** (see *Open points*) |
+| End | 1 L of drained, ligand-coupled, sieved medium, packed (packing solution **ASSUMED**, above) |
+| Out | Spent toluene phase; ethanol washes; alkaline sulfate-bearing liquors; the bromide-bearing liquor; buffer and water washes; spent fermentation broth and cell solids from the ligand sub-boundary — none of them treated inside the gate here (effluent treatment is **OPEN**) |
+| Outside | Agarose manufacture from seaweed (no library entry, see *Library and LCI links*); manufacture of all purchased chemicals; column hardware, frits and packing of the column; the use phase (cycling, cleaning-in-place, buffer consumption, which belong to the consuming process); and disposal of the spent medium (already carried by `monoclonal-antibody-1` as an incineration route) |
 
-Outside: agarose manufacture from seaweed (no library entry, see *Library and LCI links*); all
-purchased chemicals; column hardware, frits and packing of the column; the use phase (cycling,
-cleaning-in-place, buffer consumption, which belong to the consuming process); and disposal of
-the spent medium (already carried by `monoclonal-antibody-1` as an incineration route).
+**A note on the word "medium".** Throughout this brief *medium* without a qualifier means the
+chromatography medium, the product. The ligand sub-boundary also consumes a **fermentation
+medium** — the culture medium of [C], water with 3 wt % glucose — which is a different thing in a
+different unit; it is always named as such below.
 
 ## Screening balance
 
@@ -132,22 +136,34 @@ and comparable capacities were reached at 5–6 mg/mL [B, §5.4] — so 5.5 g pe
 at the bottom of the band the patent reports.
 
 **Totals.** Sodium sulfate is the largest single reagent at 973 g per litre of medium
-(*calculated*, 603 + 370); water and buffer together come to about **91 L per litre of medium**
-(*calculated*, 50.7 in the bead stage and 40.2 in the coupling stage), beside 23.2 L of ethanol
-and 1.36 L of toluene. These are laboratory wash ratios, not plant figures, and are expected to
-be high; the plant wash demand is **OPEN**.
+(*calculated*, 603 + 370). Water and buffer together come to about **92 L per litre of medium**:
+**51.8 L** in the bead stage (*calculated*, 1.16 dissolution + 3.77 reaction + 46.9 wash) and
+**40.2 L** in the coupling stage (*calculated*, 0.3 activation + 3.9 buffers + 15 + 21 wash),
+beside 23.2 L of ethanol and 1.36 L of toluene. The water of the 45 wt % caustic and of the
+bromine water is **not** counted in the 92 L, because neither solution's water content can be
+fixed from [A] (see above). These are laboratory wash ratios, not plant figures, and are expected
+to be high; the plant wash demand is **OPEN**. Two bead-stage washes of unstated volume are
+**OPEN**, so 92 L is a lower bound.
 
-**Ligand sub-balance.** 5.5 g of ligand per functional unit, by the secreted route of [C]:
-at about 2 g/L in the supernatant [C, example 6] a complete recovery would need **2.75 L of
-broth** (*calculated*). The only recovery [C] prints is its own three-column laboratory
-preparation, which yielded about 100 mg of single-band product from 1 L of supernatant
-[C, example 8] — 5 % of what example 6 reports present (*calculated*), which would need 55 L.
-The plant recovery is **OPEN** and lies somewhere between. At the medium's 3 wt % glucose
-[C, example 6] that is **0.08 to 1.65 kg of glucose per litre of medium** (*calculated*, 30 g/L
-× 2.75 L and × 55 L): a factor of 20, and the dominant uncertainty of this brief. The
+**Ligand sub-balance.** 5.5 g of ligand per functional unit, by the secreted route of [C]. **The
+plant recovery is OPEN**: no source read states one. To show what it decides, two **illustrative
+scenarios** — neither is a plant figure, and neither bounds one:
+
+| Illustrative scenario (not a plant bound) | Broth per functional unit | Fermentation glucose per functional unit |
+| --- | ---: | ---: |
+| **Loss-free.** Every gramme present in the supernatant is recovered, at about 2 g/L [C, example 6] | 2.75 L (*calculated*) | 0.08 kg (*calculated*, 30 g/L × 2.75 L) |
+| **Laboratory recovery.** The only recovery [C] prints: its three-column preparation yielded about 100 mg of single-band product from 1 L of supernatant [C, example 8], 5 % of what example 6 reports present (*calculated*) | 55 L (*calculated*) | 1.65 kg (*calculated*, 30 g/L × 55 L) |
+
+The loss-free scenario is a 100 % recovery, which no plant achieves; the laboratory one is a
+three-column analytical preparation that a plant would not run as it stands, and a purpose-built
+recovery train could fall outside the pair in either direction (a lower titre would put it above,
+and [C]'s example 8 is not optimised for yield). The two therefore frame the **factor of 20** that
+the recovery is worth — the dominant uncertainty of this brief — rather than bracketing the
+answer. At the fermentation medium's 3 wt % glucose [C, example 6] the glucose demand is the
+column above; no value in it should be carried into an inventory. The
 intracellular route of [D] cannot be used to size a fermenter at all, because it reports a yield
-per gram of dry cells with no cell density. Fermenter utilities, medium components other than
-glucose, lysis or clarification, and ligand losses on storage are all **OPEN**.
+per gram of dry cells with no cell density. Fermenter utilities, fermentation medium components other
+than glucose, lysis or clarification, and ligand losses on storage are all **OPEN**.
 
 **Closure.** No independent closure is possible: not one of the sources states a step yield, a
 coupling yield or a sieving loss, so the balance is a statement of charges, not of conversions.
@@ -165,11 +181,28 @@ liquors and the bromide-bearing liquor, each equal to its charge less what the g
 maps `consumable:protein-a-resin` to the generic `ion-exchange-resin` activity, whose own entry
 (`lci/mappings.yaml`) is 1.0 kg of styrene per kg of resin and says in as many words that the
 agarose bead and the ligand's fermentation are **not** counted. `consumable:polishing-resins`
-uses the same activity. The balance above would replace that one-line proxy for the Protein A
-medium with a per-litre charge list: agarose, toluene, ethyl cellulose, allyl glycidyl ether,
-epichlorohydrin, caustic, sodium sulfate, borohydride, bromine, the bisepoxide, thioglycerol,
-ethanol, wash water, and the ligand's fermentation glucose. **No file in `processes/` or `lci/`
-is edited by this brief.**
+uses the same activity.
+
+**What exactly would be replaced.** One mapping line, in one file: the `use:` of
+`consumable:protein-a-resin` in `processes/monoclonal-antibody-1/lca/mappings.yaml`, which would
+point at this product's own dataset instead of the shared `ion-exchange-resin` proxy. What would
+**not** change:
+
+- the `ion-exchange-resin` activity in `lci/mappings.yaml` itself, which keeps its 1.0 kg of
+  styrene and stays in place for its other consumers;
+- `consumable:polishing-resins` in the same file, an ion-exchange medium and a different product
+  (see the crosswalk with #1051), which keeps the proxy;
+- the four other consumers of the activity (`cocarboxylase-1`, `cyanocobalamin-1`,
+  `hydrogen-peroxide-1`, `co2-electrolysis-bpm-1`), none of which uses a Protein A medium;
+- the disposal mappings, which are unaffected (`disposal:consumable.protein-a-resin` keeps its
+  incineration route).
+
+For that one line the per-litre charge list above — agarose, toluene, ethyl cellulose, allyl
+glycidyl ether, epichlorohydrin, caustic, sodium sulfate, borohydride, bromine, the bisepoxide,
+thioglycerol, ethanol, wash water, and the ligand's fermentation glucose — would stand in for the
+proxy's single styrene term; a unit conversion comes with it, because the consumer charges the
+medium in kilogrammes and this functional unit is a litre (see the density **ASSUMED** above).
+**No file in `processes/` or `lci/` is edited by this brief.**
 
 What would **stay** a gap: the plant's energy and the drying, sieving and packing steps (nothing
 read); the step and coupling yields; the wash volumes at plant scale; the agarose supply chain;
@@ -183,7 +216,8 @@ keep the proxy until #1051 or a successor covers them.
 | Bromine | `bromine-1`. The net consumption is **OPEN** (see above), so no amount can be linked yet. |
 | Allyl glycidyl ether, bisepoxide, ethyl cellulose, borohydride, thioglycerol, sodium sulfate | No entries. Minor by mass except the sulfate (973 g/L), which has no library activity either. |
 | Process and wash water | `demineralised-water-1`; water for injection is not needed for the medium itself. |
-| Consumers of the proxy this would replace | `monoclonal-antibody-1` (`consumable:protein-a-resin`, `consumable:polishing-resins`), `cocarboxylase-1`, `cyanocobalamin-1`, `hydrogen-peroxide-1`, `co2-electrolysis-bpm-1`. `penicillin-g-1` has no chromatography step and no `lca.yaml`, so nothing there is affected. |
+| Consumers of the `ion-exchange-resin` proxy | `monoclonal-antibody-1` (`consumable:protein-a-resin`, `consumable:polishing-resins`), `cocarboxylase-1`, `cyanocobalamin-1`, `hydrogen-peroxide-1`, `co2-electrolysis-bpm-1`. Only the first of those mappings would change (see *What exactly would be replaced*). |
+| `penicillin-g-1` — not a consumer | Its **fermentation medium** (medium water and the medium steriliser, `process.yaml` D-005, D-010) is a culture medium, not a chromatography medium: the two share the word and nothing else. Penicillin G is recovered by solvent extraction and crystallisation, with no chromatography step and so no medium of this product's kind; it also has no `lca.yaml`. Nothing in it is affected. The fermentation medium it *does* charge is the analogue of this brief's ligand fermentation medium, not of its product. |
 | Spent medium | Already routed by `monoclonal-antibody-1` to incineration at an ASSUMED 30 wt % carbon (ADR 0054). This brief does not change that. |
 
 **Crosswalk with [#1051](1051-ion-exchange-resins.md).** That brief makes a **styrene–divinylbenzene
@@ -204,9 +238,10 @@ product. No rank is claimed here.
 ## Open points
 
 - **The ligand fermentation decides the answer.** Its glucose demand spans a factor of 20 on the
-  recovery alone. Find an openly licensed fed-batch run that states a titre per litre of broth,
-  a working volume and an overall recovery for a Protein A ligand, or the brief's upper bound
-  stands. The candidate paper that matches this description exactly is CC BY-NC-ND and its
+  recovery alone, and the two scenarios above are illustrations, not bounds: the plant figure may
+  lie outside them. Find an openly licensed fed-batch run that states a titre per litre of broth,
+  a working volume and an overall recovery for a Protein A ligand; until then no glucose figure
+  for the ligand may be published, not even as a range. The candidate paper that matches this description exactly is CC BY-NC-ND and its
   numbers may not be used here.
 - **No open cradle-to-gate inventory of chromatography resin was found.** Searches of Europe PMC
   and OpenAlex returned use-phase studies only; the published single-use and process-mass-intensity
