@@ -14,16 +14,18 @@ Calculations are for screening only. Ullmann and Kirk-Othmer are reading pointer
 The [ferroniobium brief](785-ferroniobium.md) already selects aluminothermic
 reduction of refined pyrochlore concentrate with hematite for the steel alloy.
 For the first **additional** reference, take **refined niobium ingot from purchased
-pentoxide** (**ASSUMED**). Commercial melting practice is documented (3), and a
-purchased oxide assay lets us balance the reduction independently of the ore mix
+pentoxide** (**ASSUMED**). This covers the smaller pure-metal and Nb-base
+alloy market alongside the existing steel-alloy brief. The reported use shares
+do not establish ingot demand alone. Commercial melting practice is documented
+(3), and a purchased oxide assay lets us balance the reduction independently of the ore mix
 and the split of extraction burdens between Nb and Ta. Feed limits on Ta and W
 matter because electron-beam melting leaves these impurities behind (3).
 
 | Product at gate | Route | Demonstrated scale | Contained Nb (wt-%) |
 | --- | --- | --- | ---: |
 | Ferroniobium | Pyrochlore concentrate, iron oxide and Al | Commercial Araxá batches of about 11 t alloy (1) | 66 typical (1) |
-| High-purity Nb₂O₅ | Columbite/tantalite concentrate through HF digestion, solvent extraction and calcination | Industrial separation in mixer-settlers (2). Matched plant throughput **OPEN** | >69.83 for >99.9 wt-% Nb₂O₅ (2, 5), calculated |
-| Refined metal | Nb₂O₅ reduction with Al, then repeated vacuum electron-beam melting | Commercial furnaces capable of 300–500 mm diameter ingots (3) | >99.9 for the high-purity route (4) |
+| High-purity Nb₂O₅ | Columbite/tantalite concentrate through HF digestion, solvent extraction and calcination | Industrial separation in mixer-settlers (2). Matched plant throughput **OPEN** | >69.83 calculated for >99.9 wt-% Nb₂O₅, both excluding loss on ignition (up to 0.4%, Table IV note) (2, 5) |
+| Refined metal | Nb₂O₅ reduction with Al, then repeated vacuum electron-beam melting | Commercial furnaces capable of 300–500 mm diameter ingots (3) | >99.9 **ASSUMED** pending a verified assay |
 
 These grade examples and equipment sizes come from separate reports. A matched
 campaign for the proposed boundary remains **OPEN**. For 1 kg contained Nb,
@@ -31,19 +33,28 @@ divide 1 kg by the Nb mass fraction. Pure pentoxide contains
 2 × 92.906 / (2 × 92.906 + 5 × 15.999) ≈ 0.6990 kg Nb/kg (5).
 Multiplying by 0.999 gives the oxide grade threshold above, counting only Nb
 in the pentoxide. Thus 1 kg Nb corresponds to about 1.431 kg pure oxide,
-1.515 kg typical alloy or at most 1.002 kg of the cited metal grade (calculated).
+1.515 kg typical alloy or at most 1.002 kg of the assumed metal grade (calculated).
 
 USGS estimates **110,000 t of contained Nb** mined worldwide in 2024 (6).
 That gives 0.11 Mt/a, in the **<1 Mt/a** coverage band. The mine total spans
-all uses. Finished-product volumes remain **OPEN**. Adding oxide consumed
-in metal production to the resulting ingot would count the same Nb twice.
+all uses. Two historical estimates give context on a contained-Nb basis.
+
+- In 2000, worldwide use of high-purity Nb₂O₅ was about 400–500 t (2),
+  equivalent to about **280–350 t Nb** using the pure oxide fraction above.
+- In 2001, Wojcik (3) reported that **1–2%** of Nb went into pure metal or
+  niobium-base alloys and **over 95%** into steel and nickel alloys as additions.
+
+These historical shares cannot establish 2024 product tonnages. Adding oxide
+consumed in metal production to the resulting ingot would count the same Nb twice.
 
 ## Concentrate to oxide
 
 For a separate oxide model, select the fluoride route (**ASSUMED**, 2).
 Grind the concentrate, dissolve it in HF, adjust acidity with sulfuric acid
-and filter. Extract Nb and Ta into methyl isobutyl ketone (MIBK), strip Nb
-into water and polish the liquor by a second extraction. Precipitate hydrated
+and filter. Extract Nb and Ta into methyl isobutyl ketone (MIBK). Strip Nb
+with dilute H₂SO₄ at 3–8 N acidity, leaving Ta in MIBK (2). Inventory the
+dilute strip acid separately from the sulfuric acid used for feed adjustment.
+Polish the liquor by a second extraction. Precipitate hydrated
 oxide with ammonia, filter, dry and calcine. Track Ta-rich solvent separately
 for Ta recovery. Record fluoride-bearing filter cake, raffinate, wash water
 and scrubber liquor separately for treatment (**ASSUMED** stream split).
@@ -51,7 +62,7 @@ Solvent losses, acid recycle, calciner heat and Ta allocation are **OPEN**.
 
 ## Oxide to ingot boundary
 
-Proposed gate choices are **ASSUMED**. The production sequence follows (3, 4).
+Proposed gate choices are **ASSUMED**. The production sequence follows (3).
 
 | Stage | Inside | Outside |
 | --- | --- | --- |
@@ -80,14 +91,14 @@ establish activity in purchased-oxide reduction slag.
 
 ## Source register
 
-Each source below is publicly readable at the indicated locator. Reuse is
+Source 4 is a reading pointer only. Reuse is
 limited to cited facts and independent calculations. No republication
 licence for the underlying material is assumed.
 
 1. CBMM, Paraiso Filho and de Fuccio, [Araxá plant account](https://niobium.tech/-/media/NiobiumTech/Attachments-Biblioteca-Tecnica/NT_Mining-ore-preparation-and-ferroniobium-production-at-CBMM.pdf), pp. 130–132, Table IX, via the [#785 calculation](785-ferroniobium.md).
-2. CBMM / Niobium Tech, Okada, [Special niobium oxides](https://assets.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_manufacturing-of-special-niobium-oxides-for-optical-and-ceramic-applications.pdf), solvent extraction section and Table IV.
-3. CBMM / Niobium Tech, Wojcik, [Processing and properties of niobium alloys](https://www.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_thermomechanical-processing-and-properties-of-niobium-alloys.pdf), PDF p. 2, reduction and melting.
-4. Elsevier, Journal of Alloys and Compounds, [Nb–Al conversion by electron-beam melting](https://www.sciencedirect.com/science/article/pii/0925838895020888), public abstract only, opening description of conventional routes.
+2. Okada (Mitsui Mining & Smelting), [Special niobium oxides](https://assets.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_manufacturing-of-special-niobium-oxides-for-optical-and-ceramic-applications.pdf), introduction, solvent extraction flow diagram and Table IV with note. Hosted by CBMM / Niobium Tech.
+3. Wojcik (Wah Chang, 2001), [Processing and properties of niobium alloys](https://www.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_thermomechanical-processing-and-properties-of-niobium-alloys.pdf), abstract and PDF p. 2, reduction and melting. Hosted by CBMM / Niobium Tech.
+4. Sharma, Chakraborty and Bose (1996), Journal of Alloys and Compounds, [Nb–Al conversion by electron-beam melting](https://www.sciencedirect.com/science/article/pii/0925838895020888), [DOI 10.1016/0925-8388(95)02088-8](https://doi.org/10.1016/0925-8388%2895%2902088-8). Abstract access returned HTTP 403 during review.
 5. CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), O, Al and Nb entries.
 6. US Geological Survey, [Mineral Commodity Summaries 2025](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf#page=131), Niobium, world mine production, 2024 estimate.
 7. Geological Survey of Canada, [Oka ferroniobium slag study](https://publications.gc.ca/collections/collection_2025/rncan-nrcan/m183-2/M183-2-8752-eng.pdf#page=6), PDF p. 6, summary of radionuclide partitioning.
