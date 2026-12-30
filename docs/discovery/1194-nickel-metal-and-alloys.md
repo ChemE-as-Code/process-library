@@ -226,7 +226,9 @@ These are illustrations, not bounds, and they must not be added. The gypsum slud
 
 The 1979 patent gives data for a cell with metal anodes: 19.1 kA, 3 V, 98.5% current efficiency and 20.6 kg/h of nickel [3, col. 11, Table 1]. Faraday's law with these inputs gives 20.6 kg/h as well, so the set is consistent.
 
-Energy = 2 F × 3 V / (3,600 × 58.6934 × 0.985) = **2,782 kWh/t Ni**, as direct current.
+Energy = 1,000 × 2 F × 3 V / (3,600 × 58.6934 × 0.985) = **2,782 kWh/t Ni**, as direct current.
+
+Here F = 96,485 C/mol, 3,600 converts J to Wh, and 58.6934 g/mol is the atomic mass of nickel. Without the factor of 1,000 the result is 2.782 Wh/g, which equals 2.782 kWh/kg. The factor converts it to kWh/t.
 
 | Change | kWh/t Ni |
 | --- | ---: |
