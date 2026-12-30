@@ -246,9 +246,11 @@ the script's, so the script values stay and nothing is resized.
 | S4-S6 mole fraction CO | 0.0475232 | 0.0475023 | -4.4e-4 relative | convention (molar masses) |
 | S4-S6 mole fraction COCl2 | 0.949481 | 0.949502 | +2e-5 relative | convention (molar masses) |
 
-- Phosgene lost to the vent: 0.5188 % (Aspen) against 0.5251 % (script). Product S7 is 99.904
-  wt% COCl2 (specification above 99.9, so borderline), with dissolved CO 843 ppmwt (14.6 kg/h)
-  that the script assumed insoluble (D-005, not modelled) and Cl2 34.9 ppmwt (script 34.94).
+- Phosgene lost to the vent: 0.5188 % (Aspen) against 0.5251 % (script).
+- Aspen predicts **99.904 wt% COCl2 in liquid S7**, meeting the > 99.9 wt% specification
+  (`process/design-basis.yaml`) **with essentially no margin**. The predicted 843 ppmwt
+  dissolved CO (14.6 kg/h) shows that the hand balance was wrong to treat CO as insoluble.
+  S7 also contains 34.9 ppmwt Cl2 (script 34.94).
 - The mass flows of S3-S6, S31, S32 agree with propagate to about 1e-6 relative and are now the
   Aspen values (before -> after): S3-S6 17 700.8 -> 17 700.807996 kg/h; S31 2526.298 ->
   2526.2979984 kg/h; S32 2795.68 -> 2795.6800008 kg/h. No equipment size changes.
@@ -267,12 +269,16 @@ of a different type would be needed). To be filed as a plant-repo issue.
    therefore not viable. Needed: a liquor cooler of about 115 kW plus about 4 kW inert gas heat
    and the 4.4 kW pump heat, i.e. a new unit and about 1.9 % more cooling water. Not done here;
    no equipment-list or flowsheet change.
-2. **Phosgene binary parameters are missing** in Aspen's databanks (CO-COCl2, Cl2-COCl2,
-   N2-COCl2, O2-COCl2 = 0). They decide V-101 and E-103 (vent composition, dissolved gas).
-   They cannot be fitted without measured VLE (ADR 0037). Open until sourced data exist.
-3. **Product purity**: the PR model puts 843 ppmwt CO into S7, which leaves 99.904 wt% COCl2
-   against the specification of D-003 (above 99.9 wt%). With the missing parameters of point 2
-   this is uncertain; the purity margin is thin.
+2. **OPEN — missing phosgene binary parameters.** Aspen's EOS-LIT databank lacks
+   Peng-Robinson interaction parameters for every phosgene pair (D-014). The model therefore
+   uses `kij = 0` for COCl2 paired with CO, Cl2, N2 or O2. These defaults leave the V-101
+   vapour-liquid split and E-103 condensation duty uncertain. We retain the more demanding
+   hand duty of **481.95 kW** for E-103 over Aspen's 447.3 kW (D-015). ADR 0037 forbids
+   copying a coefficient set. We have no measured VLE data and have fitted no parameters.
+3. **Product purity.** Aspen predicts 843 ppmwt dissolved CO in S7 (D-015), contradicting
+   the hand balance's assumption that CO is insoluble. At **99.904 wt% COCl2**, S7 meets
+   the > 99.9 wt% specification **with essentially no margin**. The missing parameters in
+   point 2 make the dissolved CO prediction uncertain.
 4. Core limits met: the mapped model cannot hold ions (core#615); `specs` is not allowed for
    aspen-plus; `simulate --fill` writes the stream `design:` mapping as one-line JSON, which
    `propagate --fill` then refuses, so those six `design:` blocks were reformatted by hand.
