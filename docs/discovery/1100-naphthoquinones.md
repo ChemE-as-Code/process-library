@@ -12,7 +12,8 @@ vanadium catalyst and isolated as a purified solid. Dye and anthraquinone chemis
 - **The route is in commercial use.** One Japanese producer states industrial production since 1973
   [12] and today describes naphthalene oxidation as the source of its naphthoquinone [13].
 - **That producer's own patents cover every step**: reactor [1], gas washing [2], extraction [3] and
-  distillation [4]. Two of them agree on the gas composition, see [Checks](#checks).
+  distillation [4]. The gas compositions in [1] and [2] agree;
+  a third gas, in [3], holds more phthalic anhydride per NQ and does not, see [Checks](#checks).
 - **Phthalic anhydride is the larger product.** 1 t of purified NQ comes with 1.81 t of phthalic
   anhydride and needs 2.63 t of naphthalene (*calculated*).
 - **The library has no naphthalene producer** (#1098). That is the main missing link.
@@ -94,8 +95,8 @@ nothing about the route. A capacity for the Japanese plant was not found: **OPEN
 | --- | --- | ---: |
 | Distillation recovery | 905 g × 0.998 ÷ (1,000 g × 0.94) [4, 8:45–55]; the patent prints 96.2% | 96.08% |
 | NQ in the crude | 998.0 ÷ 0.9608 | 1,038.7 kg |
-| Extraction recovery | 2.4 × 0.967 ÷ 2.4 parts [3, 6:64–66; 7:7–8] | 96.7% |
-| NQ in the reactor gas | 1,038.7 ÷ 0.967, all of it caught in the wash (**ASSUMED**) | 1,074.1 kg |
+| Wash and extraction recovery, combined | 2.4 parts at 96.7% purity from 2.4 parts in the gas before the wash: 2.4 × 0.967 ÷ 2.4 [3, 6:64–66; 7:7–8] | 96.7% |
+| NQ in the reactor gas | 1,038.7 ÷ 0.967 | 1,074.1 kg |
 | Naphthalene feed | 1,074.1 ÷ 158.156 ÷ 0.331 × 128.174 | 2,629.9 kg |
 
 Selectivity to NQ is 33.1 ÷ 97.8 = 33.8 mol%, and to phthalic anhydride 59.5 ÷ 97.8 = 60.8 mol%.
@@ -137,13 +138,14 @@ The real test is the 136.8 kg above.
 | Separation, kg per t of product | Amount | Fate |
 | --- | ---: | --- |
 | Phthalic acid formed in the wash | 2,028.2 | 1,808.3 kg anhydride plus 219.9 kg water |
-| NQ lost in extraction | 35.4 | Resin and water loop; split **OPEN** |
+| NQ lost in wash and extraction | 35.4 | Washed gas, resin and water loop; split **OPEN** |
 | Crude to the still, 94% NQ | 1,105.0 | 1,038.7 kg NQ |
 | Distilled product | 1,000.0 | 998.0 kg NQ and 2.0 kg impurity |
 | Still residue and losses | 105.0 | 40.7 kg NQ equivalent, 64.3 kg other matter |
 
-The patents give NQ to two figures in extraction, so that recovery is uncertain by about 2 points
-(half a unit in 2.4). Phthalic acid recovery is **OPEN**: 1,808 kg is the amount formed, an upper limit for sale.
+The 96.7% covers the wash and the extraction together, because [3, Example 2] starts from the gas. No separate
+wash loss is added. The patent gives NQ to two figures, so this recovery is uncertain by about 2 points for each
+rounded 2.4 (half a unit in the last digit). Phthalic acid recovery is **OPEN**: 1,808 kg is the amount formed, an upper limit for sale.
 
 ### Circulating and utility streams
 
@@ -169,19 +171,22 @@ The patents give NQ to two figures in extraction, so that recovery is uncertain 
 
 ### Checks
 
-**Gas composition.** Two patents of the same company, written for different purposes, agree:
+**Gas composition.** Three patents of the same company give the gas before the wash. Two agree, the third does not:
 
-| Quantity | Reactor test [1, 5:52–60] | Washing run [2, 5:11–18] |
-| --- | ---: | ---: |
-| NQ per phthalic anhydride, mol/mol | 33.1 ÷ 59.5 = 0.556 | (1.0 ÷ 158.156) ÷ (1.7 ÷ 148.117) = 0.551 |
-| Gas per part of NQ | 2.448 naphthalene + 79.1 air = 81.6 | 80 |
+| Quantity | Reactor test [1, 5:52–60] | Washing run [2, 5:11–18] | Extraction example [3, 6:64–66] |
+| --- | ---: | ---: | ---: |
+| NQ per phthalic anhydride, mol/mol | 33.1 ÷ 59.5 = 0.556 | (1.0 ÷ 158.156) ÷ (1.7 ÷ 148.117) = 0.551 | (2.4 ÷ 158.156) ÷ (5.0 ÷ 148.117) = **0.450** |
+| Gas per part of NQ | 2.448 naphthalene + 79.1 air = 81.6 | 80 | Not given |
 
 The second row takes 2.448 = 128.174 ÷ 158.156 ÷ 0.331 and the air at 40 g/Nm³. Rounding of the 1.0 and 1.7 allows about 5% and 3%.
 The unreacted naphthalene differs: 0.054 part predicted against 0.02 reported.
 
-**Slurry composition disagrees.** The washed slurries hold less NQ per phthalic acid: 0.450 mol/mol in [3, Example 2] and
-0.401 in [5, 7:46–48]. Another catalyst or NQ lost in the wash could explain it; the patents do not say. If wash losses
-were the cause, our full capture would be too optimistic.
+The third gas is outside the rounding of its own figures, about 2% and 1%. [3] does not name its catalyst or conversion, so
+the cause is **OPEN**. The reactor yields of [1] are therefore one operating point, not a fixed property of the route.
+
+**Slurry composition.** Two washed slurries hold still less NQ per phthalic acid: (10.5 ÷ 158.156) ÷ (27.5 ÷ 166.132) = 0.401 mol/mol
+in [5, 7:46–48] and (1.4 ÷ 158.156) ÷ (3.9 ÷ 166.132) = 0.377 in [3, Reference 1, 6:42–43]. Neither patent gives the gas that
+made its slurry. These ratios therefore neither confirm nor contradict the 96.7% recovery.
 
 **Catalyst output.** 2,500 × 0.040 × 0.331 × 158.156 ÷ 128.174 = 40.8 g of NQ per litre of catalyst and hour. Bayer claims about 40 g/L/h
 for its own fixed bed [9, 5:4–8].
@@ -195,9 +200,13 @@ One input is changed at a time, per t of distilled product:
 | **Reference** | **2,630** | **1,808** |
 | Best reactor test, 35.6% NQ and 54.1% anhydride [1, 4:39–43] | 2,445 | 1,529 |
 | Pellets without a hole, 30.5% and 61.2% [1, 6:3–10] | 2,854 | 2,018 |
-| 6% of the NQ leaves with the gas (13 g of 215 g in a different washer [6, 6:5–8, 43–48]) | 2,798 | 1,924 |
+| A further 6% of the NQ leaves with the washed gas, on top of the 96.7% recovery (13 g of 215 g in a different washer [6, 6:5–8, 43–48]) | 2,798 | 1,924 |
 | Distillation without nitric acid, 852 g at 99.5% [4, 7:10–13] | 2,802 | 1,927 |
 | **Undistilled grade**, 1 t at 96.7% | 2,448 | 1,683 |
+
+**Co-product ratio.** The third gas [3, 6:64–66] has 5.0 ÷ 2.4 = 2.08 kg of phthalic anhydride per kg of NQ, against 1,808.3 ÷ 1,074.1 = 1.68
+in the reference case. With that gas and the same recoveries, 1 t of product would come with 1,074.1 × 5.0 ÷ 2.4 = 2,238 kg of
+anhydride, 24% more. Its naphthalene demand is **OPEN**, because [3] gives no conversion or yield.
 
 ## By-products
 
@@ -247,7 +256,8 @@ Searched on 2026-12-30 in `coverage.yaml`, `chemicals/`, `lci/`, `processes/` an
 
 1. Plant capacity and present operating data of the commercial producer.
 2. Fate of the 4.1 mol% of naphthalene not explained, with the CO share.
-3. NQ capture in the wash, given the slurry disagreement above.
+3. The gas composition of the plant: why [3] has more phthalic anhydride per NQ than [1] and [2]. Also how the combined
+   wash and extraction loss splits between washed gas, resin and water loop.
 4. Reactor heat, steam export and the wash tower's heat and water balance.
 5. Purge of sulfate and maleate, xylene loss, vent treatment.
 6. Phthalic acid recovery and purity.
@@ -271,7 +281,7 @@ operate. Line numbers come from the page scans and may be off by one.
 | ---: | --- | --- | --- |
 | 1 | Kawasaki Kasei Chemicals, [US 4,840,932, Catalyst for producing 1,4-naphthoquinone](https://patents.google.com/patent/US4840932A/en), 1989 | Reactor data, Examples 1 and 3 and their references | US patent |
 | 2 | Kawasaki Kasei Chemicals, [US 4,277,257, Process for preventing scale deposition](https://patents.google.com/patent/US4277257A/en), 1981 | Gas composition, washing run | US patent |
-| 3 | Kawasaki Kasei Chemicals, [US 4,202,828, Process for separation of naphthoquinone and phthalic acid](https://patents.google.com/patent/US4202828A/en), 1980 | Extraction, liquor recycle, Example 2 | US patent |
+| 3 | Kawasaki Kasei Chemicals, [US 4,202,828, Process for separation of naphthoquinone and phthalic acid](https://patents.google.com/patent/US4202828A/en), 1980 | Gas composition, wash and extraction recovery, liquor recycle (Example 2); slurry composition (Reference 1) | US patent |
 | 4 | Kawasaki Kasei Chemicals, [US 4,257,851, Purification of naphthoquinone](https://patents.google.com/patent/US4257851A/en), 1981 | Distillation, Examples 1 and 5 | US patent |
 | 5 | Kawasaki Kasei Chemicals, [US 5,153,339, Process for separation of naphthoquinone and phthalic acid](https://patents.google.com/patent/US5153339A/en), 1992 | Uses; slurry composition | US patent |
 | 6 | Ciba and Schweizerische Teerindustrie, [US 3,379,741, Process for obtaining naphthoquinone](https://patents.google.com/patent/US3379741A/en), 1968 | Low-conversion variant, gas losses | US patent |
