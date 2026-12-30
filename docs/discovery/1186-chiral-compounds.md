@@ -137,7 +137,7 @@ reagent line below.
 | Stream | kg per t of product | Basis |
 | --- | ---: | --- |
 | Fresh racemic menthol, purchased | 1,009 | 1,000 kg replaces the product, 9.3 kg replaces what the racemisation destroys (*calculated* below) |
-| Benzoic acid, net consumption (bound into the ester) | 1,563 | *calculated*: 12.799 kmol × 122.121. The **charge** to the esterifier is larger: (2, col. 2, step (b)) uses **110–130 % of theory**, i.e. 1,719–2,032 kg, and recovers the excess by distillation (step (c)) |
+| Benzoic acid, net consumption (bound into the ester) | 1,563 | *calculated*: 12.799 kmol × 122.121. Net consumption only; the **gross charge** to the esterifier is larger and is worked out under "The benzoate account" below — **2,149–2,540 kg**, because (2, col. 2, step (b)) takes 110–130 % of theory **on the menthol actually charged**, which at 80 % per-pass conversion is 2,500 kg and not 2,000 kg. The excess is recovered by distillation (step (c)) and recharged, so it does not cross the boundary |
 | Sodium hydroxide solution, 15 wt %, at 110 % of theory | 3,754 | *calculated* from (2, col. 3, step (f)), which prescribes about 110 % of the theoretical caustic **as a 15 % aqueous solution** and warns that stronger liquor crystallises sodium benzoate on cooling: 563 kg NaOH in 3,191 kg water |
 | Sulfuric acid, for the free alkali only | 63 | *calculated*: the 10 % caustic excess, 1.280 kmol, needs 0.640 kmol of H₂SO₄. (2, col. 3, step (g)) washes the menthol with a small amount of dilute sulfuric acid but gives no quantity; **the benzoate-bound alkali is not free and is not counted here** |
 | Hydrogen, net | 0.12 | *calculated* for the hydrogenolysis case below; the loop circulates far more (3, Example 1: 10 standard m³/h against 1.4 kg/h of menthol) |
@@ -232,6 +232,80 @@ per-pass conversion and with the unreacted menthol recycled, **2,500 kg of menth
 of product** (*calculated*: 2,000 / 0.80). The 20 % that goes round again is an inventory and a heat
 load, not a loss.
 
+**The gross benzoic-acid charge follows from that conversion, and is not 110–130 % of the net
+consumption.** The patent's excess is specified against the menthol in the pot, so the theoretical acid
+for one pass is **1,954 kg** (*calculated*: 2,500 / 156.265 = 15.998 kmol × 122.121), and the charge at
+110–130 % of it is:
+
+| | kg per t of product | Basis |
+| --- | ---: | --- |
+| Menthol charged per pass (net 2,000 kg at 80 % per-pass conversion) | 2,500 | *calculated*: 2,000 / 0.80 |
+| Benzoic acid, theory on the charged menthol | 1,954 | *calculated*: 15.998 kmol × 122.121 |
+| **Benzoic acid, gross charge at 110–130 % of theory** | **2,149–2,540** | *calculated* from (2, col. 2, step (b)) |
+| Benzoic acid bound into the ester (net consumption) | 1,563 | *calculated*: 12.799 kmol × 122.121 |
+| Excess acid recovered by distillation and recharged | 586–977 | *calculated*: gross charge minus net consumption |
+
+Only the **1,563 kg** crosses the boundary and appears in the balance table; the **586–977 kg** of
+excess is a recycle, not a purchase, and (2, col. 2, step (c)) is explicit that the unreacted menthol
+and the excess acid are taken off together by fractional distillation and used on the next batch. The
+distinction matters for the *equipment*, not the gate: the esterifier and its column see up to **2,540 kg
+of acid and 2,500 kg of menthol per tonne of product**, about **1.6 times** the net reagent lines. Any
+acid actually lost from that loop (to the condensed water of reaction, to the heavy ends, to the
+benzoate liquor as an un-saponified residue) would be a purchase on top of the 1,563 kg and is **OPEN**:
+no source we read reports a recovery on this recycle, and the 95.2 % quoted above is a different
+patent's figure for a different agent.
+
+### Resolution yield: the gross figure, and what the missing ee does to it
+
+The issue asks for the resolution's yield both gross and corrected for enantiomeric excess. The gross
+figure can be calculated from (1); **the correction cannot be evaluated, because the ee is OPEN**, so it
+is given below as a formula with a sensitivity, and not as a number.
+
+**Gross.** Per tonne of product the resolution must deliver **3,332 kg of resolved ester** (*calculated*:
+2 × 6.399 kmol × 260.371), i.e. 1,666 kg of each hand. Measured against the charge in front of it,
+(1, Example 1) crystallises **38 kg of ester (19 + 19) from a 350 kg dissolved charge in one 1 h pass =
+10.9 % per pass gross**, or **8.0 % net** of the 28 kg that is not held back as seed (*calculated*). That
+per-pass figure is **not** a yield loss: the mother liquor is reheated and resaturated against a solid
+heel, so the ester that did not crystallise stays in the loop. Measured against the **fresh** racemic
+ester instead, the recipe gives **28 kg of resolved ester per 28 kg of make-up = 100 % gross yield**
+(*calculated*) — and that is a **closure by construction, not a measurement**: the patent chose the
+make-up to match its own net make, and no source we read weighs what leaves the loop as purge, adhering
+liquor or filter cake. **119 cycles** (batch) or **111 h** of the continuous unit per tonne follow from
+this 100 % figure, so both are **floors**.
+
+**ee-corrected.** Write *e* for the enantiomeric excess of the harvested crystals, as a fraction. A mass
+*G* of l-crystals at excess *e* contains *G*(1 + *e*)/2 of l-ester and *G*(1 − *e*)/2 of d-ester, so its
+enantiopure-equivalent content is **G·e**, and the ester the resolution must make rises to **3,332 / e
+kg per tonne**. The off-enantiomer that comes with it does not vanish: it either **lowers the sold
+grade's ee to e**, or it is rejected at the final recrystallisation and **returns to the racemisation
+loop**, adding to the 1,000 kg/t of d-menthol already circulating there.
+
+| Crystal ee | Resolved ester needed, kg/t | Batch cycles | Continuous hours | d-menthol carried into the l-stream, kg/t |
+| --- | ---: | ---: | ---: | ---: |
+| **Sourced value** | — | — | — | — |
+| *(1) reports only "optically pure"* | **OPEN** | **OPEN** | **OPEN** | **OPEN** |
+| **Illustrations only, all ASSUMED** | | | | |
+| 100 % (the floor used above) | 3,332 | 119 | 111 | 0 |
+| 99 % | 3,366 | 121 | 112 | 5.1 |
+| 98 % | 3,400 | 122 | 113 | 10.2 |
+| 95 % | 3,508 | 126 | 117 | 26.3 |
+
+All four rows are *calculated* from the formula above (the d-menthol column as
+*G*(1 − *e*)/2 × 156.265 / 260.371, cycles rounded up to a whole cycle); **none of the three ee values is
+sourced**, and they are shown only to size the effect. Two things follow even without the measurement.
+First, the effect on **capacity is second-order**: five points of ee cost about **6 % more crystalliser
+time**. Second, the effect on **grade is first-order**: at 95 % ee the l-stream carries 26 kg of
+d-menthol per tonne, which is either in the product or in the recycle, and the brief's whole claim to a
+single-enantiomer product rests on which. Recycling it is nearly free in mass terms — at the ≤0.5 wt %
+by-product limit of (3) the extra racemisation throughput destroys about **0.1 kg of menthol per tonne at
+98 % ee and 0.2 kg at 95 %** (*calculated* on the 9.3 kg of menthol lost per 1,672 kg of rearranger
+throughput derived above) — but it only works if the recrystallisation of (2, col. 3, step (i)) actually rejects the
+d-isomer, and **no source we read reports an ee across that step either**.
+
+Three ee measurements would close this: on the harvested crystals, on the mother liquor and on the
+finished menthol. We have none of them, which is why the balance table runs on the 100 % row and why
+point 4 of "Open points" keeps the ee as the first thing an engineering model would have to obtain.
+
 ### Solvent inventory, recirculation and why no recovery duty is quoted
 
 The resolution does not distil its solvent at all, and that is its chief utility advantage.
@@ -242,13 +316,14 @@ reheated and returned to the dissolver to be resaturated against a solid heel of
 | Quantity | Figure | Basis |
 | --- | --- | --- |
 | Batch charge (1, Example 1, col. 4) | 220 L of petrol, **about 350 kg** of racemic ester, saturated at +3 °C, split in two, cooled to 0 °C, **5 kg** of seed of each enantiomer, 1 h, **~19 kg of each ester** centrifuged off and washed with cold petrol | 5 kg of each is held back as the next seed, so the **net** make is 14 kg of each, 28 kg a cycle — and the patent replenishes the dissolver with **28 kg** of fresh racemic ester, so the recipe's own make-up closes against its own net yield (*calculated*) |
-| Cycles per tonne of product | **119** (*calculated*: 3,332 kg of ester needed / 28 kg a cycle) | with **26,200 L of petrol circulated** (*calculated*: 119 × 220 L). Nothing says that is 119 batches of one vessel rather than fewer, larger ones |
-| Continuous unit (1, Example 2, col. 4–5) | 500 L dissolver; two streams of **250 L/h** warmed +3 → +5 °C, cooled to 0 °C and fed to two **250 L** crystallisers; **190 L/h** drawn back off each so that the suspension builds; **60 L** of suspension taken hourly from each; seed loading **200–300 g per litre of solvent**; product **~15 kg/h of each ester** | Per tonne of product: **111 h** of operation and **55,500 L of petrol circulated** (*calculated*). Seed inventory in the two crystallisers is **50–75 kg each** (*calculated* on 250 L) |
+| Cycles per tonne of product | **119** (*calculated*: 3,332 kg of ester needed / 28 kg a cycle) | **26,200 L is the cumulative volume of saturated solution passed through the cycle** (*calculated*: 119 × 220 L), **not 26,200 L of petroleum spirit**: the same 220 L charge is resaturated and reused, so the petrol *inventory* stays at the order of one 220 L charge and the only petrol bought is the make-up, which is **OPEN**. Nothing says the 119 cycles are 119 batches of one vessel rather than fewer, larger ones |
+| Continuous unit (1, Example 2, col. 4–5) | 500 L dissolver; two streams of **250 L/h** warmed +3 → +5 °C, cooled to 0 °C and fed to two **250 L** crystallisers; **190 L/h** drawn back off each so that the suspension builds; **60 L** of suspension taken hourly from each; seed loading **200–300 g per litre of solvent**; product **~15 kg/h of each ester** | Per tonne of product: **111 h** of operation and **55,500 L of circulating solution** (*calculated*: 111 h × 500 L/h) — again a **throughput of saturated solution, not a solvent consumption**. The petrol **hold-up** is of the order of the 500 L dissolver plus the two 250 L crystallisers, i.e. **~1,000 L of liquid in the loop** (*calculated* from the vessel volumes), and each litre of it therefore makes about **55 passes** per tonne of product (*calculated*: 55,500 / 1,000) |
+| Seed inventory (1, Example 1 and Example 2) | Batch: **5 kg of each enantiomer** per 220 L charge. Continuous: **50–75 kg per crystalliser** (*calculated*: 200–300 g/L × 250 L), **a working inventory, not a consumption** | Three qualifications, all of them ours. (a) The patent states the loading **per litre of solvent**; we have applied it to the crystalliser's 250 L, which is a **vessel/suspension volume**, so equating the two is **ASSUMED** and makes 50–75 kg an **upper bound** — the solvent in a 250 L vessel holding a dense magma is less than 250 L. (b) The seed is **the product's own crystals**: in Example 1, 5 kg of the 19 kg harvested is held back for the next cycle, so after a single start-up charge the inventory is self-sustaining and appears in no input line; only the **first fill — 50–75 kg of each hand, 100–150 kg in total across the two crystallisers** (*calculated*, continuous case) — has to come from somewhere, and (1) does not say from where. (c) Whether 200–300 g/L is the steady suspension density or only the initial seeding density is **not stated**; no crystal size, habit or solid density is given anywhere in (1), so this is a mass inventory and not a solids volume fraction |
 | Wash solvent, and losses | **OPEN** | The crystals are washed with cold petrol (1, Examples 1 and 2) and, in the melt variant, with cold methanol (1, unnumbered example, col. 5). No source gives a wash ratio, an adhering-liquor figure or a solvent loss |
 | Recrystallisation of the finished menthol | **OPEN** | (2, col. 3, step (i)) dissolves the distilled menthol in alcohol, toluene, benzene or solvent naphtha and recrystallises it, with no quantity. If an alcohol is used, its recovery column tops out at an alcohol–water azeotrope and not at pure solvent, so the distillate — and therefore the duty — is larger than the solvent recovered; we have read no openly licensed azeotrope composition, so **no recovery duty is given**, rather than an invented one |
 
 Refrigeration is the utility this route buys instead of distillation: the continuous example holds two
-250 L vessels at 0 °C and swings 500 L/h through a ±2–5 K loop (1, Example 2). The duty is **OPEN** —
+250 L vessels at 0 °C and swings 500 L/h of saturated solution through a ±2–5 K loop (1, Example 2). The duty is **OPEN** —
 "petrol" is an undefined light cut, and no density, heat capacity or heat of crystallisation for it or
 for the ester is in any source we read.
 
@@ -268,7 +343,7 @@ both esters go through it: 3,332 kg of ester and 3,754 kg of 15 % caustic, heate
 
 Sensible heat = (3,754 × 4.268 + 3,332 × *c*ₚ,org) × 180 K = **4.0 GJ per tonne of product**
 (*calculated*; **3.8–4.2 GJ/t** across the assumed 1.6–2.2 kJ/(kg·K)). The esterification's own duty —
-2,500 kg of menthol and up to 2,032 kg of benzoic acid held at 190–210 °C for 16–24 h, plus 231 kg of
+2,500 kg of menthol and up to 2,540 kg of benzoic acid held at 190–210 °C for 16–24 h, plus 231 kg of
 water taken overhead — and the vacuum distillation at about 10 mmHg (2, col. 3, step (h)) are **OPEN**
 for want of heat capacities and a column specification. Electricity for the centrifuges, pumps and the
 refrigeration plant is **OPEN**.
@@ -341,8 +416,13 @@ crystallisation whose mother liquor carries off more than a quarter of the inter
    the real racemic-menthol demand above the 1,009 kg/t floor.
 3. **The benzoate decision.** Case A against case B is a difference of about 690 kg/t of sulfuric acid
    and a tonne per tonne of sodium salt. Nothing we read settles it.
-4. **The ee of the sold grade, and the resolution's own optical yield.** (1) reports the crystals and the menthol from them as optically pure and gives no measurement. Without an ee on the crystals, on the mother liquor and on the finished menthol,
-   the resolution's selectivity — and therefore the real size of the racemisation loop — is unknown.
+4. **The ee of the sold grade, and the resolution's own optical yield.** (1) reports the crystals and
+   the menthol from them as optically pure and gives no measurement. Without an ee on the crystals, on
+   the mother liquor and on the finished menthol, the resolution's selectivity — and therefore the real
+   size of the racemisation loop — is unknown. "Resolution yield" above gives the gross figure
+   (100 % on fresh ester, a closure by construction) and the ee-corrected figure as the formula
+   3,332 / *e* kg of ester per tonne, with *e* **OPEN**; every ee in its sensitivity rows is **ASSUMED**.
+   This is the one open point that changes what the product *is*, not merely what it costs.
 5. **The off-isomer separation.** Menthol has to be separated from neomenthol, isomenthol and
    neoisomenthol by distillation after the rearrangement. (3) asserts it; no source we read gives a
    column, a reflux or a recovery.
