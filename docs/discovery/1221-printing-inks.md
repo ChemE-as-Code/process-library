@@ -6,7 +6,7 @@
 
 Select the untoned black news ink in [US 2,785,079 A, *Dye toned printing inks*, Example 2](https://patents.google.com/patent/US2785079A/en), before any dye treatment. On a mass-parts basis the ink contains **12 wt% carbon black** (channel and furnace grades combined, *calculated*) and **87 wt% mineral oil** as liquid carrier. The balance is asphalt pitch. No water or separate volatile thinner is charged. The oil fraction is not a VOC emission factor.
 
-The indexed example supports the composition only. No copyright notice appeared in the available excerpt. **OPEN** — full notice and scan check. Google Patents declined automated access, FreePatentsOnline denied access and USPTO limited requests. Confirm the original before design use. The [EPA review, discussion of newspaper pressmen](https://semspub.epa.gov/work/05/514513.pdf#page=30) independently describes carbon black in mineral oil for news ink. Neither record establishes current commercial production of this particular blend.
+The indexed example supports the composition only. No copyright notice appeared in the available excerpt. **OPEN** — full notice and scan check. Google Patents declined automated access, FreePatentsOnline denied access and USPTO limited requests. Confirm the original before design use. A [University of Cincinnati literature review](https://semspub.epa.gov/work/05/514513.pdf#page=30) by Bingham, Trosset and Warshawsky, hosted in EPA records, independently describes carbon black in mineral oil for news ink. Neither record establishes current commercial production of this particular blend.
 
 ## Batch boundary
 
