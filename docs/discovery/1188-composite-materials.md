@@ -41,11 +41,18 @@ European tonnages for 2024 are from one market report [2, Table 1]. They count a
 | Compound per part | 8.07 kg | [4, Table 9] |
 | Glass fibre | **29 wt%, or 20 vol%** | Mass from [4, Table 9]; volume *calculated* below |
 | Density | 1,810 kg/m³ | Declared for MEA's parts [3, p. 3] |
-| Tensile strength | At least 115 N/mm² | Declared for MEA's parts under the label "tensile bond strength" [3, p. 3] |
-| Elastic modulus | At least 7,500 N/mm² | [3, p. 3] |
+| Tensile strength | **OPEN** | No value found for this panel or its compound; see below |
+| Elastic modulus | At least 7,500 N/mm² | Declared for MEA's parts [3, p. 3]; **ASSUMED** for this panel |
 | Surface, dimensions, residual styrene | **OPEN** | Agreed with the buyer |
 
-Using MEA's limits for this panel is **ASSUMED**. They belong to drainage and building parts.
+MEA's modulus and density belong to drainage and building parts, not to a car panel.
+
+**Tensile strength is not an acceptance criterion yet.** Two published values are close, but neither fits:
+
+- MEA declares a "tensile **bond** strength" of at least 115 N/mm² [3, p. 3]. Bond strength is a different property from the tensile strength of the material. The declaration names no test method, so we do not use the value.
+- The tailgate project measured a mean of 96 MPa and a minimum of 80 MPa on four flat specimens [4, pp. 16–17]. They were a different grade with 35% glass, not the 29% panel compound. The value shows the order of magnitude only.
+
+The limit must come from the buyer's specification or from tensile tests on specimens cut from the panel.
 
 **From mass to volume.** ASSUMED densities in g/cm³ are glass 2.60, cured resin 1.20, calcium carbonate 2.71, magnesium oxide 3.58 and other additives 1.00. For 100 g without voids:
 
@@ -172,7 +179,22 @@ The trial was a prototype run and does not represent a production line.
 
 ## Energy
 
-**Use the survey value: 1,594 kWh of electricity and 7.9 m³ of natural gas per tonne of part** [1, Table 16]. It covers whole plants, and electricity is 98% of their process energy. The gas is about 0.3 GJ at an ASSUMED 38 MJ/m³.
+**Use the survey value: 1,594 kWh of electricity and 7.9 m³ of natural gas per tonne of part** [1, Table 16]. It covers whole plants. The survey also lists 2.67 L of liquefied petroleum gas (LPG) and 0.24 L of diesel.
+
+**Electricity is about 94% of the energy delivered to the plant, not 98%.** The survey's 98% counts primary energy: it includes the fuel burned in power stations, grid losses and the energy to supply each fuel [1, Table 18; method on p. 15]. All values are per tonne of part and *calculated*.
+
+| Carrier | Delivered to the plant, GJ | Primary energy [1, Table 18], GJ |
+| --- | ---: | ---: |
+| Electricity | 5.74 | 18.12 |
+| Natural gas | 0.30 | 0.33 |
+| LPG | 0.07 | 0.08 |
+| Diesel | 0.01 | 0.01 |
+| **Total** | **6.12** | **18.54** |
+| **Electricity share** | **94%** | **98%** |
+
+- **Delivered:** 1 kWh is 3.6 MJ. Heating values are ASSUMED: 38 MJ/m³ for gas, 25.5 MJ/L for LPG and 38.7 MJ/L for diesel. With electricity and gas alone, the share is 95%.
+- **Primary:** converted from million Btu per 1,000 lb, at 2.326 GJ/t each. The survey counts 3.16 MJ of primary energy per MJ of electricity delivered.
+- **Which to use:** size plant utilities from the delivered column. Do not add the two columns or mix their shares.
 
 The project's data give a split by step (*calculated*). It is a check and must not be added to the survey value.
 
@@ -200,7 +222,7 @@ Heating the compound by 125 °C needs only about 42 kWh/t, with an ASSUMED heat 
 
 ## Upstream burden
 
-**Resin comes first and glass fibre second among the named feeds.** In the US survey, polyester resin takes 25% of the cradle-to-gate energy, glass fibre 15%, all other materials together 24% and the moulding plant 33% [1, Table 17]. MEA's declaration puts raw materials well above 70% of the potential impacts and names the resin as the most important [3, p. 7]. Our recipe holds more resin than the survey's, so its resin share should be higher.
+**Resin comes first and glass fibre second among the named feeds.** In the US survey, polyester resin takes 25% of the cradle-to-gate energy, glass fibre 15%, all other materials together 24% and the moulding plant's process energy 33% [1, Table 17]. These shares are also on the primary basis, so the 33% includes losses in power generation. MEA's declaration puts raw materials well above 70% of the potential impacts and names the resin as the most important [3, p. 7]. Our recipe holds more resin than the survey's, so its resin share should be higher.
 
 **The library has no process that supplies the resin or the fibre.** It has only discovery briefs and screening data for them:
 
@@ -241,6 +263,7 @@ Rows without a source are general engineering judgement.
 4. The additive split: initiator, release agent and low-profile additive.
 5. Film use per tonne and its disposal.
 6. Capacity and yearly hours of one named plant.
+7. Tensile strength limit for the panel, with its test method.
 
 **Recommended next step.** Build the polyester resin and glass-fibre processes first (#1165, #987), because they carry more of the burden than any gap here. Then ask an SMC moulder for one month of weighed inputs, waste and electricity. **Keep the issue at P3 until then.**
 
@@ -248,10 +271,10 @@ Rows without a source are general engineering judgement.
 
 Read on 2026-12-30. Only single facts are used, in our own words. No text, table or figure is reproduced. "Facts only" means that no licence to reproduce the source was found.
 
-1. Franklin Associates for the American Composites Manufacturers Association, [*Life Cycle Inventory of Polymer Composites*](https://acmanet.org/wp-content/uploads/2025/03/ACMA-Life-Cycle-Inventory-2012.pdf), July 2012, chapter 4, printed pp. 48–54: Table 16 (p. 50), Table 17 (p. 52), Table 18 (p. 54). Facts only.
+1. Franklin Associates for the American Composites Manufacturers Association, [*Life Cycle Inventory of Polymer Composites*](https://acmanet.org/wp-content/uploads/2025/03/ACMA-Life-Cycle-Inventory-2012.pdf), July 2012, printed pages: energy method (p. 15), chapter 4 (pp. 48–54), Table 16 (p. 50), Table 17 (p. 52), Table 18 (p. 54). Facts only.
 2. E. Witten and V. Mathes, AVK, [*The European Composites Market 2024*](https://compositesuk.co.uk/wp-content/uploads/2021/12/AVK-European-Market-Report-for-2024.pdf), March 2025, Table 1 (p. 16) and section 4.1 (p. 18). Facts only.
 3. MEA Group, [*SMC Products*](https://www.heinze.de/epd/pdf/smc-produkte/8361ffb2-8f8a-477a-bdd4-14ea54974f91), environmental product declaration EPD-MEA-20240245-IBI1-EN, Institut Bauen und Umwelt, 28 January 2025. PDF pages. It gives neither recipe shares nor plant energy. Facts only; its background database was not opened.
-4. H. Mainka et al., Institute for Advanced Composites Manufacturing Innovation, [*Reduction of CO2 Emissions Through Lightweight Body Panels*](https://iacmi.org/wp-content/uploads/2021/08/3.7-Reduction-of-CO2-Emissions-Through-Lightweight-Body-Panel.pdf), project report 3.7 for the US Department of Energy, pp. 35, 37, 61 and Table 9 (pp. 72–74). Approved for public release; facts only. Its impact results use ecoinvent and are not used here.
+4. H. Mainka et al., Institute for Advanced Composites Manufacturing Innovation, [*Reduction of CO2 Emissions Through Lightweight Body Panels*](https://iacmi.org/wp-content/uploads/2021/08/3.7-Reduction-of-CO2-Emissions-Through-Lightweight-Body-Panel.pdf), project report 3.7 for the US Department of Energy, pp. 16–17, 35, 37, 61 and Table 9 (pp. 72–74). Approved for public release; facts only. Its impact results use ecoinvent and are not used here.
 5. [US 5,290,854](https://patentimages.storage.googleapis.com/pdfs/US5290854.pdf), low-profile additives for SMC, column 7. Patent; facts only.
 6. American Composites Manufacturers Association, ANSI/ACMA/ICPA UEF-1-2011a, *Estimating Emission Factors*, p. 12, read in the [State of Vermont permit file](https://anrweb.vt.gov/PubDocs/DEC/Air/Permits/2454.pdf). Copyright standard; one factor used as a fact.
 7. US Code of Federal Regulations, [40 CFR part 63, subpart WWWW](https://www.govinfo.gov/content/pkg/CFR-2015-title40-vol13/pdf/CFR-2015-title40-vol13-part63-subpartWWWW.pdf), 2015 edition, Tables 4 and 5. Later amendments were not checked. US federal work, public domain.
