@@ -10,7 +10,7 @@ Main findings, per tonne of cast zinc:
 
 - **Feed and acid.** 1.92 t of dry concentrate gives 1.75 t of sulfuric acid (*calculated*, as 100 % H₂SO₄).
 - **Iron sets the waste.** 463 kg of jarosite takes 25 kg of zinc with it, the largest zinc loss (*calculated*).
-- **Electricity is 4,100 kWh** at Budel [P, p. 12]. The cells take most of it, but the published split does not reconcile with the published cell data.
+- **Electricity is 4,100 kWh** at Budel [P, p. 12]. The same page gives 3,600 kWh for electrolysis, which fits the plant's cell data. Its 85 % share for the cells does not.
 - **By-product routes need different residue treatment.** The germanium (#790) and indium (#793) briefs start from a fumed residue, which the jarosite route does not make.
 
 ## Product and boundary
@@ -115,14 +115,16 @@ These five close by construction, so closure is no proof. **Zinc recovery is 1,0
 
 ### Sensitivity
 
-| Change | Concentrate, kg | Jarosite, kg | Gross acid, kg | Zinc recovery |
-| --- | ---: | ---: | ---: | ---: |
-| Base case | 1,917 | 463 | 1,745 | 96.6 % |
-| Fe 4 % in concentrate | 1,898 | 261 | 1,728 | 97.6 % |
-| Fe 10 % in concentrate | 1,940 | 715 | 1,766 | 95.5 % |
-| Zn 50 % in concentrate | 2,076 | 501 | 1,890 | 96.3 % |
-| 2 % Zn in jarosite | 1,886 | 455 | 1,717 | 98.2 % |
-| 300 kg of the zinc fed as oxide | 1,342 | 324 | 1,222 | 97.6 % |
+Each case changes one input and keeps all other inputs at the base case (**ASSUMED**). Cases marked ASSUMED are test values chosen here, not plant data.
+
+| Change | Status of the changed input | Concentrate, kg | Jarosite, kg | Gross acid, kg | Zinc recovery |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Base case | Sources under [Inputs](#inputs) | 1,917 | 463 | 1,745 | 96.6 % |
+| Fe 4 % in concentrate | **ASSUMED** | 1,898 | 261 | 1,728 | 97.6 % |
+| Fe 10 % in concentrate | **ASSUMED** | 1,940 | 715 | 1,766 | 95.5 % |
+| Zn 50 % in concentrate | Low end of 50–55 % at Budel [P, p. 12] | 2,076 | 501 | 1,890 | 96.3 % |
+| 2 % Zn in jarosite | **ASSUMED** | 1,886 | 455 | 1,717 | 98.2 % |
+| 300 kg of the zinc fed as oxide | **ASSUMED** | 1,342 | 324 | 1,222 | 97.6 % |
 
 The oxide case treats the oxide as free of sulfur, iron and lead (**ASSUMED**). At 10 % Fe the sulfur residual turns slightly negative (−2.6 kg), so more acid would have to be returned.
 
@@ -146,18 +148,22 @@ The oxide case treats the oxide as free of sulfur, iron and lead (**ASSUMED**). 
 | Item | kWh per tonne of ingot | Status |
 | --- | ---: | --- |
 | **Whole plant, alternating current** | **4,100** | Budel [P, p. 12]. The company gives the same number as an industry average [N3, slide 15] |
-| Cells, direct current | 3,619 | *Calculated* from Budel's 3.9 V and 93 % current efficiency |
+| **Cells, as reported** | **3,600** | Budel, printed as 3.6 MWh per tonne of primary zinc [P, p. 12]. Direct or alternating current is not stated |
+| Cells, direct current | 3,619 | *Calculated* from Budel's 3.9 V and 93 % current efficiency [P, p. 12] |
 | Cells, alternating current | 3,731 | *Calculated* with a rectifier efficiency of 97 %, **ASSUMED** |
-| Cells, as 85 % of the plant total | 3,485 | *Calculated* from the share in [P, p. 12] |
 | Melting | 136 | *Calculated*, with a furnace efficiency of 80 %, **ASSUMED** |
-| Roasting, acid plant, leaching, purification, pumps, cooling | 233–479 together | *Calculated* remainder. The split is **OPEN** |
+| Roasting, acid plant, leaching, purification, pumps, cooling | **233–345 together** | *Calculated* remainder, consistent with Budel's cell data. The split by section is **OPEN** |
+| *Not used:* cells as 85 % of the plant total | 3,485 | *Calculated* from the share in [P, p. 12]. Below the direct current demand, so inconsistent |
+| *Not used:* remainder from that share | 479 | *Calculated*. Inconsistent scenario, **not an upper bound** |
 
 - **Cells.** 2 × 96,485 / (65.38 × 3.6) × 3.9 / 0.93 = 3,438 kWh per tonne of cathode. Times 1.0526 t gross cathode gives 3,619.
 - **Melting.** Heating to 560 °C with the property data in [N1, p. 1] takes (0.460 × 399 + 100 + 0.628 × 141) / 3.6 = 103 kWh/t. Then 103 × 1.0526 / 0.80 = 136.
-- **Remainder.** 4,100 − 3,731 − 136 = 233, and 4,100 − 3,485 − 136 = 479.
-- **Contradiction, OPEN.** The 85 % share gives less than the direct current demand from the plant's own voltage and efficiency. Voltage, efficiency and share probably come from different years or load levels. Measured rectifier input is needed.
-- **Second contradiction.** The study assigns the other 15 % to melting and casting furnaces [P, p. 12]. The company says melting **and** rotating equipment [N3, slide 15]. The melting estimate supports the company.
-- **Sector check.** The BREF average for plants with full residue leaching is 12,410 MJ for electrolysis and 2,357 MJ for other power [B, Table 6.18, p. 648]. That is 3,447 + 655 = 4,102 kWh/t.
+- **Reported against calculated.** The study derives its 3.6 MWh/t from the same voltage and efficiency [P, p. 12]. It agrees with our 3,619 kWh of direct current per tonne of ingot, within rounding. It is therefore not an independent measurement. We read it as direct current per tonne of ingot (**ASSUMED**).
+- **Supported remainder.** The low end uses the 97 % rectifier: 4,100 − 3,731 − 136 = 233. The high end is the limit of a rectifier without losses: 4,100 − 3,619 − 136 = 345. Both rest on the melting estimate and on 93 % current efficiency.
+- **Remainder from the reported figure.** With 97 % rectifier efficiency, 3,600 / 0.97 = 3,711 leaves 253, inside the range. Read as alternating current, 3,600 leaves 364. That is 19 above the limit, which the rounding of 3.6 (± 50 kWh) can explain.
+- **Inconsistent scenario, 479 kWh.** The 85 % share gives 3,485 for the cells and 4,100 − 3,485 − 136 = 479 for the rest. The cells would then draw less alternating current than the 3,619 of direct current they need, a rectifier efficiency of 104 %. That is impossible at Budel's stated voltage and efficiency. The share may be a rounded sector figure: the company gives it as an industry average [N3, slide 15]. **Do not use 479 for auxiliary power.** Measured rectifier input is needed, **OPEN**.
+- **What the other 15 % covers.** The study assigns the other 15 % to melting and casting furnaces [P, p. 12]. The company says melting **and** rotating equipment [N3, slide 15]. The melting estimate supports the company.
+- **Sector check.** The BREF average for plants with full residue leaching is 12,410 MJ for electrolysis and 2,357 MJ for other power [B, Table 6.18, p. 648]. That is 3,447 + 655 = 4,102 kWh/t. The total supports Budel's 4,100. The split is an average over several plants, so it does not support 479 at Budel.
 
 ### Heat and fuel
 
@@ -226,7 +232,7 @@ This list is not complete and makes no statement on compliance.
 | --- | --- |
 | One plant's matched feed, product and residue data for one year | The balance joins typical assays with Budel yields |
 | Concentrate moisture, carbon, silica, mercury, germanium and indium | Dryer duty, CO₂, residue mass, minor metals |
-| Measured cell-house input and power by section | Resolves the electricity contradiction |
+| Measured cell-house input and power by section | Replaces the 233–345 kWh estimate for auxiliary power and settles the 85 % share |
 | Outlet of the 20.7 kg sulfur residual | Emissions, effluent and gypsum |
 | Water balance and evaporative cooling | The electrolyte cooling also closes the plant water balance |
 | Jarosite reagent, flux, lime, strontium or manganese additions, anode wear | Not quantified in any source read |
@@ -262,6 +268,7 @@ def case(zn=.54, fe=.067, s=.32, zn_jar=.055, oxide_zn=0.0):
     return dict(conc=x, jarosite=jar, pbag=pbag, cu_res=cu, cd_cake=cd,
                 recovery=1000/(zn*x + oxide_zn), acid=acid_s/32.06*98.079, s_residual=residual)
 
+# Sensitivity inputs are ASSUMED, except zn=.50 [P, p. 12].
 for kw in ({}, {"fe": .04}, {"fe": .10}, {"zn": .50}, {"zn_jar": .02}, {"oxide_zn": 300}):
     print(kw, {k: round(v, 4) for k, v in case(**kw).items()})
 ```
