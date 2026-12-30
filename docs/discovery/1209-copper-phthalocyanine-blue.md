@@ -11,7 +11,7 @@ printed column and line.
 
 ## Answer
 
-- **Product:** unsubstituted copper phthalocyanine, C₃₂H₁₆CuN₈, **CAS 147-14-8**, in the **β crystal form**
+- **Product:** unsubstituted copper phthalocyanine, C₃₂H₁₆CuN₈, **CAS 147-14-8** (22), in the **β crystal form**
   (Pigment Blue 15:3), as dry powder for offset ink. Functional unit: **1,000 kg of dry finished pigment**.
 - **Synthesis:** phthalic anhydride, urea and copper(I) chloride in a chlorine-free aromatic solvent, with
   ammonium molybdate as catalyst. This gives a coarse *crude blue*.
@@ -451,6 +451,7 @@ figure is copied. US patent text is typically not under copyright, apart from ma
 | 19 | [CN 103146253 B](https://patents.google.com/patent/CN103146253B/en), preparation of phthalocyanine blue 15:4 for toluene ink. Machine translation; list of advantages, item 2, and mill description before Example 1 | Mill power | Facts only |
 | 20 | Meghmani Organics Ltd, [*Q4 FY26 Investor Presentation*](https://meghmani.com/wp-content/uploads/2026/05/Q4-FY26-Investor-Presentation-1.pdf), 14 May 2026, printed p. 7 | Plants still listed | Facts only |
 | 21 | US OSHA, [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1000), Table Z-1 | Workplace limits | US government work |
+| 22 | PubChem, [CID 6531516](https://pubchem.ncbi.nlm.nih.gov/compound/6531516), found by CAS number | Identity and formula | NCBI sets no restriction of its own |
 
 **Encyclopedia records, titles only, not read here and no values used:** [Ullmann, *Pigments, Organic*](https://doi.org/10.1002/14356007.a20_371)
 and Kirk-Othmer, *Pigments, Organic*.
