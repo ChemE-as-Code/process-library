@@ -47,7 +47,7 @@ An alloy tonne holds other metals too, so a dataset "per tonne of nickel alloy" 
 | --- | --- |
 | [#786](786-primary-nickel.md) | Concentrate to matte |
 | **#1194** | Matte to cathode; the definition of the nickel purchased by alloy makers |
-| #1195 | Nickel sulfate and other compounds |
+| [#1195](1195-nickel-compounds.md) | Nickel sulfate and other compounds. Its brief buys refined briquettes, a form this cathode route does not make |
 | #1220 | Alloy powder, compaction and sintering |
 | #1263 | Tungsten and its alloys |
 | [#1159](1159-stainless-steel.md) | Stainless steel, including its nickel purchase |
