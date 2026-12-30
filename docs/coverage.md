@@ -369,6 +369,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
 | - | `formate-salts` | Formate salts (potassium formate solution reference, calcium and sodium formate) | oxygenates | n/a, to be sourced | n/a | caustic-carbonylation, formic-acid-neutralisation, methyl-formate-lime, polyol-by-product | - | 2 | - |
 | - | `glutaraldehyde` | Glutaraldehyde (50 wt% in water) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | - |
+| - | `glyphosate` | Technical glyphosate acid (N-(phosphonomethyl)glycine) | nitrogen-organics | <1 (iarc-112-glyphosate) | n/a; salt-laden effluent, phosphorus use | ida-pmida-oxidation, glycine-dimethyl-phosphite | - | 0 | - |
 | - | `gum-rosin` | Gum rosin from pine oleoresin | bio-based-chemicals | n/a, to be sourced | n/a | steam-distillation | - | 1 | - |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
@@ -379,6 +380,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
 | - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
+| - | `neodymium-oxide` | Separated neodymium oxide | inorganic-chemicals | n/a, to be sourced | n/a | chloride-extraction | - | 0 | - |
 | - | `niacin` | Niacin (nicotinic acid and nicotinamide) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | niacin-1 (T2) |
 | - | `niobium` | Niobium (contained Nb across products) | inorganic-chemicals | <1 (usgs-mcs-2025-niobium) | n/a | ferroniobium, pentoxide, refined-metal | - | 0 | - |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
