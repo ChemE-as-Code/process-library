@@ -39,9 +39,13 @@ grades. Residue receives no product share or avoided-disposal credit.
 
 ## Sorting balance
 
-Feed masses aggregate the shared residential composition in [P, Table 1 and
-§2.1], taking the remainder as other material. Capture is target mass recovered
-divided by target mass entering [P, Table 5, single-stream model]. Combine
+The English reference plant uses Seattle household recyclables as an
+**ASSUMED** feed proxy [P, Table 1 and §2.1]. Feed masses group those
+fractions and assign the remainder to other material. Capture is target mass recovered
+divided by target mass entering. The single-stream capture rates in
+[P, Table 5] are model results based on separation efficiencies set by expert
+judgement [P, §2.4 and Table 3 footnote]. They do not represent measured plant
+recoveries. Their transfer to this line is **ASSUMED**. Combine
 paper grades because some recovered cardboard leaves in mixed paper.
 Fibre capture is *calculated* from 178 kg cardboard at 100% and 498 kg other
 recyclable fibre at 99% [P]. Purity means target mass divided by shipped
@@ -68,9 +72,14 @@ and a moisture check before relaxing the ideal purity assumption.
 
 ## Operating inputs per accepted tonne
 
-Use [P, §2.5 and Table 6] as a single-stream proxy (ASSUMED transfer to this
-line). Allow **6.2 kWh electricity**, **0.7 L diesel** for mobile handling
-equipment and **0.6 kg baling wire**. Diesel is a survey-based model input.
+Electricity estimates and measurements span **6.2–23.8 kWh/t**. Use
+**6.2 kWh/t** as a low-end **ASSUMED** case for the reference line. This
+model default assumes modern lighting and a small office [P, §3.2 and Table 6].
+Fitzgerald et al. (2012) report 13.8 kWh/t for single-stream processing
+[as cited in P, §3.2]. An operating MRF recorded 23.8 kWh/t [P, §3.5].
+
+Allow **0.7 L diesel** for mobile handling equipment and **0.6 kg baling wire**
+[P, §2.5 and Table 6] (**ASSUMED** transfer to this line). Diesel is a survey-based model input.
 Wire leaves with bales outside the recyclables balance. **OPEN** items include
 compressor duty and its coverage in the electricity estimate, dust extraction
 power, misting and housekeeping water. Assume dry separation without washing
@@ -90,7 +99,7 @@ portion. No downstream conversion yields enter this balance.
 
 | Key and URL | Material consulted | Reuse terms applied |
 |---|---|---|
-| P · [Pressley et al., Analysis of material recovery facilities for use in life-cycle assessment](https://backend.orbit.dtu.dk/ws/files/127630183/2015_Pressley_et_al_Analysis_of_Material_Recovery_Facilities_for_Use_in_Life_Cycle_Assessment.pdf) | §§2.1–2.2 and Table 1 for common composition and sorting, §2.5 and results around Tables 5–6 for recovery, rolling stock and utilities | Public manuscript, copyright retained. Numerical facts and independent calculations only. |
+| P · [Pressley et al., Analysis of material recovery facilities for use in life-cycle assessment](https://backend.orbit.dtu.dk/ws/files/127630183/2015_Pressley_et_al_Analysis_of_Material_Recovery_Facilities_for_Use_in_Life_Cycle_Assessment.pdf) | §§2.1–2.2 and Table 1 for common composition and sorting, §2.4 and Table 3 footnote for expert judgement, Table 5 for modelled capture, §2.5 and Table 6 for operating inputs, §3.2 for the electricity default and Fitzgerald comparison, §3.5 for measured electricity | Public manuscript, copyright retained. Numerical facts and independent calculations only. |
 | S · [Sherbourne Recycling, Resource Park](https://www.sherbournerecycling.co.uk/sherbourne-resourcepark) and [About](https://www.sherbournerecycling.co.uk/about) | Park overview and sorting technology paragraphs, About description of household feed | Operator copyright, factual observations only. |
 | C · [Coventry City Council, One Coventry Performance Plan 2023–24](https://www.coventry.gov.uk/performance-1/one-coventry-performance-plan-2023-24/26) | Circular economy section, Sherbourne opening and capacity paragraph | Council publication, dated facts only. No republication rights assumed. |
 
