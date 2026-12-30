@@ -8,8 +8,8 @@
 The reference grade is 80 g/m² paper with 21.5% calcium carbonate filler and 4.5% moisture. A patent describes a commercial
 machine making exactly this sheet at about 30 t/h [1].
 
-- **One tonne of paper** takes about 777 kg of air-dry pulp, 230 kg of filler (dry) and 59 kg of starch (*calculated*).
-- **A real mill reports nearly the same pulp use:** 798 kg per tonne in 2025 [2]. Its filler figure fits only if it means slurry, which is **OPEN**.
+- **One tonne of paper** takes about 765 kg of air-dry pulp, 230 kg of filler (dry) and 70 kg of fresh starch (*calculated*).
+- **A real mill reports similar pulp use:** 798 kg per tonne in 2025 [2]. It buys less starch, 58.7 kg. Its filler figure fits only if it means slurry, which is **OPEN**.
 - **Drying dominates the heat.** The dryer evaporates 1.58 t of water and needs about 1,380 kWh of boiler heat (*calculated*).
 - **Electricity:** 600 kWh/t, from an EU example mill of this type [3, Table 7.31].
 - **Main obstacle:** the paper is mostly hardwood pulp, but `kraft-pulp-1` makes softwood pulp only.
@@ -27,7 +27,8 @@ a result of the [script](#calculation). "BREF" is the EU reference document for 
 | Basis weight | 80 g/m² | [1, col. 14, ll. 51–52] |
 | Filler | 21.5%, precipitated calcium carbonate | [1, col. 14, ll. 28–30, 50–51]. Taken as a share of the moist paper (ASSUMED) |
 | Moisture | 4.5% | [1, col. 14, l. 55] |
-| Surface size | About 4 g/m², so 50 kg/t | [1, col. 14, ll. 58–59]. Taken as dry starch, both sides together (ASSUMED) |
+| Surface size | About 4 g/m², so 50 kg per tonne of paper *at the reel* | [1, col. 14, ll. 58–59]. Taken as dry starch, both sides together (ASSUMED) |
+| Total starch in the sheet | 68.9 kg/t | *Calculated* [below](#starch-fresh-gross-and-recycled): size, wet-end starch and starch from broke |
 | Ash | About 21.5%, if the carbonate does not decompose in the ash test (ASSUMED) | Follows from the filler |
 | Fibre | 65% birch and 35% pine kraft pulp, both bleached | [1, col. 14, ll. 22–25] |
 | Brightness, opacity, stiffness | **OPEN** | |
@@ -92,46 +93,76 @@ Deployment can be recorded as **verified, commercial**.
 
 **Method.** We start from the product, add what leaves as waste, and so find the feed.
 
-- **Wet-end starch, 8 kg/t, and other additives, 5 kg/t:** ASSUMED. Additives cover internal size, retention aids and dyes. The starch value was
-  chosen so that total starch lands near the mill's figure, so starch is **not** an independent check.
+- **Starch** follows from the doses at the machine and the broke loop, worked out [below](#starch-fresh-gross-and-recycled).
+- **Other additives, 5 kg/t:** ASSUMED. They cover internal size, retention aids and dyes.
+- **Fibre** fills the rest of the sheet.
 - **Waste** comes from Munkedals in 2025: 22.2 kg/t of effluent sludge, 15.91 kg/t of paper and board, 0.226 kg/t of solids in the effluent
   [2, p. 7].
 - **Dry basis of the waste:** ASSUMED, with support. The mill's product sheet gives 39.8 kg/t *bone dry* for 2024 [6, p. 2], and the recycled
   items in [2] add up to the same figure for that year.
+- **Screen and cleaner rejects: 0 kg/t as a separate stream** (ASSUMED, with support). Bought pulp is clean, so woodfree mills purge little
+  [3, p. 671]. Rejects usually go to effluent treatment and end up in the sludge, so they are often not reported separately [3, p. 711]. The BREF's
+  data for six woodfree mills show zero rejects [3, Table 7.19, p. 712], and Munkedals reports 0.00 kg/t of fibre waste [2, p. 7]. Any rejects are
+  therefore taken as **already inside the 22.2 kg/t of sludge**; adding them again would count them twice. Their true amount is **OPEN**. The
+  [sensitivity](#sensitivity) tests 5 kg/t on top.
 - **Make-up of the waste:** sludge half fibre and half filler, waste paper like the product, solids in the effluent half and half (all ASSUMED).
 
 | Dry kg per 1,000 kg of paper | Fibre | Filler | Starch | Other additives | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Paper | 677.0 | 215.0 | 58.0 | 5.0 | 955.0 |
-| Waste paper sent out | 11.3 | 3.6 | 1.0 | 0.1 | 15.9 |
-| Effluent sludge | 11.1 | 11.1 | 0 | 0 | 22.2 |
+| Paper | 666.1 | 215.0 | 68.9 | 5.0 | 955.0 |
+| Waste paper sent out | 11.1 | 3.6 | 1.1 | 0.1 | 15.9 |
+| Effluent sludge, screen rejects included | 11.1 | 11.1 | 0 | 0 | 22.2 |
+| Screen rejects sent out separately | 0 | 0 | 0 | 0 | 0 |
 | Solids in effluent | 0.1 | 0.1 | 0 | 0 | 0.2 |
-| **Feed needed** | **699.5** | **229.8** | **59.0** | **5.1** | **993.3** |
+| Starch dissolved and lost | 0 | 0 | 0 | 0 | 0 |
+| **Fresh feed needed** | **688.4** | **229.8** | **70.1** | **5.1** | **993.3** |
 
-In as delivered: **777 kg of pulp** (699.5 ÷ 0.90) and **442 kg of filler slurry** (229.8 ÷ 0.52).
+In as delivered: **765 kg of pulp** (688.4 ÷ 0.90) and **442 kg of filler slurry** (229.8 ÷ 0.52). Broke is an internal loop, so it is in neither
+the feed nor the outlets.
 
-**Residual: 0.0 kg, by construction,** because the feed is found by addition. Closure therefore proves nothing. Not counted: dissolved
-organics, screen rejects, and biological growth in the sludge.
+**Residual: 0.0 kg, by construction,** because the fibre feed is found by addition. Closure therefore proves nothing. Not counted: dissolved
+organics from pulp and biological growth in the sludge.
+
+### Starch: fresh, gross and recycled
+
+Three starch figures must be kept apart. The size press treats *every* tonne at the reel, also the part that becomes broke. Broke then
+brings its starch back to the pulper.
+
+| Dry kg per 1,000 kg of saleable paper | Starch | Arithmetic |
+| --- | ---: | --- |
+| Gross surface size applied | 59.8 | 1,142.2 dry kg at the reel × 50 ÷ 955 |
+| Fresh wet-end starch | 10.3 | 0.9% × 1,142.2 |
+| **Fresh starch bought** | **70.1** | Sum of the two |
+| Recycled in broke | 12.4 | 15% of the starch at the reel |
+| Starch in the paper at the reel | 82.5 | 70.1 + 12.4, or 70.1 ÷ (1 − 0.15) |
+| Leaves in saleable and waste paper | 70.1 | 68.94 + 1.15; equals the fresh starch |
+
+- **Broke starch does not replace size.** It returns inside the base sheet, where it takes the place of fibre. The size press still applies its full dose.
+- **Wet-end dose:** 0.9% of dry paper, or 18 lb per short ton, is the starting dose of a mill trial on alkaline fine paper [7, Example III]. The
+  patent run also adds starch to the stock but gives no amount [1, col. 14, l. 31]. Using the trial's dose here is ASSUMED.
+- **All broke starch stays in the sheet** (ASSUMED). This is a simplification: the BREF names repulped, starch-treated broke as a main source of COD in
+  fine-paper effluent [3, p. 666]. The sensitivity shows a loss of half and of all of it. The real loss is **OPEN**.
 
 ### Independent checks
 
 | Check | Result |
 | --- | --- |
-| Pulp at Munkedals, 798 kg/t in 2025 and 775 kg/t in 2024 [2, p. 7] | Ours is 777: within 3% |
+| Pulp at Munkedals, 798 kg/t in 2025 and 775 kg/t in 2024 [2, p. 7] | Ours is 765: 4% and 1% lower |
+| Starch at Munkedals, 58.7 kg/t in 2025 and 58.1 in 2024 [2, p. 7] | Ours is 70.1: **19% higher** than 2025. A size dose of about 3.2 g/m² instead of 4 would remove the gap (*calculated*); the mill's dose, broke rate and starch moisture are **OPEN** |
 | Filler at Munkedals, 320 kg/t in both years [2, p. 7] | Ours is 230 kg dry. That equals 315 kg of a 73% slurry, the strength in [3, Table 7.3]. **The mill does not say whether 320 kg is dry or slurry** |
-| Filler in the patent run, from its flows | 208 kg/t against 215 kg/t: **3.4% low** (worked out below) |
+| Filler in the patent run, from its flows | 207 kg/t against 215 kg/t: **3.8% low** (worked out below) |
 | BREF's largest woodfree mill: 576 kg pulp at 5% moisture, 385 kg pigment at 73% solids, 74 kg additives [3, Table 7.3, p. 679] | Adds to 902 kg dry, if additives are dry. A tonne of paper at 4.5% moisture holds 955. We could not close it, so it is **not used** |
 
 **If Munkedals counts dry filler,** its feeds exceed its paper by more than its reported waste, and our filler demand would be about 90 kg/t
-too low for that mill. Its product mix also differs from our grade and includes some mechanical pulp [6, p. 2], so part of the good match may be chance.
+too low for that mill. Its product mix also differs from our grade and includes some mechanical pulp [6, p. 2], so part of the match may be chance.
 
 **Patent run, step by step** [1, col. 14, ll. 21–59], per tonne at the reel:
 
 1. Fresh filler: 90 L/min × 0.770 kg/L × 60 ÷ 30 t/h = 138.6 kg. (The 0.770 kg/L equals the carbonate in a 52% slurry.)
-2. Dry solids at the reel: 955 kg. Without fresh filler and 50 kg of size, 766.4 kg must come from fresh pulp and broke.
-3. These are mixed 60:40, read as dry mass (ASSUMED). So broke is 306.6 kg and fresh pulp 459.8 kg.
-4. Broke at 21.5% filler carries 306.6 × 0.215 ÷ 0.955 = 69.0 kg.
-5. Filler total: 138.6 + 69.0 = 207.6 kg. Wet-end starch and losses are left out.
+2. Dry solids at the reel: 955 kg. Without fresh filler, 50 kg of size and 8.6 kg of wet-end starch (0.9%, as above), 757.8 kg must come from fresh pulp and broke.
+3. These are mixed 60:40, read as dry mass (ASSUMED). So broke is 303.1 kg and fresh pulp 454.7 kg.
+4. Broke at 21.5% filler carries 303.1 × 0.215 ÷ 0.955 = 68.2 kg.
+5. Filler total: 138.6 + 68.2 = 206.8 kg. Losses are left out.
 
 ## Broke, retention and the water loop
 
@@ -167,9 +198,9 @@ the stock and clear water to the showers. The rest goes to treatment. Fresh wate
 
 | kg per tonne of paper | In | Out |
 | --- | ---: | ---: |
-| Moisture in pulp | 78 | |
+| Moisture in pulp | 76 | |
 | Water in filler slurry | 212 | |
-| **Fresh water, by difference** | **5,098** | |
+| **Fresh water, by difference** | **5,100** | |
 | Paper | | 45 |
 | Evaporated in both dryers | | 1,581 |
 | Treated effluent [2, p. 7] | | 3,728 |
@@ -223,7 +254,7 @@ condensate above 105 °C. Fuel is higher still by the boiler efficiency.
 
 - **Basis:** the BREF counts the heat in the steam used, so its numbers compare with *delivered* heat, not with boiler heat.
 - **Starch cooking, hot water and hall heating are not in our figure.** Their need is **OPEN**.
-- **Refining** is part of the electricity: 79–144 kWh/t (*calculated* from the furnish and the ranges in the step table).
+- **Refining** is part of the electricity: 77–141 kWh/t (*calculated* from the furnish and the ranges in the step table).
 - **The mill's two reports do not agree.** The environmental report gives 2,446 kWh/t of total energy for 2024 [2, p. 7]; steam and power in the product sheet
   add to 1,895. The first includes fuel and electricity for boilers. Whether this explains the gap is **OPEN**.
 
@@ -231,19 +262,31 @@ condensate above 105 °C. Fuel is higher still by the boiler efficiency.
 
 Each row changes one input and repeats the whole balance.
 
-| Case | Pulp, kg | Filler, kg dry | Evaporation, kg | Boiler heat, kWh |
-| --- | ---: | ---: | ---: | ---: |
-| **Reference** | **777** | **230** | **1,581** | **1,379** |
-| Filler 19% | 805 | 204 | 1,581 | 1,379 |
-| Paper moisture 7% | 749 | 230 | 1,519 | 1,325 |
-| Sludge 75% fibre / 25% fibre | 783 / 771 | 224 / 235 | 1,581 | 1,379 |
-| Twice the sludge and waste paper | 802 | 244 | 1,607 | 1,401 |
-| Broke 5% / 20% | 777 | 230 | 1,415 / 1,680 | 1,234 / 1,465 |
-| Broke 32%, as in the patent run | 777 | 230 | 1,976 | 1,724 |
-| Press dryness 45% / 50% | 777 | 230 | 1,708 / 1,467 | 1,488 / 1,281 |
-| Size solution 8% / 20% solids | 777 | 230 | 1,830 / 1,382 | 1,593 / 1,207 |
+Starch columns are dry. "Gross size" is what the size press applies; "fresh" adds the wet-end dose.
 
-**Filler sets the pulp demand. Broke, press dryness and size strength set the heat.** The last two are design choices worth optimising.
+| Case | Pulp, kg | Filler, kg dry | Gross size, kg | Fresh starch, kg | Starch in broke, kg | Evaporation, kg | Boiler heat, kWh |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Reference** | **765** | **230** | **59.8** | **70.1** | **12.4** | **1,581** | **1,379** |
+| Filler 19% | 793 | 204 | 59.8 | 70.1 | 12.4 | 1,581 | 1,379 |
+| Paper moisture 7% | 737 | 230 | 59.8 | 69.8 | 12.3 | 1,519 | 1,325 |
+| Sludge 75% fibre / 25% fibre | 771 / 759 | 224 / 235 | 59.8 | 70.1 | 12.4 | 1,581 | 1,379 |
+| Twice the sludge and waste paper | 790 | 244 | 60.8 | 71.2 | 12.6 | 1,607 | 1,401 |
+| Separate screen rejects, 5 kg/t of dry fibre | 770 | 230 | 59.8 | 70.1 | 12.4 | 1,581 | 1,379 |
+| Broke 5% | 773 | 230 | 53.5 | 62.7 | 3.3 | 1,415 | 1,234 |
+| Broke 20% | 760 | 230 | 63.5 | 74.5 | 18.6 | 1,680 | 1,465 |
+| Broke 32%, as in the patent run | 745 | 230 | 74.8 | 87.6 | 41.2 | 1,976 | 1,724 |
+| Size 3 g/m² | 781 | 230 | 44.9 | 55.1 | 9.7 | 1,488 | 1,299 |
+| Size 5 g/m² | 748 | 230 | 74.8 | 85.0 | 15.0 | 1,674 | 1,459 |
+| No wet-end starch | 776 | 230 | 59.8 | 59.8 | 10.6 | 1,581 | 1,379 |
+| Wet-end starch 1.25%, the trial's higher dose [7] | 760 | 230 | 59.8 | 74.1 | 13.1 | 1,581 | 1,379 |
+| Half of the broke starch lost (5.7 kg) | 771 | 230 | 59.8 | 70.1 | 11.4 | 1,581 | 1,379 |
+| All of the broke starch lost (10.5 kg) | 777 | 230 | 59.8 | 70.1 | 10.5 | 1,581 | 1,379 |
+| Press dryness 45% / 50% | 765 | 230 | 59.8 | 70.1 | 12.4 | 1,708 / 1,467 | 1,488 / 1,281 |
+| Size solution 8% / 20% solids | 765 | 230 | 59.8 | 70.1 | 12.4 | 1,830 / 1,382 | 1,593 / 1,207 |
+
+- **Filler and size set the pulp demand.** Broke, press dryness and size strength set the heat.
+- **More broke means more fresh starch,** because the size press treats more paper for the same sales. Recycled starch then replaces some fibre.
+- **Losing broke starch does not change the starch bought,** because the doses are fixed. It raises pulp demand and the effluent load.
 
 ## Wastes and hazards
 
@@ -265,10 +308,10 @@ Each row changes one input and repeats the whole balance.
 | [#1685, pressure-sensitive tapes](1685-pressure-sensitive-tapes.md) | Adhesive, release coating and slitting | It notes that papermaking is missing. This brief shows the machine, but tape backing and cores are **other grades** |
 | [#1650, matches](1650-matches.md) | Splints, match heads and boxes | It points here for paper and board. Boxboard is **not** covered by this grade |
 | [#1123, ground calcium carbonate](1123-ground-calcium-carbonate.md) | Dry ground filler powder | Uses filler as slurry. The patent run used the *precipitated* form, which has no library process |
-| [#725, native starch](725-native-starch-extraction.md) | Starch from maize | Uses modified or cooked starch; the modification step is a gap |
+| [#725, native starch](725-native-starch-extraction.md) | Starch from maize | Uses 70 kg/t of modified or cooked starch; the modification step is a gap |
 
-**Pulp supply.** The machine needs 19.5 t/h of air-dry pulp. That is 47% of the output of `kraft-pulp-1` (41.7 t/h), but only the 35% softwood share matches its
-product: 6.8 t/h. **Hardwood kraft pulp is a gap.** Using softwood for all of it would be a stand-in, not the same sheet.
+**Pulp supply.** The machine needs 19.2 t/h of air-dry pulp. That is 46% of the output of `kraft-pulp-1` (41.7 t/h), but only the 35% softwood share matches its
+product: 6.7 t/h. **Hardwood kraft pulp is a gap.** Using softwood for all of it would be a stand-in, not the same sheet.
 
 **Utilities:** `utility-steam-ng-boiler` and `utility-wwtp` exist. The boiler makes steam at 11 bar(a), so a pressure let-down is needed.
 
@@ -276,7 +319,7 @@ product: 6.8 t/h. **Hardwood kraft pulp is a gap.** Using softwood for all of it
 
 | Per tonne | Screening activity | This brief |
 | --- | ---: | ---: |
-| Pulp, air-dry | 900 kg | 777 kg |
+| Pulp, air-dry | 900 kg | 765 kg |
 | Filler | 150 kg | 230 kg |
 | Electricity | 800 kWh | 600 kWh |
 | Heat | 1,650 kWh | 1,280 kWh delivered, dryers only |
@@ -288,13 +331,13 @@ leaves out starch.
 
 1. Whether the mill's 320 kg/t of filler is dry or slurry. **This decides if the main check holds.**
 2. First-pass retention, white-water fines and save-all performance on one machine.
-3. Broke rate and size solution strength of a named mill.
+3. Broke rate, size dose and size solution strength of a named mill; starch lost when broke is repulped.
 4. Heat for starch cooking, hot water and hall heating; condensate return.
 5. Type and dose of internal size, retention aid, brightener and biocide.
 6. A hardwood pulp entry, and a precipitated carbonate entry.
-7. Wet-end evaporation, sludge analysis and dryness.
+7. Wet-end evaporation, sludge analysis and dryness, and the amount of screen rejects inside the sludge.
 
-**Keep P3.** The route is commercial. The pulp demand is close to a real mill's, and the patent run closes on filler within 3.4%. Points 1 to 4 decide whether a process folder can go beyond concept level.
+**Keep P3.** The route is commercial. The pulp demand is close to a real mill's, and the patent run closes on filler within 3.8%. Points 1 to 4 decide whether a process folder can go beyond concept level.
 
 ## Calculation
 
@@ -311,24 +354,36 @@ def sat(T):                                    # saturated liquid and vapour ent
         out.append(iapws.iapws95_R * T * (u + 1 + d * iapws.iapws95_dAr_ddelta(tau, d)) / 1000)
     return out
 
-def case(filler=215., moist=45., size=50., wet=8., aids=5., sludge=22.2, paper=15.91, ss=.226,
-         sludge_filler=.5, broke=.15, press=.475, pre=.98, conc=.12, slurry=.52, effluent=3728.):
+def case(filler=215., moist=45., size=50., wet=.009, aids=5., sludge=22.2, paper=15.91, ss=.226, rejects=0.,
+         sludge_filler=.5, broke=.15, washed=0., press=.475, pre=.98, conc=.12, slurry=.52, effluent=3728.):
     dry = 1000 - moist
-    k = 1 + paper / dry                        # product plus waste paper
-    fibre = (dry - filler - size - wet - aids) * k + sludge * (1 - sludge_filler) + ss / 2
-    fill = filler * k + sludge * sludge_filler + ss / 2
-    solids = fibre + fill + (size + wet + aids) * k
-    reel = (dry + paper) / (1 - broke)         # dry solids on the reel
-    base = reel * (1 - size / dry)             # without surface size
+    net = dry + paper                          # dry solids leaving as paper
+    reel = net / (1 - broke)                   # dry solids on the reel
+    applied = reel * size / dry                # gross surface size, on every reel tonne
+    base = reel - applied                      # sheet before the size press
+    wet_end = wet * reel                       # fresh wet-end starch, share of dry reel paper
+    fresh_starch = applied + wet_end
+    reel_starch = fresh_starch / (1 - broke * (1 - washed))      # steady state with broke starch
+    in_broke = broke * reel_starch
+    lost = washed * in_broke                   # dissolved, to effluent treatment
+    paper_starch = reel_starch * net / reel
+    assert abs(fresh_starch - paper_starch - lost) < 1e-9        # starch closes
+    fill = filler * net / dry + sludge * sludge_filler + ss / 2
+    add = aids * net / dry
+    fibre = net * (1 - (filler + aids) / dry) - paper_starch + sludge * (1 - sludge_filler) + ss / 2 + rejects
+    solids = fibre + fill + fresh_starch + add
+    assert abs(solids - net - sludge - ss - rejects - lost) < 1e-9
     ev1 = base * ((1 - press) / press - (1 - pre) / pre)
-    ev2 = base * (1 - pre) / pre + reel * size / dry * (1 - conc) / conc - reel * moist / dry
+    ev2 = base * (1 - pre) / pre + applied * (1 - conc) / conc - reel * moist / dry
     ev = ev1 + ev2
     q = (sat(358.15)[1] - sat(318.15)[0], base * 1.3 * 40 / ev, 1.006 * 40 / (.160 - .015))
     heat = 1.05 * sum(q) * ev / 1000           # MJ delivered
     (hl, hg), hf = sat(416.76), sat(378.15)[0] # steam at 4 bar(a), feedwater at 105 C
     steam = heat * 1000 / (hg - hl)
-    out = moist + ev + effluent + sludge * 60 / 40 + paper * moist / dry
-    return dict(fibre=fibre, pulp=fibre / .9, filler=fill, slurry=fill / slurry, solids=solids, reel=reel, base=base,
+    out = moist + ev + effluent + sludge * 60 / 40 + paper * moist / dry + rejects * 90 / 10
+    return dict(fibre=fibre, pulp=fibre / .9, filler=fill, slurry=fill / slurry, solids=solids,
+                applied=applied, wet_end=wet_end, fresh_starch=fresh_starch, reel_starch=reel_starch, in_broke=in_broke,
+                lost=lost, starch_per_t=paper_starch * dry / net, waste_starch=paper_starch * paper / net, reel=reel, base=base,
                 ev1=ev1, ev2=ev2, ev=ev, q=q, heat=heat, steam=steam, boiler_kWh=steam * (hg - hf) / 3600,
                 water=out, fresh=out - fibre / 9 - fill * (1 - slurry) / slurry)
 
@@ -345,16 +400,18 @@ for c in (.009, .0095, .010):                  # headbox solids; 4 g/L filler in
           "filler", fill / (fill + .004 * (Q - web)))
 
 pcc = 90 * .770 * 60 / 30                      # patent run, kg per t at the reel
-b = (955 - 50 - pcc) / 2.5
+b = (955 - 50 - .009 * 955 - pcc) / 2.5
 print("patent", pcc, "broke", b, b / 955, "filler", pcc + b * .215 / .955, "slurry kg/L", .52 / (.52 / 2.71 + .48))
 print("river", 4270 * 525.6 / 116090, "BREF 7.3", 576 * .95 + 385 * .73 + 74,
-      "refining", [.777 * (.65 * x + .35 * y) for x, y in ((75, 150), (150, 250))])
+      "refining", [r["pulp"] / 1000 * (.65 * x + .35 * y) for x, y in ((75, 150), (150, 250))])
 
-for kw in (dict(filler=190.), dict(moist=70.), dict(sludge_filler=.25), dict(sludge_filler=.75),
-           dict(sludge=44.4, paper=31.82), dict(broke=.05), dict(broke=.20), dict(broke=.32),
+for kw in ({}, dict(filler=190.), dict(moist=70.), dict(sludge_filler=.25), dict(sludge_filler=.75),
+           dict(sludge=44.4, paper=31.82), dict(rejects=5.), dict(broke=.05), dict(broke=.20), dict(broke=.32),
+           dict(size=37.5), dict(size=62.5), dict(wet=0.), dict(wet=.0125), dict(washed=.5), dict(washed=1.),
            dict(press=.45), dict(press=.50), dict(conc=.08), dict(conc=.20)):
     x = case(**kw)
-    print(kw, *(round(x[i]) for i in ("pulp", "filler", "ev", "boiler_kWh")))
+    print(kw, *(round(x[i], 1) for i in ("pulp", "filler", "applied", "wet_end", "fresh_starch", "in_broke", "lost",
+                                         "starch_per_t", "ev", "boiler_kWh")))
 ```
 
 The carbonate density of 2.71 kg/L in the slurry check is ASSUMED.
@@ -371,7 +428,7 @@ Read on 30 December 2026, in the parts cited. Facts are restated in our own word
 | 4 | Arctic Paper, [Paper Profile: Munken Design](https://web.archive.org/web/2024/https://www.arcticpaper.com/globalassets/arcticpaper.com/09-services/certificates/other/paper-profile/2024/paper-profile-munken-design-2024.pdf), data for 2023 | Composition of a sold range | As 2 |
 | 5 | DREAL Grand Est, [inspection of Papeteries de Clairefontaine, 17 November 2026](https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/cWHGmZati4d9RocTIwxGUrGoZ6TYkQG7), report of 30 November 2026; PDF pages | Permitted capacity | Licence Ouverte 2.0 ([Géorisques notice](https://www.georisques.gouv.fr/mentions-legales)) |
 | 6 | Arctic Paper, [Paper Profile and mill declaration: Munken Print](https://web.archive.org/web/2025/https://www.arcticpaper.com/globalassets/arcticpaper.com/09-services/certificates/other/paper-profile/2025/paper-profile-munken-print-2025.pdf), 20 May 2025, data for 2024. Page 2 only: this product contains some mechanical pulp, so its composition is not used | Mill steam, power, dry waste | As 2 |
-| 7 | [US 4,643,801](https://patents.google.com/patent/US4643801A/en), *Papermaking aid*, 17 February 1987. The machine trial read | Retention on another machine | As 1 |
+| 7 | [US 4,643,801](https://patents.google.com/patent/US4643801A/en), *Papermaking aid*, 17 February 1987. Example III and the dose basis read | Retention and wet-end starch dose on another machine | As 1 |
 | 8 | C. Bell et al., `chemicals` 1.5.2, module [`iapws`](https://chemicals.readthedocs.io/chemicals.iapws.html) (IAPWS-95) | Water and steam enthalpy | MIT |
 | 9 | DREAL Grand Est, [inspection of Papeteries de Clairefontaine, 31 January 2022](https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/aS2THSAkAj8kO84atc28K0fq6RJYeheZ); PDF pages | Tank failure | As 5 |
 
