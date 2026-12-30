@@ -55,12 +55,15 @@ and the product still. It belongs to the uncovered naphthalene variant of anthra
 | **Naphthalene + air, V₂O₅ with potassium sulfate and pyrosulfate on silica, fixed bed** | 97.8% conversion; 33.1 mol% NQ, 59.5 mol% phthalic anhydride [1, 5:55–60] | **Commercial** since 1973 [12]. Data: 1 L tube [1, 5:50–57]; continuous washing for 2,200 h [2, 5:43–44] | **Reference** |
 | Same reaction, lower conversion, naphthalene recovered from the gas | 25–50% to NQ, 20–40% to phthalic anhydride, 15–55% unchanged [6, 2:62–66]; 46 g NQ and 32 g anhydride per 100 g naphthalene fed [7, 6:11–13] | Laboratory reactor with 1.65 kg of catalyst [7, 6:2–6]. Bayer mentions large-scale production by a Ciba-type process without giving a size [9, 1:32–35] | *Variant*: more NQ per tonne of feed, but a naphthalene recovery loop |
 | Naphthalene + cerium(IV) in methanesulfonic acid, oxidant renewed in an electrolysis cell | 91% yield at 98% conversion [10, 7:12–16] | Pilot; the same patent says no one had made this type of process a commercial success [10, 1:38–44] | Not selected: chlorinated solvent, no commercial plant shown |
-| Naphthalene + sodium dichromate and sulfuric acid | Upward of 40% yield [11, 1:29–31] | No plant size found | *Rejected*: chromium waste, estimated below |
+| Naphthalene + sodium dichromate and sulfuric acid | Upward of 40% yield [11, 1:29–31] | No plant size found | *Rejected*: chromium waste, see the minimum below |
 | Naphthalene + hydrogen peroxide with boric acid, liquid phase | No yield taken | Named as a known method only [4, 1:11–16] | Not selected: no data |
 | 2-Methylnaphthalene + chromic oxide or dichromate | Gives **2-methyl**-1,4-naphthoquinone (menadione), not NQ | Called a known industrial process [14, 1:19–24] | Outside: another product |
 
-The dichromate route consumes at least 261.97 ÷ 158.156 ÷ 0.40 = 4.1 kg of sodium dichromate per kg
-of NQ (*calculated*: one mole per mole of NQ, 40% yield, and nothing counted for side oxidation).
+**Dichromate minimum.** Forming NQ takes six electrons, which is what one dichromate ion gives up on going to
+chromium(III). The stoichiometric minimum is therefore one mole per mole: 261.97 ÷ 158.156 = 1.66 kg of anhydrous sodium
+dichromate per kg of NQ, leaving 2 × 51.996 ÷ 158.156 = 0.66 kg of chromium as chromium(III) (*calculated*). The real
+consumption is higher by whatever side oxidation takes. It is **OPEN**: [11] gives a yield on naphthalene, but neither the
+dichromate used at that yield nor the fate of the other naphthalene, so the yield cannot be turned into a dichromate demand.
 
 **Why the high-conversion fixed bed.** It has the commercial evidence, and data for all steps from
 one company. Only 2.2% of the naphthalene is left, so no recovery loop is drawn. The price is
@@ -93,10 +96,11 @@ nothing about the route. A capacity for the Japanese plant was not found: **OPEN
 
 | Step | Calculation | Result |
 | --- | --- | ---: |
-| Distillation recovery | 905 g × 0.998 ÷ (1,000 g × 0.94) [4, 8:45–55]; the patent prints 96.2% | 96.08% |
+| Distillation recovery of NQ | 905 g × 0.998 ÷ (1,000 g × 0.94) [4, 8:45–55]; the patent prints 96.2%. **ASSUMED** to hold for the 96.7% crude, see [Crude purity](#crude-purity) | 96.08% |
 | NQ in the crude | 998.0 ÷ 0.9608 | 1,038.7 kg |
 | Wash and extraction recovery, combined | 2.4 parts at 96.7% purity from 2.4 parts in the gas before the wash: 2.4 × 0.967 ÷ 2.4 [3, 6:64–66; 7:7–8] | 96.7% |
-| NQ in the reactor gas | 1,038.7 ÷ 0.967 | 1,074.1 kg |
+| Crude to the still | 1,038.7 ÷ 0.967 purity [3, 7:7–8] | 1,074.1 kg |
+| NQ in the reactor gas | 1,038.7 ÷ 0.967 recovery | 1,074.1 kg |
 | Naphthalene feed | 1,074.1 ÷ 158.156 ÷ 0.331 × 128.174 | 2,629.9 kg |
 
 Selectivity to NQ is 33.1 ÷ 97.8 = 33.8 mol%, and to phthalic anhydride 59.5 ÷ 97.8 = 60.8 mol%.
@@ -139,13 +143,38 @@ The real test is the 136.8 kg above.
 | --- | ---: | --- |
 | Phthalic acid formed in the wash | 2,028.2 | 1,808.3 kg anhydride plus 219.9 kg water |
 | NQ lost in wash and extraction | 35.4 | Washed gas, resin and water loop; split **OPEN** |
-| Crude to the still, 94% NQ | 1,105.0 | 1,038.7 kg NQ |
+| Crude from extraction to the still, 96.7% NQ | 1,074.1 | 1,038.7 kg NQ and 35.4 kg other matter |
 | Distilled product | 1,000.0 | 998.0 kg NQ and 2.0 kg impurity |
-| Still residue and losses | 105.0 | 40.7 kg NQ equivalent, 64.3 kg other matter |
+| Still residue and losses | 74.1 | 40.7 kg NQ equivalent, 33.4 kg other matter |
 
 The 96.7% covers the wash and the extraction together, because [3, Example 2] starts from the gas. No separate
 wash loss is added. The patent gives NQ to two figures, so this recovery is uncertain by about 2 points for each
 rounded 2.4 (half a unit in the last digit). Phthalic acid recovery is **OPEN**: 1,808 kg is the amount formed, an upper limit for sale.
+
+The crude weighs as much as the NQ in the gas because [3] reports 2.4 parts for both. The two 35.4 kg entries are
+equal for the same reason: one is NQ lost, the other is foreign matter in the crude. How much of that matter is
+degraded NQ, and how much is phthalic acid, benzoic acid or water, is **OPEN**.
+
+### Crude purity
+
+The extraction and distillation data come from different patents, with different crudes. The balance needs one crude, and uses
+the 96.7% one because that is what the extraction step delivers.
+
+| For the same 1,038.7 kg of NQ | Balance: crude of [3, Example 2] | Still charge of [4, Example 5] | Difference |
+| --- | ---: | ---: | ---: |
+| NQ content | 96.7% | 94% | |
+| Crude, kg | 1,074.1 | 1,105.0 | **30.9** |
+| Matter other than NQ, kg | 35.4 | 66.3 | **30.9** |
+| Still residue and losses, kg | 74.1 | 105.0 | **30.9** |
+
+- **The 30.9 kg is all foreign matter, not NQ.** Nothing in this balance adds it between extraction and still, so it is not a stream of this
+  process and is left out.
+- **Naphthalene and phthalic anhydride do not change**, because the still recovery is counted on NQ and not on crude mass.
+- **What it may be.** The 94% crude of [4, Example 1] holds 3% water; without it the purity is 94 ÷ 97 = 96.9%, close to [3].
+  For the crude of Example 5, [4] names no water, only small amounts of acids and polycondensed impurities. The cause is **OPEN**.
+- **What is assumed.** The 96.08% was measured on 94% crude and carried over. [4, Example 8] gets
+  758 × 0.998 ÷ (800 × 0.96) = 98.5% from a 96.0% crude, but after an extra bicarbonate wash whose NQ loss is not given.
+  The reference may therefore be cautious; see [Sensitivity](#sensitivity).
 
 ### Circulating and utility streams
 
@@ -202,6 +231,7 @@ One input is changed at a time, per t of distilled product:
 | Pellets without a hole, 30.5% and 61.2% [1, 6:3–10] | 2,854 | 2,018 |
 | A further 6% of the NQ leaves with the washed gas, on top of the 96.7% recovery (13 g of 215 g in a different washer [6, 6:5–8, 43–48]) | 2,798 | 1,924 |
 | Distillation without nitric acid, 852 g at 99.5% [4, 7:10–13] | 2,802 | 1,927 |
+| Distillation recovery of 98.5% [4, Example 8], loss in its bicarbonate wash not counted | 2,565 | 1,764 |
 | **Undistilled grade**, 1 t at 96.7% | 2,448 | 1,683 |
 
 **Co-product ratio.** The third gas [3, 6:64–66] has 5.0 ÷ 2.4 = 2.08 kg of phthalic anhydride per kg of NQ, against 1,808.3 ÷ 1,074.1 = 1.68
@@ -260,7 +290,7 @@ Searched on 2026-12-30 in `coverage.yaml`, `chemicals/`, `lci/`, `processes/` an
    wash and extraction loss splits between washed gas, resin and water loop.
 4. Reactor heat, steam export and the wash tower's heat and water balance.
 5. Purge of sulfate and maleate, xylene loss, vent treatment.
-6. Phthalic acid recovery and purity.
+6. Phthalic acid recovery and purity. Also the make-up of the crude, and the still recovery measured on the 96.7% crude.
 7. Explosive limits of the feed gas.
 8. Naphthalene source and grade, with #1098.
 
@@ -282,14 +312,14 @@ operate. Line numbers come from the page scans and may be off by one.
 | 1 | Kawasaki Kasei Chemicals, [US 4,840,932, Catalyst for producing 1,4-naphthoquinone](https://patents.google.com/patent/US4840932A/en), 1989 | Reactor data, Examples 1 and 3 and their references | US patent |
 | 2 | Kawasaki Kasei Chemicals, [US 4,277,257, Process for preventing scale deposition](https://patents.google.com/patent/US4277257A/en), 1981 | Gas composition, washing run | US patent |
 | 3 | Kawasaki Kasei Chemicals, [US 4,202,828, Process for separation of naphthoquinone and phthalic acid](https://patents.google.com/patent/US4202828A/en), 1980 | Gas composition, wash and extraction recovery, liquor recycle (Example 2); slurry composition (Reference 1) | US patent |
-| 4 | Kawasaki Kasei Chemicals, [US 4,257,851, Purification of naphthoquinone](https://patents.google.com/patent/US4257851A/en), 1981 | Distillation, Examples 1 and 5 | US patent |
+| 4 | Kawasaki Kasei Chemicals, [US 4,257,851, Purification of naphthoquinone](https://patents.google.com/patent/US4257851A/en), 1981 | Distillation, Examples 1, 5 and 8 | US patent |
 | 5 | Kawasaki Kasei Chemicals, [US 5,153,339, Process for separation of naphthoquinone and phthalic acid](https://patents.google.com/patent/US5153339A/en), 1992 | Uses; slurry composition | US patent |
 | 6 | Ciba and Schweizerische Teerindustrie, [US 3,379,741, Process for obtaining naphthoquinone](https://patents.google.com/patent/US3379741A/en), 1968 | Low-conversion variant, gas losses | US patent |
 | 7 | Ciba, [US 3,402,187, Process for the preparation of naphthoquinone by catalytic gas-phase oxidation](https://patents.google.com/patent/US3402187A/en), 1968 | Example 9 | US patent |
 | 8 | Bayer, [US 3,870,730, Production of anthraquinone from naphthalene](https://patents.google.com/patent/US3870730A/en), 1975 | Alternative boundary | US patent; no number used |
 | 9 | Bayer, [US 3,897,464, Oxidation of naphthalene to 1,4-naphthoquinone and phthalic anhydride](https://patents.google.com/patent/US3897464A/en), 1975 | Large-scale remark, catalyst output | US patent |
 | 10 | Hydro-Québec, [US 5,296,107, Indirect cerium medicated electrosynthesis](https://patents.google.com/patent/US5296107A/en), 1994 | Cerium route | US patent |
-| 11 | Velsicol, [US 2,402,226, Method for the production of alpha-naphthoquinones](https://patents.google.com/patent/US2402226A/en), 1946 | Dichromate route | US patent |
+| 11 | Velsicol, [US 2,402,226, Method for the production of alpha-naphthoquinones](https://patents.google.com/patent/US2402226A/en), 1946 | Dichromate route, yield only | US patent |
 | 12 | Air Water Performance Chemical, [Naphthoquinone product page](https://www.awpc.co.jp/service/products/functionalmaterial/naphthoquinone/) (Japanese), undated | Start of industrial production, sold grade | All rights reserved; the date is restated as a fact, the specification is not reproduced |
 | 13 | Air Water, [Start of a quinone plant at Kawasaki Kasei Chemicals](https://www.awi.co.jp/ja/business/news/news-959375541663186484.html) (Japanese), April 2021 | Route in present use | No open licence; qualitative only |
 | 14 | Kuraray, [US 5,637,741, Process for producing 2-methyl-1,4-naphthoquinone](https://patents.google.com/patent/US5637741A/en), 1997 | Menadione, excluded | US patent; no number used |
