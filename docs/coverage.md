@@ -369,6 +369,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
 | - | `formate-salts` | Formate salts (potassium formate solution reference, calcium and sodium formate) | oxygenates | n/a, to be sourced | n/a | caustic-carbonylation, formic-acid-neutralisation, methyl-formate-lime, polyol-by-product | - | 2 | - |
 | - | `glutaraldehyde` | Glutaraldehyde (50 wt% in water) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | - |
+| - | `glyphosate` | Technical glyphosate acid (N-(phosphonomethyl)glycine) | nitrogen-organics | <1 (iarc-112-glyphosate) | n/a; salt-laden effluent, phosphorus use | ida-pmida-oxidation, glycine-dimethyl-phosphite | - | 0 | - |
+| - | `gum-rosin` | Gum rosin from pine oleoresin | bio-based-chemicals | n/a, to be sourced | n/a | steam-distillation | - | 1 | - |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
 | - | `hydrogen-methanol-reforming` | Hydrogen by methanol steam reforming | hydrogen | n/a, to be sourced | low | - | - | 2 | hydrogen-methanol-reforming-1 (T2) |
@@ -378,6 +380,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
 | - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
+| - | `neodymium-oxide` | Separated neodymium oxide | inorganic-chemicals | n/a, to be sourced | n/a | chloride-extraction | - | 0 | - |
 | - | `niacin` | Niacin (nicotinic acid and nicotinamide) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | niacin-1 (T2) |
 | - | `niobium` | Niobium (contained Nb across products) | inorganic-chemicals | <1 (usgs-mcs-2025-niobium) | n/a | ferroniobium, pentoxide, refined-metal | - | 0 | - |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
@@ -393,6 +396,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `potassium-hydroxide` | Potassium hydroxide (caustic potash), with chlorine and hydrogen | chlor-alkali | n/a, to be sourced | n/a; electricity, mercury (legacy cells) | membrane, mercury, diaphragm | potassium-permanganate, methionine, direct-air-capture, isophorone | 2 | - |
 | - | `printing-inks` | Printing inks (black mineral-oil news ink) | refining | n/a, to be sourced | n/a | - | - | 0 | - |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2), propane-1-3-diol-1 (T2) |
+| - | `pyrrole` | Pyrrole | nitrogen-organics | n/a, to be sourced | n/a | pyrrolidine-dehydrogenation, furan-ammonia | - | 1 | - |
 | - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
 | - | `quinoline` | Quinoline | nitrogen-organics | n/a, to be sourced | n/a | tar-base-recovery, skraup, acrolein | - | 0 | - |
 | - | `redispersible-polymer-powder` | Redispersible polymer powder (vinyl acetate-ethylene) | polymers | n/a, to be sourced | n/a | vinyl-acetate-ethylene | - | 0 | - |
