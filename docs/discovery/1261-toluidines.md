@@ -16,7 +16,8 @@ nitrotoluene cut. Use o-toluidine as the reference product.**
   made at Leverkusen [1]. It does not publish its reactor type, so **deployment of the configuration selected here stays
   unverified**.
 - **The isomers cannot be made independently.** One tonne of o-toluidine comes with about 0.50 t of p-toluidine, 0.34 t of a
-  mixed nitrotoluene cut, which holds all the meta isomer in this balance, and 24 kg of dinitro by-products.
+  mixed nitrotoluene cut, which holds all the meta isomer in this balance, 19 kg of dinitrocresols in the wash water and
+  5 kg of DNT in the column bottoms.
 - **Feed demand is about 1.60 t of toluene and 1.08 t of nitric acid** (as 100% HNO₃) per tonne of o-toluidine, before
   allocation.
 - **Nitration temperature barely moves the split.** The ortho share stays between 58% and 60% from 25 to 110 °C.
@@ -64,15 +65,15 @@ isomers), DNT dinitrotoluene.
 ## Boundary and process chain
 
 - **In:** toluene, nitric acid, sulfuric acid make-up, hydrogen, caustic, water, utilities.
-- **Out:** o-toluidine, p-toluidine, mixed nitrotoluene cut, a column-bottoms residue of DNT and dinitrocresols,
-  wastewater, vents, spent catalyst.
+- **Out:** o-toluidine, p-toluidine, mixed nitrotoluene cut, a DNT-rich column-bottoms residue, wash water carrying the
+  nitrocresols as sodium salts, other wastewater, vents, spent catalyst.
 - **Outside:** feed production, final wastewater treatment, burning of residues, derivatives, packing.
 
 | Step inside the gate | What happens | Known conditions |
 | --- | --- | --- |
 | 1. Nitration | Toluene in excess reacts with mixed acid, without cooling | Feed at 85 °C, end at 110.5 °C after 105 s; 1.1 mol toluene per mol HNO₃ [3, 7:65–8:10] |
 | 2. Acid loop | Spent acid is concentrated under vacuum and returned | Flash at 40–60 mbar in the patent's typical cases [3, 6:1–7]; returned acid at 66.5–70% H₂SO₄ [4, 6:37–39] |
-| 3. Washing | Acid and nitrocresols are removed with caustic | The nitrocresols leave as sodium salts in the wastewater [14, 1:36–42] |
+| 3. Washing | Acid traces are washed out with water, then the nitrocresols with dilute caustic, soda or ammonia | They go virtually fully into the water as sodium nitrocresolates, and are taken out before the isomer separation [14, 1:28–52] |
 | 4. Toluene stripping | Unreacted toluene goes back to step 1 | A stripper before three isomer columns is described at Pascagoula [7, p. 16] |
 | 5. First isomer column | Ortho product drawn as a cooled **liquid** from the internal condenser at the top; toluene and non-condensables leave separately as the overhead vapour, to the vacuum system | 70 trays, feed to tray 37, 21 mmHg at the top, 207 mmHg and 188 °C at the bottom [5, 3:66–75 and 4:3–13] |
 | 6. Second isomer column | Mixed isomers overhead, pure para as a side stream, DNT in the bottoms | Same pressures, 194 °C at the bottom [5, 4:30–35] |
@@ -161,7 +162,8 @@ Unrounded values are carried through.
 | Toluene consumed | 1,595.1 | **o-Toluidine** (in 1,000 kg of product) | **995.0** |
 | Nitric acid, as 100% | 1,083.7 | p-Toluidine (in 495.3 kg of product) | 492.8 |
 | Hydrogen reacted | 86.1 | Mixed nitrotoluene cut, MNT isomers only | 340.8 |
-| | | DNT and dinitrocresols, in the column bottoms | 23.7 |
+| | | DNT, to the bottoms of the second isomer column | 4.7 |
+| | | Dinitrocresols, to the alkaline wash water as sodium salts | 19.0 |
 | | | Water from nitration, from MNT only | 301.3 |
 | | | Water from hydrogenation | 513.1 |
 | | | Amine lost, including product impurities | 38.0 |
@@ -172,39 +174,61 @@ Unrounded values are carried through.
 the meta were isolated and hydrogenated like the others, it would give at most 105 kg of m-toluidine. The yield of that extra
 separation is **OPEN**.
 
-**The dinitro by-products are a stream of their own.** 4.7 kg of DNT and 19.0 kg of dinitrocresols, scaled from the analysis
-of Example 1 [3, 8:19–22], leave with the organic phase and concentrate in the bottoms of the second isomer column, which the
-patent dilutes with para isomer to keep DNT near 10% [5, 2:51–60]. **They are counted once, in the table above, and are no
-longer part of the residual below.**
+**The two dinitro by-products leave by different doors**, 4.7 kg of DNT and 19.0 kg of dinitrocresols, both scaled from the
+analysis of Example 1 [3, 8:19–22]:
+
+- **The dinitrocresols go out with the alkaline wash, in step 3.** They are acidic, and a wash with dilute caustic, soda or
+  ammonia converts them virtually fully into the aqueous phase as sodium nitrocresolates, and taking them out before the
+  isomer separation is called necessary [14, 1:28–52]. That wash water is the subject of the whole of [14].
+- **The DNT is not acidic and stays in the organic phase.** It reaches the columns, where it concentrates in the bottoms; the
+  patent dilutes those bottoms with para isomer to keep DNT near 10% [5, 2:51–60], and its first-pass bottoms are 0.9% DNT
+  [5, first table].
+
+**How much nitrocresol survives the wash is OPEN**, and the two sources disagree in emphasis: [14] says virtually all of it
+goes into the water, while [5, 5:27–32] warns that crude from a direct nitration plant often still carries small amounts of
+nitrophenols, which act as explosive sensitizers in the column. The base case above sends all of the dinitrocresols to the
+wash water. The mass balance is unaffected either way, since both doors are inside the gate; **the hazard review is not**,
+because any surviving share ends up in the hot column base. Each kilogram is counted once, in the table above, and none of it
+appears again in the residual below.
 
 ### What the residual holds
 
-The nitration consumes 0.587 kmol of toluene and 0.473 kmol of nitric acid, 83.9 kg in all, that do not leave as isolated
-MNT. Of that, 23.7 kg leaves as the dinitro by-products already listed, so the closure line of the table is 60.2 kg. The
-table below assigns the 83.9 kg once each, in feed mass:
+The nitration consumes 0.587 kmol of toluene (54.1 kg) and 0.473 kmol of nitric acid (29.8 kg) that do not leave as isolated
+MNT. Of that gap, 23.7 kg leaves as the two dinitro by-products already listed, so the closure line of the table is 60.2 kg.
 
-| Fate of the toluene and nitric acid not in isolated MNT | Leaves as | Toluene, kg | HNO₃, kg | Feed mass, kg |
-| --- | --- | ---: | ---: | ---: |
-| MNT dissolved in the spent acid, up to 2% of theory [3, 8:24–26] | up to 47.2 kg of MNT, plus 6.2 kg of water | 31.7 | 21.7 | 53.4 |
-| Dinitrotoluene, 2,043 ppm on MNT | 4.7 kg of DNT, in the table above, plus 0.9 kg of water | 2.4 | 3.2 | 5.6 |
-| Dinitrocresols, 8,280 ppm on MNT | 19.0 kg of dinitrocresols, in the table above, plus about 8 kg of water and nitrous acid | 8.8 | 18.1 | 26.9 |
-| **Total assigned** | | **42.9** | **43.0** | **86.0** |
-| **Available in the gap** | | **54.1** | **29.8** | **83.9** |
+**The gap has to be shared out element by element, and nitric acid is what runs out first.** Every candidate fate takes one
+mole of toluene, but a different number of moles of nitric acid, so the acid column decides how much of each can have formed:
 
-- **The three fates account for the whole gap, with about 2 kg to spare.** Closing it exactly needs the dissolved share to be
-  about 1.9% rather than the full 2%, which is what "up to 2%" allows. Nothing is left for an unidentified by-product at this
-  precision, and the trace analysis is scaled here by a factor of 34, so this is agreement, not proof.
-- **The two feeds balance only in sum.** The fates need 11 kg less toluene and 13 kg more nitric acid than the gap offers. The
-  toluene side is the weaker number: it rests on one recovered-toluene mass in a single laboratory run, and the oxidant
-  stoichiometry of the cresols is assumed.
-- **Stoichiometry used** (*calculated*): 2 mol HNO₃ per mol of DNT, and 3 per mol of dinitrocresol, two for the nitro groups
-  and one as the oxidant, with nitrous acid as its product (**ASSUMED**; the patent gives no equation).
+| Fate | kmol | HNO₃ per mol | HNO₃, kmol | Toluene, kmol |
+| --- | ---: | ---: | ---: | ---: |
+| Dinitrotoluene, 2,043 ppm on MNT, 4.7 kg | 0.026 | 2 | 0.051 | 0.026 |
+| Dinitrocresols, 8,280 ppm on MNT, 19.0 kg | 0.096 | 3 (**ASSUMED**) | 0.288 | 0.096 |
+| MNT dissolved in the spent acid, **what the remaining acid allows** | 0.134 | 1 | 0.134 | 0.134 |
+| **Assigned** | | | **0.473** | **0.256** |
+| **In the gap** | | | **0.473** | **0.587** |
+| **Toluene with no fate** | | | — | **0.331 (30.5 kg)** |
+
+- **The acid, not the total mass, is the binding constraint.** Taking the patent's full "up to 2%" for the dissolved MNT
+  [3, 8:24–26] would need 0.344 kmol of nitric acid on its own, and only 0.134 kmol is left after the dinitro by-products are
+  paid for. The dissolved share this balance can support is **0.8%** of theory, 18.4 kg, and 1.3% (31.6 kg) if the cresols
+  take 2 mol of acid rather than 3. The patent's 2% is an upper bound, and nothing here reaches it.
+- **Agreeing on total mass would prove nothing here.** Fates can be chosen that add up to the 83.9 kg of the gap while
+  calling for 13 kg more nitric acid than the nitration had left: the two sums match and the chemistry does not. Each element
+  has to balance on its own. Here the acid column does, by construction, and the toluene column does not.
+- **22 to 31 kg of toluene per tonne has no fate, and that is OPEN.** No acid remains to nitrate or oxidise it, so it is not
+  a by-product of the kind analysed. The likelier reading is that the toluene input is wrong: "toluene consumed" rests on one
+  recovered-toluene mass in a single laboratory run, and toluene also leaves dissolved in the spent acid and with the wash
+  water, which this balance **ASSUMES** is recycled in full. A toluene balance around a real nitration would settle it.
+- **Stoichiometry used** (*calculated*): 2 mol HNO₃ per mol of DNT; 3 per mol of dinitrocresol, two for the nitro groups and
+  one as the oxidant, with nitrous acid as its product (**ASSUMED**; the patent gives no equation); 1 per mol of MNT.
+- **The residual closes on this split, by construction.** 18.4 kg of dissolved MNT, 11.3 kg of water and nitrous acid
+  released, and 30.5 kg of unplaced toluene come to the 60.2 kg of the table above. That is bookkeeping, not evidence.
 - **The dissolved MNT may come back.** The patent says the portion held in the inorganic phase is recoverable by extraction
-  or distillation [3, 8:24–26]. If the acid loop returns it, the yield rises and this residual nearly disappears.
+  or distillation [3, 8:24–26]. If the acid loop returns it, the yield rises and this part of the residual disappears.
 
 **What closes and what does not:** hydrogenation and distillation close by construction, because losses are taken by
-difference. Only the nitration gap is an independent result, from measured masses, and the table above is the one place in
-this brief where a by-product is assigned a fate.
+difference. The nitration gap is the one independent result, from measured masses, and it does **not** close: its acid side
+is fully spoken for, its toluene side is 22–31 kg short of an explanation.
 
 ### Acid and water
 
@@ -257,8 +281,8 @@ Each row repeats the whole balance. Values are kg per 1,000 kg of o-toluidine pr
 | Purification 95% (**ASSUMED**) | 1,646 | 1,118 | 88.8 | 495 | 352 | 24.4 | 63 | 87 |
 
 **The last three columns are one quantity split in two.** The nitration gap is all the toluene and nitric acid that does not
-leave as isolated MNT; the dinitro by-products are the identified part of it, now an output stream, and the residual is what
-is left to close against the dissolved MNT and the water. The mixed cut is MNT only in every row. The two nitration cases
+leave as isolated MNT; the dinitro by-products are the identified part of it, now two output streams, and the residual is the
+rest, which on the reference case is dissolved MNT, water and the unplaced toluene above. The mixed cut is MNT only in every row. The two nitration cases
 carry the DNT and dinitrocresol ratios of their own example, 109 and 11,763 ppm for Example 5 and 414 and 5,386 ppm for
 Example 9 (*calculated*); the other rows keep those of Example 1.
 
@@ -283,7 +307,8 @@ change between the runs too, so this is not a pure temperature effect.
 | --- | ---: | --- |
 | p-Toluidine, 99.5% | 495 kg | Co-product |
 | Mixed nitrotoluene cut, MNT isomers | 341 kg | Source of m-toluidine, feed for DNT, or waste. Outlet **OPEN** |
-| DNT and dinitrocresols in the bottoms | 24 kg | Waste, not a product. Taken here as burnt outside the gate |
+| DNT in the column bottoms | 5 kg | Waste, not a product. Taken here as burnt outside the gate |
+| Dinitrocresols in the wash water | 19 kg | Waste. [14] recovers them as a DNT feedstock, which would make them a product |
 | Water from R1 and R2 | 814 kg | Waste, with dissolved nitro compounds and amines |
 
 **No allocation decision is made here.** The options under [the system model](../system-model.md), section 2, are:
@@ -339,7 +364,7 @@ Iron reaction used: 4 C₇H₇NO₂ + 9 Fe + 4 H₂O → 4 C₇H₉N + 3 Fe₃O�
 | Decomposition of MNT in distillation | A column at Pascagoula exploded in 2002 after its base passed 450 °F (232 °C) [7, p. 23] | Temperature limits, alarms and automatic heat cut-off |
 | DNT concentrating in the column base | The patent keeps para isomer in the bottoms so that DNT stays near 10% [5, 2:51–60] | Limits para recovery |
 | Hydrogen and hot organic vapour | Step 7 | Inerting, leak detection |
-| Dissolved nitrocresols | Leave with the alkaline wash water [14, 1:36–52] | Separate treatment |
+| Dissolved nitrocresols | Leave with the alkaline wash water [14, 1:28–52], but crude from a direct nitration plant still carries nitrophenols into the column, where they sensitise the bottoms [5, 5:27–32] | Separate treatment, and a wash specification the column can live with |
 
 **The column conditions in the balance need a safety review first.** The bottoms run at 370 and 381 °F (188 and 194 °C)
 [5, 4:12–13 and 4:33–34]. The US Chemical Safety Board cites a warning that MNT may decompose explosively above 190 °C
@@ -379,14 +404,17 @@ The chemicals registry has toluene, but no toluidine or nitrotoluene.
 ## Data needed before a folder is started
 
 1. **Nitration mode of a real plant,** isothermal or adiabatic, with isomer split and acid strength.
-2. **A closed stream table for the para column,** at a base temperature a safety review accepts.
-3. **Outlet of the mixed cut,** and the yield of 3-nitrotoluene from it.
-4. **Hydrogenation at plant scale:** pressure, hydrogen purge, by-products per cut, and catalyst consumption.
-5. **Purification:** yield, and removal of water and toluene from o-toluidine.
-6. **Product specifications** for all three isomers, with limits for the other isomers.
-7. **Wastewater and acid purge:** nitrocresols, amines, sulfuric acid make-up and caustic.
-8. **Prices** of o- and p-toluidine, to fix the allocation rule.
-9. **Steam, power and cooling** of one named plant.
+2. **A closed toluene balance for one nitration run**, including the toluene held in the spent acid and the wash water:
+   22–31 kg per tonne of product has no fate in the balance above.
+3. **A closed stream table for the para column,** at a base temperature a safety review accepts.
+4. **Outlet of the mixed cut,** and the yield of 3-nitrotoluene from it.
+5. **Hydrogenation at plant scale:** pressure, hydrogen purge, by-products per cut, and catalyst consumption.
+6. **Purification:** yield, and removal of water and toluene from o-toluidine.
+7. **Product specifications** for all three isomers, with limits for the other isomers.
+8. **Wastewater and acid purge:** nitrocresols, amines, sulfuric acid make-up and caustic, and how much nitrocresol the
+   wash leaves in the crude.
+9. **Prices** of o- and p-toluidine, to fix the allocation rule.
+10. **Steam, power and cooling** of one named plant.
 
 **Priority: keep P3.** The case gets stronger if a chloroacetanilide herbicide or Pigment Red 122 is modelled.
 
@@ -410,7 +438,7 @@ was established.
 | 11 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2: `MW`, `Tm`, `Hfl` and `Hfs` (method CRC), `iapws` | Molar masses, melting points, formation enthalpies, water. The CRC Handbook was not read | MIT |
 | 12 | Aarti Industries, [Plant Visit at Jhagadia](https://d9bnjb3uan3b2.cloudfront.net/1538824211_Plant_Visit_at_Jhagadia_e0a5336bd0.pdf), presentation; date taken from the file name (October 2018) | Slides 14, 18 and 19: value chain, design capacity | Facts only |
 | 13 | Parchem, [O-Toluidine Pure](https://parchem.com/api/get-pdf/o-toluidine-pure-003281.pdf), undated | Assay line | Facts only |
-| 14 | [US 7,449,610 B2](https://patents.google.com/patent/US7449610B2/en), *Method for extracting nitrocresols from waste water produced in the manufacture of mononitrotoluene and use of said extract*, 2008 | Column 1: washing | As [3] |
+| 14 | [US 7,449,610 B2](https://patents.google.com/patent/US7449610B2/en), *Method for extracting nitrocresols from waste water produced in the manufacture of mononitrotoluene and use of said extract*, 2008 | Column 1: the wash sequence, where the nitrocresols end up, and their recovery as a DNT feedstock | As [3] |
 | 15 | [US 3,270,057](https://patents.google.com/patent/US3270057A/en), *Catalytic hydrogenation of nitro aromatic compounds to produce the corresponding amino compounds*, 1966 | Examples 5 and 6 | As [3] |
 | 16 | Bayer, [US 4,496,763](https://patents.google.com/patent/US4496763), *Process for the preparation of alkyl-substituted anilines*, 1985 | Examples 9, 11 and 13 | As [3] |
 | 17 | [Regulation (EC) No 1272/2008](https://eur-lex.europa.eu/eli/reg/2008/1272/oj), Annex VI entries, read through PubChem: [o](https://pubchem.ncbi.nlm.nih.gov/compound/7242), [m](https://pubchem.ncbi.nlm.nih.gov/compound/7934), [p](https://pubchem.ncbi.nlm.nih.gov/compound/7813) | Hazard statements | EU law, Decision 2011/833/EU |
