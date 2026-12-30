@@ -104,9 +104,11 @@ is closed on mass**.
 
 With P the spirit, L the low wines, S the spent lees, A the pot ale, W the wash (all kg) and v the total ethanol loss:
 
-1. Spirit still, total and ethanol: L = P + S + v/2, and 0.1829 L = 789.3 + 0.00079 S + v/2.
-2. Wash still, total and ethanol: W = L + A + v/2, and 0.0631 W = 0.1829 L + 0.00079 A + v/2.
-3. Loss: v = 0.005 × 0.0631 W.
+1. Spirit still, total and ethanol: L = P + S + v/2, and 0.182924 L = 789.34 + 0.000791 S + v/2.
+2. Wash still, total and ethanol: W = L + A + v/2, and 0.063147 W = 0.182924 L + 0.000791 A + v/2.
+3. Loss: v = 0.005 × 0.063147 W.
+
+With P = 1,265.1 kg these five equations give the table below.
 
 Foreshots and feints leave and re-enter the same still. At steady state they cancel, so they do not appear here. They do
 appear in the heat demand.
@@ -147,8 +149,8 @@ The Highland Park figure is *calculated*: 10,520 MJ per wash still run × 21 run
 over 48 to 52 weeks (**ASSUMED**), divided by 2.5 million litres [1, p. 3]. The report calls 21 runs a conservative estimate.
 More runs would raise the result.
 
-The agreement supports the chosen strengths together. It does not prove each one, because a stronger wash and weaker low
-wines can offset each other.
+The agreement supports the chosen strengths together. It does not prove each one, because errors can offset each
+other: a stronger wash lowers the pot ale, and stronger low wines raise it.
 
 ### Sensitivity
 
