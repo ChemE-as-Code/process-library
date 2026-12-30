@@ -33,15 +33,45 @@ dryness, so 90% is ASSUMED for its tonnages.
 ## Route choice
 
 Losses are percentages of the recovered paper fed [1, Table 6.13, p. 590]. Electricity is for stock preparation only
-[1, Table 6.1, p. 563].
+[1, Table 6.1, p. 563]. The double-loop tissue row uses one example line instead [1, Table 6.4, p. 571].
 
 | Route | Losses | Electricity, kWh/t | Decision |
 | --- | ---: | ---: | --- |
 | **Office paper, flotation plus washing, market DIP** | 32–40% | 400–500 | **Selected.** Commercial, with public data from a named mill |
-| Same line for an integrated tissue mill | 28–40% | 400–500 | Variant: no pulp dryer, and the water loops are shared with the tissue machine |
-| Newspapers and magazines, two-loop flotation, newsprint | 15–20% | 300–420 | Variant for graphic paper. Keeps more filler, so it is a different product |
+| Integrated tissue mill, single flotation between two washers | 28–40% | 400–500 | Variant: slush pulp without a dryer, and water loops shared with the tissue machine |
+| Integrated tissue mill, **double-loop flotation** plus two washers | 40–45% | 230–380 | Variant, not selected: see [below](#double-loop-flotation-for-tissue) |
+| Newsprint from newspapers and magazines, two-loop flotation without washing | 15–20% | 300–420 | Variant for graphic paper. Keeps more filler, so it is a different product |
 | Wash deinking alone | **OPEN** | **OPEN** | Rejected as the only ink step. Flotation suits particles of 10–250 µm; washing takes the smaller ones, with filler and fines [1, section 6.1.2, p. 553] |
 | Mixed paper and board without deinking (testliner, fluting) | 3–9% | 150–250 | Rejected: brown packaging grades, with mechanical cleaning only. Needs its own entry |
+
+### Double-loop flotation for tissue
+
+This is a different line from two-loop newsprint. Both float the pulp twice, before and after dispersion. The tissue line
+also washes twice, to remove filler and fines that newsprint keeps.
+
+| Example line [1, Table 6.4, p. 571] | Tissue | Newsprint |
+| --- | ---: | ---: |
+| Size | 200 t/d | 1,000 t/d (the table prints "1 000/d") |
+| Feed | Old magazines and mixed office waste | Old newsprint and magazines |
+| Yield | 55–60% | 80% |
+| Flotation I / II | 18 / 5 kWh/t | 33 / 19 kWh/t |
+| Washer I / II | 8 / 10 kWh/t | None |
+| Total power | 230 kWh/t without pumps and agitators; another mill reported 380 | 300 kWh/t, with most pumps |
+
+- **Demonstrated status:** the BREF presents it as an existing line, with equipment of 1998 [1, section 6.2.2.4, p. 570]. It names no
+  mill, so a named site is **OPEN**.
+- **A second flotation is not standard for tissue.** The BREF's typical tissue plant has two water loops but one flotation stage, after
+  dispersion [1, Figure 6.4, p. 560]. Its dose table shows no soap for a second flotation either [1, Table 6.1, p. 563].
+- **Benefit:** the second flotation can take out ink, specks and stickies that dispersion has freed. The BREF describes this for
+  post-dispersion flotation [1, p. 560]. The gain in brightness over the single-flotation tissue line is **OPEN**.
+- **Cost:** 5 kWh/t for the second flotation, without pumping. Its own fibre loss is **OPEN**. The low yield cannot be blamed on it,
+  because washing and a different feed also differ between the lines.
+- **Yield conflict:** 55–60% here, 53–58% in the BREF's text for grades 2.05 and 2.06 [1, section 6.1.3.4, p. 559], but 60–72% from its
+  loss table (*calculated* from 28–40%). The dryness basis of the first two is not stated.
+
+**Decision: not selected.** Its product is slush pulp for the mill's own tissue machine, and no named mill or matched balance was
+found. The selected line also serves tissue, floats three times and has public tonnages. A tissue variant should start from
+that line, leave out the dryer, and test two flotation loops against three.
 
 ## Evidence of commercial scale
 
@@ -75,12 +105,20 @@ near the 2021 output).
 | --- | --- | --- |
 | 1. Pulping | High consistency, 15–20% solids, with recycled loop water. Temperature **OPEN** | [1, section 6.1.2, p. 551] |
 | 2. Coarse screening, high-density cleaning | 3–4% consistency. Removes staples and plastics | [1, p. 551; 2, p. 3] |
-| 3. Three deinking loops | Each with flotation cells and cleaners; the mill also lists a washer drum and a disperser | [4, p. 9] |
-| 4. Washing and pressing between loops | Keeps dirty water out of the next loop | [4, p. 9] |
-| 5. Dispersion | 25–30% solids | [1, p. 553] |
-| 6. Bleaching | Peroxide, dosed at the disperser, then a tower. Placing it here is ASSUMED for this mill | [1, p. 554] |
-| 7. Drying, cutting, baling | From 50% (ASSUMED) to 90% solids | Step [2, p. 3] |
-| 8. Loop water | Dissolved-air flotation. Fresh water enters at the last press and flows against the pulp to loop 1, then to effluent treatment | [4, p. 9–10] |
+| 3. **Fine screening** | Pressurised slotted screens after coarse screening and before the first flotation, at about 1% consistency. Position and duty are ASSUMED; the mill's configuration is **OPEN** | Not named in the mill sources read. Basis: [1, Table 6.4, p. 571; section 6.1.2, p. 551] |
+| 4. Three deinking loops | Each with flotation cells and cleaners; the mill also lists a washer drum and a disperser | [4, p. 9] |
+| 5. Washing and pressing between loops | Keeps dirty water out of the next loop | [4, p. 9] |
+| 6. Dispersion | 25–30% solids | [1, p. 553] |
+| 7. Bleaching | Peroxide, dosed at the disperser, then a tower. Placing it here is ASSUMED for this mill | [1, p. 554] |
+| 8. Drying, cutting, baling | From 50% (ASSUMED) to 90% solids | Step [2, p. 3] |
+| 9. Loop water | Dissolved-air flotation. Fresh water enters at the last press and flows against the pulp to loop 1, then to effluent treatment | [4, p. 9–10] |
+
+**Fine screening.** The BREF's tissue example lists it between cleaning and the first flotation, at 17 kWh/t [1, Table 6.4, p. 571].
+The 1% consistency is its figure for fine screens ahead of a paper machine [1, section 6.1.2, p. 551], so using it here is an
+analogy. The mill's published step list names cleaners only [2, p. 3], and the inspection names flotation cells, cleaners, a washer
+drum and a disperser [4, p. 9]. This does not show that the mill has no fine screens. **OPEN:** slot width, number of stages, whether
+screens sit in one loop or several, and the reject rate. Fine-screen rejects are counted in the 38.4 kg of dry rejects below
+(ASSUMED); any that the mill sends to sludge are already in the sludge figure. The power is taken as part of the stock-preparation total.
 
 ## Dry-solids balance
 
@@ -244,7 +282,7 @@ drying heat. It is not changed here.
 2. Yearly use of each chemical, steam, gas and power.
 3. Pulp dryness, ash and brightness as sold, and the split between tissue and printing grades.
 4. Dryness and make-up of the rejects.
-5. Yield and ink removal per loop, consistencies, temperatures and residence times. Without them only a black-box model is possible.
+5. Fine-screen configuration, and yield and ink removal per loop, consistencies, temperatures and residence times. Without them only a black-box model is possible.
 6. Measured effluent flow and load after treatment, matched with the pulp output.
 
 **Keep P3.** The route is commercial and the solids balance rests on plant tonnages, which is good for this priority. Points
