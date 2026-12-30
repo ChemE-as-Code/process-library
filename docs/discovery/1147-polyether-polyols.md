@@ -4,12 +4,14 @@
 [Tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)
 
 **Recommendation: model a glycerol-started flexible-foam triol of hydroxyl number 56.** Propylene oxide (PO) and
-ethylene oxide (EO) are added in batches with potassium hydroxide (KOH) as catalyst. The KOH is then neutralised and filtered off.
+ethylene oxide (EO) are added in batches with potassium hydroxide (KOH) as catalyst: first PO mixed with a little EO, then an end cap of EO alone.
+The KOH is then neutralised and filtered off.
 
-- **One tonne takes about** 864 kg of PO, 111 kg of EO, 30 kg of glycerol and 2.4 kg of KOH flakes (*calculated*).
+- **One tonne takes about** 864 kg of PO, 111 kg of EO (50 kg mixed with the PO, 60 kg as end cap), 30 kg of glycerol and 2.4 kg of KOH flakes (*calculated*).
 - **It gives about** 14 kg of wet filter cake, before filter aid, and 12 kg of water vapour (*calculated*).
 - **The reaction releases 1.5 GJ/t.** About 1.3 GJ/t of that must be cooled away (*calculated*).
-- **Published energy use is an estimate:** 1.29 GJ/t of steam and 0.13 GJ/t of electricity (1, p. 25). It is not metered plant data.
+- **Published energy use differs by source:** 1.29 GJ/t of steam and 0.13 GJ/t of electricity is an estimate (1, p. 25). Producers of four
+  US plants reported 0.31 GJ/t of electricity, plus natural gas (18), but for a different work-up.
 - **Largest gaps:** oxide losses, steam use, batch cycle, nitrogen and filter aid.
 
 This is a proposed, unreviewed discovery brief, not a design. Maturity is **not assessed** and no process ID is reserved.
@@ -50,8 +52,22 @@ seven lines (1, p. 22).
 | Dow, Terneuzen, Netherlands | 570 kt/a; a permit for 650 kt/a was granted in 2015 (1b, p. 11) | 13 (1b, p. 30) | The same general remark (1b, p. 30) |
 
 - **Neither report says which catalyst each line uses.** Both also describe a double-metal-cyanide (DMC) process.
+- **Named US plants:** the permit files we could open name plants but give no recipe or capacity; see [permit evidence](#permit-evidence).
 - **United States:** 23 plants fell under the polyether polyol air rule in December 2025 (12, PDF p. 15). That rule also covers products that are not for foam.
 - **US production volume:** none from the Chemical Data Reporting rule, because it excludes polymers (14).
+
+### Permit evidence
+
+We looked for permits that confirm the KOH route, batch size, capacity or emissions at a named plant. **None that we could read does.**
+
+| Plant | File | What it shows | Limit |
+| --- | --- | --- | --- |
+| Covestro, South Charleston, West Virginia | Title V permit 039-00102, final permit of 2 October 2025, in the state's list (20) | A current permit exists, with a fact sheet | **Not read.** The state's document server refused every connection on 2026-12-30. It is the best next file to open |
+| Dow, Freeport, Texas | Statement of basis for permit O2203, area Chemicals & Metals (3), 13 February 2026 (21, pp. 1–2, 21–22, 40–43, 86) | The US polyether polyol air rule applies to some of its storage vessels, a flare and other units | The process description covers PO and propylene glycols only (21, pp. 2–3). No polyol reactor, catalyst or capacity |
+| Carpenter, Pasadena, Texas | Renewal application for permit 123305, January 2026 (22, PDF p. 27 of the main attachment) | A site that blends polyether polyols: 1.30 short tons a year of volatile organics proposed | **Blending only**, not alkoxylation. Not evidence for this route |
+| Shell, Pernis and Dow, Terneuzen | Permits not found in our web searches | Capacity, from (1) and (1b) | (1b) reports the 650 kt/a permit second-hand |
+
+So KOH at a named plant, and its emissions per tonne, stay **OPEN**.
 
 ## Routes
 
@@ -81,13 +97,21 @@ filter cake, a drying step and more mono-ol.
 | Step | Conditions | Source |
 | --- | --- | --- |
 | 1. Dry the starter with KOH | 130 °C, vacuum, nitrogen purge | (4, 18:34–38) |
-| 2. Feed PO | 105–120 °C, 6–10 h | (4, 18:38–40) |
-| 3. Digest the PO | 105–140 °C, time **OPEN** | (4, 18:40–41) |
-| 4. Feed EO | 115–130 °C, 2 h, under nitrogen | (4, 18:41–43) |
+| 2. Feed the mixed block: all 864 kg/t of PO with 50 kg/t of EO | 105–120 °C, 6–10 h | Split (3, 10:1–4); conditions of a feed of PO alone (4, 18:38–40), **ASSUMED** to hold with EO |
+| 3. Digest the mixed oxides | 105–140 °C, time **OPEN** | (4, 18:40–41), for PO alone |
+| 4. Feed the end cap: 60 kg/t of EO alone | 115–130 °C, 2 h, under nitrogen | Split (3, 10:1–4); conditions (4, 18:41–43) |
 | 5. Strip off light ends | Vacuum, 30 min at reaction temperature | (4, 18:43–45) |
 | 6. Neutralise | 90 °C, water and 62% sulfuric acid | (2, 3:12–15) |
 | 7. Add adsorbent and dry | 120 °C, below 10 mmHg (13 mbar) | (2, 3:16–19) |
 | 8. Filter | With diatomaceous earth | (2, 3:19–20) |
+
+**EO therefore enters twice.** 5% of the polyol goes into the mixed block and 6% into the cap, 11% in all (3, 10:1–4). Per tonne that is
+50.2 + 60.3 = 110.5 kg (*calculated*).
+
+- **The mixed feed is 5.5 wt% EO** if it is spread over all the PO (*calculated*). That spread is **ASSUMED**: the patent does not say whether
+  some PO is fed alone first.
+- **Digestion comes before the cap.** Unreacted PO left in the reactor would otherwise end up in the cap.
+- **Source (4) feeds PO alone, then EO alone.** Only its conditions are used here, not its feed split.
 
 Steps 1 to 5 come from a 35-litre reactor and a longer-chain product. Source (2) ran PO at 130 °C and EO at 120 °C (2, 3:8–11). A Huntsman
 patent dries at 140 °C and about 10 mbar for 150 min, to below 0.05% water (6, 5:44–47).
@@ -147,7 +171,8 @@ Without any mono-ol its gap would be 4.4%, so 1.6% is not an upper limit.
 | kg/t | In | Out | Basis |
 | --- | ---: | ---: | --- |
 | Glycerol | 29.9 | | From the hydroxyl number |
-| Ethylene oxide | 110.5 | | 11% of the polyol made |
+| Ethylene oxide, mixed with the PO | 50.2 | | 5% of the polyol made |
+| Ethylene oxide, end cap | 60.3 | | 6% of the polyol made |
 | Propylene oxide | 864.3 | | **By difference** |
 | KOH flakes, 85% | 2.4 | | 7.5 g per 3,092 g charge (2, 3:8–11) |
 | Water for the work-up | 9.7 | | 30 g per 3,092 g (2, 3:12–13) |
@@ -192,19 +217,28 @@ Without any mono-ol its gap would be 4.4%, so 1.6% is not an upper limit.
 | Per tonne of product | MJ | Basis |
 | --- | ---: | --- |
 | PO reaction | 1,296 | 864.3 kg × 1,500 kJ/kg (11, p. 8) |
-| EO reaction | 231 | 110.5 kg × 92 kJ/mol / 44.05 g/mol, from `fatty-alcohol-ethoxylates-1` |
-| **Released** | **1,527** | |
+| EO reaction | 221 | 110.5 kg × 88 kJ/mol / 44.05 g/mol; 88 ± 4 measured (17, p. 9) |
+| **Released** | **1,517** | Mixed step 1,397, cap 120 |
 | Warming cold oxides from 25 to 125 °C | −228 | 2.33 and 2.39 kJ/(kg K), estimated (16) |
-| **To be cooled away** | **1,299** | |
+| **To be cooled away** | **1,289** | Mixed step 1,183, cap 106 |
+
+**Where the EO value comes from.** It is a measured value, not a package value, so [ADR 0037](../adr/0037-package-property-values-are-single-facts.md)
+does not apply to it. Source (17) measured it in a flow calorimeter with 1.5 mol of EO per mole of fatty alcohol, a base catalyst and a jacket at
+165–170 °C. The ± 4 is one standard deviation. Using it for the oxide chains here is **ASSUMED**.
+
+- **The same paper also gives 92 and 103.8 kJ/mol** (17, p. 5). The 92 is a literature value from works we did not read. The 103.8 came from
+  scanning calorimetry, and the authors explain why it reads high.
+- **`fatty-alcohol-ethoxylates-1` uses 92.** That would add 10 MJ/t here, or 0.7% of the heat (*calculated*).
 
 **Check of the PO value.** A Dow patent gives about 32,000 Btu per cubic foot (13, 18:60–62). That is 1,192 MJ/m³. At
-830 kg/m³, for liquid PO at 20 °C (16), it is 1,436 kJ/kg or 83 kJ/mol. The value used here is 87 kJ/mol, 4% higher. The patent does not give
+830 kg/m³, the liquid density of PO at 20 °C (11, p. 8), it is 1,436 kJ/kg or 83 kJ/mol. The value used here is 87 kJ/mol, 4% higher. The patent does not give
 the temperature of its volume, so 20 °C is **ASSUMED**.
 
 **Cooling sets the reactor size.**
 
-- **Averaged over the year:** 1.35 MW for 3.75 t/h.
-- **While oxide is fed:** 4.1 MW, for 90 t batches, a 24 h cycle and 8 h of feeding. All three are **ASSUMED**.
+- **Averaged over the running hours:** 1.34 MW for 3.75 t/h.
+- **While the mixed block is fed:** 4.9 MW over 6 h. **During the cap:** 1.3 MW over 2 h. This is for 90 t batches; batch size and feed times
+  are **ASSUMED**, the times at the short end of (4). The mixed block sizes the cooler.
 - **If feeding runs ahead of the reaction:** 5% of unreacted PO in the liquid could heat it by about 36 K without cooling, at an
   **ASSUMED** 2.1 kJ/(kg K). This is an illustration, not a safety limit.
 
@@ -215,8 +249,13 @@ the temperature of its volume, so 20 °C is **ASSUMED**.
 | Literature value in (1, Table 5) | 1.29 | 0.13 | "Theoretical", from a 2007 study we did not read |
 | Pernis, 172 kt/a (1, p. 27) | 1.28 | 0.12 | 0.22 and 0.02 PJ/a (1, Table 9), allocated by the authors |
 | Terneuzen, 565 kt | 1.42 | 0.12 | 0.80 and 0.07 PJ/a (1b, Table 19) |
+| Average of four US plants, 2015 and 2017 (18, pp. 58–59) | not given; 20.5 m³/t of natural gas and 3.5 m³/t of fuel gas | 0.31 | Reported by the producers: 27.1 + 58.1 kWh/t, from the grid and from cogeneration |
 
-**These rows are not independent.** The two site figures were estimated with the same literature value. None is a meter reading.
+**The first three rows are not independent.** The two site figures were estimated with the same literature value. None is a meter reading.
+
+**The US row is independent, but its process differs.** Most of its producers run continuous reactors, and the catalyst is washed out with
+water and a solvent (18, p. 58). So its electricity does not transfer directly to a batch plant with a filter. At an **ASSUMED** 38 MJ/m³ its
+natural gas is about 0.8 GJ/t (*calculated*). How much of it makes steam or power is not stated.
 
 **What we can explain is much smaller.** Evaporating the 11.7 kg of water takes 31 MJ/t, and warming the polyol from 90 to 120 °C takes
 63 MJ/t (**ASSUMED** 2.1 kJ/(kg K)). Together that is **0.09 GJ/t**. Left out: heating up the reactor, steam for stripping and vacuum jets,
@@ -256,7 +295,8 @@ Amine-started rigid grades were not studied.
 
 **Oil starters need the DMC route**, at least in this patent. A castor-oil grade is therefore a variant of both starter and catalyst.
 
-**The soy-based polyol named in the issue may be a different product.** Its route was not checked.
+**The soy-based polyol named in the issue is a different product:** its USLCI dataset lists no PO or EO. See the
+[cross-check](#cross-check-with-uslci).
 
 ## Comparison with the screening datasets
 
@@ -268,10 +308,37 @@ The library has two estimates. **This brief changes neither.**
 | EO, kg | 0 | 0 | 0.111. **Missing in both** |
 | Glycerol, kg | 0.030 | 0.031 | 0.030. **Supported** |
 | Steam heat, MJ | 1.05 | 1.44 | 1.28–1.42, estimates. **Right order** |
-| Electricity, kWh | 0.125 | 0.100 | 0.03–0.04, estimates. **About three times lower** |
+| Electricity, kWh | 0.125 | 0.100 | 0.03–0.04, estimates (1, 1b); 0.085, reported (18). **Lower, but unsettled** |
 | Oxide loss | 1% | 0 | **OPEN**; 1.6 and 3.4% unexplained in the patent checks |
 
 Two datasets for the same product should be merged when a process exists.
+
+## Cross-check with USLCI
+
+**For checking only. No design value comes from this section.**
+
+**The current USLCI release was not read.** The Federal LCA Commons, which the issue links, answered every request with "403 Forbidden" on
+2026-12-30. Two substitutes were read:
+
+- **A public copy of the 2020 Q3 release** (19). Its two polyether polyol datasets cover the years 2002 to 2003. They are cradle-to-gate results:
+  they list crude oil, gas and salt, not PO, EO or glycerol. They cannot check the recipe.
+- **The 2022 report of the US industry average** (18), by the consultant that also made those datasets. It gives the plant step on its own.
+  The report says that its public unit processes will go to USLCI (18, p. 2). We could not confirm that they are in the current release.
+
+| Per tonne of flexible-foam polyol | This brief | US average (18, p. 59) | Difference |
+| --- | ---: | ---: | ---: |
+| PO, kg | 864.3 | 857 | +0.9% |
+| EO, kg | 110.5 | 107 | +3.3% |
+| Glycerol, kg | 29.9 | 28.2 | +6.0% |
+| Sum, kg | 1,004.7 | 992.2 | +1.3% |
+
+- **The recipe agrees within 6%**, although it was derived from a hydroxyl number and one patent grade. The US average mixes several grades.
+- **It says nothing about oxide loss.** Its listed feeds add up to less than the product, so something is left out or rounded.
+- **Air emissions of PO and EO** are given only as orders of magnitude: 0.001 and 0.0001 kg/t (18, p. 59). The older dataset has 0.40 and
+  0.011 kg/t, but for the whole chain from raw materials (19).
+- **Rigid grade:** the USLCI dataset names sucrose, a hydroxide catalyst and PO (19). That matches the variant above, but gives no recipe.
+- **Soy-based polyol:** the USLCI dataset uses 0.909 kg of refined soy oil per kg and lists no PO or EO (19). So it is **not** a polyether made by
+  this route, and it is no substitute for the bio-based starters above.
 
 ## Library links
 
@@ -300,14 +367,14 @@ Demands are for 30 kt/a.
 | PO | Flash point −37 °C, boils at 34 °C (11, p. 7); explosive at 1.7–37 vol% in air (11, p. 8) | Reactor inerting, relief sizing |
 | EO | EPA calls it highly carcinogenic to humans (12b, p. 1) and explosive by nature (12c, p. 30) | Headspace limits, storage |
 | Runaway reaction | Bases, acids and metal halides can start violent PO polymerisation (11, p. 9) | Trips, allowed oxide build-up |
-| Vents | EO: 99.9% reduction or below 1 ppmv is one option in the 2026 US rule (12, PDF p. 36). Longer digestion counts as a control method (12, PDF p. 130) | kg/t **OPEN** |
+| Vents | EO: 99.9% reduction or below 1 ppmv is one option in the 2026 US rule (12, PDF p. 36). Longer digestion counts as a control method (12, PDF p. 130) | kg/t **OPEN** for this route; US averages in the [cross-check](#cross-check-with-uslci) |
 | Water | About 12 kg/t of condensate, plus scrubber liquor | Its load **OPEN** |
 | Cake | 14 kg/t, about a third polyol, before filter aid | Disposal route **OPEN** |
 
 ## Open points
 
 1. **Oxide loss** at plant scale, and residual PO and EO after digestion.
-2. **Metered steam and electricity**, and whether reaction heat is recovered.
+2. **Metered steam and electricity** for a batch plant with a filter, and whether reaction heat is recovered.
 3. **Batch size, cycle and number of stages.**
 4. **Filter aid** and the polyol it holds back.
 5. **Nitrogen** for inerting and stripping.
@@ -315,7 +382,10 @@ Demands are for 30 kt/a.
 7. **Unsaturation** of an OHN 56 grade made by this recipe.
 8. **Feed limits** for water and aldehydes.
 9. **KOH or DMC:** the shares today.
-10. **Kinetics** of the PO addition and of allyl alcohol formation. None was read.
+10. **Plant permits:** read the Covestro South Charleston permit and fact sheet; confirm the catalyst and emissions at a named plant.
+11. **Current USLCI release:** compare its unit process, if it has one, with the US average used here.
+12. **Mixed block:** whether some PO is fed alone before the EO starts.
+13. **Kinetics** of the PO addition and of allyl alcohol formation. None was read.
 
 ## Next tier
 
@@ -365,12 +435,18 @@ print("100 ppm water in PO, OHN +", r["po"]*1e-4/W*2/made*1e3*KOH, "OHN 250 trio
 def cp(n):
     h = Chemical(n).HeatCapacityLiquid; h.method = "ROWLINSON_POLING"
     return sum(h.T_dependent_property(298.65+i) for i in range(100))/100/Chemical(n).MW
-rho = Chemical("propylene oxide", T=293.15).rhol
-print("PO heat in the Dow patent, kJ/kg", 32000*1.05506/.0283168/rho, "at kg/m3", rho)
-heat = r["po"]*1.5 + r["eo"]*92/EO
-net = heat - .1*(r["po"]*cp("propylene oxide") + r["eo"]*cp("ethylene oxide"))
+print("PO heat in the Dow patent, kJ/kg", 32000*1.05506/.0283168/830)  # 830 kg/m3 from source 11
+def duty(po, eo, dh=88):
+    q = po*1.5 + eo*dh/EO
+    return q, q - .1*(po*cp("propylene oxide") + eo*cp("ethylene oxide"))
+mix, cap = .05*made, .06*made
+heat, net = duty(r["po"], r["eo"])
+print("EO mixed", mix, "cap", cap, "EO in mixed feed, %", 100*mix/(mix+r["po"]))
+print("mixed step", duty(r["po"], mix), "cap", duty(0, cap), "EO heat", r["eo"]*88/EO, "extra at 92", r["eo"]*4/EO)
+print("MW, 90 t: mixed step in 6 h", 90*duty(r["po"], mix)[1]/3600/6, "cap in 2 h", 90*duty(0, cap)[1]/3600/2)
 dh = (IAPWS95Gas(T=393.15, P=1333.22, zs=[1]).H() - IAPWS95Liquid(T=298.15, P=101325., zs=[1]).H())/W
 print("released", heat, "net", net, "evaporation", (out["dry"]+out["vac"])*dh/1e3, "at kJ/kg", dh, "warming", made*2.1*.03)
+print("cp", cp("propylene oxide"), cp("ethylene oxide"))
 print("mean MW", 3.75*net/3600, "feeding MW", 90*net/3600/8, "rise K", .05*1500/2.1, "TDI", 56/KOH*174.159/2)
 # 4. Rigid variant, US 4,521,548 Example 3, lb
 g, s, p = 7.5, 13, 60; m, oh = g+s+p, 3*g/GLY+8*s/SUC
@@ -393,18 +469,24 @@ Read on 2026-12-30, in the parts named. Facts are restated in our own form; no t
 | 8 | [US 4,122,035](https://patents.google.com/patent/US4122035A/en), BASF Wyandotte, 24 October 1978. Columns 2 to 4 | Polyol held in the filter cake | US patent text † |
 | 9 | Covestro, [Arcol F-3022](https://solutions.covestro.com/en/products/arcol/arcol-f-3022_05493811-13016920), product page | A sold slabstock grade | No open licence; single facts |
 | 10 | Harke Group, [polyol product range](https://cdnc.heyzine.com/flip-book/pdf/67c9465c89a5f6c42d25ec2eb83d35d603aab03f-1.pdf), grade 56-3 | A sold grade and its limits | No open licence; single facts |
-| 11 | Cefic, [Guidelines for the distribution of propylene oxide](https://www.petrochemistry.eu/wp-content/uploads/2019/03/CEFIC-PO_GuidelinesForTheDistributionOf-BROCH_V02-18032019.pdf), March 2019 | Heat of polymerisation, hazards | No open licence; single facts |
+| 11 | Cefic, [Guidelines for the distribution of propylene oxide](https://www.petrochemistry.eu/wp-content/uploads/2019/03/CEFIC-PO_GuidelinesForTheDistributionOf-BROCH_V02-18032019.pdf), March 2019 | Heat of polymerisation and liquid density of PO, both printed on p. 8; hazards | No open licence; single facts |
 | 12 | US EPA, [final rule on polyether polyols production](https://public-inspection.federalregister.gov/2026-05261.pdf), 2026, pre-publication copy; (12b) [fact sheet of the proposal](https://www.epa.gov/system/files/documents/2024-12/fact-sheet_pepo_proposal.pdf), 2024; (12c) [basis and purpose document](https://19january2021snapshot.epa.gov/sites/static/files/2015-06/documents/poly_bp.pdf), May 1997, printed page numbers | Plant count, emission limits, hazards | US government documents |
 | 13 | [US 8,912,364 B2](https://patents.google.com/patent/US8912364B2/en), Dow, 16 December 2014. Column 18 | Check of the PO heat | US patent text † |
 | 14 | [40 CFR 711.6](https://www.ecfr.gov/current/title-40/section-711.6), paragraph (a)(1) | Polymers are not reported | US government work |
 | 15 | [US 4,521,548](https://patents.google.com/patent/US4521548A/en), Dow, 4 June 1985. Example 3 | Rigid variant | US patent text † |
-| 16 | C. Bell and contributors, [`thermo`](https://github.com/CalebBell/thermo) 0.6.1 and [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2. Liquid heat capacities by `ROWLINSON_POLING` (Poling, Prausnitz and O'Connell, *The Properties of Gases and Liquids*); PO density by `HEOS_FIT` (a fit to a reference equation of state); water by IAPWS-95 (Wagner and Pruß, 2002); atomic masses. None of the underlying works was read here | Heat and density values | MIT for the code; single values, facts only ([ADR 0037](../adr/0037-package-property-values-are-single-facts.md)) |
+| 16 | C. Bell and contributors, [`thermo`](https://github.com/CalebBell/thermo) 0.6.1 and [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2. Liquid heat capacities of PO and EO, mean of 25 to 125 °C, by `ROWLINSON_POLING` (Poling, Prausnitz and O'Connell, *The Properties of Gases and Liquids*, 5th ed.), from the package's `HEOS` critical constants and `HEOS_FIT` gas heat capacities, which it describes as fits to equations of state calculated with REFPROP; it does not name the equation for PO. Water by IAPWS-95 (Wagner and Pruß, 2002); atomic masses. None of the underlying works was read here | Heat capacities, heat of evaporation | MIT for the code; single values, facts only ([ADR 0037](../adr/0037-package-property-values-are-single-facts.md)) |
+| 17 | T. Zahnd and others, [Modeling and safe operation of fatty alcohol ethoxylation in a continuous flow calorimeter](https://doi.org/10.1021/acs.oprd.5c00362), *Organic Process Research & Development*, 2026; [open copy](https://irf.fhnw.ch/handle/11654/55675). PDF pages 4, 5, 8 and 9 | Heat of the EO reaction | CC BY 4.0 |
+| 18 | Franklin Associates for the American Chemistry Council, [Cradle-to-gate life cycle analysis of polyether polyol for flexible foam polyurethanes](https://www.americanchemistry.com/content/download/13011/file/Cradle-to-Gate-Life-Cycle-Analysis-of-Polyether-Polyol-for-Flexible-Foam-Polyurethanes.pdf), December 2022. Printed pages 2, 58 and 59 (PDF pp. 7, 63 and 64) | Cross-check of recipe and electricity | No open licence; single facts |
+| 19 | NREL, U.S. Life Cycle Inventory Database, 2020 Q3 release, in a [public copy on GitHub](https://github.com/bkuczenski/USLCI_2020Q3R2/tree/d78d3331724696538c90e6dab2e4b03a319932be) that is not run by NREL. Datasets `44a82a4a-95fd-3c31-9829-cf0763dd3a93` (flexible), `7095d0dc-7ae2-3d72-845e-9158ad075fc1` (rigid) and `0d1d9f2b-1295-328a-82a0-1f43b135007b` (soy) | Cross-check only | The datasets are marked as not under copyright and open to everybody; single facts |
+| 20 | West Virginia DEP, [list of Title V permits](https://dep.wv.gov/daq/permitting/titlevpermits/Pages/default.aspx), entry Covestro LLC, South Charleston, 039-00102 | That a permit exists; the permit was not read | State government page; facts only |
+| 21 | Texas TCEQ, [statement of basis, permit O2203](https://www.tceq.texas.gov/assets/public/permitting/air/publicnotice/39097sob.pdf), Dow Texas Operations Freeport, 13 February 2026 | Permit evidence | State government document; facts only |
+| 22 | E. R. Carpenter, L.P., [renewal application, permit 123305](https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/403314-ac.pdf), project 403314, January 2026, as published by TCEQ | Permit evidence | No open licence; single facts |
 
 † The [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) say that patent text is typically not under copyright, apart
 from marked exceptions. Whether a patent is still in force was not checked, nor was freedom to operate.
 
 **Not used:**
 
-- The two Ullmann articles and the USLCI datasets named in the issue. They were not opened, so there is no USLCI cross-check.
+- The two Ullmann articles named in the issue. They were not opened.
 - The [EU polymers BREF](https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf), October 2006 draft. A text search found no polyether polyols in it.
 - An [LCA of CO₂-based polyols](https://doi.org/10.1039/c4gc00513a) under CC BY 3.0. The publisher's site refused access. It may hold energy data for conventional polyols.
