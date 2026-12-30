@@ -15,6 +15,8 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 | Fuel | 5.1 GJ | 4.7 GJ |
 | Electricity | 446 kWh | 195 kWh |
 
+These are rounded. The [zinc balance](#balance-per-1000-m2) shows the exact sum.
+
 - **These are two layers, not two equal options.** The paint goes on top of the zinc, and its zinc is not counted again in the right-hand column.
 - **Service life and corrosion protection are not equalised.** No source we read supports a conversion, so the table does not say which coating is better.
 - **Main gap:** no open source gives area, gauge, coating mass, energy and scrap for one and the same line.
@@ -23,18 +25,28 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 
 | Item | Reference | Basis |
 | --- | --- | --- |
-| Substrate | Cold-rolled low-carbon strip, 0.60 mm without coating | Usual minimum for steel roof panels in a US federal guide specification [1, § 2.1.1, p. 19] |
+| Steel grade | **DX51D** (EN 10346), ordered with this coating as DX51D+Z275 | **ASSUMED**, see [below](#reference-steel-grade) |
+| Substrate | Cold-rolled strip of that grade, 0.60 mm without coating | Usual minimum for steel roof panels in a US federal guide specification [1, § 2.1.1, p. 19] |
 | Metallic coating | Z275: at least 275 g/m² of zinc, **both faces together** | Same specification. Definition in [2, pp. 1 and 3]. We take exactly 275 g/m² |
 | Zinc thickness | 19 µm per face | *Calculated*: 275 / 7.14 / 2, with zinc at 7,140 kg/m³ [2, p. 5] and an equal split |
 | Organic coating, front | 5 µm primer and 20 µm polyester topcoat | Tested on hot-dip galvanised steel in [3, Example g] |
 | Organic coating, back | 5 µm primer and 7.5 µm backing coat | Layer thicknesses from [1, note to § 2.1.4.1, p. 21], written there for a fluoropolymer system |
-| Steel grade, paint colour, gloss | **OPEN** | Buyer's specification |
+| Paint colour, gloss | **OPEN** | Buyer's specification |
 
 The four paint layers lie within the usual ranges for primers (4–9 µm), polyester topcoats (18–25 µm) and backing coats (4–15 µm) [4, Table 6.4, p. 201].
 
 **Where the product fits:** the same specification offers Z275 only for mild sites (corrosivity C1 and C2) and prefers an aluminium-zinc coating at harsher or humid ones [1, pp. 18–20].
 
 **What 1,000 m² means:** the area of the strip, measured on **one** face. Both faces are coated, so 2,000 m² of surface is treated. US wastewater rules use the second meaning: their "area processed" usually counts both sides [5, § 465.02(d)].
+
+### Reference steel grade
+
+**ASSUMED: DX51D+Z275 to EN 10346**, a low-carbon steel for cold forming. The roofing specification names the ASTM A653M coating, but no steel grade for the panel [1, § 2.1.1].
+
+- **Why this grade:** one producer lists hot-dip galvanised steels for roofing and cladding, offers DX51D+Z at 0.60 mm, and gives commercial steel (CS) as its ASTM A653 counterpart [20, pp. 3, 6 and 10]. "Counterpart" does not mean identical.
+- **Composition limit:** at most 0.18 % carbon and 1.20 % manganese [20, p. 20].
+- **Alternative:** a structural grade such as S280GD+Z, where the panel carries load. At the same gauge and density, the mass balance does not change. The annealing temperature, and so the fuel, may differ (**OPEN**).
+- **Match with the data:** none of the energy, scrap or dross sources states this grade. We apply their figures to it (**ASSUMED**).
 
 ### From tonnes to square metres
 
@@ -46,9 +58,19 @@ The four paint layers lie within the usual ranges for primers (4–9 µm), polye
 | Dry paint film (see below) | 56.25 kg |
 | **Painted strip** | **5,041 kg** |
 
-- One tonne of galvanised strip is therefore 200.6 m², and a figure per tonne is multiplied by 4.985 to give a figure per 1,000 m².
-- Steel density is rounded from measurements of 7,848 kg/m³ at 0.09 % carbon and 7,857 kg/m³ at 0.16 % [6, Table 2, p. 459].
-- The factor holds **only for this gauge**. See [Sensitivity](#sensitivity).
+**Three factors turn a figure per tonne into one per 1,000 m²**, depending on which tonne the source counts:
+
+| Source counts tonnes of | Factor, t per 1,000 m² |
+| --- | ---: |
+| Uncoated strip fed to A, including scrap | 4.798 |
+| Galvanised strip | 4.985 |
+| Painted strip | 5.041 |
+
+- One tonne of galvanised strip is 1,000 / 4.985 = 200.6 m².
+- Every process figure per tonne below is shown with its factor. We left out figures that we could not convert consistently. Yearly tonnages of sites and markets stay in tonnes.
+- **ASSUMED:** figures from lines with another or unknown gauge are converted as if they applied per tonne at 0.6 mm.
+- Steel density, 7,850 kg/m³, is rounded from measurements of 7,848 kg/m³ at 0.09 % carbon and 7,857 kg/m³ at 0.16 % [6, Table 2, p. 459], both within the carbon limit of the reference grade.
+- The factors hold **only for this gauge**. See [Sensitivity](#sensitivity).
 
 ## Why these two coatings
 
@@ -104,26 +126,37 @@ A fuel-heated furnace with an open flame can burn off the oil, so it needs no de
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Cold-rolled strip | 4,798.3 | Galvanised strip: steel | 4,710.0 |
-| Zinc | 298.9 | Galvanised strip: zinc | 275.0 |
-| | | Scrap: steel | 88.3 |
-| | | Scrap: zinc on it | 5.2 |
-| | | Dross | 18.8 |
-| **Total** | **5,097.2** | **Total** | **5,097.2** |
+| Cold-rolled strip | 4,798.313 | Galvanised strip: steel | 4,710.000 |
+| Zinc | 298.933 | Galvanised strip: zinc | 275.000 |
+| | | Scrap: steel | 88.313 |
+| | | Scrap: zinc on it | 5.156 |
+| | | Dross | 18.777 |
+| **Total** | **5,097.246** | **Total** | **5,097.246** |
 
-**Zinc in = 275.0 on the strip + 5.2 on scrap + 18.8 in dross = 298.9 kg.** So 92 % of the zinc bought ends on the product.
+**Zinc in the balance** (*calculated*):
+
+| Zinc | Arithmetic | kg |
+| --- | --- | ---: |
+| On the product | 1,000 m² × 0.275 kg/m² | 275.000 |
+| On scrap | 18.75 kg/t × 4.985 t × 275 / 4,985 | 5.156 |
+| In dross | (3.54 + 4.10 + 3.66) / 3 kg/t × 4.985 t | 18.777 |
+| **Zinc bought** | **Sum** | **298.933** |
+
+So 92 % of the zinc bought ends on the product.
+
+**Rounding:** three decimals are shown only so that the displayed rows add up. They do not mean that the data are this precise. Rounded to one decimal, the rows are 275.0 + 5.2 + 18.8 = 299.0, while the unrounded sum rounds to 298.9. Elsewhere we quote 299 kg, and calculate with unrounded values.
 
 The balance closes **by construction**: strip and zinc inputs are the sums of the outputs.
 
-- **Scrap:** 18.75 kg/t, the middle of 1.5–36 kg/t [7, Table B.3-1, p. 276]. **ASSUMED:** the range is per tonne of product, and all scrap already carries zinc.
-- **Dross:** 3.77 kg/t, the mean of 3.54, 4.10 and 3.66 kg/t in 2014–2016 at an EU line for cold-rolled strip [19, Table 5.3, p. 407]. **ASSUMED:** counted as pure zinc. In reality it holds iron from the strip, aluminium from the bath and some oxide, so our zinc demand is slightly high.
-- **Other dross figures:** 0–4.5 kg/t for all zinc-containing material in 2001 [7, Table B.3-1]. Another line skimmed about 21 kg of top dross per 20 t coil, or 1.05 kg/t [11, p. 43]. Two EU lines for hot-rolled strip made 2.4–2.8 and 11.2 kg/t [19, Table 5.3].
-- **Range:** with the 2001 low ends for scrap and residues the line needs 275.4 kg of zinc, with the high ends 307.3 kg.
+- **Scrap:** 18.75 kg/t, the middle of 1.5–36 kg/t [7, Table B.3-1, p. 276]. × 4.985 t = 93.5 kg, with a range of 7.5–179 kg. **ASSUMED:** the range is per tonne of product, and all scrap already carries zinc.
+- **Dross:** 3.54, 4.10 and 3.66 kg/t in 2016, 2015 and 2014 at an EU line for cold-rolled strip [19, Table 5.3, p. 407]. × 4.985 t = 17.6, 20.4 and 18.2 kg, mean 18.8 kg. **ASSUMED:** the figures are per tonne of product, and dross counts as pure zinc. In reality it holds iron from the strip, aluminium from the bath and some oxide, so our zinc demand is slightly high.
+- **Other dross figures:** 0–4.5 kg/t for all zinc-containing material in 2001 [7, Table B.3-1], × 4.985 t = 0–22.4 kg. Another line skimmed about 21 kg of top dross per 20 t coil [11, p. 43]: 21 / 20 × 4.985 = 5.2 kg.
+- **Range:** with the 2001 low ends for scrap and residues the line needs 275 + 0.4 + 0 = 275.4 kg of zinc, with the high ends 275 + 9.9 + 22.4 = 307.3 kg.
 - **Aluminium in the bath, air oxidation and zinc to air: OPEN.**
 
 ### Energy and utilities
 
-| Item | Per tonne | Per 1,000 m² (× 4.985) | Basis |
+| Item | Per tonne, as in the source | Per 1,000 m² (× 4.985 t) | Basis |
 | --- | ---: | ---: | --- |
 | **Fuel, reference** | 1.02 GJ | **5.08 GJ** | Median of four US sites [12], table below |
 | Fuel, 2001 range | 0.80–1.30 GJ | 3.99–6.48 GJ | [7, Table B.3-1, p. 276] |
@@ -134,21 +167,22 @@ The balance closes **by construction**: strip and zinc inputs are the sums of th
 | Fresh water | 0.167–0.4 m³ | 0.83–2.0 m³ | Same table |
 | Degreasing agent | Below 0.45 kg | Below 2.2 kg | [7, Table B.3-3, p. 277], one plant |
 
-**US energy audits** [12], *calculated* from yearly output and energy. Latest audit of each site:
+**US energy audits** [12], *calculated*: yearly energy / yearly output × 4.985 t. Latest audit of each site:
 
-| Audit | Year | Product as recorded | Output, t/a | Electricity, kWh/t | Gas, GJ/t |
+| Audit | Year | Product as recorded | Output, t/a | Electricity, kWh per 1,000 m² | Gas, GJ per 1,000 m² |
 | --- | ---: | --- | ---: | ---: | ---: |
-| WV0619 | 2022 | Aluminum galvanized steel | 635,000 | 81.3 | 1.04 |
-| WV0581 | 2019 | Galvanized steel sheets | 272,000 | 36.6 | 1.00 |
-| UD0808 | 2009 | Galvannealed coil | 408,000 | 97.7 | 0.90 |
-| MS0225 | 2003 | Galvanized and galvalume steel | 272,000 | 118.8 | 1.07 |
+| WV0619 | 2022 | Aluminum galvanized steel | 635,000 | 81.3 × 4.985 = 405 | 1.04 × 4.985 = 5.18 |
+| WV0581 | 2019 | Galvanized steel sheets | 272,000 | 36.6 × 4.985 = 182 | 1.00 × 4.985 = 4.99 |
+| UD0808 | 2009 | Galvannealed coil | 408,000 | 97.7 × 4.985 = 487 | 0.90 × 4.985 = 4.49 |
+| MS0225 | 2003 | Galvanized and galvalume steel | 272,000 | 118.8 × 4.985 = 592 | 1.07 × 4.985 = 5.33 |
 
+- **Medians:** (405 + 487) / 2 = 446 kWh and (4.99 + 5.18) / 2 = 5.08 GJ.
 - **Conversions:** 1 short ton = 0.90718 t, 1 MMBtu = 1.05506 GJ. Gas is multiplied by 0.90 to go from the higher to the lower heating value (**ASSUMED**).
 - **Fuel agrees** with the 2001 range at all four sites.
 - **Electricity does not.** Three of four sites use two to three times the upper end of the 2001 range. The audits cover whole sites, and some include galvannealing or other coatings. Which loads explain the gap is **OPEN**.
 - **CO₂ from the gas:** about 284 kg per 1,000 m² (*calculated*: 5.08 / 0.90 / 1.05506 × 53.06 kg per MMBtu [13]).
-- **Furnaces take most of the fuel.** 25 EU lines used 731–2,180 MJ of heat and electricity per tonne of strip fed, for heating the strip alone [19, § 5.3.2, p. 392]. Our reading of the median is about 960 MJ/t [19, Figure 5.11, p. 393], or 4.6 GJ per 1,000 m² (× 4.798 t). The EU benchmark is 700–1,100 MJ/t [14, Table 1.3].
-- **Water** use at 17 EU plants spans 0.08–13.9 m³/t [19, p. 396], far wider than the 2001 range in the table.
+- **Furnaces take most of the fuel.** 25 EU lines, two of them for wire, used 731–2,180 MJ of energy per tonne of feed for heating it before the bath [19, § 5.3.2, p. 392]. × 4.798 t = 3.5–10.5 GJ. Our reading of the median is about 960 MJ/t [19, Figure 5.11, p. 393], × 4.798 t = 4.6 GJ. The EU benchmark is 700–1,100 MJ/t [14, Table 1.3], × 4.798 t = 3.4–5.3 GJ.
+- **Water** use at 17 EU plants spans 0.08–13.9 m³/t [19, p. 396], × 4.985 t = 0.4–69 m³. That is far wider than the 2001 range in the table.
 
 ## B. Coil coating on the galvanised strip
 
@@ -177,18 +211,21 @@ One percent of the product is **ASSUMED** to become scrap after painting (coil e
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Galvanised strip, 1,010 m² | 5,034.9 | Painted strip: galvanised steel | 4,985.0 |
-| Paint: solids | 58.5 | Painted strip: dry film | 56.25 |
-| Paint: solvent | 69.3 | Painted scrap, of which 0.56 film and 2.75 zinc | 50.4 |
-| Cleaning solvent | 8.8 | Waste paint, half solids and half solvent | 3.3 |
-| | | Waste cleaning solvent | 8.8 |
-| | | Solvent destroyed in the oxidiser | 65.1 |
-| | | Solvent to air: fugitive 2.34, stack 0.20 | 2.5 |
-| **Total** | **5,171.5** | **Total** | **5,171.5** |
+| Galvanised strip, 1,010 m² | 5,034.850 | Painted strip: galvanised steel | 4,985.000 |
+| Paint: solids | 58.476 | Painted strip: dry film | 56.250 |
+| Paint: solvent | 69.341 | Painted scrap, of which 0.56 film and 2.75 zinc | 50.413 |
+| Cleaning solvent | 8.822 | Waste paint, half solids and half solvent | 3.327 |
+| | | Waste cleaning solvent | 8.822 |
+| | | Solvent destroyed in the oxidiser | 65.136 |
+| | | Solvent to air: fugitive 2.345, stack 0.196 | 2.541 |
+| **Total** | **5,171.489** | **Total** | **5,171.489** |
 
-- **Paint in = 127.8 kg.** Solids: 58.5 = 56.25 on the product + 0.56 on scrap + 1.66 in waste paint. So 96 % of the solids end on the product.
-- **Solvent in = 78.2 kg:** 69.3 in paint and 8.8 for cleaning. Out: 65.1 destroyed, 8.8 + 1.7 as liquid waste, 2.5 to air.
-- **Waste paint:** 0.66 kg/t, the middle of 0.02–1.3 kg/t, with 50 % solvent (40–60 %). **Waste solvent:** 1.75 kg/t, the middle of 0.6–2.9 kg/t [4, Table 6.12, p. 222]. Both × 5.041 t. We count the waste solvent as pure, and **assume** that none of it evaporates.
+As in A, the decimals only make the displayed rows add up.
+
+- **Paint in = 58.476 + 69.341 = 127.8 kg.** Solids: 56.2500 on the product + 0.5625 on scrap + 1.6636 in waste paint = 58.4761 kg. So 96 % of the solids end on the product.
+- **Solvent in = 69.341 in paint + 8.822 for cleaning = 78.163 kg.** Out: 65.136 destroyed + 8.822 + 1.664 as liquid waste + 2.541 to air = 78.163 kg.
+- **Waste paint:** 0.66 kg/t, the middle of 0.02–1.3 kg/t, with 50 % solvent (40–60 %) [4, Table 6.12, p. 222]. × 5.041 t = 3.3 kg, with a range of 0.1–6.6 kg.
+- **Waste solvent:** 1.75 kg/t, the middle of 0.6–2.9 kg/t [same table]. × 5.041 t = 8.8 kg, with a range of 3.0–14.6 kg. We count it as pure, and **assume** that none of it evaporates.
 - **Effect on layer A:** 1 % painted scrap raises the galvanised strip needed by 1 %. For the finished product, total zinc is 298.9 × 1.01 = 301.9 kg.
 - **The destroyed solvent row** is the mass sent to combustion. Combustion air and flue gas are left out.
 
@@ -197,7 +234,7 @@ One percent of the product is **ASSUMED** to become scrap after painting (coil e
 | Check | Result |
 | --- | --- |
 | Solvent share of paint | Ours is 54 %. Contrisson reported 720 t of solvent in 2,247 t of paint, or 32 % [10, p. 7]. Its paint mix is unknown. Plastisol paints with under 10 % solvent would lower the share. See [Sensitivity](#sensitivity) |
-| Paint per area | European coil coaters used 203,025 t of paint in 2016 [4, Table 6.5]. Spread over 5,205 kt of steel at our gauge, that is 197 g/m² (*calculated*). The true figure is lower, because aluminium was painted too. Ours is 128 g/m² |
+| Paint per area | European coil coaters used 203,025 t of paint in 2016 [4, Table 6.5]. Spread over 5,205 kt of steel at our gauge, that is 203,025 t / (5,205,000 t / 5.041 t × 1,000 m²) = 197 g/m² (*calculated*). The true figure is lower, because aluminium was painted too. Ours is 128 g/m² |
 | Published paint use | The reference document gives 32–53 g/m² for films of 50–60 µm and calls it approximate [4, Table 6.8, p. 204]. We could not match this to a film mass: 50 µm at 1,500 kg/m³ is already 75 g/m². **Not used** |
 
 ### Energy and utilities
@@ -214,7 +251,6 @@ One percent of the product is **ASSUMED** to become scrap after painting (coil e
 
 - **Area basis: ASSUMED.** The source says "per m² of coated coil" without stating one or both faces. We read it as strip area. If it counts both faces, energy per strip area doubles.
 - **Electricity share at the five sites** (IC0354, LE0154, ND0227, ND0236, RU0114): 13, 38, 11, 13 and 13 %, with gas at the lower heating value. One site also paints aluminium.
-- **Per tonne, these sites** use 30–153 kWh of electricity and 0.7–2.7 GJ of gas. Their gauges are not recorded, so we did not convert them to area.
 - **Solvent is a fuel.** The destroyed solvent holds about 2.3 GJ at 35 MJ/kg (**ASSUMED**), about half of the purchased gas. Lines that return this heat to the ovens need less gas.
 - **CO₂ from the gas:** about 263 kg (*calculated* as for A). CO₂ from the solvent comes on top and is **OPEN**, because it depends on the solvent blend.
 
@@ -234,9 +270,9 @@ Per 1,000 m² of saleable strip. The last column is the painted product. Its inp
 
 **How to read it**
 
-- **Annealing is inside A.** It softens the steel and is needed for most uncoated sheet too. Continuous annealing of plain cold-rolled strip takes 0.775–1.483 GJ/t of fuel [7, Table A.3-17, p. 84], as much as our whole galvanising line at 1.02 GJ/t. So A is far from the energy of the zinc layer alone. The EU benchmark for that annealing step is 600–1,200 MJ/t [19, Table 9.2]. The exact split within one line is **OPEN**.
+- **Annealing is inside A.** It softens the steel and is needed for most uncoated sheet too. Continuous annealing of plain cold-rolled strip takes 0.775–1.483 GJ/t of fuel [7, Table A.3-17, p. 84]. × 4.798 t = 3.7–7.1 GJ per 1,000 m², which spans the 5.08 GJ of our whole galvanising line. So A is far from the energy of the zinc layer alone. The EU benchmark for that annealing step is 600–1,200 MJ/t [19, Table 9.2], × 4.798 t = 2.9–5.8 GJ. The exact split within one line is **OPEN**.
 - **B can also be applied to bare cold-rolled steel.** That product would skip A but needs annealed strip and a different pretreatment. It is another product, not a cheaper version of this one.
-- **Energy basis differs.** A comes from US sites per tonne, B from European plants per m². The gap between 5.1 and 4.7 GJ is too small to rank them.
+- **Energy basis differs.** A comes from US sites and is converted from tonnes at our gauge. B comes from European plants and is reported per m². The gap between 5.1 and 4.7 GJ is too small to rank them.
 - **Upstream burdens are missing.** Making zinc and paint is outside this table.
 
 ## Comparison with the open activity
@@ -245,13 +281,13 @@ Per 1,000 m² of saleable strip. The last column is the painted product. Its inp
 
 | Per 1,000 m² | Open activity | This brief | Why they differ |
 | --- | ---: | ---: | --- |
-| Zinc, kg | 0.0365 × 4,985 = 182 | 299 | 93 kg: coating mass per tonne. 24 kg: our dross and scrap |
+| Zinc, kg | 0.0365 × 4,985 = 182 | 299 | 275 − 182 = 93 kg: thinner coating per area. 299 − 275 = 24 kg: our dross and scrap |
 | Fuel, GJ | 1.05 × 4,985 = 5.23 | 5.08 | 3 % apart. The activity then takes 0.87 of this as heat, 4.55 GJ |
 | Electricity, kWh | 0.0256 × 4,985 = 128 | 446 | 2001 range against later US site audits |
 | Cold-rolled strip, kg | 1.0 × 4,985 = 4,985 | 4,798 | See below |
 
-- **Zinc per tonne depends on gauge.** At 0.6 mm, Z275 is 275 / 4.985 = 55 kg/t. That is above the 25–48 kg/t of the source. With zinc on the strip only, its midpoint of 36.5 kg/t matches Z275 on strip of 0.92 mm: (275 / 0.0365 − 275) / 7,850. The estimate therefore suits thicker sheet or thinner coatings, not this product.
-- **Strip input.** The activity takes 1.0 kg of strip and 0.0365 kg of zinc for 1 kg of sheet, so 3.65 % more goes in than comes out. It treats line scrap as nil net. We need 0.945 kg of steel per kg of sheet, plus 0.018 kg for scrap.
+- **Its zinc does not cover Z275 at this gauge.** The source gives 25–48 kg/t, × 4.985 t = 125–239 kg per 1,000 m². Z275 alone needs 275 kg. With zinc on the strip only, 0.0365 kg per kg gives 275 kg when 1,000 m² of sheet weigh 275 / 0.0365 = 7,534 kg. That is a gauge of (7,534 − 275) / 7,850 = 0.92 mm. The estimate therefore suits thicker sheet or thinner coatings, not this product.
+- **Strip input.** For 1,000 m² the activity takes 4,985 kg of strip and 182 kg of zinc, so 182 kg more goes in than comes out. It treats line scrap as nil net. We need 4,710 kg of steel on the product plus 88 kg for scrap.
 - **Suggested follow-up, not done here:** give the activity a stated gauge and coating mass, or add a variant per m².
 
 No open activity for coil coating was found in `lci/open/`.
@@ -260,14 +296,14 @@ No open activity for coil coating was found in `lci/open/`.
 
 **Gauge, layer A, Z275 fixed** (*calculated*):
 
-| Gauge, mm | Sheet, kg | Zinc in product, kg/t | Zinc bought, kg | Fuel, GJ | Electricity, kWh |
+| Gauge, mm | Sheet, kg | Area of one tonne, m² | Zinc bought, kg | Fuel, GJ | Electricity, kWh |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.4 | 3,415 | 81 | 293 | 3.5 | 306 |
-| **0.6** | **4,985** | **55** | **299** | **5.1** | **446** |
-| 1.0 | 8,125 | 34 | 311 | 8.3 | 727 |
-| 1.5 | 12,050 | 23 | 326 | 12.3 | 1,078 |
+| 0.4 | 3,415 | 293 | 293 | 3.5 | 306 |
+| **0.6** | **4,985** | **201** | **299** | **5.1** | **446** |
+| 1.0 | 8,125 | 123 | 311 | 8.3 | 727 |
+| 1.5 | 12,050 | 83 | 326 | 12.3 | 1,078 |
 
-Energy per tonne is held constant (**ASSUMED**). Zinc per m² moves by about 11 %, while energy per m² follows the steel mass. **A comparison per tonne would hide this.**
+Energy per tonne is held constant (**ASSUMED**), so fuel is 1.02 GJ/t and electricity 89.5 kWh/t times the sheet mass. Zinc bought is 275 × 1.01875 + 3.77 kg/t × the sheet mass. Zinc per m² moves by about 11 %, while energy per m² follows the steel mass. **A comparison per tonne would hide this**, because the area of one tonne changes with gauge.
 
 **Paint, layer B.** The whole balance was recalculated for each case, and each closes:
 
@@ -293,18 +329,18 @@ Energy per tonne is held constant (**ASSUMED**). Zinc per m² moves by about 11 
 
 **Zinc and other water emissions**
 
-| Source | Value | Per 1,000 m² (*calculated*) |
+| Source | Value in the source | Per 1,000 m² (*calculated*) |
 | --- | --- | ---: |
-| Galvanising, zinc after treatment | 0.005–0.05 g/t [7, Table B.3-8, p. 281] | 0.02–0.25 g |
-| Galvanising, US limit for zinc, 30-day average | 0.5 g/t [16, § 420.122(a)] | 2.5 g |
-| Coil coating of galvanised strip, US limit for new plants, zinc, monthly average | 0.15 mg/m² processed [5, § 465.23] | 0.3 g over 2,000 m² |
+| Galvanising, zinc after treatment | 0.005–0.05 g/t [7, Table B.3-8, p. 281] | × 4.985 t = 0.025–0.25 g |
+| Galvanising, US limit for zinc, 30-day average | 0.5 g/t [16, § 420.122(a)] | × 4.985 t = 2.5 g |
+| Coil coating of galvanised strip, US limit for new plants, zinc, monthly average | 0.15 mg/m² processed [5, § 465.23] | × 2,000 m² = 0.3 g |
 
 US limits show what a permit may allow, not what a plant emits. **Zinc to air from the bath and air knives is OPEN.**
 
 **Wastes**
 
 - **Zinc residues** from A are sold for zinc recovery [11, p. 43]. The [Waelz oxide brief, #1714](1714-waelz-oxide.md) covers a different, zinc-poor feed.
-- **Cleaning baths:** spent degreaser and rinse water go to water treatment [7, p. 262]. Treatment sludge is 0.1–1.5 kg/t [7, Table B.3-1], or 0.5–7.5 kg per 1,000 m². Bath life is **OPEN**.
+- **Cleaning baths:** spent degreaser and rinse water go to water treatment [7, p. 262]. Treatment sludge is 0.1–1.5 kg/t [7, Table B.3-1], × 4.985 t = 0.5–7.5 kg per 1,000 m². Bath life is **OPEN**.
 - **Pickling acid: none in this boundary.** Pickling is needed for hot-rolled strip [7, Figure B.3-1, p. 275]. Spent acid is covered in [#1599](1599-pickling-acid-regeneration.md).
 - **Waste paint and solvent** leave as hazardous waste [4, Table 6.12, p. 222]. Contrisson had 161 t of solvent regenerated off site in 2022 [10, p. 7].
 
@@ -320,7 +356,7 @@ US limits show what a permit may allow, not what a plant emits. **Zinc to air fr
 
 | Entry | Relation |
 | --- | --- |
-| `steel-cold-rolled-coil` in `lci/open/steel-routes.yaml` | Input to A. **Risk of double counting:** it already includes 1.129 GJ/t of annealing fuel, and A anneals in line. That would add about 5.4 GJ per 1,000 m² (1.129 × 4.798 t). The feed here is unannealed strip |
+| `steel-cold-rolled-coil` in `lci/open/steel-routes.yaml` | Input to A. **Risk of double counting:** it already includes 1.129 GJ/t of annealing fuel, and A anneals in line. That would add 1.129 × 4.798 t = 5.4 GJ per 1,000 m². The feed here is unannealed strip |
 | [Primary zinc, #1169](1169-primary-zinc.md) | Zinc for the bath. Alloying to galvanising grades is outside that brief |
 | [Paints and coatings, #1135](1135-paints-coatings.md) | Models a waterborne wall paint. It cannot stand in for baked, solvent-borne polyester coil paint |
 | [Electrical steel, #1637](1637-electrical-steel.md) | Points to this issue for coating equipment, but uses its own insulating coating |
@@ -329,7 +365,7 @@ US limits show what a permit may allow, not what a plant emits. **Zinc to air fr
 
 ## What a first (Tier 1) entry still needs
 
-1. **One galvanising line:** strip area, gauge mix, coating mass, zinc bought, dross and scrap for the same year.
+1. **One galvanising line:** strip area, steel grade, gauge mix, coating mass, zinc bought, dross and scrap for the same year.
 2. **Metered gas and electricity** for that line, split into furnace, zinc pot, drives and utilities.
 3. **Energy share of annealing**, so that a coated and an uncoated sheet can be compared.
 4. **Hydrogen and nitrogen** use at a stated gauge and strip speed.
@@ -371,11 +407,13 @@ Read on 30 December 2026. All facts are restated in our own words and units. No 
 | 17 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1 | Exposure limit | US government work |
 | 18 | [29 CFR 1910.1026](https://www.ecfr.gov/current/title-29/section-1910.1026), *Chromium (VI)* | Exposure limit | US government work |
 | 19 | European Commission JRC, [*Best Available Techniques Reference Document for the Ferrous Metals Processing Industry*](https://publications.jrc.ec.europa.eu/repository/handle/JRC131649), JRC131649, 2022. Read in the [Internet Archive copy](https://web.archive.org/web/2023id_/https://publications.jrc.ec.europa.eu/repository/bitstream/JRC131649/JRC131649_01.pdf). Printed page numbers | Dross, furnace energy, deployment | CC BY 4.0 |
+| 20 | ArcelorMittal Flat Carbon Europe, [*E20, Hot dip galvanised steels*](https://ssc.arcelormittal.com/IMG/pdf/mc_hot_dip_galvanised_steel_-_e20-2.pdf), product catalogue, undated. PDF page numbers | Steel grade, composition limit, gauge offered | No open licence found. Designation and single limits used as facts |
 
 **Could not be read (OPEN)**
 
 - The public-enquiry file for the Contrisson site: its consultation page is closed and the document links return "not found".
 - The US patent office server answered with a rate limit, so patent [3] was read on Google Patents only.
-- The steel specification standards behind Z275 are sold and were not read.
+- The steel specification standards behind Z275 are sold and were not read. This includes EN 10346, so the grade data come from a producer catalogue [20].
+- Product pages for DX51D at two other producers, Tata Steel Nederland and SSAB, did not answer our request.
 
 **Pointers only, not opened:** *Steel, 4. Surface Coating* and *Metals, Surface Treatment* in Ullmann's Encyclopedia. No value comes from them or from a licensed database. Freedom to operate was not checked.
