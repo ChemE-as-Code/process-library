@@ -18,8 +18,10 @@ Numbers in parentheses point to the [source register](#source-register). A figur
   caustic soda. LANXESS states these raw materials for its commercial product (1).
 - **Main result:** 1 t of solids takes about 761 kg of maleic anhydride, 145 kg of ammonia and 292 kg of sodium hydroxide
   (*calculated* from one pilot run (2)).
-- **Main problem to solve:** about 0.85 t of vapour per tonne, holding roughly 2.5 wt% ammonia. It is far too strong for
-  `utility-wwtp`.
+- **Boundary:** it ends at the untreated vapour from the reactor. Vapour treatment and ammonia recovery are outside the
+  balance and **OPEN**, so no recovered ammonia or water is credited.
+- **Main problem to solve:** about 0.85 t of that vapour per tonne, holding roughly 2.5 wt% ammonia. Its condensate would be
+  far too strong for `utility-wwtp`.
 - **Deployment:** the raw materials of the selected route are confirmed by a producer. Its reactor type, plant site, capacity
   and present operation are not.
 - **Recommendation:** keep **P3**. The chemistry and feeds are clear enough for a concept, but the yield rests on one run.
@@ -122,6 +124,10 @@ amount of polymer carbon, lie within 6% of that:
 **1,000 kg of sodium polyaspartate dry solids, as 2,500 kg of 40 wt% solution in the plant's storage tank.** Capacity, site
 and operating hours are **OPEN**.
 
+**The screened boundary covers stages 1 to 4.** Two streams leave it in the balance: the product solution, and the untreated vapour at the outlet of
+stage 2. The vapour is a stream that still needs treatment, **not** an emission to air. The sources describe no treatment, so its
+equipment, outlets and any recycle are **OPEN**. A process folder must bring this step inside its boundary.
+
 ```text
 maleic anhydride, 25 wt% ammonia, water
         |
@@ -129,7 +135,8 @@ maleic anhydride, 25 wt% ammonia, water
  [1: make ammonium maleate solution, about 67 wt%]
         |
         v
- [2: evaporate and polymerise, kneader] ---> vapour ---> [5: condense, recover ammonia]
+ [2: evaporate and polymerise, kneader] ---> untreated vapour (leaves the boundary;
+        |                                        treatment OPEN)
         |
         v
    polysuccinimide (intermediate)
@@ -149,7 +156,7 @@ maleic anhydride, 25 wt% ammonia, water
 | 2 Polymerisation | Yes | 170–185 °C, 60–75 min; product leaves as coarse grains | (2) |
 | 3 Hydrolysis | Yes | About 60 °C, 50 wt% caustic, to pH 8.5–9.0 | (2) |
 | 4 Adjustment and storage | Yes | 40 wt% solids. A 10% solution of the sold product has pH 9.5–10.5 (1), above the pH of stage 3 | (1); extra caustic **OPEN** |
-| 5 Vapour treatment | Yes | Condenser, vent scrubber and ammonia recovery | **ASSUMED**; not described in (2) |
+| Vapour treatment, such as condensing, scrubbing and ammonia recovery | **No** | **OPEN** | Boundary choice; not described in (2) |
 | Spray drying | Variant | One example dries a 50% solution and loses about 10% of the carbon, on a laboratory scale (5) | (5) |
 | Making the feeds, packing, transport, use | No | | Boundary choice |
 
@@ -193,13 +200,16 @@ off by several per cent.
 | Make-up water | 1,208.2 | | |
 | **Total** | **2,500.0** | **Total** | **2,500.0** |
 
-### Whole plant
+### Whole screened boundary, stages 1 to 4
 
 | | kg per functional unit |
 | --- | ---: |
 | In: 761.0 maleic anhydride + 581.6 ammonia solution + 219.3 water + 583.6 caustic solution + 1,208.2 water | 3,353.7 |
-| Out: 2,500.0 product + 853.7 vapour | 3,353.7 |
+| Out: 2,500.0 product + 853.7 untreated vapour, to treatment outside the boundary | 3,353.7 |
 | **Residual** | **0.0** |
+
+The vapour is 786.9 water, 21.1 ammonia and 45.7 carbon loss counted as maleic anhydride. All feeds are **gross**, with no recycle.
+Recovery could lower the ammonia feed by at most the 21.1 kg in the vapour, from 145.4 to 124.3 kg.
 
 **The balance closes by construction.** The ammonia in the vapour and the carbon loss are found by difference, so the
 zero residual is no proof of the yield. One partial check is independent: the nitrogen analysis puts the ammonia loss at about
@@ -207,6 +217,7 @@ zero residual is no proof of the yield. One partial check is independent: the ni
 
 **OPEN in the balance:**
 
+- where the vapour goes after the boundary: recovered ammonia, reused water, wastewater and vent gas;
 - what the lost carbon is, and whether it leaves as vapour, fouling or not at all;
 - ammonia set free in stage 3. The intermediate held 1.1 wt% ammonium (2), so caustic could release up to 8 kg;
 - filter residue, off-grade product and cleaning water.
@@ -240,10 +251,14 @@ Two consequences for the design:
 - The tubular reactor patent states that the reaction heat can be used for the polymerisation that follows (3). This makes it the
   first improvement to study.
 
+Condensing the vapour, scrubbing it and recovering its ammonia are outside the boundary, so their duties are not in the table.
+
 Electricity for the kneader, pumps and vacuum is **OPEN**. The pilot machine had a maximum drive power of 5.5 kW (2), which is a
 rating and not a consumption.
 
 ## Vapour and wastewater
+
+This section looks beyond the boundary to show what the treatment step must handle. Nothing here enters the mass balance.
 
 If all vapour condenses, it gives about 854 kg of liquid with 2.5 wt% ammonia (*calculated*), about 20 g/L of nitrogen.
 
@@ -257,8 +272,8 @@ A direct link would be wrong. Options, none of them tested in the sources:
 2. **Strip the ammonia**, return it to stage 1 and use the water for dilution in stage 4, which needs 1,208 kg.
 3. **Send it to treatment** after stripping. This is the fallback.
 
-Options 1 and 2 could take all the condensate, so a design without process wastewater looks possible. By-products would then build up
-or reach the product, and their amounts are **OPEN**.
+By quantity, stages 1 and 4 could take all the condensate, so a design without process wastewater may be possible. By-products
+would then build up or reach the product. Their amounts, and so the choice between the options, are **OPEN**.
 
 ## Which brief or process owns which step
 
@@ -272,6 +287,7 @@ or reach the product, and their amounts are **OPEN**.
 | Fumaric acid to dry crystalline L-aspartic acid | [#1610 brief](1610-aspartic-acid-alanine.md) | **#1610 owns everything up to the dry crystals.** Not used by the selected route |
 | L-aspartic acid to polysuccinimide | **This brief**, as the alternative route | Starts at the crystals of #1610; nothing is counted twice |
 | Polysuccinimide to sodium polyaspartate | **This brief** | Same step in both routes |
+| Vapour treatment and ammonia recovery | Nobody yet | Outside the screened boundary, **OPEN**. It belongs to the process folder of this product, once opened |
 | Tetrasodium iminodisuccinate | Nobody yet | LANXESS makes it from the same three raw materials (1). It is a small-molecule chelant and outside this brief |
 | [Phosphonate scale inhibitors](1657-phosphonate-scale-inhibitors.md), `polyacrylic-acid-1` | Their own | Compete in use. No shared step |
 
@@ -303,14 +319,14 @@ The selected layout therefore **stays unverified**, as the issue states. Only it
 
 1. **Yield**, from a run with a closed carbon and nitrogen balance. This is the weakest input.
 2. **By-product analysis** instead of upper limits, to replace the 950 kg minimum of polymer.
-3. **Vapour composition**, which decides whether the condensate can be reused.
+3. **Vapour treatment**, now outside the boundary: the vapour composition first, then the recovery step, its outlets and any recycle.
 4. **Heat of reaction** for stages 1 and 2, then steam and cooling.
 5. **Reactor choice:** product quality of the tubular variant without a second reactor.
 6. **A plant record** with site, capacity and permit.
 7. **Freedom to operate** was not checked.
 
-**Next step:** a block flow diagram with the reference case and the tubular case, both with and without condensate reuse. A
-process folder is worth opening once point 1 has a second source.
+**Next step:** a block flow diagram with the reference case and the tubular case, both extended to include vapour
+treatment, with and without condensate reuse. A process folder is worth opening once point 1 has a second source.
 
 ## Source register
 
