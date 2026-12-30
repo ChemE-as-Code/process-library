@@ -113,7 +113,7 @@ result is plausible, although some of the matte comes from recycled slag.
 | Question | Figures | Gap |
 |---|---|---|
 | Metal received against metal refined, own account | 3,200,600 oz in concentrate [2]; 3,412,000 oz refined [2] | **211,400 oz (6.6%) more out than in.** The operator names a release of stocks [1, p. 89] |
-| Total refined output | 4.1 million oz [1, p. 90]; 3,412.0 + 875.2 = 4,287.2 thousand oz [2] | **4.6%.** Unexplained. The toll figure covers 4E only, so counting all metals would widen it |
+| Total refined output | 4.1 million oz [1, p. 90]; 3,412.0 + 875.2 = 4,287.2 thousand oz [2] | **4.6%.** Unexplained. The toll figure covers 4E only, so counting all metals would widen it. The refinery's own intensities (0.130 GJ and 0.041 m³ per oz [1, p. 89]) imply 4.05 and 4.10 million oz, which supports the lower figure |
 | Copper | 12,300 t of cathode [1, p. 88]; 15,241 t refined [2] | **2,941 t.** Unexplained; other copper products would fit |
 | Nickel | 23,700 t [1, p. 88]; 23,893 t [2] | 193 t |
 | Tonnes behind the smelter energy intensity | 5,382,241 GJ at 4.23 GJ/t means 1.27 Mt; the report shows 1.20 and 1.35 Mt [1, p. 85] | About 6% either way |
@@ -150,10 +150,12 @@ result is plausible, although some of the matte comes from recycled slag.
 |---|---:|---:|
 | Valterra 2025, 4.1 million oz, recovery 90 to 93% | 9,410 kg | 114 to 118 g/t |
 | The same with 4,287.2 thousand oz | 9,000 kg | 119 to 123 g/t |
+| Metal received, own account plus toll output: 4,075.8 thousand oz [2] in 1.20 Mt | | 106 g/t, no recovery needed |
 | Grade of 150 g/t, as listed for Waterval in 2005 [3, Table VII], recovery 91.7% | 7,270 kg | 150 g/t |
 
-All *calculated*. Because 2025 output includes stock, **the true grade is probably below 114 g/t**. The measured grade is **OPEN**. It sets every smelting burden per kilogram,
-so it is the first number to find.
+All *calculated*. Because 2025 output includes stock, the first two rows overstate the grade. **The third row is the better estimate: about 106 g/t.** It rests on three choices of ours
+(**ASSUMED**): the toll material was smelted as part of the 1.20 Mt, its 4E output stands for the metal received, and concentrate received equals concentrate smelted. The measured grade is
+**OPEN**. It sets every smelting burden per kilogram, so it is the first number to find.
 
 ### Cross-check: Marikana
 
@@ -202,9 +204,10 @@ Per kg of basket, *calculated* from [1, pp. 85, 87, 89] with 127.5 t of output:
 - **Not a full account.** The company totals are Scope 1 and 2, and the plant figures are read the same way (**ASSUMED**). Reagents are missing.
 - **The company row is not a cradle-to-gate figure either.** The output includes metal from purchased and toll concentrate, mined by others.
 - **The split into electricity, coal and steam per plant is OPEN.** Company-wide, 87% of the emissions come from purchased electricity [11].
-- **Furnace check:** the smelters use 4.23 GJ/t, or 1,175 kWh/t, for everything. The furnaces alone took 700 to 850 kWh per tonne of concentrate in 2005 [3, Table VII]. The rest is
+- **Furnace check:** smelters and converter use 5,382,241 GJ for 1.20 Mt of concentrate, or about 1,250 kWh per tonne, for everything. The furnaces alone took 700 to 850 kWh per tonne of concentrate in 2005 [3, Table VII]. The rest is
   drying, converting and services, which is plausible.
-- **Water check:** a thesis measured 1.20 m³ per kg of metal at an unnamed South African precious metals refinery [12, p. 89]. It may be the same plant, so it is not independent proof.
+- **Water check:** a thesis calculated a water footprint of 1.20 m³ per kg of metal, from 49,086 m³ a year, at an unnamed South African precious metals refinery [12, p. 89]. That implies about 41 t of
+  metal a year, a third of Valterra's output. The value is close to ours, but it counts water lost and evaporated, not water bought.
 
 **Sulfur.** In the older layout, 60% of the sulfur left in converter gas, 20% in furnace gas, 15% in converter matte and 5% in slag [3, p. 11]. With the 5.3% sulfur of the Marikana
 blend [6, Table I], 9,410 kg of concentrate would release 0.8 t of SO2 before capture. **This is an illustration, not a result:** sulfur in Valterra's concentrate, capture and acid output are **OPEN**.
@@ -235,8 +238,11 @@ hold today).
 | Copper | 440 US cents/lb [14] | 9.7 |
 
 1. **Subdivide.** The precious metals refinery makes no base metals, and nickel and copper electrowinning serve no precious metal. Drying, smelting, converting and matte separation are shared.
-2. **The written rule fails on the shared steps.** Co-products below 1% of the output mass do not count in the price test. The basket is only **0.35%** of the metal mass, so the test would compare nickel with
-   copper, find a ratio of 1.5 and choose **mass allocation**. The basket would then carry 0.35% of the smelter. **A curated rule with its reason is needed.**
+2. **On the shared steps the written rule turns on the sulfuric acid.** Co-products below 1% of the output mass do not count in the price test, and the basket is at most **0.35%** of the metal mass.
+    - **Without the acid,** the test compares nickel with copper, finds a ratio of 1.5 and gives **mass allocation**. The basket would then carry 0.35% of the smelter.
+    - **With the acid** as a co-product above 1%, the ratio of nickel to acid is above 5 unless the acid sells for more than 3 USD/kg. The rule then gives **economic allocation**. Platinum, palladium and rhodium
+      alone hold at least 91% of the value of all metals, before any credit for ruthenium, iridium and gold.
+    - **The two outcomes differ by a factor of more than 250.** The acid output and its price are **OPEN**, so a curated rule with its reason is needed.
 3. **Inside the precious metals refinery** the price ratio of rhodium to ruthenium is 8.4, above the limit of 5. That points to **economic allocation**.
 4. **Industry practice:** the International Platinum Group Metals Association combines mass and economic allocation [15, p. 2]. A published sector rule may override the hierarchy, but whether this study counts as one is **OPEN**.
 5. **Prices move fast.** The annual average rhodium price was 20,254 USD/oz in 2021 and 4,660 in 2024 [7]. Use a multi-year average.
@@ -325,7 +331,9 @@ for koz in 4100, 4287.2:
     for unit in "GJ", "t CO2e", "m3":
         print("  sum", unit, round(sum(year[f"{unit} {p}"] for p in ("smelt", "BMR", "PMR")) / kg, 1))
 print("at 150 g/t", 1e6 / 150 * 1e3 / 1e3 / (.965 * .97 * .98), "recovery", .965 * .97 * .98)
-print("matte fall", 210078 / 1.20e6, "energy base, Mt", 5382241 / 4.23 / 1e6, "kWh/t", 4.23 / 3.6 * 1e3)
+print("grade from metal received, g/t", (3200.6 + 875.2) * 1e3 * OZ * 1e3 / 1.20e6)
+print("matte fall", 210078 / 1.20e6, "energy base, Mt", 5382241 / 4.23 / 1e6, "kWh/t concentrate", 5382241 / 1.20e6 / 3.6 * 1e3)
+print("output implied by intensities, million oz", 526670 / 0.130 / 1e6, 167.9e3 / 0.041 / 1e6, "thesis refinery, t/a", 49086 / 1.20 / 1e3)
 
 # Marikana, t per month
 conc, pmr = 11689 * 260e-6, (3 * .65, 3 * .75)
@@ -340,7 +348,11 @@ print("SO2, kg", 9410 * .053 * .80 * 64.066 / 32.066, "limestone, kg", 9410 * .1
 usd = {m: p / OZ for m, p in dict(Rh=5800, Ir=4400, Pt=1200, Pd=1100, Ru=690).items()}
 usd |= {"Ni": 15.0, "Cu": 4.40 / .45359237}
 print({m: round(p, 1) for m, p in usd.items()}, "Ni/Cu", usd["Ni"] / usd["Cu"], "Rh/Ru", usd["Rh"] / usd["Ru"])
-print("basket share of metal mass", 1 / (1 + 36100e3 / (4.1e6 * OZ)))
+kg = 4.1e6 * OZ
+mass_share = 1 / (1 + 36100e3 / kg)
+pgm3 = sum(own[m] / tot * usd[m] for m in ("Pt", "Pd", "Rh"))       # Ru, Ir and Au left out: a lower bound
+value_share = pgm3 / (pgm3 + (23700e3 * usd["Ni"] + 12300e3 * usd["Cu"]) / kg)
+print("basket share of metal: mass", mass_share, "value", value_share, "factor", value_share / mass_share)
 ```
 
 ## Sources
@@ -354,19 +366,19 @@ them.
 | 2 | Valterra Platinum, [*Fourth quarter production report, 31 December 2025*](https://www.investegate.co.uk/announcement/rns/valterra-platinum-limited--valt/fourth-quarter-production-report-31-december-2025/9410244). Table of refined production; not audited | Metal received in concentrate, output per metal, toll work, nickel, copper | † Company announcement |
 | 3 | R. T. Jones, Mintek, [*An overview of Southern African PGM smelting*](https://www.pyrometallurgy.co.za/Mintek/Files/2005JonesPGMsmelting.pdf), 44th Conference of Metallurgists, Calgary, 2005. Pages of the PDF; Table VII is on p. 18 | Grades, recoveries, furnaces, slow cooling, sulfur split | † Conference paper |
 | 4 | Sibanye-Stillwater, [*Mineral Resources and Mineral Reserves 2025*](https://minedocs.com/32/Sibanye-Stillwater-MRR-2025.pdf). Printed pp. 34–35 | Marikana capacities and recoveries | † Company report, copy at MineDocs |
-| 5 | P. Sinisalo and M. Lundström, *Refining approaches in the platinum group metal processing value chain*, *Metals* 2018, 8, 203, [doi:10.3390/met8040203](https://doi.org/10.3390/met8040203), read in the [Aalto copy](https://acris.aalto.fi/ws/portalfiles/portal/18975556/CHEM_Sinisalo_Lundstrom_Refining_Approaches_Metals_2018.pdf) | Refinery methods, routes, feed grades | CC BY |
+| 5 | P. Sinisalo and M. Lundström, *Refining approaches in the platinum group metal processing value chain*, *Metals* 2018, 8, 203, [doi:10.3390/met8040203](https://doi.org/10.3390/met8040203), read in the [Aalto copy](https://acris.aalto.fi/ws/portalfiles/portal/18975556/CHEM_Sinisalo_Lundstrom_Refining_Approaches_Metals_2018.pdf) | Refinery methods, routes, feed grades | CC BY 4.0 |
 | 6 | J. J. Eksteen, B. van Beek and G. A. Bezuidenhout, [*Cracking a hard nut*](https://www.scielo.org.za/j/jsaimm/a/zTpkTtTYDdV9hJPzPP5YWJy/?lang=en), *J. South. Afr. Inst. Min. Metall.* 2011, 111 (10). Company background; smelting and converter sections; Tables I and V | Marikana concentrate, matte, flux | CC BY 4.0, as stated on the page |
 | 7 | USGS, [*Mineral Commodity Summaries 2026, Platinum-group metals*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf) | World output, prices, recycling | US Government work, public domain |
 | 8 | B. Buchspies and others, *PGE production in Southern Africa, Part II*, *Minerals* 2017, 7, 225, [doi:10.3390/min7110225](https://www.mdpi.com/2075-163X/7/11/225). Sections 3 to 4.1 | Drying, ore grades, energy by stage | CC BY 4.0 |
 | 9 | WSP for Rustenburg Platinum Mines, [*Mortimer smelter, conversion to slag cleaning furnace*](https://www.wsp.com/-/media/service/south-africa/2025-documents/41107629---mortimer-fbar/41107629-mortimer-smelter-bar_final_7aug2025_signed-ts.pdf), basic assessment report NWP/EIA/25/2025, August 2025. Section 3.3.2 | Slag cleaning, coke | † Permit document |
-| 10 | Matthey Rustenburg Refiners, [EP 0 049 567 A1](https://patents.google.com/patent/EP0049567A1/en). Example | Worked solvent-extraction sequence | Patent text; status not checked |
+| 10 | Matthey Rustenburg Refiners, [EP 0 049 567 A1](https://patents.google.com/patent/EP0049567A1/en). Example | Worked solvent-extraction sequence | † Patent text, no open licence stated. Google Patents lists the patent as expired, which is not a copyright licence |
 | 11 | Valterra Platinum, *Sustainability report 2025*, [Climate](https://reports.valterraplatinum.com/25/downloads/vp-sr-2025-climate.pdf). Sections on energy efficiency and emissions | Company energy and emissions | † Company report |
 | 12 | D. Dheda, [*The quantification of water usage in a South African platinum refinery*](https://hdl.handle.net/10539/26470), MSc dissertation, University of the Witwatersrand, 2018. Printed p. 89 | Refinery water | † University repository |
 | 13 | USGS, [*Mineral Commodity Summaries 2026, Nickel*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf) | Nickel price | US Government work, public domain |
 | 14 | USGS, [*Mineral Commodity Summaries 2026, Copper*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf) | Copper price | US Government work, public domain |
 | 15 | International Platinum Group Metals Association, [*The life cycle assessment of platinum group metals, executive summary*](https://www.ipa-news.com/assets/contentimg/sustainability/ipa-lca-3-executive-summary-april-2025-new.pdf), April 2025. Pages 2 and 3 | Comparison of footprints, allocation practice | † Association report. Built on a licensed database: for comparison only, not for `lci/` |
-| 16 | *Recovery of Platinum Group Metals from Spent Automotive Catalysts: A Review of Processes and Challenges*, *Materials* 2026, 19 (12), 2491, [MDPI page](https://www.mdpi.com/1996-1944/19/12/2491) | Iron collector route | CC BY |
-| 17 | Review of car-catalyst recycling, *Materials Transactions* 2023, 64 (3), [MT-M2022150](https://www.jstage.jst.go.jp/article/matertrans/64/3/64_MT-M2022150/_html/-char/en) | Copper collector route | † Open to read |
+| 16 | M. Liu and others, *Recovery of Platinum Group Metals from Spent Automotive Catalysts: A Review of Processes and Challenges*, *Materials* 2026, 19 (12), 2491, doi:10.3390/ma19122491, [MDPI page](https://www.mdpi.com/1996-1944/19/12/2491) | Iron collector route | CC BY 4.0 |
+| 17 | Y. Taninouchi and T. H. Okabe, *Trends of technological development of platinum group metal recycling: solubilization and physical concentration processes*, *Materials Transactions* 2023, 64 (3), [MT-M2022150](https://www.jstage.jst.go.jp/article/matertrans/64/3/64_MT-M2022150/_html/-char/en) | Copper collector route | † Open to read |
 | 18 | O. Lanaridi and others, *ACS Sustainable Chem. Eng.* 2021, 9, 375–386, [doi:10.1021/acssuschemeng.0c07384](https://doi.org/10.1021/acssuschemeng.0c07384), read as [PMC7874140](https://pmc.ncbi.nlm.nih.gov/articles/PMC7874140/) | Laboratory leaching | CC BY, as stated in the article |
 
 **Set aside, no values used.** The ProBas and HiQLCD listings named in the issue are leads, not data, and were not opened. The Ullmann chapter was not opened; the hazard list draws on the summary in the issue thread,
