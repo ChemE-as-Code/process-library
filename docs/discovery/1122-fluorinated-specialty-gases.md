@@ -106,6 +106,11 @@ keep CF₄ out of the F₂, which makes anode condition in the F₂ cells a qual
 Yield here means the share of the F₂ fed that forms NF₃: 3 × mol NF₃ / mol F₂. The competing reaction is
 2 NH₃ + 3 F₂ → N₂ + 6 HF.
 
+**Selectivity** uses the same formula, but counts only the F₂ that reacted: yield / conversion. For the packed column,
+100 lb of F₂ gives 53.9 lb of NF₃ and 2.0 lb stays unreacted [7, Example 1]. That is a yield of 86.5% and, with 98%
+conversion, a **fluorine-based selectivity of 88.3%** (*calculated*; the patent states no value). The other 11.7% of the
+reacted F₂ goes to the competing reaction. Even at 100% selectivity, half the fluorine atoms leave as HF.
+
 | Source | HF/NH₃ ratio | F₂ conversion | Yield | F₂, t per t NF₃* |
 | --- | ---: | ---: | ---: | ---: |
 | Older commercial-scale tests [8, Example 4] | About 2.2–2.5 | – | 40–50% | 4.1–3.3 |
@@ -257,7 +262,15 @@ later corrections were not checked.
 
 **USA: 40 CFR part 98, subpart L [22].** This is a reporting rule, not an emission limit.
 
-- **Threshold.** 25,000 t CO₂e per year, counted before controls (§ 98.121). At the GWP used here that is 1.4 t of NF₃.
+- **Who reports.** The test applies to the whole facility, not to NF₃ alone. A facility reports if it makes fluorinated
+  gases and emits 25,000 t CO₂e or more per year (§§ 98.2(a)(2), 98.121). The sum covers stationary fuel combustion,
+  carbonate use and all source categories in Tables A-3 and A-4 that apply to the site [23].
+  A facility with any Table A-3 source, such as ammonia manufacture, reports whatever its emissions (§ 98.2(a)(1)).
+- **How production emissions count.** For this test only, process emissions of fluorinated gases are taken before any
+  destruction (§ 98.121).
+- **In terms of NF₃.** The rule uses its own GWP for NF₃, 16,100 (Table A-1, since 1 January 2025) [23], not the 17,400
+  of our footprint. So 25,000 / 16,100 = **1.55 t of NF₃ per year** reaches the threshold by itself (*calculated*). With
+  other emissions on the site, less NF₃ is enough.
 - **Method.** § 98.123 adds up process vents, equipment leaks and gas vented from returned cylinders. A destruction
   efficiency counts only if demonstrated. These three sources are a good structure for the model.
 
@@ -312,6 +325,7 @@ example or table. An expired patent is not a copyright licence. Patent status an
 | 20 | [29 CFR 1910.119](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol5/xml/CFR-2023-title29-vol5-sec1910-119.xml), Appendix A, 2023 edition | Threshold quantities | US government work |
 | 21 | [Regulation (EU) 2024/573](https://eur-lex.europa.eu/eli/reg/2024/573/oj), Articles 4 and 13, Annexes I and II | EU rules | © European Union. Reuse with acknowledgement under Decision 2011/833/EU |
 | 22 | [40 CFR part 98, subpart L](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-L), version of 1 December 2026 | US reporting method | US government work |
+| 23 | [40 CFR part 98, subpart A](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-A), § 98.2 and Tables A-1, A-3 and A-4, version of 1 December 2026 | Who must report, GWP used by the rule | US government work |
 
 **Discovery pointers, no value used.** The issue names two encyclopedia chapters,
 [Fluorine Compounds, Inorganic](https://doi.org/10.1002/14356007.a11_307) and
