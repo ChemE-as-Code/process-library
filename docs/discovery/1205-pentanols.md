@@ -20,6 +20,10 @@ Start with vaporizer feed, synthesis gas, separate hydrogen and catalyst makeup.
 2. ASSUMED strip residual C4 and fractionate the condensate. Keep n-pentanal internal. Export 2-methylbutanal as an unresolved side stream without co-product credit. No mixed-aldehyde hydrogenation is assumed.
 3. B's Example 2 preheats to 60 °C and uses a nickel precursor on ZSM-5 with sodium carbonate in a liquid-phase fixed bed at 130 °C and 0.5 MPa absolute, followed by preliminary and final rectification. Verify column conditions independently before use. ASSUMED separate excess hydrogen for recycle with a bleed.
 
+The balance below uses A's comparative Example 1 with non-inventive ligand (4). The 1,200 h run reached steady state only after about 1,000 h. At shutdown the reactor contained a precipitate of degradation products from ligand (4) and amine (5).
+
+A's Example 4 offers an alternative basis. With ligands (1) and (2), the reactor ran for over 8,000 h without solids and gave a 92:8 n/iso aldehyde ratio. Aldehyde yield fell from 80–90% initially to about 65% after 8,000 h. The authors attribute the decline to rhodium lost during sampling.
+
 Include finishing, offgas, side cuts and waste outlets. Exclude upstream C4 production, gas preparation, catalyst manufacture, external waste treatment, packaging and downstream use.
 
 ## Ideal balance and heat
@@ -50,7 +54,9 @@ Checked local process manifests at `0570e20f2` (summary and product entries).
 - `hydrogen-1` supplies PSA hydrogen with an assumed 99.9 mol% at 2,850 kPa absolute. Check impurities and letdown. `syngas-residue-pox-1` supplies `synthesis-gas/residue-pox` at 58.5 bar absolute with 50.0 mol% CO, 46.4% H2, 2.9% CO2, 0.4% methane and about 4 ppm H2S. Qualify sulfur polishing, inert removal and hydrogen trim.
 - Reuse the aldehyde split concept from `n-butyraldehyde-1`, recalculating C5 volatility and replacing aqueous Rh/TPPTS. Reuse gas handling and reaction sequencing from `oxo-butanols-1`. Its propylene feed, mixed C4 aldehyde vapour hydrogenation over Cu/ZnO and two alcohol products differ from this upstream split.
 
-[Shared oxo work #1201](https://github.com/ChemE-as-Code/process-library/issues/1201) covers generic reaction and recycle modelling. [835](835-propionaldehyde.md) covers ethylene to C3 aldehyde and [895](895-propionic-acid.md) its oxidation. [878](878-butanols.md) hydrates C4 directly to secondary alcohol. [1181](1181-homogeneous-catalyst.md) covers Rh/triphenylphosphine solution preparation. This candidate owns C4-specific regioselectivity, bisphosphite service, C5 separation and finishing.
+[Shared oxo work #1201](https://github.com/ChemE-as-Code/process-library/issues/1201) covers generic reaction and recycle modelling. [835](835-propionaldehyde.md) covers ethylene to C3 aldehyde and [895](895-propionic-acid.md) its oxidation. [878](878-butanols.md) selects merchant sec-butanol from raffinate-2 by indirect hydration with sulfuric acid. Direct hydration produces sec-butanol as an intermediate in `butanone-1`. [1181](1181-homogeneous-catalyst.md) covers Rh/triphenylphosphine solution preparation. This candidate owns C4-specific regioselectivity, bisphosphite service, C5 separation and finishing.
+
+Solids handling and long-term catalyst stability remain OPEN. Determine whether filtration is needed and measure activity and selectivity over time while accounting for rhodium losses.
 
 Before starting a folder, close the OPEN specifications and utility gaps above, verify deployment and obtain matched continuous balances including catalyst carrier solvent and aldehyde in makeup. Quantify newly formed butane, isomerised butenes, C10 aldol heavies, gas purges, catalyst losses and wastewater (all OPEN). Measure split recoveries, establish side-stream destinations and validate vapour–liquid and liquid–liquid equilibrium including water azeotropes.
 
@@ -58,7 +64,7 @@ Before starting a folder, close the OPEN specifications and utility gaps above, 
 
 All external records accessed 2026-12-30. Use individual facts and independent calculations only. No rights to republish source material assumed. A and B are published patent disclosures (B via machine translation), S is vendor copyright, F is publisher copyright and N is the freely accessible NIST WebBook (US Secretary of Commerce copyright).
 
-- A · [Stable long-term method for producing C5-aldehydes](https://patents.google.com/patent/US20150224488A1/en) (2015), comparative Example 1, pilot setup through steady-state analysis, for feed, conditions, recycle and performance.
+- A · [Stable long-term method for producing C5-aldehydes](https://patents.google.com/patent/US20150224488A1/en) (2015), comparative Example 1 for the balance and shutdown findings, Example 4 for long-term performance and solids formation.
 - B · [Green method for preparing alkane alcohols by liquid phase hydrogenation](https://patents.google.com/patent/CN111001360A/en) (2020), Example 2, catalyst preparation and n-valeraldehyde run, for charge ratio, conditions, finishing and yield.
 - S · [Sigma-Aldrich 138975, 1-Pentanol](https://www.sigmaaldrich.com/US/en/product/sigald/138975) (undated), assay and general description for commercial target and pentane route.
 - F · [Recovery of alcohol industry wastes: Revaluation of fusel oil through intensified processes](https://doi.org/10.1016/j.cep.2021.108329) (2021), abstract and introduction for feed and separation.
