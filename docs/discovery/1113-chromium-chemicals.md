@@ -10,6 +10,7 @@ What the evidence supports:
 
 - **Material balance: usable for screening.** At 85% chromium recovery, one tonne of product needs about 1.23 t of ore and 0.75 t of soda ash. It leaves 0.48 t of sodium sulfate, 0.78 t of dry residue and 0.31 t of carbon dioxide (CO₂) from the soda ash.
 - **Roast conditions: from a patent.** The double roast has a full charge, temperatures and times [1]. Whether a plant runs exactly this recipe is **OPEN**.
+- **Roast air: a basis, not plant data.** Reaction, combustion and excess air are kept apart. The excess follows from a patent's oxygen range [17]. The fuel use is **ASSUMED**.
 - **Energy: missing.** We found no open figure for kiln fuel, steam or electricity.
 
 ## Product, feed and boundary
@@ -64,7 +65,7 @@ Residue from no-lime roasting usually still holds some CaO, below 5 wt%. High-li
 1. **Prepare.** Dry and grind the ore. Mix with soda ash and dried residue from an earlier first roast. The residue keeps the charge from fusing in the kiln [1, col. 5 l. 27–31].
 2. **First roast.** 31.7 parts ore, 15.5 parts soda ash and 52.8 parts recycled residue. The soda is 43.35% of what all the chromium in the mix would need. 1,050 °C for 30 min [1, col. 9 l. 44–53].
 3. **Leach.** Cool to 700–800 °C and leach countercurrently [1, col. 6 l. 37–40; col. 9 l. 53–58]. A leach pH of about 6.2 to 7.0 keeps alumina out of the liquor. The strong liquor holds 41.3 g of dichromate equivalent per 100 g [1, col. 9 l. 56–58; col. 10 l. 10–13].
-4. **Second roast.** Dry the residue and return part of it to step 1. Roast the rest with fresh soda at 54.4% of its chromium demand, 1,177 °C for 45 min, then leach again [1, col. 10 l. 14–28].
+4. **Second roast.** Dry the residue and return part of it to step 1. Roast the rest with fresh soda: about 86% residue and 14% soda ash, or 54.4% of the residue's chromium demand. 1,177 °C for 45 min, then leach again [1, col. 10 l. 14–28].
 5. **Purify the liquor.** Any dissolved aluminium, silicon and iron drop out at pH 7–9.5, set with dichromate solution. Calcium oxide at pH 10–13 removes vanadium. Sodium carbonate at 50–100 °C then removes calcium [2, col. 4 l. 26–45].
 6. **Acidify.** Sulfuric acid to pH 4.0 [4, p. 19].
 7. **Evaporate.** Most sodium sulfate crystallises by the time the liquor reaches about 70 wt% dihydrate, leaving about 0.5 wt% in solution [2, col. 1 l. 29–33]. Castle Hayne evaporates to 85% and removes the sulfate by centrifuge [4, p. 19].
@@ -73,7 +74,7 @@ Residue from no-lime roasting usually still holds some CaO, below 5 wt%. High-li
 
 As a cross-check on temperature, Bayer describes a rotary kiln at 1,000–1,100 °C with a carrier material [2, col. 4 l. 23–26]. The carrier is not named there, so this does not prove lime-free operation.
 
-**Combustion air and excess oxygen are OPEN.** The balance counts only the oxygen that reacts.
+The main balance counts only the oxygen that reacts. Excess and combustion air are in [Roast air](#roast-air).
 
 ## Screening balance
 
@@ -130,17 +131,76 @@ The totals agree because the residue is built from the unreacted elements. That 
 
 **Residue, 779.5 kg dry:** 384.9 Fe₂O₃, 283.3 other ore components, 87.6 Cr₂O₃, 18.7 bound sodium as Na₂O, and 5.1 Na₂CrO₄. It holds 7.9 wt% Cr, equal to 11.5 wt% as Cr₂O₃, of which 1.6 kg is Cr(VI). The purification cake is counted here, without its lime, carbonate or combined water. Reduction reagents would add more.
 
-**CO₂ from kiln fuel comes on top and is OPEN.**
+**CO₂ from kiln fuel comes on top and is OPEN.** The figure under [Roast air](#roast-air) follows from an assumed fuel use.
 
 ### Internal streams
 
 - **Recycled residue: about 2,050 kg** to the first roast (52.8 / 31.7 × 1,229.6). It is larger than the ore feed, so it matters for kiln size and heat.
-- **Soda split:** about 601 kg to the first roast (15.5 / 31.7 × 1,229.6). The remaining 145 kg goes to the second.
+- **Soda split:** 601.2 kg to the first roast (15.5 / 31.7 × 1,229.6). The remaining 145.5 kg goes to the second, checked [below](#second-roast-charge).
 - **Chromate liquor: about 2,421 kg.** 41.3 g dichromate equivalent per 100 g is 44.9 wt% Na₂CrO₄. The liquor holds 1,087 kg Na₂CrO₄ and 1,334 kg water, ignoring other salts.
 - **Water to evaporate: about 1,274 kg** (1,334 minus the 60.5 kg net uptake). Bayer's 300–500 g/L liquor [2, col. 1 l. 18–19] may need more. Residue washing and impurity purges also add water.
 - **Mother liquor: about 940 kg returned per pass.** This takes 85% liquor into the crystalliser [4, p. 19] and 69% liquor out, both as wt% dihydrate (**ASSUMED**): 1,000 × (1 − 0.85) / (0.85 − 0.69). The lower figure is only the weak end of the range in which liquor is sold [4, p. 20], not a measured mother liquor.
 - **Mother-liquor purge: OPEN.** The balance has none, so it does not show where sulfate and other salts build up.
 - **Vanadium: 3.8 kg V₂O₅ enters with the ore.** The share that dissolves is **OPEN**.
+
+### Second-roast charge
+
+**The second charge holds 145.5 kg of soda ash and 870.6 kg of dry residue, so it is 14.3% soda.** The patent says about 14% [1, col. 10 l. 18–20].
+
+Three choices are **ASSUMED**: both roasts turn the same share of soda into chromate, all iron oxidises in the first roast, and the first residue is washed free of chromate. The recycled residue leaves and returns unchanged, so it cancels out.
+
+1. Share of soda turned into chromate, from the overall balance: 6.743 kmol Na₂CrO₄ (product plus the 5.1 kg left in the residue) from 7.045 kmol Na₂CO₃, or **95.7%**. The rest stays in the residue as Na₂O.
+2. First roast: 601.2 / 105.988 = 5.673 kmol soda, giving 5.429 kmol chromate.
+3. Chromium left as Cr₂O₃: 600.0 − 5.429 / 2 × 151.990 = **187.5 kg**.
+4. Residue sent on: 384.9 Fe₂O₃ + 283.3 other ore components + 187.5 Cr₂O₃ + 15.1 Na₂O = **870.6 kg** (sum of unrounded parts).
+5. Soda fraction: 145.5 / (145.5 + 870.6) = **14.3%**.
+6. Full soda demand of 187.5 kg Cr₂O₃: 187.5 / 151.990 × 2 × 105.988 = 261.4 kg. The charge covers 145.5 / 261.4 = **55.6%**, against 54.4% in the patent. Exactly 54.4% would need 142.2 kg.
+
+The second roast then closes on the final residue:
+
+| Second roast, kg | In | Out |
+| --- | ---: | ---: |
+| First residue, dry, not recycled | 870.6 | |
+| Soda ash | 145.5 | |
+| Oxygen reacted | 31.5 | |
+| Sodium chromate leached out | | 207.7 |
+| Final residue, dry, with 5.1 Na₂CrO₄ | | 779.5 |
+| CO₂ from soda ash | | 60.4 |
+| **Total** | **1,047.6** | **1,047.6** |
+
+If the iron stayed divalent through the first roast, the residue would weigh 832.1 kg and the soda fraction would be 14.9%.
+
+### Roast air
+
+**Only the reaction oxygen is part of the mass balance above.** The other two flows pass through the kilns and leave with the off-gas.
+
+| Air, per 1,000 kg of dihydrate | Basis |
+| --- | --- |
+| **Reaction air** | *Calculated* from the 200.4 kg of oxygen that reacts: 168.9 kg in the first roast (130.3 for chromium, 38.6 for iron) and 31.5 kg in the second |
+| **Combustion air** | *Calculated*, just enough to burn the fuel. The fuel is **ASSUMED** to be methane at 10 GJ (lower heating value) for both roasts together |
+| **Excess air** | *Calculated* so that the kiln gas leaves with 8.5 vol% oxygen. That is the middle of the 5–12 vol% a patent gives for the gas just above the ore [17, col. 2 l. 30–34] |
+
+Limits of this basis:
+
+- The oxygen range comes from a rotary-hearth furnace with lime in the charge. Using it for the wet gas leaving a lime-free rotary kiln is **ASSUMED**.
+- The 10 GJ only sets the scale. Heating both charges, recycled residue included, takes about 5.7 GJ at 1.1 kJ/(kg K) (**ASSUMED**), before off-gas and wall losses. **It is not an energy result.**
+- Air is dry with 20.95 vol% oxygen and 28.96 g/mol (**ASSUMED**). Leakage into the kilns counts as excess air.
+
+Method, in kmol: gas without excess air G₀ = nitrogen from reaction and combustion air + CO₂ from soda and fuel + water from fuel. Excess air = y × G₀ / (0.2095 − y), with y the oxygen fraction in the gas. One GJ of methane is 1.246 kmol and needs 2.493 kmol of oxygen.
+
+| kg dry air per 1,000 kg of dihydrate | 5 vol% O₂ | **8.5 vol% O₂** | 12 vol% O₂ |
+| --- | ---: | ---: | ---: |
+| Reaction air | 866 | **866** | 866 |
+| Combustion air at 10 GJ | 3,446 | **3,446** | 3,446 |
+| Excess air | 1,472 | **3,206** | 6,295 |
+| **Total air** | **5,783** | **7,517** | **10,607** |
+| Change in total per GJ of fuel | 464 | **605** | 855 |
+
+Rows are rounded separately. All flows are linear in fuel, so another fuel figure needs only the last row. The split of fuel between the kilns does not matter while both hold the same oxygen level.
+
+**Reference off-gas: 7,827 kg**, or 6,115 m³ at 0 °C and 1 atm. It holds 5,777 nitrogen (with argon), 742 oxygen, 310 CO₂ from soda, 549 CO₂ from the assumed fuel and 449 water. This closes: 7,517 air + 200 fuel + 310 CO₂ from soda − 200 oxygen reacted = 7,827. Dust and moisture in the charge are left out.
+
+At 6.25 t/h of product, the reference air flow is about 47 t/h. Measured kiln oxygen, air and fuel are **OPEN**.
 
 ### Sensitivity
 
@@ -157,7 +217,7 @@ If the ore's iron were already all trivalent, oxygen and residue would both fall
 
 ## Checks against outside data
 
-**Recovery implied by the patent's charges: about 88%.**
+**Recovery implied by the patent's charges: 79–88%.** The upper figure comes from these steps:
 
 - "Dichromate equivalent" in [1, col. 3 l. 18–37] is on the dihydrate. One kg needs 2 × 105.988 / 298 = 0.711 kg of soda ash.
 - In a 30 min roast at 1,000 °C, 15.5 parts of soda gave 21.11 parts of dichromate equivalent [1, col. 9 l. 17–36]. The limit is 15.5 / 0.711 = 21.8, so 97% of the soda did its job.
@@ -165,7 +225,25 @@ If the ore's iron were already all trivalent, oxygen and residue would both fall
 - The second roast gets 22.8 × 0.711 × 0.544 = 8.8 kg soda and yields 12.0 kg, if it uses soda equally well (**ASSUMED**).
 - Together: 78.6 / 89.4 = 88%, before washing and dust losses.
 
-The patent also describes the second charge as about 14% soda. Our residue estimate gives about 11%, so treat the 88% as a rough figure. At 97% use, the product needs 734 kg of soda ash, close to our 747 kg.
+At 97% use, the product needs 734 kg of soda ash, close to our 747 kg.
+
+**The 88% is an upper estimate, because it does not reproduce the patent's 14% soda charge.** It gives 11%, for the patent's ore and not for ours. Per 100 kg of ore:
+
+| | Patent ore, 97% soda use | Patent ore, fitted to 14% soda | Our reference balance |
+| --- | ---: | ---: | ---: |
+| Dichromate equivalent in ore, kg | 89.4 | 89.4 | 95.7 |
+| Yield of first roast, kg | 66.6 | 55.7 | 65.8 |
+| Left in first residue, kg | 22.8 | 33.7 | 29.9 |
+| First residue, dry, kg | 70.1 | 80.2 | 70.8 |
+| Second soda, kg | 8.8 | 13.0 | 11.8 |
+| **Soda in second charge** | **11.2%** | **14.0%** | **14.3%** |
+| Dichromate equivalent in first residue | 33% | 42% | 42% |
+| Recovery | 88% | 79% | 85% |
+
+- **Residue in the first two columns:** 54.4 kg of ore other than Cr₂O₃, 3.1 kg of oxygen taken up by iron (our ore's iron content, **ASSUMED**), the unreacted Cr₂O₃ and the unused soda as Na₂O. In the first column that is 54.4 + 3.1 + 11.6 + 0.9 = 70.1 kg, and 8.8 / (8.8 + 70.1) = 11.2%.
+- **Why ours is higher than 11%:** the patent fixes first-roast soda per kg of ore. Our ore is richer, so more chromium is left for the second roast. That takes 11.8 kg of soda per 100 kg of ore, or 145.5 kg per tonne of product, instead of 8.8 kg.
+- **The patent agrees with 42%, not 33%.** A 14% charge at 54.4% of demand means 0.14 / 0.86 / 0.711 / 0.544 = 42% dichromate equivalent in the residue. Two test residues hold 43.2% and 41.2% [1, col. 7 l. 64–65; col. 8 l. 24].
+- **What the fit means:** the middle column lowers soda use in both roasts to 81% until the charge reaches 14%. Recovery drops to 79%. So the patent's charges support 79–88%, and our **ASSUMED** 85% lies inside.
 
 **Plant residues in 1998, divided by 1997 capacity.** Actual output is **OPEN**, so these are illustrations. Capacity is taken as dihydrate (**ASSUMED**).
 
@@ -223,7 +301,7 @@ Name these streams in a model: kiln off-gas dust, leach vapour, residue before a
 
 ## Open points
 
-1. Kiln fuel, waste-heat recovery, evaporation steam and electricity, metered per tonne of product.
+1. Kiln fuel, kiln air and off-gas oxygen, waste-heat recovery, evaporation steam and electricity, metered per tonne of product.
 2. One plant year with matching ore, soda, product, sulfate and residue tonnages.
 3. Present roast recipe at a named plant, with any lime or limestone.
 4. Chromium recovery and soda use for high-alumina ore, including the second roast.
@@ -255,5 +333,6 @@ Read on 30 December 2026. Facts only, in our own words. No text, table or figure
 | 14 | [29 CFR 1910.1026](https://www.ecfr.gov/current/title-29/section-1910.1026), text as of 1 December 2026 | Workplace limit | US law, public domain |
 | 15 | [40 CFR 415.172](https://www.ecfr.gov/current/title-40/section-415.172), text as of 1 December 2026 | Effluent limits | US law, public domain |
 | 16 | [40 CFR 261.4](https://www.ecfr.gov/current/title-40/section-261.4), text as of 1 December 2026 | Waste category | US law, public domain |
+| 17 | S. J. Hultman et al., Pittsburgh Plate Glass, [US 3,336,102](https://patents.google.com/patent/US3336102A/en), *Process of roasting chromite ore to produce sodium chromate*, 1967 | Oxygen range in the roasting gas | US patent, facts only |
 
 **Not used for any value:** the ecoinvent listing and the Ullmann article named in the issue. Neither was read for this brief. No BREF (EU reference document on best available techniques) was consulted.
