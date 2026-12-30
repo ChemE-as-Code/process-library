@@ -245,12 +245,50 @@ Superoxide is treated in the [peroxides brief](1622-metal-peroxides.md), alkoxid
 - **Storage advice conflicts.** The safety card says to keep the metal under mineral oil [2]; the
   university guidance requires an inert atmosphere even under oil [16]. This brief takes oil-free
   packing under inert gas as the baseline, with a storage time limit that is OPEN.
-- **Hot vapour.** The column holds sodium and potassium vapour near or above their boiling points.
-  Potassium can ignite spontaneously in air [15], so a leak should be treated as an immediate metal
-  fire with caustic smoke (ASSUMED). Loss of heating, blocked slag and air drawn in on cooling are
-  the first deviations to study.
-- **Firefighting.** No water and no carbon dioxide; dry sand or special powder [2].
-- **Contact.** Severe burns to skin and eyes [2].
+- **Firefighting.** No water and no carbon dioxide; dry sand or special powder, for potassium [2]
+  and for sodium [18].
+- **Contact.** Severe burns to skin and eyes, from potassium [2] and from sodium [18].
+
+### Sodium and potassium vapour
+
+Both metals are present as vapour at about atmospheric pressure. Sodium dominates at the hot
+bottom, where it is boiled out of the slag, and potassium at the top. At least the 608 kg of sodium
+in the screening case has to be evaporated per 1,000 kg of potassium, plus any sodium that refluxes.
+
+| Point | Sodium | Potassium |
+| --- | --- | --- |
+| Boiling point | about 881 °C [5, p. 40] | 756.5 °C [5, p. 40] |
+| Ignition in air | Vapour at room temperature, droplets at about 120 °C, stirred pool at about 200 °C [19]. Another study: stirred pool at 140–150 °C, still pool at 320 °C [20, p. 10] | Metal can ignite spontaneously, and burns in moist air at room temperature [15]. No separate figure for the vapour found: OPEN |
+| Smoke | Fine particles of the oxide and peroxide [20], highly irritating to skin, eyes and airways [19] | Higher oxides that react explosively with potassium, sodium, NaK and organic matter [15]. Smoke composition OPEN |
+| Hydrogen from complete reaction with water (calculated) | 21.7 mol/kg, 0.49 m³/kg at 0 °C and 1 atm | 12.8 mol/kg, 0.29 m³/kg |
+
+- **A leak is a fire.** Every hot part of the column is far above the ignition temperatures for
+  liquid sodium, and the vapour needs no heating to ignite. Treat a release of either vapour as an
+  immediate metal fire (ASSUMED for potassium vapour, supported for sodium by [19]).
+- **Sodium vapour fires are the severe case.** In small pool tests, a still pool burned at
+  600–700 °C and released about 20 % of its oxide to the air. With forced draught, extra oxygen or
+  sodium spread on a porous solid, it burned in the vapour phase at 800–900 °C, up to ten times
+  faster, and released up to 100 % as smoke [20, p. 10 and summary]. The column runs at that
+  temperature, and its packing and any soaked insulation are porous, so a leak is expected to follow
+  the second pattern (ASSUMED; the tests used pools of a few centimetres, not a vapour jet).
+- **Smoke exposure.** Sodium oxides form sodium hydroxide with moisture, so the smoke is caustic.
+  Enclosure, extraction to a scrubber that cannot return water to the metal, and breathing apparatus
+  for responders follow from this (ASSUMED design rules). The safety card asks for self-contained
+  breathing apparatus at a sodium spill [18]. Smoke rate and dispersion are OPEN.
+- **Loss of heating draws in air.** Sodium vapour condenses below about 881 °C and potassium vapour
+  below 756.5 °C, so a cooling column loses most of its gas volume. Without enough inert gas it goes
+  under vacuum and sucks in air or moisture, onto hot metal and vapour. Inert gas make-up must be
+  sized for this collapse (ASSUMED design rule; rate OPEN).
+- **Condensed metal blocks lines.** Sodium solidifies at 97.4 °C [18] and potassium at about 64 °C
+  [1]. Vapour reaching a cold vent, relief or instrument line can plug it, sodium first. Heat these
+  lines and prove them clear before relying on them (ASSUMED design rule).
+- **Opening the equipment.** Condensed films hold both metals. Where air has reached them,
+  potassium superoxide may lie next to sodium or potassium, a pair that can react explosively [15].
+  Apply the potassium rules to the whole column, including its sodium-rich end (ASSUMED design rule).
+
+The first deviations to study are a vapour leak, loss of heating, loss of inert gas, a blocked
+slag outlet and a blocked vent. The sodium and potassium vapour inventory is OPEN until the column
+is sized.
 
 ## Needed before a process folder can start
 
@@ -275,22 +313,28 @@ All sources were opened on 2026-12-30. Only facts are used, in our own words. No
 claimed for any of them. The Ullmann and Kirk-Othmer chapters named in the issue were not opened
 and supply no value here.
 
-| No. | Source | Used for |
-| --- | --- | --- |
-| 1 | Heavy Water Board, India, [Potassium Metal](https://hwb.gov.in/potassium-metal), product page, page dated 2026-07-20 | Specification, route at Baroda, storage in paraffin |
-| 2 | ILO and WHO, [ICSC 0716, Potassium](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0716&p_version=2), 2006 | Transport class, packing, water and fire hazards |
-| 3 | Huber et al., BASF, [US 6,409,908 B1](https://patents.google.com/patent/US6409908B1/en), 2002, background section | Industrial status, 1 % sodium, sodium cell energy (quoted there from a textbook) |
-| 4 | Jackson and Werner, Mine Safety Appliances, [US 2,480,655](https://patents.google.com/patent/US2480655A/en), 1949, read in the scan | Process, temperatures (converted from °F), slag composition |
-| 5 | Sodium-NaK Engineering Handbook, Vol. I, US AEC, [OSTI 4631555](https://www.osti.gov/servlets/purl/4631555), 1972, Chapter 1 | Boiling points, NaK melting range |
-| 6 | Emsley, [Potassium](https://edu.rsc.org/elements/potassium/2020020.article), RSC Education, 2011 | World tonnage, column principle |
-| 7 | Wikipedia, [Potassium](https://en.wikipedia.org/wiki/Potassium), section on production | History of the KOH electrolysis, carbide reaction. Secondary source |
-| 8 | Landt et al., Knapsack, [US 3,700,430](https://patents.google.com/patent/US3700430A/en), 1972 | Sulfate route, drawbacks of the fluoride route |
-| 9 | Wikipedia, [Heavy Water Board](https://en.wikipedia.org/wiki/Heavy_Water_Board), Baroda section | Capacity of the carbide plant. Secondary source |
-| 10 | Atomic Energy Regulatory Board, India, [Annual Report 2019, p. 18](https://aerb.gov.in/images/PDF/Annual_report/ar2019/AR_Engg/files/basic-html/page46.html) | Operating status at Baroda |
-| 11 | Wilmer and Keller, BASF, [US 2011/0237840 A1](https://patents.google.com/patent/US20110237840A1/en), 2011 | Magnesium route, reaction enthalpy check |
-| 12 | Thurm, Baker Perkins, [US 1,872,611](https://patents.google.com/patent/US1872611A/en), 1932 | Vacuum version of the sodium route |
-| 13 | CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | K, Na and Cl |
-| 14 | NASA Glenn Research Center, [`thermo.inp`](https://github.com/nasa/cea/blob/985fd33368b2334c4162a586c499e0ab41d12bd3/data/thermo.inp) in the CEA repository, commit `985fd33`; records `K`, `K(cr)`, `K(L)`, `Na`, `Na(cr)`, `KCL(cr)`, `KCL(L)`, `NaCL(cr)`, `NaCL(L)`. The records cite Cox (1989) and Gurvich (1982), not read here | Formation enthalpies, enthalpy and entropy polynomials |
-| 15 | NOAA CAMEO Chemicals, [Potassium](https://cameochemicals.noaa.gov/chemical/4289) | Reactions with air, water and higher oxides |
-| 16 | Stanford University EH&S, [Information on Alkali Metals](https://ehs.stanford.edu/reference/information-alkali-metals) | Superoxide growth and storage |
-| 17 | Cassidy, Aerojet-General, Oxides in NaK, [NASA CR-72963](https://ntrs.nasa.gov/api/citations/19710028766/downloads/19710028766.pdf), 1970, Appendix A | Fatal incident with stored potassium |
+The date column gives the year of publication or last revision. **Undated** means the page read
+shows no such date; the date it was opened is not a substitute.
+
+| No. | Source | Published or revised | Used for |
+| --- | --- | --- | --- |
+| 1 | Heavy Water Board, India, [Potassium Metal](https://hwb.gov.in/potassium-metal), product page | 2026 (page updated 2026-07-20) | Specification, route at Baroda, storage in paraffin |
+| 2 | ILO and WHO, [ICSC 0716, Potassium](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0716&p_version=2) | 2006 (card revised April 2006) | Transport class, packing, water and fire hazards |
+| 3 | Huber et al., BASF, [US 6,409,908 B1](https://patents.google.com/patent/US6409908B1/en), background section | 2002 | Industrial status, 1 % sodium, sodium cell energy (quoted there from a textbook) |
+| 4 | Jackson and Werner, Mine Safety Appliances, [US 2,480,655](https://patents.google.com/patent/US2480655A/en), read in the scan | 1949 | Process, temperatures (converted from °F), slag composition |
+| 5 | Sodium-NaK Engineering Handbook, Vol. I, US AEC, [OSTI 4631555](https://www.osti.gov/servlets/purl/4631555), Chapter 1 | 1972 | Boiling points, NaK melting range |
+| 6 | Emsley, [Potassium](https://edu.rsc.org/elements/potassium/2020020.article), RSC Education | 2011 | World tonnage, column principle |
+| 7 | Wikipedia, [Potassium](https://en.wikipedia.org/w/index.php?title=Potassium&oldid=1393816199), section on production | 2026 (revision of 2026-12-29) | History of the KOH electrolysis, carbide reaction. Secondary source |
+| 8 | Landt et al., Knapsack, [US 3,700,430](https://patents.google.com/patent/US3700430A/en) | 1972 | Sulfate route, drawbacks of the fluoride route |
+| 9 | Wikipedia, [Heavy Water Board](https://en.wikipedia.org/w/index.php?title=Heavy_Water_Board&oldid=1390766168), Baroda section | 2026 (revision of 2026-12-10) | Capacity of the carbide plant. Secondary source |
+| 10 | Atomic Energy Regulatory Board, India, [Annual Report 2019, p. 18](https://aerb.gov.in/images/PDF/Annual_report/ar2019/AR_Engg/files/basic-html/page46.html) | 2019 (report year); page itself **undated** | Operating status at Baroda |
+| 11 | Wilmer and Keller, BASF, [US 2011/0237840 A1](https://patents.google.com/patent/US20110237840A1/en) | 2011 | Magnesium route, reaction enthalpy check |
+| 12 | Thurm, Baker Perkins, [US 1,872,611](https://patents.google.com/patent/US1872611A/en) | 1932 | Vacuum version of the sodium route |
+| 13 | CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | 2024 | K, Na and Cl |
+| 14 | NASA Glenn Research Center, [`thermo.inp`](https://github.com/nasa/cea/blob/985fd33368b2334c4162a586c499e0ab41d12bd3/data/thermo.inp) in the CEA repository, commit `985fd33`; records `K`, `K(cr)`, `K(L)`, `Na`, `Na(cr)`, `KCL(cr)`, `KCL(L)`, `NaCL(cr)`, `NaCL(L)`. The records cite Cox (1989) and Gurvich (1982), not read here | 2026 (commit of 2026-06-22) | Formation enthalpies, enthalpy and entropy polynomials |
+| 15 | NOAA CAMEO Chemicals, [Potassium](https://cameochemicals.noaa.gov/chemical/4289) | **Undated**; site version 3.1.0, the hazard entries cite works of 1946 to 1999 | Reactions with air, water and higher oxides |
+| 16 | Stanford University EH&S, [Information on Alkali Metals](https://ehs.stanford.edu/reference/information-alkali-metals) | **Undated** | Superoxide growth and storage |
+| 17 | Cassidy, Aerojet-General, Oxides in NaK, [NASA CR-72963](https://ntrs.nasa.gov/api/citations/19710028766/downloads/19710028766.pdf), Appendix A | 1970 | Fatal incident with stored potassium |
+| 18 | ILO and WHO, [ICSC 0717, Sodium](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0717&p_version=2) | 2006 (card revised April 2006) | Sodium melting point, burns, firefighting, breathing apparatus |
+| 19 | NOAA CAMEO Chemicals, [Sodium](https://cameochemicals.noaa.gov/chemical/7794) | **Undated**; site version 3.1.0, the entries used cite works of 1961 and 1999 | Ignition of sodium vapour, droplets and pools (converted from °F); irritating smoke |
+| 20 | Newman, Central Electricity Generating Board, The combustion of liquid sodium in air, RD/B/N2412, [OSTI 4479556](https://www.osti.gov/servlets/purl/4479556) | 1972 | Ignition temperatures, vapour-phase burning, smoke release |
