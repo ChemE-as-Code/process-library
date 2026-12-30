@@ -6,16 +6,16 @@
 **Unreviewed discovery brief · P3** · no process ID reserved · calculation maturity *not assessed*
 
 **The boundary ends at the gas delivery header.** Ozone is generated and consumed on site
-without storage or shipment (1). The generator supplies a metered oxidant utility. Water
-quality, dose and transfer efficiency determine how much of that oxidant reaches the water,
-so [drinking water treatment (#1117)](1117-drinking-water-treatment.md) owns the contactor
-and its off-gas treatment. This division lets other users draw on the same generation model.
+without storage or shipment (1). The generator supplies a metered oxidant utility.
+[Drinking water treatment (#1117)](1117-drinking-water-treatment.md) is a potential
+consumer. Its selected route uses sodium hypochlorite in a contact tank and does
+not use ozone.
 
 ## Source register
 
 | Reference | Use and reuse status |
 | --- | --- |
-| (1) US EPA, [Emerging Technologies for the Control of Hazardous Wastes](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91004PWB.TXT), “Ozone Generation”, especially the operating cost discussion | Public government report. Historical generator electricity ranges and on-site supply rationale only. No redistribution licence assumed for contributor material. |
+| (1) US EPA, [Emerging Technologies for the Control of Hazardous Wastes](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=91004PWB.TXT), “Ozone Generation”, especially the operating cost discussion | Public government report. Historical generator and total electricity ranges and on-site supply rationale only. No redistribution licence assumed for contributor material. |
 | (2) US EPA, [Wastewater Technology Fact Sheet: Ozone Disinfection](https://www.epa.gov/sites/production/files/2015-06/documents/ozon.pdf), EPA 832-F-99-063, pp. 1–2 | Public federal fact sheet. Route, feed preparation, concentration guidance and off-gas handling only. No rights assumed for third-party illustrations. |
 | [Ullmann, Ozone](https://doi.org/10.1002/14356007.a18_349.pub2) and [Kirk-Othmer](https://doi.org/10.1002/0471238961), Ozone and Ozone Applications | Licensed records, titles only. No engineering inputs. |
 
@@ -37,14 +37,18 @@ Divide the oxygen and air ranges in (1), respectively 3–4 and 6–8 kWh/lb O�
 by 0.45359237 kg/lb. These are historical ranges for the generator alone.
 Performance at the selected concentrations and pressure remains **OPEN**.
 
+For context, (1, p. 120) reports total electricity consumption of 10–13 kWh/lb O₃
+for air, including air handling and preparation, and 7–12 kWh/lb O₃ for oxygen.
+These totals extend beyond the generator boundary and are excluded from the balance.
+
 ## Functional unit and boundary
 
 The functional unit is **1,000 kg of contained O₃ delivered** in the specified gas.
 
 | Interface | Accounting per functional unit |
 | --- | --- |
-| Feed supply | Buy dry gaseous oxygen at the inlet. Neither `asu-1` nor the VPSA candidate #1640 supplies this case. For air, take compressed, dried air downstream of regeneration gas withdrawal. |
-| Feed preparation | Upstream air compression and drying are excluded. The dryer regeneration purge carries moisture out of that upstream system. Purge rate, dew point and drying duty are **OPEN**. |
+| Feed supply | Buy dry gaseous oxygen at the inlet. Using `asu-1` would require pressure reduction from 30 barg. [VPSA #1640](1640-oxygen-vpsa.md) supplies 94 vol% O₂, so its inerts would change the pure oxygen balance. For air, take compressed, dried air downstream of regeneration gas withdrawal. |
+| Feed preparation | Upstream air compression and drying are excluded. The dryer regeneration purge carries moisture out of that upstream system. Both feeds require a dew point of −60 °C or lower (2, p. 2). Purge rate and drying duty remain **OPEN**. |
 | Generator | Include discharge electricity and cooling. Cooling water returns to the utility system carrying rejected heat. Duty and circulation rate are **OPEN** for both feeds. |
 | Delivery | All unconverted O₂ leaves with the O₃. There is no separate generator oxygen vent or recycle in this once-through case. |
 | Consumer | The contactor sends oxygen-bearing off-gas with residual O₃ to destruction before venting (2). The destruct unit vent and its emissions belong to the consumer. |
@@ -72,5 +76,9 @@ would require separate utility inventories.
 Deployment at either operating point remains **unverified**. Obtain measured gas
 flow, composition, pressure, electrical input and cooling duty at the same load.
 Check air-feed by-products and quantify dryer losses before extending the balance
-to ambient air. Confirm header pressure and line decay with #1117 before sizing
-the generator from the required water dose.
+to ambient air.
+
+No library entry yet covers the ozone contactor or the off-gas destruct unit.
+If #1117 adopts ozone, define both units and confirm header pressure, ozone decay
+in the delivery line and transfer efficiency before sizing the generator for the
+required water dose.
