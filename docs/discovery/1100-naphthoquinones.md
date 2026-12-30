@@ -59,11 +59,12 @@ and the product still. It belongs to the uncovered naphthalene variant of anthra
 | Naphthalene + hydrogen peroxide with boric acid, liquid phase | No yield taken | Named as a known method only [4, 1:11–16] | Not selected: no data |
 | 2-Methylnaphthalene + chromic oxide or dichromate | Gives **2-methyl**-1,4-naphthoquinone (menadione), not NQ | Called a known industrial process [14, 1:19–24] | Outside: another product |
 
-**Dichromate minimum.** Forming NQ takes six electrons, which is what one dichromate ion gives up on going to
-chromium(III). The stoichiometric minimum is therefore one mole per mole: 261.97 ÷ 158.156 = 1.66 kg of anhydrous sodium
-dichromate per kg of NQ, leaving 2 × 51.996 ÷ 158.156 = 0.66 kg of chromium as chromium(III) (*calculated*). The real
-consumption is higher by whatever side oxidation takes. It is **OPEN**: [11] gives a yield on naphthalene, but neither the
-dichromate used at that yield nor the fate of the other naphthalene, so the yield cannot be turned into a dichromate demand.
+**Dichromate minimum.** Naphthalene releases six electrons on oxidation to NQ, and one dichromate ion accepts six on
+reduction to chromium(III). The stoichiometric minimum is therefore one mole per mole: 261.97 ÷ 158.156 = 1.66 kg of
+anhydrous sodium dichromate per kg of NQ, leaving 2 × 51.996 ÷ 158.156 = 0.66 kg of chromium as chromium(III)
+(*calculated*). The real consumption is higher by whatever side oxidation takes. It is **OPEN**: [11] gives a yield on
+naphthalene, but neither the dichromate used at that yield nor the fate of the other naphthalene, so the yield cannot be
+turned into a dichromate demand.
 
 **Why the high-conversion fixed bed.** It has the commercial evidence, and data for all steps from
 one company. Only 2.2% of the naphthalene is left, so no recovery loop is drawn. The price is
