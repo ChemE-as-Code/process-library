@@ -392,6 +392,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `polyvinyl-alcohol` | Polyvinyl alcohol (98.5 mol% hydrolysed) | polymers | n/a, to be sourced | n/a | - | pvc | 2 | polyvinyl-alcohol-1 (T2) |
 | - | `potassium-hydroxide` | Potassium hydroxide (caustic potash), with chlorine and hydrogen | chlor-alkali | n/a, to be sourced | n/a; electricity, mercury (legacy cells) | membrane, mercury, diaphragm | potassium-permanganate, methionine, direct-air-capture, isophorone | 2 | - |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2), propane-1-3-diol-1 (T2) |
+| - | `pyrrole` | Pyrrole | nitrogen-organics | n/a, to be sourced | n/a | pyrrolidine-dehydrogenation, furan-ammonia | - | 1 | - |
 | - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
 | - | `sebacic-acid` | Sebacic acid | bio-based-chemicals | n/a, to be sourced | n/a | castor-oil, kolbe | - | 2 | - |
 | - | `sodium-bicarbonate` | Sodium bicarbonate (refined) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-bicarbonate-1 (T2) |
