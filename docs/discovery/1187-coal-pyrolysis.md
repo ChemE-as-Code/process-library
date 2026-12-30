@@ -65,6 +65,7 @@ The Chinese figure is for semi-coke in general. It does not show that the select
 | Pyrolysis | Second rotary grate, hot recycled gas, solids at about 1,000 °F [1, p. 9] | Inside |
 | Quench and deactivation | Water quench, then a vibrating fluidised bed with controlled oxygen [1, p. 9] | Inside |
 | Cooling and rehydration | Indirect rotary cooler; water added to near equilibrium moisture [1, p. 10] | Inside |
+| Outdoor oxidative finishing | Char is spread on the ground in 12-inch layers and reacts with air until it is stable [1, p. 23]. DOE notes that this changes its size, moisture and ash content somewhat [2, p. 2-132] | Inside: the functional unit is stabilised char, and the plant steps alone did not achieve that. Oxygen uptake, oxidation gases, moisture change and char lost as dust are **OPEN** |
 | Liquid recovery | Cyclone, quench tower and electrostatic precipitators, kept above the water dew point [1, p. 11] | Inside |
 | Gas use | About half is recycled to the pyrolyser; the rest is burnt in the two combustors [1, p. 11] | Inside. No fuel gas is exported |
 | Flue gas cleaning | Two scrubbers with sodium carbonate solution; spent solution goes to an evaporation pond [1, p. 11] | Inside |
@@ -72,9 +73,10 @@ The Chinese figure is for semi-coke in general. It does not show that the select
 | Upgrading the liquid to cresylic acid, pitch and other cuts | Studied for the commercial plant [2, p. 2-133] | Outside, later process |
 | Rail transport and use of the products | | Outside |
 
+**Taken from the air:** oxygen for combustion, for the deactivation bed and for outdoor finishing.
 **Purchased:** raw coal, natural gas, electricity, sodium carbonate, nitrogen, water and a dust suppressant.
 **Leaves as product:** char and liquid.
-**Leaves as waste or emission:** flue gas with evaporated coal moisture, fines, and spent scrubber solution.
+**Leaves as waste or emission:** flue gas with evaporated coal moisture, fines, spent scrubber solution, and any gas and dust from outdoor finishing.
 **No aqueous liquor is sold or condensed on purpose.** This is a clear difference from a coke plant: the water of pyrolysis stays in the gas and leaves through the stack. Only steam from the quench table is condensed [1, p. 22].
 
 ## Mass balance per tonne of char
@@ -85,6 +87,7 @@ The Chinese figure is for semi-coke in general. It does not show that the select
 | --- | ---: | ---: | --- |
 | Raw coal, 27.66% moisture | 2,126 | | *calculated* from [1] |
 | Rehydration water, if the char is dry before it | 100 | | *calculated*, upper value |
+| Oxygen taken up in the deactivation bed and in outdoor finishing | **OPEN** | | not measured, not in the sum |
 | Char, 10% moisture | | 1,000 | functional unit |
 | Pyrolysis liquid | | 191 | *calculated* from [1] with the **ASSUMED** density; 182–200 for 1,000–1,100 kg/m³ |
 | Coal moisture evaporated | | 588 | *calculated* with the moisture from [3] |
@@ -93,7 +96,7 @@ The Chinese figure is for semi-coke in general. It does not show that the select
 | **Sum** | **2,226** | **1,779** | |
 | **Open residual, in − out** | | **447** | not fitted |
 
-The residual holds the non-condensable gas, the water of pyrolysis, all fines and any screened coal that was counted as feed. It is found by difference, so it is **not evidence that solids are missing**. On a dry basis it is 450 kg, with 1.5% water in the liquid. Char moisture of 5–15% moves that to 400–500 kg, and coal moisture of 25–30% moves it to 507–400 kg. Oxygen taken up during deactivation would make it larger. The table leaves out combustion air, natural gas, scrubber chemicals and quench water, none of which has a metered amount.
+The residual holds the non-condensable gas, the water of pyrolysis, all fines and any screened coal that was counted as feed. It is found by difference, so it is **not evidence that solids are missing**. On a dry basis it is 450 kg, with 1.5% water in the liquid. Char moisture of 5–15% moves that to 400–500 kg, and coal moisture of 25–30% moves it to 507–400 kg. Oxygen taken up in the deactivation bed and in outdoor finishing is a further input, so counting it would make the residual larger. Its amount is **OPEN**. The sources also do not say whether the char tonnage was recorded before or after outdoor finishing, so taking it as finished char is **ASSUMED**. The table leaves out combustion air, natural gas, scrubber chemicals and quench water, none of which has a metered amount.
 
 ### Carbon
 
@@ -185,7 +188,8 @@ The open inventory has a Tier-0 estimate for lignite mining (`lignite-supply` in
 3. Moisture, ash and ultimate analysis of the plant's own coal and char, and density, ash, carbon and hydrogen content of the liquid, from a source with clear reuse terms.
 4. Metered natural gas, electricity, nitrogen and water at the plant.
 5. Flow and composition of the pyrolysis gas.
-6. An open plant balance for Chinese semi-coke. If one is found, reconsider the reference case, because that industry is far larger.
+6. Oxygen uptake, oxidation gases and mass change of the char in the deactivation bed and in outdoor finishing, and whether the char tonnage was recorded before or after finishing.
+7. An open plant balance for Chinese semi-coke. If one is found, reconsider the reference case, because that industry is far larger.
 
 Decision for a reviewer: keep this case as a future variant, or wait for the semi-coke data. **We suggest waiting**, because items 1 and 4 can change every per-tonne result.
 
