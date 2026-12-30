@@ -5,7 +5,8 @@
 **Proposed, unreviewed · P3** · no process ID reserved · calculation maturity *not assessed*
 
 **Recommendation: model bleached softwood market pulp from acid magnesium bisulfite cooking, with magnesium and sulfur
-recovery.** One tonne takes about **2,100 kg of dry wood** and **30 kg of make-up sulfur**. The wood balance closes to within 4%.
+recovery.** One tonne takes about **2,100 kg of dry wood**, received under bark, and **30 kg of make-up sulfur**. The wood balance closes
+to within 2%, sawdust included.
 The sulfur balance does **not** close: 97% of the sulfur bought has no reported outlet. That is the main gap. Thermomechanical
 pulp (TMP) stays a comparator here and needs its own entry.
 
@@ -105,17 +106,25 @@ at 8,400 h/a (hours ASSUMED), or 33.3 ADt/h.
 ## Wood balance
 
 **Wood demand:** the BREF gives 1.8–2.1 t of dry wood per ADt [1, section 4.2.2.1, p. 391]. We take **2,100 kg**, the value for the
-same three German mills that supply the chemical data below [1, Table 4.4, p. 390]. The yield is then 900 / 2,100 = 42.9%.
+same three German mills that supply the chemical data below [1, Table 4.4, p. 390].
+
+**Basis: wood received at the mill gate, dry and without bark.** The table lists wood as an input to the mill, so we read the 2,100 kg as
+wood before chipping (ASSUMED; the table does not say, nor whether bark is excluded). Sawdust is then part of the 2,100 kg and must
+appear as an outlet:
+
+- Received under bark 2,100 kg − sawdust 40 kg = **2,060 kg of chips to cooking**.
+- Yield: 900 / 2,100 = **42.9% on wood received**, or 900 / 2,060 = **43.7% on chips**.
 
 | Dry, kg per ADt | Amount | Share of wood | Basis |
 | --- | ---: | ---: | --- |
-| **Wood in** | **2,100** | 100% | [1, Table 4.4, p. 390] |
+| **Wood in, received under bark** | **2,100** | 100% | [1, Table 4.4, p. 390] |
+| Sawdust from wood handling, sold or burned outside the loop | 40 | 1.9% | Midpoint of 30–50 kg/t, one German mill, 1996 [1, Table 4.14, p. 418]. Taken as dry (ASSUMED) |
 | Bleached pulp | 900 | 42.9% | Functional unit |
 | Coarse and fine screen rejects | 31 | 1.5% | 23 + 8 kg/t, one German mill, 1996 [1, Table 4.14, p. 418]. Taken as dry (ASSUMED) |
 | Dissolved in effluent | 39 | 1.9% | 54.9 kg COD at 1.4 kg COD per kg (ASSUMED) [1, Table 4.21, p. 449] |
 | Burned with the spent liquor | 1,050 | 50% | "Around 50%" of incoming wood [1, section 4.2.2.3, p. 395] |
-| **Total out** | **2,020** | 96.2% | |
-| **Residual, in − out** | **+80** | **3.8%** | |
+| **Total out** | **2,060** | 98.1% | |
+| **Residual, in − out** | **+40** | **1.9%** | |
 
 - **The liquor line is not fitted**, so the residual is a real test. It is a weak one, because "around 50%" is a round figure. The
   terms also come from different mills.
@@ -124,9 +133,11 @@ same three German mills that supply the chemical data below [1, Table 4.4, p. 39
   already turned into yeast.
 - **Fibre and fines loss** is not separate. Sludge is 24–29 kg/ADt at 90% solids [1, Table 4.4, p. 390], or 22–26 kg dry. It
   mixes lost fibre with sludge grown on the dissolved organics, so adding it would count some material twice.
-- **Bark and sawdust** come on top: 90 kg/t and 30–50 kg/t, dryness not given [1, Table 4.14, p. 418].
+- **Sawdust dryness is not given.** At 50% solids it would be 20 kg dry, and the residual +60 kg.
+- **Bark** comes on top of the 2,100 kg: 90 kg/t, dryness not given [1, Table 4.14, p. 418].
 
-**Wood volume:** 2,100 kg / 400 kg/m³ = **5.25 m³ solid under bark**. The basic density of 400 kg/m³ for spruce is ASSUMED: no openly
+**Wood volume**, on the same received basis: 2,100 kg / 400 kg/m³ = **5.25 m³ solid under bark**. Of this, 5.15 m³ becomes chips and
+0.10 m³ sawdust. If the 2,100 kg were chips instead, the mill would receive 2,140 kg, or 5.35 m³. The basic density of 400 kg/m³ for spruce is ASSUMED: no openly
 licensed *basic* density was found. For southern pine a public-domain report measured 458–460 kg/m³ [4, Table 1, p. 2], which would give 4.6 m³. The BREF warns that density
 varies by ±15% within one species [1, section 5.2.2.1, p. 502].
 
@@ -162,7 +173,9 @@ recovery system and 6 kg from uncontrolled washers and screens per unbleached to
 
 **Most likely outlet: sulfate and sulfonates in the effluent** (our inference).
 
-- All of it in 43.5–65 m³ of effluent would mean 1.4–2.1 g/L, counted as sulfate (*calculated*).
+- The unexplained 30.4 kg of sulfur equals 91.1 kg of sulfate. Dissolved in the **waste water discharged** by the same three German mills,
+  43.5–65 m³ [1, Table 4.4, p. 390], it would mean **1.4–2.1 g/L** (*calculated*).
+- At Paskov's discharge of 33–39 m³ [1, p. 447] the same load would mean 2.3–2.8 g/L. That mixes mills: Paskov's own sulfur use is not reported.
 - **This can be tested.** Paskov measured sulfate in its effluent every day [1, p. 447]. The BREF does not print the values.
 - **Magnesium alone cannot carry it.** As sulfate, the make-up magnesium binds 13.3 kg of sulfur, and the caustic soda binds another
   11.2 kg. Together that is 24.5 of 30.4 kg at the doses used. At the top of both dose ranges it is 31.1 kg.
@@ -175,10 +188,11 @@ wood, with single cooks at 12.1–20.7% [4, Table 2, p. 3]. That liquor held equ
 
 | Per ADt | Charged | Make-up | Make-up / charge |
 | --- | ---: | ---: | ---: |
-| Sulfur dioxide, as sulfur | 186 kg (127–218) | 30 kg | 16% (14–24%) |
-| Magnesium oxide | 117 kg (80–137) | 16.75 kg | 14% (12–21%) |
+| Sulfur dioxide, as sulfur | 182 kg (125–213) | 30 kg | 16% (14–24%) |
+| Magnesium oxide | 115 kg (78–134) | 16.75 kg | 15% (12–21%) |
 
-Arithmetic: 2,100 × 0.177 = 372 kg SO₂. Half of it is combined, one mole per mole of magnesium: 186 / 64.064 × 40.304 = 117 kg MgO.
+Arithmetic, on the chips cooked: 2,060 × 0.177 = 365 kg SO₂. Half of it is combined, one mole per mole of magnesium:
+182 / 64.064 × 40.304 = 115 kg MgO.
 
 - **Magnesium is plausible.** A supplier reports about 90% recycling in the industry and 94% at one mill [3, p. 343 and 347].
 - **Sulfur looks too high.** US EPA says absorption systems recover more than 95% of the sulfur [5, p. 10.2-14]. A 5% loss from this
@@ -198,11 +212,24 @@ Arithmetic: 2,100 × 0.177 = 372 kg SO₂. Half of it is combined, one mole per 
 | Miscellaneous | – | 12 |
 | **Subtotal, wet pulp** [1, Table 4.7, p. 394] | **8.09** | **731** |
 | Pulp drying, 2.8–3 GJ [same table, remark] | 2.90 | 100 |
-| **Total** | **10.99** | **831** |
+| **Partial subtotal, dried pulp** | **10.99** | **831** |
 
 - **Heat fits** the indicative 2,900–3,200 kWh/ADt for sulfite market pulp [1, Table 4.32, p. 484]: ours is 3,052 kWh.
-- **Electricity is slightly above** the 500–800 kWh/ADt in the same table. The mill gave no data for washing, pulp screening and effluent
-  treatment; normal values would add about 97 kWh.
+- **831 kWh is not the whole mill.** The reference mill gave no electricity figure for four steps. For three of them the BREF states normal
+  values in the remarks of the same table [1, Table 4.7, p. 394]:
+
+| Step without mill data | Normal range, kWh/ADt | Midpoint |
+| --- | ---: | ---: |
+| Washing and screening | 45–55 | 50 |
+| Bleached pulp screening | 30–40 | 35 |
+| Effluent treatment | 9–15 | 12 |
+| **Added** | **84–110** | **97** |
+| Making bleaching chemicals on site | Not given | **OPEN** |
+| **Whole-gate estimate: 831 + added, without the open step** | **915–941** | **928** |
+
+- **The whole-gate estimate is high.** It exceeds the indicative 500–800 kWh/ADt for sulfite market pulp [1, Table 4.32, p. 484], which covers
+  the mill from wood yard to dryer with waste water treatment. It is 5% above a second mill that reported 880 kWh with drying, water
+  treatment and bleaching chemicals [1, Table 4.8, p. 395]. The BREF expects newer mills to use less [1, p. 393].
 - **The liquor nearly covers the heat.** Take the mean of 1,036 kg of liquor solids from the Paskov check, 59% solids and 7,000 kJ/kg of
   thick liquor [1, section 4.2.2.5, p. 410]. That gives 12.3 GJ of fuel, or 9.8 GJ of steam at 80% boiler efficiency (ASSUMED): 89% of the demand.
   The BREF says such mills are around 90% self-sufficient [1, p. 395].
@@ -213,6 +240,7 @@ Arithmetic: 2,100 × 0.177 = 372 kg SO₂. Half of it is combined, one mole per 
 | Per ADt | Value | Source |
 | --- | ---: | --- |
 | Fresh water, three German mills | 43.5–65 m³ | [1, Table 4.4, p. 390] |
+| Waste water discharged, same mills | 43.5–65 m³. Listed separately, with the same range as fresh water | [1, Table 4.4, p. 390] |
 | Effluent, Paskov | 33–39 m³ normally; 44.3 m³ as the 2008 mean, with a three-week stop | [1, p. 447 and Table 4.21, p. 449] |
 | COD before / after treatment, Paskov | 54.9 / 10 kg | [1, Table 4.21, p. 449] |
 | BOD₅ after treatment, Paskov | 0.24 kg | [1, Table 4.21, p. 449] |
@@ -229,16 +257,18 @@ Arithmetic: 2,100 × 0.177 = 372 kg SO₂. Half of it is combined, one mole per 
 | Per ADt | Value | Source |
 | --- | ---: | --- |
 | Wood, solid volume | 2.3–2.8 m³ | [1, section 5.2.2.1, p. 502] |
-| Wood, dry, at 95% yield (ASSUMED) | 947 kg | 900 / 0.95 |
+| Chips, dry, at 95% yield (ASSUMED) | 947 kg | 900 / 0.95 |
 | Refining, over all grades | 1,800–3,600 kWh per *oven-dry* tonne, ±10% | [1, Table 5.10, p. 516] |
-| Whole pulp mill, for newsprint | 2,350 kWh, of which refining 2,110 | [1, Table 5.13, p. 517] |
+| Pulp mill, for newsprint, no drying or effluent treatment | 2,350 kWh, of which refining 2,110 | [1, Table 5.13, p. 517] |
+| Effluent treatment, whole site with paper | 39 kWh per tonne of paper | [1, Table 5.13, p. 517] |
 | Steam recovered from the refiners | 1.5 GJ (Sweden) or 3.45 GJ (Finland) | [1, Table 5.14, p. 518] |
 | Peroxide / dithionite, for bleached grades | 0–50 / 0–12 kg | [1, Table 5.9, p. 515] |
 | COD before treatment | 50–80 kg | [1, Table 5.5, p. 504] |
 | COD after treatment, mills with paper | 2.5–7.2 kg | [1, Table 5.6, p. 505] |
 
-**Wood balance:** 947 in; out 900 pulp, 14 rejects (1.5% [1, section 5.2.2.5, p. 513]) and 46 dissolved (65 kg COD at 1.4, ASSUMED). The residual is
-**−13 kg, or −1.4%**. At 400 kg/m³ the wood is 2.4 m³, inside the BREF range.
+**Wood balance, from chips:** 947 in; out 900 pulp, 14 rejects (1.5% [1, section 5.2.2.5, p. 513]) and 46 dissolved (65 kg COD at 1.4, ASSUMED). The residual is
+**−13 kg, or −1.4%**. With the same 1.9% sawdust loss as above (ASSUMED), the mill receives 965 kg under bark. At 400 kg/m³ that is
+2.4 m³, inside the BREF range.
 
 ## Contrast with `kraft-pulp-1`
 
@@ -246,11 +276,14 @@ The kraft values are that folder's own concept figures, read from its `process/d
 
 | Per ADt | **Sulfite, this brief** | `kraft-pulp-1` | TMP |
 | --- | ---: | ---: | ---: |
-| Dry wood | 2,100 kg | 2,045 kg | 947 kg |
-| Bleached yield | 42.9% | 44% | About 95% |
+| Dry wood received, under bark | 2,100 kg | Not covered: starts from chips | 965 kg |
+| Dry chips to pulping | 2,060 kg | 2,045 kg | 947 kg |
+| Yield on chips | 43.7% | 44% | About 95% |
 | Process heat | 11.0 GJ | 11.6 GJ | Net source of steam, before drying |
-| Electricity used | 831 kWh | 650 kWh | 2,350 kWh |
-| Energy carrier | Spent liquor | Black liquor, with 263 kWh exported | Purchased electricity |
+| Electricity, as reported | 831 kWh, **partial subtotal** | 650 kWh, without wood room and effluent treatment | 2,350 kWh, without drying and effluent treatment |
+| **Electricity used, whole gate** | **928 kWh, estimate** (915–941), without making bleaching chemicals | **OPEN** in the folder; 600–800 kWh in the BREF [1, section 3.2.2.3, p. 215] | **OPEN** for dried pulp |
+| Electricity across the gate | **OPEN**: own generation unknown | 263 kWh exported, before wood room and effluent treatment | Purchased |
+| Energy carrier | Spent liquor | Black liquor | Purchased electricity |
 | Recovery loop | Magnesium and sulfur, in the flue gas | Sodium and sulfur, in a smelt, with a lime kiln | None |
 | Loop make-up of sulfur | 30 kg | 0.7 kg, as 3.3 kg of sodium sulfate | None |
 | Bleaching | Peroxide 23.5 kg, no chlorine | Chlorine dioxide 10 kg, peroxide 3 kg | Peroxide or dithionite, lignin kept |
@@ -259,24 +292,30 @@ The kraft values are that folder's own concept figures, read from its `process/d
 - **Properties:** sulfite pulp is generally weaker than kraft pulp [1, chapter 4, p. 369], but starts brighter and needs fewer bleaching
   stages [1, section 4.1.2, p. 377]. TMP keeps its lignin, so it
   tends to yellow [1, chapter 5, p. 487], and paper made from it may need kraft pulp as reinforcement [1, section 5.2.2.7, p. 516].
-- **Same basis needed:** `kraft-pulp-1` starts from chips and leaves effluent treatment outside. This boundary starts from logs and
-  includes treatment.
+- **Do not compare 831 with 650 kWh.** `kraft-pulp-1` starts from chips and leaves effluent treatment outside; this boundary starts from
+  logs and includes treatment. On the kraft folder's boundary, sulfite needs 831 − 14 (wood room) + 50 + 35 (washing and screening) =
+  **902 kWh against 650 kWh**, about 39% more (*calculated*). For the whole gate it is 928 kWh against the BREF's 600–800 kWh.
+- **Use is not exchange.** These figures are gross use inside the mill. The 263 kWh is what kraft has left after its own 913 kWh of
+  generation. No matching sulfite figure exists here.
 
 ## Sensitivity
 
 | Case | Wood residual, kg | Other result |
 | --- | ---: | --- |
-| **Reference** | **+80 (3.8%)** | Yield 42.9% |
-| Wood 1,800 kg/ADt | −70 (−3.9%) | Yield 50% |
-| Liquor takes 45% of the wood | +185 (8.8%) | |
-| Liquor takes 55% of the wood | −25 (−1.2%) | |
-| 1.2 kg COD per kg | +73 (3.5%) | 46 kg dissolved |
-| 1.9 kg COD per kg | +90 (4.3%) | 29 kg dissolved |
-| Rejects at 50% solids | +95 (4.5%) | |
+| **Reference** | **+40 (1.9%)** | Yield 42.9% on wood received |
+| Wood received 1,800 kg/ADt | −110 (−6.1%) | Yield 50% on wood received; 4.5 m³ |
+| 2,100 kg read as chips, so 2,140 kg received | +60 (2.8%) | 5.35 m³ of wood |
+| Sawdust 30 / 50 kg | +50 (2.4%) / +30 (1.4%) | Chips 2,070 / 2,050 kg |
+| Sawdust at 50% solids | +60 (2.8%) | Chips 2,080 kg |
+| Liquor takes 45% of the wood | +145 (6.9%) | |
+| Liquor takes 55% of the wood | −65 (−3.1%) | |
+| 1.2 kg COD per kg | +33 (1.6%) | 46 kg dissolved |
+| 1.9 kg COD per kg | +50 (2.4%) | 29 kg dissolved |
+| Rejects at 50% solids | +55 (2.6%) | |
 | Make-up sulfur 28 / 32 kg | – | Sulfur residual 28.4 / 32.4 kg |
 | Spruce density 380 / 420 kg/m³ | – | 5.5 / 5.0 m³ of wood |
 
-With 50% of the wood in the liquor, the balance closes exactly at 1,940 kg of wood, inside the BREF range. **No sulfur case comes near closing.**
+With 50% of the wood in the liquor, the balance closes exactly at 2,020 kg of wood received, inside the BREF range. **No sulfur case comes near closing.**
 
 ## Hazards
 
@@ -310,7 +349,7 @@ Checked on 30 December 2026.
 3. **Composition and amount of cooking acid**, digester schedule and gas relief for an acid magnesium cook.
 4. **Matched wood, pulp and by-product data from one mill.** This brief mixes several mills.
 5. Bleaching doses per stage, and whether a chlorine dioxide stage is needed.
-6. Steam pressures, turbine output, bark and support fuel.
+6. Steam pressures, turbine output, bark and support fuel, and the electricity for making bleaching chemicals.
 7. Basic density of the spruce used, from an open source.
 8. For a TMP or CTMP entry: refiner motor load over time, freeness, and the share of steam a dryer can use.
 
