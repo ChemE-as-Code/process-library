@@ -24,10 +24,21 @@ compliance remains **OPEN**. Calcium propionate is an optional downstream produc
 ## Calcium propionate finishing
 
 Target CrystalPro FCC food grade crystals (supplier sheet A, dried assay range
-99.0–100.5%). Patent B describes aqueous lime neutralisation followed by spray
-drying. **ASSUMED** screening sequence: purify feeds separately, slurry the
-hydrate in makeup water, meter acid under agitation and cooling, clarify, atomise
-the liquor into hot air, collect fines with the powder and cool to bulk storage.
+99.0–100.5%). Patent B [0004] places calcium propionate solubility in
+water just below 30 wt% under typical conditions. The conventional solution
+process stays below that limit.
+
+**Base case.** Example 2 (B [0041]) combines 100 kg hydrated lime, 200 kg
+propionic acid and 260 kg water. The resulting 45 wt% calcium propionate
+suspension enters a spray dryer with nitrogen at 300 °C inlet and 110 °C outlet.
+Example 4 (B [0043]) is a laboratory fluid-bed test spraying 0.130 kg of
+30 wt% solution onto 1 kg of finished powder from example 2. That spray
+concentration does not describe the whole-plant dryer feed.
+
+**ASSUMED** screening sequence. Purify both feeds before crystallisation.
+Slurry the hydrate in makeup water and meter acid under agitation and cooling.
+Retain the crystals and atomise the entire suspension into hot nitrogen.
+Collect fines with the powder and cool to bulk storage.
 The vendor's route and matching the crystal form by spray drying are **OPEN**.
 
 2 C₂H₅COOH + Ca(OH)₂ → Ca(C₂H₅COO)₂ + 2 H₂O
@@ -40,18 +51,19 @@ calcium acetate. Ordinary clarification cannot remove dissolved acetate.
 Lime suitability, purification methods, losses and trace contaminants are **OPEN**.
 
 All masses below are *calculated* in kg per 1,000 kg dry salt. Take
-n = 1,000 / 186.22 kmol. **ASSUMED** dryer feed is 30 wt% salt, using
-the solution concentration in B, example 4, as a scenario for the whole feed.
+n = 1,000 / 186.22 kmol. Use the nominal 45 wt% total salt fraction (B [0041]),
+including dissolved salt and crystals. Calculate makeup water from stoichiometry
+and that fraction because the reported batch concentration is rounded.
 
 | Stream | Calculation | In | Out |
 | --- | --- | ---: | ---: |
 | Acid solution | 2 × 74.08 × n / 0.998 (#895 rounded assay) | 797.21 | |
 | Hydrate | 74.09 × n / 0.969 (library design C) | 410.59 | |
-| Makeup water | 1,000 × (1 / 0.30 − 1) less reaction water of 2 × 18.015 × n = 193.48 | 2,139.85 | |
+| Makeup water | 1,000 × (1 / 0.45 − 1) less reaction water of 2 × 18.015 × n = 193.48 | 1,028.74 | |
 | Feed rejects | Acid impurity 1.59 plus lime remainder 12.73 | | 14.32 |
 | Dry calcium propionate | 186.22 × n | | 1,000.00 |
-| Water added to exhaust air | Makeup plus reaction water | | 2,333.33 |
-| Total | Unchanged carrier air cancels | 3,347.65 | 3,347.65 |
+| Water added to exhaust gas | Makeup plus reaction water | | 1,222.22 |
+| Total | Unchanged carrier gas cancels | 2,236.54 | 2,236.54 |
 
 Closure error is *calculated* as zero at displayed precision. Transfer
 0.79562 tonne of contained acid (*calculated* from 2 × 74.08 × n in kg).
@@ -59,13 +71,13 @@ Closure error is *calculated* as zero at displayed precision. Transfer
 ### Dryer heat per tonne of dry salt
 
 Use a single spray dryer with no pre-evaporator. **ASSUMED** equivalent
-atmospheric heating path from 25 to 100 °C, mean liquor heat capacity
+atmospheric heating path from 25 to 100 °C, mean suspension heat capacity
 3.5 kJ/(kg K), water vaporisation heat 2,257 kJ/kg, no heat integration.
 These are screening properties and a reference path, not dryer set points.
 
-- Heat liquor (*calculated*) = 3,333.33 × 3.5 × (100 − 25) = 0.875 GJ after conversion from kJ.
-- Evaporate water (*calculated*) = 2,333.33 × 2,257 = 5.266 GJ after conversion from kJ.
-- Useful heat (*calculated*) = 6.141 GJ. Count evaporation once. Purchased heat including air heating and losses, neutralisation cooling, purification utilities and electricity for agitation, pumping, atomisation and fans are **OPEN**.
+- Heat suspension (*calculated*) = 2,222.22 × 3.5 × (100 − 25) = 0.583 GJ after conversion from kJ.
+- Evaporate water (*calculated*) = 1,222.22 × 2,257 = 2.759 GJ after conversion from kJ.
+- Useful heat (*calculated*) = 3.342 GJ. Count evaporation once. Purchased heat including gas heating and losses, neutralisation cooling, purification utilities and electricity for agitation, pumping, atomisation and fans are **OPEN**.
 
 ## Recovery and allocation
 
@@ -115,5 +127,5 @@ Consulted 2026-12-30. External sources used for facts only, with no open
 reuse grant assumed. No text or graphics reused.
 
 - A. [CrystalPro specification](https://ingredi.com/content/pdfs/Calcium_Propionate_PDS.pdf), p. 1, dried assay and food grade statement.
-- B. [CN1284495A](https://patents.google.com/patent/CN1284495A/en), translated description, background on conventional preparation and fluid-bed spraying example (example 4). No patent rights inferred.
+- B. [EP 1 072 581 A2](https://data.epo.org/publication-server/rest/v1.2/patents/EP1072581NWA2/document.pdf), [0004] solubility, [0041] example 2 and [0043] example 4. No patent rights inferred.
 - C. Library data and designs, CC BY 4.0, ChemE-as-Code. [Hydrate design](https://github.com/ChemE-as-Code/process-library/blob/main/processes/hydrated-lime-1/DESIGN.md), grit discussion ending in product purity. [Acetic acid design](https://github.com/ChemE-as-Code/process-library/blob/main/processes/acetic-acid-1/DESIGN.md), HEAVY and [#895](895-propionic-acid.md). Acid oxidation evidence and patent locators above are secondary through that brief. [Allocation hierarchy](../system-model.md), section 2.
