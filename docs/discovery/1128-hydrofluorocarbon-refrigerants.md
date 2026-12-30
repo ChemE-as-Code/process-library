@@ -71,7 +71,7 @@ US capacity was 88,078 short tons in 2015, or 79,900 t/a (*calculated*), down fr
 [U, p. II-4]. National output in 2023 was 49,582 t [E]. Route A is thus
 commercial, but no plant tonnage is public in the sources read.
 
-**Proposed model capacity: 20 kt/a (ASSUMED).** It needs 16.7 kt/a HF, which is 90% of the 18.4 kt/a made
+**Proposed model capacity: 20 kt/a (ASSUMED).** It needs 16.7 kt/a HF, which is 91% of the 18.4 kt/a made
 by [hydrogen-fluoride-1](https://github.com/ChemE-as-Code/process-library/blob/main/processes/hydrogen-fluoride-1/DESIGN.md) (its D-002).
 
 ## Boundary and operations
@@ -114,7 +114,9 @@ Its Table 1 (p. 4) compares both orders at 13.5 bar gauge, 366 °C and about 275
 | TCE reactor first | 99.5% | 91.4% | 933 ppm |
 | **R-134a reactor first** | 97.8% | **95.8%** | 16 ppm |
 
-These are test runs with a simulated recycle, not plant data.
+These are test runs with a simulated recycle, not plant data. The first row does not agree with its own yields:
+R-133a 16.7% plus R-134a 76.3% over 99.5% converted is 93.5% (*calculated*), not the printed 91.4%. The second row,
+which the balance uses, does agree: 93.7 / 97.8 = 95.8%.
 
 ### The recycle loop
 
@@ -189,7 +191,7 @@ follows the equations, so closure does not confirm the yield or the losses.
 - Without any loss the reaction needs 1,287.7 kg TCE and 784.3 kg HF and gives 1,072.1 kg HCl.
 - **The plant makes more HCl than R-134a.**
 - With the TCE reactor first (91.4% selectivity) and the same losses, the figures become 1,423 kg TCE, 875 kg HF,
-  1,183 kg HCl and 95 kg by-products.
+  1,183 kg HCl and 95 kg by-products. With the 93.5% from the yields of that run they are 1,392, 855, 1,157 and 71 kg.
 - Neutralising 8.3 kg HF takes 16.7 kg NaOH. Caustic for HCl left in the crude product is **OPEN**.
 
 ## Losses of fluorinated gases
