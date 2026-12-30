@@ -319,7 +319,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
 | 207 | `hydrotreated-pyrolysis-gasoline` | Hydrotreated pyrolysis gasoline (C6-C8 heart cut for aromatics extraction) | aromatics | n/a, to be sourced | low | - | btx | 2 | pygas-hydrotreating-1 (T2) |
 | 208 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
-| 209 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
+| 209 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | <1 (unep-mop38-article7) | n/a | - | - | 2 | bromomethane-1 (T2) |
 | 210 | `sodium-methoxide` | Sodium methoxide (30 wt% solution in methanol) | inorganic-chemicals | n/a, to be sourced | low | - | biodiesel, dimethylformamide, formic-acid, thiamine | 2 | sodium-methoxide-1 (T2) |
 | 211 | `lubricants` | Finished lubricants (mineral hydraulic oil ISO VG 46) | refining | n/a, to be sourced | n/a | - | - | 2 | lubricants-1 (T2) |
 | 212 | `phosphorus-pentoxide` | Phosphorus pentoxide | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | phosphorus-pentoxide-1 (T2) |
