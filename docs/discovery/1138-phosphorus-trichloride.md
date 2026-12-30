@@ -6,13 +6,13 @@
 
 Deliver **1,000 kg of contained PCl₃** in liquid product at the storage tank. Target the PF grade assay of at least **99.50 wt%** ([PCC specification](https://www.products.pcc.eu/wp-content/uploads/import/api/f7aef669-283e-4fb1-a8d4-e0175bf69754/trojchlorek-fosforu-pf_tds_en.pdf), p. 1, technical requirements). At that limit the gross shipment would be 1,000 / 0.995 = 1,005.03 kg (calculated). Impurity composition and compliance with the other PF limits remain OPEN.
 
-Select continuous gas–liquid chlorination. The European Commission's [Speciality Inorganic Chemicals BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=218) documents both European production routes (pp. 187–189). The boiling liquid process couples reaction and purification and reports over 99.9% yield on chlorine. The gas-phase alternative uses a combustion chamber followed by separate distillation stages and by-product recovery. The integrated still is the better starting point for testing purchased heat demand.
+Select continuous gas–liquid chlorination. The European Commission's [Speciality Inorganic Chemicals BREF](https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf#page=218) ([archived copy](https://web.archive.org/web/20261117021040/https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/sic_bref_0907.pdf)) documents both European production routes (pp. 187–189). The boiling liquid process couples reaction and purification and reports over 99.9% yield on chlorine. The gas-phase alternative uses a combustion chamber followed by separate distillation stages and by-product recovery. The integrated still is the better starting point for testing purchased heat demand.
 
-**ASSUMED model capacity of 50,000 t/year** takes its scale from [CN115259114B, Example 1, paragraph 0034](https://patents.google.com/patent/CN115259114B/en). That example uses a microchannel reactor and flash separation. A named operating site or permit tying this capacity to the boiling process remains OPEN.
+In 2005, six European sites each produced 10,000–95,000 t/year across PCl₃, POCl₃ and PCl₅ (BREF p. 186). The BREF names the LANXESS phosphorus chloride unit at Leverkusen as an example of condensate heating (p. 194). Within that industry range, the **ASSUMED model capacity of 50,000 t/year** takes its scale from [CN115259114B, Example 1, paragraph 0034](https://patents.google.com/patent/CN115259114B/en). That example uses a microchannel reactor and flash separation. A named operating site or permit tying this capacity to the boiling process remains OPEN.
 
 ## Battery limits and hazards
 
-- Receive solid white phosphorus under water and melt it under the water cover (ASSUMED delivery arrangement). Separate sludge and exclude entrained water before transfer. Receive dry gaseous chlorine at the gate. Upstream furnace production and chlorine generation are outside.
+- Receive solid white phosphorus by rail, melt it with steam in the railcar and store the liquid under water at about 60 °C (BREF p. 191). A water cover during transport is ASSUMED. Separate sludge and exclude entrained water before transfer. Receive dry gaseous chlorine at the gate. Upstream furnace production and chlorine generation are outside.
 - Feed molten phosphorus and chlorine continuously into boiling PCl₃. Maintain a small phosphorus excess to suppress PCl₅ and a nitrogen blanket to limit oxygen ingress and POCl₃ formation. Fractionate vapour under reflux, condense overhead and send net liquid to nitrogen-blanketed storage.
 - Include separate phosphorus-handling and condenser vent scrubbing, aqueous caustic supply, treated gas discharge and liquor transfer to wastewater treatment. Periodically recover volatile material from the still and send heavy organic residues to waste treatment. End at waste handoff and product storage. See BREF Fig. 6.10, §§6.2.2.2.1.1, 6.2.2.4 and 6.2.3.
 
@@ -29,7 +29,23 @@ Use P₄ + 6 Cl₂ → 4 PCl₃ (BREF p. 187, equation 1). The reference is `pho
 
 Total residual = 225.539 + 774.461 − 1,000 = 0 kg. Dividing by 1,000 supports Tier-0's **0.22554 kg P and 0.77446 kg Cl₂ per kg** after rounding. These are theoretical minima. The reported chlorine yield supports a close approximation but cannot identify slip. The excess phosphorus is circulating inventory until lost or purged.
 
-**OPEN** quantities include excess inventory, PCl₅ and POCl₃ production, chlorine slip, phosphorus sludge, still purge, vent losses, scrubber water and caustic use, and liquor mass and composition. Their contributions are ASSUMED zero in this ideal balance only. Plant residuals require assays and measured flows across a full purge cycle.
+### Plant waste streams and indicative balance adjustments
+
+BREF §6.2.3 (p. 192) estimates PCl₃ reactor waste gas at **40–100 m³/day per plant** within the combined off-gas stream. The following ranges from p. 193 scale by 0.22554 t P per 1,000 kg contained PCl₃. Waste water covers the phosphorus compounds together, so the figures are indicative for PCl₃ and cannot isolate scrubber liquor.
+
+| Stream | Per tonne of elemental P used | Per 1,000 kg PCl₃ (approx.) |
+| --- | ---: | ---: |
+| PCl₃ distillation residue to incineration | 4–8 kg | 0.90–1.80 kg |
+| Total waste water | <10 m³ | <2.3 m³ |
+| P in waste water | 0.5–2 kg | 0.11–0.45 kg |
+| Cl in waste water | 5–10 kg | 1.1–2.3 kg |
+
+Holding product output fixed and replacing only the aqueous losses gives these first-order feed requirements, calculated before rounding.
+
+- **P** increases from 225.539 to 225.65–225.99 kg. Counting the entire residue as P would overstate losses because it includes impurities.
+- **Cl** increases from 774.461 to 775.59–776.72 kg. The aqueous load alone equals 0.15–0.29% of ideal chlorine feed, exceeding the loss allowance of less than 0.1% implied by the reported >99.9% chlorine yield. Reconcile product allocation and reaction versus plant boundaries before applying this adjustment.
+
+**OPEN** quantities are excess phosphorus inventory, PCl₅ and POCl₃ production, chlorine slip, caustic use and phosphorus sludge at storage.
 
 ## Calculated heat screen
 
@@ -40,7 +56,7 @@ Use the [NIST Chemistry WebBook](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7719
 
 Reaction heat can cover normal distillation. BREF p. 188 reports roughly ten vaporisation duties per unit of product from reaction heat and describes operation under reflux. Actual reflux, condenser load, melting and startup duties remain OPEN. The vapour calculation gives no export credit.
 
-Tier-0 assumes **0.03 kWh electricity and 0.3 kWh steam heat per kg**. BREF §6.2.3.1 identifies cooling fans as a power demand but gives no matching intensity. Both utility rates remain OPEN. Continuous reboiler steam lacks support for this route. Check auxiliary steam separately and reconcile Tier-0's chlorine vaporiser with the gaseous feed boundary.
+Tier-0 assumes **0.03 kWh electricity and 0.3 kWh steam heat per kg**. BREF §6.2.3.1 (p. 192) reports that only cooling-system ventilation requires energy. This directly contradicts the 0.3 kWh/kg distillation steam allowance for normal boiling operation. The BREF gives no electricity intensity to verify the fan demand. Phosphorus melting is a separate heat demand supplied by railcar steam heating (p. 191) or hot condensate (p. 194). Reconcile Tier-0's chlorine vaporiser with the gaseous feed boundary.
 
 ## Library overlap and next tier
 
