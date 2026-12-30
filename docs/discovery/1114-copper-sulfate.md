@@ -28,7 +28,9 @@ marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are me
 | Copper in the pure salt | 25.45% | *Calculated*; 99.0% of it gives the label's 25.2% |
 | Crystal water in the pure salt | 36.1% | *Calculated* |
 
-Divide by 0.99 for a tonne of commercial product. Limits for nickel, iron, lead and arsenic are **OPEN**.
+**For one tonne of commercial product at 99.0%, multiply the figures below by 0.99.** It contains 990 kg of the
+pentahydrate. Equally, the functional unit is 1,010 kg of commercial product (1,000 / 0.99). Limits for nickel,
+iron, lead and arsenic are **OPEN**.
 
 | Feed | Specification |
 | --- | --- |
@@ -79,7 +81,8 @@ A named plant that runs the selected route today is **OPEN**.
 | Liquor sent to crystallise | 160 g/L Cu, 80 g/L H₂SO₄ | [3, col. 5, case A] |
 | Oxygen used | 90% of the oxygen in the air | [3, col. 5, case A] |
 | Bed | About 9 ft (2.7 m) of copper, 31.17 ft² (2.9 m²) | [3, cols. 4–5] |
-| Dissolution time, tower | **OPEN**: the patent gives no tank volume | – |
+| **Residence time of the liquor in the tower loop** | **8 h per batch** | **ASSUMED**, see [below](#residence-time) |
+| Residence time in the bed, per pass | About 2–3 min | *Calculated* with an ASSUMED liquid share, see [below](#residence-time) |
 | Dissolution time, other equipment | 8 h from 65 to 180 g/L Cu at 90 °C, pilot column with a separate aerated tank | [6, example] |
 | | 16–26 h for older aerated tanks | [9, p. 1] |
 | Crystalliser end temperature | 20 °C | [6, example] |
@@ -93,6 +96,24 @@ A named plant that runs the selected route today is **OPEN**.
 | Output of one tower | 29,350 lb/d = 13.3 t/d, or 4,400 t/a at 8,000 h/a (ASSUMED) |
 
 All three are *calculated*. The table gives design conditions, not a plant record.
+
+### Residence time
+
+The tower patent gives no tank volume, so no source states the time. **We assume 8 h for a batch to circulate until it
+is ready to crystallise.** The figure is borrowed from the pilot run in [6], which has similar temperature and liquor
+but a separate aerated tank. It is shorter than the 16–26 h of older tanks [9].
+
+The bed is 7.9 m³ and the tower dissolves 141 kg of copper per hour (*calculated* from [3, cols. 4–5]). From this:
+
+| *Calculated* | Value |
+| --- | --- |
+| Liquor held in the loop, for the liquor strengths in [3] | 21 m³: 141 kg/h at 53.8 g of copper per litre of starting liquor, times 8 h |
+| Liquor held in the loop, for the deeper crystalliser cut used below | 10 m³ of hot liquor: 2.24 m³/t × 0.555 t/h × 8 h |
+| Time in the bed per pass | 2.1–2.8 min at 150–200 US gal/min (34–45 m³/h), if liquid fills 20% of the bed (**ASSUMED**) |
+
+**Oxygen supply sets the output, not this time.** A different batch time changes the tank volume and leaves the balance
+unchanged. As a check on the bed size, the tower makes 0.07 t of crystals per hour and m³ of bed. Another patent
+gives 0.05–0.1 t/h·m³ of reactor for the traditional process [5, background].
 
 ## Reaction
 
@@ -269,7 +290,7 @@ such as iron and cobalt, so the purge would grow.
 2. **A present plant** with its route, capacity and yield.
 3. **Scrap analysis**, and from it the purge.
 4. **Solubility in plain water with acid** from 20 to 85 °C, and the density of the hot liquor.
-5. **Dissolution time** in the packed tower.
+5. **A measured residence time** for the packed tower, to replace the assumed 8 h.
 6. **Sulfide sludge**: amount in good operation, and its return.
 7. **Product limits** for trace metals.
 8. **Supply of copper shot or prepared scrap** in the library.
@@ -292,8 +313,8 @@ All sources were read on 2026-12-30. Only facts and numbers are used, in our own
 | 2 | US EPA, [accepted label, Reg. No. 46923-4](https://www3.epa.gov/pesticides/chem_search/ppls/046923-00004-20170830.pdf), 30 August 2017 | Assay | No licence stated; facts only |
 | 3 | G. E. Harike (Tennessee Copper Company), [US 2,533,245](https://patents.google.com/patent/US2533245A/en), 1950. Table read from the page image | Tower conditions and output | Expired patent; facts only |
 | 4 | US EPA, [*Development Document … Inorganic Chemicals Point Source Category*, Phase II, July 1984](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=000015DT.TXT), printed pp. 250–252 | Number and size of plants, feeds | As 1 |
-| 5 | [US 5,310,533](https://patents.google.com/patent/US5310533A/en), *Production of copper compounds*, 1994 | Older practice, ammonia route | Expired patent; facts only |
-| 6 | Norddeutsche Affinerie, [US 4,251,489](https://patents.google.com/patent/US4251489A/en), 1981 | Dissolution time, crystalliser example, oxide route | Expired patent; facts only |
+| 5 | [US 5,310,533](https://patents.google.com/patent/US5310533A/en), *Production of copper compounds*, 1994 | Older practice, output per volume, ammonia route | Expired patent; facts only |
+| 6 | Norddeutsche Affinerie, [US 4,251,489](https://patents.google.com/patent/US4251489A/en), 1981 | Basis for the assumed residence time, crystalliser example, oxide route | Expired patent; facts only |
 | 7 | US Geological Survey, [*2022 Minerals Yearbook, Copper*, advance release](https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-copper.pdf), Table 1 | US output | As 1 |
 | 8 | [Ascent Copper website](https://ascentcopperindustries.com/) | A present producer | No open licence found; facts only |
 | 9 | M. C. Bagby, [US 2,153,908](https://patents.google.com/patent/US2153908A/en), 1939 | Older dissolution times | Expired patent; facts only |
