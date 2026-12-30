@@ -23,7 +23,7 @@ Main findings:
 | Item | Value | Status |
 | --- | --- | --- |
 | Functional unit | **1 m² of module**, also stated **per kWp** | – |
-| Module efficiency | **22.8%**, so 228 Wp/m² and 4.386 m²/kWp at 1,000 W/m² | 2024 average for TOPCon [R, p. 48]; conversion *calculated* |
+| Module efficiency | **22.8%**, so 228 Wp/m² and 4.386 m²/kWp at 1,000 W/m² | **Roadmap forecast** for 2024, the average of mass-produced TOPCon modules, from a survey of 2023 [R, p. 48]; not a measured average. The data sheet in the next row gives 22.64–22.83% [E]. Conversion *calculated* |
 | Module | 2.279 m × 1.134 m, 144 half cells, aluminium frame | One 585–590 W data sheet [E]. 2.584 m² and 589 Wp (*calculated*) |
 | Glass | 2.0 mm front and back | 2.0 mm is the mainstream thickness [T, p. 51] |
 | Wafer | n-type, 182.2 mm × 183.75 mm, 130 µm | A traded format [T, p. 47]; its use in this module is ASSUMED |
@@ -52,7 +52,7 @@ Main findings:
 | Step | What happens | Evidence |
 | --- | --- | --- |
 | Crystal growth | Polysilicon is melted and pulled. Recharged Cz (several ingots from one crucible) leads | [R, p. 9] |
-| Squaring and sawing | The ingot is cut into blocks and sliced by wire. Tungsten wire had replaced over 90% of the earlier diamond wire by 2025; wire diameter 29 µm | [T, p. 47] |
+| Squaring and sawing | The ingot is cut into blocks and sliced by diamond-coated wire. Wire with a **tungsten core** had replaced wire with a **steel core** in over 90% of slicing by 2025; wire diameter 29 µm | [T, p. 47]. It writes only "tungsten" and "diamond" wire; that both carry diamond and differ in the core is our reading |
 | Texturing | Potassium hydroxide with additives | [R, p. 18] |
 | Emitter | Boron diffusion, about 90% with boron trichloride in 2023 | [R, p. 21] |
 | Edge and rear etch | Oxide removed with hydrogen fluoride, silicon with potassium hydroxide; about 83% share. It avoids nitric acid and its fumes | [R, p. 21] |
@@ -91,7 +91,7 @@ Basis: 1 m² of module, which needs 0.933 m² of cells and 0.961 m² of wafers (
 
 | Silicon | g/m² module | Share | Basis |
 | --- | ---: | ---: | --- |
-| **In: polysilicon** | **452.5** | **100%** | 471 g per m² of wafer, 2024 [A, Suppl. Table 5] |
+| **In: polysilicon** | **452.5** | **100%** | 471 g per m² of wafer, roadmap forecast for 2024 [A, Suppl. Table 5, from R] |
 | Crucible residue | 7.9 | 1.7% | 1.5–2% of the feed [B, section 3.2.5]; midpoint |
 | Kerf | 123.1 | 27.2% | 55 µm, 2023 [R, p. 9] |
 | Other ingot and wafer loss | 30.5 | 6.7% | *Calculated* **residual** |
@@ -117,7 +117,7 @@ At 5 GWp/y the site needs about 9,900 t/y of polysilicon and produces 2,700 t/y 
 | Copper | 0.103 | 0.45 | [B, Table 19] |
 | Solder (tin and lead) | 0.0136 | 0.060 | [B, Table 19] |
 | Bypass diodes | 0.0028 | 0.012 | [B, Table 19] |
-| Silver | 0.0033 | 0.014 | 3.50 g per m² of cell, 2024 [A, Suppl. Table 5] |
+| Silver | 0.0033 | 0.014 | 3.50 g per m² of cell, roadmap forecast for 2024 [A, Suppl. Table 5, from R] |
 | **Total without frame** | **11.7** | **51.3** | *Calculated* |
 | Aluminium frame | 2.13 | 9.3 | [B, Table 19] |
 | **Total with frame** | **13.8** | **60.6** | *Calculated* |
