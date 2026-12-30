@@ -50,8 +50,8 @@ UV-grade pyridine for solvent use is a different product. It needs an extra dist
 | --- | --- | --- | --- |
 | **Acetaldehyde + formaldehyde + ammonia, gas phase** | Pyridine and 3-picoline, 2.07 to 1 by mass (1) | **Commercial as a route family**, see below. Capacity of a single plant: OPEN | **Selected** |
 | Acetaldehyde + ammonia, gas phase | 2- and 4-picoline, little pyridine. One example gave a product with 16, 14 and 3 wt% of them (5, col. 10, ll. 1–5) | The same reactor type can run it. Scale OPEN | Rejected: not aimed at pyridine |
-| Acrolein + propionaldehyde + ammonia | Mainly 3-picoline: 60.6% yield, with 6.2% pyridine, both on the aldehydes fed (6, col. 3, ll. 12–18) | Laboratory, 70 mm tube, 1.69 kg/h of 3-picoline. Industrial scale OPEN | Alternative if 3-picoline is the goal |
-| 2-Methylpentane-1,5-diamine (MPDA) over an acid, then a palladium catalyst | 3-Picoline only: 99.1% in the condensate after 220 h (7, col. 6, Example 1c, ll. 37–58) | Laboratory, grams of catalyst. Industrial scale OPEN | Alternative if 3-picoline is the goal |
+| Acrolein + propionaldehyde + ammonia | Mainly 3-picoline: **molar** yields of 60.6% 3-picoline and 6.2% pyridine on **both aldehydes fed**, counting two moles of aldehyde per mole of ring (6, col. 3, ll. 12–18; basis checked below) | Laboratory, 70 mm tube, 1.69 kg/h of 3-picoline. Industrial scale OPEN | Alternative if 3-picoline is the goal |
+| 2-Methylpentane-1,5-diamine (MPDA) over an acid, then a palladium catalyst | 3-Picoline only: 99.1% of the condensate after 220 h, by gas chromatography (7, col. 6, Example 1c, ll. 37–58). This is a **composition, not a yield**. Whether it is mass, mole or peak area, and the yield on MPDA, are **OPEN** | Laboratory, grams of catalyst. Industrial scale OPEN | Alternative if 3-picoline is the goal |
 | Recovery from coal tar | Pyridine in a mixture of homologues | One US producer with two sites is named in a 1992 report (8, p. 39). Tonnage OPEN | Rejected: supply is limited by coal, see below |
 
 **Why the selected route:**
@@ -65,6 +65,7 @@ UV-grade pyridine for solvent use is a different product. It needs an extra dist
 **The two 3-picoline routes, per tonne of 3-picoline:**
 
 - **Acrolein:** 1,325 kg of acrolein and 686 kg of propionaldehyde, with 87 kg of pyridine as co-product (*calculated* from the hourly rates in (6), col. 2, ll. 60–68 and col. 3, ll. 12–17: 2,244 and 1,162 g in, 1,693 and 147 g out). `acrolein-1` exists. Propionaldehyde has only [a brief](835-propionaldehyde.md).
+    - *Yield basis (calculated).* The feed is 40.03 mol/h of acrolein plus 20.01 mol/h of propionaldehyde, or 60.03 mol/h of aldehyde, enough for 30.02 mol/h of rings. The products are 18.18 mol/h of 3-picoline (60.6%) and 1.86 mol/h of pyridine (6.2%). Both printed yields are therefore molar, on the sum of the two aldehydes. On mass, the 3-picoline would be 49.7% of the aldehydes.
 - **MPDA:** at least 1,248 kg, the stoichiometric minimum for C₆H₁₆N₂ → C₆H₇N + NH₃ + 3 H₂ (*calculated*). (7) used a commercial MPDA from DuPont (col. 6, l. 48). The library has no producer.
 
 ### Deployment evidence
@@ -270,6 +271,9 @@ Checked on `main` at `38587cfd5`. No process or brief produces pyridine or a pic
 **Formalin.** The run used 37.0% formaldehyde, 5.0% methanol and 58.0% water (*calculated* from the feed). For the same formaldehyde, the library grade brings 845 kg/t less water and 190 kg/t less methanol.
 
 - Less water would cut the evaporation and wastewater loads. Another patent fed 50% formalin at the same temperature over a different zeolite catalyst, and reported total yields of 83–90% (13, col. 12, ll. 26–46). That was also a laboratory run.
+    - *Yield basis.* These are **molar yields on the acetaldehyde fed**, for pyridine, 2-picoline and 3-picoline together (13, col. 6, ll. 52–60). The feed was 1 mol of formaldehyde per mol of acetaldehyde.
+    - We read them as counting **two moles of acetaldehyde per mole of ring**, as the patent does for earlier processes (13, col. 1, ll. 50–55). One mole per ring is impossible: at the 88.4% average, 23.9 mol of acetaldehyde would have to give 21.2 mol of rings, which need 42.3 mol (*calculated*).
+    - On the same basis, the reference run gives 70.5% with 2-picoline included (*calculated*). The feed ratio and catalyst also differ, so the gain cannot be credited to the stronger formalin.
 - Methanol may matter. An early patent claims better yields when it is fed (14, col. 1). Whether to add it from `methanol-1` is **OPEN**.
 
 **The 3-picoline grade.** (1) reports 3- and 4-picoline as one number. Other patents show that the ratio of acetaldehyde to formaldehyde controls the split:
@@ -284,7 +288,7 @@ The trend suggests a cut rich in 3-picoline for the reference. These runs used o
 
 ## Hazards
 
-**Not assessed.** The table lists regulatory data only. The threshold quantities apply to the inventory held in a process, which is OPEN, so whether they apply here is OPEN too.
+**No hazard study has been made.** The first table lists regulatory data only. The threshold quantities apply to the inventory held in a process, which is OPEN, so whether they apply here is OPEN too.
 
 | Material | US workplace limit, 8 h (16) | Process safety threshold, lb (17) | Accident prevention threshold, lb (18) | Transport class (19) |
 | --- | --- | ---: | ---: | --- |
@@ -292,12 +296,30 @@ The trend suggests a cut rich in 3-picoline for the reference. These runs used o
 | Picolines | Not found in table | Not found in list | Not found in list | 3, UN2313 |
 | Acetaldehyde | 200 ppm | 2,500 | 10,000 | 3, UN1089 |
 | Formaldehyde | 0.75 ppm; 2 ppm over 15 min | 1,000 | 15,000, solution | 8, UN2209, from 25% |
+| Methanol, in the formalin | 200 ppm | Not found in list | Not found in list | 3, UN1230; also 6.1 in international traffic |
 | Ammonia, anhydrous | 50 ppm | 10,000 | 10,000 | 2.2 in US domestic traffic, else 2.3 and 8; UN1005 |
 | Benzene, if used | 1 ppm; 5 ppm over 15 min | Not found in list | Not found in list | 3, UN1114 |
 
-- **"Not found in list" means only that the substance is not named there.** The process safety rule also covers flammable liquids with a flash point below 37.8 °C from 10,000 lb (17, paragraph (a)(1)(ii)). Flash points were not collected.
-- **Waste.** Discarded pyridine and 2-picoline are listed hazardous wastes, U196 and U191 (20).
-- **A design must cover at least:** flammable gas in the reactor next to air in the regenerator; polymerisation of acetaldehyde and formaldehyde; ammonia release; odour; benzene exposure; and nitrogen compounds in every combustion gas.
+- **"Not found in list" means only that the substance is not named there.** The process safety rule also covers flammable liquids with a flash point below 37.8 °C from 10,000 lb, with an exception for some atmospheric storage (17, paragraph (a)(1)(ii)). Pure acetaldehyde (−38 °C), benzene (−11 °C), methanol (11 °C) and pyridine (20 °C) are below that flash point (21). Those of the picolines and of the mixtures in the plant are **OPEN**.
+- **Waste.** Discarded pyridine, 2-picoline and methanol are listed hazardous wastes, U196, U191 and U154 (20).
+
+**Methanol** is in the formalin: 199 kg/t of pyridine, or 373 kg/h at the assumed capacity (*calculated*).
+
+- **Fire:** it is a flammable liquid. Its vapour burns in air between 6.0 and 36 vol% (21).
+- **Health:** it is taken up by inhalation, through the skin and by swallowing. It can damage the optic nerve and cause blindness. NIOSH recommends at most 200 ppm over a shift and 250 ppm short-term, with a skin warning, and lists 6,000 ppm as immediately dangerous (21).
+- **Where it goes is OPEN.** The reference run reports no methanol among its products. Vents, wastewater and the recycle must be checked for it. Feeding extra methanol, as in (14), would add storage of the pure liquid.
+
+**Process hazards a design must cover at least:**
+
+| Hazard | Evidence | What it means here |
+| --- | --- | --- |
+| Flammable gas in the reactor next to air in the regenerator | After the 2018 explosion in a refinery catalytic cracker, the US Chemical Safety Board asked for an inert gas barrier between the hydrocarbon side and the air-filled regenerator during start-up, shutdown and standby (22, recommendation 1). Burning coke off a pyridine catalyst is strongly exothermic (5, col. 1, ll. 59–61) | Similar catalyst circulation, but a different process. Barrier, interlocks and heat removal are OPEN |
+| Polymerisation and peroxides of acetaldehyde | It polymerises easily, and long contact with air can form explosive peroxides. Acids, bases, ammonia and amines are incompatible with it (21) | Keep air out of storage, and keep ammonia from flowing back into the feed. Control of mixing before the reactor is OPEN |
+| Polymerisation of formaldehyde | Its solutions can polymerise to paraformaldehyde, which precipitates (16, 1910.1048, Appendix A) | Solids can block lines and the vaporiser (*our inference*). Storage temperature is OPEN |
+| Ammonia release | Irritates the airways and can cause fluid in the lungs. 300 ppm is immediately dangerous. It burns in air between 15 and 28 vol% (21) | Applies to storage, the stripper and the recycle. Release size is OPEN |
+| Odour | Pyridine has a nauseating, fish-like smell (21) | Vents, wastewater and product loading need containment. Emission rates, and data for the picolines, are OPEN |
+| Benzene exposure, if it is the solvent | A potential occupational carcinogen, linked to leukaemia, that also depresses the bone marrow. It is absorbed through the skin too (21). A specific US workplace rule applies (16, 1910.1028) | A reason to test another solvent. Losses are OPEN |
+| Nitrogen oxides in combustion gas | In oil firing, typically 20–90% of the nitrogen in the oil becomes nitrogen oxides (23, PDF p. 3) | The purge, vents and heavies contain nitrogen, and the coke may. The range is for oil, not for these streams, so emissions are OPEN |
 
 ## Data needed before a process folder can start
 
@@ -324,7 +346,7 @@ All sources were opened and read on 30 December 2026. Only facts are used, resta
 | 2 | [US 4,237,299 A](https://patents.google.com/patent/US4237299A/en), *Process for the recovery of pyridine and 3-methylpyridine*, 1980 | Condensation, benzene extraction and recoveries, Examples 1 and 2, cols. 5–6 |
 | 3 | C. Bell and contributors, [`chemicals` 1.5.2](https://pypi.org/project/chemicals/1.5.2/), Python package, MIT licence | `Tb(CAS)` and `Hfg(CAS)` with default methods; atomic masses C 12.0107, H 1.00794, N 14.0067, O 15.9994 |
 | 4 | [US 4,883,881 A](https://patents.google.com/patent/US4883881A/en), *Preparation of UV grade synthetic pyridine*, 1989 | Water azeotrope, UV grade, col. 3 |
-| 5 | [US 5,218,122 A](https://patents.google.com/patent/US5218122A/en), *Pyridine base synthesis process and catalyst for same*, 1993 | Commercial use of fluidised beds, col. 1; acetaldehyde-only example, col. 10 |
+| 5 | [US 5,218,122 A](https://patents.google.com/patent/US5218122A/en), *Pyridine base synthesis process and catalyst for same*, 1993 | Commercial use of fluidised beds and heat of coke burning, col. 1; acetaldehyde-only example, col. 10 |
 | 6 | [US 4,163,854 A](https://patents.google.com/patent/US4163854A/en), on 3-methylpyridine from acrolein and propionaldehyde, 1979 | Example 1, cols. 2–3 |
 | 7 | [US 5,719,045 A](https://patents.google.com/patent/US5719045A/en), *Process for preparing nicotinamide*, 1998 | MPDA route, Example 1c, col. 6 |
 | 8 | US ATSDR, [*Toxicological Profile for Pyridine*](https://www.atsdr.cdc.gov/toxprofiles/tp52.pdf), September 1992 | Chapter 4, p. 39. The report itself cites older surveys |
@@ -332,14 +354,17 @@ All sources were opened and read on 30 December 2026. Only facts are used, resta
 | 10 | US EPA, [*Community Involvement Plan, Reilly Tar and Chemical*](https://semspub.epa.gov/work/05/997265.pdf), October 2024 | Site shutdown, PDF p. 8 |
 | 11 | US EPA, [2024 Chemical Data Reporting public data](https://www.epa.gov/chemical-data-reporting/access-cdr-data), [CSV archive](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip) | Files "Nationally Aggregated Production Volumes" and "Manufacture-Import Information", by CAS number. 1 lb = 0.45359237 kg |
 | 12 | [US 8,057,643 B2](https://patents.google.com/patent/US8057643B2/en), *Eco-friendly process for recovery of pyridine and/or its derivatives*, 2011 | Benzene practice, col. 1; ammonia stripping and ethyl acetate, Examples 1, 2 and 5, cols. 7–8 |
-| 13 | [US 4,675,410 A](https://patents.google.com/patent/US4675410A/en), *Process for the production of pyridine or alkyl substituted pyridines*, 1987 | 50% formalin, Example 1, col. 12 |
+| 13 | [US 4,675,410 A](https://patents.google.com/patent/US4675410A/en), *Process for the production of pyridine or alkyl substituted pyridines*, 1987 | 50% formalin, Example 1, col. 12; yield basis, cols. 1 and 6 |
 | 14 | [US 2,807,618 A](https://patents.google.com/patent/US2807618A/en), *Synthesis of pyridine and 3-picoline*, 1957 | Methanol, col. 1; picoline purity, Example I, col. 2 |
 | 15 | [US 3,272,825 A](https://patents.google.com/patent/US3272825A/en), *Method of producing pyridine*, 1966 | 3-/4-picoline split, Example 1, col. 4 |
-| 16 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1; [1910.1028](https://www.ecfr.gov/current/title-29/section-1910.1028)(c); [1910.1048](https://www.ecfr.gov/current/title-29/section-1910.1048)(c) | Workplace limits |
+| 16 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1; [1910.1028](https://www.ecfr.gov/current/title-29/section-1910.1028)(c); [1910.1048](https://www.ecfr.gov/current/title-29/section-1910.1048)(c) and Appendix A | Workplace limits; formaldehyde polymerisation |
 | 17 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Process safety thresholds |
 | 18 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130) | Accident prevention thresholds |
 | 19 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table | Transport classes |
 | 20 | [40 CFR 261.33](https://www.ecfr.gov/current/title-40/section-261.33) | Waste codes |
+| 21 | US NIOSH, *Pocket Guide to Chemical Hazards*: [methanol](https://www.cdc.gov/niosh/npg/npgd0397.html), [acetaldehyde](https://www.cdc.gov/niosh/npg/npgd0001.html), [ammonia](https://www.cdc.gov/niosh/npg/npgd0028.html), [pyridine](https://www.cdc.gov/niosh/npg/npgd0541.html), [benzene](https://www.cdc.gov/niosh/npg/npgd0049.html) | Flash points (converted from °F), flammable ranges, health effects, incompatibilities, odour |
+| 22 | US Chemical Safety Board, [Husky Energy Superior Refinery explosion and fire](https://www.csb.gov/husky-energy-superior-refinery-explosion-and-fire/), investigation page | Recommendation 2018-02-I-WI-1, on keeping hydrocarbon and regenerator air apart. The full report was not read |
+| 23 | US EPA, [AP-42, section 1.3, *Fuel Oil Combustion*](https://www.epa.gov/sites/default/files/2020-09/documents/1.3_fuel_oil_combustion.pdf) | Conversion of fuel nitrogen to nitrogen oxides, PDF p. 3 |
 
 The regulations (16–20) were read in the eCFR version of 1 December 2026. The patents were read as scans from Google's patent image store.
 
