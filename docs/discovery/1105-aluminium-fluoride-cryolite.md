@@ -254,8 +254,8 @@ The screening activity counts 1 kg of pure AlF₃, so plant values are divided b
 | Fuel or heat, MJ | 2.0 (ASSUMED) | 1.29 |
 | Electricity, kWh | 0.2 (ASSUMED) | 0.144 |
 
-The estimate leaves out unreacted alumina and losses, which is why its hydroxide is 15% low. Its heat is meant to evaporate the
-reaction water. That duty does not exist: HF enters as a gas and the water leaves as vapour. The plant's fuel dries the
+The estimate leaves out unreacted alumina and losses, which is why its hydroxide is 15% low. Its heat is
+meant to evaporate the reaction water. That duty does not exist: HF enters as a gas and the water leaves as vapour. The plant's fuel dries the
 hydroxide instead. This brief does not change the activity. We suggest a separate issue for it.
 
 ## Hazards to carry forward
