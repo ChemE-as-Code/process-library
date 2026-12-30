@@ -25,6 +25,9 @@ sealed bags at the factory gate. The following plant arrangement is
 | Production | Weigh, dry blend, extract dust, fill and seal bags. No mill, melting or chemical reaction | Manufacture of aqueous sodium silicate and its delivery directly to the installer |
 | Dispatch and use | Release bagged powder. Send unusable dust, rejected blend and damaged bags to waste treatment | Waste treatment, outbound transport, site mixing with liquid binder, laying and curing |
 
+Dust extraction is inside the boundary because sodium fluorosilicate is toxic
+and handling quartz flour can release respirable crystalline silica.
+
 ## Routes considered
 
 The chapter scope recorded in #1182 [3] distinguishes products by binder
@@ -64,6 +67,11 @@ metered line electricity are **OPEN**.
   silicate or sodium fluorosilicate route. `quartz-sand-1` supplies dried
   sand for silicon carbide. It could supply the flour mill after quality
   checks. Grinding and grading still need a supplier.
+- [#1003 Fluorine compounds](1003-fluorine-compounds.md) proposes making
+  sodium fluorosilicate (Na₂SiF₆) from by-product fluorosilicic acid from
+  `hydrogen-fluoride-1` and `phosphoric-acid-1`. This unreviewed route could
+  supply the purchased hardener. Whether the product meets the grade and
+  fineness requirements for this mortar remains **OPEN**.
 - `soda-ash-1` could supply carbonate for the fusion route in
   [#1158 Sodium silicate](1158-sodium-silicate.md). That brief describes
   a potential upstream source of the installer's liquid binder.
