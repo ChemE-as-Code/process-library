@@ -190,7 +190,8 @@ Flows are for 20,000 t/a (*calculated*). All fits are **unconfirmed**.
 | [Ultrapure water, #815](815-ultrapure-water-semiconductor.md) | Rinse after etching | Electronic variant only |
 | [Thin-film modules, #1660](1660-thin-film-pv-modules.md) | Neighbouring solar technology | No polysilicon link found in that brief |
 | [Organofunctional silanes, #1704](1704-organofunctional-silanes.md), [ethyl silicate, #1705](1705-ethyl-silicate.md) | Users of TCS and STC | Possible outlets |
-| [#1152](https://github.com/ChemE-as-Code/process-library/issues/1152), [#1235](https://github.com/ChemE-as-Code/process-library/issues/1235) | Crystalline-silicon modules, wafers | **Main users**, both still issues |
+| [Crystalline-silicon modules, #1152](1152-crystalline-silicon-pv-modules.md) | **Main user**: starts with purchased polysilicon | Its 5 GWp/a site needs about 9,900 t/a, half of this plant (*calculated*). It expects the product specification from #1148; whether the solar grade above suits its n-type cells is **OPEN** |
+| [#1235](https://github.com/ChemE-as-Code/process-library/issues/1235) | Semiconductor wafers, user of the electronic variant | Still an issue |
 
 If STC is sold as a co-product, each kg costs 0.17 kg of silicon feed and 0.86 kg of HCl (*calculated* from the sensitivity table). The allocation rule is **OPEN**.
 
@@ -207,7 +208,7 @@ If STC is sold as a co-product, each kg costs 0.17 kg of silicon feed and 0.86 k
 
 **Next deliverable:** a block flow diagram with a converged recycle balance for Si, H2, HCl, SiH2Cl2, SiHCl3 and SiCl4, followed by a column design to settle point 4. Accepting this brief stays with the maintainer.
 
-**Priority.** The evidence supports raising #1148 from **P3 to P2**: rod deposition from TCS is recorded at two operating plants and the tetrachloride return at one of them (OCI) [6, 8], a balance with stated gaps exists, electricity has recent sources, and four existing briefs (#1695, #1696, #1704, #1705) as well as #1152 and #1235 connect to it. The missing modern deposition run argues against P1. The decision is the maintainer's.
+**Priority.** The evidence supports raising #1148 from **P3 to P2**: rod deposition from TCS is recorded at two operating plants and the tetrachloride return at one of them (OCI) [6, 8], a balance with stated gaps exists, electricity has recent sources, and five existing briefs (#1152, #1695, #1696, #1704, #1705) and issue #1235 connect to it. The missing modern deposition run argues against P1. The decision is the maintainer's.
 
 ## Source register
 
