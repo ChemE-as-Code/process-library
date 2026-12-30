@@ -16,8 +16,8 @@ nitrotoluene cut. Use o-toluidine as the reference product.**
   made at Leverkusen [1]. It does not publish its reactor type, so **deployment of the configuration selected here stays
   unverified**.
 - **The isomers cannot be made independently.** One tonne of o-toluidine comes with about 0.50 t of p-toluidine, 0.34 t of a
-  mixed nitrotoluene cut, which holds all the meta isomer in this balance, 19 kg of dinitrocresols in the wash water and
-  5 kg of DNT in the column bottoms.
+  mixed nitrotoluene cut, which holds all the meta isomer in this balance, 19 kg of dinitrocresols (as free acid) in the
+  wash water and 5 kg of DNT in the column bottoms.
 - **Feed demand is about 1.60 t of toluene and 1.08 t of nitric acid** (as 100% HNO₃) per tonne of o-toluidine, before
   allocation.
 - **Nitration temperature barely moves the split.** The ortho share stays between 58% and 60% from 25 to 110 °C.
@@ -66,14 +66,14 @@ isomers), DNT dinitrotoluene.
 
 - **In:** toluene, nitric acid, sulfuric acid make-up, hydrogen, caustic, water, utilities.
 - **Out:** o-toluidine, p-toluidine, mixed nitrotoluene cut, a DNT-rich column-bottoms residue, wash water carrying the
-  nitrocresols as sodium salts, other wastewater, vents, spent catalyst.
+  dinitrocresols as their sodium salts, other wastewater, vents, spent catalyst.
 - **Outside:** feed production, final wastewater treatment, burning of residues, derivatives, packing.
 
 | Step inside the gate | What happens | Known conditions |
 | --- | --- | --- |
 | 1. Nitration | Toluene in excess reacts with mixed acid, without cooling | Feed at 85 °C, end at 110.5 °C after 105 s; 1.1 mol toluene per mol HNO₃ [3, 7:65–8:10] |
 | 2. Acid loop | Spent acid is concentrated under vacuum and returned | Flash at 40–60 mbar in the patent's typical cases [3, 6:1–7]; returned acid at 66.5–70% H₂SO₄ [4, 6:37–39] |
-| 3. Washing | Acid traces are washed out with water, then the nitrocresols with dilute caustic, soda or ammonia | They go virtually fully into the water as sodium nitrocresolates, and are taken out before the isomer separation [14, 1:28–52] |
+| 3. Washing | Acid traces are washed out with water, then the dinitrocresols with dilute sodium hydroxide or sodium carbonate | They pass virtually fully into the water as sodium nitrocresolates, and are taken out before the isomer separation [14, 1:28–52]. A sodium wash is the reference case (**ASSUMED**); [14] also allows ammonia, which gives ammonium salts |
 | 4. Toluene stripping | Unreacted toluene goes back to step 1 | A stripper before three isomer columns is described at Pascagoula [7, p. 16] |
 | 5. First isomer column | Ortho product drawn as a cooled **liquid** from the internal condenser at the top; toluene and non-condensables leave separately as the overhead vapour, to the vacuum system | 70 trays, feed to tray 37, 21 mmHg at the top, 207 mmHg and 188 °C at the bottom [5, 3:66–75 and 4:3–13] |
 | 6. Second isomer column | Mixed isomers overhead, pure para as a side stream, DNT in the bottoms | Same pressures, 194 °C at the bottom [5, 4:30–35] |
@@ -138,7 +138,7 @@ acid 588.1 kg, hydrogen 56.4 kg; 1,279.8 kg of 2-nitrotoluene as intermediate an
 | Selectivity of hydrogenation, ortho and para | 99.5% | Lower end of the 99.5–100% stated for fresh catalyst [6, 9:27–28 and 9:64–66; 10:17–20] |
 | Amine recovered in final purification | 98% | **ASSUMED**; no yield found |
 | Unreacted toluene | All recycled, including the 2.4% that leaves with the ortho cut [5, first table] and returns from the hydrogenation work-up | **ASSUMED** |
-| DNT and dinitrocresols formed | 2,043 and 8,280 ppm on MNT | *Calculated* from the analysis of Example 1 [3, 8:19–22] |
+| DNT and dinitrocresols formed | 2,043 and 8,280 ppm on MNT, the cresols as free acid | *Calculated* from the analysis of Example 1 [3, 8:19–22], taken in the organic phase before the wash |
 | MNT lost in washing | None | **ASSUMED**; real loss **OPEN** |
 
 Molar masses in g/mol, from `chemicals` [11]: toluene 92.138, nitric acid 63.013, MNT 137.136, toluidine 107.153, hydrogen
@@ -163,7 +163,7 @@ Unrounded values are carried through.
 | Nitric acid, as 100% | 1,083.7 | p-Toluidine (in 495.3 kg of product) | 492.8 |
 | Hydrogen reacted | 86.1 | Mixed nitrotoluene cut, MNT isomers only | 340.8 |
 | | | DNT, to the bottoms of the second isomer column | 4.7 |
-| | | Dinitrocresols, to the alkaline wash water as sodium salts | 19.0 |
+| | | Dinitrocresols, to the alkaline wash water, as free acid | 19.0 |
 | | | Water from nitration, from MNT only | 301.3 |
 | | | Water from hydrogenation | 513.1 |
 | | | Amine lost, including product impurities | 38.0 |
@@ -175,11 +175,15 @@ the meta were isolated and hydrogenated like the others, it would give at most 1
 separation is **OPEN**.
 
 **The two dinitro by-products leave by different doors**, 4.7 kg of DNT and 19.0 kg of dinitrocresols, both scaled from the
-analysis of Example 1 [3, 8:19–22]:
+analysis of Example 1 [3, 8:19–22], which measures them in the organic phase before any wash:
 
-- **The dinitrocresols go out with the alkaline wash, in step 3.** They are acidic, and a wash with dilute caustic, soda or
-  ammonia converts them virtually fully into the aqueous phase as sodium nitrocresolates, and taking them out before the
-  isomer separation is called necessary [14, 1:28–52]. That wash water is the subject of the whole of [14].
+- **The dinitrocresols go out with the alkaline wash, in step 3.** They are acidic, so a dilute alkali converts them
+  virtually fully into the aqueous phase as their salts, and taking them out before the isomer separation is called
+  necessary [14, 1:28–52]. That wash water is the subject of the whole of [14]. **The reference case washes with sodium
+  hydroxide or sodium carbonate** (**ASSUMED**), which is what makes them *sodium* nitrocresolates. [14] offers ammonia as
+  a third option; that would give ammonium nitrocresolates instead, and a wastewater carrying a nitrogen load rather than a
+  sodium one, which is a design choice with consequences downstream. Either salt suits the recovery in [14], which
+  re-acidifies the water to pH 3 or below before extracting.
 - **The DNT is not acidic and stays in the organic phase.** It reaches the columns, where it concentrates in the bottoms; the
   patent dilutes those bottoms with para isomer to keep DNT near 10% [5, 2:51–60], and its first-pass bottoms are 0.9% DNT
   [5, first table].
@@ -190,6 +194,13 @@ nitrophenols, which act as explosive sensitizers in the column. The base case ab
 wash water. The mass balance is unaffected either way, since both doors are inside the gate; **the hazard review is not**,
 because any surviving share ends up in the hot column base. Each kilogram is counted once, in the table above, and none of it
 appears again in the residual below.
+
+**The 19.0 kg is free dinitrocresol, not salt.** It is what the nitration made, which is what the gap in the feeds has to
+pay for; the neutralising reagent is not in it, and neither is the sodium it brings. Counting the wash would add 3.8 kg of
+NaOH to the inputs and take out 21.1 kg of sodium nitrocresolate plus 1.7 kg of water, which balances in its own right
+(*calculated*, 1 mol of NaOH per mol; 5.1 kg of soda ash would do the same job and release 2.1 kg of CO₂). The balance
+leaves out both sides of that, as it does the rest of the wash: the caustic needed for the residual mineral acid, which is
+the larger demand, is **OPEN**, so a partial figure would mislead more than it informs.
 
 ### What the residual holds
 
@@ -202,7 +213,7 @@ mole of toluene, but a different number of moles of nitric acid, so the acid col
 | Fate | kmol | HNO₃ per mol | HNO₃, kmol | Toluene, kmol |
 | --- | ---: | ---: | ---: | ---: |
 | Dinitrotoluene, 2,043 ppm on MNT, 4.7 kg | 0.026 | 2 | 0.051 | 0.026 |
-| Dinitrocresols, 8,280 ppm on MNT, 19.0 kg | 0.096 | 3 (**ASSUMED**) | 0.288 | 0.096 |
+| Dinitrocresols, 8,280 ppm on MNT, 19.0 kg of free acid | 0.096 | 3 (**ASSUMED**) | 0.288 | 0.096 |
 | MNT dissolved in the spent acid, **what the remaining acid allows** | 0.134 | 1 | 0.134 | 0.134 |
 | **Assigned** | | | **0.473** | **0.256** |
 | **In the gap** | | | **0.473** | **0.587** |
@@ -239,7 +250,7 @@ is fully spoken for, its toluene side is 22–31 kg short of an explanation.
 | Water to evaporate from the spent acid (722 + 301) | 1,024 |
 | Sulfuric acid circulating, as H₂SO₄ | 23,700 |
 | Spent acid strength after reaction | 67.0% H₂SO₄ |
-| Sulfuric acid make-up, caustic, wash water | **OPEN** |
+| Sulfuric acid make-up, total caustic, wash water | **OPEN**; of the caustic, 3.8 kg of NaOH is the dinitrocresol duty |
 
 These lines scale Example 1: 688.2 g of H₂SO₄, 330.5 g of water and 31.5 g of HNO₃ gave 66.7 g of MNT [3, 7:65–8:18], so 1 g
 there is 34.40 kg here.
@@ -308,7 +319,7 @@ change between the runs too, so this is not a pure temperature effect.
 | p-Toluidine, 99.5% | 495 kg | Co-product |
 | Mixed nitrotoluene cut, MNT isomers | 341 kg | Source of m-toluidine, feed for DNT, or waste. Outlet **OPEN** |
 | DNT in the column bottoms | 5 kg | Waste, not a product. Taken here as burnt outside the gate |
-| Dinitrocresols in the wash water | 19 kg | Waste. [14] recovers them as a DNT feedstock, which would make them a product |
+| Dinitrocresols in the wash water | 19 kg as free acid, 21 kg as the sodium salts | Waste. [14] recovers them as a DNT feedstock, which would make them a product |
 | Water from R1 and R2 | 814 kg | Waste, with dissolved nitro compounds and amines |
 
 **No allocation decision is made here.** The options under [the system model](../system-model.md), section 2, are:
@@ -364,7 +375,7 @@ Iron reaction used: 4 C₇H₇NO₂ + 9 Fe + 4 H₂O → 4 C₇H₉N + 3 Fe₃O�
 | Decomposition of MNT in distillation | A column at Pascagoula exploded in 2002 after its base passed 450 °F (232 °C) [7, p. 23] | Temperature limits, alarms and automatic heat cut-off |
 | DNT concentrating in the column base | The patent keeps para isomer in the bottoms so that DNT stays near 10% [5, 2:51–60] | Limits para recovery |
 | Hydrogen and hot organic vapour | Step 7 | Inerting, leak detection |
-| Dissolved nitrocresols | Leave with the alkaline wash water [14, 1:28–52], but crude from a direct nitration plant still carries nitrophenols into the column, where they sensitise the bottoms [5, 5:27–32] | Separate treatment, and a wash specification the column can live with |
+| Dissolved dinitrocresols | Leave with the alkaline wash water as sodium salts [14, 1:28–52], but crude from a direct nitration plant still carries nitrophenols into the column, where they sensitise the bottoms [5, 5:27–32] | Separate treatment, and a wash specification the column can live with |
 
 **The column conditions in the balance need a safety review first.** The bottoms run at 370 and 381 °F (188 and 194 °C)
 [5, 4:12–13 and 4:33–34]. The US Chemical Safety Board cites a warning that MNT may decompose explosively above 190 °C
