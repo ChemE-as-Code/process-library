@@ -113,21 +113,28 @@ That water or solvent leaves as a small waste, **OPEN**.
 - Side reactions: the ortho isomer, then 2,4-di- and 2,4,6-tri-tert-butylphenol.
 - Conversion: dibutylphenol + phenol → 2 monobutylphenol, and ortho isomer → PTBP.
 
-Reactor outlets of Example 1 [3, Table I, 15:14–22], in wt%:
+What each bed makes and uses, *calculated* from the feed and the two outlet analyses of Example 1 [3, 14:59–60; 15:14–22]. The basis is
+**1,000 kg of PTBP leaving the second bed**. A minus sign means net consumption.
 
-| Component | After alkylation | After conversion |
+| Net change, kg per tonne of PTBP | First bed | Second bed | Both beds |
+|---|---:|---:|---:|
+| Phenol | −531.8 | −106.4 | −638.2 |
+| Isobutene | −389.1 | −1.6 | −390.7 |
+| **PTBP** | **+450.5** | **+549.5** | **+1,000.0** |
+| Ortho isomer | +135.3 | −113.8 | +21.5 |
+| Di- and tributylphenols together | +320.3 | −309.2 | +11.2 |
+
+| Result at the outlet of | First bed | Second bed |
 |---|---:|---:|
-| Isobutene | 0.19 | 0.07 |
-| Phenol | 30.17 | 22.16 |
-| **PTBP** | **33.92** | **75.30** |
-| 2-tert-Butylphenol | 10.19 | 1.62 |
-| 2,4-Di-tert-butylphenol | 23.71 | 0.84 |
-| 2,4,6-Tri-tert-butylphenol | 0.41 | Not reported |
-| Sum | 98.59 | 99.99 |
-| *Phenol converted* | *56.1%* | *68.7%* |
-| *Selectivity to PTBP on converted phenol* | *55.1%* | *97.1%* |
+| Phenol converted since the fresh feed | 56.1% | 68.7% |
+| Selectivity to PTBP on converted phenol | 55.1% | 97.1% |
+| Mass that the analysis leaves unassigned, kg per tonne of PTBP | 18.7 | 0.1 |
 
-The last two rows are *calculated* from moles of aromatic rings in the outlet. They ignore anything the analysis missed,
+**Method.** The run makes 1,328 kg of outflow per tonne of PTBP, and the same mass is taken at all three points (**ASSUMED**). A bed's net change is the
+component mass leaving it minus the mass entering it. The columns do not sum to zero because of the unassigned mass and the 4.0 kg of
+impurity in the isobutene. Tributylphenol is not reported after the second bed and is counted there as zero (**ASSUMED**). Totals may differ by 0.1 from rounding.
+
+Conversion and selectivity use moles of aromatic rings in each outlet, not the feed. They ignore anything the analysis missed,
 such as tar. **The second bed therefore makes most of the selectivity.** The patent puts the equilibrium at about 95% PTBP and 5% other butylphenols
 [3, 3:23–26].
 
@@ -147,7 +154,7 @@ Molar masses are 94.111 (phenol), 56.106 (isobutene), 150.218 (butylphenol) and 
 | C. 95% efficiency on both feeds | 659.5 | 393.2 | 52.6 tar and losses, split **OPEN** |
 
 - **Case A** follows the patent's flowsheet, which returns the ortho isomer and dibutylphenol to the second bed [3, 13:73 to 14:43].
-- **Case B** divides each outlet mass by 0.7530.
+- **Case B** divides each mass in the second outlet by the PTBP in it. PTBP is 75.30% of that outlet by weight [3, 15:14–22].
 - **Case C** uses the patent's claim of 95% and above [3, 8:5–6]. It does not define the term, so applying 95% to
   both feeds is **ASSUMED**.
 - **None of the cases is a measured plant loss.** All assume perfect recovery in the columns. Isobutene is counted as pure; at the patent's 99%, case A
@@ -176,7 +183,10 @@ The feed was 3.3 lb/h of phenol and 1.4 lb/h of isobutene at 99% purity [3, 14:5
 | Isobutene, free and bound | 391.6 | 388.5 | **+3.1** |
 | Impurity in the isobutene | 4.0 | Not analysed | **+4.0** |
 
-The errors are below 1%. The feeds are given to two figures, an uncertainty of about 1.5% for phenol and 3.6% for isobutene, so
+The errors on phenol and isobutene are below 1%. At the first outlet the same sum leaves +19.2 kg of phenol, −4.5 kg of isobutene and +4.0 kg of impurity,
+which add up to the 18.7 kg unassigned there. The phenol gap is 2.1% of the phenol fed, so the first-bed changes are less certain than their digits suggest.
+
+The feeds are given to two figures, an uncertainty of about 1.5% for phenol and 3.6% for isobutene, so
 **this run cannot show a tar make of a few kg/t.** The three differences add up to the 0.01% missing from the analysis, because equal mass was assumed.
 
 **Independent check.** The clay batch started with 1,200 g of phenol and recovered 554 g of it, at least 800 g of PTBP and a 113.5 g middle cut
