@@ -4,7 +4,7 @@
 
 ## Reference product and battery limits
 
-Deliver **1,000 kg of washed, dried, melt-filtered recycled PET pellets** at the pellet silo. Target non-food fibre extrusion without virgin blending or solid-state post-condensation (ASSUMED). Release requires a buyer's limits for intrinsic viscosity, moisture, colour, PVC and other foreign polymers (**OPEN**). No bottle-grade or food-contact claim.
+Deliver **1,000 kg of washed, dried, melt-filtered recycled PET pellets** at the pellet silo. Target non-food fibre extrusion without virgin blending or solid-state post-condensation (ASSUMED). For non-food fibre screening, assume pellet moisture ≤50 mg/kg at the silo (ASSUMED). Release requires a buyer's limits for intrinsic viscosity, moisture, colour, PVC and other foreign polymers (**OPEN**). No bottle-grade or food-contact claim.
 
 Choose PET because a US survey of four reclaimers [1] distinguishes washed flake production from the extra power for pellets. This supports an industrial route, though deployment of this exact feed and product combination remains **OPEN**. Washed HDPE rigid-packaging regranulate and washed PP rigid-packaging regranulate remain separate variants. Their recovery and utility requirements need independent balances.
 
@@ -21,15 +21,18 @@ Inside the gate, adopt the following sequence from [1, 3] with separation and fi
 ASSUMED one tonne of clean flake gives one tonne of pellets for screening. The survey gives finishing electricity alone [1]. Treat its mixed intake as a bale proxy. The resulting yield is optimistic if filtration or start-up removes PET.
 
 - *Calculated* intake is 1,250 kg from [1], table 2-9. Recovery is 1,000 / 1,250 = 80%. The 250 kg difference (20%) includes recoverable material as well as waste.
-- The same table implies 220 kg of landfilled solids. **OPEN** residual = 1,250 − 1,000 − 220 = 30 kg. The survey describes recovered closures and metals and allocates 98% of operating burdens to PET. Its allocated figures cannot resolve physical coproducts, moisture, fines or dissolved losses. Avoid assigning the difference to a single stream.
+- Book about 13 kg of useful coproducts (closures and metals among them) from just over 1% of intake [1, p. 2-14]. Use 1% × 1,250 = 12.5 kg as a screening approximation. Unusable contaminants are 18.3% × 1,250 = 228.75 kg, or about 229 kg. This leaves 1,250 − 1,000 − 12.5 − 228.75 = 8.75 kg (about 9 kg) of intake **OPEN**.
+- Table 2-9 reports 220 kg landfilled. Within the contaminant estimate, 228.75 − 220 = 8.75 kg (about 9 kg) remains **OPEN** as to destination. Together these estimates account for the difference between intake and reported PET plus landfill (12.5 + 8.75 + 8.75 = 30 kg).
+- As a cross-check, PET accounts for 98% of recovered output [1, p. 2-14], implying 1,000 × (1/0.98 − 1) ≈ 20 kg of coproducts instead. This alternative nearly closes the intake balance. Reconcile the two estimates against weighed streams before assigning losses.
 - For a measured pellet yield fraction y, multiply intake and flake-stage quantities by 1/y and book 1,000 × (1/y − 1) kg of net finishing loss (*calculated*). Stage yields for sorting, washing and filtration remain **OPEN**.
 
-The following estimates convert the published survey averages [1, pp. 2-15–2-16]. Mass ratios carry over directly. For utilities multiply quantities per thousand pounds by 1,000 / 453.59237. Exclude transport.
+All survey-based quantities here come from one US study revised in 2011 [1]. The following estimates use table 2-9 per 1,000 kg of flake and the reported pelletising power [1, pp. 2-15–2-16]. Mass ratios carry over directly. For utilities multiply quantities per thousand pounds by 1,000 / 453.59237. Exclude transport.
 
 | Item | *Calculated* per tonne | Interpretation |
 | --- | ---: | --- |
 | Water | 0.395 m³ | 47.3 US gal × 3.7854 L/gal scaled to a tonne. ASSUMED wash make-up proxy from net site consumption. Gross circulation and purge **OPEN**. |
-| Wash chemicals | 23.8 kg active NaOH and 0.76 kg surfactant | Doses per output, independent of bath concentration. Other wash aids need a recipe. |
+| Wash chemicals | 23.8 kg active NaOH, 0.76 kg surfactant, 2.87 kg citrus extract, 2.23 kg defoamer and 0.87 kg wetting agent | Doses per output, independent of bath concentration. |
+| Wash-water load | 7.26 kg BOD, 20.2 kg COD and 2.98 kg suspended solids | Oxygen demands and solids are separate indicators. Do not sum them as mass losses. |
 | Grid power | 939 kWh | (208 + 218) / 0.45359237, about 459 for flake and 481 for pelletising before rounding the total |
 | Natural gas | 75.4 m³ | 1,207 ft³ × 0.028317 m³/ft³ scaled to a tonne. Reference conditions **OPEN**. ASSUMED no additional gas for finishing. |
 
@@ -57,5 +60,5 @@ Retain **P3** until one named plant can tie bale assays to saleable pellet quali
 ## Sources and reuse
 
 1. Franklin Associates, [recycled HDPE and PET resin study](https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf#page=33), revised 2011, ch. 2, PET reclamation, pp. 2-14–2-16, table 2-9 and following pellet discussion. Public report, no open licence assumed. Selected published primary survey facts and independent conversions only.
-2. Association of Plastic Recyclers, [PET bottle bales including thermoforms](https://plasticsrecycling.org/wp-content/uploads/2024/09/APR-BaleSpec-PETBottle-WithThermoforms.pdf), p. 1, material definition, grade and contamination limits. Industry guidance, no open licence assumed. Factual acceptance thresholds only.
-3. European Commission Joint Research Centre, [JRC132067](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC132067/JRC132067_01.pdf), §2.1.7.2, discussion of flake conversion before §2.1.7.3. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where indicated. Boundary paraphrased here. No background database exchanges used.
+2. Association of Plastic Recyclers, [PET bottle bales including thermoforms](https://plasticsrecycling.org/wp-content/uploads/2024/09/APR-BaleSpec-PETBottle-WithThermoforms.pdf), September 2022, p. 1, material definition, grade and contamination limits. Industry guidance, no open licence assumed. Factual acceptance thresholds only.
+3. European Commission Joint Research Centre, [JRC132067](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC132067/JRC132067_01.pdf), §2.1.7.2, discussion of flake conversion before §2.1.7.3. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where indicated. Boundary paraphrased here. The pelletising loss comes from a licensed GaBi dataset and is excluded.
