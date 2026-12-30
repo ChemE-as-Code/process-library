@@ -27,7 +27,7 @@ Numbers in brackets refer to the [source register](#source-register). Patents ar
 | **Functional unit** | **1,000 kg of pyrrole contained in the product, at the plant gate** | At exactly 99% this is 1,010 kg of liquid (*calculated*) |
 | Capacity | 100 t/a, or 12.5 kg/h over 8,000 h/a | **ASSUMED**. No plant size was found |
 
-**It is sold as a monomer.** One supplier's specification asks for at least 99% by gas chromatography and at most 0.3% water, and allows a colour from colourless to brown [7]. That is a laboratory supplier, so the industrial sales grade stays **OPEN**.
+The industrial sales grade is **OPEN**. The limits above are our own choice, and the purification example reaches them [6, 3:45–48].
 
 ### Monomer or derivative
 
@@ -48,16 +48,18 @@ Data for N-methylpyrrole must not stand in for pyrrole. Some patents below mix t
 | --- | --- | --- | --- |
 | **Pyrrolidine, dehydrogenated over palladium** | Feed, conversion, product mass and purity over 200 h [2, 2:56–71 and 3:12–23]. Matching purification [6] | Named as the industrial method for pyrroles in 1985, without plant or tonnage [1, 1:14–16]. The runs used here are laboratory size | **Reference** |
 | Furan and ammonia over gamma-alumina, with steam | Feed, recovered furan and pyrrole for three runs [4, 2:41–56 and 3:2–19] | Pyrrole is a named use of furan [3, p. 1], without route or plant. Runs of 84 to 214 minutes | **Main alternative** |
-| Furan and ammonia over molybdenum or vanadium oxide | Conversion per pass only 7–10%, by weight of furan [8, cols. 5–6, table] | **OPEN** | Not selected |
+| Furan and ammonia over molybdenum or vanadium oxide | Conversion per pass only 7–10%, by weight of furan [7, cols. 5–6, table] | **OPEN** | Not selected |
 | 2-Butene-1,4-diol and ammonia over silver and palladium | 50% conversion, 35% yield for pyrrole itself [1, Table 2, Example 16] | One laboratory run | Not selected: low yield. The better yields in the patent are for N-methylpyrrole |
-| 1,4-Dimethoxytetrahydrofuran and ammonia over zeolites | Full conversion at 400 °C with up to 85.7% selectivity to pyrrole [9, Table 1, Example 1] | Laboratory coil, 6 h runs [9, 8:9–12] | Not selected: at least 1.97 t of a special feed per tonne, and 0.96 t of methanol to recover (*calculated*) |
-| Coal tar or bone oil | Named as past sources [8, 1:8–11]. No content, yield or purity | **OPEN** | Not selected |
-| Acetylene and ammonia over bauxite | Named only [8, 1:11–15] | **OPEN** | Not selected |
+| 2,5-Dimethoxytetrahydrofuran and ammonia over zeolites | Full conversion at 400 °C with up to 85.7% selectivity to pyrrole [8, Table 1, Example 1] | Laboratory coil, 6 h runs [8, 8:9–12] | Not selected: at least 1.97 t of a special feed per tonne, and 0.96 t of methanol to recover (*calculated*). See the note on the name below |
+| Coal tar or bone oil | Named as past sources [7, 1:8–11]. No content, yield or purity | **OPEN** | Not selected |
+| Acetylene and ammonia over bauxite | Named only [7, 1:11–15] | **OPEN** | Not selected |
+
+**Name of the dimethoxy feed.** The headings of Tables 1 and 2 in the patent print "1,4-". That cannot be right, because position 1 of the ring is the oxygen. The patent's formula allows alkoxy groups only on carbons 2 to 5 [8, 1:38–54], and Table 3 names the methyl homologue as 2-methyl-2,5-dimethoxytetrahydrofuran [8, Table 3]. We therefore read the feed as the 2,5-isomer.
 
 ### Why pyrrolidine
 
 1. **It has the clearest statement of industrial use.** BASF says so in a patent [1, 1:14–16]. The matching statement for furan names no route [3, p. 1].
-2. **It reaches a saleable grade in open sources.** One patent makes the crude [2] and another purifies a dirtier crude from the same reaction [6]. For the furan route we found no purity and no purification step.
+2. **It reaches the assumed grade in open sources.** One patent makes the crude [2] and another purifies a dirtier crude from the same reaction [6]. For the furan route we found no purity and no purification step.
 3. **The yield is higher and lasts longer.** 95% on feed (*calculated*) with steady activity beyond 200 h [2, 2:66–71]. The furan route reached 80% in its best run, and its longest reported stretch is 18 h [4, 5:31–36].
 4. **It is a clean gas-phase step.** Hydrogen is the only co-product of the main reaction, and it can be recycled or burned.
 
@@ -65,8 +67,8 @@ Data for N-methylpyrrole must not stand in for pyrrole. Some patents below mix t
 
 ### Scale and producers
 
-- **Pyrrole, United States.** The substance does not appear in the 2024 federal production survey [10]. Sites report from 25,000 lb (11.3 t) in a year, with exceptions [11]. The gap is therefore no proof that nothing is made or imported.
-- **Pyrrolidine, United States.** Production plus imports was 550,000 to 1,000,000 lb in 2023 (249–454 t, *calculated*). The only site listed is a BASF import office [10].
+- **Pyrrole, United States.** The substance does not appear in the 2024 federal production survey [9]. Sites report from 25,000 lb (11.3 t) in a year, with exceptions [10]. The gap is therefore no proof that nothing is made or imported.
+- **Pyrrolidine, United States.** Production plus imports was 550,000 to 1,000,000 lb in 2023 (249–454 t, *calculated*). The only site listed is a BASF import office [9].
 - **Producer, plant size and share of each route:** **OPEN**.
 
 **Deployment of the selected configuration remains unverified.** The industrial statement covers the route in general and an alumina catalyst. It does not cover this silica catalyst, and it is 41 years old.
@@ -86,7 +88,7 @@ Data for N-methylpyrrole must not stand in for pyrrole. Some patents below mix t
 | 5. Bind pyrrolidine | Formic acid ties up the remaining base | To pH 7 [6, 3:43–44] |
 | 6. Distil under vacuum | Forerun back to step 5, main cut to product | 85 mbar, 65 °C at the top [6, 3:45–47]. Reflux ratio 1:1 [6, 2:61–62] |
 | 7. Store | Nitrogen blanket | **ASSUMED** |
-| Regeneration | Air at low oxygen content burns off deposits, very exothermic | Reported for palladium on alumina [12, 3:15–18]. Conditions for silica **OPEN** |
+| Regeneration | Air at low oxygen content burns off deposits, very exothermic | Reported for palladium on alumina [11, 3:15–18]. Conditions for silica **OPEN** |
 
 **Why step 5 is needed.** Pyrrole, pyrrolidine and water form azeotropes, so plain distillation does not remove the last pyrrolidine well [6, 1:27–30]. Sulfuric acid also works, but the example left 0.6–2% water in the product [6, 3:25–35]. Formic acid gave less than 0.1% [6, 3:46–48].
 
@@ -100,9 +102,9 @@ Data for N-methylpyrrole must not stand in for pyrrole. Some patents below mix t
 | C₄H₉N → C₄H₇N + H₂ | Pyrroline, the unstable intermediate |
 | C₄H₄O + NH₃ → C₄H₅N + H₂O | Furan route |
 | C₄H₈O₂ + NH₃ → C₄H₅N + 2 H₂O + H₂ | Butenediol route |
-| C₆H₁₂O₃ + NH₃ → C₄H₅N + H₂O + 2 CH₄O | Dimethoxytetrahydrofuran route |
+| C₆H₁₂O₃ + NH₃ → C₄H₅N + H₂O + 2 CH₄O | 2,5-Dimethoxytetrahydrofuran route |
 
-**Least feed per 1,000 kg of pyrrole**, *calculated* with molar masses in g/mol [13]: pyrrole 67.089, pyrrolidine 71.121, hydrogen 2.016, furan 68.074, ammonia 17.031, water 18.015, butenediol 88.105, THF 72.106, dimethoxytetrahydrofuran 132.158, methanol 32.042.
+**Least feed per 1,000 kg of pyrrole**, *calculated* with molar masses in g/mol [12]: pyrrole 67.089, pyrrolidine 71.121, hydrogen 2.016, furan 68.074, ammonia 17.031, water 18.015, butenediol 88.105, THF 72.106, dimethoxytetrahydrofuran 132.158, methanol 32.042.
 
 | Route | Least feed, kg | Set free, kg |
 | --- | --- | --- |
@@ -159,7 +161,7 @@ The table closes only because the residual is shown. It is **2.2% of the pyrroli
 
 - **Hydrogen.** Full conversion of 1 kg of pyrrolidine gives 630 L (*calculated*). The patent releases 633 L [2, 3:17–19]. It calls this the quantity formed by dehydrogenation, so it may be a calculated figure and not an independent measurement.
 - **Longer run.** At 1 kg/h over 5 L, the condensate held 97–98% pyrrole after 100 h and 96–97% after 200 h [2, 3:20–22]. No product mass is given, so this supports the purity but not the yield.
-- **Other catalysts.** On palladium on alumina, 65% of the pyrrolidine became pyrrole per pass [12, 2:35–37]. Yields with recycle were above 90% "in most cases" across several compounds [12, 2:47–52]. BASF's crude held 72% pyrrole and 14% pyrrolidine [6, 3:4–5], which is about 85% conversion if nothing else formed (*calculated*).
+- **Other catalysts.** On palladium on alumina, 65% of the pyrrolidine became pyrrole per pass [11, 2:35–37]. Yields with recycle were above 90% "in most cases" across several compounds [11, 2:47–52]. BASF's crude held 72% pyrrole and 14% pyrrolidine [6, 3:4–5], which is about 85% conversion if nothing else formed (*calculated*).
 
 ### Sensitivity
 
@@ -210,7 +212,7 @@ No source gives plant energy for either route. This is a **screening estimate** 
 | Vacuum distillation | 1,130 kg overhead, reflux 1:1, 42 kJ/mol | 1.41 |
 | **Total before heat recovery** | | **6.5** |
 
-- **The reaction takes up heat.** A patent calls it quite endothermic [12, 1:66–69]. Our +111.8 kJ/mol is for 25 °C, not 420 °C. It uses gas formation enthalpies of −3.5 kJ/mol for pyrrolidine and 108.3 for pyrrole [13].
+- **The reaction takes up heat.** A patent calls it quite endothermic [11, 1:66–69]. Our +111.8 kJ/mol is for 25 °C, not 420 °C. It uses gas formation enthalpies of −3.5 kJ/mol for pyrrolidine and 108.3 for pyrrole [12].
 - **One property value was rejected.** The package also lists 137.7 kJ/mol for gaseous pyrrole. With its own liquid value of 63.1, that implies a heat of vaporisation of 74.6 kJ/mol. Its vapour-pressure data give 40–43 (*calculated*). The 108.3 is an estimate by the Joback method, and it implies 45.2.
 - **Distillation** counts 1,000 kg of product and 130 kg of forerun, scaled from 60 g per 500 g [6, 3:45]. The rework of later cuts is not counted.
 - **Hydrogen could supply much of this heat.** Burning the net hydrogen gives 7.6 GJ, slightly more than the total above. This is not proof of self-sufficiency: the salt bath needs heat above 420 °C, and furnace losses are **OPEN**.
@@ -228,11 +230,11 @@ If the charge were thrown away after 200 h, one tonne would use 157 g of palladi
 **Not assessed.** What the sources show:
 
 - **Pyrrole** has a flash point of 39 °C, closed cup [5]. Hazard classes, exposure limits and transport entry are **OPEN**.
-- **Pyrrolidine** ships as UN 1922, flammable and corrosive, packing group II [14].
+- **Pyrrolidine** ships as UN 1922, flammable and corrosive, packing group II [13].
 - **Hydrogen at 420 °C** circulates through the reactor. Air for regeneration must be kept apart from it.
-- **Regeneration** is very exothermic and can destroy the catalyst if it runs too hot [12, 3:18–23].
+- **Regeneration** is very exothermic and can destroy the catalyst if it runs too hot [11, 3:18–23].
 - **Distillation residue** contains reactive pyrroles. The patent limits the bottom temperature because more impurities form outside its range [6, 1:59–61].
-- **For the furan route**, US rules list furan and anhydrous ammonia, at 5,000 and 10,000 lb for accident prevention [15] and 500 and 10,000 lb for process safety [16]. The first list also holds hydrogen, at 10,000 lb [15]. All apply to the amount held on site. Whether a plant would reach them is **OPEN**.
+- **For the furan route**, US rules list furan and anhydrous ammonia, at 5,000 and 10,000 lb for accident prevention [14] and 500 and 10,000 lb for process safety [15]. The first list also holds hydrogen, at 10,000 lb [14]. All apply to the amount held on site. Whether a plant would reach them is **OPEN**.
 
 ## Overlap in the library
 
@@ -283,16 +285,15 @@ Read on 30 December 2026. Facts only, restated in our own words. No text, table 
 | 4 | Bordner, DuPont, [US 2,600,289](https://patentimages.storage.googleapis.com/pdfs/US2600289.pdf), Production of pyrroles, 10 June 1952 | Furan route, THF to pyrrolidine | US patent text |
 | 5 | US National Library of Medicine, [PubChem, pyrrole](https://pubchem.ncbi.nlm.nih.gov/compound/8027), values from its Hazardous Substances Data Bank | Boiling point, flash point, solubility in water, colour | US government database. Underlying works not read |
 | 6 | Pfab, Wahl and Franz, BASF, [US 5,502,213](https://patentimages.storage.googleapis.com/pdfs/US5502213.pdf), Purification of crude pyrroles, 26 March 1996 | Purification, product purity | US patent text |
-| 7 | Molekula, [specification 89967005, pyrrole](https://molekula.com/specification/89967005.pdf), version 1, 6 October 2026 | Shows that the monomer is sold. Not used in any calculation | Company copyright, facts only |
-| 8 | Bishop and Denton, Socony-Vacuum, [US 2,478,452](https://patentimages.storage.googleapis.com/pdfs/US2478452.pdf), Production of pyrrole, 9 August 1949 | Oxide catalysts, older sources of pyrrole | US patent text |
-| 9 | Hoelderich, Hesse and Siegel, BASF, [US 4,906,758](https://patentimages.storage.googleapis.com/pdfs/US4906758.pdf), Preparation of pyrroles from dialkoxytetrahydrofurans, 6 March 1990 | Dimethoxytetrahydrofuran route | US patent text |
-| 10 | US EPA, [2024 Chemical Data Reporting, public data](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip), searched for CAS 109-97-7 and 123-75-1 | US volumes and sites | US government data |
-| 11 | [40 CFR 711.8](https://www.ecfr.gov/current/title-40/section-711.8), persons who must report | Reporting threshold | US regulation |
-| 12 | Zellner, Ansul, [US 3,008,965](https://patentimages.storage.googleapis.com/pdfs/US3008965.pdf), Dehydrogenation of nitrogen heterocyclics, 14 November 1961 | Alumina catalyst, regeneration, heat | US patent text |
-| 13 | Bell and contributors, Python packages [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo). `MW`; `Hfg` and `Hfl` with method `WEBBOOK`, and `JOBACK` for gaseous pyrrole; `HeatCapacityGas` with method `TRCIG`; `VaporPressure` with methods `ANTOINE_WEBBOOK` and `LANDOLT`. Underlying works not read | Molar masses, enthalpies, heat of vaporisation | Packages under MIT |
-| 14 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table | Pyrrolidine transport class | US regulation |
-| 15 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), list of substances | Threshold quantities | US regulation |
-| 16 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Threshold quantities | US regulation |
+| 7 | Bishop and Denton, Socony-Vacuum, [US 2,478,452](https://patentimages.storage.googleapis.com/pdfs/US2478452.pdf), Production of pyrrole, 9 August 1949 | Oxide catalysts, older sources of pyrrole | US patent text |
+| 8 | Hoelderich, Hesse and Siegel, BASF, [US 4,906,758](https://patentimages.storage.googleapis.com/pdfs/US4906758.pdf), Preparation of pyrroles from dialkoxytetrahydrofurans, 6 March 1990 | Dimethoxytetrahydrofuran route | US patent text |
+| 9 | US EPA, [2024 Chemical Data Reporting, public data](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip), searched for CAS 109-97-7 and 123-75-1 | US volumes and sites | US government data |
+| 10 | [40 CFR 711.8](https://www.ecfr.gov/current/title-40/section-711.8), persons who must report | Reporting threshold | US regulation |
+| 11 | Zellner, Ansul, [US 3,008,965](https://patentimages.storage.googleapis.com/pdfs/US3008965.pdf), Dehydrogenation of nitrogen heterocyclics, 14 November 1961 | Alumina catalyst, regeneration, heat | US patent text |
+| 12 | Bell and contributors, Python packages [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo). `MW`; `Hfg` and `Hfl` with method `WEBBOOK`, and `JOBACK` for gaseous pyrrole; `HeatCapacityGas` with method `TRCIG`; `VaporPressure` with methods `ANTOINE_WEBBOOK` and `LANDOLT`. Underlying works not read | Molar masses, enthalpies, heat of vaporisation | Packages under MIT |
+| 13 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table | Pyrrolidine transport class | US regulation |
+| 14 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), list of substances | Threshold quantities | US regulation |
+| 15 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Threshold quantities | US regulation |
 
 **Leads, not accessed and not used:**
 
