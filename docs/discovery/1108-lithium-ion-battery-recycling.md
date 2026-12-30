@@ -12,6 +12,7 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 What the evidence supports:
 
 - **Route: settled.** Hydrometallurgy held over 90% of world battery recycling capacity in 2023 [1, p. 56].
+- **Demonstrated scale: 40 t of black mass in a 12-month trial**, at Electra's refinery in Ontario [17]. It made a mixed nickel-cobalt hydroxide, not separate sulfates. The larger tonnages in this brief are plans or capacity (see [Scale](#scale-demonstrated-proposed-and-aggregate)).
 - **Mass balance: usable for screening.** It joins a measured feed assay [2] to a laboratory leach recipe [3] and an assumed recovery [4]. We found no matching set from one plant.
 - **Sodium sulfate is the largest product by mass**, at about 1.5 t per tonne of black mass (*calculated*). It decides the water and energy design.
 - **Solvent: about 40 t circulates per tonne of black mass, and 274 kg of it is replaced** (*calculated* from **ASSUMED** loading and loss rates). Measured plant consumption is **OPEN** (see [Solvent](#solvent-circulation-and-make-up)).
@@ -38,20 +39,30 @@ EU rules class black mass as an intermediate fraction. The metals in it count as
 | | Hydrometallurgy | Smelting, then hydrometallurgy |
 | --- | --- | --- |
 | Share of world capacity, 2023 | Over 90% [1, p. 56] | About 5% [1, p. 56] |
-| Scale | World material recovery capacity of all routes was 2,100 kt/a of cell equivalent [1, p. 55], so over 1,890 kt/a (*calculated*) | Umicore, Hoboken, Belgium: 7,000 t/a of batteries [6, "Recycling of End-Of-life Li-Ion Batteries"] |
+| Capacity (not output) | World material recovery capacity of all routes was 2,100 kt/a of cell equivalent [1, p. 55], so over 1,890 kt/a (*calculated*) | Umicore, Hoboken, Belgium: 7,000 t/a of batteries [6, "Recycling of End-Of-life Li-Ion Batteries"] |
 | Feed | Black mass, with limits on impurities such as Cu and Al [1, p. 54] | Cells, modules or black mass with little pretreatment [1, p. 53] |
 | Lithium | Recovered in the same plant | Goes to slag and dust (below) |
 | Graphite | Leaves as a filter residue [7, p. 8] | Burnt [1, p. 53] |
 | Decision | **Reference case** | Rejected as reference, kept as a variant |
 
+### Scale: demonstrated, proposed and aggregate
+
+Only the first group shows that a plant ran.
+
+| Kind | Plant or total | Scale | What it shows |
+| --- | --- | --- | --- |
+| **Demonstrated** | Electra Battery Materials, refinery complex in Ontario, Canada. Trial from December 2022 through 2023 | 40 t of black mass processed, about 28 t of mixed hydroxide shipped [17] | Semi-continuous hydrometallurgical operation at plant scale, as reported by the operator |
+| **Demonstrated** | LIFE DRONE pilot plant, Italy | 30 kg of black mass per leach batch [18, §2.1.1] | Leaching with sulfuric acid and peroxide at 60 °C for 3 h, then purification with caustic |
+| **Demonstrated, tonnage not given** | Redwood Materials, Nevada, 2021 | Called industrial scale; no throughput in the article [4, "Methodology"] | Operating data for a route that combines reductive calcination with hydrometallurgy |
+| **Proposed** | Li-Cycle, Rochester, New York | Up to 35,000 t/a of black mass [7, Appendix report of July 2021, p. 1] | A plan. Construction was later paused [8]. Present status is **OPEN** |
+| **Proposed** | Cirba Solutions, Lancaster, Ohio | 15,000 US tons a year of black mass, or 13,608 t/a [9, p. 9] | A plan for nickel, cobalt and manganese sulfates and lithium carbonate |
+| **Aggregate capacity** | World, hydrometallurgy, 2023 | Over 1,890 kt/a of cell equivalent (*calculated* above) | Installed capacity of many plants, not output, and counted in cells, not black mass |
+
+**What the Electra trial does and does not prove.** Its products included nickel-cobalt mixed hydroxide and lithium carbonate [17]. The release does not mention solvent extraction or separate nickel and cobalt sulfates. It therefore supports leaching, precipitation and lithium recovery from black mass, but not the solvent extraction steps of the flowsheet below (2 and 4 to 6) or the sulfate crystallisers. It gives a total, not a design rate. Spread over the 12 months, 40 t is about 40 t/a, so the Lancaster plan is about 340 times larger and the Rochester plan 875 times (*calculated*).
+
+**Still OPEN:** the measured output of a named plant that runs the whole proposed route to separate sulfates.
+
 **Capacity is not output.** China could fill only about 20% of its capacity with domestic material in 2023, even if all of it were collected [1, p. 65].
-
-**Design-scale plants.** Two US environmental assessments describe hydrometallurgical plants of the type proposed here. Both are plans, not proof of operation:
-
-- Li-Cycle, Rochester, New York: up to 35,000 t/a of black mass [7, Appendix report of July 2021, p. 1]. Construction was later paused [8]. Its present status is **OPEN**.
-- Cirba Solutions, Lancaster, Ohio: 15,000 US tons a year of black mass, or 13,608 t/a, to nickel, cobalt and manganese sulfates and lithium carbonate [9, p. 9].
-
-The output of a named hydrometallurgical plant, from an openly reusable record, is **OPEN**.
 
 ### Why smelting is not the reference
 
@@ -273,7 +284,7 @@ The plant has several products. Under [system model §2](../system-model.md#2-mu
 4. Fluorine and phosphorus balance.
 5. Measured extractant and diluent make-up, first fill, and where the lost solvent goes.
 6. Product specifications, and proof that the sodium sulfate and graphite are sold.
-7. Output of a named operating plant.
+7. Measured output of a named plant that runs solvent extraction through to separate nickel and cobalt sulfates. The demonstrated 40 t stopped at a mixed hydroxide.
 
 **Next bounded deliverable:** a water and sodium sulfate balance that sets liquor strength at each extraction step, wash water and condensate reuse, and gives evaporation per tonne. **Retain P3** until points 1 and 2 are filled for one plant.
 
@@ -286,7 +297,7 @@ All sources were accessed on 2026-12-30. Facts are restated in our own form. No 
 | 1 | IEA, [*Recycling of Critical Minerals*](https://www.iea.org/reports/recycling-of-critical-minerals), revised version, December 2025, printed page numbers | Capacity, route shares, route comparison | CC BY 4.0. Capacity figures are IEA analysis of Circular Energy Storage data |
 | 2 | van de Ven et al., *Leaching & electrochemical purification of mixed industrial LFP- & NMC type lithium-ion battery waste*, RSC Advances 16, 48513 (2026), [doi:10.1039/d6ra04652e](https://doi.org/10.1039/d6ra04652e) | Feed assay | CC BY 3.0 |
 | 3 | [US 12,553,108 B2](https://patents.google.com/patent/US12553108B2/en), Albemarle Corp., 17 February 2026, *Processes for extracting metals from lithium-ion batteries* | Leach recipe | US patent text, facts only; no licence to practise inferred. Page images were not available to us, so no column and line are given. Example 2 is the patent's comparison example, at 100 g scale |
-| 4 | Machala et al., *Life cycle comparison of industrial-scale lithium-ion battery recycling and mining supply chains*, Nature Communications 16, 988 (2025), [doi:10.1038/s41467-025-56063-x](https://doi.org/10.1038/s41467-025-56063-x) | Recoveries | CC BY 4.0. No values derived from its licensed background database are used |
+| 4 | Machala et al., *Life cycle comparison of industrial-scale lithium-ion battery recycling and mining supply chains*, Nature Communications 16, 988 (2025), [doi:10.1038/s41467-025-56063-x](https://doi.org/10.1038/s41467-025-56063-x) | Recoveries; industrial operation in 2021 | CC BY 4.0. No values derived from its licensed background database are used |
 | 5 | [Commission Delegated Regulation (EU) 2025/606](https://eur-lex.europa.eu/eli/reg_del/2025/606/oj/eng) | Status of black mass | EU law, reuse under Decision 2011/833/EU |
 | 6 | K. Hantanasirisakul and M. Sawangphruk, *Sustainable Reuse and Recycling of Spent Li-Ion Batteries from Electric Vehicles: Chemical, Environmental, and Economical Perspectives*, Global Challenges 7, 2200212 (2023), [doi:10.1002/gch2.202200212](https://doi.org/10.1002/gch2.202200212) | Capacity of the Hoboken plant | CC BY 4.0. Second-hand figure |
 | 7 | US Department of Energy, Loan Programs Office, [*Environmental Assessment, Project Forward, Rochester, New York*](https://www.energy.gov/sites/default/files/2023-02/Li-Cycle_Project_Forward_EA_and_Draft_FONSI.pdf), February 2023, printed page numbers | Process steps, scale, wastes, air emissions | US government document. The 35,000 t/a figure is from an appended contractor report (PDF p. 52). Facts only |
@@ -299,5 +310,7 @@ All sources were accessed on 2026-12-30. Facts are restated in our own form. No 
 | 14 | Imre-Lucaci et al., *Modeling, Simulation, and Techno-Economic Assessment of a Spent Li-Ion Battery Recycling Plant*, Materials 18(15), 3715 (2025), [doi:10.3390/ma18153715](https://doi.org/10.3390/ma18153715) | Simulated yields and heat demand | CC BY 4.0. Simulation, not plant data |
 | 15 | M. Jovicic et al., TNO, [*D6.4 Blueprint and techno-economic analysis of the NMC battery recycling processes*](https://publications.tno.nl/publication/34643256/5QrWAW8n/jovicic-2024-blueprint.pdf), Green Transport Delta – Electrification, 22 October 2024, printed page numbers | Solvent strength, loss rates, make-up comparison | No open licence found. Facts only. Model study. Make-up is from Table 13; Table 22 prints different figures for D2EHPA and kerosene, which do not fit the stated loss rates |
 | 16 | Gonzales-Calienes et al., *Economic and Environmental Viability of Lithium-Ion Battery Recycling—Case Study in Two Canadian Regions with Different Energy Mixes*, Batteries 9(7), 375 (2023), [doi:10.3390/batteries9070375](https://doi.org/10.3390/batteries9070375) | Make-up comparison only | CC BY 4.0. Model study. Table 2 was read through an automated page extraction, not checked against the page image. Its rows add up to the printed total, but it lists no black mass row |
+| 17 | Electra Battery Materials, [*Electra Provides Update on Black Mass Recycling*](https://www.sec.gov/Archives/edgar/data/1907184/000115752324000166/a53891756ex99_1.htm), 5 February 2024, exhibit 99.1 filed with the US Securities and Exchange Commission | Demonstrated scale | Free to read in a public filing, no open licence found. Facts only. Operator's statement, not independently checked. Read through an automated page extraction |
+| 18 | F. Pagnanelli et al., *Li-ion battery recycling at pilot scale: demonstrating the resynthesis route also for NMC-LFP mixed black mass*, Detritus 28, 129–134 (2024), [doi:10.31025/2611-4135/2024.19412](https://doi.org/10.31025/2611-4135/2024.19412) | Pilot batch size and leach conditions | Free to read, all rights reserved. Facts only. The pilot makes cathode material, not separate salts |
 
 **Set aside, no values used.** The HiQLCD listing named in the issue is a discovery pointer only and was not opened. A [process simulation of both routes](https://doi.org/10.1007/s11367-024-02304-y) is licensed CC BY-NC-ND. A [comparison of recycling methods and locations](https://doi.org/10.1021/acs.est.4c13838) is CC BY, but takes part of its inventory from a licensed database.
