@@ -11,9 +11,9 @@ dual fluidised bed (DFB), tar and sulfur removal, water-gas shift, CO2 removal a
   is **closed** since 2018 [6]. No commercial bio-SNG plant was found in operation.
 - Two CC BY papers on this plant give a matched gas composition, plant consumptions and a grid gas limit
   [1, Tables 2–3], [2, p. 218].
-- Per 1,000 Nm³ SNG the screening balance needs **3.40 t dry wood** and about **1,220 kWh electricity**. It keeps
-  **31 % of the wood carbon** in the product.
-- The biomass-to-SNG efficiency is **57 %** (LHV, dry ash-free wood). About 19 % of the product gas is burnt to run the
+- Per 1,000 Nm³ SNG the screening balance needs **3.48 t dry wood** and about **1,220 kWh electricity**. It keeps
+  **30 % of the wood carbon** in the product.
+- The biomass-to-SNG efficiency is **56 %** (LHV, dry ash-free wood). About 21 % of the product gas is burnt to run the
   gasifier and the off-gas burner. This share decides the result more than methanation does.
 - **Main gap:** SNG was made continuously from wood pellets, not from chips. The chip feed proposed here is an extrapolation.
 
@@ -29,7 +29,7 @@ Numbers in square brackets point to the source register. "Calculated" values are
 | Heating value | LHV 35.1 and HHV 39.0 MJ/Nm³ | Calculated, combustion at 25 °C |
 | Wobbe index | 52.5 MJ/Nm³ (14.6 kWh/Nm³), on HHV | Calculated, relative density 0.551, molar mass of air 28.96 g/mol **ASSUMED**. The buyer's Wobbe limits are **OPEN** |
 | Outlet | SNG at 10 bar(a) at the plant fence | **ASSUMED**. The synthesis gas is compressed to 16 bar [1, p. 24]. The pressure drop is **OPEN** |
-| Feed | Clean stem-wood chips, dried to 10 % moisture (wet basis) | **ASSUMED** for chips. 10 % is the moisture of the pellets in [2, Table 4] |
+| Feed | Clean stem-wood chips, dried to 10 % moisture (wet basis) | **ASSUMED** design feed. 10 % is a costing value for pellets in [2, Table 4]. The plant data in the balance belong to pellets with 8 % moisture [1, p. 21] |
 | Wood composition | CH1.44O0.66, dry ash-free (daf): 50.0 % C, 6.0 % H, 44.0 % O by mass | [1, p. 29]. Nitrogen, sulfur and chlorine are neglected |
 | Ash | 0.5 % of dry wood | **ASSUMED** |
 | Functional unit | 1,000 Nm³ SNG (35.1 GJ LHV) | **ASSUMED** |
@@ -149,7 +149,9 @@ At 80 % of capacity the plant took 6.2 t/h of pellets [1, Table 3]. We read this
 As 80 % of the 32 MW wood input it would be only 5.7 t/h.
 
 - SNG: 16 MW × 3,600 / 35.106 = 1,641 Nm³/h.
-- Pellets: 6.2 / 1.641 = 3.779 t per 1,000 Nm³, with 10 % moisture 3.401 t dry and 3.384 t daf.
+- Pellets: 6.2 / 1.641 = 3.779 t per 1,000 Nm³. The fuel of the demonstration plant had 8 % moisture [1, p. 21], and the operator gives
+  8 to 9 % for pellets [3, p. 33]. With 8 % this is 3.476 t dry and 3.459 t daf.
+- As chips at the 10 % design moisture, the same dry wood weighs 3.86 t. The small extra evaporation in the gasifier is not included.
 
 ### Step 4: gas to methanation
 
@@ -158,33 +160,33 @@ Every gas is worth the methane it can form with water: H2 and CO 1/4, CH4 1, C2H
 0.399/4 + 0.240/4 + 0.086 + 1.5 × 0.020 + 1.75 × 0.003 = **0.281 kmol CH4**.
 
 The SNG needs 44.615 × (0.975 + 0.018/4) = 43.70 kmol, so 43.70 / 0.281 = 155.5 kmol of dry gas go to methanation. The gasifier makes
-3.384 × 56.89 = 192.5 kmol. The remaining **37.0 kmol (19 %) is burnt**. Losses, flaring and dissolved gas are zero (**ASSUMED**).
+3.459 × 56.89 = 196.8 kmol. The remaining **41.3 kmol (21 %) is burnt**. Losses, flaring and dissolved gas are zero (**ASSUMED**).
 
 ### Mass balance
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| Wood, dry ash-free | 3,383.9 | SNG | 711.8 |
-| Ash in wood | 17.0 | CO2 from the wash | 1,983.8 |
-| Moisture in wood | 377.9 | Water condensed from the product gas | 1,594.2 |
-| Steam to the gasifier | 1,594.8 | Net water from synthesis | 155.3 |
-| Oxygen from air, consumed | 1,846.1 | CO2 in flue gas | 2,291.5 |
-| Nitrogen ending in SNG | 2.5 | Water in flue gas, from combustion | 468.6 |
-| | | Ash of the wood | 17.0 |
-| **Total** | **7,222.2** | **Total** | **7,222.2** |
+| Wood, dry ash-free | 3,459.1 | SNG | 711.8 |
+| Ash in wood | 17.4 | CO2 from the wash | 1,983.8 |
+| Moisture in wood, 8 % | 302.3 | Water condensed from the product gas | 1,629.6 |
+| Steam to the gasifier | 1,714.2 | Net water from synthesis | 155.3 |
+| Oxygen from air, consumed | 1,949.3 | CO2 in flue gas | 2,429.3 |
+| Nitrogen ending in SNG | 2.5 | Water in flue gas, from combustion | 517.6 |
+| | | Ash of the wood | 17.4 |
+| **Total** | **7,444.8** | **Total** | **7,444.8** |
 
 | Element, kmol | In | SNG | CO2 wash | Condensate and synthesis water | Flue gas | Out |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| C | 140.87 | 43.72 | 45.08 | 0 | 52.07 | 140.87 |
-| H | 421.85 | 175.60 | 0 | 194.22 | 52.02 | 421.85 |
-| O | 317.86 | 0.45 | 90.16 | 97.11 | 130.15 | 317.86 |
+| C | 144.00 | 43.72 | 45.08 | 0 | 55.20 | 144.00 |
+| H | 431.23 | 175.60 | 0 | 198.15 | 57.46 | 431.23 |
+| O | 328.81 | 0.45 | 90.16 | 99.08 | 139.13 | 328.81 |
 
 Sums are of unrounded values. The balance closes **by construction**. Its independent checks are the carbon sum, the char and oxygen comparison above and the efficiencies below.
 
-- **Steam** follows from 30.2 vol% water in the wet gas [1, Table 2]: 0.47 kg/kg daf. The condensate covers it, in line with zero waste water
+- **Steam** follows from 30.2 vol% water in the wet gas [1, Table 2]: 0.50 kg/kg daf. The condensate covers 95 % of it, in line with zero waste water
   in stable operation [1, Table 3]. The operator reports 0.6 to 1.0 m³/h of process water [3, p. 39], so blowdown is **OPEN**.
 - **Air:** only the oxygen consumed is shown. Excess air and flue gas flow are **OPEN**.
-- **Left out:** the carbon of RME and carbonates, bed material, and the CO2 purge loop. The purge moves about 90 kg of CO2 from the
+- **Left out:** the carbon of RME and carbonates, bed material, and the CO2 purge loop. The purge moves about 100 kg of CO2 from the
   wash to the flue gas through the gas that is burnt.
 - **Shift steam** is **OPEN**. The synthesis water is net of the shift reaction only, not of its excess steam.
 
@@ -192,19 +194,25 @@ Sums are of unrounded values. The balance closes **by construction**. Its indepe
 
 | Measure | This screen | Comparison |
 | --- | ---: | --- |
-| SNG / wood, LHV, dry ash-free: 35.11 / 61.77 GJ | 56.8 % | 50–63 % with pellets [3, p. 33]. 61.8 % quoted in [4, p. 940]. Goal 65 % [2, p. 218] |
-| SNG / wood, LHV, as received at 10 % moisture: 35.11 / 60.84 GJ | 57.7 % | About 65 % in the design study, with wood at 40 % moisture [4, p. 940]. Not the same basis |
-| SNG / wood, HHV: 38.97 / 66.23 GJ | 58.8 % | – |
-| Cold gas to methanation / wood, LHV, dry ash-free: 41.08 / 61.77 GJ | 66.5 % | 65–70 % in the longest run [3, p. XXXV] |
-| Carbon in SNG / carbon in wood | 31.0 % | About 30 % [3, p. 40] |
+| SNG / wood, LHV, dry ash-free: 35.11 / 63.14 GJ | 55.6 % | 50–63 % with pellets [3, p. 33], and about 50–55 % in the longest run [3, p. XXXV]. 61.8 % quoted in [4, p. 940]. Goal 65 % [2, p. 218] |
+| SNG / wood, LHV, as received at 8 % moisture: 35.11 / 62.40 GJ | 56.3 % | About 65 % in the design study, with wood at 40 % moisture [4, p. 940]. Not the same basis |
+| SNG / wood, HHV: 38.97 / 67.70 GJ | 57.6 % | – |
+| Cold gas to methanation, net of all burnt gas / wood, LHV, dry ash-free: 41.08 / 63.14 GJ | 65.1 % | 65–70 % in the longest run [3, p. XXXV], **on a different boundary**, see below |
+| Carbon in SNG / carbon in wood | 30.4 % | About 30 % [3, p. 40] |
 
 Electricity, RME and natural gas are not in these ratios.
+
+**Cold gas boundary.** Our 65.1 % counts only gas that reaches methanation. The report's 65–70 % is taken before the gas burnt in the
+post-combustion chamber, about 10 % of production in that run [3, p. XXXV]. The two must not be compared directly. Without that 10 % the
+report's range becomes about 59 to 63 % (calculated). Our methanation step keeps 85.5 % of the gas energy, which turns this into 50 to 54 % SNG,
+in line with the 50–55 % the report gives. On the same boundary our balance is therefore about 2 to 7 percentage points above that run.
+Possible reasons: the run burnt more gas, or our reading of 80 % load as 16 MW is too high.
 
 **Upper limits.** Wood of this composition can put at most (4 + 1.44 − 2 × 0.66) / 8 = 51.5 % of its carbon into methane without added
 hydrogen. With the gas yield above and no product gas burnt, the efficiency would be 70.3 %. The 70 % that [2, p. 219] calls feasible therefore means almost
 no gas burnt, or a better gas yield.
 
-**A difference to resolve.** The operator's report assigns 48 % of the wood carbon to separated CO2 and 22 % to flue gas [3, p. 40]. We get 32 % and 37 %.
+**A difference to resolve.** The operator's report assigns 48 % of the wood carbon to separated CO2 and 22 % to flue gas [3, p. 40]. We get 31 % and 38 %.
 Its figures appear to follow from fuel stoichiometry, while ours count the CO2 inside the burnt product gas as flue gas.
 Unused CO2 was also sent to the post-combustion chamber [3, p. XX]. The amount of pure CO2 a plant could sell is **OPEN**.
 
@@ -230,13 +238,14 @@ Each row repeats the whole balance.
 
 | Case | Dry wood, t | Product gas burnt | Efficiency, LHV daf | CO2 in flue gas, kg |
 | --- | ---: | ---: | ---: | ---: |
-| Base: 16 MW SNG, 10 % moisture, 0.5 % ash | 3.40 | 19 % | 56.8 % | 2,292 |
-| 17 MW SNG from the same wood | 3.20 | 14 % | 60.4 % | 1,927 |
-| 15.5 MW SNG from the same wood | 3.51 | 22 % | 55.1 % | 2,491 |
-| Pellets at 8 % moisture | 3.48 | 21 % | 55.6 % | 2,429 |
-| 1 % ash | 3.40 | 19 % | 57.1 % | 2,260 |
+| Base: 16 MW SNG, 8 % moisture [1, p. 21], 0.5 % ash | 3.48 | 21 % | 55.6 % | 2,429 |
+| 9 % moisture, upper value for pellets [3, p. 33] | 3.44 | 20 % | 56.2 % | 2,360 |
+| 10 % moisture, costing value [2, Table 4] | 3.40 | 19 % | 56.8 % | 2,292 |
+| 17 MW SNG from the same wood (**ASSUMED**) | 3.27 | 16 % | 59.1 % | 2,056 |
+| 15.5 MW SNG from the same wood (**ASSUMED**) | 3.59 | 23 % | 53.9 % | 2,634 |
+| 1 % ash (**ASSUMED**) | 3.48 | 21 % | 55.9 % | 2,397 |
 
-All changes are **ASSUMED**. The moisture row only changes how much dry wood the same 6.2 t/h contains. It does not show the effect of wetter wood on
+The moisture rows only change how much dry wood the measured 6.2 t/h contains. They do not show the effect of wetter wood on
 the gasifier, which is negative: the operator found a strong fall of cold gas efficiency with moisture [3, p. 37].
 
 ## Utilities and consumables
@@ -246,7 +255,7 @@ Calculated from [1, Table 3], stable operation at 80 % of capacity, divided by 1
 | Item | Plant rate | Per 1,000 Nm³ SNG | Per GJ SNG | Per GJ SNG, [4] |
 | --- | ---: | ---: | ---: | ---: |
 | Electricity | 2 MW | 1,219 kWh | 34.7 kWh | 34.6 kWh |
-| Dry wood | 5.58 t/h | 3,401 kg | 96.9 kg | 92.9 kg |
+| Dry wood, from 6.2 t/h pellets at 8 % moisture | 5.70 t/h | 3,476 kg | 99.0 kg | 92.9 kg |
 | RME | 70 kg/h | 42.7 kg | 1.22 kg | 0.91 kg |
 | Olivine | 65 kg/h | 39.6 kg | 1.13 kg | 0.91 kg |
 | Calcium material for the gas filter | 110 kg/h | 67.0 kg | 1.91 kg | 0.68 kg, as CaO |
@@ -261,10 +270,10 @@ Calculated from [1, Table 3], stable operation at 80 % of capacity, divided by 1
 - **Natural gas** equals about 6 % of the SNG energy. [2, p. 223] describes it as start-up fuel, [3, p. 39] as fuel for steam in
   the methanation section. A new design could avoid it by heat integration [2, p. 223]. Whether to keep it needs a decision.
 - **Calcium material** is "calcine" in [1, Table 3] and calcium carbonate in [2, p. 223]. This matters for the CO2 balance.
-- **Steam:** the gasifier needs 1,595 kg. Steam for shift, carbon regeneration and reboilers of the two washes is **OPEN**.
+- **Steam:** the gasifier needs 1,714 kg. Steam for shift, carbon regeneration and reboilers of the two washes is **OPEN**.
 - **Cooling water, catalysts, amine make-up and dryer energy** are **OPEN**.
 
-**CO2 leaving the plant.** The 1,984 kg from the wash and 2,292 kg in the flue gas are biogenic. Natural gas adds about 120 kg fossil CO2, taken as
+**CO2 leaving the plant.** The 1,984 kg from the wash and 2,429 kg in the flue gas are biogenic. Natural gas adds about 120 kg fossil CO2, taken as
 pure methane. RME, carbonates and electricity come on top. Methane slip was below 0.04 % of production in a test of February 2018 [3, p. 39].
 
 ## Safety and emissions
@@ -289,7 +298,7 @@ pure methane. RME, carbonates and electricity come on top. Methane slip was belo
 
 **Tier 2**
 
-1. A gasifier model fitted to [1, Table 2] with bed circulation and heat loss, to predict the 19 % of gas that is burnt.
+1. A gasifier model fitted to [1, Table 2] with bed circulation and heat loss, to predict the 21 % of gas that is burnt.
 2. Reactor temperatures, recycle and equilibrium approach of the methanation beds. Test the 2 % hydrogen limit.
 3. CO2 wash in two stages (before and after pre-methanation) with amine data.
 4. Sulfur, chlorine and nitrogen balances from a real wood analysis.
