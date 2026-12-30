@@ -6075,3 +6075,27 @@ Decision: the Aspen model now also carries the N2/O2 (-0.0159) and N2/Ar (-0.000
 - D-121's model-choice reading is withdrawn. The two columns already balance in both simulators: Aspen condenses 4187 kW in C-3101 and reboils 4145 kW in C-3102, and DWSIM gives 4172 and 4166 kW. Linking them (core#574, closed) would move the reboiler duty by about 1 %.
 - What the difference is made of, from separate Aspen runs (argon in S15). The Aspen EOS-LIT N2 pairs against ChemSep's: 0.14 points, **property data, settled** by this entry. DWSIM's worker gives a column without a condenser one more stage on top, a full-reflux condenser, so it solves C-3102 with 60 stages against the 59 specified; emulated in Aspen, that is 0.11 points. **Convention**, open: ChemE-as-Code/core#576 decides one convention for both routes. About 0.11 points are not attributed: overriding argon's acentric factor in Aspen changed nothing.
 - **Not critical** for the design. The plant's values stay DWSIM's, which meet the O2 specification. The Aspen model misses it by 0.01 points, within the unattributed remainder. Re-examine once core#576 is settled.
+
+## D-124 Car park and truck fill bay declared in the site plan (2026-12-14)
+The site plan had no place for the cars of the operating and maintenance staff, and the LOX / LIN
+truck fill bay existed only as the keep-clear zone Z-TRUCK (layout/zones.yaml). cheme-as-code
+core (ADR 0108, core #541 and #543) adds the area kinds `parking` and `loading`.
+
+Decision:
+- (1) **Car park CP1** [13, 83, 43, 99] (30 x 16 m), north of the central road R2 opposite the
+  control building B2 and reached from R2 and the west road R4: two rows of 2.5 x 5 m bays
+  across a 6 m aisle, 22 bays (ASSUMED: shift staff, day maintenance and visitors of a plant of
+  this size). It lies about 55 m north-east of the MAC intake F-1101, downwind of it for the
+  prevailing south-westerly wind (D-025), so vehicle exhaust does not reach the intake (D-010
+  (5)), and over 130 m from the vent area V1 and its oxygen-enriched zone.
+- (2) **Truck fill bay TL1** [118, 133, 160, 140] is the Z-TRUCK pad as an area of kind
+  `loading`: one 4.5 m tanker lane along the north road R3, concrete (no asphalt within 5 m of the
+  LOX coupling, EIGA practice, as Z-TRUCK states). It lies within the storage area A5 it serves,
+  which core allows for a loading area. Z-TRUCK stays as the keep-clear volume.
+- Neither changes a spacing criterion, separation or measured distance of D-030.
+
+Reason: the plot plan shows where vehicles stand. The tanker's lane is now part of the site plan,
+not only of the zones, and the 3D viewer draws cars and a tanker there.
+
+Rejected: a car park on the free ground north-west of A5 near the vent rack PR3 (closer to the
+oxygen vents); parking along the roads (blocks fire access, D-025).
