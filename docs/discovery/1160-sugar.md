@@ -25,6 +25,7 @@ to the diffuser. Purify juice with lime and carbon dioxide, filter out lime
 cake as waste, then concentrate the juice in multiple effects. Crystallise
 in vacuum pans, centrifuge and dry the crystals. Reboil mother liquor until
 the final purge leaves as molasses co-product (EPA, pp. 15, 20, 29–30, 98).
+The balance omits thin-juice SO₂ dosing before evaporation (EPA, p. 20).
 Condensate supplies process water. Excess water and wash purge go to treatment.
 Farming, lime production, steam and power generation, effluent treatment,
 pulp drying, packaging and fermentation are outside the boundary.
@@ -50,6 +51,15 @@ Use a clean sliced-beet basis, excluding soil and wash water. The following
   per tonne (*calculated*). At **ASSUMED** 50 wt% solids (p. 29), this
   gives a minimum wet cake estimate of 100 kg/t (*calculated*), ignoring
   captured juice impurities.
+
+**Molasses yield is OPEN.** EPA p. 14 pairs 50 kg/t beet with the selected
+crystal yield. EPA p. 15 instead reports total molasses of about 11.5% of
+sliced beet (115 kg/t). At fixed crystal yield, this would raise the
+co-product from 384.62 to 884.62 kg per 1,000 kg sugar (*calculated*).
+We use 50 kg/t because only that estimate fits the selected sucrose balance.
+At 50 wt% sucrose, 115 kg of molasses would require 57.5 kg sucrose
+in addition to 129.6 kg in crystals, exceeding the 156.8 kg available
+in juice by 30.3 kg/t beet.
 
 All flows below are *calculated* in kg by multiplying the tonne basis by
 1,000/130. Water is reported net of makeup. Steam and return condensate
@@ -77,7 +87,15 @@ water. Molasses carries 192.31 kg sucrose, leaving 16.85 kg sucrose
 equivalent unaccounted for after diffusion (all *calculated* before
 rounding). This loss is included in the unresolved material above.
 Overall crystal recovery is 81.0% (*calculated*), distinct from diffuser
-recovery. The historical straight-house approximation of 75% (EPA, p. 15)
+recovery.
+
+The 81.0% recovery and 16.85 kg loss depend on choosing 16 wt% beet
+sucrose to make these yields feasible. EPA p. 98 uses 15 wt% as normal.
+At that concentration, 98% diffusion recovery delivers only 147 kg sucrose
+per tonne of beet to the juice. Crystals and molasses require 129.6 + 25 =
+154.6 kg/t, making the balance infeasible by 7.6 kg/t (*calculated*).
+
+The historical straight-house approximation of 75% (EPA, p. 15)
 would give a lower yield. A matched campaign balance is **OPEN**.
 
 ## Energy demand
@@ -102,7 +120,7 @@ to the factory total.
   acknowledgement. Grade limits used as design choices.
 - [Y. M. Temerk et al., Egyptian Sugar Journal 16 (2021)](https://journals.ekb.eg/article_208026_b4d8e0ab7fed7cd5f965081444bc58c0.pdf#page=14),
   p. 128, European energy comparison citing their reference 15.
-  Publicly accessible paper, copyright retained. Only individual facts
-  used, no republication rights assumed.
+  [OpenAlex](https://openalex.org/W4240143165) lists CC BY. The PDF
+  does not specify a licence. Only the two benchmark values are used.
 
 No licensed inventory or encyclopaedia values enter the calculation.
