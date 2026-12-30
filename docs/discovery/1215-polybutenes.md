@@ -77,7 +77,8 @@ configuration is **unverified**, so the issue's deployment flag stays as it is.
 
 ## C4 feed
 
-Composition in wt%, except the library stream, which is in mol% as its flowsheet records it.
+Composition in wt%, with two exceptions: source 6 prints "%" without a basis, and the library
+stream is in mol% as its flowsheet records it.
 
 | Component | Matched run [2, 13:40–43] | Raffinate in the BF₃ example [6, 3:44–50] | `butadiene-1` raffinate-1, stream S4 (mol%) |
 |---|---:|---:|---:|
@@ -210,13 +211,19 @@ Heat at the process side only, per 1,000 kg of product. Property values are from
 
 | Load | Basis | GJ |
 |---|---|---:|
-| Heat of polymerisation, removed at 10 °C | 300 Btu/lb [14, 14:32] = 698 kJ/kg, **ASSUMED** per kg of isobutene converted; 1,080 kg | 0.75 |
+| Heat of polymerisation, removed at 10 °C | 300 Btu/lb [14, 14:32] = 698 kJ/kg of isobutene converted (basis derived below); 1,080 kg | 0.75 |
 | Feed cooling, 40 °C (**ASSUMED**) to 10 °C | 2,900 kg × 2.27 kJ/(kg K) × 30 K | 0.20 |
 | **Refrigeration before heat recovery** | | **0.95** |
 | Heating C4 from 10 to 60 °C | 1,820 kg × 2.27 kJ/(kg K) × 50 K | 0.21 |
 | Vaporising C4 at 60 °C | 1,820 kg × 324 kJ/kg | 0.59 |
 | Heating polymer from 10 to 149 °C | 1,080 kg × 2.1 kJ/(kg K) (**ASSUMED**) × 139 K | 0.32 |
 | **Heating before heat recovery** | sum of unrounded values | **1.11** |
+
+**Basis of the heat of polymerisation.** The source prints no mass basis, but its Tables 4 and 5
+imply one: feed rate × density × isobutene fraction × conversion × 300 Btu/lb gives 604 and
+20,559 Btu/min, which are the heats generated that the tables print [14]. The value is therefore
+per pound of isobutene converted. It is a design input for a BF₃ process at 60 °F; using it here
+is **ASSUMED**.
 
 The flash temperatures follow a reported C4 flash with a top at about 49 to 77 °C and a base at
 about 143 to 154 °C [12, 7:64–66]. At an **ASSUMED** coefficient of performance of 4, the
@@ -258,7 +265,7 @@ catalyst solution, a liquefied flammable C4 inventory, and acid corrosion ahead 
 4. Diene, propadiene, oxygenate, sulfur and water limits for the feed.
 5. Organic chloride in the C4 co-product, its buyer and the allocation rule.
 6. Vapour–liquid equilibrium for C4 over polymer, and stripping steam or vacuum duty.
-7. The heat of polymerisation with a stated basis.
+7. A measured heat of polymerisation for this catalyst and grade.
 
 **Recommendation:** proceed to a concept entry for conventional polybutene on the raffinate-1 of
 `butadiene-1` once items 1 to 3 are answered or explicitly assumed. Keep highly reactive PIB as a
@@ -285,4 +292,4 @@ typically free of copyright; this says nothing about whether the patented proces
 | 11 | Python packages `chemicals` 1.5.2 (`elements.periodic_table`) and `thermo` 0.6.1 (liquid density, heat capacity and heat of vaporisation at 10 and 60 °C; HEOS_FIT for vaporisation) | atomic masses, C4 properties | MIT |
 | 12 | [US 4,465,887](https://patents.google.com/patent/US4465887A/en) (1984), Process for producing butylene polymers; Example V, first polymerisation section | n-butene check, flash temperatures | US patent |
 | 13 | [eCFR](https://www.ecfr.gov/), text of 2026-12-01: 29 CFR 1910.119 and 1910.1000, 40 CFR 68.130 and 414.40 | thresholds, exposure limits, effluent category | US government work |
-| 14 | [US 7,056,990 B2](https://patents.google.com/patent/US7056990B2/en) (2006), Process for producing mid-range vinylidene content polyisobutylene polymer products | heat of reaction; its mass basis is not stated | US patent |
+| 14 | [US 7,056,990 B2](https://patents.google.com/patent/US7056990B2/en) (2006), Process for producing mid-range vinylidene content polyisobutylene polymer products | heat of reaction, Tables 4 and 5 | US patent |
