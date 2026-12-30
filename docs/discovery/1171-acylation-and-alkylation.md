@@ -10,8 +10,9 @@ alkylations, so this brief picks one product that is missing.
 - **Product:** 4-tert-butylphenol (PTBP, CAS 98-54-4).
 - **Route:** phenol and isobutene over a fixed bed of acidic ion-exchange resin, a second resin bed that turns the
   by-products into PTBP, then vacuum distillation.
-- **Deployment:** every EU producer used phenol, isobutene and a fixed resin bed in 2001, and together they made
-  25,251 t/a [2, pp. 19–20]. **No source links a named plant to the two-bed layout selected here.**
+- **Deployment of the selected two-bed route: unverified.** Every EU producer used phenol, isobutene and a fixed resin bed
+  in 2001, and together they made 25,251 t/a [2, pp. 19–20]. That shows commercial fixed-bed alkylation. It does not show
+  a second conversion bed, at a named plant or elsewhere.
 - **Balance:** 626 kg of phenol and 374 kg of isobutene per tonne at the stoichiometric limit. The one steady run
   with a full analysis [3] supports the reactor composition, but not the losses.
 - **Largest gaps:** tar make, resin life, steam and electricity.
@@ -43,7 +44,7 @@ US volumes are manufacture plus imports, so they show a market, not US output [4
 
 | Candidate | US volume in 2023 [4] | Decision |
 |---|---|---|
-| **4-tert-Butylphenol** | 10 to under 50 million lb (4.5–22.7 kt) | **Selected.** EU route evidence [2], a steady run with analysed reactor outlets [3], and a library user without a supplier |
+| **4-tert-Butylphenol** | 10 to under 50 million lb (4.5–22.7 kt) | **Selected.** EU evidence for fixed-bed alkylation [2], a steady run with analysed reactor outlets [3], and a library user without a supplier |
 | 4-tert-Octylphenol (CAS 140-66-9) | 10 to under 25 million lb (4.5–11.3 kt) | Deferred to #1276 |
 | Benzophenone (CAS 119-61-9), an aryl ketone | 1 to under 2.5 million lb (0.45–1.1 kt) | Not selected: smaller market. Its routes were not researched |
 | 4'-Methoxyacetophenone (CAS 100-06-1), an aryl ketone | 50,000 to under 250,000 lb (23–113 t) | Not selected, for the same reason |
@@ -72,7 +73,7 @@ Main uses are polycarbonates, phenolic resins and epoxy resins, and hydrogenatio
 
 | Route | Evidence | Decision |
 |---|---|---|
-| **Pure isobutene, fixed resin bed** | EU practice: two continuous plants and one batch plant [2, p. 19]. Pilot run [3, Example 1] | **Reference** |
+| **Pure isobutene, two fixed resin beds** | Two beds: pilot run only [3, Example 1]. Fixed resin bed in general: EU practice, two continuous producers and one batch producer [2, p. 19] | **Reference** |
 | Isobutene in a mixed C4 stream, resin | At 55–60 °C, at most 95% of the isobutene reacts and 5% or less of the other C4 [3, 12:20–25] | Variant. Needs a C4 outlet and gives more unknown by-products [3, Table III] |
 | Mixed C4 stream, moist acid clay | Weighed batch, 94.2% yield on converted phenol [7, 4:27–57] | Variant and yield check. Clay must be filtered and discarded |
 | Isobutene oligomers, silica-alumina, 200 °C | 80.5% PTBP and 10.1% 2,4-di-tert-butylphenol in the products [8, Table 1, Example 2] | Variant. One hot bed, but more by-product to recycle |
@@ -227,18 +228,19 @@ The cooler works at 90–100 °C. That could preheat feed or make hot water, but
 | By-products of the last distillation | EU sites used them for other products or burned them on site [2, p. 20] | **OPEN**. No co-product credit (**ASSUMED**) |
 | Waste water | Arose at only one EU site [2, p. 20] | **OPEN** |
 | Spent resin | Implied by the fixed bed | **OPEN** |
-| Vents | Isobutene impurities and unreacted isobutene | At least the inerts bought, about 4 kg/t for 99% isobutene |
+| Vents | None measured. Isobutene at 99% purity brings in about 4 kg/t of impurities (*calculated*, case A: 377.3 − 373.5). What they are and where they leave is not reported | **OPEN**. About 4 kg/t if all of them are inert and leave by the vent (**ASSUMED**), before any unreacted isobutene |
 
 ## Demonstrated scale
 
 | Evidence | What it shows | What it does not show |
 |---|---|---|
-| EU report, 2001: 25,251 t/a at sites in Germany, France and Switzerland [2, pp. 19–20] | The resin route at commercial scale. The Swiss output is counted as EU | Company names, single capacities, one bed or two. Two producers remained from 2004; the present state is **OPEN** |
+| EU report, 2001: 25,251 t/a at sites in Germany, France and Switzerland [2, pp. 19–20] | Fixed-bed resin alkylation at commercial scale. The Swiss output is counted as EU | **The two-bed layout**, company names or single capacities. Two producers remained from 2004; the present state is **OPEN** |
 | US reporting, 2020 to 2023: 10 to under 50 million lb/a [4] | A US market of 4.5–22.7 kt/a, including imports | Any route |
 | US sites reporting manufacture in 2019: SI Group in Orangeburg, Freeport and Rotterdam Junction; Dynachem in Georgetown, Illinois [12] | PTBP is made there. Dynachem reported 46,572 lb (21 t) for 2023 [4] | Any route. SI Group's volumes are withheld |
 | US 3,422,157, Example 1 [3] | The two-bed layout in a tube of 1.5 inches, at 4.7 lb/h | Plant operation |
 
-**The issue's deployment flag can change to "route verified in the EU for 2001". It stays unverified for a named plant.**
+**Deployment of the selected two-bed route stays unverified, and the issue's deployment flag should not change.** The EU report
+shows commercial fixed-bed alkylation, but does not mention a second bed. The only evidence for two beds is the pilot run [3].
 
 ## Safety and regulation
 
