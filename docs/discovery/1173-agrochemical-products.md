@@ -32,7 +32,9 @@ and dispersant, wet in the powder under agitation and recirculate through a wet
 bead mill. After milling, blend in the remaining surfactant, glycol, hydrated
 thickener, antifoam and balance water. Check assay and suspension quality before
 filling. This sequence adapts a wet-milling example for other fungicides [4].
-The addition order for mancozeb is **ASSUMED**.
+In example 6, the authors melt-emulsify and seed the first active, then add
+the second as a solid before bead milling. This single-active SC omits the
+melt and seeding steps. The addition order for mancozeb is **ASSUMED**.
 
 Include equipment washing and collection of contaminated rinses. Send them to
 external pesticide-waste treatment. There is no co-product. Exclude upstream
@@ -67,17 +69,26 @@ The heel assumption therefore matters for both active consumption and waste load
 
 ## Library links
 
+The four formulation-aid proxies in `lci/open/chemicals-organics-b3.yaml`
+are Tier-0 estimates. Confirm purchased grades and concentrations before use.
+
 | Stream or scope | Library connection |
 | --- | --- |
 | Technical fungicide | [#1546](1546-mancozeb.md) ends at technical mancozeb. Confirm incoming assay and stabilisers before linking. |
-| Other crop-protection actives | [#1047](1047-insect-control.md) covers technical cypermethrin. It is a separate upstream case under the broader [crop protection topic](https://github.com/ChemE-as-Code/process-library/issues/1190). |
-| Nonionic surfactant | `fatty-alcohol-ethoxylates-1` is a candidate pending chain length and ethoxylation specification. |
+| Sibling formulation plant | [#1093](1093-microemulsions.md) blends a cypermethrin microemulsion (ME) concentrate in a stirred tank. This SC line wet-mills solid mancozeb to control suspended particle size. |
+| Other crop-protection actives | [Cypermethrin (#1047)](1047-insect-control.md), [2,4-D (#917)](917-chlorophenoxyalkanoic-acids.md) and [carbaryl (#885)](885-carbamates.md) cover separate active-ingredient routes under the [crop protection topic](https://github.com/ChemE-as-Code/process-library/issues/1190). |
+| Dispersant | `lignosulfonate-spent-sulfite-liquor-dried` assumes dried sulfite pulping liquor solids. Confirm dispersant grade. |
+| Nonionic surfactant | `fatty-alcohol-ethoxylates-1` is a design brief only (C12–14, 7 EO, no balance or dataset). The proxy `alcohol-ethoxylate-fatty-alcohol-7eo` covers a broader C12–18 range. |
+| Thickener | [Xanthan gum (#713)](713-xanthan-gum.md) and `xanthan-gum-fermentation-glucose` assume a fermentation route. Confirm the glucose feedstock for the proxy. |
+| Antifoam | [#1008](1008-foam-control-agents.md) covers a silicone antifoam emulsion. `silicone-oil-polydimethylsiloxane` covers only the silicone fluid. Apply it only to the fluid fraction of a confirmed silicone formulation. |
 | Co-solvent | `propylene-glycol-1` or `propylene-glycol-glycerol-1` supplies the glycol. Select one supply route. |
 | Water | `demineralised-water-1` for formulation and `water-tap` in `lci/open/water.yaml` as an **ASSUMED** rinse supply proxy. |
-| Remaining aids and waste | **OPEN** for dispersant, gum, antifoam and pesticide-specific treatment. No generic sewage credit. |
+| Washings | Pesticide-specific waste treatment remains **OPEN**. No generic sewage credit. |
 
 ## Open points
 
+- The recipe omits an in-can preservative. Confirm whether one is needed and,
+  if so, specify its dose and reduce balance water accordingly.
 - **OPEN** for electricity and heat. Measure mill and mixer power over each pass
   and blend period, integrate separately and divide by net tonnes filled. Record
   mill cooling duty, wash-water heating and filling electricity separately.
