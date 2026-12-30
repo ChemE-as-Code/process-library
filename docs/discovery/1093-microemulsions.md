@@ -5,7 +5,8 @@
 **Proposed, unreviewed · P3**
 
 **Recommendation: model a stirred-tank batch blend of an aqueous cypermethrin microemulsion (formulation code ME).**
-One tonne needs 109 kg of technical cypermethrin, 236 kg of surfactants, 118 kg of isobutanol and 537 kg of water.
+One tonne needs 109 kg of technical cypermethrin, 236 kg of surfactants, 118 kg of isobutanol
+(identity ASSUMED, see [the recipe](#recipe-per-tonne)) and 537 kg of water.
 There is no reaction and no high-shear step. Cypermethrin MEs have been registered or approved for production at 2 % and 5 %. A sold product at the
 10 % strength of the recipe was not found and is **OPEN**.
 
@@ -53,7 +54,7 @@ Example 1 of US 5,334,585 [1, col. 5 l. 51–62] gives grams per 100 g. Multiply
 | Technical cypermethrin | Oil phase and active | 10.90 | 109.0 |
 | Tristyrylphenol ethoxylate, 16 EO | Nonionic surfactant | 15.34 | 153.4 |
 | Phosphate of the same ethoxylate, triethanolamine salt | Anionic surfactant | 8.26 | 82.6 |
-| Isobutanol | Co-surfactant | 11.80 | 118.0 |
+| Isobutanol, read as 2-methylpropan-1-ol (ASSUMED) | Co-surfactant | 11.80 | 118.0 |
 | Water | Continuous phase, ASSUMED | 53.70 | 537.0 |
 | **Total** | | **100.00** | **1,000.0** |
 
@@ -61,6 +62,12 @@ Example 1 of US 5,334,585 [1, col. 5 l. 51–62] gives grams per 100 g. Multiply
 "cypermethrin" without a purity. We read it as technical material (**ASSUMED**). If it means pure active, the product
 holds 109 g/kg and needs 117.2 kg of technical grade (*calculated*). Antifoam, antifreeze and preservative are optional
 [1, col. 5 l. 3–10] and left out.
+
+**Which butanol?** The patent contradicts itself. Its list of co-surfactants gives "isobutanol (butan-2-ol)"
+[1, col. 4 l. 31–32], but butan-2-ol is *sec*-butanol, a different compound. We read it as isobutanol,
+2-methylpropan-1-ol (**ASSUMED**), because Example 1 and claim 12 say "isobutanol" with no second name. The
+identity of the 118 kg/t, the link to `oxo-butanols-1` and the 28 °C flash point all rest on this reading. If
+*sec*-butanol was meant, the mass stays the same, but the supplier and the flash point change.
 
 **Neutralise the phosphate.** With the acid form, a similar 28 % recipe was clear at 20 °C but failed the temperature
 cycle [1, col. 8 l. 57–68].
@@ -112,6 +119,10 @@ An undrained filter would hold 500 L, or 9.9 % of the batch, so **draining the f
 used and 48 kg/t returned (*calculated*, shared equally by mass between EC and ME). The missing 12 kg/t is the report's
 80 % wastewater factor. We treat it as evaporated (ASSUMED).
 
+The equal split is a simplification. The report returns all 240 t/a to the ME recipe, as part of its 430 t/a of water
+[6, p. 27], and its EC inputs list no water [6, p. 26]. The ME line therefore takes up 240 kg of rinse water per tonne of
+ME (*calculated*), most of it probably from rinsing after EC. Our plant makes only ME, so it returns only its own rinse.
+
 | Balance per tonne filled, kg | In | Out |
 | --- | ---: | ---: |
 | Fresh cypermethrin, technical | 109.0 | |
@@ -145,6 +156,12 @@ Use 40 kWh/t for screening. Mixing and warming explain little of it. The rest ma
 
 - **Isobutanol is flammable**, with a closed-cup flash point of 28 °C [9]. Ventilate, earth and inert the tank as the
   area study requires, and keep the batch below that temperature. The flash point of the mixture is **OPEN**.
+- **The patent prefers co-surfactants with a flash point above 50 °C** [1, col. 4 l. 47–48]. Isobutanol does not meet
+  this. The higher-flash variant is Example 3 [1, col. 6], with cyclohexanol, closed-cup flash point 68 °C [10]. Per 100 g
+  it has 9.40 g of cypermethrin, 14.26 g and 7.68 g of the same two surfactants, 16.46 g of cyclohexanol and 52.20 g of
+  water, and it passed the same temperature cycle. We keep isobutanol because Example 1 meets the nominal 100 g/kg, while
+  Example 3 gives only 94 g/kg, or 87 g/kg with 930 g/kg technical grade (*calculated*). It also needs 165 kg/t of
+  co-surfactant instead of 118. Compare both recipes before any design.
 - **Isobutanol vapour** from charging and filling is not in the balance. The Dongyang report does not quantify its
   solvent vapour either [6, p. 96], and its solvent is much less volatile.
 - **Cypermethrin** is an insecticide. Contain spills, rinse water and firewater, and segregate it from herbicide lines.
@@ -153,7 +170,7 @@ Use 40 kWh/t for screening. Mixing and warming explain little of it. The rest ma
 
 | Entry | Relation |
 | --- | --- |
-| `oxo-butanols-1` | Supplies isobutanol |
+| `oxo-butanols-1` | Supplies isobutanol, if the co-surfactant is 2-methylpropan-1-ol (ASSUMED) |
 | `ethanolamines-1` | Supplies triethanolamine for the phosphate salt |
 | `fatty-alcohol-ethoxylates-1` | Same ethoxylation chemistry on another alcohol. Not a substitute without new phase tests |
 | [Foam control agents, #1008](1008-foam-control-agents.md) | Silicone emulsion, a possible additive here |
@@ -169,6 +186,8 @@ with a recipe, so it was not chosen and no value from it is used.
 3. Technical cypermethrin purity behind the patent recipe.
 4. Measured heel, filter hold-up, rinse volume and electricity for one ME campaign.
 5. Supply data for cypermethrin and both tristyrylphenol surfactants.
+6. Identity of the co-surfactant: isobutanol (2-methylpropan-1-ol, ASSUMED here) or *sec*-butanol (butan-2-ol), since the
+   patent equates the two. A phase test with each alcohol would show which one gives the reported clear range.
 
 **Keep P3.** The blending step is simple and well bounded. The value of a process depends on point 5.
 
@@ -178,14 +197,15 @@ Read on 30 December 2026. Facts only, in our own words. No text, table or figure
 
 | No. | Source | Used for | Reuse |
 | --- | --- | --- | --- |
-| 1 | Rhône-Poulenc Chimie, [US 5,334,585](https://patents.google.com/patent/US5334585A/en), col. 5 l. 1–62, col. 8 l. 57–68 | Recipe, stability, mixing | US patent, facts only. No licence to practise implied |
+| 1 | Rhône-Poulenc Chimie, [US 5,334,585](https://patents.google.com/patent/US5334585A/en), col. 4 l. 31–32 and 47–48, col. 5 l. 1–62, col. 6 (Example 3), col. 8 l. 57–68, claim 12 | Recipe, co-surfactants, stability, mixing | US patent, facts only. No licence to practise implied |
 | 2 | WHO, [specification 332/TC, cypermethrin](https://extranet.who.int/prequal/sites/default/files/doc_parts/WHOVC-SP_Cypermethrin_2024.pdf), December 2024, clauses 1 and 2.2, p. 7 | Technical grade | No open licence checked, facts only |
-| 3 | FAO and WHO, [Manual on development and use of specifications for chemical pesticides](https://www.fao.org/3/cb8401en/cb8401en.pdf), 2nd ed., section 7.23, pp. 164–166 (printed 150–152) | Definition and tests for ME | No open licence checked, facts only |
+| 3 | FAO and WHO, [Manual on development and use of specifications for chemical pesticides](https://www.fao.org/3/cb8401en/cb8401en.pdf), 2nd ed., section 7.23, pp. 164–166 (printed 150–152) | Definition and tests for ME | CC BY-NC-SA 3.0 IGO (PDF p. 4), which does not allow reuse of its text here. Only facts, in our own words, are used |
 | 4 | China NDRC, [pesticide production approvals, 2008, batch 7](https://www.ndrc.gov.cn/xxgk/zcfb/gg/200809/W020190905487876399017.pdf), p. 9, nos. 286–287 | Named producer | Government notice, facts only |
 | 5 | US EPA, [stamped label, Reg. No. 100-1302](https://www3.epa.gov/pesticides/chem_search/ppls/000100-01302-20131114.pdf), 14 November 2013, pp. 1 and 4 | Registered product | EPA letter; the label is the registrant's text, facts only |
 | 6 | Zhejiang Aisen Chemical, [environmental impact report, 5,000 t/a EC and ME line](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3557/site/attach/0/78833a82d4b646b8b137818122f74404.pdf), January 2025, pp. 25–28, 96, 102, 112–113 (printed page + 2) | Equipment, rate, water, waste, power | Published on a provincial government server. No open licence found, facts only |
 | 7 | American Cyanamid, [US 4,904,695](https://patents.google.com/patent/US4904695A/en), col. 4 l. 1–11 and Example 14, col. 5 l. 25–44 | Mixing order and time, 1,000 L recipe, density | US patent, facts only |
 | 8 | ISP Investments, [US 6,045,816](https://patents.google.com/patent/US6045816A/en), Example 1, col. 4 l. 9–24 | Water-free variant | US patent, facts only |
 | 9 | PubChem, [isobutanol, CID 6560](https://pubchem.ncbi.nlm.nih.gov/compound/6560#section=Flash-Point), Flash Point, entry from the ILO–WHO safety cards | Flash point | Contributor terms apply, fact only |
+| 10 | PubChem, [cyclohexanol, CID 7966](https://pubchem.ncbi.nlm.nih.gov/compound/7966#section=Flash-Point), Flash Point, entry from the ILO–WHO safety cards | Flash point | Contributor terms apply, fact only |
 
 **Not used:** the Ullmann and Kirk-Othmer chapters were not read.
