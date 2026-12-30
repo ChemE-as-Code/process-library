@@ -18,9 +18,11 @@ No value comes from an encyclopedia or a licensed database.
 - **Functional unit:** 1 t of raw retort oil at the condensation outlet, not upgraded.
 - **Main result** (*calculated* from the 1994 operating year): 1 t of oil needs about **7.9 t of
   as-received shale** and leaves about **4.9 t of ash**, 0.36 t of retort gas and 0.19 t of phenol water.
-- **CO₂:** burning the char gives roughly 1.6–1.8 t per tonne of oil, and burning the gas 0.89 t.
-  Carbonate decomposition is **OPEN**: sources give anything from about 0.03 to 0.31 t.
-- **Main gaps:** no complete plant test, the carbonate CO₂, and the oil yield against the Fischer assay.
+- **CO₂:** the furnace balance burns 433 kg of char organic matter per tonne of oil, which gives about
+  **1.55 t** of CO₂ and at most 1.59 t. The term stays **OPEN**, because other estimates of the char
+  carbon do not fit this balance. Burning the gas gives 0.89 t. Carbonate decomposition is **OPEN**:
+  sources give anything from about 0.03 to 0.31 t.
+- **Main gaps:** no complete plant test, the char carbon, the carbonate CO₂, and the oil yield against the Fischer assay.
 
 ## Oil shale is not a shale oil well
 
@@ -130,7 +132,8 @@ The balance closes because the spent shale is found by difference. It is not a m
 carbonaceous residue (5) and 10.6 wt% of carbon (3), so the result is plausible but on the low side.
 
 **Sensitivity.** A retort gas density of 1.165 kg/m³, printed in (2), would give 314 kg of gas and
-46 kg more spent shale.
+46 kg more spent shale. If all of that is organic matter that burns, term 1a below rises from about 1,550 to
+about 1,710 kg of CO₂ (*calculated*).
 
 ### Semi-coke furnace
 
@@ -146,16 +149,32 @@ carbonaceous residue (5) and 10.6 wt% of carbon (3), so the result is plausible 
 
 | Term | kg CO₂ per t of oil | Status |
 | --- | ---: | --- |
-| **1a. Char combustion**, inside the gate | about 1,640–1,840 | *Calculated*, screening only |
+| **1a. Char combustion**, inside the gate | about 1,550, at most 1,588 | **OPEN**. *Calculated* from the furnace balance; other carbon estimates conflict with it |
 | **1b. Retort gas combustion**, outside the gate | 887 | *Calculated* from the gas composition (3) |
 | **2. Carbonate decomposition**, inside the gate | 28–312 | **OPEN**: the sources disagree about elevenfold |
 
-**Term 1a.** The low value takes the 458 kg of organic residue at 97 % carbon, the ratio of 3.69 to
-3.79 in (3). The high value is a carbon balance: 1,566 kg in the shale, less 823 kg in the oil (82.3 wt%
-carbon (2)) and 242 kg in the gas, leaves 501 kg. That is more than the whole organic residue, so the two
-methods do not agree fully. Both assume complete oxidation. In practice the furnace runs short of air
-and some carbon leaves as carbon monoxide or stays in the ash. Source (3) uses an oxidation factor of about 0.7. The
-real split is **OPEN**.
+**Term 1a.** The value follows from the 433 kg of organic matter burned in the furnace table, after
+the 25 kg kept in the ash. Source (3) gives 3.69 % carbon in 3.79 % organic content for the solids
+leaving the retort, so the organic matter is 97.4 % carbon. That is 421.6 kg of carbon burned, or
+421.6 × 44/12 = **1,546 kg of CO₂**. Using this ratio for the 1994 plant is **ASSUMED**. Even pure carbon
+would give only 433 × 44/12 = **1,588 kg**, the ceiling for this balance.
+
+Two other estimates give more carbon than the balance burns. We keep them **as diagnostics only**;
+neither is a result. Both subtract the 24 kg of carbon that stays in the ash.
+
+| Diagnostic (*calculated*) | Carbon burned, kg per t of oil | CO₂, kg per t of oil | Fits 433 kg burned? |
+| --- | ---: | ---: | --- |
+| Carbon by difference: 1,566 kg in the shale, less 823 kg in the oil (82.3 wt% carbon (2)), 242 kg in the gas and 24 kg in the ash | 477 | 1,749 | No, at least 44 kg too much |
+| 10.62 wt% carbon in the semi-coke (3), on 5,441 kg, less 24 kg in the ash | 554 | 2,030 | No, at least 121 kg too much |
+
+Both point the same way: the organic residue in our balance may be too small. One possible cause is the feed
+analysis. We use 25.4 wt% organic matter by difference, but the source prints 26.5–27.5 % (6), which would
+be 87–166 kg more per tonne of oil. The first diagnostic also counts all feed carbon in (6) as organic
+and leaves out carbon in the phenol water. The cause is not settled, so the term is **OPEN**.
+
+All these figures assume complete oxidation of the carbon burned. In practice the furnace runs short of
+air and some carbon leaves as carbon monoxide. Source (3) uses an oxidation factor of about 0.7, which is
+not applied here. The real split is **OPEN**.
 
 **Term 1b.** The gas is a co-product, burned in the neighbouring power station (4). Its CO₂ belongs to
 whoever burns it, but it must not be lost from a wider study. The figure includes 51 kg of CO₂ already
@@ -201,8 +220,8 @@ does not quantify the CO₂ of mining, electricity or oil upgrading.
 1. **A complete plant test.** Source (2) says none had been done by 2001. It should give feed moisture, all
    products and ash for the same period.
 2. **Carbonate decomposition**, measured as CO₂ in the feed and in the ash.
-3. **Char carbon and its oxidation**, including carbon monoxide in the flue gas. Measured semi-coke
-   carbon would settle term 1a.
+3. **Char carbon and its oxidation**, including carbon monoxide in the flue gas. Measured organic
+   matter and carbon in the feed, semi-coke and ash would settle term 1a.
 4. **Oil yield against the assay**, with both on the same shale and the same dry basis.
 5. **Allocation** between the oil and the exported gas. No choice is made here.
 6. **Sulfur.** How much ends up in oil, gas, ash and stack gas, and how the hydrogen sulfide in the gas is removed.
