@@ -14,9 +14,11 @@ and **OPEN** means no usable source was found.
 - **Deployment:** commercial. Two Belgian permits describe operating lines with acid recovery ([2], [3]).
 - **Main finding:** 102 kg of aluminium is dissolved or oxidised per 1,000 m², and only 20 kg stays in the film. The caustic etch, not the anodising, is the largest loss.
   Crystallising the etch aluminium cuts the sludge by about 73 % (*calculated*).
-- **The two recovery loops are coupled:** spent etch is alkaline and neutralises spent acid. Recovering the caustic removes that base, so new base is needed.
+- **The two recovery loops are coupled:** spent etch is alkaline and neutralises spent acid. Recovering the caustic removes that base. Whether the line then needs base depends on charge and acid losses: the
+  calculated reference case is acidic, while Malvé's waste appears to be alkaline.
+- **Water reuse:** both plants return some treated water to the rinses. Their overall recovery rates are **OPEN**, so the main water balance is once-through.
 - **Electricity:** about 3.0 kWh/m² for rectifier and chiller, *calculated* from charge and voltage. It is not metered data.
-- **Main gaps:** metered energy, heat for the hot baths, and film mass on the alloy actually used.
+- **Main gaps:** metered energy, heat for the hot baths, water recovery rate, and film mass on the alloy actually used.
 
 ## Selection
 
@@ -34,13 +36,14 @@ and **OPEN** means no usable source was found.
 
 - About 90 % of anodising uses sulfuric acid ([1], p. 62).
 - Europe anodised roughly 1 m² of aluminium per person per year when the BREF was written ([1], p. 7).
-- Malvé at Meer, Belgium, has 620 m³ of treatment baths without the rinses ([2], pp. 1–2). The permit gives 12,000 t/a of profiles in one place (p. 13) and a capacity of 10,000 t/a in another (p. 5).
-- Protec at Overpelt, Belgium, has 523 m³ of baths, with three anodising baths of 21 m³ each on one line ([3], pp. 9–10).
+- Malvé at Meer, Belgium, has 620 m³ of treatment baths without the rinses ([2], pp. 1–2). The permit gives 12,000 t/a of profiles in one place (p. 12) and a capacity of 10,000 t/a in another (p. 5).
+- Protec at Overpelt, Belgium, runs an anodising line, G8, with three anodising baths of 21 m³ each ([3], p. 9). A second line, G10, was being built (pp. 9–10).
+  The permitted 523 m³ covers all treatment baths of the site (pp. 4 and 7). The site also powder-coats, so this is not its anodising capacity.
 - The area anodised per year at either site is **OPEN**.
 
 ## Boundary
 
-**Inside:** degreasing, etching, desmutting, anodising, sealing, all rinses, both recovery units, effluent treatment and sludge dewatering.
+**Inside:** degreasing, etching, desmutting, anodising, sealing, all rinses, both recovery units, effluent treatment, reuse of treated water and sludge dewatering.
 
 **Outside:** alloy, extrusion, colouring, bright finishing, packing, and outlets for sludge and crystals.
 
@@ -55,6 +58,8 @@ profile → degrease → etch → desmut → anodise → seal → anodised profi
                    |       |          |         |
              Al(OH)₃   caustic      acid     Al₂(SO₄)₃ + lost acid
              crystals  to etch      to bath   to effluent treatment → sludge + treated water
+                                                                    |
+                                               part reused in rinses, rest discharged
 ```
 
 ## Pretreatment
@@ -66,7 +71,7 @@ profile → degrease → etch → desmut → anodise → seal → anodised profi
 | Desmut | Nitric acid, 100–150 g/L | **OPEN**, taken as zero | [1], Fig. 2.9, p. 63 |
 
 - Alkaline etches in general use 4–10 % NaOH at 40–90 °C ([1], p. 76).
-- Protec etches at 60 °C and above pH 13, then uses a dilute nitric acid bath ([3], pp. 9–10).
+- Protec etches at 60 °C and above pH 13, then uses a dilute nitric acid bath ([3], p. 9).
 - The etch depth is a product choice. In one patent example for matt extrusions, 16 L/min of etch liquor is regenerated per 100 m²/h, falling from 25 to 15 g/L Al ([5], detailed description).
   That is 16 × 60 × 10 / 100 = 96 g/m² (*calculated*), well above the BREF range.
 
@@ -103,10 +108,27 @@ At 3 min per µm, sealing takes 60 min, longer than anodising. Cold sealing save
 - **Rinse water:** 3–20 L/m² per rinse stage is the BAT range ([1], § 5.1.5.4, pp. 398–399). Five stages at 8 L/m² give 40 L/m², a French benchmark ([1], p. 149). Malvé reports about 11.8 L/m² per stage ([2], p. 9).
 - **Cascades:** at a dilution of 5,000, two stages need 71 L of water per litre of drag-out and three need 17 L ([1], Table 4.7, p. 246). At 0.2 L/m² that is 14.2 or 3.4 L/m² per rinse position (*calculated*).
   This BAT limit has an exception where a reaction must be stopped quickly, including etching and sealing of aluminium ([1], p. 399).
-- **Closed-loop rinsing with ion exchange** is not BAT for anodising, because regeneration uses about as many chemicals as it removes ([1], p. 415).
-- **Treatment:** Malvé neutralises, flocculates and separates the sludge in a decanter ([2], pp. 6 and 10). Protec does the same at pH 7 and adds a filter press ([3], p. 10).
+- **Treatment:** Malvé neutralises, flocculates and separates the sludge in a decanter ([2], pp. 6 and 10). Protec sets the rinse water of line G8 to pH 7 by dosing acid or base, then uses polymer, a decanter and a filter press ([3], p. 10).
 - **Rinse analysis:** at a Danish anodiser, the anodising rinse held 511 ppm Al and 3,570 ppm sulfate at pH 1.5 ([7], Table 1). The authors found nanofiltration more promising after neutralisation than on the alkaline rinse.
 - **Sludge:** aluminium hydroxide sludge from anodising rarely exceeds 25 % solids ([1], p. 143). Malvé dries it with engine heat and sends it to the cement industry ([2], pp. 7–8).
+
+### Wastewater recovery
+
+| Plant | What the permit says | Page |
+| --- | --- | --- |
+| Malvé | 10 m³/h of treated wastewater is recirculated | [2], p. 10 |
+| Malvé | Part of the wastewater is reused after reverse osmosis | [2], pp. 12, 17 and 21 |
+| Malvé | Reverse osmosis replaces the demineralisation unit, which saves HCl and NaOH | [2], pp. 9–10 |
+| Malvé | Rainwater is used for rinsing: 3 m³/h when available, 4,000 m³/a | [2], p. 4 |
+| Protec | Rinse water is recycled by a system with activated carbon and anion and cation exchangers | [3], pp. 1, 2 and 6 |
+| Protec | Rinse bath 4 on line G8, after anodising, takes 4 m³/h of recovered effluent and 4 m³/h of mains water | [3], p. 9 |
+
+- **Malvé's reverse osmosis has two descriptions:** wastewater reuse and demineralised water supply. One unit may do both. Its feed, yield and concentrate outlet are **OPEN**, as is whether the 10 m³/h passes through it.
+- **Recovery rate: OPEN for both plants.** At Malvé, 10 m³/h compares with a permitted discharge of at most 50 m³/h ([2], p. 10). That would be 10 / 60 = 17 % (*calculated*), but a flow in use and a limit do not form a matched pair.
+  At Protec, half the feed of one rinse bath is recovered water. That is not a rate for the plant.
+- **Ion exchange and BAT:** the BREF says a closed rinse-water cycle with ion exchange is *not* BAT for anodising, because regeneration needs about as many chemicals as it removes ([1], p. 415).
+  Protec still uses ion exchange, but in a partly open loop: the system has its own discharge point, and mains water is added ([3], pp. 1 and 9). So the BREF statement does not rule out partial reuse. The regeneration chemicals at Protec are **OPEN**.
+- **Salt limits reuse.** Neutralising and settling remove aluminium but leave most of the sulfate and sodium. The balance below shows the effect.
 
 ## Balance for 1,000 m²
 
@@ -157,20 +179,38 @@ Etching supplies 65 / 81.6 = 80 % of the aluminium in waste treatment. The BREF 
 | HNO₃ make-up, drag-out only | 0.2 L/m² × 125 g/L | 25.0 |
 | NaOH make-up, etch drag-out only | 0.2 L/m² × 60 g/L total NaOH ([5]) | 12.0 |
 
-- **Free acid lost in the reject:** the unit takes out half the aluminium per pass and loses 10 % of the free acid (both **ASSUMED**). That needs 12.65 / (10 × 0.5) = 2.53 m³ of bath, × 190 × 10 % = 48.1 kg.
+- **Free acid lost in the reject:** the unit takes out half the aluminium per pass and loses 10 % of the free acid (both **ASSUMED**; the BREF gives a depletion rate of 40–60 % for retardation in general, [1], p. 309). That needs 12.65 / (10 × 0.5) = 2.53 m³ of bath, × 190 × 10 % = 48.1 kg.
 - **Check:** the reject is 117.0 / 171.7 = 68 % of the acid used, inside the 35–70 % of the BREF. The BREF does not define its basis in detail. Bound acid alone is 69 kg and cannot be recovered this way.
 - **Without retardation,** discharging the same 12.65 kg Al at 17.5 g/L takes 0.72 m³ of bath and 206 kg of acid. At 10 g/L it takes 309 kg.
 - **Caustic without recovery:** at least 65 × 1.482 = 96 kg of NaOH, one mole per mole of aluminium.
-- **Patent etch bath:** it also uses about 0.2 g of sodium nitrate per g of aluminium ([5]), here 13 kg. This is not in the table.
+- **Nitrate instead of caustic:** in the patent etch, about 0.2 g of sodium nitrate per g of aluminium is the basic make-up ([5]), here 13 kg. It frees caustic in the crystalliser and roughly balances the drag-out.
+  So the 13 kg of nitrate and the 12 kg of NaOH are alternatives, not a sum.
 
-**Neutralisation.** The acid streams hold 165.9 kg H₂SO₄ and 25 kg HNO₃, or 3.78 kmol of acid equivalents. The dragged caustic covers 0.30. The other 3.48 kmol needs 139 kg of NaOH, or 129 kg of Ca(OH)₂.
+### Neutralisation
 
-- Without etch recovery, the 60 kg of aluminium now crystallised would arrive as aluminate with at least 2.22 kmol of base. That would cover about 64 % of the need.
-- So the caustic saving must be judged together with the acid demand. The BREF also credits etch recovery with lower neutralisation cost ([1], p. 313). That fits a line whose waste is alkaline overall, not one with this much spent acid.
-- With NaOH, the effluent carries 162.5 kg of sulfate. In 39.7 m³ that is about 4,100 mg/L. Malvé's permit allows 1,600 mg/L ([2], p. 24). Meeting it by water alone would take about 102 m³.
-- With lime, up to 291 kg of gypsum (CaSO₄·2H₂O) could form, before its solubility is counted. That is more than the hydroxide in the sludge.
+The acid streams hold 165.9 kg H₂SO₄ and 25 kg HNO₃, or 3.78 kmol of acid equivalents. In the reference case the dragged caustic covers 0.30. The other 3.48 kmol needs 139 kg of NaOH, or 129 kg of Ca(OH)₂.
+
+**Malvé points the other way.** It neutralises with CO₂, and earlier used HCl ([2], pp. 9, 10 and 16). Both are acids, so its mixed waste appears to be alkaline, although it has acid retardation.
+No etch crystalliser was found in its permit. The table shows how far that explains the difference:
+
+| Case (*calculated*, per 1,000 m²) | Acid, kmol | Base from etch, kmol | Net |
+| --- | ---: | ---: | --- |
+| Reference, with crystalliser | 3.78 | 0.30 | 3.48 acidic |
+| No crystalliser, NaOH at the minimum of 1 mol per mol Al (96 kg) | 3.78 | 2.41 | 1.37 acidic |
+| No crystalliser, NaOH at the ratio of the patent bath, 60 / 25 = 2.4 kg per kg Al ([5]) (156 kg) | 3.78 | 3.90 | 0.12 alkaline |
+| As above, with 1.0 A/dm² (see Sensitivity) | 2.46 | 3.90 | 1.44 alkaline |
+
+- **Partial explanation:** without a crystalliser, all etched aluminium leaves as aluminate, with free caustic. The waste turns alkaline above about 151 kg of NaOH per 1,000 m², or 2.3 kg per kg of etched aluminium.
+- **Other possible causes:** the reference may overstate the acid lost in the reject or the nitric acid drag-out. It may understate etch drag-out, and it leaves out the alkaline degreaser. Malvé's own caustic and acid use per m² is **OPEN**, so the cause there is not proven.
+- **Conclusion, qualified:** the need for 139 kg of NaOH holds only for the reference case with etch recovery. It is not a general result. Without etch recovery the line can be near neutral or alkaline.
+- **Coupling:** etch recovery removes alkalinity that can neutralise acid. The BREF credits it with lower neutralisation cost ([1], p. 313), which fits a line with alkaline waste. In a line with acidic waste the effect reverses.
+- **Sulfate:** if NaOH neutralises the acid, the effluent carries 162.5 kg of sulfate, about 4,100 mg/L in 39.7 m³. Malvé's permit allows 1,600 mg/L ([2], p. 24). Meeting it by water alone would take about 102 m³.
+  This also suggests that Malvé loses less acid or uses more water per m² than the reference case.
+- **Lime:** up to 291 kg of gypsum (CaSO₄·2H₂O) could form, before its solubility is counted. That is more than the hydroxide in the sludge.
 
 ### Water
+
+**This balance is once-through:** no treated water is returned. The recovery rate is **OPEN**.
 
 | Item (*calculated*) | kg |
 | --- | ---: |
@@ -184,6 +224,17 @@ Etching supplies 65 / 81.6 = 80 % of the aluminium in waste treatment. The BREF 
 
 The residual is found by difference and is not a measured discharge. It includes evaporation from hot baths, which is **OPEN**. Bath make-up, retardation water and sealing water are also **OPEN** and not counted.
 At Malvé's 11.8 L/m² per stage, five stages would use 59 m³.
+
+**Reuse cases.** Returned water replaces fresh rinse water. The rinse demand of 40 m³ and the sulfate load of the reference case stay the same.
+
+| Share of rinse water recovered | Fresh water, m³ | Residual, m³ | Sulfate in residual, mg/L |
+| --- | ---: | ---: | ---: |
+| 0 (reference) | 40.0 | 39.7 | 4,100 |
+| 17 % (**ASSUMED**, from the Malvé flow and limit above) | 33.3 | 33.0 | 4,900 |
+| 50 % (**ASSUMED**, share in Protec's rinse bath 4 applied to the whole line) | 20.0 | 19.7 | 8,300 |
+
+Residual = fresh water − 0.32 m³ (the net losses in the table above). Regeneration chemicals and any separate concentrate outlet are not counted.
+Reuse saves water but not sulfate. It raises the concentration, so a concentration limit can cap the recovery rate unless salt is removed.
 
 ### Hydrogen
 
@@ -201,7 +252,7 @@ Etching and cleaning release 7.5 kg and the anodising cathodes 3.9 kg, together 
 | **Sum** | | **2.98** |
 
 - Pumps, air, extraction, hoists, recovery units and effluent treatment are **OPEN**.
-- Heat for degreasing, etching and sealing is **OPEN**. It may be large: the BREF gives surface losses of 41–46 kW per m² of open bath at 90 °C ([1], Table 3.1, p. 148). Protec therefore covers its 98 °C sealing baths ([3], pp. 9–10).
+- Heat for degreasing, etching and sealing is **OPEN**. It may be large: the BREF gives surface losses of 41–46 kW per m² of open bath at 90 °C ([1], Table 3.1, p. 148). Protec therefore fits sliding covers to its 98 °C sealing baths ([3], pp. 9–10).
 - Recovering heat from sealing baths is BAT ([1], p. 415).
 - Malvé's stated total energy at maximum output is 0.083 PJ/a ([2], p. 8). Over 12,000 t/a that is 6.9 GJ per tonne of profile. Without the area per tonne it cannot check the figure above.
 
@@ -238,7 +289,7 @@ No library file was changed.
 **Not assessed.** What the sources show:
 
 - **Corrosive baths and mist.** US workplace limits are 1 mg/m³ for sulfuric acid, 2 mg/m³ for sodium hydroxide and 2 ppm for nitric acid ([11]). Malvé scrubs the air extracted from its baths ([2], p. 8).
-- **Hydrogen** forms at the etch and the cathodes. Protec extracts it ([3], p. 13). Ventilation needs are **OPEN**.
+- **Hydrogen** forms at the etch and the cathodes. Protec extracts it at the anodising baths ([3], p. 13). Ventilation needs are **OPEN**.
 - **Nickel** enters with cold sealing or some colouring baths. The selected route uses neither. The BREF flow scheme does list nickel salts at the sealing step ([1], p. 63), so the sealing additive must be checked.
 - **PFOS** was a concern in mist suppressants; PFOS-free surfactants are BAT ([1], pp. 64 and 415).
 - **Cyanide and hexavalent chromium** are not part of the selected route.
@@ -251,16 +302,18 @@ No library file was changed.
 2. Film mass and charge at 20 µm on 6060 or 6063 alloy.
 3. Surface area per tonne of profile, and area anodised per year at a named plant.
 4. Evaporation and heat loss of the hot baths.
-5. Performance of a retardation unit on this bath: free acid lost, aluminium removed, water used.
-6. Whether present-day matt etches allow crystallisation, and the purity of the crystals.
-7. Metal lost in desmutting, and nitrogen in the effluent.
-8. How a plant with etch recovery meets its sulfate limit.
-9. European thickness classes and sealing tests.
+5. Water recovery rate at a named plant: flows, salt removal, regeneration chemicals and concentrate outlet.
+6. Whether mixed waste is acidic or alkaline at a plant with etch recovery, and caustic and acid use per m² at Malvé.
+7. Performance of a retardation unit on this bath: free acid lost, aluminium removed, water used.
+8. Whether present-day matt etches allow crystallisation, and the purity of the crystals.
+9. Metal lost in desmutting, and nitrogen in the effluent.
+10. How a plant with etch recovery meets its sulfate limit.
+11. European thickness classes and sealing tests.
 
 ## Priority recommendation
 
 **Keep P2.** The route is commercial, fills a gap named in the open data, and joins electrochemistry, crystallisation, acid recovery and water reuse in one flowsheet.
-Start with a small open activity per m² that adds to `aluminium-extrusion`, once points 1 to 3 are closed. A process folder is worthwhile if point 5 also gets plant data,
+Start with a small open activity per m² that adds to `aluminium-extrusion`, once points 1 to 3 are closed. A process folder is worthwhile if points 5 to 7 also get plant data,
 because the coupled acid and caustic loops are the engineering question.
 
 ## Source register
@@ -270,8 +323,8 @@ Read on 2026-12-29 and 2026-12-30. All facts are restated in our own form.
 | No. | Source | Used for | Reuse terms |
 | ---: | --- | --- | --- |
 | 1 | European Commission, [Reference Document on Best Available Techniques for the Surface Treatment of Metals and Plastics](https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/stm_bref_0806.pdf), August 2006 (printed page numbers) | Conditions, losses, water, recovery, BAT | Commission reuse policy, Decision 2011/833/EU, with acknowledgement |
-| 2 | Provincie Antwerpen, [permit decision MLAV1/1000000194, NV Malve, Hoogstraten](https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=c447054f-fb1b-40b4-be1e-3e9e0b77b463), 30 September 2010 (in Dutch) | Deployment, water, energy, treatment | Official act of a public authority, no copyright under the Belgian Code of Economic Law, art. XI.172 § 2 |
-| 3 | Provincie Limburg, [permit decision V2016N010696, PROTEC nv, Overpelt](https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=636138ca-ad2a-4b82-917c-0b568c3f12fc), 15 March 2017 (in Dutch) | Deployment, baths, treatment | As [2] |
+| 2 | Provincie Antwerpen, [permit decision MLAV1/1000000194, NV Malve, Hoogstraten](https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=c447054f-fb1b-40b4-be1e-3e9e0b77b463), 30 September 2010 (in Dutch) | Deployment, water, reuse, energy, treatment | Official act of a public authority, no copyright under the Belgian Code of Economic Law, art. XI.172 § 2 |
+| 3 | Provincie Limburg, [permit decision V2016N010696, PROTEC nv, Overpelt](https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=636138ca-ad2a-4b82-917c-0b568c3f12fc), 15 March 2017 (in Dutch) | Deployment, baths, treatment, reuse | As [2] |
 | 4 | US Department of Defense, [UFGS 08 51 13, Aluminum Windows](https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2008%2051%2013.pdf), May 2019 | Film specification | US government work |
 | 5 | Hunter, R. F. and Hohn, P., [US 5,091,046](https://patents.google.com/patent/US5091046A/en), Caustic etching of aluminum with matte finish and low waste capability, Eco-Tec, 25 February 1992 | Etch bath, regeneration flow | US patent text, typically not under copyright (USPTO terms) |
 | 6 | Lerner, M. M., [US 5,620,582](https://patents.google.com/patent/US5620582A/en), Energy-saving process for architectural anodizing, 15 April 1997 | Time, current density, voltage, chiller ratio | As [5] |
