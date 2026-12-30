@@ -7,8 +7,9 @@
 starting from refined rhodium metal.** The library's consumer is `oxo-butanols-1`.
 
 - **One tonne of solution** takes 0.278 kg of rhodium and 78.2 kg of TPP. The rest is butyraldehyde and a heavy ester solvent.
-- **The library probably counts far too little rhodium for this route.** One patent adds 0.5–3 g of fresh rhodium per tonne of propylene (1).
-  `oxo-butanols-1` counts the equivalent of 0.0016 g. The gap is a factor of about 300 to 1,800, with limits explained [below](#make-up-rate).
+- **Rhodium make-up is a sensitivity case, not a correction.** One patent adds 0.5–3 g of fresh rhodium per tonne of propylene (1). Applied to
+  `oxo-butanols-1`, that is 33–199 kg/a of fresh metal added, read here as gross replenishment (*calculated*). The entry counts 0.109 kg/a as metal *lost*. The two figures measure different things under
+  different operating conditions, so the comparison does **not** show that the entry is too low. The net loss is **OPEN** ([details](#make-up-rate)).
 - **Largest gaps:** the ligand make-up rate, plant energy, and proof that the finished solution is sold as such.
 
 This is an unreviewed discovery brief, not a design. Maturity is **not assessed** and no process ID is reserved.
@@ -54,13 +55,25 @@ puts industrial practice at 10–12% TPP (5, background). The reference case is 
 
 ## Boundary
 
-- **Inside:** dissolving rhodium in hydrochloric acid and chlorine; precursor synthesis, filtration, washing and drying; ethanol recovery;
-  dissolving precursor and TPP in the solvent; filtration; packing.
-- **Entering:** refined rhodium, chlorine, hydrochloric acid, TPP, ethanol, potassium hydroxide, carbon monoxide, butyraldehyde, solvent, nitrogen, water, utilities.
-- **Leaving:** catalyst solution; mother liquor with potassium chloride, excess alkali, TPP and its oxide; wash water; vent gas with carbon monoxide.
-- **Outside:** mining and refining of platinum group metals; making TPP; **the consuming plant's reactor loop**; reclaiming rhodium from spent solution.
+| Stage or stream | Position | Treatment here |
+| --- | --- | --- |
+| Precursor salt: rhodium dissolved in hydrochloric acid and chlorine | **Inside** | Stoichiometric chlorine only; excess **OPEN** |
+| Complexation with TPP and carbon monoxide; filtration, washing, drying | **Inside** | [Balance 1](#balance-1-precursor) |
+| Ethanol recovery | **Inside** | Recovery and energy **OPEN** |
+| Ligand addition: TPP dissolved with the precursor in aldehyde and ester | **Inside** | [Balance 2](#balance-2-solution) |
+| Make-up blending, final filtration, packing under nitrogen | **Inside** | Losses **ASSUMED** zero |
+| Refined rhodium, TPP, butyraldehyde, ester solvent | Entering, purchased | Quantified below |
+| Potassium hydroxide, ethanol, chlorine | Entering, purchased | Quantified below; ethanol before any recycle |
+| Hydrochloric acid, carbon monoxide, nitrogen, wash water, utilities | Entering, purchased | Mostly **OPEN** |
+| Catalyst solution | Leaving, **product** | 1,000 kg |
+| Mother liquor: potassium chloride, excess alkali, TPP and its oxide, traces of rhodium | Leaving, waste | Rhodium **ASSUMED** sent to a reclaimer |
+| Wash water; vent gas with carbon monoxide | Leaving, waste | Treatment **OPEN** |
+| Mining and refining of platinum group metals | **Outside** | Brief #1141 |
+| Ligand synthesis | **Outside** | Brief #1656 |
+| The consuming plant's reactor loop | **Outside** | `oxo-butanols-1` |
+| Reclaiming rhodium from spent solution | **Outside** | No owner |
 
-Rhodium enters as new metal. Rhodium that comes back from a reclaimer is a separate input and must not be credited twice.
+There is no co-product. Rhodium enters as new metal. Rhodium that comes back from a reclaimer is a separate input and must not be credited twice.
 
 ## Precursor routes
 
@@ -125,24 +138,27 @@ priority is the rhodium quantity, not plant energy**.
 
 ## Make-up rate
 
-**One open source gives a rate for propylene.** It adds 0.5–3 ppm of fresh rhodium, based on propylene fed, and 0.5–1 ppm more if the
+This section is a **sensitivity calculation**. It does not estimate the net metal loss of `oxo-butanols-1`.
+
+**One open source gives a fresh-rhodium rate for propylene.** We treat it as gross replenishment (**ASSUMED**; see limit 2). It adds 0.5–3 ppm of fresh rhodium, based on propylene fed, and 0.5–1 ppm more if the
 recycled catalyst is not filtered (1, ¶0047–0048). The catalyst is rhodium with TPP in heavy aldehyde products.
 
 Applied to `oxo-butanols-1`, which feeds 8,290.5 kg/h of propylene and makes 13,650.8 kg/h of crude aldehyde for 8,000 h/a (*calculated*):
 
-| Case | Rhodium, g per t aldehyde | Rhodium, kg/a | CO2 of the rhodium, kg per t aldehyde |
+| Case, and what it measures | Rhodium, g per t aldehyde | Rhodium, kg/a | CO2 if none is recovered, kg per t aldehyde |
 | --- | ---: | ---: | ---: |
-| Counted in the entry today | 0.001 | 0.109 | 0.035 |
-| Patent, low: 0.5 ppm | 0.30 | 33 | 11 |
-| Patent, high: 3 ppm | 1.8 | 199 | 64 |
+| Entry today: metal lost, assumed bound | 0.001 | 0.109 | 0.035 |
+| Sensitivity, low: 0.5 ppm fresh rhodium added | 0.30 | 33 | 11 |
+| Sensitivity, high: 3 ppm fresh rhodium added | 1.8 | 199 | 64 |
 
-**An independent check gives the same order.** In (3, Example 3) output fell from 384 to 145 mol/h in about 1,700 h. With a straight-line decline
-(**ASSUMED**), the charge made 32 t of aldehyde. Discarding it then would use 1.5 g of rhodium per tonne.
+**A second gross figure has the same order.** In (3, Example 3) output fell from 384 to 145 mol/h in about 1,700 h. With a straight-line decline
+(**ASSUMED**), the charge made 32 t of aldehyde. Discarding it then would use 1.5 g of rhodium per tonne. This too is metal charged, not metal lost: a spent charge can be reclaimed.
 
-**Why the entry is low.** Its bound of 1 ppb comes from a secondary source about the *aqueous* process, and its files say that carrying it over is an assumption.
-It describes metal lost with the product. It does not cover fresh metal added because the catalyst loses activity.
+**Why the figures cannot be compared directly.** The entry's bound of 1 ppb describes metal lost. It comes from a secondary source about the *aqueous* process, and the
+entry's files mark its transfer to this route as an assumption. The patent rate also covers fresh metal added because the catalyst loses activity, and metal that leaves
+for recovery. Net loss is what remains after recovered metal is returned, and no source read here gives it. **The entry's value is therefore neither confirmed nor refuted.**
 
-**Four limits before anyone uses the patent rate:**
+**Four limits on the sensitivity case:**
 
 1. **Different conditions.** The patent ran at 132 °C and 5 MPa with liquid recycle. `oxo-butanols-1` runs at 95 °C and 1.8 MPa and takes the aldehyde off as vapour. Milder operation
    probably needs less rhodium.
@@ -179,7 +195,8 @@ oxidised 11–23% of the TPP (4, Examples I–IV). **Use 0.1–1 kg per tonne on
 | [#960 catalyst regeneration](960-spent-catalyst-regeneration.md) | Burns coke off solid catalysts. **Not** usable for a dissolved complex | None |
 | [#1495 catalyst reclamation](1495-spent-hydroprocessing-catalyst-reclamation.md) | Recovers Mo, V, Ni and Co from solids. **Not** a proxy for rhodium recovery | Rhodium reclamation from spent solution has no owner |
 
-**Suggested follow-up, not done here:** review `rhodium-loss` in `oxo-butanols-1` with 0.5–3 ppm on propylene as a sensitivity case.
+**Suggested follow-up, not done here:** run 0.5–3 ppm of fresh rhodium on propylene as a sensitivity case beside `rhodium-loss` in `oxo-butanols-1`.
+Keep the baseline until a net loss for low-pressure operation is sourced.
 
 ## Hazards
 
@@ -196,7 +213,7 @@ oxidised 11–23% of the TPP (4, Examples I–IV). **Use 0.1–1 kg per tonne on
 4. What purity limits apply to chloride, iron and TPP oxide?
 5. How much rhodium does a reclaimer return, and who carries its burden?
 
-**Next step:** settle question 2 before building a process. If the low-pressure rate is far below the patent's, this product matters little and can stay a small
+**Next step:** settle question 2 before building a process. If the net low-pressure rate is far below the patent's gross rate, this product matters little and can stay a small
 linked activity.
 
 ## Calculation
@@ -217,7 +234,7 @@ print(rh * 35100, 0.275 * 5800 / 31.1035 * 1000)      # kg CO2, USD
 c3, ald = 8290.5, 13650.8                             # kg/h, streams S1 and S10
 for ppm in (0.5, 3, 10):                              # Rh on propylene
     g = ppm * c3 / ald                                # g Rh per t aldehyde
-    print(ppm, g, ppm * 1e-6 * c3 * 8000, ppm * 1e-6 * c3 * 8000 / 0.1092, g * 35.1, g * 80 * TPP / RH / 1000)
+    print(ppm, g, ppm * 1e-6 * c3 * 8000, g * 35.1, g * 80 * TPP / RH / 1000)
 # charge discarded after the decline in source 3, example 3
 t = (384 + 145) / 2 * 1700 * ALD / 1e6                # t aldehyde
 print(t, 228 * RH / 492.32 / t, 13.6 / t)
