@@ -9,8 +9,8 @@ Unreviewed brief. No process ID reserved; calculation maturity unassessed.
 
 Three results shape the model:
 
-- **The site used 6.06 MWh of electricity per tonne of nickel** over 2016–2023. The nickel cells explain 2.78 MWh of it (*calculated*).
-- **Chlorine is a loop, not a purchase.** The anodes release 1.21 t per tonne of nickel, and the leach takes it back.
+- **The site used 6.06 MWh of electricity per tonne of nickel** over 2016–2023. That includes precious-metal refining, which this brief leaves outside its boundary. The nickel cells explain 2.78 MWh of it (*calculated*).
+- **Chlorine can be recycled, but we cannot show that the loop closes.** The anodes release 1.21 t per tonne of nickel (*calculated* from stoichiometry), and the proposed flowsheet returns it to the leach. How much the plant recovers and how much it buys are **OPEN**.
 - **Most of the site's CO₂ is not from its reported fuels.** We think it comes from carbonate reagent. That needs confirming.
 
 **ASSUMED** marks our own choices, *calculated* marks results of the script on this page, and **OPEN** marks what we could not source. Numbers in brackets point to the [source register](#source-register).
@@ -60,9 +60,25 @@ An alloy tonne holds other metals too, so a dataset "per tonne of nickel alloy" 
 - **Functional unit:** 1 t of cathode. The register does not state a purity, so the balance treats its nickel tonnes as pure nickel (**ASSUMED**).
 - **Per tonne contained:** at the 99.8% limit, 1 t of contained nickel is 1.002 t of cathode. The two bases differ by 0.2% at most.
 
-**Inside the boundary:** matte grinding, leaching, copper cementation, solution purification, cobalt separation, nickel, copper and cobalt electrowinning, roasting of the copper residue, the acid plant, chlorine handling and effluent treatment.
+### Boundary
 
-**Outside:** mining, smelting, matte freight, sludge disposal and precious-metal refining. The precious-metal residue leaves as a flow. The register's power figure covers the whole site, so it includes the precious-metal work.
+The gate runs from matte received to cathode before packing. The register gives one electricity figure for the whole facility and no split [1a]. The electricity column is therefore our reading of which work on site it covers.
+
+| Step or flow | Inside the proposed boundary? | In the site electricity (6.06 MWh/t Ni)? | In the site balance? |
+| --- | --- | --- | --- |
+| Matte grinding, leaching, copper cementation, solution purification | Yes | Yes | Metals and sulfur yes; reagents **OPEN** |
+| Nickel electrowinning | Yes | Yes | Yes |
+| Cobalt separation and electrowinning | Yes | Yes | Cobalt product yes; reagents **OPEN** |
+| Residue roasting, copper leaching and electrowinning | Yes | Yes | Yes |
+| Acid plant | Yes | Yes | Yes |
+| Chlorine handling, hydrogen chloride burners | Yes | Yes | No. Circulation is listed under reagents; make-up is **OPEN** |
+| Effluent treatment | Yes | Yes | Sulfate to sea only |
+| **Precious-metal residue** | **Leaves as an outflow** at the boundary | Not applicable | **No. Mass and assay OPEN** |
+| **Precious-metal refining** | **No, excluded** | **Yes, included.** The permit covers it on this site [1b, section 1 and Table 1]. Its share is **OPEN** | No |
+| Sludge disposal | No. Sludge leaves as waste | **OPEN** | Dry iron hydroxide only |
+| Mining, smelting, matte freight | No | No | No |
+
+So the electricity figure is wider than the proposed boundary, and the balance is narrower. Do not subtract a guessed share for precious metals: the split must come from the operator.
 
 ## Flowsheet
 
@@ -72,7 +88,7 @@ An alloy tonne holds other metals too, so a dataset "per tonne of nickel alloy" 
 4. **Cement copper** by adding fresh matte at 70 °C for 1.5 h [2, col. 6, l. 7–12]. Dissolved copper returns to the solids as sulfide.
 5. **Filter.** Solution goes to nickel. Residue goes to copper and precious metals.
 6. **Purify** the solution. Iron(II) is oxidised and drops out of a solution with more than 200 g/L Ni. Gypsum then drops out on cooling to 30 °C [7, pp. 3–4]. The permit also lists cobalt extraction with an organic diluent, and an electrolyte-purification section [1b, Table 5]. Reagents are **OPEN**.
-7. **Electrowin nickel** in bagged-anode cells and return the chlorine to step 2.
+7. **Electrowin nickel** in bagged-anode cells and return the recovered chlorine to step 2. This return is our design choice (**ASSUMED**). The cell patent says that chlorine stripped from the anolyte can be used to make fresh metal chloride [3, col. 10, l. 10–12].
 8. **Roast** the residue, make acid from the gas, and recover copper by leaching and electrowinning.
 
 The permit confirms the roaster with acid plant, a precious-metal slag furnace, a hydrogen sulfide generator and two hydrogen chloride burners [1b, Tables 1 and 5]. It does not describe how the streams connect. The place of cobalt extraction in step 6, and the order of steps 7 and 8, are **ASSUMED**.
@@ -106,9 +122,9 @@ All values come from the regulator's register, which publishes what the operator
 
 ## Balance per tonne of nickel
 
-### Site balance
+### Partial site balance
 
-The balance starts from outputs, because the register reports no feed. It uses the eight-year totals.
+This is a partial balance: it leaves out the precious-metal residue and the other flows named below the table. It starts from outputs, because the register reports no feed. It uses the eight-year totals.
 
 **ASSUMED:**
 
@@ -126,9 +142,12 @@ The balance starts from outputs, because the register reports no feed. It uses t
 | | | Sulfate to sea, as SO₄ | 196.8 |
 | | | Iron hydroxide, dry | 62.7 |
 | | | Unrecovered Ni, Cu and Co | 13.0 |
-| **Total** | **2,629.2** | **Total** | **2,629.2** |
+| | | **Precious-metal residue** | **OPEN**, not in total |
+| **Total of listed values** | **2,629.2** | **Total of listed values** | **2,629.2** |
 
-**Residual: 0.0 kg. This closes by construction** and proves only the arithmetic. The matte is what the outputs require. Precious metals, minor elements, reagents and the cations that balance the sulfate are missing.
+**Residual: 0.0 kg. This closes by construction** and proves only the arithmetic. The matte is what the listed outputs require. Minor elements, reagents and the cations that balance the sulfate are missing.
+
+**The precious-metal residue is a real outflow that we cannot quantify.** The register gives no mass, assay or precious-metal output [1a]. The zero residual says nothing about it, and the matching precious metals are missing from the matte as well.
 
 **Nickel alone:** 1,010.1 kg in, 1,000.0 kg as cathode and 10.1 kg unrecovered. Reported nickel losses are tiny: 4.4 g to air and 7.4 g to water per tonne in 2023 (*calculated* from [1a]). Nickel in sludge is **OPEN**, so the 99% is not checked.
 
@@ -167,19 +186,27 @@ In = feed solution and matte; out = product solution and residue. All values are
 
 - **Extraction:** 70% of the matte nickel dissolves. The rest stays in a residue with 15% Ni.
 - **With the pressure step,** the residue falls to 5.0% Ni at 54.1% Cu [2, Table 4]. If all matte copper stays in the residue, that is about 92% extraction.
-- **Chloride pick-up:** 1.13 t per tonne of nickel dissolved.
+- **Net rise in dissolved chloride:** 1.13 t per tonne of nickel dissolved. This is chloride in the product solution minus chloride in the feed solution. It is not a measurement of chlorine gas used.
 
 ## Chlorine, acid and alkali
 
 | Reagent | Per t Ni | Status |
 | --- | --- | --- |
-| Chlorine circulating | 1,208 kg | *Calculated* from NiCl₂ → Ni + Cl₂. Supply and demand agree within 7%: the leach example takes up 1,130 kg |
-| Chlorine make-up | – | **OPEN**. The loop loses chloride with sludge, effluent and product solution. Only 5 g/t leaves as gas (2023, *calculated* from [1a]) |
-| Hydrochloric acid | – | **OPEN**. Two hydrogen chloride burners are on site [1b, Table 5]. This suggests acid made there from chlorine |
+| Chlorine released at the anodes | 1,208 kg | *Calculated* from NiCl₂ → Ni + Cl₂. This is the stoichiometric release at the anodes, not a measured flow |
+| Chlorine make-up | – | **OPEN**. We found no figure for purchases, for chlorine recovered or for chloride lost with sludge and effluent. The reported 5 g/t emission to air (2023, *calculated* from [1a]) covers one loss only |
+| Hydrochloric acid | – | **OPEN**. Two hydrogen chloride burners are on site [1b, Table 5]. This suggests acid made there from chlorine (**our inference**), which would draw on the same chlorine |
 | Sulfuric acid | 1,074 kg made | Net of any own use: **OPEN** |
 | Alkali | 395 kg as Na₂CO₃, or 373 kg as CaCO₃ (illustration) | **ASSUMED** from CO₂, see below |
 | Boric acid, hydrogen sulfide, ammonia, extractant | – | **OPEN**. The older cell feed held 15 g/L H₃BO₃ [3, col. 10, l. 57–59] |
 | Water, steam | – | **OPEN** |
+
+**What the leach example does and does not show.** Its dissolved chloride rises by 1,130 kg per tonne of nickel dissolved (*calculated* from [2, Table 3]). That is close to the 1,208 kg released at the anodes, so recycling is plausible in size. It proves no more than that:
+
+- The table gives no flow of chlorine gas. The rise is a difference between two solutions, so it cannot separate chlorine absorbed from any other chloride added.
+- Gas that passes through unabsorbed, and chloride that leaves in the residue, do not appear in it.
+- The feed solution carries dissolved copper, and the matte differs from the site's.
+
+It is thus no independent check on chlorine use, on recovery or on loop closure, and **it is no evidence that the plant buys no chlorine**. A model must carry a make-up line until plant data settle it.
 
 **A clue to the alkali.** The site reports 13–16 kt of CO₂ a year more than its light oil and propane can give (*calculated* from [1a], with 3.17 t CO₂ per tonne of oil **ASSUMED**). This stays steady while oil use varies 37-fold. Reported diesel and petroleum coke add below 0.4 kt. The likeliest source is a carbonate reagent that meets acid (**our inference**).
 
@@ -216,7 +243,7 @@ Energy = 2 F × 3 V / (3,600 × 58.6934 × 0.985) = **2,782 kWh/t Ni**, as direc
 | **Not explained** | **2,705** | Rectifier losses, steam, roasting, pumps, extraction, precious metals. Split **OPEN** |
 | **Site total** | **6,059** | Register, 2016–2023 |
 
-**Do not assign all 6.06 MWh to nickel.** Copper, cobalt, acid and precious metals share it. Equally, 2.78 MWh is too low for the refinery, because it leaves out every auxiliary.
+**Do not assign all 6.06 MWh to nickel.** Copper, cobalt, acid and precious metals share it. Precious-metal refining lies outside the [proposed boundary](#boundary), but its power is inside this figure and inside the unexplained 2,705 kWh. No split is published. Equally, 2.78 MWh is too low for the refinery, because it leaves out every auxiliary.
 
 ### Operating hours
 
@@ -233,7 +260,7 @@ Both rows use 2023 output and power. The plant's actual hours and cell count are
 
 1. **Subdivide first.** Nickel cells serve nickel only. Copper cells, cobalt cells and the acid plant serve their own products. Grinding, leaching and filtration are shared.
 2. **Then apply the [system model](../system-model.md#2-multi-functionality).** It picks mass or economic allocation from the price ratio per kg. Acid is the largest co-product by mass and sells at a far lower price than nickel (our judgement), so economic allocation is likely. An acid price and the precious-metal value are needed to decide.
-3. **Give no credit** for chlorine. It never leaves the loop.
+3. **Give no co-product credit** for chlorine returned to the leach. It is an internal flow. Purchased make-up carries its own burden.
 
 Nickel averaged an estimated 15,000 USD/t in 2025 [4].
 
@@ -252,7 +279,7 @@ Reported for 2023 [1a], divided by nickel output (*calculated*):
 
 Hazardous waste ranged from 206 to 399 kg/t over 2016–2023. The balance explains only 76 kg of dry solids: iron hydroxide and unrecovered metal. Most of the sludge sent to the site's rock caverns, about 90%, is the wet iron sludge of step 6. Gypsum sludge makes up 6–8%, and an arsenic-bearing iron sludge 2–3% [7, pp. 3–5]. Its water content probably fills much of the gap (**OPEN**). The operator has applied to extend the caverns [8].
 
-- **Chlorine.** Over a tonne circulates per tonne of nickel. The patent draws suction on every anode hood and keeps electrolyte flowing into the anode bags, to hold chlorine out of the cell room [3, cols. 5–6]. The model needs an inventory, a scrubber and a case for loss of suction.
+- **Chlorine.** The anodes release over a tonne per tonne of nickel (*calculated*). The patent draws suction on every anode hood and keeps electrolyte flowing into the anode bags, to hold chlorine out of the cell room [3, cols. 5–6]. The model needs an inventory, a scrubber and a case for loss of suction.
 - **Nickel compounds.** The operator reports past excess of lung and nasal cancer among highly exposed workers at this plant [9, p. 1]. Enclose grinding and control mist over the cells.
 - **Hydrogen sulfide, hydrogen chloride and hot pressurised acid** are also present [1b; 2]. **Not assessed** here.
 
@@ -264,7 +291,7 @@ Hazardous waste ranged from 206 to 399 kg/t over 2016–2023. The balance explai
 | Nickel product | `nickel` in `chemicals/chemicals.yaml` | Fits cathode. In `lci/mappings.yaml` it points to a Class 1 market; the open value is a global mix. Do not use either as a benchmark for this plant |
 | Copper, acid | `copper`, `sulfuric-acid` | `sulfuric-acid-1` burns sulfur, so roaster gas needs a variant |
 | Copper cells | `copper-sx-ew-1` | Reuse the cell method. Different leach |
-| Chlorine make-up | `chlor-alkali-1`, `chlorine` | Make-up only, never the circulating 1.21 t |
+| Chlorine make-up | `chlor-alkali-1`, `chlorine` | Purchased make-up only, amount **OPEN**. Do not enter the 1.21 t released at the anodes as a purchase, and do not enter zero |
 | Alkali | `sodium-carbonate`, `sodium-hydroxide` | After the reagent is confirmed |
 | Cobalt metal | No registry entry found | Coordinate with #776 |
 | Electricity | `power-generation-1` or a grid market | Norwegian grid for the reference site |
@@ -277,10 +304,12 @@ This brief adds no coverage entry, chemical or mapping.
 | --- | --- |
 | Current matte assay and tonnage | Replaces the back-calculated feed and the assumed recovery |
 | Alkali type and rate | Untracked reagent burden; tests the CO₂ inference |
-| Chlorine and hydrochloric acid make-up | The loop is not perfectly closed |
+| Chlorine fed to the leach, chlorine recovered, and purchases of chlorine and hydrochloric acid | Without them, loop closure is a design assumption |
 | Split of the 2.7 MWh of other power, and steam | Needed before subdivision |
 | Nickel in sludge | The only real test of recovery |
 | Cathode assay | Confirms the grade |
+| Precious-metal residue: mass and assay | Completes the partial balance |
+| Electricity used by precious-metal refining | Brings the site figure back to the proposed boundary |
 | Acid price and precious-metal output | Decide the allocation |
 | Current cell voltage and anode type | The cell data date from the 1970s |
 | One alloy grade with melt yield and energy | Starts the alloy entry |
@@ -335,7 +364,7 @@ for el, a, b, c, d in (("Ni", 70, 232, 39, 15), ("Cu", 20, 0.2, 33, 48.9), ("Co"
                        ("Fe", 1, 9.8, 2.5, 1.66), ("S", 19*S/SO4, 26*S/SO4, 23, 29.6)):
     i, o = 25*a + 105.40*c, 20*b + 81.25*d; print(el, round(i), round(o), f"{100*(o - i)/i:+.1f}%")
 nid = 20*232 - 25*70
-print("dissolved", nid/4110.6, "Cl per Ni", (20*282 - 25*95)/nid, "with autoclave", 1 - (5.0/54.1)/(39/33))
+print("dissolved", nid/4110.6, "net rise in dissolved chloride per Ni", (20*282 - 25*95)/nid, "with autoclave", 1 - (5.0/54.1)/(39/33))
 
 ew = lambda V, ce, M: 1000*2*F/3600*V/ce/M             # kWh/t of a divalent metal
 cells = [ew(3, 0.985, Ni), cu/1000*1834, co/1000*ew(3.2, 0.93, Co)]
@@ -358,7 +387,7 @@ Read on 2026-12-30. Facts are restated in our own words; no table, figure or tex
 | 1a | Norwegian Environment Agency, [Norske utslipp: Glencore Nikkelverk](https://www.norskeutslipp.no/no/Diverse/Virksomhet/?CompanyID=5652), in Norwegian | Tabs for energy (electric power, light fuel oil, propane, diesel, petroleum coke), production, waste (hazardous) and emissions; 2016–2023. This page reports nothing for 2024 and 2025, which the agency publishes elsewhere | The agency's [record for industrial emissions](https://geonorge.no/geonetworktest/srv/api/records/8f42b9c5-eaf2-4e6d-997f-5558cc4a5632) names the open [NLOD licence](https://data.norge.no/nlod/en/1.0). We found no separate terms for the energy and production tabs. Contains data under NLOD distributed by the Norwegian Environment Agency |
 | 1b | Same agency, [Permit 2003.0271.T](https://www.norskeutslipp.no/WebHandlers/PDFDocumentHandler.ashx?documentID=957243&documentType=T&companyID=5652&aar=0&epslanguage=no), as amended 3 November 2026 | Section 1 (p. 5), Table 1 (p. 7), Table 5 (pp. 9–11) | Official decision; facts only |
 | 2 | Thomassen, Kostol and Zachariansen, Falconbridge, [US 4,828,809](https://patents.google.com/patent/US4828809A/en) (1989) | Examples 3 and 4, Tables 3 and 4 | US patent text, typically not under copyright |
-| 3 | Grontoft, Falconbridge, [US 4,155,821](https://patents.google.com/patent/US4155821A/en) (1979) | Examples 1, 2 and 4, Table 1 | As [2] |
+| 3 | Grontoft, Falconbridge, [US 4,155,821](https://patents.google.com/patent/US4155821A/en) (1979) | Examples 1, 2 and 4, Table 1; column 10 for reuse of chlorine from the anolyte | As [2] |
 | 4 | USGS, [Mineral Commodity Summaries 2026, Nickel](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf) | Estimated 2025 price | US public domain |
 | 5 | USGS, [2021 Minerals Yearbook, Nickel](https://pubs.usgs.gov/myb/vol1/2021/myb1-2021-nickel.pdf) | PDF page 3: metal forms and exchange purity | US public domain |
 | 6 | Warner et al. (2007), [JOM World Nonferrous Smelter Survey, Part IV: Nickel: Sulfide](https://www.pyrometallurgy.co.za/Mintek/Files/2007NickelSurvey.pdf), *JOM* 59(4), 58–72 | Table IV: Sudbury matte assay; Thompson matte route | No open licence found; facts only. Used for the 2.25% Fe, the assay check and one route row |
