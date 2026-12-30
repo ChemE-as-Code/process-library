@@ -11,6 +11,7 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 - **Sulfur:** 500 kg ends up in the liquid (*calculated*).
 - **Electricity for liquefaction:** 285 kWh, from a published design for 100 t/d [1]. The library's current estimate assumes 150 kWh.
 - **Acid made alongside:** 4.02 t in the reference plant, a real plant's design split [1].
+- **SO₂ in the tail gas:** 7.9 kg by balance, a theoretical value. Actual emissions are **OPEN**.
 - **Direct fuel:** none in steady operation. Burning sulfur gives more heat than the process needs.
 - **Main gap:** the power figure is a design value. No measured plant data were found.
 
@@ -62,8 +63,8 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 | Liquid storage, loading, vent return | **Inside** |
 | Converter and absorbers that take the return gas | **Inside**, as in `sulfuric-acid-1` |
 | Sulfuric acid, 98.5% | Leaves as a co-product |
-| Steam | Leaves as a co-product, counted once |
-| Electricity, cooling water, process water | Purchased |
+| Boiler feedwater at 105 °C, and the steam made from it | **Inside** the whole-plant balance. Steam leaves as a co-product, counted once |
+| Electricity, cooling water, process water | Purchased. Cooling water touches no process stream, so it is left out of the mass balance |
 | Transport and use of SO₂ | Outside |
 
 **How it differs from its neighbours:**
@@ -84,9 +85,18 @@ A user must not count the acid made here and also buy the same acid from `sulfur
 3. **Cool the gas** in a boiler that makes steam.
 4. **Split the gas.** 38% goes to the SO₂ unit and the rest to the converter.
 5. **Wash out traces of SO₃** with 98.5% acid. This also cools the gas.
-6. **Condense.** A blower pushes the gas through a cold exchanger to the condenser at −65 °C and about 0.3 bar gauge. Two refrigerants work in series, ammonia and R23 [1, p. 606].
+6. **Condense.** A blower pushes the gas through a cold exchanger to the condenser at −65 °C. We ASSUME 0.3 bar gauge there, [see below](#condenser-pressure). Two refrigerants work in series, ammonia and R23 [1, p. 606].
 7. **Return** the remaining gas, with 4% SO₂, to the converter through the exchangers.
 8. **Make acid:** SO₂ + ½ O₂ → SO₃, then SO₃ + H₂O → H₂SO₄.
+
+<a id="condenser-pressure"></a>**Which condenser pressure?** Source [1] gives two values, and they belong to different cases:
+
+| Case | Condenser | Capacity | Used here for |
+| --- | --- | --- | --- |
+| Design study [1, Table I and p. 606] | −65 °C, about 0.3 bar gauge | 100 t/d SO₂, 900 t/d acid | Condenser pressure and electricity |
+| Commissioned plant in the DR Congo [1, Table II] | −65 °C, **atmospheric pressure** | 90 t/d SO₂, 362 t/d acid | Product split, conversion and steam |
+
+Our concept therefore combines the split of the commissioned plant with the condenser of the design study. The 0.3 bar gauge is an ASSUMED design value, not a condition of the commissioned plant. The paper gives neither the power use nor the return gas strength of that plant, so both are **OPEN**.
 
 **Why 13%?** The paper asks for 12–13% SO₂ after the furnace. For the converter it asks for an SO₂ to O₂ ratio of 1.15–1.20 and 8–9% O₂ [1, p. 608]. We read the last two as values after the SO₂ has been removed. At the plant's product split, a 13% furnace gas gives a ratio of 1.19 and 8.2% O₂, so it fits. A 12% gas gives 0.97 and 9.3%.
 
@@ -94,9 +104,10 @@ A user must not count the acid made here and also buy the same acid from `sulfur
 
 **Basis:**
 
-- Molar masses in g/mol: S 32.06, O 15.999, H 1.008, N 14.007. So SO₂ is 64.058 and H₂SO₄ is 98.072.
+- Atomic masses in g/mol: S 32.06, O 15.999, H 1.008, N 14.007 [6]. So SO₂ is 64.058 and H₂SO₄ is 98.072.
 - Acid: 362 / 90 = 4.0222 t per tonne of SO₂, counted as 100% H₂SO₄ [1, Table II].
-- 99.7% of the SO₂ entering the converter becomes acid [1, Table II].
+- 99.7% of the SO₂ entering the converter becomes acid [1, Table II]. The other 0.3% is taken to leave in the tail gas (ASSUMED).
+- Steam: 26.3 t/h × 24 h/d / 90 t/d = 7.013 t per tonne of SO₂ [1, Table II]. All of it is exported, and the feedwater has the same mass (ASSUMED). Blowdown and steam used inside the plant, for example to deaerate the feedwater, are **OPEN**.
 - All sulfur burns to SO₂. Dry air is 20.95% O₂, and the rest is counted as N₂ (ASSUMED).
 - Air at 25 °C and 60% humidity (ASSUMED) brings 0.0191 mol of water per mol of dry air [4].
 - No SO₂ is lost from storage: displaced vapour returns to the process (ASSUMED).
@@ -123,17 +134,22 @@ Dry air            56.747 / 0.13                 = 436.52 kmol
 | Water in the 98.5% acid | | 61.3 |
 | Tail gas: nitrogen | | 9,666.7 |
 | Tail gas: oxygen, *by difference* | | 454.3 |
-| Tail gas: SO₂ | | 7.9 |
-| **Total** | **15,212.3** | **15,212.3** |
+| Tail gas: SO₂ not converted, *theoretical* | | 7.9 |
+| **Subtotal, process streams** | **15,212.3** | **15,212.3** |
+| Boiler feedwater | 7,013.3 | |
+| Steam exported, 25 bar gauge and 250 °C | | 7,013.3 |
+| **Total, whole plant** | **22,225.6** | **22,225.6** |
 
-| Element, kg | In | Out | Residual |
+The boiler water never mixes with the process streams. It adds 784.8 kg of hydrogen and 6,228.5 kg of oxygen to each side. The element check below covers the process streams only.
+
+| Element in process streams, kg | In | Out | Residual |
 | --- | ---: | ---: | ---: |
 | Sulfur | 1,819.32 | 1,819.32 | 0.00 |
 | Oxygen | 3,636.79 | 3,636.79 | 0.00 |
 | Hydrogen | 89.54 | 89.54 | 0.00 |
 | Nitrogen | 9,666.70 | 9,666.70 | 0.00 |
 
-**The total residual is 0.0 kg.** This shows that the arithmetic is consistent. It does not test the assumptions, because water and oxygen close by difference.
+**The total residual is 0.0 kg.** This shows that the arithmetic is consistent. It does not test the assumptions, because process water and oxygen close by difference and the feedwater is set equal to the steam.
 
 ### SO₂ unit only
 
@@ -151,7 +167,7 @@ The residual is 0.0 kg. The liquid is treated as pure SO₂. Dissolved gases, tr
 ### Checks
 
 - **Sulfur use.** The plant can also make 500 t/d of acid and no SO₂ [1, Table II]. That needs 163.9 t/d of sulfur, against 163.7 t/d with SO₂ production (*calculated*). The furnace load is therefore the same, and **each tonne of liquid SO₂ replaces 1.53 t of acid**.
-- **Condenser.** Pure SO₂ has a vapour pressure of 3.95 kPa at −65 °C [4]. At 0.3 bar gauge this leaves 3.0% SO₂ in the gas. The 4% used by the paper is therefore possible.
+- **Condenser.** Pure SO₂ has a vapour pressure of 3.95 kPa at −65 °C [4]. At the ASSUMED 0.3 bar gauge this leaves at least 3.0% SO₂ in the gas. At atmospheric pressure (101.3 kPa), as in the commissioned plant, it leaves at least 3.9%. The 4% used by the paper is therefore possible in both cases, but with almost no margin at atmospheric pressure.
 
 ## Heat
 
@@ -162,7 +178,7 @@ Heats of formation come from [5]: burning sulfur gives 296.8 MJ/kmol, or 9.26 MJ
 | Burning 1,819 kg of sulfur | 16.8 | *Calculated* |
 | of which for the sulfur in the liquid SO₂ | 4.6 | *Calculated* |
 | Oxidising 41.0 kmol of SO₂ | 4.1 | *Calculated* |
-| **Steam exported, 7.0 t** | **17.1** | *Calculated* from 26.3 t/h at 25 bar gauge and 250 °C [1, Table II]. Feedwater at 105 °C is ASSUMED |
+| **Steam exported, 7.0 t** | **17.1** | *Calculated* from 26.3 t/h at 25 bar gauge and 250 °C [1, Table II]. Feedwater at 105 °C and full export are ASSUMED |
 
 - **The steam is credited once, for the whole plant.** How to share it between SO₂ and acid is **OPEN**.
 - **Liquid SO₂ costs some steam.** The plant makes 28.4 t/h of steam with acid only, and 26.3 t/h with SO₂. That is 0.56 t, or 1.4 GJ, less per tonne of SO₂. The oxidation heat no longer released is 1.5 GJ, so the two agree.
@@ -171,7 +187,7 @@ Heats of formation come from [5]: burning sulfur gives 296.8 MJ/kmol, or 9.26 MJ
 
 ## Utilities
 
-The figures come from a design for **100 t/d of SO₂ and 900 t/d of acid**, with 10–12% SO₂ in the furnace gas [1, Table I and p. 607]. We ASSUME that they also hold at 90 t/d and 13%. A stronger gas needs less gas flow, so this is probably slightly high. They describe continuous running at 24 h/d; the 8,000 h/a only sets the yearly output.
+The figures come from a design for **100 t/d of SO₂ and 900 t/d of acid**, with 10–12% SO₂ in the furnace gas [1, Table I and p. 607]. They are not data from the commissioned plant, whose condenser runs at atmospheric pressure [1, Table II]. We ASSUME that they hold for our concept at 90 t/d, 13% and 0.3 bar gauge. A stronger gas needs less gas flow, so this is probably slightly high. They describe continuous running at 24 h/d; the 8,000 h/a only sets the yearly output.
 
 | SO₂ unit, per tonne of liquid SO₂ | −65 °C, 0.3 bar gauge | −45 °C, 3.2 bar gauge |
 | --- | ---: | ---: |
@@ -200,7 +216,8 @@ Per tonne of liquid SO₂, with 4% SO₂ in the return gas. A weaker gas means m
 
 | Release | Per tonne of liquid SO₂ | Status |
 | --- | ---: | --- |
-| SO₂ in tail gas | 7.9 kg | *Calculated* from 99.7% conversion [1, Table II]. This is 1.97 kg per tonne of acid. It comes from the acid section, not from the condenser |
+| SO₂ in tail gas, actual | **OPEN** | No measured or permitted value was found. Source [1] gives none |
+| SO₂ not converted, theoretical | 7.9 kg | *Calculated*: 0.3% of the SO₂ entering the converter, from the stated 99.7% conversion [1, Table II]. This is 1.97 kg per tonne of acid. It closes the balance and is **not an emission factor** |
 | Acid mist, nitrogen oxides | **OPEN** | The paper warns that very strong furnace gas can raise nitrogen oxides [1, p. 605] |
 | Storage and loading losses | **OPEN** | Set to zero in the balance |
 | Scrubber reagent | **OPEN** | No tail gas or emergency scrubber is described |
@@ -233,7 +250,8 @@ Before a process folder is started, obtain in this order:
 4. A rule for sharing sulfur, steam and power between SO₂ and acid.
 5. Storage temperature and pressure, vent handling and emergency scrubbing.
 6. Refrigerant charge and yearly loss.
-7. For route B: power, cooling, inert purge and removal of sulfur vapour.
+7. Measured SO₂ in the tail gas, and any scrubber behind the acid plant.
+8. For route B: power, cooling, inert purge and removal of sulfur vapour.
 
 ## Source register
 
@@ -244,6 +262,7 @@ All sources were read on 30 December 2026. Facts are restated in our own words a
 3. US Environmental Protection Agency, [*Sulfur Dioxide Supply Chain Profile*](https://www.epa.gov/system/files/documents/2023-03/Sulfur%20Dioxide%20Supply%20Chain%20Profile.pdf), EPA 817-F-22-051, December 2022. US government work. The capacity is the operator's own figure. The operator, INEOS Calabrian, has since been [sold to Ecovyst](https://www.ineos.com/news/shared-news/ineos-enterprises-completes-sale-of-ineos-calabrian-to-ecovyst/) (company news, used only for this fact).
 4. I. Bell and contributors, [CoolProp](https://github.com/CoolProp/CoolProp): vapour pressures of SO₂ and water, and steam enthalpies. MIT licence.
 5. [Cantera](https://cantera.org), file `nasa_gas.yaml`: gas enthalpies from NASA polynomials. BSD 3-clause licence. Heat of liquid sulfur at 140 °C: about 5 MJ/kmol above solid sulfur at 25 °C, ASSUMED, used only for the furnace temperature.
+6. IUPAC Commission on Isotopic Abundances and Atomic Weights, [*Abridged standard atomic weights*](https://ciaaw.org/abridged-atomic-weights.htm), rows H, N, O and S. No open licence is stated, so only these four facts are used. The openly licensed (MIT) table in [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 gives H 1.00794, N 14.0067, O 15.9994 and S 32.065, which agrees within 0.02%.
 
 **Could not be read:** the European reference document on non-ferrous metals, because its site returned an outage page, and a Boliden product sheet on smelter SO₂ (not found at its address). European smelter production is therefore **OPEN**.
 
