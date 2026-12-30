@@ -326,7 +326,7 @@ All sources were opened on 30 December 2026. Only facts are used, restated in ou
 
 | No. | Source | Used for |
 | --- | --- | --- |
-| 1 | Union Carbide, [EP 0 008 767 A1, A heterogeneous vapor phase process for the catalytic hydrogenation of aldehydes to alcohols](https://data.epo.org/publication-server/rest/v1.2/patents/EP0008767NWA1/document.pdf), 1980. Page numbers are those printed on the description; the PDF page is one higher | Reference run, conditions, by-products, catalyst comparison |
+| 1 | Union Carbide, [EP 0 008 767 A1, A heterogeneous vapor phase process for the catalytic hydrogenation of aldehydes to alcohols](https://data.epo.org/publication-server/rest/v1.2/patents/EP0008767NWA1/document.pdf), 1980. Page numbers are those printed on the description; the PDF page is one higher | Conversion and selectivity test (pp. 18–19), plant-size run (pp. 13–14), conditions, by-products |
 | 2 | Celanese, [EP 1 053 217 B1, Process for the production of n-propanol](https://data.epo.org/publication-server/rest/v1.2/patents/EP1053217NWB1/document.pdf), 2003. Cited by page and printed line number | Cobalt route, distillation, water effects, product purity |
 | 3 | [Commission Implementing Regulation (EU) 2017/2001](https://www.legislation.gov.uk/eur/2017/2001/data.xml), propan-1-ol, 2017. Annex, read in the copy on legislation.gov.uk | Minimum purity for biocide use |
 | 4 | [Commission Implementing Regulation (EU) 2015/407](https://www.legislation.gov.uk/eur/2015/407/data.xml), propan-2-ol, 2015. Annex, same site | Minimum purity for biocide use |
