@@ -104,7 +104,9 @@ Deployment can be recorded as **verified, commercial**.
   [3, p. 671]. Rejects usually go to effluent treatment and end up in the sludge, so they are often not reported separately [3, p. 711]. The BREF's
   data for six woodfree mills show zero rejects [3, Table 7.19, p. 712], and Munkedals reports 0.00 kg/t of fibre waste [2, p. 7]. Any rejects are
   therefore taken as **already inside the 22.2 kg/t of sludge**; adding them again would count them twice. Their true amount is **OPEN**. The
-  [sensitivity](#sensitivity) tests 5 kg/t on top.
+  [sensitivity](#sensitivity) tests 5 kg/t on top, at **10% dry solids** (ASSUMED, inside the BREF's usual 1–25% for such rejects [3, p. 711]).
+  They would carry 5 × 90 ÷ 10 = 45 kg of water, which raises the fresh water by about 44 kg/t. The solids share affects water only: pulp demand
+  rises because of the lost fibre, and the dryer duty stays the same.
 - **Make-up of the waste:** sludge half fibre and half filler, waste paper like the product, solids in the effluent half and half (all ASSUMED).
 
 | Dry kg per 1,000 kg of paper | Fibre | Filler | Starch | Other additives | Total |
@@ -230,7 +232,7 @@ This is 1.32 t per tonne at the reel. The BREF gives 1–2 m³/t [3, p. 665].
 | --- | ---: | --- |
 | Water from 45 °C to vapour at 85 °C | 2,463 | IAPWS-95 [8]; temperatures ASSUMED |
 | Heating the sheet, 1.3 kJ/kg K | 36 | ASSUMED |
-| Supply air, last heating from 55 to 95 °C | 278 | Exhaust at 160 g water/kg dry air and 95 °C supply [3, pp. 662–663]; 15 g/kg inlet, 55 °C after heat recovery ASSUMED |
+| Supply air, last heating from 55 to 95 °C | 278 | Exhaust at 160 g water/kg dry air and 95 °C supply [3, pp. 662–663]; 15 g/kg inlet, 55 °C after heat recovery ASSUMED. Dry-air heat capacity 1.006 kJ/(kg·K), constant (ASSUMED): 1.006 × 40 ÷ (0.160 − 0.015). Heat for the moisture in the supply air is left out |
 | Other losses, 5% | 139 | ASSUMED |
 | **Heat delivered** | **2,915** | |
 
@@ -376,11 +378,11 @@ def case(filler=215., moist=45., size=50., wet=.009, aids=5., sludge=22.2, paper
     ev1 = base * ((1 - press) / press - (1 - pre) / pre)
     ev2 = base * (1 - pre) / pre + applied * (1 - conc) / conc - reel * moist / dry
     ev = ev1 + ev2
-    q = (sat(358.15)[1] - sat(318.15)[0], base * 1.3 * 40 / ev, 1.006 * 40 / (.160 - .015))
+    q = (sat(358.15)[1] - sat(318.15)[0], base * 1.3 * 40 / ev, 1.006 * 40 / (.160 - .015))  # sheet 1.3, dry air 1.006 kJ/(kg K): ASSUMED
     heat = 1.05 * sum(q) * ev / 1000           # MJ delivered
     (hl, hg), hf = sat(416.76), sat(378.15)[0] # steam at 4 bar(a), feedwater at 105 C
     steam = heat * 1000 / (hg - hl)
-    out = moist + ev + effluent + sludge * 60 / 40 + paper * moist / dry + rejects * 90 / 10
+    out = moist + ev + effluent + sludge * 60 / 40 + paper * moist / dry + rejects * 90 / 10  # rejects at 10% solids: ASSUMED
     return dict(fibre=fibre, pulp=fibre / .9, filler=fill, slurry=fill / slurry, solids=solids,
                 applied=applied, wet_end=wet_end, fresh_starch=fresh_starch, reel_starch=reel_starch, in_broke=in_broke,
                 lost=lost, starch_per_t=paper_starch * dry / net, waste_starch=paper_starch * paper / net, reel=reel, base=base,
