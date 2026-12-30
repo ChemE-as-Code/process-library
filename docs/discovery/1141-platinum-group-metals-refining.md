@@ -238,11 +238,27 @@ hold today).
 | Copper | 440 US cents/lb [14] | 9.7 |
 
 1. **Subdivide.** The precious metals refinery makes no base metals, and nickel and copper electrowinning serve no precious metal. Drying, smelting, converting and matte separation are shared.
-2. **On the shared steps the written rule turns on the sulfuric acid.** Co-products below 1% of the output mass do not count in the price test, and the basket is at most **0.35%** of the metal mass.
-    - **Without the acid,** the test compares nickel with copper, finds a ratio of 1.5 and gives **mass allocation**. The basket would then carry 0.35% of the smelter.
-    - **With the acid** as a co-product above 1%, the ratio of nickel to acid is above 5 unless the acid sells for more than 3 USD/kg. The rule then gives **economic allocation**. Platinum, palladium and rhodium
-      alone hold at least 91% of the value of all metals, before any credit for ruthenium, iridium and gold.
-    - **The two outcomes differ by a factor of more than 250.** The acid output and its price are **OPEN**, so a curated rule with its reason is needed.
+2. **On the shared steps the written rule may turn on the sulfuric acid.** Co-products below 1% of the output mass do not count in the price test, and the basket is at most **0.35%** of the metal mass.
+    - **Without the acid,** the test compares nickel with copper, finds a ratio of 1.5 and points to **mass allocation**. This takes cobalt and sodium sulfate as below 1% or as products of later steps (**ASSUMED**).
+    - **With the acid** as a co-product above 1%, the ratio of nickel to acid is above 5 unless the acid sells for more than 3 USD/kg. The rule then points to **economic allocation**.
+    - **The basket's share of the smelter under either method is OPEN.** It needs the output and price of the acid and of cobalt sulfate, and a curated rule with its reason.
+
+    **Illustration, metals only.** This shows how far the two methods can lie apart. It is **not** the result of the acid case above, because it leaves the acid out.
+
+    | Basket against nickel and copper | Basket | Nickel and copper | Basket share |
+    |---|---:|---:|---:|
+    | By mass, per kg of basket | 1 kg | 283 kg | 0.35% |
+    | By value, per kg of basket | 40,000 USD | 3,700 USD | 91% |
+
+    All *calculated*, on these assumptions of ours (**ASSUMED**):
+
+    - **Left out:** the mass and revenue of sulfuric acid, and the revenue of cobalt sulfate and sodium sulfate. The mass row uses the reported base-metal total, which is about 100 t above nickel plus copper.
+    - **Basket value:** platinum, palladium and rhodium only, in the own-account proportions applied to all 4.1 million oz. Ruthenium, iridium and gold count as zero, which understates it.
+    - **Prices:** 2025 estimates for refined metal, not values at the point where the shared steps end.
+
+    The two shares differ about 260-fold, **on this metals-only basis alone; do not use it as an allocation factor.** Any left-out co-product revenue *R*, in USD per kg of basket, lowers the value share to 40,000 / (43,700 + *R*).
+    Acid mass would lower the mass share too. Neither effect can be put in numbers yet.
+
 3. **Inside the precious metals refinery** the price ratio of rhodium to ruthenium is 8.4, above the limit of 5. That points to **economic allocation**.
 4. **Industry practice:** the International Platinum Group Metals Association combines mass and economic allocation [15, p. 2]. A published sector rule may override the hierarchy, but whether this study counts as one is **OPEN**.
 5. **Prices move fast.** The annual average rhodium price was 20,254 USD/oz in 2021 and 4,660 in 2024 [7]. Use a multi-year average.
@@ -299,7 +315,7 @@ hold today).
 6. **Energy by carrier** for each plant.
 7. **Sulfur:** capture, acid output and stack SO2.
 8. **Slag and effluent:** amounts, metals and destination.
-9. **Allocation rule** for the shared smelting steps.
+9. **Allocation rule and factor** for the shared smelting steps, with output and price of sulfuric acid and cobalt sulfate.
 10. **A concentrate entry** for mining and flotation.
 11. **Property data:** the refinery is chloride chemistry with several oxidation states per metal. Speciation and extraction equilibria are needed before a rigorous model.
 
@@ -348,11 +364,15 @@ print("SO2, kg", 9410 * .053 * .80 * 64.066 / 32.066, "limestone, kg", 9410 * .1
 usd = {m: p / OZ for m, p in dict(Rh=5800, Ir=4400, Pt=1200, Pd=1100, Ru=690).items()}
 usd |= {"Ni": 15.0, "Cu": 4.40 / .45359237}
 print({m: round(p, 1) for m, p in usd.items()}, "Ni/Cu", usd["Ni"] / usd["Cu"], "Rh/Ru", usd["Rh"] / usd["Ru"])
+
+# Illustration, metals only: sulfuric acid, cobalt sulfate and sodium sulfate carry no revenue here. Not an allocation factor.
 kg = 4.1e6 * OZ
 mass_share = 1 / (1 + 36100e3 / kg)
-pgm3 = sum(own[m] / tot * usd[m] for m in ("Pt", "Pd", "Rh"))       # Ru, Ir and Au left out: a lower bound
-value_share = pgm3 / (pgm3 + (23700e3 * usd["Ni"] + 12300e3 * usd["Cu"]) / kg)
-print("basket share of metal: mass", mass_share, "value", value_share, "factor", value_share / mass_share)
+pgm3 = sum(own[m] / tot * usd[m] for m in ("Pt", "Pd", "Rh"))       # Ru, Ir and Au count as zero
+nicu = (23700e3 * usd["Ni"] + 12300e3 * usd["Cu"]) / kg
+value_share = pgm3 / (pgm3 + nicu)
+print("metals only, USD/kg basket: Pt+Pd+Rh", pgm3, "Ni+Cu", nicu)
+print("metals only, basket share: mass", mass_share, "value", value_share, "ratio", value_share / mass_share)
 ```
 
 ## Sources
