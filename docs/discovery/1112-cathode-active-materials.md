@@ -186,8 +186,9 @@ Hydrogen (1,304.6 kg) and oxygen (11,357.5 kg) also agree between inlet and outl
 
 ### Checks against sources
 
-- **Firing loss.** With Li:Me at 1.00, the reaction gives a mass loss of 27.6% (*calculated*: 1 − 97.282 / (92.357 + 41.964)). The Argonne model uses 27.6% [2, Table 6].
-- **Sodium sulfate.** The reaction gives 1.46 kg/kg without losses. The model also adds NaOH at 20 mol% of the sulfate to remove trace metals [2, Table 1]. If all of it became sulfate, the total would be 1.61 kg/kg (*calculated*). The model reports 98.3 kt for 60 kt of product, or 1.64 kg/kg [2, Table 10]. Metal losses can explain the rest.
+- **Firing loss.** With Li:Me at 1.00, the reaction gives a mass loss of 27.6% (*calculated*: 1 − 97.282 / (92.357 + 41.964)). The Argonne model uses 27.6% [2, Table 6]. This is a net loss: water leaves and oxygen is taken up. The water alone is larger, 0.463 kg per kg of NMC811 against a net loss of 0.381 kg.
+- **Sodium sulfate.** Sulfur enters only with the metal sulfates, so the limit is 1 mol Na2SO4 per mol of metal fed. That is 1.46 kg/kg without metal losses and 1.49 kg/kg with ours (*calculated*). The Argonne model reports 98.3 kt for 60 kt of product, or 1.64 kg/kg [2, Table 10]. Its material efficiencies (steps 3–6, 10 and 14–20) and 2% scrap raise the metal feed by 6% [2, p. 10 and Table 4], which gives at most 1.55 kg/kg (*calculated*). **The other 0.09 kg/kg has no sulfur source in the model's listed inputs and is OPEN.**
+- **NaOH for trace metals.** The model adds NaOH at 20 mol% of the sulfate and states that this forms more sodium sulfate [2, p. 8 and Table 1]. NaOH brings sodium but no sulfur. It can only convert sulfate that came in with the dissolved metals, which the limit above already counts. The rest stays as NaOH, unless an acid neutralises it. Sulfuric acid would be a new sulfur source and would add sodium sulfate. Our balance includes neither this NaOH nor an acid.
 - **Lithium.** The patent charges 1.04 mol Li per mol Me, yet its product analysis gives 1.00. About 4% of the lithium is missing from the solid. The Argonne model also assumes a 3% excess, lost by sublimation [2, p. 9]. How much goes to vapour, saggars or analytical error is **OPEN**.
 - **Printed reaction.** The firing reaction in [2, eq. 2] shows no oxygen and 2 H2O, so its hydrogen does not balance. Use the reaction above.
 
@@ -221,18 +222,23 @@ Hydrogen (1,304.6 kg) and oxygen (11,357.5 kg) also agree between inlet and outl
 | Heating, ventilation and other utilities | 6.0 | 5.26 |
 | **Total** | **19.4** | **17.0** |
 
-The kiln row is what remains after the others, so it carries their errors. **More than 40% of the total is secondary equipment and building services**, which are set by general factors.
+The kiln row is what remains after the others, so it carries their errors. It comes from the model's reported total, so we have not corrected it for the kiln water discussed below. **More than 40% of the total is secondary equipment and building services**, which are set by general factors.
 
-**Kiln heat for our case** (*calculated* with the method and constants of [2, eqs. 13–17 and Table 6]). Per kg of product, from 20 to 815 °C:
+**Kiln heat for our case** (*calculated* with the method and constants of [2, eqs. 13–17 and Table 6], except for the water). Per kg of NMC811 leaving the kiln, at Li:Me 1.00, from 20 to 815 °C:
 
 ```text
 Product         1 kJ/(kg·K) × 795 K                            =   795 kJ
 Saggar          5 kg / (4 kg × 0.724) × 1 kJ/(kg·K) × 795 K    = 1,373 kJ
-Water           2,600 kJ/kg × (1/0.724 − 1)                    =   991 kJ
-Sum             3,159 kJ / 0.70 efficiency / 3,600             =  1.25 kWh/kg
+Water formed    2.5 × 18.015 / 97.282                          = 0.463 kg
+Water           2,600 kJ/kg × 0.463 kg                         = 1,204 kJ
+Sum             3,371 kJ / 0.70 efficiency / 3,600             =  1.34 kWh/kg
 ```
 
-With 10 kg per saggar and 775 °C, the values in the model, this falls to 0.90 kWh/kg. **Saggar load therefore matters more than temperature.** The figures leave out shell and conveyor losses, the heat of reaction and the oxygen flow. They are partial sums, not kiln ratings. A saggar mass of 5 kg at a 4 kg load is **ASSUMED**.
+**The water comes from the reaction, not from the mass loss.** The model takes the net loss of 27.6% as water [2, eq. 17]. That misses the 0.082 kg of oxygen taken up, which hides the same mass of water: 0.381 + 0.082 = 0.463 kg. The correction adds 0.08 kWh/kg.
+
+Per kg of packed product, the balance above has 0.475 kg of kiln water and a charge of 1.412 kg. They include the 4% extra lithium hydroxide and the 1% scrap. The sum is then 1.37 kWh/kg.
+
+With 10 kg per saggar and 775 °C, the values in the model, the 1.34 kWh/kg falls to 0.98 kWh/kg. The load alone gives 1.01 and the temperature alone 1.29. **Saggar load therefore matters more than temperature.** The figures leave out shell and conveyor losses, the heat of reaction, heating the water vapour to kiln temperature and the oxygen flow. They are partial sums, not kiln ratings. A saggar mass of 5 kg at a 4 kg load is **ASSUMED**.
 
 **Evaporation.** The filtrate holds 11.06 t of water per tonne of product. The latent heat at 101.325 kPa is 2,256.5 kJ/kg [4, IAPWS-95 functions], so a single evaporation needs 6,930 kWh/t (*calculated*, without feed heating, boiling-point rise or losses). The model charges 3,240 kWh/t for its own stream. A plant would need multiple effects, vapour recompression or less water. Choose this step before any other utility.
 
@@ -289,7 +295,7 @@ Buying the metals as solution avoids crystallising and dissolving them again, bu
 1. **Metered energy** by step, with kiln, crystalliser and buildings listed separately.
 2. **Sodium sulfate**: evaporator type, purity, metal content and outlet.
 3. **Kiln oxygen**: flow, purity and recycle.
-4. **NaOH excess and dissolved metals** at the design pH and ammonia ratio.
+4. **NaOH excess and dissolved metals** at the design pH and ammonia ratio, with the NaOH for trace metals and any acid used to neutralise it.
 5. **Wash water** needed for the sulfate and sodium limits, and reuse of condensate.
 6. **Lithium loss** and its effect on saggars and off-gas treatment. Saggar life in the model is 500 h [2, Table 6].
 7. **Yield by step** from a plant in steady operation.
