@@ -128,7 +128,7 @@ kg per 1,000 kg of dihydrate. Rows are rounded separately.
 
 The totals agree because the residue is built from the unreacted elements. That confirms the arithmetic, not the plant.
 
-**Residue, 779.5 kg dry:** 384.9 Fe₂O₃, 283.2 other ore components, 87.6 Cr₂O₃, 18.7 bound sodium as Na₂O, and 5.1 Na₂CrO₄. It holds 7.9 wt% Cr, equal to 11.5 wt% as Cr₂O₃, of which 1.6 kg is Cr(VI). The purification cake is counted here, without its lime, carbonate or combined water. Reduction reagents would add more.
+**Residue, 779.5 kg dry:** 384.9 Fe₂O₃, 283.3 other ore components, 87.6 Cr₂O₃, 18.7 bound sodium as Na₂O, and 5.1 Na₂CrO₄. It holds 7.9 wt% Cr, equal to 11.5 wt% as Cr₂O₃, of which 1.6 kg is Cr(VI). The purification cake is counted here, without its lime, carbonate or combined water. Reduction reagents would add more.
 
 **CO₂ from kiln fuel comes on top and is OPEN.**
 
