@@ -69,7 +69,7 @@ one tonne of powder is **not** one tonne of dry solids.
 | --- | --- | --- |
 | **Maleic anhydride + aqueous ammonia, kneading reactor** | Pilot run at 170–185 °C and 60–75 min with feed, output and product analysis (2) | **Selected** |
 | Same feeds, jet-mixed tubular reactor under pressure | Example 5: 320–330 °C, 5 s, about 65 bar, 50 wt% ammonia (3) | Main variant: far less water to evaporate. The patent gives no carbon yield |
-| Same feeds, one stirred autoclave | 200 °C for 30 min, caustic added in the same vessel; dried product tested at 72% aspartic acid after full hydrolysis (4) | Rejected: weaker product by that test |
+| Same feeds, one stirred autoclave | 200 °C for 30 min, caustic added in the same vessel; dried product tested at 72% aspartic acid after full hydrolysis (4) | Rejected: pure salt would test at 97% (*calculated*) on the same basis |
 | Same feeds through isolated maleamic acid | Made in toluene, then polymerised in a screw with 91.3% yield on carbon (5) | Rejected: adds a solvent loop |
 | **Thermal condensation of L-aspartic acid** | Used by Flexible Solutions in Peru, Illinois (6); polysuccinimide yield above 97% claimed (7) | Alternative. Clean and in commercial use |
 
@@ -108,8 +108,14 @@ Step 1 passes through ammonium maleate. The anhydride first takes up one water a
 one. The aspartic acid route gives off two because it starts from the acid:
 C₄H₇NO₄ → C₄H₃NO₂ + 2 H₂O.
 
-**Caustic is a stoichiometric feed.** The pilot intermediate had an acid number of 405 mg NaOH/g (2). That is 287 kg per
-functional unit against 292 kg from step 2, which supports the balance below.
+**Caustic is a stoichiometric feed.** Step 2 needs 292 kg per functional unit. Two measurements, both *calculated* to the same
+amount of polymer carbon, lie within 6% of that:
+
+| Basis | Sodium hydroxide, kg |
+| --- | ---: |
+| Step 2, one per unit (**used below**) | 292 |
+| Acid number of the pilot intermediate, 405 mg NaOH/g (2), on 754 kg of real intermediate | 305 |
+| Charge in the maleamic acid patent, 101.3 mol for 107 mol of units (5), section 4 | 276 |
 
 ## Functional unit and boundary
 
@@ -157,8 +163,14 @@ added water. The pilot unit took 5 kg/h of this solution and gave 2,415 g/h of p
 it is 84%, so about 16% of the ammonia left with the vapour. The feed rate is printed to one digit, so both yields may be
 off by several per cent.
 
-**Simplification (ASSUMED).** All solids are counted as polymer salt. The by-product salts have slightly different formulas, but
-their amounts are known only as upper limits.
+**Simplifications (ASSUMED).**
+
+- All solids are counted as polymer salt. The by-product salts have slightly different formulas, but their amounts are known only
+  as upper limits.
+- The intermediate is counted as pure polysuccinimide, 708 kg. At the measured 46.5 wt% carbon the real stream weighs about
+  754 kg, because it also holds opened rings, ammonium and a little water. The vapour would then be about 46 kg smaller.
+- Nothing is lost in stage 3. In the laboratory test of (2), 30 g of intermediate gave about 38 g of dried salt. That is 95% of the
+  39.8 g expected from its carbon (*calculated*). Whether the gap is a real loss is **OPEN**.
 
 ### Stages 1 and 2
 
@@ -196,7 +208,7 @@ zero residual is no proof of the yield. One partial check is independent: the ni
 **OPEN in the balance:**
 
 - what the lost carbon is, and whether it leaves as vapour, fouling or not at all;
-- ammonia set free in stage 3. The intermediate held 1.1 wt% ammonium (2), so caustic could release up to 7 kg;
+- ammonia set free in stage 3. The intermediate held 1.1 wt% ammonium (2), so caustic could release up to 8 kg;
 - filter residue, off-grade product and cleaning water.
 
 ### What changes the result
@@ -213,7 +225,7 @@ The yield moves the anhydride by a few per cent. **The strength of the ammonia m
 ## Energy
 
 No source gives the energy use of a plant. The figures below are *calculated* from the evaporated water and its heat of
-vaporisation at 100 °C, 2,257 kJ/kg. They are **not** steam demands: the heat released by the anhydride reacting with water and
+vaporisation, 2,256.5 kJ/kg at 101.325 kPa (10). Atmospheric pressure and no boiling point rise are **ASSUMED**. They are **not** steam demands: the heat released by the anhydride reacting with water and
 ammonia lowers them, while heating the feed and heat losses raise them. All three are **OPEN**.
 
 | Duty | GJ per functional unit |
@@ -269,11 +281,11 @@ or reach the product, and their amounts are **OPEN**.
 | --- | --- |
 | Is the product sold? | Yes. LANXESS lists the 40% solution (8) and the granules (9) |
 | Is the selected chemistry used? | Yes for the raw materials and the intermediate, by the maker's own statement of 2005 (1) |
-| Is the kneader or the tubular reactor used? | **OPEN.** Both are patents of Bayer, whose chemicals business became LANXESS (1). The brochure names no equipment |
+| Is the kneader or the tubular reactor used? | **OPEN.** Both are patents of Bayer, whose chemicals business became LANXESS (1, printed p. 4). The brochure names no equipment |
 | Where, how much, and still today? | **OPEN.** The brochure gives a business address in Leverkusen, not a plant |
 | Is the other route used? | Yes. The 2025 annual report of Flexible Solutions describes thermal polymerisation in Peru, Illinois, and aspartic acid imported from China (6) |
 
-The issue's "unverified" line can be narrowed to **"raw materials confirmed; reactor, site and capacity unverified"**.
+The selected layout therefore **stays unverified**, as the issue states. Only its raw materials and intermediate are confirmed.
 
 ## Hazards
 
@@ -307,7 +319,7 @@ read as page text without printed column numbers, so examples and sections are g
 
 | No. | Source | Used for | Reuse terms |
 | ---: | --- | --- | --- |
-| 1 | LANXESS Deutschland GmbH, [Baypure general product information](https://aniq.org.mx/pqta/pdf/BAYPURE%20DS%2010040%20(HT).pdf), order no. LXS-FCC17D, October 2005, copy hosted by ANIQ. Synthesis, printed p. 6; supply forms and constituents of DS 100, p. 16; polysuccinimide, pp. 32–33 | Raw materials, forms, limits | Copyright of the maker. Single facts only |
+| 1 | LANXESS Deutschland GmbH, [Baypure general product information](https://aniq.org.mx/pqta/pdf/BAYPURE%20DS%2010040%20(HT).pdf), order no. LXS-FCC17D, October 2005, copy hosted by ANIQ. Company history, printed p. 4; synthesis, p. 6; supply forms and constituents of DS 100, p. 16; polysuccinimide, pp. 32–33 | Raw materials, forms, limits | Copyright of the maker. Single facts only |
 | 2 | [US 5,610,255](https://patents.google.com/patent/US5610255A/en), Bayer, 11 March 1997. Example (pilot kneader), Table 1, preparation of sodium polyaspartate | Feeds, conditions, yield, hydrolysis | US patent text: typically not under copyright, apart from marked notices |
 | 3 | [US 5,493,004](https://patents.google.com/patent/US5493004A/en), Bayer, 20 February 1996. Description and Example 5 | Tubular reactor variant | As 2 |
 | 4 | [US 5,714,558](https://patents.google.com/patent/US5714558A/en), Bayer, 3 February 1998. First autoclave example | Autoclave variant | As 2 |
@@ -316,8 +328,8 @@ read as page text without printed column numbers, so examples and sections are g
 | 7 | US EPA, [Presidential Green Chemistry Challenge: 1996 Small Business Award](https://19january2025snapshot.epa.gov/greenchemistry/presidential-green-chemistry-challenge-1996-small-business-award/index.html), summary of technology | Yield claimed for the aspartic acid route, by the award winner | US government page. Facts only |
 | 8 | LANXESS, [product page of the 40% solution](https://lanxess.com/en/products-and-brands/products/b/baypure--ds-100-40-) | Product on sale | As 1 |
 | 9 | LANXESS, [product page of the granules](https://lanxess.com/en/products-and-brands/products/b/baypure--ds-100-solid-g) | Product on sale | As 1 |
+| 10 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2: `iapws95_Tsat`, `iapws95_properties` and atomic weights. The IAPWS-95 paper was not read | Heat of vaporisation, molar masses | MIT |
 
-Atomic masses and the heat of vaporisation of water are standard values. Library figures come from the `process.yaml` files of the
-processes named.
+Library figures come from the `process.yaml` files of the processes named. The influent of `utility-wwtp` is in its `DESIGN.md`, D-002.
 
 **Encyclopedia record, title only, no values used:** Ullmann, *Polyaspartates and Polysuccinimide*.
