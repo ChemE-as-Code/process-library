@@ -112,7 +112,7 @@ Molar masses in g/mol, from the atomic masses in [7]: phenol 94.111, diisobutene
 ## Balance per tonne of product
 
 **Inputs.** Example 3a ran at the temperature and pressure of the continuous Example 4 [3, Table 1]: 88.5% conversion, and a phenol-free
-product of 8.7 wt% butylphenol, 86.5% octylphenol and 4.75% dioctylphenol. It was a stirred flask, so using it for the fixed bed is **ASSUMED**.
+product of 8.7 wt% butylphenol, 86.5% octylphenol and 4.75% dioctylphenol. It was a stirred flask, so using its conversion and composition for the fixed bed is **ASSUMED**.
 
 **What was converted?** The patent does not say. It must be diisobutene: at the 2:1 feed, this product mix uses 1.03 mol of phenol per mol of
 diisobutene, so phenol conversion cannot exceed 51% (*calculated*).
@@ -153,9 +153,30 @@ and 4.75/318.537 = 0.0149 of dioctylphenol (d).
 The reported output lies between the last two limits, at 95% of case A. This supports the flask data. The patent does not say whether 458 kg/h is fresh feed or includes
 the recycle. If it includes the recycle, 700 kg/h would be the limit and the run would beat it by 7%.
 
-**Independent check.** The BASF run used 700 parts of diisobutene for 1,161 of product, or 603 kg/t, with no recycle [4, 6:25–49].
-That is 90% of theory (*calculated*), while the patent states 86%. Its products also hold 3% more C₈ units than its stated 91% conversion allows.
-Use it as a rough check only.
+### Independent check: the BASF run
+
+Every C₄ or C₈ group in the products comes from diisobutene, so counting C₈ units is a carbon balance on the olefin. Feeds and products are
+for 100 h [4, 6:25–49]: 1,000 parts/h of phenol and 700 parts/h of diisobutene, with no recycle described. Divide parts by molar mass to get kmol, reading one part as 1 kg.
+
+| Per 100 h | Parts | kmol | C₈ units each | C₈ units, kmol | Phenol units, kmol |
+|---|---:|---:|---:|---:|---:|
+| **Fed:** diisobutene | 70,000 | 623.8 | 1 | **623.8** | |
+| **Fed:** phenol | 100,000 | 1,062.6 | | | **1,062.6** |
+| 4-tert-Octylphenol | 116,100 | 562.7 | 1 | 562.7 | 562.7 |
+| 2-tert-Octylphenol | 3,400 | 16.5 | 1 | 16.5 | 16.5 |
+| Butylphenol | 1,750 | 11.6 | ½ | 5.8 | 11.6 |
+| **Found in products** | | | | **585.0** | **590.8** |
+
+| *Calculated* result | Value | Patent states |
+|---|---:|---:|
+| Diisobutene in products: 585.0 / 623.8 | 93.8% | 91% converted |
+| Phenol in products: 590.8 / 1,062.6 | 55.6% | 54% converted |
+| Yield of 4-tert-octylphenol on diisobutene: 562.7 / 623.8 | 90.2% | 86% |
+| Diisobutene fed per tonne of product: 70,000 / 116.1 | 603 kg | |
+
+At 91% conversion only 0.91 × 623.8 = 567.7 kmol of C₈ units could be in the products. The table finds 585.0, or **3.1% more**.
+The hourly feed leaves out the first charge of 700 parts of diisobutene. Counting all of it as fed (**ASSUMED**) lowers the excess to 2.0%. The rest is **OPEN**.
+Dioctylphenol is not reported and would widen the gap. Use this run as a rough check only.
 
 ### Internal streams, case A
 
@@ -166,24 +187,61 @@ Use it as a rough check only.
 | Phenol entering R1 | 1,086 | 1.98 mol/mol, from the Example 4 feeds |
 | Phenol left after R1 | 586 | 1,086 − 499.8 used |
 | Dioctylphenol made in R1 | 51 | 4.75 / 92.65 |
-| Dioctylphenol entering R2, with its recycle | 90 | 51.3 / 0.567, see below |
+| Dioctylphenol entering R2, with its recycle | 90 | 51.3 / 0.567, from [Conversion in R2](#conversion-in-r2) |
 
-**The R2 data contradict themselves.** Table 2 of the patent prints conversions of 99.2, 99.4 and 64.0% for Examples 1b to 3b. Yet 30–34% of the
-phenol-free product is still dioctylphenol. A C₈ balance on the 377 g charged gives 64, 61 and **57%** (*calculated*). We use 57%, the 130 °C value.
-Example 3b also makes some butylphenol, about 4 kg per tonne of product, which case A leaves out.
+### Conversion in R2
+
+**The patent's R2 data contradict themselves.** It prints conversions of 99.2, 99.4 and 64.0% for Examples 1b to 3b, yet 30–34% of the
+phenol-free product is still dioctylphenol [3, Table 2]. We therefore calculate the conversion from the charge and the composition.
+
+- **Charge:** 377 g of dioctylphenol, 377 / 318.537 = 1.1835 mol, which carries 2 × 1.1835 = **2.3671 mol of C₈ units**. The 446 g of phenol is 4.0 mol per mol.
+- **C₈ units per 100 g of phenol-free product:** s = b/(2 × 150.218) + o/206.324 + 2d/318.537, with b, o and d in wt%.
+- **Mass of phenol-free product:** M = 100 × 2.3671 / s.
+- **Conversion of dioctylphenol:** X = 1 − (M × d/100) / 377.
+
+| Example [3, Table 2] | b, wt% | o, wt% | d, wt% | s, mol | M, g | Dioctylphenol left, g | **X** | Printed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1b, 110 °C, 1.5 bar | 0.99 | 67.6 | 30.0 | 0.5193 | 455.8 | 136.7 | **63.7%** | 99.2% |
+| 2b, 110 °C, 2.5 bar | 2.09 | 64.1 | 32.8 | 0.5236 | 452.1 | 148.3 | **60.7%** | 99.4% |
+| 3b, 130 °C, 2.3 bar | 3.7 | 55.8 | 34.4 | 0.4988 | 474.6 | 163.3 | **56.7%** | 64.0% |
+
+**ASSUMED:** all C₈ units end up in the three listed compounds. The compositions add up to 98.6, 99.0 and 93.9%. If the missing part were octylphenol isomers, X would be
+64.2, 61.0 and 59.1%, so the contradiction remains.
+
+**We use 56.7%**, the 130 °C value, as the conversion per pass. The feed to R2 is then 51.3 / 0.567 = 90 kg/t, of which 39 kg/t is recycle.
+Example 3b also makes 3.7 g of butylphenol per 55.8 g of octylphenol. For the 66.4 kg/t of octylphenol from R2 in case A, that is about 4 kg/t of butylphenol, which case A leaves out.
 
 ## Sensitivity
 
-**Selectivity.** Same method, other first-stage runs of [3, Tables 1 and 3]:
+**Selectivity.** Three first-stage runs, with the method of the reference balance. All dioctylphenol is converted in R2 and all unreacted feed is returned.
 
-| Run | Conditions | Phenol, kg/t | Diisobutene, kg/t | Butylphenol, kg/t | Not identified, kg/t |
+| Run [3, Tables 1 and 3] | Conditions | Butylphenol, wt% | Octylphenol, wt% | Dioctylphenol, wt% | Not listed, wt% |
 |---|---|---:|---:|---:|---:|
-| 2a | 110 °C, water | 482.5 | 559.6 | 42.1 | **52** |
-| **3a** | **130 °C, water** | **515.0** | **578.9** | **93.9** | 0.5 |
-| D₁ | 130 °C, no water | 704.9 | 692.2 | 397.0 | 1 |
+| 2a | 110 °C, 2.5 bar, water | 3.9 | 86.8 | 4.5 | 4.8 |
+| **3a** | **130 °C, 2.3 bar, water** | **8.7** | **86.5** | **4.75** | **0.05** |
+| D₁ | 130 °C, 2.1 bar, no water | 28.6 | 68.8 | 2.5 | 0.1 |
 
-Run 2a looks better, but 4.8% of its product is not identified and its feed figures leave that out. Identified and unidentified
-by-products together weigh the same as in 3a. **A lower temperature is therefore not a proven gain.**
+The last column is 100 minus the other three. Per 100 kg of phenol-free product:
+
+| *Calculated*, kmol | b | o | d | Phenol used, b + o + 2d | Diisobutene used, b/2 + o + 2d | Product G = 206.324 (o + 2d), kg |
+|---|---:|---:|---:|---:|---:|---:|
+| 2a | 0.0260 | 0.4207 | 0.0141 | 0.4749 | 0.4619 | 92.63 |
+| **3a** | **0.0579** | **0.4192** | **0.0149** | **0.5070** | **0.4780** | **92.65** |
+| D₁ | 0.1904 | 0.3335 | 0.0078 | 0.5395 | 0.4443 | 72.04 |
+
+Per tonne of product, each value is multiplied by 1,000/G: phenol × 94.111, diisobutene × 112.213, and the wt% for the by-products.
+
+| *Calculated*, kg/t | Phenol | Diisobutene | Butylphenol | Not identified |
+|---|---:|---:|---:|---:|
+| 2a | 482.5 | 559.6 | 42.1 | **51.8** |
+| **3a** | **515.0** | **578.9** | **93.9** | 0.5 |
+| D₁ | 704.9 | 692.2 | 397.0 | 1.4 |
+
+Example for 2a: 0.4749 × 94.111 × 1,000 / 92.63 = 482.5 kg of phenol. Unrounded values were used, so the last digit can differ.
+Feeds minus product and butylphenol is zero in each row. The unidentified mass is **outside** that balance, and its feed use is **OPEN**.
+
+Run 2a looks better, but its identified and unidentified by-products add up to 93.9 kg/t, against 94.4 in 3a.
+**A lower temperature is therefore not a proven gain.**
 
 **Phenol excess**, at the conversion and selectivity of 3a (**ASSUMED** constant; more phenol should in fact reduce dialkylation):
 
@@ -212,9 +270,25 @@ The method ignores crowding between the methyl groups, which would make the heat
 
 **Use 0.3–0.5 GJ/t for a first cooler size**: 50–90 kW at 625 kg/h (*calculated*).
 
-**One pass without cooling?** Example 4 converts 3.61 kmol/h of diisobutene in 1,241 kg/h. With 2.2 kJ/(kg K) (**ASSUMED**), the temperature rise is 82 °C at −62 kJ/mol and
-128 °C at −97. An outlet of 130 °C then needs an inlet of 48 °C or 2 °C. The second is below the melting point of phenol, about 41 °C [7]. **So the heat of reaction decides whether R1 can run
-without a cooled loop.** The patent does not mention a loop in Example 4.
+### Can R1 run without cooling?
+
+Example 4 gives the feeds and the outlet temperature, but **no conversion and no inlet temperature**. This estimate therefore borrows both the conversion and the heat:
+
+- Diisobutene fed: 458 / 112.213 = 4.082 kmol/h. Total feed: 760 + 458 + 23 = 1,241 kg/h [3, Example 4].
+- **Conversion: 88.5%, taken from the stirred flask of Example 3a (ASSUMED).** That gives 3.61 kmol/h converted.
+- Heat capacity 2.2 kJ/(kg K), the same heat for every mole of diisobutene whatever it forms, and no heat loss (all **ASSUMED**).
+- Rise = 4.082 × conversion × heat × 1,000 / (1,241 × 2.2). Inlet = 130 °C − rise.
+
+| Conversion (**ASSUMED**) | Rise and inlet at −62 kJ/mol | Rise and inlet at −97 kJ/mol |
+|---|---|---|
+| **88.5%, as in Example 3a** | **82 °C, inlet 48 °C** | **128 °C, inlet 2 °C** |
+| 100%, upper limit | 93 °C, inlet 37 °C | 145 °C, inlet −15 °C |
+
+**These are indicative values for an adiabatic bed, not measured rises.** A lower conversion lowers them in proportion.
+Phenol melts at about 41 °C [7]; the freezing point of the feed mixture is **OPEN**. The estimate shows that the choice between a single pass and a cooled loop depends on the heat of reaction and
+the real conversion. It does not settle it. The patent does not mention a loop in Example 4.
+
+### Utilities and resin
 
 | Demand | Value |
 |---|---|
@@ -272,7 +346,7 @@ Data needed first:
 
 1. A diisobutene process or a sourced purchased-feed record.
 2. The treatment of the K2 overhead: isomers of the butylphenol, and whether it is sold, recycled or burned.
-3. A measured or published heat of reaction. The paper in [8] is the first place to look.
+3. A measured or published heat of reaction, with the conversion and inlet temperature of a fixed bed. The paper in [8] is the first place to look for the heat.
 4. Vapour pressures of octylphenol, its ortho isomer, butylphenol and dioctylphenol, for K2 to K4.
 5. A plant record with residue, resin life, steam and waste water. The Kenton permit files are the first place to look.
 6. The present EU status, read at ECHA by a person.
