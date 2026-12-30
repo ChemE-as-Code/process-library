@@ -234,7 +234,15 @@ If the charge were thrown away after 200 h, one tonne would use 157 g of palladi
 - **Hydrogen at 420 °C** circulates through the reactor. Air for regeneration must be kept apart from it.
 - **Regeneration** is very exothermic and can destroy the catalyst if it runs too hot [11, 3:18–23].
 - **Distillation residue** contains reactive pyrroles. The patent limits the bottom temperature because more impurities form outside its range [6, 1:59–61].
-- **For the furan route**, US rules list furan and anhydrous ammonia, at 5,000 and 10,000 lb for accident prevention [14] and 500 and 10,000 lb for process safety [15]. The first list also holds hydrogen, at 10,000 lb [14]. All apply to the amount held on site. Whether a plant would reach them is **OPEN**.
+- **US threshold quantities.** They are tested per process, not against everything held on site. Both rules count any use, storage, manufacture, handling or on-site movement of the substance as part of a process. Connected vessels, and separate vessels placed so that they could share in a release, count as one process [14, § 68.3; 15, para. (b)].
+
+| Rule | Listed substances here | When it applies | Limits and exemptions that matter here |
+| --- | --- | --- | --- |
+| EPA Risk Management Program, 40 CFR part 68 | Furan 5,000 lb and anhydrous ammonia 10,000 lb, both as toxic; hydrogen 10,000 lb, as flammable [14, § 68.130] | A process holds **more than** the threshold [14, §§ 68.10(a) and 68.115(a)] | Mixtures below 1 wt% are not counted. A toxic substance at 1 wt% or more is left out where its partial pressure is shown to be below 10 mm Hg. A flammable mixture at 1 wt% or more counts with its whole weight, unless shown not to have NFPA flammability rating 4. Some uses and laboratory work are exempt [14, § 68.115(b)] |
+| OSHA Process Safety Management, 29 CFR 1910.119 | Furan 500 lb and anhydrous ammonia 10,000 lb [15, Appendix A] | A process involves the listed quantity **or more** [15, para. (a)(1)(i)] | Retail facilities, oil or gas well drilling or servicing, and normally unoccupied remote facilities are exempt [15, para. (a)(2)] |
+| The same OSHA rule, flammables | Category 1 flammable gases, and liquids with a flash point below 37.8 °C | A process involves 10,000 lb or more on site in one location [15, para. (a)(1)(ii)] | Two exceptions: hydrocarbon fuel used only as workplace fuel, if not part of a process with another covered chemical; and such liquids in atmospheric tanks or transfer, kept below their normal boiling point without chilling [15, para. (a)(1)(ii)(A)–(B)] |
+
+Furan and ammonia matter for the furan route, hydrogen for the selected route. **Whether either rule applies to a given plant is OPEN.** That needs the quantity in each process, the vessel layout and the mixture compositions, and none of these is known.
 
 ## Overlap in the library
 
@@ -292,8 +300,8 @@ Read on 30 December 2026. Facts only, restated in our own words. No text, table 
 | 11 | Zellner, Ansul, [US 3,008,965](https://patentimages.storage.googleapis.com/pdfs/US3008965.pdf), Dehydrogenation of nitrogen heterocyclics, 14 November 1961 | Alumina catalyst, regeneration, heat | US patent text |
 | 12 | Bell and contributors, Python packages [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo). `MW`; `Hfg` and `Hfl` with method `WEBBOOK`, `JOBACK` for gaseous pyrrole and `ATCT_G` for water vapour; `HeatCapacityGas` with method `TRCIG`; `VaporPressure` with methods `ANTOINE_WEBBOOK` and `LANDOLT`. Underlying works not read | Molar masses, enthalpies, heat of vaporisation, lower heating value of hydrogen | Packages under MIT |
 | 13 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table | Pyrrolidine transport class | US regulation |
-| 14 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), list of substances | Threshold quantities | US regulation |
-| 15 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Threshold quantities | US regulation |
+| 14 | US EPA, 40 CFR part 68: [§ 68.3](https://www.ecfr.gov/current/title-40/section-68.3), definitions; [§ 68.10](https://www.ecfr.gov/current/title-40/section-68.10), applicability; [§ 68.115](https://www.ecfr.gov/current/title-40/section-68.115), threshold determination; [§ 68.130](https://www.ecfr.gov/current/title-40/section-68.130), list of substances | Threshold quantities, how they are counted, exemptions | US regulation |
+| 15 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), paragraphs (a) application and (b) definitions, and Appendix A | Threshold quantities, what counts as a process, exemptions | US regulation |
 
 **Leads, not accessed and not used:**
 
