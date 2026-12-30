@@ -279,9 +279,16 @@ in the screening case has to be evaporated per 1,000 kg of potassium, plus any s
   below 756.5 °C, so a cooling column loses most of its gas volume. Without enough inert gas it goes
   under vacuum and sucks in air or moisture, onto hot metal and vapour. Inert gas make-up must be
   sized for this collapse (ASSUMED design rule; rate OPEN).
-- **Condensed metal blocks lines.** Sodium solidifies at 97.4 °C [18] and potassium at about 64 °C
-  [1]. Vapour reaching a cold vent, relief or instrument line can plug it, sodium first. Heat these
-  lines and prove them clear before relying on them (ASSUMED design rule).
+- **Condensed metal blocks lines.** Vapour reaching a cold vent, relief or instrument line can
+  condense, freeze and plug it. The pure metals freeze at 97.4 °C (sodium) [18] and about 64 °C
+  (potassium) [1], but these points apply only to nearly pure condensate. Vapour holding both metals
+  can condense as NaK, whose freezing behaviour depends on composition: from 46 to 89 wt% K it is
+  liquid at or below room temperature, and the eutectic freezes only at −12.6 °C [5, pp. 12–13].
+  Sodium-rich or potassium-rich condensate outside that range can still leave solid in a line at
+  room temperature. Which solid forms first, and where, cannot be read from the pure-metal points;
+  the condensate composition along these lines is OPEN. Heat the lines above the sodium freezing
+  point and prove them clear before relying on them. Expect liquid NaK in cold low points, even
+  where no solid has formed (ASSUMED design rules).
 - **Opening the equipment.** Condensed films hold both metals. Where air has reached them,
   potassium superoxide may lie next to sodium or potassium, a pair that can react explosively [15].
   Apply the potassium rules to the whole column, including its sodium-rich end (ASSUMED design rule).
