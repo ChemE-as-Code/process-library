@@ -80,6 +80,10 @@ by [hydrogen-fluoride-1](https://github.com/ChemE-as-Code/process-library/blob/m
 **Out:** R-134a, HCl, organic by-products to thermal oxidation, spent catalyst, vents, fluoride
 effluent. **Outside:** making TCE, HF and caustic, HCl marketing, filling of small cylinders, use and end of life.
 
+The two reactors stand in parallel, as in [P1, col. 2]: each has its own feed, and their product gases meet only at
+the HCl column. The balance below takes its selectivity from a different reactor arrangement, which is **ASSUMED** to
+transfer ([reaction data](#reaction-data)).
+
 1. Vaporise TCE and HF and heat them against reactor gas.
 2. **Reactor 1:** TCE to R-133a. Exothermic, about 30 kcal/mol [P2, col. 1, ll. 45–48].
 3. **Reactor 2:** R-133a to R-134a. Endothermic [U, p. I-10] and limited by equilibrium. HCl in the
@@ -114,9 +118,15 @@ Its Table 1 (p. 4) compares both orders at 13.5 bar gauge, 366 °C and about 275
 | TCE reactor first | 99.5% | 91.4% | 933 ppm |
 | **R-134a reactor first** | 97.8% | **95.8%** | 16 ppm |
 
-These are test runs with a simulated recycle, not plant data. The first row does not agree with its own yields:
+These are test runs with a simulated recycle, not plant data. **Neither row is the arrangement proposed here.** In both, the
+reactors are in series and the whole product gas of the first, with its HCl, passes through the second [P4, p. 3, ll. 35–53].
+The proposed loop has them in parallel, so neither reactor receives the other's product gas directly, and the example of [P1] runs at a lower pressure. No source read gives a
+loop selectivity for that arrangement. The balance uses the second row, and its transfer to the proposed
+reactors is **ASSUMED**. The real value is **OPEN**; the first row serves as a less favourable case.
+
+The first row does not agree with its own yields:
 R-133a 16.7% plus R-134a 76.3% over 99.5% converted is 93.5% (*calculated*), not the printed 91.4%. The second row,
-which the balance uses, does agree: 93.7 / 97.8 = 95.8%.
+used in the balance, does agree: 93.7 / 97.8 = 95.8%.
 
 ### The recycle loop
 
@@ -142,7 +152,7 @@ against 16 and 18), leaving out the unidentified "others":
 | Out / in | 98% | 105% | 104% | 93% |
 
 Flows are printed to one decimal and the HCl is about 0.7 low against the chlorine released. The table
-is good enough to size recycles, but not to set a yield. The yield below comes from [P4].
+is good enough to size recycles, but not to set a yield. The selectivity below is taken from [P4] and its transfer to this loop is **ASSUMED**.
 
 ## Screening balance per tonne of R-134a
 
@@ -152,7 +162,8 @@ Molar masses: TCE 131.388, HF 20.006, R-134a 102.031, R-133a 118.485, HCl 36.461
 
 Basis:
 
-- **Selectivity 95.81%** of converted TCE, from [P4, Table 1]: by-products 4.1 of 97.8 converted.
+- **Selectivity 95.81%** of converted TCE: by-products 4.1 of 97.8 converted in the reverse-order series run of [P4, Table 1].
+  Its transfer to the parallel reactors proposed here is **ASSUMED**, not measured.
   Unconverted TCE and R-133a return without other loss (**ASSUMED**).
 - **By-products:** equal moles of HFC-125 and HFC-143a (**ASSUMED**). Both are named, without a split, as most of the
   minor products of a TCE run [P3, col. 4, ll. 15–16]. The pair forms by 2 C₂HCl₃ + 8 HF → C₂HF₅ + C₂H₃F₃ + 6 HCl.
@@ -186,11 +197,11 @@ Basis:
 | **Residual, in − out** | 0.0 | 0.0 | −0.1 | 0.1 | 0.0 |
 
 The residuals are rounding. The balance closes by construction because it
-follows the equations, so closure does not confirm the yield or the losses.
+follows the equations, so closure does not confirm the assumed selectivity or the losses.
 
 - Without any loss the reaction needs 1,287.7 kg TCE and 784.3 kg HF and gives 1,072.1 kg HCl.
 - **The plant makes more HCl than R-134a.**
-- With the TCE reactor first (91.4% selectivity) and the same losses, the figures become 1,423 kg TCE, 875 kg HF,
+- **Sensitivity to the assumed selectivity.** With the 91.4% of the TCE-first series run and the same losses, the figures become 1,423 kg TCE, 875 kg HF,
   1,183 kg HCl and 95 kg by-products. With the 93.5% from the yields of that run they are 1,392, 855, 1,157 and 71 kg.
 - Neutralising 8.3 kg HF takes 16.7 kg NaOH. Caustic for HCl left in the crude product is **OPEN**.
 
@@ -208,10 +219,12 @@ GWP100 values are from IPCC AR6 [G, p. 17]. Results are *calculated*, per tonne 
 
 - The IPCC factor is 0.04 kg fluorinated gas per kg product, with a range of 0.001 to 0.2. It covers vents, leaks and
   container heels for any fluorochemical without its own factor [I, pp. 3.27–3.28]. It comes from many kinds of plant, not from R-134a alone.
-- **Site evidence.** St. Gabriel reported 21,398 t CO₂-eq of HFCs in 2023 [S]. Taken as R-134a at the reporting GWP of
-  1,430 [R], that is 15.0 t. The site cannot have made more than the 49,582 t of the whole country, so its
-  reported loss was **at least 0.03%**. The true rate is higher by the unknown share of the site. We **ASSUME** that the
-  database applies this GWP; its methane and nitrous oxide figures fit the same older GWP set.
+- **Site evidence, not a loss rate.** St. Gabriel reported 21,398 t CO₂-eq of HFCs in 2023 [S], as one total for the facility without
+  a split by compound. It therefore sets neither a lower nor an upper limit on the R-134a loss.
+- **Conditional R-134a-equivalent scenario.** *If* the whole total were R-134a (**ASSUMED**), at the reporting GWP of 1,430 [R]
+  (its use in the database is **ASSUMED**), it would be 15.0 t. *If* the site also made 20 kt in that year (**ASSUMED**, our model capacity, not
+  its output), that would equal 0.07% of output; with the national 49,582 t as output, 0.03%. Other HFCs in the total would lower the R-134a mass, and a
+  smaller output would raise the rate. Neither figure is used in the balance.
 - **HFC-23** may form at 0.1 kg/t or less [T, p. 39]. At a GWP of 14,600 that is up to 1.5 t CO₂-eq if vented. It is not in the balance.
 - Destruction efficiency, container heels and the by-product split are **OPEN**. They decide the climate result.
 
@@ -233,9 +246,9 @@ reflux ratio of 14–20 [P1, col. 3, ll. 58–64]. Pure HCl condenses at −51.6
 
 A higher column pressure would condense HCl at a warmer level and lower this demand. The patent's range is therefore not a design choice.
 
-**2. Fuel at a real site.** St. Gabriel reported 29,769 t CO₂ from stationary combustion in 2023 [S]. Divided by the
-national output, as above, this is at least 0.60 t CO₂ per tonne of R-134a, **if** the fuel serves only this product
-(**ASSUMED**).
+**2. Fuel at a real site.** St. Gabriel reported 29,769 t CO₂ from stationary combustion in 2023 [S]. *If* all
+of it served R-134a and the site made the whole national output of 49,582 t (both **ASSUMED**), this would be 0.60 t CO₂ per tonne of R-134a.
+A smaller output would raise the figure and fuel for other products would lower it, so it is not a limit either.
 
 ## Library fit
 
@@ -247,8 +260,8 @@ national output, as above, this is at least 0.60 t CO₂ per tonne of R-134a, **
 | Point in the estimate | Finding of this brief |
 | --- | --- |
 | Route by TCE and R-133a | **Confirmed** for a named plant |
-| HF 0.784 kg/kg, no loss | 0.834 kg/kg here, 6% more |
-| TCE at stoichiometry, 1.288 kg/kg inside the estimate | 1.358 kg/kg here, 5% more |
+| HF 0.784 kg/kg, no loss | 0.834 kg/kg here, 6% more, with the **ASSUMED** selectivity |
+| TCE at stoichiometry, 1.288 kg/kg inside the estimate | 1.358 kg/kg here, 5% more, with the **ASSUMED** selectivity |
 | No fluorinated gas emitted | **Largest gap.** The losses in the balance add 10 kg CO₂-eq/kg. The R-32 estimate in the library does count a 0.5% loss |
 | Electricity 0.5 kWh/kg, ASSUMED | Probably low: the HCl column alone needs 0.58 kWh/kg even with ideal refrigeration at the patent's pressures |
 | Steam heat 2.0 kWh/kg, ASSUMED | Not confirmed |
@@ -272,7 +285,7 @@ Still **OPEN**, most important first:
 
 1. Fluorinated gas losses of an R-134a plant by compound, and the destruction efficiency of its oxidiser.
 2. Steam, power and refrigeration use, with the real pressure of the HCl column.
-3. Identity and amount of the organic by-products.
+3. Selectivity of the proposed parallel reactors with recycle, and the identity and amount of the organic by-products.
 4. Output and capacity of any one plant, and the feedstock split outside the United States.
 5. Fate, grade and price of the HCl, for the allocation.
 6. Phase equilibria of HF with R-134a, R-133a and TCE. They fix the recycle and the HF left in the product.
@@ -296,13 +309,13 @@ All links were opened on 2026-12-30. Only facts are used, in our own words.
 | [H] | [CoolProp 8.2.0](http://www.coolprop.org/), fluid HydrogenChloride: dew temperature and latent heat at 4.936 and 6.897 bar absolute. Equation of state of Thol et al., J. Chem. Eng. Data 2018, as the package names it; not read here | MIT (software) |
 | [I] | [IPCC 2019 Refinement, Volume 3, Chapter 3](https://web.archive.org/web/2022id_/https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/3_Volume3/19R_V3_Ch03_Chemical_Industry.pdf), archived copy, section 3.10.2.2 and Table 3.28a, pp. 3.27–3.28 | Copyright IPCC. Facts only |
 | [N] | S. Bourguet and M. Lickley, [Bayesian modeling of HFC production pipeline](https://www.nature.com/articles/s41467-024-55250-6), Nature Communications 15, 10883 (2024), Results | CC BY 4.0 |
-| [P1] | [US 5,345,015](https://patentimages.storage.googleapis.com/pdfs/US5345015.pdf), 1994, cols. 3–4 (conditions), cols. 5–6 (Example 1, Table 1) | Patent text, no reuse licence assumed. Facts only |
+| [P1] | [US 5,345,015](https://patentimages.storage.googleapis.com/pdfs/US5345015.pdf), 1994, col. 2 (reactor and column arrangement), cols. 3–4 (conditions), cols. 5–6 (Example 1, Table 1) | Patent text, no reuse licence assumed. Facts only |
 | [P2] | [US 5,395,998](https://patentimages.storage.googleapis.com/pdfs/US5395998.pdf), Daikin, 1995, cols. 1 and 5 (Examples 2 and 3) | As [P1] |
 | [P3] | [US 5,608,125](https://patentimages.storage.googleapis.com/pdfs/US5608125.pdf), 1997, cols. 2 and 4 (Example 2) | As [P1] |
-| [P4] | [EP 0 449 617 A2](https://data.epo.org/publication-server/rest/v1.2/patents/EP0449617NWA2/document.pdf), Imperial Chemical Industries, 1991, pp. 2–3 and Table 1, p. 4 | As [P1] |
+| [P4] | [EP 0 449 617 A2](https://data.epo.org/publication-server/rest/v1.2/patents/EP0449617NWA2/document.pdf), Imperial Chemical Industries, 1991, pp. 2–3 (reactor sequence, Example 1) and Table 1, p. 4 | As [P1] |
 | [P5] | [US 5,744,659](https://patentimages.storage.googleapis.com/pdfs/US5744659.pdf), Daikin, 1998, Example 5 and Table 5 | As [P1] |
 | [R] | [40 CFR Part 98, Table A-1 to Subpart A](https://www.ecfr.gov/on/2024-12-01/title-40/part-98), text in force on 1 December 2024, HFC-134a | US government work |
-| [S] | [US EPA Envirofacts, greenhouse gas emissions by facility and subpart](https://data.epa.gov/efservice/PUB_FACTS_SUBP_GHG_EMISSION/FACILITY_ID/1006675/JSON), facility 1006675 (Mexichem Fluor Inc., St. Gabriel), 2023, subparts C and L | US government data |
+| [S] | [US EPA Envirofacts, greenhouse gas emissions by facility and subpart](https://data.epa.gov/efservice/PUB_FACTS_SUBP_GHG_EMISSION/FACILITY_ID/1006675/JSON), facility 1006675 (Mexichem Fluor Inc., St. Gabriel), 2023, subparts C and L. HFCs are one aggregate figure | US government data |
 | [T] | [TEAP, September 2026, Volume 3](https://ozone.unep.org/system/files/documents/TEAP-reponse-to-decision-XXXVII-2.pdf), printed p. 39 | Copyright UNEP. Facts only |
 | [U] | [US International Trade Commission, Publication 4679](https://web.archive.org/web/2020id_/https://www.usitc.gov/publications/701_731/pub4679.pdf), 1,1,1,2-Tetrafluoroethane (R-134a) from China, final, archived copy, pp. I-9 to I-10, p. II-4, Table III-1, p. V-1 | US government work |
 | [W] | [WEKU, Arkema plant in Calvert City](https://www.weku.org/the-commonwealth/2025-08-26/arkema-cuts-ribbon-on-retrofitted-chemical-production-facility-in-calvert-city), 26 August 2025 | Copyright of the broadcaster. Facts only |
