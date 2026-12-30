@@ -51,6 +51,12 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   second is a real test against measurement: the non-volatile matter predicted by that allocation, 1,106.9 kg/t,
   exceeds the **weighed** isolated residue of 1,082.3 kg/t by **24.6 kg/t (2.2%)**, and that discrepancy is
   **unexplained** ([the patent case](#the-patent-case-us-5028731-example-2)).
+- **The solvent make-up is 204 kg/t and the filing explains three quarters of it.** On the reference filing's
+  own recycle basis — 1,770 kg of hexane charged against 1,566 kg recovered — the plant buys **204 kg/t of fresh
+  hexane** (*calculated*), of which **158 kg/t** is named as "hexane distillation loss" and the remaining
+  **46 kg/t** has no stated destination. It matches the filing's uncharacterised 46 kg/t "residue" line exactly,
+  but [2] gives that line no composition, so where this hexane goes is **OPEN** and the residue is not read as
+  solvent here ([the hexane note](#consumption-waste-and-energy-per-tonne)).
 - **Energy is a complete blank.** No open source read here gives steam, power or cooling for any cypermethrin
   unit. The plant filings give only site-wide boilers shared across a dozen products [2, PDF p. 24]. The
   distillation of **1.77 to 3.0 t of hexane per tonne of product** [2, 3] is the duty that matters and it is
@@ -60,7 +66,7 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   sodium hypochlorite down to below 0.2 ppm [3, PDF p. 165]. Sodium cyanide carries a NIOSH ceiling of 5 mg/m3 (as CN)
   and an IDLH of 25 mg/m3, and contact with acids releases hydrogen cyanide [8]. Those are facts with sources,
   not an assurance that any control is sufficient.
-- **Industrial-scale manufacture is demonstrated, not inferred.** India's Department of Chemicals and
+- **Industrial-scale manufacture of the product is demonstrated, not inferred.** India's Department of Chemicals and
   Petrochemicals lists cypermethrin by name in its product-wise production annexure, compiled from the
   **production returns manufacturers file** rather than from any application, and reports an unbroken series
   from **8,530 t in FY 2015-16 to 10,770 t in FY 2024-25**, peaking at **16,480 t in FY 2021-22**, against an
@@ -72,6 +78,15 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   **3,600 t/a** at the Indian site modelled here is a capacity *proposed* in an application for environmental
   clearance [2, Annexure-1], no clearance or consent granting it was obtained, and what either Indian site makes
   is unknown here.
+- **Industrial deployment of the selected route, as distinct from the product, is OPEN.** Every scale source
+  above counts **cypermethrin**, not a route: the Indian production returns carry a product line with no process
+  attached [19, 20, 21], EPA registers products and not processes [22], and the WHO batches are one
+  manufacturer's material with no route stated [1]. **National product output does not establish
+  route-specific manufacture.** The only documents that describe the one-pot cyanide esterification at a plant
+  are the two applications [2, 3], which state a *proposed* capacity and nothing built, operating or produced.
+  So the route is sourced as an industrially *intended* route with two filed plant balances — enough to model —
+  and **not** as a route evidenced to have made any of the reported tonnes, and no share of national output may
+  be attributed to it.
 - **The product is a current product in both large markets.** EPA's reregistration eligibility decision records
   US use of about **1.0 million lb a.i. per year** and named four technical registrants in 2006 [7, PDF p. 10],
   five hold nine registrations today [22]; and the EU renewed the approval on
@@ -99,7 +114,9 @@ imidacloprid, so the product selected here is free.
 ## Evidence of manufacture at industrial scale
 
 The product selected here is one a library of real processes may model only if it is in fact made at industrial
-scale. **It is, and the evidence is reported output, not an application.** India's Department of Chemicals and
+scale. **It is, and the evidence is reported output, not an application** — for the *product*. Whether the
+*route* selected here makes any of that output is a separate question and stays **OPEN**, under "what this
+settles and what it does not" below. India's Department of Chemicals and
 Petrochemicals (DCPC) carries **CYPERMETHRIN as its own line** in the statutory product-wise production
 annexure of its chemical statistics, under the group "Pesticides and Insecticides", compiled by the
 department's Statistics and Monitoring Division from the **monthly production returns that manufacturers file**
@@ -131,8 +148,9 @@ FY 2015-16 to FY 2024-25.
 
 - **Settled: cypermethrin is manufactured at the scale of roughly 7,900 to 16,500 t a year in India alone, and
   has been for a decade** [19, 20, 21]. The largest worked example in the open patent record isolates 1.5 kg
-  [5]; these are thousands of tonnes a year, reported by the manufacturers themselves, so the route this brief
-  models is made at a scale a library of real processes can legitimately model. Capacity utilisation runs at
+  [5]; these are thousands of tonnes a year, reported by the manufacturers themselves, so the **product** this
+  brief models is made at a scale a library of real processes can legitimately model. That is a statement about
+  the product and not about the route — see the OPEN item below. Capacity utilisation runs at
   about **24%** on the latest year (*calculated* from the table's own two columns; the table prints 24.1% under
   a heading that names the previous year).
 - **Settled: the product's producers are named in current government registers.** EPA's Pesticide Product
@@ -160,6 +178,18 @@ FY 2015-16 to FY 2024-25.
   "TECH" and labels the cypermethrin row neither, and states no assay for the tonnes it reports. Reading the
   figure as technical-grade material is therefore **ASSUMED** here, as is any conversion of it to contained
   active. Nothing in this brief's balances is derived from it.
+- **Still OPEN: deployment of the selected route.** Not one of the sources above records a **process**.
+  The production returns report a product line [19, 20, 21]; PPIS registers products [22]; the WHO appraisal
+  rests on batches whose route is not stated [1]. The open record itself carries at least three ways to the same
+  molecule — the one pot selected here, the same one pot in a water-miscible aprotic solvent, and two steps
+  through an isolated cyanohydrin (variants A, B and C of [the variants
+  table](#the-reaction-and-its-variants)) — so **national output of the product says nothing about which of them
+  made it**. No share of the
+  10,770 t of FY 2024-25, or of any other year, may be attributed to the one-pot route. What is sourced for the
+  route is narrower and must be stated as such: **two filed plant balances describing it at two named Indian
+  sites [2, 3]** — both in applications for *proposed* capacity, so even there it is a route a company set out
+  to build, not one shown to be running. The route is modelled here because it is documented at plant scale and
+  self-consistent, not because any reported tonne has been traced to it.
 - **Still OPEN: output at any named site.** None of these sources attributes a tonne to a plant. The Dhanuka
   and Heranba figures remain **proposed** capacities in applications [2, 3], no granted clearance or consent was
   read for either, and what either site makes is unknown here. **National production is sourced; site
@@ -285,7 +315,9 @@ chloride plant.
 
 The three stripper outputs are drawn as the filing lists them. The **46 kg/t residue is shown as its own
 output, not as hexane**: [2] gives it no composition, and assigning it to the solvent would be our inference,
-not the filing's statement (see the [hexane note](#consumption-waste-and-energy-per-tonne)).
+not the filing's statement. The fresh hexane the loop needs is nevertheless **204 kg/t** — the filing's own
+1,770 kg charge less its 1,566 kg recovery — of which only the 158 kg/t distillation loss drawn here has a
+stated destination (see the [hexane note](#consumption-waste-and-energy-per-tonne)).
 
 ## The reaction and its variants
 
@@ -497,8 +529,9 @@ reference route has none.
 | --- | ---: | ---: | --- |
 | n-Hexane circulating | 1,770 kg | 3,000 kg | Solvent inventory, not consumption |
 | n-Hexane recovered | 1,566 kg (88.5%) | 2,900 kg (96.7%) | Recovery fraction *calculated* from the balances; [3, PDF p. 130] states 96.7% directly |
-| n-Hexane loss, as the filing states it | **158 kg** ("hexane distillation loss") | **100 kg** ("solvent loss") | Read off the output columns [2, PDF p. 36; 3, PDF p. 165]. The only hexane loss either filing names |
-| Unassigned hexane, if the residue is counted as solvent | up to **204 kg** (158 + the 46 kg/t residue) | — | **ASSUMED and not used here**: see the note below. The upper end of a range, not a loss anyone reported |
+| **n-Hexane make-up** = charge less recycle | **204 kg** (1,770 − 1,566) | **100 kg** (3,000 − 2,900) | *calculated* from each filing's own two hexane lines [2, PDF p. 36; 3, PDF p. 165]. **This is the consumption figure**: the fresh solvent a tonne needs on the recycle basis the filing itself states |
+| — of which the filing names a destination | **158 kg** ("hexane distillation loss") | **100 kg** ("solvent loss"), i.e. all of it | Read off the output columns. The only hexane loss either filing names. At [3] the named loss equals the make-up exactly, so that balance closes on the solvent; at [2] it does not |
+| — of which the destination is unexplained | **46 kg** | **none** | The gap between a 204 kg/t make-up and the 158 kg/t the filing names. It happens to equal the 46 kg/t "residue" line to the kilogram, but [2] gives that line no composition, so where this hexane goes is **OPEN** — see the note below |
 | Phase-transfer catalyst | 6 kg | 10 kg (benzyltriethylammonium chloride, CAS 56-37-1) | No recovery is claimed in either |
 | Sodium cyanide | 140 kg | 135 kg | **1.12 / 1.09 eq per mol of aldehyde** (*calculated*), the ratio that does not depend on the product assay. Per mol of *product* it is 1.19 / 1.15 only if the tonne is pure active, and 1.28 / 1.23 at the 930 g/kg functional unit |
 | Oxidant for cyanide | 42 kg of 50% H2O2 | 850 kg of 10% NaOCl | Different oxidants, same duty |
@@ -510,24 +543,32 @@ reference route has none.
 | Vent / process gas | **none assigned** | not stated | The one-pot route evolves no HCl; the site's scrubbers are shared and plant-wise, not product-wise [2, PDF pp. 24–25] |
 | Steam, power, cooling | **OPEN** | **OPEN** | No per-tonne energy figure for cypermethrin was found in any open source. [2, PDF p. 24] lists only site boilers of 5, 15, 20 and 30 TPH serving about a dozen products |
 
-**The hexane make-up is 158 kg/t on the sources, and the 46 kg/t residue may not be added to it.** The filing
-charges 1,770 kg of hexane and returns 1,566 kg of it, which leaves 204 kg/t unaccounted for as solvent; the
-output column names only **158 kg/t of "hexane distillation loss"**, and the remaining 46 kg/t appears on a
-separate line called "residue" with **no composition stated** [2, PDF p. 36]. It is tempting to read that
-residue as the balance of the hexane and so quote a net solvent loss of 204 kg/t. **No source read here
-supports that reading and this brief does not make it.** The residue is the only organic waste line in a
-balance that also
-has to carry 93.6–173.5 kg/t of excess reagents (see [the plant case](#the-plant-case)), hydrolysed acid, the
-des-cyano ester and tars, so the solvent is one candidate for it among several and the filing favours none.
-Only the overall table closes at 6,772 kg in and out; **no component closes on its own**, so nothing in the
-arithmetic forces the residue to be hexane. Accordingly:
+**The hexane make-up at the reference plant is 204 kg/t, of which the filing explains 158 kg/t.** The filing
+charges **1,770 kg** of hexane per tonne and returns **1,566 kg** of it as recovered solvent [2, PDF p. 36], so
+on its own stated recycle basis the plant has to buy **204 kg/t of fresh hexane** (*calculated*). That
+difference is a statement of the filing's own two numbers, not an inference about where the solvent ends up, and
+it is the figure a model must use for purchase, VOC inventory and cost. The two parts of it are evidenced very
+differently and must be carried separately:
 
-- **Hexane make-up used in this brief: 158 kg/t** at the reference plant [2] against 100 kg/t at the second
-  [3] — the two figures as the two filings print them.
-- **Residue: 46 kg/t of organic matter of unknown composition, OPEN**, carried as its own waste line and not
-  allocated to any component.
-- Should a later source show the residue to be mostly solvent, the make-up would rise to as much as 204 kg/t;
-  that figure is **ASSUMED**, is an upper bound only, and is not used in any number elsewhere in this brief.
+- **158 kg/t is documented.** The output column names it as **"hexane distillation loss"** [2, PDF p. 36] — the
+  one hexane loss either filing names, and the stripping duty behind the 6 g/kg specification clause [1,
+  clause 3.2].
+- **46 kg/t is unexplained.** Nothing in the filing's output column accounts for it. It equals the filing's
+  46 kg/t **"residue"** line to the kilogram, and that coincidence is the obvious reading — but [2] gives the
+  residue **no composition**, so **reading the residue as solvent would be our inference, not the filing's
+  statement**, and this brief does not make it. The residue is the only organic waste line in a balance that
+  also has to carry 93.6–173.5 kg/t of excess reagents (see [the plant case](#the-plant-case)), hydrolysed acid,
+  the des-cyano ester and tars, so solvent is one candidate among several for that line and the filing favours
+  none. Only the overall table closes, at 6,772 kg in and out; **no component closes on its own**, so the
+  arithmetic neither forces nor forbids the identification. Where these 46 kg/t of hexane leave is **OPEN**.
+
+Accordingly this brief carries **make-up 204 kg/t at the reference plant [2] against 100 kg/t at the second
+[3]**, split at [2] into 158 kg/t of named distillation loss and 46 kg/t whose route out is unknown; and it
+carries the 46 kg/t residue as its own waste line of **organic matter of unknown composition, OPEN**, not
+allocated to the solvent or to any other component. The second filing needs no such split: its 3,000 kg charge
+and 2,900 kg recovery give a 100 kg/t make-up that its stated "solvent loss" matches exactly. The two plants
+therefore differ by a factor of two on make-up (204 against 100 kg/t), on inventories of 1,770 and 3,000 kg, and
+neither document explains the difference.
 
 The two aqueous streams of [2] are specific to the product and sum to **4.0 t of effluent per tonne of
 cypermethrin**, which is the single largest output of the process. Their composition — organic load, COD,
@@ -637,14 +678,16 @@ charges and yields [15] if one is wanted.
    temperatures and times printed in TABLE I of [5] are **OPEN** here for want of a printed
    locator and may not be used; the usable condition from that patent is the 75–115 °C reflux window with the
    HCl end point [5, 3:22–31], and it belongs to variant C, not to the reference route.
-4. **Decide which hexane number is right.** The two filings print **158 kg/t** of distillation loss [2] against
-   **100 kg/t** of solvent loss [3], on 1,770 and 3,000 kg of circulating hexane, and neither explains the
-   difference. The reference filing additionally leaves **46 kg/t** of hexane unaccounted for between its charge
-   and its recovered stream; that gap must **not** be closed by reading the 46 kg/t "residue" line as solvent,
-   because the filing gives the residue no composition ([the hexane
-   note](#consumption-waste-and-energy-per-tonne)). Make-up sets the VOC loss, the still duty and part of the
-   cost, so a model has to carry it as 158 kg/t with the residue's composition stated **OPEN**, not as a single
-   closed number.
+4. **Find out where the unexplained 46 kg/t of hexane goes.** Make-up on each filing's own recycle basis is
+   **204 kg/t** at [2] (1,770 charged less 1,566 recovered) against **100 kg/t** at [3] (3,000 less 2,900), a
+   factor of two that neither document explains and that a model must not average away. At [2] only **158 kg/t**
+   of that make-up has a named destination, the distillation loss; the other **46 kg/t** has none, and it must
+   **not** be quietly closed by reading the 46 kg/t "residue" line as solvent, because the filing gives the
+   residue no composition ([the hexane note](#consumption-waste-and-energy-per-tonne)). Because make-up sets the
+   purchase, the VOC loss, the still duty and part of the cost, a model carries **204 kg/t** with that 158/46
+   split explicit — 158 kg/t as a vented or condensed solvent loss, 46 kg/t with its route out **OPEN** — rather
+   than either 158 kg/t, which under-buys the solvent, or a single closed 204 kg/t that implies an evidenced
+   destination for all of it.
 5. **Get an effluent analysis.** 4.0 t of aqueous waste per tonne of product [2] with no composition is the
    biggest gap: without it neither the detoxification step nor the evaporator can be sized, and no LCI row for
    water emissions can be written honestly.
@@ -674,12 +717,23 @@ charges and yields [15] if one is wanted.
   assay, and the 5-batch mass balances in the WHO specification basis are another manufacturer's material [1].
   Until it is sourced, the reaction extent, every reagent excess and the peroxide margin are a range, not a
   number ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
-- **Why do the two filings disagree on hexane recovery, and on whether an acetic acid wash is needed?** **OPEN.**
+- **Where do the unexplained 46 kg/t of hexane leave the reference plant?** **OPEN.** Make-up there is
+  **204 kg/t** on the filing's own charge and recovery, and only 158 kg/t of it is named as distillation loss
+  [2, PDF p. 36]; the balance equals the uncharacterised residue line exactly, which is suggestive and nothing
+  more ([the hexane note](#consumption-waste-and-energy-per-tonne)).
+- **Why do the two filings disagree on hexane inventory, recovery and make-up — 1,770 against 3,000 kg
+  circulating and 204 against 100 kg/t of make-up — and on whether an acetic acid wash is needed?** **OPEN.**
 - **Does the reference route meet the hexane clauses (5 g/kg in the EU [18], 6 g/kg at WHO [1]), and at what
   stripping duty?** **OPEN**: no source read here reports residual solvent in a stripped technical material.
 - **What cis:trans ratio does the reference route deliver?** The patent runs give 51–53% cis from a cis/trans
   acid chloride [5, Table I, printed cols 5–6], inside the 40–60% band of [1], but neither plant filing states the ratio of its
   product or of its purchased acid chloride (**OPEN**).
+- **Is the selected route the one industry actually runs, and for what share of output?** **OPEN.** The scale
+  evidence counts the product, not the process [19, 20, 21, 22, 1], and route-specific manufacture cannot be
+  read off a national product series; the only route documents are two applications for proposed capacity
+  [2, 3]. Settling it needs something the open record did not yield here — a granted consent, a plant
+  description of a running unit, or a producer's own process statement
+  ([the evidence](#evidence-of-manufacture-at-industrial-scale)).
 - **Is the Dhanuka or the Heranba figure a built plant, a permitted one or only a proposal?** Both documents are
   applications to an environmental authority stating **proposed** capacity; no granted clearance, consent or
   permit was obtained for either site, so neither figure may be called permitted, and neither is measured
