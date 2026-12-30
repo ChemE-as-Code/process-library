@@ -37,10 +37,23 @@ Prime yield from these assumed splits is 1,000 / 1,050 = **95.24%**.
 Metal residual = 1,050 + 0 − 1,000 − 20 scale − 20 crop − 0 trim − 10 rejects
 = **0 kg**. This closes only the metal ledger.
 
+The 2001 BREF [1] reports **70–150 kg/t** of metallic by-products (crops,
+rolling rejections and cuttings) for hot rolling (p. 67, Table A.3-4). The
+source tonne basis is **OPEN**. The **ASSUMED 30 kg** is below that range.
+This optimistic case assumes slabs matched to a single strip width so no edge
+trimming is needed, with short end crops and few inspection rejects during
+steady production of one grade. Mill records have yet to confirm those conditions.
+
+For sensitivity, interpret the survey values as kg per prime tonne and hold
+metal lost to scale at 20 kg. At 70 kg of scrap, slab demand is
+1,000 + 20 + 70 = **1,090 kg** and prime yield is **91.74%**. At 150 kg,
+demand rises to **1,170 kg** and yield falls to **85.47%**.
+
 ## Energy and direct combustion
 
 The historical Commission survey [1] gives 1.1–2.2 GJ/t for furnace energy
-(printed p. 65, Table A.3-2) and 72–140 kWh/t for electrical deformation work
+(printed p. 65, Table A.3-2). Footnote 10 gives a typical **2.0–3.0 GJ/t**
+with scatter of **0.7–6.5 GJ/t**. The survey reports 72–140 kWh/t for electrical deformation work
 (p. 67, Table A.3-4). The tables print tonnes without identifying the weighing
 point. The original feed versus product convention is **OPEN**. Use these as
 separate screening ranges. They do not describe a matched plant.
@@ -56,12 +69,32 @@ separate screening ranges. They do not describe a matched plant.
   Direct combustion gives (1.155–2.310) × 56.1 = **64.8–129.6 kg CO₂**
   per prime tonne, rounded. Electricity generation is outside the gate.
 
+## Water and scale screening ranges
+
+The 2001 BREF [1] gives the following ranges. The tonne basis for each is
+**OPEN**. Keep the survey units until the weighing point is confirmed.
+
+| Scope | Stream | Reported range | Printed page and table |
+| --- | --- | --- | --- |
+| Hot rolling | Water | 1–15.5 m³/t | p. 67, Table A.3-4 |
+| Hot rolling | Waste water | 0.8–15.3 m³/t | p. 67, Table A.3-4 |
+| Hot strip mills | Furnace scale | 0.1–11 kg/t | p. 65, Table A.3-2 |
+| Hot strip mills | Oil-free scale | 10–20 kg/t | p. 66, Table A.3-3 |
+| Hot strip mills | Oily scale | 2.7–30 kg/t | p. 66, Table A.3-3 |
+
+The assumed 5 kg of furnace metal loss falls numerically within the furnace
+scale range. The 15 kg lost during roughing and finishing combined falls
+numerically within each rolling scale range. These comparisons cannot validate
+the balance because the ledger counts metal only. Allocate those 15 kg once
+across the recovered streams using assays. The survey endpoints also cannot
+be paired to infer evaporation from water use and discharge.
+
 ## Open streams
 
 | Stream | Data needed per prime tonne |
 | --- | --- |
 | Water | OPEN gross circulation, makeup, evaporation and purge for furnace cooling, descaling, stands and runout table |
-| Oily scale | OPEN wet mass, oil and metal assay, and split from clean scale |
+| Scale | OPEN oil-free/oily split, moisture, oil and metal assays for conversion to metal losses |
 | Mill sludge | OPEN solids and metal in fines exported to external water treatment, plus resulting wet sludge mass |
 | Ancillary electricity | OPEN furnace fans, pumps, shear, conveyors, coiler and inspection loads |
 | Other inputs and releases | OPEN lubricants, combustion air, flue gas, dust and oil mist |
