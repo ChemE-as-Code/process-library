@@ -18,9 +18,10 @@ pressure, and sold as a pre-reduced liquid. Dyeing of textiles is outside the bo
 - **One tonne of this liquid needs about 191 kg of DNCB, 137 kg of sulfur, 227 kg of caustic soda and 139 kg of sodium
   hydrosulfide** (both as 100%). This is *calculated* from that batch, not from a plant.
 - **More dissolved salt leaves than dye.** The filtrate carries about 246 kg of salts per tonne of liquid, against about 154 kg
-  of dye in the product. The amounts rest on an **ASSUMED** sulfur chemistry.
+  of dye in the product. A further 25 kg of dye is predicted but not found in the cake. The amounts rest on an **ASSUMED** sulfur chemistry.
 - **The press cake is not pure dye.** No washing is reported, so it holds salt. Counting the cake as dye overstates the yield.
-- **The reaction heat is estimated at 0.8 to 1.3 GJ per tonne of liquid**, released. It rests on model reactions.
+- **Forming the thiosulfate would release about 1.2 GJ per tonne of liquid if air were the only oxidant.** The heat with the nitro groups
+  as oxidant, and the heat of hydrolysis, are **OPEN**: no openly licensed enthalpies were found.
 - **Main gaps:** hydrogen sulfide and ammonia released, oxygen taken up, washing, and all plant utilities.
 
 **ASSUMED** marks a value chosen here, *calculated* our own arithmetic, and **OPEN** a value not found. Numbers in brackets
@@ -192,30 +193,42 @@ No hydrogen sulfide is released. The water rows include the water in the 50% and
 **Residual: +80.6 kg, or 3.6% of the feed** (unrounded; the rounded totals differ by 80.7). It is not spread over other streams.
 The charge and the cake are measured. The filtrate is not: its salts are *calculated* from sodium.
 
-**What the residual can be.** The model reactions used for the [reaction heat](#reaction-heat) also predict a dye mass: 189.7 g per
-mole of DNCB, or 0.94 kg per kg. With it, the residual splits as follows:
+**What the residual can be: the mass model.** The salts fix how much sulfur is oxidised. If the nitro groups of the DNCB are the only oxidant
+(**ASSUMED**), the rest of the dye follows from atoms and electrons, per mole of DNCB:
 
-| Part of the residual | kg |
-| --- | ---: |
-| Glyoxylic acid and urea, whose products are not placed in any stream | 52.2 |
-| Dye predicted by the model but not found in the cake | 25.0 |
-| Net reaction water | 3.4 |
-| **Total** | **80.6** |
+1. The melt holds 1.439 mol of hydrosulfide and 4.526 mol of sulfur. The salts take 2 × 2.036 = 4.073 mol, so 1.892 mol of S is left for the dye.
+2. Taking dye sulfur as S(0), the salts need 1.439 × 2 + 2.036 × 4 = 11.03 mol of electrons. The two nitro groups can take up 12.
+3. That turns 11.03 / 6 = 1.838 nitro groups into amino groups. Each loses two O and gains two H, or 29.98 g.
+4. Dye: 184.1 (dinitrophenol) − 55.1 + 1.892 × 32.06 = **189.7 g per mole of DNCB, 32.0% sulfur**. This is 0.94 kg per kg, at the lower end of the
+   0.94–1.02 found above.
 
-This is an explanation from assumed chemistry, not a measurement. Oxygen taken up would add to the input and raise the residual.
+The model predicts 178.6 kg of dye per tonne of liquid. The cake holds 153.6 kg. **The other 25.0 kg is called unplaced dye.** It may be
+dissolved or fine dye in the filtrate, or an error of the salt correction. Its place is **OPEN**. The residual then splits as follows:
+
+| Part of the residual | kg | of which sulfur | of which nitrogen |
+| --- | ---: | ---: | ---: |
+| Unplaced dye | 25.0 | 8.0 | 3.7 |
+| Glyoxylic acid and urea, whose products are not placed in any stream | 52.2 | 0 | 9.9 |
+| Net reaction water | 3.4 | 0 | 0 |
+| **Total** | **80.6** | **8.0** | **13.6** |
+
+This is an explanation from assumed chemistry, not a measurement. It takes no oxygen from air. Any oxygen taken up would add to the input and change
+the dye formula, so the model would no longer hold.
 
 **The liquid contains** 154 kg of dye, 113 kg of salts from the mother liquor, 90 kg of caustic soda, 63 kg of hydrosulfide and
 581 kg of water (rounded; they add up to 1,000 kg unrounded). The last three are as charged, before they react with the dye.
 
-| Element, kg | In | Liquid | Filtrate | How it closes |
-| --- | ---: | ---: | ---: | --- |
-| Sulfur | 216.1 | 131.8 | 84.3 | By difference: the dye takes what the salts leave |
-| Sodium | 187.3 | 112.0 | 75.3 | By the assumed salts |
-| Chlorine | 33.4 | 10.5 | 22.9 | By the assumed salts |
-| Nitrogen | 36.3 | **OPEN** | **OPEN** | 26.4 from DNCB and 9.9 from urea. At most 44.1 kg of ammonia, if all of it left that way |
+| Element, kg | In | Liquid | Filtrate salts | Unplaced | How it is split |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sulfur | 216.1 | 123.8 | 84.3 | 8.0 | Liquid: 49.1 in dye, 38.7 in salts, 36.0 in finishing hydrosulfide |
+| Sodium | 187.3 | 112.0 | 75.3 | 0 | By the assumed salts |
+| Chlorine | 33.4 | 10.5 | 22.9 | 0 | By the assumed salts |
+| Nitrogen | 36.3 | 22.7 | 0 | 13.6 | Mass model with no ammonia. 3.7 in unplaced dye and 9.9 from urea |
 
-The element rows check the arithmetic, not the plant. The sulfur left for the dye is 1.9 atoms per DNCB, a result of the
-assumption and not an analysis.
+- **One rule for all dye:** every kilogram of dye carries the same 32.0% of sulfur, whether it is in the cake or unplaced. The 8.0 kg of sulfur in the unplaced
+  dye is therefore **not** counted in the liquid.
+- **Ammonia** is **OPEN**. The limit is 44.1 kg, if all nitrogen of the DNCB and the urea left that way. That limit and the nitrogen row exclude each other.
+- The rows check the arithmetic, not the plant. The 1.9 atoms of sulfur per DNCB are a result of the assumptions and not an analysis.
 
 **Water:** 1,506 kg in, 581 kg in the liquid, 925 kg out. Water for washing the cake is **OPEN**.
 
@@ -239,11 +252,22 @@ direction.**
 | All salts in the filtrate, with 37.7 of chloride | 245.6 | 224.5 | 245.6 |
 | **Total out** | **2,170.9** | **2,149.8** | **2,170.9** |
 | **Residual** | **+80.6** | **+101.7** | **+71.0** |
+| **Mass model of the dye** | | | |
+| Predicted dye, g per mole of DNCB | 189.7 | 222.3 | 183.1 |
+| Predicted dye, kg per kg DNCB | 0.94 | 1.10 | 0.90 |
+| Sulfur in the dye | 32.0% | 42.0% | 27.9% |
+| Dye in the liquid | 153.6 | 163.3 | 153.6 |
+| Unplaced dye | 25.0 | 46.1 | 18.8 |
+| Modifiers | 52.2 | 52.2 | 52.2 |
+| Net reaction water | 3.4 | 3.4 | 0.0 |
 | **Sulfur** | | | |
 | In | 216.1 | 216.1 | 207.1 |
-| In the liquid | 131.8 | 152.9 | 122.8 |
-| In the filtrate | 84.3 | 63.2 | 84.3 |
-| Dye in the liquid | 153.6 | 163.3 | 153.6 |
+| In the liquid | 123.8 | 133.5 | 117.5 |
+| In the filtrate salts | 84.3 | 63.2 | 84.3 |
+| In unplaced dye | 8.0 | 19.4 | 5.3 |
+
+In each case, unplaced dye, modifiers and reaction water add up to the residual, and the three sulfur outputs add up to the sulfur in.
+The salt-free check above gave 0.94–1.02 kg of dye per kg of DNCB. Only the thiosulfate case reaches that range, at its lower end. This supports it, but does not prove it.
 
 All percentages and splits in the first two rows are **ASSUMED**. Totals are from unrounded values, so they can differ by 0.1 from the
 sum of the rows.
@@ -262,9 +286,9 @@ the boundary.
 
 - **The hydrogen sulfide is not a boundary output.** Counting it as one and also returning its sulfur would count it twice.
 - **The melt still gets its full charge** of 76.0 kg of hydrosulfide: 60.3 bought and 15.7 returned.
-- **Sulfur closes:** 9.0 kg less is bought and 9.0 kg less ends in the liquid.
+- **Sulfur closes:** 9.0 kg less is bought, 6.3 kg less ends in the liquid and 2.8 kg less in unplaced dye (rounded).
 - **Sodium closes:** the caustic soda brings the 6.5 kg that the bought hydrosulfide no longer does.
-- **The residual falls by 9.6 kg,** the mass of the hydrogen sulfide, because the measured cake mass is kept while its sulfur falls.
+- **The residual falls by 9.6 kg,** the mass of the hydrogen sulfide, because the measured cake mass is kept while the predicted dye falls by 6.2 kg and the reaction water by 3.4 kg.
 - Water used to dissolve the caustic soda is part of the synthesis water. Complete uptake is **ASSUMED**, and the emission after the scrubber is **OPEN**.
 
 ### How the cake result moves the feeds
@@ -316,14 +340,15 @@ No measured plant value was found in a source we can use. These duties are *calc
 | --- | ---: | --- |
 | Distilling water in step 3 | 0.86 | 379.6 kg × 2,256.5 kJ/kg |
 | Heating the autoclave charge from 35 to 122 °C | 0.50 | 731.45 g × 1.898 = 1,388 kg × 4.18 kJ/(kg K) × 87 K. Water heat capacity for the whole charge and the 35 °C start of Example 1 are **ASSUMED** |
-| Reaction heat, released | −0.78 to −1.30 | See [Reaction heat](#reaction-heat). **Estimate** |
+| Reaction heat, thiosulfate formed with air only | −1.20 | See [Reaction heat](#reaction-heat). **Estimate** for one named case |
+| Reaction heat, other oxidants and hydrolysis | **OPEN** | No openly licensed enthalpies found |
 | Concentrating the filtrate to dryness, outside the boundary | 1.23 | 545.6 kg × 2,256.5 kJ/kg, single stage |
 | Heating for hydrolysis, aeration and finishing | **OPEN** | |
 | Electricity, cooling water, air | **OPEN** | |
 
 The reaction heat is not subtracted from the heating duties. How much of it can be used depends on when it is released, which is **OPEN**.
 
-The latent heat of water at 100 °C is from the IAPWS-95 functions in [7]. **Operating hours are OPEN.** No figure here depends on them.
+The latent heat of water at 100 °C is from the IAPWS-95 functions in [7]. Its heat capacity is 17.995 cal/(mol K) [12, p. 13], or 4.18 kJ/(kg K). **Operating hours are OPEN.** No figure here depends on them.
 
 ### Drying, powder variant only
 
@@ -346,40 +371,35 @@ not added to the table above.
 
 ### Reaction heat
 
-The patent says only that the coupling is exothermic [1, pp. 6–7, ¶34–36]. No formation enthalpy exists for the dye, so this is an **estimate from
-model reactions** at 25 °C. It covers steps 1 to 5 of the thiosulfate case.
+The patent says only that the coupling is exothermic [1, pp. 6–7, ¶34–36]. No formation enthalpy exists for the dye. **Only one part can be
+estimated from openly usable values:** the formation of thiosulfate at 25 °C with oxygen from air.
 
-**Formation enthalpies** in kJ/mol from [7]: 2,4-dinitrophenol (s) −232.7, 1,3-dinitrobenzene (s) −27.0, nitrobenzene (l) 12.5, aniline (l) 31.6,
-benzene (l) 49.1, chlorobenzene (l) 11.1, water (l) −285.8; in water OH⁻ −230.0, Cl⁻ −167.2, HS⁻ −17.6, S₂O₃²⁻ −652.3. Sulfur is zero.
+**Formation enthalpies** from NBS Technical Note 270-3 [12], converted with 4.184 kJ/kcal. Sulfur and oxygen are zero.
 
-**DNCB (s) is estimated** at −27.0 + (11.1 − 49.1) = −65.0 kJ/mol, by replacing one H of 1,3-dinitrobenzene with Cl (**ASSUMED**). An error of
-25 kJ/mol here moves the total by about 3%.
+| Species | kcal/mol | kJ/mol | Page in [12] |
+| --- | ---: | ---: | ---: |
+| OH⁻ in water | −54.970 | −230.0 | 12 |
+| H₂O, liquid | −68.315 | −285.8 | 13 |
+| S₂O₃²⁻ in water | −155.9 | −652.3 | 47 |
+| HS⁻ in water | −4.2 | −17.6 | 47 |
 
-| Model reaction | kJ | Per |
-| --- | ---: | --- |
-| A. DNCB + OH⁻ → dinitrophenol + Cl⁻ | −104.9 | mol DNCB |
-| B. 2 HS⁻ + 4/3 ArNO₂ + 1/3 H₂O → S₂O₃²⁻ + 4/3 ArNH₂ | −496.4 | mol thiosulfate |
-| C. 2 S + 2 OH⁻ + 2/3 ArNO₂ → S₂O₃²⁻ + 2/3 ArNH₂ + 1/3 H₂O | −274.8 | mol thiosulfate |
-| D. 2 HS⁻ + 2 O₂ → S₂O₃²⁻ + H₂O | −902.9 | mol thiosulfate |
-| E. 2 S + 2 OH⁻ + O₂ → S₂O₃²⁻ + H₂O | −478.1 | mol thiosulfate |
+| Reaction | Arithmetic | kJ per mol thiosulfate |
+| --- | --- | ---: |
+| A. 2 HS⁻ + 2 O₂ → S₂O₃²⁻ + H₂O | −652.3 − 285.8 + 2 × 17.6 | −903.0 |
+| B. 2 S + 2 OH⁻ + O₂ → S₂O₃²⁻ + H₂O | −652.3 − 285.8 + 2 × 230.0 | −478.1 |
 
-Nitrobenzene and aniline stand in for the nitro and amino groups (ArNO₂, ArNH₂) of the dye (**ASSUMED**). Per mole of DNCB, the thiosulfate case makes
-1.440 / 2 = 0.720 mol of thiosulfate from hydrosulfide and 2.036 − 0.720 = 1.317 mol from sulfur.
+Per mole of DNCB, the thiosulfate case makes 1.439 / 2 = 0.720 mol of thiosulfate from hydrosulfide and 2.036 − 0.720 = 1.317 mol from sulfur.
 
-| Case | kJ per mol DNCB | GJ per tonne of liquid |
-| --- | ---: | ---: |
-| **Nitro groups oxidise the sulfur** (A, B, C) | −104.9 − 0.720 × 496.4 − 1.317 × 274.8 = **−824** | **−0.78** |
-| **Air oxidises the sulfur** (A, D, E) | −104.9 − 0.720 × 902.9 − 1.317 × 478.1 = **−1,384** | **−1.30** |
-
-The last column uses 190.8 / 202.552 = 0.942 kmol of DNCB per tonne. Reaction A alone releases 0.10 GJ.
-
-- **The first case is possible on electrons.** It takes 0.720 × 8 + 1.317 × 4 = 11.0 mol of electrons, and the two nitro groups can take up 12.
-- **The dye mass it implies** is dinitrophenol, less the oxygen lost and plus the hydrogen gained by 11.0 / 6 = 1.84 nitro groups, plus 1.89 S: 184.1 − 55.1 + 60.7 = 189.7 g/mol.
-  This is at the lower end of the 190–207 g/mol from the salt-free check above.
-- **During step 1 more heat appears,** because dinitrophenol is also neutralised to the phenolate. That part is taken back when the dye is isolated near
-  neutral pH, so it is not in the total.
-- **Left out:** bonds between sulfur and the ring, ring closure, dissolving sulfur, the modifiers, heats of dilution and the step from 25 °C to the
-  process temperature. The two cases are **not limits**; the true value may lie outside them.
+- **Air-only case:** 0.720 × 903.0 + 1.317 × 478.1 = **1,280 kJ released per mole of DNCB**. With 190.8 / 202.552 = 0.942 kmol of DNCB, this is
+  **1.20 GJ per tonne of liquid**.
+- **This case is not the mass model.** It needs 83 kg of oxygen per tonne of liquid (2 × 0.720 + 1.317 = 2.756 mol per mole of DNCB). The mass model
+  takes none, because there the nitro groups oxidise the sulfur. The two are separate assumptions: do not combine this heat with the residual or the
+  dye formula above.
+- **Nitro groups as oxidant: OPEN.** This needs enthalpies for a nitro and an amino compound, and none with an open licence was found. Active
+  Thermochemical Tables list nitrobenzene and aniline, but no licence is stated on the pages we read.
+- **Hydrolysis of DNCB: OPEN.** No openly licensed enthalpy was found for solid DNCB or 2,4-dinitrophenol.
+- **Also left out:** bonds between sulfur and the ring, ring closure, dissolving sulfur, the modifiers, heats of dilution and the step from 25 °C to the
+  process temperature. The true heat may be higher or lower than 1.20 GJ.
 - **Not for safety design.** The heat rate, the adiabatic temperature rise and any decomposition heat of the dinitro compounds are **OPEN** and need calorimetry.
 
 ## Library links
@@ -435,12 +455,12 @@ the powder variant.
 ## Open points
 
 1. **Ordinary grade:** cake mass and strength of the same recipe without modifiers.
-2. **Filtrate analysis:** thiosulfate, sulfite, sulfate, sulfide, ammonia and dissolved dye. It replaces the largest assumption.
+2. **Unplaced dye and filtrate analysis:** thiosulfate, sulfite, sulfate, sulfide, ammonia and dissolved dye. It replaces the largest assumption.
 3. **Off-gas:** hydrogen sulfide and ammonia per batch, and the scrubber emission.
 4. **Oxygen:** uptake and air rate in step 5.
 5. **Washing:** water per tonne, and the salt left in the cake.
 6. **Strength:** the name and solids content of the standard behind the 85.4%, and a strength for the powder.
-7. **Reaction heat:** calorimetry of the coupling and the thionation.
+7. **Reaction heat:** calorimetry of the coupling and the thionation, or openly licensed enthalpies for DNCB, dinitrophenol, nitrobenzene and aniline.
 8. **Utilities:** measured steam, electricity and water from a plant.
 9. **Plant:** capacity, batch size, hours and route of one plant in operation.
 10. **Patents not read:** Google Patents, the USPTO server and FreePatentsOnline limited or refused our requests. US 1,909,162, US 2,059,579 and US 2,418,816 came
@@ -463,14 +483,28 @@ Facts and single values are restated in our own words. No table, figure or passa
 
 | No. | Source | Used for | Reuse terms |
 | ---: | --- | --- | --- |
-| 1 | Clariant, [EP 0 741 168 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0741168NWB1/document.pdf), *Sulphur dyes*. Pages 6–8, 10, 13 and 14 | Recipe, conditions, cake and liquid masses, strength | Published patent. The EPO offers its [EP full-text data for text analytics](https://www.epo.org/searching-for-patents/data/bulk-data-sets/text-analytics) under CC BY 4.0; the PDF itself carries no licence note |
+| 1 | Clariant, [EP 0 741 168 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0741168NWB1/document.pdf), *Sulphur dyes*. Pages 6–8, 10, 13 and 14 | Recipe, conditions, cake and liquid masses, strength | **CC BY 4.0** through the EPO full-text data set, see [Licence of the patent data](#licence-of-the-patent-data) |
 | 2 | US International Trade Commission, [Sulfur Dyes from China and the United Kingdom, Publication 2602](https://www.usitc.gov/publications/701_731/pub2602.pdf), 1993, pp. I-6 to I-13 | Route, feeds, temperature, sold forms | US government work |
 | 3 | Hoechst, [EP 0 592 838 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0592838NWB1/document.pdf), 17 September 1997 (in German). Pages 3, 7 and 8 | Reflux conditions, salt-free dye per DNCB | As [1] |
-| 7 | Bell et al., [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Atomic masses (`elements.periodic_table`), latent heat (`iapws`), formation enthalpies (`Hfs`, `Hfl`, and the table of aqueous ions, which the package credits to the CRC Handbook). Single values only | MIT for the package |
+| 7 | Bell et al., [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Atomic masses (`elements.periodic_table`), latent heat (`iapws`). No formation enthalpies are taken from it | MIT |
 | 8 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Tables Z-1 and Z-2, as of 1 December 2026 | Exposure limits | US government work |
 | 9 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A, as of 1 December 2026 | Process safety thresholds | US government work |
 | 10 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), as of 1 December 2026 | Risk management thresholds | US government work |
 | 11 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table, as of 1 December 2026 | Transport classes | US government work |
+| 12 | US National Bureau of Standards, [Technical Note 270-3](https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-3.pdf), *Selected Values of Chemical Thermodynamic Properties*, January 1968. Pages 12, 13 and 47, read on the page images | Formation enthalpies of OH⁻, H₂O, S₂O₃²⁻ and HS⁻; heat capacity of water | US government work |
+
+### Licence of the patent data
+
+- **Grant:** the EPO licenses its data set *EP full-text data for text analytics* under the
+  [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/). See the
+  [user guide, version 1.4](https://link.epo.org/web/ep_full_text_data_for_text_analytics-user_guide_v1.4_en.pdf), section 2.2, p. 5.
+- **Coverage:** all EP publications from 1978 to January 2019 in the edition that the guide describes (p. 5), with the description text of B1 documents (p. 9). Both patents, of
+  1999 [1] and 1997 [3], fall inside this range.
+- **Limit of this check:** we read the two patents as PDF files on the EPO publication server, and did not open the data set itself. The PDF files carry no licence note, and the
+  [EPO website terms](https://www.epo.org/en/terms-of-use/terms-and-conditions-use-website-european-patent-office) do not grant one. All numbers used here are in the description text, not in drawings.
+- **Attribution:** source of the numbers from [1] and [3]: European Patent Office, EP full-text data, CC BY 4.0. **Changes made:** single values were selected, restated in our own words,
+  converted and scaled to one tonne of liquid.
+- The licence covers the data. It grants no right under any patent.
 
 Molar masses in g/mol from [7]: DNCB 202.552, NaOH 39.997, NaHS 56.063, NaCl 58.443, Na₂S₂O₃ 158.108,
 Na₂SO₃ 126.043, H₂S 34.081, glyoxylic acid 74.035 (monohydrate 92.051), urea 60.055.
