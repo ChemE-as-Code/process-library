@@ -81,7 +81,7 @@ At 12,000 t/a the reference case would need about 51 kt/a of damp copperas (*cal
 
 | Position | Operations and streams |
 | --- | --- |
-| Bought in | Damp copperas, fuel, electricity, water, caustic soda for neutralising, packaging |
+| Bought in | Damp copperas, fuel, electricity, water, caustic soda for neutralising, compressed air and cooling water if not made on site, packaging. Suppliers are in the [crosswalk](#purchased-inputs) |
 | **Inside, synthesis** | Dehydration, screening, calcination, and hot-gas dust removal |
 | **Inside, finishing** | Washing, wet classification, filtration, drying, milling, blending, packing |
 | Leaves as product | Pigment |
@@ -133,12 +133,69 @@ Both calcination equations release two sulfur atoms per Fe₂O₃. Only the spli
 
 **Basis**
 
-- **Molar masses, g/mol:** FeSO₄·7H₂O 278.006, FeSO₄·H₂O 169.916, FeSO₄ 151.901, Fe₂O₃ 159.687, SO₂ 64.064, SO₃ 80.063, H₂O 18.015, H₂SO₄ 98.078, SO₄ 96.06.
-- **Copperas:** 94% FeSO₄·7H₂O, 34.75% SO₄, 0.18% Mn, 0.20% Mg, 0.02% Zn, 0.003% Co and 0.13% Ti [4, Comparative Example A]. The metals are taken as anhydrous sulfates (1.542% together) and Ti as TiO₂ (0.217%). The sulfate left over is taken as free acid (1.154%). Water is the remainder (3.086%). These assignments are **ASSUMED**.
+- **Molar masses** and the **copperas composition** are derived in the next two subsections.
 - **Conversion to oxide:** 90%, **ASSUMED** from the range in [6] and the 90 ± 5% in [4]. The rest leaves as dissolved FeSO₄ (**ASSUMED**; the BREF also names ferric sulfate).
 - **Solid waste:** 55 kg/t [1, Table 7.37]. The table does not name it. Reading it as the landfilled coarse oxide, dry, with the pigment's composition, is **ASSUMED**.
 - **Dust from dehydration:** 1.3 kg/t as monohydrate [1, Table 7.35].
 - **Water:** 27 m³/t for the whole plant [1, Table 7.34], all taken as wash water (**ASSUMED**), at 1,000 kg/m³.
+
+### Molar masses
+
+Sums of the IUPAC abridged standard atomic weights [16], in g/mol: H 1.0080, O 15.999, Na 22.990, Mg 24.305, S 32.06, Ti 47.867, Mn 54.938, Fe 55.845, Co 58.933, Zn 65.38. Equation L also uses C 12.011 and N 14.007. All values below are *calculated*.
+
+| Species | Sum | g/mol |
+| --- | --- | ---: |
+| H₂O | 2 H + O | 18.015 |
+| SO₂ | S + 2 O | 64.058 |
+| SO₃ | S + 3 O | 80.057 |
+| SO₄ | S + 4 O | 96.056 |
+| H₂SO₄ | 2 H + SO₄ | 98.072 |
+| FeSO₄ | Fe + SO₄ | 151.901 |
+| FeSO₄·H₂O | FeSO₄ + H₂O | 169.916 |
+| FeSO₄·7H₂O | FeSO₄ + 7 H₂O | 278.006 |
+| Fe₂O₃ | 2 Fe + 3 O | 159.687 |
+| TiO₂ | Ti + 2 O | 79.865 |
+| MnSO₄, MgSO₄ | Metal + SO₄ | 150.994, 120.361 |
+| ZnSO₄, CoSO₄ | Metal + SO₄ | 161.436, 154.989 |
+
+### Copperas composition
+
+The patent reports 94% FeSO₄·7H₂O, 19% Fe, 34.75% SO₄, 0.18% Mn, 0.20% Mg, 0.02% Zn, 0.003% Co and 0.13% Ti [4, Comparative Example A]. It does **not** report free acid, free water or the form of the impurities. Those are inferred here, per 100 kg of damp copperas:
+
+- each impurity metal is present as its sulfate, counted without crystal water (**ASSUMED**);
+- titanium is counted as TiO₂ and holds no sulfate (**ASSUMED**);
+- sulfate not bound to a metal is free H₂SO₄ (**ASSUMED**);
+- whatever is left to reach 100 kg is free water (**ASSUMED**).
+
+A sulfate's mass is the metal assay × M(sulfate) / M(metal). The SO₄ it holds is the metal assay × 96.056 / M(metal).
+
+| Species | Calculation | Mass, kg | SO₄ held, kg |
+| --- | --- | ---: | ---: |
+| FeSO₄·7H₂O | Reported; SO₄ = 94 × 96.056 / 278.006 | 94.000 | 32.479 |
+| MnSO₄ | 0.18 × 150.994 / 54.938 | 0.495 | 0.315 |
+| MgSO₄ | 0.20 × 120.361 / 24.305 | 0.990 | 0.790 |
+| ZnSO₄ | 0.02 × 161.436 / 65.38 | 0.049 | 0.029 |
+| CoSO₄ | 0.003 × 154.989 / 58.933 | 0.008 | 0.005 |
+| TiO₂ | 0.13 × 79.865 / 47.867 | 0.217 | 0 |
+| *Sulfate bound to metals* | Sum of the rows above | | *33.618* |
+| Free H₂SO₄ | SO₄ = 34.75 − 33.618 = 1.132; × 98.072 / 96.056 | 1.156 | 1.132 |
+| Free water | 100 − 94.000 − 1.542 − 0.217 − 1.156 | 3.085 | 0 |
+| **Total** | | **100.000** | **34.750** |
+
+The four impurity sulfates sum to 1.542 kg. The SO₄ total matches the assay because free acid closes it, so it is not an independent check. **Iron is one:** 94 × 55.845 / 278.006 = 18.88%, against 19% reported.
+
+**The acid and water figures are uncertain.** They are small differences between large numbers:
+
+| Changed assumption | Free H₂SO₄, % | Free water, % |
+| --- | ---: | ---: |
+| Reference | 1.16 | 3.09 |
+| Titanium as TiOSO₄ instead of TiO₂ | 0.89 | 3.13 |
+| Heptahydrate 93.5% (rounding of 94%) | 1.33 | 3.41 |
+| Heptahydrate 94.5% | 0.98 | 2.76 |
+
+Impurity sulfates that carry crystal water would lower the free water further. The titanium and water assumptions hardly change the copperas demand, which depends on the reported 94%. A measured free-acid and moisture analysis is **OPEN**.
+
+### Feed demand and stream table
 
 **Feed demand.** The oxide needed is 995 kg dry pigment plus 55 kg waste, 1,050 kg in all. Each kilogram of copperas gives 0.90 × 0.94 / 278.006 × 159.687 / 2 = 0.24297 kg Fe₂O₃ and 0.00217 kg TiO₂. The dust costs 0.55 kg of Fe₂O₃. So the feed is (1,050 + 0.55) / 0.24514 = **4,285.5 kg**.
 
@@ -150,7 +207,7 @@ Both calcination equations release two sulfur atoms per Fe₂O₃. Only the spli
 | Water vapour from dehydration | 1 | | 1,698.5 |
 | Monohydrate dust | 1 | | 1.3 |
 | SO₂ in kiln gas | 3 | | 417.5 |
-| SO₃ in kiln gas, from iron sulfate | 3 | | 521.8 |
+| SO₃ in kiln gas, from iron sulfate | 3 | | 521.7 |
 | SO₃ in kiln gas, from free acid | 3 | | 40.4 |
 | Water vapour in kiln gas | 3 | | 270.0 |
 | *Finishing* | | | |
@@ -160,15 +217,15 @@ Both calcination equations release two sulfur atoms per Fe₂O₃. Only the spli
 | Water in the effluent | 4–6 | | 26,336.7 |
 | Water vapour from drying | 7 | | 658.3 |
 | **Finished pigment** | 8 | | **1,000.0** |
-| **Total** | | **31,285.5** | **31,285.6** |
+| **Total** | | **31,285.5** | **31,285.5** |
 
-**The residual is −0.1 kg**, from rounded molar masses and table entries. Fuel, combustion air, caustic soda, packaging and the 0.006 kg/t of dust from drying [1, Table 7.37] are left out.
+**The residual is 0.0 kg** at the precision shown. Fuel, combustion air, caustic soda, packaging and the 0.006 kg/t of dust from drying [1, Table 7.37] are left out.
 
 Checks, all *calculated*:
 
-- **Between the stages:** 2,585.7 kg of solids enter the calciner and 1,336.1 kg leave it for finishing.
+- **Between the stages:** 2,585.7 kg of feed enter the calciner and 1,336.1 kg leave it for finishing.
 - **Iron:** 809.2 kg in; 689.8 in pigment, 80.9 in wash water, 38.1 in coarse oxide, 0.4 in dust. **The yield to pigment is 85%.**
-- **Sulfur:** 497.0 kg in; 434.0 in kiln gas, 62.7 in wash water, 0.2 in dust.
+- **Sulfur:** 497.0 kg in; 434.1 in kiln gas, 62.7 in wash water, 0.2 in dust.
 - **Purity:** the model pigment is 98.6% Fe₂O₃ against 96–97% measured [4]. It assumes a perfect wash and no other solids; the remaining 1.6–2.6% is **OPEN**.
 - **Water:** the plant's 27 m³/t and the laboratory's 34 m³/t are of the same order.
 
@@ -185,7 +242,7 @@ The plant uses **28 GJ per tonne of product** [1, Table 7.34]. The split between
 | Duty | Method | GJ/t |
 | --- | --- | ---: |
 | Dehydration, reaction 1 | 319.9 kJ/mol × 14.49 kmol: six times the gap between bound water (−295.15 kJ/mol [13]) and vapour (−241.83 [14]) | 4.64 |
-| Evaporating the feed's free water | 132.3 kg × 2.442 MJ/kg | 0.32 |
+| Evaporating the feed's free water | 132.2 kg × 2.442 MJ/kg | 0.32 |
 | Calcination, reaction 2 | 485.6 kJ/mol × 6.517 kmol, from FeSO₄·H₂O −1,243.69 [13], Fe₂O₃ −825.50, SO₂ −296.84, SO₃ −395.77 [14] | 3.16 |
 | Drying the filter cake | 658.3 kg × 2.442 MJ/kg | 1.61 |
 | **Sum** | | **9.7** |
@@ -227,12 +284,33 @@ The producer states that its pigments are not classified as dangerous [3].
 
 ## Library crosswalk
 
+### Purchased inputs
+
+Entries in `code` are library processes, or activities under `lci/open/`. An entry here is a possible supplier; nothing has been linked.
+
+| Input | Demand per tonne | Supplier in the library | Gap or limit |
+| --- | --- | --- | --- |
+| Damp copperas | 4,285.5 kg at 94% crystals | [Copperas brief (#1053)](1053-iron-compounds.md); Tier-0 `ferrous-sulfate-heptahydrate-copperas-processing` | **No process folder.** The brief's cake holds 91.5% crystals, so 4.40 t would be needed (*calculated*). Correct the water; do not count it twice. The Tier-0 entry leaves out the titanium dioxide plant |
+| Caustic soda | **OPEN** | **`chlor-alkali-1`**: 50 wt% solution from membrane cells, a co-product of chlorine | 1 kg of NaOH takes 2 kg of solution. The test used a 10% solution [5, Example 1], so dilution water is needed. That entry shares its burdens between chlorine, caustic soda and hydrogen |
+| Process water | 27 m³ | Tier-0 `water-surface-pumped` for untreated river water, or `water-tap` | Water grade is **OPEN**. If the last rinse needs purer water, `water-softening-1` or `demineralised-water-1` could supply it |
+| Fuel | Share of 28 GJ **OPEN** | If natural gas (**ASSUMED**): Tier-0 `natural-gas-supply` for the gas, or `heat-natural-gas-kiln` for the gas with its combustion; `natural-gas-processing-1` treats raw gas | The plant's actual fuel is not stated. Use one of these entries, not several |
+| Electricity | Share of 28 GJ **OPEN** | Tier-0 grid mix `electricity-mv` for the site's country | `power-generation-1` is one gas-fired plant and not a grid mix |
+| Compressed air | **OPEN** | `utility-instrument-air` | Drier than filters and bagging need, so a high estimate. **Gap:** no plain plant air |
+| Cooling water | **OPEN** | `utility-cooling-tower` | The BREF does not list a cooling demand |
+| Paper bags, 25 kg | 40 bags, if all is bagged; mass **OPEN** | Tier-0 `paper-kraft-sack` for the paper | **Gap:** making the bag. The paper entry uses bleached pulp as a stand-in |
+| Big bags, 1,000 kg | 1 bag, if all is in big bags; mass **OPEN** | `polypropylene-1` for the resin, if the bag is woven polypropylene (**ASSUMED**) | **Gap:** weaving and sewing. `nonwoven-polypropylene` is a different product |
+| Pallets and wrap | **OPEN**; not named in the BREF | Tier-0 `sawnwood` and `polyethylene-film` for the materials | **Gap:** a finished pallet |
+
+Air for combustion and calcination is drawn from outside and has no supplier. The sulfur and potassium salt of the two patent variants are not bought in the reference case.
+
+### Receivers and related entries
+
 | Entry | Relation |
 | --- | --- |
-| [Copperas brief (#1053)](1053-iron-compounds.md) | **Supplies the main feed.** It stops before roasting, where this brief starts. Its bulk cake holds 91.5% crystals, so this case would need 4.40 t of that cake (*calculated*). Water must be corrected, not counted twice |
 | `titanium-dioxide-1` | Uses the chloride route, so it makes no copperas. A sulfate-route model is a **gap** |
 | `sulfuric-acid-1` | Burns sulfur. It cannot take this kiln gas without a new variant |
 | [Spent acid regeneration (#1687)](1687-spent-sulfuric-acid-regeneration.md) | Closest brief for turning SO₂-rich gas into acid |
+| `hydrated-lime-1` | Possible lime supplier for the neutralisation plant, which is outside the boundary. Demand **OPEN** |
 | [Pickling acid regeneration (#1599)](1599-pickling-acid-regeneration.md) | Makes iron oxide from chloride liquor. Not shown to be pigment grade |
 | [Iron pentacarbonyl (#1598)](1598-iron-pentacarbonyl.md) | Another way to red oxide, by burning the carbonyl |
 | `aniline-1` | Uses hydrogen, not iron. No link unless Laux is modelled |
@@ -259,9 +337,10 @@ A later update could raise the copperas input and add the missing streams. That 
 3. Share and sale of the fine monohydrate.
 4. Real kiln temperature, residence time, conversion and SO₂/SO₃ split.
 5. Identity, moisture and composition of the 55 kg/t of waste.
-6. Caustic soda, lime and sludge per tonne.
-7. Saleable limits for soluble salts, manganese and colour.
-8. Credit rule for the acid.
+6. Caustic soda, lime and sludge per tonne, and the packaging masses.
+7. Measured free acid, moisture and titanium form of the copperas.
+8. Saleable limits for soluble salts, manganese and colour.
+9. Credit rule for the acid.
 
 **Decision for a reviewer:** build this case as a link between titanium dioxide and acid, or wait for a Penniman plant balance. Penniman has clearer evidence of current scale; copperas has the better open data. **We suggest copperas first**, once points 1 and 2 are answered.
 
@@ -286,5 +365,6 @@ All sources were read on 2026-12-30. Facts and single numbers are cited in our o
 | 13 | Hemingway, Seal and Chou (2002), [USGS Open-File Report 02-161](https://pubs.usgs.gov/of/2002/of02-161/OF02-161.htm), enthalpy section and Table 2. Public domain | In part | Enthalpies of iron sulfate hydrates |
 | 14 | NIST: [JANAF table for Fe₂O₃](https://janaf.nist.gov/tables/Fe-030.html); Chemistry WebBook for [SO₂](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446095&Mask=1), [SO₃](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7446119&Mask=1) and [water](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1), Chase (1998) values. Single facts only | Entries used | Enthalpies of formation |
 | 15 | PRECHEZA, [environmental report for 2019](https://www.precheza.cz/getmedia/7451b0fc-7393-49ed-b1d4-794ecbf9ad3c/STATE-OF-ENVIROMENTAL-REPORT-FOR-2019_EN.pdf) | In part | Site SO₂ |
+| 16 | IUPAC Commission on Isotopic Abundances and Atomic Weights, [Abridged standard atomic weights 2024](https://www.ciaaw.org/abridged-atomic-weights.htm). Single facts only | Table entries used | Atomic weights behind all molar masses |
 
 **Not read, titles only:** Ullmann's *Pigments, Inorganic* (parts 1–7) and Kirk-Othmer *Pigments, Inorganic*, as listed in the issue. No value comes from them. No licensed database was used.
