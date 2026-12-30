@@ -58,10 +58,16 @@ is derived from a 65–68 % range.
 | Use level assessed | protein source in salmonid diets up to 18 % of the diet | (2) |
 | Capacity, site, geography | **OPEN** | |
 
-**A moisture ceiling of 10.5 % and a protein floor of 68 % together fix the sold product** (2). A later
-process entry must report the product at that moisture, not as bone-dry biomass and not as contained
-protein; the published LCA cited on the issue is reported there to use 1 kg of contained protein
-instead, which is a different functional unit and is not adopted here.
+**The specification bounds the sold product; it does not state what the product actually contains**
+(2). Crude protein at least 68 % is a floor and moisture at most 10.5 % is a **ceiling**: the true
+values lie somewhere on the permitted side of each, and no open source read here gives a typical or
+guaranteed analysis. A later process entry must therefore do two things. First, report the product
+**as sold at its own moisture**, not as bone-dry biomass and not as contained protein — the published
+LCA cited on the issue is reported there to use 1 kg of contained protein, a different functional unit
+that is not adopted here. Second, state the moisture it assumes and mark it: taking the sold product
+at exactly 10.5 % moisture is **ASSUMED** (the limiting case, which maximises the water carried per
+tonne and minimises the dry matter), and any other basis needs its own source. The same holds for
+protein: 68 % is the floor to design against, not a measured content.
 
 **Nucleic acid is a product constraint, not a nicety.** Microbial biomass carries more nucleic acid
 than a food protein may contain; fungal biomass is reported at 7–10 % (3, "SCP from fungi"), above what human
@@ -82,7 +88,7 @@ claim of zero.
 
 | Route | Substrate | Product and status | Demonstrated scale found | Source |
 | --- | --- | --- | --- | --- |
-| **Methanotrophic bacteria (reference)** | Natural gas or biomethane | Feed-grade dried biomass; EU catalogue definition and US feed GRAS no-objection in place | A facility of up to 20,000 t/a was *planned* for this technology as of 2017 (3, "Update on industrial production of SCP—players and capacities"). A plant of that design capacity was later built in China and is reported **suspended** (4, 5); the as-built capacity, the output actually achieved and the capacity of the other licensee's operating plant are **OPEN** — see register note on restricted figures | (1), (2), (3), (4), (5) |
+| **Methanotrophic bacteria (reference)** | Natural gas or biomethane | Feed-grade dried biomass; EU catalogue definition and US feed GRAS no-objection in place | Two separate facts, not linked here. (i) An openly licensed source records a facility of up to 20,000 t/a *planned in the USA* for this technology as of 2017 (3, "Update on industrial production of SCP—players and capacities"); whether it was ever built is **OPEN**. (ii) A plant in China is reported **suspended** (4, 5); its design and as-built capacity, its achieved output, and the capacity of the other licensee's operating plant are all **OPEN**. No open source read here connects the 2017 figure to the Chinese plant, so this brief does not — see register note on restricted figures | (1), (2), (3), (4), (5) |
 | Methylotrophic bacteria on methanol | Methanol | *Methylophilus methylotrophus* biomass, up to 70 % protein, sold for pig feed as Pruteen; **production discontinued** at the end of the 1970s because it could not compete with cheaper feeds | Industrial; plant tonnage not found in any open source, **OPEN** | (3) "SCP from bacteria"; (1) 12.1.1 for the surviving catalogue entry at ≥68 % crude protein and reflectance index ≥50 |
 | Filamentous fungus (mycoprotein) | Glucose from starch | *Fusarium venenatum* biomass, sold as a retail **food** since the 1980s and the one large-scale mycoprotein business | Commercial and continuous for decades; capacity **OPEN**. The producer's annual reports disclose no tonnage and the secondary figures found disagree by a factor of several, so none is repeated here | (3) "SCP from fungi"; (6) |
 | Yeast on sugars, molasses, whey or hydrolysates | Sugar and starch streams, cheese whey, spent sulfite liquor, lignocellulosic hydrolysate | Fodder and food yeasts, yeast extract; long-established commerce. Protein contents of about 29–56 % of biomass are reported for the yeast entries, on substrates from molasses to whey and starch-industry waste | One producer's yeast feed powder is reported at 15,000 t/a **per production line** — the only per-plant capacity for any SCP route found in an openly licensed source | (3) Table 2 for protein contents, "Update on industrial production…" for the line capacity; (1) 12.1.5 and 12.1.12 |
@@ -114,8 +120,9 @@ heat treatment and spray drying. Nothing is quantified here.
 **Inside the battery limits**
 
 - Receipt and pressure control of natural gas; receipt of ammonia and mineral salts.
-- **Air intake, filtration and compression** for the aeration duty. If the enriched-oxygen option is
-  taken instead, only the receipt and letdown of purchased oxygen is inside; see the note below.
+- **Air intake, filtration and compression** for the aeration duty under option (a); under option (b)
+  the receipt and letdown of purchased oxygen, plus whatever gas handling that option still needs. See
+  the aeration note below: the two are alternative battery limits, and the choice is OPEN.
 - Medium make-up with process water, ammonia and mineral salts.
 - Continuous aerobic fermentation, with its gas supply, off-gas handling and heat removal.
 - Harvest and cell concentration by centrifugation; evaporation of the concentrate.
@@ -131,7 +138,7 @@ heat treatment and spray drying. Nothing is quantified here.
 | Natural gas | in | Purchased; composition per (1) 12.1.2 |
 | Ammonia, mineral salts, antifoam, filtration aid, propionic acid | in | Processing aids are capped by (1) note a |
 | Ambient air | in | Reference choice. Drawn at the fence and compressed inside; no upstream burden |
-| Purchased oxygen, *only if* the enriched option is chosen | in | Then air compression falls away and an **oxygen supplier** carries the separation burden; the choice between the two is **OPEN** |
+| Purchased oxygen, under option (b) | in | An **oxygen supplier** then carries the air separation, outside the fence; the choice between (a) and (b) is a modelling choice and is **OPEN** |
 | Process and cooling water | in | |
 | Electricity, steam, cooling medium | in | Quantities **OPEN** (see below) |
 | Dried product, packed | out | The saleable product |
@@ -143,13 +150,20 @@ heat treatment and spray drying. Nothing is quantified here.
 **Outside:** gas production and transmission, ammonia manufacture, power generation, effluent
 treatment beyond the fence, and the compound feed in which the product is used (#980).
 
-**Aeration, stated once so the two lists cannot disagree.** Exactly one of two configurations applies,
-and the choice is **OPEN**: either *(a)* the reference case, where ambient air crosses the fence free
-of upstream burden and its **compression is inside** the battery limits, or *(b)* the enriched-oxygen
-case, where **air compression is not in the entry at all** and oxygen is a purchased input whose
-separation plant sits outside, supplied by an entry such as `processes/asu-1`. Air compression and a
-purchased-oxygen burden must never appear together: that would count the same separation duty twice.
-The oxygen-transfer and compression duties themselves are OPEN under the scope note.
+**Aeration, stated once so the two lists cannot disagree.** The oxygen for the fermentation may be
+supplied in either of two ways, and which one a later entry models is a **modelling choice that is
+OPEN**:
+
+- *(a) Air, the reference case.* Ambient air crosses the fence carrying no upstream burden, and the
+  **air compression sits inside** the battery limits.
+- *(b) Purchased oxygen.* Oxygen is a purchased input and the **air separation sits outside**,
+  supplied by an entry such as `processes/asu-1`.
+
+These are alternative battery limits, not a physical dichotomy: air compression and air separation are
+**distinct services**, and a plant on option (b) may still compress, blend or recirculate gas. The
+requirement is only that the entry **state which option it models** and take its purchased inputs and
+in-fence duties from that one consistently, so a reader can tell what the aeration figures cover. The
+oxygen-transfer requirement and the compression duty themselves are OPEN under the scope note.
 
 **Stand-alone or attached.** The reference case buys pipeline gas, so the entry is a stand-alone
 plant. The biomethane variant in the issue's literature comment instead attaches the fermentation to
@@ -226,7 +240,7 @@ EU wording and the 65 % floor against EUR-Lex before any entry relies on them.
 | `processes/biogas-1` | Substrate supplier for the biomethane variant, with upgrading to be added |
 | `processes/methanol-1` | Substrate supplier for the methanol route variant |
 | `processes/ammonia-1` | Nitrogen source at the battery limit |
-| `processes/asu-1` | Supplier **only** in the enriched-oxygen configuration (b) of the aeration note; in the reference case air is compressed inside and this link does not apply |
+| `processes/asu-1` | Oxygen supplier under option (b) of the aeration note. Under the reference option (a) the entry draws ambient air instead and this link does not apply |
 | `processes/l-lysine-1` | Nearest existing aerobic feed-ingredient fermentation with evaporation and drying; the closest process analogue in the library |
 | `processes/penicillin-g-1`, `processes/lactic-acid-1`, `processes/propane-1-3-diol-fermentation-1`, `processes/bioethanol-1` | Other fermentation entries; share medium, harvest and effluent patterns, not the gas feed |
 | `processes/utility-wwtp`, `processes/anaerobic-wastewater-pretreatment-1` | Outlets for spent broth and centrate |
@@ -306,8 +320,9 @@ Pages fetched 2026-12-30. Facts and figures only; no third-party text, table or 
      Pekilo-process organism.
    - *"Update on industrial production of SCP—players and capacities"*, with **Table 4** ("Industrial
      establishments involved…", which lists company, organism, substrate and references but **no**
-     capacity column): the facility of up to 20,000 t/a planned in 2017 for the methanotroph
-     technology, the yeast line capacity of 15,000 t/a and the yeast powder price of
+     capacity column): the facility of up to 20,000 t/a planned in the USA in 2017 for the
+     methanotroph technology (the article does not say it was built, and does not refer to the plant
+     later built in China), the yeast line capacity of 15,000 t/a and the yeast powder price of
      US$1,100–1,250 per ton.
 
    Not used: the patent tables (Tables 5–8) and the algae sections.
