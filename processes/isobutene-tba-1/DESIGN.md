@@ -16,6 +16,7 @@ packages. No encyclopedia, licensed database or vendor document was read for a n
 | SRC-3 | Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024), Representative model of the Port of Rotterdam input data, 4TU.ResearchData, DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 (paper DOI 10.1007/s43615-024-00410-5); nodes M6 and P1 (`NOTICE.md`) | the order of the capacity, the product state, cross-checks of purity, yield, steam and electricity (D-012) |
 | SRC-4 | the library's `tert-butanol-1` (its product stream S12 and its LCI dataset) | the feed's composition and state, the LCI link (D-003, D-010) |
 | SRC-5 | Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT), through cheme-as-code 1.17.0 | formation enthalpies, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters, read at run time and never written into a file (D-009) |
+| SRC-6 | Honkela, M. (2005), Dimerisation of isobutene on acidic ion-exchange resins, doctoral thesis, Helsinki University of Technology, ISBN 951-22-7931-2, <http://lib.tkk.fi/Diss/2005/isbn9512279312/>; section 4.3, eq. 4.11 (free to read, facts only) | cross-check: the equilibrium constant of the dehydration fitted at 60 to 90 degC (D-013) |
 
 ## D-001 Route and boundary (2026-12-17)
 
@@ -36,7 +37,8 @@ Rejected: gas-phase dehydration over alumina or silica-alumina at higher tempera
 source read with a complete example; more energy to evaporate the feed). MTBE co-production as
 in Rotterdam's node M6 (SRC-3): #1909 names MTBE too, but this entry leaves MTBE synthesis from
 tert-butanol out of scope and makes isobutene only; the library's `mtbe-1` makes MTBE by
-another route (raffinate isobutene and methanol), so the MTBE part of #1909 stays open (I-08).
+another route (raffinate isobutene and methanol). The MTBE part of #1909 has a discovery brief,
+`docs/discovery/1909-mtbe-from-tert-butanol.md`, and no plant yet (I-08).
 Reactive distillation (no column model in core).
 
 Assumptions: the resin's life and its acid release are not modelled (I-04).
@@ -91,8 +93,8 @@ Assumptions: SRC-1 labels Example 2 a prophetic example, so its conversion, its 
 runback and its space-time yield are paper values the patent does not report as carried out;
 they are ASSUMED here for that reason, and for a plant bed and this feed (the reactor feed here
 holds about 12.3 wt% water against about 14.6 wt% in the example; less water helps the
-equilibrium, so the assumption is on the safe side for the yield). The 26.8 % has not been
-cross-checked against SRC-2's experimental examples or an equilibrium estimate (I-07). The
+equilibrium). D-013 compares the 26.8 % with SRC-2's experiments and an equilibrium estimate: it
+is probably optimistic (I-07). The
 endothermic duty (2.06 MW) is core's conversion-step duty on the liquid basis (D-009). Resin
 volume about 2.2 m3 at SRC-1's space-time yield, a prophetic example's figure (I-04).
 
@@ -276,6 +278,39 @@ tert-butanol) to M6 (Tan et al. 2024, node P1, the link to
 M6); the library's feed comes from isobutene hydration instead (`tert-butanol-1`), a different
 upstream.
 
+## D-013 Cross-check of the conversion per pass (2026-12-30)
+
+Question (I-07): the 26.8 % per pass comes from one example that SRC-1 labels prophetic. Do
+experiments and the equilibrium support it? `scripts/conversion_check.py` (a check script,
+library ADR 0069) calculates both; it supplies the flowsheet no value.
+
+| at 120 degC | tert-butanol in the reactor feed | conversion per pass |
+|---|---|---|
+| this design | 87.7 wt% | 26.8 % |
+| equilibrium, ideal-gas data and modified UNIFAC (Dortmund) | 87.7 wt% | 23.4 % (15.4 to 33.4 % for 2 kJ/mol either way in the Gibbs energy of reaction, an ASSUMED error band) |
+| equilibrium, SRC-6's fitted constant, extrapolated from 60 to 90 degC | 87.7 wt% | 21.6 % |
+| SRC-2 Example 9, laboratory | 90 / 80 / 70 wt% | 23.1 / 20.2 / 18.4 % |
+| SRC-2 Example 2, flow-sheet example | 80 wt% | 16.2 % |
+| SRC-2 Examples 5 to 8, laboratory | 70 and 60 wt% | 8.1 to 14.8 % |
+
+SRC-2 gives space-time yields, not conversions; the conversions are calculated here. Example 9's
+feed is known only as a volume, taken at 298 K (ASSUMED). Taken at 393 K its first figure would
+be 27.0 %, so this evidence does not exclude the design value.
+
+Result: the conversion is probably optimistic. It lies above both equilibrium estimates, inside
+the error band of the first, and above the 22 to 23 % that Example 9 suggests at this feed.
+SRC-6 studied 60 to 90 degC, so its constant is an extrapolation here.
+
+Effect: with 22 % per pass and the same recycle composition (C-901 then takes 76.24 % instead of
+71.2 % of the water overhead) the same model gives 8.66 GJ of steam per t of isobutene instead of
+7.32 (+18 %), 2.22 instead of 1.85 kWh/kg to cooling water and C-901's reboiler at 16.5 instead
+of 12.9 MW; at 20 %, 9.41 GJ/t. The tert-butanol per kg of product hardly changes, because the
+unconverted part is recycled. These are runs on a copy of this folder, not a stored case.
+
+Decision: the design value stays at 26.8 % for now, and the steam and cooling figures are to be
+read as a lower estimate in this respect. Which conversion to design for is left to the review:
+the evidence points to about 22 %, but no source read gives a measured conversion at this feed.
+
 ## ASSUMED items
 
 Every assumed value is marked in the YAML; in summary:
@@ -329,9 +364,12 @@ parameters, and 35 engineering assumptions (16 pressures, 16 phases, 3 temperatu
 - I-05: electricity counts the pumps only: a lower bound (node M6: about 33 kWh/t).
 - I-06: the product's trace impurities (tert-butanol, C8, others) and a PO/TBA feed's impurities
   are not modelled.
-- I-07: the conversion and the C8 rate come from one example that the patent labels prophetic
-  (D-004); a cross-check against US 4,423,271 A's experimental examples or an equilibrium
-  estimate is still to be made.
+- I-07: the conversion comes from one example that the patent labels prophetic (D-004) and is
+  probably optimistic (D-013): decide whether to redesign for about 22 % per pass, which raises
+  the steam by about 18 %. The C8 rate has only SRC-2's selectivities beside it (99.9 to 100 mol%
+  at 120 degC, against about 99.95 % here).
 - I-08: #1909 also names MTBE from tert-butanol, as in Rotterdam node M6; this entry does not
-  cover it (`mtbe-1` is the raffinate and methanol route), so that part of #1909 stays open.
+  cover it (`mtbe-1` is the raffinate and methanol route). The route, boundary and balance are
+  in the discovery brief `docs/discovery/1909-mtbe-from-tert-butanol.md`, unreviewed; an entry
+  is still to be made.
 - No P&IDs, control, HAZOP or layout yet.
