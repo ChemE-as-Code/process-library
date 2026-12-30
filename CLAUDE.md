@@ -25,3 +25,23 @@ we may publish under those licences.
   its licence and attribution recorded next to it (a `NOTICE.md`), and only if the licence
   allows publication under the licence of the place it goes.
 - When unsure whether something may be published, leave it out and ask.
+
+## Fetching sources from the web
+
+Sourcing a process often means reading public pages: regulatory filings, permit portals,
+company disclosures, government statistics. Fetch them as ourselves.
+
+- **Send an honest User-Agent.** Use
+  `ChemE-as-Code-Atlas/1.0 (+https://github.com/ChemE-as-Code/process-library; research crawler
+  for an open process library; contact via repository issues)` for anything you fetch with curl,
+  wget, requests, urllib or a scraper you write. **Never present a browser or a phone.** A
+  spoofed device string misrepresents us to the sites we read, and such strings are widely
+  reused, so they can collide with published malware indicators and be reported as an intrusion.
+  Parse the desktop page, or do without it.
+- **Fetch gently**: at most one request every two seconds to one host, and no parallel fetches of
+  the same host.
+- **A refusal is an answer.** If a site returns a captcha, a rate-limit page, or a robots rule
+  that excludes you, record what you could not reach as **OPEN** and move on. Do not retry it
+  behind a different User-Agent, a cookie jar, or another endpoint of the same service.
+- A paywalled or licensed document stays out of the library whether or not you can reach it; see
+  *Sources and licences* above.
