@@ -21,6 +21,11 @@ boundary, the product grade and the fermenter basis, assembled from sources read
 arithmetic shown. Two of the folder's load-bearing source claims do not survive that check, and a
 third gap in its register is closed (§"What this changes for `penicillin-g-1`").
 
+The issue's own discovery leads are three *Ullmann's* articles. They are **not readable from
+here** and nothing in this brief rests on them; they are listed, with their bibliographic
+details, read status and reuse limits, at sources 14 to 16, because one of them holds the
+per-batch balance this brief could not find in the open record.
+
 Every number below comes from a source whose reuse terms are stated in §Sources. Values marked
 *calculated* were computed here from cited inputs, with the arithmetic printed. Atomic masses are
 `chemicals` 1.5.2 `elements.periodic_table` (MIT) throughout; molar masses
@@ -394,12 +399,18 @@ US 2,488,559's "as close to 0 °C as possible to avoid deactivation" (col. 4) an
 - **Hazards and inventories are not assessed.** Nothing here establishes a threshold quantity under
   40 CFR 68.130 or 29 CFR 1910.119 for the solvent inventories this route holds; that needs an
   inventory estimate, which no source read here provides.
+- **Two encyclopedia reads are outstanding**, both named in the issue and neither available here:
+  the per-batch raw-material, product and energy balance of the Antibiotics chapter (source 14,
+  §1.4.2, Table 1) and the potassium-salt extraction flow sheet of the Bioseparation chapter
+  (source 16, Figure 2). They would check the inventory of §An independent inventory per tonne
+  of product and the extractor sizing respectively. Whoever reads them must restate what they
+  find in their own words with the citation: none of it may be copied into this library.
 
 **Next bounded deliverable.** Not a new process folder — the route is covered. The useful next
 step is a source-register repair in `penicillin-g-1` closing OI-1 against this brief: replace
 SRC-1's licence claim and its parameters, retire SRC-10 to qualitative, point SRC-14/15 at
 21 CFR § 440.80, split SRC-6 into the CC BY mass-transfer source and an open item for the stability
-number, and add the CC BY inventory of source 11 as an independent per-tonne cross-check. That is
+number, and add the CC BY inventory of source 12 as an independent per-tonne cross-check. That is
 a documentation change in a process folder and belongs to its own issue.
 
 ## Sources and reuse
@@ -465,6 +476,53 @@ a documentation change in a process folder and belongs to its own issue.
 13. **Library design material**: `processes/penicillin-g-1/README.md` and `DESIGN.md` (§1, §5, §6,
     §7) of this repository, CC BY 4.0. Its own warning applies: the source register there is under
     repair and its citations should be checked before reuse.
+
+### Encyclopedia leads: read in the issue, not read here, nothing reusable
+
+Issue #1541 and its two cross-reference comments name three *Ullmann's Encyclopedia of Industrial
+Chemistry* articles as the discovery lead for this topic. They are listed here for completeness
+and as reading for whoever takes the next step. **None of them was read for this brief** — the
+encyclopedia is behind a subscription and no access was available in this session — so **no
+statement, number or section summary anywhere above rests on them**, and nothing is reproduced
+from them. Their reuse limit is absolute for this repository: all three are © Wiley-VCH, all
+rights reserved, and the root `CLAUDE.md` forbids copying encyclopedia text, tables, figures or
+values into the library at all. The two Crossref licence records that exist point only at Wiley's
+text-and-data-mining licence, which is not an open content licence. The section maps quoted in the
+issue are the issue author's own reading, not mine; bibliographic details below are from the
+Crossref record for each DOI, checked here.
+
+14. **Öppinger, H.; Hoffmann, H.; Sukatsch, D.** (updated by Staff), "Antibiotics, Production"
+    (the issue titles it "Antibiotics, 2. Production"), *Ullmann's Encyclopedia of Industrial
+    Chemistry*, Wiley-VCH, published online 25 July 2016, pp. 1–14,
+    doi:10.1002/14356007.o02_o08.pub2 (edition `pub2`, ISBN 9783527306732). The issue records the
+    sections that matter: the seed train and production fermenter with medium sterilisation and
+    air filtration (§1.4), fed-batch control with precursor, sugar, ammonia, antifoam and pH
+    (§1.3), a raw-material, product and energy balance for the **sodium** salt with its utility
+    demand (§1.4.2, Table 1), mycelium and spent-broth disposal and reuse (§1.4.2, Table 2),
+    filtration, solvent extraction and salt precipitation (§2.1), and sterile bulk finishing
+    (§2.2). Status: **read by the issue author, not read here.** Its §1.4.2 Table 1 is the one
+    independent per-batch raw-material and utility balance anyone has pointed at for this product,
+    and it would be the natural check on §An independent inventory per tonne of product — but it
+    cannot be reproduced here, and anyone who reads it must restate what they learn in their own
+    words with the citation, never copy it.
+15. **Zlokarnik, M.**, "Stirring", *Ullmann's Encyclopedia of Industrial Chemistry*, Wiley-VCH,
+    published online 15 January 2003, doi:10.1002/14356007.b02_25 (original edition, ISBN
+    9783527303854 / 9783527306732). The Crossref record carries no page range; the issue gives
+    40 pp. and its section references fall between printed pp. 438 and 468 — gas–liquid dispersion
+    in stirred tanks (§6), gassed stirrer power (§6.3), the flooding limit (§6.4), heat removal
+    against the stirrer's own heat input (§3.4) and shear damage to mycelial morphology (§1.4).
+    Status: **read by the issue author, not read here.** It covers the same ground as the
+    correlations used in §Scale and the fermenter basis, which were taken instead from the CC BY
+    papers at sources 10 and 11 precisely so that the arithmetic could be published.
+16. **Shaeiwitz, J. A.; Henry, J. D.; Ghosh, R.**, "Bioseparation", *Ullmann's Encyclopedia of
+    Industrial Chemistry*, Wiley-VCH, published online 15 April 2012,
+    doi:10.1002/14356007.b03_11.pub2 (edition `pub2`, ISBN 9783527303854 / 9783527306732; the
+    issue gives 22 pp.; the Crossref record carries no page range). The issue points at one item:
+    Figure 2, an extraction flow sheet for the **potassium** salt with a stated batch basis,
+    product mass and centrifugal-extractor throughput in its footnote, and a quaternary-ammonium
+    emulsion breaker. Status: **read by the issue author, not read here.** It is the obvious
+    independent cross-check on the extraction and extractor sizing that §What is still open
+    records as missing, and the same no-copying limit applies.
 
 Harding, K. G. (2008), PhD thesis, University of Cape Town, and the IndPenSim journal papers
 (doi:10.1016/j.jbiotec.2014.10.029 and doi:10.1016/j.compchemeng.2019.05.037, the latter
