@@ -12,7 +12,7 @@ Numbers in brackets point to the [source register](#source-register). **ASSUMED*
 What the evidence supports:
 
 - **Route: settled.** Hydrometallurgy held over 90% of world battery recycling capacity in 2023 [1, p. 56].
-- **Mass balance: usable for screening.** It joins a measured feed assay [2] to a laboratory leach recipe [3] and an assumed recovery [4]. No plant has published a matching set.
+- **Mass balance: usable for screening.** It joins a measured feed assay [2] to a laboratory leach recipe [3] and an assumed recovery [4]. We found no matching set from one plant.
 - **Sodium sulfate is the largest product by mass**, at about 1.5 t per tonne of black mass (*calculated*). It decides the water and energy design.
 - **Energy: OPEN.** The two public figures we found cannot be used for design (see [Energy and water](#energy-and-water)).
 
@@ -38,7 +38,7 @@ EU rules class black mass as an intermediate fraction. The metals in it count as
 | --- | --- | --- |
 | Share of world capacity, 2023 | Over 90% [1, p. 56] | About 5% [1, p. 56] |
 | Scale | World material recovery capacity of all routes was 2,100 kt/a of cell equivalent [1, p. 55], so over 1,890 kt/a (*calculated*) | Umicore, Hoboken, Belgium: 7,000 t/a of batteries [6, "Recycling of End-Of-life Li-Ion Batteries"] |
-| Feed | Black mass, with limits on impurities such as Cu and Al [1, pp. 53–54] | Cells, modules or black mass with little pretreatment [1, p. 53] |
+| Feed | Black mass, with limits on impurities such as Cu and Al [1, p. 54] | Cells, modules or black mass with little pretreatment [1, p. 53] |
 | Lithium | Recovered in the same plant | Goes to slag and dust (below) |
 | Graphite | Leaves as a filter residue [7, p. 8] | Burnt [1, p. 53] |
 | Decision | **Reference case** | Rejected as reference, kept as a variant |
@@ -70,11 +70,11 @@ Three reasons follow:
 2. No lithium reaches the alloy in this example. Newer processes are reported to recover it from flue dust [1, p. 54], and one review says that Umicore's process recovers most of it [6, "Recycling of End-Of-life Li-Ion Batteries"]. A measured yield from a running plant is **OPEN**.
 3. The charge needed 0.40 kg of sand and limestone per kg of lithium-ion material (*calculated*, 394 / 983), which leaves as slag.
 
-Smelting remains attractive for mixed or damaged cells, because it needs little pretreatment. An older shaft-furnace route used coke at 30–40% of the feed [10, col. 1 l. 46–48].
+Smelting remains attractive where cells arrive mixed or undismantled, because it needs little pretreatment [1, pp. 53–54]. An older shaft-furnace route used coke at 30–40% of the feed [10, col. 1 l. 46–48].
 
 ## Flowsheet
 
-The separation order follows a published flowsheet for NMC black mass [11, Fig. 5 and Conclusion]. Its pH values come from laboratory tests with synthetic solutions. The Lancaster plan lists the same reagents, among them sulfuric acid, hydrogen peroxide, D2EHPA and Cyanex 272 [9, pp. 47–48].
+The separation order follows a published flowsheet for NMC black mass [11, Fig. 5 and Conclusion]. Its pH values come from laboratory tests with synthetic solutions. The Lancaster plan lists several of the same reagents: sulfuric acid, hydrogen peroxide, D2EHPA and Cyanex 272 [9, pp. 47–48].
 
 1. **Leach** with sulfuric acid and hydrogen peroxide. The recipe used below was run at 90 °C for 3 h [3, Example 2]. Peroxide reduces the trivalent metals so that they dissolve. Filter off graphite.
 2. **Extract copper** with an oxime (Acorga M5640) at pH 1.5 [11].
