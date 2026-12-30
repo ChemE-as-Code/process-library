@@ -10,10 +10,14 @@ a related gap for white petrolatum. Solid paraffin cannot fill that gap.
 
 | Family and recovery route | Melting range | Industrial evidence |
 | --- | --- | --- |
-| Mineral, petroleum. Solvent deoil refinery slack wax and hydrofinish the recovered wax | 58–60 °C by ASTM D87 for the selected grade [U] | ExxonMobil describes its own production sequence [E]. CSIR-IIP identifies Numaligarh as a commercial deoiling installation [I]. Site capacity for this exact grade is OPEN. |
+| Mineral, petroleum. Solvent deoil refinery slack wax and hydrofinish the recovered wax | Fully refined F58N/L/H [K], 58–60 °C by ASTM D87, maximum 0.75 wt% oil by ASTM D721 | ExxonMobil describes its own production sequence [E]. CSIR-IIP identifies Numaligarh as a commercial deoiling installation [I] designed for 50,000 t/a of paraffin wax [N]. Site capacity for this exact grade is OPEN. |
 | Synthetic. Convert synthesis gas by Fischer–Tropsch synthesis and fractionate the hydrocarbons | About 45–115 °C across cuts [W], method OPEN | Supplier offering [W]. Plant scale OPEN. |
 | Natural, animal. Melt drained honeycomb, filter and cast yellow beeswax | 62–65 °C by the JECFA Vol. 4 melting range procedure [B] | Plant scale OPEN |
 | Mineral, fossil. Montan wax from lignite extraction (separate candidate boundary) | OPEN | OPEN |
+
+CSIR-IIP describes the Numaligarh technology as processing waxy distillates [N].
+The plant illustrates commercial scale. The balance below starts with purchased
+slack wax and does not model Numaligarh.
 
 The petroleum range specifies acceptable melting points for a grade. The
 synthetic range spans different products. Neither substitutes for a congealing
@@ -23,10 +27,10 @@ and effluent balances.
 
 ## Proposed plant gate
 
-The functional unit is **1 t (1,000 kg) of saleable bulk wax** at the plant gate
-(defined basis). Require the melting specification above and **less than
-0.5 wt% oil by ASTM D721** [U]. The grade is a purchasing target. Evidence
-linking that supplier grade to a particular refinery remains OPEN.
+The functional unit is **1 t (1,000 kg) of fully refined paraffin wax**
+sold in bulk at the plant gate. Use King Honor F58N/L/H [K] as the purchasing
+target for **58–60 °C by ASTM D87** and **at most 0.75 wt% oil by ASTM D721**.
+Evidence linking that supplier grade to a particular refinery remains OPEN.
 
 Buy slack wax from a refinery that separates wax during solvent dewaxing [E].
 The library's `lube-base-oils-1` uses catalytic isodewaxing and exports no
@@ -96,7 +100,8 @@ Hazards, calculation maturity and review are each **not assessed**.
 
 | Key and source | Evidence used | Reuse terms |
 | --- | --- | --- |
-| U · [Unicorn Petro hard paraffin specification](https://unicornpetro.co.in/pdf/HPW%20-%20Fully%20Refined%2058-60%20%28Paraffin%20Wax%29.pdf) | p. 1, rows 6–7, grade limits and tests | Supplier copyright, facts only |
+| K · [King Honor medium melting point paraffin wax](https://www.khonorwax.com/products/medium-melting-point-paraffin-wax/) | Fully Refined Paraffin Wax table, F58N/L/H column, melting point and oil content rows | Supplier copyright, facts only |
+| N · [CSIR-IIP paraffin wax technology](https://www.iip.res.in/wp-content/uploads/2024/05/CSIR-IIP-Wax-Deoiling-Technology-for-Paraffin-Wax-Production.pdf) | Opening feed description and Commercialization of Technology section, 50 kt/a design capacity | Institutional copyright, facts only |
 | E · [ExxonMobil wax FAQ](https://www.exxonmobil.com/en/wax/faq) | Wax origins, slack wax and fully refined wax production answers | Corporate copyright, facts only |
 | I · [CSIR-IIP wax deoiling](https://www.iip.res.in/business-development/processing-solutions/wex-de-oiling/) | Commercial reference paragraph and crystallisation studies | Institutional copyright, facts only |
 | W · [Weijia Fischer–Tropsch wax](https://www.wjwax.com/products_details/405.html) | Product description above grade table, synthesis and range across fractions | Supplier copyright, facts only |
