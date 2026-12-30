@@ -4,7 +4,7 @@
 
 ## Reference product and battery limits
 
-Deliver **1,000 kg of washed, dried, melt-filtered recycled PET pellets** at the pellet silo. Target non-food fibre extrusion without virgin blending or solid-state post-condensation (ASSUMED). For non-food fibre screening, assume pellet moisture ≤50 mg/kg at the silo (ASSUMED). Release requires a buyer's limits for intrinsic viscosity, moisture, colour, PVC and other foreign polymers (**OPEN**). No bottle-grade or food-contact claim.
+Deliver **1,000 kg of melt-filtered recycled PET pellets from washed and dried flake** at the pellet silo. Target non-food fibre extrusion without virgin blending or solid-state post-condensation (ASSUMED). The silo moisture limit is **OPEN**. Assume the fibre spinner dries the pellets before extrusion outside the gate. Release requires a buyer's limits for intrinsic viscosity, moisture, colour, PVC and other foreign polymers (**OPEN**). No bottle-grade or food-contact claim.
 
 Choose PET because a US survey of four reclaimers [1] distinguishes washed flake production from the extra power for pellets. This supports an industrial route, though deployment of this exact feed and product combination remains **OPEN**. Washed HDPE rigid-packaging regranulate and washed PP rigid-packaging regranulate remain separate variants. Their recovery and utility requirements need independent balances.
 
@@ -22,13 +22,15 @@ ASSUMED one tonne of clean flake gives one tonne of pellets for screening. The s
 
 - *Calculated* intake is 1,250 kg from [1], table 2-9. Recovery is 1,000 / 1,250 = 80%. The 250 kg difference (20%) includes recoverable material as well as waste.
 - Book about 13 kg of useful coproducts (closures and metals among them) from just over 1% of intake [1, p. 2-14]. Use 1% × 1,250 = 12.5 kg as a screening approximation. Unusable contaminants are 18.3% × 1,250 = 228.75 kg, or about 229 kg. This leaves 1,250 − 1,000 − 12.5 − 228.75 = 8.75 kg (about 9 kg) of intake **OPEN**.
-- Table 2-9 reports 220 kg landfilled. Within the contaminant estimate, 228.75 − 220 = 8.75 kg (about 9 kg) remains **OPEN** as to destination. Together these estimates account for the difference between intake and reported PET plus landfill (12.5 + 8.75 + 8.75 = 30 kg).
+- Table 2-9 reports 220 kg landfilled, likely PET’s 98% share [1, p. 2-14]. The apparent 228.75 − 220 = 8.75 kg gap may partly reflect allocation. On that assumption, gate landfill is 220 / 0.98 ≈ 224.5 kg, leaving about 4.3 kg of contaminants with destination **OPEN**. The apparent 30 kg remainder (1,250 − 1,000 − 220) falls to about 25.5 kg at the gate, comprising 12.5 kg of coproducts, 8.75 kg of unclassified intake and that 4.3 kg residual, subject to rounding.
 - As a cross-check, PET accounts for 98% of recovered output [1, p. 2-14], implying 1,000 × (1/0.98 − 1) ≈ 20 kg of coproducts instead. This alternative nearly closes the intake balance. Reconcile the two estimates against weighed streams before assigning losses.
 - For a measured pellet yield fraction y, multiply intake and flake-stage quantities by 1/y and book 1,000 × (1/y − 1) kg of net finishing loss (*calculated*). Stage yields for sorting, washing and filtration remain **OPEN**.
 
 All survey-based quantities here come from one US study revised in 2011 [1]. The following estimates use table 2-9 per 1,000 kg of flake and the reported pelletising power [1, pp. 2-15–2-16]. Mass ratios carry over directly. For utilities multiply quantities per thousand pounds by 1,000 / 453.59237. Exclude transport.
 
-| Item | *Calculated* per tonne | Interpretation |
+Franklin [1, p. 2-14] allocates 98% of reclaimer operating burdens to PET. Treat table 2-9 utilities, chemicals, water and effluent as likely PET shares. Estimate plant totals per tonne by dividing those values by 0.98 (about 2% higher). For example, flake electricity rises from about 459 to 468 kWh. The separate pelletising estimate has **OPEN** allocation and equipment coverage, so total gate electricity remains **OPEN**.
+
+| Item | *Calculated* per tonne on survey basis | Interpretation |
 | --- | ---: | --- |
 | Water | 0.395 m³ | 47.3 US gal × 3.7854 L/gal scaled to a tonne. ASSUMED wash make-up proxy from net site consumption. Gross circulation and purge **OPEN**. |
 | Wash chemicals | 23.8 kg active NaOH, 0.76 kg surfactant, 2.87 kg citrus extract, 2.23 kg defoamer and 0.87 kg wetting agent | Doses per output, independent of bath concentration. |
@@ -51,7 +53,7 @@ Coordinate with [#339](https://github.com/ChemE-as-Code/process-library/issues/3
 | `polypropylene-1` | Virgin resin comparator for the PP variant. |
 | `waste-incineration-1` | Possible destination for combustible rejects if confirmed. Keep the survey landfill case separate. |
 
-**OPEN allocation decision.** Under [system model §3](../system-model.md#3-wastes-recyclables-and-energy-recovery), where does incoming waste pass the cut-off, and which collection, sorting and baling burdens reach the recycler? Determine how to share reclamation burdens with saleable fractions before using physical plant data. Do not import the survey allocation or assume a virgin displacement credit.
+**OPEN allocation decision.** Under [system model §3](../system-model.md#3-wastes-recyclables-and-energy-recovery), where does incoming waste pass the cut-off, and which collection, sorting and baling burdens reach the recycler? Confirm and reverse any survey allocation to recover gate totals before applying the library’s chosen allocation to PET and saleable coproducts. Avoid double allocation and assume no virgin displacement credit.
 
 ## Next deliverable
 
