@@ -11,7 +11,7 @@
 - **Sulfuric acid 329 kg, caustic soda 239 kg, ammonia 221 kg** [2, Table 1]. The 219 kg of caustic used in extraction and refining is **2.5 % above** the sodium the product needs. The acid is **about 17 % more** than the ammonium left in the broth would take up, a surplus in the direction that acidifying to pH 3.22 requires. Both are *calculated* checks below; the second rests on an **ASSUMED** cell mass.
 - **Ammonium sulfate: 379 kg** *calculated* from the ammonium available after fermentation, carried out in the 2,270 kg of tail liquid [2, Table 1]. **443 kg is the upper bound** if all the sulfuric acid became ammonium sulfate; there is not enough ammonium for that.
 - **Steam 5.36 t, electricity 432 kWh, water intake 4.20 t** per tonne of product [2, Table 1, *calculated* chaining]. The steam and electricity include 0.51 t and 95 kWh for the tail-liquid line, which is outside the boundary.
-- **Evaporation is the biggest unknown.** The inventory leaves only **1.53 t** of water per tonne unaccounted (*calculated* by difference), which is less than the refining crystalliser alone needs unless condensate is reused inside the plant.
+- **Evaporation is the biggest unknown.** The inventory leaves **3.72 t** per tonne unaccounted (*calculated* by difference), nearly all water. That covers the 1.5–2.4 t illustrated below for the refining crystalliser, but no source splits it between that crystalliser, the broth concentrator and the dryer.
 
 Numbers in brackets point to the [source register](#source-register), which states each source's reuse terms. **ASSUMED** marks our own choice, *calculated* our arithmetic on cited values, **OPEN** a missing number. Tonnes are metric. US patents are cited by printed column and line.
 
@@ -92,7 +92,7 @@ Numbers in brackets point to the [source register](#source-register), which stat
 | Steam | 1,88 t/t glutamic acid + 3,10 t/t MSG + 0,512 t/t for the tail liquid [2, Table 1] | 5,357 kg |
 | Electricity | 206 kWh/t glutamic acid + 146 kWh/t MSG + 95 kWh/t MSG for the tail liquid [2, Table 1] | 191 + 146 + 95 = 432 kWh |
 | Tail liquid to the fertiliser line | 2,27 t/t MSG [2, Table 1] | 2,270 kg |
-| Waste water | 0,087 m3/t glutamic acid + 2,19 m3/t MSG [2, Table 1] | 2,271 kg |
+| Waste water | 0,087 m3/t glutamic acid; the extraction and refining row is 0 [2, Table 1] | 81 kg |
 | Polyethylene, hydrochloric acid, flocculant | 11,7 / 1,28 / 0,709 kg/t MSG [2, Table 1] | as stated |
 
 ### Fermentation, closed on the elements
@@ -156,9 +156,9 @@ At 60 wt% — the strength `l-lysine-1` assumes for the same organism — the im
 | Tail liquid: sulfuric acid beyond the ammonium, as H2SO4 | | 47.3 |
 | Tail liquid: glutamic acid not recovered | | 141.7 |
 | Tail liquid: water and other organics, by difference to 2,270 kg | | 1,701.5 |
-| Process waste water | | 2,270.7 |
-| **Totals** | **7,529.0** | **5,995.5** |
-| **Residual: evaporated water, condensate, off-gas moisture and washes** | | **1,533.5** |
+| Process waste water | | 80.7 |
+| **Totals** | **7,529.0** | **3,805.5** |
+| **Residual: evaporated water, condensate, off-gas moisture and washes** | | **3,723.5** |
 
 The residual is **published as an open residual**, not distributed: no source read here splits the evaporation between the broth concentrator, the crystalliser and the dryer. Nitrogen in the air, the nutrients, the flocculant and the carbon are not in the table.
 
@@ -181,7 +181,7 @@ A solution saturated at 41,7 wt% at 20 °C [8] cannot give much per pass: from t
 | Feed 30 wt% (**ASSUMED**), refining 95 % | 1,053 | 126 | 2,383 | 5.38 |
 | **Feed 40 wt% (ASSUMED), refining 95 %** | **1,053** | **126** | **1,505** | **3.40** |
 
-The heat column is **illustrative only**: it is the evaporation enthalpy at 101,325 kPa, 2 256,5 kJ/kg (*calculated* with `chemicals` 1.5.2, IAPWS-95 [11]), with no feed heating, no boiling-point rise, no multiple effect and no losses, and it is not a minimum duty. **The 40 wt% case is the one that fits the plant**: its 1,505 kg of evaporation is within 2 % of the 1,534 kg the overall account leaves unaccounted, while the 30 wt% case already exceeds it and would leave nothing for concentrating the broth. The honest reading is the other way round: **the inventory's water lines must be net intakes with condensate reused internally**, which is also why its fermentation waste-water line is only 0,087 m3 per tonne of acid. The feed concentration to the crystalliser stays **OPEN**.
+The heat column is **illustrative only**: it is the evaporation enthalpy at 101,325 kPa, 2 256,5 kJ/kg (*calculated* with `chemicals` 1.5.2, IAPWS-95 [11]), with no feed heating, no boiling-point rise, no multiple effect and no losses, and it is not a minimum duty. **Both cases fit inside the 3,724 kg the overall account leaves unaccounted**, so the account does not choose between them: 40 wt% leaves about 2,2 t for concentrating the broth, drying and other losses, 30 wt% about 1,3 t (*calculated*). The inventory reports no waste water from extraction and refining [2, Table 1] and does not say where the condensate goes. The feed concentration to the crystalliser stays **OPEN**.
 
 ## Energy
 
@@ -209,7 +209,7 @@ The heat column is **illustrative only**: it is the evaporation enthalpy at 101,
 | Ammonium sulfate in it | 379 kg (*calculated* from the available ammonium; upper bound 443 kg from the acid) | Removed before the residue leaves [14, Materials and methods]; recovered as a by-product on this route [2, §2.2] |
 | Cell mass | 113 kg dry (**ASSUMED**) | Recovered as protein on this route [2, §2.2]; destination **OPEN** |
 | Mother liquor and washes from refining | 126 kg at 41,7 wt% MSG (*calculated*, 95 % refining case) | A bleed is required to hold impurities out of the loop [6, col. 4 l. 25–45] |
-| Process waste water | 2,271 kg [2, Table 1] | A residue sampled at a Chinese MSG plant analysed 18–22 g/L COD, 10–11 g/L BOD5, 62–71 g/L total nitrogen, 657–686 mg/L total phosphorus, pH 3,8–4,3 [13, Methods]. A later paper describes the plant's waste water as about 200 g/L COD, about 50 g/L ammonia and pH about 3 [14, Introduction], citing earlier work; the two differ by an order of magnitude and are **not reconciled** — they are samples of different streams of the same plant |
+| Process waste water | 81 kg, from fermentation only [2, Table 1] | A residue sampled at a Chinese MSG plant analysed 18–22 g/L COD, 10–11 g/L BOD5, 62–71 g/L total nitrogen, 657–686 mg/L total phosphorus, pH 3,8–4,3 [13, Methods]. A later paper describes the plant's waste water as about 200 g/L COD, about 50 g/L ammonia and pH about 3 [14, Introduction], citing earlier work; the two differ by an order of magnitude and are **not reconciled** — they are samples of different streams of the same plant |
 | Fermenter off-gas | 342 kg of CO2 plus spent air (*calculated* from the **ASSUMED** cell mass) | Composition, moisture and volume **OPEN** |
 | Spent activated carbon | **OPEN** | No carbon consumption in the inventory |
 
