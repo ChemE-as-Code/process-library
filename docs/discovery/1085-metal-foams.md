@@ -2,7 +2,7 @@
 
 **Unreviewed discovery brief** for [#1085](https://github.com/ChemE-as-Code/process-library/issues/1085) under [tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174). No process ID reserved.
 
-**Retain P3.** Select the ALPORAS commercial foam family, cut from batch-cast aluminium blocks. The published process connects a specific metal composition and gas source to full blocks [A]. Current deployment, annual output and a plant balance for the selected density remain **OPEN**. Qualify those before raising discovery priority.
+**Retain P3.** Select the ALPORAS commercial foam family, cut from batch-cast aluminium blocks. Only Cymat has a reported throughput among the three routes [C] §2. For the screening balance, ALPORAS is preferable because its published additive doses allow estimates of feed demand and hydrogen generation per tonne [A], [C] §2. Current deployment, annual output and a plant balance for the selected density remain **OPEN**. Qualify those before raising discovery priority.
 
 ## Product and route choice
 
@@ -10,21 +10,21 @@ Use the low end of the closed-cell ALPORAS range in [B], 0.20 Mg/m³ × 1,000 = 
 
 | Forming route | Evidence of scale | Selection rationale |
 | --- | --- | --- |
-| Calcium-thickened melt with titanium hydride | Shinko Wire batches yielded 450 × 650 × 2,050 mm blocks [A] | Selected because additive doses and foaming temperature are reported together |
-| Gas injection into a ceramic-particle suspension | Demonstrated scale **OPEN** here [C] | Avoids hydride but needs particle loading and injected gas per accepted panel |
-| Compact metal and blowing-agent powders, then heat to expand | Commercialised as Alulight [C], throughput **OPEN** | Adds powder production and consolidation duties absent from the ingot route |
+| Calcium-thickened melt with titanium hydride | Shinko Wire batches yielded 450 × 650 × 2,050 mm blocks [A], [C] §2. Throughput **OPEN** | Selected for the screening balance because the additive doses and foaming temperature are tied to a known block size |
+| Gas injection into a ceramic-particle suspension | Continuous Cymat production of 900 kg/h of panels, 1.5 m wide and 25–150 mm thick [C] §2 | Only compared route with sourced throughput. That rate alone cannot establish particle and gas inputs per accepted tonne |
+| Compact metal and blowing-agent powders, then heat to expand | Commercial panels 625 mm per side and 8–25 mm thick. Brands include Alulight [C] §2. Throughput **OPEN** | Adds powder production and consolidation duties absent from the ingot route |
 
 These are historical observations. Operating status of individual lines is **OPEN**.
 
 ## Gate and overlap
 
-Start with solid primary aluminium from `aluminium-1` (manifest summary, cast ingot). Melt and skim, stir in calcium to thicken the bath, disperse titanium hydride in the mould, expand, cool, demould, remove dense skins, saw and inspect. End at bare, saleable panels. Exclude upstream feed manufacture, facing, bonding, packaging and use. Calcium metal and titanium hydride powder lack matching library processes. Ceramic stabilisers would need separate sourcing for gas injection.
+Start with solid primary aluminium from `aluminium-1` (manifest summary, cast ingot). Melt and skim, stir in calcium to thicken the bath, disperse titanium hydride in the mould, expand, cool, demould, remove dense skins, saw and inspect. End at bare, saleable panels. Exclude upstream feed manufacture, facing, bonding, packaging and use. [Calcium metal](881-calcium-metal.md) and titanium hydride powder lack matching library processes. Ceramic stabilisers would need separate sourcing for gas injection.
 
 [Aluminium alloys](841-aluminium-alloys.md) covers scrap remelting and casting. Its copper-bearing foundry alloy would require new qualification. [Foamed plastics](1006-foamed-plastics.md) shares board finishing but uses polymer extrusion. [Foams](1007-foams.md) shares block slicing but uses reactive polyurethane chemistry. Neither supplies metal foaming yields.
 
 ## Screening balance
 
-**ASSUMED** basis of 1,000 kg accepted panels. All masses below are kg. Use [A]'s 1.5% Ca and 1.6% TiH₂ as additions on skimmed aluminium (**ASSUMED** denominator for both). Choose round trial losses to test closure. Actual yields are **OPEN**.
+**ASSUMED** basis of 1,000 kg accepted panels. All masses below are kg. Use the reported 1.5% Ca and 1.6% TiH₂ [A], [C] §2 as additions on skimmed aluminium (**ASSUMED** denominator for both). Choose round trial losses to test closure. Actual yields are **OPEN**.
 
 | Stream | In | Out | Basis or calculation |
 | --- | ---: | ---: | --- |
@@ -45,7 +45,7 @@ Calculated saleable volume = 1,000 / 200 = **5 m³**. Divide every stream and du
 
 **ASSUMED** complete TiH₂ → Ti + H₂ with rounded molar masses Ti 48 and H₂ 2 kg/kmol. Titanium stays in the solid. With **ASSUMED** dense matrix density 2,700 kg/m³, calculated void fraction = 1 − 200 / 2,700 = 92.6%. At the same density before trimming (**ASSUMED**), calculated pore demand = (1,000 + 30.36) × (1/200 − 1/2,700) = **4.77 m³**.
 
-At 680 °C [A] (680 + 273 ≈ 953 K), **ASSUMED** 100 kPa absolute and ideal gas constant rounded to 8.314 kPa·m³/(kmol·K), calculated gas supply = (16 / 50) × 8.314 × 953 / 100 = **25.35 m³**. Only 4.77 / 25.35 ≈ **19%** would need to occupy pores at expansion. This compares hot gas with cold geometry, ignoring shrinkage and pressure differences. Decomposition timing and escape before freezing could control yield.
+At 680 °C [A], [C] §2 (680 + 273 ≈ 953 K), **ASSUMED** 100 kPa absolute and ideal gas constant rounded to 8.314 kPa·m³/(kmol·K), calculated gas supply = (16 / 50) × 8.314 × 953 / 100 = **25.35 m³**. Only 4.77 / 25.35 ≈ **19%** would need to occupy pores at expansion. This compares hot gas with cold geometry, ignoring shrinkage and pressure differences. Decomposition timing and escape before freezing could control yield.
 
 **ASSUMED** screening properties for aluminium and inlet conditions: 25 °C feed, 660 °C melting point, mean solid heat capacity 0.90 kJ/(kg·K), fusion heat 397 kJ/kg. Calculated minimum heat into the ingot for complete melting without heat recovery:
 
@@ -55,15 +55,16 @@ This excludes superheat, additives, equipment heating, losses, stirring, cooling
 
 ## Hazards and qualification
 
-Keep water out of molten metal and check charge dryness to prevent steam explosions [D]. Assess combustible fines at powder charging and sawing, including ignition and dust collection hazards [E]. Evaluate hydrogen accumulation above moulds and during cooling, ventilation, detection and ignition control [E]. Obtain a site hazard review and measured gas profile before equipment sizing.
+Keep water out of molten metal and check charge dryness to prevent steam explosions [D]. Assess combustible fines at powder charging and sawing, including ignition and dust collection hazards [E]. Titanium hydride powder is a flammable solid [F] that releases hydrogen on heating [C] §2. Assess possible hydrogen accumulation above moulds and during cooling. Site-specific ventilation, detection and ignition controls remain **OPEN**. Obtain a site hazard review and measured gas profile before equipment sizing.
 
 To qualify the route, reconcile a batch weigh sheet with oxide pickup, off-gas measurements, density across the block, cut dimensions, rejected panels and utility meters for the same run.
 
 ## Source register
 
-- [A] [Closed-cell panel indentation study](https://www.sciencedirect.com/science/article/abs/pii/S0921509310006222), experimental material description, paragraph on Shinko Wire casting. Publisher copyright, factual use only.
+- [A] Tania Vodenitcharova, Maizlinda Idris and Mark Hoffman. Experimental and analytical study on the deformation response of closed-cell Al foam panels to local contact damage—Mechanical properties extraction. *Materials Science and Engineering: A* 527 (2010), 6033–6045. [DOI 10.1016/j.msea.2010.06.003](https://doi.org/10.1016/j.msea.2010.06.003), experimental material description, paragraph on Shinko Wire casting. Publisher copyright, factual use only.
 - [B] [ECSS structural materials handbook, part 3A](https://escies.org/ftp/ecss.nl/Handbooks/ECSS-E-HB-32-20_Part3A.pdf#page=97), Table 26.3-8, Alporas column. ECSS copyright, factual use only.
-- [C] [Review of aluminium foam casting cores](https://www.mdpi.com/2075-4701/10/12/1592), closed-cell production discussion, paragraphs on gas injection, large blocks and powder compaction. CC BY 4.0, facts only.
+- [C] [Review of aluminium foam casting cores](https://www.mdpi.com/2075-4701/10/12/1592), *Metals* 10 (2020), 1592, section 2, paragraphs on gas injection, large blocks and powder compaction. CC BY 4.0, facts only.
 - [D] [UK HSE foundry safety](https://www.hse.gov.uk/moltenmetals/safety-topics.htm), molten metal/water explosions. Crown copyright, Open Government Licence except where indicated.
 - [E] [OSHA Technical Manual, IV.6](https://www.osha.gov/sites/default/files/otm_secIV_chap6.pdf#page=107), combustible metal dusts and hybrid mixtures. US federal text public domain, third-party material excluded.
+- [F] [Sigma-Aldrich safety data sheet for titanium hydride fine powder, product 112384](https://www.sigmaaldrich.com/US/en/sds/mm/1.12384#page=1), section 2, H228. Factual use only.
 - Linked library briefs and aluminium manifest, titles and opening summaries. Repository data and designs under CC BY 4.0.
