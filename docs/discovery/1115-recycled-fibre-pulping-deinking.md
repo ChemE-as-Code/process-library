@@ -100,11 +100,11 @@ near the 2021 output).
 
 | Per 1,000 kg of pulp | As is, kg | Dry, kg | Share of dry feed |
 | --- | ---: | ---: | ---: |
-| **Recovered paper in** | **1,556.2** | **1,400.5** | 100% |
+| **Recovered paper in** | **1,556.2** | **1,400.6** | 100% |
 | Deinked pulp | 1,000.0 | 900.0 | 64.3% |
 | Sludge, deinking and biological together | 802.4 | 462.2 | 33.0% |
 | Rejects | 63.9 | 38.4 | 2.7% |
-| **Dry solids out** | | **1,400.5** | |
+| **Dry solids out** | | **1,400.6** | |
 
 **The balance closes by construction, so closure proves nothing.** The independent checks are:
 
