@@ -17,9 +17,9 @@ Numbers in parentheses point to the [source register](#source-register). A figur
 - **Solvent boundary:** condensers, scrubber, carbon beds **and the DMAc still are inside**, even where a contractor
   runs the still. Only make-up DMAc enters.
 - **Main result:** 1 t of film takes 612 kg of PMDA and 562 kg of ODA, and moves about 3.5 t of DMAc round the loop.
-- **Make-up DMAc is not settled: about 200 to 840 kg/t** (*calculated*) across the capture figures in our sources. The stage
-  efficiencies of a planned plant give 204 kg/t, our design case. The same report's overall figure gives 326 kg/t, and the
-  80% in a review gives 843 kg/t.
+- **Make-up DMAc is not settled.** The stage efficiencies of a planned plant (1) give 204 kg/t, our design case. The same report's
+  overall figure gives 326 kg/t (both *calculated*). If only 80% were captured, make-up would be 843 kg/t. That 80% is **ASSUMED**,
+  our own stress test: no source we read reports so low a capture efficiency.
 - **The design case is optimistic.** The planned plant's condensers could not reach their stated 95% at the stated temperature
   and gas flow ([check below](#can-the-condensers-do-it)).
 - **Deployment:** polyimide film is made commercially by DuPont and Kaneka (4, 5), but neither source says how the ring is
@@ -122,7 +122,7 @@ found, but it does not agree with itself. All checks are *calculated*.
 | Moisture from air | 883 t/a is listed as an input without a measurement | Treat as a balancing item |
 | Output total | Lines add to 5,873.66 t/a; the table prints 5,874.11 | Rounding or a missing line |
 | "Other losses" of 43.7 t/a | Exactly closes the solids: 1,215 − 99.1 = 1,115.9 t/a | Leave out; test as a sensitivity |
-| Overall capture | Stage efficiencies (95% condensed, 88% of the rest scrubbed) give 99.4% to the liquid; p. 95 says 95.7% overall, and p. 97 says 99.83% with carbon | Use 99.4% as the design case; test 95.7% |
+| Overall capture | Stage efficiencies (95% condensed, 88% of the rest scrubbed) give 99.4% to the liquid; p. 95 says 95.7% overall, and p. 97 says 99.83% with carbon | Use 99.4% as the design case; test 95.7%. The report calls it both a collection efficiency and an emission cut, so it may include carbon |
 | Still | p. 69 describes one on site; p. 98 says there is none | Follow p. 98 for the site; keep the still in our boundary |
 
 **The solvent-to-film ratio does have support.** Plant (1) uses 3.6 t of DMAc per tonne of film. Plant (2) plans to turn 150 t/a of
@@ -196,20 +196,34 @@ feeds hold other contaminants, so the yield here may differ in either direction.
 
 ### Sensitivity
 
+Three fractions set the make-up, and they must not be mixed up:
+
+| Fraction | Meaning | Design case |
+| --- | --- | --- |
+| Routed to recovery, *R* | DMAc entering the condensers and scrubber / DMAc charged | 100%: the report has all DMAc evaporate and be collected (1, p. 69) |
+| Capture efficiency, *C* | DMAc in the liquid sent to the still / DMAc entering the condensers and scrubber | 99.4%, from the stage efficiencies (1, pp. 65, 98) |
+| Still yield, *Y* | DMAc recycled / DMAc sent to the still | 94.7%, **ASSUMED** |
+
+Make-up = charge × (1 − *R* × *C* × *Y*). Each row below changes only what it names.
+
 | Case | DMAc charged, kg/t | Make-up, kg/t |
 | --- | ---: | ---: |
 | **Design case** | **3,476** | **204** |
-| Still yield 99% | 3,476 | 55 |
-| Solids 18.0 wt%, as in (6) | 5,345 | 314 |
-| Solids 10 wt%, the low end in (3) | 10,559 | 620 |
-| Including the 43.7 kg/t of "other losses" | 3,618 | 212 |
-| 95.7% captured, the overall figure in (1, p. 95) | 3,476 | 326 |
-| 80% captured, as in (3) | 3,476 | 843 |
+| *Y* = 99% (**ASSUMED**) | 3,476 | 55 |
+| Solids 18.0 wt%, as in (6, col. 8:28–31) | 5,345 | 314 |
+| Solids 10 wt%, the low end in (3, p. 2) | 10,559 | 620 |
+| Including the 43.7 kg/t of "other losses" (1, p. 51) | 3,618 | 212 |
+| *C* = 95.7%, reading the overall figure in (1, p. 95) as capture to liquid | 3,476 | 326 |
+| *C* = 80% (**ASSUMED** stress test, no source) | 3,476 | 843 |
+| *R* = 80%, close to the share in (3, p. 2); *C* stays at 99.4% (**ASSUMED** for this case) | 3,476 | 858 |
 | No recovery | 3,476 | 3,476 |
 
-"Other losses" would also raise both monomers by 4.1%. The review says that close to 80% of the solvent has to
-pass through recovery (3, p. 2). That is a passing remark, not a measurement, but it shows why
-**a metered solvent balance matters more than any other missing number**.
+**The review's figure is a routed share, not a capture efficiency.** It says that close to 80% of the solvent has to pass through
+the recovery system (3, p. 2). It does not say how much of that is captured, or where the rest goes. Our design case routes all
+of it, so the two sources differ on *R*. The *R* and *C* cases give similar make-up only because the two fractions multiply.
+
+"Other losses" would also raise both monomers by 4.1%. The spread shows why **a metered solvent balance matters more than any
+other missing number**.
 
 ## Energy
 
@@ -285,8 +299,8 @@ result cannot be made until both exist.
 
 ## Open points
 
-1. **A metered DMAc balance** from a running film plant: charge, make-up, dryer gas flow, condenser temperature, capture and
-   still yield.
+1. **A metered DMAc balance** from a running film plant: charge, make-up, share routed to recovery, capture efficiency,
+   still yield, dryer gas flow and condenser temperature.
 2. **An operating plant** confirmed to use thermal ring closure in DMAc, with its tonnage.
 3. **Still design:** vapour–liquid data for DMAc and water, purity needed for recycle, heavies.
 4. **Moisture caught with the solvent**, which sets the still's duty.
@@ -309,7 +323,7 @@ Read on 30 December 2026, in the parts cited. Facts are restated in our own word
 | ---: | --- | --- | --- |
 | 1 | [Environmental impact report](https://sthjj.ordos.gov.cn/ywgz_6642/hpyxpj_6651/jsxmbgbgs_161699/xmsl/202609/P020260903405509509064.pdf), first phase of a 3,300 t/a polyimide film project, published by the Ordos ecology and environment bureau, China, September 2026 (in Chinese). Pages 50–51, 60–66, 69–71, 78–82, 94–98 | Route, conditions, losses, solvent capture, electricity | No open licence found, so single facts only |
 | 2 | [Environmental impact form](https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3498/site/attach/0/d670e6eacd7d4047b7937694065b5cf7.pdf), 30 t/a polyimide film project, Ningbo, China (in Chinese). PDF pp. 6, 24, 26–28 | Cross-check of solvent ratio and condensation | As 1 |
-| 3 | Li D. and others, *Application progress on green solvents in synthesis of polyimide and preparation of polyimide films*, Insulating Materials 57(10), 2024, 1–8, [doi:10.16790/j.cnki.1009-9239.im.2024.10.001](https://castjournals.cast.org.cn/joweb/jycl/CN/PDF/10.16790/j.cnki.1009-9239.im.2024.10.001), p. 2 (in Chinese) | Share of solvent sent to recovery, solids content, common route | As 1 |
+| 3 | Li D. and others, *Application progress on green solvents in synthesis of polyimide and preparation of polyimide films*, Insulating Materials 57(10), 2024, 1–8, [doi:10.16790/j.cnki.1009-9239.im.2024.10.001](https://castjournals.cast.org.cn/joweb/jycl/CN/PDF/10.16790/j.cnki.1009-9239.im.2024.10.001), p. 2 (in Chinese) | Share of solvent routed to recovery (not capture efficiency), solids content, common route | As 1 |
 | 4 | DuPont, [new production line in Circleville, Ohio](https://www.dupont.com/news/dupont-completes-new-production-line-circleville-ohio.html), 20 January 2022 | Commercial film production | Company copyright, facts only |
 | 5 | Kaneka, [new polyimide film plant in Malaysia](https://kaneka.co.jp/en/topics/news/new-plant-to-be-constructed-in-malaysia-for-production-of-polyimide-film-capital-investment-of-approximately-8-billion-yen-designed-to-expand-and-enhance-competitiveness-of-business), 19 April 2012 | Commercial film production | As 4 |
 | 6 | [US 5,460,890](https://patents.google.com/patent/US5460890A/en), *Biaxially stretched isotropic polyimide film having specific properties*. Cols. 3–4, 8 | Recipe, chemical ring closure, solvents | US patent text: typically not under copyright, apart from marked notices |
