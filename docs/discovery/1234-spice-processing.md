@@ -27,9 +27,8 @@ tonnes are metric.
 | Final moisture | 11.0% | **ASSUMED**, inside the 10–12% reached in practice [1, p. 143]. India allows at most 12.5% in ground pepper [2, PDF p. 27] |
 | Particle size | At least 90% through 60 mesh (about 0.25 mm) | One supplier's specification for steam-treated powder [3, p. 1] |
 | Fresh berries | 67.5% moisture | Midpoint of 65–70% at harvest [1, p. 140] |
-| Factory rate | 1 t/h of ground pepper | **ASSUMED**. Operating hours are **OPEN** |
-
-Drying follows the harvest, while the factory can run from stock. The two sites therefore need separate capacities.
+| Dryer throughput | 7,000 kg of fresh berries per batch, dried in 10 h | See [Throughput](#throughput-dryer-and-factory). It is not tied to the factory rate |
+| Factory throughput | 1 t/h of ground pepper | **ASSUMED**. Operating hours are **OPEN** |
 
 **Left out:** whole pepper as the final product, white and green pepper, pepper oil and oleoresin, chilli and other
 spices, and blended seasonings. Whole pepper is the same chain without the mill.
@@ -65,22 +64,84 @@ pepper per tonne of product.
 
 Deployment of the exact combination below stays **unverified**.
 
+## Throughput: dryer and factory
+
+Drying follows the harvest, while the factory can run from stock. **The 1 t/h is the factory rate only.** The dryer is
+sized by its batch.
+
+| Site | Quantity | Value | Status |
+| --- | --- | ---: | --- |
+| **Dryer** | Load per batch | 7,000 kg | One gas-fired pepper dryer of 10,000 L in Espírito Santo, Brazil [20]. That the load is fresh berries is **ASSUMED** |
+| | Drying time | 10 h | **ASSUMED**, the upper end of 9–10 h [20] and 8–10 h [1, p. 144] |
+| | Fresh berries in, average over the drying time | 700 kg/h | *Calculated* |
+| | Dried pepper out, same average | 256 kg/h | *Calculated*, 2,556 kg per batch |
+| | Water evaporated, same average | 444 kg/h | *Calculated*, 4,444 kg per batch |
+| | Loading, unloading and cooling time; batches per day; days per season | **OPEN** | The averages above leave this time out |
+| **Factory** | Dried pepper into cleaning | 1,063 kg/h | *Calculated* from 1 t/h |
+| | Cleaned pepper into steaming, and into the mill after redrying | 1,010 kg/h | *Calculated* from 1 t/h |
+| | Ground pepper out | 1,000 kg/h | **ASSUMED** |
+| | Operating hours, stock between the sites | **OPEN** | |
+
+- **How they connect.** One dryer batch gives 2.4 t of ground pepper, or 2.4 h of factory work (*calculated*). Feeding the
+  factory directly would take 2,912 kg/h of fresh berries, more than four such dryers. Stock removes that need, so the
+  number of dryers is **OPEN** until the season and the operating hours are known.
+- **Why fresh berries.** The report does not say how the 7,000 kg was weighed. It equals 0.70 kg/L, while pepper at 5–25%
+  moisture on a dry basis has a bulk density of only 0.50–0.56 kg/L [21, abstract].
+
 ## Process chain
 
-| Step | Conditions | Moisture | Open |
+The last column lists operating data for which we found no usable source. All of it is **OPEN**.
+
+| Step | Conditions | Moisture | **OPEN** |
 | --- | --- | --- | --- |
-| **1. Dry** | Indirectly heated air at 40–60 °C for 8–10 h, in a rotating dryer [1, p. 144] | 67.5 → 11% | Batch size, air flow, exhaust humidity |
-| **2. Cool** | Before bagging, or the pepper picks up moisture again [1, p. 145] | 11% | Time |
-| **3. Clean** | An air stream removes dust, unripe berries, pinheads and empty spikes; sieves sort by size [1, p. 146] | 11% | Reject rate, fan power |
-| **4. Steam** | Vacuum-assisted steam at 86.7 °C product temperature. *Salmonella* fell by 5 log units in 83 s [7, abstract] | 11 → 15.6% (*calculated*) | Plant cycle and steam losses |
-| **5. Redry and cool** | Hot air | 15.6 → 11% | Temperature, time |
-| **6. Mill and sieve** | Hammer, pin or plate mill [8, p. 13], oversize returned | 11% | Recycle, product temperature, power |
+| **1. Dry** | Indirectly heated air at 40–60 °C for 8–10 h, in a rotating dryer [1, p. 144] | 67.5 → 11% | Air flow, exhaust humidity, rotation speed, loading and unloading time |
+| **2. Cool** | Before bagging, or the pepper picks up moisture again [1, p. 145] | 11% | Time, final temperature, air flow |
+| **3. Clean** | An air stream removes dust, unripe berries, pinheads and empty spikes; sieves sort by size [1, p. 146]. Details [below](#cleaning-conditions) | 11% | Air speed set in the plant, reject rate, total power |
+| **4. Steam** | Vacuum-assisted steam at 86.7 °C product temperature. *Salmonella* fell by 5 log units in 83 s [7, abstract] | 11 → 15.6% (*calculated*) | Plant pressure, cycle time and steam losses |
+| **5. Redry and cool** | Hot air | 15.6 → 11% | Air temperature, air flow, time, final temperature |
+| **6. Mill and sieve** | Hammer, pin or plate mill [8, p. 13], oversize returned. Details [below](#milling-conditions) | 11% | Recycle, product temperature, measured power |
 
 - **Step 4 is a laboratory result** on 50 g sachets. Bacteria held in a biofilm needed longer [7, abstract]. The equipment
   maker quotes 120–140 °C for its steam unit [5]. A plant needs its own validation.
 - **Blanching** for one minute in boiling water before drying is an option [8, p. 13]. It is not in the reference case.
 - **Direct firing is excluded.** Smoke then passes through the pepper. The handbook reports pepper above 120 °C, and
   contamination with anthraquinones [1, p. 144].
+
+### Cleaning conditions
+
+No source gives one complete set for a running plant. The maker values below show the size of the equipment and are not
+measurements.
+
+| Condition | Value | Status |
+| --- | --- | --- |
+| Feed | 1,063 kg/h at 11% moisture | *Calculated* for the 1 t/h factory |
+| Temperature and pressure | Ambient, dry, no heating | **ASSUMED** |
+| Pre-cleaning screens | Openings from 2.5 to 6.5 mm. A magnet removes steel | Maker's line [5] |
+| Size grades | Split at 4.5, 4.9 and 5.5 mm | Maker's line [5] |
+| Air speed that lifts whole berries | 8.8–10.5 m/s, rising with moisture from 5 to 25% on a dry basis | Measured [21, abstract]. Our 11% is 12.4% on a dry basis (*calculated*) |
+| Air speed in the separator | Below that range, so that only light matter is lifted. The set value is **OPEN** | **ASSUMED** principle. The maker adjusts it to the pepper [5] |
+| Stone remover | 4,000 m³/h of air and two 0.25 kW motors, for 2–4 t/h | Smallest model in a maker's table [22]. Whether an outside fan is needed is not stated |
+| Spiral separator | 200–300 kg per set of two units, 2.2 kW | Maker [23]. The time basis is not stated, so the number of units is **OPEN** |
+| Separation efficiency | 88% for a small cleaner and grader at 200 kg/h | [2, PDF p. 11]. How it was defined, and the value at factory scale, are **OPEN** |
+| Reject rate, total fan and conveyor power, dust to the filter | **OPEN** | The balance uses 5% rejects, **ASSUMED** |
+
+### Milling conditions
+
+The reference case is an ambient hammer mill with a closed sieve loop. The choice of a hammer mill is **ASSUMED**; pin and
+plate mills are also used [8, p. 13].
+
+| Condition | Value | Status |
+| --- | --- | --- |
+| Fresh feed | 1,010 kg/h at 11% moisture | *Calculated* for the 1 t/h factory |
+| Pressure | Ambient, with air drawn through the mill | **ASSUMED** |
+| Product size | At least 90% through 60 mesh | Specification [3, p. 1] |
+| Rotor speed | 1,800 or 3,600 rpm, by model | Maker of spice mills [24, p. 3]. The speed for our case is **OPEN** |
+| Hammer tip speed | 86 m/s for an 18-inch rotor at 3,600 rpm | *Calculated* from a pilot model [24, p. 3], not a factory setting |
+| Mill screen | About 0.8 mm (1/32 inch) for fine powder, 3.2 mm (1/8 inch) for coarse | Maker, for spices in general [24, p. 2]. The opening that meets 60 mesh is **OPEN** |
+| Installed power | 55 kW mill motor and 22 kW blower, for 800–1,000 kg/h at 20–100 mesh | Largest model in a maker's table for black pepper [25]. Not measured power |
+| Feed temperature | **OPEN** | It depends on the cooling after redrying |
+| Product temperature, and cooling duty | **OPEN** | The maker advises chilled air for large continuous mills, without giving a temperature [25] |
+| Air flow, sieve recycle, residence time, loss of volatile oil | **OPEN** | |
 
 **Cryogenic variant.** A 1976 patent milled black pepper with liquid nitrogen, leaving the mill at −115 °C. It used
 138.4 lb/h of nitrogen for 23.6 lb/h of pepper [9, col. 5, ll. 23–28], or **5.9 kg/kg** (*calculated*). Mustard seed, at
@@ -93,6 +154,7 @@ Deployment of the exact combination below stays **unverified**.
 | Cleaning rejects | 5% of the dried pepper | **ASSUMED**. For scale, India accepts whole pepper with up to 5% light berries and 4% pinheads or broken berries [2, PDF p. 27] |
 | Milling loss | 1% of the mill feed | **ASSUMED** |
 | Moisture of rejects and mill loss | 11%, as the product | **ASSUMED** |
+| Pepper temperature entering the steam unit | 25 °C | **ASSUMED**, as pepper stored at ambient. The plant value is **OPEN** |
 | Dry matter lost as volatile oil or by respiration | Zero | **ASSUMED**. The real loss is **OPEN** |
 
 How it is worked out:
@@ -117,9 +179,17 @@ How it is worked out:
 The 0.1 kg is rounding. **The closure is not evidence:** fresh berries close the dry matter, and evaporation closes the
 water. Wash water for equipment is **OPEN** and not included.
 
-**Steam condensate.** Heating 1,010.1 kg from 25 to 87 °C at an ASSUMED heat capacity of 2.0 kJ/(kg·K) takes 125 MJ. Steam
-at 87 °C releases 2,290 kJ/kg [10], so 54.7 kg condenses. That would raise the moisture to 15.6%, which is why the pepper
-must be dried again. We assume that all of it is evaporated.
+**Steam condensate.** Heating 1,010.1 kg from an ASSUMED 25 °C to 87 °C, at an ASSUMED heat capacity of 2.0 kJ/(kg·K), takes
+125 MJ. Steam at 87 °C releases 2,290 kJ/kg [10], so 54.7 kg condenses. That would raise the moisture to 15.6%, which is why
+the pepper must be dried again. We assume that all of it is evaporated.
+
+The inlet temperature matters only for this step. The fresh berries and the main dryer do not change (*calculated*):
+
+| Pepper entering the steam unit (ASSUMED) | Steam condensed, kg | Moisture after steaming | Redrying heat at 40% efficiency, GJ |
+| --- | ---: | ---: | ---: |
+| 15 °C | 63.5 | 16.3% | 0.38 |
+| **25 °C, base case** | **54.7** | **15.6%** | **0.33** |
+| 35 °C | 45.9 | 14.9% | 0.27 |
 
 ### Check against reported yields
 
@@ -187,7 +257,8 @@ contamination risk.
   vessel heating are **OPEN**.
 - **Milling electricity for black pepper is OPEN.** We found no open measurement at plant scale. As an analogy, a small
   chilli study measured 74 kWh/t in one pulveriser on very dry pods, and 310 kWh/t in conventional multi-stage milling
-  [13, Table 5].
+  [13, Table 5]. The motors of the maker's mill above come to 55–69 kWh/t for the mill alone (*calculated*, 55 kW at
+  1,000 and 800 kg/h). That is rated power, not measured use.
 - **Whole-plant audits** give context. They cover milling, conveying, packing, lighting and cooling, and do not say which
   spices were made or whether they were ground.
 
@@ -260,11 +331,13 @@ This brief changes none of the files below.
 
 ## Data needed before a folder is started
 
-1. **Moisture and mass of fresh and dried berries** from one named dryer, over the same batches.
+1. **Moisture and mass of fresh and dried berries** from one named dryer, over the same batches, with the full batch cycle
+   and the batches per season.
 2. **Metered fuel and fan power** for that dryer, with air flow and temperatures in and out.
-3. **Cleaning rejects** by type, and what happens to them.
-4. **Steam use, cycle time and redrying conditions** of a commercial steam unit.
-5. **Mill power, particle size, product temperature and loss** for black pepper at factory rate.
+3. **Cleaning rejects** by type, and what happens to them, with air speeds, screens and power.
+4. **Steam use, cycle time, inlet temperature and redrying conditions** of a commercial steam unit.
+5. **Mill power, rotor speed, screen, recycle, air flow, particle size, product temperature and loss** for black pepper at
+   factory rate.
 6. **Loss of volatile oil** in drying, steaming and milling.
 7. **Explosion data** for pepper dust, and dust emission after the filter.
 8. **Nitrogen use** at factory scale, if cryogenic milling is wanted.
@@ -281,10 +354,10 @@ All sources were accessed on 2026-12-30. Only facts are used, in our own words a
 | # | Source | Used for | Reuse terms |
 | ---: | --- | --- | --- |
 | 1 | V. de P. Queiroga et al. (eds.), [*Colheita e pós-colheita da pimenta-do-reino*](https://ainfo.cnptia.embrapa.br/digital/bitstream/doc/1162362/1/Colheita-pos-colheita-pimenta-reino-2023.pdf), chapter II, pp. 127–176, 2023 according to the file name, hosted by Embrapa. In Portuguese; printed page numbers | Moisture, drying, cleaning, yield | No licence in the file; facts only |
-| 2 | National Institute of Food Technology Entrepreneurship and Management, India, [*Reading manual for black pepper processing*](https://niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/08/blackpepperwriteup.pdf). It restates the Indian food standards | Dry yield, product limits | No open licence found; facts only |
+| 2 | National Institute of Food Technology Entrepreneurship and Management, India, [*Reading manual for black pepper processing*](https://niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/08/blackpepperwriteup.pdf). It restates the Indian food standards | Dry yield, product limits, cleaner efficiency | No open licence found; facts only |
 | 3 | Suminter India Organics, [*Black pepper powder 60 mesh*, specification F:QS:021](https://suminterindiaorganics.com/wp-content/uploads/2023/06/021_Black-Pepper-Powder-60-mesh.pdf), 2022 | Particle size | No open licence found; single fact |
 | 4 | Nedspice, [*Locations*](https://www.nedspice.com/locations/), entries for Binh Duong and Binh Phuoc | Commercial practice | As 3 |
-| 5 | Mekong Technology Vietnam, [*Black pepper processing technology*](https://www.mktech.vn/black-pepper-processing-technology/) | Order of steps | As 3 |
+| 5 | Mekong Technology Vietnam, [*Black pepper processing technology*](https://www.mktech.vn/black-pepper-processing-technology/) | Order of steps, cleaning screens | As 3 |
 | 6 | P. R. C. de França et al., [*Diagnóstico da secagem de pimenta-do-reino em São Miguel do Guamá*](https://smart.institutoidv.org/2025/pdvagro/uploads/502.pdf), conference poster, 2025, Table 1 | Use of sun drying | No licence in the file; facts only |
 | 7 | J. J. Newkirk et al., [Frontiers in Sustainable Food Systems 2 (2018) 48](https://doi.org/10.3389/fsufs.2018.00048) | Steam treatment, *Salmonella* | CC BY |
 | 8 | As 2, [presentation on black pepper processing](https://niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/08/blackpepperprocessing.pdf), PDF pages | Mill types, blanching | As 2 |
@@ -299,6 +372,12 @@ All sources were accessed on 2026-12-30. Only facts are used, in our own words a
 | 17 | US EPA, [*Ethylene Oxide: Interim Registration Review Decision, Case 2275*](https://www.epa.gov/system/files/documents/2025-01/eto-interim-registration-review-decision-case-2275.pdf), January 2025. Later changes were not checked | Future use of ethylene oxide | US federal work, public domain in the USA |
 | 18 | [21 CFR 179.26](https://www.ecfr.gov/current/title-21/section-179.26), para. (b), item 5, version of 1 December 2026 | Irradiation limit | As 16 |
 | 19 | [29 CFR 1910.272](https://www.ecfr.gov/current/title-29/section-1910.272), version of 1 December 2026 | Scope of the grain dust rule | As 16 |
+| 20 | Conexão Safra, [*Produtor do norte capixaba aposta em secador a gás*](https://conexaosafra.com/agronegocio/produtor-do-norte-capixaba-aposta-em-secador-a-gas-para-melhorar-a-qualidade-da-pimenta-do-reino/), 29 January 2026, press report in Portuguese. It does not say whether the gas heats the air directly or indirectly | Dryer batch and time | As 3 |
+| 21 | M. Meghwal and T. K. Goswami, [Journal of Agricultural Engineering (India) 48(2), 2011](https://doi.org/10.52151/jae2011482.1435). Only the abstract was read | Lifting air speed, bulk density | No open licence found; facts only |
+| 22 | Kaifeng Aohua Machinery, [*Peas black pepper destoner machine*](https://www.aohuamachine.com/flour-machine/peas-black-pepper-destoner-machine.html), model TQSF50 | Stone remover | As 3 |
+| 23 | Mekong Technology Vietnam, [*Black pepper spiral separator*](https://www.mktech.vn/products/black-pepper-spiral-separator/) | Spiral separator | As 3 |
+| 24 | Schutte Hammermill, [*Hammer mills for spice grinding*](https://www.hammermills.com/wp-content/uploads/2019/03/hammermills-for-spice-grinding.pdf), February 2019, PDF pages | Rotor speed, screens | As 3 |
+| 25 | Yinda Machinery, [*Black pepper grinding machine*](https://yindamachinery.com/black-pepper-grinding-machine/), model YDGS-1000 | Installed mill power, cooling | As 3 |
 
 **Attribution for [14].** J. Smegal and M. Muller, *Industrial Assessment Centers Database*, US Department of Energy, Office
 of Energy Efficiency and Renewable Energy. The licence is stated in the dataset's
@@ -310,4 +389,5 @@ to GJ (1.055), and energy divided by output.
 
 **Could not be reached:** the Codex standard for pepper, the *Journal of Spices and Aromatic Crops* and the
 *International Journal of Seed Spices* (pepper grinding tests), and an open paper in *Fire* on *Capsicum* pepper dust (doi:10.3390/fire7070229).
-These are the best leads for items 5 and 7.
+The publisher's site also refused the comparison of rotor, ball, hammer and pin mills on black pepper by Meghwal and
+Goswami (*Powder Technology*, 2014). These are the best leads for items 5 and 7.
