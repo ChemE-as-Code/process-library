@@ -27,7 +27,9 @@ and pump powers core does not calculate (library ADR 0027, `scripts/check_balanc
 Headline numbers and their caveats:
 - 100 kt/a of isobutene (12.5 t/h, ASSUMED), 99.997 wt% with about 34 ppm(wt) water, liquid at
   8 bar(a); 26.8 % of the tert-butanol converted per pass and the C8 formation as in one
-  example of the patent, which the patent labels prophetic (not reported as carried out).
+  example of the patent, which the patent labels prophetic (not reported as carried out). A
+  cross-check puts the conversion above the estimated equilibrium (about 22 to 23 %), so it is
+  probably optimistic; at 22 % the steam would be 8.66 instead of 7.3 GJ/t (DESIGN.md D-013).
 - Per kg of isobutene: 1.324 kg tert-butanol (stoichiometric 1.321), 1.487 kWh LP steam and
   0.545 kWh MP steam (7.3 GJ/t), 1.85 kWh to cooling water, 0.0068 kWh electricity (pumps only,
   a lower bound), 0.321 kg wastewater and 2.3 g of C8 purge to incineration.
@@ -52,6 +54,7 @@ Headline numbers and their caveats:
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `NOTICE.md` | the licence and attribution of the Rotterdam dataset values |
 | `scripts/balance.py` | the column duties, temperatures and powers core does not calculate (D-008) |
+| `scripts/conversion_check.py` | check script: the conversion per pass against equilibrium and experiments (D-013) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
