@@ -25,15 +25,26 @@ Example 2, describes electrophilic self-condensation of phenoxyphenoxybenzoic ac
 charging 87 kg of monomer to a 2,500 L reactor. That route needs a different monomer
 supply and acid recovery after aqueous precipitation. Its commercial deployment is OPEN.
 
-[US4176222A](https://patents.google.com/patent/US4176222A/en), Example 17, gives the following
-**laboratory** basis. Stir 21.82 g of 4,4′-difluorobenzophenone and 11.01 g of hydroquinone
-in 60 g of diphenyl sulfone (DPS) to 180 °C. Add 10.7 g dry sodium carbonate under
-nitrogen. Hold at 200 °C for 1 h, 250 °C for 15 min and 320 °C for 2.5 h.
+Select the **mixed-carbonate recipe** in [US4176222A](https://patents.google.com/patent/US4176222A/en),
+Example 19. This is small-scale patent evidence only. Plant data remain OPEN.
+Example 19 repeats the Example 18 charge of 4,364 g of 4,4′-difluorobenzophenone,
+2,202 g of hydroquinone and 12,000 g of diphenyl sulfone (DPS) in a stainless steel
+vessel, using 2,056 g of sodium carbonate plus 138 g of potassium carbonate.
+The patent reports a reduced viscosity of 1.55, a tough off-white film, no gel
+and no vessel discolouration.
+
+Examples 17 and 18 are comparison cases. The patent associates sodium carbonate
+alone with brittle, low-molecular-weight polymer. Example 17 used sodium carbonate
+alone and gave a dark, brittle film with a reduced viscosity of 0.60. Example 18
+used potassium carbonate alone and produced gel and vessel deposits.
+Reduced viscosity in solution cannot establish the target melt viscosity.
+
+Examples 18 and 19 refer back to the procedure in Example 17. Stir the monomers
+in DPS to 180 °C. Add the dry carbonates under nitrogen. Hold at 200 °C for 1 h,
+250 °C for 15 min and 320 °C for 2.5 h.
 After cooling, mill to pass 500 µm. Wash twice with acetone to extract DPS, three times
 with water to remove salts and twice with acetone/methanol. Vacuum dry at 140 °C.
-Ramp and drying times are OPEN. The resulting film was brittle and dark. Solution
-viscosity cannot establish the target melt viscosity. Example 18 also reports gel and
-vessel deposits with potassium carbonate at larger scale.
+Ramp and drying times are OPEN.
 
 Include charging, phenoxide formation, polycondensation, vent condensation, hot discharge
 to enclosed cooling equipment (ASSUMED scale-up), milling, washes, filtration and drying.
@@ -45,7 +56,10 @@ Exclude upstream synthesis, compounding and fibre spinning.
 
 ## Calculated material screen
 
-Use the ideal repeat reaction, neglecting chain ends and side reactions.
+The material and recovery calculations use a **sodium-only simplification**.
+They count all carbonate as sodium carbonate on a molar basis and neglect potassium
+salts, including potassium fluoride, in the wash liquor. The ideal repeat reaction
+neglects chain ends and side reactions.
 
 `C13H8F2O + C6H6O2 + Na2CO3 → C19H12O3 + 2 NaF + CO2 + H2O`
 
@@ -72,7 +86,7 @@ and leaves entirely in NaF by assumption. Each side contains 38 × 1,000/288 =
 
 ## Recovery sensitivity
 
-Calculated gross DPS is 60 g per 0.10 mol of repeats (Example 17), or
+Calculated gross DPS is 12,000 g per 20 mol of repeats (Example 19), or
 600 × 1,000/288 = 2,083.33 kg. ASSUMED total circulating washes per functional unit
 are 3,000 kg acetone, 1,000 kg methanol and 5,000 kg water. These are screening
 loads only. For each solvent, return gross mass times recovery and replace the
@@ -105,7 +119,8 @@ A check of `processes/`, `lci/open/` and `docs/discovery/` found no dedicated pr
 or open supply dataset for difluorobenzophenone, DPS or
 [hydroquinone](1036-hydroquinone.md). Check purity before using that proposed supply.
 [Ring-fluorinated aromatics](1596-ring-fluorinated-aromatics.md) covers fluorobenzene.
-The conversion to the required difluoroketone remains OPEN. Sodium carbonate has `soda-ash-1` and `soda-ash-trona-1`.
+The conversion to the required difluoroketone remains OPEN. Both carbonates are feeds for Example 19.
+Sodium carbonate has `soda-ash-1` and `soda-ash-trona-1`.
 [Potassium carbonate](1671-potassium-carbonate.md) lacks a dedicated process but has an
 open estimate in `inorganics-gases-fertilisers.yaml`. Wash solvent candidates are
 `acetone-1` and `methanol-1`. Compare salt separation and solvent recovery with
