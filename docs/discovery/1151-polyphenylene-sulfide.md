@@ -6,7 +6,11 @@ Proposed functional unit and gate (ASSUMED) are **1 t dry, neat linear PPS powde
 
 ## Route and evidence
 
-Make sodium sulfide from purchased sodium hydrosulfide (NaSH) and caustic in N-methyl-2-pyrrolidone (NMP). This keeps the measured dehydration losses and isolated yield on the same experimental basis. Buying flake Na₂S instead changes the water load. B, paragraphs 0054–0056, demonstrates that alternative in a 400 L autoclave with peak reaction pressure 11.02 kgf/cm² gauge and separately tests oxidative curing of the resulting PPS at 230 °C for 15 h (cure charge OPEN). Neither establishes plant throughput.
+Make sodium sulfide from purchased sodium hydrosulfide (NaSH) and caustic in N-methyl-2-pyrrolidone (NMP). Buying flake Na₂S instead changes the water load. B, paragraphs 0054–0056, demonstrates that alternative in a 400 L autoclave with peak reaction pressure 11.02 kgf/cm² gauge and separately tests oxidative curing of the resulting PPS at 230 °C for 15 h (cure charge OPEN). Neither establishes plant throughput.
+
+For solvent-free melt polymerisation, C (paragraph 0079) used a 5 L reactor with an initial charge of 5.13 kg p-diiodobenzene and 450 g sulfur, adding more sulfur under reduced pressure. For thermal ring-opening polymerisation, D (pp. 22–23) heated 100 mg of prepolymer containing about 90 wt% cyclic PPS in a nitrogen-filled glass ampoule at 300 °C for 1 h. Plant throughput is OPEN for both.
+
+We select NaSH/NaOH/NMP because A reports dehydration losses and isolated yield for the same batch starting from purchased feeds, while the melt route requires a different dihalide and the ring-opening step requires a separately prepared cyclic feed.
 
 The following sequence is **laboratory evidence** from A, Example 1, in a 1 L stirred autoclave. Paragraph numbers refer to the HTML description.
 
@@ -37,7 +41,7 @@ For closure only, ASSUMED all remaining S forms repeats, including an oligomer/f
 | | | Excess NaOH equivalent | 40 × (0.05 + 2 × 0.003) F = 25.37 |
 | | | Combined water | 18 × (12.7 + 1.05 − 0.006) F = 2801.90 |
 
-Total mass residual is zero before rounding. Per F, sulfur closes as 0.997 + 0.003 = 1, chlorine as 2 × (0.997 + 0.023) = 2.04 and sodium as 2 × 0.997 + 0.056 = 2.05. Additional streams below cancel at equal gross input and output mass (ASSUMED unchanged equivalents, including acetate sodium, ignoring acid neutralisation and solvent degradation).
+Excess NaOH equivalent and residual p-DCB are stoichiometric remainders calculated without measured residual concentrations. Total mass residual is zero before rounding. Per F, sulfur closes as 0.997 + 0.003 = 1, chlorine as 2 × (0.997 + 0.023) = 2.04 and sodium as 2 × 0.997 + 0.056 = 2.05. Additional streams below cancel at equal gross input and output mass (ASSUMED unchanged equivalents, including acetate sodium, ignoring acid neutralisation and solvent degradation).
 
 - From A (111, 117, 119), sodium acetate and acetic acid charges are 21.3 F and 0.52 F kg/t. Wash water is (3 + 1 + 1) × 1000 F L/t. These laboratory wash volumes need scale-up trials.
 - NMP charge including washes is G = (99.1 + 170.1) F + (0.5 + 0.5) × 1000 F ρ kg/t with wash density ρ in kg/L OPEN. Steady make-up is G × (1 − recovered fraction), OPEN. Fresh p-DCB is 1698.18 less reusable recovery from the calculated 38.29 kg/t residual. Recovery fractions are OPEN.
@@ -54,5 +58,7 @@ Check [NMP supply](https://github.com/ChemE-as-Code/process-library/tree/main/pr
 
 - A. [US7115704B2](https://patents.google.com/patent/US7115704B2/en), description HTML paragraph IDs p-0108 through p-0120, yield definition, rheometry and Example 1.
 - B. [JP3598510B2](https://patents.google.com/patent/JP3598510B2/en), English machine translation, polymerisation comparative examples in paragraphs 0054–0056.
+- C. [EP3381968B1](https://patents.google.com/patent/EP3381968B1/en#p0079), paragraph 0079, melt charge and polymerisation sequence.
+- D. [JP2009270118A](https://patents.google.com/patent/JP2009270118A/en), English machine translation, Reference Example 1 and Example 1, prepolymer composition and thermal polymerisation (Japanese PDF pp. 21–23).
 
-Both are publicly readable patent disclosures. Use individual experimental facts with attribution only. No licence to reproduce patent material or practise claims is assumed. The balance and proposed recovery scheme are original screening work. No licensed inventory data are used.
+All four are publicly readable patent disclosures. Use individual experimental facts with attribution only. No licence to reproduce patent material or practise claims is assumed. The balance and proposed recovery scheme are original screening work. No licensed inventory data are used.
