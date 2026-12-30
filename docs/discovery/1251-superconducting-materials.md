@@ -202,11 +202,11 @@ warning about the gap, not as an input.
 | Input | Existing entry | Fit |
 | --- | --- | --- |
 | Niobium, 216 kg | [Niobium compounds](1196-niobium-compounds.md) | **Right product, grade open.** Its refined ingot is the needed form. The purity there (above 99.9%) is itself ASSUMED. Pentoxide and ferroniobium do not fit |
-| Titanium, 172 kg | [Titanium sponge](1163-titanium-sponge.md) | **Right product, probably too much iron.** Its reference grade allows 0.120% iron. That alone would bring about 560 ppm into the alloy (*calculated*). A purer sponge is likely needed |
+| Titanium, 172 kg | [Titanium sponge](1163-titanium-sponge.md) | **Right product, grade fit OPEN.** Its reference grade allows up to 0.120% iron. At that maximum, with no iron lost in melting, the sponge brings about 560 ppm into the alloy (*calculated*, worst case) |
 | Copper, 1,402 kg | [Primary copper](777-primary-copper-smelting.md) | High-purity, oxygen-free grade needed. Fit not assessed |
 
 The kilograms are *calculated* and include the niobium barrier. The alloy's impurity limits are in ASTM B884. We could not
-open it, so its iron limit is **OPEN**. A search extract showed 200 ppm; confirm this before use.
+open it, so its iron limit is **OPEN**, and so is whether this sponge grade is pure enough.
 
 **Background data.** The open activity `niobium` in `lci/open/metals-alloys.yaml` is a possible screening value. It is a
 weak match: it mixes 89% ferroniobium with 11% pure niobium and covers climate change only.
