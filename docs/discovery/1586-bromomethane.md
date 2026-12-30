@@ -10,10 +10,13 @@ second process ID.** The route question the issue asks is settled; what this bri
 evidence for the three variants that folder could not source, and two findings that bear on
 assumptions it had to make.
 
-- **The route is confirmed, and for the first time there is an open measured yield for it.** A 1941
-  Dow patent reports 73.8 to 92.9 % of the methanol charged converted to bromomethane, depending on
-  the reducing gas fed with the hydrogen bromide (3). `bromomethane-1` assumes 98.5 mol-%
-  ([below](#finding-1-the-assumed-yield-is-above-every-open-measurement)).
+- **The route is confirmed, and for the first time there are open measured yields for it — from two
+  reactors that disagree.** A 1941 Dow patent reports 73.8 to 92.9 % of the methanol charged converted
+  to bromomethane in a vapour-phase column, depending on the reducing gas fed with the hydrogen
+  bromide (3); the bench catalytic variant reports 99.5 % methanol conversion at 99 to 99.9 %
+  selectivity, so 98.5 to 99.4 % yield, over an 11 g bed (7). `bromomethane-1` assumes 98.5 mol-%,
+  which the thermal measurements put at optimistic and the catalytic bench point would just support
+  ([below](#finding-1-the-assumed-yield-is-above-every-non-catalytic-measurement)).
 - **The capacity assumption is larger than the market it serves.** World bromomethane use as a
   chemical feedstock was 3 052 t in 2024 (1). `bromomethane-1` is drawn at 4 000 t/a
   ([below](#finding-2-the-assumed-capacity-exceeds-world-feedstock-use)).
@@ -59,7 +62,7 @@ sourced.
 | Route | Best open evidence | Scale shown | Verdict |
 |---|---|---|---|
 | **A. Methanol + aqueous HBr, continuous reactive still** | EP 0 446 537 A1 / US 5 138 110 A (2): reactor at 120–123 °C holding 43–46 wt-% HBr, product distilled off with the water, part of the water refluxed to hold the acid back | **pilot**: a 100 L glass-lined steam-jacketed reactor with a 12-plate bubble-cap column; methyl bromide at 99.1 to 99.9 % purity, 1.6 to 4.1 mol per litre of reactor per hour | **Selected**, and already built as `bromomethane-1` |
-| **B. Methanol + HBr vapour phase with a reducing gas** | US 2 244 629 A (3): 50–125 °C, HBr:methanol 1 to 1.2, column at about 60 °C, no dehydrating agent; four runs with yields | bench/column; the only open **measured yields** for the methanol + HBr route | *Variant* worth keeping: it is the yield benchmark route A lacks (**O-1**) |
+| **B. Methanol + HBr vapour phase with a reducing gas** | US 2 244 629 A (3): 50–125 °C, HBr:methanol 1 to 1.2, column at about 60 °C, no dehydrating agent; four runs with yields | bench/column; the only open **measured yields** for the methanol + HBr route without a catalyst | *Variant* worth keeping: it is the thermal yield benchmark route A lacks (**O-1**) |
 | **C. Methanol + aqueous HBr over a solid catalyst, vapour phase** | Alekar et al. 2000 (7): 10–15 wt-% Keggin heteropolyacid on silica, 47 % aqueous HBr, methanol:HBr 1:1.05, 200–220 °C, LHSV about 1.25–1.5, 99.5 % methanol conversion, 99–99.9 % selectivity, more than 500 h without deactivation | **bench only**: an 11 g bed in a 2 cm downflow glass tube, syringe-pump feeds | *Variant*, the only one worth a future case (**O-2**) |
 | **D. Bromine + a reductant, HBr made in the reactor** | US 2 717 911 A (4) sulfur/H₂S; US 2 173 133 A (5) SO₂; DE 703 835 C (6) methanol itself over a catalyst; US 3 682 805 A (8) photochemical | continuous bench and column units; (4) reports 99–100 % on bromine | *Rejected* as the library's reference, for the effluent it brings ([below](#in-situ-hydrogen-bromide-the-reductant-decides-the-effluent)) |
 | E. Co-production in another bromination using methanol as solvent | US 5 446 212 A (9), US 5 059 726 A (10), US 4 990 321 A (11) | **commercial** in the 1990s, by its own patents' account | *Not a route*: it is a by-product of the other plant ([below](#co-production-how-much-a-methanol-solvent-bromination-makes)) |
@@ -69,41 +72,54 @@ Route A stays selected for the reason `bromomethane-1` gives: it is the only ope
 continuous pilot and a quantified product purity, and both its feeds are library products. Nothing
 found here unseats it.
 
-### Finding 1: the assumed yield is above every open measurement
+### Finding 1: the assumed yield is above every non-catalytic measurement
 
 `bromomethane-1` assumes a 98.5 mol-% overall yield on methanol (its D-005, ASSUMED) because
-EP 0 446 537 A1 gives product purities but no methanol yield. Route B's patent does give yields, on
-the same chemistry in the vapour phase (3):
+EP 0 446 537 A1 gives product purities but no methanol yield. Two other routes do give yields on the
+same reaction — route B thermally in the vapour phase (3), and route C over a solid catalyst (7):
 
-| Gas fed with the HBr (3) | Yield on methanol **charged** | Yield on methanol **consumed** | Methanol per kg of product at the charged yield |
+| Yield figure | Yield on methanol **charged** | Yield on methanol **consumed** | Methanol per kg of product at the charged yield |
 |---|---:|---:|---:|
-| none (HBr alone) | 73.8 % | 88.0 % | 0.457 kg |
-| 13 % hydrogen | 86.0 % | 94.6 % | 0.392 kg |
-| 0.2 vol-% sulfur dioxide | 86.3 % | 96.0 % | 0.391 kg |
-| about 15 % hydrogen, from bromine with excess hydrogen | **92.9 %** | **97.2 %** | **0.363 kg** |
+| B, none (HBr alone) (3) | 73.8 % | 88.0 % | 0.457 kg |
+| B, 13 % hydrogen (3) | 86.0 % | 94.6 % | 0.392 kg |
+| B, 0.2 vol-% sulfur dioxide (3) | 86.3 % | 96.0 % | 0.391 kg |
+| B, about 15 % hydrogen, from bromine with excess hydrogen (3) | **92.9 %** | **97.2 %** | **0.363 kg** |
+| C, 11 g catalytic bed, 200–220 °C (7) | **98.5 to 99.4 %** (99.5 % conversion × 99–99.9 % selectivity, our arithmetic) | 99 to 99.9 % | 0.340 to 0.343 kg |
 | `bromomethane-1`, ASSUMED | 98.5 % | — | 0.343 kg |
 
 The stoichiometric floor is 32.042/94.939 = **0.3375 kg of methanol per kg of bromomethane**; the
 table divides it by the yield. US 2 173 133 A (5) independently reports about 90 % on alcohol for the
 sulfur-dioxide route, which gives 0.375 kg.
 
-Three qualifications keep this from being a correction:
+Four qualifications keep this from being a correction:
 
-1. **It is a different reactor.** (3) is a 1941 vapour-phase column; `bromomethane-1` is a boiling
+1. **Neither is route A's reactor.** (3) is a 1941 vapour-phase column; `bromomethane-1` is a boiling
    aqueous reactive still, the mode of (2), where unconverted methanol is held in the pot rather
    than carried out. A yield on methanol *consumed* is the fairer comparison for a still with no
-   purge, and there the open range is 88.0 to 97.2 %.
+   purge, and there route B's range is 88.0 to 97.2 %.
 2. **"Charged" in (3) includes methanol lost overhead**, which route A's water reflux is designed to
    recover.
-3. Neither patent reports a dimethyl ether selectivity for methanol, so the 0.5 mol-% in
-   `bromomethane-1` D-005 is untouched by this.
+3. **Route C's figures are higher than the assumption, but they are one bench point.** 99.5 %
+   conversion at 99 to 99.9 % selectivity is 98.5 to 99.4 % on methanol charged, so the assumption
+   sits at the bottom edge of what (7) claims rather than above it. That bed is 11 g, from a single
+   group, on an unidentified catalyst, with the reservations
+   [below](#the-catalytic-variant); it does not transfer to a boiling aqueous still without a
+   catalyst, and it is not evidence *for* route A's yield so much as evidence that 98.5 % is
+   achievable for this reaction somewhere.
+4. (3) reports no dimethyl ether selectivity; (7) implies 0.1 to 1 % with dimethyl ether as the only
+   by-product, which brackets the 0.5 mol-% in `bromomethane-1` D-005 rather than displacing it.
 
-**What it does establish:** 98.5 mol-% is above the top of the open range on methanol consumed
-(97.2 %) and well above every yield on methanol charged. It should be treated as optimistic until a
-licensor or measured figure replaces it, and the 1.5 % band in D-005's sensitivity note understates
-the span the evidence allows — 88 to 97 % on consumed methanol moves the methanol and acid use by
-about 10 %. This is evidence for the folder's open item I-02, not a value to overwrite it with
-(**O-1**).
+**What it does establish:** 98.5 mol-% is above every thermal measurement — above the top of route
+B's range on methanol consumed (97.2 %) and well above every route B yield on methanol charged — and
+is matched only by a catalytic bench point on a different reactor and catalyst (7). It should be
+treated as optimistic for route A until a licensor or measured figure for a reactive still replaces
+it, and the 1.5 % band in D-005's sensitivity note understates the span the evidence allows: 88 to
+97 % on consumed methanol moves the **methanol** use per kg of product by about 10 %, from 0.348 to
+0.384 kg/kg against the 0.343 kg/kg the folder carries. It does **not** move the hydrogen bromide
+use, which follows the bromomethane made and not the methanol lost — unconverted methanol and the
+dimethyl ether side reaction consume no bromide — so the acid stays at 0.852 kg/kg plus whatever
+excess the still holds. This is evidence for the folder's open item I-02, not a value to overwrite it
+with (**O-1**).
 
 ### Finding 2: the assumed capacity exceeds world feedstock use
 
@@ -127,17 +143,32 @@ May 2026 TEAP progress report carries the same 3 052 t figure (12). Against that
   and those capacities are themselves ASSUMED.
 
 So the folder's reasoning in D-002 ("a plausible stand-alone fine-chemical unit that would cover both
-with margin") holds inside the library but not against the world market. A realistic merchant unit
-for the intermediate grade is of order 1 to 1.5 kt/a. This does not invalidate the design — the
-flowsheet is specific flows per kg, and the capacity is openly marked ASSUMED with owner input
-requested (I-01) — but the brief recommends 1.5 kt/a as the basis if that item is ever settled, and
-**no production figure for a fumigant-grade plant should be taken from this brief**: the 8 935 t of
-quarantine and pre-shipment production is a different product and a different plant (**O-3**).
+with margin") holds inside the library but not against the world market. **ASSUMED: a merchant unit
+for the intermediate grade of order 1 to 1.5 kt/a.** That band is our own inference from the reported
+tonnage — no open source read here gives a plant capacity, a plant count or a producer's nameplate
+for the feedstock grade, so 1.5 kt/a is a reasoned choice — it covers the library's own two consumers
+(1 498 t/a) and is 49 % of world feedstock use, which a single merchant unit might plausibly hold —
+and not a sourced figure. This does not
+invalidate the design — the flowsheet is specific flows per kg, and the capacity is openly marked
+ASSUMED with owner input requested (I-01) — but the brief recommends 1.5 kt/a (ASSUMED) as the basis
+if that item is ever settled, and **no production figure for a fumigant-grade plant should be taken
+from this brief**: the 8 935 t of quarantine and pre-shipment production is a different product, in a
+different regulatory regime, and reported separately (**O-3**).
 
 The three largest producing parties by the TEAP account are India, the United States and Israel, with
 India and the United States above 75 % of production for quarantine use; the last United States
 producer has said it will stop at the end of 2026 (12). No open source names which chemicals the
 feedstock tonnage goes into, nor splits it by country (1, 12).
+
+**What "a different plant" is and is not.** The feedstock and quarantine tonnages are reported
+separately because the Montreal Protocol treats them differently (16), and the uses are different;
+that much is sourced. **Nothing read here says the two grades come off separate plants, and this brief
+does not assert it.** The reaction is the same, and a fumigant grade could in principle be a different
+purification, specification and packaging train on the same reactor as the intermediate grade — no
+open source consulted settles which. What the boundary in `bromomethane-1` excludes is therefore the *fumigant
+grade and its uses*, a product-and-specification boundary, not a claim about plant topology; and the
+reason not to read a fumigant capacity off this brief is that the published tonnage is for a
+different product, not that it is necessarily made elsewhere (**O-7**).
 
 ### In-situ hydrogen bromide: the reductant decides the effluent
 
@@ -185,8 +216,9 @@ conversion is 99.5 % and selectivity 99 to 99.9 %, with dimethyl ether the only 
 with temperature above about 210 °C. Yields are stated as almost quantitative on methanol and above
 95 % on the acid, with under 1 % free acid and under 2 % methanol in the aqueous bottoms.
 
-Those numbers are better than anything route A reports, which is reason for caution, not for
-adoption. Before it could be sized (**O-2**):
+Those numbers are better than anything route B measures and above what `bromomethane-1` assumes
+([Finding 1](#finding-1-the-assumed-yield-is-above-every-non-catalytic-measurement)), which is reason
+for caution, not for adoption. Before it could be sized (**O-2**):
 
 - **The catalyst is not identified.** The paper names phosphotungstic and silicotungstic acid as
   reagents and never says which the runs used.
@@ -246,10 +278,10 @@ boundary, with what each variant would change:
 |---|---|---|
 | Functional unit | 1 kg of liquefied bromomethane at the plant gate | settled |
 | Product | 99.99 wt-% bromomethane, water-free, liquid under pressure | calculated in the folder |
-| Capacity | 0.5 t/h, 4 000 t/a | **ASSUMED**; this brief recommends 1.5 kt/a (**O-3**) |
+| Capacity | 0.5 t/h, 4 000 t/a | **ASSUMED**; this brief recommends 1.5 kt/a, itself **ASSUMED** and not sourced (**O-3**) |
 | In | methanol (`methanol-1`); 48 wt-% hydrobromic acid (`hydrogen-bromide-1`); 98 wt-% sulfuric acid | settled |
 | Out | liquid bromomethane; dilute acid water; spent sulfuric acid | settled |
-| Outside | hydrogen bromide generation, storage and loading, utilities generation, the fumigant grade and every fumigant use | settled |
+| Outside | hydrogen bromide generation, storage and loading, utilities generation, the fumigant grade and every fumigant use — a product boundary; no claim that the grade is made on another plant | settled |
 | Geography | not fixed | open |
 
 | Variant | What moves across the boundary instead |
@@ -276,16 +308,18 @@ grows with temperature.
 | Property model | **the gap that does not close.** The aqueous HBr stages are a concentrated electrolyte that the pinned toolchain refuses (`cheme.process-sim-electrolyte`); `bromomethane-1` therefore carries its balance in a script and simulates only the compressor and condenser (its D-006, I-07) |
 | Vapour pressure | contested: 345.6 to 380.6 kPa bubble pressure at 313.15 K across three models (`bromomethane-1` D-006, D-016, I-08) |
 | Utilities | 2.84 kg of steam per kg of product in the folder, dominated by boiling off the feed and reaction water; no open figure to check it against (its D-010, I-06) |
-| Benchmarks | two KPIs recorded `no_open_reference` in `benchmarks/chlorinated-organics.yaml`. **(3) and (5) now give yield-based methanol figures** (0.363 to 0.457 kg/kg), which is not a plant consumption but is no longer nothing (**O-1**) |
+| Benchmarks | two KPIs recorded `no_open_reference` in `benchmarks/chlorinated-organics.yaml`. **(3) and (5) now give thermal yield-based methanol figures** (0.363 to 0.457 kg/kg) and **(7) a catalytic bench one** (0.340 to 0.343 kg/kg), none of them a plant consumption, but no longer nothing (**O-1**) |
 
 ## Open points
 
-1. **O-1** Settle the methanol yield of route A against the open range (88–97 % on methanol consumed)
-   before the benchmark KPIs stay `no_open_reference`. Folder item I-02.
+1. **O-1** Settle the methanol yield of route A against the open range — 88–97 % on methanol consumed
+   thermally (3, 5), 99–99.9 % over the bench catalyst (7) — before the benchmark KPIs stay
+   `no_open_reference`. Folder item I-02.
 2. **O-2** The catalytic variant: identify the heteropolyacid, the pressure and the space-velocity
    basis, and find a second source, before anything is sized on (7).
-3. **O-3** Capacity. 4 000 t/a is 131 % of world feedstock use; 1.5 kt/a covers the library's own
-   consumers. Owner input, folder item I-01.
+3. **O-3** Capacity. 4 000 t/a is 131 % of world feedstock use; 1.5 kt/a (**ASSUMED** here, inferred
+   from the reported tonnage, with no open plant capacity to check it against) covers the library's
+   own consumers. Owner input, folder item I-01.
 4. **O-4** Ozone-depleting-substance accounting for vent, storage, loading and fugitive losses. The
    issue asks for it and `bromomethane-1` does not estimate it (its I-04). **Still the most important
    gap in the entry**, and the one a reader of an LCA would most likely misread as zero.
@@ -295,7 +329,8 @@ grows with temperature.
    `methyltriphenylphosphonium-bromide-1` to `bromomethane-1`; both still say no library process makes
    it. Belongs to #157 and #133.
 7. **O-7** Whether the candidate should carry a volume band at all, given that the published tonnage
-   is for the feedstock grade only and the fumigant grade is a different plant.
+   is for the feedstock grade only. Whether the fumigant grade is made on separate plants or as a
+   separate grade off the same reactor is unsourced, and this brief assumes nothing about it.
 
 ## Next deliverable
 
