@@ -32,8 +32,9 @@ such products per tonne of active polymer after matching charge and viscosity.
   Hydrate at atmospheric pressure and 12–25 °C in four stages with two
   finishing vessels, then filter out catalyst and transfer 50 wt% acrylamide
   to storage (1, pp. 9–11). The permit masks the nitrile name. Its identity
-  is **ASSUMED** from the chemistry (2, 3) and feed check below. Copper
-  hydration (2) is a separate variant requiring catalyst recovery and a
+  as acrylonitrile is **ASSUMED**, supported by the *Rhodococcus* nitrile
+  hydratase named on p. 10, the chemistry (2, 3) and the feed check below.
+  Copper hydration (2) is a separate variant requiring catalyst recovery and a
   copper carryover specification. The enzyme route has site-specific evidence.
 - Neutralise acrylic acid with caustic, blend with acrylamide and water,
   chill, strip oxygen with nitrogen and initiate batch gel polymerisation
@@ -96,19 +97,33 @@ estimate includes cooling and water purification (1, pp. 19–21).
 **Open residual.** On stoichiometric nitrile feed, inputs minus powder
 and dryer water are 443.82 + 2,035.77 + 521.00 + 2.517 + 3.78 − 3,000
 = **+6.89 kg/t**. Reconcile additive retention, initiator gases, dust,
-organic vapour and annual rounding before assigning a yield. Catalyst,
-filter aid, stabilisers, purge gas, washes and their outlets still need
-separate balances. No loss stream has been invented to close the gap.
+organic vapour and annual rounding before assigning a yield.
+
+**Filter aid.** The site lists 120 t/y of diatomite feed (1, p. 18) and
+100 t/y of residue (1, p. 24). Allocating 71.34% to powder gives
+0.713 and 0.595 kg/t respectively (*calculated*). The apparent difference
+of **+0.119 kg/t** before rounding remains **OPEN** pending confirmation
+of residue composition and moisture. Keep it separate from the +6.89 kg/t
+above. Catalyst, stabilisers, purge gas and washes also need separate balances.
 
 ## Utility basis
+
+Hydration releases 79.6 kJ/mol (1, p. 10). The reaction heat to remove
+is 79.6 MJ/kmol × 8.364 kmol/t = **about 666 MJ/t powder** (*calculated*).
+The refrigeration load, its electricity demand and gel feed chilling
+duty remain **OPEN**.
 
 The polymer allocation is 4,956 of 5,415 Nm³/h gas (1, pp. 8, 19).
 At **ASSUMED** continuous full draw, 4,956 × 8,760 / 120,000 =
 361.8 Nm³/t. Applying the **ASSUMED** Dutch gas proxy from (7) gives
 361.8 × 31.65 / 1,000 = **11.45 GJ/t fuel input** on a lower heating
-value basis, or 5.73 GJ/t water removed (*calculated*). This is a burner
-fuel scenario. Boiler heat, delivered steam, dryer efficiency and monomer
-cooling duty are **OPEN**. The site's kVA estimates need load profiles
+value basis, or 5.73 GJ/t water removed (*calculated*). Treat 11.45 GJ/t
+as an **upper value**. Ae opinion 2020-45, p. 9 (via
+[#925, source 9](925-coagulants-flocculants.md)), reports 3,600 instead
+of 5,415 Nm³/h for the whole first phase. Even assigning all that gas to
+powder gives at most **about 8.3 GJ/t** (*calculated* as
+3,600 × 8,760 × 31.65 / 120,000 / 1,000). Resolve the conflicting rates
+before estimating delivered heat. The site's kVA estimates need load profiles
 and power factors before conversion to kWh/t.
 
 ## Library interfaces
@@ -123,6 +138,13 @@ and power factors before conversion to kWh/t.
 | [kraft-pulp-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/kraft-pulp-1), [iron-ore beneficiation](1615-iron-ore-beneficiation.md) | Candidate effluent clarification and tailings thickening users. Grade and dose **OPEN** |
 
 ## Recommendation
+
+**Ownership and process boundary remain OPEN** for maintainers. Recommend
+that [#925](925-coagulants-flocculants.md) own the shared anionic powder
+model and [#999](999-polymer-flocculants.md) retain its proposed polyDADMAC
+solution. Use #1146 for a separate acrylamide process supplying 50 wt%
+solution. The 57,320 t/y available for export justifies tracking monomer
+production separately and lets the powder model accept purchased solution.
 
 Keep **P3**. US 2019 CDR reports about 53 million kg acrylamide with
 confidential omissions (2). This supports monomer demand only. Neither
