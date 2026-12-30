@@ -369,6 +369,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
 | - | `formate-salts` | Formate salts (potassium formate solution reference, calcium and sodium formate) | oxygenates | n/a, to be sourced | n/a | caustic-carbonylation, formic-acid-neutralisation, methyl-formate-lime, polyol-by-product | - | 2 | - |
 | - | `glutaraldehyde` | Glutaraldehyde (50 wt% in water) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | - |
+| - | `glyphosate` | Technical glyphosate acid (N-(phosphonomethyl)glycine) | nitrogen-organics | <1 (iarc-112-glyphosate) | n/a; salt-laden effluent, phosphorus use | ida-pmida-oxidation, glycine-dimethyl-phosphite | - | 0 | - |
 | - | `hexamethylene-diisocyanate` | Hexamethylene diisocyanate (HDI) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | hexamethylene-diisocyanate-1 (T2) |
 | - | `high-impact-polystyrene` | High-impact polystyrene (HIPS) | polymers | n/a, to be sourced | n/a | - | - | 2 | high-impact-polystyrene-1 (T2) |
 | - | `hydrogen-methanol-reforming` | Hydrogen by methanol steam reforming | hydrogen | n/a, to be sourced | low | - | - | 2 | hydrogen-methanol-reforming-1 (T2) |
