@@ -121,7 +121,8 @@ masses below would overstate the components by about 14 % and is the error an ea
 this brief made. The table therefore runs on **1,000 L of undiluted plasma, 60 kg of total
 protein**. The anticoagulant dilution factor that converts this to a litre of plasma as received
 at the plant is **OPEN**; on a 50 g/L as-received basis every component mass below would fall by
-about 17 % and every recovery fraction would rise by about the same relative amount.
+about 17 % (50/60) and, at fixed product yields per 1,000 L, every recovery fraction would rise by
+about 20 % relative (60/50).
 
 | protein | kg per 1,000 L of plasma | basis |
 | --- | ---: | --- |
@@ -173,7 +174,7 @@ with 1,000 L of plasma:
 | Quantified product | **29.3** (28.8 to 29.5) | albumin 25 + IgG 3.5-4.2 + alpha-1-antitrypsin 0.25; **49 %** of the feed protein |
 | Co-products whose mass is not quantified | **OPEN, bounded by about 3.1** | fibrinogen concentrate (feed fibrinogen 3.0 kg bounds it; its yield is unsourced) and antithrombin (feed 0.10 kg). Sold and measured in IU or as concentrate mass nobody publishes per litre |
 | Co-products whose mass is negligible | < 0.01 | factor VIII, factor IX and the prothrombin complex: real products, but milligramme-scale in protein mass (factor VIII enters at 0.3 mg/L (2)), so they cannot close the balance however much activity they carry |
-| Unaccounted: losses plus unlisted side fractions | **about 28, and at least 24.8** | discarded pastes, side fractions with no product at that plant, and supernatants. The lower bound takes every unquantified co-product at its ceiling |
+| Unaccounted: losses plus unlisted side fractions | **at least about 27.4** | discarded pastes, side fractions with no product at that plant, and supernatants. The lower bound takes quantified product at the top of its range and every unquantified co-product at its ceiling: 60 − 29.5 − 3.1 = 27.4 |
 
 So **roughly half** the feed protein leaves as quantified product and **most of the remainder is
 loss, not unmeasured co-product** — the unquantified co-products can account for at most about
@@ -313,8 +314,8 @@ biopharmaceutical entry after `monoclonal-antibody-1`.
 - **Density of plasma as fractionated**, without which the per-kilogramme yield literature (12)
   and the per-litre literature (1, 8, 11) cannot be compared.
 - **The anticoagulant dilution factor** between undiluted plasma and plasma as received, which
-  sets whether the feed basis is about 60 or about 50 g/L of protein and moves every recovery
-  fraction in this brief by about 17 % relative.
+  sets whether the feed basis is about 60 or about 50 g/L of protein; at fixed product yields,
+  going from 60 to 50 g/L raises every recovery fraction in this brief by about 20 % relative.
 - **The split of the unaccounted protein** between genuine losses and side fractions that a given
   plant sells, which the closure table above can only bound.
 - **Fibrinogen concentrate yield** per litre of plasma.
