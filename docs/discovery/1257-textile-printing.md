@@ -191,7 +191,8 @@ The calculated water use sits inside the four-plant range but above all ten knit
 The run length explains part of this: a 10,000 m run would need 7.1 m³/t.
 
 **COD illustration.** The source gives the paste a COD of about 300,000 "g/kg" [1, Table 8.53, p. 927].
-One kg of paste cannot demand 300 t of oxygen, so we read it as mg/kg, that is 0.30 kg O₂ per kg (ASSUMED).
+That would be 300 kg of oxygen per kg of paste, which is not physically possible, so we read it as mg/kg,
+that is 0.30 kg O₂ per kg (ASSUMED).
 If all 130.3 kg of residue were rinsed away, the load would be 130.3 × 0.30 = **39 kg O₂/t**.
 The ten mills report 0.2–6 kg/t. Collecting residue dry before rinsing is common practice [1, p. 103],
 and the balance assigns the residue to waste for that reason. The actual split is **OPEN**.
