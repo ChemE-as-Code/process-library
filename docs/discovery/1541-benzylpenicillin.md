@@ -120,10 +120,9 @@ Two steps have usable numbers in US patents.
   patent does not say what the distillation recovers, and the sentence sits immediately after a
   table of solvent losses, so read it as the solvent-recovery figure only with that caveat. The
   solvent lost in the rejected aqueous phase — emulsion and dissolution together — averaged **4.0
-  for amyl acetate and 2.0 for methyl isobutyl ketone**, in the units the table's own head gives,
-  "per cent by volume of solvent in rejected aqueous phase" (col. 5). Its general envelope (col. 4):
-  solvent-to-aqueous ratios usually between 1:20 and 5:1, and the temperature as close to 0 °C as
-  possible to avoid deactivation.
+  for amyl acetate and 2.0 for methyl isobutyl ketone**, which the table reports as the
+  solvent's volume percentage in the discarded aqueous stream (col. 5). Its general envelope (col. 4): solvent-to-aqueous ratios usually between 1:20 and 5:1, with operation
+  kept near 0 °C because the penicillin loses activity when warmer.
 - **Crystallisation of the potassium salt.** US 2,684,363 (Schenley, 1954) Example 4 (col. 6):
   100 g of triethylammonium penicillin at 1,350 u/mg containing 89 % benzylpenicillin, dissolved
   in 250 mL of chloroform; 480 mL — a stated 50 % excess — of cold (5 °C) reagent made of 75 g of
@@ -221,8 +220,8 @@ Worked through on those published inputs, step by step (every line *calculated* 
 
 The coefficient c = 0.21 in the paper's power form gives a lumped power number of 10.23 for this
 two-impeller vessel; the form is the paper's and is not resolved per impeller here. These are
-**the correlations' outputs for this geometry, not measurements**. Wei et al. say so themselves in
-§3.1.4: "no relevant experimental data is available for the studied bioreactor" (source 11). Treat
+**the correlations' outputs for this geometry, not measurements**. Wei et al. acknowledge
+in §3.1.4 that they had no measurements from this vessel to compare against (source 11). Treat
 334 h⁻¹ as the design-basis kLa of a model, and note that the same section reports the estimate
 moving substantially with stirring speed, bubble size and broth rheology — and that the rheology
 used was water's.
@@ -256,9 +255,9 @@ with glucose fed continuously; rotary vacuum filtration with a water wash; sulfu
 pH 3; butyl acetate extraction; centrifugation; crystallisation in sodium acetate, acetone and
 water over 12 h; wash, centrifuge and fluidised-bed air drying; liquors neutralised with sodium
 hydroxide to industrial wastewater. The main text states 22 kWh and 3.3 kg of steam per kilogram,
-both taken from Table 3.5 of Harding (2008) and "assumed to apply equally to both Pen. G and
-Pen. V"; 3.3 kg of steam against 6.72 MJ implies about 2.0 MJ/kg of steam, which is the right
-order for low-pressure steam.
+both from Table 3.5 of Harding (2008), which the authors treat as valid for penicillin G and
+penicillin V alike; 3.3 kg of steam against 6.72 MJ implies about 2.0 MJ/kg of steam, which is the
+right order for low-pressure steam.
 
 Set beside `penicillin-g-1`'s per-kilogram figures (source 13):
 
@@ -380,8 +379,8 @@ stability measurement — is **not resolved here**. The CC BY 54 m³ papers abov
 a sound replacement for the kLa half, with the arithmetic in §Scale. The stability half, the
 95.8 % remaining after 60 min at 277 K against 71.4 % at 285 K that justifies chilling the
 extraction, was not found in any open source read for this brief; it remains **OPEN**, and
-US 2,488,559's "as close to 0 °C as possible to avoid deactivation" (col. 4) and its plant runs at
-0 to +5 °C support the design choice without supplying the number.
+US 2,488,559's advice to keep the extraction near 0 °C to limit loss of activity (col. 4) and its
+plant runs at 0 to +5 °C support the design choice without supplying the number.
 
 ## What is still open
 
