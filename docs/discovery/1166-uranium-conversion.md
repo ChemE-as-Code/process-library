@@ -55,7 +55,12 @@ so the ratio must not be read as a yield. We read the tonnages as mass of UF₄ 
 
 ## Material balance
 
-This is the theoretical minimum for the whole chain: pure U₃O₈, no uranium loss, no excess reagent and all
+**Molar mass basis for every calculated quantity in this brief:** the IUPAC abridged standard atomic weights [7],
+in g/mol: H 1.008, N 14.007, O 15.999, F 18.998, Ca 40.078, U 238.03. They give HF 20.006, H₂O 18.015, NH₃ 17.031,
+CaF₂ 78.074, UF₄ 314.02, UF₆ 352.02 and U₃O₈ 842.08. Uranium is 75.80% of UF₄ and 67.62% of UF₆ by mass.
+Calculations use unrounded values, and results are rounded only for display.
+
+The table gives the theoretical minimum for the whole chain: pure U₃O₈, no uranium loss, no excess reagent and all
 nitric acid recovered (all **ASSUMED**). Six HF are needed per uranium atom [1, PDF p. 72]. Four go in directly and two through F₂.
 
 | Stream | kg per kg U (*calculated*) |
@@ -78,7 +83,7 @@ Real concentrate carries 1 to 20% impurities [2, PDF p. 44], which leave with th
 
 | Input, kg per kg U | Operator data, 2008 [1, PDF p. 72] | Wet model plant [2, PDF p. 47] | Use |
 | --- | ---: | ---: | --- |
-| HF | 0.69 | 0.58 | Take 0.58, with 0.50 to 0.69 as the range |
+| HF | 0.69 (0.6862 before rounding) | 0.58 | Take 0.58, with 0.50 to 0.69 as the range |
 | Nitric acid | 2.07 | 0.90, of which about 45% is fresh | 0.41 fresh (*calculated*). The present Malvési figure is **OPEN** |
 | Ammonia | 0.54 | 0.415, for reduction gas | See below |
 | Potassium hydroxide | — | 0.117 | Off-gas washing |
@@ -87,7 +92,8 @@ Real concentrate carries 1 to 20% impurities [2, PDF p. 44], which leave with th
 | Ammonium sulfate, sodium hydroxide, barium carbonate | — | 0.015, 0.009, 0.005 | Minor |
 
 - **The model plant is a 1983 design study** quoted by INL. Its HF figure is the stoichiometric need plus an assumed 15%, not a measurement.
-- **The 2008 figures** are INL's division of the operator's site totals by 12,300 t of UF₆. They predate the new Malvési plant.
+- **The 2008 figures** are INL's division of the operator's site totals by the uranium in 12,300 t of UF₆. They predate the new Malvési plant.
+  For HF, 5,707 t over 8,317 t U (12,300 × 0.6762) is **0.6862 kg per kg U** (*calculated*), which INL prints as 0.69.
 - **Ammonia:** the hydrogen for the reduction needs only 0.048 kg of ammonia per kg U (*calculated*). The model plant's
   0.415 also covers the nitrogen in its feed gas. The present demand is **OPEN**.
 - **Do not use the dry-route HF figure.** INL lists 0.281 kg per kg U [2, PDF p. 180], but this is scaled from site
@@ -95,9 +101,18 @@ Real concentrate carries 1 to 20% impurities [2, PDF p. 44], which leave with th
 
 ### Fluorine that does not reach the product
 
-At 0.58 kg of HF, **0.076 kg per kg U** is left over (*calculated*). It leaves as weak acid for sale or as fluoride waste.
-If all of it were neutralised with lime, it would give 0.148 kg of CaF₂ (*calculated*). At the 2008 figure of 0.69 it
-would be 0.182 kg of HF and 0.355 kg of CaF₂. The Tricastin plant does list calcium fluoride and potassium
+The excess is the HF used less the stoichiometric 0.5043 kg. If all of it were neutralised with lime (**ASSUMED**, upper
+limit for CaF₂), each kg of HF would give 78.074 / (2 × 20.006) = 1.9513 kg of dry CaF₂.
+
+| kg per kg U (*calculated*) | HF used | Excess HF | CaF₂ if all neutralised |
+| --- | ---: | ---: | ---: |
+| Model plant | 0.5800 | 0.5800 − 0.5043 = **0.0757** | 0.0757 × 1.9513 = **0.148** |
+| Operator data, 2008 | 0.6862 | 0.6862 − 0.5043 = **0.1819** | 0.1819 × 1.9513 = **0.355** |
+
+The 2008 row uses the unrounded 0.6862. Starting from the rounded 0.69 would give 0.186 kg of HF and 0.362 kg of CaF₂,
+about 2% more, which is rounding error and not a different result.
+
+In practice the excess leaves as weak acid for sale or as fluoride waste. The Tricastin plant does list calcium fluoride and potassium
 fluoride among its outputs [5, PDF p. 14], without tonnages. The real split is **OPEN**.
 
 ## Energy
@@ -189,6 +204,7 @@ Read on 2026-12-30. Facts are restated in our own form. PDF pages count from the
 | 4 | Orano, [Malvési site report 2023](https://cdn.orano.group/orano/docs/default-source/orano-doc/groupe/publications-reference/tricastin---malv%C3%A9si-2023/ora_malvesi-tsn_2023_vf.pdf) (French) | UF₄ output, energy, water, process changes | Operator copyright. Facts only |
 | 5 | Orano, [Tricastin figures 2023](https://cdn.orano.group/orano/docs/default-source/orano-doc/groupe/publications-reference/tricastin---malv%C3%A9si-2023/supp_orano_tsn-chiffres_2023.pdf) (French) | UF₆ output, flows of the plant | Operator copyright. Facts only |
 | 6 | US NRC, [84 FR 55339](https://www.govinfo.gov/content/pkg/FR-2019-10-16/html/2019-22550.htm), 16 October 2019 | Metropolis licence and capacity | US government work, public domain |
+| 7 | IUPAC CIAAW, [Abridged standard atomic weights, 2024](https://www.ciaaw.org/abridged-atomic-weights.htm) | Molar masses | Facts only |
 
 USLCI and ProBas are leads only. We did not open their datasets. The three Ullmann articles cited on the issue were not used.
 No tables, figures or passages are reproduced.
