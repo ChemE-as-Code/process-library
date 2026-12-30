@@ -7,12 +7,15 @@ full-scale operation at King of Prussia Technical Corporation in Winslow
 Township, New Jersey, in 1993. It reports 19,200 tons treated (case summary
 and operating timeline). This establishes deployment at one sandy site.
 
-In-situ immobilization would mix amendments into soil in place and leave
+The [case study][case] lists in-situ stabilization/solidification as
+alternative 5 (report page 4). Mixing amendments in place would leave
 the metal inventory underground. It could reduce leaching while leaving
 total chromium above a concentration limit. Ex-situ washing excavates the
 soil but can still operate on site. Here it separated reusable sand from
 metal-rich fines, allowing direct testing before backfill. Fines-rich soil
-could yield much less reusable material.
+could yield much less reusable material. Lagoon 4 material contained more
+than 90% fines and was unsuitable for washing, so the operator disposed
+of it off site ([report page 13][results]).
 
 ## What counts as treated soil
 
@@ -27,8 +30,12 @@ local land-use requirements, speciation and the approved sampling plan.
 
 The operator screened excavated material by X-ray fluorescence (XRF).
 The blended feed averaged 660 mg Cr/kg. For washed sand, daily splits
-formed weekly composites for off-site analysis (12 samples, appendix C,
-table C-2). Chromium ranged from 37 to 94 mg/kg and averaged 73 mg/kg.
+formed composites for off-site analysis, generally weekly but covering
+two weeks for some later samples. The 12 composites in appendix C,
+table C-2 range from 37 to 94 mg Cr/kg and have an arithmetic mean of
+60 mg Cr/kg (720 / 12). [Table 6][results] identifies C-2 as its source
+but reports an average of 73 mg Cr/kg. The discrepancy remains **OPEN**.
+
 The report found both sand and separately tested oversize compliant across
 the metal panel. See [treatment performance and quality assurance][results].
 Count only accepted sand and include any reprocessing in its burden.
@@ -37,8 +44,9 @@ Count only accepted sand and include any reprocessing in its burden.
 
 **ASSUMED** interpret the reported approximately 85% sand return as dry
 sand yield on washer feed, approximately 15% feed moisture as water per
-wet mass, and table 6 concentrations as mg per kg dry solids. Treat the
-averages as representative of the same campaign. **OPEN** confirm these
+wet mass, and all chromium concentrations as mg per kg dry solids. Treat the
+averages as representative of the same campaign. Use the arithmetic
+mean from table C-2 for washed sand. **OPEN** confirm these
 bases and obtain paired stream weights and assays. The [process description
 and operating parameters][plant] give approximate fractions.
 
@@ -48,11 +56,11 @@ and operating parameters][plant] give approximate fractions.
 | Wet feed | 1,176.47 / (1 − 0.15) | 1,384.08 kg |
 | Feed water | 1,384.08 − 1,176.47 | 207.61 kg |
 | Incoming Cr | 1,176.47 × 660 / 1,000,000 | 0.77647 kg |
-| Cr remaining in sand | 1,000 × 73 / 1,000,000 | 0.07300 kg |
-| Cr diverted from sand | 0.77647 − 0.07300 | 0.70347 kg |
+| Cr remaining in sand | 1,000 × 60 / 1,000,000 | 0.0600 kg |
+| Cr diverted from sand | 0.77647 − 0.0600 | 0.7165 kg |
 
-About 90.6% of incoming chromium goes elsewhere. **Destruction is zero**
-for elemental Cr. The 89% concentration decrease alone ignores sand yield.
+About 92.3% of incoming chromium goes elsewhere. **Destruction is zero**
+for elemental Cr. The 91% concentration decrease alone ignores sand yield.
 Wet backfill mass is 1,000 kg divided by the measured sand solids fraction
 (**OPEN**).
 
@@ -62,7 +70,7 @@ C and dry process oversize mass O in kg, table 6 means give
 oversize. Assigning all 176.47 kg of other solids to cake would imply
 0.829 kg Cr in cake alone, exceeding the feed inventory. **OPEN** measure
 C, O, net water losses, dust and inventory changes before allocating the
-0.70347 kg difference. Recycled water stays inside the balance.
+0.7165 kg difference. Recycled water stays inside the balance.
 
 ## Treatment boundary and missing inventory
 
