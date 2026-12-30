@@ -13,11 +13,14 @@ pressure, and sold as a pre-reduced liquid. Dyeing of textiles is outside the bo
 
 - **The route has been used commercially.** Sandoz made its main sulfur dye this way in the United States [2, p. I-10]. The
   exact configuration balanced here remains **unverified**.
-- **One tonne of liquid needs about 223 kg of DNCB, 160 kg of sulfur, 250 kg of caustic soda and 152 kg of sodium
-  hydrosulfide** (both as 100%). This is *calculated* from one laboratory batch, not from a plant.
-- **More dissolved salt leaves than dye.** The filtrate carries about 340 kg of salts per tonne of liquid, against about 190 kg
-  of dye in the product. The amount rests on an **ASSUMED** sulfur chemistry.
-- **The press cake is not pure dye.** It was not washed, so it holds salt. Counting the cake as dye overstates the yield.
+- **Selected grade: a modified C.I. Sulphur Black 1 liquid at 85.4% of the strength of a similar standard liquid.** Strength,
+  cake mass and recipe all come from the same laboratory batch.
+- **One tonne of this liquid needs about 191 kg of DNCB, 137 kg of sulfur, 227 kg of caustic soda and 139 kg of sodium
+  hydrosulfide** (both as 100%). This is *calculated* from that batch, not from a plant.
+- **More dissolved salt leaves than dye.** The filtrate carries about 246 kg of salts per tonne of liquid, against about 154 kg
+  of dye in the product. The amounts rest on an **ASSUMED** sulfur chemistry.
+- **The press cake is not pure dye.** No washing is reported, so it holds salt. Counting the cake as dye overstates the yield.
+- **The reaction heat is estimated at 0.8 to 1.3 GJ per tonne of liquid**, released. It rests on model reactions.
 - **Main gaps:** hydrogen sulfide and ammonia released, oxygen taken up, washing, and all plant utilities.
 
 **ASSUMED** marks a value chosen here, *calculated* our own arithmetic, and **OPEN** a value not found. Numbers in brackets
@@ -30,15 +33,18 @@ text column per page.
 | --- | --- | --- |
 | Dye | C.I. Sulphur Black 1, C.I. No. 53185. In reduced form: C.I. Leuco Sulphur Black 1 | [3, 3:26–29]. Still the textile dye with the largest volume when the ITC report was written [2, p. I-6, note 7] |
 | Sold form | Pre-reduced liquid, ready to use | Most sulfur dye made in the United States was sold this way [2, p. I-7] |
-| **Functional unit** | **1,000 kg of liquid at the plant gate, made with 266 kg of dry press cake solids** | *Calculated*: 74 g of cake at 60% solids in 166.7 g of liquid [1, 10:30–33] |
+| **Functional unit** | **1,000 kg of liquid at the plant gate, at 85.4% of standard strength, made with 266 kg of dry press cake solids** | 172.2 g of cake at 51.55% solids in 333.4 g of liquid [1, 13:7–9] |
+| Strength basis | 100% is a similarly formulated C.I. Sulphur Black 1 liquid, dyed at the same 150 g/l of liquid | [1, 13:10–11]. The standard is not named and its solids are not given |
+| Same colour as 1,000 kg of the standard | 1,171 kg of this liquid if colour rises in proportion to dose; **more than 1,250 kg** by the dyeing at a higher dose | *Calculated*: 1,000 / 0.854. At 1.25 times the dose the colour reached only 96.3% [1, 13:11–12] |
+| Modifiers | Glyoxylic acid and urea, added before thionation | [1, 13:3–4]. They belong to the measured batch. The ordinary grade leaves them out |
 | Standardising water | Counted in the 1,000 kg | It is part of the sold product |
-| Colour strength | **OPEN** | The patent gives no colour strength for this batch |
 
-**Why the liquid:** it is the only form for which we found every charge from DNCB to the sold product in one source.
+**Why this liquid:** it is the only batch we found with every charge from DNCB to the liquid, the cake mass **and** a measured strength.
+Example 1 of the same patent gives a liquid too, but no strength.
 
-**Solids are not strength.** The 266 kg includes salt, and colour strength is a comparison with a standard dye. In an Indian trade
+**Strength is not a yield and not a dye content.** The 85.4% compares the colour of two liquids. It does not mean that the liquid or the cake holds 85.4% dye. In an Indian trade
 case, the authority noted that no universal strength standard exists and that each producer or user sets its own
-[4, p. 5, ¶10]. A strength figure is a property of the product, never a yield.
+[4, p. 5, ¶10].
 
 **Synthesis and application are separate.** The boundary ends at the storage tank for the liquid. Outside it are:
 
@@ -73,15 +79,16 @@ dye finishing (making a saleable dye) and textile dyeing [2, p. I-10, note 28].
 | Dalian Green Peak, China | Made DNCB and caustic soda on site, and bought sulfur and sodium sulfide [4, p. 16, ¶36] | 2008. Capacity withheld |
 | Atul, India | Expansion of its sulphur black plant announced in 2022 [5] | Trade press. Route not stated |
 
-**Deployment of the selected configuration stays unverified.** The Sandoz record matches the feeds, the temperature and the
-air-and-acid isolation. It gives no yield, charge ratio or salt load.
+**Deployment of the selected configuration stays unverified.** The Sandoz record matches the feeds, the temperature and
+the isolation with air. Sandoz also used sulfuric acid there; the batch balanced here needed none. The record gives no yield, charge ratio or salt load.
 
 ## Boundary and process chain
 
 | | Content |
 | --- | --- |
-| **In** | DNCB, sulfur, caustic soda, sodium hydrosulfide, glyoxal (modifier of the balanced batch only), sulfuric acid, water, air, heat, electricity |
+| **In** | DNCB, sulfur, caustic soda, sodium hydrosulfide, glyoxylic acid and urea (modifiers of the balanced batch only), water, air, heat, electricity |
 | **Inside** | Hydrolysis, polysulfide make-up, coupling, thionation, aeration, acid adjustment, filtration, dissolving and standardising, storage, off-gas scrubber |
+| **Internal flows** | Hydrogen sulfide to the scrubber, and the hydrosulfide it makes back to step 2 |
 | **Out** | Liquid dye, overhead water, filtrate with salts, scrubbed off-gas |
 | **Outside** | Production of the feeds, recovery of thiosulfate from the filtrate, waste water treatment, packing, dyeing |
 
@@ -90,19 +97,19 @@ air-and-acid isolation. It gives no yield, charge ratio or salt load.
 | 1. Hydrolysis | C₆H₃ClN₂O₄ + 2 NaOH → C₆H₃N₂O₅Na + NaCl + H₂O | 100 °C, 1–1.5 h [1, 10:15–16] |
 | 2. Polysulfide | Sulfur dissolves in hydrosulfide and caustic soda | [1, 10:17–18]. Heating to 70–80 °C in a sister example [1, 13:19–21] |
 | 3. Coupling | Phenolate is fed to hot polysulfide over 20 min. Exothermic [1, pp. 6–7, ¶34–35] | 90–100 °C, then 104–106 °C for 30 min while water distils off [1, 10:16–21] |
-| 4. Thionation | The dye forms in a closed autoclave | 12 h at 122 °C [1, 10:23–24] |
-| 5. Aeration | Air oxidises the dye, which precipitates | 65 °C, 2 h [1, 10:25–27] |
-| 6. Isolation | 25% sulfuric acid to pH 7.5, then vacuum filtration | [1, 10:28–30] |
-| 7. Finishing | Cake dissolved in hydrosulfide and caustic soda | 85 °C, then 2 h at 105 °C [1, 10:30–33] |
+| 4. Thionation | Modifiers are added and the dye forms in a closed autoclave | 8 h at 122 °C [1, 13:3–5] |
+| 5. Aeration | Air oxidises the dye, which precipitates | 65 °C, 2 h [1, 13:5–6] |
+| 6. Isolation | Filtration. The pH was 7.64, so no acid was needed. Example 1 needed 25% sulfuric acid to reach 7.5 [1, 10:28–30] | [1, 13:6–7] |
+| 7. Finishing | Cake dissolved in hydrosulfide, caustic soda and water | 2 h at reflux [1, 13:8–9] |
 
-**No equation is given for steps 3 to 5.** The dye is a mixture whose composition for many sulfur dyes is not known
+**No equation for the dye is given for steps 3 to 5.** The dye is a mixture whose composition for many sulfur dyes is not known
 [2, p. I-6, note 8].
 
 ## Balance per tonne of liquid
 
 ### The batch
 
-The basis is Example 1 of EP 0 741 168 B1 [1, 10:15–33].
+The basis is Example 15 of EP 0 741 168 B1 [1, 13:3–11]. It uses 700 g of coupling mass made as in Example 1 [1, 10:15–22].
 
 | Charge | As charged | Contained | mol per mol DNCB |
 | --- | ---: | ---: | ---: |
@@ -111,80 +118,106 @@ The basis is Example 1 of EP 0 741 168 B1 [1, 10:15–33].
 | Sulfur | 72 g | 2.245 mol | 4.53 |
 | Sodium hydrosulfide, 45% | 89 g | 40.05 g | 1.44 |
 | Caustic soda, 50%, polysulfide | 57.2 g | 28.6 g | 1.44 |
-| Glyoxal, 40% | 28 g | 11.2 g | 0.39 |
-| Sulfuric acid, 25% | about 25 g | 6.25 g | 0.13 |
+| Glyoxylic acid monohydrate | 20.25 g | 16.29 g as anhydrous acid | 0.44 |
+| Urea | 11.2 g | 0.186 mol | 0.38 |
+| **Result: press cake** | **272.12 g** | **140.3 g dry** (51.55%) | |
 
 - **Polysulfide:** 1.44 mol of hydrosulfide and 4.53 mol of sulfur give 5.97 mol of sulfur atoms per mole of DNCB.
 - **Water:** 400 g and 50 g are added, about 200 g distils off, and water then brings the mass to 700 g. That last addition
   is 855.7 − 200 = 655.7 g, so 44.3 g (*calculated*, taking 200 ml as 200 g of pure water).
-- **Glyoxal makes this a modified grade.** The patent adds it to reduce the loss of fabric strength on ageing [1, 10:41–45]. The ordinary dye is
-  made "without the glyoxal" [1, 10:41–42], but its cake mass is not reported. We keep the glyoxal
-  because it belongs to the measured result. Leaving it out of the recipe is right for an ordinary grade, and its effect
-  on yield is **OPEN**.
+- **Finishing:** 172.2 g of cake, 60 g of 50% caustic soda, 46.6 g of 45% hydrosulfide and 54.6 g of water add up to the reported
+  333.4 g exactly, so no water is added or lost in this step.
+- **Modified grade.** The modifiers reduce the loss of fabric strength on ageing. Their effect on yield and colour strength is
+  **OPEN**, and no cake mass was found for the same recipe without them.
 
-### Yield: gross, salt-corrected and strength-corrected
+### Yield: gross, strength-corrected and salt-corrected
+
+All rows are for the same batch: 140.3 g of dry cake from 100.5 g of DNCB.
 
 | Measure | kg per kg DNCB | How |
 | --- | ---: | --- |
-| **Gross cake solids** | **1.19** (1.08–1.32) | 200 g × 60% = 120 g. The range uses both ends of 190–210 g and 57–63% [1, 10:29–30] |
-| **Without salt from the mother liquor** | **0.86** (0.74–0.99) | 86.7 g. See below. **ASSUMED** chemistry |
-| Second batch, other modifiers, gross | 1.40 | 140.3 g of dry cake [1, 13:7] |
-| Second batch, strength-corrected | 1.19 | 140.3 g × 85.4% strength against a standard liquid [1, 13:10] = 119.8 g |
-| Dye solution in another patent | 0.95 | 769.4 g at 25% from 202.6 g of DNCB [3, 7:50–51] |
+| **Gross cake solids** | **1.40** | 140.3 g / 100.5 g |
+| **Strength-corrected**, as cake solids of the standard liquid | **1.19** | 140.3 g × 0.854 = 119.8 g. **ASSUMED**: the standard also holds 266 kg of cake solids per tonne, because the patent calls it similarly formulated |
+| Strength-corrected by dose | below 1.12 | 140.3 g / 1.25 = 112.2 g, because 1.25 times the dose still gave only 96.3% [1, 13:11–12]. Same assumption |
+| **Salt-corrected**, as dye | **0.81** | 80.9 g. See below. **ASSUMED** chemistry |
 
+- **Never apply a strength and a salt correction together.** Salt in the cake already lowers its strength, so doing both would remove the salt twice.
 - **No percentage yield is given,** because the dye has no agreed molar mass.
-- **The 85.4% is a colour strength, not a yield.** It only turns the mass of the second batch into an equal amount of standard dye.
-  Its agreement with 1.19 shows no more than that the two batches are compatible, since the first has no reported strength.
-- **The 0.95** may include salt or not. The patent does not say.
+- **On a strength basis,** the DNCB needed is 191 kg per tonne of this liquid, or 223 kg for the colour of one tonne of the standard
+  (190.8 / 0.854). By dose it is more than 239 kg (190.8 × 1.25).
 
-**Salt correction.** The cake was filtered without a washing step in the text, so its 80 g of water is taken as mother liquor
-(**ASSUMED**).
+**Salt correction.** No washing is reported, so the 131.8 g of water in the cake is taken as mother liquor (**ASSUMED**).
 
 1. Sodium in the melt: 1.803 mol from caustic soda + 0.714 mol from hydrosulfide = 2.517 mol.
 2. All chlorine leaves as sodium chloride: 0.496 mol = 29.0 g.
-3. The added acid leaves as sodium sulfate: 0.064 mol = 9.05 g.
-4. The other sodium, 2.517 − 0.496 − 0.127 = 1.893 mol, leaves as thiosulfate (**ASSUMED**): 0.947 mol = 149.7 g.
-5. The salts total 187.7 g in 450.9 g of water. The cake water carries 80 / 450.9 of them, or 33.3 g.
-6. Dye: 120 − 33.3 = 86.7 g.
+3. The other sodium, 2.517 − 0.496 = 2.021 mol, leaves as thiosulfate (**ASSUMED**): 1.010 mol = 159.8 g.
+4. The salts total 188.8 g in 419.3 g of water. The cake water carries 131.8 / 419.3 of them, or 59.3 g.
+5. Dye: 140.3 − 59.3 = 80.9 g, from unrounded values.
+
+**Independent check of the salt-free yield.** Another patent makes water-soluble dyes from a C.I. Leuco Sulphur Black 1 solution
+and washes them free of salt [3, 7:50–57 and p. 8]. Each batch starts from 202.6 g of DNCB. We subtract the acid groups added there,
+using the reported COO⁻ content. In Example 1 that content is 242.6 g × 10.5% / 44.01 = 0.579 mol, and each mole adds 80.0 g
+(CH₂COONa in place of H):
+
+| Example in [3] | Salt-free product | Dye without the added groups | kg per kg DNCB |
+| --- | ---: | ---: | ---: |
+| 1 | 242.6 g at 10.5% COO⁻ | 196.3 g | 0.97 |
+| 2 | 227.3 g at 8.3% | 193.0 g | 0.95 |
+| 3 | 252.6 g at 13.7% | 189.7 g | 0.94 |
+| 4 (propionate, 94.0 g per mole) | 263.1 g at 9.9% | 207.4 g | 1.02 |
+
+This gives **0.94–1.02 kg of salt-free dye per kg of DNCB**. It assumes that no other sodium and no free sulfur stay in the product (**ASSUMED**). The
+0.81 of the reference is lower, so the salt correction may take out too much, or some dye stays in the filtrate.
 
 ### Reference balance: thiosulfate case
 
-**Basis:** the batch above scaled by 74 / 200 × 1,000 / 166.7 = 2.220 kg per g, the finishing charge scaled by 1,000 / 166.7, no
-hydrogen sulfide released, and reaction water left out.
+**Basis:** the synthesis is scaled by 172.2 / 272.12 × 1,000 / 333.4 = 1.898 kg per g, and the finishing charge by 1,000 / 333.4 = 2.999.
+No hydrogen sulfide is released. The water rows include the water in the 50% and 45% solutions and in the glyoxylic acid monohydrate.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
-| DNCB | 223.1 | **Liquid dye** | **1,000.0** |
-| Sulfur | 159.8 | Overhead water, step 3 | 443.9 |
-| Caustic soda, synthesis (100%) | 160.0 | Filtrate: water | 823.2 |
-| Caustic soda, finishing (100%) | 90.0 | Filtrate: sodium thiosulfate | 273.3 |
-| Sodium hydrosulfide, synthesis (100%) | 88.9 | Filtrate: sodium chloride | 52.9 |
-| Sodium hydrosulfide, finishing (100%) | 62.9 | Filtrate: sodium sulfate | 16.5 |
-| Glyoxal (100%) | 24.9 | Hydrogen sulfide to scrubber | 0 in this case |
-| Sulfuric acid (100%) | 13.9 | Ammonia | **OPEN** |
-| Water, synthesis and isolation | 1,444.7 | | |
-| Water, finishing | 403.2 | | |
+| DNCB | 190.8 | **Liquid dye, 85.4% strength** | **1,000.0** |
+| Sulfur | 136.7 | Overhead water, step 3 | 379.6 |
+| Caustic soda, synthesis (100%) | 136.8 | Filtrate: water | 545.6 |
+| Caustic soda, finishing (100%) | 90.0 | Filtrate: sodium thiosulfate | 207.9 |
+| Sodium hydrosulfide, synthesis (100%) | 76.0 | Filtrate: sodium chloride | 37.7 |
+| Sodium hydrosulfide, finishing (100%) | 62.9 | Off-gas after the scrubber | **OPEN** |
+| Glyoxylic acid (anhydrous) | 30.9 | Ammonia | **OPEN** |
+| Urea | 21.3 | | |
+| Water, synthesis | 1,175.5 | | |
+| Water, finishing | 330.6 | | |
 | Oxygen from air | **OPEN** | | |
-| **Total** | **2,671.4** | **Total** | **2,609.8** |
+| **Total** | **2,251.5** | **Total** | **2,170.8** |
 
-**Residual: +61.4 kg, or 2.3% of the feed** (unrounded; the rounded totals differ by 61.6). It is left open and not spread over other streams. It holds
-the reaction water, ammonia, any organic matter dissolved in the filtrate and the measuring error, minus the oxygen taken up.
-The charge is measured, but the filtrate is not: its salts are *calculated* from sodium.
+**Residual: +80.6 kg, or 3.6% of the feed** (unrounded; the rounded totals differ by 80.7). It is not spread over other streams.
+The charge and the cake are measured. The filtrate is not: its salts are *calculated* from sodium.
 
-**The liquid contains** 192 kg of dye, 74 kg of salts from the mother liquor, 90 kg of caustic soda, 63 kg of hydrosulfide and
-581 kg of water. The last three are as charged, before they react with the dye.
+**What the residual can be.** The model reactions used for the [reaction heat](#reaction-heat) also predict a dye mass: 189.7 g per
+mole of DNCB, or 0.94 kg per kg. With it, the residual splits as follows:
+
+| Part of the residual | kg |
+| --- | ---: |
+| Glyoxylic acid and urea, whose products are not placed in any stream | 52.2 |
+| Dye predicted by the model but not found in the cake | 25.0 |
+| Net reaction water | 3.4 |
+| **Total** | **80.6** |
+
+This is an explanation from assumed chemistry, not a measurement. Oxygen taken up would add to the input and raise the residual.
+
+**The liquid contains** 154 kg of dye, 113 kg of salts from the mother liquor, 90 kg of caustic soda, 63 kg of hydrosulfide and
+581 kg of water (rounded; they add up to 1,000 kg unrounded). The last three are as charged, before they react with the dye.
 
 | Element, kg | In | Liquid | Filtrate | How it closes |
 | --- | ---: | ---: | ---: | --- |
-| Sulfur | 251.2 | 136.6 | 114.6 | By difference: the dye takes what the salts leave |
-| Sodium | 205.9 | 100.3 | 105.6 | By the assumed salts |
-| Chlorine | 39.0 | 6.9 | 32.1 | By the assumed salts |
-| Nitrogen | 30.9 | **OPEN** | **OPEN** | At most 37.5 kg of ammonia, if all of it left that way |
+| Sulfur | 216.1 | 131.8 | 84.3 | By difference: the dye takes what the salts leave |
+| Sodium | 187.3 | 112.0 | 75.3 | By the assumed salts |
+| Chlorine | 33.4 | 10.5 | 22.9 | By the assumed salts |
+| Nitrogen | 36.3 | **OPEN** | **OPEN** | 26.4 from DNCB and 9.9 from urea. At most 44.1 kg of ammonia, if all of it left that way |
 
-The element rows check the arithmetic, not the plant. The sulfur left for the dye is 2.1 atoms per DNCB, a result of the
+The element rows check the arithmetic, not the plant. The sulfur left for the dye is 1.9 atoms per DNCB, a result of the
 assumption and not an analysis.
 
-**Water:** 1,848 kg in, 581 kg in the liquid, 1,267 kg out. Water for washing the cake is **OPEN**.
+**Water:** 1,506 kg in, 581 kg in the liquid, 925 kg out. Water for washing the cake is **OPEN**.
 
 ### Named cases
 
@@ -193,40 +226,68 @@ direction.**
 
 | kg per tonne of liquid | Thiosulfate case | Mixed-salt case | Vent case |
 | --- | ---: | ---: | ---: |
-| Sodium not bound to chloride or sulfate | All as thiosulfate | Half as thiosulfate, half as sulfite | All as thiosulfate |
+| Sodium not bound to chloride | All as thiosulfate | Half as thiosulfate, half as sulfite | All as thiosulfate |
 | Sulfur released as hydrogen sulfide | 0% | 0% | 5% of the sulfur in the melt |
-| Thiosulfate in the filtrate | 273.3 | 136.6 | 273.3 |
-| Sulfite in the filtrate | 0 | 108.9 | 0 |
-| **All salts in the filtrate** | **342.7** | **314.9** | **342.7** |
-| Sulfur in the filtrate | 114.6 | 86.9 | 114.6 |
-| Sulfur in the liquid | 136.6 | 164.3 | 125.8 |
-| Hydrogen sulfide to the scrubber | 0 | 0 | 11.4 |
-| Dye in the liquid | 192.4 | 198.4 | 192.4 |
-| Residual of the total | +61.4 | +89.1 | +50.0 |
+| **Feeds that change** | | | |
+| Bought hydrosulfide, synthesis | 76.0 | 76.0 | 60.3 |
+| Caustic soda, scrubber | 0 | 0 | 11.2 |
+| Water, synthesis | 1,175.5 | 1,175.5 | 1,170.4 |
+| **Total in** | **2,251.4** | **2,251.4** | **2,241.9** |
+| **Outputs that change** | | | |
+| Thiosulfate in the filtrate | 207.9 | 103.9 | 207.9 |
+| Sulfite in the filtrate | 0 | 82.9 | 0 |
+| All salts in the filtrate, with 37.7 of chloride | 245.6 | 224.5 | 245.6 |
+| **Total out** | **2,170.9** | **2,149.8** | **2,170.9** |
+| **Residual** | **+80.6** | **+101.7** | **+71.0** |
+| **Sulfur** | | | |
+| In | 216.1 | 216.1 | 207.1 |
+| In the liquid | 131.8 | 152.9 | 122.8 |
+| In the filtrate | 84.3 | 63.2 | 84.3 |
+| Dye in the liquid | 153.6 | 163.3 | 153.6 |
 
-All percentages and splits in the first two rows are **ASSUMED**.
+All percentages and splits in the first two rows are **ASSUMED**. Totals are from unrounded values, so they can differ by 0.1 from the
+sum of the rows.
 
-**Off-gas scrubber.** It is inside the boundary. In the vent case it takes up 11.4 kg of hydrogen sulfide with 13.4 kg of caustic
-soda and gives 18.8 kg of sodium hydrosulfide (H₂S + NaOH → NaHS + H₂O). Returned to step 2, this would replace the same amount
-of bought hydrosulfide. Complete uptake is **ASSUMED**, and the emission after the scrubber is **OPEN**.
+**Off-gas scrubber, vent case.** The scrubber and its return are inside the boundary: H₂S + NaOH → NaHS + H₂O. Only its caustic soda crosses
+the boundary.
+
+| Internal flow | kg | Where it goes |
+| --- | ---: | --- |
+| Hydrogen sulfide into the scrubber | 9.6 | From the melt, 9.0 kg of sulfur |
+| Caustic soda into the scrubber | 11.2 | Boundary input |
+| **Scrubber in** | **20.8** | |
+| Sodium hydrosulfide out | 15.7 | To step 2. Bought hydrosulfide falls from 76.0 to 60.3 |
+| Water formed | 5.1 | To step 2 with the hydrosulfide. Bought water falls by 5.1 |
+| **Scrubber out** | **20.8** | |
+
+- **The hydrogen sulfide is not a boundary output.** Counting it as one and also returning its sulfur would count it twice.
+- **The melt still gets its full charge** of 76.0 kg of hydrosulfide: 60.3 bought and 15.7 returned.
+- **Sulfur closes:** 9.0 kg less is bought and 9.0 kg less ends in the liquid.
+- **Sodium closes:** the caustic soda brings the 6.5 kg that the bought hydrosulfide no longer does.
+- **The residual falls by 9.6 kg,** the mass of the hydrogen sulfide, because the measured cake mass is kept while its sulfur falls.
+- Water used to dissolve the caustic soda is part of the synthesis water. Complete uptake is **ASSUMED**, and the emission after the scrubber is **OPEN**.
 
 ### How the cake result moves the feeds
 
-Every row makes 266 kg of dry cake solids. Salts are for the thiosulfate case.
+Every row makes 266 kg of dry cake solids from the same coupling mass. **Only the first row has a strength,** so the
+rows are equal in solids and not in colour.
 
-| Cake result | DNCB | Sulfur | Caustic soda, synthesis | Salts in filtrate |
-| --- | ---: | ---: | ---: | ---: |
-| 190 g at 57% | 247 | 177 | 177 | 378 |
-| **200 g at 60%** | **223** | **160** | **160** | **343** |
-| 210 g at 63% | 202 | 145 | 145 | 313 |
+| Batch in [1] | Dry cake | kg per kg DNCB | DNCB | Sulfur | Caustic soda, synthesis |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Example 15, reference** | **140.3 g** | **1.40** | **191** | **137** | **137** |
+| Example 1, glyoxal, 200 g at 60% [1, 10:29–31] | 120.0 g | 1.19 | 223 | 160 | 160 |
+| Example 1, lowest: 190 g at 57% | 108.3 g | 1.08 | 247 | 177 | 177 |
+| Example 1, highest: 210 g at 63% | 132.3 g | 1.32 | 202 | 145 | 145 |
+| Example 23, monoethanolamine, 209.29 g at 53.8% [1, 14:45–53] | 112.6 g | 1.12 | 238 | 170 | 171 |
 
-The range is the spread the patent gives for its own batch, not a plant range.
+The spread comes from different modifiers and different amounts of retained salt. It is not a plant range. The gross 1.19 of Example 1 equals the
+strength-corrected 1.19 of Example 15 by chance: they are different measures.
 
 ### Checks
 
 - **Another recipe in the same patent** charges 400 g of DNCB with 280 g of sulfur and 417 g of 43% hydrosulfide in the melt
   [1, 14:17–20]. That is 0.70 kg of sulfur and 0.45 kg of hydrosulfide per kg of DNCB, against 0.72 and 0.40 here.
-- **Same loading in a second liquid:** 172.2 g of cake at 51.55% solids in 333.4 g of liquid [1, 13:7–9] is also 266 kg of solids per tonne.
+- **Same loading in a second liquid:** Example 1 dissolves 74 g of cake at 60% solids to 166.7 g of liquid [1, 10:30–33]. This is also 266 kg of solids per tonne.
 - **Thiosulfate as a co-product:** a project profile of the Indian government describes a similar DNCB and polysulfide process and sells crystallised
   thiosulfate next to the dye [6, p. 118]. This supports thiosulfate as the main salt. No open licence was found for
   that document, so its amounts are not used. A maintainer may want to clear it, because it is the only plant-size set of
@@ -236,16 +297,16 @@ The range is the spread the patent gives for its own batch, not a plant range.
 
 | Stream | Amount per tonne | Status |
 | --- | ---: | --- |
-| Filtrate | 1,166 kg, with 343 kg of salts | Thiosulfate case. Dissolved dye and organic matter **OPEN** |
-| Overhead water | 444 kg | Sulfide and organic content **OPEN**. Reuse for dissolving is possible, not sourced |
-| Hydrogen sulfide | 0 or 11 kg before the scrubber | Named cases only |
-| Ammonia | **OPEN**, at most 37.5 kg | *Calculated* from the nitrogen in the DNCB |
+| Filtrate | 791 kg, with 246 kg of salts | Thiosulfate case. Dissolved dye and organic matter **OPEN** |
+| Overhead water | 380 kg | Sulfide and organic content **OPEN**. Reuse for dissolving is possible, not sourced |
+| Hydrogen sulfide | 0 or 9.6 kg before the scrubber | Named cases only. Internal flow; the emission after the scrubber is **OPEN** |
+| Ammonia | **OPEN**, at most 44.1 kg | *Calculated* from the nitrogen in the DNCB and the urea |
 | Spent air | **OPEN** | Air rate not reported |
 | Sulfur dioxide | **OPEN** | Not mentioned in [1] |
 
 **Washing moves salt from the product to the waste water.** A Chinese producer said that its cake is washed free of thiosulfate and
-chloride when a stronger grade is needed, and that salt is added for a weaker one [4, p. 21]. Up to 74 kg of salt per tonne of
-liquid could move this way.
+chloride when a stronger grade is needed, and that salt is added for a weaker one [4, p. 21]. Up to 113 kg of salt per tonne of
+liquid could move this way in the thiosulfate case.
 
 ## Energy
 
@@ -253,26 +314,84 @@ No measured plant value was found in a source we can use. These duties are *calc
 
 | Item, per tonne of liquid | GJ | Arithmetic |
 | --- | ---: | --- |
-| Distilling water in step 3 | 1.00 | 443.9 kg × 2,256.5 kJ/kg |
-| Heating the autoclave charge from 35 to 122 °C | 0.59 | 728 g × 2.220 = 1,616 kg × 4.18 kJ/(kg K) × 87 K. Water heat capacity is **ASSUMED** for the whole charge |
-| Drying, powder variant only | 1.31 | 580.8 kg × 2,256.5 kJ/kg, evaporating the water in the liquid |
-| Concentrating the filtrate to dryness, outside the boundary | 1.86 | 823.2 kg × 2,256.5 kJ/kg, single stage |
-| Reaction heat | **OPEN** | The coupling is exothermic [1, pp. 6–7, ¶34–35]. No formation enthalpy was found for solid DNCB, sodium hydrosulfide or thiosulfate in [7], and none exists for the dye |
+| Distilling water in step 3 | 0.86 | 379.6 kg × 2,256.5 kJ/kg |
+| Heating the autoclave charge from 35 to 122 °C | 0.50 | 731.45 g × 1.898 = 1,388 kg × 4.18 kJ/(kg K) × 87 K. Water heat capacity for the whole charge and the 35 °C start of Example 1 are **ASSUMED** |
+| Reaction heat, released | −0.78 to −1.30 | See [Reaction heat](#reaction-heat). **Estimate** |
+| Concentrating the filtrate to dryness, outside the boundary | 1.23 | 545.6 kg × 2,256.5 kJ/kg, single stage |
 | Heating for hydrolysis, aeration and finishing | **OPEN** | |
 | Electricity, cooling water, air | **OPEN** | |
 
+The reaction heat is not subtracted from the heating duties. How much of it can be used depends on when it is released, which is **OPEN**.
+
 The latent heat of water at 100 °C is from the IAPWS-95 functions in [7]. **Operating hours are OPEN.** No figure here depends on them.
+
+### Drying, powder variant only
+
+**The powder is dried from the press cake, not from the liquid.** The cake is mixed with water and dilution chemicals and evaporated to dryness
+[2, p. I-12]. The caustic soda, hydrosulfide and water of step 7 are never added. This duty is therefore **per tonne of dry cake solids**, and it is
+not added to the table above.
+
+| Cake solids | Water, kg per tonne of dry solids | Evaporation, GJ | Heating that water from 25 to 100 °C, GJ |
+| --- | ---: | ---: | ---: |
+| **51.55%, reference batch** | **940** | **2.12** | **0.29** |
+| 57%, Example 1 low | 754 | 1.70 | 0.24 |
+| 63%, Example 1 high | 587 | 1.33 | 0.18 |
+
+- **Arithmetic for the reference:** 1,000 × (1 − 0.5155) / 0.5155 = 939.9 kg; × 2,256.5 kJ/kg = 2.12 GJ; 939.9 × 4.18 × 75 = 0.29 GJ.
+- **Added slurry water is OPEN.** Each extra 100 kg needs another 0.23 GJ to evaporate and 0.03 GJ to heat.
+- **Diluent is OPEN.** With a dry diluent share *d* in the powder, the duty per tonne sold is (1 − *d*) times the value above.
+- **Not included:** heating the solids, residual moisture in the powder (taken as zero) and dryer losses.
+- **DNCB:** one tonne of dry cake solids needs 1,000 / 1.396 = 716 kg. Its strength as a powder is **OPEN**; the 85.4% holds for the liquid.
+- **Compared with one tonne of liquid:** the same 266 kg of cake solids would need 0.56 GJ of evaporation.
+
+### Reaction heat
+
+The patent says only that the coupling is exothermic [1, pp. 6–7, ¶34–36]. No formation enthalpy exists for the dye, so this is an **estimate from
+model reactions** at 25 °C. It covers steps 1 to 5 of the thiosulfate case.
+
+**Formation enthalpies** in kJ/mol from [7]: 2,4-dinitrophenol (s) −232.7, 1,3-dinitrobenzene (s) −27.0, nitrobenzene (l) 12.5, aniline (l) 31.6,
+benzene (l) 49.1, chlorobenzene (l) 11.1, water (l) −285.8; in water OH⁻ −230.0, Cl⁻ −167.2, HS⁻ −17.6, S₂O₃²⁻ −652.3. Sulfur is zero.
+
+**DNCB (s) is estimated** at −27.0 + (11.1 − 49.1) = −65.0 kJ/mol, by replacing one H of 1,3-dinitrobenzene with Cl (**ASSUMED**). An error of
+25 kJ/mol here moves the total by about 3%.
+
+| Model reaction | kJ | Per |
+| --- | ---: | --- |
+| A. DNCB + OH⁻ → dinitrophenol + Cl⁻ | −104.9 | mol DNCB |
+| B. 2 HS⁻ + 4/3 ArNO₂ + 1/3 H₂O → S₂O₃²⁻ + 4/3 ArNH₂ | −496.4 | mol thiosulfate |
+| C. 2 S + 2 OH⁻ + 2/3 ArNO₂ → S₂O₃²⁻ + 2/3 ArNH₂ + 1/3 H₂O | −274.8 | mol thiosulfate |
+| D. 2 HS⁻ + 2 O₂ → S₂O₃²⁻ + H₂O | −902.9 | mol thiosulfate |
+| E. 2 S + 2 OH⁻ + O₂ → S₂O₃²⁻ + H₂O | −478.1 | mol thiosulfate |
+
+Nitrobenzene and aniline stand in for the nitro and amino groups (ArNO₂, ArNH₂) of the dye (**ASSUMED**). Per mole of DNCB, the thiosulfate case makes
+1.440 / 2 = 0.720 mol of thiosulfate from hydrosulfide and 2.036 − 0.720 = 1.317 mol from sulfur.
+
+| Case | kJ per mol DNCB | GJ per tonne of liquid |
+| --- | ---: | ---: |
+| **Nitro groups oxidise the sulfur** (A, B, C) | −104.9 − 0.720 × 496.4 − 1.317 × 274.8 = **−824** | **−0.78** |
+| **Air oxidises the sulfur** (A, D, E) | −104.9 − 0.720 × 902.9 − 1.317 × 478.1 = **−1,384** | **−1.30** |
+
+The last column uses 190.8 / 202.552 = 0.942 kmol of DNCB per tonne. Reaction A alone releases 0.10 GJ.
+
+- **The first case is possible on electrons.** It takes 0.720 × 8 + 1.317 × 4 = 11.0 mol of electrons, and the two nitro groups can take up 12.
+- **The dye mass it implies** is dinitrophenol, less the oxygen lost and plus the hydrogen gained by 11.0 / 6 = 1.84 nitro groups, plus 1.89 S: 184.1 − 55.1 + 60.7 = 189.7 g/mol.
+  This is at the lower end of the 190–207 g/mol from the salt-free check above.
+- **During step 1 more heat appears,** because dinitrophenol is also neutralised to the phenolate. That part is taken back when the dye is isolated near
+  neutral pH, so it is not in the total.
+- **Left out:** bonds between sulfur and the ring, ring closure, dissolving sulfur, the modifiers, heats of dilution and the step from 25 °C to the
+  process temperature. The two cases are **not limits**; the true value may lie outside them.
+- **Not for safety design.** The heat rate, the adiabatic temperature rise and any decomposition heat of the dinitro compounds are **OPEN** and need calorimetry.
 
 ## Library links
 
 | Stream | Library entry | Relation |
 | --- | --- | --- |
-| **DNCB, 223 kg** | None | **Gap.** `chloronitrobenzenes-1` makes the mononitro compounds and excludes DNCB as a product |
-| Sulfur, 160 kg | `sulfur-recovery-1` | Supplies the feed |
-| Caustic soda, 250 kg | `chlor-alkali-1` | Supplies 50% solution, the strength used in the batch |
-| Sodium hydrosulfide, 152 kg | [Hydrosulfide and polysulfide brief](1707-sodium-hydrosulfide-polysulfides.md) (#1707) | Its reference product is 45% solution, the strength used in the batch |
-| Sulfuric acid, 14 kg | `sulfuric-acid-1` | Supplies the feed |
-| Glyoxal, 25 kg | [Glyoxal brief](1021-glyoxal.md) | Only for the modified grade |
+| **DNCB, 191 kg** | None | **Gap.** `chloronitrobenzenes-1` makes the mononitro compounds and excludes DNCB as a product |
+| Sulfur, 137 kg | `sulfur-recovery-1` | Supplies the feed |
+| Caustic soda, 227 kg | `chlor-alkali-1` | Supplies 50% solution, the strength used in the batch |
+| Sodium hydrosulfide, 139 kg | [Hydrosulfide and polysulfide brief](1707-sodium-hydrosulfide-polysulfides.md) (#1707) | Its reference product is 45% solution, the strength used in the batch |
+| Sulfuric acid, 0 kg | `sulfuric-acid-1` | Only for a batch that ends above pH 7.5 after aeration |
+| Glyoxylic acid, 31 kg, and urea, 21 kg | [Glyoxal brief](1021-glyoxal.md) for the related glyoxal | Only for the modified grade |
 | Sodium sulfide | [Sulfate and sulfide brief](1364-sodium-sulfate-sodium-sulfide.md) (#1364) | Not used here. Bought by the Chinese producer in [4, p. 16] |
 | Thiosulfate in the filtrate | [#1248](https://github.com/ChemE-as-Code/process-library/issues/1248) | Possible product if recovered |
 | Liquid dye | [#1256](https://github.com/ChemE-as-Code/process-library/issues/1256) | Textile dyeing |
@@ -285,10 +404,21 @@ The latent heat of water at 100 °C is from the IAPWS-95 functions in [7]. **Ope
 
 | Material | US exposure limit [8] | US process safety threshold [9] | US risk management threshold [10] |
 | --- | --- | --- | --- |
-| Hydrogen sulfide | 20 ppm ceiling, 50 ppm peak for 10 min (Table Z-2) | 1,500 lb | 10,000 lb |
+| Hydrogen sulfide | Ceiling 20 ppm; conditional peak 50 ppm (Table Z-2, conditions below) | 1,500 lb | 10,000 lb |
 | DNCB | Not listed | 5,000 lb | Not listed |
 | Sodium hydroxide | 2 mg/m³ | Not listed | Not listed |
 | Sulfuric acid | 1 mg/m³ | Not listed | Not listed |
+
+**Hydrogen sulfide peak, full conditions** [8, paragraph (b)(2) and Table Z-2]. Exposure may not exceed the 20 ppm ceiling at any time during an
+8-hour shift, with one exception. A peak above 20 ppm is allowed only if **all** of these hold:
+
+- it does not exceed 50 ppm;
+- it lasts no more than 10 minutes;
+- it happens only once in the 8-hour shift;
+- **no other measurable exposure to hydrogen sulfide occurs** during that shift.
+
+A shift with any other measurable exposure therefore has no peak allowance, and 20 ppm is the limit throughout. Table Z-2 gives no 8-hour average for
+hydrogen sulfide. These are the federal general industry limits; which rules apply to a given plant is **OPEN**.
 
 **Transport classes** in 49 CFR 172.101 [11]:
 
@@ -304,15 +434,16 @@ the powder variant.
 
 ## Open points
 
-1. **Ordinary grade:** cake mass of the same recipe without glyoxal.
+1. **Ordinary grade:** cake mass and strength of the same recipe without modifiers.
 2. **Filtrate analysis:** thiosulfate, sulfite, sulfate, sulfide, ammonia and dissolved dye. It replaces the largest assumption.
 3. **Off-gas:** hydrogen sulfide and ammonia per batch, and the scrubber emission.
 4. **Oxygen:** uptake and air rate in step 5.
 5. **Washing:** water per tonne, and the salt left in the cake.
-6. **Strength:** a colour strength for the reference liquid against a named standard.
-7. **Utilities:** measured steam, electricity and water from a plant.
-8. **Plant:** capacity, batch size, hours and route of one plant in operation.
-9. **Patents not read:** Google Patents, the USPTO server and FreePatentsOnline limited or refused our requests. US 1,909,162, US 2,059,579 and US 2,418,816 came
+6. **Strength:** the name and solids content of the standard behind the 85.4%, and a strength for the powder.
+7. **Reaction heat:** calorimetry of the coupling and the thionation.
+8. **Utilities:** measured steam, electricity and water from a plant.
+9. **Plant:** capacity, batch size, hours and route of one plant in operation.
+10. **Patents not read:** Google Patents, the USPTO server and FreePatentsOnline limited or refused our requests. US 1,909,162, US 2,059,579 and US 2,418,816 came
    up in a search as patents on black sulfur dyes and may hold older recipes.
 
 ## Next deliverable
@@ -332,17 +463,17 @@ Facts and single values are restated in our own words. No table, figure or passa
 
 | No. | Source | Used for | Reuse terms |
 | ---: | --- | --- | --- |
-| 1 | Clariant, [EP 0 741 168 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0741168NWB1/document.pdf), *Sulphur dyes*. Pages 6–8, 10, 13 and 14 | Recipe, conditions, cake and liquid masses | Published patent. The EPO offers its [EP full-text data for text analytics](https://www.epo.org/searching-for-patents/data/bulk-data-sets/text-analytics) under CC BY 4.0; the PDF itself carries no licence note |
+| 1 | Clariant, [EP 0 741 168 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0741168NWB1/document.pdf), *Sulphur dyes*. Pages 6–8, 10, 13 and 14 | Recipe, conditions, cake and liquid masses, strength | Published patent. The EPO offers its [EP full-text data for text analytics](https://www.epo.org/searching-for-patents/data/bulk-data-sets/text-analytics) under CC BY 4.0; the PDF itself carries no licence note |
 | 2 | US International Trade Commission, [Sulfur Dyes from China and the United Kingdom, Publication 2602](https://www.usitc.gov/publications/701_731/pub2602.pdf), 1993, pp. I-6 to I-13 | Route, feeds, temperature, sold forms | US government work |
-| 3 | Hoechst, [EP 0 592 838 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0592838NWB1/document.pdf), 17 September 1997 (in German). Pages 3 and 7 | Reflux conditions, dye per DNCB | As [1] |
-| 7 | Bell et al., [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Atomic masses (`elements.periodic_table`), latent heat (`iapws`) | MIT |
+| 3 | Hoechst, [EP 0 592 838 B1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0592838NWB1/document.pdf), 17 September 1997 (in German). Pages 3, 7 and 8 | Reflux conditions, salt-free dye per DNCB | As [1] |
+| 7 | Bell et al., [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 | Atomic masses (`elements.periodic_table`), latent heat (`iapws`), formation enthalpies (`Hfs`, `Hfl`, and the table of aqueous ions, which the package credits to the CRC Handbook). Single values only | MIT for the package |
 | 8 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Tables Z-1 and Z-2, as of 1 December 2026 | Exposure limits | US government work |
 | 9 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A, as of 1 December 2026 | Process safety thresholds | US government work |
 | 10 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), as of 1 December 2026 | Risk management thresholds | US government work |
 | 11 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table, as of 1 December 2026 | Transport classes | US government work |
 
-Molar masses in g/mol from [7]: DNCB 202.552, NaOH 39.997, NaHS 56.063, NaCl 58.443, Na₂S₂O₃ 158.108, Na₂SO₄ 142.042,
-Na₂SO₃ 126.043, H₂SO₄ 98.078, H₂S 34.081.
+Molar masses in g/mol from [7]: DNCB 202.552, NaOH 39.997, NaHS 56.063, NaCl 58.443, Na₂S₂O₃ 158.108,
+Na₂SO₃ 126.043, H₂S 34.081, glyoxylic acid 74.035 (monohydrate 92.051), urea 60.055.
 
 **Used for statements only, no process numbers taken**
 
