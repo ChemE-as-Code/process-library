@@ -44,7 +44,7 @@ t is a metric tonne.
 
 | Type | Evidence | Decision |
 |---|---|---|
-| **Novolac, oxalic or sulfuric acid, F/P below 1** | Recipe with resin mass and free phenol [1]; two plants [2, 3] | **Selected**: the only recipe found with both a product mass and a dewatering step |
+| **Novolac, oxalic or sulfuric acid, F/P below 1** | Recipe with resin mass and free phenol [1]; two plants [2, 3] | **Selected**: the recipe gives product mass, free phenol and the dewatering steps, and matches plant practice |
 | Novolac, high-ortho, zinc salt | Same patent, Comparative Example 3 [1, 11:36–12:14] | Variant |
 | Resol, alkaline, F/P above 1 | 100 kg phenol recipe for mineral wool [6]; also made at both plants [2, 3] | [Variant](#resol): sold as a solution, so no dewatering |
 | Resorcinol novolac | 110 g laboratory recipe [7] | [Variant](#resorcinol-novolac): no resin mass reported |
