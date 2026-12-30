@@ -48,6 +48,10 @@ start-up purge. Assume no other rejects, emissions or grinder loss and unchanged
 stock between campaigns. This gives *calculated* 12 kg/h accepted during steady production,
 100 kg accepted per campaign and 112 kg through the barrel including purge.
 
+**ASSUMED** the plant runs this one press for 600 campaigns/a. Accepted output is
+600 × 100 kg = **60 t/a** of lids. At 12 kg/h, steady production takes 60,000 / 12 =
+**5,000 h/a** (about 8.33 h per campaign), excluding start-up.
+
 | Stream | Calculated kg/kg accepted | Evidence still OPEN |
 | --- | ---: | --- |
 | Cold feed system scrap | 10 / 100 = 0.10 | Weigh sprue and runners separately by tool |
@@ -60,8 +64,12 @@ or 9.09% during production if purge uses only virgin PP. For a returned fraction
 `r` of runner mass, fresh input is `1.12 − 0.10 × r` and exported scrap is
 `0.12 − 0.10 × r` kg/kg. At zero return both rise by 0.10 while barrel throughput stays
 fixed. Halving the run length at unchanged start loss doubles purge per kg to 0.04.
-No grade-specific public return limit or measured scrap split was established.
-Qualify repeated melt histories against latch performance before assuming full recovery.
+
+General PP guidance (5, p. 13) allows a constant blend of 30–40% regrind from sprues,
+runners and rejected parts with virgin resin. Higher fractions can reduce impact strength
+and melt flow. Both calculated shares (8.93% and 9.09%) are well below this range.
+The guidance is not specific to HP500N. Qualification of HP500N regrind for latch
+performance after repeated melting and the measured scrap split remain **OPEN**.
 
 **ASSUMED** zero added masterbatch and zero separate additives. Any supplier stabilisers
 travel with the purchased grade. For a uniformly coloured variant at **ASSUMED** 2% concentrate
@@ -70,8 +78,9 @@ and 0.9996 kg base grade per kg accepted. Returned colour is already in the blen
 
 ## Electricity per kg of accepted lids
 
-Plastics Ireland (3) reports a hydraulic machine benchmark of **1.2–2.2 kWh/kg**
-and a ten-company survey mean of 2.95 kWh/kg. These are different comparisons.
+In its June 2005 report for Plastics Ireland (3), Byrne Ó Cléirigh cites UK Good
+Practice Guide 292 for the hydraulic machine benchmark of **1.2–2.2 kWh/kg**
+(footnotes 3 and 4, printed pp. 3 and 5). The ten-company survey mean was 2.95 kWh/kg.
 Measurements across thermoplastics (4) show why throughput and machine choice matter.
 No metered HP500N lid campaign was identified.
 
@@ -95,6 +104,12 @@ dryer meter reading. Cooling heat removed is distinct from the electricity count
 Utility loads, idle and warm-up electricity beyond the throughput proxy, and the actual
 range at campaign scale remain **OPEN**.
 
+For an upper sensitivity, treat the survey mean as press electricity on the same
+**ASSUMED** gross barrel basis. The press uses 112 × 2.95 / 100 = 3.304 kWh/kg accepted.
+Adding 0.150 for auxiliaries gives **3.454 kWh/kg accepted** for the cell. The survey
+questionnaire asks for annual electricity use (3). Meter coverage is unverified, so
+adding auxiliaries may count some electricity twice.
+
 ## Decision and next deliverable
 
 Prefer a family organised by route, starting with **one** grade and part under one future
@@ -112,12 +127,15 @@ Each link is publicly readable. Reuse is limited to the facts indicated in our o
    product overview. Grade identity and application only.
 2. European Commission JRC, [Production of Polymers](https://bureau-industrial-transformation.jrc.ec.europa.eu/index.php/reference/production-polymers),
    POL BREF, August 2007, scope summary. Upstream boundary only.
-3. Plastics Ireland with SEI support, [Irish injection moulding study](https://www.leanbusinessireland.ie/includes/documents/Injection%2BMoulding%2BStudy.pdf),
-   discussion of Figure 2 and hydraulic drives near Figure 4. Survey statistic and benchmark endpoints only.
+3. Byrne Ó Cléirigh, [Irish injection moulding study](https://www.leanbusinessireland.ie/includes/documents/Injection%2BMoulding%2BStudy.pdf),
+   June 2005, for Plastics Ireland with SEI support. UK Good Practice Guide 292 as cited
+   in footnotes 3 and 4 (printed pp. 3 and 5) for the 1.2–2.2 kWh/kg hydraulic benchmark.
+   Figure 2 discussion for the survey mean and questionnaire for annual electricity use.
 4. MDPI, *Materials* 11 (2018), [injection moulding electricity study](https://www.mdpi.com/1996-1944/11/9/1740),
    discussion of 36 measurements. Throughput trend only. No database values or impact results used.
 5. INEOS, [Polypropylene processing guide](https://ifl.ineos.com/globalassets/ineos-group/businesses/ineos-olefins-and-polymers-usa/products/technical-information--patents/ineos_polypropylene_processing_guide.pdf),
-   injection moulding, p. 8. General pre-drying guidance only.
+   injection moulding, p. 8 for pre-drying and p. 13, “Internal Recycle / Regrind”,
+   for constant regrind addition rates and effects on impact strength and flow.
 
 All four Ullmann records in #1211 (thermoplastics, machining and finishing, general processing
 and thermosets) and Kirk-Othmer’s plastics processing record are reading pointers only.
