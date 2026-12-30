@@ -171,7 +171,7 @@ Four cautions:
 A hazard study is **not done**. What the sources show:
 
 - **The hydrochlorination reactor has failed with loss of life.** An upset in one of these units at Bintulu on 14 August 2024 injured ten people, and two of them died later [10]. The lender's review records a fatal accident in 2024 and an explosion in 2025, and asks for new risk studies [6]. The unit combines hot silicon powder, hydrogen and chlorosilanes under pressure.
-- **Regulated quantities in the United States.** The accident prevention rule (40 CFR 68.130) starts at 10,000 lb of TCS or dichlorosilane and 5,000 lb of dry HCl. Process safety management (29 CFR 1910.119, Appendix A) starts at 5,000 lb of TCS and 2,500 lb of dichlorosilane [11]. *Calculated*: the reference plant circulates 102.5 t/h of TCS, so its TCS limits are reached within minutes of flow.
+- **Regulated quantities in the United States: applicability OPEN.** Both rules compare a threshold with the quantity *held in a process*, not with a flow. The accident prevention rule (40 CFR 68.130) lists 10,000 lb for TCS and for dichlorosilane, and 5,000 lb for dry HCl. Process safety management (29 CFR 1910.119, Appendix A) lists 5,000 lb for TCS and 2,500 lb for dichlorosilane [11]. This brief has no inventory estimate for vessels, columns and storage, so it draws no conclusion.
 - **Water ingress** releases HCl and hydrogen from TCS (see the scrubber reaction). Dichlorosilane hazards are described in the [#1696 brief](1696-monosilane-disilane.md).
 - **Etching** uses nitric and hydrofluoric acid at OCI [6].
 
@@ -203,6 +203,7 @@ If STC is sold as a co-product, each kg costs 0.17 kg of silicon feed and 0.86 k
 5. **Hydrochlorination with HCl in the feed**: approach to equilibrium, and heat balance.
 6. **Definition of whole-plant electricity** in [5], and OCI's output in 2024.
 7. **Refrigeration, nitrogen, cooling water and scrubber water.**
+8. **Inventory of TCS, dichlorosilane and HCl** per process and in storage, to decide which of the rules under Hazards apply.
 
 **Next deliverable:** a block flow diagram with a converged recycle balance for Si, H2, HCl, SiH2Cl2, SiHCl3 and SiCl4, followed by a column design to settle point 4. Accepting this brief stays with the maintainer.
 
