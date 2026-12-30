@@ -105,6 +105,8 @@ EU conclusions accept both recovery and use as fuel [9, BAT 60]. The range acros
 
 **Basis: Example 1 of US 6,225,513** [2, 10:34 to 12:18]. It is the patent's comparison case and stands for conventional practice: 82% CHP to cleavage,
 DCP cleavage at 90–100 °C. The later examples describe the improved process.
+The boundary above has the hotter second stage, 120–150 °C. Its AMS yield should be higher and its tar lower, as Examples 2 to 4 show, so
+**this balance is the conservative case**.
 
 ### Stoichiometric minimum
 
