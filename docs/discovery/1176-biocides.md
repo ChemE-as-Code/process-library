@@ -182,11 +182,13 @@ treatment. Wash water, the solvent purge rate and any organic load carried into 
 
 **Variants.**
 
-- Recovering the free acid instead of scrubbing it gives **529.2 kg/t of 31 wt% hydrochloric acid** and drops the
-  186.66 kg/t of caustic and the 267.85 kg/t of salt (*calculated*); the chlorine vent still needs a small
-  scrubber.
-- Sending *all* the acid to the caustic scrubber, so that no chloride enters the product, needs **227.9 kg/t of
-  NaOH** and frees the whole 104.34 kg/t allowance for the stabiliser (*calculated*).
+- Recovering the free acid instead of scrubbing it gives **529.2 kg/t of 31 wt% hydrochloric acid** in place of
+  the 186.66 kg/t of caustic and the 267.85 kg/t of salt. The chlorine vent still needs a small scrubber: 6.68 kg/t
+  of NaOH for 4.88 kg/t of NaCl and the same 6.21 kg/t of hypochlorite (*calculated*).
+- Sending *all* the acid to the caustic scrubber, so that no chloride enters the product, needs **227.91 kg/t of
+  NaOH** and frees the whole 104.34 kg/t allowance for the stabiliser. That raises the salt load to **328.12 kg/t
+  of NaCl** in 435.48 kg/t of liquor, 3,281.2 kg/t once diluted to the same 10 wt% (*calculated*; the sub-balance
+  closes at 435.48 kg on both sides).
 - Neutralising the bound acid with magnesium carbonate instead needs **43.47 kg/t** and releases **22.69 kg/t of
   CO₂** alongside the same 49.09 kg/t of MgCl₂ (*calculated*). Both registered labels note slow carbon dioxide
   evolution from the concentrate [5], which a carbonate base would explain; the brief does not treat that as
@@ -237,9 +239,11 @@ found in an open source.
    the published operating window and the better reported yield [2]. The decision changes chlorine demand by 18%
    and the acid load by 21%.
 2. **Confirm the acid routing.** The split between stripped and bound acid, and so the choice between a caustic
-   scrubber, acid recovery and magnesium neutralisation, is the biggest unresolved item in the balance: it moves
-   between 0 and 228 kg/t of caustic, between 0 and 268 kg/t of salt in the effluent, and decides whether chloride
-   or stabiliser fills the 104.34 kg/t purity allowance.
+   scrubber, acid recovery and magnesium neutralisation, is the biggest unresolved item in the balance. The
+   caustic demand runs from 6.68 kg/t with full acid recovery, through 186.66 kg/t in the selected split-acid case,
+   to 227.91 kg/t with all the acid scrubbed, and the salt in the effluent with it: **4.88, 267.85 and
+   328.12 kg/t of NaCl** respectively. The same choice decides whether chloride or stabiliser fills the
+   104.34 kg/t purity allowance.
 3. **Break down the labelled 85.65%.** The registered specification [5] gives the actives and nothing else; the
    water, stabiliser and salt split used here is reconstructed, not sourced.
 4. **Quality constraints as design constraints.** The 4,5-dichloro by-product and the nitrosamine precursors that
