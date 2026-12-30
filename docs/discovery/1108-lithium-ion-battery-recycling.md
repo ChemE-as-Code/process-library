@@ -14,6 +14,7 @@ What the evidence supports:
 - **Route: settled.** Hydrometallurgy held over 90% of world battery recycling capacity in 2023 [1, p. 56].
 - **Mass balance: usable for screening.** It joins a measured feed assay [2] to a laboratory leach recipe [3] and an assumed recovery [4]. We found no matching set from one plant.
 - **Sodium sulfate is the largest product by mass**, at about 1.5 t per tonne of black mass (*calculated*). It decides the water and energy design.
+- **Solvent: about 40 t circulates per tonne of black mass, and 274 kg of it is replaced** (*calculated* from **ASSUMED** loading and loss rates). Measured plant consumption is **OPEN** (see [Solvent](#solvent-circulation-and-make-up)).
 - **Energy: OPEN.** The two public figures we found cannot be used for design (see [Energy and water](#energy-and-water)).
 
 ## Product and gate
@@ -107,6 +108,7 @@ The separation order follows a published flowsheet for NMC black mass [11, Fig. 
 | Al, Fe and Cu | Metallic in the feed, dissolve fully; Al and Fe to cake, Cu to sulfate | **ASSUMED** |
 | Ni, Co and Mn | Trivalent, as LiMO2. Lithium above that ratio counted as Li2O | **ASSUMED** |
 | Caustic | 50% solution | **ASSUMED** |
+| Solvent | 30 wt% extractant in kerosene-type diluent, loaded to half its capacity, 0.7% lost per pass (0.1% for the oxime) | **ASSUMED**, see [Solvent](#solvent-circulation-and-make-up) |
 | Soda ash and strip acid | Exact stoichiometry, no excess | **ASSUMED**. Real excess is **OPEN** |
 
 ### Reactions
@@ -133,6 +135,48 @@ In kmol, the feed holds Ni 2.8623, Co 1.1369, Mn 1.1832 (together 5.1824), Li 5.
 - **Soda ash:** 0.92 × 5.4747 / 2 = 2.518 kmol, or 266.9 kg.
 - **Sodium sulfate:** 16.040 / 2 + 2.518 = 10.539 kmol, or 1,496.9 kg.
 
+### Solvent circulation and make-up
+
+The solvent is an extractant dissolved in a diluent. It loads metal, is stripped with acid and returns. Three quantities must be kept apart:
+
+- **Circulating solvent** is the flow through the extraction circuits. It is not a purchase and does not cross the gate.
+- **Net make-up** replaces what is lost. Only this enters the stream balance.
+- **First fill** is the stock held in the plant. It depends on plant size and residence time and is **OPEN**.
+
+| Input | Value | Status |
+| --- | --- | --- |
+| Metal extracted | Copper 0.1416, manganese 1.1240, cobalt 1.0801, nickel 2.7192 kmol | *Calculated*, the amounts stripped above |
+| Extractant at full loading | 4 mol per mol of Mn, Co or Ni; 2 mol of oxime per mol of Cu | **ASSUMED**, usual complex stoichiometry |
+| Loading reached | 50% of that | **ASSUMED** |
+| Molar mass, kg/kmol | D2EHPA 322.43, Cyanex 272 290.43, oxime 263.38 | *Calculated* from [12]. Oxime taken as 5-nonylsalicylaldoxime; commercial grades counted as pure (**ASSUMED**) |
+| Solvent strength | 30 wt% extractant, 70 wt% kerosene | Design value in [15, p. 35], applied here to every circuit: **ASSUMED** |
+| Loss per pass, D2EHPA and Cyanex 272 circuits | 0.7% of extractant and diluent alike | **ASSUMED**, from the model efficiencies in [15, p. 35]: 1 − 0.995 (centrifuge) × 0.998 (stripping) |
+| Loss per pass, copper circuit | 0.1% | **ASSUMED**, as in [15, p. 34] |
+
+For example, nickel needs 2.7192 × 4 / 0.50 × 290.43 = 6,318 kg of Cyanex 272, carried in 6,318 × 70/30 = 14,742 kg of diluent. Of this, 0.7% is lost.
+
+| Circuit, kg per 1,000 kg black mass | Extractant circulating | Diluent circulating | Extractant make-up | Diluent make-up |
+| --- | ---: | ---: | ---: | ---: |
+| Copper, oxime | 149 | 348 | 0.1 | 0.3 |
+| Manganese, D2EHPA | 2,899 | 6,765 | 20.3 | 47.4 |
+| Cobalt, Cyanex 272 | 2,509 | 5,855 | 17.6 | 41.0 |
+| Nickel, Cyanex 272 | 6,318 | 14,742 | 44.2 | 103.2 |
+| **Total** | **11,876** | **27,710** | **82.2** | **191.9** |
+
+So **39,586 kg circulates and 274.1 kg is bought**, a ratio of 144 to 1. At steady state the stock does not change, so 274.1 kg also leaves. We assume that all of it leaves with the aqueous liquors, as droplets or dissolved. The split between liquors, crud, vent and degradation is **OPEN**. It includes 8.5 kg of phosphorus from the extractants (*calculated*), which must be kept out of the salts.
+
+| Case | Extractant make-up, kg | Diluent make-up, kg | Total, kg |
+| --- | ---: | ---: | ---: |
+| Low: 0.1% lost in every circuit (**ASSUMED**) | 11.9 | 27.7 | 39.6 |
+| **Reference** | **82.2** | **191.9** | **274.1** |
+| Loading 25% instead of 50% | 164.5 | 383.8 | 548.2 |
+| Dutch design study [15, Table 13] | 73.7 | 170.0 | 243.7 |
+| Canadian design study [16, Table 2] | 55 | 420 | 475 |
+
+The last two rows are *calculated* from printed make-up flows: [15] at 6,000 t/a and [16] at 2 t/h of black mass. Both are models with other flowsheets, not plant records. They agree with the reference only in order of magnitude, and the comparison with [15] is not independent because we took its loss rate.
+
+**The reference loss may be too high for a real plant.** The Rochester plan expects 12 t/a of volatile organics and about 5 US tons a year of crud [7, pp. 12, 25]. At 35,000 t/a these are 0.34 and 0.13 kg per tonne of black mass (*calculated*). They do not cover solvent carried in liquors. Solvent recovered from the liquors and returned would lower the make-up.
+
 ### Streams
 
 | In | kg | Out | kg |
@@ -146,12 +190,14 @@ In kmol, the feed holds Ni 2.8623, Co 1.1369, Mn 1.1832 (together 5.1824), Li 5.
 | Water with leach acid | 1,950.0 | Li2SO4 in bleed solids | 18.4 |
 | Water with peroxide | 152.5 | Graphite and other inert solids | 470.8 |
 | Water with caustic | 641.6 | Undissolved oxide in that residue | 10.0 |
-| | | Hydroxide cake, dry | 46.0 |
-| | | Oxygen to vent | 101.8 |
-| | | Water, by hydrogen balance | 2,778.1 |
-| **Total** | **6,351.8** | **Total** | **6,351.8** |
+| D2EHPA make-up | 20.3 | Hydroxide cake, dry | 46.0 |
+| Cyanex 272 make-up | 61.8 | Oxygen to vent | 101.8 |
+| Oxime make-up | 0.1 | Water, by hydrogen balance | 2,778.1 |
+| Diluent make-up | 191.9 | Lost extractant, in liquors | 82.2 |
+| | | Lost diluent, in liquors | 191.9 |
+| **Total** | **6,625.9** | **Total** | **6,625.9** |
 
-Residual (in − out): **0.0 kg**. Rows are rounded. Every output comes from the reactions above, and none is found by mass difference. The closure checks our arithmetic only. It does not confirm the recoveries.
+Residual (in − out): **0.0 kg**. Rows are rounded. Every output except the lost solvent comes from the reactions above, and none is found by mass difference of the whole balance. Lost solvent is set equal to make-up, because the stock is constant, and takes no part in the reactions. The 39,586 kg of circulating solvent is internal and not listed. The closure checks our arithmetic only. It does not confirm the recoveries or the solvent loss.
 
 ### Element balance
 
@@ -167,7 +213,8 @@ Sulfate closes separately: 10.706 + 5.065 = 15.771 kmol in. Out go 4.923 in M su
 
 - **Moisture.** Black mass is shipped as a wet cake with at least 12% water in the Rochester plan [7, p. 8]. Moisture in the residues and wash water are **OPEN**.
 - **Fluorine and phosphorus** from electrolyte salt and binder, counted inside "other". The feed assay does not report them. Their split between liquor, cake and vent is **OPEN**.
-- **Extractant and diluent losses: OPEN.** The Rochester plan expects about 5 US tons a year of solvent extraction crud [7, p. 25], but gives no solvent make-up.
+- **Measured solvent consumption: OPEN.** The balance carries an assumed loss. The Rochester plan gives no solvent make-up.
+- **Solvent clean-up.** Filters, carbon or other means of removing solvent from the liquors, and the waste they make, are **OPEN**.
 - **Dilution water.** The leach recipe gives a strong liquor. Extra water for solvent extraction would circulate and add evaporation.
 
 ### Sensitivity to recovery
@@ -199,6 +246,7 @@ All output masses are *calculated*. The EU targets apply to the whole recycling 
 - **Bleed solids.** The Rochester plan expects 4–9 US tons a day, possibly hazardous waste [7, p. 25]. At 35,000 t/a that is 38–85 kg per tonne of black mass (*calculated*). Our balance counts only the 18.4 kg of lithium sulfate in this stream.
 - **Air.** The same plan estimates 38 t/a of particulates, 12 t/a of volatile organics, 6.7 t/a of nickel compounds, 3.7 t/a of cobalt compounds and 0.34 t/a of hydrofluoric acid [7, p. 12]. Scrubbers and carbon beds are planned [7, p. 9].
 - **Hydrogen.** Metallic aluminium and iron can release hydrogen in acid. If none of it reduced the oxides, the feed could give 1.5 × 0.1853 + 0.1612 = 0.439 kmol, or 9.8 Nm³ per tonne (*calculated*, iron to +2). Peroxide also releases oxygen in the same vessel. Vent design and inerting are **OPEN**.
+- **Lost solvent.** The reference case sends 274.1 kg per tonne of black mass into the liquors. It must be removed before crystallisation and any discharge.
 - **To assess before design:** nickel and cobalt dust exposure, fluoride in liquor and vent, peroxide storage and decomposition, and fire risk of solvent extraction diluents.
 
 ## Allocation
@@ -223,7 +271,7 @@ The plant has several products. Under [system model §2](../system-model.md#2-mu
 2. Metered electricity and steam, with the water evaporated.
 3. Leach tests on a nickel-rich feed. They should set the acid and peroxide dose, because 21% of the leach acid here stays free and then consumes caustic.
 4. Fluorine and phosphorus balance.
-5. Extractant and diluent make-up.
+5. Measured extractant and diluent make-up, first fill, and where the lost solvent goes.
 6. Product specifications, and proof that the sodium sulfate and graphite are sold.
 7. Output of a named operating plant.
 
@@ -249,5 +297,7 @@ All sources were accessed on 2026-12-30. Facts are restated in our own form. No 
 | 12 | `chemicals` 1.5.2 (C. Bell and contributors), `periodic_table` and [`chemicals.iapws`](https://chemicals.readthedocs.io/chemicals.iapws.html) (IAPWS-95) | Atomic masses, latent heat of water | MIT |
 | 13 | [Regulation (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng) on batteries and waste batteries | Recovery targets | EU law, reuse under Decision 2011/833/EU |
 | 14 | Imre-Lucaci et al., *Modeling, Simulation, and Techno-Economic Assessment of a Spent Li-Ion Battery Recycling Plant*, Materials 18(15), 3715 (2025), [doi:10.3390/ma18153715](https://doi.org/10.3390/ma18153715) | Simulated yields and heat demand | CC BY 4.0. Simulation, not plant data |
+| 15 | M. Jovicic et al., TNO, [*D6.4 Blueprint and techno-economic analysis of the NMC battery recycling processes*](https://publications.tno.nl/publication/34643256/5QrWAW8n/jovicic-2024-blueprint.pdf), Green Transport Delta – Electrification, 22 October 2024, printed page numbers | Solvent strength, loss rates, make-up comparison | No open licence found. Facts only. Model study. Make-up is from Table 13; Table 22 prints different figures for D2EHPA and kerosene, which do not fit the stated loss rates |
+| 16 | Gonzales-Calienes et al., *Economic and Environmental Viability of Lithium-Ion Battery Recycling—Case Study in Two Canadian Regions with Different Energy Mixes*, Batteries 9(7), 375 (2023), [doi:10.3390/batteries9070375](https://doi.org/10.3390/batteries9070375) | Make-up comparison only | CC BY 4.0. Model study. Table 2 was read through an automated page extraction, not checked against the page image. Its rows add up to the printed total, but it lists no black mass row |
 
 **Set aside, no values used.** The HiQLCD listing named in the issue is a discovery pointer only and was not opened. A [process simulation of both routes](https://doi.org/10.1007/s11367-024-02304-y) is licensed CC BY-NC-ND. A [comparison of recycling methods and locations](https://doi.org/10.1021/acs.est.4c13838) is CC BY, but takes part of its inventory from a licensed database.
