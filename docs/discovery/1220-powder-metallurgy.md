@@ -19,7 +19,7 @@ Exclude melting, atomisation, annealing and powder finishing here. See
 
 | Candidate | Evidence and demonstrated scale | Decision for this geometry |
 | --- | --- | --- |
-| Uniaxial die pressing and continuous belt sintering | Specimens [A] and industrial energy benchmark [B]. Matched line throughput OPEN | Straight bore and parallel faces allow axial ejection around a core rod. Residual porosity acceptable by assumption. |
+| Uniaxial die pressing and continuous belt sintering | Specimens [A] and demonstrated mesh-belt furnace capacity of 206 kg/h [B, p. 61]. Throughput for this spacer remains OPEN | Straight bore and parallel faces allow axial ejection around a core rod. Residual porosity acceptable by assumption. |
 | Metal injection moulding | OPEN | No intricate features to justify binder compounding, debinding and shrinkage control. |
 | Hot isostatic pressing | OPEN | Encapsulation and pressure cycles would serve a near-full-density requirement absent here. |
 
@@ -54,13 +54,21 @@ graphite proportion from [A], interpreted here on dry blend. All sums are calcul
 
 ## Utilities and library interfaces
 
-[B, p. 56, Fig. 5 and accompanying energy discussion] allocates 0.8 kWh/kg of low-alloy
-parts to compaction and 1.5 kWh/kg to sintering, or respectively 800 and 1,500 kWh/t
-(multiply by 1,000). These are plant benchmarks with continuous full furnace loading,
-including calculation and measurement. Press motor readings, furnace carrier split and
-accepted yield for this spacer remain OPEN. Keep the ideal sensible heat separate.
+Use **0.56 kWh/kg (560 kWh/t)** to screen sintering. The 600 mm mesh-belt furnace
+at 206 kg/h and 1130 °C [B, p. 61] most closely matches the selected belt route at
+1120 °C. At 1130 °C the roller-hearth furnace used 0.40 kWh/kg at 235 kg/h [B, p. 61].
+
+[B, pp. 56–57, Fig. 5 and accompanying discussion] describes an average component
+in an average PM plant running many processes, with a continuously operated, fully
+loaded furnace. On that basis, compaction uses 0.8 kWh/kg (800 kWh/t), sintering
+1.5 kWh/kg (1,500 kWh/t) and the protective atmosphere a separate 0.15 kWh/kg
+(150 kWh/t). The Fig. 5 sintering estimate is about 2.7 times the mesh-belt value.
+Keep it for comparison only. The different bases preclude averaging the two.
+
+Press motor readings, furnace carrier split and accepted yield for this spacer remain
+OPEN. Keep the ideal sensible heat separate.
 With ASSUMED mean heat capacity 0.65 kJ/(kg K) and inlet 20 °C, heating the accepted
-metal alone requires 1,000 × 0.65 × (1,120 − 20) = 715,000 kJ before recovery,
+metal alone requires 1,000 × 0.65 × (1,120 − 20) = 715,000 kJ (about 199 kWh/t) before recovery,
 excluding reactions, rejects, belt, gas and losses.
 
 [C, p. 4, flow discussion] estimates 75–100 standard ft³ per furnace hour per inch of belt
@@ -81,6 +89,9 @@ Do not infer consumption per tonne from belt width alone.
   `crude-steel-eaf`. `lci/open/consumables-w7.yaml` includes bulk `copper`
   (unused). None supplies press-ready powder. No matching process producer identified
   for CrM powder, PM-grade graphite or compaction wax.
+- Screening backgrounds in `lci/open` include synthetic and natural flake graphite
+  (`inorganics-gases-fertilisers.yaml`) and paraffin wax (`chemicals-organics-b3.yaml`).
+  These entries lack PM-grade specifications.
 
 ## Before opening a process folder
 
@@ -99,7 +110,7 @@ Do not infer consumption per tonne from belt width alone.
 Read relevant sections on 2026-12-30. Publication year OPEN where undated.
 
 - A · Bergman (2003), [Chromium-Alloyed PM Steels with Excellent Fatigue Properties Obtained by Different Process Routes](https://www.hoganas.com/en/powder-technologies/technical-papers/pressing-sintering/chromium-alloyed-pm-steels-with-excellent-fatigue-properties-obtained-by-different-process-routes/). Grade, graphite, temperature and specimen density.
-- B · [Powder Metallurgy Review, Winter 2022](https://www.metal-powder.tech/wp-content/uploads/2022/11/PM-Review-Winter-2022.pdf#page=56). Energy allocation and loading basis.
+- B · [Powder Metallurgy Review, Winter 2022](https://www.metal-powder.tech/wp-content/uploads/2022/11/PM-Review-Winter-2022.pdf#page=56). Energy allocation and loading basis (pp. 56–57), furnace comparison (p. 61).
 - C · Air Products (2011), [Techniques and Tips to Optimize, Control and Stabilize the Atmosphere Inside a Continuous Sintering Furnace](https://www.airproducts.com/-/media/files/en/330/330-11-006-us-techniques-and-tips-sintering-furnace.pdf#page=4). Flow estimate and opening condition.
 - D · Linde (year OPEN), [Sintering of steels](https://static.prd.echannel.linde.com/wcsstore/REN_Industrial_Gas_Store/Sintering-of-steels-brochure-EN.pdf). Atmosphere selection, oxidation and fire hazards.
 - E · OSHA (undated), [Combustible Dust – An Explosion Hazard](https://www.osha.gov/combustible-dust). Dust hazard screening.
