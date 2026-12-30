@@ -189,10 +189,10 @@ functional unit of section 2; section 5 states the basis in full and closes on i
 | In | process water specified for nitrite [2], wash water, catalyst make-up (carbon, platinum), electricity, steam, cooling | utilities **OPEN** |
 | Out | technical glyphosate acid, 950 g/kg | the product |
 | Out | hydrogen from the dehydrogenation | 55 kg/t *calculated*; a fuel or a co-product, allocation **OPEN** |
-| Out | sodium chloride in the mother liquor | 802 to 1037 kg/t *calculated*, section 5 |
+| Out | sodium chloride in the mother liquor | 844 to 1037 kg/t *calculated*, section 5 |
 | Out | carbon dioxide from the oxidation vent | 406 to 442 kg/t *calculated*, section 5 |
 | Out | formaldehyde and formic acid in the liquor | 13.9 to 31.3 and 34.1 to 44.6 kg/t, from the sourced by-product pattern [9, Table 2, cols. 25-26] |
-| Out | surplus hydrogen chloride from the PCl3 hydrolysis | 325 kg/t *calculated*; scrubbed in the patent example [8, Ex. 2, col. 5 ll. 43-45] |
+| Out | surplus hydrogen chloride from the PCl3 hydrolysis | 299 kg/t *calculated*, after neutralising the surplus caustic; scrubbed in the patent example [8, Ex. 2, col. 5 ll. 43-45] |
 | Out | mother liquor carrying up to about 2 wt% glyphosate and up to about 10 wt% sodium chloride, with phosphonic acids and other impurities, holding 5 to 10 % of the glyphosate produced | sourced [14, col. 6 l. 34-45 and col. 3 l. 57-61], **unverified** in this pass, see the register |
 | Out | spent catalyst and filter carbon | **OPEN** |
 
@@ -299,8 +299,8 @@ carbon dioxide and water, while formaldehyde left in the liquor reacts with glyp
 
 | Per tonne of technical acid | Stoichiometric minimum | As-received Pt/C | H2-reduced Pt/C |
 |---|---:|---:|---:|
-| Oxygen, kg/t TC | 89.90 | 220.80 | 243.07 |
-| Carbon dioxide, kg/t TC | 247.28 | 405.98 | 441.65 |
+| Oxygen, kg/t TC | 89.90 | 220.81 | 243.06 |
+| Carbon dioxide, kg/t TC | 247.28 | 405.99 | 441.65 |
 | Formaldehyde recoverable for recycle, kg/t TC | 168.71 | 31.31 | 13.87 |
 
 So **the formaldehyde credit is largely burnt on a noble-metal catalyst**, the oxygen demand is
@@ -324,7 +324,7 @@ oxidation line is the one that decides the balance, and it is also the one most 
 | DEA → disodium iminodiacetate over Cu on nickel sponge | disodium iminodiacetic acid yield **77.1 %** then **88.3 %** over two 4.4 h cycles, with 4.3 % and 4.2 % sodium glycinate beside it; 150 °C, 135 psig, run until H2 evolution fell to 5 sccm | **77.1 / 88.3 %** | [12b, Ex. 2, col. 20 ll. 39-67 and Table 2, col. 21] |
 | disodium IDA → PMIDA | **87.9 %** isolated at 99.75 % assay (Ex. 1) and **89.6 %** at 98.4 % assay (Ex. 2); PCl3 added at 110-117 °C, formalin at 108-110 °C over about an hour with a 90 min hold | **87.9 / 89.6 %** | [8, Ex. 1, col. 5 ll. 5-30; Ex. 2, col. 5 l. 31 - col. 6 l. 14] |
 | PMIDA → glyphosate, peroxide with sodium tungstate, then vanadyl sulfate | **96.7 % conversion at 91.4 % selectivity** (Ex. 1) and **91.8 % at 96.3 %** (Ex. 2, tungsten plus molybdenum); conversion and selectivity are defined in the patent itself, selectivity on the PMIDA *converted* | **88.4 %** in both examples (*calculated*, conversion × selectivity) | [10, Ex. 1, col. 5 ll. 26-53; Ex. 2, col. 5 l. 54 - col. 6 l. 14; definitions col. 5 ll. 18-25] |
-| PMIDA → glyphosate, oxygen over 5 % Pt on carbon | glyphosate **5.58 wt%** of a 140 g reaction mass on an 11.48 g PMIDA charge (as received), **5.54 wt%** (H2-reduced) | **91.4 / 90.8 %** of theory (*calculated*, 169.073/227.109 g of glyphosate per g of PMIDA) | [9, Ex. 5, col. 25 ll. 20-24 and Table 2, cols. 25-26] |
+| PMIDA → glyphosate, oxygen over 5 % Pt on carbon | glyphosate **5.58 wt%** on an 11.48 g PMIDA charge in a 140 g reaction mass (as received), **5.54 wt%** (H2-reduced) | **91.4 / 90.8 %** of theory (*calculated*, 169.073/227.109 g of glyphosate per g of PMIDA, and **ASSUMED**: the 140 g is the *charge* the example states, not a weighed final liquor, so the yield takes the liquor to still weigh 140 g when the concentration is read) | [9, Ex. 5, col. 25 ll. 20-24 and Table 2, cols. 25-26] |
 | PMIDA → glyphosate, oxygen over activated carbon alone | glyphosate yields **83.59 to 100 %** over 17 catalyst-reuse experiments (7 to 23), **93.11, 94.24, 93.21 and 93.11 %** in the four runs on 0.5 g of fresh catalyst with 4.0 g of PMIDA in 100 g of water, 2.0 h at 3.1 kg/cm² and 86-95 °C | **83.6 to 100 %**, about **93 %** on fresh catalyst | [11b, Ex. 2, col. 6 l. 56 - col. 7 l. 2 and Table II, cols. 7-8] |
 | reagent ratios | **1.1 mol PCl3 and 1.2 mol CH2O per mol of IDA** preferred (0.8 to 1.4 allowed), disodium IDA fed at 38-44 wt%, excess HCl kept at 5 wt% or more to suppress N-methyl-IDA | — | [8, col. 3 ll. 20-26 and ll. 45-52, col. 3 l. 66 - col. 4 l. 20] |
 
@@ -333,7 +333,11 @@ step (4) **91.4 %** [9] — an **overall 77.8 % on diethanolamine** (*calculated
 own 1.1 and 1.2 reagent ratios. The step (4) figure is a *yield*: it is calculated from the
 glyphosate concentration the catalyst patent reports for the oxygen oxidation whose by-products
 section 5.3 already uses, so the yield and the by-product pattern come from the same example on the
-same charge. **The earlier reading of this brief used 91.4 % as if it were the yield of [10]; it is
+same charge. It rests on one **ASSUMED** step: the example states a 140 g reaction mass as charged
+and never reports a final liquor mass, so turning its 5.58 wt% into a yield takes the liquor to
+still weigh 140 g at the end. The oxidation absorbs oxygen and vents carbon dioxide, so the true
+final mass is not 140 g, and the yield moves with it by whatever that drift is; nothing in the
+patent bounds it. **The earlier reading of this brief used 91.4 % as if it were the yield of [10]; it is
 not.** In [10] the 91.4 % is a selectivity at 96.7 % conversion, which on PMIDA charged is a yield
 of **88.4 %**, and that example is a peroxide oxidation with a tungsten catalyst, not the oxygen
 oxidation of the selected route. The three sourced readings of the step therefore sit at **88.4 %**
@@ -354,16 +358,16 @@ is **excluded**; the only water in is what the PCl3 hydrolysis consumes.
 |---|---|---:|---:|
 | In | diethanolamine (100 %) | 7.2222 | 759.32 |
 | In | caustic soda (as NaOH), 2 per DEA | 14.4445 | 577.74 |
-| In | phosphorus trichloride, 1.1 per IDA | 7.5472 | 1036.42 |
+| In | phosphorus trichloride, 1.1 per IDA | 7.5472 | 1036.48 |
 | In | formaldehyde (as CH2O), 1.2 per IDA | 8.2333 | 247.21 |
-| In | oxygen (cleavage, plus the formaldehyde burnt, section 5.3) | 6.9005 | 220.80 |
+| In | oxygen (cleavage, plus the formaldehyde burnt, section 5.3) | 6.9006 | 220.81 |
 | In | process water for the PCl3 hydrolysis | 22.6417 | 407.89 |
-| | **total in** | | **3249.38** |
+| | **total in** | | **3249.45** |
 | Out | **technical glyphosate acid, 950 g/kg** (950.00 kg of acid + 50.00 kg of moisture) | — | **1000.00** |
 | Out | hydrogen from the dehydrogenation | 27.4445 | 55.33 |
-| Out | sodium chloride in the mother liquor | 13.7222 | 801.93 |
-| Out | carbon dioxide, oxidation vent | 9.2250 | 405.98 |
-| Out | surplus hydrogen chloride (825.47 liberated less 500.29 consumed on the disodium IDA) | 8.9195 | 325.19 |
+| Out | sodium chloride in the mother liquor (all of the sodium charged: 13.7222 kmol carried by the disodium IDA, 0.7223 kmol from the caustic left surplus by the DEA that does not convert) | 14.4445 | 844.18 |
+| Out | carbon dioxide, oxidation vent | 9.2251 | 405.99 |
+| Out | surplus hydrogen chloride (825.54 liberated, less 500.33 consumed on the disodium IDA and 26.33 neutralising the surplus caustic) | 8.1972 | 298.88 |
 | Out | formaldehyde in the liquor, from the oxidation | 1.0428 | 31.31 |
 | Out | formic acid in the liquor | 0.9699 | 44.64 |
 | Out | PMIDA not converted to glyphosate, carried as PMIDA (8.6 % of the charge; it leaves as residual PMIDA and as by-products, among which the measured NMG and AMPA are 3.40 and 0.16 kg/t TC) | — | 120.07 |
@@ -371,15 +375,23 @@ is **excluded**; the only water in is what the PCl3 hydrolysis consumes.
 | Out | formaldehyde unreacted in the phosphonomethylation (the 1.2 excess) | 2.0858 | 62.63 |
 | Out | IDA not phosphonomethylated, as IDA | 0.7136 | 94.98 |
 | Out | DEA not converted to IDA, as DEA | 0.3611 | 37.97 |
-| Out | free reaction water (after the 50.00 kg retained in the product) | 6.9782 | 125.71 |
-| Out | other by-products and unaccounted mass in the liquor (**by difference**, 0.9 % of the throughput) | — | 28.89 |
-| | **total out** | | **3249.38** |
+| Out | free reaction water, including the 0.7223 kmol from neutralising the surplus caustic (after the 50.00 kg retained in the product) | 7.7005 | 138.73 |
+| | **total out** | | **3249.45** |
 
-The by-difference line is the honest residue: the lumped loss streams are written as the species
-charged, so the elements that those losses actually carried into other by-products (the hydrogen of
-the DEA that went to sodium glycinate, the oxygen taken up by the by-products of the oxidation)
-land there. At 29 kg per 3249 kg through the boundary it is small enough to show the balance is
-arithmetically sound and large enough to be declared rather than hidden. The PMIDA charged to the
+**There is no by-difference line, because the sodium is now accounted.** The caustic is charged at
+2 mol per mol of diethanolamine, but only the 95 % of the DEA that reaches iminodiacetic acid
+carries its two sodium atoms into the disodium salt and so into the chloride at acidification. The
+other 0.7223 kmol/t TC of sodium — 28.89 kg as NaOH — stays as free caustic in the hydrolysate and
+is neutralised at the acidification by part of the surplus hydrochloric acid: 26.33 kg of HCl,
+giving 42.21 kg more sodium chloride and 13.01 kg more water. That is exactly the 28.89 kg an
+earlier version of this table left as an unidentified residue. With it written out, carbon,
+hydrogen, nitrogen, oxygen, sodium, chlorine and phosphorus each balance, and the lumped loss
+streams are still written as the species charged (unconverted DEA as DEA, unphosphonomethylated IDA
+as IDA, unoxidised PMIDA as PMIDA), so the real by-products they stand for — sodium glycinate from
+the dehydrogenation, NMG and AMPA from the oxidation — are named by the species they came from
+rather than hidden in a residue; what is not known is how those lumps are distributed among them.
+Every figure is rounded to 10 g, so a printed column can sum a few hundredths of a kilogram away
+from its total. The PMIDA charged to the
 oxidation is **1396.17 kg/t TC** (6.1476 kmol), the iminodiacetic acid **913.24 kg** as IDA
 (1214.88 kg as the disodium salt) and the phosphorous acid formed **618.84 kg**.
 
@@ -388,12 +400,13 @@ reactor contents at the end of the PCl3 addition — 66.9 g of IDA hydrochloride
 6.86 g of HCl, 84.55 g of water and 38.17 g of phosphorous acid — and isolates 78.21 g of dry
 solids at 99.75 % assay [8, Ex. 1, col. 5 ll. 13-30], which is **0.743 kg of NaCl per kg of PMIDA**
 (*calculated*) and hence **1037 kg of NaCl per tonne of technical acid** at the PMIDA charge above,
-against the 802 kg of the stoichiometric sodium. The difference, 29 %, is the free caustic in the
-hydrolysate (4.37 wt% NaOH beside 37.96 wt% disodium IDA in that example [8, col. 5 ll. 6-8]) and
-the excess hydrochloric acid the process keeps to suppress N-methyl-IDA. **The salt load is
-therefore 0.80 to 1.04 t per tonne of technical acid**, and which end depends on the hydrolysate
+against the 844 kg of all the sodium charged above. The difference, 23 %, is free caustic in the
+hydrolysate *beyond* the 2 mol per mol of DEA charged here (4.37 wt% NaOH beside 37.96 wt% disodium
+IDA in that example [8, col. 5 ll. 6-8]) and the excess hydrochloric acid the process keeps to
+suppress N-methyl-IDA, both of which leave as salt. **The salt load is
+therefore 0.84 to 1.04 t per tonne of technical acid**, and which end depends on the hydrolysate
 specification, which is a purchase or an upstream design decision, not a stoichiometric one. The
-balance above takes the lower end; the upper end adds 235 kg/t TC of sodium chloride and the
+balance above takes the lower end; the upper end adds 193 kg/t TC of sodium chloride and the
 caustic and hydrochloric acid that go with it.
 
 **Energy is OPEN.** No open source we read gives a steam, power, cooling or refrigeration figure
@@ -469,7 +482,7 @@ aqueous effluent.
    of the 140 g reaction mass is 5.6 and 5.4 % of the 11.48 g charged, which does not sit with the
    footnote defining the end point as at least 98 % of the PMIDA consumed; the yield used here
    rests on the glyphosate concentration, not on the residual.
-3. **O-3 The hydrolysate specification.** Free caustic and excess HCl set the salt load between 802
+3. **O-3 The hydrolysate specification.** Free caustic and excess HCl set the salt load between 844
    and 1037 kg/t TC (section 5.4). A purchase specification or an integrated design decision is needed
    before either figure can be called the plant's.
 4. **O-4 Phosphorus trichloride.** No library process sells it, and the brief assumes it is made on
