@@ -45,8 +45,11 @@ interesterification reactor was seen in a search summary but not read, so it is 
 ## Functional unit and boundary
 
 The functional unit is **1 t of dry immobilisate at 8.2 wt% water**, the pH 6.0 row of (2, Example 1),
-leaving the sieving and packing station. At the offered load of that example this tonne carries
-**16,100–17,500 LU/g** (*calculated* below), inside the range of (2).
+leaving the sieving and packing station. That example offers **about 21,900 LU per gram of dry
+carrier** (*calculated*: 186,000 LU / 8.5 g), inside the 5,000–50,000 LU/g of dry carrier of
+(2, col. 2). The activity retained is a separate figure on a different basis: an estimated
+**16,100–17,500 LU per gram of finished product** (*calculated* below, under an **ASSUMED** lossless
+wash and drying).
 
 | | Contents |
 | --- | --- |
@@ -107,7 +110,10 @@ retained salt — sits inside that 28.9 kg. Hence, whatever the composition of t
   (*calculated*).
 - Taking the activity that left the liquor as the activity in the product (**ASSUMED**: no loss in
   washing and drying), the tonne carries 1.946 × 10¹⁰ LU × 0.83–0.90 = **1.62–1.75 × 10¹⁰ LU, or
-  16,100–17,500 LU/g of product** (*calculated*), inside the 5,000–50,000 LU/g interval of (2, col. 2).
+  16,100–17,500 LU/g of finished product** (*calculated*). This is not the quantity to compare with the
+  5,000–50,000 LU/g interval of (2, col. 2), which is activity *offered* per gram of *dry carrier*; on
+  that basis the example stands at 186,000 / 8.5 ≈ **21,900 LU/g of dry carrier** (*calculated*),
+  inside the interval.
 - Dividing the two gives a *lower* bound on the specific activity of the bound enzyme of
   **≥ 560–610 LU per mg of protein** (*calculated*), and, since the powder assays 93,000 LU/g, an
   *upper* bound on its protein content of **≤ 15–17 wt%** (*calculated*: 28.9 / (209 × 0.83…0.90)).
@@ -118,7 +124,7 @@ activity, not protein).
 
 | Case | *p*, protein in the powder | Protein offered, kg/t | Protein that would bind, kg/t | Against the measured 28.9 kg/t gain | Protein loading efficiency, bound/offered |
 | --- | ---: | ---: | ---: | --- | ---: |
-| **A** — all of the dry-matter gain is enzyme protein (**ASSUMED**) | 15–17 % (*calculated* bound) | 33–35 | 28.9 | closes by construction | 83–90 % |
+| **A** — all of the dry-matter gain is enzyme protein (**ASSUMED**) | 15–17 % (*calculated* bound) | 32.1–34.8 (*calculated*: 28.9/0.90 to 28.9/0.83) | 28.9 | closes by construction | 83–90 % |
 | **B** — a half-protein powder (**ASSUMED** 50 wt%) | 50 % | 105 | 87–94 | 58–65 kg/t too much | 28 % |
 | **C** — a pure protein powder (**ASSUMED** 100 wt%) | 100 % | 209 | 174–188 | 145–159 kg/t too much | 14 % |
 
@@ -140,16 +146,18 @@ efficiency.
 **What this means for a model.** Take case A as the working estimate — it closes on measured mass and
 the patent's own account of a crude feed supports it — i.e. **29 kg of enzyme protein per tonne of
 product (2.9 wt% of the product, 3.3 kg per 100 kg of dry carrier), at a protein loading efficiency of
-83–90 %**, with 4–6 kg/t of protein lost to the liquor and a powder that is 83–85 wt% non-protein
+83–90 %**, with 3.2–5.9 kg/t of protein lost to the liquor and a powder that is 83–85 wt% non-protein
 (**ASSUMED**, bounded as *calculated* above). The purchased-powder demand is 209 kg/t in every case,
 because the recipe fixes it; what the cases change is the protein throughput and the protein in the
 effluent. Carry cases B and C as the downside: the protein leaving in the liquor and wash water rises
-from 4–6 kg/t in case A to at least 76 kg/t in case B and at least 180 kg/t in case C (*calculated*:
-protein offered minus the 28.9 kg/t that the product's mass can hold), which changes the organic load
-on the effluent by more than an order of magnitude. A protein assay on the powder, on the filtrate, on
-the wash water and on the finished product settles it; that measurement is **OPEN** and is open point
-1 below. No value
-in this subsection comes from outside (1), (2) and (4).
+from 3.2–5.9 kg/t in case A to at least 76 kg/t in case B and about 180 kg/t in case C (*calculated*:
+protein offered minus the 28.9 kg/t that the product's mass can hold). That comparison covers
+**protein discharge only**. The powder-derived solids in the effluent are about 180 kg/t in every case,
+because the mass balance fixes them; the cases differ in how much of those solids is protein. The
+organic fraction of the non-protein remainder is unknown, so the **total organic load of the effluent,
+and how it differs between the cases, is OPEN**. A protein assay on the powder, on the filtrate, on the
+wash water and on the finished product settles the protein split; that measurement is **OPEN** and is
+open point 1 below. No value in this subsection comes from outside (1), (2) and (4).
 
 For comparison, (1, Example 1 table, col. 3–4, Mucor row) immobilises 2.6 g of a 112 LU/mg lipase
 preparation on 8.5 g of dry Lewatit E 2001/85 at pH 6.1 for 21 h, removes 99 % of the offered activity
@@ -210,10 +218,10 @@ Electricity for the contactor, filter, dryer and sieve is **OPEN**.
    the protein content of the purchased freeze-dried powder (bounded here at **≤ 15–17 wt%**,
    *calculated*), the protein in the filtrate and in the wash water separately, and a matched activity
    assay before and after drying. That decides between case A (a crude, low-protein powder, 29 kg of
-   bound protein per tonne, 4–6 kg/t of protein to effluent) and cases B and C (a protein-rich powder
-   most of which is washed out, 76–180 kg/t of protein to effluent), which is the difference between a
-   small and a dominant organic load on the liquor of open point 5. Also **OPEN**: an upstream model
-   for the lipase itself, since neither #969 nor #971 makes it.
+   bound protein per tonne, 3.2–5.9 kg/t of protein to effluent) and cases B and C (a protein-rich powder
+   most of which is washed out, at least 76 and about 180 kg/t of protein to effluent). It settles the protein
+   discharge, not the total organic load, which also needs the organic fraction of the non-protein
+   solids (open point 5). Also **OPEN**: an upstream model for the lipase itself, since neither #969 nor #971 makes it.
 2. **An industrial recipe** — contactor size and mode, wash ratio, filter type, drying method and
    cycle. Every quantity above is a laboratory example scaled linearly, which is a screening device,
    not evidence of plant behaviour.
@@ -223,8 +231,10 @@ Electricity for the contactor, filter, dryer and sieve is **OPEN**.
 4. **Capacity and lifetime in service** — plant output per year, and decay data richer than a single
    half-life, so that the constant-conversion flow policy and the staggered bed replacement described
    in the issue's scope note can be modelled.
-5. **Utilities and effluent** — electricity, the dryer's heat source, and the organic load and salts of
-   the roughly 10 t of liquor and wash water per tonne of product.
+5. **Utilities and effluent** — electricity, the dryer's heat source, and the total organic load and
+   salts of the roughly 10 t of liquor and wash water per tonne of product. That stream carries about
+   180 kg/t of powder-derived solids in all three protein cases; the split of the non-protein part
+   between organic matter and salts is unknown.
 6. **Carrier supply** — whether a macroporous acrylic bead can be sourced or modelled at all in this
    library.
 7. **Hazards. Not assessed.** Points to resolve before any design: enzyme protein is a respiratory
