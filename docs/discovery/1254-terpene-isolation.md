@@ -20,7 +20,9 @@ No optical grade is specified.
 
 Foshan Sanshui Jingze reports annual production of 6,000 tons of α-pinene
 and 3,000 tons of β-pinene [B]. Separately, Acros identifies a nominal
-98% (−)-α-pinene grade obtained by fractionating pine-resin turpentine [C].
+98% (1S)-(−)-α-pinene grade obtained by fractionating pine-resin turpentine [C].
+The gas chromatography (GC) specification is at least 97.5%, and the lot
+tested at 99.2% [C]. Neither figure establishes the assumed 98 wt% assay.
 These establish scale and route independently. Deployment of the exact
 species, operating conditions and mass assay together remains **OPEN**.
 
@@ -103,20 +105,24 @@ Repository briefs linked above supply the interface assumptions.
 
 - [A — FAO, Gum naval stores](https://www.fao.org/4/v6460e/v6460e.pdf),
   specifications appendix, paragraph after Table 7 discussing chemical buyers and slash pine. Read for approximate composition.
-- [B — Jingze company profile](https://www.jingze-chem.com/en/index-about_detail_4.html),
+- [B — Jingze company profile](http://www.jingze-chem.com/en/index-about_detail_4.html),
   annual production paragraph. Producer disclosure, units retained as reported.
-- [C — Acros certificate](https://assets.thermofisher.com/api/ecertificate/7f140aa5-df63-46e7-912b-567bd53d99b0),
-  p. 1, product designation and origin entry. Grade and fractionation precedent only.
+- [C — Acros certificate](https://assets.fishersci.com/api/ecertificate/76cdcf5e-f287-41c3-9539-d343aaf94e23),
+  catalogue 13127, lot A0473789, p. 1. See the product description, BSE/TSE
+  entry for the fractionation route and GC row for the specification and result.
 
 ## Tier 1 gaps and next step
 
 **OPEN** — obtain a matched feed and cut assay, vacuum equilibrium data,
 reflux and temperature history, measured recoveries, throughput, utilities,
 cleaning flows, waste destination and co-product prices. Verify VOC losses
-at vacuum exhaust and transfers, including capture efficiency. Safety and
-environmental evidence remains **OPEN** for peroxide formation during storage
-and concentration in the heel, flammability and ignition controls, and aquatic
-hazard of each cut and contaminated drainage.
+at vacuum exhaust and transfers, including capture efficiency.
+
+[NOAA CAMEO](https://cameochemicals.noaa.gov/report?key=CH1343) reports a
+91 °F flash point for α-pinene. The [α-pinene autoxidation study](https://pubmed.ncbi.nlm.nih.gov/19817425/)
+supports screening for peroxides during storage and in the concentrated heel.
+Peroxide levels, cut-specific flash points, ignition controls and aquatic
+hazards of each cut and contaminated drainage remain **OPEN**.
 
 **Next step** — reconcile one documented slash-pine fractionation batch
 against the stream table using measured weights and calibrated α and β
