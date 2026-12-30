@@ -43,8 +43,8 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   the product.
 - **The patent record gives a kilogram-scale balance that does not close against the weighed residue.** US 5,028,731
   Example 2 charges 1.505 mol of acid chloride and 1.462 mol of cyanohydrin and isolates 631.1 g of residue
-  assaying 92.4% cypermethrin [5, 4:11–37]; the patent's Table of Experiments repeats it at **3.5 mol,
-  1,494.4 g of residue** [5, Table of Experiments, printed cols 5–6, run 11]. Two separate numbers must not be
+  assaying 92.4% cypermethrin [5, 4:11–37]; the patent's TABLE I repeats it at **3.5 mol,
+  1,494.4 g of residue** [5, Table I, printed cols 5–6, run 11]. Two separate numbers must not be
   confused. The first is arithmetic only: once the 64.4 kg/t gap between charge and product is *assigned* to the
   unreacted excess of the two reactants — an **ASSUMED** allocation, since the example reports no by-product and
   no recovery of either reagent — the input and output columns agree to **0.1 kg/t**, which is rounding. The
@@ -52,7 +52,7 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   exceeds the **weighed** isolated residue of 1,082.3 kg/t by **24.6 kg/t (2.2%)**, and that discrepancy is
   **unexplained** ([the patent case](#the-patent-case-us-5028731-example-2)).
 - **Energy is a complete blank.** No open source read here gives steam, power or cooling for any cypermethrin
-  unit. The plant filings give only site-wide boilers shared across a dozen products [2, PDF pp. 24–25]. The
+  unit. The plant filings give only site-wide boilers shared across a dozen products [2, PDF p. 24]. The
   distillation of **1.77 to 3.0 t of hexane per tonne of product** [2, 3] is the duty that matters and it is
   **OPEN**.
 - **The hazard that governs the design is cyanide, not the product.** The route dissolves sodium cyanide in
@@ -216,7 +216,7 @@ state this library should model.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Product | Cypermethrin, technical material (TC), C22H19Cl2NO3, relative molecular mass 416.3, CAS 52315-07-8, CIPAC 332 | [1, pp. 6–7] |
+| Product | Cypermethrin, technical material (TC), C22H19Cl2NO3, relative molecular mass 416.3, CAS 52315-07-8, CIPAC 332 | [1, pp. 6–7 and, for the CAS number, p. 14] |
 | Description as sold | A yellow to brown viscous liquid, free of visible foreign matter and of added modifying agents; drummed as it comes off the stripper | [1, p. 7, clause 1]; [2, PDF p. 35] for drumming |
 | Active content | Declared, **not less than 930 g/kg**; the average measured content may not fall below the declared minimum | [1, p. 7, clause 2.2] |
 | Isomer ratio | The **cis**-isomer content is declared and must lie **between 40% and 60%** of the total cypermethrin | [1, p. 7, clause 2.3] |
@@ -247,7 +247,7 @@ a contained-active basis throughout and says so.
 
 | Inside | Purchased at the fence | Outside |
 | --- | --- | --- |
-| Cyanohydrin formation and esterification in one pot; phase separation; detoxification of the cyanide-bearing aqueous layer; soda-ash and water washes; hexane stripping under vacuum; hexane recovery and recycle; drumming | 3-phenoxybenzaldehyde (MPBAD); DV acid chloride (CMAC); sodium cyanide; n-hexane make-up; phase-transfer catalyst; hydrogen peroxide or sodium hypochlorite; sodium bicarbonate or soda ash; process water | Manufacture of the DV acid and its chloride; manufacture of 3-phenoxybenzaldehyde; manufacture of sodium cyanide, hexane and the oxidant; isomer enrichment to alpha-cypermethrin; **formulation and packing of the finished insecticide**; effluent treatment (ETP, stripper, MEE) and residue incineration; utility generation |
+| Cyanohydrin formation and esterification in one pot; phase separation; detoxification of the cyanide-bearing aqueous layer; alkali and water washes (sodium bicarbonate at [2], soda ash at [3]); hexane stripping under vacuum; hexane recovery and recycle; drumming | 3-phenoxybenzaldehyde (MPBAD); DV acid chloride (CMAC); sodium cyanide; n-hexane make-up; phase-transfer catalyst; hydrogen peroxide or sodium hypochlorite; sodium bicarbonate or soda ash; process water | Manufacture of the DV acid and its chloride; manufacture of 3-phenoxybenzaldehyde; manufacture of sodium cyanide, hexane and the oxidant; isomer enrichment to alpha-cypermethrin; **formulation and packing of the finished insecticide**; effluent treatment (ETP, stripper, MEE) and residue incineration; utility generation |
 
 Both filings read here buy the two organic feeds rather than make them: the acid chloride and the aldehyde
 appear in the raw-material tables, not in the product tables [2, Annexure-4; 3, §1.3]. The reference boundary is
@@ -259,13 +259,14 @@ chloride plant.
    (purchased)                 (purchased)              (purchased)
         |                           |                        |
         +---------> one-pot reactor, n-hexane + phase-transfer catalyst <---+
-                    (temperature and time per example: OPEN at plant scale)
+                    (20-25 C feed, 3-4 h on a cis-enriched charge [3];
+                     reference-reactor conditions OPEN)
                                     |
                      +--------------+---------------+
                      |                              |
               organic layer                  aqueous layer
                      |                              |
-            soda ash / water washes     cyanide detoxification
+         bicarbonate / water washes     cyanide detoxification
                      |                   (H2O2 [2] or NaOCl [3])
             vacuum hexane strip                     |
                      |                      aqueous waste
@@ -307,16 +308,22 @@ same site scrubs evolved HCl into 390 kg/t of dilute acid [2, PDF p. 38].
 | --- | --- | --- |
 | **A. One pot, aldehyde + cyanide salt + acid chloride in a hydrocarbon with a surfactant or phase-transfer catalyst** | Both plants [2, 3]. Laboratory: 10 mmol aldehyde, 12 mmol NaCN, 20 mL n-heptane, water, optional catalyst; without catalyst the ester yield runs 49% at 3 h, 94% at 21 h and 99% at 44 h, and with 2 mol% of a non-ionic surfactant 62% at 1 h, 80% at 2 h and 99% at 18 h [6, 7:2–31] | **Reference case.** The only variant with plant balances. |
 | B. One pot in a water-miscible aprotic solvent with aqueous cyanide | NaCN 2.40 g (0.049 mol) in 50 mL of 1:1 water/THF at 15 °C; the aldehyde (7.00 g, 0.035 mol) and acid chloride (10.00 g, 0.042 mol) added together over 30 min; 2 h at 15 °C; three 40 mL dichloromethane extracts, a 2 N NaOH wash and four water washes to pH about 6; **13.9 g, 95.5% yield** [4, 3:52–66]. Envelope: cyanide:aldehyde 1.2–1.6, solvent:water 0.25–6, acyl halide:aldehyde 0.9–1.3, −20 to 60 °C [4, 3:1–19]. Solvent/water composition moves the yield from 7% to 98% [4, Table 1, 4:42–54] | Kept as the **solvent variant**: it is the cleanest small-scale yield in the record, but THF and dichloromethane are not what either plant uses. |
-| C. Two steps through the isolated cyanohydrin, no acid acceptor | Acid chloride solution refluxed in heptanes, cyanohydrin fed in, HCl expelled; 1.5 mol and 3.5 mol examples with weights and assays [5, 4:11–37; Table of Experiments, printed cols 5–6] | **The patent balance below.** Reaches kilogram scale, but needs a cyanohydrin plant and a vent for 87.6 kg/t of HCl (*calculated*). |
+| C. Two steps through the isolated cyanohydrin, no acid acceptor | Acid chloride solution refluxed in heptanes, cyanohydrin fed in, HCl expelled; 1.5 mol and 3.5 mol examples with weights and assays [5, 4:11–37; Table I, printed cols 5–6] | **The patent balance below.** Reaches kilogram scale, but needs a cyanohydrin plant and a vent for 87.6 kg/t of HCl (*calculated*). |
 | D. Esterification of 3-phenoxybenzyl **alcohol** (permethrin) | Same acid chloride, no cyanide; closed plant balance at 6,485 kg/MT, with evolved HCl scrubbed to 390 kg/t of dilute acid [2, PDF p. 38] | **Adjacent product**, see the [candidate table](#which-active-ingredient-out-of-the-class). |
 | E. Epimerisation to alpha-cypermethrin | High-cis cypermethrin plus triethylamine at 28 °C, filtration, acidification with dilute sulfuric acid in hexane, recrystallisation at 10 °C [3, PDF p. 166] | Variant, not modelled here. |
 | F. The route to the DV acid and its chloride | Ring-closure chemistry with charges and yields is published [15, cols 5–8], and one plant lists thionyl chloride for an acid chloride step [3, §1.3] | **Outside the boundary**; recorded so a later brief can pick it up. |
 
 ## Reported operation
 
-No plant temperature, time or pressure for a cypermethrin reactor was found in an open source: both filings
-describe the sequence without conditions [2, PDF p. 35; 3, PDF p. 165], so **plant conditions are OPEN**. What
-follows is laboratory operation with its printed locators.
+**Two plant conditions are sourced; the rest are OPEN.** Neither filing gives conditions in its
+cypermethrin description [2, PDF p. 35; 3, PDF p. 165], but the second one does give them for the **same
+condensation** — acid chloride, 3-phenoxybenzaldehyde and sodium cyanide solution in hexane with the catalyst,
+charged cold — where it describes Step 1 of the alpha-cypermethrin line: **feeding at 20–25 °C** and the
+**reaction carried out in 3 to 4 h** [3, PDF p. 166, Step 1]. That run is charged with the **cis-enriched**
+acid chloride, so it is the condition of the isomer variant rather than of the reference reactor, and it is
+read here as an indication of the window the reference route is operated in, not as a measurement of it.
+**Pressure, hold profile, cooling duty and the reference reactor's own temperature and time remain OPEN.**
+The rest of this table is laboratory operation with its printed locators.
 
 | Quantity | Observation | Locator |
 | --- | --- | --- |
@@ -324,24 +331,26 @@ follows is laboratory operation with its printed locators.
 | Temperature (envelope) | −20 to 60 °C, preferably about 40–50 °C | [4, 3:15–17] |
 | Reference small-scale run | 15 °C, 30 min addition, 2 h hold, 95.5% isolated | [4, 3:52–66] |
 | Solvent effect | Water alone 7% (0 °C) and 12% (30 °C); 1:1 water/THF 98% at 0 °C and 92% at 30 °C; 5:1 THF/water 92%; near-dry THF 3–5% | [4, Table 1, 4:42–54] |
-| Hydrocarbon one-pot run | 10 mmol aldehyde, 12 mmol NaCN, 20 mL n-heptane, 1.0 mL water, 10.0–10.2 mmol acid chloride; the cyanide dissolved completely | [6, 7:7–17] |
+| Hydrocarbon one-pot run | 10 mmol aldehyde, 12 mmol NaCN, 20 mL n-heptane, with the water, the catalyst and the acid chloride stated only in the table; the cyanide dissolved completely [6, 7:7–17]. The table gives **1.0 mL of water and 10.0–10.2 mmol of acid chloride** for the two runs [6, Table I, 7:18–31] | [6, 7:7–17; Table I, 7:18–31] |
 | Catalyst effect | No catalyst: 49% / 94% / 99% at 3 / 21 / 44 h. With 2 mol% non-ionic surfactant: 62% / 80% / 99% at 1 / 2 / 18 h | [6, Table I, 7:18–31] |
 | Two-step reflux run (1.5 mol) | 733.2 g of a 46.7% acid chloride solution (1.505 mol) + 175 mL mixed heptanes under nitrogen, heated to reflux; 354.1 g (1.462 mol) of 93% cyanohydrin added over 104 min; 1 h further reflux; quench with 375 mL of 10% sodium carbonate, 30 min; 375 mL water wash; solvent stripped under reduced pressure | [5, 4:11–27] |
 | Its result | Residue 631.1 g, 92.4% cypermethrin by LC, cis/trans 53.2/46.8, **yield 95.8%** on the cyanohydrin | [5, 4:27–37] |
-| Largest open example | 3.534 mol acid chloride, 3.506 mol cyanohydrin, heptanes 820 mL, **1,494.4 g** residue at 92.8%, **95.0%** yield, cis/trans 52.1/47.9. Its **temperature (a 95–97 °C entry) and its addition and hold times are OPEN** here: see the note below | [5, Table of Experiments, printed cols 5–6, run 11] |
-| Reaction end point | Completion is followed by the cessation of hydrogen chloride evolution; solvent chosen to reflux at about 75 to 115 °C | [5, 3:20–30] |
-| Work-up at plant scale | Layers separated; organic washed with soda ash solution and water to remove acidity; hexane distilled under vacuum; product drummed | [2, PDF p. 35] |
+| Largest open example | 3.534 mol acid chloride, 3.506 mol cyanohydrin, heptanes 820 mL, **1,494.4 g** residue at 92.8%, **95.0%** yield, cis/trans 52.1/47.9. Its **temperature (a 95–97 °C entry) and its addition and hold times are OPEN** here: see the note below | [5, Table I, printed cols 5–6, run 11] |
+| Plant feeding temperature and reaction time (cis-enriched charge) | Acid chloride, aldehyde and hexane chilled and fed to a chilled cyanide/water/hexane/catalyst charge; **feeding temperature 20–25 °C**, **reaction carried out in 3 to 4 h**; layers separated, cyanide layer to hypochlorite detoxification, organic washed four times with water, hexane recovered | [3, PDF p. 166, Step 1 of the alpha-cypermethrin description] |
+| Reaction end point | Completion is followed by the cessation of hydrogen chloride evolution; solvent chosen to reflux at about 75 to 115 °C | [5, 3:22–31] |
+| Work-up at plant scale | Layers separated; organic washed with **sodium bicarbonate** solution and water to remove acidity; hexane distilled under vacuum; product drummed | [2, PDF p. 35] |
 | Cyanide destruction | Aqueous layer treated with hydrogen peroxide to decompose cyanide traces [2, PDF p. 35]; the second plant uses 8–10% sodium hypochlorite and states a target below 0.2 ppm [3, PDF p. 165] | [2], [3] |
 
-**Why run 11's conditions are marked OPEN.** The 3.5 mol run is reported only in the patent's unnumbered Table
-of Experiments, which is set across the printed columns 5 and 6 of the grant and — unlike the running text —
-**carries no printed line numbers**, so no column:line locator exists for any entry in it. This brief's rule is
+**Why run 11's conditions are marked OPEN.** The 3.5 mol run is reported only in the patent's **TABLE I**,
+which is set across the printed columns 5 and 6 of the grant and — unlike the running text —
+**carries no printed line numbers** (the phrase "Table of Experiments" appears in the grant only as the heading
+of the footnote block under it), so no column:line locator exists for any entry in it. This brief's rule is
 that a temperature or a time without a printed locator is **OPEN** rather than quoted, so the **95–97 °C** entry
 and the **139 min / 44 min** addition and hold times of that run are **not used** anywhere in this brief, and no
 design may be built on them. Masses, assays and yields from the same table are kept, cited to the table and its
 printed columns, because they are checkable against the worked Example 2 and against each other. The
 temperature statements this brief does rely on carry locators: reflux in a solvent boiling **about 75 to
-115 °C**, with the reaction followed by cessation of HCl evolution [5, 3:20–30], and the explicit statement
+115 °C**, with the reaction followed by cessation of HCl evolution [5, 3:22–31], and the explicit statement
 that temperature is the only variable that appears at all critical [5, 3:18–24].
 
 ## Material balance per tonne of technical cypermethrin
@@ -478,7 +487,7 @@ Other per-tonne figures from the same example (*calculated*): acid chloride **so
 mixed heptanes 300.1 L; 10% sodium carbonate quench 643.1 L, i.e. about 64.3 kg of Na2CO3 if the solution is
 10 wt% (**ASSUMED**); water wash 643.1 L. **The quench cannot be the main sink for the acid**: neutralising
 87.6 kg of HCl needs 127.3 kg of Na2CO3 (*calculated*), twice what the quench carries, which is consistent with
-the patent's own statement that the reaction is followed by HCl evolution at reflux [5, 3:20–30]. A plant on
+the patent's own statement that the reaction is followed by HCl evolution at reflux [5, 3:22–31]. A plant on
 this variant therefore needs a scrubbed vent for the order of **87.6 kg of HCl per tonne**; the one-pot
 reference route has none.
 
@@ -499,7 +508,7 @@ reference route has none.
 | Aqueous effluent | **952 kg high-TDS + 3,050 kg to ETP** | **2,580 kg to ETP** | [2] routes high-TDS liquor through a stripper and a four-stage MEE with ATFD, the salt to a common TSDF, and the low-TDS stream through an on-site ETP to a GIDC drain [2, PDF pp. 19–21] — a site scheme, not a cypermethrin unit |
 | Organic residue | 46 kg | — | **Composition OPEN**: [2] names the line and gives no analysis. Disposal route for site process residue is TSDF or common incineration [2, Annexure-6] |
 | Vent / process gas | **none assigned** | not stated | The one-pot route evolves no HCl; the site's scrubbers are shared and plant-wise, not product-wise [2, PDF pp. 24–25] |
-| Steam, power, cooling | **OPEN** | **OPEN** | No per-tonne energy figure for cypermethrin was found in any open source. [2] lists only site boilers of 5, 15, 20 and 30 TPH serving about a dozen products |
+| Steam, power, cooling | **OPEN** | **OPEN** | No per-tonne energy figure for cypermethrin was found in any open source. [2, PDF p. 24] lists only site boilers of 5, 15, 20 and 30 TPH serving about a dozen products |
 
 **The hexane make-up is 158 kg/t on the sources, and the 46 kg/t residue may not be added to it.** The filing
 charges 1,770 kg of hexane and returns 1,566 kg of it, which leaves 204 kg/t unaccounted for as solvent; the
@@ -619,12 +628,15 @@ charges and yields [15] if one is wanted.
    and the 930 g/kg functional unit — taking every reagent excess, the peroxide duty and the cyanate load with
    it. Until a batch assay is sourced, a model must carry the assay as an explicit parameter and report results
    as a range, not pick one end of it.
-3. **Fix the reaction conditions.** The plant filings give no temperature, time, pressure or hold for the
-   one-pot reactor. A design built on the laboratory envelope of [4, 3:15–17] (−20 to 60 °C, preferably 40–50)
-   and the 2 h hold of [4, 3:52–66] would be using small-scale numbers at plant scale, and must say so. The
-   temperatures and times printed in the Table of Experiments of [5] are **OPEN** here for want of a printed
+3. **Fix the reaction conditions.** The only plant conditions in the open record are the **20–25 °C feed and
+   3–4 h reaction** that [3, PDF p. 166, Step 1] prints for the cis-enriched charge of its alpha-cypermethrin
+   line; neither filing gives a temperature, time, pressure or hold for the cypermethrin reactor itself. A
+   design that carries those two numbers across to the reference route is making an inference and must say so,
+   and the laboratory envelope of [4, 3:15–17] (−20 to 60 °C, preferably 40–50) with the 2 h hold of
+   [4, 3:52–66] is small-scale data used at plant scale. The
+   temperatures and times printed in TABLE I of [5] are **OPEN** here for want of a printed
    locator and may not be used; the usable condition from that patent is the 75–115 °C reflux window with the
-   HCl end point [5, 3:20–30], and it belongs to variant C, not to the reference route.
+   HCl end point [5, 3:22–31], and it belongs to variant C, not to the reference route.
 4. **Decide which hexane number is right.** The two filings print **158 kg/t** of distillation loss [2] against
    **100 kg/t** of solvent loss [3], on 1,770 and 3,000 kg of circulating hexane, and neither explains the
    difference. The reference filing additionally leaves **46 kg/t** of hexane unaccounted for between its charge
@@ -651,8 +663,10 @@ charges and yields [15] if one is wanted.
   itself was read [18], not the consolidated version of Regulation (EU) No 540/2011, so a later amendment to
   Part E entry 14 would not have been seen (**OPEN**). The 31 January 2029 expiry is also inside the plausible
   life of a design, and a renewal decision is a person's risk to weigh.
-- **What are the plant reaction conditions?** **OPEN.** Neither filing gives one temperature or time for the
-  cypermethrin reactor [2, 3].
+- **What are the plant reaction conditions for the reference route?** **Partly OPEN.** [3, PDF p. 166,
+  Step 1] gives 20–25 °C feeding and a 3–4 h reaction for the same condensation on a **cis-enriched** charge,
+  and nothing else: no filing states a temperature, a time, a pressure or a hold for the cypermethrin reactor
+  itself [2, 3].
 - **What is in the two aqueous streams and in the 46 kg/t residue?** **OPEN.** No analysis was found, so the
   excess reagents — 93.6 kg/t if the tonne is pure active, 173.5 kg/t at the 930 g/kg functional unit — cannot
   be split between unreacted feed, hydrolysed acid, the des-cyano ester and tars.
@@ -664,7 +678,7 @@ charges and yields [15] if one is wanted.
 - **Does the reference route meet the hexane clauses (5 g/kg in the EU [18], 6 g/kg at WHO [1]), and at what
   stripping duty?** **OPEN**: no source read here reports residual solvent in a stripped technical material.
 - **What cis:trans ratio does the reference route deliver?** The patent runs give 51–53% cis from a cis/trans
-  acid chloride [5, Table of Experiments, printed cols 5–6], inside the 40–60% band of [1], but neither plant filing states the ratio of its
+  acid chloride [5, Table I, printed cols 5–6], inside the 40–60% band of [1], but neither plant filing states the ratio of its
   product or of its purchased acid chloride (**OPEN**).
 - **Is the Dhanuka or the Heranba figure a built plant, a permitted one or only a proposal?** Both documents are
   applications to an environmental authority stating **proposed** capacity; no granted clearance, consent or
@@ -686,12 +700,12 @@ charges and yields [15] if one is wanted.
 
 | Key | Source | What was taken | Access and reuse |
 | --- | --- | --- | --- |
-| [1] | WHO, *Specifications for public health pesticides: Cypermethrin*, **WHO Specification 332/TC (December 2024)**, WHO Prequalification Unit — Vector Control Product Assessment Team, [PDF](https://extranet.who.int/prequal/sites/default/files/doc_parts/WHOVC-SP_Cypermethrin_2024.pdf) | Description, declared minimum content 930 g/kg, cis-isomer band 40–60%, the four relevant-impurity limits and Note 1 (doc pp. 7–8); the 5-batch mass balance range and the relevance thresholds discussed in the appraisal; the appraisal's record that the five batches were manufactured during 2020 and 2021 by the named manufacturer, replacing an earlier 2011 set, and the recommendation to withdraw the 1995 old-procedure specifications (doc p. 10); the statement that the manufacturing process and impurity limits are confidential | Published WHO specification, read as the PDF WHO publishes. Values restated in our own form with clause locators; no table or figure reproduced. |
-| [2] | M/s **Dhanuka Agritech Limited**, Plot No. D-3/1/A, Dahej-III, Tal. Vagra, Dist. Bharuch — *Additional Documents for Proposed Project for manufacturing of Technical grade pesticide*, filed on the MoEFCC/Parivesh environmental clearance portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/EC/17092021v0xrw130ms329971759ADD.pdf) | Annexure-1 product capacities (cypermethrin 300.00 TPM / 3,600.00 TPA; permethrin 100/1,200; alpha-cypermethrin 50/600), Annexure-4 raw-material quantities in TPM, Annexure-8 process description and the closed material balance in kg/MT for cypermethrin (PDF pp. 35–36) and permethrin (PDF p. 38), the site water and effluent scheme (PDF pp. 19–21), hazardous-waste routes (Annexure-6) and the site stack/boiler tables (PDF pp. 24–25) | Public filing on an Indian government portal, downloaded and read as text (the host serves an incomplete TLS chain). Facts and numbers used in our own form with page locators; no table, figure or passage reproduced. Capacity figures are the **proposed** capacities of the application; no granted clearance was read, so they are neither permitted capacity nor measured output. |
-| [3] | M/s **Heranba Industries Limited (Unit VI)**, Plot T-108/T-109, GIDC Saykha, Tal. Vagra, Dist. Bharuch — *Pre-Feasibility Report, Proposed Project for Pesticide*, filed on the same portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/tor/03_jun_2022_12175179014921353pfr.pdf) | §1.3 raw-material consumption in MT per MT of product for cypermethrin, alpha-cypermethrin and deltamethrin (PDF pp. 25–26); Annexure-3 process description, stoichiometry and the closed mass balance per 1,000 kg of cypermethrin (PDF pp. 165–166); the alpha-cypermethrin epimerisation description (PDF p. 166); the product-wise solvent consumption and recovery table (PDF p. 130) | As above. Note the document's own inconsistency: the solvent-recovery table is on a 1,000 MT/month basis while §1.3 computes on 500 MT/month, so only the ratios and the recovery percentages are used here. |
+| [1] | WHO, *Specifications for public health pesticides: Cypermethrin*, **WHO Specification 332/TC (December 2024)**, WHO Prequalification Unit — Vector Control Product Assessment Team, [PDF](https://extranet.who.int/prequal/sites/default/files/doc_parts/WHOVC-SP_Cypermethrin_2024.pdf) | Description, declared minimum content 930 g/kg, cis-isomer band 40–60%, the four relevant-impurity limits and Note 1 (doc pp. 7–8); the 5-batch mass balance range and the relevance thresholds discussed in the appraisal; the appraisal's record that the five batches were manufactured during 2020 and 2021 by the named manufacturer, replacing an earlier 2011 set, and the recommendation to withdraw the 1995 old-procedure specifications (doc p. 10); the statement that the manufacturing process and impurity limits are confidential. The CAS registry number is taken from the supporting-information identity table on doc p. 14, because the identity table on doc p. 6 prints it with a transposed digit as "523150-07-8" | Published WHO specification, read as the PDF WHO publishes. Values restated in our own form with clause locators; no table or figure reproduced. |
+| [2] | M/s **Dhanuka Agritech Limited**, Plot No. D-3/1/A, Dahej-III, Tal. Vagra, Dist. Bharuch — *Additional Documents for Proposed Project for manufacturing of Technical grade pesticide*, filed on the MoEFCC/Parivesh environmental clearance portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/EC/17092021v0xrw130ms329971759ADD.pdf) | Annexure-1 product capacities (cypermethrin 300.00 TPM / 3,600.00 TPA; permethrin 100/1,200; alpha-cypermethrin 50/600), Annexure-4 raw-material quantities in TPM, Annexure-8 process description and the closed material balance in kg/MT for cypermethrin (PDF pp. 35–36) and permethrin (PDF p. 38), the site water and effluent scheme (PDF pp. 19–21), hazardous-waste routes (Annexure-6), the site boiler and stack table (PDF p. 24) and the process-gas scrubber table (PDF pp. 24–25) | Public filing on an Indian government portal, downloaded and read as text (the host serves an incomplete TLS chain). Facts and numbers used in our own form with page locators; no table, figure or passage reproduced. Capacity figures are the **proposed** capacities of the application; no granted clearance was read, so they are neither permitted capacity nor measured output. |
+| [3] | M/s **Heranba Industries Limited (Unit VI)**, Plot T-108/T-109, GIDC Saykha, Tal. Vagra, Dist. Bharuch — *Pre-Feasibility Report, Proposed Project for Pesticide*, filed on the same portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/tor/03_jun_2022_12175179014921353pfr.pdf) | §1.3 raw-material consumption in MT per MT of product for cypermethrin, alpha-cypermethrin and deltamethrin (PDF pp. 25–26); Annexure-3 process description, stoichiometry and the closed mass balance per 1,000 kg of cypermethrin (PDF pp. 165–166); the alpha-cypermethrin description (PDF p. 166), whose Step 1 states the feeding temperature of 20–25 °C and the 3–4 h reaction time for the condensation on a cis-enriched acid chloride and whose Step 2 describes the epimerisation; the product-wise solvent consumption and recovery table (PDF p. 130) | As above. Note the document's own inconsistency: the solvent-recovery table is on a 1,000 MT/month basis while §1.3 computes on 500 MT/month, so only the ratios and the recovery percentages are used here. |
 | [4] | [US 4,299,776 A](https://patents.google.com/patent/US4299776A/en), "Preparation of esters", **FMC Corporation**, inventor C. E. Hatch III, appl. 162,479 filed 1980-06-24, granted 1981-11-10 | Process envelope (3:1–19), Example 1A(2) charges, conditions, washes and 95.5% isolated yield (3:52–66), and the solvent/temperature yield table (Table 1, 4:42–54) | Public patent document, read from the official facsimile; column and line numbers taken from the printed marginal numbering. Facts and numbers only, in our own form. No patent clearance or freedom to operate is implied or assessed. |
-| [5] | [US 5,028,731 A](https://patents.google.com/patent/US5028731A/en), "Preparation of mixtures of cypermethrin or cyfluthrin isomers enriched in more active species", **FMC Corporation**, inventor M. S. Glenn, appl. 438,657 filed 1989-11-17, granted 1991-07-02 | Reflux window and HCl end point (3:20–30); the statement that temperature is the only near-critical variable (3:18–24); Example 2 charges, times, quench, wash and result (4:11–37); masses, assays and yields from the unnumbered Table of Experiments, printed cols 5–6, including run 11 — that table carries no printed line numbers, so its temperature and time entries are treated as **OPEN** and are not used | As above. |
-| [6] | [US 4,110,361 A](https://patents.google.com/patent/US4110361A/en), "Preparation of esters", **Shell Oil Company**, inventors R. A. Sheldon and J. A. Been, appl. 765,185 filed 1977-02-03, granted 1978-08-29 | Example I: the one-pot hydrocarbon charge (7:7–17) and the catalysed and uncatalysed yield-versus-time results (Table I, 7:18–31) | As above. |
+| [5] | [US 5,028,731 A](https://patents.google.com/patent/US5028731A/en), "Preparation of mixtures of cypermethrin or cyfluthrin isomers enriched in more active species", **FMC Corporation**, inventor M. S. Glenn, appl. 438,657 filed 1989-11-17, granted 1991-07-02 | Reflux window and HCl end point (3:22–31); the statement that temperature is the only near-critical variable (3:18–24); Example 2 charges, times, quench, wash and result (4:11–37); masses, assays and yields from TABLE I, printed across cols 5–6, including run 11 — that table carries no printed line numbers, so its temperature and time entries are treated as **OPEN** and are not used | As above. |
+| [6] | [US 4,110,361 A](https://patents.google.com/patent/US4110361A/en), "Preparation of esters", **Shell Oil Company**, inventors R. A. Sheldon and P. Been, appl. 765,185 filed 1977-02-03, granted 1978-08-29 | Example I: the aldehyde, cyanide and solvent charge and the note that the cyanide dissolved completely (7:7–17); the water and acid-chloride amounts and the catalysed and uncatalysed yield-versus-time results, all of which are printed in the table rather than in the text (Table I, 7:18–31) | As above. |
 | [7] | US EPA, *Reregistration Eligibility Decision for Cypermethrin*, List B, Case No. 2130, 14 June 2006 (equivalent to EPA-HQ-OPP-2005-0293-0036), [PDF](https://archive.epa.gov/pesticides/reregistration/web/pdf/cypermethrin_red.pdf) | Date and case number (PDF pp. 2–3); first registration in 1984 by FMC, the four technical registrants, and the US use figures by sector (PDF pp. 10 and 14) | US federal government work, public domain. Read as the PDF EPA publishes. Use figures are pounds **applied**, not production. |
 | [8] | NIOSH *Pocket Guide to Chemical Hazards*: [Sodium cyanide](https://www.cdc.gov/niosh/npg/npgd0562.html) (143-33-9), [n-Hexane](https://www.cdc.gov/niosh/npg/npgd0322.html) (110-54-3), [Hydrogen cyanide](https://www.cdc.gov/niosh/npg/npgd0333.html) (74-90-8), pages last reviewed 30 October 2019 | Exposure limits, IDLH values, flash points and flammable limits, vapour pressures and the listed incompatibilities in [safety-relevant facts](#safety-relevant-facts) | US federal government work, public domain. Values read from the pages, not from memory. |
 | [9] | M/s **Coromandel International Limited**, Plot Z/103/G, SEZ-2, Dahej — *Pre-Feasibility Report* annexure to a terms-of-reference application, MoEFCC/Parivesh, July 2022, [PDF](https://environmentclearance.nic.in/writereaddata/Online/TOR/21_Jul_2022_17575082385177120Annexure-Pre-feasibilityReport(PFR)File.pdf) | Imidacloprid comparison row only: Group E capacities (PDF p. 7) and the per-annum raw-material bills for imidacloprid and for nitro-imino-imidazolidine (PDF pp. 23–24); the process-emission table entry recording none for imidacloprid (PDF p. 39); the site water and effluent paragraphs (PDF p. 29) | As [2]. Used only to rank the alternative candidate, not to build a balance here. |
