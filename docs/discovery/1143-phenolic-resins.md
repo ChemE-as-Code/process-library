@@ -96,6 +96,7 @@ resin [1, 11:13–25]. Everything is scaled by 1,000 / 21.0.
 Assumptions, all **ASSUMED**:
 
 - 98% of the formaldehyde ends up in the resin as methylene bridges; the rest leaves in the distillate.
+  The [basis](#formaldehyde-conversion) is below.
 - Each bridge releases one molecule of water: 2 C6H5OH + CH2O → CH2(C6H4OH)2 + H2O, and so on.
 - Oxalic acid is anhydrous and breaks down fully to CO2, CO and water. Some may distil unchanged. If it is
   the dihydrate, the acid carries water too.
@@ -113,6 +114,28 @@ Assumptions, all **ASSUMED**:
 **Residual: zero by construction.** Distilled phenol is found by difference, so closure proves nothing.
 The patent weighed only the resin. If 1% more resin was really made and stayed in the vessel, distilled phenol
 falls to 134 kg.
+
+### Formaldehyde conversion
+
+**The 98% is an ASSUMED round value, not a result of the recipe.** The patent [1] reports no formaldehyde in the
+distillate. Another patent gives leftover formaldehyde for four batches [18], from which these conversions
+are *calculated*:
+
+| Batch in [18] | Leftover formaldehyde | Conversion |
+|---|---|---:|
+| Example 2: phenol, sulfuric acid, 125 °C, water removed during reaction | 0.12% of 607.8 g water layer, 0.01% of 209.2 g distillate; 227.9 g charged | 99.7% |
+| Comparative Example 2: phenol and octylphenol, oxalic acid, 100 °C, 7 h hold | 0.1% of 946.5 g charge; 119.9 g charged | 99.2% |
+| Comparative Example 3: the same with more octylphenol, 12 h hold | 0.2% of 1,089 g charge; 119.9 g charged | 98.2% |
+| Comparative Example 1: nonylphenol only, oxalic acid, 100 °C, 14 h hold | 2.2% of 198 g water layer; 89.9 g charged | 95.2% |
+
+- **Reading:** 98% lies inside this 95–99.7% range. The two middle rows assume that the percentage refers to the
+  whole charge.
+- **Limits:** none of these batches matches ours. Phenol reacts faster than the alkylphenols [18, description],
+  which favours a higher value. Our hold is only 60 minutes, which favours a lower one.
+- **Bridges only:** some formaldehyde is still bound as methylol groups after the reaction. The same patent says
+  that heating during distillation turns them into bridges [18, description].
+- **Effect:** going from 94% to 100% changes the fresh phenol by 5 kg ([sensitivity](#sensitivity)), but the
+  formaldehyde in the distillate from 15 kg to zero. The wastewater load therefore needs a measured value.
 
 ### Water
 
@@ -145,7 +168,8 @@ smaller charge would heat up more: 157 K instead of 145 K in the no-cooling case
 **Decanting alone is not enough.** At 25 °C, water saturated with phenol holds 1.72 mol% phenol
 [9], or 8.4 wt% (*calculated*). If the whole distillate is mixed and all 523 kg
 of water sits in that layer, it keeps at most 48 kg of phenol. Decanting would then return at least 67% of the 145 kg. The effect of formaldehyde on this
-solubility is not included.
+solubility is not included. A patent reports 6–8 wt% phenol in the water layer of such distillates, and says the
+phenol layer is usually reused [18, description].
 
 | Recovery case | Fresh phenol, kg | Phenol to wastewater, kg |
 |---|---:|---:|
@@ -153,8 +177,19 @@ solubility is not included.
 | Decanting only, 67% | 950.2 | 48.0 |
 | **Decanting and extraction, 95% (ASSUMED)** | **909.5** | **7.3** |
 
+**The 95% is an ASSUMED design target, not a plant yield.** Its basis:
+
+- **Lower bound, 67%:** decanting alone, from the solubility above.
+- **What 95% asks of the extraction:** 48.0 kg enters with the water layer and 7.3 kg may be lost, so extraction
+  must recover 85% of it (*calculated*).
+- **Why that is feasible:** the design in [brief #2038](2038-phenol-water-extraction.md) extracts 99.9% of the
+  phenol from a coal condensate. That would give more than 99.9% overall here, if it transferred.
+- **Why not more:** the gap to 95% is our allowance for losses in the solvent columns, vents and purges. No source
+  gives their size. The balance sends the whole loss to wastewater.
+- **Effect:** each percentage point is worth 1.45 kg of fresh phenol. At 90% the need is 916.8 kg with 14.5 kg lost;
+  at 99% it is 903.7 kg with 1.5 kg lost.
+
 Water carried back with the recovered phenol, solvent loss and column steam are **OPEN**.
-[Brief #2038](2038-phenol-water-extraction.md) covers phenol extraction from water.
 
 **Wastewater in the base case:** 523 kg of water with 7.3 kg phenol and 5.0 kg formaldehyde. Its
 theoretical oxygen demand is 23 kg/t (*calculated*: 2.38 kg O2 per kg phenol, 1.07 per kg formaldehyde).
@@ -217,23 +252,15 @@ All values are *calculated* per 1,000 kg of flakes. They are **minimum duties, n
 
 ### Resol
 
-Example 1 of a mineral wool patent [6, 5:4–48], scaled from 441.7 kg of total charge to 1,000 kg of solution
-(*calculated*):
+Qualitative only: this brief gives no resol balance. The evidence is Example 1 of a mineral wool patent
+[6, 5:4–48].
 
-| Charge | kg |
-|---|---:|
-| Phenol | 226.4 |
-| Formaldehyde, as 37% formalin (F/P 2.8) | 201.9 |
-| Sodium hydroxide, as 47% solution | 13.5 |
-| Sulfamic acid, as 15% solution | 29.9 |
-| Water with these three solutions | 528.3 |
-
-- **Conditions:** caustic dosed over 30 minutes at 45 °C, about 120 minutes at 70 °C, then cooling and
-  neutralisation to pH 7.2.
-- **Product:** 37% solids, 2.5% free formaldehyde and 0.5% free phenol by weight of solution.
-- **No water is distilled off**, so the mass closes by addition if vents are ignored. How much formaldehyde the
-  solids test itself loses is **OPEN**.
-- The neutralisation water is large. Plywood resols keep their alkali and need another recipe.
+- **Route:** phenol reacts with excess formalin (F/P above 1) under sodium hydroxide. The caustic is dosed at mild
+  temperature, the batch is held warmer, then cooled and neutralised with sulfamic acid.
+- **Grade:** a neutral aqueous binder solution for mineral wool, with 37% solids, 2.5% free formaldehyde and
+  0.5% free phenol by weight. It is sold as a solution, so no water is distilled off.
+- **Other grades:** plywood resols keep their alkali and need another recipe.
+- **A resol entry needs its own recipe and balance.** Both are **OPEN**.
 
 ### Resorcinol novolac
 
@@ -269,7 +296,7 @@ panels ([#1168](https://github.com/ChemE-as-Code/process-library/issues/1168), m
 
 1. **Plant batch record** with distillate mass and phenol content. This replaces the balance by difference.
 2. **Energy:** metered steam and electricity per tonne at a novolac plant.
-3. **Phenol recovery:** real yield, solvent loss and what goes to wastewater.
+3. **Phenol recovery and formaldehyde conversion:** real values, solvent loss and what goes to wastewater.
 4. **Product grade:** softening point, free phenol and water agreed with one user.
 5. **Oxalic acid:** hydrate form, and its split between breakdown, distillate and resin.
 6. **Reaction heat** measured for a novolac at this F/P, with a relief design basis.
@@ -285,7 +312,7 @@ concept model. Close points 1 to 3 before publishing any energy or emission resu
 
 ```python
 # python3 novolac.py; no packages needed. kg and MJ per 1,000 kg of flakes.
-PH, FA, W, OX, CO2, CO = 94.111, 30.026, 18.015, 90.035, 44.010, 28.010   # g/mol [14]
+PH, FA, W, OX, CO2, CO = 94.111, 30.026, 18.015, 90.035, 44.010, 28.010   # g/mol [12]
 
 def run(phenol=22.0, formalin=13.1, resin=21.0, w=0.40, acid=0.22, free=0.004,
         X=0.98, recovery=0.95, w_plant=None, kcal=21.0):
@@ -347,6 +374,7 @@ text is usually free of copyright unless it carries a notice; none was seen. Pat
 | 15 | [29 CFR 1910.1048](https://www.ecfr.gov/current/title-29/section-1910.1048), paragraph (c), issue of 1 December 2026 | Formaldehyde limits | US Government work, public domain |
 | 16 | [29 CFR 1910.1000](https://www.ecfr.gov/current/title-29/section-1910.1000), Table Z-1, issue of 1 December 2026 | Phenol limit | US Government work, public domain |
 | 17 | [40 CFR 63 subpart OOO](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-OOO), § 63.1406, issue of 1 December 2026 | Air rule | US Government work, public domain |
+| 18 | Hoechst, [US 5,089,589 A](https://patents.google.com/patent/US5089589A/en), 18 February 1992, *Process for the preparation of novolaks and their use*, description, Example 2 and Comparative Examples 1–3. Read as web text without column numbers | Leftover formaldehyde, phenol in the water layer, phenol reuse | US patent text |
 
 **Set aside, no values used.** The USLCI names in the issue are leads only; the datasets were not opened. The
 Ullmann article was not opened; the issue thread carries a summary, and no number here comes from it. A 2022
