@@ -27,8 +27,9 @@ tonnages say nothing about the metal.
 
 The specification comes from a plant using another route (potassium fluoride and calcium carbide),
 so it shows what is sold, not what the sodium route reaches. One patent says potassium from the
-sodium route holds about 1 % sodium and needs a further rectification [3, col. 1, l. 37–39]. The
-sodium limit therefore sets the fractionation duty.
+sodium route, first made as alloy and then distilled [3, col. 1, l. 31–32], holds about 1 % sodium
+and needs a further rectification [3, col. 1, l. 37–39]. The sodium limit therefore sets the
+fractionation duty.
 
 **Variant: sodium-potassium alloy (NaK).** The same column can deliver mixed vapour, condensed as
 alloy [4, col. 3, l. 8–15]. NaK with 46 to 89 wt% K is liquid at or below room temperature, and the
@@ -98,7 +99,8 @@ In 2,494.7 kg, out 2,494.7 kg.
 
 - Slag of 90 wt% NaCl and 10 wt% KCl. The patent reports about 90 % NaCl, at best 95 %, against
   25 % in earlier practice [4, col. 4, l. 7–15]. It reports these for alloy production; using the
-  value for pure potassium is ASSUMED.
+  value for pure potassium is ASSUMED. The patent says the same column can deliver pure potassium
+  [4, col. 4, l. 16–25] but gives no slag analysis for that case.
 - KCl conversion from that slag (calculated): unreacted KCl per mol of NaCl is
   (10 / 74.548) / (90 / 58.440) = 0.0871, so the conversion is 1 / 1.0871 = **92.0 %**. The same
   sum for the earlier slag (75 % KCl, 25 % NaCl) gives 29.8 %.
@@ -124,23 +126,23 @@ plant evidence. The overall potassium yield is 1,000 / 1,120.7 = 89.2 %, of whic
 
 ## Reaction heat and driving force
 
-From the solid salts and solid metals at 25 °C and 1 bar, with formation enthalpies of −436.68
-(KCl) and −411.12 kJ/mol (NaCl) [14], the reaction enthalpy is −411.12 + 436.68 = **+25.6 kJ/mol**,
+From the solid salts and solid metals at 25 °C and 1 bar, with formation enthalpies of −436.49
+(KCl) and −411.26 kJ/mol (NaCl) [14], the reaction enthalpy is −411.26 + 436.49 = **+25.2 kJ/mol**,
 or 0.65 MJ/kg K (calculated). A patent gives +25 kJ/mol [11, description]. The reaction is
 endothermic.
 
-At column temperature the equilibrium is also unfavourable. For KCl(l) + Na(g) → K(g) + NaCl(l) at
-1155 K (882 °C), the salts follow the liquid-phase equations in [14]. The gases start from their
-values at 25 °C in [14] (Na 107.30 kJ/mol and 153.65 J/(mol K); K 89.00 and 160.34) with a constant
-monatomic heat capacity of 5/2 R, 20.786 J/(mol K). Dimers are ignored.
+At column temperature the equilibrium is also unfavourable. The table gives KCl(l) + Na(g) → K(g) +
+NaCl(l) at 1155 K (882 °C) and 1 bar, calculated from the records in [14]. Enthalpies count the
+elements in their stable form at 25 °C as zero. Metal dimers are ignored.
 
-| | KCl(l) | Na(g) | K(g) | NaCl(l) | Reaction |
+| At 1155 K | KCl(l) | Na(g) | K(g) | NaCl(l) | Reaction |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| H, kJ/mol | −358.73 | 125.11 | 106.81 | −332.54 | +7.9 |
-| ΔG, kJ/mol | | | | | +12.9 |
+| H, kJ/mol | −359.35 | 125.31 | 106.82 | −332.60 | +8.26 |
+| S, J/(mol K) | 185.39 | 181.87 | 188.50 | 175.38 | −3.38 |
 
-This gives K = exp(−12,875 / (8.3145 × 1155)) = 0.26 (calculated). One closed equimolar stage with
-all metal in the vapour and an ideal melt (ASSUMED) would convert √K / (1 + √K) = 34 % of the KCl.
+ΔG = 8.26 + 1155 × 3.38 / 1000 = +12.2 kJ/mol, so K = exp(−12,160 / (8.3145 × 1155)) = 0.28. One
+closed equimolar stage with all metal in the vapour and an ideal melt (ASSUMED) would convert
+√K / (1 + √K) = 35 % of the KCl.
 
 The reaction proceeds because the products are taken apart. Potassium boils at 756.5 °C and sodium
 at about 881 °C [5, p. 40], so potassium concentrates in the rising vapour and leaves at the top,
@@ -154,19 +156,21 @@ No metered energy use of a potassium plant was found. **Plant heat, electricity,
 cooling per tonne are OPEN.** The figures below are calculated minimum heats from [14], with no
 reflux, heat loss, furnace efficiency or heat recovery.
 
-| Step, per kg K at complete conversion | MJ/kg K |
-| --- | ---: |
-| KCl from solid at 25 °C to melt at 882 °C | 1.99 |
-| Sodium from solid at 25 °C to vapour at 882 °C | 3.20 |
-| Reaction at 882 °C | 0.20 |
-| Potassium vapour cooled to its boiling point (1040 K used) | −0.06 |
-| **Gross minimum heat input** | **5.33** |
+| Step at complete conversion | Enthalpy change, kJ/mol | MJ/kg K |
+| --- | --- | ---: |
+| KCl from solid at 25 °C to melt at 882 °C | −359.35 + 436.49 = 77.14 | 1.97 |
+| Sodium from solid at 25 °C to vapour at 882 °C | 125.31 | 3.20 |
+| Reaction at 882 °C | 8.26 | 0.21 |
+| Potassium vapour cooled to its boiling point, 756.5 °C [5, p. 40] | 104.21 − 106.82 = −2.61 | −0.07 |
+| **Gross minimum heat input** | **208.10** | **5.32** |
 
-Most of it leaves again: 2.04 MJ/kg when potassium condenses, 0.63 when the metal cools and
-solidifies, and 2.01 in the hot NaCl. The balance is the 0.65 MJ/kg reaction enthalpy.
+Each MJ/kg value is the kJ/mol value divided by 39.098; the total is rounded once. Most of the heat leaves again: 2.04 MJ/kg
+when potassium condenses (104.21 − 24.61 = 79.60 kJ/mol), 0.63 when the metal cools and solidifies
+(24.61), and 2.01 in the hot NaCl (−332.60 + 411.26 = 78.66). The balance is the 0.65 MJ/kg reaction
+enthalpy.
 
 For the screening case, heating the unreacted KCl and allowing for the 97 % recovery gives
-(5.33 + 0.0871 × 1.99) / 0.97 = **5.7 MJ/kg K**. Each unit of reflux at the column top adds about
+(5.32 + 0.0871 × 1.97) / 0.97 = **5.7 MJ/kg K**. Each unit of reflux at the column top adds about
 2.0 MJ/kg K. The reflux ratio for 0.2 wt% sodium is OPEN and probably decides the energy use.
 
 Sodium manufacture is outside the boundary but dominates electricity. A patent quotes at least
@@ -204,11 +208,11 @@ change it.
 
 | Assumption in the estimate | Evidence here |
 | --- | --- |
-| Sodium reduction of KCl | Supported [3, 4, 6] |
-| Charge heated to about 850 °C | Supported: 843–882 °C [4] |
-| Complete conversion and no loss: 1.9332 kg potash, 0.588 kg Na | Contradicted for conversion: the patent's slag still holds 5–10 % KCl [4]. The screening case gives 2.17 kg potash (+12 %) and 0.608 kg Na (+3 %). The sodium increase and about 3 points of the potash increase come from the ASSUMED 97 % |
+| Sodium reduction of KCl | Supported [3, col. 1, l. 29–31], [4, col. 3, l. 1–6], [6] |
+| Charge heated to about 850 °C | Supported: 843–882 °C [4, col. 3, l. 23–25 and 60–65] |
+| Complete conversion and no loss: 1.9332 kg potash, 0.588 kg Na | Contradicted for conversion: the patent's slag still holds 5–10 % KCl [4, col. 4, l. 7–11]. The screening case gives 2.17 kg potash (+12 %) and 0.608 kg Na (+3 %). The sodium increase and about 3 points of the potash increase come from the ASSUMED 97 % |
 | 15 MJ/kg furnace heat | Left open. It is 2.6 times the 5.7 MJ/kg minimum, so it is not impossible, but no plant figure confirms it |
-| 10 kWh/kg sodium | Order of magnitude supported, second-hand [3] |
+| 10 kWh/kg sodium | Order of magnitude supported, second-hand [3, col. 1, l. 41–44] |
 | No credit for slag NaCl or chlorine | Left open: no outlet confirmed |
 
 **Sodium metal has no library producer.** It is the candidate
@@ -278,7 +282,7 @@ and supply no value here.
 | 11 | Wilmer and Keller, BASF, [US 2011/0237840 A1](https://patents.google.com/patent/US20110237840A1/en), 2011 | Magnesium route, reaction enthalpy check |
 | 12 | Thurm, Baker Perkins, [US 1,872,611](https://patents.google.com/patent/US1872611A/en), 1932 | Vacuum version of the sodium route |
 | 13 | CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | K, Na and Cl |
-| 14 | NIST Chemistry WebBook, SRD 69: [K](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440097&Units=SI&Mask=7), [Na](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440235&Units=SI&Mask=7), [KCl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Units=SI&Mask=7), [NaCl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Units=SI&Mask=7), values of Chase (1998) | Enthalpy, entropy and heat capacity equations |
+| 14 | NASA Glenn Research Center, [`thermo.inp`](https://github.com/nasa/cea/blob/985fd33368b2334c4162a586c499e0ab41d12bd3/data/thermo.inp) in the CEA repository, commit `985fd33`; records `K`, `K(cr)`, `K(L)`, `Na`, `Na(cr)`, `KCL(cr)`, `KCL(L)`, `NaCL(cr)`, `NaCL(L)`. The records cite Cox (1989) and Gurvich (1982), not read here | Formation enthalpies, enthalpy and entropy polynomials |
 | 15 | NOAA CAMEO Chemicals, [Potassium](https://cameochemicals.noaa.gov/chemical/4289) | Reactions with air, water and higher oxides |
 | 16 | Stanford University EH&S, [Information on Alkali Metals](https://ehs.stanford.edu/reference/information-alkali-metals) | Superoxide growth and storage |
 | 17 | Cassidy, Aerojet-General, Oxides in NaK, [NASA CR-72963](https://ntrs.nasa.gov/api/citations/19710028766/downloads/19710028766.pdf), 1970, Appendix A | Fatal incident with stored potassium |
