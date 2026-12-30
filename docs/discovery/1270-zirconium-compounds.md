@@ -12,7 +12,7 @@
 
 - **Product:** 1 t of yttria-stabilised zirconia (YSZ) powder, the feed that the [dental](945-dental-materials.md) and [bioceramics](1183-bioceramics.md) briefs are missing.
 - **Route:** fuse zircon sand with caustic soda, wash out the silicate, dissolve in hydrochloric acid and crystallise **zirconium oxychloride** (ZrOCl₂·8H₂O). Then dissolve it with yttria, precipitate with ammonia, calcine and mill.
-- **Main result:** 1 t of powder takes about **1.8 t of zircon sand, 2.1–2.3 t of caustic soda, 1.6 t of hydrogen chloride and 0.5 t of ammonia** (*calculated*; ammonia as reported). About 79% of the zirconium reaches the product.
+- **Main result:** 1 t of powder takes about **1.8 t of zircon sand, 2.1–2.3 t of caustic soda, 1.6 t of hydrogen chloride and 0.5 t of ammonia** (*calculated*; ammonia as reported). This is **before effluent treatment**, where neutralising the waste acid takes about 0.2 t more caustic soda. About 79% of the zirconium reaches the product.
 - **Demonstrated scale:** one Chinese producer made 56,191 t of oxychloride and 3,148 t of stabilised powder in 2025 [4, p. 1-1-52].
 - **Weakest points:** no source gives a complete feed list for one plant. The balance joins data from several companies. The powder recipe dates from 2007, and its 900 m³ of pure water per tonne leaves an ammonium chloride effluent that no source describes.
 - **Recommendation:** worth one process entry, with oxychloride as an intermediate that can also be sold. First get one plant's own feed list.
@@ -78,9 +78,11 @@ The composition assumes that zirconia, yttria and alumina are lost in equal shar
 | | |
 | --- | --- |
 | **In** | Zircon sand, caustic soda, hydrochloric acid, yttria, alumina, ammonia, water, electricity, gas, steam, fuel oil |
-| **Inside** | Steps 1 to 8, scrubbers, effluent treatment |
-| **By-products** | Silicate lye and salt solution |
-| **Wastes** | Silica residue, effluent treatment sludge, waste acid, ammonium chloride effluent, scrubber liquor |
+| **Inside, and in the mass balance** | Steps 1 to 8, up to the untreated effluents |
+| **Inside, but not in the mass balance** | Scrubbers and effluent treatment. The sources do not allow a closed balance; [what is known](#effluent-treatment-not-in-the-balance) is listed separately |
+| **By-products** | Silicate lye and salt solution, both untreated |
+| **Wastes leaving the mass balance** | Silica residue with undissolved zircon, waste acid, ammonium chloride effluent |
+| **Wastes after treatment, not in the mass balance** | Sludge, mixed salt, treated water, spent scrubber liquor |
 | **Outside** | Mining, yttria manufacture, upgrading the lye to a sodium silicate product, granulation, ceramic forming |
 
 **Reactions** for zirconium and hafnium together. The first is from [6, p. 3]; the others are written here.
@@ -93,6 +95,8 @@ The composition assumes that zirconia, yttria and alumina are lost in equal shar
 In practice, water washing already turns part of the sodium zirconate into hydrous oxide [6, p. 6]. The totals stay the same.
 
 ## Mass balance
+
+**The balance ends where the effluents enter treatment.** Waste acid, salt water and ammonium chloride effluent are counted as they leave steps 3 to 7. No chemical, sludge or salt from treatment is in the stage 1, stage 2 or whole-chain tables.
 
 ### Inputs
 
@@ -107,17 +111,18 @@ In practice, water washing already turns part of the sodium zirconate into hydro
 | Zirconium in the lye | 0.0244% | Middle of five samples [3, annex table 1] |
 | Salt made in the acid step | 21,200 t per 60,000 t oxychloride | Design of a planned plant [4, p. 1-1-114] |
 | Acid excess | 15% | A 2026 paper gives 10–20% [9, p. 143]. Applying it to all acid, with no recycle, is **ASSUMED** |
+| Atomic weights | H 1.008, N 14.007, O 15.999, Na 22.990, Si 28.085, Cl 35.45, Y 88.906, Zr 91.222, Hf 178.49 | IUPAC abridged values, 2024 table [11]. Zirconium was revised in 2024; the older 91.224, still used elsewhere in this library, moves no flow by more than 0.02 kg per t of either stage's product (*calculated*) |
 | Powder recipe, per t | 3 t oxychloride, 75 kg Y₂O₃, 2.5 kg Al₂O₃, 0.5 t liquid ammonia, 900 m³ pure water | [5, p. 1-1-180] |
 
 ### Stage 1: zircon to 1 t of oxychloride
 
-*Calculated*, kg.
+*Calculated*, kg, before effluent treatment.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
 | Zircon sand | 603.1 | **Oxychloride, 36% (Zr,Hf)O₂** | **1,000.0** |
 | Caustic soda, as NaOH | 757.8 | Silicate lye | 5,750.0 |
-| Hydrochloric acid, as HCl | 496.6 | Sodium chloride | 353.3 |
+| Hydrochloric acid, as HCl | 496.7 | Sodium chloride | 353.3 |
 | Net water | 5,561.0 | Water vapour from fusion | 105.0 |
 | | | Silica in slag | 79.3 |
 | | | Surplus HCl in waste acid | 64.8 |
@@ -127,7 +132,8 @@ In practice, water washing already turns part of the sodium zirconate into hydro
 
 - **Zirconium recovery: 91.8%.** Of the loss, 7.7 points are undissolved zircon and 0.5 points leave in the lye. Zirconium in the sludge and waste acid is **OPEN**, so real recovery may be lower.
 - **Closure.** Net water closes the total mass, so that total is no check. A separate hydrogen balance gives the same 5,561.0 kg of water, which confirms the arithmetic and formulas, not the plant data.
-- **Net water** includes the water in the acid. It leaves out water that only passes through: the plant discharges a further 6.5 m³ of wastewater per tonne (*calculated* from 38,858 m³/a [2, p. 3-11]).
+- **Net water** includes the water in the acid. It leaves out water that only passes through: the plant discharges 6.5 m³ of treated wastewater per tonne (see [effluent treatment](#effluent-treatment-not-in-the-balance)).
+- Rows are rounded, so they add up within 0.1 kg.
 - The acid is 1,602 kg at 31% or 1,505 kg at 33% (*calculated*).
 
 ### Cross-checks
@@ -148,7 +154,7 @@ At 750 kg of sand, recovery would be only 74% (*calculated*). This is the larges
 
 ### Stage 2: oxychloride to 1 t of powder
 
-*Calculated* from the recipe, kg.
+*Calculated* from the recipe, kg, before effluent treatment.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
@@ -164,7 +170,29 @@ At 750 kg of sand, recovery would be only 74% (*calculated*). This is the larges
 - The 900 m³ of pure water is left out of the table. It passes through.
 - Rows are rounded, so they add up within 0.1 kg.
 
+### Effluent treatment, not in the balance
+
+The Huantuo plant neutralises its acid effluent with caustic soda, filters and settles it, and evaporates salt water [2, p. 3-4; radiological part, p. 16]. Below is what can be said for stage 1, in kg unless stated.
+
+| Flow | Per t oxychloride | Per t powder | Basis |
+| --- | ---: | ---: | --- |
+| Surplus HCl to neutralise | 64.8 | 194 | *Calculated*, from stage 1 |
+| Caustic soda needed, as NaOH | 71.1 | 213 | *Calculated*, 1 mol per mol HCl. No acid recycle and no other alkali is **ASSUMED** |
+| Sodium chloride formed | 103.8 | 312 | *Calculated* |
+| Water formed | 32.0 | 96 | *Calculated* |
+| Sludge | 125 | 375 | *Calculated* from 750 t/a [2, p. 3-12]. Moisture is **OPEN** |
+| Mixed salt recovered | 40.5 | 122 | *Calculated* from 243 t/a [2, p. 3-12] |
+| Treated water discharged, m³ | 6.5 | 19.4 | *Calculated* from 38,858 m³/a [2, p. 3-11] |
+
+- **With neutralisation, caustic soda rises from 2,273 to about 2,490 kg per t powder**, or 9% (*calculated*).
+- **Do not add these rows to the balance.** The first four are our stoichiometry, the last three are plant totals, and they do not close. The recovered salt is far less than the 353 kg from step 3 plus the 104 kg formed here; where the rest goes at Huantuo is **OPEN**.
+- The 353 kg of salt is a design figure. It is 14 kg above reaction 2, so it may already hold a little salt from neutralisation.
+- **Scrubber liquor** is not quantified. The acid scrubbers use first-wash lye, which returns to the lye. Water from the caustic scrubbers ends in the wastewater [2, p. 2-12].
+- **Stage 2** sends 1,037 kg of ammonium chloride and 170 kg of ammonia per t powder to treatment. Its chemicals, energy and products are **OPEN**.
+
 ### Whole chain, per tonne of powder
+
+Before effluent treatment.
 
 | Flow | Stoichiometric minimum | This balance | Basis of the right column |
 | --- | ---: | ---: | --- |
@@ -200,6 +228,8 @@ The minimum assumes full recovery of the metals in 1 t of powder, 4 mol NaOH and
 The caustic excess is uncertain between about 37% and 50%. The lower value comes from one lye sample, and assumes 5.75 t of lye.
 
 ## Energy
+
+**The energy boundary is wider than the mass balance.** The Huantuo steam and electricity figures cover the whole project, including its effluent treatment. The report does not give the share of treatment.
 
 **Oxychloride**, per tonne, *calculated* from yearly totals at 6,000 t/a. The plant is Huantuo. The report states before and after a retrofit; the "after" figures are plans.
 
@@ -246,7 +276,7 @@ Water on molten caustic can boil violently, and strong acid meets residual alkal
 
 **Emissions to air** at the oxychloride plant are 1.1–1.3 t/a of HCl and 0.74 t/a of NOₓ [2, pp. 3-10 and 3-13], about 0.2 and 0.12 kg per t oxychloride (*calculated*). The report prints two totals for HCl.
 
-**Wastewater, stage 1.** The plant neutralises its acid effluent with caustic. Iron hydroxide then carries thorium and uranium into the sludge. Filtering and salt evaporation follow [2, radiological part, p. 16]. The sludge is 750 t/a [2, p. 3-12], or 125 kg per t oxychloride (*calculated*).
+**Wastewater, stage 1.** The plant neutralises its acid effluent with caustic. Iron hydroxide then carries thorium and uranium into the sludge. Filtering and salt evaporation follow [2, radiological part, p. 16]. The flows are under [effluent treatment](#effluent-treatment-not-in-the-balance).
 
 **Wastewater, stage 2: a serious gap.** The recipe implies 1,037 kg of ammonium chloride and 170 kg of ammonia per t powder. That is **411 kg of nitrogen in about 900 m³**, with about 1.2 g/L of ammonium chloride (*calculated*). The 2007 filing mentions only a small amount of alkaline wastewater [5, p. 1-1-181]. Ammonia recovery and discharge limits are **OPEN**.
 
@@ -254,17 +284,41 @@ Water on molten caustic can boil violently, and strong acid meets residual alkal
 
 Zircon holds uranium and thorium. Melting it with caustic breaks the grains and releases them [1, p. 92].
 
-| Material at the Huantuo plant, Bq/g | U-238 | Th-232 | Ra-226 |
-| --- | ---: | ---: | ---: |
-| Zircon sand, two samples | 3.97; 4.31 | 0.98; 1.05 | 3.19; 3.44 |
-| Oxychloride | 0.06 | 0.29 | **1.82** |
-| Residue after dissolving the silica | 22.2 | 3.26 | 1.15 |
-| Effluent sludge | **43.4** | 5.15 | 3.40 |
+Huantuo plant after its retrofit. Activities in Bq/g; flows as used in the nuclide check below.
 
-Source: [2, radiological part, p. 17], restated in Bq/g. The report compares with an exemption level of 1 Bq/g and stores sand, product and residues in separate locked sheds [2, radiological part, pp. 17–18].
+| Material | Flow, t/a | Source of the flow | U-238 | Th-232 | Ra-226 | Activity is |
+| --- | ---: | --- | ---: | ---: | ---: | --- |
+| Zircon sand, sample 1 | 3,619, both samples | *Calculated*: 603.1 kg × 6,000 t/a | 3.966 | 0.976 | 3.188 | Measured |
+| Zircon sand, sample 2 | | | 4.312 | 1.054 | 3.441 | Measured |
+| Oxychloride | 6,000 | [2, table 3-3, p. 3-6] | 0.0616 | 0.291 | **1.821** | Measured |
+| Sodium silicate solution | 11,000 | [2, table 3-3, p. 3-6] | 0.429 | 0.136 | 0.114 | **Calculated by the report** |
+| Residue after dissolving the silica | 268.07 | [2, p. 3-12] | 22.221 | 3.261 | 1.153 | **Calculated by the report** |
+| Effluent sludge | 750 | [2, p. 3-12] | **43.360** | 5.145 | 3.397 | Measured |
+
+All activities are from [2, radiological part, table 2-16, p. 17], converted from Bq/kg. Its note says which ones are calculated, from a nuclide balance that the public version withholds. The others are single samples measured by gamma spectrometry [2, radiological part, p. 22]. Whether they refer to dry or wet material is **OPEN**.
+
+**The 11,000 t/a stream** is the planned output of saleable sodium silicate solution after the retrofit. Before, the plant made 18,000 t/a to a company standard; the new product meets a national one. It is made from the lye, the silica slag and bought quartz, so it is not the 5.75 t of lye per t oxychloride in our balance.
+
+The report compares with an exemption level of 1 Bq/g and stores sand, product and residues in separate locked sheds [2, radiological part, pp. 17–18].
 
 - **The product is above 1 Bq/g for radium here.** The IAEA reports below 0.04 Bq/g of radium-226 for another oxychloride and 0.001 Bq/g or less for two zirconia powders [1, table 35, p. 93]. Purification makes the difference. Medical powder needs its own limit and test: **OPEN**.
-- **Do not build a nuclide balance on this table.** With our sand demand, the reported outputs hold 2.9 times the uranium, 2.2 times the thorium and 1.3 times the radium that enters (*calculated*). Mixing dry activities with wet tonnages may explain part of it.
+- **Do not build a nuclide balance on this table.** With our sand demand, more activity leaves than enters (*calculated*):
+
+    | GBq/a | U-238 | Th-232 | Ra-226 |
+    | --- | ---: | ---: | ---: |
+    | In, with the sand (mean of both samples) | 15.0 | 3.67 | 12.0 |
+    | Out, oxychloride | 0.37 | 1.75 | 10.9 |
+    | Out, silicate solution | 4.72 | 1.50 | 1.25 |
+    | Out, residue | 5.96 | 0.87 | 0.31 |
+    | Out, sludge | 32.5 | 3.86 | 2.55 |
+    | Total out | 43.6 | 7.97 | 15.0 |
+    | Out / in | 2.9 | 2.2 | 1.3 |
+
+    Rows are rounded, so they may not add up in the last digit.
+
+- **The sludge causes the uranium excess.** On its own it holds 2.2 times the uranium in the sand, and about as much thorium as the sand (*calculated*). Its activity is measured, so the values the report calculated are not the reason. A dry activity multiplied by a wet tonnage may explain part of it.
+- **The plant before the retrofit gives the same totals.** With 18,000 t/a of solution, 610.43 t/a of slag and 225.35 t/a of residue [2, table 3-3; radiological part, p. 13] and the activities measured then [2, radiological part, p. 22], outputs agree within 0.1% (*calculated*). The report's calculated values therefore appear only to move the old activity into the new streams. We do not treat them as independent evidence.
+- **Left out of the check:** 3 t/a of iron scrap, the discharged water (both below 0.2% of the output) and 38.89 t/a of settling residue from bought quartz, for which no activity is given.
 - **Worker dose** in caustic dissolution is below 1 mSv/a in unpublished company data quoted by the IAEA [1, p. 94]. The 2026 paper reports 11 mSv/a for wastewater workers at one plant [9, p. 141]. Treat the effluent plant as the critical workplace.
 - **Scale concentrates radium.** Deposits in one effluent tank exceeded 5,000 Bq/g [1, p. 94].
 
@@ -301,7 +355,7 @@ Checked in `processes/`, `coverage.yaml`, `chemicals/chemicals.yaml`, `lci/` and
 
 1. **One plant's feed list** for sand, caustic and acid. The Huantuo report withholds its list as confidential.
 2. A second source for the **powder recipe**, newer than 2007, with water use and the fate of 13.6% of the oxides.
-3. **Ammonia effluent:** treatment, recovery and discharge limits.
+3. **Effluent treatment, to close the balance to the discharge point:** neutralising chemicals, sludge moisture and composition, and salt for stage 1; treatment, ammonia recovery and discharge limits for stage 2.
 4. **Acid recycle** and the yield of the purification to 36% oxychloride.
 5. **Calcination:** cake moisture, temperature, furnace and fuel.
 6. An inventory for **yttria**.
@@ -317,7 +371,8 @@ Checked in `processes/`, `coverage.yaml`, `chemicals/chemicals.yaml`, `lci/` and
 
 ```python
 # kg and kmol. Bracketed numbers are the source register.
-Zr, Hf, Si, Y, Na, Cl, N, O, H = 91.224, 178.49, 28.085, 88.906, 22.990, 35.45, 14.007, 15.999, 1.008
+# Atomic weights: IUPAC abridged values, 2024 table [11].
+Zr, Hf, Si, Y, Na, Cl, N, O, H = 91.222, 178.49, 28.085, 88.906, 22.990, 35.45, 14.007, 15.999, 1.008
 W, HCl, NaOH, NaCl, NH3, NH4Cl = 2*H + O, H + Cl, Na + O + H, Na + Cl, N + 3*H, N + 4*H + Cl
 SiO2, Na2O, Y2O3 = Si + 2*O, 2*Na + O, 2*Y + 3*O
 h = 2.1/Hf/(100/Zr)                      # mol Hf per mol Zr: 2.1 kg per 100 kg (brief 792)
@@ -372,9 +427,24 @@ if __name__ == "__main__":
     print("CHAIN minimum: sand", round(m*MO2/.65), "NaOH", round(4*m*NaOH), "HCl", round(4*m*HCl + 6*ny*HCl), "NH3", round((2*m + 6*ny)*NH3), "Y2O3", round(b["yox"], 1))
     for kw in (dict(assay=.35), dict(grade=.64), dict(caustic=1.37), dict(acid=1.0), dict(acid=1.2), dict(lye=5500), dict(lye=6000), dict(sand=750)):
         q = zoc(**kw); print(kw, "sand", round(3*q["ins"]["sand"]), "NaOH", round(3*q["ins"]["NaOH"]), "HCl", round(3*q["ins"]["HCl"]), "Na2O%", round(q["na2o"], 2), "SiO2%", round(q["sio2"], 2), "rec", round(q["rec"], 3))
-    s = a["ins"]["sand"]*6000                  # radionuclides, 6,000 t/a [2]
-    for nuc, sd, sl, fi, zo, wg in (("U-238", (3966+4312)/2, 43360, 22221, 61.6, 429), ("Th-232", (976+1054)/2, 5145, 3261, 291, 136), ("Ra-226", (3188+3441)/2, 3397, 1153, 1821, 114)):
-        t = 750e3*sl + 268070*fi + 6e6*zo + 11e6*wg; print(nuc, "in %.2e out %.2e ratio %.2f" % (s*sd, t, t/(s*sd)))
+    # effluent treatment, outside the balance: HCl + NaOH -> NaCl + H2O
+    k = a["out"]["surplus HCl"]/HCl
+    for name, v in (("surplus HCl", k*HCl), ("NaOH", k*NaOH), ("NaCl", k*NaCl), ("water", k*W), ("sludge", 750/6), ("mixed salt", 243/6)):
+        print("TREATMENT", name, round(v, 1), "per t powder", round(3*v))
+    print("NaOH with treatment", round(3*(a["ins"]["NaOH"] + k*NaOH)), "salt above reaction 2", round(a["out"]["NaCl"] - 2*a["n"]*NaCl, 1))
+    # radionuclides, Bq/kg for U-238, Th-232, Ra-226. rp = radiological part of [2]
+    sand = [(3966 + 4312)/2, (976 + 1054)/2, (3188 + 3441)/2]  # mean of two samples, rp table 2-16, p. 17
+    zoc_, sludge = (6000, 61.6, 291, 1821), (750, 43360, 5145, 3397)  # t/a: table 3-3, p. 3-6; p. 3-12. Bq/kg: rp p. 17
+    after = {"oxychloride": zoc_, "sludge": sludge,
+             "silicate solution": (11000, 429, 136, 114),      # t/a: table 3-3, p. 3-6. Bq/kg: calculated by the report, rp p. 17
+             "residue": (268.07, 22221, 3261, 1153)}           # t/a: p. 3-12. Bq/kg: calculated by the report, rp p. 17
+    before = {"oxychloride": zoc_, "sludge": sludge,           # t/a: table 3-3, rp p. 13. Bq/kg: measured, rp p. 22
+              "silicate solution": (18000, 62.0, 26.4, 27.1), "slag": (610.43, 13287, 2553, 1481), "residue": (225.35, 6441, 1474, 748)}
+    for i, nuc in enumerate(("U-238", "Th-232", "Ra-226")):
+        gin = a["ins"]["sand"]*6000*sand[i]/1e9                # GBq/a
+        new, old = ({k: 1000*v[0]*v[i + 1]/1e9 for k, v in t.items()} for t in (after, before))
+        print(nuc, "GBq/a in %.2f" % gin, {k: round(v, 2) for k, v in new.items()}, "out %.2f ratio %.2f" % (sum(new.values()), sum(new.values())/gin),
+              "before retrofit %.2f" % sum(old.values()), "sludge/in %.2f" % (new["sludge"]/gin))
     print("energy per t oxychloride: fusion GJ", a["reacted"]*798e-6, "gas m3", 660/6, "kWh", 4032/6, 4464/6, "steam t", 18000/6000, 6000/6000, "wastewater m3", 38858.08/6000)
     print("NH4Cl g/L", b["out"]["NH4Cl"]/900, "demin kWh", 900*.99, "revenue share", 84955.75/90357.52, "HCl 31%/33% kg", a["ins"]["HCl"]/.31, a["ins"]["HCl"]/.33)
 ```
@@ -388,7 +458,7 @@ Read on 30 December 2026. Facts are restated in our own words; no table, figure 
 | No. | Source | Used | Reuse terms |
 | --- | --- | --- | --- |
 | 1 | IAEA, [*Radiation Protection and NORM Residue Management in the Zircon and Zirconia Industries*](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1289_Web.pdf), Safety Reports Series 51, 2007 | Pp. 79–80, 90–96, table 35 | IAEA copyright. Facts only |
-| 2 | [Environmental report for the oxychloride retrofit of Zibo Huantuo Biotechnology](https://qxb-img-osscache.qixin.com/qianlima/%E6%B7%84%E5%8D%9A%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2022%E5%B9%B44%E6%9C%881%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%84%E5%8D%9A%E7%8E%AF%E6%8B%93%E7%94%9F%E7%89%A9%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%8E%AF%E8%AF%84%E5%85%AC%E7%A4%BA%E7%89%88.pdf), public version, disclosed April 2022; copy on a company-data site | Pp. 2-8 to 2-11, 3-4 to 3-13; radiological part pp. 12–18; annex 11 (handwritten laboratory sheet of 2021, read from the page image). Capacity figures; monitoring from 2020–2021 | Public disclosure document. No open licence found. Facts only |
+| 2 | [Environmental report for the oxychloride retrofit of Zibo Huantuo Biotechnology](https://qxb-img-osscache.qixin.com/qianlima/%E6%B7%84%E5%8D%9A%E5%B8%82%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80%E5%85%B3%E4%BA%8E2022%E5%B9%B44%E6%9C%881%E6%97%A5%E5%BB%BA%E8%AE%BE%E9%A1%B9%E7%9B%AE%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E6%96%87%E4%BB%B6%E5%8F%97%E7%90%86%E6%83%85%E5%86%B5%E7%9A%84%E5%85%AC%E7%A4%BA-%E6%B7%84%E5%8D%9A%E7%8E%AF%E6%8B%93%E7%94%9F%E7%89%A9%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%8E%AF%E8%AF%84%E5%85%AC%E7%A4%BA%E7%89%88.pdf), public version, disclosed April 2022; copy on a company-data site | Pp. 2-8 to 2-12, 3-4 to 3-13; radiological part pp. 12–18 and 22; annex 11 (handwritten laboratory sheet of 2021, read from the page image). Capacity figures; monitoring from 2020–2021 | Public disclosure document. No open licence found. Facts only |
 | 3 | [Drafting notes for the association standard on by-product lye from oxychloride](http://www.cnsmq.com/uploadfile/2022/0919/20220919053335863.doc), written by four producers, 2022, no page numbers | Section 3.1 (first part of chapter 3), annex tables 1–4 | No open licence found. Facts only |
 | 4 | [Guangdong Orient Zirconic, share offering prospectus](https://pdf.dfcfw.com/pdf/H2_AN202608061827721025_1.pdf), application draft, 2026 | Pp. 1-1-27, 1-1-52, 1-1-114. The 60,000 t/a plant is planned | Public filing. No open licence found. Facts only |
 | 5 | [Guangdong Orient Zirconic, first prospectus](https://pdf.dfcfw.com/pdf/H2_AN201202270004112981_1.pdf), 2007 | Pp. 1-1-62 to 1-1-65, 1-1-180, 1-1-181. Recipe for a 2,000 t/a project, based on the process of the time | Public filing. No open licence found. Facts only |
@@ -397,6 +467,7 @@ Read on 30 December 2026. Facts are restated in our own words; no table, figure 
 | 8 | USGS, [Mineral Commodity Summaries 2026, Zirconium and Hafnium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zirconium-hafnium.pdf) | Footnote 1 | US public domain, except credited third-party data |
 | 9 | Bai and others, [classification of pollutants from oxychloride production](https://doi.org/10.20237/j.issn.1007-7545.2026.01.014), *Nonferrous Metals (Extractive Metallurgy)* 2026 (1), 141–149, in Chinese | Pp. 141 and 143 | Journal copyright. Facts only |
 | 10 | [29 CFR 1910.1000, table Z-1](https://www.govinfo.gov/content/pkg/CFR-2023-title29-vol6/xml/CFR-2023-title29-vol6-sec1910-1000.xml), 2023 edition | HCl, NaOH, ammonia, yttrium, zirconium compounds | US public domain |
+| 11 | IUPAC Commission on Isotopic Abundances and Atomic Weights, [abridged standard atomic weights 2024](https://www.ciaaw.org/abridged-atomic-weights.htm) and its [zirconium page](https://www.ciaaw.org/zirconium.htm) | The nine values under [Inputs](#inputs). The table is the 2021 report with gadolinium, lutetium and zirconium revised in 2024 | Copyright of the Commission. Facts only |
 
 **Set aside or not reached. No value was used from any of these.**
 
