@@ -122,11 +122,21 @@ retained salt — sits inside that 28.9 kg. Hence, whatever the composition of t
 leaves the liquor in the same proportion as activity, 83–90 % (**ASSUMED**; the patents measure
 activity, not protein).
 
-| Case | *p*, protein in the powder | Protein offered, kg/t | Protein that would bind, kg/t | Against the measured 28.9 kg/t gain | Protein loading efficiency, bound/offered |
+| Case | *p*, protein in the powder | Protein offered, kg/t | Hypothetical protein bound at 83–90 % efficiency, kg/t | Hypothetical binding against the 28.9 kg/t dry-matter gain | Maximum feasible protein loading efficiency, 28.9 kg/t / protein offered |
 | --- | ---: | ---: | ---: | --- | ---: |
-| **A** — all of the dry-matter gain is enzyme protein (**ASSUMED**) | 15–17 % (*calculated* bound) | 32.1–34.8 (*calculated*: 28.9/0.90 to 28.9/0.83) | 28.9 | closes by construction | 83–90 % |
-| **B** — a half-protein powder (**ASSUMED** 50 wt%) | 50 % | 105 | 87–94 | 58–65 kg/t too much | 28 % |
-| **C** — a pure protein powder (**ASSUMED** 100 wt%) | 100 % | 209 | 174–188 | 145–159 kg/t too much | 14 % |
+| **A** — all of the dry-matter gain is enzyme protein (**ASSUMED**) | 15–17 % (*calculated* bound) | 32.1–34.8 (*calculated*: 28.9/0.90 to 28.9/0.83) | 28.9 | closes by construction | 83–90 % (limit reached by construction) |
+| **B** — a half-protein powder (**ASSUMED** 50 wt%) | 50 % | 105 | 87–94 | 58–65 kg/t too much | ≤ 28 % |
+| **C** — a pure protein powder (**ASSUMED** 100 wt%) | 100 % | 209 | 174–188 | 145–159 kg/t too much | ≤ 14 % |
+
+**How to read the last three columns.** They hold two different calculations. The *hypothetical
+protein bound* applies the assumed 83–90 % efficiency to the protein offered; it is a test of that
+assumption, not a prediction. In cases B and C it exceeds the 28.9 kg/t by which the dry matter grew,
+so protein cannot bind at 83–90 % efficiency in either case. The *maximum feasible protein loading
+efficiency* does not use the 83–90 %: it divides the whole 28.9 kg/t dry-matter gain by the protein
+offered, 28.9 / 104.5 = 27.6 % in case B (the table rounds the 104.5 kg/t offer to 105) and 28.9 / 209 = 13.8 % in case C (*calculated*). These are
+upper limits, not estimates: any carbohydrate, stabiliser or salt in the gain lowers the real
+efficiency further. In case A the two calculations coincide, because that case assumes that the whole
+gain is protein and sets the protein offered from the 83–90 %.
 
 **Which case the patent points to.** In its own description (2, col. 4, l. 53–62) the patent makes two
 statements, which we restate in our own words: that the immobilisate can be made straight from a
@@ -150,7 +160,7 @@ product (2.9 wt% of the product, 3.3 kg per 100 kg of dry carrier), at a protein
 (**ASSUMED**, bounded as *calculated* above). The purchased-powder demand is 209 kg/t in every case,
 because the recipe fixes it; what the cases change is the protein throughput and the protein in the
 effluent. Carry cases B and C as the downside: the protein leaving in the liquor and wash water rises
-from 3.2–5.9 kg/t in case A to at least 76 kg/t in case B and about 180 kg/t in case C (*calculated*:
+from 3.2–5.9 kg/t in case A to at least 76 kg/t in case B and at least 180 kg/t in case C (*calculated*:
 protein offered minus the 28.9 kg/t that the product's mass can hold). That comparison covers
 **protein discharge only**. The powder-derived solids in the effluent are about 180 kg/t in every case,
 because the mass balance fixes them; the cases differ in how much of those solids is protein. The
@@ -219,7 +229,7 @@ Electricity for the contactor, filter, dryer and sieve is **OPEN**.
    *calculated*), the protein in the filtrate and in the wash water separately, and a matched activity
    assay before and after drying. That decides between case A (a crude, low-protein powder, 29 kg of
    bound protein per tonne, 3.2–5.9 kg/t of protein to effluent) and cases B and C (a protein-rich powder
-   most of which is washed out, at least 76 and about 180 kg/t of protein to effluent). It settles the protein
+   most of which is washed out, at least 76 and at least 180 kg/t of protein to effluent). It settles the protein
    discharge, not the total organic load, which also needs the organic fraction of the non-protein
    solids (open point 5). Also **OPEN**: an upstream model for the lipase itself, since neither #969 nor #971 makes it.
 2. **An industrial recipe** — contactor size and mode, wash ratio, filter type, drying method and
