@@ -14,7 +14,7 @@ Letters in square brackets refer to the [source register](#source-register). **A
 
 Three findings matter most:
 
-1. **The latex is the outlet to HNBR.** After stripping and before coagulation it holds about 27.5 wt% solids (*calculated*), not the 40 wt% the [HNBR brief](1552-hnbr.md) assumes.
+1. **The latex is the outlet to HNBR.** After stripping and before coagulation it holds about 28 wt% solids (*calculated*), not the 40 wt% the [HNBR brief](1552-hnbr.md) assumes.
 2. **Heat demand depends on how dry the crumb is pressed.** Pressing to 10% water leaves 0.11 t/t to evaporate. The plant's water balance implies 0.9–1.1 t/t (*calculated*), which adds about 3 GJ/t.
 3. **Conversion sets the monomer recycle.** At 56% conversion instead of 79%, unreacted ACN rises from 102 to 276 kg/t, and stripping steam with it (*calculated*).
 
@@ -58,10 +58,15 @@ Basis: 100 parts of monomer by mass. Values are A, rubber D, unless marked other
 | Potassium hydroxide | 0.298 | *Calculated*, only enough to neutralise the oleic acid. The extra for pH 11 is OPEN |
 | *tert*-Dodecyl mercaptan | 0.65 | Modifier; 0.23 of it is added at 36% conversion |
 | *p*-Menthane hydroperoxide | 0.02 | Initiator |
-| Iron(II) sulfate and sulfoxylate premix | 0.05 | Activator. ASSUMED to be the mass of the two solids |
-| EDTA | 0.017 | *Calculated*, equimolar to the iron |
+| Iron(II) sulfate and sulfoxylate premix | 0.05 | Activator. ASSUMED to be the mass of the two solids, without their water of solution |
+| EDTA | 0.017 | *Calculated*, equimolar to the iron, as A states [A, col. 21, l. 24–25]; see below |
 | Diethylhydroxylamine | 0.4 | Shortstop |
 | Antioxidant | 0.3 wt% of rubber | Added after stripping, as a 50% dispersion |
+
+**EDTA dose.** A makes the premix from 0.986 g of iron(II) sulfate **heptahydrate**, FeSO4·7H2O, and 2.0 g of Rongalite C in 400 g of water [A, col. 22, l. 8–10]. The hydrate is therefore 0.986 / 2.986 = 33.0 wt% of the two solids (*calculated*).
+
+- Iron salt: 0.05 × 0.330 = 0.0165 parts of FeSO4·7H2O. At 278.01 g/mol this is 0.0594 mmol of iron per 100 g of monomer.
+- EDTA: 0.0594 mmol × 292.24 g/mol = 0.0174 g, or **0.017 parts**. **ASSUMED:** the free acid, because A does not name the form. The disodium salt dihydrate (372.24 g/mol) would be 0.022 parts.
 
 | Work-up | Reference | Other evidence |
 | --- | --- | --- |
@@ -124,9 +129,31 @@ At 6 h of reaction, 5 t/h needs about 116 m³ of reactor (*calculated*, at 1 t/m
 **Water and steam**
 
 6. Polymerisation water = 2.00 × 1,269.6 = 2,539.3 kg.
-7. Steam condensing in the latex = 230 kg. It heats the latex from 11.5 to 50 °C and evaporates the monomers, 618 MJ in all.
-8. Water carried over with the ACN = 102.3 × 1,976 / 358 = 565 kg. The ratio is the vapour of C, Example 1. Live steam = 230 + 565 = **795 kg**.
+7. Water carried over with the ACN = 102.3 × 1,976 / 358 = 565 kg. The ratio is the vapour of C, Example 1.
+8. Live steam = **732.5 kg**: 564.7 kg leaves with the overhead vapour and 167.8 kg condenses in the latex. The enthalpy balance below gives the second figure.
 9. Bale solids = 1,000 + 26.7 acids + 8.3 modifier + 3.0 antioxidant = 1,037.9 kg. At 10% water they hold 115.3 kg; at 0.7%, 7.3 kg. Evaporated = 108.0 kg.
+
+**Enthalpy balance of flash and stripper**
+
+Steam enters at 2,898 kJ/kg (1.0 MPa, 230 °C). At 50 °C, water vapour leaves at 2,591 kJ/kg and condensate stays in the latex at 209 kJ/kg.
+
+| Heat needed | Arithmetic | MJ |
+| --- | --- | ---: |
+| Water in the latex, 11.5 to 50 °C | 2,539.3 kg × 4.19 × 38.5 K | 409.6 |
+| Rubber and other non-volatiles | 1,050.4 kg × 2.0 × 38.5 K | 80.9 |
+| Butadiene, evaporated in the flash | 164.3 kg × 0.40 MJ/kg | 65.7 |
+| ACN, warmed and evaporated | 102.3 kg × 0.67 MJ/kg | 68.5 |
+| **Total** | | **624.7** |
+
+| Heat supplied by the steam | Arithmetic | MJ |
+| --- | --- | ---: |
+| Steam that leaves as vapour, cooling from 230 to 50 °C | 564.7 kg × (2.898 − 2.591) | 173.4 |
+| Steam that condenses | 167.8 kg × (2.898 − 0.209) | 451.3 |
+| **Total** | | **624.7** |
+
+**ASSUMED:** the overhead vapour leaves at the latex temperature; it carries no spray; there are no heat losses; all other heaters, including the reboiler for ACN recovery, are indirect, so only the stripping steam enters the water balance. The two monomer heats are rounded from correlations in the `thermo` package (a fit to an equation of state for butadiene, DIPPR/Perry for ACN); the ACN figure includes warming the liquid.
+
+**Mass balance**
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
@@ -139,17 +166,17 @@ At 6 h of reaction, 5 t/h needs about 116 m³ of reactor (*calculated*, at 1 t/m
 | *tert*-Dodecyl mercaptan | 8.3 | Water vapour from the dryer | 108.0 |
 | Hydroperoxide, activator, EDTA | 1.1 | Butadiene to flare | 1.6 |
 | Diethylhydroxylamine | 5.1 | Acrylonitrile to wastewater and vent | 1.0 |
-| Antioxidant | 3.0 | Wastewater: water | 6,302.1 |
+| Antioxidant | 3.0 | Wastewater: water | 6,239.7 |
 | Magnesium chloride | 20.1 | Wastewater: dissolved chemicals | 32.6 |
 | Water: polymerisation | 2,539.3 | | |
 | Water: salt solution and dispersion | 83.2 | | |
 | Water: washing | 3,000.0 | | |
-| Live steam | 794.9 | | |
-| **Total** | **7,493.6** | **Total** | **7,493.6** |
+| Live steam | 732.5 | | |
+| **Total** | **7,431.2** | **Total** | **7,431.2** |
 
 **Residual: 0.0 kg** (rounded lines may differ by 0.1–0.2 kg). The recycled 162.6 and 101.3 kg are internal and are not counted. Nitrogen and packaging are not counted.
 
-The water splits into serum (about 2.85 t before washing), wash water, and condensate from ACN recovery. Keep them apart: the serum carries almost all the salt.
+The water splits into serum (about 2.79 t before washing), wash water, and condensate from ACN recovery. Keep them apart: the serum carries almost all the salt.
 
 **Check against the plant** [E, Table 3.1-4]
 
@@ -183,17 +210,17 @@ The plant makes several grades. Its monomers are 34.8% ACN, close to the referen
 | Step | Arithmetic | GJ/t |
 | --- | --- | ---: |
 | Polymerisation | Exothermic, no steam | 0 |
-| Latex stripping | 0.795 t × 2.81 | 2.24 |
+| Latex stripping | 0.7325 t × 2.81 | 2.06 |
 | ACN recovery | 0.2 t of steam per t of condensed vapour (ASSUMED) × 0.667 t × 2.81 | 0.38 |
-| Coagulation | Latex from 50 to 90 °C, salt solution from 20 °C | 0.57 |
+| Coagulation | Latex from 50 to 90 °C, salt solution from 20 °C | 0.56 |
 | Washing | 3.0 t × 4.19 × 40 K | 0.50 |
 | Drying | 108.0 kg × 3.5 MJ/kg | 0.38 |
-| **Sum, delivered** | | **4.07** |
-| **Sum, boiler fuel** | ÷ 0.90 (ASSUMED efficiency, lower heating value) | **4.52** |
+| **Sum, delivered** | | **3.88** |
+| **Sum, boiler fuel** | ÷ 0.90 (ASSUMED efficiency, lower heating value) | **4.31** |
 
 **Drying on a boiler-heat basis.** 108.0 kg of water × 3.5 MJ/kg = 378 MJ delivered, and 378 / 0.90 = **420 MJ of fuel per tonne**. The 3.5 MJ/kg is the ASSUMED duty of the [rubber finishing brief](1524-rubber-finishing.md).
 
-**The plant dries much more water.** Its printed water balance shows 133 m³/d evaporated in drying [E, Fig. 3.3-2]. That is 0.89–1.10 t per tonne of rubber, as if the crumb entered at 47–52% water. The dryer would then need 3.1–3.8 GJ/t delivered, or 3.5–4.3 GJ/t of fuel, and the total above would become 6.8–7.5 GJ/t delivered. Either the plant does not press as dry as D describes, or the figure closes the water balance. This is **OPEN**, and is the most useful number to ask an operator for.
+**The plant dries much more water.** Its printed water balance shows 133 m³/d evaporated in drying [E, Fig. 3.3-2]. That is 0.89–1.10 t per tonne of rubber, as if the crumb entered at 47–52% water. The dryer would then need 3.1–3.8 GJ/t delivered, or 3.5–4.3 GJ/t of fuel, and the total above would become 6.6–7.3 GJ/t delivered. Either the plant does not press as dry as D describes, or the figure closes the water balance. This is **OPEN**, and is the most useful number to ask an operator for.
 
 ### Electricity
 
@@ -210,7 +237,7 @@ The reaction heat uses 17.4 kcal/mol for butadiene [P] and 17.3 kcal/mol for ACN
 
 | Source | Steam heat, GJ/t | Electricity, kWh/t |
 | --- | ---: | ---: |
-| This brief, bottom-up | 4.1 | 307 |
+| This brief, bottom-up | 3.9 | 307 |
 | NBR plant, 2020: 11.5 t/h of steam and 3,984 kW [E, Table 3.1-5] | 5.2–6.4 | 640–790 |
 | European emulsion SBR plants [K, p. 130, Table 7.3] | 3–8 | 280–560 |
 
@@ -224,7 +251,7 @@ The plant range is *calculated*. E does not state operating hours next to these 
 - **Emulsion SBR as a guide:** 170–370 g/t of volatile organics to air and 150–200 g/t of chemical oxygen demand (COD) to water are the EU's levels for best techniques [K, p. 266].
 - **Serum:** B measured 240 g of COD per kg of rubber after MgCl2 coagulation [B, col. 29, Table 9, C4.2]. That latex used more, and more soluble, emulsifier than A's, so treat it as an upper case.
 
-**At 40,000 t/y:** 26,500 t of butadiene, 13,700 t of ACN and about 252,000 t of wastewater a year.
+**At 40,000 t/y:** 26,500 t of butadiene, 13,700 t of ACN and about 250,000 t of wastewater a year.
 
 ## Variant: chloroprene rubber
 
@@ -270,8 +297,8 @@ The [HNBR brief](1552-hnbr.md) expects #1134 to own NBR polymerisation and to fi
 
 | Item | HNBR brief assumes | This route gives |
 | --- | --- | --- |
-| Solids in the latex | 40 wt% | 27.5 wt%, of which rubber 26.3 (*calculated*) |
-| Latex for 976.5 kg of NBR | 2,441 kg | 3,719 kg, with 2,696 kg of water (*calculated*) |
+| Solids in the latex | 40 wt% | 28.0 wt%, of which rubber 26.7 (*calculated*) |
+| Latex for 976.5 kg of NBR | 2,441 kg | 3,658 kg, with 2,636 kg of water (*calculated*) |
 | Bound ACN | 34.8 wt% | 34.1 wt%. A's batches A and C give 35.0 and 34.7, at 56% conversion |
 | Mooney viscosity | A low-viscosity grade is needed | 36; its example started at 29 |
 
