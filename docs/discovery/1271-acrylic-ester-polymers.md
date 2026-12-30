@@ -103,7 +103,7 @@ The recipe is 2.3 percentage points richer than the measurement. The likely reas
 
 **Assumptions used to close**
 
-- Ammonia: 1 mol per mol of methacrylic acid, as a 28 wt% solution. That is 4.0 g of NH₃ in 14.1 g of solution. **ASSUMED**; the dose is **OPEN**.
+- Ammonia: 1 mol per mol of methacrylic acid, as a 28 wt% solution. That is 20 / 86.09 × 17.03 = 4.0 g of NH₃ in 4.0 / 0.28 = 14.1 g of solution, with 86.09 g/mol from [G3] and 17.03 g/mol for ammonia **ASSUMED**. The ratio and strength are **ASSUMED**; the dose is **OPEN**.
 - Residual monomer: 392 ppm butyl acrylate, 36 ppm methyl methacrylate and 1,323 ppm methacrylic acid, taken from another patent [B, Comparative Example A]. That latex uses the same three main monomers and a persulfate, peroxide and isoascorbic acid chase, but has 44% solids. Applying the values here, on dispersion mass, is **ASSUMED**.
 - Residual monomer, ammonia and peroxide leave during the drying test. **ASSUMED**.
 
@@ -154,14 +154,16 @@ The batch is then 1,020.9 / (0.501 + 0.001751) = 2,030.6 g, with 996.4 g of poly
 | n-Butyl acrylate | 603 | [G1, item 9.16] | 143.26 |
 | Methyl methacrylate | 578 | [G2, item 9.16] | 138.76 |
 | Methacrylic acid | 672 | ASSUMED: same heat per mole as methyl methacrylate | 6.65 |
-| Ureido methacrylate | 292 | ASSUMED: same, at 198.22 g/mol | 2.17 |
+| Ureido methacrylate | 292 | ASSUMED: same, at an ASSUMED 198.22 g/mol (see below) | 2.17 |
 | **Total** | | *calculated*, full conversion | **290.84** |
 
-That is 593 MJ per tonne of dry polymer. [G1] prints the butyl acrylate heat in three units, and the Btu/lb figure is ten times too small. The kJ/kg and cal/g figures agree with each other and are used here. [G3] gives no value for methacrylic acid.
+**Molar masses.** Methyl methacrylate is 100.12 g/mol [G2, item 9.2] and methacrylic acid 86.09 g/mol [G3, item 9.2]. [A] does not identify the ureido monomer further. It is **ASSUMED** to be 2-(2-oxoimidazolidin-1-yl)ethyl methacrylate, C₉H₁₄N₂O₃, with **ASSUMED** rounded atomic masses: 9 × 12.011 + 14 × 1.008 + 2 × 14.007 + 3 × 15.999 = 198.22 g/mol (*calculated*). The heats per kilogram are then 578 × 100.12 / 86.09 = 672 and 578 × 100.12 / 198.22 = 292 kJ/kg.
+
+The total is 593 MJ per tonne of dry polymer. [G1] prints the butyl acrylate heat in three units, and the Btu/lb figure is ten times too small. The kJ/kg and cal/g figures agree with each other and are used here. [G3] gives no value for methacrylic acid.
 
 ### Cooling and heating
 
-*Calculated* with 4.18 kJ/(kg K) for water and aqueous parts and 1.88 for monomer and polymer. The second figure is 0.45 Btu/(lb °F), read from the monomer tables in [G1, G2]; using it for polymer is **ASSUMED**, as are feeds at 20 °C, a 30 °C tank and no heat loss.
+*Calculated* with 4.18 kJ/(kg K) for water and aqueous parts (**ASSUMED**, a rounded constant value for liquid water) and 1.88 kJ/(kg K) for monomer and polymer. The second figure is 0.45 Btu/(lb °F), read from the monomer tables in [G1, G2]; using it for polymer is **ASSUMED**, as are feeds at 20 °C, a 30 °C tank and no heat loss.
 
 | Step | MJ/t dispersion | MJ/t dry polymer |
 | --- | ---: | ---: |
@@ -236,7 +238,17 @@ Monomer use agrees to about 2%. The energy rows do not. Neither figure is measur
 6. A sourced heat for methacrylic acid, and reaction calorimetry for the feed profile and relief case.
 7. An inventory for the surfactant and the ureido monomer, or a grade without the latter.
 
-**Next step.** Accept this grade as the reference for a semi-batch Tier 1 model, on both wet and dry bases. Ask a dispersion producer for items 1–3 before replacing any energy figure. Keep [C] as the cross-check: it has nearly the same monomers without the ureido, states all its water and has 46.1% solids (*calculated*), but no reported solids.
+**Next step.** Accept this grade as the reference for a semi-batch Tier 1 model, on both wet and dry bases. Ask a dispersion producer for items 1–3 before replacing any energy figure. Keep [C] as the cross-check: it has nearly the same monomers without the ureido and states all its water except that in the ammonia solution. It reports no solids; the listed charge gives 46.1 wt% (*calculated*):
+
+| Charge in [C, cols. 17–18], g | Solids | Water |
+| --- | ---: | ---: |
+| Methyl methacrylate 314.8, n-butyl acrylate 307.4, methacrylic acid 8.2 | 630.40 | |
+| Sodium dodecyl sulfate 1.9, nonionic surfactant mixture 12 | 13.90 | |
+| Sodium persulfate, 1.01 fed and 0.44 in the kettle | 1.45 | |
+| Water: 210 in the premix, 84 with the initiator, 461.3 in the kettle | | 755.30 |
+| **Total** | **645.75** | **755.30** |
+
+Solids = 645.75 / (645.75 + 755.30) = 46.1 wt%. This takes the reported 100% conversion [C, Table 4]. It is **ASSUMED** that both surfactants are 100% active. The ammonia solution is left out because its amount is not stated.
 
 ## Source register
 
@@ -252,7 +264,7 @@ Accessed 2026-12-30. Every number in the balance and heat calculation comes from
 | F | European Commission, [Reference Document on Best Available Techniques in the Production of Polymers](https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf), October 2006. P. 28, section 2.4.3 | Commercial use, fouling | Commission document; no reuse notice found in the PDF. No value used |
 | G1 | US Coast Guard CHRIS, [n-butyl acrylate](https://cameochemicals.noaa.gov/chris/BTC.pdf), June 1999. Item 9.16 and heat capacity table | Heat of polymerisation, heat capacity | US government work |
 | G2 | US Coast Guard CHRIS, [methyl methacrylate](https://cameochemicals.noaa.gov/chris/MMM.pdf), June 1999. Items 9.2 and 9.16 and heat capacity table | As G1 | US government work |
-| G3 | US Coast Guard CHRIS, [methacrylic acid](https://cameochemicals.noaa.gov/chris/MAD.pdf), June 1999. Items 9.2 and 9.16 | Molar mass; no heat given | US government work |
+| G3 | US Coast Guard CHRIS, [methacrylic acid](https://cameochemicals.noaa.gov/chris/MAD.pdf), June 1999. Items 9.2 and 9.16 | Molar mass; no heat of polymerisation given | US government work |
 
 **Patents.** The [USPTO terms of use](https://www.uspto.gov/terms-use-uspto-websites) say that patent text and drawings are typically not subject to copyright restrictions, with limited exceptions. The patents were read as page images. Only facts are used here.
 
