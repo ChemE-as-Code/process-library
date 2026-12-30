@@ -32,7 +32,7 @@ would have to add those.
 | --- | --- | --- |
 | United States | About 217 Mt placed in MSW landfills in 2022 [E, p. 7-6] | An extrapolated estimate, not a weighed total |
 | Twin Creeks, Ontario, Canada | **1,399,386 t** disposed in 2024 [T1, Table 3-1, p. 15], under a limit of 1.4 Mt/a. Lined, with leachate pumping [T4, p. 3] and gas wells [T3, p. 19] | Not pure MSW. Most waste is industrial, commercial and institutional [T1, p. 15], and the limit includes contaminated soil |
-| Hartland, British Columbia, Canada | 186,525 t received in 2024, 461,488 m³ leachate discharged in 2024/2025, 155 gas wells [H, pp. 2, 10] | Gas was flared all year while an upgrading plant was finished [H, p. 10] |
+| Hartland, British Columbia, Canada | 186,525 t received in 2024, 461,488 m³ leachate discharged in 2024/2025, 155 gas wells [H, pp. 2, 10] | Gas was flared while an upgrading plant was finished [H, p. 10] |
 
 The selected system is therefore in commercial use. Twin Creeks supplies most operating data below.
 Its waste differs from our reference waste, so those data are an analogy, not a match.
