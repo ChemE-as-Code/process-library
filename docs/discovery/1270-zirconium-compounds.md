@@ -102,7 +102,7 @@ In practice, water washing already turns part of the sodium zirconate into hydro
 | (Zr,Hf)O₂ in oxychloride | 36% | Lower limit of the high-purity grade [5, p. 1-1-63] |
 | Caustic soda | 50% above theory | "More than 50%" [3, section 3.1]. Using exactly 50%, over 4 mol NaOH per mol zircon, is **ASSUMED** |
 | Silicate lye | 5.75 t per t oxychloride | Middle of 5.5–6 t [3, section 3.1] |
-| Undissolved residue | 268.07 t/a at 6,000 t/a oxychloride | [2, p. 3-12]. "Mainly zircon"; taken as dry and all zircon, **ASSUMED** |
+| Undissolved residue | 268.07 t/a at 6,000 t/a oxychloride | Huantuo plant in Zibo, China [2, p. 3-12]. "Mainly zircon"; taken as dry and all zircon, **ASSUMED** |
 | Silica in the slag | 476.07 t/a at the same plant | [2, p. 3-13] |
 | Zirconium in the lye | 0.0244% | Middle of five samples [3, annex table 1] |
 | Salt made in the acid step | 21,200 t per 60,000 t oxychloride | Design of a planned plant [4, p. 1-1-114] |
@@ -130,7 +130,9 @@ In practice, water washing already turns part of the sodium zirconate into hydro
 - **Net water** includes the water in the acid. It leaves out water that only passes through: the plant discharges a further 6.5 m³ of wastewater per tonne (*calculated* from 38,858 m³/a [2, p. 3-11]).
 - The acid is 1,602 kg at 31% or 1,505 kg at 33% (*calculated*).
 
-### Checks against data not used in the balance
+### Cross-checks
+
+Rows marked "input" compare a value the balance uses. The others were not used in it.
 
 | Quantity | This balance | Reported | Reading |
 | --- | ---: | ---: | --- |
@@ -179,7 +181,7 @@ At 750 kg of sand, recovery would be only 74% (*calculated*). This is the larges
 | Ammonium chloride, kg | – | **1,037** | *Calculated* |
 | Zirconium recovery | 100% | **79.3%** | 91.8% × 86.4% |
 
-The minimum assumes full recovery of the metals in 1 t of powder, 4 mol NaOH and 4 mol HCl per mol of zirconium, and no excess.
+The minimum assumes full recovery of the metals in 1 t of powder, 4 mol NaOH and 4 mol HCl per mol of zirconium, 6 mol HCl per mol of Y₂O₃, and no excess.
 
 **Extra purification is not included.** The producer makes the high-purity grade by reworking industrial oxychloride [5, p. 1-1-63]. Here the first crystallisation reaches 36% directly (**ASSUMED**). The yield and acid of the rework are **OPEN**.
 
@@ -199,7 +201,7 @@ The caustic excess is uncertain between about 37% and 50%. The lower value comes
 
 ## Energy
 
-**Oxychloride**, per tonne, *calculated* from yearly totals at 6,000 t/a. The plant is Huantuo in Zibo, China. The report states before and after a retrofit; the "after" figures are plans.
+**Oxychloride**, per tonne, *calculated* from yearly totals at 6,000 t/a. The plant is Huantuo. The report states before and after a retrofit; the "after" figures are plans.
 
 | Use | Before | After | Source and limits |
 | --- | ---: | ---: | --- |
