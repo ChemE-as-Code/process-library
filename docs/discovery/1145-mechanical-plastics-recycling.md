@@ -1,0 +1,61 @@
+# Mechanical recycling of post-consumer PET bottles
+
+**Unreviewed discovery brief for [#1145](https://github.com/ChemE-as-Code/process-library/issues/1145)** under #306 and #174. Priority P3. No process ID reserved. Calculation maturity unassessed.
+
+## Reference product and battery limits
+
+Deliver **1,000 kg of washed, dried, melt-filtered recycled PET pellets** at the pellet silo. Target non-food fibre extrusion without virgin blending or solid-state post-condensation (ASSUMED). Release requires a buyer's limits for intrinsic viscosity, moisture, colour, PVC and other foreign polymers (**OPEN**). No bottle-grade or food-contact claim.
+
+Choose PET because a US survey of four reclaimers [1] distinguishes washed flake production from the extra power for pellets. This supports an industrial route, though deployment of this exact feed and product combination remains **OPEN**. Washed HDPE rigid-packaging regranulate and washed PP rigid-packaging regranulate remain separate variants. Their recovery and utility requirements need independent balances.
+
+Start at receipt of sorted bales. Exclude collection, primary materials recovery and baling (#1133), inbound freight, off-site waste treatment and fibre spinning. ASSUMED procurement grade is APR Grade A bottles with some PET thermoforms [2]. More than 2% and at most 10% of bale mass is thermoforms. At least 94% counts toward the PET fraction, including attached caps and labels. Thus at most 6% falls outside that fraction (*calculated*), with PVC prohibited. This grade gives no pure-polymer assay. Check incoming moisture, residues, labels, HDPE and PP closures, metals and misplaced PVC separately. The survey includes some flake feed and does not identify this grade [1].
+
+Inside the gate, adopt the following sequence from [1, 3] with separation and finishing details ASSUMED.
+
+1. Open bales, remove metals and sort bottles by resin and colour. Shred accepted packaging into flake.
+2. Hot-wash with caustic and surfactant, float off polyolefins, rinse the sinking PET and dry it. Recirculate clarified water and discharge purge and sludge at the site boundary.
+3. Extrude dry flake, vent, filter the melt, pelletise, cool and screen. Collect filter residue and off-spec pellets separately.
+
+## Screening balance per tonne of pellets
+
+ASSUMED one tonne of clean flake gives one tonne of pellets for screening. The survey gives finishing electricity alone [1]. Treat its mixed intake as a bale proxy. The resulting yield is optimistic if filtration or start-up removes PET.
+
+- *Calculated* intake is 1,250 kg from [1], table 2-9. Recovery is 1,000 / 1,250 = 80%. The 250 kg difference (20%) includes recoverable material as well as waste.
+- The same table implies 220 kg of landfilled solids. **OPEN** residual = 1,250 − 1,000 − 220 = 30 kg. The survey describes recovered closures and metals and allocates 98% of operating burdens to PET. Its allocated figures cannot resolve physical coproducts, moisture, fines or dissolved losses. Avoid assigning the difference to a single stream.
+- For a measured pellet yield fraction y, multiply intake and flake-stage quantities by 1/y and book 1,000 × (1/y − 1) kg of net finishing loss (*calculated*). Stage yields for sorting, washing and filtration remain **OPEN**.
+
+The following estimates convert the published survey averages [1, pp. 2-15–2-16]. Mass ratios carry over directly. For utilities multiply quantities per thousand pounds by 1,000 / 453.59237. Exclude transport.
+
+| Item | *Calculated* per tonne | Interpretation |
+| --- | ---: | --- |
+| Water | 0.395 m³ | 47.3 US gal × 3.7854 L/gal scaled to a tonne. ASSUMED wash make-up proxy from net site consumption. Gross circulation and purge **OPEN**. |
+| Wash chemicals | 23.8 kg active NaOH and 0.76 kg surfactant | Doses per output, independent of bath concentration. Other wash aids need a recipe. |
+| Grid power | 939 kWh | (208 + 218) / 0.45359237, about 459 for flake and 481 for pelletising before rounding the total |
+| Natural gas | 75.4 m³ | 1,207 ft³ × 0.028317 m³/ft³ scaled to a tonne. Reference conditions **OPEN**. ASSUMED no additional gas for finishing. |
+
+These estimates exclude a small LPG input from the utility summary. A plant balance must include it, other additives and the water leaving with wastes and dryer exhaust.
+
+## Library interfaces
+
+Coordinate with [#339](https://github.com/ChemE-as-Code/process-library/issues/339) on the recycling boundary to avoid counting the same recovered plastic twice. Mechanical processing retains the polymer. Chemical routes take separately assigned feed for molecular conversion.
+
+| Process | Boundary |
+| --- | --- |
+| `plastic-pyrolysis-1` | Alternative cracking route for qualifying plastic fractions. No automatic transfer of PET rejects. |
+| `bhet-pet-glycolysis-1` | Divert eligible PET before extrusion for depolymerisation to BHET. |
+| `pet-1` | Virgin PET comparator subject to equivalent grade and use. |
+| `polyethylene-1` | Virgin resin comparator for the HDPE variant. |
+| `polypropylene-1` | Virgin resin comparator for the PP variant. |
+| `waste-incineration-1` | Possible destination for combustible rejects if confirmed. Keep the survey landfill case separate. |
+
+**OPEN allocation decision.** Under [system model §3](../system-model.md#3-wastes-recyclables-and-energy-recovery), where does incoming waste pass the cut-off, and which collection, sorting and baling burdens reach the recycler? Determine how to share reclamation burdens with saleable fractions before using physical plant data. Do not import the survey allocation or assume a virgin displacement credit.
+
+## Next deliverable
+
+Retain **P3** until one named plant can tie bale assays to saleable pellet quality. Next obtain a permit and operating records for a common period, reconcile weighed rejects and water discharges against intake, and pair utility meters with accepted pellet tonnage. Use those records to close the stage balances and test the buyer's specification.
+
+## Sources and reuse
+
+1. Franklin Associates, [recycled HDPE and PET resin study](https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf#page=33), revised 2011, ch. 2, PET reclamation, pp. 2-14–2-16, table 2-9 and following pellet discussion. Public report, no open licence assumed. Selected published primary survey facts and independent conversions only.
+2. Association of Plastic Recyclers, [PET bottle bales including thermoforms](https://plasticsrecycling.org/wp-content/uploads/2024/09/APR-BaleSpec-PETBottle-WithThermoforms.pdf), p. 1, material definition, grade and contamination limits. Industry guidance, no open licence assumed. Factual acceptance thresholds only.
+3. European Commission Joint Research Centre, [JRC132067](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC132067/JRC132067_01.pdf), §2.1.7.2, discussion of flake conversion before §2.1.7.3. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) except where indicated. Boundary paraphrased here. No background database exchanges used.
