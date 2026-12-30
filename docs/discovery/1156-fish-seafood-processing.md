@@ -146,7 +146,7 @@ and the dryer loses some dust. Both are small and are listed under [effluent](#w
 | Our method with the flowsheet's own feed [1] | Meal 26.27 and oil 14.03 per 100 t of fish, the same as printed. Checks our arithmetic only |
 | EPA survey, plants M3 (menhaden) and A2 (anchovy) [2, Table 41] | Meal 20–21%, solubles 15%, oil 6–8%, water 56–59%. Midpoints add to 100%. With solubles at 50% solids returned to the meal, whole meal would be 28.7%, against our 26.1%. Oil is lower: those plants had other fish |
 | Gulf coast, 1980–2012 [4, Tables 7.1, 7.2] | Meal 24.2%, solubles 6.6%, oil 14.4% of landings. As whole meal: 27.8%, against our 26.1% |
-| Same data, oil by year | 8.0% (2012) to 19.9% (1990). Our six samples span 8.6–19.0% |
+| Same data, oil by year | 8.0% (2012) to 19.9% (2001). Our six samples span 8.6–19.0% |
 | Literature value for Gulf menhaden [7, Table 7] | Meal 21%, oil 16%. The low meal yield fits press-cake meal, but the paper does not say which type it is |
 
 **An unexplained gap:** the Gulf data hold 39.9% dry matter in the products (*calculated*, solubles at 50% and meal at 91.5% solids). Our fish contain only 36.0%, and
