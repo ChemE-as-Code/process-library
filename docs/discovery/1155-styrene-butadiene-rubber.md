@@ -38,7 +38,9 @@ styrene-butadiene-styrene (SBS) variant (#1258), outside this balance.
 
 All masses are kg per functional unit. **ASSUMED** dry bale composition is
 936 copolymer + 54 organic acids from soap + 10 antioxidant = 1,000.
-The acid fraction lies within [C]. Count no residual water or rubber fines
+The 5.4% acid fraction lies within [C]. For comparison, [A] §§7.2.1–7.2.2
+report about 5.5% organic acid and 0.5–2.0% antioxidant.
+Count no residual water or rubber fines
 in this ideal closure. Apply the nominal bound styrene fraction only to
 copolymer. This gives *calculated* incorporation of 936 × 0.235 = 219.96
 styrene and 936 − 219.96 = 716.04 butadiene.
@@ -71,19 +73,25 @@ atmospheric emission factor.
 | Additional water | 2192 | *Calculated* remainder for washing and net direct steam condensate at **ASSUMED** 5,000 total water, low end of [A] at 1 t/m³ |
 | Oil and hydrocarbon solvent | 0 | Excluded by route, zero solvent loss |
 
-**ASSUMED** lumped outlets send all lost monomer to vent control, 500 water
-to dryer exhaust and all remaining non-product mass to aqueous treatment.
-The latter includes any entrained solids. Treat initiator and modifier residues
+The dewaterer leaves about 10% water by wet crumb mass [A] §7.2.1.
+With zero residual bale moisture, dryer exhaust water is *calculated* as
+1,000 × 0.10 / 0.90 ≈ 111.111 kg. This leaves 5,000 − 111.111 = 4,888.889 kg
+of water for aqueous treatment.
+
+**ASSUMED** lumped outlets send all lost monomer to vent control and all
+remaining non-product residues, including entrained solids, to aqueous treatment.
+Treat initiator and modifier residues
 as aqueous equivalents pending data on chain ends. Wrapper enters and leaves
 unchanged (**OPEN** mass). Indirect utility circuits cancel.
 
 - *Calculated* fresh input = 936.312 + 5,000 + 203.32 = **6,139.632 kg**.
-- *Calculated* effluent = 4,500 water + (203.32 − 54 − 10) residues = 4,639.32 kg.
-- *Calculated* output = 1,000 kg of baled rubber + 500 vapour + 0.312 vent + 4,639.32 effluent = **6,139.632 kg**.
+- *Calculated* effluent = 4,888.889 water + (203.32 − 54 − 10) residues = 5,028.209 kg.
+- *Calculated* output = 1,000 kg of baled rubber + 111.111 vapour + 0.312 vent + 5,028.209 effluent = **6,139.632 kg**.
 
 ## Energy per tonne
 
-[A] reports 3–8 GJ steam and 1–2 GJ electricity per tonne of product.
+[A] Table 7.3 reports 3–8 GJ steam and 1–2 GJ electricity per tonne of product.
+The ranges exclude the lowest and highest reported plant values.
 Use *calculated* range midpoints of **5.5 GJ steam** for the site including
 stripping and dryer air heating, and **1.5 GJ electricity** (417 kWh)
 including refrigeration (**ASSUMED** utility allocation). The split between
@@ -114,6 +122,12 @@ recipe, measured additive retention, fines, moisture and monomer partition
 between purge, condensate, bale and vent. Reconcile wash recycle and steam
 condensate with water intake, then meter refrigeration and drying separately.
 The balance cannot predict Mooney viscosity.
+
+Reconcile the `lci/open` Tier-0 SBR estimate with this balance. Its 97% yield
+implies about 3% loss of purchased monomer, compared with 0.312 / 936.312
+≈ 0.033% here. It assumes 3 kWh/kg (10.8 GJ/t) of steam heat, nearly twice
+the 5.5 GJ/t used here. Check the drying load in particular, since the entry
+assumes about 2 kg of water per kg of rubber.
 
 ## Source register
 
