@@ -43,13 +43,33 @@ Molar masses are *calculated* from the IUPAC 2021 abridged atomic weights, as in
 | Item | Reference | Basis |
 | --- | --- | --- |
 | Product | Resorcinol, CAS 108-46-3 | |
-| Purity | 99.0 wt% | **ASSUMED**. Four analysed batches give titres of 98.8, above 98.4 and above 99 g/100 g, and chromatographic purities above 99 to 100 area% [4, section 3.1.4, p. 7]. These were test batches for a cosmetics review, not a technical specification |
-| Water | **OPEN** | One batch lost less than 0.1 g/100 g on drying [4, p. 7] |
-| Form | Solid flake | **ASSUMED**. US importers report large crystals and dry powder [5]; a US producer had flaker operators [6, section 6.2] |
-| Melting point | 108–111 °C | [4, section 3.1.8, p. 8]. Delivery as a melt is possible in principle; its use is **OPEN** |
-| Buyer specification | **OPEN** | No technical-grade sheet with open terms was found |
+| Grade | Amino-Chem "High-Class Product" | Sold by a named producer; full specification online [13] |
+| Purity | At least 99.0% resorcinol | The assay line of that grade [13]. The page gives no basis for the per cent; mass is **ASSUMED** |
+| Organic impurities | At most 0.05% each of hydroquinone, catechol and phenol | The same grade [13] |
+| Crystallisation point | At least 109.0 °C | The same grade [13] |
+| Water | At most 0.2% | Not in [13]; taken from Atul's data sheet [14, p. 1] |
+| Form | Solid flake, white or beige | [13]. Atul also sells flakes [14, p. 1] |
+| Packing | Paper bags, woven bags or fibre drums | [13]; outside the gate |
 
-**Functional unit: 1,000 kg of flaked product, holding 990 kg of resorcinol, at the plant gate before packing.**
+**How firm is the purity?** Producers state two kinds of figure:
+
+| Product | Assay | Second purity line | Form |
+| --- | ---: | ---: | --- |
+| **Amino-Chem, High-Class (reference)** [13] | **≥ 99.0%** | ≥ 99.7% | Flake |
+| Amino-Chem, Qualified [13] | ≥ 98.5% | ≥ 99.0% | Flake |
+| Atul [14, p. 1] | not given | ≥ 99.5% by liquid chromatography | Flake |
+
+- **The assay is used here,** because the balance needs a content. Amino-Chem labels it
+  "amino value" for the first grade and "content" for the second; neither method is explained.
+- **Independent analyses agree:** three of four batches in an EU safety opinion have titres, of 98.8, above 98.4 and above
+  99 g/100 g. All four have chromatographic purities from above 99 to 100 area% [4, section 3.1.4, p. 7].
+- **Effect on the balance:** at 99.7% the DIPB consumed rises from 1,829 to 1,842 kg (*calculated*).
+- **Different route:** Amino-Chem makes resorcinol from *m*-phenylenediamine [7]. That the DIPB route meets the same
+  specification is **ASSUMED**; Sumitomo's own specification is **OPEN**.
+- **Melt:** both producers offer flakes, so molten delivery is not considered.
+
+**Functional unit: 1,000 kg of flaked product, holding 990 kg of resorcinol (99.0%, the minimum assay of [13]), at the
+plant gate before packing.**
 
 **Outside the gate:** rubber additives, resorcinol resins and adhesives. They consume this product and are separate
 processes. Tyres take about half of all resorcinol [1].
@@ -60,7 +80,7 @@ processes. Tyres take about half of all resorcinol [1].
 | --- | --- | --- |
 | **DIPB, air or oxygen, then acid** | Sumitomo Chemical, Japan: Chiba 20,000 t/a, and Oita raised from 10,000 to 12,000 t/a in a plan for early 2018 [1]. Route named by [2]. Present operation **OPEN** | **Reference** |
 | *m*-Phenylenediamine and water with acid | Amino-Chem, China, states this route on its own site [7]. It started production in 2009 and was reported in 2017 as the largest producer by capacity [2]. Tonnage **OPEN** | Second case |
-| Benzene disulfonation and caustic fusion | Indspec, Petrolia, Pennsylvania: the only US producer until it stopped in 2017 [2]. EPA calls the plant one of the world's largest resorcinol producers [8, site background]. Tonnage and any plant still using the route **OPEN** | Not selected |
+| Benzene disulfonation and caustic fusion | Indspec, Petrolia, Pennsylvania: the only US producer until it stopped in 2017 [2]. Hoechst in Germany stopped in 1991 [6, section 4.2]. EPA calls the plant one of the world's largest resorcinol producers [8, site background]. Tonnage and any plant still using the route **OPEN** | Not selected |
 
 **Market size.** US manufacture plus imports were 10–50 million lb in each year from 2020 to 2023 [5], or 4.5–23 kt
 (*calculated* at 0.45359237 kg per lb). Sumitomo's US company reports imports only, with a confidential volume [5]. World
@@ -285,11 +305,25 @@ HHP). A plant with countercurrent extraction would need far less (**ASSUMED**), 
 | Hazard | Evidence | Consequence |
 | --- | --- | --- |
 | Hydroperoxide decomposition | MHP and DHP are thermally unstable under oxidation conditions [3, 4:9–11] | Limits on temperature and hold-up, emergency cooling, relief. Decomposition onset **OPEN** |
-| Concentrated DHP | US transport rules list DHP only up to 82%, with at least 5% each of diluent A and water, and at most 8% HHP (UN 3106) [11]. The mixture here has 25 mol% HHP | Outside that entry, so it needs its own test data. Use it on site, in solution |
+| Concentrated DHP | US transport rules have an entry for DHP (UN 3106). Whether any stream here fits it is **OPEN**, see below | Test data for the real mixtures; use DHP on site, in solution |
 | Fast cleavage | The catalyst starts a vigorous exothermic reaction [3, 21:50–52] | Controlled dosing, cooling, low peroxide inventory |
 | Hydrogen peroxide with organics and acid | Used in steps 5 and 6 together with toluene; it also reacts with MIBK [3, 21:29–33] | Remove MIBK first. Peroxides formed with ketones: **OPEN** |
 | Oxygen and hydrocarbon vapour | Step 1 and its vent | Oxygen limit in the vent **OPEN** |
 | Resorcinol | US waste code U201 when discarded [12]. EU classification **OPEN** | Closed flaking and packing; dust data **OPEN** |
+
+**Transport entry for DHP: applicability OPEN.** All limits of the entry are mass percentages of the complete formulation
+[11, paragraphs (c)(3) to (c)(5) and note 17]:
+
+| Component | Limit, mass % | This process |
+| --- | ---: | --- |
+| DHP | At most 82 | **OPEN** |
+| Diluent type A, boiling at 150 °C or above | At least 5 | **OPEN** |
+| Water | At least 5 | **OPEN** |
+| HHP | At most 8 | **OPEN** |
+
+The patent reports DHP and HHP only relative to each other, in mol%. It does not give the solvent, water and other organics
+left in the extract, so no mass percentage of a complete formulation can be calculated. The molar ratio must not be compared
+with these limits. The entry also covers transport, and this process ships no DHP.
 
 The sulfonation route would bring oleum or sulfur trioxide and molten caustic instead. The hydrolysis route would bring hot
 acid under pressure (**ASSUMED**) and a toxic amine feed; neither was assessed.
@@ -324,12 +358,13 @@ A shared alkylation and isomerisation step could feed both and would close the l
 
 1. **A plant or pilot record** of oxidation in the industrial mode, with DHP and HHP reported separately. This decides
    whether the reference configuration should change.
-2. **Purification:** yield, pressure and residue of the vacuum distillation, and a technical-grade specification.
+2. **Purification:** yield, pressure and residue of the vacuum distillation, and proof that the product
+   meets the specification in [13].
 3. **Acetone recovered** in practice, and its purity.
 4. **Solvent circulation and make-up,** then steam, power and cooling.
 5. **DIPB step:** isomer distribution, separation of *m*-DIPB, losses.
 6. **Formation enthalpies** of DHP and HHP, to size the cooling of steps 1 and 6.
-7. **Decomposition data** for DHP and HHP in the solvents used.
+7. **Decomposition data** for DHP and HHP in the solvents used, with the full mass composition of each hydroperoxide stream.
 8. **Second case:** yield, acid excess and salt purity for *m*-phenylenediamine hydrolysis. It has the larger producer and
    its feed is already in the library.
 9. **Status of Chiba and Oita** after 2018, and Mitsui's position.
@@ -347,15 +382,17 @@ Read on 2026-12-30. Facts only, in our own words; no text, table or figure is co
 | 1 | European Rubber Journal, [Sumitomo Chemical expands production for resorcinol](https://www.european-rubber-journal.com/2017/11/29/sumitomo-chemical-expands-production-resorcinol), 29 November 2017 | Capacities, demand, tyre share | No open licence; facts only |
 | 2 | M. McCoy, [Resorcinol plant to close](https://cen.acs.org/articles/95/i14/Resorcinol-plant-close.html), Chemical & Engineering News 95 (14), 3 April 2017 | Routes per producer, Petrolia closure | No open licence; facts only. Its market shares come from a commercial report and are not repeated |
 | 3 | C.-Y. Wu (Koppers), [EP 0 322 245 A2](https://data.epo.org/publication-server/rest/v1.2/patents/EP0322245NWA2/document.pdf), *Process for preparation of resorcinol*, 28 June 1989, priority US 136317 | Yields, conditions, by-products | EPO publication, no open licence established; facts only |
-| 4 | Scientific Committee on Consumer Safety, [Opinion on resorcinol, SCCS/1270/09](https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_015.pdf), 23 March 2010 | Purity, melting point | European Commission reuse policy, Decision 2011/833/EU |
-| 5 | US EPA, [2024 Chemical Data Reporting public database](https://www.epa.gov/chemical-data-reporting/access-cdr-data), CSV files, rows for CAS 108-46-3 | US volume, importers, form | US Government work |
-| 6 | WHO, [CICAD 71, Resorcinol](https://www.inchem.org/documents/cicads/cicads/cicad71.htm), 2006 | Flaking at a US plant; no number used | All rights reserved; qualitative only |
+| 4 | Scientific Committee on Consumer Safety, [Opinion on resorcinol, SCCS/1270/09](https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_015.pdf), 23 March 2010 | Batch analyses for comparison | European Commission reuse policy, Decision 2011/833/EU |
+| 5 | US EPA, [2024 Chemical Data Reporting public database](https://www.epa.gov/chemical-data-reporting/access-cdr-data), CSV files, rows for CAS 108-46-3 | US volume, importers | US Government work |
+| 6 | WHO, [CICAD 71, Resorcinol](https://www.inchem.org/documents/cicads/cicads/cicad71.htm), 2006 | End of the Hoechst plant | All rights reserved; qualitative only |
 | 7 | Amino-Chem, [Economies of scale](https://www.amino-chem.com/sustainability/economies-of-scale/) | Route statement, product list | No open licence; facts only |
 | 8 | US EPA, [Statement of Basis, INDSPEC Chemical Corporation, Petrolia](https://www.epa.gov/sites/default/files/2017-08/documents/indspec_chemicalcorp_sb.pdf), August 2017 | Plant history | US Government work |
 | 9 | Koppers, [EP 0 322 246 A1](https://data.epo.org/publication-server/rest/v1.2/patents/EP0322246NWA1/document.pdf), *Oxidation and subsequent decomposition of dihydroperoxide*, 28 June 1989, priority US 136315 | Side reactions, purification, comparison with *para* | As [3] |
 | 10 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, functions `Hfs` and `Hfl` | Formation enthalpies | MIT |
 | 11 | [49 CFR 173.225](https://www.ecfr.gov/current/title-49/section-173.225), organic peroxide table, diisopropylbenzene dihydroperoxide, and note 17 | Transport limit | US Government work |
 | 12 | [40 CFR 261.33](https://www.ecfr.gov/current/title-40/section-261.33), U201 | Waste code | US Government work |
+| 13 | Amino-Chem, [Resorcinol](https://www.amino-chem.com/products-and-services/resorcinol/), product page, undated | Grades, purity, impurities, form, packing | No open licence; facts only |
+| 14 | Atul Ltd, [Resorcinol, technical data sheet](https://www.atul.co.in/wp-content/uploads/BI_Resorcinol.pdf), November 2016 | Moisture, purity and form for comparison | No open licence; facts only |
 
 **Not reached on 2026-12-30, so not used:**
 
