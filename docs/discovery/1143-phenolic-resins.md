@@ -82,7 +82,7 @@ was not checked beyond the documents.
 7. **Collect** vents and wastewater up to the treatment units.
 
 **No neutralisation.** The recipe names none. Another patent says oxalic acid leaves during distillation and
-needs none [8, background and description]. Sulfuric acid does need neutralising, and leaves salt in the
+needs none [8, 4:56–59]. Sulfuric acid does need neutralising, and leaves salt in the
 resin or the water.
 
 **Outside:** phenol, formalin, oxalic acid and hexamine production; steam raising; treatment units;
@@ -337,7 +337,7 @@ text is usually free of copyright unless it carries a notice; none was seen. Pat
 | 5 | Hooker Chemicals and Plastics, [US 4,210,732 A](https://patents.google.com/patent/US4210732A/en), 1 July 1980, *Phenolic resins with improved low temperature processing stability*, cols. 6–7 | Hexamine | US patent text |
 | 6 | Saint-Gobain Isover, [US 6,893,579 B2](https://patents.google.com/patent/US6893579B2/en), 17 May 2005, *Insulation product, in particular thermal, containing a binder based on phenol-formaldehyde resin and method for making same*, Example 1, col. 5 | Resol variant | US patent text |
 | 7 | Indspec Chemical, [US 5,030,692 A](https://patents.google.com/patent/US5030692A/en), 9 July 1991, *Rubber compounding resorcinolic resins and process for making the same*, Example 3, col. 6 | Resorcinol variant | US patent text |
-| 8 | Georgia-Pacific Resins, [US 5,670,571 A](https://patents.google.com/patent/US5670571A/en), 23 September 1997, *Process for producing a dispersed novolac resin and use in a binder system for thermal insulation*, description, paragraph on neutralisation | No neutralisation with oxalic acid | US patent text |
+| 8 | Georgia-Pacific Resins, [US 5,670,571 A](https://patents.google.com/patent/US5670571A/en), 23 September 1997, *Process for producing a dispersed novolac resin and use in a binder system for thermal insulation*, col. 4 | No neutralisation with oxalic acid | US patent text |
 | 9 | Cesari, Namysl, Canabady-Rochelle and Mutelet, *Phase equilibria of phenolic compounds in water or ethanol*, Fluid Phase Equilibria 453 (2017) 58–66, data in [NIST ThermoML](https://trc.nist.gov/ThermoML/10.1016/j.fluid.2017.09.008.html), phenol and water at 298.15 K | Phenol in the water layer | [NIST open licence](https://www.nist.gov/open/license) for the data file |
 | 10 | [US 2,475,587 A](https://patents.google.com/patent/US2475587A/en), 12 July 1949, *Phenolic resins*, cols. 7–8 | Hexamine | US patent text |
 | 11 | F. Ritorto, [*Vent sizing for phenolic reactors*](https://engrxiv.org/preprint/view/4663), engrXiv preprint, 11 June 2025, printed pp. 16 and 19 | Reaction heat, heat capacity | CC BY 4.0. Not peer reviewed; its literature values were not read at source |
