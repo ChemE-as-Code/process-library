@@ -13,7 +13,7 @@ Canadian engineering guidance [B, C] does not establish US label conditions.
 | Route | Industrial evidence | US status at snapshot |
 | --- | --- | --- |
 | Waterborne copper azole | Plant dilution and full-cell pressure treatment [B]. This route serves the selected lumber market [A]. | EPA lists registered above-ground lumber uses [A]. Specific CA-B label and deck specification OPEN. |
-| Coal-tar creosote | Commercial treatment of railway ties and utility poles [A]. | Restricted use, no registered residential use [A]. Exclude from residential decking. |
+| Coal-tar creosote | Commercial treatment of railway ties and utility poles [A]. | Restricted use, no registered residential use. EPA’s registration review remains open [A]. Exclude from residential decking. |
 | Non-biocidal thermal modification | Thermory markets spruce decking modified with heat and steam [D]. This changes the substrate and requires a separate performance comparison. | US product and building-code acceptance OPEN. |
 
 **Surface finishing** is a separate candidate. Its proposed gate starts with
@@ -33,14 +33,16 @@ are OPEN. The inventory below averages elemental Cu plus tebuconazole [C]
 over the **whole board volume**. A core assay in a treated zone cannot
 establish that average without the zone volume and the remaining wood's assay.
 
-The proposed batch follows the full-cell route in [B].
+Environment Canada identifies the full-cell route [B]. The following batch
+sequence is our proposed outline.
 
 - Receive purchased, machined, dried boards. Mix purchased CA-B concentrate
   and make-up water with recovered liquor in a working tank.
 - Load the cylinder, evacuate, flood under vacuum, pressurise, drain and
   apply final vacuum. Return drain and vacuum liquids to the tank.
 - Hold boards on a contained drip pad for stabilisation (fixation). Collect
-  drips for reuse. Separate contaminated runoff, purge and tank sludge for
+  drips for reuse. Before wrapping for storage, wait at least 48 h after
+  treatment and confirm that dripping has stopped [B, §5.2]. Separate contaminated runoff, purge and tank sludge for
   measurement. Track tank vents, vacuum exhaust and dryer vapour.
 - Include optional re-drying in this example. Check moisture and treatment
   quality before dispatch. Electricity for mixing, transfer, pressure and
@@ -99,6 +101,13 @@ are 200 × 0.015 = 3. Retained active is 200 × 0.0048 + 200 × 0.0002
 (500 + 90 + 1 + 3) / 1 = **594 kg/m³**. The calculated residual is
 (500 + 75) + 200 − 594 − 181 = **0 kg**. Internal returns cancel.
 
+Environment Canada reports typical CA-B retention of **1.7–5 kg/m³ of treated wood**
+[C, chapter H, Table 2]. The example’s 1 kg active/m³ falls below that range
+numerically. Before comparing directly, confirm whether Table 2 reports
+copper as oxide or elemental Cu and whether the volume covers the whole
+board or only the assay zone. The required US retention for the selected
+deck boards remains **OPEN**.
+
 ## Evidence needed for an entry
 
 First match a current US product label to a public deck-board specification
@@ -116,7 +125,7 @@ are not assessed.
 
 | Key and source | Use and locator | Reuse terms |
 | --- | --- | --- |
-| A · [US EPA, wood preservative chemicals](https://www.epa.gov/ingredients-used-pesticide-products/overview-wood-preservative-chemicals) | Copper Azole and Creosote sections, page update date. Uses and registration scope. | US federal agency facts only. No third-party material reused. |
-| B · [Environment Canada, CA-B facilities, chapter H-5](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/chapter-5.html) | Sections 5.1–5.2, full-cell process, dilution, recovery and release paths. | Crown copyright. Factual summary only. |
-| C · [Environment Canada, chapter H-2](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/chapter-2.html) and [Table 2](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/table-2.html) | Active identities and concentrate reporting basis. | Crown copyright. Facts only, no table reproduced. |
+| A · [US EPA, wood preservative chemicals](https://www.epa.gov/ingredients-used-pesticide-products/overview-wood-preservative-chemicals) | Copper Azole, Creosote and Reevaluation of Older Wood Preservatives sections, page update date. Uses and registration scope. | US federal agency facts only. No third-party material reused. |
+| B · [Environment Canada, CA-B facilities, chapter H-5](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/chapter-5.html) | Sections 5.1–5.2, full-cell process, dilution, recovery, wrapping conditions and release paths. | Crown copyright. Factual summary only. |
+| C · [Environment Canada, chapter H-2](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/chapter-2.html) and [Table 2](https://www.canada.ca/en/environment-climate-change/services/management-toxic-substances/publications/environmental-recommendations-wood-preservation-facilities/copper-azole/table-2.html) | Active identities and concentrate reporting basis. Chapter H, Table 2, typical preservative retention in treated wood (1.7–5 kg/m³). | Crown copyright. Facts only, no table reproduced. |
 | D · [Thermory, thermally modified spruce data sheet](https://thermory.com/wp-content/uploads/2024/06/OK_Thermory_Datasheet_Thermo-spruce_claddeck_0524_ENG.pdf) | Product description (p. 1) and modification method (p. 3). | Vendor copyright. Product facts only, no environmental declaration values used. |
