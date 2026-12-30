@@ -186,19 +186,21 @@ Limits of this basis:
 - The 10 GJ only sets the scale. Heating both charges, recycled residue included, takes about 5.7 GJ at 1.1 kJ/(kg K) (**ASSUMED**), before off-gas and wall losses. **It is not an energy result.**
 - Air is dry with 20.95 vol% oxygen and 28.96 g/mol (**ASSUMED**). Leakage into the kilns counts as excess air.
 
-Method, in kmol: gas without excess air G₀ = nitrogen from reaction and combustion air + CO₂ from soda and fuel + water from fuel. Excess air = y × G₀ / (0.2095 − y), with y the oxygen fraction in the gas. One GJ of methane is 1.246 kmol and needs 2.493 kmol of oxygen.
+Method, in kmol: gas without excess air G₀ = nitrogen from reaction and combustion air + CO₂ from soda and fuel + water from fuel. Excess air = y × G₀ / (0.2095 − y), with y the oxygen fraction in the gas.
+
+Lower heating value of methane, from `CH4 + 2 O2 -> CO2 + 2 H2O` with all species as gases at 298.15 K: formation enthalpies are −74.600 kJ/mol for methane, −393.510 for CO₂ and −241.826 for water vapour [18, printed pp. 14, 15 and 21]. That gives 393.510 + 2 × 241.826 − 74.600 = **802.562 kJ/mol**. One GJ of methane is therefore 1,000 / 802.562 = 1.246 kmol and needs 2.492 kmol of oxygen.
 
 | kg dry air per 1,000 kg of dihydrate | 5 vol% O₂ | **8.5 vol% O₂** | 12 vol% O₂ |
 | --- | ---: | ---: | ---: |
 | Reaction air | 866 | **866** | 866 |
-| Combustion air at 10 GJ | 3,446 | **3,446** | 3,446 |
-| Excess air | 1,472 | **3,206** | 6,295 |
-| **Total air** | **5,783** | **7,517** | **10,607** |
-| Change in total per GJ of fuel | 464 | **605** | 855 |
+| Combustion air at 10 GJ | 3,445 | **3,445** | 3,445 |
+| Excess air | 1,471 | **3,205** | 6,294 |
+| **Total air** | **5,782** | **7,515** | **10,604** |
+| Change in total per GJ of fuel | 464 | **604** | 855 |
 
 Rows are rounded separately. All flows are linear in fuel, so another fuel figure needs only the last row. The split of fuel between the kilns does not matter while both hold the same oxygen level.
 
-**Reference off-gas: 7,827 kg**, or 6,115 m³ at 0 °C and 1 atm. It holds 5,777 nitrogen (with argon), 742 oxygen, 310 CO₂ from soda, 549 CO₂ from the assumed fuel and 449 water. This closes: 7,517 air + 200 fuel + 310 CO₂ from soda − 200 oxygen reacted = 7,827. Dust and moisture in the charge are left out.
+**Reference off-gas: 7,825 kg**, or 6,113 m³ at 0 °C and 1 atm. It holds 5,776 nitrogen (with argon), 742 oxygen, 310 CO₂ from soda, 548 CO₂ from the assumed fuel and 449 water. This closes: 7,515 air + 200 fuel + 310 CO₂ from soda − 200 oxygen reacted = 7,825. Dust and moisture in the charge are left out.
 
 At 6.25 t/h of product, the reference air flow is about 47 t/h. Measured kiln oxygen, air and fuel are **OPEN**.
 
@@ -334,5 +336,6 @@ Read on 30 December 2026. Facts only, in our own words. No text, table or figure
 | 15 | [40 CFR 415.172](https://www.ecfr.gov/current/title-40/section-415.172), text as of 1 December 2026 | Effluent limits | US law, public domain |
 | 16 | [40 CFR 261.4](https://www.ecfr.gov/current/title-40/section-261.4), text as of 1 December 2026 | Waste category | US law, public domain |
 | 17 | S. J. Hultman et al., Pittsburgh Plate Glass, [US 3,336,102](https://patents.google.com/patent/US3336102A/en), *Process of roasting chromite ore to produce sodium chromate*, 1967 | Oxygen range in the roasting gas | US patent, facts only |
+| 18 | B. J. McBride, M. J. Zehe and S. Gordon, [NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species](https://ntrs.nasa.gov/citations/20020085330), NASA/TP-2002-211556, 2002. Table B1, printed pp. 14 (CH₄), 15 (CO₂) and 21 (H₂O) | Heating value of methane | US government report; its NASA record says public use permitted, no third-party material. It compiles earlier work, which was not read |
 
 **Not used for any value:** the ecoinvent listing and the Ullmann article named in the issue. Neither was read for this brief. No BREF (EU reference document on best available techniques) was consulted.
