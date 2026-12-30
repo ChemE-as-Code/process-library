@@ -394,6 +394,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `printing-inks` | Printing inks (black mineral-oil news ink) | refining | n/a, to be sourced | n/a | - | - | 0 | - |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2), propane-1-3-diol-1 (T2) |
 | - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
+| - | `quinoline` | Quinoline | nitrogen-organics | n/a, to be sourced | n/a | tar-base-recovery, skraup, acrolein | - | 0 | - |
 | - | `sebacic-acid` | Sebacic acid | bio-based-chemicals | n/a, to be sourced | n/a | castor-oil, kolbe | - | 2 | - |
 | - | `sodium-bicarbonate` | Sodium bicarbonate (refined) | inorganic-chemicals | n/a, to be sourced | low | - | - | 2 | sodium-bicarbonate-1 (T2) |
 | - | `sodium-percarbonate` | Sodium percarbonate (coated granules) | inorganic-chemicals | n/a, to be sourced | n/a; sodium salts to water | crystallisation-salting-out, crystallisation-salt-free, spray-granulation, dry-mixer | - | 2 | - |
