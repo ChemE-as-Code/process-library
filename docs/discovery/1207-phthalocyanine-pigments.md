@@ -55,8 +55,9 @@ Other grades are variants, not part of this case:
 sets of charges and yields. A UN report called it general industrial practice in 1991 (12, PDF p. 7). It is also the cheaper, high-volume route; the nitrile route serves high-purity
 uses (15), "Phthalocyanine Pigments".
 
-The price is gas. Water from the anhydride destroys urea, so the PA route releases about 1,350 kg of carbon dioxide
-and ammonia per tonne of CuPc (reaction 1 [below](#stoichiometric-balance)). The nitrile route avoids nearly all of it.
+The price is gas. Water from the anhydride destroys urea, so the PA route releases about 1,340 kg of carbon dioxide
+and ammonia per tonne of pigment even at full yield ([below](#stoichiometric-balance)). The nitrile
+route avoids nearly all of it.
 
 ### Choice of solvent
 
@@ -137,39 +138,56 @@ Reaction 1 is the reference: one patent says the highest yield needs at least 3 
 must give up one electron. We let ammonia supply the matching one and end as N₂, as a plant document writes it
 (9, PDF p. 3). The real reductant is **OPEN**.
 
-One tonne of pure CuPc is 1000 / 576.08 = 1.7359 kmol. Each figure is that amount × coefficient × molar mass.
+The crude and the pigment are 97 wt% CuPc. The other 3 wt% is **ASSUMED** to be phthalimide, made by:
 
-| kg per 1,000 kg of pure CuPc | Reaction 1 | Reaction 2 |
+3. **Phthalimide impurity:** C₈H₄O₃ + CO(NH₂)₂ → C₈H₅NO₂ + CO₂ + NH₃
+
+**Basis: 1,000 kg of finished pigment at 97 wt% CuPc.** Finishing loses 10 kg, so the reactions must make 1,010 kg
+of crude ([finishing step](#finishing-step-1010-kg-of-crude-to-1000-kg-of-pigment)):
+
+- CuPc: 1,010 × 0.97 = 979.7 kg, / 576.08 = 1.7006 kmol (reaction 1 or 2).
+- Phthalimide: 1,010 × 0.03 = 30.3 kg, / 147.13 = 0.2059 kmol (reaction 3).
+
+Each figure below is these amounts × coefficient × molar mass, at **full yield and with no surplus urea or CuCl**.
+
+| kg per 1,000 kg of finished pigment | Reactions 1 + 3 | Reactions 2 + 3 |
 | --- | ---: | ---: |
-| Phthalic anhydride (148.12) | 1,028.4 | 1,028.4 |
-| Urea (60.06) | 1,251.0 | 486.5 |
-| Copper(I) chloride (99.00) | 171.8 | 171.8 |
-| **Total in** | **2,451.3** | **1,686.8** |
-| CuPc | 1,000.0 | 1,000.0 |
-| CO₂ (44.01) | 916.7 | 356.5 |
-| Ammonia (17.03) | 433.6 | 0 |
-| Water (18.02) | 0 | 229.3 |
-| Ammonium chloride (53.49) | 92.9 | 92.9 |
-| Nitrogen (28.01) | 8.1 | 8.1 |
-| **Total out** | **2,451.3** | **1,686.8** |
+| Phthalic anhydride (148.12) | 1,038.1 | 1,038.1 |
+| Urea (60.06) | 1,238.0 | 489.0 |
+| Copper(I) chloride (99.00) | 168.4 | 168.4 |
+| **Total in** | **2,444.4** | **1,695.4** |
+| **Finished pigment** | **1,000.0** | **1,000.0** |
+| of which CuPc / phthalimide | 970.0 / 30.0 | 970.0 / 30.0 |
+| **Finishing loss** | **10.0** | **10.0** |
+| of which CuPc / phthalimide | 9.7 / 0.3 | 9.7 / 0.3 |
+| CO₂ (44.01) | 907.2 | 358.3 |
+| Ammonia (17.03) | 428.3 | 3.5 |
+| Water (18.02) | 0 | 224.7 |
+| Ammonium chloride (53.49) | 91.0 | 91.0 |
+| Nitrogen (28.01) | 7.9 | 7.9 |
+| **Total out** | **2,444.4** | **1,695.4** |
 
-Element check, kg in = kg out:
+The totals are of unrounded figures.
+
+Element check, kg in = kg out per 1,000 kg of finished pigment:
 
 | | C | H | N | O | Cu | Cl |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Reaction 1 | 917.4 | 112.0 | 583.5 | 666.5 | 110.3 | 61.5 |
-| Reaction 2 | 764.5 | 60.7 | 226.9 | 462.9 | 110.3 | 61.5 |
+| Reactions 1 + 3 | 921.0 | 111.4 | 577.5 | 666.2 | 108.1 | 60.3 |
+| Reactions 2 + 3 | 771.2 | 61.1 | 228.1 | 466.7 | 108.1 | 60.3 |
 
-**Nitrile route for comparison:** 4 C₈H₄N₂ + CuCl + 4/3 NH₃ → C₃₂H₁₆CuN₈ + NH₄Cl + 1/6 N₂. It needs 889.7 kg of
-phthalonitrile, 171.8 kg of CuCl and 39.4 kg of ammonia per tonne, and releases only 8.1 kg of gas.
+**Nitrile route for comparison:** 4 C₈H₄N₂ + CuCl + 4/3 NH₃ → C₃₂H₁₆CuN₈ + NH₄Cl + 1/6 N₂. For the same 979.7 kg of
+CuPc it needs 871.6 kg of phthalonitrile, 168.4 kg of CuCl and 38.6 kg of ammonia, and releases only 7.9 kg of gas.
+Its impurity is not counted.
 
 ## Published charges against the minimum
 
-Charges are divided by the dry crude mass each source reports. Yields are on PA (on phthalimide for (1)).
+Charges are divided by the dry **crude** mass each source reports, not by finished pigment. Yields are on PA (on
+phthalimide for (1)). The minimum in the first row is reaction 1 for 1,000 kg of pure CuPc (1.7359 kmol).
 
 | Source | Scale | PA, kg/t | Urea, kg/t | CuCl, kg/t | Urea : PA, mol | Crude yield, *calculated* |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Reaction 1 | none | 1,028 | 1,251 | 172 | 3.00 | 100% |
+| Reaction 1, pure CuPc | none | 1,028 | 1,251 | 172 | 3.00 | 100% |
 | (2), Example 1, alkylbenzene | Laboratory | 1,012 | 1,538 | 169 | 3.75 | 101.6% |
 | (1), Example 1, tert-amylbenzene | Laboratory | 1,045 as phthalimide | 981 | 171 | 2.30 | 97.8% |
 | (9), PDF p. 5, o-nitrotoluene | Plant proposal | 1,100 | 1,220 | 200 | 2.74 | 93.5% |
@@ -185,10 +203,12 @@ Charges are divided by the dry crude mass each source reports. Yields are on PA 
 ## Reference mass balance
 
 Steps 1–4 use the charges of (2), Example 1: 59.2 parts PA, 90 urea, 9.9 CuCl, 0.178 ammonium molybdate, 112
-alkylbenzene and 3.55 dispersing agent, 4 h at 190–200 °C and atmospheric pressure. We **ASSUME** 1,010 kg of crude at
-97% CuPc per tonne of pigment; the 1% finishing loss is that of (9, PDF p. 7).
+alkylbenzene and 3.55 dispersing agent, 4 h at 190–200 °C and atmospheric pressure. The crude is
+the same 1,010 kg at 97% CuPc as in the stoichiometric balance.
 
-CuPc made = 1,010 × 0.97 / 576.08 = 1.7007 kmol. PA needed = 4 × 1.7007 / 0.945 = 7.199 kmol = 1,066.2 kg. The
+### Synthesis and crude wash: feeds to 1,010 kg of crude
+
+CuPc made = 1.7006 kmol, as above. PA needed = 4 × 1.7006 / 0.945 = 7.199 kmol = 1,066.2 kg. The
 other charges follow in proportion.
 
 | Synthesis in | kg/t pigment | Synthesis out | kg/t pigment |
@@ -213,6 +233,40 @@ assumptions:
   biuret and cyanuric acid in the wash (11), or unreacted urea. The split is **OPEN**. It decides how much solid
   can block the vent and how much nitrogen reaches the wastewater.
 
+The crude is 979.7 kg of CuPc plus 30.3 kg of phthalimide, **1,010.0 kg**. It goes to finishing.
+
+### Finishing step: 1,010 kg of crude to 1,000 kg of pigment
+
+(9, PDF p. 7) charges 1,010 kg of CuPc and lists 1,000 kg of product. It does not say where the 10 kg goes. No reaction
+takes place, and all masses are dry. We **ASSUME** that finishing does not change the purity, so the loss has the
+composition of the crude.
+
+| kg per 1,000 kg of finished pigment | Crude in | Pigment out | Loss out |
+| --- | ---: | ---: | ---: |
+| CuPc | 979.7 | 970.0 | 9.7 |
+| Phthalimide | 30.3 | 30.0 | 0.3 |
+| **Total** | **1,010.0** | **1,000.0** | **10.0** |
+| C | 673.43 | 666.76 | 6.67 |
+| H | 28.47 | 28.18 | 0.28 |
+| N | 193.45 | 191.53 | 1.92 |
+| O | 6.59 | 6.52 | 0.07 |
+| Cu | 108.07 | 107.00 | 1.07 |
+| Cl | 0 | 0 | 0 |
+
+Crude in = pigment out + loss out on both species and on every element, within 0.01 kg of rounding. This also closes by
+construction: the loss is the difference between two printed masses, not a measurement.
+
+- **Where the loss leaves is OPEN.** Likely places are fines in the filtrate and dust from the mill and dryer.
+- Its 1.07 kg of copper is bound in CuPc. It is **not** part of the 6.4 kg of copper in the crude wash.
+- If the acid wash of step 7 dissolves phthalimide, the pigment is purer than 97% and the loss holds more of it.
+- Milling water, isobutanol, hydrochloric acid and wash water are taken to leave completely. They are listed below.
+
+**Whole train:** 2,865.4 kg of feeds = 1,000.0 pigment + 10.0 finishing loss + 37.9 organic and copper to the crude
+wash (28.0 phthalimide, 9.9 CuCl) + 91.0 ammonium chloride + 1,726.5 gas and isocyanic acid equivalent (915.5 CO₂,
+536.9 ammonia, 266.2 isocyanic acid, 7.9 nitrogen). Copper: 114.4 = 107.0 pigment + 1.1 loss + 6.4 wash, within rounding.
+
+### Auxiliary streams
+
 | Other streams | kg/t pigment | Basis |
 | --- | ---: | --- |
 | Ammonium molybdate | 3.2 | (2). The plant documents list 3 (3, 9) |
@@ -227,7 +281,7 @@ assumptions:
 | Hydrochloric acid, 35% | 404 | 0.4 kg per kg of crude (6), Example 1 |
 | Finishing wash water | 10,000 | (9, PDF p. 7) |
 
-These streams are **not** in the closed balance, because no source gives matching outlets.
+These streams are **not** in the closed balances, because no source gives matching outlets.
 
 ### Check on the plant flow sheet
 
@@ -266,7 +320,7 @@ So we use the document for scale and unit operations, not as a measured balance.
 | CuCl at 100%, dilute sulfuric acid | 16.0 | 350 ppm | 5.6 |
 
 - **The copper charge and the acid wash decide the copper load.** Our balance sends 6.4 kg of copper per tonne to
-  the wash, close to the third case.
+  the crude wash, close to the third case. The finishing loss carries another 1.07 kg, bound in CuPc.
 - With slightly less CuCl than theory, hot water alone gave 97.6% purity (1). That could remove the acid wash. It is
   shown from phthalimide only; for PA it is **OPEN**.
 - Neutralising the acid wash of a dry-bake crude to pH 6 left 0.001% copper, 0.005% molybdenum, 0.12% nitrogen
@@ -330,15 +384,16 @@ Settle before a process folder is started:
 3. **Crystal form as product data.** The library needs a way to carry α/β content and particle size on a stream. A schema
    change would need its own decision record.
 4. **Sales specification:** CuPc content, free copper, surface area, colour strength, PCBs.
-5. **Acid or hot-water wash**, and the discharge limits for copper, molybdenum and ammonium.
-6. **Off-gas:** ammonia recovery as solution or salt, and solid ammonium carbonate or cyanate in the vent line.
-7. **Hot dry milling at plant scale:** power, throughput, and dust explosion protection at 160 °C.
-8. **Energy, batch cycle and annual capacity.** Reaction kinetics and heat of reaction are not sourced.
-9. **Hazards:** not assessed. Start with flammable isobutanol vapour, ammonia, solvent decomposition and pigment dust.
+5. **Finishing loss:** measure the 10 kg, its composition, and the split between filtrate and dust.
+6. **Acid or hot-water wash**, and the discharge limits for copper, molybdenum and ammonium.
+7. **Off-gas:** ammonia recovery as solution or salt, and solid ammonium carbonate or cyanate in the vent line.
+8. **Hot dry milling at plant scale:** power, throughput, and dust explosion protection at 160 °C.
+9. **Energy, batch cycle and annual capacity.** Reaction kinetics and heat of reaction are not sourced.
+10. **Hazards:** not assessed. Start with flammable isobutanol vapour, ammonia, solvent decomposition and pigment dust.
 
 ## Balance script
 
-Standard Python, no packages. It asserts closure on all six elements.
+Standard Python, no packages. It asserts closure on all six elements for the synthesis and for the finishing step.
 
 ```python
 A = dict(C=12.011, H=1.008, N=14.007, O=15.999, Cu=63.546, Cl=35.453)
@@ -361,21 +416,39 @@ def show(title, feed, out):
     print()
 
 
-n = 1000 / M["CuPc"]
-show("reaction 1", dict(PA=4*n, urea=12*n, CuCl=n), dict(CuPc=n, CO2=12*n, NH3=44/3*n, NH4Cl=n, N2=n/6))
-show("reaction 2", dict(PA=4*n, urea=14/3*n, CuCl=n), dict(CuPc=n, CO2=14/3*n, H2O=22/3*n, NH4Cl=n, N2=n/6))
-show("dinitrile", dict(PN=4*n, CuCl=n, NH3=4/3*n), dict(CuPc=n, NH4Cl=n, N2=n/6))
+def per_kg(kg, w=0.97):                           # kmol in crude or pigment: w CuPc, rest phthalimide
+    return dict(CuPc=kg * w / M["CuPc"], imide=kg * (1 - w) / M["imide"])
 
-x = 1010 * 0.97 / M["CuPc"]                       # kmol CuPc in 1,010 kg of crude
-pa = 4 * x / 0.945                                # stated yield of (1), Example 1
+
+crude, pigment, loss = per_kg(1010), per_kg(1000), per_kg(10)
+x, i = crude["CuPc"], crude["imide"]              # kmol per 1,000 kg of finished pigment
+
+# Stoichiometric minimum: 1,010 kg of crude at full yield; i is reaction 3
+show("reactions 1 + 3", dict(PA=4*x + i, urea=12*x + i, CuCl=x),
+     dict(crude, CO2=12*x + i, NH3=44/3*x + i, NH4Cl=x, N2=x/6))
+show("reactions 2 + 3", dict(PA=4*x + i, urea=14/3*x + i, CuCl=x),
+     dict(crude, CO2=14/3*x + i, NH3=i, H2O=22/3*x, NH4Cl=x, N2=x/6))
+show("dinitrile, CuPc only", dict(PN=4*x, CuCl=x, NH3=4/3*x), dict(CuPc=x, NH4Cl=x, N2=x/6))
+n = 1000 / M["CuPc"]
+print("reaction 1 per 1,000 kg pure CuPc",
+      {k: round(v * n * M[k], 1) for k, v in dict(PA=4, urea=12, CuCl=1).items()})
+
+# Finishing: crude = pigment + loss, by species and by element
+for title, s in (("crude", crude), ("pigment", pigment), ("loss", loss)):
+    print(title, {k: round(v * M[k], 2) for k, v in s.items()},
+          {e: round(sum(v * F[k].get(e, 0) for k, v in s.items()) * A[e], 2) for e in A})
+show("finishing", crude, {k: pigment[k] + loss[k] for k in crude})
+
+pa = 4 * x / 0.945                                # stated yield of (2), Example 1
 scale = pa * M["PA"] / 59.2                       # kg per part charged in that example
 urea, cucl = 90 * scale / M["urea"], 9.9 * scale / M["CuCl"]
-imide = pa - 4 * x
+imide = pa - 4 * x                                # total phthalimide: i stays in the crude, the rest is washed out
 co2 = 3 * pa - 2 * imide                          # all oxygen leaves as CO2 or in the imide, no free water
 hnco = urea - co2                                 # urea that finds no water
 nh3 = 2 * urea - 8 * x - imide - hnco - x - x / 3
 show("reference", dict(PA=pa, urea=urea, CuCl=cucl),
      dict(CuPc=x, imide=imide, CO2=co2, NH3=nh3, NH4Cl=x, N2=x/6, HNCO=hnco, CuCl=cucl - x))
+print("imide to wash", round((imide - i) * M["imide"], 1))
 print({k: round(v * scale, 1) for k, v in dict(molybdate=.178, solvent=112, dispersant=3.55).items()},
       "Cu to wash", round((cucl - x) * A["Cu"], 1))
 ```
