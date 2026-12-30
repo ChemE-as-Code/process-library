@@ -151,8 +151,8 @@ scenarios** — neither is a plant figure, and neither bounds one:
 
 | Illustrative scenario (not a plant bound) | Broth per functional unit | Fermentation glucose per functional unit |
 | --- | ---: | ---: |
-| **Loss-free.** Every gramme present in the supernatant is recovered, at about 2 g/L [C, example 6] | 2.75 L (*calculated*) | 0.08 kg (*calculated*, 30 g/L × 2.75 L) |
-| **Laboratory recovery.** The only recovery [C] prints: its three-column preparation yielded about 100 mg of single-band product from 1 L of supernatant [C, example 8], 5 % of what example 6 reports present (*calculated*) | 55 L (*calculated*) | 1.65 kg (*calculated*, 30 g/L × 55 L) |
+| **Loss-free.** Every gramme present in the supernatant is recovered, at about 2 g/L [C, example 6] | 2.75 L (*calculated*) | 0.08 kg (*calculated*, 30 g/L × 2.75 L; 30 g/L from 3 wt % at an ASSUMED 1.0 kg/L medium density) |
+| **Laboratory recovery.** The only recovery [C] prints: its three-column preparation yielded about 100 mg of single-band product from 1 L of supernatant [C, example 8], 5 % of what example 6 reports present (*calculated*) | 55 L (*calculated*) | 1.65 kg (*calculated*, 30 g/L × 55 L; same ASSUMED 1.0 kg/L density) |
 
 The loss-free scenario is a 100 % recovery, which no plant achieves; the laboratory one is a
 three-column analytical preparation that a plant would not run as it stands, and a purpose-built
@@ -160,7 +160,10 @@ recovery train could fall outside the pair in either direction (a lower titre wo
 and [C]'s example 8 is not optimised for yield). The two therefore frame the **factor of 20** that
 the recovery is worth — the dominant uncertainty of this brief — rather than bracketing the
 answer. At the fermentation medium's 3 wt % glucose [C, example 6] the glucose demand is the
-column above; no value in it should be carried into an inventory. The
+column above; no value in it should be carried into an inventory. That column converts the
+3 wt % to 30 g per litre of medium, which takes a medium density of **1.0 kg/L — ASSUMED**, for a
+dilute aqueous salt-and-sugar medium; [C] states no density, and the broth volumes themselves rest
+on the scenarios above, so the glucose figures are illustrative twice over. The
 intracellular route of [D] cannot be used to size a fermenter at all, because it reports a yield
 per gram of dry cells with no cell density. Fermenter utilities, fermentation medium components other
 than glucose, lysis or clarification, and ligand losses on storage are all **OPEN**.
@@ -225,8 +228,10 @@ gel bead, sulfonated and converted to the sodium form**, for industrial water so
 per litre of drained beads. This one makes a **polysaccharide bead carrying a protein ligand**
 for bioprocess capture. Different backbone (suspension polymerisation of monomers versus emulsion
 gelation of a dissolved biopolymer), different functionalisation (sulfonation versus bisepoxide
-coupling of a fermented ligand), different plant and a product worth three orders of magnitude
-more per litre. They overlap only in that both would replace part of the same `ion-exchange-resin`
+coupling of a fermented ligand) and a different plant. No like-for-like price pair was read — [E]
+gives $6,000 per litre for a Protein A medium [E, §2.5], while no openly licensed price for a
+water-softening resin was found — so no ratio between the two is claimed here. They overlap only
+in that both would replace part of the same `ion-exchange-resin`
 proxy, for different consumers; neither covers the other.
 
 **Crosswalk with `coverage.yaml`.** There is no entry for chromatography media, adsorbents or
