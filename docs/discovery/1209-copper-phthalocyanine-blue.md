@@ -82,7 +82,7 @@ particle size. The brine makes salt and glycol recovery part of the process.
 phthalic anhydride, urea, CuCl, molybdate, make-up solvent
         |
         v
- [A1 reactor, 190-200 C] ----> NH3, CO2, water ---> [scrubber] ---> ammonia solution
+ [A1 reactor, 190-200 C] ----> NH3, CO2, water, N2 --|--> [scrubber: NOT QUANTIFIED, OPEN]
         |
         v
  [A2 vacuum dryer] ---> solvent, back to A1
@@ -99,7 +99,7 @@ phthalic anhydride, urea, CuCl, molybdate, make-up solvent
  [B1 ball mill, 30 h]
         |
         v
- [B2 boil in MEK + water, 5 h] ---> MEK/water distillate, back to B2
+ [B2 boil in MEK + water, 5 h] ---> MEK/water distillate, back to B2 (100 kg/t MEK lost)
         |
         v
  [B3 filter, rinse] ---> filtrate
@@ -114,9 +114,10 @@ phthalic anhydride, urea, CuCl, molybdate, make-up solvent
 | Position | Streams |
 | --- | --- |
 | Purchased | Phthalic anhydride, urea, copper(I) chloride, ammonium molybdate, aromatic solvent, MEK, sulfuric acid, water, energy |
-| Inside | Both sections, both solvent loops, both dryers, the ammonia scrubber |
-| Leaves as product | Pigment. Ammonia solution is a possible co-product, with no credit taken |
-| Leaves as waste | Scrubbed off-gas, acid liquor, filtrates, solvent residues, dust |
+| Inside and quantified | Both sections, both solvent loops, both dryers. The gas side is quantified **up to the reactor outlet** (the bar in the drawing) |
+| Part of the plant, but **excluded from the quantified balance** | The ammonia scrubber. All its streams are **OPEN**, see [the scrubber](#the-ammonia-scrubber) |
+| Leaves as product | Pigment. Ammonia solution from the scrubber is a possible co-product: amount **OPEN**, no credit taken |
+| Leaves as waste | Raw reactor gas to the scrubber (scrubbed gas **OPEN**), acid liquor, filtrates, solvent residues, dust |
 | Outside | Copper removal and wastewater treatment, making the feeds, packing, dispersing in ink |
 
 ## (a) Synthesis and recovery of crude
@@ -182,11 +183,28 @@ also balance atom by atom in both cases (script below).
 is 0.28% of the crude (10, c. 8 l. 1–4). Printed organics are the rest of the impurity. Cyanuric acid does form
 from urea here and stays in the reaction product (12, c. 6 l. 41–44), but its amount is **OPEN**.
 
+The gas rows are **raw gas at the reactor outlet, before the scrubber**. They are not emissions and not a product.
+
+### The ammonia scrubber
+
+A plant needs one: Dahej has a three-stage water scrubber (1, p. 75). It is **excluded from every total in this brief**, because the raw
+gas is known only as two cases and no source gives matched scrubber flows.
+
+| Scrubber stream | Value |
+| --- | --- |
+| In: raw reactor gas | 933 kg/t in case 1, 1,484 kg/t in case 2 (*calculated*: ammonia, CO₂, water and nitrogen above); solvent vapour and phthalimide **OPEN** |
+| In: water | **OPEN** |
+| In: acid, if a last acid stage is used | **OPEN** |
+| Out: ammonia or ammonium carbonate solution | **OPEN** amount and CO₂ content. One plant design states 12–15% ammonia (11, p. 9) |
+| Out: ammonium salt from an acid stage | **OPEN** |
+| Out: scrubbed gas with residual ammonia, CO₂, nitrogen and solvent | **OPEN** |
+| Cooling and power | **OPEN** |
+
 ### Washing, solvent and losses
 
 | Stream | kg/t pigment | Basis |
 | --- | ---: | --- |
-| Solvent circulating | 2,066 | *calculated* from the charge |
+| Solvent charged | 2,066 | *calculated*: 2,015 returned + 51 make-up |
 | Solvent lost | 51 | **ASSUMED**, from a plant design with 3,250 kg in and 3,200 kg recovered per 1,000 kg crude (11, p. 5). Split between off-gas, liquor and crude **OPEN** |
 | Dilute acid, 1% | 7,158 | *calculated*, 1,200/171 × 1,020; holds 72 kg H₂SO₄ |
 | Water evaporated from the crude cake | 1,224 | **ASSUMED** 1.2 kg/kg, as in (11, p. 5) |
@@ -231,23 +249,42 @@ Example 1 of (4) also used 2 parts of a pigment derivative. We take its comparis
 
 ### Balance
 
-| In | kg/t | Out | kg/t |
-| --- | ---: | --- | ---: |
-| Crude blue | 1,020 | **Pigment Blue 15:3** | **1,000** |
-| MEK make-up | 100 | Blue lost: dust, fines in filtrate, dissolved impurities | 20 |
-| Fresh water | 1,762 | MEK lost | 100 |
-| | | Water evaporated in the dryer | 1,200 |
-| | | Filtrate before rinsing | 562 |
-| **Total** | **2,882** | **Total** | **2,882** |
+Of the 2,448 kg MEK charged per tonne, **100 kg is lost and 2,348 kg returns**. Where it is lost is **OPEN**, so the table
+shows two **named cases**, not limits:
+
+- *Vent case:* all MEK distils, and 100 kg of it escapes as vapour before or in the condenser, with the water that belongs to it.
+- *Slurry case:* 100 kg MEK is not distilled and stays in the slurry. It leaves with the filtrate and the dryer vapour.
+
+| In | kg/t | Out | Vent case, kg/t | Slurry case, kg/t |
+| --- | ---: | --- | ---: | ---: |
+| Crude blue | 1,020.0 | **Pigment Blue 15:3** | **1,000.0** | **1,000.0** |
+| MEK make-up | 100.0 | Blue lost: dust, fines in filtrate, dissolved impurities | 20.0 | 20.0 |
+| Fresh water | 1,773.3 | MEK lost to the vent | 100.0 | 0.0 |
+| | | Water lost with that vapour | 11.4 | 0.0 |
+| | | MEK lost with filtrate and dryer vapour | 0.0 | 100.0 |
+| | | Water evaporated in the dryer | 1,200.0 | 1,200.0 |
+| | | Water in the filtrate, before rinsing | 561.9 | 573.3 |
+| **Total** | **2,893.3** | **Total** | **2,893.3** | **2,893.3** |
+
+The MEK loop (*calculated*; azeotrope at 89.8 wt% MEK and 74 °C from UNIFAC (16)):
+
+| kg/t | Vent case | Slurry case |
+| --- | ---: | ---: |
+| MEK charged: 2,348.0 returned + 100.0 fresh | 2,448.0 | 2,448.0 |
+| Water charged: 266.7 returned + 1,773.3 fresh | 2,040.0 | 2,040.0 |
+| Vapour distilled: MEK + water | 2,448.0 + 278.1 | 2,348.0 + 266.7 |
+| Lost from that vapour: MEK + water | 100.0 + 11.4 | 0.0 |
+| Distillate returned to the next batch: MEK + water | 2,348.0 + 266.7 | 2,348.0 + 266.7 |
+| Water left in the slurry | 1,761.9 | 1,773.3 |
+
+Both cases return the same distillate, so the fresh water is the same. It can go back undried, because the next batch
+needs 2,040 kg water anyway.
 
 - **Crude demand is ASSUMED at 1,020 kg/t**, the middle of three plant designs: 1,010 (11, p. 7), 1,020 (14, p. 32) and
   1,030 (15, p. 17). The patent recovers 99.8 parts from 100 at laboratory size (4, c. 7 l. 4). We **ASSUME** the
   product keeps the 96.9% CuPc content of the crude.
 - **MEK make-up is ASSUMED at 100 kg/t**, from the Panoli tonnage of 42.5 t MEK per month for 425 t of β blue
-  (13, p. 1). That plant lists isobutanol and xylene as well, so its real solvent split is **OPEN**.
-- **MEK loop:** 2,448 kg MEK circulates. The distillate is about 2,726 kg and holds 278 kg water (*calculated*: azeotrope
-  at 90 wt% MEK and 74 °C from UNIFAC (16)). It can go back undried, because the next batch needs 2,040 kg water
-  anyway. This is why the fresh water is only 1,762 kg.
+  (13, p. 1), or 4.1% of the charge. That plant lists isobutanol and xylene as well, so its real solvent split is **OPEN**.
 - **Dryer water is ASSUMED** at 1,200 kg/t, as in (11, p. 7). Other designs give 1,730 (15, p. 17) and 1,800 (14, p. 32).
 - **Rinse water is OPEN** and is not in the table. It enters and leaves in equal amount. Plant designs use
   4,930 (15, p. 17) to 25,000 kg/t (14, p. 32).
@@ -264,7 +301,7 @@ per tonne, so it is a different product.
 | Yield, phthalic anhydride to finished CuPc | 91.3% (*calculated*: 93.1% × 1,000/1,020) |
 | Material lost between crude and pigment | 20 kg |
 | Dryings | 2 |
-| Solvent circulating | 2.07 t aromatic + 2.45 t MEK |
+| Solvent use | 2.07 t aromatic + 2.45 t MEK charged; 2.01 t + 2.35 t returned |
 
 ### Sensitivity
 
@@ -282,8 +319,8 @@ per tonne, so it is a different product.
 
 | Issue | What we can say |
 | --- | --- |
-| **Ammonia** | 330–548 kg/t in the two cases (*calculated*). Plants scrub it with water (1, pp. 74–75). Panoli's by-product tonnage, 653 t/month of ammonium sulfate for 1,125 t of blue (13, p. 1), holds only about 150 kg NH₃ per tonne of blue (*calculated*). Where the rest goes is **OPEN** |
-| **CO₂** | 365–929 kg/t from urea. Part is absorbed with the ammonia as ammonium carbonate (1, p. 74) |
+| **Ammonia** | 330–548 kg/t in the raw gas in the two cases (*calculated*). Capture and emission are **OPEN**, because the scrubber is not quantified. Plants scrub it with water (1, pp. 74–75). Panoli's by-product tonnage, 653 t/month of ammonium sulfate for 1,125 t of blue (13, p. 1), holds only about 150 kg NH₃ per tonne of blue (*calculated*). Where the rest goes is **OPEN** |
+| **CO₂** | 365–929 kg/t in the raw gas, from urea. Part is absorbed with the ammonia as ammonium carbonate (1, p. 74) |
 | **Phthalimide** | Leaves with the reaction gases (7, c. 1 l. 50–53). It can deposit and block the off-gas line. Amount **OPEN** |
 | **Copper** | 117.2 kg/t is fed; 109.0 is in the CuPc, 2.9 is free copper in the crude and **5.3 dissolves**. In the acid wash alone that is about 740 mg/kg (*calculated*) |
 | **Copper limits** | US rules for organic chemicals list blue crude and phthalocyanine pigments as complexed copper wastes, and exempt such copper from their numeric limits (17, §414.11(f), Appendix B). A permit must therefore set the limit. For scale, the general limit is 3,380 µg/L daily and 1,450 µg/L monthly (17, §414.91) |
@@ -298,18 +335,19 @@ per tonne, so it is a different product.
 | Duty | Heat, GJ/t | Basis (*calculated*) |
 | --- | ---: | --- |
 | Heat the reactor charge, 25 → 195 °C | 1.59 | 2,938 kg solids at 1.7 and 2,066 kg solvent at 2.1 kJ/(kg K), both **ASSUMED**; melting not counted |
-| Evaporate the aromatic solvent | 0.62 | 300 kJ/kg, **ASSUMED** |
+| Evaporate the aromatic solvent | 0.62 | The full charge of 2,066 kg at 300 kJ/kg, **ASSUMED** |
 | Heat the acid wash, 25 → 60 °C | 1.05 | 7,158 kg as water (16) |
 | Dry the crude | 3.15 | 1,224 kg water, heated to and evaporated at 100 °C (16) |
-| Heat the finishing slurry, 25 → 74 °C | 0.70 | 2,040 kg water (16), 2,448 kg MEK at 1.98 (16) and 1,020 kg crude at 1.0 kJ/(kg K) (**ASSUMED**) |
-| Distil the MEK azeotrope | 1.72 | MEK 439 kJ/kg, water 2,323 kJ/kg (16) |
+| Heat the finishing slurry, 25 → 74 °C | 0.70 | 2,040 kg water (16), 2,448 kg MEK at 1.98 (16), returned and fresh liquid both taken at 25 °C (**ASSUMED**), and 1,020 kg crude at 1.0 kJ/(kg K) (**ASSUMED**) |
+| Distil the MEK azeotrope | 1.72 | Vent case: 2,448 kg MEK at 439 and 278 kg water at 2,323 kJ/kg (16). Slurry case: 2,348 and 267 kg, 1.65 GJ/t |
 | Dry the pigment | 3.08 | 1,200 kg water, as above |
-| **Sum** | **11.9** | About 14 GJ fuel at 85% boiler efficiency (**ASSUMED**) |
+| **Sum** | **11.9** | Vent case; 11.8 in the slurry case. About 14 GJ fuel in both, at 85% boiler efficiency (**ASSUMED**) |
 
 - **The two dryings are half of the heat.** The first exists only because the mill needs dry crude.
 - **Reaction heat is not included.** Splitting urea with water takes about 134 kJ/mol (*calculated* (16)), or 1.1 to
   2.8 GJ/t for the urea hydrolysed in cases 1 and 2. The heat of ring formation is **OPEN**.
-- Also **OPEN**: rinse-water heating, vessel losses during the 4 h and 5 h holds, dryer air losses, vacuum, cooling.
+- Also **OPEN**: rinse-water heating, vessel losses during the 4 h and 5 h holds, dryer air losses, vacuum, cooling, and
+  the ammonia scrubber (pumps, fan, heat of absorption).
 - **Milling power is OPEN.** One patent runs a 180 kW, 10 m³ ball mill for 12 h and gives 2,160 kWh per tonne of
   product (19). *Illustration only:* the same mill running for 30 h at full motor load would use 5,400 kWh/t. Mill
   power may therefore matter more than any single heat duty. The same patent claims that salt kneading takes many times
@@ -327,7 +365,7 @@ per tonne, so it is a different product.
 | MEK | `butanone-1` | Fit |
 | Sulfuric acid | `sulfuric-acid-1` | Fit. Spent acid from an α-blue plant is the usual source (1, p. 75) |
 | Aromatic solvent, Hisol P or Solvesso-150 type | **Gap** | Purchased |
-| Ammonia solution | `ammonium-hydroxide-1` | Same kind of product, but this one contains carbonate |
+| Ammonia solution | `ammonium-hydroxide-1` | Same kind of product, but this one contains carbonate. Amount and strength **OPEN** |
 | Users | [#1135 paints brief](1135-paints-coatings.md) | Could take pigment; that brief covers wall paint |
 
 ## Deployment
@@ -355,9 +393,10 @@ presentation still lists both plants (20, p. 7). Sources 11, 14 and 15 are desig
 
 1. **A matched trial:** urea-route crude through ball mill and MEK/water, with weighed product, X-ray crystal form,
    surface area and particle size.
-2. **Fate of the excess urea:** off-gas analysis, and cyanuric acid in the residue and the wash.
+2. **Fate of the excess urea:** off-gas analysis, and cyanuric acid in the residue and the wash. Then a **scrubber balance**:
+   water, solution strength, CO₂ capture and residual ammonia.
 3. **Rinse volumes** after both filters, with copper, ammonium and organics in each liquor.
-4. **Solvent losses** in both loops, and solvent left in the pigment.
+4. **Solvent losses** in both loops: size, and split between vent, filtrate and dryer. Also solvent left in the pigment.
 5. **Plant energy:** mill power, both dryers, steam.
 6. **Product specification** for offset ink: particle size, colour strength, free copper, rosin.
 7. **Batch size, cycle time and annual output.**
@@ -368,7 +407,7 @@ route at Dahej; it does not cover the recipe numbers.
 
 ## Balance script
 
-Reproduces the reactor balance, the copper account and the energy table. Run it with
+Reproduces the reactor balance, the copper account, both MEK cases and the energy table. Run it with
 `uv run --no-project --with chemicals==1.5.2 python <file>`.
 
 ```python
@@ -412,14 +451,26 @@ def h(T, vapour=False):                                       # saturated water 
 
 
 mek, wat = 2.4 * crude, 2.0 * crude
-az = mek / .898 - mek                                         # water in the MEK distillate
+loss, ratio = 100.0, 1 / .898 - 1                            # MEK lost; kg water per kg MEK distilled
+back = (mek - loss) * ratio                                   # water returned with the MEK
+fresh = wat - back
+lat_mek = {}
+for case, distilled in (("vent", mek), ("slurry", mek - loss)):
+    vap_w = distilled * ratio                                 # water distilled
+    vent, vent_w = distilled - (mek - loss), vap_w - back     # MEK and water not condensed
+    filtrate_w, stays = wat - vap_w - 1200, mek - distilled   # water and MEK left in the slurry
+    out = 1000 + 20 + vent + vent_w + stays + 1200 + filtrate_w
+    lat_mek[case] = distilled * 439 + vap_w * (h(347.08, True) - h(347.08))
+    print(case, "distilled", distilled, vap_w, "vent", vent, vent_w, "in slurry", stays, "filtrate water", filtrate_w,
+          "in-out", crude + loss + fresh - out, "GJ/t", lat_mek[case] / 1e6)
+print("returned water", back, "fresh water", fresh, "total in", crude + loss + fresh)
 dry = h(373.15, True) - h(298.15)
 E = dict(charge=((pa + urea + cucl + mo) * 1.7 + solv * 2.1) * 170, solvent=solv * 300,
          wash=wash * (h(333.15) - h(298.15)), dry_crude=1.2 * crude * dry,
          slurry=(crude + mek * 1.98) * 48.9 + wat * (h(347.08) - h(298.15)),
-         mek=mek * 439 + az * (h(347.08, True) - h(347.08)), dry_pigment=1200 * dry)
+         mek=lat_mek["vent"], dry_pigment=1200 * dry)
 print({k: round(v / 1e6, 2) for k, v in E.items()}, "sum", round(sum(E.values()) / 1e6, 1), "GJ/t")
-print("distillate, its water, fresh water, filtrate", mek + az, az, wat - az, wat - az - 1200)
+print("sum in the slurry case", round((sum(E.values()) - lat_mek["vent"] + lat_mek["slurry"]) / 1e6, 1), "GJ/t")
 ```
 
 ## Source register
@@ -440,7 +491,7 @@ figure is copied. US patent text is typically not under copyright, apart from ma
 | 8 | [US 3,985,767](https://patents.google.com/patent/US3985767A/en), *Process for the preparation of copper phthalocyanine*, Produits Chimiques Ugine Kuhlmann, 12 October 1976. Example 1 | Phthalonitrile route | US patent |
 | 9 | [US 4,140,695](https://patents.google.com/patent/US4140695A/en), *Process for producing copper phthalocyanines*, Ihara Chemical, 20 February 1979 | PCB formation in trichlorobenzene | US patent |
 | 10 | [US 5,834,608](https://patents.google.com/patent/US5834608A/en), *Method for producing copper phthalocyanine in a reaction medium containing sulfur*, Kawasaki Kasei, 10 November 1998. Example 1, Comparative Example 1, Tables 1 and 2 (cols. 5–8) | Solvent removal, acid wash, free copper, crystal change | US patent |
-| 11 | Narayan Industries, [pre-feasibility annexure](https://environmentclearance.nic.in/writereaddata/modification/Extension/Attach_file/19092016GCNF24N0Annexure-ifany.pdf), 2016, pp. 1–7. Proposed plant | Design balances | Facts only |
+| 11 | Narayan Industries, [pre-feasibility annexure](https://environmentclearance.nic.in/writereaddata/modification/Extension/Attach_file/19092016GCNF24N0Annexure-ifany.pdf), 2016, pp. 1–9. Proposed plant | Design balances | Facts only |
 | 12 | [US 4,906,747](https://patents.google.com/patent/US4906747A/en), *Process for producing a metal phthalocyanine and/or its derivative*, Kawasaki Kasei, 6 March 1990 | Cyanuric acid from urea | US patent |
 | 13 | Meghmani Organics Ltd, Panoli, [application annexure](https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=S+8qsXlSOrIWxOWWkXh3KUuOB2ol3Nn9NWKEboNe8cXpA1bZGBROk4nDZ01N4l2s6eG76KS64DdArd1NEcwBW3Uy8e+0yGuau+aNmnTLHtdI+OvjiuT5KnF2pkPIvKLp&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzUlDadBGu7t8v4JoQvNU6UBZ1E4iyolUmnsbALWHBrgd%2FPltEFsXwmul8du0no2AENaRKNFsRTD%2F82MKLX9hZhL), undated, p. 1. Existing plant and expansion | Raw material tonnages | Facts only |
 | 14 | Kunder Chemicals, [pre-feasibility report annexure](https://environmentclearance.nic.in/writereaddata/Online/TOR/10_Apr_2017_182853690QW7QDMETPrefeasibilityreport.pdf), 2017, p. 32. Proposed plant | Design balance of finishing | Facts only |
