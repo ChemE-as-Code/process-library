@@ -59,26 +59,33 @@ library has a brief on [the dye itself](1042-indigo-dyes.md).
 
 ### Water and effluent per tonne of finished fabric
 
-1 L/kg of product equals 1 m³/t. Figures given per kg of greige cotton are multiplied by 1.048,
-the greige-to-finished ratio calculated below. "Product" is as each source defines it: moisture and
-finishing losses are not stated, so those rows are not corrected further.
+The second column keeps each figure on the basis its source uses. The next three columns hold only
+values per tonne of **finished** fabric, converted as follows:
 
-| Route | Water, m³/t finished | Effluent, m³/t finished | COD, kg/t | Basis and conversion |
-|---|---|---|---|---|
-| Cotton knit, mill average | 90 ± 16 [4, Table 1] | OPEN | OPEN | whole mill, per kg product; no conversion |
-| Cotton knit, one mill's bath sequence | at least 84 (*calculated*) | OPEN | about 139 for the mixed mill (*calculated*) | 8 baths at 1:10 is 80 L/kg greige [6, p. 7], × 1.048; two overflows not counted |
-| Cotton knit, dyeing only, 1:7, turquoise | 55.3 | 55.9 (t) | OPEN | per t of ready-for-dyeing fabric, pretreatment excluded [7, Table 3]; later losses not given |
-| Cotton knit, cold pad-batch, red | 21.7 | OPEN | OPEN | same source, basis and exclusion [7, Table 3] |
-| **Cotton knit, reference case** | **67.7** (*calculated*) | **67.1** (*calculated*) | **about 124** (*calculated*) | scour to compacting; balance below |
-| Cotton woven, mill average | 134 ± 58 [4, Table 1] | OPEN | OPEN | whole mill, per kg product |
-| Synthetic knit, mill average | 61 ± 9 [4, Table 1] | OPEN | OPEN | whole mill; the fibre is not split into polyester and polyamide |
-| Polyester, one mill's bath sequence | about 62 (*calculated*) | OPEN | OPEN | 6 baths at 1:10 is 60 L/kg [6, p. 9], ÷ 0.97 for 3 % scouring loss [6, p. 15] |
-| Wool woven, mill average | 345 ± 262 [4, Table 1] | OPEN | OPEN | whole mill, per kg product |
-| Wool finishing, US mills | OPEN | median 304 (124–879) [5, Table V-1, p. 97] | 205 [5, Table V-19, p. 196] | whole mill, per kg product, data from before 1982 |
-| Knit finishing, simple, US mills | OPEN | median 118 (8–388) [5, Table V-1] | 84 [5, Table V-19] | whole mill, all fibres |
-| Polyamide | OPEN | OPEN | OPEN | no figure for polyamide alone was found |
+- **Per kg of product:** 1 L/kg equals 1 m³/t. The product of a finishing mill is taken as finished
+  fabric (ASSUMED); the sources do not state its moisture.
+- **Per kg of greige cotton:** multiplied by 1.048, the greige-to-finished ratio calculated below.
+- **Per tonne of ready-for-dyeing fabric:** not converted, so **OPEN**. The source gives no finished
+  mass, moisture or losses after dyeing [7, pp. 5–6]. It also reports water and effluent in kg and gives no
+  effluent density, so the effluent volume is OPEN too.
 
-Three reference points for these figures:
+| Route | Source figure, on the source's basis | Water, m³/t finished | Effluent, m³/t finished | COD, kg/t finished | Scope and conversion |
+|---|---|---|---|---|---|
+| Cotton knit, mill average | 90 ± 16 L water/kg product [4, Table 1] | 90 ± 16 | OPEN | OPEN | whole mill; product as finished |
+| Cotton knit, one mill's bath sequence | 8 baths at 1:10, 80 L/kg greige [6, p. 7]; COD for the mixed mill, see [effluent load](#effluent-load) | at least 84 (*calculated*) | OPEN | about 139 (*calculated*) | water × 1.048, two overflows not counted; COD per t of mill production, taken as finished (ASSUMED) |
+| Cotton knit, dyeing only, 1:7, turquoise | 55,255 kg water and 55,932 kg effluent per t ready-for-dyeing fabric [7, Table 3] | OPEN | OPEN | OPEN | pretreatment, boiler water and softener bath excluded; not converted |
+| Cotton knit, cold pad-batch, red | 21,748 kg water and 21,700 kg effluent per t ready-for-dyeing fabric [7, Table 3] | OPEN | OPEN | OPEN | same exclusions; not converted |
+| **Cotton knit, reference case** | recipe per 180 kg batch [2] | **67.7** (*calculated*) | **67.1** (*calculated*) | **about 124** (*calculated*) | scour to compacting; balance below |
+| Cotton woven, mill average | 134 ± 58 L water/kg product [4, Table 1] | 134 ± 58 | OPEN | OPEN | whole mill; product as finished |
+| Synthetic knit, mill average | 61 ± 9 L water/kg product [4, Table 1] | 61 ± 9 | OPEN | OPEN | whole mill; product as finished; the fibre is not split into polyester and polyamide |
+| Polyester, one mill's bath sequence | 6 baths at 1:10, 60 L/kg fabric fed [6, p. 9] | about 62 (*calculated*) | OPEN | OPEN | ÷ 0.97 for 3 % scouring loss [6, p. 15]; moisture change and cutting waste neglected (ASSUMED) |
+| Wool woven, mill average | 345 ± 262 L water/kg product [4, Table 1] | 345 ± 262 | OPEN | OPEN | whole mill; product as finished |
+| Wool finishing, US mills | median 304 (124–879) L effluent/kg product [5, Table V-1, p. 97]; 205 kg COD/t product [5, Table V-19, p. 196] | OPEN | 304 (124–879) | 205 | whole mill; product as finished; data from before 1982 |
+| Knit finishing, simple, US mills | median 118 (8–388) L effluent/kg product [5, Table V-1]; 84 kg COD/t product [5, Table V-19] | OPEN | 118 (8–388) | 84 | whole mill, all fibres; product as finished |
+| Polyamide | none found for polyamide alone | OPEN | OPEN | OPEN | |
+
+Three reference points, per tonne or kg of textile as each source counts it and not converted to
+finished fabric:
 
 - The EU survey reports 0.4–175 m³/t for batch fabric dyeing alone, all fibres [1, pp. 279–280].
 - The EU indicative level is 10–150 m³/t for batch dyeing of fabric and 5–15 m³/t for batch scouring
@@ -87,7 +94,7 @@ Three reference points for these figures:
 
 On these data wool needs the most water. Cotton and synthetic knits differ less than two cotton
 methods do: cold pad-batch uses 39 % of the water of the exhaust example in the same source
-(*calculated*, 21.7/55.3), though the two shades differ. Polyester effluent is known only as a
+(*calculated*, 21,748/55,255, both per tonne of ready-for-dyeing fabric), though the two shades differ. Polyester effluent is known only as a
 concentration: 2,850 mg/L COD in the dye bath at the Sri Lankan mill, against 1,800 mg/L for cotton
 dyeing and 4,365 mg/L for the cotton scour [6, p. 18].
 
@@ -229,7 +236,7 @@ remove chloride, so salt needs its own answer.
 | Dryer fuel | 3,219 MJ | 50 % dryer efficiency ASSUMED |
 | **Fuel, sum** | **16.6 GJ, or 4.6 MWh** | |
 | Indirect cooling of the baths | 1,289 MJ | cooling-water flow OPEN |
-| Electricity | about 520 kWh | ASSUMED transfer: 0.29 kWh/kg, the middle of 0.26–0.32 for a 1:8 machine [1, Table 4.73, p. 671], plus 233 kWh/t for finishing [7, Table 3] |
+| Electricity | about 520 kWh | ASSUMED transfer: 0.29 kWh/kg, the middle of 0.26–0.32 for a 1:8 machine [1, Table 4.73, p. 671], plus 233 kWh/t for finishing [7, Table 3], per t of ready-for-dyeing fabric and used here without conversion |
 
 Comparison with step figures:
 
@@ -248,7 +255,7 @@ Each row reruns the whole balance with one change; all other inputs stay the sam
 |---|---:|---:|---:|---:|
 | **Base case** | **67.7** | **67.1** | **7,995** | **489** |
 | Cooling only by heat exchanger, no overflow | 31.9 | 31.3 | 7,995 | 489 |
-| Last rinse reused for the next scour | 63.4 | 62.8 | 7,995 | 489 |
+| Last rinse reused for the next scour, uncooled at 26.2 °C | 63.4 | 62.8 | 7,884 | 489 |
 | Liquor ratio 5:1 | 47.7 | 47.1 | 5,903 | 367 |
 | Liquor ratio 8:1 | 83.7 | 83.1 | 9,662 | 587 |
 | Liquor ratio 10:1 | 107.6 | 107.0 | 12,156 | 734 |
@@ -266,6 +273,10 @@ What they mean:
 - **No overflow:** halves the water but raises heat removed by exchangers from 1,289 to 6,150 MJ/t. It
   also gives less rinsing: whether fastness still holds is OPEN. That heat could warm fresh water;
   no recovery is credited here.
+- **Last rinse reused:** the 4.27 m³/t recovered leaves the rinse at 26.2 °C, not at the 20 °C of fresh water.
+  It starts the scour at 23.6 °C and saves 111 MJ/t of bath heating. This ASSUMES no heat loss in the
+  holding tank; if the liquor cools to 20 °C there, heating returns to 7,995 MJ/t. The water saving is
+  the same either way. The trace of salt and dye carried back is neglected.
 - **Warm supply water:** saves steam but needs far more overflow to reach 35–40 °C.
 - **More retained liquor:** lowers fresh fill, but carries more salt and unfixed dye into the next bath.
 - **Fixation:** barely changes water in this model. Real recipes with more unfixed dye need more rinsing.
@@ -389,10 +400,13 @@ def run(m=180.0, lr=1200/180, supply=20.0, hold=3.0, soap=1.5, overflow=True, re
         salt *= hold * dry / vol                # drain and fill, BREF p. 344
         rows.append([name, fill, q, vol - hold * dry + q, t0, heat, indirect, salt])
         held = hold * dry
-    if reuse:                                   # free liquor of the last rinse fills the next scour
+    if reuse:                                   # free liquor of the last rinse fills the next scour, uncooled
         saved = min(rows[0][1], rows[-1][3])
         rows[0][1] -= saved
         rows[-1][3] -= saved
+        warm = saved * (rows[-1][4] - supply)   # L times K above fresh water
+        rows[0][4] += warm / (v + cf)
+        rows[0][5] -= warm * 4.19 / 1000
     cloth = dry + fix * 0.0376 * m + 0.006 * dry  # dry fibre, fixed dye, softener solids
     k = 1000 / (cloth * 0.99 / 0.93)            # 1 % cutting waste, 7 % moisture; per t finished
     s = lambda i: sum(r[i] for r in rows) * k
