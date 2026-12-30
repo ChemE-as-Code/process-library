@@ -394,6 +394,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `potassium-hydroxide` | Potassium hydroxide (caustic potash), with chlorine and hydrogen | chlor-alkali | n/a, to be sourced | n/a; electricity, mercury (legacy cells) | membrane, mercury, diaphragm | potassium-permanganate, methionine, direct-air-capture, isophorone | 2 | - |
 | - | `printing-inks` | Printing inks (black mineral-oil news ink) | refining | n/a, to be sourced | n/a | - | - | 0 | - |
 | - | `propanediol-1-3` | 1,3-Propanediol (PDO) | bio-based-chemicals | n/a, to be sourced | low | - | - | 2 | propane-1-3-diol-fermentation-1 (T2), propane-1-3-diol-1 (T2) |
+| - | `pyrrole` | Pyrrole | nitrogen-organics | n/a, to be sourced | n/a | pyrrolidine-dehydrogenation, furan-ammonia | - | 1 | - |
 | - | `quartz-sand` | Industrial silica sand | inorganic-chemicals | n/a, to be sourced | low | - | silicon-carbide | 2 | quartz-sand-1 (T2) |
 | - | `quinoline` | Quinoline | nitrogen-organics | n/a, to be sourced | n/a | tar-base-recovery, skraup, acrolein | - | 0 | - |
 | - | `redispersible-polymer-powder` | Redispersible polymer powder (vinyl acetate-ethylene) | polymers | n/a, to be sourced | n/a | vinyl-acetate-ethylene | - | 0 | - |
