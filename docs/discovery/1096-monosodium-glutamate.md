@@ -8,9 +8,9 @@
 
 - **Glucose: 1,318 kg** (dry basis), i.e. 0.704 g of glutamic acid per g of glucose, **86.2 %** of the carbon maximum (*calculated*).
 - **Glutamic acid made in the fermenter: 928 kg**, against 786.3 kg in the crystal: **84.7 %** of fermented acid reaches the product (*calculated*). With the route's stated extraction yield of 88–90 % [2, §2.2] that implies a **refining yield of 94–96 %** (*calculated*) — a figure no source states directly.
-- **Sulfuric acid 329 kg, caustic soda 239 kg, ammonia 221 kg** [2, Table 1]. The caustic is **2.5 % above** the sodium the product needs and the acid matches the ammonium left in the broth, both *calculated* checks below.
-- **Ammonium sulfate: 443 kg** *calculated* from the acid, carried out in the 2,270 kg of tail liquid [2, Table 1].
-- **Steam 5.36 t, electricity 432 kWh, water intake 4.20 t** per tonne of product [2, Table 1, *calculated* chaining].
+- **Sulfuric acid 329 kg, caustic soda 239 kg, ammonia 221 kg** [2, Table 1]. The 219 kg of caustic used in extraction and refining is **2.5 % above** the sodium the product needs. The acid is **about 17 % more** than the ammonium left in the broth would take up, a surplus in the direction that acidifying to pH 3.22 requires. Both are *calculated* checks below; the second rests on an **ASSUMED** cell mass.
+- **Ammonium sulfate: 379 kg** *calculated* from the ammonium available after fermentation, carried out in the 2,270 kg of tail liquid [2, Table 1]. **443 kg is the upper bound** if all the sulfuric acid became ammonium sulfate; there is not enough ammonium for that.
+- **Steam 5.36 t, electricity 432 kWh, water intake 4.20 t** per tonne of product [2, Table 1, *calculated* chaining]. The steam and electricity include 0.51 t and 95 kWh for the tail-liquid line, which is outside the boundary.
 - **Evaporation is the biggest unknown.** The inventory leaves only **1.53 t** of water per tonne unaccounted (*calculated* by difference), which is less than the refining crystalliser alone needs unless condensate is reused inside the plant.
 
 Numbers in brackets point to the [source register](#source-register), which states each source's reuse terms. **ASSUMED** marks our own choice, *calculated* our arithmetic on cited values, **OPEN** a missing number. Tonnes are metric. US patents are cited by printed column and line.
@@ -57,7 +57,7 @@ Numbers in brackets point to the [source register](#source-register), which stat
 **Leaving, separately:** MSG crystals; **mother liquor and washes**; **tail liquid** (spent broth after glutamic acid removal) with the ammonium sulfate in it; dried cell mass; fermenter off-gas; evaporator condensate; waste water; spent carbon.
 **Outside:** maize growing, wet milling and saccharification; manufacture of ammonia, caustic, acid and carbon; utility generation; spray granulation of the tail liquid into fertiliser; waste-water treatment; blending and packaging.
 
-**The tail-liquid fertiliser line is deliberately outside.** It dominates two impact categories of the published assessment — 96.7 % of photochemical ozone formation and 20.1 % of the global warming potential of the cradle-to-gate chain [2, Table 2] — and it consumes 0.219 t of coal and 143 kWh and emits 0.409 t of CO2 and 45.7 kg of VOC per tonne of MSG [2, Table 1]. Modelling it inside would make this entry a fertiliser process as much as a seasoning one. It is named here so that a later allocation decision under [`docs/system-model.md`](../system-model.md) has the numbers.
+**The tail-liquid fertiliser line is deliberately outside.** It dominates two impact categories of the published assessment — 96.7 % of photochemical ozone formation and 20.1 % of the global warming potential of the cradle-to-gate chain [2, Table 2] — and it consumes 0.219 t of coal and 95 kWh and emits 0.409 t of CO2 and 45.7 kg of VOC per tonne of MSG [2, Table 1]. Modelling it inside would make this entry a fertiliser process as much as a seasoning one. It is named here so that a later allocation decision under [`docs/system-model.md`](../system-model.md) has the numbers.
 
 ## Process chain and the conditions each step is sourced at
 
@@ -90,7 +90,7 @@ Numbers in brackets point to the [source register](#source-register), which stat
 | Sulfuric acid | 329 kg/t MSG [2, Table 1] | 329 kg |
 | Water intake | 1,79 t/t glutamic acid + 2,54 t/t MSG [2, Table 1] | 4,201 kg |
 | Steam | 1,88 t/t glutamic acid + 3,10 t/t MSG + 0,512 t/t for the tail liquid [2, Table 1] | 5,357 kg |
-| Electricity | 206 + 146 + 95 kWh on the same bases [2, Table 1] | 432 kWh |
+| Electricity | 206 kWh/t glutamic acid + 146 kWh/t MSG + 95 kWh/t MSG for the tail liquid [2, Table 1] | 191 + 146 + 95 = 432 kWh |
 | Tail liquid to the fertiliser line | 2,27 t/t MSG [2, Table 1] | 2,270 kg |
 | Waste water | 0,087 m3/t glutamic acid + 2,19 m3/t MSG [2, Table 1] | 2,271 kg |
 | Polyethylene, hydrochloric acid, flocculant | 11,7 / 1,28 / 0,709 kg/t MSG [2, Table 1] | as stated |
@@ -99,21 +99,32 @@ Numbers in brackets point to the [source register](#source-register), which stat
 
 **ASSUMED:** cell composition CH1.8O0.5N0.2 (the formula `l-lysine-1` uses, D-002); glutamate and ammonia counted as neutral species in the broth; nutrients other than glucose and ammonia ignored; no stripping of ammonia.
 
-The cell mass is **pinned to nitrogen**: the ammonia fed, less the nitrogen in the product and less the ammonium that the sulfuric acid neutralises, is **0,916 kmol of N**, which at 11,4 wt% N in the cell gives **113 kg of dry cells**. That is a construction, not a check — it assumes the acid exactly neutralises the free ammonium. What it buys is a carbon account that can then be tested: with 113 kg of cells the glucose carbon closes on 342 kg of CO2, **23 % above** the 278 kg the ideal reaction alone would give (*calculated*), which is the respiration a growing culture must show. Had the cell figure been far wrong, that margin would have gone negative or absurd.
+**The cell mass, 113 kg dry, is ASSUMED.** No source read here measures it. At 11,4 wt% N it holds 0,916 kmol of nitrogen. All nitrogen below is counted **at the fermenter outlet**, where 6,307 kmol of glutamate leaves, not on the 5,344 kmol that reaches the product:
+
+| Nitrogen at the fermenter outlet (*calculated*) | kmol N |
+| --- | ---: |
+| Ammonia fed | 12.968 |
+| Glutamic acid, 928 kg | −6.307 |
+| Cells, 112.8 kg (**ASSUMED**) | −0.916 |
+| **Ammonium left in the broth, by difference** | **5.745** |
+
+**The acid cannot fix the cell mass.** Requiring it to neutralise the ammonium exactly (6,709 kmol) would leave −0,05 kmol for the cells, i.e. no cells at all. **The charge balance supports the assumption:** at the fermentation pH of about 7 each glutamate carries one net negative charge, and 5,745 kmol of ammonium plus 0,513 kmol of sodium from the fermentation caustic is 6,258 kmol of positive charge against 6,307 kmol of glutamate, within 1 %. Closing it exactly would give 107 kg of cells (*calculated*). Phosphate, chloride, by-product acids and dissolved CO2 are ignored in it, so it is a plausibility check, not a measurement.
+
+**The carbon dioxide, oxygen, water of reaction and residual ammonium below all follow from the assumed cell mass** and are no better known than it is. Each 10 kg less of cells raises carbon dioxide by about 18 kg, oxygen by about 14 kg and water by about 4 kg (*calculated*); at 107 kg of cells they are 353, 351 and 403 kg. At 113 kg the carbon dioxide is 23 % above the 278 kg of the ideal reaction, the direction a growing, respiring culture must show, but that is a consequence of the assumption and does not test it.
 
 | kg per 1,000 kg of product | In | Out |
 | --- | ---: | ---: |
 | Glucose | 1,317.8 | |
 | Ammonia | 220.9 | |
-| Oxygen (by difference) | 342.3 | |
+| Oxygen (by difference, follows from the cell mass) | 342.3 | |
 | Glutamic acid | | 928.0 |
-| Cell mass, dry | | 112.8 |
-| Carbon dioxide | | 342.0 |
-| Ammonia left as ammonium in the broth | | 97.8 |
-| Water of reaction | | 400.3 |
+| Cell mass, dry (**ASSUMED**) | | 112.8 |
+| Carbon dioxide (follows from the cell mass) | | 342.0 |
+| Ammonia left as ammonium in the broth (by difference) | | 97.8 |
+| Water of reaction (follows from the cell mass) | | 400.3 |
 | **Total** | **1,880.9** | **1,880.9** |
 
-**It closes by construction:** oxygen is the by-difference line and the cells come from the nitrogen gap, so the residual is zero by arithmetic. The oxygen it gives, 342 kg, is 1,13 times the 303 kg the ideal reaction needs (*calculated*) — a sanity bound, not a measurement. Oxygen *transfer*, agitator power and fermenter cooling are **OPEN**: the inventory's "compressed air, 1,51 m3 per tonne of glutamic acid" [2, Table 1] cannot be an aeration rate: 342 kg of oxygen is about 1,100 Nm3 of air even at complete utilisation (*calculated*, dry air at 20,95 mol% oxygen), three orders of magnitude above that line, and real aeration is several times the stoichiometric figure again. It is not used here.
+**It closes by construction:** the cells are assumed, and carbon dioxide, ammonium, water and oxygen are each solved from one element, so the residual is zero by arithmetic. The oxygen it gives, 342 kg, is 1,13 times the 303 kg the ideal reaction needs (*calculated*) — a consequence of the assumed cell mass, not a measurement. Oxygen *transfer*, agitator power and fermenter cooling are **OPEN**: the inventory's "compressed air, 1,51 m3 per tonne of glutamic acid" [2, Table 1] cannot be an aeration rate: 342 kg of oxygen is about 1,100 Nm3 of air even at complete utilisation (*calculated*, dry air at 20,95 mol% oxygen), three orders of magnitude above that line, and real aeration is several times the stoichiometric figure again. It is not used here.
 
 ### Broth strength, and the water the inventory does not show
 
@@ -135,27 +146,31 @@ At 60 wt% — the strength `l-lysine-1` assumes for the same organism — the im
 | Water in the syrup (60 wt%, **ASSUMED**) | 878.5 | |
 | Process water | 4,201.1 | |
 | Ammonia | 220.9 | |
-| Oxygen from air | 342.3 | |
+| Oxygen from air (follows from the **ASSUMED** cell mass) | 342.3 | |
 | Sulfuric acid | 329.0 | |
 | Caustic soda | 239.5 | |
 | MSG crystals | | 1,000.0 |
-| Cell mass, dry | | 112.8 |
-| Carbon dioxide | | 342.0 |
-| Ammonium sulfate, in the tail liquid | | 443.3 |
-| Tail liquid, water and organics | | 1,826.7 |
+| Cell mass, dry (**ASSUMED**) | | 112.8 |
+| Carbon dioxide (follows from the cell mass) | | 342.0 |
+| Tail liquid: ammonium sulfate | | 379.5 |
+| Tail liquid: sulfuric acid beyond the ammonium, as H2SO4 | | 47.3 |
+| Tail liquid: glutamic acid not recovered | | 141.7 |
+| Tail liquid: water and other organics, by difference to 2,270 kg | | 1,701.5 |
 | Process waste water | | 2,270.7 |
 | **Totals** | **7,529.0** | **5,995.5** |
 | **Residual: evaporated water, condensate, off-gas moisture and washes** | | **1,533.5** |
 
 The residual is **published as an open residual**, not distributed: no source read here splits the evaporation between the broth concentrator, the crystalliser and the dryer. Nitrogen in the air, the nutrients, the flocculant and the carbon are not in the table.
 
+**Nitrogen across the whole plant** (*calculated*): 12,968 kmol enters as ammonia; 5,344 leaves in the product, 0,963 in the 142 kg of glutamic acid lost in extraction and refining, 0,916 in the cells and 5,745 as ammonium. The ammonium is the by-difference line, so this closes by construction. All of the lost glutamic acid is booked to the tail liquid, **ASSUMED**: the inventory shows no refining purge, and 30–49 kg of the 142 kg is lost in refining at the stated 88–90 % extraction (*calculated*). It is counted as unchanged glutamic acid; the crystal-conversion losses may leave in another form.
+
 ### Checks against the sources
 
 - **Sugar conversion.** 928 kg of acid from 1,318 kg of glucose is 0,704 g/g, **86,2 % of the 0,8167 g/g maximum** (*calculated* from C6H12O6 + NH3 + 1,5 O2 → C5H9NO4 + CO2 + 3 H2O). The route claims 69 % conversion [2, §2.1] and an independent CC BY paper gives 69–71 % industrially against 81,7 % theoretical [10, §1]. The inventory's own glucose and acid rows therefore reproduce the conversion the same paper claims in its text, and both agree with a second source.
 - **Sodium.** The product needs 213,7 kg of caustic soda (*calculated*, 5,344 kmol of Na). The plant uses 219 kg in extraction and refining, **2,5 % more** [2, Table 1] — the smallest excess any line in this balance shows, and a strong sign that the refining rows are real plant figures rather than estimates.
-- **Acid against ammonium.** 329 kg of sulfuric acid is 3,354 kmol, able to neutralise 6,71 kmol of ammonium; the ammonia fed less the product nitrogen is 7,63 kmol (*calculated*). The 0,92 kmol difference is what the cell mass above is pinned to. **If the cells hold less nitrogen than assumed, the acid is short** and some glutamate stays as the ammonium salt in the tail liquid: that sensitivity is **OPEN**.
+- **Acid against ammonium.** 329 kg of sulfuric acid is 3,354 kmol, able to neutralise 6,709 kmol of ammonium. The broth holds 5,745 kmol, so the acid is **about 17 % in excess** (0,964 kmol of acidity, *calculated*). An excess is what the step needs: the acid must turn the glutamate anion into the free acid and take the broth down to pH 3,22, not just pair with the ammonium. Sodium from the fermentation caustic takes up 0,513 kmol of the surplus and about 0,45 kmol is left as acidity. How the broth's buffers share that is **OPEN**. **Sensitivity:** if the cells hold *less* nitrogen than assumed, more ammonium stays in the broth and the excess shrinks, to about 1 % with no cells at all; if they hold *more*, it grows. In neither direction does the acid fall short of the ammonium.
 - **Glutamic acid in the extraction mother liquor.** At pH 3,2 and 25 °C glutamic acid dissolves to 0,864 g per 100 g of water in clean solution but to **1,5–3,0 g per 100 g of mother liquor** in an acidified broth [12, col. 1 l. 33–38]. At the route's 88 % extraction, 111 kg of acid stays dissolved (*calculated*), which needs **3,7–7,4 t of mother liquor** — more than the 2,27 t of tail liquid reported [2, Table 1], consistent with the tail liquid being the *concentrated and desalted* residue the route describes [2, §2.2], not the raw liquor.
-- **Sulfur.** 107,6 kg of sulfur enters as acid and leaves as 443 kg of ammonium sulfate (*calculated*); nothing else in the boundary holds sulfur. The sampled residue of an MSG plant analysed only 190–210 mg/L of sulfate [13, Methods] — three orders below what 443 kg/t implies — because the ammonium sulfate is taken out before that stream leaves [14, Materials and methods]. The two are consistent only with the salt counted as a separate product, which is how it is listed above.
+- **Sulfur.** 107,6 kg of sulfur enters as acid and leaves in the tail liquid: 92,1 kg in 379 kg of ammonium sulfate and 15,5 kg in the sulfate beyond the ammonium, as sodium sulfate and free acidity (*calculated*). The sulfur bound to ammonium would be the whole 107,6 kg only at the 443 kg upper bound. The small sulfur content of the cells and nutrients is not counted. The sampled residue of an MSG plant analysed only 190–210 mg/L of sulfate [13, Methods] — nearly three orders below what 379 kg/t implies — because the ammonium sulfate is taken out before that stream leaves [14, Materials and methods]. The two are consistent only with the salt counted as a separate product, which is how it is listed above.
 
 ### The refining crystalliser and its loop
 
@@ -175,7 +190,9 @@ The heat column is **illustrative only**: it is the evaporation enthalpy at 101,
 | Steam, fermentation stage | 1,745 kg | 1,88 t/t glutamic acid [2, Table 1] |
 | Steam, extraction and refining | 3,100 kg | [2, Table 1] |
 | Steam, tail-liquid line (outside the boundary) | 512 kg | [2, Table 1] |
-| Electricity | 432 kWh (191 + 146 + 95) | [2, Table 1] |
+| Electricity, fermentation stage | 191 kWh | 206 kWh/t glutamic acid × 0,928 [2, Table 1] |
+| Electricity, extraction and refining | 146 kWh | [2, Table 1] |
+| Electricity, tail-liquid line (outside the boundary) | 95 kWh | [2, Table 1]. The three rows sum to 432 kWh |
 | Coal, tail-liquid line (outside) | 219 kg | [2, Table 1] |
 | Aeration and agitation power | **OPEN** | The inventory gives no credible air figure; the US permit gives no ratings [4] |
 | Fermenter cooling duty | **OPEN** | No source read gives it |
@@ -189,11 +206,11 @@ The heat column is **illustrative only**: it is the evaporation enthalpy at 101,
 | Stream | Per 1,000 kg of product | What is known |
 | --- | --- | --- |
 | Tail liquid (spent broth after acid removal) | 2,270 kg [2, Table 1] | Sprayed and granulated into compound fertiliser with hot gas at 500–600 °C, the dominant VOC source of the chain [2, §2.3, Table 2] |
-| Ammonium sulfate in it | 443 kg (*calculated*) | Removed before the residue leaves [14, Materials and methods]; recovered as a by-product on this route [2, §2.2] |
-| Cell mass | 113 kg dry (*calculated*) | Recovered as protein on this route [2, §2.2]; destination **OPEN** |
+| Ammonium sulfate in it | 379 kg (*calculated* from the available ammonium; upper bound 443 kg from the acid) | Removed before the residue leaves [14, Materials and methods]; recovered as a by-product on this route [2, §2.2] |
+| Cell mass | 113 kg dry (**ASSUMED**) | Recovered as protein on this route [2, §2.2]; destination **OPEN** |
 | Mother liquor and washes from refining | 126 kg at 41,7 wt% MSG (*calculated*, 95 % refining case) | A bleed is required to hold impurities out of the loop [6, col. 4 l. 25–45] |
 | Process waste water | 2,271 kg [2, Table 1] | A residue sampled at a Chinese MSG plant analysed 18–22 g/L COD, 10–11 g/L BOD5, 62–71 g/L total nitrogen, 657–686 mg/L total phosphorus, pH 3,8–4,3 [13, Methods]. A later paper describes the plant's waste water as about 200 g/L COD, about 50 g/L ammonia and pH about 3 [14, Introduction], citing earlier work; the two differ by an order of magnitude and are **not reconciled** — they are samples of different streams of the same plant |
-| Fermenter off-gas | 342 kg of CO2 plus spent air (*calculated*) | Composition, moisture and volume **OPEN** |
+| Fermenter off-gas | 342 kg of CO2 plus spent air (*calculated* from the **ASSUMED** cell mass) | Composition, moisture and volume **OPEN** |
 | Spent activated carbon | **OPEN** | No carbon consumption in the inventory |
 
 **Hazards: not assessed.** What the sources do show is that the plant handles concentrated sulfuric acid, caustic soda and ammonia, that the tail-gas line runs at 500–600 °C with a heavy VOC load [2, §2.3], and that fermenters, dryers, separators and conveyors at the US plant are permitted emission points with their own control requirements [4, pp. 18–53]. Dust, ammonia release and hot caustic are the obvious candidates for a later assessment; none of them is evaluated here.
@@ -221,7 +238,7 @@ The heat column is **illustrative only**: it is the evaporation enthalpy at 101,
 4. **Mother-liquor recycle ratio and purge rate** in refining, and the crystallisation yield per pass at plant scale.
 5. **Activated carbon consumption and regeneration**, and the decolourisation it must achieve.
 6. **Refining yield as a measured figure.** 94–96 % is derived here from two other numbers of the same inventory, not stated anywhere.
-7. **Whether the sulfuric acid also leaves free acidity**, which decides whether glutamate stays in the tail liquid as the ammonium salt.
+7. **A measured cell yield, and the ammonium and free acidity of the acidified broth.** The cell mass is assumed; carbon dioxide, oxygen, ammonium sulfate and the acid excess all move with it.
 8. **The two waste-water analyses that differ by an order of magnitude** [13], [14].
 9. **An output tonnage for one named plant**, and installed fermenter volume per tonne per year.
 10. **Crystal size distribution and dryer conditions**, which no source read here gives.
@@ -230,7 +247,7 @@ The heat column is **illustrative only**: it is the evaporation enthalpy at 101,
 
 ## Priority recommendation
 
-**Keep P2.** The route is commercial, the product has a published specification, and an inventory from a working plant can be chained to a closed element balance with checks that hold to a few percent — this is unusually well-sourced ground for a fermentation entry. What blocks a process folder is not the chemistry but the unit-by-unit energy split, which is the same gap that keeps `l-lysine-1` without an LCI. Raise it to P1 only if that split is found.
+**Keep P2.** The route is commercial, the product has a published specification, and an inventory from a working plant can be chained to an element balance that closes around one assumed cell mass, with sugar-conversion and sodium checks that hold to a few percent — this is unusually well-sourced ground for a fermentation entry. What blocks a process folder is not the chemistry but the unit-by-unit energy split, which is the same gap that keeps `l-lysine-1` without an LCI. Raise it to P1 only if that split is found.
 
 ## Source register
 
