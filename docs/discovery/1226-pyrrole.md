@@ -154,7 +154,7 @@ The table closes only because the residual is shown. It is **2.2% of the pyrroli
 **Steps:** crude pyrrole 1,000 / 0.95 = 1,052.6 kg. Crude condensate 1,052.6 / 0.97 = 1,085.2 kg. Pyrrolidine 1,085.2 × 225 / 208 = 1,173.9 kg. Hydrogen 2 × 1,052.6 / 67.089 × 2.016 = 63.3 kg. Unconverted pyrrolidine 0.3% of the feed = 3.5 kg. Other organics 1,085.2 − 1,052.6 − 3.5 = 29.0 kg.
 
 - **Residue:** the four organic lines make 87.9 kg/t. Treat it as organic waste for incineration (**ASSUMED**). Its composition is **OPEN**.
-- **Hydrogen:** 703 m³ at 0 °C and 1 atm. At 241.8 MJ/kmol it holds 7.6 GJ. **Reference fate: burned on site (ASSUMED).** It could be sold only after removal of organic traces, whose content is **OPEN**.
+- **Hydrogen:** 703 m³ at 0 °C and 1 atm. At a lower heating value of 241.8 MJ/kmol it holds 7.6 GJ (*calculated*). This value is for 25 °C with the water formed leaving as vapour, so it equals the formation enthalpy of water vapour, −241.8 kJ/mol, with the sign reversed [12]. **Reference fate: burned on site (ASSUMED).** It could be sold only after removal of organic traces, whose content is **OPEN**.
 - **Circulating hydrogen:** 3,548 m³, or 319 kg. That is five times the net output.
 
 ### Checks
@@ -215,7 +215,7 @@ No source gives plant energy for either route. This is a **screening estimate** 
 - **The reaction takes up heat.** A patent calls it quite endothermic [11, 1:66–69]. Our +111.8 kJ/mol is for 25 °C, not 420 °C. It uses gas formation enthalpies of −3.5 kJ/mol for pyrrolidine and 108.3 for pyrrole [12].
 - **One property value was rejected.** The package also lists 137.7 kJ/mol for gaseous pyrrole. With its own liquid value of 63.1, that implies a heat of vaporisation of 74.6 kJ/mol. Its vapour-pressure data give 40–43 (*calculated*). The 108.3 is an estimate by the Joback method, and it implies 45.2.
 - **Distillation** counts 1,000 kg of product and 130 kg of forerun, scaled from 60 g per 500 g [6, 3:45]. The rework of later cuts is not counted.
-- **Hydrogen could supply much of this heat.** Burning the net hydrogen gives 7.6 GJ, slightly more than the total above. This is not proof of self-sufficiency: the salt bath needs heat above 420 °C, and furnace losses are **OPEN**.
+- **Hydrogen could supply much of this heat.** Burning the net hydrogen gives 7.6 GJ on the lower heating value, slightly more than the total above. This is not proof of self-sufficiency: the salt bath needs heat above 420 °C, and furnace losses are **OPEN**.
 - **Heat exchange** between reactor outlet and inlet could save part of 2.7 GJ of vapour heating. Its size is **OPEN**.
 - **Not estimated:** recycle compressor, cooling to −10 °C, vacuum system and regeneration. All **OPEN**.
 
@@ -248,7 +248,7 @@ If the charge were thrown away after 200 h, one tonne would use 157 g of palladi
 | `ammonia-1` | Supplies ammonia for pyrrolidine or for the furan route |
 | [2-Pyrrolidone, #737](737-2-pyrrolidone.md) | A lactam with a similar name. No shared step |
 | [Acridine, #744](744-acridine.md) | Another nitrogen ring compound, but recovered from coal tar. No shared step |
-| [Quinoline, #1227](https://github.com/ChemE-as-Code/process-library/issues/1227) | Neighbouring candidate, no brief in the library yet. We saw no shared step |
+| [Quinoline and isoquinoline, #1227](1227-quinoline-isoquinoline.md) | Other nitrogen ring compounds. That brief recovers quinoline from a coal-tar oil by acid extraction, while this one makes pyrrole from pyrrolidine. No shared feed, step or product. Coal tar is also a past source of pyrrole [7, 1:8–11], but that route is not selected here |
 | [Polypyrrole, #1313](https://github.com/ChemE-as-Code/process-library/issues/1313) | Would buy this product |
 
 **Propose a separate candidate for pyrrolidine.** Until then it enters as a bought feed with no upstream data.
@@ -290,7 +290,7 @@ Read on 30 December 2026. Facts only, restated in our own words. No text, table 
 | 9 | US EPA, [2024 Chemical Data Reporting, public data](https://www.epa.gov/system/files/other-files/2026-04/2024-cdr-public-csv-data.zip), searched for CAS 109-97-7 and 123-75-1 | US volumes and sites | US government data |
 | 10 | [40 CFR 711.8](https://www.ecfr.gov/current/title-40/section-711.8), persons who must report | Reporting threshold | US regulation |
 | 11 | Zellner, Ansul, [US 3,008,965](https://patentimages.storage.googleapis.com/pdfs/US3008965.pdf), Dehydrogenation of nitrogen heterocyclics, 14 November 1961 | Alumina catalyst, regeneration, heat | US patent text |
-| 12 | Bell and contributors, Python packages [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo). `MW`; `Hfg` and `Hfl` with method `WEBBOOK`, and `JOBACK` for gaseous pyrrole; `HeatCapacityGas` with method `TRCIG`; `VaporPressure` with methods `ANTOINE_WEBBOOK` and `LANDOLT`. Underlying works not read | Molar masses, enthalpies, heat of vaporisation | Packages under MIT |
+| 12 | Bell and contributors, Python packages [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2 and [`thermo`](https://github.com/CalebBell/thermo). `MW`; `Hfg` and `Hfl` with method `WEBBOOK`, `JOBACK` for gaseous pyrrole and `ATCT_G` for water vapour; `HeatCapacityGas` with method `TRCIG`; `VaporPressure` with methods `ANTOINE_WEBBOOK` and `LANDOLT`. Underlying works not read | Molar masses, enthalpies, heat of vaporisation, lower heating value of hydrogen | Packages under MIT |
 | 13 | [49 CFR 172.101](https://www.ecfr.gov/current/title-49/section-172.101), Hazardous Materials Table | Pyrrolidine transport class | US regulation |
 | 14 | [40 CFR 68.130](https://www.ecfr.gov/current/title-40/section-68.130), list of substances | Threshold quantities | US regulation |
 | 15 | [29 CFR 1910.119](https://www.ecfr.gov/current/title-29/section-1910.119), Appendix A | Threshold quantities | US regulation |
