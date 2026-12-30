@@ -1,0 +1,284 @@
+# Potassium metal from potassium chloride and sodium
+
+[Issue #1219](https://github.com/ChemE-as-Code/process-library/issues/1219) ·
+[coverage tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174) ·
+[parent #306](https://github.com/ChemE-as-Code/process-library/issues/306)
+
+**Proposed, unreviewed discovery brief · priority P3.** No process ID, tier or maturity is
+assigned. The selected route is the reduction of molten potassium chloride with sodium vapour in a
+packed column, with the potassium fractionated off as vapour. Numbers in square brackets refer to
+the source register. Every other number is marked ASSUMED, calculated or OPEN.
+
+## Product
+
+The product is the **metal** (K, CAS 7440-09-7), oxidation state zero. Potassium salts (chloride,
+hydroxide, carbonate and others) are different products: the chloride is the feed here. "Potash"
+tonnages say nothing about the metal.
+
+| Item | Proposed definition | Status |
+| --- | --- | --- |
+| Form | Cast solid ingot, filled molten and solidified under dry inert gas | ASSUMED |
+| Potassium | at least 99.8 wt% | One producer's limit, stated without its paraffin [1] |
+| Residual sodium | at most 0.2 wt% | Same producer's limit [1] |
+| Chloride and sulfate | at most 0.02 wt% | Same producer's limit [1] |
+| Oxygen, calcium, other metals | no limit found | OPEN |
+| Packing | Airtight steel drum under nitrogen or argon, no oil; drum size OPEN | ASSUMED; airtight, unbreakable packing is advised [2] |
+| Transport | UN 2257, class 4.3, packing group I | [2] |
+
+The specification comes from a plant using another route (potassium fluoride and calcium carbide),
+so it shows what is sold, not what the sodium route reaches. One patent says potassium from the
+sodium route holds about 1 % sodium and needs a further rectification [3, col. 1, l. 37–39]. The
+sodium limit therefore sets the fractionation duty.
+
+**Variant: sodium-potassium alloy (NaK).** The same column can deliver mixed vapour, condensed as
+alloy [4, col. 3, l. 8–15]. NaK with 46 to 89 wt% K is liquid at or below room temperature, and the
+eutectic (77.8 wt% K) melts at −12.6 °C [5, pp. 12–13]. It is a pumped liquid with a different
+composition, packing and use (heat transfer), so it needs its own functional unit and outlet. It
+is not counted as potassium here.
+
+## Route comparison
+
+| Route | Conditions | Demonstrated scale | Decision |
+| --- | --- | --- | --- |
+| Molten KCl and sodium vapour, column with fractionation | Atmospheric pressure; KCl fed at about 843 °C, mid-column 857–863 °C, slag reboiler at least 882 °C [4, col. 3, l. 23–25 and 60–65] | About 200 t/a of metal made this way [6, 2011]; the article gives no site or basis. Main industrial route according to [3, col. 1, l. 29–31]. Single-plant capacity OPEN | **Selected** |
+| Electrolysis of molten KOH | Conditions OPEN | Used industrially in the 1920s, displaced by the thermal route in the 1950s [7]. Capacity, voltage and current efficiency OPEN | Not selected: superseded, no cell data found |
+| KF with calcium carbide | 2 KF + CaC₂ → 2 K + CaF₂ + 2 C [7]; solid residue that is hard to discharge, no continuous operation [8, description] | Baroda, India: 30 t/a in 1975, 52 t/a from 1987 [9]; potassium still made there according to the 2019 regulator report [10] | Not selected: costly fluoride, batch solids handling [8] |
+| K₂SO₄ with iron and lime | 950–1300 °C at 0.01–1 mmHg; yields 86 % and 84 % [8, Examples 1 and 2] | Batches of 610 g K₂SO₄ [8] | Not selected: small scale only |
+| KOH with magnesium, no solvent | 280–450 °C, then vacuum distillation [11, abstract and claims] | Example with 589 kg of 95 % KOH in a 3 m³ vessel [11, Example 1]. Commercial use OPEN | Fallback: exothermic, but consumes magnesium and evolves hydrogen |
+
+Reasons for the selected route: it is the route the sources name as industrial, it runs
+continuously with a liquid slag, it has an open patent with temperatures and slag composition, and
+its chloride feed already has a library process. Its weak points are the price of sodium
+[3, col. 1, l. 39–40] and the hot alkali-metal inventory.
+
+An older version of the sodium route worked under vacuum (0.1–0.5 mmHg) at about 450 °C with molten
+KOH [12]. The later patent prefers atmospheric pressure: vacuum vessels at temperature cost more
+and could draw in moisture, and at lower pressure the sodium vapour would not be hot enough to keep
+the KCl molten [4, col. 4, l. 26–43].
+
+## Battery limits
+
+| Step | Inside the boundary | Crosses the boundary |
+| --- | --- | --- |
+| Feeds | Storage, drying and melting of KCl; melting and filtering of sodium | In: solid KCl, solid or molten sodium |
+| Reduction | Packed column, sodium-heated slag reboiler, slag trap | In: heat. Sodium boiled from the slag returns to the column [4, col. 2, l. 20–49] |
+| Fractionation | Rectifying section above the KCl feed, condenser, reflux; second rectification if the sodium limit needs it | Out: heat |
+| Casting | Molten-metal receiver, filter, ingot moulds or drum filling, cooling | Out: packed potassium |
+| Inert gas | Blanketing of every vessel. The patent uses nitrogen slightly above atmospheric pressure [4, col. 3, l. 39–43] | In: nitrogen, or argon for casting (ASSUMED option). Amount OPEN |
+| Slag | Tapping and solidification under cover | Out: NaCl/KCl slag |
+| Residues | Collection of filter cake, oxide crust and off-grade metal; controlled destruction and scrubbing of the hydrogen-bearing vent | Out: caustic liquor and treated vent |
+
+Outside: potash mining, sodium electrolysis and its chlorine, use of the metal, and all derivatives
+(hydride, alkoxides, amide, superoxide).
+
+**Slag outlet.** The patent lets the slag solidify for disposal [4, col. 3, l. 28–32]. Returning
+it to a sodium cell would close the sodium chloride loop, but the 5–10 % KCl and any metal left in
+it need a limit from the cell operator. Until then it is a waste outlet with no credit (ASSUMED).
+
+**Residues.** Oxide crusts and filter cake may contain superoxide. They must not go to general
+waste or be mixed with oil. Treatment method, amount and caustic outlet are OPEN.
+
+## Mass balance per 1,000 kg of contained potassium
+
+Reaction: **KCl + Na → K + NaCl**. Atomic weights in g/mol: K 39.098, Na 22.990, Cl 35.45 [13],
+so KCl is 74.548 and NaCl 58.440.
+
+**Stoichiometric case (calculated).** 1,000 / 39.098 = 25.577 kmol.
+
+| | kg | Calculation |
+| --- | ---: | --- |
+| KCl in | 1,906.7 | 25.577 × 74.548 |
+| Na in | 588.0 | 25.577 × 22.990 |
+| K out | 1,000.0 | basis |
+| NaCl out | 1,494.7 | 25.577 × 58.440 |
+
+In 2,494.7 kg, out 2,494.7 kg.
+
+**Screening case.** The inputs are:
+
+- Slag of 90 wt% NaCl and 10 wt% KCl. The patent reports about 90 % NaCl, at best 95 %, against
+  25 % in earlier practice [4, col. 4, l. 7–15]. It reports these for alloy production; using the
+  value for pure potassium is ASSUMED.
+- KCl conversion from that slag (calculated): unreacted KCl per mol of NaCl is
+  (10 / 74.548) / (90 / 58.440) = 0.0871, so the conversion is 1 / 1.0871 = **92.0 %**. The same
+  sum for the earlier slag (75 % KCl, 25 % NaCl) gives 29.8 %.
+- 97 % of the potassium formed reaches the packed product. ASSUMED, no source.
+- Product of 99.8 wt% K and 0.2 wt% Na, the limit in [1]. No other sodium loss (ASSUMED).
+
+Potassium formed is 1,000 / 0.97 = 1,030.9 kg, or 26.368 kmol.
+
+| Stream | Total kg | K | Na | Cl |
+| --- | ---: | ---: | ---: | ---: |
+| KCl in (1,965.7 reacted + 171.2 unreacted) | 2,136.9 | 1,120.7 | – | 1,016.2 |
+| Na in (606.2 reacted + 2.0 to product) | 608.2 | – | 608.2 | – |
+| **In** | **2,745.1** | **1,120.7** | **608.2** | **1,016.2** |
+| Packed metal | 1,002.0 | 1,000.0 | 2.0 | – |
+| Slag: NaCl | 1,540.9 | – | 606.2 | 934.7 |
+| Slag: KCl | 171.2 | 89.8 | – | 81.4 |
+| Metal lost to residues, as K | 30.9 | 30.9 | – | – |
+| **Out** | **2,745.1** | **1,120.7** | **608.2** | **1,016.2** |
+
+K, Na and Cl each close to the rounding shown. The closure follows from the calculation and is not
+plant evidence. The overall potassium yield is 1,000 / 1,120.7 = 89.2 %, of which the slag takes
+8.0 points and the residues 2.8. A real balance needs slag, residue and metal assays from one run.
+
+## Reaction heat and driving force
+
+From the solid salts and solid metals at 25 °C and 1 bar, with formation enthalpies of −436.68
+(KCl) and −411.12 kJ/mol (NaCl) [14], the reaction enthalpy is −411.12 + 436.68 = **+25.6 kJ/mol**,
+or 0.65 MJ/kg K (calculated). A patent gives +25 kJ/mol [11, description]. The reaction is
+endothermic.
+
+At column temperature the equilibrium is also unfavourable. For KCl(l) + Na(g) → K(g) + NaCl(l) at
+1155 K (882 °C), the salts follow the liquid-phase equations in [14]. The gases start from their
+values at 25 °C in [14] (Na 107.30 kJ/mol and 153.65 J/(mol K); K 89.00 and 160.34) with a constant
+monatomic heat capacity of 5/2 R, 20.786 J/(mol K). Dimers are ignored.
+
+| | KCl(l) | Na(g) | K(g) | NaCl(l) | Reaction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| H, kJ/mol | −358.73 | 125.11 | 106.81 | −332.54 | +7.9 |
+| ΔG, kJ/mol | | | | | +12.9 |
+
+This gives K = exp(−12,875 / (8.3145 × 1155)) = 0.26 (calculated). One closed equimolar stage with
+all metal in the vapour and an ideal melt (ASSUMED) would convert √K / (1 + √K) = 34 % of the KCl.
+
+The reaction proceeds because the products are taken apart. Potassium boils at 756.5 °C and sodium
+at about 881 °C [5, p. 40], so potassium concentrates in the rising vapour and leaves at the top,
+while the melt flowing down meets fresh sodium vapour. Removing potassium as vapour keeps pulling
+the reaction forward. The column therefore has to be modelled as a reactive, countercurrent
+separation; a single equilibrium reactor cannot reach 92 %.
+
+## Energy
+
+No metered energy use of a potassium plant was found. **Plant heat, electricity, nitrogen and
+cooling per tonne are OPEN.** The figures below are calculated minimum heats from [14], with no
+reflux, heat loss, furnace efficiency or heat recovery.
+
+| Step, per kg K at complete conversion | MJ/kg K |
+| --- | ---: |
+| KCl from solid at 25 °C to melt at 882 °C | 1.99 |
+| Sodium from solid at 25 °C to vapour at 882 °C | 3.20 |
+| Reaction at 882 °C | 0.20 |
+| Potassium vapour cooled to its boiling point (1040 K used) | −0.06 |
+| **Gross minimum heat input** | **5.33** |
+
+Most of it leaves again: 2.04 MJ/kg when potassium condenses, 0.63 when the metal cools and
+solidifies, and 2.01 in the hot NaCl. The balance is the 0.65 MJ/kg reaction enthalpy.
+
+For the screening case, heating the unreacted KCl and allowing for the 97 % recovery gives
+(5.33 + 0.0871 × 1.99) / 0.97 = **5.7 MJ/kg K**. Each unit of reflux at the column top adds about
+2.0 MJ/kg K. The reflux ratio for 0.2 wt% sodium is OPEN and probably decides the energy use.
+
+Sodium manufacture is outside the boundary but dominates electricity. A patent quotes at least
+10 kWh/kg of sodium for the Downs cell [3, col. 1, l. 42–44], although its earlier passage prints
+the opposite sign (at most 10) [3, col. 1, l. 16–17]. At 0.588 kg Na/kg K, 10 kWh/kg gives
+5.9 kWh/kg K (calculated). The patent's own figure of about 5.3 [3, col. 1, l. 44–45] does not
+follow from that stoichiometry and is not used.
+
+## Library interfaces
+
+Checked against the repository on 2026-12-30. There is no potassium metal entry in `coverage.yaml`.
+
+**`potassium-chloride-1` (feed).** Its product S16 contains 98.63 wt% solid KCl, plus dissolved KCl
+from the dried mother liquor, 0.83 wt% NaCl and 0.10 wt% water (calculated from its mole
+fractions). Counting solid KCl only, the screening case needs 2,136.9 / 0.98628 = 2,167 kg of
+potash per 1,000 kg K. That brings in 2.17 kg of water. If the water went undried into the column
+and reacted as H₂O + Na → NaOH + ½ H₂ (ASSUMED), it would use 2.8 kg of sodium and release 0.12 kg
+of hydrogen. Include a drying step. The limits this route needs for sulfate, calcium, magnesium and
+anti-caking agent are OPEN.
+
+**`potassium-tert-butoxide-1` (consumer).** Its feed `feed:K` is a gap. It takes 0.348 kg K per kg
+of product, 43.96 kg/h over 7,920 h/a, or **348 t/a** (calculated).
+
+- That is more than the roughly 200 t/a of metal reported for the world [6]. One of the two is
+  off: the source is from 2011 and gives no basis, and the 1,000 t/a alkoxide capacity is ASSUMED
+  there. Resolve this before choosing a capacity.
+- Its design takes the metal as pure and has no sodium limit. At 0.2 wt%, sodium is
+  (0.2 / 22.990) / (99.8 / 39.098) = 0.34 mol per 100 mol K, which would become sodium
+  tert-butoxide. Whether that is acceptable is OPEN.
+- It melts the metal at 80 °C under nitrogen. Oil-free ingots suit this. Metal stored in paraffin,
+  as in [1], would carry hydrocarbon into the batch.
+
+**`potassium-metal-from-kcl-and-sodium` (`lci/open/chemicals-feeds-c2.yaml`).** This brief does not
+change it.
+
+| Assumption in the estimate | Evidence here |
+| --- | --- |
+| Sodium reduction of KCl | Supported [3, 4, 6] |
+| Charge heated to about 850 °C | Supported: 843–882 °C [4] |
+| Complete conversion and no loss: 1.9332 kg potash, 0.588 kg Na | Contradicted for conversion: the patent's slag still holds 5–10 % KCl [4]. The screening case gives 2.17 kg potash (+12 %) and 0.608 kg Na (+3 %). The sodium increase and about 3 points of the potash increase come from the ASSUMED 97 % |
+| 15 MJ/kg furnace heat | Left open. It is 2.6 times the 5.7 MJ/kg minimum, so it is not impossible, but no plant figure confirms it |
+| 10 kWh/kg sodium | Order of magnitude supported, second-hand [3] |
+| No credit for slag NaCl or chlorine | Left open: no outlet confirmed |
+
+**Sodium metal has no library producer.** It is the candidate
+[#1241](https://github.com/ChemE-as-Code/process-library/issues/1241). A potassium process would
+have to leave sodium as a named gap or use an estimate until that exists.
+
+**Other links.** `asu-1` makes nitrogen but vents its argon, so argon would be a purchased gas.
+Superoxide is treated in the [peroxides brief](1622-metal-peroxides.md), alkoxides in the
+[alkoxides brief](1418-metal-alkoxides.md) and salt in the [sodium chloride brief](1157-sodium-chloride.md).
+
+## Hazards
+
+- **Water.** Potassium reacts violently with water and moisture and forms hydrogen, which the heat
+  can ignite [2, 15]. Complete reaction (K + H₂O → KOH + ½ H₂) gives 12.8 mol of hydrogen per kg,
+  or 0.29 m³ at 0 °C and 1 atm (calculated). Keep water out of furnace, condenser and casting
+  cooling circuits, and use a non-aqueous coolant next to the metal (ASSUMED design rule).
+- **Superoxide.** Potassium in storage can grow a yellow superoxide layer even under mineral oil if
+  the headspace contains oxygen, and superoxide with mineral oil can be shock-sensitive [16]. The
+  higher oxides react explosively with the metal itself and with organic matter [15]. Two workers
+  were killed when long-stored potassium was cut, and an oxide or peroxide formed in storage was
+  the suspected cause [17, App. A].
+- **Storage advice conflicts.** The safety card says to keep the metal under mineral oil [2]; the
+  university guidance requires an inert atmosphere even under oil [16]. This brief takes oil-free
+  packing under inert gas as the baseline, with a storage time limit that is OPEN.
+- **Hot vapour.** The column holds sodium and potassium vapour near or above their boiling points.
+  Potassium can ignite spontaneously in air [15], so a leak should be treated as an immediate metal
+  fire with caustic smoke (ASSUMED). Loss of heating, blocked slag and air drawn in on cooling are
+  the first deviations to study.
+- **Firefighting.** No water and no carbon dioxide; dry sand or special powder [2].
+- **Contact.** Severe burns to skin and eyes [2].
+
+## Needed before a process folder can start
+
+1. Product specification of the sodium route: sodium, oxygen, calcium and chloride, with a test method.
+2. Capacity and market: a dated, sourced potassium metal tonnage and one plant capacity.
+3. Vapour–liquid data for Na–K at column pressure and activity data for the NaCl–KCl melt.
+4. Column data: packed height or stages, reflux ratio, sodium vapour to KCl ratio, pressure drop.
+5. A matched set of slag, metal and residue assays to replace the ASSUMED 97 % recovery.
+6. Metered heat, electricity, nitrogen or argon, and cooling per tonne.
+7. KCl feed limits (water, sulfate, calcium, magnesium) and sodium feed grade.
+8. A confirmed slag outlet and a residue destruction method with its emissions.
+9. Materials for molten chloride with alkali metal at 850–900 °C. The patent names only stainless
+   steel packing rings [4, col. 2, l. 55 to col. 3, l. 1].
+10. A sodium supply, from #1241 or as a declared gap.
+
+**Next decision for a reviewer:** confirm oil-free ingot at 99.8 wt% K as the product and the
+sodium route as the reference, then settle items 1, 2 and 4 first.
+
+## Source register
+
+All sources were opened on 2026-12-30. Only facts are used, in our own words. No reuse licence is
+claimed for any of them. The Ullmann and Kirk-Othmer chapters named in the issue were not opened
+and supply no value here.
+
+| No. | Source | Used for |
+| --- | --- | --- |
+| 1 | Heavy Water Board, India, [Potassium Metal](https://hwb.gov.in/potassium-metal), product page, page dated 2026-07-20 | Specification, route at Baroda, storage in paraffin |
+| 2 | ILO and WHO, [ICSC 0716, Potassium](https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_lang=en&p_card_id=0716&p_version=2), 2006 | Transport class, packing, water and fire hazards |
+| 3 | Huber et al., BASF, [US 6,409,908 B1](https://patents.google.com/patent/US6409908B1/en), 2002, background section | Industrial status, 1 % sodium, sodium cell energy (quoted there from a textbook) |
+| 4 | Jackson and Werner, Mine Safety Appliances, [US 2,480,655](https://patents.google.com/patent/US2480655A/en), 1949, read in the scan | Process, temperatures (converted from °F), slag composition |
+| 5 | Sodium-NaK Engineering Handbook, Vol. I, US AEC, [OSTI 4631555](https://www.osti.gov/servlets/purl/4631555), 1972, Chapter 1 | Boiling points, NaK melting range |
+| 6 | Emsley, [Potassium](https://edu.rsc.org/elements/potassium/2020020.article), RSC Education, 2011 | World tonnage, column principle |
+| 7 | Wikipedia, [Potassium](https://en.wikipedia.org/wiki/Potassium), section on production | History of the KOH electrolysis, carbide reaction. Secondary source |
+| 8 | Landt et al., Knapsack, [US 3,700,430](https://patents.google.com/patent/US3700430A/en), 1972 | Sulfate route, drawbacks of the fluoride route |
+| 9 | Wikipedia, [Heavy Water Board](https://en.wikipedia.org/wiki/Heavy_Water_Board), Baroda section | Capacity of the carbide plant. Secondary source |
+| 10 | Atomic Energy Regulatory Board, India, [Annual Report 2019, p. 18](https://aerb.gov.in/images/PDF/Annual_report/ar2019/AR_Engg/files/basic-html/page46.html) | Operating status at Baroda |
+| 11 | Wilmer and Keller, BASF, [US 2011/0237840 A1](https://patents.google.com/patent/US20110237840A1/en), 2011 | Magnesium route, reaction enthalpy check |
+| 12 | Thurm, Baker Perkins, [US 1,872,611](https://patents.google.com/patent/US1872611A/en), 1932 | Vacuum version of the sodium route |
+| 13 | CIAAW, [Abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm) | K, Na and Cl |
+| 14 | NIST Chemistry WebBook, SRD 69: [K](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440097&Units=SI&Mask=7), [Na](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440235&Units=SI&Mask=7), [KCl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7447407&Units=SI&Mask=7), [NaCl](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647145&Units=SI&Mask=7), values of Chase (1998) | Enthalpy, entropy and heat capacity equations |
+| 15 | NOAA CAMEO Chemicals, [Potassium](https://cameochemicals.noaa.gov/chemical/4289) | Reactions with air, water and higher oxides |
+| 16 | Stanford University EH&S, [Information on Alkali Metals](https://ehs.stanford.edu/reference/information-alkali-metals) | Superoxide growth and storage |
+| 17 | Cassidy, Aerojet-General, Oxides in NaK, [NASA CR-72963](https://ntrs.nasa.gov/api/citations/19710028766/downloads/19710028766.pdf), 1970, Appendix A | Fatal incident with stored potassium |
