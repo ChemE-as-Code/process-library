@@ -52,7 +52,9 @@ belongs to #157 and #133, not here (**O-6**).
 
 ## Route comparison
 
-The candidate's own scope names four routes. All four are now sourced.
+The candidate's scope names purchased, recovered and in-reactor hydrogen bromide, a newer continuous
+catalytic variant, and co-production in brominations that use methanol as solvent. Each is now
+sourced.
 
 | Route | Best open evidence | Scale shown | Verdict |
 |---|---|---|---|
