@@ -69,6 +69,8 @@ sources:
   oecd-sids-4-hydroxybenzoic-acid: "OECD/UNEP (1999) SIDS Initial Assessment Report, 4-Hydroxybenzoic acid, 9th SIAM (read 2026-12-27): about 10 000 t/a produced by one company in Japan in 1995; no world figure stated"
   epa-gcc-2016-ddda: "US EPA, Green Chemistry Challenge 2016 Small Business Award, Verdezyne, archived page (read 2026-12-27): world demand for dodecanedioic acid estimated at 100 million pounds a year, about 45 000 t/a"
   cicad-19-phenylhydrazine: "WHO/IPCS Concise International Chemical Assessment Document 19, Phenylhydrazine (2000), section 4 (read 2026-12-27): production in Germany about 3000-4000 t/a in 1990-1992 and West-European use 6650 t in 1988; no world figure is given"
+  iarc-112-glyphosate: "IARC/WHO (2017) IARC Monographs Volume 112, Glyphosate, section 1.2.1(b) Production volume, p. 323 (read 2026-12-30): world production estimated at about 600 000 t in 2008, 650 000 t in 2011 and 720 000 t in 2012, and more than 90 producers in 20 countries. IARC is the open venue; the figures it cites come from market-research reports that may not be reproduced, so only IARC's own sentence is used"
+  epa-cdr-2024-pmida: "US EPA, 2024 Chemical Data Reporting public data (read 2026-12-30): N-(phosphonomethyl)iminodiacetic acid (PMIDA, CAS 5994-61-6) nationally aggregated production volume 1 000 000 000 to under 2 500 000 000 lb for 2021-2023, and disodium iminodiacetate (CAS 928-72-3) 700 000 000 to under 1 000 000 000 lb, both reported as intermediates; glyphosate itself is not in CDR, since a pesticide made for use as a pesticide is outside the TSCA definition of a chemical substance (15 U.S.C. 2602(2)(B)(ii))"
   unep-mop38-article7: "UNEP, data reported by parties under Articles 7 and 9 of the Montreal Protocol, UNEP/OzL.Pro.38/6 - UNEP/OzL.Pro/ImpCom/77/2 of 28 August 2026, Annex XIII and Annex XII with Table 12 (read 2026-12-30): methyl bromide used as feedstock 3052 t in 2024 (7 parties reporting, 2500-3500 t/a since 2018, 7411 t in 2010), production for quarantine and pre-shipment use 8935 t and total reported production 12106 t in 2024 (6 parties). Feedstock use is reportable but exempt from the phase-out (Article 1 paragraph 5), so this is the only published measure of the intermediate grade; the same figure is repeated in the UNEP TEAP May 2026 Progress Report, Vol. 1, Table 5.1"
 
 entries:
@@ -3832,6 +3834,25 @@ entries:
     open_sources: []
     tier: 2
     note: "Unranked (ADR 0073). Volume unknown. Brief only (#1427), acrolein and methyl vinyl ether via hydrolysis. Cyclopentene oxidation remains open."
+  - id: glyphosate
+    title: Technical glyphosate acid (N-(phosphonomethyl)glycine)
+    chemical: glyphosate
+    family: nitrogen-organics
+    volume: {band: "<1", source: iarc-112-glyphosate, note: "world production about 0.7 Mt/a (2012); the largest single crop-protection active ingredient"}
+    relevance: {ghg: n/a, other: [salt-laden effluent, phosphorus use], note: "no open footprint found; the route carries a sodium sulfate or sodium chloride effluent of the order of the product mass"}
+    variants:
+      - {id: ida-pmida-oxidation, title: "Phosphonomethylation of iminodiacetic acid and catalytic oxidation of PMIDA"}
+      - {id: glycine-dimethyl-phosphite, title: "Glycine with paraformaldehyde and dimethyl phosphite, then hydrolysis of the ester"}
+    feeds: []
+    open_sources: [epa-cdr-2024-pmida]
+    tier: 0
+    note: >-
+      Unranked (ADR 0073), added with the discovery brief of #1190 and not judged on the criteria
+      of docs/coverage.md. docs/discovery/1190-crop-protection.md is a brief only: no process folder, no
+      reserved process id. The library has no herbicide active ingredient; formulation is #1173 and
+      the other crop-protection briefs (#1546 mancozeb, #917 2,4-D, #885 carbamates, #1047 insect
+      control) cover other classes. Product grade: FAO specification 284/TC (February 2016), not
+      less than 950 g/kg.
   - id: gum-rosin
     title: Gum rosin from pine oleoresin
     family: bio-based-chemicals
@@ -3954,6 +3975,17 @@ entries:
     open_sources: []
     tier: 1
     note: "Issue #1537, design brief only for pressure methylation of aniline with methanol. Tier 1 is provisional."
+  - id: neodymium-oxide
+    title: Separated neodymium oxide
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: chloride-extraction, title: Solvent extraction from mixed Nd and Pr chlorides followed by oxide finishing}
+    feeds: []
+    open_sources: []
+    tier: 0
+    note: "Unranked (#1228). Individual oxide only. Grade-specific volume unknown, tier pending review."
   - id: niacin
     title: Niacin (nicotinic acid and nicotinamide)
     chemical: nicotinamide
@@ -4176,6 +4208,23 @@ entries:
       Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
       docs/coverage.md. Issue #2064. No open world production figure was read, so the band stays
       n/a.
+  - id: pyrrole
+    title: Pyrrole
+    chemical: pyrrole
+    family: nitrogen-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: pyrrolidine-dehydrogenation, title: Gas-phase dehydrogenation of pyrrolidine over palladium}
+      - {id: furan-ammonia, title: Furan and ammonia over alumina with steam}
+    feeds: []
+    open_sources: []
+    tier: 1
+    covered_by: []
+    note: >-
+      Unranked (ADR 0073). Issue #1226, a discovery brief only (docs/discovery/1226-pyrrole.md), no
+      covering process. The brief selects pyrrolidine dehydrogenation; pyrrolidine has no producer in
+      the library. No open production figure was found, so the band stays n/a.
   - id: quartz-sand
     title: Industrial silica sand
     chemical: silicon-dioxide
