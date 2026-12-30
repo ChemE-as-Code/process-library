@@ -10,9 +10,10 @@ the reference.** Vapour recompression is the main variant. Rock salt and solar s
 
 What the evidence supports:
 
-- **Route: commercial and verified.** Hengelo makes about 2.5 Mt/a [1, Table 1, p. 8; 5, p. 17].
-- **Mass balance: closes on every ion.** An Akzo patent gives all salts in and out for 1,000 kg of product [2, 4:52–5:15]. The water line is
-  our calculation: **2.86 t evaporated per tonne**, against 3.1 t in a Dutch study and 2.75–2.77 t in a second patent.
+- **Route: commercial and verified.** Hengelo made about 2.5 Mt in 2016 [1, Table 1, p. 8], as we read its table ([why](#evidence-of-commercial-scale)).
+- **Mass balance: closes on every ion the patent states.** An Akzo patent gives them for 1,000 kg of product [2, 4:52–5:15]. It leaves sodium as the
+  remainder, so our sodium line follows from charge balance and is no independent test. The water line is also our
+  calculation: **2.86 t evaporated per tonne**, against 3.1 t in a Dutch study and 2.75–2.77 t in a second patent.
 - **Energy: about 0.84 t of steam and 71 kWh per tonne** [1, Figure 1, p. 15]. The study's own heat figure is 18% lower than this steam implies.
 - **The library's large salt users do not buy this product today.** `chlor-alkali-1` takes rock salt and `soda-ash-1` takes brine. The entry pays
   off fully only if brine supply is a separate module.
@@ -28,7 +29,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 | Property | Reference | Basis |
 |---|---|---|
 | Grade | Industrial salt for membrane chlor-alkali cells | About 90% of Hengelo's output goes to chlor-alkali [1, p. 16] |
-| NaCl, dry basis | 99.9 wt% | 999.0 kg in the patent balance, *calculated* from [2, 5:6–7]. Typical vacuum salt has 99.95% [3, Table 2.3, p. 32] |
+| NaCl, dry basis | 99.9 wt% | 998.8 kg in the balance below, *calculated* from [2, 5:6–7]. Typical vacuum salt has 99.95% [3, Table 2.3, p. 32] |
 | Sulfate, calcium, magnesium | 0.04%, 0.0012%, 0.0001% | Typical values, not limits [3, Table 2.3, p. 32] |
 | Moisture | 2.5 wt% after the centrifuge | [1, p. 12] |
 | Anticaking agent | **Left out of the balance** | Sodium ferrocyanide decahydrate at 2–20 ppm is usual [3, pp. 180–181]. AkzoNobel used iron(III) meso-tartrate for its own cells [3, p. 182] |
@@ -45,7 +46,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 | | **Vacuum salt, four effects** | Vacuum salt, vapour recompression | Rock salt | Solar salt |
 |---|---|---|---|---|
 | NaCl, dry basis [3, Table 2.3, p. 32] | 99.95% | 99.95% | 93–99% | 99%, washed |
-| Feed per tonne | 4.04 t raw brine | 3.8 t purified brine [7, Tables I and II] | Rock in place; recovery **OPEN** | About 40 t seawater |
+| Feed per tonne | 4.04 t raw brine | 3.8 t purified brine [5, Tables I and II] | Rock in place; recovery **OPEN** | About 40 t seawater |
 | Water evaporated per tonne | 2.86 t | 2.75–2.77 t | None | Most of the seawater, by sun and wind |
 | Steam per tonne | 0.84 t [1, Figure 1, p. 15]; range 0.7–1.4 t [3, p. 65] | About 0.04 GJ | None reported | None |
 | Electricity, kWh/t | 71, mining included | 207–227, mining included | 14 (US, 1982) | **OPEN** |
@@ -53,29 +54,29 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 
 - **Why vacuum salt.** European membrane plants mostly used it in 2011 [3, p. 32]. It is a chemical process with a flowsheet, while rock and solar
   salt are mining and pond operations. It is also the only route for which we found an open balance.
-- **What speaks against it.** It is a small part of the US market: 9% of salt sold, against 44% brine, 38% rock salt and 9% solar [8, p. 1].
-  It costs about five times as much as rock salt there, 260 against 54 USD/t [8, p. 1].
+- **What speaks against it.** It is a small part of the US market: 9% of salt sold, against 44% brine, 38% rock salt and 9% solar [6, p. 1].
+  It costs about five times as much as rock salt there, 260 against 54 USD/t [6, p. 1].
 - **Purity has a value downstream.** Brine filter sludge falls from 15–45 kg per tonne of chlorine with rock salt to
   0.02–1.1 kg with vacuum salt [3, Table 3.2, p. 58].
 
 **How the comparator numbers were made**
 
-- **Rock salt electricity, 13.7 kWh/t:** 164.8 million kWh bought by the US rock salt industry in 1982 [9, Table 3b, p. 14D-8], divided by
-  13,285.5 thousand short tons shipped, or 12.05 Mt [9, Table 6, p. 14D-11]. It is an old industry average. Shipments include some salt sold as brine and some from other
-  industries. Mining is by room and pillar with drilling and blasting [10, p. 27].
-- **Rock salt fuel:** in 1977 at least 0.6 L of light fuel oil and 3.0 m³ of gas per tonne, from [9, Table 7b, p. 14D-14; Table 6, p. 14D-11].
+- **Rock salt electricity, 13.7 kWh/t:** 164.8 million kWh bought by the US rock salt industry in 1982 [7, Table 3b, p. 14D-8], divided by
+  13,285.5 thousand short tons shipped, or 12.05 Mt [7, Table 6, p. 14D-11]. It is an old industry average. Shipments include some salt sold as brine and some from other
+  industries. Mining is by room and pillar with drilling and blasting [8, p. 27].
+- **Rock salt fuel:** in 1977 at least 0.6 L of light fuel oil and 3.0 m³ of gas per tonne, from [7, Table 7b, p. 14D-14; Table 6, p. 14D-11].
   Heavy oil and all 1982 quantities were withheld, so the total is **OPEN**.
-- **Seawater:** 1 / (0.035 × 0.85 × 0.83) = 40 t/t. Seawater has 35 g/kg of dissolved salts, and 85% of them are sodium and chloride ions [11]. We count these as NaCl (**ASSUMED**; there is
-  more chloride than sodium, so this is slightly high). About 83% of the NaCl crystallises before the bittern is drawn off [12, section on secondary salts].
+- **Seawater:** 1 / (0.035 × 0.85 × 0.83) = 40 t/t. Seawater has 35 g/kg of dissolved salts, and 85% of them are sodium and chloride ions [9]. We count these as NaCl (**ASSUMED**; there is
+  more chloride than sodium, so this is slightly high). About 83% of the NaCl crystallises before the bittern is drawn off [10, section on secondary salts].
 
 ## Evidence of commercial scale
 
 - **Output:** the Dutch study lists plants of 2,500 and 3,000 kt for 2016 [1, Table 1, p. 8]. **Its table appears to swap the two names.** It puts the 2,500 kt
-  against Delfzijl, but on the Twenthe-Rijn fields, which supply Hengelo [5, p. 9]. Its Table 2 gives Hengelo 37% of production, which also fits 2,500 of 6,650 kt.
-- **Confirmed later:** Nobian, the present owner, states about 2.5 Mt/a for Hengelo in its mining plan [5, p. 17].
-- **Permit:** in July 2023 the Dutch state raised the permitted capacity from 3 to 3.5 Mt/a [6].
+  against Delfzijl, but on the three Twenthe-Rijn licences, which together gave 2,450 kt. The same study places the Hengelo wells under Twenthe-Rijn
+  [1, p. 30], and its Table 2 gives Hengelo 37% of production, which also fits 2,500 of 6,650 kt. We therefore read Hengelo as 2,500 kt.
+- **Output after 2016 and the permitted capacity** are **OPEN**: the sources we found have no open licence and are [set aside](#source-register).
 - **Vapour recompression** runs on one Dutch production line [1, p. 12]. The study calls the units at Hengelo and Delfzijl small pilots [1, p. 25].
-  A plant in Czerwionka-Leszczyny, Poland, uses it on coal-mine brine [13, Introduction].
+  A plant in Czerwionka-Leszczyny, Poland, uses it on coal-mine brine [11, Introduction].
 
 **Deployment: verified, commercial and running at the time of the sources.**
 
@@ -83,7 +84,7 @@ the [script](#calculation), **ASSUMED** marks our own choices, and **OPEN** mark
 
 **Inside**
 
-1. **Solution mining.** Water goes down a well at 17 bar [1, p. 11] and dissolves salt. A blanket fluid protects the cavern roof [5, p. 16].
+1. **Solution mining.** Water goes down a well at 17 bar [1, p. 11] and dissolves salt. A blanket fluid such as diesel is used in the well [1, p. 18].
 2. **Brine purification.** Lime removes magnesium. Soda ash and carbon dioxide remove calcium. Returned mother liquor brings sulfate, which takes out more
    calcium as gypsum [2, 4:57–68].
 3. **Evaporation** in four effects at about 120, 95, 70 and 50 °C [1, p. 34].
@@ -117,11 +118,11 @@ Hengelo, but **the patent names no plant**.
 The decimals are for checking the sums, not a claim of accuracy. The last digit differs by rounding.
 
 - **From the patent:** volumes of brine and purge, and the moles of every ion.
-- **Calculated:** masses, from the moles and a density. The Laliberté model gives 1,199 kg/m³ for the raw brine and 1,245 kg/m³ for the purge [14], both at 20 °C (**ASSUMED**;
+- **Calculated:** masses, from the moles and a density. The Laliberté model gives 1,199 kg/m³ for the raw brine and 1,245 kg/m³ for the purge [12], both at 20 °C (**ASSUMED**;
   the patent gives no temperature).
 - **Raw brine:** 25.2 wt% NaCl and 2,981 kg of water. **Purge:** 30.9 kg NaCl, 7.4 kg Na₂SO₄, 2.8 kg KCl, 0.2 kg other salts and 93.2 kg water.
 - **The salt loss is 3.2%** of the chloride fed.
-- **The total closes by construction,** because water is found by difference. The ions below are the real test.
+- **The total closes by construction,** because water is found by difference. The ions the patent states are the real test.
 
 | Ion, mol | In | Out in salt | Out in sludge | Out in purge | In − out |
 |---|---:|---:|---:|---:|---:|
@@ -130,24 +131,31 @@ The decimals are for checking the sums, not a claim of accuracy. The last digit 
 | Calcium | 116.1 + 73.5 | 0 | 104.1 + 85.5 | 0 | 0 |
 | Magnesium | 8.4 | 0 | 8.4 | 0 | 0 |
 | Potassium | 40.4 | 3.4 | 0 | 37.0 | 0 |
+| Bromide | 1.2 | 0.6 | 0 | 0.6 | 0 |
 | Carbon | 21.8 + 64.7 | 0 | 85.5 | 1.0 | 0 |
-| Sodium (from charge balance) | 17,727.4 | 17,094 | 0 | 636.1 | −2.7 |
+| Hydroxide | 147.0 | 0 | 16.8, and 129.4 used up by CO₂ | 0.7 | +0.1 |
+| *Sodium, from charge balance* | 17,727.4 | 17,091.2 | 0 | 636.1 | +0.1 |
 
-Such exact closure suggests that **the patent figures were calculated, not measured**. The sodium gap is the potassium and bromide in the salt, which carry their own charge.
-About 0.8 kg of the 1,000 kg of salt is not identified in the patent.
+- **Sodium is not an independent check.** The patent gives it only as "the balance" of the brine and purge, so we set it by electroneutrality in every stream. If the
+  other ions close, sodium must close too. Its 0.1 mol is the hydroxide residual, which is rounding in the patent's figures.
+- **Sodium in the salt needs one reading of the patent.** It lists 17,094 mol of NaCl, 3.4 mol of potassium and 0.6 mol of bromide. Chloride closes only if 17,094 mol is
+  *all* the chloride, including the part paired with potassium. Sodium is then 17,094 + 0.6 − 3.4 = 17,091.2 mol. Taking 17,094 mol as sodium as well would leave the
+  salt with a surplus charge of 2.8 mol and put 2.7 mol more sodium out than in, or 0.02%.
+- Such exact closure suggests that **the patent figures were calculated, not measured**.
+- About 0.9 kg of the 1,000 kg of salt is not identified in the patent.
 
 ### Checks
 
 | Check | This balance | Other source |
 |---|---:|---|
-| Raw brine, NaCl | 307 g/L | 312 g/L, expected for the new Hengelo field and described as very similar to the present one [5, p. 9] |
-| Raw brine, calcium | 1,383 mg/L | 1,483 mg/L [5, p. 9] |
-| Raw brine, sulfate | 4,468 mg/L | 3,554 mg/L [5, p. 9] |
-| Raw brine, magnesium | 61 mg/L | 8.5 mg/L [5, p. 9] |
-| Water evaporated, t/t | 2.86 | 3.1 [1, Figure 1, p. 15]; 2.75 and 2.77 by difference [7, Tables I and II] |
-| Purge, kg/t | 134 | 72 [7, Tables I and II], but from brine with sulfate below 500 ppm [7, 6:8–10] |
-| Water injected per m³ of brine | 1.04 t | 1.05 m³ [5, p. 17] |
+| Raw brine, NaCl | 25.2 wt% | 25.0 wt% [1, Table 8, p. 32] |
+| Raw brine, calcium | 0.115 wt% | 0.118 wt% [1, Table 8, p. 32] |
+| Raw brine, sulfate | 0.373 wt% | 0.284 wt% [1, Table 8, p. 32] |
+| Raw brine, magnesium | 0.005 wt% | 0.011 wt% [1, Table 8, p. 32] |
+| Water evaporated, t/t | 2.86 | 3.1 [1, Figure 1, p. 15]; 2.75 and 2.77 by difference [5, Tables I and II] |
+| Purge, kg/t | 134 | 72 [5, Tables I and II], but from brine with sulfate below 500 ppm [5, 6:8–10] |
 
+- **The Dutch brine analysis is generic,** for solution-mined salt; it is not tied to Hengelo.
 - **The purge depends on the brine's sulfate.** Take it from the brine analysis, not from another plant.
 - **The density matters most:** ±10 kg/m³ on the raw brine moves the evaporation by ±34 kg/t.
 - **The second patent's own water does not quite close.** Its brine less salt, purge and returned condensate leaves 2.5% of the brine (Table I) and 1.3% (Table II) unexplained.
@@ -158,7 +166,7 @@ A cavern stays full of brine as it grows, so it needs more water than leaves wit
 
 - With solid salt at 2,160 kg/m³ (**ASSUMED**) and pure NaCl brine, 1,233 kg of salt dissolves per tonne of product and 685 kg of brine stays below ground.
 - The wells take **3.49 t of water** per tonne (*calculated*); the Dutch study gives 3.3 t [1, Figure 1, p. 15].
-- If all evaporated water came back as condensate, it would cover 82%. The second patent states 83% for its own plant [7, 11:60–64]. A plant that condenses the last
+- If all evaporated water came back as condensate, it would cover 82%. The second patent states 83% for its own plant [5, 11:60–64]. A plant that condenses the last
   effect directly in cooling water [4] returns less.
 
 ### Purification chemistry
@@ -168,8 +176,8 @@ A cavern stays full of brine as it grows, so it needs more water than leaves wit
 - Ca(OH)₂ + CO₂ → CaCO₃ + H₂O, and Ca²⁺ + CO₃²⁻ → CaCO₃
 
 **The Dutch study describes another scheme,** with soda ash, caustic soda and barium chloride. It says the companies keep theirs confidential [1, p. 33]. We do not use
-its amounts: 9.5 kg of barium chloride can form only about 11 kg of barium sulfate, but its figure shows 20 kg [1, Figure 1, p. 15]. The state mine inspectorate reports that Nobian's purification leaves a lime
-slurry [15, p. 11], which fits the lime route.
+its amounts: 9.5 kg of barium chloride can form only about 11 kg of barium sulfate, but its figure shows 20 kg [1, Figure 1, p. 15]. It does say
+that the soda comes from lime and carbon dioxide of the power plant [1, p. 32], which resembles the patent's scheme. Which scheme Hengelo runs is **OPEN**.
 
 ## Energy
 
@@ -178,7 +186,7 @@ slurry [15, p. 11], which fits the lime route.
 | Per tonne of salt | Value | Basis |
 |---|---:|---|
 | Steam, 3.3 bar(a) and 150 °C | 0.84 t | [1, Figure 1, p. 15]; reading the pressure as absolute is **ASSUMED** |
-| Heat given up by this steam | **1.83 GJ** | 840 kg × (2,758.7 − 575.5) kJ/kg, to condensate at 136.8 °C [14] |
+| Heat given up by this steam | **1.83 GJ** | 840 kg × (2,758.7 − 575.5) kJ/kg, to condensate at 136.8 °C [12] |
 | Electricity | **71 kWh** | Stated total [1, Figure 1, p. 15] |
 | of which solution mining | 22 kWh | 79 GJ per kt [1, Figure 1, p. 15] |
 | of which the salt works | 49 kWh | By difference. The EU document gives about 30 kWh for auxiliaries [3, p. 65] |
@@ -201,7 +209,7 @@ about 4. This leaves out boiling-point rise and flash steam.
 - **Electricity.** The boxes in the figure add up to 94 kWh/t, not 71. Mining may be counted twice. Use 52–94 kWh/t as the range (52 is 22 + 30).
 - **A brine concentrator** after the last effect saved about 9% of the steam at the Akzo plant [4]. Whether the 0.84 t includes it is **OPEN**.
 
-**Fuel and CO₂.** 1.83 GJ / 0.90 = 2.04 GJ of natural gas (boiler efficiency **ASSUMED**), times 56.1 kg/GJ [16] = **114 kg CO₂ per tonne**. Hengelo emitted 291 kt for 2.5 Mt, or 116 kg/t
+**Fuel and CO₂.** 1.83 GJ / 0.90 = 2.04 GJ of natural gas (boiler efficiency **ASSUMED**), times 56.1 kg/GJ [13] = **114 kg CO₂ per tonne**. Hengelo emitted 291 kt for 2.5 Mt, or 116 kg/t
 [1, Tables 1 and 2, p. 8]. That figure includes on-site power and excludes bought steam, so **the match is partly chance**.
 
 **Drying**, for the variant: 24 kg of water at 100 °C is 0.05 GJ/t before dryer losses.
@@ -212,8 +220,8 @@ about 4. This leaves out boiling-point rise and flash steam.
 |---|---:|---|
 | EU document [3, p. 65] | 155–175 | Compression only |
 | Dutch study [1, Table 6, p. 23] | 216 | 0.7 GJ per tonne of slurry with 90% salt. Also 13.3 MW for 540 kt/a |
-| Polish plant [13, section 2.3] | 189 | 66 kWh per m³ of distillate, its crystalliser value, × 2.86 |
-| Gas-turbine design [7, 11:39–50] | None bought | 1.25 or 1.04 GJ of gas per tonne, from 536 or 449 Btu/lb. Heating value basis not stated |
+| Polish plant [11, section 2.3] | 189 | 66 kWh per m³ of distillate, its crystalliser value, × 2.86 |
+| Gas-turbine design [5, 11:39–50] | None bought | 1.25 or 1.04 GJ of gas per tonne, from 536 or 449 Btu/lb. Heating value basis not stated |
 
 **The variant for the model:** 155–175 for compression, 30 for auxiliaries and 22 for mining, so **207–227 kWh/t**, plus 0.04 GJ of steam [1, Table 6, p. 23].
 
@@ -265,7 +273,7 @@ The first figure is old and has no fuel in it. The second depends on depth and p
 
 - **Subsidence and cavern collapse.** Harlingen subsides by 4–5 cm a year, and a cavern at Hengelo collapsed in 1991 [1, p. 17].
 - **Brine leaks.** The two large Dutch brine fields had 19 pipeline leaks from 2015 to 2017 [1, p. 18].
-- **Blanket fluid.** Diesel was spilled at Hengelo in 2016 [1, p. 18]. The new field uses hydrotreated vegetable oil [5, p. 16].
+- **Blanket fluid.** Diesel was spilled at Hengelo in 2016 [1, p. 18].
 - **Hot chloride brine** is corrosive. Materials are **OPEN**.
 - **Ferrocyanide** in the salt can end up as explosive nitrogen trichloride in a chlor-alkali plant, and its iron harms electrodes and membranes [3, p. 181].
 - **Purge and salty cooling water** need an outlet that accepts chloride. The outlet at Hengelo is **OPEN**.
@@ -277,9 +285,10 @@ The first figure is old and has no fuel in it. The second depends on depth and p
 3. **Electricity split** between mining, circulation pumps, centrifuges and cooling.
 4. **Wash water** in the centrifuge and water with the lime slurry. Both would raise the evaporation.
 5. **Crystal size and growth,** needed to size the evaporators.
-6. **Outlet of the purge,** and the case for sulfate recovery.
-7. **Phase equilibrium** of NaCl, Na₂SO₄ and KCl up to 120 °C, with boiling-point rise. Check first what `cheme` supports.
-8. **Rock salt:** mine recovery, fuel and recent electricity. **Solar salt:** pond area, pumping, harvest and washing energy.
+6. **Hengelo today:** its purification scheme, current output and permitted capacity, from a source with an open licence.
+7. **Outlet of the purge,** and the case for sulfate recovery.
+8. **Phase equilibrium** of NaCl, Na₂SO₄ and KCl up to 120 °C, with boiling-point rise. Check first what `cheme` supports.
+9. **Rock salt:** mine recovery, fuel and recent electricity. **Solar salt:** pond area, pumping, harvest and washing energy.
 
 ## Next step and priority
 
@@ -314,13 +323,16 @@ reagents = [73.5 * M["lime"], 21.8 * M["Na2CO3"], 64.7 * M["CO2"]]
 sludge = [104.1 * M["gypsum"], 85.5 * M["calcite"], 8.4 * M["brucite"]]
 moisture = 1000 * .025 / .975
 evap = brine + sum(reagents) - 1000 - moisture - sum(sludge) - purge[0]
-print("brine", brine, rho, water, 100 * salts["NaCl"] / brine, "g/L", Cl * M["NaCl"] / 3.365, "mg/L Ca, SO4, Mg",
-      [n * a / 3.365 for n, a in ((Ca, mw(dict(Ca=1))), (SO4, mw(dict(S=1, O=4))), (Mg, mw(dict(Mg=1))))])
-print("reagents", reagents, "sludge", sludge, sum(sludge), "purge", purge, "evaporated", evap, "NaCl", 17094 * M["NaCl"], "loss", 565 / Cl)
-print("Na in, out", Cl + 2 * SO4 + Br - 2 * Ca - 2 * Mg - K + 2 * 21.8, 17094 + 565 + 2 * 52.4 + 2 * 1.0 + .7 + .6 - 37.0)
+print("brine", brine, rho, water, 100 * salts["NaCl"] / brine, "wt% Ca, SO4, Mg",
+      [n * a / 10 / brine for n, a in ((Ca, mw(dict(Ca=1))), (SO4, mw(dict(S=1, O=4))), (Mg, mw(dict(Mg=1))))])
+print("reagents", reagents, "sludge", sludge, sum(sludge), "purge", purge, "evaporated", evap, "loss", 565 / Cl)
+Na = 17094 + .6 - 3.4                             # sodium in the salt by charge balance; 17,094 mol is all its chloride
+print("salt: NaCl, unidentified kg", (Na - .6) * M["NaCl"], 1000 - (Na - .6) * M["NaCl"] - 3.4 * M["KCl"] - .6 * M["NaBr"])
+print("OH in - out", 2 * 73.5 - 2 * 8.4 - 2 * 64.7 - .7)
+print("Na in, out", Cl + 2 * SO4 + Br - 2 * Ca - 2 * Mg - K + 2 * 21.8, Na + 565 + 2 * 52.4 + 2 * 1.0 + .7 + .6 - 37.0)
 w = 1 - water / brine                                                                             # all salts counted as NaCl
 dissolved = brine * w / (1 - rho * w / 2160); stays = dissolved / 2160 * rho; wells = (brine + stays) * (1 - w)
-print("cavern: dissolved, brine left, water", dissolved, stays, wells, "per m3", wells / 3365, "condensate share", evap / wells)
+print("cavern: dissolved, brine left, water", dissolved, stays, wells, "condensate share", evap / wells)
 for b, s, p, c in ((800, 209.25, 15, 556), (960, 250, 18, 680)):                                  # US 5,366,514, 1,000 lb/h
     print("recompression: brine, purge, water, unexplained, GJ/t", b / s, p / s, (b - s - p) / s, (b - s - p - c) / b, 112.28 * 1.055056 / (s * .45359237))
 P = 3.3e5; hot = iapws95_properties(423.15, P)[3]; cond = iapws95_properties(iapws95_Tsat(P) - 1e-3, P)[3]        # J/kg
@@ -330,7 +342,7 @@ def latent(t):
 L = [latent(t) for t in (120, 95, 70, 50)]
 heat, need, last = .84 * (hot - cond) / 1e6, evap / 4e3 * sum(L), evap / 4e3 * L[3]
 print("steam", hot, cond, iapws95_Tsat(P) - 273.15, "GJ/t", heat, "evaporation", need, need / heat, need / 1.5, "last effect", last, heat - last)
-print("1.5 GJ as t steam", 1.5e6 / (hot - cond) * 1e3, "fuel", heat / .9, "CO2", heat / .9 * 56.1, "dryer", (moisture - 1.5) * latent(100) / 1e3)
+print("1.5 GJ as t steam", 1.5e9 / (hot - cond) / 1e3, "fuel", heat / .9, "CO2", heat / .9 * 56.1, "dryer", (moisture - 1.5) * latent(100) / 1e3)
 mining = 79 / 3.6
 for e in (155, 175):
     x = e + 30 + mining; print("recompression kWh/t", x, "limit kg/kWh", (heat - .04 / .9) / .9 * 56.1 / (x - 71))
@@ -345,7 +357,7 @@ print("demand kt/a", 171, 3492.46 * .008, 5.78 * 1000 / 3, "halite Mt/a", 3.155 
 ## Source register
 
 Read on 2026-12-30. Facts are restated in our own words; no table, figure or text is copied. US patent text is usually free of copyright unless it carries a
-notice; none was seen. Patent expiry and freedom to operate were not checked. **†** marks a source without an open licence: we use it only for comparison and context, never as an input to the balance.
+notice; none was seen. Patent expiry and freedom to operate were not checked.
 
 | No. | Source | Used for | Reuse terms |
 |---:|---|---|---|
@@ -353,21 +365,21 @@ notice; none was seen. Patent expiry and freedom to operate were not checked. **
 | 2 | Akzo N.V., [US 5,221,528 A](https://patents.google.com/patent/US5221528A/en), *Process for the preparation of sodium chloride*, 1993. Comparative example, checked on the page images | Mass balance | US patent text |
 | 3 | European Commission, JRC, [*Best Available Techniques Reference Document for the Production of Chlor-alkali*](https://publications.jrc.ec.europa.eu/repository/handle/JRC91156), 2014. Printed pp. 32, 58, 65, 180–182. The energy values cite Euro Chlor and an encyclopedia | Salt grades, energy ranges, anticaking agents | Reuse with source, Commission Decision 2011/833/EU |
 | 4 | European Commission, CORDIS, project [EE./00082/82](https://cordis.europa.eu/project/id/EE.-00082-82), *Use of waste heat for brine evaporation*. Coordinator Akzo Zout Chemie, Hengelo | Brine concentrator, older output | CC BY 4.0 ([legal notice](https://cordis.europa.eu/about/legal)) |
-| 5 | Nobian, [*Winningsplan zoutwinning Haaksbergen*](https://zoek.officielebekendmakingen.nl/blg-1100423.pdf), mining plan published by the Dutch state as blg-1100423. In Dutch. Pages 9, 16, 17 | Output, brine analysis, wells | † Company document |
-| 6 | [Staatscourant 2023, 20559](https://zoek.officielebekendmakingen.nl/stcrt-2023-20559.pdf), permit notice for Nobian Hengelo, 19 July 2023. In Dutch | Permitted capacity | † Official notice of the Dutch state; it states no licence |
-| 7 | [US 5,366,514 A](https://patents.google.com/patent/US5366514A/en), *Salt plant evaporation*, 1994. Tables I and II (cols. 9–12), checked on the page images | Recompression variant, checks | US patent text |
-| 8 | US Geological Survey, [*Mineral Commodity Summaries 2026: Salt*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-salt.pdf). Data for 2025, estimated | Market shares, prices | US Government work, public domain |
-| 9 | US Bureau of the Census, [*1982 Census of Mineral Industries: Chemical and Fertilizer Mineral Mining*](https://archive.org/details/1982censusofmi8214214un), MIC82-I-14D, 1984. Tables 3b, 6, 7b, read on the page images | Rock salt energy | US Government work, public domain |
-| 10 | US EPA, [*Development Document, Mineral Mining and Processing*, vol. II](https://19january2021snapshot.epa.gov/sites/static/files/2020-02/documents/mineral-mining_dd_vol-2_1975.pdf), EPA 440/1-75/059b, 1975. Printed p. 27 | Rock salt mining method | US Government publication |
-| 11 | NOAA, [*Why is the ocean salty?*](https://oceanservice.noaa.gov/facts/whysalty.html) | Seawater salts | US Government work, public domain |
-| 12 | De Medeiros Rocha et al., [*Brazilian solar saltworks – ancient uses and future possibilities*](https://doi.org/10.1186/2046-9063-8-8), Aquatic Biosystems 8:8, 2012 | Share of salt recovered from seawater | CC BY 2.0 |
-| 13 | Turek, Mitko and Skóra, [*Applying Nanofiltration to Decrease Energy Consumption and Sensitivity toward Feed Composition Fluctuations in Salt Production*](https://doi.org/10.3390/membranes14050103), Membranes 14(5):103, 2024 | Recompression electricity | CC BY 4.0 |
-| 14 | Python packages [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals) (atomic masses; water and steam by IAPWS-95) and [`thermo` 0.6.1](https://github.com/CalebBell/thermo) (`Laliberte_density`). Underlying works, not read here: Wagner and Pruß 2002; Laliberté and Cooper 2004 | Masses, densities, enthalpies | MIT |
-| 15 | Staatstoezicht op de Mijnen, [advice ADV-7573](https://zoek.officielebekendmakingen.nl/blg-1100418.pdf), blg-1100418. In Dutch. Page 11 | Lime slurry | † Official document of the Dutch state; it states no licence |
-| 16 | [Implementing Regulation (EU) 2018/2066, Annex VI](https://www.legislation.gov.uk/eur/2018/2066/annex/VI), natural gas, 56.1 t CO₂/TJ | CO₂ factor | EU law, Decision 2011/833/EU |
+| 5 | [US 5,366,514 A](https://patents.google.com/patent/US5366514A/en), *Salt plant evaporation*, 1994. Tables I and II (cols. 9–12), checked on the page images | Recompression variant, checks | US patent text |
+| 6 | US Geological Survey, [*Mineral Commodity Summaries 2026: Salt*](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-salt.pdf). Data for 2025, estimated | Market shares, prices | US Government work, public domain |
+| 7 | US Bureau of the Census, [*1982 Census of Mineral Industries: Chemical and Fertilizer Mineral Mining*](https://archive.org/details/1982censusofmi8214214un), MIC82-I-14D, 1984. Tables 3b, 6, 7b, read on the page images | Rock salt energy | US Government work, public domain |
+| 8 | US EPA, [*Development Document, Mineral Mining and Processing*, vol. II](https://19january2021snapshot.epa.gov/sites/static/files/2020-02/documents/mineral-mining_dd_vol-2_1975.pdf), EPA 440/1-75/059b, 1975. Printed p. 27 | Rock salt mining method | US Government publication |
+| 9 | NOAA, [*Why is the ocean salty?*](https://oceanservice.noaa.gov/facts/whysalty.html) | Seawater salts | US Government work, public domain |
+| 10 | De Medeiros Rocha et al., [*Brazilian solar saltworks – ancient uses and future possibilities*](https://doi.org/10.1186/2046-9063-8-8), Aquatic Biosystems 8:8, 2012 | Share of salt recovered from seawater | CC BY 2.0 |
+| 11 | Turek, Mitko and Skóra, [*Applying Nanofiltration to Decrease Energy Consumption and Sensitivity toward Feed Composition Fluctuations in Salt Production*](https://doi.org/10.3390/membranes14050103), Membranes 14(5):103, 2024 | Recompression electricity | CC BY 4.0 |
+| 12 | Python packages [`chemicals` 1.5.2](https://github.com/CalebBell/chemicals) (atomic masses; water and steam by IAPWS-95) and [`thermo` 0.6.1](https://github.com/CalebBell/thermo) (`Laliberte_density`). Underlying works, not read here: Wagner and Pruß 2002; Laliberté and Cooper 2004 | Masses, densities, enthalpies | MIT |
+| 13 | [Implementing Regulation (EU) 2018/2066, Annex VI](https://www.legislation.gov.uk/eur/2018/2066/annex/VI), natural gas, 56.1 t CO₂/TJ | CO₂ factor | EU law, Decision 2011/833/EU |
 
-**Set aside, no values used:**
+**Set aside, no values or findings used:**
 
+- Nobian, [*Winningsplan zoutwinning Haaksbergen*](https://zoek.officielebekendmakingen.nl/blg-1100423.pdf), mining plan, blg-1100423. A company document without an open licence.
+- [Staatscourant 2023, 20559](https://zoek.officielebekendmakingen.nl/stcrt-2023-20559.pdf), permit notice for the Hengelo works. It states no licence.
+- Staatstoezicht op de Mijnen, [advice ADV-7573](https://zoek.officielebekendmakingen.nl/blg-1100418.pdf), blg-1100418. It states no licence.
 - [Ullmann's Encyclopedia, *Sodium Chloride*](https://doi.org/10.1002/14356007.a24_317.pub5). Not opened; named in the issue as a cross-reference. Sources 1 and 3 cite an earlier edition.
 - Sedivy, [*Environmental balance of salt production speaks in favour of solar saltworks*](https://journal.gnest.org/sites/default/files/Journal%20Papers/41-48_567_Sedivy.pdf), Global NEST Journal 11(1), 2009. All rights reserved.
 - Akzo Nobel and other patents on ultrapure salt and sulfate removal, such as [US 7,037,481](https://patents.google.com/patent/US7037481B2/en): read in part.
