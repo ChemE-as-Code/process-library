@@ -29,7 +29,7 @@ Three findings matter most:
 | Fatty and resin acids left in the bale | 2.6 wt% | *Calculated*; ASSUMED that all of it stays |
 | Residual ACN and butadiene, ash | OPEN | No limit chosen |
 
-A reaches 28.0–28.5% ACN with 27 parts of ACN in the charge, and 49.6–50.5% with 64 parts [A, Tables 1 and 2]. These are other grades from the same plant. Rubber D is a comparison example in A: it uses plain *tert*-dodecyl mercaptan, the conventional modifier. A's own invention is a different mercaptan that leaves less odour.
+A reaches 28.0–28.5% ACN with 27 parts of ACN in the charge, and 49.6–50.5% with 64 parts [A, Tables 1 and 2]. These are other grades of the same process. Rubber D is a comparison example in A: it uses plain *tert*-dodecyl mercaptan, the conventional modifier. A's own invention uses other mercaptans, which leave fewer volatiles in the rubber.
 
 Carboxylated, cross-linked, PVC-blended and powder grades, and latex sold as such, are out of scope.
 
@@ -236,7 +236,7 @@ The plant range is *calculated*. E does not state operating hours next to these 
 
 Chloroprene is then polymerised in emulsion, stopped, stripped with steam under vacuum, coagulated as a thin film on a freezing drum, washed and dried [G, H]. The older route from acetylene is not considered.
 
-**Boundary.** Monomer synthesis is an **upstream step, outside a CR rubber entry**. Chloroprene is hard to store and ship, so a real plant makes it on site. It should be its own entry, `chloroprene`, feeding this one.
+**Boundary.** Monomer synthesis is an **upstream step, outside a CR rubber entry**. It should be its own entry, `chloroprene`, feeding this one. Of the three US sites EPA lists, two made the monomer from butadiene and one started from chloroprene [F, pp. 5-20 to 5-21]. Chloroprene is reactive in storage, so on-site monomer is the natural case (ASSUMED).
 
 **Recipe in the open** (parts per 100 of chloroprene)
 
