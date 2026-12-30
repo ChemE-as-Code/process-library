@@ -9,7 +9,7 @@ Labels used throughout: **ASSUMED** is our own choice or estimate, *calculated* 
 cited inputs, **OPEN** is a quantity no source read for this brief supplies. Numbers in brackets point to the
 [source register](#source-register), which also records what was read and on what terms. Patent facts are cited
 as **column:line** of the printed grant, read from the official patent facsimile; a condition without a printed
-locator is marked **OPEN** rather than guessed. Sources were read on 2026-12-29.
+locator is marked **OPEN** rather than guessed. Sources were read on 2026-12-29 and 2026-12-30.
 
 ## Choice
 
@@ -60,14 +60,23 @@ ends at **drummed technical cypermethrin**; formulation of the finished insectic
   sodium hypochlorite down to below 0.2 ppm [3, PDF p. 165]. Sodium cyanide carries a NIOSH ceiling of 5 mg/m3 (as CN)
   and an IDLH of 25 mg/m3, and contact with acids releases hydrogen cyanide [8]. Those are facts with sources,
   not an assurance that any control is sufficient.
+- **Industrial-scale manufacture is demonstrated, not inferred.** India's Department of Chemicals and
+  Petrochemicals lists cypermethrin by name in its product-wise production annexure, compiled from the
+  **production returns manufacturers file** rather than from any application, and reports an unbroken series
+  from **8,530 t in FY 2015-16 to 10,770 t in FY 2024-25**, peaking at **16,480 t in FY 2021-22**, against an
+  installed capacity of 44,740 t [19, Table 3; 20, Annexure-I; 21, Annexure-I] — three sources that agree on
+  every overlapping year. EPA's registration system carries **nine uncancelled technical registrations at
+  94.0–98.5% active, held by five registrants**, the oldest approved in June 1984 [22]; and the WHO
+  specification rests on five batches **manufactured in 2020 and 2021** at a named plant [1, p. 10]
+  ([the evidence](#evidence-of-manufacture-at-industrial-scale)). **Site-level output remains OPEN**: the
+  **3,600 t/a** at the Indian site modelled here is a capacity *proposed* in an application for environmental
+  clearance [2, Annexure-1], no clearance or consent granting it was obtained, and what either Indian site makes
+  is unknown here.
 - **The product is a current product in both large markets.** EPA's reregistration eligibility decision records
-  US use of about **1.0 million lb a.i. per year** and names four technical registrants [7, PDF p. 10]; the EU
-  renewed the approval on **1 February 2022 to 31 January 2029**, as a candidate for substitution, at a purity
-  of **920 g/kg** with **hexane capped at 5 g/kg** as an impurity of toxicological concern [18, Annex I and
-  Annex II (2)]; and the named Indian site applies for **3,600 t/a** of cypermethrin alone
-  [2, Annexure-1] — a capacity **proposed** in an application for environmental clearance, not a figure from any
-  permit read here and not production anyone has measured; no clearance or consent granting that capacity was
-  obtained, so whether it was permitted at all, and what either Indian site actually makes, is **OPEN**.
+  US use of about **1.0 million lb a.i. per year** and named four technical registrants in 2006 [7, PDF p. 10],
+  five hold nine registrations today [22]; and the EU renewed the approval on
+  **1 February 2022 to 31 January 2029**, as a candidate for substitution, at a purity of **920 g/kg** with
+  **hexane capped at 5 g/kg** as an impurity of toxicological concern [18, Annex I and Annex II (2)].
 
 ## Overlap check
 
@@ -87,19 +96,110 @@ discovery briefs named in the issue plan were each read and none covers the sele
 None of those five briefs selects a pyrethroid, and none claims cypermethrin, permethrin, deltamethrin or
 imidacloprid, so the product selected here is free.
 
+## Evidence of manufacture at industrial scale
+
+The product selected here is one a library of real processes may model only if it is in fact made at industrial
+scale. **It is, and the evidence is reported output, not an application.** India's Department of Chemicals and
+Petrochemicals (DCPC) carries **CYPERMETHRIN as its own line** in the statutory product-wise production
+annexure of its chemical statistics, under the group "Pesticides and Insecticides", compiled by the
+department's Statistics and Monitoring Division from the **monthly production returns that manufacturers file**
+— not from capacity applications. The note under the table states that basis and restricts it to large- and
+medium-scale units [19, Table 3].
+
+| Financial year | Reported production, t | Installed capacity, t | Source read |
+| --- | ---: | ---: | --- |
+| 2015-16 | 8,530 | — | [21] |
+| 2016-17 | 7,880 | — | [21] |
+| 2017-18 | 8,250 | 24,430 | [21] |
+| 2018-19 | 10,950 | 25,100 | [21] |
+| 2019-20 | 10,870 | 23,830 | [21] |
+| 2020-21 | 12,290 | — | [20] |
+| 2021-22 | 16,480 | — | [20] |
+| 2022-23 | 10,880 | 26,800 | [20] |
+| 2023-24 | 8,560 | 44,780 | [20] |
+| **2024-25** | **10,770** | **44,740** | [20] |
+
+All figures are printed in thousands of tonnes and are converted here. [19, Table 3] gives the same series for
+2017-18 to 2024-25 to one decimal of a thousand tonnes and the same three later capacities; the two-decimal
+figures of [20, Annexure-I, printed p. 46] and [21, Annexure-I, printed p. 73] are preferred above where both
+exist. **The three documents were cross-checked against each other** and every overlapping year agrees to the
+rounding of the coarser table (16.5 against 16.48, 8.6 against 8.56, 10.8 against 10.77, 8.2 against 8.25,
+11.0 against 10.95 thousand tonnes), so the year-to-column reading is firm and the series is unbroken from
+FY 2015-16 to FY 2024-25.
+
+**What this settles and what it does not.**
+
+- **Settled: cypermethrin is manufactured at the scale of roughly 7,900 to 16,500 t a year in India alone, and
+  has been for a decade** [19, 20, 21]. The largest worked example in the open patent record isolates 1.5 kg
+  [5]; these are thousands of tonnes a year, reported by the manufacturers themselves, so the route this brief
+  models is made at a scale a library of real processes can legitimately model. Capacity utilisation runs at
+  about **24%** on the latest year (*calculated* from the table's own two columns; the table prints 24.1% under
+  a heading that names the previous year).
+- **Settled: the product's producers are named in current government registers.** EPA's Pesticide Product
+  Information System, in its snapshot of 29 December 2026, carries **nine uncancelled registrations of
+  technical cypermethrin at 94.0% to 98.5% active, held by five registrants** — Syngenta Crop Protection
+  (EPA Reg. 100-989, 95.0%), FMC Corporation (279-3275 and 279-3292), Sumitomo Biorational / MGK (1021-2725,
+  -2726, -2773, -2852), Control Solutions (53883-89, 96.7%) and UPL Delaware (91813-15, 96.7%) [22]. The
+  register has moved on from the four technical registrants of 2006 [7] — two of those names persist, one
+  appears under a successor company and one is gone, and MGK and Control Solutions are new to it. The oldest of
+  the nine carries an approval date of **12 June 1984**, the year [7] reports for the first registration, but
+  PPIS records only the current holder, so whose registration that was in 1984 is **OPEN** here. The 2021
+  approval among them (1021-2852) shows the register is still being added to.
+- **Settled: the WHO specification rests on batches that were actually manufactured.** The appraisal behind
+  332/TC records a five-batch GLP analysis of cypermethrin **manufactured during 2020 and 2021** by Hemani
+  Industries Ltd, replacing an earlier five-batch set from 2011 [1, p. 10]. An intergovernmental specification
+  resting on dated production batches is evidence of real manufacture, albeit at one named manufacturer only —
+  Hemani was the sole submitter.
+- **Corroborating, and not a production figure: trade.** Indian exports of cypermethrin rose from 9,706 t in
+  2017-18 to **19,698 t in 2024-25** against imports never above 110 t in any of those years [19, Tables 16 and
+  17, from DGCIS Kolkata]. These are customs quantities by product weight and the report's own note on the
+  trade series says it covers technical material and formulations together, so the export tonnage **exceeds**
+  technical production in several years and may not be read as active-ingredient output. It corroborates a
+  sustained commercial trade; it does not measure production.
+- **Still OPEN: the grade basis of the production row.** [19] labels several neighbouring rows "TECHNICAL" or
+  "TECH" and labels the cypermethrin row neither, and states no assay for the tonnes it reports. Reading the
+  figure as technical-grade material is therefore **ASSUMED** here, as is any conversion of it to contained
+  active. Nothing in this brief's balances is derived from it.
+- **Still OPEN: output at any named site.** None of these sources attributes a tonne to a plant. The Dhanuka
+  and Heranba figures remain **proposed** capacities in applications [2, 3], no granted clearance or consent was
+  read for either, and what either site makes is unknown here. **National production is sourced; site
+  production is not.**
+
 ## Which active ingredient out of the class
 
 Six candidates were compared on three things the issue asks for: scale, a named site, and whether the open
-record supports a per-tonne balance. **On scale the open record read here gives only proposed capacity, never
-measured output**: every tonnage below comes from an application to an Indian environmental authority, so it is
-what a site intends to make, not what it was permitted to make and not what it made — no granted clearance or
-consent was obtained for any of them. The US figure in the table is a **national use** figure for the
-registered product [7], which is not production either: it says nothing about where the material was made, and
-US use can be met from imports. **Production at every named site, and in every country, is OPEN.**
+record supports a per-tonne balance. **The site tonnages below are proposed capacities, not measured output**:
+each comes from an application to an Indian environmental authority, so it is what a site intends to make, not
+what it was permitted to make and not what it made — no granted clearance or consent was obtained for any of
+them. The US figure in the table is a **national use** figure for the registered product [7], which is not
+production either: it says nothing about where the material was made, and US use can be met from imports.
+**Output at every named site is therefore OPEN**, and the capacity column below ranks candidates by intention
+only. What *is* sourced, for cypermethrin and for several of the alternatives, is **national reported
+production** from the Indian production returns [19, 20, 21] — see [evidence of manufacture at industrial
+scale](#evidence-of-manufacture-at-industrial-scale) — and that is the column that establishes scale.
+
+Five of the six candidates appear by name in the same production annexure, which lets them be ranked on
+reported output rather than on intention. Reported Indian production in **FY 2024-25**, converted from the
+thousands of tonnes the table prints [19, Table 3]:
+
+| Candidate | Reported production FY 2024-25, t | Installed capacity, t |
+| --- | ---: | ---: |
+| **Cypermethrin** | **10,800** | 44,700 |
+| Permethrin (as "PERMETHRIN TECH") | 1,700 | 1,700 |
+| Deltamethrin | 800 | 1,000 |
+| Alpha-cypermethrin (as "ALPHAMETHRIN") | 200 | 700 |
+| Imidacloprid (as "IMIDACALOPRID TECH") | **nil** (reported zero since 2019-20, CAGR −49.2%) | 200 |
+| Carbaryl | not listed | not listed |
+
+**Cypermethrin outproduces every alternative in the class by at least six to one on this evidence**, and the
+runner-up of the open-data ranking, imidacloprid, reports no Indian output at all in the latest five years —
+which is consistent with the lapse of its EU approval [14] and is a second reason not to select it. The same
+caveats as above apply to the grade basis of these rows, and reading the table's "ALPHAMETHRIN" row as
+alpha-cypermethrin is **ASSUMED** from the synonym: [19] gives no CAS number for any row.
 
 | Candidate | Proposed capacity, and named site | Open-data availability | Decision |
 | --- | --- | --- | --- |
-| **Cypermethrin** (52315-07-8) | **3,600 t/a proposed** (an application figure, not a permit and not measured output) at M/s Dhanuka Agritech Ltd, Plot D-3/1/A, Dahej-III, Bharuch [2, Annexure-1]; also listed at M/s Heranba Industries Ltd (Unit VI), GIDC Saykha, Vagra, Bharuch [3, §1.3]. US **use** of ~1.0 million lb a.i./a, a national use figure that is neither a site capacity nor production; first registered 1984 by FMC; technical registrants FMC, Syngenta, United Phosphorus International, Valent BioSciences [7, PDF p. 10]. EU approval renewed to **31 January 2029** [18] | **Best.** Two closed plant balances [2, 3]; three patents with worked examples at 10 mmol to 3.5 mol [4, 5, 6]; a WHO specification whose impurity clauses name the solvent and the by-products [1]; an EU purity and impurity entry to check them against [18] | **Reference case.** |
+| **Cypermethrin** (52315-07-8) | **3,600 t/a proposed** (an application figure, not a permit and not measured output) at M/s Dhanuka Agritech Ltd, Plot D-3/1/A, Dahej-III, Bharuch [2, Annexure-1]; also listed at M/s Heranba Industries Ltd (Unit VI), GIDC Saykha, Vagra, Bharuch [3, §1.3]. US **use** of ~1.0 million lb a.i./a, a national use figure that is neither a site capacity nor production; first registered 1984 by FMC; technical registrants FMC, Syngenta, United Phosphorus International, Valent BioSciences [7, PDF p. 10]. EU approval renewed to **31 January 2029** [18]. **Reported Indian production 10,770 t in FY 2024-25** [19, 20] | **Best.** Two closed plant balances [2, 3]; a reported national production series over ten years [19, 20, 21]; three patents with worked examples at 10 mmol to 3.5 mol [4, 5, 6]; a WHO specification whose impurity clauses name the solvent and the by-products [1]; an EU purity and impurity entry to check them against [18] | **Reference case.** |
 | Alpha-cypermethrin (65731-84-2) | 600 t/a proposed at the same Dhanuka site [2, Annexure-1]; a raw-material bill and an epimerisation description at Heranba [3, §1.3, PDF p. 166] | Same chemistry with a cis-enriched acid chloride, plus a triethylamine epimerisation and a second crystallisation | **Variant**, not the reference: one more separation and an isomer loop. |
 | Permethrin (52645-53-1) | 1,200 t/a proposed at the same Dhanuka site [2, Annexure-1], with its own closed balance at 6,485 kg/MT [2, PDF p. 38]. FAO 331/TC reference material is produced by Bilag Industries Pvt Ltd (India), specification proposed by Sumitomo Chemical Co. Ltd [10, p. 7 of 19] | Good: no cyanide at all, one bond formed, and the same acid chloride. Specification ≥ 950 g/kg with the cis:trans ratio in 30:70 to 50:50 [10, p. 5 of 19] | **Nearest variant.** Recorded in [routes](#the-reaction-and-its-variants) as the no-cyanide case. Not selected: smaller proposed tonnage at the one site with public numbers, and no impurity clause to check a balance against. |
 | Deltamethrin (52918-63-5) | No tonnage given; listed as a product at Heranba Saykha [3, §1.3]; FAO/WHO publishes evaluation reports for TC from Bayer CropScience, Gharda, Heranba, ISAGRO, Rotam, Tagros, Jiangsu Yangnong and Sharda [11] | Worst of the four actives with plant data. The one plant bill carries entries that are not stoichiometrically possible as printed: 2.841 t of "cypermethric acid" per tonne of deltamethrin is **6.9 molar equivalents**, and 5.065 t of bromine is **16 times** the 316 kg of bromine bound in a tonne of product (both *calculated* from [3, §1.3] on a molar mass of 505.2 g/mol). There is no flowsheet to reconcile them against, and the solvent table reports only **75.9%** recovery of methylene dichloride [3, PDF p. 130]. Specification ≥ 985 g/kg [11] | **Not selected.** A balance built on it would not be defensible. |
@@ -169,16 +269,22 @@ chloride plant.
                      |                   (H2O2 [2] or NaOCl [3])
             vacuum hexane strip                     |
                      |                      aqueous waste
-          +----------+----------+           952 kg/t high-TDS
-          |                     |           3,050 kg/t to ETP  [2]
-   technical cypermethrin   recovered hexane
-   1,000 kg drummed [2];     1,566 kg/t recycled [2]
-   assay of that tonne
-   OPEN; >= 930 g/kg
-   to be saleable [1]
-                                  + 158 kg/t distillation loss
-                                  + 46 kg/t residue
+     +---------------+--------------+       952 kg/t high-TDS
+     |               |              |       3,050 kg/t to ETP  [2]
+ technical     recovered hexane   residue
+ cypermethrin  1,566 kg/t          46 kg/t [2];
+ 1,000 kg      recycled [2]        composition OPEN
+ drummed [2];  + 158 kg/t          (not assigned to
+ assay of that   distillation       any component here)
+ tonne OPEN;     loss [2]
+ >= 930 g/kg
+ to be
+ saleable [1]
 ```
+
+The three stripper outputs are drawn as the filing lists them. The **46 kg/t residue is shown as its own
+output, not as hexane**: [2] gives it no composition, and assigning it to the solvent would be our inference,
+not the filing's statement (see the [hexane note](#consumption-waste-and-energy-per-tonne)).
 
 ## The reaction and its variants
 
@@ -382,7 +488,8 @@ reference route has none.
 | --- | ---: | ---: | --- |
 | n-Hexane circulating | 1,770 kg | 3,000 kg | Solvent inventory, not consumption |
 | n-Hexane recovered | 1,566 kg (88.5%) | 2,900 kg (96.7%) | Recovery fraction *calculated* from the balances; [3, PDF p. 130] states 96.7% directly |
-| n-Hexane net loss | **204 kg** (158 distillation + 46 residue) | **100 kg** | *calculated*; the two filings disagree by a factor of two and nothing read here explains it |
+| n-Hexane loss, as the filing states it | **158 kg** ("hexane distillation loss") | **100 kg** ("solvent loss") | Read off the output columns [2, PDF p. 36; 3, PDF p. 165]. The only hexane loss either filing names |
+| Unassigned hexane, if the residue is counted as solvent | up to **204 kg** (158 + the 46 kg/t residue) | — | **ASSUMED and not used here**: see the note below. The upper end of a range, not a loss anyone reported |
 | Phase-transfer catalyst | 6 kg | 10 kg (benzyltriethylammonium chloride, CAS 56-37-1) | No recovery is claimed in either |
 | Sodium cyanide | 140 kg | 135 kg | **1.12 / 1.09 eq per mol of aldehyde** (*calculated*), the ratio that does not depend on the product assay. Per mol of *product* it is 1.19 / 1.15 only if the tonne is pure active, and 1.28 / 1.23 at the 930 g/kg functional unit |
 | Oxidant for cyanide | 42 kg of 50% H2O2 | 850 kg of 10% NaOCl | Different oxidants, same duty |
@@ -390,9 +497,28 @@ reference route has none.
 | Acid wash | — | 500 kg of 2% acetic acid | Only the second plant washes with acid |
 | Process water | 3,700 kg | 500 kg + the wash solutions | |
 | Aqueous effluent | **952 kg high-TDS + 3,050 kg to ETP** | **2,580 kg to ETP** | [2] routes high-TDS liquor through a stripper and a four-stage MEE with ATFD, the salt to a common TSDF, and the low-TDS stream through an on-site ETP to a GIDC drain [2, PDF pp. 19–21] — a site scheme, not a cypermethrin unit |
-| Organic residue | 46 kg | — | Disposal route for site process residue is TSDF or common incineration [2, Annexure-6] |
+| Organic residue | 46 kg | — | **Composition OPEN**: [2] names the line and gives no analysis. Disposal route for site process residue is TSDF or common incineration [2, Annexure-6] |
 | Vent / process gas | **none assigned** | not stated | The one-pot route evolves no HCl; the site's scrubbers are shared and plant-wise, not product-wise [2, PDF pp. 24–25] |
 | Steam, power, cooling | **OPEN** | **OPEN** | No per-tonne energy figure for cypermethrin was found in any open source. [2] lists only site boilers of 5, 15, 20 and 30 TPH serving about a dozen products |
+
+**The hexane make-up is 158 kg/t on the sources, and the 46 kg/t residue may not be added to it.** The filing
+charges 1,770 kg of hexane and returns 1,566 kg of it, which leaves 204 kg/t unaccounted for as solvent; the
+output column names only **158 kg/t of "hexane distillation loss"**, and the remaining 46 kg/t appears on a
+separate line called "residue" with **no composition stated** [2, PDF p. 36]. It is tempting to read that
+residue as the balance of the hexane and so quote a net solvent loss of 204 kg/t. **No source read here
+supports that reading and this brief does not make it.** The residue is the only organic waste line in a
+balance that also
+has to carry 93.6–173.5 kg/t of excess reagents (see [the plant case](#the-plant-case)), hydrolysed acid, the
+des-cyano ester and tars, so the solvent is one candidate for it among several and the filing favours none.
+Only the overall table closes at 6,772 kg in and out; **no component closes on its own**, so nothing in the
+arithmetic forces the residue to be hexane. Accordingly:
+
+- **Hexane make-up used in this brief: 158 kg/t** at the reference plant [2] against 100 kg/t at the second
+  [3] — the two figures as the two filings print them.
+- **Residue: 46 kg/t of organic matter of unknown composition, OPEN**, carried as its own waste line and not
+  allocated to any component.
+- Should a later source show the residue to be mostly solvent, the make-up would rise to as much as 204 kg/t;
+  that figure is **ASSUMED**, is an upper bound only, and is not used in any number elsewhere in this brief.
 
 The two aqueous streams of [2] are specific to the product and sum to **4.0 t of effluent per tonne of
 cypermethrin**, which is the single largest output of the process. Their composition — organic load, COD,
@@ -436,7 +562,12 @@ any design statement is made about it.
   roughly 140,000 lb is agricultural (mainly cotton, 110,000 lb on about 13% of planted acres) and the majority
   non-agricultural (about 110,000 lb indoor and nearly 750,000 lb outdoor structural, perimeter and turf)
   [7, PDF pp. 10 and 14]. The Reregistration Eligibility Decision is dated **14 June 2006**, List B, Case
-  No. 2130 [7, PDF pp. 2–3].
+  No. 2130 [7, PDF pp. 2–3]. **The technical registrations are current**: EPA's product register, in its
+  snapshot of 29 December 2026, carries nine uncancelled registrations containing 94.0% to 98.5% cypermethrin,
+  held by Syngenta Crop Protection, FMC, Sumitomo Biorational / MGK, Control Solutions and UPL Delaware, the
+  oldest (EPA Reg. 100-989, 95.0%) approved on **12 June 1984** and the newest (1021-2852) on 2 November 2021
+  [22]. PPIS names the current holder of a registration, not its original one, so it does not by itself say who
+  held the 1984 approval.
 - **European Union.** The approval was renewed by Commission Implementing Regulation (EU) 2021/2049 of
   24 November 2021 (OJ L 420, 25.11.2021, p. 6), **as a candidate for substitution**, applying from
   **1 February 2022** and expiring **31 January 2029** [18, Art. 3 and Annex I]. Annex II deletes the old Part A
@@ -494,8 +625,14 @@ charges and yields [15] if one is wanted.
    temperatures and times printed in the Table of Experiments of [5] are **OPEN** here for want of a printed
    locator and may not be used; the usable condition from that patent is the 75–115 °C reflux window with the
    HCl end point [5, 3:20–30], and it belongs to variant C, not to the reference route.
-4. **Decide which hexane number is right.** 88.5% recovery [2] and 96.7% recovery [3] differ by a factor of two
-   in make-up, 204 against 100 kg/t. That single number sets the VOC loss, the still duty and part of the cost.
+4. **Decide which hexane number is right.** The two filings print **158 kg/t** of distillation loss [2] against
+   **100 kg/t** of solvent loss [3], on 1,770 and 3,000 kg of circulating hexane, and neither explains the
+   difference. The reference filing additionally leaves **46 kg/t** of hexane unaccounted for between its charge
+   and its recovered stream; that gap must **not** be closed by reading the 46 kg/t "residue" line as solvent,
+   because the filing gives the residue no composition ([the hexane
+   note](#consumption-waste-and-energy-per-tonne)). Make-up sets the VOC loss, the still duty and part of the
+   cost, so a model has to carry it as 158 kg/t with the residue's composition stated **OPEN**, not as a single
+   closed number.
 5. **Get an effluent analysis.** 4.0 t of aqueous waste per tonne of product [2] with no composition is the
    biggest gap: without it neither the detoxification step nor the evaporator can be sized, and no LCI row for
    water emissions can be written honestly.
@@ -531,9 +668,16 @@ charges and yields [15] if one is wanted.
   product or of its purchased acid chloride (**OPEN**).
 - **Is the Dhanuka or the Heranba figure a built plant, a permitted one or only a proposal?** Both documents are
   applications to an environmental authority stating **proposed** capacity; no granted clearance, consent or
-  permit was obtained for either site, so neither figure may be called permitted, and neither is measured output. Actual production at
-  either site is **OPEN**, and no production or capacity figure for cypermethrin outside India was obtained from
-  any open source read here.
+  permit was obtained for either site, so neither figure may be called permitted, and neither is measured
+  output. Actual production at either site is **OPEN**. That is a question about *sites*: national production is
+  settled by the Indian production returns [19, 20, 21], which attribute no tonne to a plant
+  ([the evidence](#evidence-of-manufacture-at-industrial-scale)). **No production figure for cypermethrin
+  outside India** was obtained from any open source read here: no EU, US or Chinese official series broken out
+  to this one substance was found, so the world total and the split between India and the rest stay **OPEN**.
+- **Is the production series technical material or formulated product?** **OPEN.** [19] labels neighbouring
+  rows "TECHNICAL" and this one not, and states no assay; reading it as technical grade is **ASSUMED**. The
+  trade series of the same report is explicitly technical **and** formulations together and so is not usable as
+  an output figure at all.
 - **Where would the two organic feeds come from?** The DV acid chloride and the aldehyde are imported or bought
   in both filings. Whether a library model should stop at the fence or reach back to [15] is a scope decision for
   a person.
@@ -542,7 +686,7 @@ charges and yields [15] if one is wanted.
 
 | Key | Source | What was taken | Access and reuse |
 | --- | --- | --- | --- |
-| [1] | WHO, *Specifications for public health pesticides: Cypermethrin*, **WHO Specification 332/TC (December 2024)**, WHO Prequalification Unit — Vector Control Product Assessment Team, [PDF](https://extranet.who.int/prequal/sites/default/files/doc_parts/WHOVC-SP_Cypermethrin_2024.pdf) | Description, declared minimum content 930 g/kg, cis-isomer band 40–60%, the four relevant-impurity limits and Note 1 (doc pp. 7–8); the 5-batch mass balance range and the relevance thresholds discussed in the appraisal; the statement that the manufacturing process and impurity limits are confidential | Published WHO specification, read as the PDF WHO publishes. Values restated in our own form with clause locators; no table or figure reproduced. |
+| [1] | WHO, *Specifications for public health pesticides: Cypermethrin*, **WHO Specification 332/TC (December 2024)**, WHO Prequalification Unit — Vector Control Product Assessment Team, [PDF](https://extranet.who.int/prequal/sites/default/files/doc_parts/WHOVC-SP_Cypermethrin_2024.pdf) | Description, declared minimum content 930 g/kg, cis-isomer band 40–60%, the four relevant-impurity limits and Note 1 (doc pp. 7–8); the 5-batch mass balance range and the relevance thresholds discussed in the appraisal; the appraisal's record that the five batches were manufactured during 2020 and 2021 by the named manufacturer, replacing an earlier 2011 set, and the recommendation to withdraw the 1995 old-procedure specifications (doc p. 10); the statement that the manufacturing process and impurity limits are confidential | Published WHO specification, read as the PDF WHO publishes. Values restated in our own form with clause locators; no table or figure reproduced. |
 | [2] | M/s **Dhanuka Agritech Limited**, Plot No. D-3/1/A, Dahej-III, Tal. Vagra, Dist. Bharuch — *Additional Documents for Proposed Project for manufacturing of Technical grade pesticide*, filed on the MoEFCC/Parivesh environmental clearance portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/EC/17092021v0xrw130ms329971759ADD.pdf) | Annexure-1 product capacities (cypermethrin 300.00 TPM / 3,600.00 TPA; permethrin 100/1,200; alpha-cypermethrin 50/600), Annexure-4 raw-material quantities in TPM, Annexure-8 process description and the closed material balance in kg/MT for cypermethrin (PDF pp. 35–36) and permethrin (PDF p. 38), the site water and effluent scheme (PDF pp. 19–21), hazardous-waste routes (Annexure-6) and the site stack/boiler tables (PDF pp. 24–25) | Public filing on an Indian government portal, downloaded and read as text (the host serves an incomplete TLS chain). Facts and numbers used in our own form with page locators; no table, figure or passage reproduced. Capacity figures are the **proposed** capacities of the application; no granted clearance was read, so they are neither permitted capacity nor measured output. |
 | [3] | M/s **Heranba Industries Limited (Unit VI)**, Plot T-108/T-109, GIDC Saykha, Tal. Vagra, Dist. Bharuch — *Pre-Feasibility Report, Proposed Project for Pesticide*, filed on the same portal, [PDF](https://environmentclearance.nic.in/writereaddata/online/tor/03_jun_2022_12175179014921353pfr.pdf) | §1.3 raw-material consumption in MT per MT of product for cypermethrin, alpha-cypermethrin and deltamethrin (PDF pp. 25–26); Annexure-3 process description, stoichiometry and the closed mass balance per 1,000 kg of cypermethrin (PDF pp. 165–166); the alpha-cypermethrin epimerisation description (PDF p. 166); the product-wise solvent consumption and recovery table (PDF p. 130) | As above. Note the document's own inconsistency: the solvent-recovery table is on a 1,000 MT/month basis while §1.3 computes on 500 MT/month, so only the ratios and the recovery percentages are used here. |
 | [4] | [US 4,299,776 A](https://patents.google.com/patent/US4299776A/en), "Preparation of esters", **FMC Corporation**, inventor C. E. Hatch III, appl. 162,479 filed 1980-06-24, granted 1981-11-10 | Process envelope (3:1–19), Example 1A(2) charges, conditions, washes and 95.5% isolated yield (3:52–66), and the solvent/temperature yield table (Table 1, 4:42–54) | Public patent document, read from the official facsimile; column and line numbers taken from the printed marginal numbering. Facts and numbers only, in our own form. No patent clearance or freedom to operate is implied or assessed. |
@@ -560,14 +704,21 @@ charges and yields [15] if one is wanted.
 | [16] | This library: `processes/sodium-cyanide-1`, `cyanide-detoxification-1`, `hydrogen-peroxide-1`, `sodium-hypochlorite-1`, `soda-ash-1`, `sodium-bicarbonate-1`, `thionyl-chloride-1`, `waste-incineration-1`, `linear-paraffins-1`; `chemicals/chemicals.yaml`; `coverage.yaml`; and the five discovery briefs named in the [overlap check](#overlap-check) | The overlap check and the library links | This library's own data and designs, CC BY 4.0. |
 | [17] | The encyclopedia cross-reference on [#1047](https://github.com/ChemE-as-Code/process-library/issues/1047) and tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174) | **Nothing but the scope of the issue.** The referenced encyclopedia article was **not** read and no text, table, figure or value from it is used anywhere in this brief | Public issue text in this repository. |
 | [18] | **Commission Implementing Regulation (EU) 2021/2049** of 24 November 2021 renewing the approval of the active substance cypermethrin as a candidate for substitution and amending the Annex to Implementing Regulation (EU) No 540/2011, OJ L 420, 25.11.2021, p. 6. Read as the authentic English Official Journal file served by the EU Publications Office at [publications.europa.eu/resource/celex/32021R2049](http://publications.europa.eu/resource/celex/32021R2049) (internal file `L_2021420EN.01000601.xml`), because EUR-Lex itself returned empty responses to every request from this environment | Title and candidate-for-substitution status; recital 13 (eight isomers, significant proportion of non-active isomers, fourth indent of point 4 of Annex II to Regulation (EC) No 1107/2009); Article 3 (application from 1 February 2022); Annex I and Annex II (2) Part E entry 14 — CAS and CIPAC numbers, IUPAC names, purity 920 g/kg, cis:trans 40/60 to 60/40, hexane 5 g/kg as the impurity of toxicological concern, approval and expiry dates, and the specific provisions (professional users only, drift-reduction thresholds of 5.8 mg a.s./ha and 0.0038 µg a.s./L, flowering restriction) | EU legal text. Facts, figures and dates restated in our own form with their Annex and recital locators; no passage reproduced. The renewal report that the purity footnote refers to was **not** read. |
+| [19] | Government of India, Ministry of Chemicals and Fertilizers, **Department of Chemicals and Petrochemicals**, Statistics and Monitoring Division, *Chemical and Petrochemical Statistics at a Glance — 2025*, [PDF](https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf) | **Table 3** (printed pp. 143–145), "Production, Capacity Utilization & Growth of Major Chemicals (Product-wise) during FY 2017-18 to FY 2024-25", group "4. Pesticides and Insecticides": the CYPERMETHRIN row of installed capacity and production in thousands of tonnes, its CAGR and its utilisation figure, and the same rows for PERMETHRIN TECH, DELTAMETHRIN, ALPHAMETHRIN and IMIDACALOPRID TECH; the note under that table recording that production and capacity come from the monthly production returns of large- and medium-scale units monitored by the department's S&M Division; **Table 16** (printed p. 167) and **Table 17**, the export and import quantities of CYPERMETHRIN, sourced in the report to DGCIS Kolkata; and the footnote to Table 1A that the trade series covers technical material and formulations together | Published statistics of an Indian government department, read as the PDF the department publishes. Figures restated in our own form with table and page locators; no table reproduced. The production rows are reported output, not permitted or proposed capacity; the row carries no grade label, so reading it as technical material is **ASSUMED** here. |
+| [20] | **Department of Chemicals and Petrochemicals**, *Annual Report 2025-26*, [PDF](https://chemicals.gov.in/sites/default/files/Reports/annual_report_2025-26_Eng_1.pdf) | **Annexure-I**, "Product-wise Installed Capacity & Production of Major Chemicals" (printed p. 46): the CYPERMETHRIN production figures for FY 2020-21 to FY 2024-25 and the installed capacities for FY 2022-23 to FY 2024-25, to two decimals of a thousand tonnes | As [19]. Read to cross-check the Glance-2025 series; the overlapping years agree to the rounding. |
+| [21] | **Department of Chemicals and Petrochemicals**, *Annual Report 2020-21*, [PDF](https://chemicals.gov.in/sites/default/files/Reports/Annual_Report_2020-21.pdf) | **Annexure-I** of the same title (printed p. 73): the CYPERMETHRIN production figures for FY 2015-16 to FY 2019-20 and the installed capacities for FY 2017-18 to FY 2019-20 | As [19]. Read to extend the series back and to cross-check the overlapping years, which agree. |
+| [22] | US EPA, **Pesticide Product Information System (PPIS)** data files `product`, `formula`, `company` and `chemcas`, [download index](https://www3.epa.gov/pesticides/PPISdata/), snapshot last modified **29 December 2026** | The registrations containing the cypermethrin PC code 109702 (confirmed against CAS 52315-07-8 in `chemcas`) at 85% or more active with no cancellation date: EPA Reg. 100-989 (95.0%, approved 1984-06-12), 279-3275 (94.0%) and 279-3292 (98.5%), 1021-2725 (95.0%), 1021-2726 (94.0%), 1021-2773 (98.5%) and 1021-2852 (95.7%, approved 2021-11-02), 53883-89 (96.7%) and 91813-15 (96.7%), and the registrant names behind those company numbers. The 88.0% registration 279-3026 was excluded as cancelled on 2010-07-30 | US federal government work, public domain. The files were downloaded and the join on the PC code, the cancellation date and the company number was done here; the counts and the selection rule are ours and are stated above so they can be reproduced. PPIS records registrations, **not volumes**. |
 
 **Reuse terms for the numbers.** The five patents were read as the official facsimiles published by the United
 States Patent and Trademark Office and mirrored by Google Patents; only facts and numbers are taken, in our own
 form, each with its printed column:line locator. No table, figure, drawing or passage is reproduced from any of
-them, and no patent clearance or freedom to operate is assessed or implied. The EPA document and the NIOSH
-pages are works of the US federal government and are in the public domain. The FAO and WHO specifications and
-the Indian environmental-clearance filings are published documents of international organisations and of an
-Indian government portal respectively; their figures are restated here in our own form with locators rather than
+them, and no patent clearance or freedom to operate is assessed or implied. The EPA documents — the
+reregistration decision [7] and the PPIS data files [22] — and the NIOSH pages are works of the US federal
+government and are in the public domain; the selection and the counts drawn from the PPIS files are ours, and
+the rule that produced them is stated with them so anyone can repeat it. The FAO and WHO specifications, the
+Indian environmental-clearance filings and the Indian chemical-production statistics [19, 20, 21] are published
+documents of international organisations and of Indian government bodies; their figures are restated here in
+our own form with locators rather than
 copied as tables, and none of them discloses a manufacturing process — FAO and WHO state explicitly that they
 hold it confidential. The block diagram above was drawn for this brief from the operations described in [2] and
 [3]. Nothing here comes from an encyclopedia, a market report or a licensed database.
