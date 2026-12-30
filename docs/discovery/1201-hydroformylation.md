@@ -135,7 +135,21 @@ All from (1), flow sheet and Example.
 | Recycle gas | 2,042 kmol/h | Table 2, line 26 |
 | Liquid butene recycle | 227 kmol/h | Table 2, line 41 |
 
-**Conversion per pass is about 76%** (*calculated*): 189.3 kmol/h of 1-butene is used, out of 210.3 in the feed and 39.7 in the liquid recycle. The recycle is taken to have the composition of line 44, because both are split from line 40. The 1-butene in the recycle gas is left out, so the true value is lower.
+**Conversion of 1-butene per pass is about 44.5%** (*calculated*): 189.3 of the 425.2 kmol/h that enter the reactor are used.
+
+| 1-Butene into the reactor | Line flow, kmol/h | 1-Butene, mol% | 1-Butene, kmol/h |
+| --- | ---: | ---: | ---: |
+| Fresh C4 feed (line 1) | 300.89 | 69.88 | 210.3 |
+| Liquid butene recycle (line 41) | 226.69 | 17.53, from line 44 | 39.7 |
+| Recycle gas (line 26) | 2,042.03 | 8.58, from line 25 | 175.2 |
+| **Total** | | | **425.2** |
+
+Flows are from (1, Tables 1 and 2). The tables give no composition for the two recycles, but each has the composition of a purge split from the same line:
+
+- **Gas:** line 24 divides into the purge (line 25) and the recycle (line 26) (1, col. 7, ll. 4–7). The flows agree: 20.78 + 2,042.03 = 2,062.81 kmol/h, the value printed for line 24.
+- **Liquid:** line 40 divides into the recycle (line 41) and the purge (line 44).
+
+The 189.3 kmol/h used is the feed minus all outlets, from the [check of the published table](#check-of-the-published-table). It includes isomerisation and hydrogenation. The 85.0% yield is higher because it counts the whole plant, with both recycles.
 
 **Poisons.** Dienes such as butadiene inhibit the catalyst, and sulphur and chlorine compounds poison it (1, col. 3, ll. 4–8). The purification train uses alumina, zinc oxide and copper on carbon (col. 6, ll. 4–12). Limits in ppm are **OPEN**.
 
