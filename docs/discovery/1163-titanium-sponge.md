@@ -5,7 +5,7 @@
 
 **Unreviewed discovery brief.** No process ID is reserved. Calculation maturity is not assessed.
 
-**Recommendation: worth an entry, as one integrated plant.** It should run from titania slag to crushed sponge, with the magnesium chloride electrolysis inside the boundary. Per 1,000 kg of sponge, the screening balance needs about 2,050 kg of slag, 330 kg of coke, 580 kg of make-up chlorine and 100 kg of make-up magnesium.
+**Recommendation: worth an entry, as one integrated plant.** It should run from titania slag to crushed sponge, with the magnesium chloride electrolysis inside the boundary. Per 1,000 kg of **saleable** sponge, the screening balance needs about 2,150 kg of slag, 350 kg of coke, 610 kg of make-up chlorine and 105 kg of make-up magnesium. This assumes that 5% of each sponge block is removed as off-grade.
 
 The reduction step has good open data: four batch records from two patents agree within 1%. The weak points are **energy**, where the step data date from 1971, and the **losses of the magnesium loop**.
 
@@ -13,21 +13,47 @@ The reduction step has good open data: four batch records from two patents agree
 
 ## Product
 
-The functional unit is **1,000 kg of crushed, vacuum-distilled titanium sponge** at the plant gate, before packing. It is melting stock for ingot.
+The functional unit is **1,000 kg of saleable titanium sponge of grade ASTM MD 120** at the plant gate, before packing. It is crushed, vacuum-distilled melting stock for ingot.
 
-The reference grade is the US government purchase specification of 1951–1952, the only complete open limit set we found [1, p. 1046]:
+The grade limits come from an openly licensed book chapter that tabulates sponge specifications [17, Table 3, p. 12]. We did not read the ASTM standard itself.
 
-| Property | Limit in the specification [1, p. 1046] | Modern sponge from the same route |
-| --- | --- | --- |
-| Titanium | 99.3% or more | **OPEN**; 99.7% **ASSUMED** in the balance |
-| Iron | 0.25% or less | **OPEN** |
-| Chlorine | 0.15% or less | 0.020% in the best part of an 8 t block [2, ¶0093 and Table 1] |
-| Magnesium | 0.10% or less | 0.009% in the same sample [2, ¶0093 and Table 1] |
-| Nitrogen | 0.03% or less | **OPEN** |
-| Oxygen | None stated, **OPEN** | **OPEN** |
-| Vickers hardness | 250 or less | **OPEN** |
+| Property | **MD 120, reference** [17, Table 3, p. 12] | US government purchase, 1951–1952 [1, p. 1046] | Best part of an 8 t Toho block [2, ¶0093] |
+| --- | ---: | ---: | ---: |
+| **Iron**, % | **0.120** | 0.25 | **OPEN** |
+| **Oxygen**, % | **0.100** | None stated | **OPEN** |
+| **Chlorine** (as chloride), % | **0.120** | 0.15 | 0.020 |
+| Magnesium, % | 0.080 | 0.10 | 0.009 |
+| Nitrogen, % | 0.015 | 0.03 | **OPEN** |
+| Carbon, % | 0.020 | None stated | **OPEN** |
+| Titanium, % | 99.6, by difference | 99.3 or more | **OPEN** |
+| Hardness | Brinell 120 | Vickers 250 or less | **OPEN** |
 
-This specification is historical. Buyers today use ASTM B299, whose limits are copyrighted and were not read. A later entry needs its iron and oxygen limits.
+The chapter calls the MD 120 values specifications without printing "maximum"; we read the impurity and hardness values as upper limits. The last column holds measured values. The 1951–1952 column is historical and shown for comparison only. Some buyers may need purer sponge than MD 120: the same table lists an Indian grade with 0.050% iron and 0.080% oxygen [17, Table 3, p. 12].
+
+### Gross and saleable output
+
+These are two different masses, and this page keeps them apart:
+
+- **Gross block:** everything left in the retort after distillation. The batch records and the raw balance refer to it.
+- **Saleable sponge:** what remains after off-grade metal is removed. The functional unit refers to it.
+
+**Scenario used: 5% of the block is removed (ASSUMED).** It follows Toho's example, which cuts off the bottom 5% of an 8 t block (400 kg) as low quality [2, ¶0091]. The other 95% (7.6 t) is **ASSUMED** to be blended and sold as MD 120.
+
+| *Calculated* | Gross block | Removed, 5% | Saleable |
+| --- | ---: | ---: | ---: |
+| One 8 t batch, kg | 8,000 | 400 | 7,600 |
+| Per functional unit, kg | 1,052.6 | 52.6 | 1,000 |
+
+Removed sponge carries no credit and no burden of its own: all inputs go to the saleable sponge (**ASSUMED**). Its outlet is **OPEN**.
+
+**Does the other 95% meet the grade?** Only chlorine can be checked.
+
+- Toho measured 0.064% chlorine and 0.012% magnesium in the cut from 5% to 70% of the block [2, Table 1, comparative example 2].
+- The top of a block can reach 0.10–0.15% [2, ¶0008, ¶0056]. Taken alone, that metal may fail the 0.120% limit.
+- If the top 30% held 0.15%, the blend would average 0.091% (*calculated*). It would pass, but only after blending.
+- Iron and oxygen are **OPEN**. Meeting their limits is **ASSUMED**.
+
+The 5% is a scenario from one patent example, not a plant's yield. The real grade split stays **OPEN**; see [Sponge grades](#sponge-grades).
 
 ## Boundary
 
@@ -42,7 +68,7 @@ This specification is historical. Buyers today use ASTM B299, whose limits are c
 | Off-gas and iron chloride treatment | **Yes**, reagents **OPEN** | Same duty as in `titanium-dioxide-1` |
 | Melting to ingot, alloying | No | A different product |
 
-**Electrolysis belongs inside.** Each tonne of sponge makes about 4 t of MgCl₂ (*calculated*). The cells turn it back into nearly all the magnesium and 82% of the chlorine the plant needs. Leaving them out would show a large false demand for both.
+**Electrolysis belongs inside.** Each tonne of saleable sponge makes about 4.2 t of MgCl₂ (*calculated*). The cells turn it back into nearly all the magnesium and 82% of the chlorine the plant needs. Leaving them out would show a large false demand for both.
 
 ### Relation to titanium-dioxide-1
 
@@ -50,9 +76,9 @@ This specification is historical. Buyers today use ASTM B299, whose limits are c
 
 - **Chlorine source.** It comes back from electrolysis, not from TiCl₄ oxidation.
 - **Purity.** Crude TiCl₄ holds 200–4,000 ppm of vanadium. Pigment already needs less than 10 ppm, preferably less than 5 [4, col. 2:7–12]. Metal needs a purer TiCl₄, above all in oxygen and carbon [3, PDF p. 8]. Its limits are **OPEN**.
-- **Size.** 10,000 t/a of sponge needs about 40,000 t/a of TiCl₄ (*calculated*).
+- **Size.** 10,000 t/a of saleable sponge needs about 42,000 t/a of TiCl₄ (*calculated*).
 
-**Should an entry start from purchased TiCl₄? Only as a variant.** ATI's plant at Rowley, Utah, worked that way. It bought TiCl₄ and magnesium by rail and could not recycle magnesium [5, p. 59142]. It was idled in 2016; the US government names the cost of shipping TiCl₄ as one factor [5, p. 59126, note 50]. If the variant keeps its own cells, it must also find an outlet for about 2,700 kg of chlorine per tonne of sponge (*calculated*).
+**Should an entry start from purchased TiCl₄? Only as a variant.** ATI's plant at Rowley, Utah, worked that way. It bought TiCl₄ and magnesium by rail and could not recycle magnesium [5, p. 59142]. It was idled in 2016; the US government names the cost of shipping TiCl₄ as one factor [5, p. 59126, note 50]. If the variant keeps its own cells, it must also find an outlet for about 2,840 kg of chlorine per tonne of saleable sponge (*calculated*).
 
 ## Route and scale
 
@@ -84,7 +110,7 @@ Stoichiometry needs 3.962 kg of TiCl₄ and 1.015 kg of magnesium per kg of tita
 
 ### Reduction batches
 
-| Record | Mg charged | TiCl₄ fed | Sponge | Sponge ÷ titanium fed | Mg excess |
+| Record | Mg charged | TiCl₄ fed | Gross sponge | Sponge ÷ titanium fed | Mg excess |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Toho, 8 t retort [2, ¶0088–0091] | 10 t | 32 t | 8.0 t | 99.1% | 22% |
 | Toho, 6 t retort [2, ¶0097–0098] | 7.5 t | 24 t | 6.0 t | 99.1% | 22% |
@@ -109,118 +135,139 @@ A patent on bipolar cells reports 1.4 t of magnesium and 4.1 t of chlorine in 24
 
 ## Screening balance
 
-**Basis: 1,000 kg of sponge from an 8 t Toho batch.** All values are *calculated* from these inputs:
+The script first balances **1,000 kg of gross block** from an 8 t Toho batch. Dividing by 0.95 gives the **functional unit, 1,000 kg of saleable sponge**. All values are *calculated* from these inputs:
 
 | Input | Value | Basis |
 | --- | --- | --- |
-| Purified TiCl₄ | 4,000 kg | 32 t per 8 t [2, ¶0088–0089] |
-| Magnesium charge | 1,250 kg | 10 t per 8 t [2, ¶0088–0089] |
+| Purified TiCl₄, per 1,000 kg gross | 4,000 kg | 32 t per 8 t [2, ¶0088–0089] |
+| Magnesium charge, per 1,000 kg gross | 1,250 kg | 10 t per 8 t [2, ¶0088–0089] |
 | Slag | 88.0% TiO₂, 8.2% Fe₂O₃, 1.9% MgO, 1.1% CaO, 0.8% other | [6, col. 12:36–41] |
 | Coke | 14 kg per 86 kg of slag, counted as pure carbon | Ratio [6, col. 12:32–33]; purity **ASSUMED** |
 | TiO₂ converted | 95% | Lower end of the patent's statement [6, col. 5:59–60] |
 | TiCl₄ kept in purification | 98.5% | **ASSUMED**: cyclone, condenser and still losses of `titanium-dioxide-1` (its DESIGN.md D-006) |
-| Magnesium lost from the loop | 100 kg, all as MgCl₂ | Lower end of 0.1–0.2 t/t, a 1971 figure [13, Table 12, p. 39]; loss as MgCl₂ is **ASSUMED** |
-| Titanium in sponge | 99.7% | **ASSUMED** |
+| Magnesium lost from the loop, per 1,000 kg gross | 100 kg, all as MgCl₂ | Lower end of 0.1–0.2 t/t, a 1971 figure [13, Table 12, p. 39]; loss as MgCl₂ is **ASSUMED** |
+| Titanium in sponge | 99.7% | **ASSUMED**; above the 99.6% of MD 120 |
+| Block removed as off-grade | 5% | **ASSUMED**, from the example in [2, ¶0091] |
 
-| In, kg | | Out, kg | |
-| --- | ---: | --- | ---: |
-| Titania slag | 2,045 | **Titanium sponge** | **1,000** |
-| Coke | 333 | CO₂ and CO from the chlorinator | 863 + 227 |
-| Chlorine make-up | 583 | FeCl₂, MgCl₂ and CaCl₂ from slag | 403 |
-| Magnesium make-up | 100 | MgCl₂ lost from the loop | 392 |
-| | | Unreacted TiO₂ | 90 |
-| | | Slag inerts | 16 |
-| | | TiCl₄ lost in purification | 61 |
-| | | Titanium not accounted for | 13 |
-| | | Residual | −3 |
-| **Total** | **3,061** | **Total** | **3,061** |
+| kg | Per 1,000 kg gross block | **Per 1,000 kg saleable** |
+| --- | ---: | ---: |
+| **In** | | |
+| Titania slag | 2,045 | **2,153** |
+| Coke | 333 | **351** |
+| Chlorine make-up | 583 | **614** |
+| Magnesium make-up | 100 | **105** |
+| **Total in** | **3,061** | **3,223** |
+| **Out** | | |
+| **Saleable sponge** | 950 | **1,000** |
+| Off-grade sponge removed | 50 | 53 |
+| CO₂ from the chlorinator | 863 | 909 |
+| CO from the chlorinator | 227 | 239 |
+| FeCl₂, MgCl₂ and CaCl₂ from slag | 403 | 424 |
+| MgCl₂ lost from the loop | 392 | 412 |
+| Unreacted TiO₂ | 90 | 95 |
+| Slag inerts | 16 | 17 |
+| TiCl₄ lost in purification | 61 | 64 |
+| Titanium not accounted for | 13 | 13 |
+| Residual | −3 | −3 |
+| **Total out** | **3,061** | **3,223** |
 
-Column sums may differ by 1 kg from rounding. The residual is the 3 kg of iron, oxygen and other impurities in the sponge: they come from the retort wall, air and magnesium, which the inputs do not list. Burning the CO raises the CO₂ to 1,220 kg.
+Column sums may differ by 1–2 kg from rounding. The residual is the 3 kg of iron, oxygen and other impurities in the sponge: they come from the retort wall, air and magnesium, which the inputs do not list. Burning the CO raises the CO₂ to 1,284 kg per tonne of saleable sponge.
 
 **Internal loops**
 
-| Stream | kg per 1,000 kg sponge |
-| --- | ---: |
-| Chlorine to the chlorinator | 3,282 |
-| – of which returned by the cells | 2,699 |
-| Crude TiCl₄ | 4,061 |
-| Magnesium consumed in reduction | 1,025 |
-| Unused magnesium, distilled over into the vessel of the next batch, as in [7, col. 10:28–32] | 225 |
-| MgCl₂ formed | 4,016 |
-| MgCl₂ to the cells | 3,624 |
-| Magnesium made in the cells | 925 |
+| Stream, kg | Per 1,000 kg gross block | **Per 1,000 kg saleable** |
+| --- | ---: | ---: |
+| Chlorine to the chlorinator | 3,282 | 3,455 |
+| – of which returned by the cells | 2,699 | 2,841 |
+| Crude TiCl₄ | 4,061 | 4,275 |
+| Magnesium consumed in reduction | 1,025 | 1,079 |
+| Unused magnesium, distilled over into the vessel of the next batch, as in [7, col. 10:28–32] | 225 | 237 |
+| MgCl₂ formed | 4,016 | 4,227 |
+| MgCl₂ to the cells | 3,624 | 3,815 |
+| Magnesium made in the cells | 925 | 974 |
 
-**Element accounts, kg**
+**Element accounts, kg per 1,000 kg of saleable sponge**
 
 | Element | In | Out |
 | --- | ---: | --- |
-| Titanium | 1,079 | 997 sponge, 54 unreacted, 15 lost TiCl₄, 13 not accounted for |
-| Chlorine, make-up | 583 | 246 slag salts, 292 lost MgCl₂, 45 lost TiCl₄ |
-| Magnesium, make-up | 100 | 100 lost MgCl₂ |
+| Titanium | 1,136 | 997 saleable sponge, 52 off-grade sponge, 57 unreacted, 16 lost TiCl₄, 13 not accounted for; 1 kg short from rounding |
+| Chlorine, make-up | 614 | 259 slag salts, 307 lost MgCl₂, 48 lost TiCl₄ |
+| Magnesium, make-up | 105 | 105 lost MgCl₂ |
 
-The chlorine and magnesium accounts close **by construction**, because the make-up is found by difference. They do not prove the loss figures. The magnesium account excludes the 23 kg that enters as MgO in the slag and leaves in the slag salts.
+The chlorine and magnesium accounts close **by construction**, because the make-up is found by difference. They do not prove the loss figures. The magnesium account excludes the 25 kg that enters as MgO in the slag and leaves in the slag salts.
 
-Overall titanium recovery is 92% (*calculated*). An independent report puts it at about 90% from rutile [12, p. 22].
+Titanium recovery is 92% to the gross block and 88% to saleable sponge (*calculated*). An independent report puts it at about 90% from rutile, without saying which output it counts [12, p. 22].
 
 ### What moves the result
 
+Per 1,000 kg of saleable sponge:
+
 | Case | Slag | Coke | Cl₂ make-up | Mg make-up | Cell power, kWh |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Reference** | **2,045** | **333** | **583** | **100** | **9,520** |
-| All TiO₂ converted | 1,943 | 316 | 571 | 100 | 9,520 |
-| No magnesium loss | 2,045 | 333 | 291 | 0 | 10,549 |
-| Magnesium loss 200 kg | 2,045 | 333 | 875 | 200 | 8,491 |
-| TiCl₄ recovery 95% (**ASSUMED**) | 2,121 | 345 | 704 | 100 | 9,520 |
+| **Reference: 5% removed** | **2,153** | **351** | **614** | **105** | **10,021** |
+| Nothing removed (gross = saleable) | 2,045 | 333 | 583 | 100 | 9,520 |
+| 10% removed (**ASSUMED**) | 2,273 | 370 | 648 | 111 | 10,578 |
+| All TiO₂ converted | 2,045 | 333 | 601 | 105 | 10,021 |
+| No magnesium loss | 2,153 | 351 | 307 | 0 | 11,104 |
+| Magnesium loss 200 kg per 1,000 kg gross | 2,153 | 351 | 921 | 211 | 8,938 |
+| TiCl₄ recovery 95% (**ASSUMED**) | 2,232 | 363 | 741 | 105 | 10,021 |
 
-**Magnesium loss controls the chlorine make-up.** If the 100 kg left as metal or oxide and not as MgCl₂, the chlorine make-up would fall to 291 kg. The fall in cell power with higher loss is no saving, since the replacement magnesium must be made elsewhere. Unreacted chlorine in the off-gas is left out; the patent only says that more than 95% is converted [6, col. 7:49–50].
+**Off-grade removal scales everything.** Every flow per tonne of saleable sponge is the gross value divided by (1 − share removed). At 5% that adds 5.3%.
+
+**Magnesium loss controls the chlorine make-up.** If the 105 kg left as metal or oxide and not as MgCl₂, the chlorine make-up would fall to 307 kg. The fall in cell power with higher loss is no saving, since the replacement magnesium must be made elsewhere. Unreacted chlorine in the off-gas is left out; the patent only says that more than 95% is converted [6, col. 7:49–50].
 
 ## Batch size and cycle
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Retort size | 6–8 t of sponge per batch | [2, ¶0088, ¶0097] |
+| Retort size | 6–8 t of gross block per batch | [2, ¶0088, ¶0097] |
 | TiCl₄ feeding, 8 t batch | About 65 h | *Calculated* from 3.3 kg/(min·m²) on 2.5 m² [2, ¶0088–0089]. The source gives this rate for the first half only; using it throughout is **ASSUMED** |
 | Vacuum heating, 8 t batch | 73 h at 1,050 °C | *Calculated* from the formula in [2, ¶0090] with a 750 mm radius |
 | Older 5 t batch | About 50 h of feeding, 80 h of distillation | [7, col. 10:4–6 and 22–24] |
 | Whole cycle with heating and cooling | About 10 days for a 10 t reactor | Review article [14, p. 5] |
 
-A plant of 10,000 t/a (**ASSUMED** size) runs 1,250 batches of 8 t a year. At 10 days per cycle and 90% availability (**ASSUMED**) it needs about 38 retort positions (*calculated*). An entry needs a batch recipe for these and a steady model for the rest.
+A plant of 10,000 t/a (**ASSUMED** size) of saleable sponge runs about 1,320 batches a year, each giving 7.6 t. At 10 days per cycle and 90% availability (**ASSUMED**) it needs about 40 retort positions (*calculated*). An entry needs a batch recipe for these and a steady model for the rest.
 
 ## Sponge grades
 
-No open source gives a plant's split between ingot-grade and off-grade sponge. It stays **OPEN**, and the balance counts the whole block as product.
+No open source gives a plant's split between ingot-grade and off-grade sponge. **The actual split stays OPEN.** The 5% of the reference is a scenario.
+
+What the sources do say:
 
 - Sponge near the retort wall picks up iron or nickel and must be downgraded [9, PDF p. 10].
-- In Toho's example the bottom 5% of the block (0.4 t) is removed as low quality. The next 45% (3.6 t) is collected as low-chlorine sponge [2, ¶0091]. The upper half holds more chlorine, but the source does not call it off-grade.
+- The bottom of the block is highly contaminated by the plate it rests on, and the top is richer in oxygen and chloride [17, p. 10]. Removing only the bottom, as in our scenario, may therefore be too little.
+- Toho's example keeps the next 45% (3.6 t) as a special low-chlorine cut [2, ¶0091]. It does not call the upper half off-grade.
 
-If a share *x* of the block is scrapped, divide every figure per tonne by (1 − *x*).
+**Upper case.** If a buyer took only that 45% cut and the rest had no value, every figure per tonne would be 2.2 times the gross value (*calculated*). That product is purer in chlorine than MD 120 needs, so this is not the reference.
 
 ## Energy
 
-**kWh per 1,000 kg of sponge**
+**Electricity, kWh**
 
-| Step | Electricity | Basis |
-| --- | ---: | --- |
-| Chlorination | 1,100 | 1971 estimate, 1,000 kWh per short ton of Ti [13, Table 13, p. 44] |
-| TiCl₄ purification | 2,430 | 1971 estimate from cost data, 2,200 [13, Table 13, p. 44; p. 70] |
-| Vacuum distillation | 7,170 | 1971 estimate, 6,500 [13, Table 13, p. 44] |
-| MgCl₂ electrolysis | 9,520 | *Calculated*: 925 kg Mg at 10.29 kWh/kg [8, col. 4:48–49] |
-| **Sum** | **20,200** | *Calculated* |
-| Retort heating, crushing, argon, vacuum auxiliaries, rectifier loss | **OPEN** | |
+| Step | Per 1,000 kg gross block | **Per 1,000 kg saleable** | Basis |
+| --- | ---: | ---: | --- |
+| Chlorination | 1,100 | 1,160 | 1971 estimate, 1,000 kWh per short ton of Ti [13, Table 13, p. 44] |
+| TiCl₄ purification | 2,430 | 2,550 | 1971 estimate from cost data, 2,200 [13, Table 13, p. 44; p. 70] |
+| Vacuum distillation | 7,170 | 7,540 | 1971 estimate, 6,500 [13, Table 13, p. 44] |
+| MgCl₂ electrolysis | 9,520 | 10,020 | *Calculated*: 925 kg Mg per 1,000 kg gross at 10.29 kWh/kg [8, col. 4:48–49] |
+| **Sum** | **20,200** | **21,300** | *Calculated* |
+| Retort heating, crushing, argon, vacuum auxiliaries, rectifier loss | **OPEN** | **OPEN** | |
 
-The 1971 figures were converted from short tons (*calculated*), with one tonne of sponge counted as one tonne of titanium.
+The 1971 figures were converted from short tons (*calculated*), with one tonne of gross sponge counted as one tonne of titanium (**ASSUMED**; the source does not mention off-grade metal).
 
-**Cell power varies by type.** The same patent gives 9.94 and 11.73 kWh/kg for two other baths [8, cols. 4:62–63 and 5:4–5]. That is 9,200–10,850 kWh per tonne of sponge (*calculated*). Cells of 1971 took 8.25 kWh/lb [13, p. 70], or 16,800 kWh per tonne.
+**Cell power varies by type.** The same patent gives 9.94 and 11.73 kWh/kg for two other baths [8, cols. 4:62–63 and 5:4–5]. That is 9,700–11,400 kWh per tonne of saleable sponge (*calculated*). Cells of 1971 took 8.25 kWh/lb [13, p. 70], or 17,700 kWh per tonne.
 
-**Check against a newer estimate.** A US DOE study gives 26,300 kWh/t for sponge production and 6,400 kWh/t for TiCl₄ (*calculated* from Btu/lb [15, p. 9]). Its grid-loss figures imply that about 90% and 9% of these are electricity (*calculated*). That makes about 24,200 kWh/t of electricity in total, 20% above our sum. DOE took the step values from a 2004 paper and assumed that they include magnesium recovery [15, p. 23].
+**Check against newer estimates.** These sources do not separate gross from saleable output, so we compare them with the gross sum of 20,200 kWh/t. A US DOE study gives 26,300 kWh/t for sponge production and 6,400 kWh/t for TiCl₄ (*calculated* from Btu/lb [15, p. 9]). Its grid-loss figures imply that about 90% and 9% of these are electricity (*calculated*). That makes about 24,200 kWh/t of electricity in total, 20% above our sum. DOE took the step values from a 2004 paper and assumed that they include magnesium recovery [15, p. 23].
 
-The two totals are of the same size, but they split it differently: 3,500 against 600 kWh/t for making TiCl₄. **Do not use the step split as design data.**
+A 2022 review reports that large producers claim 30–32 kWh per kg of sponge, without stating the boundary [17, p. 12]. Both checks lie above our sum, which leaves several users **OPEN**.
+
+Our sum and the DOE figures split the power differently: 3,500 against 600 kWh/t for making TiCl₄. **Do not use the step split as design data.**
 
 The 1971 study also lists 9,200 kWh of propane per short ton for the reduction furnaces and 11,500 kWh of fuel for a dry room [13, Table 13, p. 44]. We left both out. They belong to retorts that were opened before distillation.
 
 ## Emissions, waste and hazards
 
-- **CO₂.** 1,220 kg per tonne from coke, once CO is burnt. Upstream power will matter more: at 20,200 kWh/t, each 0.1 kg CO₂/kWh of grid intensity adds 2.0 t (*calculated*).
+- **CO₂.** 1,284 kg per tonne of saleable sponge from coke, once CO is burnt. Upstream power will matter more: at 21,300 kWh/t, each 0.1 kg CO₂/kWh of grid intensity adds 2.1 t (*calculated*).
 - **Solids.** Iron, magnesium and calcium chlorides, unreacted slag and lost MgCl₂. The neutralising lime and the cake are **OPEN**.
 - **Scrubber water.** US discharge allowances from the 1980s per tonne of titanium: 41,303 L for the reduction area, 21,254 L for the MgCl₂ melt cell and 297,559 L for chlorine liquefaction [16, p. 4963]. They apply only to plants with these scrubbers. Vacuum distillation makes no wastewater [16, p. 4843].
 - **Regulated substances.** The US risk management rule lists chlorine and TiCl₄ at 2,500 lb each (40 CFR 68.130). The process safety rule lists chlorine at 1,500 lb (29 CFR 1910.119, Appendix A). Whether a plant exceeds them depends on its inventory: **OPEN**.
@@ -245,8 +292,9 @@ The 1971 study also lists 9,200 kWh of propane per short ton for the reduction f
 | --- | --- |
 | Metered electricity per step at a plant of today | Decides the carbon footprint |
 | Magnesium and MgCl₂ losses, and the form in which they leave | Sets the chlorine make-up |
-| Split between ingot-grade and off-grade sponge | Scales every figure per tonne |
-| Iron and oxygen limits of a current specification | The reference grade dates from 1951–1952 |
+| Actual split between ingot-grade and off-grade sponge, and the outlet of the off-grade part | Scales every figure per tonne; the 5% is a scenario |
+| Measured iron and oxygen across a sponge block | Shows whether the blended 95% really meets MD 120 |
+| Text of the current ASTM B299 | The MD 120 limits come from a published table, not from the standard |
 | Weighed TiCl₄ yield of a chlorinator, and purification losses | The 95% and 98.5% are a bound and an assumption |
 | Argon, retort steel, lime and cooling water | Not in any source read |
 | Heat recovered from the reduction | The reaction gives off heat; no source quantifies its use |
@@ -272,7 +320,7 @@ for ti, fe, mg, ca, made in ((.88, .082, .019, .011, 15020), (.801, .098, .037, 
 # Cell: 4 electrode pairs, 7 cells in series each, 5,000 A, 30 V, 24 h
 print("current efficiency", round(1400/(4*7*5000*24*Mg/2/26801.5), 3), "kWh/kg", round(4*30*5*24/1400, 2))
 
-def balance(conv=0.95, rec=0.985, mgloss=100.0, kwh=10.29):   # kg per 1,000 kg sponge
+def balance(conv=0.95, rec=0.985, mgloss=100.0, kwh=10.29):   # kg per 1,000 kg gross block
     tic = 4000.0
     crude = tic/rec
     slag = crude/TiCl4/conv*TiO2/0.88
@@ -293,20 +341,28 @@ def balance(conv=0.95, rec=0.985, mgloss=100.0, kwh=10.29):   # kg per 1,000 kg 
             "Ti not accounted": tic*Ti/TiCl4 - 997}
 
 b = balance()
-print({k: round(v, 1) for k, v in b.items()})
+SALE = 0.95                                                   # ASSUMED: 5% of the block removed
+print("per t gross", {k: round(v, 1) for k, v in b.items()})
+print("per t saleable", {k: round(v/SALE, 1) for k, v in b.items()})
 total_in = sum(b[k] for k in ("slag", "coke", "Cl2 make-up", "Mg make-up"))
 total_out = 1000 + sum(b[k] for k in ("CO2", "CO", "slag salts", "MgCl2 lost", "TiO2 unreacted", "inerts", "TiCl4 lost", "Ti not accounted"))
-print("in", round(total_in, 1), "out", round(total_out, 1), "Ti recovery", round(997/(b["slag"]*.88*Ti/TiO2), 3))
+print("in", round(total_in, 1), round(total_in/SALE, 1), "out", round(total_out, 1), round(total_out/SALE, 1))
+rec_ti = 997/(b["slag"]*.88*Ti/TiO2)
+print("Ti recovery, gross and saleable", round(rec_ti, 3), round(rec_ti*SALE, 3))
+print("removed per t saleable", round(1000/SALE - 1000, 1), "blend chlorine, %", round((65*.064 + 30*.15)/95, 3))
+for share in (0, .10, .55):
+    print("removed", share, [round(v/(1 - share)) for v in list(b.values())[:5]])
 for kw in ({"conv": 1}, {"mgloss": 0}, {"mgloss": 200}, {"rec": .95}, {"kwh": 9.94}, {"kwh": 11.73}, {"kwh": 8.25/.45359237}):
-    print(kw, [round(v) for v in list(balance(**kw).values())[:5]])
+    print(kw, [round(v/SALE) for v in list(balance(**kw).values())[:5]])
 
 per_t = 1/0.90718474                                          # short ton to tonne
 steps = [1000*per_t, 2200*per_t, 6500*per_t, b["cell kWh"]]
-print("electricity", [round(s) for s in steps], round(sum(steps)))
+print("electricity, gross", [round(s) for s in steps], round(sum(steps)))
+print("electricity, saleable", [round(s/SALE) for s in steps], round(sum(steps)/SALE))
 grid = 10553/3412.14 - 1                                      # DOE: Btu lost per Btu of electricity
 for btu, site, off in ((40767, .67, 1.26), (9962, .16, .03)):
     print("DOE kWh/t", round(btu*2.326/3.6), "electric", round(off/site/grid, 2), round(btu*2.326/3.6*off/site/grid))
-print("feed h", round(32000/(3.3*2.5*60), 1), "vacuum h", 0.26*750 - 122, "positions", round(1250/(365*.9/10), 1))
+print("feed h", round(32000/(3.3*2.5*60), 1), "vacuum h", 0.26*750 - 122, "batches", round(10000/(8*SALE)), "positions", round(10000/(8*SALE)/(365*.9/10), 1))
 ```
 
 </details>
@@ -318,7 +374,7 @@ Read on 2026-12-30. Facts are restated in our own words; no table, figure or tex
 | No. | Source | Used | Reuse |
 | --- | --- | --- | --- |
 | 1 | US Bureau of Mines, [Minerals Yearbook 1952](https://archive.org/details/pub_usgov-minerals-yearbook_1952_1), vol. 1, Titanium | Page 1046, read as an image | US government work, public domain |
-| 2 | [US 2021/0108287 A1](https://patents.google.com/patent/US20210108287A1/en), Toho Titanium, sponge titanium, 2021 | Paragraphs 0088–0098, Table 1 | US patent text; facts only |
+| 2 | [US 2021/0108287 A1](https://patents.google.com/patent/US20210108287A1/en), Toho Titanium, sponge titanium, 2021 | Paragraphs 0008, 0056 and 0088–0098, Table 1 | US patent text; facts only |
 | 3 | US EPA, [Titanium and Titanium Dioxide](https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/id4-ti.pdf), mineral processing sector report, undated | PDF page 8 | US EPA publication; facts only |
 | 4 | [US 3,533,733](https://patents.google.com/patent/US3533733A/en), purifying crude TiCl₄ vapour, 1970 | Vanadium in crude and pigment-grade TiCl₄, column 2 | US patent text; facts only |
 | 5 | US Department of Commerce, [report on imports of titanium sponge](https://www.govinfo.gov/content/pkg/FR-2021-10-26/pdf/2021-23301.pdf), 86 FR 59115, 2021 | Pages 59124, 59126, 59142 | US government work, public domain |
@@ -333,6 +389,7 @@ Read on 2026-12-30. Facts are restated in our own words; no table, figure or tex
 | 14 | [Research Progress of Titanium Sponge Production: A Review](https://doi.org/10.3390/met13020408), *Metals* 13, 408, 2023 | Page 5 | CC BY 4.0 |
 | 15 | US DOE, [Bandwidth Study, Titanium Manufacturing](https://www.energy.gov/sites/prod/files/2017/12/f46/Titanium_bandwidth_study_2017.pdf), 2017 | Pages 9 and 23 | US DOE publication; facts only |
 | 16 | US EPA, [Development Document, Nonferrous Metals Manufacturing, vol. IX](https://www.epa.gov/sites/production/files/2015-10/documents/nfmm_dd_1989_vol_9.pdf), 1989 | Pages 4843 and 4963 | US EPA publication; facts only |
+| 17 | Nagesh, [Titanium Extraction Metallurgy Developments and Control of Impurity Elements](https://www.intechopen.com/chapters/85409), in *Titanium Alloys – Recent Progress in Design, Processing, Characterization, and Applications*, IntechOpen, 2022 | Table 3 and text, pages 10 and 12. Limits restated in our own table | CC BY 3.0 |
 
 The two US rules were read at [eCFR](https://www.ecfr.gov/) in the version of 1 December 2026.
 
