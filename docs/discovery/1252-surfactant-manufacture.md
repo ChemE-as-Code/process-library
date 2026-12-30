@@ -103,8 +103,16 @@ Neither activity is changed.
 section. Applying it to LAB conversion alone gives **−481 MJ per tonne
 active** (calculated as −72,000 × 1.055056 × a / 453.59237, using
 standard international table Btu to kJ and pound to gram conversions).
-Allow for heat removal at the film. Neutralisation, dilution and side
-reaction heats and total coolant duty remain OPEN. Steam demand for
+
+[Conoco][Conoco] (PDF p. 28, Chemistry II and II(a)) gives −24,100
+Btu/lb-mol H₂O for neutralisation. Forming one mole of water per mole
+of LAS gives **−161 MJ per tonne active** (−24,100 × 1.055056 × a /
+453.59237, where a = 1000 / 348.477 kmol). This estimate excludes
+sulfuric acid neutralisation.
+
+[Conoco][Conoco] (PDF p. 29) describes a water jacket for the thin-film
+reactor and a high-recycle tubular neutraliser. Dilution and side-reaction
+heats and total coolant duty remain OPEN. Steam demand for
 vaporisation, possible heat export and electricity for air handling,
 circulation and mist collection are OPEN. The Tier-0 steam allowance
 includes drying, outside this boundary.
@@ -117,18 +125,20 @@ hazard [Pilot][Pilot].
 
 ## Source record
 
-Accessed 2026-12-30. The Pilot data sheet was read directly and the other
-external references through public search excerpts. No open licence assumed, factual use only. The balance
-and comparisons are original calculations.
+Accessed 2026-12-30. No open licence assumed for external sources.
+The balance and comparisons are original calculations.
 
-- [Pilot Chemical, Calsoft L-50 Slurry][Pilot], p. 1, opening description,
+- [Pilot Chemical, Calsoft L-50 Slurry][Pilot], p. 1 read directly, opening description,
   appearance and handling paragraphs for assay, physical form and spills.
-- [US20080139840A1][patent], example paragraph describing the Ballestra
-  reactor and preceding gas preparation paragraph for throughput, dilution,
-  separation, ageing and hydrolysis.
-- [Conoco Chemicals, Hammond sulfonation plant][Conoco], PDF p. 28,
-  production rate, products and Chemistry I(a) for scale and heat basis.
-- [Chemithon, commercial systems][Chemithon], plant configuration and
+- [US20080139840A1][patent]. Search excerpts from the gas preparation
+  and Ballestra reactor example paragraphs support throughput, 6 mol% SO₃
+  in air, separation, ageing and hydrolysis. Google Patents returned
+  HTTP 503. Full-text confirmation remains OPEN.
+- [Conoco Chemicals, Hammond sulfonation plant][Conoco], PDF pp. 28–29
+  read directly. Page 28 gives production rate, products and reaction
+  heats (Chemistry I and II, reactions I(a) and II(a)). Page 29 covers
+  both reactors (Chemical Engineering I and II).
+- [Chemithon, commercial systems][Chemithon], search excerpts on plant configuration and
   equipment paragraphs for treatment train and ether sulfate screening.
 - [Library Tier-0 activities][Library], `linear-alkylbenzene-sulfonate-sodium`
   input source fields and `sodium-lauryl-ether-sulfate-3eo` description,
