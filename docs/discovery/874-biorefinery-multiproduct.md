@@ -1,5 +1,7 @@
 # Multiproduct biorefinery from exhausted olive pomace
 
+**Status** Unreviewed discovery brief. Maturity not assessed. No process ID reserved.
+
 **#874 · Retain P3.** Select the exhausted olive pomace (EOP) plant of
 [Pérez-Almada et al. (2025)](https://doi.org/10.1021/acssuschemeng.4c07901)
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). It follows one
@@ -42,32 +44,42 @@ or *calculated* 100,000 × 0.935 / 7,620 = 12.27 dry t/h.
 for the hourly audit. The divisor is *calculated* D = 12.62626 × 0.935 =
 11.80555 dry t/h. **OPEN** Reconcile these capacities.
 
-All equations below are *calculated*. Each uses reported kg/h divided by D
-to give kg per tonne dry EOP. **ASSUMED** Treat S13 reagent flows as gross
-charges and use the authors' S16 process water ratio on the ethanol basis.
-Water is 788.49 × 246.38 / D = 16,455.66. S13 water alone gives
-77,028.27 / D = 6,524.75. **OPEN** Resolve recycle versus makeup before
-purchasing utilities. These water figures are alternatives.
+Flows are in kg/h from SI Table S7 unless noted. All equations are
+*calculated*. Dividing by D gives kg per tonne dry EOP. **ASSUMED** Treat
+S13 reagent flows as gross charges.
+
+S16 process water on the ethanol basis is 788.49 × 246.38 = 194,268.17 kg/h
+(16,455.66 kg/t). This matches the gross step charges within rounding.
+Extraction (117,234.85) + organosolv water by difference (16,833.28) +
+precipitation (43,848.95) + hydrolysis (16,346.05) = 194,263.13 kg/h.
+Use S16 as the gross water charge. **OPEN** Does the lower S13 figure of
+77,028.27 kg/h (6,524.75 kg/t) represent makeup after recycle?
 
 - **Extraction at 85 °C.** S7 implies added water of
   (129,861.11 − 12,626.26) / D = 9,930.48, included in total water.
   The filter splits 129,861.11 / D into (117,197.09 + 12,664.02) / D.
   The liquid gives (112,515.15 + 4,681.94) / D as treatment water and
-  extract stream. **OPEN** The article's extract yield, used below,
+  extract stream. The article's extract yield, used below,
   exceeds S7 EXTRVES by (5,795.49 − 4,681.94) / D = 94.32.
 - **Organosolv at 130 °C** uses 50% ethanol and 1% sulfuric acid.
   The added liquor is (47,855.94 − 12,664.02) / D. Filtration gives
-  (37,556.80 liquid + 10,299.14 solids) / D. Precipitation and drying
-  remove (901.52 − 495.83) / D from the wet lignin cake.
+  (37,556.80 liquid + 10,299.14 solids) / D. Evaporation concentrates
+  the liquor from 37,556.80 to 21,348.67 kg/h. Precipitation adds
+  43,848.95 kg/h water (about 3,714 kg/t dry EOP) and 15.88 kg/h acid.
+  Filtration sends 64,311.99 kg/h filtrate (BOTPRLGN) to distillation
+  and 901.52 kg/h wet cake to drying. Drying alone removes
+  (901.52 − 495.83) / D.
 - **Hydrolysis at 50 °C.** (10,299.14 + 16,346.05 water + 943.20 enzyme)
   / D ≈ (25,162.88 hydrolysate + 2,425.51 cake) / D. Drying removes
   (2,425.51 − 1,334.03) / D. Use S7 EHL throughout (article 1,334.02 kg/h).
 - **Fermentation at 30 °C.** (25,162.88 + 252.53 protein + 252.53
   diammonium phosphate) / D ≈ (541.32 carbon dioxide + 25,126.61 broth) / D.
 - **Distillation and dewatering.** S7 column bottoms give
-  (70,067.13 + 213.22) / D = 5,953.16 stillage. **OPEN** Column one
-  receives (105,646.72 − 25,126.61) / D more than the broth and its
-  distillate differs from column two feed by (35,579.59 − 477.67) / D.
+  (70,067.13 + 213.22) / D = 5,953.16 stillage. The article routes both
+  the evaporated and bottom fractions of lignin recovery to distillation.
+  The *calculated* column-one feed is 25,126.61 broth + 64,311.99 BOTPRLGN
+  + (37,556.80 − 21,348.67) evaporated liquor = 105,646.73 kg/h, within
+  0.01 kg/h of the reported 105,646.72 kg/h.
   Column two gives 477.67 / D ≈ (264.46 + 213.22) / D. Sieves split
   264.46 / D into (246.38 ethanol + 18.08 water) / D.
 
@@ -82,9 +94,12 @@ purchasing utilities. These water figures are alternatives.
 - **ASSUMED** Count treatment water, stillage, vent and sieve water once
   as exits. Including products, outputs = (7,871.73 + 112,515.15 +
   70,280.35 + 541.32 + 18.08) / D = 16,198.02.
-- **OPEN** Residual = 19,204.28 − 16,198.02 = **+3,006.26 kg/t**.
-  This is unaccounted input. Trace solvent recovery, precipitation liquor,
-  dryer vapours and internal water returns before assigning any waste flow.
+- Residual = 19,204.28 − 16,198.02 = **+3,006.26 kg/t** (about +35,490.6 kg/h).
+  In kg/h, the difference comprises +35,101.92 of column-one distillate
+  absent from column-two feed (35,579.59 − 477.67), +1,497.17 removed by
+  the two lignin dryers, −1,113.55 because the article's extract yield
+  exceeds EXTRVES, and +5.04 from water rounding.
+  **OPEN** The fate of the 35,101.92 kg/h distillate remains unresolved.
   Gross ethanol output cannot establish net ethanol production.
 
 ## Energy for S1-BAU only
