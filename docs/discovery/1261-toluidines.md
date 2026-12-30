@@ -6,16 +6,17 @@
 
 **Unreviewed discovery brief · P3 · no process ID reserved** · maturity and review *not assessed*.
 
-**Recommendation: model one plant that nitrates toluene, distils the nitrotoluene isomers and hydrogenates each isomer
-separately in the vapour phase. Use o-toluidine as the reference product.**
+**Recommendation: model one plant that nitrates toluene, distils the nitrotoluene isomers and hydrogenates the two
+isolated cuts, ortho and para, separately in the vapour phase. The meta isomer is not hydrogenated: it leaves in the mixed
+nitrotoluene cut. Use o-toluidine as the reference product.**
 
 **Main findings**
 
 - **All three isomers have a named producer.** Lanxess says it supplies o-, m- and p-toluidine from its own nitrotoluenes,
   made at Leverkusen [1]. It does not publish its reactor type, so **deployment of the configuration selected here stays
   unverified**.
-- **The isomers cannot be made independently.** One tonne of o-toluidine comes with about 0.50 t of p-toluidine and 0.34 t of
-  a mixed nitrotoluene cut, which holds all the meta isomer in this balance.
+- **The isomers cannot be made independently.** One tonne of o-toluidine comes with about 0.50 t of p-toluidine, 0.34 t of a
+  mixed nitrotoluene cut, which holds all the meta isomer in this balance, and 24 kg of dinitro by-products.
 - **Feed demand is about 1.60 t of toluene and 1.08 t of nitric acid** (as 100% HNO₃) per tonne of o-toluidine, before
   allocation.
 - **Nitration temperature barely moves the split.** The ortho share stays between 58% and 60% from 25 to 110 °C.
@@ -63,7 +64,8 @@ isomers), DNT dinitrotoluene.
 ## Boundary and process chain
 
 - **In:** toluene, nitric acid, sulfuric acid make-up, hydrogen, caustic, water, utilities.
-- **Out:** o-toluidine, p-toluidine, mixed nitrotoluene cut with DNT residue, wastewater, vents, spent catalyst.
+- **Out:** o-toluidine, p-toluidine, mixed nitrotoluene cut, a column-bottoms residue of DNT and dinitrocresols,
+  wastewater, vents, spent catalyst.
 - **Outside:** feed production, final wastewater treatment, burning of residues, derivatives, packing.
 
 | Step inside the gate | What happens | Known conditions |
@@ -72,13 +74,20 @@ isomers), DNT dinitrotoluene.
 | 2. Acid loop | Spent acid is concentrated under vacuum and returned | Flash at 40–60 mbar in the patent's typical cases [3, 6:1–7]; returned acid at 66.5–70% H₂SO₄ [4, 6:37–39] |
 | 3. Washing | Acid and nitrocresols are removed with caustic | The nitrocresols leave as sodium salts in the wastewater [14, 1:36–42] |
 | 4. Toluene stripping | Unreacted toluene goes back to step 1 | A stripper before three isomer columns is described at Pascagoula [7, p. 16] |
-| 5. First isomer column | Pure ortho overhead | 70 trays, 21 mmHg at the top, 207 mmHg and 188 °C at the bottom [5, 3:66 and 4:7–13] |
+| 5. First isomer column | Ortho product drawn as a cooled **liquid** from the internal condenser at the top; toluene and non-condensables leave separately as the overhead vapour, to the vacuum system | 70 trays, feed to tray 37, 21 mmHg at the top, 207 mmHg and 188 °C at the bottom [5, 3:66–75 and 4:3–13] |
 | 6. Second isomer column | Mixed isomers overhead, pure para as a side stream, DNT in the bottoms | Same pressures, 194 °C at the bottom [5, 4:30–35] |
-| 7. Hydrogenation, one campaign or reactor per isomer | Vapour phase over palladium, vanadium and lead on alumina | 260–280 °C, 6 mol H₂ per mol nitro compound, 0.6 kg/h per litre of catalyst [6, 9:14–25] |
+| 7. Hydrogenation of the ortho and the para cut, one campaign or reactor per cut | Vapour phase over palladium, vanadium and lead on alumina | 260–280 °C, 6 mol H₂ per mol nitro compound, 0.6 kg/h per litre of catalyst [6, 9:14–25] |
 | 8. Work-up | Condensing, water separation, drying, vacuum distillation | **OPEN**; `aniline-1` is the template |
 
 Pressure in step 7 is **OPEN**. The loading and hydrogen ratio were measured with nitrobenzene; the patent then fed
 each nitrotoluene in its place, at a rate it does not give as a number [6, 9:62–64].
+
+**The ortho cut is not toluene-free.** In the patent's run the liquid draw is 97.6% o-nitrotoluene and 2.4% toluene; its
+purity is given as about 100% *with respect to the other isomers, excluding water and toluene* [5, 5:11–14]. The vapour
+vented from the top is mostly toluene, 75.6% against 24.4% o-nitrotoluene, and is small: 41 lb/h against 1,521 lb/h of
+product on a 2,550 lb/h feed [5, 4:10–20 and first table]. The patent treats 2–3% toluene in the ortho product as harmless
+when that product goes to hydrogenation, because toluene is added there anyway for stripping and decanting [5, 3:45–74].
+The ortho recovery used below, 97.7%, is the recovery into that liquid draw [5, 5:4–6].
 
 **Why vapour-phase hydrogenation?** The US National Toxicology Program calls it the most common method for o-toluidine
 today [8, p. 10], and one patent ran all three isomers under the same conditions:
@@ -88,6 +97,9 @@ today [8, p. 10], and one patent ran all three isomers under the same conditions
 | Ortho | 520 | 795 | 9:59–10:2 |
 | Meta | 605 | 940 | 10:36–47 |
 | Para | 730 | 1,045 | 10:13–24 |
+
+The meta row is evidence that the same catalyst and conditions would serve a third line. **No meta is hydrogenated in the
+reference case**, because no pure 3-nitrotoluene is isolated: it leaves with the mixed cut.
 
 **The weak point is the nitration.** The balance uses an adiabatic laboratory run because it reports every main component.
 The same patent says industry nitrates toluene isothermally, at 20–60 °C [3, 1:17–18]. Whether any plant now runs the
@@ -124,7 +136,8 @@ acid 588.1 kg, hydrogen 56.4 kg; 1,279.8 kg of 2-nitrotoluene as intermediate an
 | Para recovered in distillation | 79% | End of the run; 70% at its start [5, 5:6–9] |
 | Selectivity of hydrogenation, ortho and para | 99.5% | Lower end of the 99.5–100% stated for fresh catalyst [6, 9:27–28 and 9:64–66; 10:17–20] |
 | Amine recovered in final purification | 98% | **ASSUMED**; no yield found |
-| Unreacted toluene | All recycled | **ASSUMED** |
+| Unreacted toluene | All recycled, including the 2.4% that leaves with the ortho cut [5, first table] and returns from the hydrogenation work-up | **ASSUMED** |
+| DNT and dinitrocresols formed | 2,043 and 8,280 ppm on MNT | *Calculated* from the analysis of Example 1 [3, 8:19–22] |
 | MNT lost in washing | None | **ASSUMED**; real loss **OPEN** |
 
 Molar masses in g/mol, from `chemicals` [11]: toluene 92.138, nitric acid 63.013, MNT 137.136, toluidine 107.153, hydrogen
@@ -147,24 +160,51 @@ Unrounded values are carried through.
 | --- | ---: | --- | ---: |
 | Toluene consumed | 1,595.1 | **o-Toluidine** (in 1,000 kg of product) | **995.0** |
 | Nitric acid, as 100% | 1,083.7 | p-Toluidine (in 495.3 kg of product) | 492.8 |
-| Hydrogen reacted | 86.1 | Mixed nitrotoluene cut and residue | 340.8 |
-| | | Water from nitration | 301.3 |
+| Hydrogen reacted | 86.1 | Mixed nitrotoluene cut, MNT isomers only | 340.8 |
+| | | DNT and dinitrocresols, in the column bottoms | 23.7 |
+| | | Water from nitration, from MNT only | 301.3 |
 | | | Water from hydrogenation | 513.1 |
 | | | Amine lost, including product impurities | 38.0 |
-| **Total** | **2,764.9** | **Total** | **2,681.0** |
-| | | **Residual, in − out** | **83.9** |
+| **Total** | **2,764.9** | **Total** | **2,704.7** |
+| | | **Residual, in − out** | **60.2** |
 
-**The mixed cut** holds 138.1 kg of meta, 171.9 kg of para and 30.7 kg of ortho (rounded separately). If all the
-meta were isolated and hydrogenated like the others, it would give at most 105 kg of m-toluidine. The yield of that extra
+**The mixed cut** holds 138.1 kg of meta, 171.9 kg of para and 30.7 kg of ortho (rounded separately). It is MNT only. If all
+the meta were isolated and hydrogenated like the others, it would give at most 105 kg of m-toluidine. The yield of that extra
 separation is **OPEN**.
 
-**The residual is nitration by-product.** It carries 0.587 kmol of toluene and 0.473 kmol of nitric acid that did not become
-isolated MNT. Scaled from the analysis in [3, 8:19–22], it includes 4.7 kg of DNT and 19.0 kg of dinitrocresols. The rest is
-unidentified: the patent says up to 2% of the yield stays dissolved in the acid [3, 8:24–26], which here is up to 47 kg of
-MNT and may return with the acid loop.
+**The dinitro by-products are a stream of their own.** 4.7 kg of DNT and 19.0 kg of dinitrocresols, scaled from the analysis
+of Example 1 [3, 8:19–22], leave with the organic phase and concentrate in the bottoms of the second isomer column, which the
+patent dilutes with para isomer to keep DNT near 10% [5, 2:51–60]. **They are counted once, in the table above, and are no
+longer part of the residual below.**
+
+### What the residual holds
+
+The nitration consumes 0.587 kmol of toluene and 0.473 kmol of nitric acid, 83.9 kg in all, that do not leave as isolated
+MNT. Of that, 23.7 kg leaves as the dinitro by-products already listed, so the closure line of the table is 60.2 kg. The
+table below assigns the 83.9 kg once each, in feed mass:
+
+| Fate of the toluene and nitric acid not in isolated MNT | Leaves as | Toluene, kg | HNO₃, kg | Feed mass, kg |
+| --- | --- | ---: | ---: | ---: |
+| MNT dissolved in the spent acid, up to 2% of theory [3, 8:24–26] | up to 47.2 kg of MNT, plus 6.2 kg of water | 31.7 | 21.7 | 53.4 |
+| Dinitrotoluene, 2,043 ppm on MNT | 4.7 kg of DNT, in the table above, plus 0.9 kg of water | 2.4 | 3.2 | 5.6 |
+| Dinitrocresols, 8,280 ppm on MNT | 19.0 kg of dinitrocresols, in the table above, plus about 8 kg of water and nitrous acid | 8.8 | 18.1 | 26.9 |
+| **Total assigned** | | **42.9** | **43.0** | **86.0** |
+| **Available in the gap** | | **54.1** | **29.8** | **83.9** |
+
+- **The three fates account for the whole gap, with about 2 kg to spare.** Closing it exactly needs the dissolved share to be
+  about 1.9% rather than the full 2%, which is what "up to 2%" allows. Nothing is left for an unidentified by-product at this
+  precision, and the trace analysis is scaled here by a factor of 34, so this is agreement, not proof.
+- **The two feeds balance only in sum.** The fates need 11 kg less toluene and 13 kg more nitric acid than the gap offers. The
+  toluene side is the weaker number: it rests on one recovered-toluene mass in a single laboratory run, and the oxidant
+  stoichiometry of the cresols is assumed.
+- **Stoichiometry used** (*calculated*): 2 mol HNO₃ per mol of DNT, and 3 per mol of dinitrocresol, two for the nitro groups
+  and one as the oxidant, with nitrous acid as its product (**ASSUMED**; the patent gives no equation).
+- **The dissolved MNT may come back.** The patent says the portion held in the inorganic phase is recoverable by extraction
+  or distillation [3, 8:24–26]. If the acid loop returns it, the yield rises and this residual nearly disappears.
 
 **What closes and what does not:** hydrogenation and distillation close by construction, because losses are taken by
-difference. Only the nitration residual is an independent result, from measured masses.
+difference. Only the nitration gap is an independent result, from measured masses, and the table above is the one place in
+this brief where a by-product is assigned a fate.
 
 ### Acid and water
 
@@ -193,7 +233,10 @@ from [3] and the operating window from [4].
 - **By-products against the recycle tests.** Example 1 gives about 2,040 ppm of DNT and 8,280 ppm of dinitrocresols on MNT.
   The twelve stable runs of [4, Table 1] give 687–2,776 ppm and 6,217–10,247 ppm of oxidation products.
 - **First isomer column.** Its printed streams close for every component within 2 lb/h on a feed of 2,550 lb/h
-  [5, 4:3–25 and first table].
+  [5, 4:3–25 and first table]. The three outlets are the vented vapour, 41 lb/h; the ortho product liquid from the condenser,
+  1,521 lb/h at 97.6% o-MNT; and 988 lb/h of bottoms at 86.1% para, 10.5% meta, 2.5% ortho and 0.9% DNT. *Calculated* from
+  those, the ortho leaving in the vapour is 10 lb/h and the ortho in the product 1,485 lb/h, which is the 97.7% recovery the
+  patent states.
 - **Second isomer column.** Total mass closes, but components do not: ortho is 40.5 lb/h in and 173 out, meta 170 in and
   141 out, para 1,395 in and 1,292 out. The bottoms analysis is stated for the end of the run only [5, 4:73–5:4]. **This is
   why only the stated recoveries are used**, and why the split of the mixed cut between overhead and bottoms is **OPEN**.
@@ -202,16 +245,22 @@ from [3] and the operating window from [4].
 
 Each row repeats the whole balance. Values are kg per 1,000 kg of o-toluidine product.
 
-| Case | Toluene | HNO₃ | Hydrogen | p-Toluidine product | Mixed cut | Residual |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Reference** | **1,595** | **1,084** | **86.1** | **495** | **341** | **84** |
-| Nitration from 50 to 64 °C [3, Example 5] | 1,575 | 1,073 | 84.5 | 466 | 304 | 137 |
-| Nitration from 25 to 52 °C [3, Example 9] | 1,580 | 1,084 | 86.3 | 498 | 302 | 109 |
-| Plant crude split [5], reference yields | 1,513 | 1,028 | 83.6 | 452 | 280 | 80 |
-| Para recovery 70% [5, 5:6–9] | 1,595 | 1,084 | 82.9 | 439 | 415 | 84 |
-| Ortho recovery 90% (**ASSUMED**) | 1,732 | 1,176 | 88.6 | 538 | 482 | 91 |
-| Hydrogenation selectivity 98% (**ASSUMED**) | 1,620 | 1,100 | 87.4 | 495 | 346 | 85 |
-| Purification 95% (**ASSUMED**) | 1,646 | 1,118 | 88.8 | 495 | 352 | 87 |
+| Case | Toluene | HNO₃ | Hydrogen | p-Toluidine product | Mixed cut | Dinitro by-products | Residual | Nitration gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Reference** | **1,595** | **1,084** | **86.1** | **495** | **341** | **23.7** | **60** | **84** |
+| Nitration from 50 to 64 °C [3, Example 5] | 1,575 | 1,073 | 84.5 | 466 | 304 | 26.3 | 111 | 137 |
+| Nitration from 25 to 52 °C [3, Example 9] | 1,580 | 1,084 | 86.3 | 498 | 302 | 13.1 | 96 | 109 |
+| Plant crude split [5], reference yields | 1,513 | 1,028 | 83.6 | 452 | 280 | 22.5 | 58 | 80 |
+| Para recovery 70% [5, 5:6–9] | 1,595 | 1,084 | 82.9 | 439 | 415 | 23.7 | 60 | 84 |
+| Ortho recovery 90% (**ASSUMED**) | 1,732 | 1,176 | 88.6 | 538 | 482 | 25.7 | 65 | 91 |
+| Hydrogenation selectivity 98% (**ASSUMED**) | 1,620 | 1,100 | 87.4 | 495 | 346 | 24.0 | 61 | 85 |
+| Purification 95% (**ASSUMED**) | 1,646 | 1,118 | 88.8 | 495 | 352 | 24.4 | 63 | 87 |
+
+**The last three columns are one quantity split in two.** The nitration gap is all the toluene and nitric acid that does not
+leave as isolated MNT; the dinitro by-products are the identified part of it, now an output stream, and the residual is what
+is left to close against the dissolved MNT and the water. The mixed cut is MNT only in every row. The two nitration cases
+carry the DNT and dinitrocresol ratios of their own example, 109 and 11,763 ppm for Example 5 and 414 and 5,386 ppm for
+Example 9 (*calculated*); the other rows keep those of Example 1.
 
 **Isomer split against temperature,** normalised to 100% MNT (*calculated* from the analyses in [3]):
 
@@ -233,13 +282,14 @@ change between the runs too, so this is not a pure temperature effect.
 | Output | Per 1,000 kg of product | Question it raises |
 | --- | ---: | --- |
 | p-Toluidine, 99.5% | 495 kg | Co-product |
-| Mixed nitrotoluene cut | 341 kg | Source of m-toluidine, feed for DNT, or waste. Outlet **OPEN** |
+| Mixed nitrotoluene cut, MNT isomers | 341 kg | Source of m-toluidine, feed for DNT, or waste. Outlet **OPEN** |
+| DNT and dinitrocresols in the bottoms | 24 kg | Waste, not a product. Taken here as burnt outside the gate |
 | Water from R1 and R2 | 814 kg | Waste, with dissolved nitro compounds and amines |
 
 **No allocation decision is made here.** The options under [the system model](../system-model.md), section 2, are:
 
-1. **Subdivision** for the last steps. Each isomer has its own hydrogenation and purification, so these can be separate
-   datasets with one product each.
+1. **Subdivision** for the last steps. The ortho and the para cut each have their own hydrogenation and purification, so
+   these can be separate datasets with one product each.
 2. **Mass or economic allocation** for nitration and isomer distillation, which are joint. The rule is economic above a price
    ratio of 5 per kg, and mass otherwise. Prices are **OPEN**.
 
@@ -331,7 +381,7 @@ The chemicals registry has toluene, but no toluidine or nitrotoluene.
 1. **Nitration mode of a real plant,** isothermal or adiabatic, with isomer split and acid strength.
 2. **A closed stream table for the para column,** at a base temperature a safety review accepts.
 3. **Outlet of the mixed cut,** and the yield of 3-nitrotoluene from it.
-4. **Hydrogenation at plant scale:** pressure, hydrogen purge, by-products per isomer, and catalyst consumption.
+4. **Hydrogenation at plant scale:** pressure, hydrogen purge, by-products per cut, and catalyst consumption.
 5. **Purification:** yield, and removal of water and toluene from o-toluidine.
 6. **Product specifications** for all three isomers, with limits for the other isomers.
 7. **Wastewater and acid purge:** nitrocresols, amines, sulfuric acid make-up and caustic.
