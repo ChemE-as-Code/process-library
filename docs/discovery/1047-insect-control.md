@@ -268,7 +268,8 @@ limits being set at 6 g/kg in both cases [1].
 minimum of 930 g/kg active with the cis fraction inside the 40–60% band [1], i.e. **930 kg of contained
 cypermethrin per tonne of saleable material**. Both plant balances read here are already drawn per tonne of
 product [2, 3], so their input and output masses can be used directly — but **neither filing states the assay
-of that tonne**, so the reaction extent behind them is not fixed by the sources. Wherever this brief needs the
+of that tonne**, nor that it is sold against this specification, so the reaction extent behind them is not
+fixed by the sources. Wherever this brief needs the
 extent it therefore reports both the functional unit (930 kg contained) and a hypothetical pure-active tonne
 (1,000 kg contained), labels which is which, and leaves the plants' real assay **OPEN**. The patent case is on
 a contained-active basis throughout and says so.
@@ -413,10 +414,15 @@ material [1] — which bounds that manufacturer, not this plant. The two reading
 - **Case P (hypothetical, pure active).** The tonne is 1,000 kg of contained cypermethrin. This is an upper
   bound on the reaction extent, not a reading of either filing.
 - **Case T (the functional unit of this brief).** The tonne is technical material at the declared minimum,
-  **930 kg of contained cypermethrin** [1, clause 2.2]. This is a lower bound.
+  **930 kg of contained cypermethrin** [1, clause 2.2]. This is a lower bound **only for material that meets
+  that specification** — and neither [2] nor [3] states that its tonne is sold to, or tested against, WHO
+  Specification 332/TC, so compliance is **not established here**. Material assaying below 930 g/kg would sit
+  below this column.
 
-**The plant's actual assay is OPEN**, so the true extent lies between the two columns and so does every figure
-derived from it. Nothing below should be quoted without its case.
+**The plant's actual assay is OPEN**, and so is whether either tonne meets the WHO minimum. *Conditional on
+the product meeting that specification*, the true extent lies between the two columns, and so does every figure
+derived from it; without that condition the two columns are a chosen reading span rather than a bracket, and
+the **reaction extent itself stays OPEN**. Nothing below should be quoted without its case.
 
 | Per tonne of product (*calculated*) | Case P — 1,000 kg contained | Case T — 930 kg contained |
 | --- | ---: | ---: |
@@ -715,8 +721,10 @@ charges and yields [15] if one is wanted.
   be split between unreacted feed, hydrolysed acid, the des-cyano ester and tars.
 - **What is the active content of the tonne each filing outputs?** **OPEN.** Neither [2] nor [3] states an
   assay, and the 5-batch mass balances in the WHO specification basis are another manufacturer's material [1].
-  Until it is sourced, the reaction extent, every reagent excess and the peroxide margin are a range, not a
-  number ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
+  Neither filing establishes that its tonne meets the 930 g/kg WHO minimum either, so the 930–1,000 g/kg span
+  used here brackets the assay only **conditional on compliance with that specification**; absent an assay or
+  evidence of compliance, the reaction extent, every reagent excess and the peroxide margin remain **OPEN**
+  rather than a bracketed range ([material balance](#material-balance-per-tonne-of-technical-cypermethrin)).
 - **Where do the unexplained 46 kg/t of hexane leave the reference plant?** **OPEN.** Make-up there is
   **204 kg/t** on the filing's own charge and recovery, and only 158 kg/t of it is named as distillation loss
   [2, PDF p. 36]; the balance equals the uncharacterised residue line exactly, which is suggestive and nothing
