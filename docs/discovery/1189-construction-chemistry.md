@@ -13,6 +13,9 @@ poly(vinyl alcohol) (PVOH) as stabiliser. The resulting dispersion is spray drie
 **One tonne of powder takes about 723 kg of vinyl acetate, 132 kg of ethylene, 98 kg of PVOH and 57 kg of silica.**
 The figures scale up one 30-litre patent batch with a matched drying test [1]. They are not plant data.
 
+**Deployment of this route at industrial scale is unverified.** An EU regulation shows that a mortar producer buys
+redispersible powder [3], but no eligible source names a plant that makes it this way.
+
 **Drying is the largest energy use we could quantify.** About 1.4 t of water is evaporated per tonne. Heating the drying air takes
 about 8 GJ, with the air temperatures as the main uncertainty.
 
@@ -78,14 +81,15 @@ vinyl acetate, while this copolymer has about 85 %.
 
 | Evidence | What it shows | What it does not show |
 | --- | --- | --- |
-| WACKER, Ulsan, South Korea, news of September 2019 [3] | A spray dryer for dispersible polymer powders on stream, 80,000 t/a. The vinyl acetate–ethylene dispersion is made at the same site and is named as the feedstock. A second dryer of that size is at Burghausen, Germany | Recipe, output, energy, losses |
+| Regulation (EU) 2020/1336, recital 643 [3] | Saint-Gobain buys PVOH-based redispersible powder for its gypsum and mortar production, so the product type is traded | Which polymer it is, who makes it, where, how, or how much |
 | US 8,039,563 [2] | Batches with 284 kg of vinyl acetate, dried and tested in tile adhesive [2, 7:37–59; 9:17–26] | PVOH solution strength, so the batch cannot be balanced |
 | US 3,883,489 [1] | Full charges, solids check and drying gas temperatures | Production scale. Drying ran for over a week in a 1.6 m tower [1, 4:41–45; 4:63–65] |
 
-**Deployment: the product and the route class are shown at industrial scale at two named sites. The exact recipe used here
-is not.**
+**Deployment: unverified.** Commercial use of redispersible powder in mortar is shown [3]. Industrial production by
+vinyl acetate–ethylene emulsion polymerisation and spray drying is not: the evidence for the route is two patents, and no
+plant, capacity or operating status is claimed here.
 
-Newer practice differs. In [2] the reaction runs up to 120 °C and 55 bar, which shortens it, and the copolymer has 8 %
+The newer patent differs. In [2] the reaction runs up to 120 °C and 55 bar, which shortens it, and the copolymer has 8 %
 ethylene [2, 7:46–59]. The powder gets 8 % extra PVOH before drying and 10 % calcium magnesium carbonate after it
 [2, 8:26–35]. The older patent is the reference only because its batch can be balanced.
 
@@ -177,6 +181,40 @@ Initiator mass is counted as staying in the powder.
 
 **Dispersion before dilution:** 1,894.4 kg at 49.8 % solids. **Dryer feed:** 2,358.5 kg at 40 % solids.
 
+### Dry copolymer only
+
+This balance counts only monomer that became polymer. Unreacted vinyl acetate and released ethylene are taken off first.
+PVOH, silica, salts, surfactant, initiator and water are left out.
+
+| Monomer, kg per t of powder | Purchased | Not polymerised | Polymerised |
+| --- | ---: | ---: | ---: |
+| Vinyl acetate | 722.98 | 9.47 (dryer exhaust) | 713.50 |
+| Ethylene | 131.98 | 6.07 (released) | 125.91 |
+| **Total** | **854.96** | **15.54** | **839.42** |
+
+| Dry copolymer | kg per t of powder |
+| --- | ---: |
+| **In:** monomer polymerised | **839.42** |
+| Out: in powder sold | 831.02 |
+| Out: in powder lost to waste (1 %) | 8.39 |
+| **Out, total** | **839.42** |
+| **Residual, in − out** | **0.00** |
+
+Lines may differ by 0.01 from rounding. This residual is zero **by construction**, because the copolymer is defined as the monomer that reacted.
+
+**Check against the patent's solids content.** Copolymer can also be found from the stated 50 % solids [1, 4:24], without
+the monomer charge: 50 % of 20,019.4 g of dispersion, less 1,040 g of PVOH and 58.8 g of salts and surfactant.
+
+| Dry copolymer in the batch | g | kg per t of powder |
+| --- | ---: | ---: |
+| In: monomer polymerised | 8,870.5 | 839.42 |
+| Out: from 50 % solids | 8,910.9 | 843.24 |
+| **Residual, in − out** | **−40.4** | **−3.82 (−0.5 %)** |
+
+If "50 %" is a rounded value between 49.5 and 50.5 % (**ASSUMED**), the residual lies between +59.7 and −140.5 g, or +0.7 to −1.6 %.
+Zero is inside that range, so the recipe and the solids content agree. The dispersion mass includes the calculated ethylene, so the
+check is not fully independent. It does not measure losses in a plant.
+
 ### What the losses could change
 
 - **Vinyl acetate.** 9.5 kg is an upper case, because the source only says "below" 0.5 %. At 0.05 % (**ASSUMED**) it would be about
@@ -248,7 +286,7 @@ Whether that needs treatment depends on the permit and is **OPEN**.
 
 | Entry | Would supply | Would not supply |
 | --- | --- | --- |
-| `vinyl-acetate-1` | The main monomer. An 80,000 t/a powder plant would need about 58,000 t/a, or 29 % of its 200,000 t/a (*calculated*) | Inhibitor content and storage limits |
+| `vinyl-acetate-1` | The main monomer. Each 10,000 t of powder needs about 7,230 t, or 3.6 % of its 200,000 t/a (*calculated*) | Inhibitor content and storage limits |
 | `ethylene-1` | Ethylene | Compression to reactor pressure |
 | `polyvinyl-alcohol-1` | A stand-in for the upstream burden | **The right grade.** It makes 98.5 % hydrolysed PVOH. This recipe needs about 88 % |
 | [Fumed silica brief](1097-nanostructured-materials.md) | Route for the anti-caking agent | A dataset. The brief's 150 m²/g product also differs from the 230 m²/g used here [1, 5:4–6] |
@@ -272,10 +310,11 @@ The patent's use of nitrogen as drying gas [1, 4:48–49] is not evidence that a
 5. Rinse water, reactor deposits, off-spec powder. The 1 % loss has no source.
 6. A library source of 88 % hydrolysed PVOH. Partial hydrolysis would be a variant of `polyvinyl-alcohol-1`.
 7. World production. No open figure was found, so the coverage entry gives none.
+8. Deployment: an eligible source that names an operating plant, its route and its capacity.
 
 ## Priority recommendation
 
-**Keep P3.** The route is industrial, and it links two library monomers to a construction product. One patent supports the material
+**Keep P3.** Deployment of the route is unverified, but the product type is traded and it links two library monomers to a construction product. One patent supports the material
 balance well enough for a concept model. Raise the priority if a producer shares dryer data, because drying is the largest energy use found here.
 
 ## Source register
@@ -286,7 +325,7 @@ Read on 2026-12-30. A text search of the four patents found no copyright notice.
 | --- | --- | --- | --- |
 | 1 | Matschke, K., Rauterkus, K. J., Seip, D. and Zimmermann, W., [US 3,883,489](https://patents.google.com/patent/US3883489A/en), Process for the preparation of a dispersible vinyl acetate/ethylene polymer powder, Hoechst, 13 May 1975, Example I | Recipe, solids check, drying | US patent; facts restated |
 | 2 | Weitzel, H.-P., [US 8,039,563 B2](https://patents.google.com/patent/US8039563B2/en), Process for preparing lattices stabilized by polyvinyl alcohol, Wacker Chemie, 18 October 2011, Dispersion D1 and powders P1–P7 | Newer practice, drying air | US patent; facts restated |
-| 3 | [New WACKER Production Plant for Dispersible Polymer Powders Goes on Stream in South Korea](https://www.chemeurope.com/en/news/1162627/new-wacker-production-plant-for-dispersible-polymer-powders-goes-on-stream-in-south-korea.html), chemeurope.com, 4 September 2019 | Deployment and scale only | All rights reserved; no value in the balance |
+| 3 | European Commission, [Implementing Regulation (EU) 2020/1336](https://eur-lex.europa.eu/eli/reg_impl/2020/1336/oj) of 25 September 2020 imposing definitive anti-dumping duties on imports of certain polyvinyl alcohols originating in the People's Republic of China, OJ L 315, recital 643 | Commercial use of redispersible powder only | EU law, reuse with acknowledgement under Decision 2011/833/EU |
 | 4 | Schulze, J. et al., [US 4,859,751](https://patents.google.com/patent/US4859751A/en), Process for emulsion polymerization, Wacker-Chemie, 22 August 1989, Comparative Example G (its monomer feed also holds vinyl chloride) | Degassing step | US patent; facts restated |
 | 5 | Bell, I. H. et al., [CoolProp 8.2.0](https://github.com/CoolProp/CoolProp), `PropsSI`: water by its IAPWS-95 equation, ethylene by its reference equation of state (underlying works not read here) | Water enthalpies, ethylene density | MIT |
 | 6 | Roberts, D. E., [Heats of polymerization. A summary of published values and their relation to structure](https://nvlpubs.nist.gov/nistpubs/jres/44/jresv44n3p221_A1b.pdf), J. Res. Natl. Bur. Stand. 44 (1950) 221–232, Table 1, pp. 222–223 | Reaction heat | US government work |
@@ -295,4 +334,4 @@ Read on 2026-12-30. A text search of the four patents found no copyright notice.
 | 9 | Weitzel, H.-P., Ball, P. and Figge, R., [US 6,127,483](https://patents.google.com/patent/US6127483A/en), Redispersible, dispersion-powder composition, Wacker-Chemie, 3 October 2000 | Range of inlet temperatures | US patent; facts restated |
 
 **Not accessed:** the [Ullmann chapter "Construction Chemistry"](https://doi.org/10.1002/14356007) named in the issue. Only its title was used.
-**Set aside:** producers' datasheets, for which no reuse terms were found.
+**Set aside:** producers' datasheets, for which no reuse terms were found, and commercial news reports about plants, which are not eligible sources here. No values from either are used.
