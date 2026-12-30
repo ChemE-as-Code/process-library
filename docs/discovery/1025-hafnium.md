@@ -5,7 +5,7 @@
 
 **Unreviewed discovery brief.** No process ID is reserved. Calculation maturity is not assessed.
 
-**Recommendation: do not open a separate hafnium process.** Hafnium is only made where zirconium is purified for nuclear use. Model it as the minor product of one zirconium plant, shared by [#792](792-hafnium.md) and [#1270](https://github.com/ChemE-as-Code/process-library/issues/1270). The world makes about 70 t a year, no library process uses it, and no open source gives the plant's energy use.
+**Recommendation: do not open a separate hafnium process.** Hafnium is only made where zirconium is purified for nuclear use. Model it as the minor product of one zirconium plant, shared by [#792](792-hafnium.md) and [#1270](https://github.com/ChemE-as-Code/process-library/issues/1270). World output was estimated at about 70 t in 2016; current production is **OPEN**. No library process uses hafnium, and no open source gives the plant's energy use.
 
 The [#792 brief](792-hafnium.md) already holds a mass balance for the solvent extraction route. This page adds what #1025 asks for: which product, which plants use which separation, and at what scale. It does not repeat that balance.
 
@@ -13,13 +13,34 @@ The [#792 brief](792-hafnium.md) already holds a mass balance for the solvent ex
 
 ## Product
 
-**Reference product: magnesium-reduced hafnium sponge with about 1.5% Zr.** The functional unit is **1 kg of sponge** at the plant gate. The grade is the one chosen in [#792](792-hafnium.md), which cites a US handbook for it.
+**Reference product: magnesium-reduced hafnium sponge, medium grade.** The functional unit is **1 kg of sponge** at the plant gate, counting all its metal as hafnium, as [#792](792-hafnium.md) does.
 
-**Zirconium limit.** A patent for the French process asks for less than 4.5% Zr in hafnium used as a reactor neutron absorber [4, col. 1]. The reference sponge meets that. The limit in today's purchasing standards is **OPEN**: ASTM B776 covers nuclear and commercial strip, but we did not read it.
+| Property of the reference sponge | Value | Basis |
+| --- | --- | --- |
+| Hafnium plus zirconium | 99.5% or better | ATI data sheet, 2012 [12] |
+| Zirconium | Below 1.5% | Same sheet, medium grade [12] |
+| Hafnium alone | About 98.0% or better | *Calculated*: 99.5% less 1.5% Zr. The sheet gives hafnium only as the balance |
+| Oxygen | 1,000 ppm | Same sheet, nominal [12] |
+| Guaranteed limits for hafnium, zirconium and oxygen | **OPEN** | The sheet says its data are typical and not specification limits |
+| Whether this grade is sold today | **OPEN** | ATI's current product page lists only Zr below 4.5% [13] |
+
+An older analysis agrees: a US handbook of about 1960 reports 1.5% Zr and 1,000–1,200 ppm oxygen for one producer's typical sponge [14, p. 101]. It gives no hafnium assay, and it is an analysis, not a specification.
+
+**The reactor-use threshold is a different number.** It does not define the reference sponge.
+
+| Zr limit | What it is |
+| --- | --- |
+| Below 1.5% | Grade limit of the **reference sponge** [12] |
+| Below 4.5% | **Historical reactor-use threshold**: what a 1977 patent asks of hafnium used as a neutron absorber [4, col. 1]. ATI's 2012 sheet uses the same figure for its separate "reactor grade" sponge [12] |
+| **OPEN** | Limit in current nuclear purchasing standards. ASTM B776 covers nuclear and commercial strip, but we did not read it |
+
+Sponge below 1.5% Zr is also below the historical threshold. That does not qualify it for a reactor today.
 
 | Variant | Grade found | Gate | Status here |
 | --- | --- | --- | --- |
-| **Sponge** | About 1.5% Zr (#792) | After magnesium reduction and vacuum distillation | **Reference** |
+| **Sponge, medium grade** | Hf + Zr 99.5% or better, Zr below 1.5% [12] | After magnesium reduction and vacuum distillation | **Reference** |
+| Sponge, low-zirconium grade | Zr below 0.5% [12] | Same | Variant |
+| Sponge, reactor grade | Zr below 4.5% [12] | Same | Variant |
 | Electrolytic crystals | Purity **OPEN** | After electrolysis of HfCl₄ [2, p. 14] | Variant, French route |
 | Crystal bar (Van Arkel) | Low Zr, wanted for superalloys [3, p. 255]; limit **OPEN** | After iodide refining | Variant, further refining |
 | Hafnium oxide, fine | 99.9% as (Hf + Zr)O₂, Zr below 0.5% [7] | After calcining | Variant, earlier gate |
@@ -66,7 +87,7 @@ The three Jarrie hafnium permits must not be added up. Van Arkel refining may st
 | US imports of unwrought hafnium | 72 t | 2025, estimate | [1, p. 1] |
 | World output, official | Not available | 2025 | [1, p. 2] |
 
-**The world figure is old and soft.** The EU factsheet takes it from a company presentation for one year and reuses it as a five-year average. US imports in 2025 alone match it. China and Germany now lead exports of unwrought hafnium [1, p. 2], so the 3% share for China is probably out of date. Current Chinese capacity is **OPEN**.
+**The world figure is an estimate for 2016, not current production.** The EU factsheet takes it from a company presentation for one year and reuses it as a five-year average. US imports of unwrought hafnium in 2025 alone match it. China and Germany now lead exports of unwrought hafnium [1, p. 2], so the 3% share for China is probably out of date. Current Chinese capacity is **OPEN**.
 
 As a check, 35 t is 88% of the 40 t/a permit for electrolytic hafnium at Jarrie (*Calculated*). The two sources fit together.
 
@@ -166,7 +187,7 @@ SiCl₄ and MgCl₂ are further co-products. #792 calculates the mass and econom
 
 | Reason | Finding |
 | --- | --- |
-| Volume | About 70 t a year worldwide, against about 1 million t of zirconium minerals [1, p. 2] |
+| Volume | About 70 t worldwide in 2016, an estimate [3, p. 264]; current production is **OPEN**. Zirconium minerals: about 1 million t in 2025 [1, p. 2] |
 | Consumers in the library | None |
 | Data | Feed and chlorine can be estimated. Energy, solvent losses and effluents cannot |
 | Overlap | #792 covers the same product, and the joint section belongs to #1270 |
@@ -183,7 +204,8 @@ Proposed next step, for a person to decide: close #1025 in favour of #792, and d
 | Solvent make-up and column yield at Jarrie | Needed to compare the two routes |
 | Cell voltage and current efficiency for HfCl₄ electrolysis | Needed for the power demand of the French route |
 | How the zirconia fed at Jarrie is made | Silica is removed before the gate, so its burden is upstream |
-| Zr limits in current nuclear and superalloy specifications | The reference grade rests on an old handbook |
+| Guaranteed Hf, Zr and oxygen limits for sponge, and whether the medium grade is still sold | The reference grade rests on typical values from 2012 |
+| Zr limits in current nuclear and superalloy specifications | The 4.5% reactor-use figure is historical |
 | Radium, uranium and thorium in residues | #792 found activity in chlorinator residue; amounts per kg are missing |
 
 <details>
@@ -233,7 +255,10 @@ Read on 2026-12-30. Facts are restated in our own words; no table, figure or tex
 | 9 | [US 4,874,475](https://patents.google.com/patent/US4874475A/en) (1989), Westinghouse, lithium chloride solvent | Columns 4–5, background | US patent text; facts only |
 | 10 | World Nuclear News (2021), [zirconium sponge line at Glazov](https://world-nuclear-news.org/articles/russia-opens-new-zirconium-sponge-line-for-nuclear) | Hafnium content of the ZrCl₄ | Copyright World Nuclear Association. Facts only |
 | 11 | C-MET Hyderabad, [hafnium sponge plant](https://cmet.gov.in/hdsp022-0), undated | Capacity and steps | Reuse terms not checked. Facts only |
+| 12 | ATI (2012), [Hafnium Sponge](https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/hafnium/ati_hafnium_sponge_tds_en_v1.pdf) | Grades by Zr content, Hf + Zr purity, oxygen | All rights reserved. Facts only |
+| 13 | ATI, [Hafnium Sponge product page](https://www.atimaterials.com/Products/hafnium-sponge), undated | Zr limit | All rights reserved. One fact only |
+| 14 | Thomas and Hayes (eds.), *The Metallurgy of Hafnium*, US Atomic Energy Commission, about 1960; [scan](https://archive.org/details/the-metallurgy-of-hafnium) | Page 101 | US government publication; chapter authors worked for companies. Facts only |
 
-The MIBK column of the inventory comes from the [#792 brief](792-hafnium.md) and its sources. We did not read those sources again, except [1], [2] and [6], which both briefs use.
+The MIBK column of the inventory comes from the [#792 brief](792-hafnium.md) and its sources. We did not read those sources again, except [1], [2], [6] and page 101 of [14], which both briefs use.
 
 **Encyclopedia articles.** [Ullmann, Hafnium and Hafnium Compounds](https://doi.org/10.1002/14356007.a12_559.pub2) and [Kirk-Othmer, Hafnium and Hafnium Compounds](https://doi.org/10.1002/0471238961.0801061414090512.a01.pub3) were **not read** for this brief. The scope note on Ullmann in the issue was read. No text, table, figure or value comes from either. No licensed database was used.
