@@ -181,7 +181,7 @@ because the average includes polyol, which this recipe does not have.
 
 - **Closest comparison:** plants that blend and drum the polyol side of spray foam use 62 kWh of electricity and 71.4 MJ of natural gas per
   tonne of blend (7, Table 3-3). They run no prepolymer reaction and disperse no pigment that the report names. Do not copy it into a model.
-- **Heat of reaction:** the prepolymer step forms 233 mol of urethane per tonne of product (*calculated*: 232.5 kg × 56 / 56.106).
+- **Heat of reaction:** the prepolymer step forms 232 mol of urethane per tonne of product (*calculated*: 232.5 kg × 56 / 56.106).
   The heat per mole and the cooling duty are **OPEN**.
 
 ## Hazards
@@ -192,13 +192,15 @@ because the average includes polyol, which this recipe does not have.
 | MDI in workplace air | US ceiling limit 0.02 ppm, or 0.2 mg/m³ (9) | Vent flow and concentration |
 | Free MDI in the A side | At least 42 wt% (*calculated*, below). EU rules require user training and a label statement when diisocyanates reach 0.1 wt% (10, entry 74, para. 1–2) | Measured content |
 | Diethyltoluenediamine | The 2,4-diamine isomer is classified as harmful by mouth and skin (H302, H312), eye irritant (H319), possible organ damage on repeated exposure (H373) and very toxic to aquatic life (H400, H410) (11) | The commercial isomer mixture; spill and wash-water handling |
-| Water in the A side | Releases CO₂, which can raise the pressure in a closed drum or vessel | Relief sizing |
+| Water in the A side | Isocyanate groups react with water and release CO₂ (13, section 1). For polymeric MDI, a dangerous pressure can build up in a sealed container (14, *Air & Water Reactions*) | That warning is **ASSUMED** to hold for this prepolymer. Reaction rate, pressure reached and relief sizing |
 | Polyether amines, silane, titanium dioxide dust | | Not assessed |
 
 - **Free MDI.** 46.4 mmol of hydroxyl groups can tie up at most 46.4 mmol of the 213.8 mmol of MDI. The remaining 167.4 mmol is 41.9 g per
   100 g of A. This assumes no other reaction uses MDI. So this product cannot come below 0.1 wt%, and the training and label route applies.
 - **Water.** Every 0.1 wt% of water in the diol releases 0.57 kg of CO₂ per tonne of product and lowers the NCO content by 0.22 points
-  (*calculated*: one water uses two NCO groups).
+  (*calculated*, if all of it reacts). One water uses two NCO groups: the first gives an amine and one CO₂, and the amine then takes up a
+  second NCO to form a urea (13, section 1). The same paper feeds water and a diisocyanate at 1:1 by mole (13, section 2.3). Side reactions
+  of the urea can use more NCO (13, Scheme 2) and are left out.
 
 ## Links to the library
 
@@ -260,4 +262,6 @@ is implied. The producers' documents (4–7) carry no open licence that we found
 | 10 | [Commission Regulation (EU) 2020/1149](https://eur-lex.europa.eu/eli/reg/2020/1149/oj), REACH Annex XVII entry 74, read in the [legislation.gov.uk copy](https://www.legislation.gov.uk/eur/2020/1149/annex). Later changes not checked | 0.1 wt% limit | EU law, reuse with acknowledgement |
 | 11 | As source 8, entry for 2,4-diamino-3,5-diethyltoluene, read through [PubChem, CID 74980](https://pubchem.ncbi.nlm.nih.gov/compound/74980#section=GHS-Classification) | Extender classification | EU law, reuse with acknowledgement |
 | 12 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) 1.5.2, `elements.periodic_table` | Atomic masses | MIT |
+| 13 | T. Stern, [*Chemical Structure and Side Reactions in Polyurea Synthesized via the Water–Diisocyanate Synthesis Pathway*](https://doi.org/10.3390/polym15173524), Polymers 15 (2023) 3524. Sections 1 and 2.3, Scheme 2. **Made with HDI, not MDI** | Water reaction, CO₂ and NCO used per water | CC BY 4.0 |
+| 14 | NOAA, [CAMEO Chemicals, polymeric diphenylmethane diisocyanate](https://cameochemicals.noaa.gov/chemical/8999), section *Air & Water Reactions* | Pressure hazard in a sealed container | US federal database, free to read. Facts only |
 | — | *Polyureas* in [Ullmann](https://doi.org/10.1002/14356007) and [Kirk-Othmer](https://doi.org/10.1002/0471238961) | **Not read.** Titles from the issue only, no values used | Licensed |
