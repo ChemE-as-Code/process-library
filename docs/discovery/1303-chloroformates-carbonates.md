@@ -16,6 +16,12 @@ ethylene oxide supply to the purchased carbonate in #894. Diethyl carbonate
 lacks that direct connection, and diphenyl carbonate would need a different
 polymer route from the interfacial phosgenation in `polycarbonate-1`.
 
+The Tier-0 dataset `ethylene-carbonate-ethylene-oxide-co2` in
+`lci/open/chemicals-organics-b3.yaml` already covers this product and route
+using stoichiometric inputs and **ASSUMED** selectivity of 1.0. This brief
+adds a merchant grade target, a comparison with reported reactor flows
+and a proposed purification and waste treatment boundary.
+
 Both encyclopedia chapters remain **unread**. [Kirk-Othmer](https://doi.org/10.1002/0471238961)
 lists the topic *Chloroformates and Carbonates* (chapter DOI, edition and sections
 OPEN). [Ullmann, Chloroformic Esters, pub3](https://doi.org/10.1002/14356007.a06_559.pub3)
@@ -25,8 +31,9 @@ is a lead for the ester family. Neither supplies design data here.
 
 - **Selected, direct carbonation.** Ethylene oxide (EO) reacts with carbon
   dioxide without a stoichiometric salt or acid stream.
-  [US 2025/0361220 A1, Example 1, final operating results](https://patents.justia.com/patent/20250361220)
-  reports continuous operation for 180 days, with 8,930 kg/h EC at the third
+  [US 2025/0361220 A1, Example 1, ¶¶ 0112 and 0119](https://patents.justia.com/patent/20250361220)
+  reports continuous operation for 180 days. Paragraph 0112 gives feeds of
+  4,780 kg/h EO and 4,920 kg/h CO₂. Paragraph 0119 reports 8,930 kg/h EC at the third
   reactor outlet and 99.3% EO conversion to EC there. This is patent-reported
   reactor scale. The supplier's manufacturing route and isolated output are OPEN.
 - **Glycol phosgenation.** Ethylene glycol + COCl₂ → EC + 2 HCl
@@ -45,8 +52,16 @@ purchased CO₂ and catalyst makeup. Include continuous carbonation, gas
 separation and recycle, vacuum purification, product testing and storage.
 Dispatch on-spec EC to merchant customers or the methanolysis step in #894.
 Exclude upstream feed production and downstream conversion.
-`ethylene-glycol-1` hydrates EO directly and competes for feed. Neither it
-nor `polycarbonate-1` consumes EC as currently configured.
+
+The integrated `ethylene-glycol-1` plant makes EO from ethylene and hydrates
+it directly. Its design rejects purchased EO, so it does not compete for
+purchased EO. Neither it nor `polycarbonate-1` currently consumes EC.
+
+The `omega` variant in `coverage.yaml` is a deployment lead for EC as an
+intermediate in monoethylene glycol (MEG) production.
+`processes/ethylene-glycol-1/DESIGN.md` (D-001, citing BREF §7.2.1.2.2)
+identifies Shell OMEGA and similar routes in use outside the EU.
+Deployment for isolated merchant-grade EC remains OPEN.
 
 No saleable co-product credited. Return recovered reactants internally.
 Send the CO₂-rich purge and storage vents containing possible EO to treatment.
@@ -56,24 +71,32 @@ consumables remain OPEN.
 
 ## Screening balance
 
-Basis **1,000 kg contained EC** at dispatch (chosen basis). GC purity is
-not a mass fraction. Gross shipment mass is OPEN. For C₂H₄O + CO₂ → C₃H₄O₃,
-use **ASSUMED** rounded atomic masses C = 12, H = 1 and O = 16 kg/kmol.
-Calculated molar masses are 44 + 44 = 88 kg/kmol.
+Basis **1,000 kg contained EC at the third reactor outlet** in Example 1.
+GC purity is not a mass fraction. Purification recovery and gross shipment
+mass remain OPEN. For C₂H₄O + CO₂ → C₃H₄O₃, use molar masses of 44.053,
+44.009 and 88.062 kg/kmol respectively from the Tier-0 dataset above.
 
-Interpret the Example 1 outlet conversion to EC above as a molar yield on
-EO charged. **ASSUMED** complete EC recovery, no net CO₂ loss and all EO
-outside that yield leaving as unrecovered EO for treatment. This bounds the
-EO loss case without assigning an unmeasured side-product distribution.
+The apparent molar yield on EO fed is (8,930 / 88.062) / (4,780 / 44.053)
+= **93.5%**, about 5.8 percentage points below the reported 99.3% conversion
+to EC. The reported flows do not support using 99.3% as yield on EO fed.
 
-- Calculated EO incorporated and CO₂ purchased each equal 1,000 × 44 / 88 = 500 kg.
-- Calculated purchased EO = 500 / 0.993 = 503.52 kg. EO to treatment = 503.52 − 500 = 3.52 kg.
-- Calculated closure on reaction streams is 503.52 + 500 = 1,000 + 3.52 = **1,003.52 kg** each way, **0 kg** difference. Catalyst, cleaning and vent treatment balances remain OPEN.
+| Reactant | Reported feed scaled by 1,000 / 8,930 (kg) | Incorporated in EC by stoichiometry (kg) | Unaccounted (kg equivalents) |
+| --- | ---: | ---: | ---: |
+| EO | 535.27 | 500.25 | 35.02 |
+| CO₂ | 550.95 | 499.75 | 51.20 |
+
+At displayed precision, 535.27 + 550.95 = 1,000 + 35.02 + 51.20 =
+**1,086.22 kg**. Closure is by difference only. The residuals are unaccounted
+feed equivalents, not measured losses or treatment loads. Allocation to
+unreacted material, recycle, purge and side products remains OPEN.
+Catalyst, cleaning and vent treatment balances also remain OPEN.
 
 ## Before opening a process folder
 
 Confirm a producer and operating site linking this route to merchant grade.
-Resolve the patent yield denominator, EO recycle and side products, catalyst
-losses, purification recovery and energy demand. Obtain a full release assay,
+Reconcile the patent conversion with the flow-based yield by checking the
+conversion denominator, fresh versus recycled feeds and outlet analyses.
+Quantify both reactant recycles, purge flows, side products, catalyst losses,
+purification recovery and energy demand. Obtain a full release assay,
 vent and waste analyses and a reviewed EO containment and relief basis.
 **Keep P3** until isolated yield and treatment loads support a plant balance.
