@@ -16,6 +16,12 @@ it in a structural class already sampled here. The distinction matters
 for purchasing because this synthesis introduces both reactive arms via
 para-ester.
 
+Briefs [1192](1192-diazo-compounds.md), [1498](1498-h-acid.md) and
+[1662](1662-nitro-nitroso-dyes.md) identify
+[#1332](https://github.com/ChemE-as-Code/process-library/issues/1332)
+as the reactive dyes issue. This selection overlaps its scope. Agree
+ownership of Reactive Black 5 in #1332 before opening a child issue.
+
 The following checks cover manufacture, excluding downstream colour removal.
 
 | Briefs checked in this directory | Scope already represented |
@@ -48,7 +54,7 @@ and downstream waste treatment.
 
 | Operation | Purchased or supplied at boundary | Outlets and disposition |
 |---|---|---|
-| Slurry and reaction [3] | Sulfatoethylsulfonyl aniline (para-ester) and H acid (4-amino-5-hydroxy-2,7-naphthalenedisulfonic acid). No direct producer found for either. Water and ice supplied on site. | Coupled liquor stays inside. Any vent or scrubber discharge is **OPEN**. |
+| Slurry and reaction [3] | Sulfatoethylsulfonyl aniline (para-ester) and H acid (4-amino-5-hydroxy-2,7-naphthalenedisulfonic acid). The [H acid brief](1498-h-acid.md) proposes `h-acid-1` as a candidate only. Neither feed has a committed producer. Water and ice supplied on site. | Coupled liquor stays inside. Any vent or scrubber discharge is **OPEN**. |
 | Diazotization and pH control | Sodium nitrite (`sodium-nitrite-1`), hydrochloric acid (`hydrogen-chloride-1`, dilute from 33% to 30%), **ASSUMED** caustic (`chlor-alkali-1`). These are potential library links only. | Dissolved salts follow the liquor. No separate salt recovery or co-product credit. |
 | Clarification and drying [3] | Filter medium and drying utilities, quantities **OPEN** | Wet insoluble cake to disposal, evaporated water to exhaust, entrained solids **OPEN**. Filtrate feeds dryer, so no bulk mother liquor purge. |
 | Blending and cleaning | Sodium sulfate and wash water | Saleable powder including retained salt. Coloured saline wash effluent to treatment, quantity **OPEN**. |
@@ -60,34 +66,59 @@ and 13.36, H acid 16.37, 30 wt% HCl solution 6.39 and nitrite additions
 of 3.63 and 3.28 on a solute basis, each delivered at 30 wt%.
 Feed purities and H acid counterion are **OPEN**.
 
-**ASSUMED** crude powder assay is 80 wt% for screening, with lossless
-blending. All quantities below are *calculated* kg per functional unit
-unless marked **OPEN**. Required crude is 500 / 0.80 = 625 kg, giving
-a multiplier of 625 / 61.1 kg per example gram. For measured assay
-fraction a, replace 625 with 500 / a. Below 50% the target cannot be
-met by dilution.
+**Stoichiometry and theoretical yield.** Two diazotizations consume two
+mol each of para-ester and sodium nitrite. Both diazonium groups couple
+to one mol of H acid to form one mol of dye. For pure anhydrous feeds,
+the upper bound in mol is the smallest of the following quantities.
+
+- Para-ester gives (28.13 / 281.3) / 2 = 0.0500 mol.
+- Sodium nitrite gives (6.91 / 69.0) / 2 = 0.0501 mol.
+- H acid gives 16.37 / 319.3 = 0.0513 mol as free acid or
+  16.37 / 341.3 = 0.0480 mol as monosodium salt.
+
+At 991.8 g/mol of tetrasodium dye, the free acid case is limited by
+para-ester to 49.59 g or 81.2 wt% of the 61.1 g powder. The monosodium
+salt limits dye to 47.57 g or 77.9 wt%. An 80 wt% assay would require
+48.88 g, a 98.6% yield with free acid and impossible with monosodium salt.
+
+**Screening basis.** Use the lower ceiling and an **ASSUMED** 90% isolated
+yield to allow for reaction and recovery losses. This gives 42.81 g dye
+and a crude assay of 70.07 wt%. With lossless blending (**ASSUMED**),
+500 kg dye requires 713.56 kg crude. Multiply each example gram by
+500 / (0.90 × 16.37 / 341.3 × 991.8) = 11.6786 kg/g.
+Figures below are calculated before rounding unless marked **OPEN**.
 
 | Batch stream | kg/t | Accounting |
 |---|---:|---|
-| Para-ester | 287.75 | Both additions |
-| H acid | 167.45 | As charged |
-| Hydrochloric acid solution | 65.36 | Includes 19.61 HCl |
-| Nitrite solution | 235.61 | Includes 70.68 sodium nitrite |
+| Para-ester | 328.52 | Both additions |
+| H acid | 191.18 | As charged |
+| Hydrochloric acid solution | 74.63 | Includes 22.39 HCl |
+| Nitrite solution | 269.00 | Includes 80.70 sodium nitrite |
 | Additional water, ice and pH reagent solution | W | **OPEN**, total mass |
-| Sodium sulfate | 375.00 | Added after drying |
-| Finished powder | 1,000.00 | 500 dye + 125 other crude solids + 375 diluent |
-| Combined cake, exhaust and other batch losses | 131.17 + W | By difference, split **OPEN** |
+| Sodium sulfate | 286.44 | Added after drying |
+| Finished powder | 1,000.00 | 500 dye + 213.56 other crude solids + 286.44 diluent |
+| Combined cake, exhaust and other batch losses | 149.76 + W | By difference, split **OPEN** |
+
+**Assay sensitivity.** At fixed batch charges and powder recovery, each
+reaction feed scales with 500 / (61.1 × a) for crude dye mass fraction a.
+Below 50 wt% the target cannot be met by dilution.
+
+| Assumed assay | Crude kg/t | Para-ester kg/t | H acid kg/t | 30% HCl solution kg/t | 30% nitrite solution kg/t |
+|---|---:|---:|---:|---:|---:|
+| 65 wt% | 769.23 | 354.15 | 206.09 | 80.45 | 289.98 |
+| 75 wt% | 666.67 | 306.93 | 178.61 | 69.72 | 251.32 |
 
 **Salt load.** With all charged HCl chloride retained as sodium chloride
-(**ASSUMED**), 19.61 × 58.44 / 36.46 = 31.43 kg NaCl equivalent
-(using rounded formula masses in kg/kmol). This sits inside the 125 kg
-non-active fraction. Including sulfate gives 406.43 kg/t identified
-formulation salts. The remaining 93.57 kg/t is uncharacterised.
+(**ASSUMED**), 74.63 × 0.30 × 58.44 / 36.46 gives 35.88 kg NaCl equivalent
+(using rounded formula masses in kg/kmol). This sits inside the 213.56 kg
+non-active fraction. Including sulfate gives 322.32 kg/t identified
+formulation salts. The remaining 177.68 kg/t is uncharacterised.
 Salt to wastewater is **OPEN** and requires cake moisture, chloride
 partition and wash analyses.
 
-**Closure.** Inputs 756.17 + W + 375 equal outputs 1,000 + 131.17 + W
-to displayed precision, excluding separate cleaning and utility circuits.
+**Closure.** Inputs 863.32 + W + 286.44 equal outputs 1,000 + 149.76 + W
+using unrounded feed totals (displayed feeds sum to 863.33 kg/t) and
+excluding separate cleaning and utility circuits.
 This checks bookkeeping only. The residual includes water from the two
 solutions and cannot establish measured evaporation or chemical yield.
 Obtain a full charge sheet, powder assay and weighed waste streams before
