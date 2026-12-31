@@ -123,6 +123,35 @@ flows:
   nox: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
   nh3: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
 
+# The characterisation method of the energy resources (ADR 0074): scripts/lci_flows.py load_energy_method turns it
+# into a method of the open build, beside the files of lci/methods/ (whose format holds emissions to air per kg
+# only). A flow of `flows` with `mj` stands in exactly one group. The factor is MJ per unit of the FEDEFL flow: 1
+# where FEDEFL counts in MJ, else the value of `mj_per_fedefl_unit`; with the crosswalk's factor it must give
+# `mj` back, or the build fails. A changed factor, group or convention changes `version`.
+cumulative_energy_demand:
+  id: cumulative-energy-demand
+  version: 1.0.0
+  title: Cumulative energy demand 1.0 (net calorific value), by resource group
+  name: [ChemE-as-Code, CED 1.0, cumulative energy demand]  # the group is the last part
+  unit: MJ
+  licence: CC-BY-4.0
+  source: >-
+    ChemE-as-Code process library, lci/open/sources/category-factors.yaml (cumulative_energy_demand 1.0.0), the library's own method: a
+    sum of the energy resources in MJ. Energy per unit of each resource: IPCC (2006), Guidelines for National Greenhouse Gas
+    Inventories, Volume 2, Table 1.2; US EPA, FEDEFL v1.4.0, alternative units of biomass and uranium ore. Primary energy of
+    electricity: United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix.
+  convention: >-
+    One MJ of any energy resource counts as one MJ, at the net calorific value of fuels, so that the total is the plain sum of the
+    three groups. Electricity from nuclear and solar thermal plants counts at 33 % and from geothermal plants at 10 % efficiency; hydro, wind and
+    photovoltaic count at the electricity itself. Values of a method on the gross calorific value are higher. A screening lower
+    bound: the energy the fuel supply chains use themselves and the construction of plants are not in the inventory.
+  groups:
+    fossil: [coal-hard, coal-brown, gas, oil]
+    nuclear: [uranium]
+    renewable: [hydro, wind, solar, geothermal, biomass]
+  mj_per_fedefl_unit:
+    biomass: {value: 16.34, source: "FEDEFL v1.4.0, alternative unit of Biomass (resource/biotic): 16.34 MJ per kg", ref: fedefl}
+
 # Emission factor sets, g per GJ of fuel (net), g per kg of fuel, or g per kg of product. tsp and pm10 are the
 # cumulative figures of the source; the script writes the exclusive classes. A pollutant left out is not
 # estimated by the source (named in `missing`).

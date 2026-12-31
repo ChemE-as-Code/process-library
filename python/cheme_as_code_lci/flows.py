@@ -4,7 +4,8 @@ Every Atlas workbook and multifunctional file has the table ``elementary flows``
 biosphere3 flows the library uses to the US EPA's open Federal LCA Commons Elementary Flow List (FEDEFL),
 with ``factor`` (FEDEFL units per biosphere3 unit). The open background variant (``-open``) exports its
 elementary exchanges under their FEDEFL identity and also carries the table ``method``: the IPCC AR6
-global warming potentials (GWP100, GWP20) and the TRACI 2.2 particulate matter factors keyed by those flows.
+global warming potentials (GWP100, GWP20), the TRACI 2.2 particulate matter factors and the cumulative energy
+demand (fossil, nuclear, renewable, total; ADR 0074) keyed by those flows.
 
 - ``flows="open"`` (the open variant's default): the FEDEFL flows are created in a biosphere database of
   their own (``fedefl-<version>``, codes = FEDEFL flow UUIDs; missing flows are added to an existing one
@@ -150,7 +151,7 @@ def write_methods(bd, bio: str, flows: str, tables: dict[str, list[dict]]) -> li
                 if next(iter(key)) != bio:
                     kept.append((tuple(key), value))
         else:
-            method.register(unit=entry["unit"], description=f"{', '.join(name[1:])}, of the ChemE-as-Code Atlas (process-library lci/methods, ADR 0060)")
+            method.register(unit=entry["unit"], description=f"{', '.join(name[1:])}, of the ChemE-as-Code Atlas (process-library, ADR 0060)")
         method.write(kept + sorted(entry["factors"].items()))
         written.append(" | ".join(name))
     return written

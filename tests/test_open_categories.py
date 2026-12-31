@@ -223,6 +223,92 @@ def test_the_particulate_method_decides_every_particulate_flow_of_the_open_files
     assert {crosswalk["flows"][factors["flows"][k]["uuid"]]["fedefl"]["name"] for k in KINDS[PM]} <= decided
 
 
+# --- the cumulative energy demand (ADR 0074) ----------------------------------------------------------
+
+GROUPS = {
+    "fossil": {"coal-hard", "coal-brown", "gas", "oil"},
+    "nuclear": {"uranium"},
+    "renewable": {"hydro", "wind", "solar", "geothermal", "biomass"},
+}
+
+
+@pytest.fixture(scope="module")
+def crosswalk() -> dict:
+    return lci_flows.load_crosswalk(KIT / "lci/flows/fedefl-crosswalk.yaml", KIT / "schemas/lci-flow-crosswalk.schema.json")[0]
+
+
+@pytest.fixture(scope="module")
+def ced(crosswalk) -> dict:
+    method, problems = lci_flows.load_energy_method(KIT / "lci" / lci_flows.ENERGY_FACTORS, crosswalk)
+    assert problems == []
+    return method
+
+
+def _characterised(act: dict, crosswalk: dict, ced: dict) -> dict[str, float]:
+    """The direct score per group as an installed open database gives it: the flows exported to FEDEFL
+    (lci_flows.to_open) times the rows of the method table."""
+    exchanges = [
+        {"type": "biosphere", "name": i["flow"]["name"], "categories": "::".join(i["flow"]["categories"]), "unit": i["flow"]["unit"], "amount": i["amount"], "atlas flow uuid": i["flow"]["uuid"]}
+        for i in [*(act.get("emissions") or []), *(act.get("resources") or [])]
+    ]
+    lci_flows.to_open(exchanges, crosswalk, act["id"])
+    scores = dict.fromkeys(ced["indicators"], 0.0)
+    for row in lci_flows.method_table(crosswalk, ced):
+        scores[row["indicator"]] += row["factor"] * sum(e["amount"] for e in exchanges if e["atlas flow uuid"] == row["flow uuid"])
+    return scores
+
+
+def test_the_energy_method_is_versioned_and_sourced_and_groups_every_energy_flow(crosswalk, ced, factors) -> None:
+    assert (ced["id"], ced["version"]) == ("cumulative-energy-demand", "1.0.0")
+    assert lci_flows.method_meta(ced)["version"] == "1.0.0" and lci_flows.method_meta(ced)["file"] == "lci/open/sources/category-factors.yaml"
+    assert ced["source"] and ced["convention"] and all(f["source"].strip() for f in ced["factors"])
+    names = {k: crosswalk["flows"][factors["flows"][k]["uuid"]]["fedefl"]["name"] for k in KINDS[ENERGY]}
+    rows = lci_flows.method_table(crosswalk, ced)
+    for group, keys in GROUPS.items():
+        assert {r["flow name"]: r["factor"] for r in rows if r["indicator"] == f"ced{group}"} == {names[k]: 16.34 if k == "biomass" else 1.0 for k in keys}
+    assert {r["flow name"]: r["factor"] for r in rows if r["indicator"] == "cedtotal"} == {n: 16.34 if n == "Biomass" else 1.0 for n in names.values()}
+    # no resource in MJ of the crosswalk is left out, and nothing but a resource has a factor
+    assert {e["fedefl"]["name"] for e in crosswalk["flows"].values() if e["fedefl"]["unit"] == "MJ" and e["fedefl"]["context"].startswith("resource")} <= set(names.values())
+    assert all(r["flow categories"].startswith("resource::") for r in rows)
+
+
+def test_the_energy_method_gives_every_activity_the_energy_it_states(activities, crosswalk, ced, factors) -> None:
+    """The kg, m3 and MJ of the files, through FEDEFL's units and the method, are the net calorific values again."""
+    seen = dict.fromkeys(GROUPS, 0)
+    for key, act in activities.items():
+        stated, found = _mj(act, factors), _characterised(act, crosswalk, ced)
+        for group, keys in GROUPS.items():
+            expected = sum(v for k, v in stated.items() if k in keys)
+            assert found[f"ced{group}"] == pytest.approx(expected, rel=1e-5, abs=1e-15), (key, group)
+            seen[group] += expected > 0
+        assert found["cedtotal"] == pytest.approx(sum(stated.values()), rel=1e-5, abs=1e-15), key
+    assert all(n > 50 for n in seen.values()), seen
+
+
+def test_the_energy_method_by_hand(activities, crosswalk, ced) -> None:
+    coal = _characterised(activities[("electricity-coal", "GLO")], crosswalk, ced)
+    assert coal == {"cedfossil": pytest.approx(3.6 / 0.39, rel=1e-5), "cednuclear": 0, "cedrenewable": 0, "cedtotal": pytest.approx(3.6 / 0.39, rel=1e-5)}
+    wood = {"id": "wood", "resources": [{"flow": oc.load_factors(KIT)["flows"]["biomass"], "amount": 16.34}]}
+    assert _characterised(wood, crosswalk, ced)["cedrenewable"] == pytest.approx(16.34, rel=1e-5)  # 1 kg in FEDEFL, not 1 MJ
+
+
+@pytest.mark.parametrize(("old", "new", "message"), [
+    ("nuclear: [uranium]", "nuclear: []", "uranium: in 0 groups"),
+    ("nuclear: [uranium]", "nuclear: [uranium, gas]", "gas: in 2 groups"),
+    ("nuclear: [uranium]", "nuclear: [uranium, water-any]", "water-any: no energy resource"),
+    ("biomass: {value: 16.34,", "biomass: {value: 18,", "biomass: 18.0 MJ per kg times"),
+    ("    biomass: {value: 16.34,", "    wind: {value: 16.34,", "biomass: FEDEFL counts it in kg"),
+    ("  version: 1.0.0\n", "", "no version"),
+])
+def test_a_broken_energy_method_is_refused(tmp_path: Path, crosswalk, old, new, message) -> None:
+    text = (KIT / "lci" / lci_flows.ENERGY_FACTORS).read_text(encoding="utf-8")
+    assert text.count(old) == 1
+    path = tmp_path / "category-factors.yaml"
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    method, problems = lci_flows.load_energy_method(path, crosswalk)
+    assert method is None and any(message in p for p in problems), problems
+
+
 # --- the generator ----------------------------------------------------------------------------------
 
 

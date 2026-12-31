@@ -1307,19 +1307,29 @@ comes through its inputs. The notes of each of the 979 activities end with a sta
 
 | category | what is carried | sources | method |
 |---|---|---|---|
-| energy resources | fuel at its supply, the energy behind electricity, fuel of ships, aircraft and cars; net calorific value | IPCC 2006 Tables 1.2 and 1.4; UN energy balances (nuclear and solar thermal 33 %, geothermal 10 %, hydro, wind and photovoltaic at the electricity) | **inventory only** |
+| energy resources | fuel at its supply, the energy behind electricity, fuel of ships, aircraft and cars; net calorific value | IPCC 2006 Tables 1.2 and 1.4; UN energy balances (nuclear and solar thermal 33 %, geothermal 10 %, hydro, wind and photovoltaic at the electricity) | cumulative energy demand 1.0.0, the library's own: `cumulative_energy_demand` in `category-factors.yaml` ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md)) |
 | water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | Macknick et al. 2011 (NREL/TP-6A20-50900), medians, tower cooling ASSUMED | **inventory only** |
 | particulate matter | PM in three size classes ([ADR 0055](adr/0055-emissions-without-a-flow-of-their-own-count-as-nmvoc-products-or-size-classes.md)), SO2, NOx and NH3 of combustion, engines, mining, coke, glass, sinter, pig iron and arc furnaces; NH3 of fertiliser | EMEP/EEA guidebook 2023, Tier 1 (steel and glass Tier 2) | TRACI 2.2 (US EPA, public domain): `lci/methods/traci-2.2-particulate.yaml` |
 
-**Why two categories have no method file.** The method schema (`schemas/lci-method.schema.json`) holds factors for emissions to
-air per kg only, so neither an energy nor a water resource can have a factor; widening it needs a decision record of its own.
+**Cumulative energy demand.** The open variant carries and installs it as
+`("ChemE-as-Code", "CED 1.0", "cumulative energy demand", <group>)`, in MJ at the net calorific value. Every energy resource stands in one
+group, and `total` is the sum of the three:
 
-- *Energy* needs no factor: in the open variant every energy resource except biomass is in MJ, so the cumulative energy
-  demand is their plain sum by group (fossil: coal, lignite, natural gas, crude oil; nuclear: uranium ore; renewable: hydro,
-  wind, solar, geothermal). Biomass is in kg there (FEDEFL has no other unit): multiply by 16.34 MJ per kg.
-- *Water*: the terms of AWARE 2.0 allow its use (CC BY 4.0, [doi:10.5281/zenodo.15133241](https://doi.org/10.5281/zenodo.15133241)).
+| group | resources | factor per unit of the FEDEFL flow |
+|---|---|---|
+| `fossil` | hard coal, lignite, natural gas, crude oil | 1 MJ per MJ |
+| `nuclear` | uranium ore | 1 MJ per MJ (reactor heat) |
+| `renewable` | hydro, wind, solar, geothermal | 1 MJ per MJ |
+| `renewable` | biomass, which FEDEFL has in kg only | 16.34 MJ per kg (FEDEFL's own alternative unit) |
+
+On biosphere3 flows the factors are the energy contents of `category-factors.yaml` (hard coal 25.8 MJ per kg, for example), and
+biomass, in MJ there, counts 1. The build fails when the two do not agree.
+
+**Why water has no method.**
+
+- The terms of AWARE 2.0 allow its use (CC BY 4.0, [doi:10.5281/zenodo.15133241](https://doi.org/10.5281/zenodo.15133241)).
   Its factors depend on the country or basin, and the open water flows carry no place, so a factor per flow would be wrong
-  for most sites. Consumption is the water to air, plus what a user withdraws and does not return.
+  for most sites. The method schema (`schemas/lci-method.schema.json`) also holds emissions to air only. Consumption is the water to air, plus what a user withdraws and does not return.
 
 **Not covered.**
 

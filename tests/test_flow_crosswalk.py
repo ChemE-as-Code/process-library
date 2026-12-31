@@ -45,7 +45,9 @@ def _method() -> dict:
 def _methods() -> list[dict]:
     methods, problems = lci_flows.load_methods(METHOD.parent, KIT / "schemas" / "lci-method.schema.json")
     assert problems == []
-    return methods
+    energy, problems = lci_flows.load_energy_method(KIT / "lci" / lci_flows.ENERGY_FACTORS, _crosswalk())
+    assert problems == []
+    return [*methods, energy]
 
 
 def _library_flows() -> dict[tuple, set[str]]:
@@ -224,7 +226,11 @@ def test_the_open_build_exports_fedefl_flows_and_the_method(tmp_path: Path) -> N
     package = json.loads((lci / "datapackage.json").read_text(encoding="utf-8"))
     assert package["elementary_flows"]["list"] == "fedefl-1.4.0" and package["brightway"]["default_biosphere"] == "fedefl-1.4.0"
     assert package["elementary_flows"]["method"]["id"] == "ipcc-ar6-gwp"
-    assert [(m["id"], m["file"]) for m in package["elementary_flows"]["methods"]] == [("ipcc-ar6-gwp", "lci/methods/ipcc-ar6-gwp.yaml"), ("traci-2-2-particulate", "lci/methods/traci-2.2-particulate.yaml")]
+    assert [(m["id"], m["file"]) for m in package["elementary_flows"]["methods"]] == [
+        ("ipcc-ar6-gwp", "lci/methods/ipcc-ar6-gwp.yaml"), ("traci-2-2-particulate", "lci/methods/traci-2.2-particulate.yaml"),
+        ("cumulative-energy-demand", "lci/open/sources/category-factors.yaml"),
+    ]
+    assert package["elementary_flows"]["methods"][2]["version"] == "1.0.0"
     fedefl = {f["uuid"] for f in lci_flows.open_flows(_crosswalk(), *_methods())}
     seen = 0
     for activity in package["activities"]:
@@ -236,7 +242,7 @@ def test_the_open_build_exports_fedefl_flows_and_the_method(tmp_path: Path) -> N
     assert seen
     xlsx = lci / "cheme-as-code-atlas-0.1.0-open.xlsx"
     method = _sheet(xlsx, "method")
-    assert {r["indicator"] for r in method} == {"gwp100", "gwp20", "pm25eq"}
+    assert {r["indicator"] for r in method} == {"gwp100", "gwp20", "pm25eq", "cedfossil", "cednuclear", "cedrenewable", "cedtotal"}
     co2 = next(r for r in method if r["flow name"] == "Carbon dioxide" and r["flow categories"] == "emission::air" and r["indicator"] == "gwp100")
     assert co2["factor"] == 1.0 and "Table 7.SM.7" in co2["source"]
     with (lci / "cheme-as-code-atlas-0.1.0-open-lcia-results.csv").open(encoding="utf-8-sig") as handle:  # ADR 0066: climate change only

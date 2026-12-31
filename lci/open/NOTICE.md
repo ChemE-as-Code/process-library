@@ -324,4 +324,4 @@ form (`sources/category-factors.yaml` names the table of each). No table is copi
 - Macknick J. et al. (2011), NREL/TP-6A20-50900, https://www.osti.gov/servlets/purl/1009674 (median water factors).
 - United Nations Statistics Division, 2016 Energy Balances (efficiencies of the primary energy convention).
 - IPCC 2006 Guidelines, Volume 2, Chapter 1, Tables 1.2 and 1.4 (net calorific values, CO2 per GJ).
-- US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore; `lci/flows/NOTICE.md`).
+- US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore and of biomass; `lci/flows/NOTICE.md`).

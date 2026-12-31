@@ -680,6 +680,7 @@ def own_project():
 AR6 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")
 AR6_20 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP20")
 PM = ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")
+CED = {g: ("ChemE-as-Code", "CED 1.0", "cumulative energy demand", g) for g in ("fossil", "nuclear", "renewable", "total")}
 FEDEFL = "fedefl-1.4.0"
 #: biosphere3 UUIDs the fixture adds to its open activities: fossil methane, N2O (non-urban air or high
 #: stacks), non-fossil methane, non-fossil CO2
@@ -731,7 +732,7 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
     result = install(out / "lci", location="DE")
     assert result.ok, result.summary()
     assert result.flow_list == "open" and result.biosphere == FEDEFL and result.biosphere_by_name == 0
-    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM)}
+    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM), *(" | ".join(m) for m in CED.values())}
     assert [d for d in bd.databases if "biosphere" in d] == []
     # every elementary exchange of the database is a FEDEFL flow, by its UUID
     for node in bd.Database(db):
@@ -795,6 +796,58 @@ def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_
         install(tmp_path / "default" / "lci", background="x", flows="open")
 
 
+def test_the_cumulative_energy_demand_is_installed_and_gives_the_hand_sums(tmp_path: Path, own_project) -> None:
+    """ADR 0074: every energy resource on the fixture's grid and steel, the groups and their total by hand, the
+    same on FEDEFL flows, on biosphere3 flows and in the openLCA package, also through a chain."""
+    import export_formats
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library)
+    spec = yaml.safe_load((KIT / "lci/open/sources/category-factors.yaml").read_text(encoding="utf-8"))["flows"]
+    amounts = {
+        "grid-electricity-mv": {"coal-hard": 0.1, "coal-brown": 0.2, "gas": 0.03, "oil": 0.01, "uranium": 1.0e-5, "hydro": 0.5, "wind": 0.6, "solar": 0.7, "geothermal": 0.8, "biomass": 2.0},
+        "steel": {"biomass": 16.34, "water-river": 1.0},  # water has no energy
+    }
+    path = library / "lci" / "open" / "fixture.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for act in data["activities"]:
+        if act["id"] == "steel" or (act["id"], act["location"]) == ("grid-electricity-mv", "DE"):
+            act.setdefault("resources", []).extend(
+                {"flow": {k: spec[key][k] for k in ("uuid", "name", "categories", "unit")}, "amount": amount, "source": "fixture: synthetic"} for key, amount in amounts[act["id"]].items()
+            )
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxe", commit="fixture", background="open").errors == []
+    db = "cheme-as-code-atlas-fxe-open"
+
+    # by hand, MJ: IPCC 2006 net calorific values of coal, lignite and crude oil, the gas of DESNZ, 500000 MJ per kg of uranium
+    grid = {"fossil": 0.1 * 25.8 + 0.2 * 11.9 + 0.03 * 36.116 + 0.01 * 42.3, "nuclear": 5.0, "renewable": 0.5 + 0.6 + 0.7 + 0.8 + 2.0}
+    grid["total"] = sum(grid.values())
+    steel = {"fossil": 0.0, "nuclear": 0.0, "renewable": 16.34, "total": 16.34}  # 1 kg of biomass
+    expected = {("open:grid-electricity-mv:DE", g): v for g, v in grid.items()} | {("open:steel", g): v for g, v in steel.items()}
+    expected |= {("open:water-deionised", g): 0.001 * v for g, v in grid.items()}  # 0.001 kWh of the grid
+
+    for project, flows in (("atlas-open-ced", "open"), ("atlas-open-flows-biosphere3", "biosphere3")):
+        bd.projects.set_current(project)
+        if flows == "biosphere3" and "biosphere3" not in bd.databases:
+            bi.create_default_biosphere3()
+        result = install(out / "lci", location="DE", flows=flows)
+        assert result.ok and {" | ".join(m) for m in CED.values()} <= set(result.methods), result.summary()
+        assert all(bd.methods[m]["unit"] == "MJ" for m in CED.values())
+        for (code, group), value in expected.items():
+            assert _ar6(code, db, CED[group]) == pytest.approx(value, rel=1e-5, abs=1e-12), (flows, code, group)
+        [biomass] = [e for e in bd.get_node(database=db, code="open:steel").biosphere() if "iomass" in e.input["name"]]
+        assert (biomass["amount"], biomass.input["unit"]) == ((pytest.approx(1.0, rel=1e-5), "kilogram") if flows == "open" else (pytest.approx(16.34), "megajoule"))
+
+    for group in CED:
+        found = _jsonld_scores(out / "lci" / f"{db}-olca-jsonld.zip", export_formats.atlas_uuid("impact category", "cumulative-energy-demand", f"ced{group}"))
+        for (code, g), value in expected.items():
+            if g == group:
+                assert found[export_formats.atlas_uuid("flow", code)] == pytest.approx(value, rel=1e-5, abs=1e-12), (code, group)
+
+
 def _jsonld_scores(path: Path, category: str) -> dict[str, float]:
     """Our own calculation over the openLCA JSON-LD package alone (ADR 0064): every product of a
     process allocated by its default allocation factors, inputs linked to their default providers,
@@ -827,7 +880,8 @@ def _jsonld_scores(path: Path, category: str) -> dict[str, float]:
             amount = exchange["amount"] * share / product["amount"]
             if flows[exchange["flow"]["@id"]]["flowType"] == "ELEMENTARY_FLOW":
                 if exchange["flow"]["@id"] in factors:
-                    assert not exchange.get("isInput")  # the method characterises emissions to air only
+                    # an emission is an output, a resource an input; openLCA counts both as positive
+                    assert bool(exchange.get("isInput")) == flows[exchange["flow"]["@id"]]["category"].startswith("Elementary flows/resource")
                     direct[index[key]] += factors[exchange["flow"]["@id"]] * amount
             elif exchange.get("defaultProvider"):
                 matrix[index[(exchange["defaultProvider"]["@id"], exchange["flow"]["@id"])], index[key]] -= amount

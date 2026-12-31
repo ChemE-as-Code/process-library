@@ -4393,6 +4393,13 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     report.errors.extend(f"lci/methods/{m}" for m in more)
     if report.errors:
         return report
+    # ADR 0074: the cumulative energy demand, from the energy factors of the open background
+    energy_factors = next(p for p in (flows_base / lci_flows.ENERGY_FACTORS, _base_dir("lci") / lci_flows.ENERGY_FACTORS) if p.is_file())
+    energy, problems = lci_flows.load_energy_method(energy_factors, crosswalk)
+    if energy is None:
+        report.errors.extend(f"lci/open/sources/{m}" for m in problems)
+        return report
+    methods.append(energy)
     method = methods[0]
     foreign = frozenset() if mappings_path.resolve().parent == (library / "lci").resolve() else frozenset(mappings["exchanges"])
     merge_process_mappings(library, mappings, report)
@@ -4490,7 +4497,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     method_rows = [r for m in methods for r in lci_flows.method_table(crosswalk, m)] if background == "open" else []
     if background == "open":
         tables["method"] = lci_flows.sheet_rows(lci_flows.METHOD_COLUMNS, method_rows, (
-            f"ADR 0060: {'; '.join(m['title'] for m in methods)}, keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
+            f"ADR 0060, ADR 0074: {'; '.join(m['title'] for m in methods)}, keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
             "Characterisation factors with their source, not impact results (ADR 0015)."
         ))
 
@@ -4507,7 +4514,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     caveat_list = [OPEN_CAVEAT, *CAVEATS[1:]] if background == "open" else list(CAVEATS)
     install_line = (
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, location=<site country>): "
-        "no background database; it creates the FEDEFL flows and the methods of this workbook (IPCC AR6 GWP, TRACI 2.2 particulate matter) (ADR 0052, ADR 0060)."
+        "no background database; it creates the FEDEFL flows and the methods of this workbook (IPCC AR6 GWP, TRACI 2.2 particulate matter, cumulative energy demand) (ADR 0052, ADR 0060, ADR 0074)."
         if background == "open" else
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, background=<your ecoinvent database>, location=<site country>)."
     )

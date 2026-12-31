@@ -603,6 +603,9 @@ refused); the default build does not change with anything below.
   equivalents of PM2.5, SO2, NOx, NH3 and CO (US EPA, public domain), carried beside the AR6 method and listed
   with it in `elementary_flows.methods`; it is not in the results table. Every further file of `lci/methods/` is
   carried in the same way.
+- **Method: cumulative energy demand 1.0** (`cumulative_energy_demand` in `lci/open/sources/category-factors.yaml`, ADR 0074, #1813): the
+  energy resources in MJ (net calorific value) as `fossil`, `nuclear`, `renewable` and `total`; biomass, in kg in FEDEFL, at
+  16.34 MJ per kg. Carried and listed like the others; a change of a factor, a group or the convention changes its `version`.
 - **Install with its own flow list** (default `flows="open"`): the FEDEFL flows go into the
   biosphere database `fedefl-1.4.0` (codes = FEDEFL UUIDs) and the methods
   `("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")` and `GWP20` are written; no
@@ -755,7 +758,7 @@ linking): there is no second source of truth. `index.json` lists each file with 
   that already has reference data, choose the import option that does not overwrite existing
   entities ("never update", keep the existing). A unit openLCA has no reference unit for (Brightway's standard cubic meter)
   fails the build;
-- the **open variant's** package also holds the library's methods (ADR 0060), TRACI 2.2 particulate matter and the **IPCC AR6 method**, as an
+- the **open variant's** package also holds the library's methods (ADR 0060, ADR 0074): TRACI 2.2 particulate matter, the cumulative energy demand and the **IPCC AR6 method**, as an
   `ImpactMethod` "ChemE-as-Code Atlas: IPCC AR6 global warming potentials (GWP100, GWP20)" with an
   `ImpactCategory` per indicator, every factor on a FEDEFL flow of the package: create a product
   system and calculate with it, nothing else to import. The default variant has no method (its

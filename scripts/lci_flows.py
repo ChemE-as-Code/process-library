@@ -5,6 +5,8 @@ ships it; ADR 0053, ADR 0055). ``lci/flows/fedefl-crosswalk.yaml`` maps every on
 Federal LCA Commons Elementary Flow List (FEDEFL), an open list, and ``lci/methods/ipcc-ar6-gwp.yaml``
 holds the IPCC AR6 global warming potentials keyed by FEDEFL flowables. Every other file of
 ``lci/methods/`` (particulate matter, #1813) is a further method of the open variant in the same form.
+The cumulative energy demand is read from ``lci/open/sources/category-factors.yaml``, where the energy
+content of every resource stands (:func:`load_energy_method`, ADR 0074).
 
 - **Both builds** carry the crosswalk of the flows the library can emit: a workbook sheet ``elementary
   flows`` (skipped by bw2io's importer, A1 = skip) and ``datapackage.json`` ``elementary_flows``.
@@ -35,6 +37,10 @@ CROSSWALK_SCHEMA = "cheme-as-code/lci-flow-crosswalk/v1"
 METHOD_SCHEMA = "cheme-as-code/lci-method/v1"
 #: the method the results table and ``elementary_flows.method`` name; the others follow it
 MAIN_METHOD = "ipcc-ar6-gwp.yaml"
+#: the energy factors, their sources and the definition of the cumulative energy demand (ADR 0074), below lci/
+ENERGY_FACTORS = "open/sources/category-factors.yaml"
+#: the resource groups of the cumulative energy demand; ``total`` is their sum
+ENERGY_GROUPS = ("fossil", "nuclear", "renewable")
 #: FEDEFL units -> Brightway unit names (as bw2io and build_lci.BW_UNITS name them)
 BW_UNITS = {"kg": "kilogram", "MJ": "megajoule", "m3": "cubic meter", "kBq": "kilo Becquerel", "m2*a": "square meter-year", "m2": "square meter"}
 #: the columns of the workbook sheet ``elementary flows``, after the A1 = skip row and a note
@@ -107,6 +113,61 @@ def load_methods(folder: Path, schema: Path) -> tuple[list[dict], list[str]]:
     return methods, problems
 
 
+def load_energy_method(path: Path, crosswalk: dict) -> tuple[dict | None, list[str]]:
+    """The cumulative energy demand (ADR 0074) in the form of a method: an indicator per resource
+    group and their total, a factor in MJ per unit of the FEDEFL flow. Refused: an energy resource in
+    no group or in two, one without a crosswalk entry, a FEDEFL unit other than MJ without its stated
+    and sourced energy, and a factor that does not give the energy per biosphere3 unit back."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    spec = data.get("cumulative_energy_demand")
+    if not spec:
+        return None, [f"{path.name}: no cumulative_energy_demand"]
+    problems = [f"{path.name}: cumulative_energy_demand: no {k}" for k in ("id", "version", "title", "name", "unit", "licence", "source", "convention") if not spec.get(k)]
+    if set(spec.get("groups") or {}) != set(ENERGY_GROUPS):
+        problems.append(f"{path.name}: cumulative_energy_demand.groups: not {', '.join(ENERGY_GROUPS)}")
+    if problems:
+        return None, problems
+    groups: dict[str, list[str]] = {}
+    for group in ENERGY_GROUPS:
+        for key in spec["groups"][group]:
+            groups.setdefault(key, []).append(group)
+    energy = {k: f for k, f in data["flows"].items() if "mj" in f}
+    stated, factors = spec.get("mj_per_fedefl_unit") or {}, []
+    for key in sorted({*groups, *energy}):
+        where = f"{path.name}: cumulative_energy_demand: {key}"
+        if key not in energy:
+            problems.append(f"{where}: no energy resource of flows")
+            continue
+        if len(groups.get(key, [])) != 1:
+            problems.append(f"{where}: in {len(groups.get(key, []))} groups, not one")
+            continue
+        flow, entry = energy[key], crosswalk["flows"].get(energy[key]["uuid"])
+        if entry is None:
+            problems.append(f"{where}: no entry in the crosswalk")
+            continue
+        fed, given = entry["fedefl"], stated.get(key)
+        if (fed["unit"] == "MJ") == bool(given) or (given and not given.get("source")):
+            problems.append(f"{where}: FEDEFL counts it in {fed['unit']}: mj_per_fedefl_unit, with its source, is for every unit but MJ")
+            continue
+        value = float(given["value"]) if given else 1.0
+        if not math.isclose(value * float(entry.get("factor", 1.0)), float(flow["mj"]), rel_tol=1e-5):
+            problems.append(f"{where}: {value} MJ per {fed['unit']} times the crosswalk's factor {entry.get('factor', 1.0)} is not {flow['mj']} MJ per {flow['unit']}")
+            continue
+        source = given["source"] if given else "FEDEFL counts this resource in MJ: one MJ is one MJ"
+        content = f"; energy content {flow['mj']} MJ per {flow['unit']} ({flow['source']})" if flow.get("source") else ""
+        factors.append({
+            "flowable": fed["name"], "flow": {k: fed[k] for k in ("uuid", "context", "unit")}, "source": f"{source}{content}.",
+            f"ced{groups[key][0]}": value, "cedtotal": value,
+        })
+    if problems:
+        return None, problems
+    indicators = {
+        f"ced{group}": {"name": [*spec["name"], group], "unit": spec["unit"], "description": f"Energy resources, {group}, net calorific value."}
+        for group in (*ENERGY_GROUPS, "total")
+    }
+    return {**{k: spec[k] for k in ("id", "version", "title", "licence", "source", "convention")}, "indicators": indicators, "factors": factors, "_path": f"lci/{ENERGY_FACTORS}"}, []
+
+
 def entry_of(exchange: dict, crosswalk: dict) -> tuple[str | None, dict | None]:
     """The crosswalk entry of a biosphere3 exchange: by ``atlas flow uuid``, else by its name and
     categories (an entry or a dataset link without a UUID)."""
@@ -153,8 +214,8 @@ def _number(value: float) -> float:
 
 
 def open_flows(crosswalk: dict, *methods: dict) -> list[dict]:
-    """The open flow list of the library: every FEDEFL flow of the crosswalk and the flow to air of
-    every flowable the methods characterise, once each, sorted by name and context."""
+    """The open flow list of the library: every FEDEFL flow of the crosswalk and the flow of
+    every factor of the methods, once each, sorted by name and context."""
     found: dict[str, dict] = {}
     for entry in crosswalk["flows"].values():
         fed = entry["fedefl"]
@@ -190,13 +251,15 @@ def flow_table(crosswalk: dict, *methods: dict) -> list[dict]:
 
 def method_table(crosswalk: dict, method: dict) -> list[dict]:
     """The rows of the ``method`` table: per indicator, the factor of every flow of the open flow
-    list whose flowable the method characterises and whose context is below emission/air."""
+    list whose flowable the method characterises and whose context is the factor's own or below it
+    (``emission/air`` for a file of ``lci/methods/``). A factor without a value for the indicator has no
+    row (a fossil resource in the nuclear group of the cumulative energy demand)."""
     by_name = {f["flowable"]: f for f in method["factors"]}
     rows = []
     for key, indicator in method["indicators"].items():
         for flow in open_flows(crosswalk, method):
             factor = by_name.get(flow["name"])
-            if factor is None or not (flow["context"] == "emission/air" or flow["context"].startswith("emission/air/")):
+            if factor is None or key not in factor or not f"{flow['context']}/".startswith(f"{factor['flow']['context']}/"):
                 continue
             rows.append({
                 "method": "::".join(indicator["name"]), "indicator": key, "unit": indicator["unit"], "flow uuid": flow["uuid"], "flow name": flow["name"],
@@ -208,9 +271,9 @@ def method_table(crosswalk: dict, method: dict) -> list[dict]:
 def method_meta(method: dict) -> dict:
     """What the datapackage and the files say about the method (no factor)."""
     return {
-        "id": method["id"], "title": method["title"], "indicators": {k: {"name": v["name"], "unit": v["unit"]} for k, v in method["indicators"].items()},
+        "id": method["id"], **({"version": method["version"]} if method.get("version") else {}), "title": method["title"], "indicators": {k: {"name": v["name"], "unit": v["unit"]} for k, v in method["indicators"].items()},
         "source": " ".join(method["source"].split()), "convention": " ".join(method["convention"].split()), "licence": method["licence"],
-        "file": f"lci/methods/{method.get('_file', MAIN_METHOD)}",
+        "file": method.get("_path") or f"lci/methods/{method.get('_file', MAIN_METHOD)}",
     }
 
 
