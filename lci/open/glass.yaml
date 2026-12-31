@@ -8,6 +8,8 @@
 # range of the sector, at the sector's usual cullet rate) as natural gas burned in a kiln (heat.yaml), electricity
 # ASSUMED. Cullet: burden-free internal cullet, external cullet processed (cut-off). Climate change only (#1791).
 # Not counted: fining agents, colourants, coatings, binders, packaging, forming moulds, flue-gas cleaning.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: glass-cullet-recycled
@@ -29,7 +31,7 @@ activities:
         BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: Global Tier-0 screening value
-    notes: 'Cut-off: the earlier life of the glass is not counted; the collection of bottles is not counted.'
+    notes: 'Cut-off: the earlier life of the glass is not counted; the collection of bottles is not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: >-
     Cullet per kg: burden-free post-consumer glass (cut-off), ASSUMED treatment electricity and a haul. Screening.
 
@@ -80,6 +82,17 @@ activities:
       Carbonates of the batch: soda ash 0.2360 x 0.41521 + dolomite 0.1876 x 0.47732 + limestone 0.0517 x 0.43971
       = 0.2103 kg CO2 per kg of glass, x (1 - 0.2) = 0.1682 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.0001
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 1.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -109,6 +122,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -118,6 +137,10 @@ activities:
       (a few to 10 %). The gas supply chain follows the site; electric melting would shift energy to the grid. The
       tin bath's nitrogen and hydrogen and the coatings are not counted. Float is the flat glass of buildings: glass-flat
       in the ranking is the same product.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     float glass per kg melted: ASSUMED 13.8 % Na2O, 8.6 % CaO, 4.1 % MgO, 72.5 % SiO2, 20 % cullet, melting 6.0
     MJ of gas per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -168,6 +191,17 @@ activities:
       Carbonates of the batch: soda ash 0.2309 x 0.41521 + dolomite 0.1830 x 0.47732 + limestone 0.0524 x 0.43971
       = 0.2062 kg CO2 per kg of glass, x (1 - 0.1) = 0.1856 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.0001
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 1.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass; 1 kg (1 kg of glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -197,6 +231,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -206,6 +246,10 @@ activities:
       (a few to 10 %). The gas supply chain follows the site; electric melting would shift energy to the grid. Low-iron
       sand is a purer but otherwise the same quartz: not distinguished. Anti-reflective coating and tempering not
       counted.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     low-iron solar glass per kg melted: ASSUMED 13.5 % Na2O, 8.5 % CaO, 4.0 % MgO, 10 % cullet, melting 7.0 MJ of
     gas per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -237,6 +281,10 @@ activities:
     notes: >-
       Per kg of tempered glass; cutting waste returns as cullet in reality (burden-free here would lower the figure
       by a percent).
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Tempered glass per kg: the open float glass and ASSUMED tempering electricity. Screening.'
 
 - id: glass-container
@@ -286,6 +334,17 @@ activities:
       Carbonates of the batch: soda ash 0.2257 x 0.41521 + dolomite 0.0458 x 0.47732 + limestone 0.1626 x 0.43971
       = 0.1871 kg CO2 per kg of glass, x (1 - 0.5) = 0.0935 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.00022
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-3 (p. 17), container glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-3 (p. 17), container glass; 1 kg (1 kg of glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-3 (p. 17), container glass; 1 kg (1 kg of glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -315,6 +374,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -324,6 +389,10 @@ activities:
       (a few to 10 %). The gas supply chain follows the site; electric melting would shift energy to the grid. Bottle
       weight (light-weighting) changes the glass per bottle, not per kg: glass-bottle-light-weight of the ranking
       is this product. Colourants, labels and caps are not counted.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     container glass per kg melted: ASSUMED 13.2 % Na2O, 10.5 % CaO, 1.0 % MgO, 72 % SiO2, 50 % cullet, melting 3.95
     MJ of gas per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -374,6 +443,17 @@ activities:
       Carbonates of the batch: soda ash 0.2394 x 0.41521 + dolomite 0.0915 x 0.47732 + limestone 0.1288 x 0.43971
       = 0.1997 kg CO2 per kg of glass, x (1 - 0.4) = 0.1198 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.00024
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -403,6 +483,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -413,6 +499,10 @@ activities:
       kg of melted glass; forming (pressing, blowing), fire polishing and decoration of tableware use much more
       energy than a bottle's: ASSUMED 0.6 kWh per kg of electricity covers only part, the finished product's yield
       (50 to 70 %) is not counted.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     tableware glass per kg melted: ASSUMED 14.0 % Na2O, 10.0 % CaO, 2.0 % MgO, 40 % cullet, melting 5.5 MJ of gas
     per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -465,6 +555,20 @@ activities:
       Carbonates of the batch: soda ash 0.2736 x 0.41521 + dolomite 0.1144 x 0.47732 + limestone 0.0807 x 0.43971
       = 0.2037 kg CO2 per kg of glass, x (1 - 0.4) = 0.1222 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.00052
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool; 1 kg (1 kg of glass wool)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 7.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool; 1 kg (1 kg of glass wool)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 8.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool; 1 kg (1 kg of glass wool)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 0.0014
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool; 1 kg (1 kg of glass wool)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -494,6 +598,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -504,6 +614,10 @@ activities:
       phenolic binder (about 5 to 8 % of the product), its curing oven fuel (about 1.5 to 2.5 MJ per kg) and the
       fibre-forming air are NOT counted: a lower bound of perhaps 15 to 20 %. Covers glass-wool and glass-fibre-wool
       of the ranking.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     glass wool per kg melted: ASSUMED 16 % Na2O, 8 % CaO, 2.5 % MgO, 4 % B2O3, about 65 % SiO2, 40 % cullet, melting
     4.1 MJ of gas per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -568,6 +682,10 @@ activities:
     notes: >-
       The binder and curing oven are not counted (lower bound of perhaps 10 to 15 %); the coke's CO2 factor is ASSUMED.
       Covers stone wool of insulation-mineral-wool.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Stone wool per kg: rock, limestone additive, ASSUMED 70 % coke and 30 % electricity of the BREF midpoint 7.1
     MJ per kg, combustion and calcination CO2. Screening.
@@ -590,7 +708,7 @@ activities:
         BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: Global Tier-0 screening value
-    notes: Binders not counted, as in the two inputs.
+    notes: Binders not counted, as in the two inputs. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Mineral wool per kg: ASSUMED half glass wool, half stone wool (the open activities). Screening.'
 
 - id: glass-fibre-continuous
@@ -636,6 +754,17 @@ activities:
       Carbonates of the batch: soda ash 0.0171 x 0.41521 + dolomite 0.0275 x 0.47732 + limestone 0.3778 x 0.43971
       = 0.1863 kg CO2 per kg of glass, x (1 - 0.0) = 0.1863 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 7.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-4 (p. 18), continuous filament glass fibre; 1 kg (1 kg of glass fibre)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-4 (p. 18), continuous filament glass fibre; 1 kg (1 kg of glass fibre)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 1.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-4 (p. 18), continuous filament glass fibre; 1 kg (1 kg of glass fibre)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -665,6 +794,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -674,6 +809,10 @@ activities:
       (a few to 10 %). The gas supply chain follows the site; electric melting would shift energy to the grid. The
       15 % Al2O3 is carried as sand (kaolin has a similar footprint). Sizing, winding, drying and the filaments'
       losses (10 to 20 %) are not counted. Covers glass-fibre-reinforcement of the ranking.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     continuous glass fibre per kg melted: ASSUMED E-glass about 1 % Na2O, 22 % CaO, 0.6 % MgO, 7 % B2O3, 54 % SiO2
     and 15 % Al2O3 (the Al2O3 comes with the sand here), 0 % cullet, melting 10.5 MJ of gas per kg (EU Glass BREF),
@@ -723,6 +862,17 @@ activities:
       Carbonates of the batch: soda ash 0.0684 x 0.41521 + dolomite 0.0000 x 0.47732 + limestone 0.0000 x 0.43971
       = 0.0284 kg CO2 per kg of glass, x (1 - 0.3) = 0.0199 (stoichiometry; IPCC 2006 Vol 3 Table 2.? carbonate
       factors are the same numbers: not re-read)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.00024
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 3.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1; 1 kg (1 kg of glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -752,6 +902,12 @@ activities:
       terms: >-
         Computed by this library from stated assumptions and its own open data; published under the library's CC
         BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2012
     geography: >-
       European glass furnaces (EU Glass BREF), used as a global Tier-0 screening value; the grid and gas follow
@@ -760,6 +916,10 @@ activities:
       Per kg of glass melted, not of finished product: breakage, rejects and trimming of a real plant are not counted
       (a few to 10 %). The gas supply chain follows the site; electric melting would shift energy to the grid. Covers
       glass-borosilicate; tubing and vials: see glass-pharma-tubing.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     borosilicate glass per kg melted: ASSUMED 13 % B2O3, 4 % Na2O, 81 % SiO2 and Al2O3, 30 % cullet, melting 12.5
     MJ of gas per kg (EU Glass BREF), process CO2 by stoichiometry, ASSUMED electricity. Screening.
@@ -788,6 +948,10 @@ activities:
     notes: >-
       Vials and ampoules converted from tubing (a gas-fired conversion with a high loss) are not covered: skipped
       in the ranking (no source for the conversion energy).
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Pharmaceutical tubing per kg: open borosilicate glass and ASSUMED yield and drawing electricity. Screening.
 
@@ -817,6 +981,10 @@ activities:
     geography: Global Tier-0 screening value
     notes: >-
       Per kg of batch (1.210 kg of batch per kg of glass: the rest is the CO2 leaving the melt, 0.2102 kg).
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Batch per kg: the raw materials of a float glass by stoichiometry. The CO2 of the carbonates is emitted in the
     furnace (glass-flat-float counts it); not here. Screening.

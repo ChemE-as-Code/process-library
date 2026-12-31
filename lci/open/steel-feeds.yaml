@@ -6,6 +6,8 @@
 # 4.2.2.4; cited facts); the mining, scrap, argon and clay figures are ASSUMED engineering values (no
 # document is read for them here), each with its arithmetic; ferroalloys use Nuss and Eckelman 2014 (CC BY 4.0).
 # Not counted anywhere: sea freight (left to the shipping activities) and infrastructure.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: iron-ore
@@ -30,6 +32,29 @@ activities:
     source: >-
       Combustion of the mine diesel: 0.0034 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
       as lci/open/lorry.yaml) = 0.010759; CH4 and N2O of off-road engines are not counted
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 7.1536e-06
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 6.8e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.000110939
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 2.72e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 4.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 5.2e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -40,6 +65,16 @@ activities:
     - citation: "Library estimate: the mine's electricity and diesel use are stated assumptions of this activity"
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: A generic open-pit mine (GLO); ore grade and stripping ratio are not modelled
     notes: >-
@@ -47,6 +82,11 @@ activities:
       infrastructure, and any transport from the mine (rail, port, sea freight, which is left to the shipping
       activities and not added here). Real mines range widely with grade and stripping ratio. Climate
       change only.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest
+      through the inputs, any other process dust or gas not modelled (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Iron ore per kg as received from an open pit: ASSUMED electricity 0.017 kWh and diesel 0.0034 kg
     (with its well-to-tank from the diesel entry and its CO2 0.010759 kg), per kg. No transport, no
@@ -75,6 +115,18 @@ activities:
     source: >-
       EU Iron and Steel BREF 2013 Table 4.1 (three EU pellet plants): electricity 54 to 99 MJ per tonne of pellets;
       midpoint 76.5 MJ = 21.25 kWh per tonne = 0.02125 kWh per kg (midpoint our choice); medium voltage is ASSUMED
+  # >>> scripts/open_categories.py
+  emissions:
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 2.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -85,6 +137,12 @@ activities:
     - citation: "Library estimate: the ore loss is a stated assumption; the midpoints of the BREF ranges are our choice"
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: A generic pelletising plant (GLO)
     notes: >-
@@ -92,6 +150,10 @@ activities:
       Table 4.1 lists 935 to 965 kg of ore per tonne of pellets together with additives, which does not agree
       with it and is left unused here). Binder (bentonite), the ore's transport to the plant,
       the pellets' sea freight and infrastructure are not counted. Climate change only.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, process emissions; the rest through the
+      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Pellets per kg: 1.02 kg of the iron-ore activity (ASSUMED), 0.424 MJ of natural-gas furnace heat and 0.02125 kWh of
     electricity (midpoints of EU Iron and Steel BREF 2013 ranges). Tier-0 screening.
@@ -107,6 +169,23 @@ activities:
       DESNZ 2026 "WTT- fuels", Solid fuels, Coal (industrial), tonnes: 418.14964 kg CO2e per tonne (id
       11_102_1025_15_1), i.e. 0.41815 kg CO2e per kg. A CO2e figure that DESNZ does not split by gas,
       carried as fossil CO2 (climate change only)
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.7e-05
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 4.7e-05
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+  # <<< scripts/open_categories.py
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750, name: "Coal, hard, unspecified", categories: [natural resource, in ground], unit: kilogram}
+    amount: 1.0
+    source: "Energy: 25.8 MJ net / 25.8 MJ per kilogram (IPCC 2006 Table 1.2, other bituminous coal). IPCC 2006 Table 1.2, other bituminous coal. The energy the supply chain itself uses is not counted."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -114,6 +193,16 @@ activities:
       licence: OGL-UK-3.0
       terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
       url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    # >>> scripts/open_categories.py
+    - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+      licence: cited-facts
+      terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+      url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.B.1.a Coal mining and handling, Table 3-2 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: "Great Britain: the UK average supply chain of industrial coal (mostly imported); a screening proxy elsewhere (GLO)"
     notes: >-
@@ -121,6 +210,10 @@ activities:
       combustion of the coal is emitted by its user (the process that burns or injects it). Coal mine
       methane beyond what DESNZ carries is not counted. Used for steam and pulverised-injection coal; the
       same entry serves any hard-coal feed.
+      Impact categories beyond climate change. Energy resources carried here, the net calorific value
+      delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+      source gives greenhouse gases only. Particulate matter and precursors carried here, process emissions;
+      the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Hard coal supply chain per kg: DESNZ 2026 well-to-tank of industrial coal, 418.14964 kg CO2e per
     tonne = 0.41815 kg CO2e per kg, carried as fossil CO2 (OGL v3.0). The combustion is the user's.
@@ -142,6 +235,20 @@ activities:
     source: >-
       Combustion of the yard diesel: 0.005 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
       as lci/open/lorry.yaml) = 0.015822
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 1.052e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 1.0e-07
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.000163145
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 4.0e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -152,6 +259,12 @@ activities:
     - citation: "Library estimate: scrap processing energy and the cut-off convention are stated assumptions of this activity"
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: A generic scrap yard (GLO)
     notes: >-
@@ -159,6 +272,10 @@ activities:
       without a burden and the recycled input enters the next system burden-free; this activity therefore
       carries only the collection and processing of the scrap, none of the steel's earlier life and no
       credit. The energies are ASSUMED round figures. Transport to the works is not counted.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs,
+      any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Steel scrap per kg, cut-off: no burden of the scrap's earlier life; ASSUMED shredding electricity
     0.05 kWh and yard diesel 0.005 kg (with its CO2 0.015822 kg). Tier-0 screening.
@@ -189,6 +306,10 @@ activities:
       argon-producing process), so an `atlas:` target is not possible yet; replace this entry by one when
       an argon column is added. The electricity figure is ASSUMED and the result is the grid's carbon of
       that electricity only: no refrigerant leaks, no transport of the liquid.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Argon per kg: ASSUMED 1.0 kWh of electricity (about three times the library's air separation unit per
     kg of product, arithmetic in the input). Tier-0 screening.
@@ -221,6 +342,10 @@ activities:
       iron in the alloy and the alloy's smelting carbon are not separated, so the figure is likely LOW
       for a ferroalloy (the IPCC 2006 Tier 1 direct smelting CO2 of ferromanganese and ferrosilicon alone is of
       the order of 1 to 4 kg per kg alloy, recalled and not re-read). Climate change only.
+      Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives
+      greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only.
+      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only
+      (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Ferroalloys per kg: ASSUMED mix 0.70 Mn, 0.20 Cr, 0.10 Ti alloys times Nuss and Eckelman 2014 Table S38
     GWP of Mn (1.0), Cr (2.4) and Ti (8.1) = 1.99 kg CO2-eq, as one fossil CO2 flow. Probably low.
@@ -247,5 +372,9 @@ activities:
     notes: >-
       A proxy, not a clay dataset: clay is soft and needs no blasting, so the proxy may be high; drying,
       transport, land use and infrastructure are not counted. Climate change only.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Clay per kg as the library's crushed limestone quarry (ASSUMED proxy, 1.0 kg per kg). Tier-0 screening.

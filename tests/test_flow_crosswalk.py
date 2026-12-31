@@ -8,6 +8,7 @@ greenhouse or halogenated species of it, and the builds export what the ADR says
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import re
 import shutil
@@ -39,6 +40,14 @@ def _method() -> dict:
     data, problems = lci_flows.load_method(METHOD, KIT / "schemas" / "lci-method.schema.json")
     assert problems == []
     return data
+
+
+def _methods() -> list[dict]:
+    methods, problems = lci_flows.load_methods(METHOD.parent, KIT / "schemas" / "lci-method.schema.json")
+    assert problems == []
+    energy, problems = lci_flows.load_energy_method(KIT / "lci" / lci_flows.ENERGY_FACTORS, _crosswalk())
+    assert problems == []
+    return [*methods, energy]
 
 
 def _library_flows() -> dict[tuple, set[str]]:
@@ -123,7 +132,7 @@ def _biosphere3() -> dict[str, tuple[str, tuple[str, ...], str]]:
 
 def test_the_biosphere3_side_is_the_flow_bw2io_ships() -> None:
     known = _biosphere3()
-    units = {"kg": "kilogram", "m3": "cubic meter"}
+    units = {"kg": "kilogram", "m3": "cubic meter", "MJ": "megajoule", "Sm3": "standard cubic meter"}
     for uuid, entry in _crosswalk()["flows"].items():
         name, categories, unit = known[uuid]
         bio = entry["biosphere3"]
@@ -193,7 +202,7 @@ def test_the_default_build_keeps_biosphere3_and_carries_the_crosswalk(tmp_path: 
     assert flows["crosswalk"]["to"] == "fedefl-1.4.0" and flows["flows"]
     assert all(f["biosphere3"]["uuid"] in _crosswalk()["flows"] for f in flows["flows"])
     rows = _sheet(lci / "cheme-as-code-atlas-0.1.0.xlsx", "elementary flows")
-    assert len({r["uuid"] for r in rows}) == len(lci_flows.open_flows(_crosswalk(), _method()))
+    assert len({r["uuid"] for r in rows}) == len(lci_flows.open_flows(_crosswalk(), *_methods()))
     import openpyxl
 
     assert "method" not in openpyxl.load_workbook(lci / "cheme-as-code-atlas-0.1.0.xlsx", read_only=True).sheetnames
@@ -217,7 +226,12 @@ def test_the_open_build_exports_fedefl_flows_and_the_method(tmp_path: Path) -> N
     package = json.loads((lci / "datapackage.json").read_text(encoding="utf-8"))
     assert package["elementary_flows"]["list"] == "fedefl-1.4.0" and package["brightway"]["default_biosphere"] == "fedefl-1.4.0"
     assert package["elementary_flows"]["method"]["id"] == "ipcc-ar6-gwp"
-    fedefl = {f["uuid"] for f in lci_flows.open_flows(_crosswalk(), _method())}
+    assert [(m["id"], m["file"]) for m in package["elementary_flows"]["methods"]] == [
+        ("ipcc-ar6-gwp", "lci/methods/ipcc-ar6-gwp.yaml"), ("traci-2-2-particulate", "lci/methods/traci-2.2-particulate.yaml"),
+        ("cumulative-energy-demand", "lci/open/sources/category-factors.yaml"),
+    ]
+    assert package["elementary_flows"]["methods"][2]["version"] == "1.0.0"
+    fedefl = {f["uuid"] for f in lci_flows.open_flows(_crosswalk(), *_methods())}
     seen = 0
     for activity in package["activities"]:
         for exchange in activity.get("exchanges") or []:
@@ -228,9 +242,11 @@ def test_the_open_build_exports_fedefl_flows_and_the_method(tmp_path: Path) -> N
     assert seen
     xlsx = lci / "cheme-as-code-atlas-0.1.0-open.xlsx"
     method = _sheet(xlsx, "method")
-    assert {r["indicator"] for r in method} == {"gwp100", "gwp20"}
+    assert {r["indicator"] for r in method} == {"gwp100", "gwp20", "pm25eq", "cedfossil", "cednuclear", "cedrenewable", "cedtotal"}
     co2 = next(r for r in method if r["flow name"] == "Carbon dioxide" and r["flow categories"] == "emission::air" and r["indicator"] == "gwp100")
     assert co2["factor"] == 1.0 and "Table 7.SM.7" in co2["source"]
+    with (lci / "cheme-as-code-atlas-0.1.0-open-lcia-results.csv").open(encoding="utf-8-sig") as handle:  # ADR 0066: climate change only
+        assert {row["indicator"] for row in csv.DictReader(handle)} == {"IPCC AR6 GWP100", "IPCC AR6 GWP20"}
     multifunctional = json.loads((lci / "cheme-as-code-atlas-0.1.0-open-multifunctional.json").read_text(encoding="utf-8"))
     assert multifunctional["metadata"]["atlas flow list"] == "fedefl-1.4.0"
     assert len(multifunctional["method"]) == len(method) and multifunctional["elementary_flows"]

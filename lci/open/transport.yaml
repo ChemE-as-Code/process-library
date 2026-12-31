@@ -10,6 +10,8 @@
 # construction are not counted (screening truncation). Passenger-km units use an ASSUMED occupancy where DESNZ is
 # per vehicle-km.
 
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: lorry-articulated-over-33t
@@ -37,6 +39,20 @@ activities:
       amount: 4.71698e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00125 (id 27_304_3132_14_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.33974e-05
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.024359 kg of fuel (input diesel 0.024359)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 1.46154e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.024359 kg of fuel (input diesel 0.024359)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000632116
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.024359 kg of fuel (input diesel 0.024359)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 4.8718e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.024359 kg of fuel (input diesel 0.024359)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -59,16 +75,21 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK HGV or van fleet and its average loading (DfT survey, factors published 2026); a screening
         proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC.'
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, lorry, articulated, over 33 t per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods,
       HGV (non-refrigerated, all diesel), Articulated (>33t), Average laden. Diesel (with its well-to-tank) plus the direct
       CO2, CH4 and N2O of the combustion. Vehicle manufacture, maintenance, end of life and road construction are not counted
-      (fuel-use factors; screening truncation, low by the infrastructure share). Climate change only: no NOx, particulates
-      or NMVOC.'
+      (fuel-use factors; screening truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted.'
 
   - id: lorry-rigid-over-17t
     name: freight transport, lorry, rigid over 17 t gross, diesel, average load (DESNZ 2026, UK fleet)
@@ -95,6 +116,20 @@ activities:
       amount: 7.58491e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00201 (id 27_304_3120_14_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 2.96368e-05
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.053885 kg of fuel (input diesel 0.053885)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 3.2331e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.053885 kg of fuel (input diesel 0.053885)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00139832
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.053885 kg of fuel (input diesel 0.053885)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 1.0777e-06
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.053885 kg of fuel (input diesel 0.053885)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -117,16 +152,22 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK HGV or van fleet and its average loading (DfT survey, factors published 2026); a screening
         proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. Stands for the ranking''s
-        16 to 32 t class (DESNZ''s class edges differ: ASSUMED the nearest).'
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. Stands for the ranking''s
+        16 to 32 t class (DESNZ''s class edges differ: ASSUMED the nearest). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, lorry, rigid, over 17 t per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, HGV
       (non-refrigerated, all diesel), Rigid (>17 tonnes), Average laden. Diesel (with its well-to-tank) plus the direct CO2,
       CH4 and N2O of the combustion. Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use
-      factors; screening truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC.
+      factors; screening truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted.
       Stands for the ranking''s 16 to 32 t class (DESNZ''s class edges differ: ASSUMED the nearest).'
 
   - id: lorry-articulated-tanker-empty-return
@@ -154,6 +195,20 @@ activities:
       amount: 5.96226e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00158 (id 27_304_3130_14_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.65452e-05
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.030082 kg of fuel (input diesel 0.0300822)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 1.80493e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.030082 kg of fuel (input diesel 0.0300822)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000780633
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.030082 kg of fuel (input diesel 0.0300822)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 6.01644e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.030082 kg of fuel (input diesel 0.0300822)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -176,19 +231,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK HGV or van fleet and its average loading (DfT survey, factors published 2026); a screening
         proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. ASSUMED: a tanker
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. ASSUMED: a tanker
         (liquid chemicals) runs full out and empty back, which per tonne-km of cargo equals the 50 % laden row of the articulated
         >33 t lorry: DESNZ gives 0.09678 at 50 % and 0.0603 at 100 % laden per tonne-km, i.e. per vehicle-km F50 = 0.04839
         P and F100 = 0.0603 P (P payload), so a linear fuel model gives F0 = 0.03648 P and (F100 + F0)/P = 0.0968 per tonne-km,
-        the 50 % row. Pump-out, cleaning and the tank''s own weight are not counted.'
+        the 50 % row. Pump-out, cleaning and the tank''s own weight are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, tanker lorry, liquid goods per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods,
       HGV (non-refrigerated, all diesel), Articulated (>33t), 50% Laden. Diesel (with its well-to-tank) plus the direct CO2,
       CH4 and N2O of the combustion. Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use
-      factors; screening truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC.
+      factors; screening truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted.
       ASSUMED: a tanker (liquid chemicals) runs full out and empty back, which per tonne-km of cargo equals the 50 % laden
       row of the articulated >33 t lorry: DESNZ gives 0.09678 at 50 % and 0.0603 at 100 % laden per tonne-km, i.e. per vehicle-km
       F50 = 0.04839 P and F100 = 0.0603 P (P payload), so a linear fuel model gives F0 = 0.03648 P and (F100 + F0)/P = 0.0968
@@ -219,6 +280,20 @@ activities:
       amount: 5.62264e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00149 (id 27_306_3140_14_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 2.08071e-05
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.037831 kg of fuel (input diesel 0.0378311)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 2.26987e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.037831 kg of fuel (input diesel 0.0378311)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000981717
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.037831 kg of fuel (input diesel 0.0378311)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 7.56622e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.037831 kg of fuel (input diesel 0.0378311)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -241,16 +316,22 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK HGV or van fleet and its average loading (DfT survey, factors published 2026); a screening
         proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. Includes the refrigeration
-        unit''s diesel as DESNZ counts it; the refrigerant leakage of the unit is not counted.'
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. Includes the refrigeration
+        unit''s diesel as DESNZ counts it; the refrigerant leakage of the unit is not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, lorry, refrigerated per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, HGV (refrigerated,
       all diesel), Average refrigerated HGVs, Average laden. Diesel (with its well-to-tank) plus the direct CO2, CH4 and N2O
       of the combustion. Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors;
-      screening truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. Includes
+      screening truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. Includes
       the refrigeration unit''s diesel as DESNZ counts it; the refrigerant leakage of the unit is not counted.'
 
   - id: van-freight-diesel
@@ -277,6 +358,20 @@ activities:
       amount: 1.56226e-05
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00414 (id 27_303_3102_14_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 0.000243266
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.1994 kg of fuel (input diesel 0.199398)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 1.19639e-06
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.1994 kg of fuel (input diesel 0.199398)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00268789
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.1994 kg of fuel (input diesel 0.199398)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 1.99398e-06
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.1994 kg of fuel (input diesel 0.199398)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -299,15 +394,21 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK HGV or van fleet and its average loading (DfT survey, factors published 2026); a screening
         proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC.'
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, light commercial vehicle per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Vans,
       Average (up to 3.5 tonnes), Diesel. Diesel (with its well-to-tank) plus the direct CO2, CH4 and N2O of the combustion.
       Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening truncation,
-      low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC.'
+      low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted.'
 
   - id: container-ship-freight
     name: freight transport, sea, container ship, average size (DESNZ 2026)
@@ -327,6 +428,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 7.16981e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00019 (id 27_320_3235_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 2.64743e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0050912 kg of fuel (Fuel burnt: direct CO2 0.01592 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 5.09121e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0050912 kg of fuel (Fuel burnt: direct CO2 0.01592 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000351802
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0050912 kg of fuel (Fuel burnt: direct CO2 0.01592 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00486252
+      source: "Energy: 0.205685 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.01592 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -343,11 +461,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, container ship per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Cargo
       ship, Container ship, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -371,6 +503,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 1.88679e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 5e-05 (id 27_319_3197_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 7.49994e-06
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0014423 kg of fuel (Fuel burnt: direct CO2 0.00451 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 1.4423e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0014423 kg of fuel (Fuel burnt: direct CO2 0.00451 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 9.96626e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0014423 kg of fuel (Fuel burnt: direct CO2 0.00451 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00137751
+      source: "Energy: 0.0582687 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.00451 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -387,11 +536,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, crude oil tanker per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Sea
       tanker, Crude tanker, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -415,6 +578,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 4.15094e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00011 (id 27_319_3203_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.48169e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0028494 kg of fuel (Fuel burnt: direct CO2 0.00891 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 2.84941e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0028494 kg of fuel (Fuel burnt: direct CO2 0.00891 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000196894
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0028494 kg of fuel (Fuel burnt: direct CO2 0.00891 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00272143
+      source: "Energy: 0.115116 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.00891 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -431,11 +611,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, refined products tanker per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods,
       Sea tanker, Products tanker, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -459,6 +653,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 4.5283e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00012 (id 27_319_3208_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.69289e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0032556 kg of fuel (Fuel burnt: direct CO2 0.01018 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 3.25556e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0032556 kg of fuel (Fuel burnt: direct CO2 0.01018 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000224959
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0032556 kg of fuel (Fuel burnt: direct CO2 0.01018 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00310933
+      source: "Energy: 0.131525 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.01018 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -475,11 +686,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, chemical tanker per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Sea tanker,
       Chemical tanker, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -503,6 +728,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 5.28302e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00014 (id 27_319_3211_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.89411e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0036425 kg of fuel (Fuel burnt: direct CO2 0.01139 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 3.64252e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0036425 kg of fuel (Fuel burnt: direct CO2 0.01139 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000251698
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0036425 kg of fuel (Fuel burnt: direct CO2 0.01139 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0034789
+      source: "Energy: 0.147158 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.01139 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -519,12 +761,26 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
         average load (empty returns inside the average). Climate change only. The boil-off gas burnt as ship fuel is inside
-        the DESNZ figure as the source counts it.
+        the DESNZ figure as the source counts it. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, LNG tanker per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Sea tanker,
       LNG tanker, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure construction
       are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside the average).
@@ -548,6 +804,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 2.33962e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00062 (id 27_320_3241_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 8.47277e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.016294 kg of fuel (Fuel burnt: direct CO2 0.05095 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 0.000162938
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.016294 kg of fuel (Fuel burnt: direct CO2 0.05095 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.0011259
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.016294 kg of fuel (Fuel burnt: direct CO2 0.05095 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0155619
+      source: "Energy: 0.658269 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.05095 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -564,11 +837,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, roll-on roll-off per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Cargo
       ship, RoRo-Ferry, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -592,6 +879,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 1.69811e-05
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.0045 (id 27_320_3242_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 0.000617789
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.11881 kg of fuel (Fuel burnt: direct CO2 0.3715 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 0.00118805
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.11881 kg of fuel (Fuel burnt: direct CO2 0.3715 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00820946
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.11881 kg of fuel (Fuel burnt: direct CO2 0.3715 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.113469
+      source: "Energy: 4.79974 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.3715 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -608,12 +912,26 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
         average load (empty returns inside the average). Climate change only. DESNZ attributes the whole vessel's fuel to
-        the freight (passengers not split off); an upper figure.
+        the freight (passengers not split off); an upper figure. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, ferry per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Cargo ship, Large RoPax
       ferry, Average, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure construction
       are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside the average).
@@ -637,6 +955,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 6.03774e-07
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00016 (id 27_320_3243_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 2.14521e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0041254 kg of fuel (Fuel burnt: direct CO2 0.0129 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 4.12541e-05
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0041254 kg of fuel (Fuel burnt: direct CO2 0.0129 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000285066
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0041254 kg of fuel (Fuel burnt: direct CO2 0.0129 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00394011
+      source: "Energy: 0.166667 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.0129 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -653,11 +988,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Global fleet average of the ship type as DESNZ takes it (all size classes, average laden); location GLO as
         a screening proxy
       notes: Ship, port and infrastructure construction are not counted; the DESNZ factor is per laden tonne-km at the fleet's
-        average load (empty returns inside the average). Climate change only.
+        average load (empty returns inside the average). Climate change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, sea, refrigerated cargo per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Cargo
       ship, Refrigerated cargo, All dwt, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Ship, port and infrastructure
       construction are not counted; the DESNZ factor is per laden tonne-km at the fleet''s average load (empty returns inside
@@ -681,6 +1030,12 @@ activities:
             high stacks], unit: kilogram}
       amount: 2.04528e-05
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00542 (id 27_317_3157_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.17386
+      source: "Energy: 7.35427 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.52583 kg / 71.5 kg CO2 per GJ (IPCC 2006 Table 1.4), jet kerosene, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -697,10 +1052,20 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Flights to and from the UK, long haul, as DESNZ takes them; GLO as a screening proxy
       notes: 'Without radiative forcing: only the CO2, CH4 and N2O of the fuel; the contrail and NOx effects of high-altitude
-        flight (the ''with RF'' rows are 1.7 times higher) are not counted. Aircraft and airport infrastructure are not counted.'
+        flight (the ''with RF'' rows are 1.7 times higher) are not counted. Aircraft and airport infrastructure are not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, the guidebook gives aircraft by type and landing cycle, no factor per kg of jet fuel in flight (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, aircraft, long haul per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Freight
       flights, Long-haul, to/from UK, Without RF, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Without radiative
       forcing: only the CO2, CH4 and N2O of the fuel; the contrail and NOx effects of high-altitude flight (the ''with RF''
@@ -724,6 +1089,12 @@ activities:
             high stacks], unit: kilogram}
       amount: 3.10189e-05
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00822 (id 27_317_3155_14_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.247017
+      source: "Energy: 10.4488 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.74709 kg / 71.5 kg CO2 per GJ (IPCC 2006 Table 1.4), jet kerosene, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -740,9 +1111,19 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Flights to and from the UK, short haul, as DESNZ takes them; GLO as a screening proxy
-      notes: Without radiative forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted.
+      notes: Without radiative forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, the guidebook gives aircraft by type and landing cycle, no factor per kg of jet fuel in flight (rules in lci/open/sources/category-factors.yaml).
     source: 'Freight transport, aircraft, short haul per ton kilometer from DESNZ 2026 (OGL v3.0): Freighting goods, Freight
       flights, Short-haul, to/from UK, Without RF, tonne.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Without radiative
       forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted.'
@@ -770,6 +1151,26 @@ activities:
             high stacks], unit: kilogram}
       amount: 3.42473e-07
       source: Same row, 0.0005 g N2O per short ton-mile / 1.45997 = 3.42e-07 kg per tonne-km.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 6.2275e-06
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+      amount: 3.18193e-07
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+      amount: 3.6365e-07
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 9.09124e-08
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00023819
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 3.18193e-08
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED); 0.0045456 kg of fuel (input diesel 0.00454562)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -784,10 +1185,16 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.c Railways, Table 3-1 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2022
       geography: United States freight railroads, 2022 BTS ton-miles; a screening proxy elsewhere (GLO)
       notes: 'Locomotive, wagon and track construction are not counted. The EU-Rail figure for diesel traction (0.30 MJ per
-        tonne-km, about 0.022 kg CO2 per tonne-km) is 1.5 times higher: European loads are smaller.'
+        tonne-km, about 0.022 kg CO2 per tonne-km) is 1.5 times higher: European loads are smaller. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, rail, diesel traction per tonne-km from the US EPA hub (public domain): Rail, short ton-mile,
       tank-to-wheel CO2, CH4, N2O of the US freight fleet by BTS ton-miles, plus the diesel''s well-to-tank through the diesel
       input. Locomotive, wagon and track construction are not counted. The EU-Rail figure for diesel traction (0.30 MJ per
@@ -816,6 +1223,17 @@ activities:
             high stacks], unit: kilogram}
       amount: 1.36989e-06
       source: Same row, 0.002 g N2O per short ton-mile / 1.45997 = 1.37e-06 kg per tonne-km.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.7834e-05
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED); 0.016667 kg of fuel (input diesel 0.0166673)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 3.33346e-07
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED); 0.016667 kg of fuel (input diesel 0.0166673)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00120338
+      source: "Diesel engines: EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED); 0.016667 kg of fuel (input diesel 0.0166673)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -830,12 +1248,18 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2022
       geography: United States domestic waterborne freight (inland waterways, Great Lakes, coastal), 2022; ASSUMED a proxy
         for an inland barge
       notes: 'ASSUMED: the EPA row averages all US domestic waterborne craft (barges and tugs, lakers, coastal vessels), not
         inland barges alone; typical barge figures are lower, so this is an upper proxy. Vessel and waterway construction
-        are not counted.'
+        are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines (NH3 not estimated by the source); the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Freight transport, inland waterway, barge per tonne-km from the US EPA hub (public domain): Waterborne Craft,
       short ton-mile, tank-to-wheel CO2, CH4, N2O of the US freight fleet by BTS ton-miles, plus the diesel''s well-to-tank
       through the diesel input. ASSUMED: the EPA row averages all US domestic waterborne craft (barges and tugs, lakers, coastal
@@ -868,7 +1292,7 @@ activities:
         study's country; a screening proxy elsewhere (GLO)
       notes: Locomotive, wagon and track construction are not counted. The value is the final-energy intensity derived in
         the report from EU-Rail 2024 (average 0.22 MJ per tonne-km split by traction efficiency), a single fact; the energy
-        is not metered per country.
+        is not metered per country. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Electric freight rail per tonne-km: electricity at the train (0.14 MJ per tonne-km) from the site''s high-voltage
       grid. No direct emissions. Per-country variants follow the site (the electricity entry is location: site), not separate
       activities.'
@@ -893,6 +1317,26 @@ activities:
       amount: 2.31132e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00098 (id 25_301_3074_4_4) divided by the AR5 GWP of N2O (265),
         divided by the assumed occupancy 1.6.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.31594e-05
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14); 0.032898 kg of fuel (Fuel burnt: direct CO2 0.16474 kg / occupancy 1.6 / 71.7 kg CO2 per GJ (IPCC 2006 Table 1.4), the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each / 43.65 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 2.63188e-07
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14); 0.032898 kg of fuel (Fuel burnt: direct CO2 0.16474 kg / occupancy 1.6 / 71.7 kg CO2 per GJ (IPCC 2006 Table 1.4), the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each / 43.65 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000259075
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14); 0.032898 kg of fuel (Fuel burnt: direct CO2 0.16474 kg / occupancy 1.6 / 71.7 kg CO2 per GJ (IPCC 2006 Table 1.4), the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each / 43.65 MJ per kg)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 1.41463e-05
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14); 0.032898 kg of fuel (Fuel burnt: direct CO2 0.16474 kg / occupancy 1.6 / 71.7 kg CO2 per GJ (IPCC 2006 Table 1.4), the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each / 43.65 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0339484
+      source: "Energy: 1.43602 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.16474 kg / occupancy 1.6 / 71.7 kg CO2 per GJ (IPCC 2006 Table 1.4), the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -909,11 +1353,25 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK average car of unknown fuel; a screening proxy elsewhere (GLO)'
       notes: 'Per passenger-km at an ASSUMED average occupancy of 1.6 persons per car (the DESNZ rows are per vehicle-km:
         ASSUMED, not re-read from a source). Vehicle manufacture, maintenance and road construction are not counted. Climate
-        change only.'
+        change only. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust; the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Passenger transport, car, average per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- land, Cars
       (by size), Average car, Unknown fuel, km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Per passenger-km at an
       ASSUMED average occupancy of 1.6 persons per car (the DESNZ rows are per vehicle-km: ASSUMED, not re-read from a source).
@@ -946,7 +1404,7 @@ activities:
         a screening proxy elsewhere (GLO)
       notes: ASSUMED occupancy 1.6. Battery and vehicle manufacture, road construction and charging infrastructure are not
         counted, which is a large truncation for a battery electric car (the vehicle's production is a major share of its
-        life-cycle climate result). Climate change only.
+        life-cycle climate result). Climate change only. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Battery electric car per person-km: the electricity of the site''s low-voltage grid at DESNZ''s net kWh per km.
       No direct emissions.'
 
@@ -975,6 +1433,20 @@ activities:
       amount: 2.75472e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00073 (id 25_314_3145_11_4) divided by the AR5 GWP of N2O (265);
         entered to air outside towns as the library's other combustion N2O.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.75151e-05
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.031846 kg of fuel (input diesel 0.0318456)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 1.91074e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.031846 kg of fuel (input diesel 0.0318456)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.000826393
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.031846 kg of fuel (input diesel 0.0318456)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 6.36912e-07
+      source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.031846 kg of fuel (input diesel 0.0318456)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -997,15 +1469,21 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK average local bus at its average occupancy; a screening proxy elsewhere (GLO)'
       notes: 'Vehicle manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening
-        truncation, low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. The UK local-bus
-        occupancy is low: the US EPA average bus (0.041 kg CO2 per passenger-km) is 2.5 times lower.'
+        truncation, low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. The UK local-bus
+        occupancy is low: the US EPA average bus (0.041 kg CO2 per passenger-km) is 2.5 times lower. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
     source: 'Passenger transport, bus per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- land, Bus, Average
       local bus, passenger.km. Diesel (with its well-to-tank) plus the direct CO2, CH4 and N2O of the combustion. Vehicle
       manufacture, maintenance, end of life and road construction are not counted (fuel-use factors; screening truncation,
-      low by the infrastructure share). Climate change only: no NOx, particulates or NMVOC. The UK local-bus occupancy is
+      low by the infrastructure share). NMVOC and tyre, brake and road wear are not counted. The UK local-bus occupancy is
       low: the US EPA average bus (0.041 kg CO2 per passenger-km) is 2.5 times lower.'
 
   - id: passenger-rail-national
@@ -1046,7 +1524,7 @@ activities:
       geography: 'Great Britain: national rail (diesel and electric traction at the UK grid mix of the DESNZ year); a screening
         proxy elsewhere (GLO)'
       notes: 'The electricity part is the UK grid''s, not the site''s: the activity does not follow the site. Rolling stock
-        and track are not counted. Climate change only.'
+        and track are not counted. Climate change only. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
     source: 'Passenger transport, rail per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- land, Rail, National
       rail, passenger.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. The electricity part is the UK grid''s, not
       the site''s: the activity does not follow the site. Rolling stock and track are not counted. Climate change only.'
@@ -1069,6 +1547,12 @@ activities:
             high stacks], unit: kilogram}
       amount: 4.86792e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00129 (id 21_316_3169_11_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0294698
+      source: "Energy: 1.24657 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.08913 kg / 71.5 kg CO2 per GJ (IPCC 2006 Table 1.4), jet kerosene, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -1085,10 +1569,20 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Flights to and from the UK, long haul, average cabin mix; GLO as a screening proxy
       notes: Without radiative forcing (contrails and NOx effects of the 'with RF' rows, 1.7 times higher, are not counted).
-        Aircraft and airport infrastructure are not counted.
+        Aircraft and airport infrastructure are not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, the guidebook gives aircraft by type and landing cycle, no factor per kg of jet fuel in flight (rules in lci/open/sources/category-factors.yaml).
     source: 'Passenger transport, aircraft, long haul per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- air,
       Flights, Long-haul, to/from UK, Average passenger, Without RF, passenger.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank.
       Without radiative forcing (contrails and NOx effects of the ''with RF'' rows, 1.7 times higher, are not counted). Aircraft
@@ -1112,6 +1606,12 @@ activities:
             high stacks], unit: kilogram}
       amount: 3.4717e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00092 (id 21_316_3163_11_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0246855
+      source: "Energy: 1.0442 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.07466 kg / 71.5 kg CO2 per GJ (IPCC 2006 Table 1.4), jet kerosene, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -1128,9 +1628,19 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: Flights to and from the UK, short haul, average cabin mix; GLO as a screening proxy
-      notes: Without radiative forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted.
+      notes: Without radiative forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, the guidebook gives aircraft by type and landing cycle, no factor per kg of jet fuel in flight (rules in lci/open/sources/category-factors.yaml).
     source: 'Passenger transport, aircraft, short haul per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- air,
       Flights, Short-haul, to/from UK, Average passenger, Without RF, passenger.km; direct CO2, CH4, N2O plus the fuel''s
       well-to-tank. Without radiative forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted.'
@@ -1153,6 +1663,23 @@ activities:
             high stacks], unit: kilogram}
       amount: 5.09434e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00135 (id 23_318_3190_11_4) divided by the AR5 GWP of N2O (265).
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 0.000185104
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.035597 kg of fuel (Fuel burnt: direct CO2 0.11131 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 0.000355969
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.035597 kg of fuel (Fuel burnt: direct CO2 0.11131 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00245974
+      source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.035597 kg of fuel (Fuel burnt: direct CO2 0.11131 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.033998
+      source: "Energy: 1.43811 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.11131 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -1169,10 +1696,24 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: UK ferry services (foot and car passengers); GLO as a screening proxy
       notes: The ferry's fuel is split between the passengers and the vehicles they carry as DESNZ does not state it; vessel
-        construction is not counted.
+        construction is not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Passenger transport, ferry per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- sea, Ferry, Average
       (all passenger), passenger.km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. The ferry''s fuel is split between
       the passengers and the vehicles they carry as DESNZ does not state it; vessel construction is not counted.'
@@ -1197,6 +1738,26 @@ activities:
       amount: 1.78388e-06
       source: DESNZ 2026 same row, kg CO2e of N2O per unit 0.00052 (id 25_302_3080_4_4) divided by the AR5 GWP of N2O (265),
         divided by the assumed occupancy 1.1.
+    # >>> scripts/open_categories.py
+    - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+      amount: 1.68208e-05
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14); 0.032982 kg of fuel (Fuel burnt: direct CO2 0.11138 kg / occupancy 1.1 / 69.3 kg CO2 per GJ (IPCC 2006 Table 1.4), motor gasoline / 44.3 MJ per kg)."
+    - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+      amount: 3.2982e-07
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14); 0.032982 kg of fuel (Fuel burnt: direct CO2 0.11138 kg / occupancy 1.1 / 69.3 kg CO2 per GJ (IPCC 2006 Table 1.4), motor gasoline / 44.3 MJ per kg)."
+    - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+      amount: 0.00023846
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14); 0.032982 kg of fuel (Fuel burnt: direct CO2 0.11138 kg / occupancy 1.1 / 69.3 kg CO2 per GJ (IPCC 2006 Table 1.4), motor gasoline / 44.3 MJ per kg)."
+    - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+      amount: 1.6491e-06
+      source: "Exhaust: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14); 0.032982 kg of fuel (Fuel burnt: direct CO2 0.11138 kg / occupancy 1.1 / 69.3 kg CO2 per GJ (IPCC 2006 Table 1.4), motor gasoline / 44.3 MJ per kg)."
+    # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.0345415
+      source: "Energy: 1.4611 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.11138 kg / occupancy 1.1 / 69.3 kg CO2 per GJ (IPCC 2006 Table 1.4), motor gasoline, as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -1213,10 +1774,24 @@ activities:
         terms: Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government
           GHG Conversion Factors 2026).
         url: https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf
+      # >>> scripts/open_categories.py
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+        licence: cited-facts
+        terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+        url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+      - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        licence: cited-facts
+        terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+        url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+      # <<< scripts/open_categories.py
       reference_year: 2026
       geography: 'Great Britain: the UK average motorbike; a screening proxy elsewhere (GLO)'
       notes: Per passenger-km at an ASSUMED occupancy of 1.1 persons per motorcycle (DESNZ is per vehicle-km). Vehicle manufacture
-        is not counted.
+        is not counted. Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors carried here, exhaust; the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: 'Passenger transport, motorcycle per person kilometer from DESNZ 2026 (OGL v3.0): Business travel- land, Motorbike,
       Average, km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Per passenger-km at an ASSUMED occupancy of 1.1 persons
       per motorcycle (DESNZ is per vehicle-km). Vehicle manufacture is not counted.'
@@ -1247,6 +1822,10 @@ activities:
         production and transport, aggregate WTT for GLO). Leave leakage there. Use only for
         incremental compression beyond supplied gas. Standalone service omits fugitive gas.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
         licence: cited-facts
@@ -1274,6 +1853,10 @@ activities:
       notes: >-
         RIVM crude benchmark 0.10 MJ/tkm versus 0.094 here.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
         licence: cited-facts
@@ -1301,6 +1884,10 @@ activities:
       notes: >-
         RIVM products lower bound 0.11 MJ/tkm versus 0.125 here.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
         licence: cited-facts
@@ -1328,6 +1915,10 @@ activities:
       notes: >-
         VITO gives 50 bar allowable drop at the low end. Over an ASSUMED 100 km this implies the modelled 0.083 MJ/tkm. Initial densification and injection excluded.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "VITO, Pipeline Transport, booster station spacing and pressure limits"
         licence: cited-facts
@@ -1357,6 +1948,10 @@ activities:
         Hydrogen only. Excludes product conditioning, residual gas and boil-off.
         ASSUMED tractor performance transfers to specialist trailer within range.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "Volvo Trucks, FH Electric independent efficiency test, January 2022"
         licence: cited-facts
@@ -1390,6 +1985,10 @@ activities:
         Hydrogen only. Excludes product conditioning, residual gas and boil-off.
         ASSUMED tractor performance transfers to specialist trailer within range.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "Volvo Trucks, FH Electric independent efficiency test, January 2022"
         licence: cited-facts
@@ -1422,6 +2021,10 @@ activities:
         Single delivery on a low gradient. Test paths differ in driven axle.
         ASSUMED consumption measured at battery.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "Freight distribution with electric vehicles, Sicily delivery van study, EDV test paths"
         licence: cited-facts
@@ -1451,6 +2054,10 @@ activities:
         Illustrative adjustment. Fleet average may already include some empty running.
         Tank washing and heating excluded.
         Infrastructure share counted is zero.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
       sources:
       - citation: "Europe’s Rail JU, Net-Zero Logistics, June 2025, section 2.3.4"
         licence: cited-facts

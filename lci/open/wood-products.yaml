@@ -1,4 +1,6 @@
 # Open screening activities for forestry and wood products (#1811 batch 9, ADR 0063). Hand-written, climate change only (#1791). Roundwood diesel from a single Swedish survey figure; panels from the EU Wood-based Panels BREF site-level energy per m3 (2016); sawnwood and plywood ASSUMED. Biogenic carbon is not counted; no land-use change (#1816).
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: wood-roundwood-industrial
@@ -23,6 +25,26 @@ activities:
       unit: kilogram
     amount: 0.005026
     source: Diesel burned 0.001577 kg per kg x 43.0 MJ/kg x 74.1 g CO2/MJ (IPCC 2006 defaults, from memory) = 0.005026 kg
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 1.48711e-06
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED); 0.001577 kg of fuel (input diesel 0.001577)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 3.154e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED); 0.001577 kg of fuel (input diesel 0.001577)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 4.48988e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED); 0.001577 kg of fuel (input diesel 0.001577)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 1.2616e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED); 0.001577 kg of fuel (input diesel 0.001577)."
+  # <<< scripts/open_categories.py
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+    amount: 8.3
+    source: "Energy: 8.3 MJ net. ASSUMED fresh wood at 50 % moisture: 0.5 x 19 MJ per kg dry - 0.5 x 2.44 MJ per kg of water. The energy the supply chain itself uses is not counted."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -45,12 +67,18 @@ activities:
       licence: own-work
       terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY 4.0
         (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2006
     geography: Sweden (survey), used as a global Tier-0 screening value; the haul is ASSUMED
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Combustion of the machine diesel only as CO2
       (CH4 and N2O of off-road engines, chain saws, road building, regeneration, fertiliser and bark loss not counted). Fresh
-      wood at about 50 % moisture.
+      wood at about 50 % moisture. Impact categories beyond climate change. Energy resources carried here, the net calorific value delivered; the rest through the inputs. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Wood felled and forwarded: machine diesel from a single Swedish survey figure plus ASSUMED haul. Climate change
     only; no land use.'
 - id: sawnwood
@@ -84,7 +112,7 @@ activities:
     geography: Global screening value; the grid follows the site
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Planing, sawmill by-product handling and packaging
-      not counted; kiln heat ASSUMED (no open source read).
+      not counted; kiln heat ASSUMED (no open source read). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: Log to kiln-dried sawnwood with ASSUMED yields and energy.
 - id: resin-urea-formaldehyde
   name: urea-formaldehyde resin, solids basis, per kg (open screening)
@@ -107,7 +135,7 @@ activities:
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). The resin is batch 3's UF solution counted by
       its solids (lci/open/chemicals-organics-b3.yaml), so that the resin is modelled once (#1849); its water comes with it.
-      Condensation water ignored (the solids are the monomers); resin mixing and curing agents not counted.
+      Condensation water ignored (the solids are the monomers); resin mixing and curing agents not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: Tier-0 resin from Atlas urea and formaldehyde, as batch 3's 65 wt% UF solution counted by its solids.
 - id: particleboard
   name: particleboard, per kg (open screening)
@@ -151,7 +179,7 @@ activities:
     geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Wax, additives, lamination and finishing not
-      counted. Resin is UF as the dominant resin (84 % of lines).
+      counted. Resin is UF as the dominant resin (84 % of lines). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: Panel from chips, resin and BREF site-level energy.
 - id: fibreboard-mdf
   name: fibreboard, MDF and HDF, per kg (open screening)
@@ -187,7 +215,7 @@ activities:
     geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Wax, additives, finishing not counted. UF (68
-      %) and MUF (30 %) of the resin approximated as UF.
+      %) and MUF (30 %) of the resin approximated as UF. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: Panel from chips, resin and BREF site-level energy.
 - id: oriented-strand-board
   name: oriented strand board (OSB), per kg (open screening)
@@ -225,7 +253,7 @@ activities:
     geography: European panel production 2010 to 2012 (EU WBP BREF); used as a global Tier-0 screening value
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). pMDI (the usual OSB binder) is replaced by UF;
-      wax not counted.
+      wax not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: Panel from chips, resin and BREF site-level energy.
 - id: plywood
   name: plywood, per kg (open screening)
@@ -260,7 +288,7 @@ activities:
     geography: Global screening value
     notes: 'Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background,
       as steam-boilers.yaml); land use and land-use change are excluded (#1816). All energy and yields ASSUMED: no open plywood
-      energy figure was read.'
+      energy figure was read. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: Tier-0 plywood, ASSUMED throughout apart from the resin stoichiometry.
 - id: glulam-clt-engineered-timber
   name: glued laminated and cross-laminated timber, per kg (open screening)
@@ -286,5 +314,5 @@ activities:
     geography: Global screening value
     notes: Biogenic CO2 of wood and fibre is not counted as a flow (carbon neutrality convention of the open background, as
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Adhesive ASSUMED; the sawnwood burden is that
-      of sawnwood above.
+      of sawnwood above. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: ASSUMED lamination of open sawnwood.

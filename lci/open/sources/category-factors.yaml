@@ -1,0 +1,330 @@
+# Factors and rules of the impact categories beyond climate change in lci/open/*.yaml (#1813): energy
+# resources, water withdrawal and consumption, particulate matter and its precursors (SO2, NOx, NH3).
+# Read by scripts/open_categories.py, which writes the flows into the hand-written files and serves the
+# generators (open_electricity.py, open_steam.py, open_gas.py, open_crops.py, open_input_output.py).
+#
+# Every number carries its source: single published figures as facts in our own form, each with its table
+# and page; no table is copied. ASSUMED marks a modelling choice without a source.
+#
+# Rules of the model:
+# - An activity carries only what it takes or emits itself. What its inputs take and emit comes through them.
+# - Energy resources sit where the fuel enters the open background (fuel supply, electricity, transport whose
+#   fuel is no input), at the net calorific value of the fuel delivered. The energy the supply chain itself uses
+#   is not counted (a lower bound of the cumulative energy demand).
+# - Particulate size classes are exclusive (ADR 0055): below 2.5 um = PM2.5, 2.5 to 10 um = PM10 - PM2.5,
+#   above 10 um = TSP - PM10.
+schema: cheme-as-code/lci-open-category-factors/v1
+
+sources:
+  ipcc-2006:
+    citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+    licence: cited-facts
+    terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+    url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+  un-balances:
+    citation: "United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix (primary energy of electricity: 33 % for nuclear and solar thermal, 10 % for geothermal; hydro, wind and photovoltaic at the electricity itself)"
+    licence: cited-facts
+    terms: "UN publication; the convention and its three single figures are used in our own form."
+    url: "https://unstats.un.org/unsd/energystats/pubs/balance/2016/03.pdf"
+  fedefl:
+    citation: "US EPA, Federal LCA Commons Elementary Flow List (fedelemflowlist v1.4.0), alternative unit of Uranium ore: 2e-06 kg per MJ, i.e. 500000 MJ per kg"
+    licence: MIT
+    terms: "MIT licence, notice in lci/flows/NOTICE.md; one unit factor is used."
+    url: "https://github.com/USEPA/fedelemflowlist"
+  nrel-water:
+    citation: "Macknick J., Newmark R., Heath G., Hallett K.C. (2011), A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies, NREL/TP-6A20-50900, Tables 1 to 3 (medians)"
+    licence: cited-facts
+    terms: "Report of the US National Renewable Energy Laboratory (contract DE-AC36-08GO28308); single medians are used, each with its table cited; no table is copied."
+    url: "https://www.osti.gov/servlets/purl/1009674"
+  emep-1a1:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-1a2:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-road:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-rail:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.c Railways, Table 3-1 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-ship:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-offroad:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-coal:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.B.1.a Coal mining and handling, Table 3-2 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-coke:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.B.1.b Solid fuel transformation, Table 3-1 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-glass:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-quarry:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-steel:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+    licence: cited-facts
+    terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  own:
+    citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water and particulate flows)"
+    licence: own-work
+    terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+
+# biosphere3 flows. `mj` is the net energy per unit of a resource flow: the same number as `factor` of its entry
+# in lci/flows/fedefl-crosswalk.yaml, so that the open build's MJ are the net calorific value again.
+flows:
+  coal-hard: {uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750, name: "Coal, hard, unspecified", categories: [natural resource, in ground], unit: kilogram, mj: 25.8, source: "IPCC 2006 Table 1.2, other bituminous coal", ref: ipcc-2006}
+  coal-brown: {uuid: 024c9722-1e88-412b-8c4b-10c532be8dca, name: "Coal, brown", categories: [natural resource, in ground], unit: kilogram, mj: 11.9, source: "IPCC 2006 Table 1.2, lignite", ref: ipcc-2006}
+  gas: {uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba, name: "Gas, natural", categories: [natural resource, in ground], unit: standard cubic meter, mj: 36.116, source: "the cubic metre of DESNZ 2026, as heat-natural-gas-furnace", ref: own}
+  oil: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram, mj: 42.3, source: "IPCC 2006 Table 1.2, crude oil", ref: ipcc-2006}
+  uranium: {uuid: 2ba5e39b-adb6-4767-a51d-90c1cf32fe98, name: "Uranium", categories: [natural resource, in ground], unit: kilogram, mj: 500000, source: "FEDEFL's unit factor of uranium ore, reactor heat per kg of natural uranium", ref: fedefl}
+  hydro: {uuid: c0dd7ccd-9e7a-42b3-b899-dfd18c2150ca, name: "Energy, potential (in hydropower reservoir), converted", categories: [natural resource, in water], unit: megajoule, mj: 1}
+  wind: {uuid: 57c71b25-4663-4fad-9167-7ce5be3e8268, name: "Energy, kinetic (in wind), converted", categories: [natural resource, in air], unit: megajoule, mj: 1}
+  solar: {uuid: a7ff17d4-d3fe-4a70-9f2e-392b34630772, name: "Energy, solar, converted", categories: [natural resource, in air], unit: megajoule, mj: 1}
+  geothermal: {uuid: 8bc09c04-2190-4ee2-9ee2-ae988ccd4e0c, name: "Energy, geothermal, converted", categories: [natural resource, in ground], unit: megajoule, mj: 1}
+  biomass: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule, mj: 1}
+  water-cooling: {uuid: fc1c42ce-a759-49fa-b987-f1ec5e503db1, name: "Water, cooling, unspecified natural origin", categories: [natural resource, in water], unit: cubic meter}
+  water-any: {uuid: 831f249e-53f2-49cf-a93c-7cee105f048e, name: "Water, unspecified natural origin", categories: [natural resource, in water], unit: cubic meter}
+  water-river: {uuid: 8c75e7ab-8ab8-41e4-b394-c166ff5b050d, name: "Water, river", categories: [natural resource, in water], unit: cubic meter}
+  water-well: {uuid: 67c40aae-d403-464d-9649-c12695e43ad8, name: "Water, well, in ground", categories: [natural resource, in water], unit: cubic meter}
+  water-sea: {uuid: 629ffbca-ca71-4e4b-a006-ca9bdd9cd1df, name: "Water, salt, ocean", categories: [natural resource, in water], unit: cubic meter}
+  water-to-air: {uuid: 075e433b-4be4-448e-9510-9a5029c1ce94, name: "Water", categories: [air], unit: cubic meter}
+  water-to-river: {uuid: db4566b1-bd88-427d-92da-2d25879063b9, name: "Water", categories: [water, surface water], unit: cubic meter}
+  pm25: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+  pm10: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+  tsp: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+  so2: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+  nox: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+  nh3: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+
+# The characterisation method of the energy resources (ADR 0074): scripts/lci_flows.py load_energy_method turns it
+# into a method of the open build, beside the files of lci/methods/ (whose format holds emissions to air per kg
+# only). A flow of `flows` with `mj` stands in exactly one group. The factor is MJ per unit of the FEDEFL flow: 1
+# where FEDEFL counts in MJ, else the value of `mj_per_fedefl_unit`; with the crosswalk's factor it must give
+# `mj` back, or the build fails. A changed factor, group or convention changes `version`.
+cumulative_energy_demand:
+  id: cumulative-energy-demand
+  version: 1.0.0
+  title: Cumulative energy demand 1.0 (net calorific value), by resource group
+  name: [ChemE-as-Code, CED 1.0, cumulative energy demand]  # the group is the last part
+  unit: MJ
+  licence: CC-BY-4.0
+  source: >-
+    ChemE-as-Code process library, lci/open/sources/category-factors.yaml (cumulative_energy_demand 1.0.0), the library's own method: a
+    sum of the energy resources in MJ. Energy per unit of each resource: IPCC (2006), Guidelines for National Greenhouse Gas
+    Inventories, Volume 2, Table 1.2; US EPA, FEDEFL v1.4.0, alternative units of biomass and uranium ore. Primary energy of
+    electricity: United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix.
+  convention: >-
+    One MJ of any energy resource counts as one MJ, at the net calorific value of fuels, so that the total is the plain sum of the
+    three groups. Electricity from nuclear and solar thermal plants counts at 33 % and from geothermal plants at 10 % efficiency; hydro, wind and
+    photovoltaic count at the electricity itself. Values of a method on the gross calorific value are higher. A screening lower
+    bound: the energy the fuel supply chains use themselves and the construction of plants are not in the inventory.
+  groups:
+    fossil: [coal-hard, coal-brown, gas, oil]
+    nuclear: [uranium]
+    renewable: [hydro, wind, solar, geothermal, biomass]
+  mj_per_fedefl_unit:
+    biomass: {value: 16.34, source: "FEDEFL v1.4.0, alternative unit of Biomass (resource/biotic): 16.34 MJ per kg", ref: fedefl}
+
+# Emission factor sets, g per GJ of fuel (net), g per kg of fuel, or g per kg of product. tsp and pm10 are the
+# cumulative figures of the source; the script writes the exclusive classes. A pollutant left out is not
+# estimated by the source (named in `missing`).
+sets:
+  power-coal: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-2, hard coal; SOx without abatement at 1 % sulfur, an upper value for a desulfurised plant", g: {nox: 209, so2: 820, tsp: 11.4, pm10: 7.7, pm25: 3.4}, missing: NH3}
+  power-gas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um", g: {nox: 89, so2: 0.281, tsp: 0.14, pm10: 0.14, pm25: 0.14}, missing: NH3}
+  power-oil: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-6, heavy fuel oil", g: {nox: 142, so2: 495, tsp: 35.4, pm10: 25.2, pm25: 19.3}, missing: NH3}
+  power-biomass: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-8, solid biomass; an upper value where the bioenergy is biogas or a plant with a fabric filter", g: {nox: 81, so2: 10.8, tsp: 172, pm10: 155, pm25: 133}, missing: NH3}
+  power-biogas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-9, biogas", g: {nox: 198, so2: 10.8, nh3: 0.23}, missing: "particles"}
+  industry-solid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement", g: {nox: 173, so2: 900, tsp: 124, pm10: 117, pm25: 108}, missing: NH3}
+  industry-gas: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um", g: {nox: 74, so2: 0.67, tsp: 0.78, pm10: 0.78, pm25: 0.78}, missing: NH3}
+  industry-liquid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-4, liquid fuels", g: {nox: 513, so2: 47, tsp: 20, pm10: 20, pm25: 20}, missing: NH3}
+  industry-biomass: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-5, biomass", g: {nox: 91, so2: 11, nh3: 1.2, tsp: 150, pm10: 143, pm25: 140}}
+  lorry-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 25.95, so2: 0.006, nh3: 0.02, tsp: 0.55, pm10: 0.55, pm25: 0.55}}
+  van-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 13.48, so2: 0.006, nh3: 0.01, tsp: 1.22, pm10: 1.22, pm25: 1.22}}
+  car-average: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14)", g: {nox: 7.875, so2: 0.008, nh3: 0.43, tsp: 0.40, pm10: 0.40, pm25: 0.40}}
+  motorcycle-petrol: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14)", g: {nox: 7.23, so2: 0.01, nh3: 0.05, tsp: 0.51, pm10: 0.51, pm25: 0.51}}
+  rail-diesel: {per: kg, ref: emep-rail, text: "EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 52.4, so2: 0.02, nh3: 0.007, tsp: 1.52, pm10: 1.44, pm25: 1.37}}
+  ship-residual-oil: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5)", g: {nox: 69.1, so2: 10.0, tsp: 5.2, pm10: 5.2, pm25: 5.2}, missing: NH3}
+  ship-diesel: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED)", g: {nox: 72.2, so2: 0.02, tsp: 1.07, pm10: 1.07, pm25: 1.07}, missing: NH3}
+  machine-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 32.629, so2: 0.02, nh3: 0.008, tsp: 2.104, pm10: 2.104, pm25: 2.104}}
+  farm-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, agriculture; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 34.457, so2: 0.02, nh3: 0.008, tsp: 1.913, pm10: 1.913, pm25: 1.913}}
+  forest-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 28.471, so2: 0.02, nh3: 0.008, tsp: 0.943, pm10: 0.943, pm25: 0.943}}
+  coal-mining: {per: product, ref: emep-coal, text: "EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling", g: {tsp: 0.089, pm10: 0.042, pm25: 0.005}}
+  coke-oven: {per: product, ref: emep-coke, text: "EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching)", g: {nox: 0.0009, so2: 0.0008, nh3: 0.0037, tsp: 0.347, pm10: 0.146, pm25: 0.061}}
+  quarry: {per: product, ref: emep-quarry, text: "EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral", g: {tsp: 0.102, pm10: 0.05, pm25: 0.005}}
+  glass-flat: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass", g: {tsp: 0.13, pm10: 0.12, pm25: 0.10}}
+  glass-container: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-3 (p. 17), container glass", g: {tsp: 0.28, pm10: 0.25, pm25: 0.22}}
+  glass-fibre: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-4 (p. 18), continuous filament glass fibre", g: {tsp: 0.10, pm10: 0.09, pm25: 0.07}}
+  glass-wool: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool", g: {nh3: 1.4, tsp: 0.67, pm10: 0.59, pm25: 0.52}}
+  glass-other: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1", g: {tsp: 0.30, pm10: 0.27, pm25: 0.24}}
+  water-glass: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-7 (p. 20), water glass", g: {tsp: 0.20, pm10: 0.18, pm25: 0.16}}
+  sinter: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter", g: {tsp: 0.20, pm10: 0.10, pm25: 0.08}}
+  pellets: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets", g: {tsp: 0.05, pm10: 0.025, pm25: 0.02}}
+  pig-iron: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-8 (p. 33), pig iron", g: {tsp: 0.05, pm10: 0.04, pm25: 0.025}}
+  steel-eaf: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel", g: {nox: 0.13, so2: 0.06, tsp: 0.03, pm10: 0.024, pm25: 0.021}}
+
+# Electricity per kWh generated, by technology of electricity-factors.yaml. The fuel is 3.6 MJ / efficiency
+# (that file's efficiency unless given here). Water: gal per MWh, medians of NREL/TP-6A20-50900 for tower cooling
+# (ASSUMED for every plant: once-through plants withdraw far more and evaporate less, dry-cooled plants less).
+water_m3_per_kwh_of_gal_per_mwh: 3.785411784e-6
+technologies:
+  coal: {resource: coal-hard, set: power-coal, water: [1005, 687], water_text: "Tables 1 and 3, coal, generic, tower"}
+  gas: {resource: gas, set: power-gas, water: [253, 198], water_text: "natural gas combined cycle, tower"}
+  gas-open-cycle: {resource: gas, set: power-gas, water: [0, 0], water_text: "ASSUMED no cooling water in an open-cycle turbine"}
+  oil: {resource: oil, set: power-oil, water: [1203, 826], water_text: "natural gas steam plant, tower, ASSUMED for oil"}
+  nuclear: {resource: uranium, efficiency: 0.33, efficiency_text: "33 %, UN energy balances", ref: un-balances, water: [1101, 672], water_text: "nuclear, tower"}
+  hydro: {resource: hydro, efficiency: 1, water: [0, 0], water_text: "reservoir evaporation left out, because the median of the report (4,491 gal per MWh, 0.017 m3 per kWh) charges the whole reservoir to the electricity"}
+  wind: {resource: wind, efficiency: 1, water: [0, 0], water_text: "wind turbines use none"}
+  wind-offshore: {resource: wind, efficiency: 1, water: [0, 0], water_text: "wind turbines use none"}
+  solar: {resource: solar, efficiency: 1, water: [26, 26], water_text: "photovoltaic, cleaning water, withdrawal taken as the consumption"}
+  solar-pv-rooftop: {resource: solar, efficiency: 1, water: [0, 0], water_text: "panels ASSUMED not washed"}
+  solar-csp: {resource: solar, efficiency: 0.33, efficiency_text: "33 %, UN energy balances, solar thermal", ref: un-balances, water: [865, 865], water_text: "concentrated solar trough, tower, withdrawal taken as the consumption"}
+  bioenergy: {resource: biomass, efficiency: 0.30, efficiency_text: "ASSUMED 30 % net, a dedicated solid biomass steam plant", ref: own, set: power-biomass, water: [878, 553], water_text: "biopower steam plant, tower"}
+  biogas-engine: {resource: biomass, set: power-biogas, water: [35, 35], water_text: "biopower biogas, dry cooling, withdrawal taken as the consumption"}
+  other-renewables: {resource: geothermal, efficiency: 0.10, efficiency_text: "10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember's class, counted alike", ref: un-balances, water: [10, 10], water_text: "geothermal flash, freshwater, withdrawal taken as the consumption"}
+
+# Engines of transport activities whose fuel is no input: the fuel is the direct CO2 of the row (stated in its
+# CO2 source) over the IPCC 2006 Table 1.4 CO2 factor, and its mass that energy over the net calorific value.
+engines:
+  ship-residual-oil: {kg_co2_per_gj: 77.4, mj_per_kg: 40.4, set: ship-residual-oil, text: "residual fuel oil (ASSUMED for every ship)"}
+  jet-kerosene: {kg_co2_per_gj: 71.5, mj_per_kg: 44.1, no_set: "the guidebook gives aircraft by type and landing cycle, no factor per kg of jet fuel in flight", text: "jet kerosene"}
+  car-average: {kg_co2_per_gj: 71.7, mj_per_kg: 43.65, set: car-average, text: "the mean of motor gasoline (69.3 kg per GJ, 44.3 MJ per kg) and diesel (74.1, 43.0), ASSUMED half each"}
+  motorcycle-petrol: {kg_co2_per_gj: 69.3, mj_per_kg: 44.3, set: motorcycle-petrol, text: "motor gasoline"}
+
+transport:
+  bulk-carrier-freight: {engine: ship-residual-oil, direct_co2: 0.00349}
+  container-ship-freight: {engine: ship-residual-oil, direct_co2: 0.01592}
+  crude-tanker-freight: {engine: ship-residual-oil, direct_co2: 0.00451}
+  products-tanker-freight: {engine: ship-residual-oil, direct_co2: 0.00891}
+  chemical-tanker-freight: {engine: ship-residual-oil, direct_co2: 0.01018}
+  lng-carrier-freight: {engine: ship-residual-oil, direct_co2: 0.01139}
+  roro-ferry-freight: {engine: ship-residual-oil, direct_co2: 0.05095}
+  ropax-ferry-freight: {engine: ship-residual-oil, direct_co2: 0.3715}
+  reefer-ship-freight: {engine: ship-residual-oil, direct_co2: 0.0129}
+  passenger-ferry: {engine: ship-residual-oil, direct_co2: 0.11131}
+  air-freight-long-haul: {engine: jet-kerosene, direct_co2: 0.52583}
+  air-freight-short-haul: {engine: jet-kerosene, direct_co2: 0.74709}
+  passenger-air-long-haul: {engine: jet-kerosene, direct_co2: 0.08913}
+  passenger-air-short-haul: {engine: jet-kerosene, direct_co2: 0.07466}
+  passenger-car-average: {engine: car-average, direct_co2: 0.16474, occupancy: 1.6}
+  passenger-motorcycle: {engine: motorcycle-petrol, direct_co2: 0.11138, occupancy: 1.1}
+
+# Fuels and energy carriers at the point where they enter the open background, per unit of the activity:
+# [resource flow, MJ net per unit, basis].
+fuels:
+  natural-gas-supply: [gas, 36.116, "1 m3 delivered at 36.116 MJ per m3 (DESNZ 2026, net), for every location"]
+  hard-coal: [coal-hard, 25.8, "IPCC 2006 Table 1.2, other bituminous coal"]
+  lignite-supply: [coal-brown, 11.9, "IPCC 2006 Table 1.2, lignite"]
+  coke-oven-coke: [coal-hard, 1.056805, "coal of 42 119 MJ per t of coke (BAT Reference Document Figure 5.11, as the activity's notes) x coke's share 0.73500 / 29 294 MJ per t; the firing gas is the oven's own and not counted again"]
+  crude-oil-upstream-assumed: [oil, 42.3, "1 kg of crude, IPCC 2006 Table 1.2"]
+  diesel-supply: [oil, 43.0, "IPCC 2006 Table 1.2, gas/diesel oil, as crude of the same energy"]
+  gasoline-supply: [oil, 44.3, "IPCC 2006 Table 1.2, motor gasoline, as crude of the same energy"]
+  fuel-oil-supply: [oil, 40.4, "IPCC 2006 Table 1.2, residual fuel oil, as crude of the same energy"]
+  lube-oil: [oil, 40.2, "IPCC 2006 Table 1.2, lubricants, as crude of the same energy"]
+  petroleum-coke-supply: [oil, 32.5, "IPCC 2006 Table 1.2, petroleum coke, as crude of the same energy"]
+  n-butane-supply: [oil, 47.3, "IPCC 2006 Table 1.2, liquefied petroleum gases, as crude of the same energy (ASSUMED from oil, not from gas processing)"]
+  propane-supply: [oil, 47.3, "IPCC 2006 Table 1.2, liquefied petroleum gases, as crude of the same energy (ASSUMED from oil, not from gas processing)"]
+  wood-chips-supply: [biomass, 15.6, "IPCC 2006 Table 1.2, wood and wood waste, as steam-boiler-biomass; moist chips hold less"]
+  fuelwood-supply: [biomass, 14.7, "DESNZ 2026: 0.05214 kg CO2e per kg over 0.01277 per kWh = 4.083 kWh per kg"]
+  wood-pellets-supply: [biomass, 17.0, "ASSUMED net calorific value of dry pellets"]
+  wood-roundwood-industrial: [biomass, 8.3, "ASSUMED fresh wood at 50 % moisture: 0.5 x 19 MJ per kg dry - 0.5 x 2.44 MJ per kg of water"]
+  biogas-supply: [biomass, 20.0, "DESNZ 2026: 0.10286 kg CO2e per kg over 0.01851 per kWh = 5.557 kWh per kg"]
+  biomethane-supply: [biomass, 50.0, "the net calorific value of methane, 50.0 MJ per kg"]
+  sustainable-aviation-fuel-supply: [biomass, 44.1, "IPCC 2006 Table 1.2, jet kerosene, ASSUMED for the renewable fuel"]
+
+# Water-supply activities: the withdrawal per m3 of product, [flow, m3, basis]. What the user evaporates or
+# returns is the user's.
+water:
+  water-tap: [water-any, 1.0, "1 m3 withdrawn per m3 delivered; the losses of treatment and network are not counted"]
+  water-groundwater-pumped: [water-well, 1.0, "1 m3 withdrawn per m3 pumped"]
+  water-surface-pumped: [water-river, 1.0, "1 m3 withdrawn per m3 pumped"]
+  water-desalinated-ro: [water-sea, 1.0, "the product water only; the brine returns to the sea and is not counted as withdrawn"]
+  water-desalinated-thermal: [water-sea, 1.0, "the product water only; the brine and the cooling water return to the sea and are not counted as withdrawn"]
+
+# Combustion of an input in the activity itself: input use -> [set, MJ net per unit of the input]; the sets per kg
+# of fuel take the input's mass.
+combustion:
+  heat-natural-gas-furnace: {natural-gas-m3: [industry-gas, 36.116]}
+  heat-natural-gas-kiln: {natural-gas-m3: [industry-gas, 36.116]}
+  zinc-oxide-zinc-metal-indirect-process: {natural-gas-m3: [industry-gas, 36.116]}
+  heat-coal-kiln: {hard-coal: [industry-solid, 25.8]}
+  magnesium-pidgeon-process: {hard-coal: [industry-solid, 25.8]}
+  heat-district-boiler: {natural-gas-m3: [power-gas, 36.116]}
+  heat-district-chp: {natural-gas-m3: [power-gas, 36.116]}
+  electricity-chp-gas: {natural-gas-m3: [power-gas, 36.116]}
+  steam-boiler-coal: {hard-coal: [industry-solid, 25.8]}
+  steam-boiler-oil: {fuel-oil: [industry-liquid, 40.4]}
+  steam-boiler-biomass: {wood-chips: [industry-biomass, 15.6]}
+  lorry-freight: {diesel: [lorry-diesel]}
+  lorry-articulated-over-33t: {diesel: [lorry-diesel]}
+  lorry-rigid-over-17t: {diesel: [lorry-diesel]}
+  lorry-articulated-tanker-empty-return: {diesel: [lorry-diesel]}
+  lorry-refrigerated: {diesel: [lorry-diesel]}
+  passenger-bus-local: {diesel: [lorry-diesel]}
+  van-freight-diesel: {diesel: [van-diesel]}
+  rail-freight-diesel: {diesel: [rail-diesel]}
+  inland-barge-freight: {diesel: [ship-diesel]}
+  wood-roundwood-industrial: {diesel: [forest-diesel]}
+  corn-grain-farm-assumed: {diesel: [farm-diesel]}
+  beet-molasses-sugar-factory-share: {diesel: [farm-diesel]}
+# Diesel of any other activity is burnt in its machines: mining, quarrying, yard handling.
+diesel_default: machine-diesel
+
+# Process emissions per kg of product: activity -> [set, kg of the set's basis per unit, basis].
+process:
+  hard-coal: [coal-mining, 1.0, "1 kg of coal"]
+  lignite-supply: [coal-mining, 1.0, "1 kg of coal"]
+  coke-oven-coke: [coke-oven, 0.025090, "coke's energy share 0.73500 / 29.294 MJ per kg of coke"]
+  limestone: [quarry, 1.0, "1 kg of stone"]
+  bauxite: [quarry, 1.0, "1 kg of ore"]
+  iron-ore: [quarry, 1.0, "1 kg of ore"]
+  chromite: [quarry, 1.0, "1 kg of ore"]
+  calcium-fluoride-fluorspar-mining: [quarry, 1.0, "1 kg of product, the ore not concentrated (ASSUMED, a lower bound)"]
+  silica-quartz-quarrying-crushing: [quarry, 1.0, "1 kg of quartz"]
+  sylvinite-ore-mining: [quarry, 1.0, "1 kg of ore"]
+  ilmenite-ore-mining: [quarry, 1.0, "1 kg of ore"]
+  sodium-chloride-rock-salt: [quarry, 1.0, "1 kg of salt"]
+  phosphate-rock-p2o5-beneficiated: [quarry, 3.0, "3 kg of rock per kg of P2O5, as the activity's diesel"]
+  copper-concentrate: [quarry, 185, "0.185 t of ore per kg of copper, as the activity's diesel"]
+  glass-flat-float: [glass-flat, 1.0, "1 kg of glass"]
+  glass-solar-low-iron: [glass-flat, 1.0, "1 kg of glass"]
+  glass-container: [glass-container, 1.0, "1 kg of glass"]
+  glass-tableware: [glass-other, 1.0, "1 kg of glass"]
+  glass-borosilicate: [glass-other, 1.0, "1 kg of glass"]
+  glass-wool: [glass-wool, 1.0, "1 kg of glass wool"]
+  glass-fibre-continuous: [glass-fibre, 1.0, "1 kg of glass fibre"]
+  sodium-silicate-solid-glass-furnace: [water-glass, 1.0, "1 kg of water glass"]
+  iron-ore-sinter: [sinter, 1.0, "1 kg of sinter"]
+  iron-ore-pellets: [pellets, 1.0, "1 kg of pellets"]
+  pig-iron: [pig-iron, 1.0, "1 kg of pig iron"]
+  crude-steel-eaf: [steel-eaf, 1.0, "1 kg of steel"]
+  crude-steel-dri-eaf: [steel-eaf, 1.0, "1 kg of steel"]
+
+# An activity of another file that is one technology of `technologies`.
+technology_of: {electricity-wind-onshore: wind}

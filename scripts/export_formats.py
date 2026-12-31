@@ -19,8 +19,8 @@ Files (``<out>/lci/``):
   reference-data UUIDs (``olca_schema.units``) as their identifiers and only the units the package
   uses (conversion factors to the group's reference unit: ``UNIT_GROUPS``), so the package imports
   into an empty openLCA database (into one with reference data, import without overwriting existing entities). The open variant also
-  carries the library's **IPCC AR6 method** (``lci/methods/ipcc-ar6-gwp.yaml``, ADR 0060) as an
-  ``ImpactMethod`` with one ``ImpactCategory`` per indicator (GWP100, GWP20), its factors keyed by
+  carries the library's **impact methods** (IPCC AR6, TRACI 2.2 particulate matter, cumulative energy demand; ADR 0060, ADR 0074) as an
+  ``ImpactMethod`` with one ``ImpactCategory`` per indicator (GWP100, GWP20, ...), its factors keyed by
   the FEDEFL flows of the package (every flow the method names is in the package), so a product
   system calculates in openLCA with nothing else imported. The default variant carries no method:
   its biosphere3 flows meet your ecoinvent background, whose own methods characterise every flow,
@@ -223,7 +223,7 @@ class _Olca:
             ))
 
     def method(self, info: dict, rows: list[dict], flows: list[dict]) -> None:
-        """ADR 0064: the open variant's IPCC AR6 method (ADR 0060) as an ImpactMethod with an
+        """ADR 0064: one method of the open variant (ADR 0060) as an ImpactMethod with an
         ImpactCategory per indicator, each factor keyed by its FEDEFL flow, which the package holds
         (a flow of the method no exchange uses is added from the flow list)."""
         by_uuid = {str(f["uuid"]): f for f in flows}
@@ -237,15 +237,15 @@ class _Olca:
                     categories_path = [c for c in str(flow["categories"]).split("::") if c]
                     self.flow(
                         str(flow["uuid"]), flow["name"], o.FlowType.ELEMENTARY_FLOW, flow["unit"], where, "Elementary flows/" + "/".join(categories_path),
-                        "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List); a flow of the IPCC AR6 method that no exchange of this package uses.",
+                        "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List); a flow of a method that no exchange of this package uses.",
                     )
                 unit, prop = self.units(flow["unit"], where)
                 factors.append(o.ImpactFactor(flow=o.Ref(ref_type=o.RefType.Flow, id=str(flow["uuid"]), name=flow["name"], category="Elementary flows/" + "/".join(c for c in str(flow["categories"]).split("::") if c)), flow_property=prop, unit=unit, value=float(row["factor"])))
             name = list(meta["name"])
             category = o.ImpactCategory(
-                id=atlas_uuid("impact category", info["id"], indicator), name=f"{name[-2]} - {name[-1]} (IPCC AR6)", ref_unit=meta["unit"],
+                id=atlas_uuid("impact category", info["id"], indicator), name=f"{name[-2]} - {name[-1]} ({name[1]})", ref_unit=meta["unit"],
                 category=METHOD_FOLDER, impact_factors=sorted(factors, key=lambda f: f.flow.id), last_change=None, version=None,
-                description=f"{' | '.join(name)}: {len(factors)} factors per FEDEFL flow. {info['source']} {info['convention']} Cited single values (lci/methods/ipcc-ar6-gwp.yaml, ADR 0060).",
+                description=f"{' | '.join(name)}: {len(factors)} factors per FEDEFL flow. {info['source']} {info['convention']} Cited single values ({info['file']}, ADR 0060).",
             )
             self.add("lcia_categories", category)
             categories.append(o.as_ref(category))
@@ -417,10 +417,10 @@ def _documentation(dataset: dict, caveats: list[str]) -> o.ProcessDocumentation:
     return doc
 
 
-def build_jsonld(datasets: list[dict], proxies: list, markets: list, db_name: str, model: str, default: bool, site: str, header: list[str], caveats: list[str], lcia: dict | None = None, extra: dict | None = None) -> dict[str, bytes]:
-    """The JSON-LD package as {path in the zip: bytes}. *method* (the open variant: the method's
-    description, ``lci_flows.method_meta``) as *lcia*, with *extra*'s ``method`` and ``elementary_flows``
-    tables adds the IPCC AR6 method (ADR 0064)."""
+def build_jsonld(datasets: list[dict], proxies: list, markets: list, db_name: str, model: str, default: bool, site: str, header: list[str], caveats: list[str], lcia: list[dict] | None = None, extra: dict | None = None) -> dict[str, bytes]:
+    """The JSON-LD package as {path in the zip: bytes}. The methods' descriptions (the open
+    variant, ``lci_flows.method_meta``) as *lcia*, with *extra*'s ``method`` and ``elementary_flows``
+    tables add the impact methods (ADR 0064)."""
     builder = _Olca(db_name, model, default, site)
     # every Atlas activity's product flow and the process that provides it (a dataset's
     # multi-output process for its products, the proxy's own process)
@@ -488,8 +488,8 @@ def build_jsonld(datasets: list[dict], proxies: list, markets: list, db_name: st
             )
             builder.add("processes", process)
 
-    if lcia is not None:
-        builder.method(lcia, (extra or {}).get("method") or [], (extra or {}).get("elementary_flows") or [])
+    for method in lcia or []:
+        builder.method(method, (extra or {}).get("method") or [], (extra or {}).get("elementary_flows") or [])
     builder.unit_groups()
     files = {"olca-schema.json": json.dumps({"version": 2}).encode("utf-8")}
     for (folder, eid), entity in sorted(builder.entities.items()):
@@ -612,10 +612,10 @@ def build_multifunctional(datasets: list[dict], proxies: list, markets: list, db
 # --- entry point ---------------------------------------------------------------------------------
 
 
-def write_formats(lci: Path, db_name: str, datasets: list[dict], markets: list, proxies: list, model: str, default: bool, site: str, database_meta: dict, header: list[str], caveats: list[str], extra: dict | None = None, lcia: dict | None = None) -> list[dict]:
+def write_formats(lci: Path, db_name: str, datasets: list[dict], markets: list, proxies: list, model: str, default: bool, site: str, database_meta: dict, header: list[str], caveats: list[str], extra: dict | None = None, lcia: list[dict] | None = None) -> list[dict]:
     """Write the JSON-LD zip and the multifunctional JSON into *lci*; return their resource
     entries (name, format, format_version, mediatype) for datapackage.json and index.json.
-    *lcia*: the open variant's IPCC AR6 method (``lci_flows.method_meta``), written into the
+    *lcia*: the open variant's methods (``lci_flows.method_meta``), written into the
     JSON-LD package with the factors of *extra*'s ``method`` table. Raises FormatError when a
     dataset cannot be expressed."""
     jsonld = f"{db_name}-olca-jsonld.zip"
