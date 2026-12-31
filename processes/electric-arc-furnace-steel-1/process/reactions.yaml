@@ -1,0 +1,73 @@
+# Reactions of electric-arc-furnace-steel-1 (DESIGN.md D-005 to D-008). Schema: `cheme schema process-reactions`.
+# Model basis: core's conversion reactor, a conversion per reaction and step, each on the step's
+# inlet flow of its key component, all at once. The conversions are design inputs, not predicted: no
+# kinetics, slag-metal equilibrium or heat in time (L-3, L-4). The heats are in scripts/balance.py.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: CH4OX
+    title: Combustion of natural gas (as methane)
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "complete combustion in the oxy-fuel burners and the preheaters (ASSUMED)"}
+  - id: H2OX
+    title: Combustion of hydrogen
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2, O2: -1, H2O: 2}
+    phase: vapor
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "hydrogen of the scrap's oil and plastics and of the coal burns completely (ASSUMED)"}
+  - id: SIOX
+    title: Oxidation of silicon to the slag
+    equation: Si + O2 -> SiO2
+    stoichiometry: {SI: -1, O2: -1, SIO2: 1}
+    phase: mixed
+    conversion: {key: SI, value: 1.0, provenance: assumed, source: "all the scrap's silicon is oxidised before tapping (ASSUMED, D-005)"}
+  - id: MNOX
+    title: Oxidation of manganese to the slag
+    equation: 2 Mn + O2 -> 2 MnO
+    stoichiometry: {MN: -2, O2: -1, MNO: 2}
+    phase: mixed
+    conversion: {key: MN, value: 0.6, provenance: assumed, source: "60 % of the manganese charged is oxidised (ASSUMED, D-005)"}
+  - id: ZNOX
+    title: Zinc evaporated and oxidised
+    equation: 2 Zn + O2 -> 2 ZnO
+    stoichiometry: {ZN: -2, O2: -1, ZNO: 2}
+    phase: mixed
+    conversion: {key: ZN, value: 1.0, provenance: assumed, source: "zinc boils at 907 C and leaves completely with the fume (ASSUMED, D-007)"}
+  - id: RUST
+    title: Rust dissolved in the slag
+    equation: Fe2O3 + Fe -> 3 FeO
+    stoichiometry: {FE2O3: -1, FE: -1, FEO: 3}
+    phase: mixed
+    conversion: {key: FE2O3, value: 1.0, provenance: assumed, source: "iron(III) oxide next to liquid iron becomes FeO (ASSUMED complete, D-005)"}
+  - id: FEOX
+    title: Oxidation of iron to the slag
+    equation: 2 Fe + O2 -> 2 FeO
+    stoichiometry: {FE: -2, O2: -1, FEO: 2}
+    phase: mixed
+    conversion: {key: FE, value: 0.013, provenance: assumed, source: "the melting step sets the share that gives the slag's iron oxide (D-005, L-4)"}
+  - id: CALC
+    title: Calcination of the residual carbonate
+    equation: CaCO3(s) -> CaO(s) + CO2(g)
+    stoichiometry: {CACO3: -1, CAO: 1, CO2: 1}
+    phase: mixed
+    conversion: {key: CACO3, value: 1.0, provenance: assumed, source: "complete in the bath (ASSUMED)"}
+  - id: DCO
+    title: Decarburisation to CO
+    equation: 2 C + O2 -> 2 CO
+    stoichiometry: {C: -2, O2: -1, CO: 2}
+    phase: mixed
+    conversion: {key: O2, value: 1.0, provenance: assumed, source: "the oxygen left after the oxides burns carbon to CO; combustion to CO2 inside the furnace is not credited (ASSUMED, D-006)"}
+  - id: COOX
+    title: Combustion of carbon monoxide
+    equation: 2 CO + O2 -> 2 CO2
+    stoichiometry: {CO: -2, O2: -1, CO2: 2}
+    phase: vapor
+    conversion: {key: CO, value: 1.0, provenance: assumed, source: "complete in the combustion gap (ASSUMED, D-007); the measured CO left is an LCI estimate"}
+  - id: FUME
+    title: Oxidation of the iron fume
+    equation: 4 FeO + O2 -> 2 Fe2O3
+    stoichiometry: {FEO: -4, O2: -1, FE2O3: 2}
+    phase: mixed
+    conversion: {key: FEO, value: 1.0, provenance: assumed, source: "iron oxide fume leaves as Fe2O3 (ASSUMED, D-007)"}
