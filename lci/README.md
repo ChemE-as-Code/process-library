@@ -596,6 +596,7 @@ so every process links to the same documented models instead of its own proxy:
 | process | dataset, per | operating range |
 |---|---|---|
 | `utility-steam-ng-boiler` | saturated steam, natural-gas boiler, kg | steam at 11 bar(a) or below, heat up to 184 degC; emission factors for a boiler up to about 30 t/h of steam (not checked), above which NOx may be 1.7 to 2.8 times higher |
+| `utility-chp-gas` | saturated steam (kg) and net electricity (kWh), gas turbine CHP, allocated by exergy | pinned only, never an automatic link; steam at 11 bar(a) or below; base load, NOx without SCR |
 | `utility-cooling-tower` | heat rejected, evaporative tower, kWh | cooling water at 25 degC supply or warmer |
 | `utility-wwtp` | wastewater, activated sludge with pre-denitrification, kg (1 m3 = 1000 kg) | one defined influent, the IWA BSM1's (COD 381, TKN 54, TP 12.5 g/m3) |
 | `utility-flare` | gas flared, as methane, kg | methane-rich gas, routine flow 500 kg/h |
