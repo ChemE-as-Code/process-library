@@ -19,8 +19,10 @@ here. Numbers in square brackets refer to the [source register](#source-register
   when last reported [1, 2].
 - A 1929 patent from the same site gives enough data for a first balance: 1,000 kg of brine yields
   about 7.4 kg of borax pentahydrate and 37.8 kg of sodium bicarbonate.
-- Bicarbonate is therefore the largest product by mass whenever carbonation runs. How to share
-  burdens between the products is the main method question.
+- Bicarbonate is the largest product by mass **in this screening case**, which carbonates 57% of the
+  brine. That share can vary and its present value is **OPEN**, so the ranking may not hold for the
+  plant today.
+- How to share burdens between the products is the main method question.
 - Present-day boron recovery, energy use and reagent use are all **OPEN**.
 
 ## What the library already covers
@@ -232,8 +234,10 @@ and are **OPEN**.
 | 70% (**ASSUMED**) | 16.6 | 60 | 2.3 |
 
 **Limit of this balance.** It joins a 1920s yield, a 1951 brine and 2026 capacities. Bicarbonate
-output follows the carbonated share, which was chosen when the plant also sold soda. The present
-share is **OPEN**, and with SAC idle it may be zero.
+output follows the carbonated share, 57% here, which was chosen when the plant also sold soda. The
+present share is **OPEN**, and with SAC idle it may be zero. If borax and sulfate output stayed the
+same (**ASSUMED**), bicarbonate would fall below sodium sulfate at a share under about 12%:
+7.64 / (37.8 / 0.571) = 0.116.
 
 ## Energy
 
@@ -257,8 +261,9 @@ model is **how to share brine, cooling and common utilities between them**. This
 
 - **Subdivision** can separate the drying and refining of each product. It cannot split the brine
   supply or the shared cooling.
-- **By mass**, bicarbonate would carry most of the burden: 37.8 of 52.8 kg, or 72%. Borax, the
-  reason the plant runs, would carry 14%.
+- **By mass**, in this screening case, bicarbonate would carry most of the burden: 37.8 of 52.8 kg,
+  or 72%. Borax, the reason the plant runs, would carry 14%. These shares change with the carbonated
+  share of the brine.
 - **By value**, borax gains weight. The operator's assessment uses $724 per short ton for borax
   pentahydrate and $84 for sodium sulfate [1], a ratio of 8.6. A bicarbonate price is **OPEN**.
 - **CO₂** is a second question. Carbon bound in bicarbonate is usually released in use, so it must
