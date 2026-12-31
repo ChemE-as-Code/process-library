@@ -1295,3 +1295,29 @@ isopentane of expandable-polystyrene-1, a gap before, which now carries 3 % of t
 
 Not reachable, left **OPEN**: the US export file of December 2022 (HTTP 404 at the address the Census page lists), so the
 prices are import prices only; the UN Comtrade terms of use (the page returned no text), so no Comtrade value is used.
+
+### Construction materials for power plants and transmission pipelines (#1824)
+
+Six standalone screening activities in `lci/open/infrastructure.yaml` cover three plant equivalents and
+three alternative wall thicknesses per metre of 36-inch steel oil pipeline. No dataset links these
+activities yet. Existing results still exclude explicit infrastructure. Adding a separate plant to
+a life-cycle electricity factor could count construction twice.
+
+[Peterson (2008), p. 14](https://rael.berkeley.edu/old_drupal/sites/default/files/old-site-files/apsenergy/4.4%20Peterson%20Mar%202.2008.pdf#page=14)
+expresses steel and concrete per average MW. Multiply by rated MW times capacity factor to obtain
+the inventory. For this check alone, divide the open build's plant GWP100 by rated MW × 1000 ×
+capacity factor × 8760 hours/year × design life. Each unit represents 1 MW of a utility-scale plant under ASSUMED linear scaling.
+
+| Plant | Capacity factor | Years | kg CO₂e/kWh from materials |
+| --- | ---: | ---: | ---: |
+| Onshore wind, 1 MW | 25% | 15 | 0.00823 |
+| Coal steam, 1 MW | 78% | 30 | 0.000853 |
+| Gas combined cycle, 1 MW | 75% | 30 | 0.0000489 |
+
+For scale, [IPCC AR5 WGIII Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
+puts onshore wind infrastructure and supply chains at 0.015 kg CO₂e/kWh, within a factor of two
+even for this older turbine design. The corresponding pulverised coal and combined-cycle gas
+estimates (0.0096 and 0.0016 kg CO₂e/kWh) are about 11 and 33 times higher. Their boundary includes
+supplying fuel throughout operation. Here only the initial steel and concrete count, with no fuel
+extraction, processing or delivery, equipment fabrication or site work. The gas design in particular
+uses little structural material per average MW. These comparisons do not set inventory inputs.
