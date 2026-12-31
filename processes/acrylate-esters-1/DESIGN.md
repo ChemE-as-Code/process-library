@@ -287,9 +287,10 @@ run in an identified plant, and one campaign plant for all four stays ASSUMED. T
 | 2-ethylhexyl | not found: OPEN | BASF Freeport: sulfuric acid. Yilong, Pinghu (50 kt/a): benzenesulfonic acid, batch |
 
 SRC-1 itself exemplifies the resin bed for acrylic acid with methanol and with ethanol only. Its
-use for n-butyl and 2-ethylhexyl acrylate in this design is an extension: the examples of SRC-2 and
-SRC-3 for these esters give yields and column data, not evidence for a resin bed.
-Campaign plant: sources show units shared by two esters of similar boiling point, not by four.
+use for n-butyl and 2-ethylhexyl acrylate in this design is an extension: SRC-2 and SRC-3, from
+which this design takes yields, the evaporator and reflux ratios for these esters, both work with a
+dissolved sulfuric or organic sulfonic acid, not with a resin bed.
+Campaign plant: sources show units shared by two esters, not by all four.
 Methyl and ethyl acrylate: Satellite's two units are built to switch (each ran on one ester at
 acceptance), Shenyang Paraffin Chemical shared one unit. n-Butyl and 2-ethylhexyl acrylate: Bohai
 Petrochemical's unit can switch, Shenyang shared a second unit. Shenyang, which made all four, did
