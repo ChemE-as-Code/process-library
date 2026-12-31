@@ -387,6 +387,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
 | - | `nox-n2o-abatement` | Tail-gas NOx and N2O abatement | waste-treatment | n/a, to be sourced | high; N2O, NOx | tertiary-fe-zeolite, scr-vanadia-titania, nscr, secondary-den2o | - | 2 | - |
 | - | `pet-mechanical-recycling` | Mechanical recycling of PET bottles | waste-treatment | n/a, to be sourced | n/a | - | - | 2 | pet-mechanical-recycling-1 (T2) |
+| - | `pet-preform` | PET preforms for bottles (packaging conversion) | polymers | n/a, to be sourced | n/a | - | pet | 2 | pet-preform-1 (T2) |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
 | - | `phenylhydrazine` | Phenylhydrazine and arylhydrazines | nitrogen-organics | <1 (cicad-19-phenylhydrazine) | low; sodium chloride and sulfate brine, aquatic toxicity, carcinogen | sulfite-reduction-hydrochloride, sulfite-reduction-free-base, diazosulfonate-hydrogenation, continuous-flow | - | 2 | - |
 | - | `pinacolone` | Pinacolone (3,3-dimethyl-2-butanone) | oxygenates | n/a, to be sourced | n/a; spent acid, chlorinated by-products | prins, ketonization | - | 2 | - |
