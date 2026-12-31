@@ -73,6 +73,8 @@ Read status: "read" = the cited locator was read (full text via the web page) in
 | SRC-10 | IAPWS-IF97 | psat 313.15 K 7.385 kPa; saturation 450 kPa(a) 421.06 K (147.9 degC) | standard values; the 450 kPa(a) saturation checked with CoolProp 8.0.0 (`IF97::Water`) in core's environment on 2026-11-19 | open standard | D-006, D-010 |
 | SRC-11 | CRC Handbook of Chemistry and Physics (edition not identified), solubility of NaNO2 in water | about 85 g per 100 g water at 25 degC | summary: quoted in a web search summary, the handbook not opened; **unverified** | licensed: facts only | D-008 solubility plausibility (not a model input) |
 | SRC-12 | a J. Chem. Eng. Data review of 2021 on NaNO2 solutions (authors, DOI and locator not found) | a saturated NaNO2 solution boils at about 128 degC | summary: attributed in a web search summary; source not identified; **unverified** | not known: facts only | D-008 solubility plausibility (not a model input) |
+| SRC-13 | European Commission, Reference Document on BAT for Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF), final text of December 2006, https://aida.ineris.fr/sites/aida/files/documents-bref/lvic_bref_1206.pdf | section 3.4.11, printed p. 137: at start-up NOx is raised for the first 10 to 45 min; the extra NOx of start-ups and shutdowns is below 1 % of a year's NOx | read (2026-12-31) | facts only | D-014 non-routine N2O (analogy) |
+| SRC-14 | Umweltbundesamt (Austria), State-of-the-art for the Production of Nitric Acid, Monographien M-150 (2001), https://www.umweltbundesamt.at/fileadmin/site/publikationen/m150.pdf | section 2.1.4, p. 26, and Table 1, p. 27: catalyst loss 0.04 to 0.06 g/t HNO3 and a working period of 8 to 12 months for ammonia oxidation at 1 bar | read (2026-12-31) | facts only | D-014 Pt/Rh loss, number of start-ups |
 
 Searched without an open result (open inputs, section 7): an open nitrite-plant material
 balance or consumption figures per tonne (Indian environmental-clearance documents found were
@@ -83,7 +85,7 @@ solubility table with its source, product prices, a BREF chapter on sodium nitri
 
 | step | reactions (process/reactions.yaml) | model basis | evidence | limits |
 |---|---|---|---|---|
-| R101 burner | NH3_OX, NH3_N2O, NH3_N2 | conversion (specified selectivities 0.97 / 0.014 / 0.016, complete NH3 conversion); outlet and duty calculated by cheme | SRC-3 (conditions, calculated 92 % at six gauzes), SRC-5 (N2O by analogy) | selectivity ASSUMED; no gauze kinetics; Pt loss not modelled |
+| R101 burner | NH3_OX, NH3_N2O, NH3_N2 | conversion (specified selectivities 0.97 / 0.014 / 0.016, complete NH3 conversion); outlet and duty calculated by cheme | SRC-3 (conditions, calculated 92 % at six gauzes), SRC-5 (N2O by analogy) | selectivity ASSUMED; no gauze kinetics; Pt/Rh loss from a published loss per t HNO3 (D-014) |
 | C201 absorbers | NO_OX, NITRITE_ABS, NITRATE_ABS | specified outlet streams (stream values), element balance checked by cheme | SRC-2 (ratio 40:1, liquor), SRC-3 (liquor 38-40 %) | no rate-based NOx absorption model (NO oxidation kinetics, N2O3/N2O4 equilibria, mass transfer) - an executable reactive-absorption model is not in core; nitrate ratio ASSUMED 20:1 |
 | E301, CR301, D301 | none | specified splits (stream values) | SRC-2 (concentrate, crystalliser temperatures, mother liquor) | no solubility model for the ternary salt system |
 | R401 inversion | INVERSION, CARB_NEU | conversion 1 (specified), stream values | SRC-4 | acid excess, NO stripping air and NO oxidation not modelled |
@@ -126,7 +128,7 @@ analysis) is a P&ID-stage item.
 | dryer efficiency | 0.5 | ASSUMED (D-010) |
 | electric loads other than the blower | 105 kW in total | ASSUMED (D-011) |
 | tail-gas abatement | none | open (D-006) |
-| Pt/Rh loss | not quantified | missing |
+| Pt/Rh loss | 0.05 g/t HNO3 equivalent, 0.98 kg/a | sourced SRC-14 (nitric acid burners at 1 bar), carried over (D-014) |
 | product prices | none | missing (allocation, D-013) |
 
 ## 5. Method and dependency table
@@ -305,14 +307,15 @@ later slip is characterised (review #8). Sodium nitrate shares the burdens by ma
 NaNO2), entered as `method: shares` with the mass shares 0.86226 / 0.13774 because cheme
 leaves the default `mass` out of lca/dataset.yaml and the Atlas build then warns about a
 missing dataset default (PR #227 CI); economic allocation is
-the better choice once prices are sourced. Exclusions: start-up/upsets, fugitive leaks,
-dryer dust, Pt/Rh loss, dissolver breathing.
+the better choice once prices are sourced. Exclusions: NH3 and NOx of start-ups and upsets,
+fugitive leaks, dryer dust, dissolver breathing. (Until 2026-12-31 the Pt/Rh loss and the
+non-routine N2O were excluded too; D-014 counts them.)
 Result (cheme assess lca, after allocation, per kg NaNO2): NH3 0.2346 kg, soda ash 0.7465 kg,
 nitric acid 60 % 0.0826 kg, electricity 0.0649 kWh, LP steam 0.688 kWh, CW 1.919 kWh,
-condensate 0.267 kg, CO2 0.310 kg, N2O 4.24 g, NO 2.12 g (unallocated values are these / 0.862).
+condensate 0.267 kg, CO2 0.310 kg, N2O 4.29 g (4.24 g routine, D-014), NO 2.12 g (unallocated values are these / 0.862).
 LP steam is counted as heat delivered (kWh); lca/mappings.yaml maps feed:LPS to the shared
 `steam-heat` entry for the Atlas build.
-Partial screening carbon footprint of the direct emissions only: 1.47 kg CO2-eq/kg, 79 % from
+Partial screening carbon footprint of the direct emissions only: 1.48 kg CO2-eq/kg, 79 % from
 N2O; every background is a gap, so this is not a footprint of the product.
 N2O sensitivity (review #3): the N2O share is an analogy (D-005) uncertain by about a factor
 of 2. At SRC-3's 2.8 % of the NH3 nitrogen instead of 1.4 %, N2O would be 8.49 g/kg and the
@@ -324,6 +327,34 @@ background treats the carbonate carbon as bound in the product and does not coun
 emitted as well. Otherwise it is counted twice. Inventory
 mass and element balances closed (cheme); checked by hand against the flowsheet: inputs 4.5246
 kg = outputs 1 + 3.2351 + 0.0228 + 0.2667 kg (allocated), i.e. 13 118.55 kg/h at the plant.
+
+## D-014 Pt/Rh gauze loss and non-routine N2O in the LCI (2026-12-31)
+Decision (library issue #310): two flows that D-013 excluded are now counted, because
+docs/system-model.md never cuts precious-metal catalysts (section 5) or N2O (section 4).
+
+Pt/Rh gauze loss: a consumable of 0.98 kg/a. SRC-14 gives 0.04 to 0.06 g of catalyst lost per t
+HNO3 for ammonia oxidation at 1 bar; the middle, 0.05 g/t, is used because this burner runs at
+about 1.3 bar(a) (D-005). The loss belongs to the ammonia burnt, not to the acid, so the base is
+the HNO3 equivalent of the NO formed: 680.19 / 17.031 x 0.97 x 63.013 = 2 441 kg/h, 19 529 t/a.
+At 0.04 to 0.06 g/t the loss is 0.78 to 1.17 kg/a. It is a gross loss: metal caught in filters or
+catchment gauzes is not credited. The alloy is Pt/Rh 95/5 (SRC-3). The shared Atlas proxy
+`pt-rh-gauze` is 90/10, so the build counts twice the designed rhodium (conservative); a 95/5
+entry in lci/mappings.yaml would remove that.
+
+Non-routine N2O: counted as 1 % of the routine N2O, 0.98 t/a. No published N2O figure for
+start-ups or trips was found, so this is ASSUMED by analogy to SRC-13, which puts the extra NOx of
+start-ups and shutdowns of nitric acid plants below 1 % of the yearly NOx. Upper bound: a cold
+gauze can turn at most all NH3 into N2O, 680.19 / 34.062 x 44.013 = 879 kg/h. With six start-ups a
+year (ASSUMED: one or two gauze changes, from the 8 to 12 months of SRC-14, and about four trips)
+of 45 min each at full ammonia flow (the longest start-up of SRC-13), this is
+6 x 0.75 x 879 = 3 955 kg/a, 4.0 % of the routine 98 434 kg/a, or 0.05 kg CO2-eq/kg NaNO2.
+Searched for N2O at start-up without a figure: SRC-13 section 3.4.11, SRC-14 section 3.3.2, the
+EFMA booklet no. 2 on nitric acid (2000, section 4.1.1.1), and a web search for CDM methodologies
+and patents.
+Rejected: keeping the exclusion with a bound (N2O is never cut); using the bound as the amount (it
+is a ceiling, not an estimate).
+Result: direct emissions 1.468 -> 1.480 kg CO2-eq/kg NaNO2 (+0.8 %), all from the non-routine
+N2O. The gauze loss is a gap in this study, which links no background.
 
 ## 6. Core findings and gated steps
 - Electrolyte thermodynamics: the duties of C201, E301, CR301, CR401 and the dryers
@@ -343,7 +374,9 @@ kg = outputs 1 + 3.2351 + 0.0228 + 0.2667 kg (allocated), i.e. 13 118.55 kg/h at
 - NaNO2-NaNO3-Na2CO3-H2O solubility data (open source) to replace the example mother liquor.
 - Verify the NBS formation enthalpies of SRC-8 against the published tables.
 - Prices of NaNO2 and NaNO3 for economic allocation.
-- Pt/Rh gauze loss rate; dryer dust emission; start-up emissions.
+- Pt/Rh gauze loss measured on a nitrite burner, and the share recovered in filters or catchment
+  gauzes (D-014 uses a nitric acid figure, gross); dryer dust emission; NH3 and NOx at start-ups
+  and trips; a measured N2O figure for them (D-014 uses an analogy).
 - Ullmann chapter (SRC-1) not read: production section, consumption figures.
 
 ## 8. Chemicals registry items missing (for the consolidated library PR)

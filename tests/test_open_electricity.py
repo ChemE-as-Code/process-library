@@ -61,7 +61,7 @@ def test_deterministic_and_check_fails_when_stale(library: Path, capsys: pytest.
 def test_locations_and_flows(library: Path) -> None:
     acts = _activities(library)
     factors = oe.load_factors(library)
-    assert len(factors["locations"]) == 40  # the 30 countries of #1758, 8 more of #1811, EU and GLO
+    assert len(factors["locations"]) == 80  # 78 countries plus EU and GLO
     for code in factors["locations"]:
         for vid in ("electricity-mv", "electricity-hv", "electricity-lv"):
             a = acts[(vid, code)]
@@ -147,3 +147,10 @@ def test_technology_activities_by_hand(library: Path) -> None:
     for oid in techs:
         a = acts[(oid, "GLO")]
         assert a["reference_product"] == "electricity, high voltage" and a["data_quality"]["status"] == "screening"
+
+
+def test_iceland_medium_voltage_by_hand(library: Path) -> None:
+    """Ember 2024 TWh weighted by AR5 medians, with EIA losses in billion kWh."""
+    generated = (13.46 * 0.024 + 5.57 * 0.038 + 0.01 * 0.048 + 0.01 * 0.011) / 19.05
+    delivered = generated * (18.584 + 0.572) / 18.584
+    assert _co2eq(_activities(library)[("electricity-mv", "IS")]) == pytest.approx(delivered, rel=1e-5)

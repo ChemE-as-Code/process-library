@@ -16,7 +16,7 @@ follow the region, while the foreground of a process stays one design.
 
 | driver | example | today | planned |
 |---|---|---|---|
-| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
+| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (78 countries, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
 | natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
 | steam and heat | coal-fired versus gas-fired industrial steam | open variant: **follows the site** (per-country fuel mix, 49 locations, `GLO`, ADR 0058); default build: fixed to `RER` | default build per country (not planned, section 3) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
