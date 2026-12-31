@@ -55,7 +55,7 @@ def test_its_shares_sum_to_1_and_follow_from_the_stated_masses(mix: mk.Market) -
             found = IMPORTS.search(" ".join(share["source"].split()))
             assert found, share["source"]
             mass, total = map(float, found.groups())
-            assert share["value"] == pytest.approx(mass / total, abs=0.006 / total + 1e-6)  # masses to 0.01 kt
+            assert share["value"] == pytest.approx(mass / total, abs=0.01 / total + 1e-6)  # both masses rounded to 0.01 kt
 
 
 @each
