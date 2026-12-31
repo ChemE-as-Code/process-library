@@ -14,9 +14,18 @@ at filling. Ether is the ligand in the 1:1 complex. No carrier solvent is added.
 provides the commercial redistilled grade benchmark. The assay measures BF₃
 content, distinct from adduct purity. Free ether and moisture limits are **OPEN**.
 
-The [Ningxia Xiangmei project environmental impact report](https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202412/P020241231423621345404.pdf#page=170)
-(§3.3.4.6, printed pp. 154–158) describes a dedicated 2,100 t/year batch
-unit selling the complex. This gives a product-specific industrial design basis.
+The Ningxia Xiangmei environmental impact report (in Chinese),
+[宁夏祥美新材料科技有限公司氰胺下游及高端精细化学品项目环境影响报告书](https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202412/P020241231423621345404.pdf#page=170),
+describes a dedicated 2,100 t/year batch unit selling the complex.
+The project owner is 宁夏祥美新材料科技有限公司 and the preparer is
+众旺达（宁夏）技术咨询有限公司. The owner published the submission draft
+on 2024-12-30 ([public participation statement, §5.2](https://www.shizuishan.gov.cn/zwgk/zdlyxxgk/zdxmjs/swbcrur/202412/P020250107431765875627.pdf#page=9)).
+
+The indexed PDF was read on 2026-12-31. The original URL returned HTTP 404
+on direct access, so independent re-verification remains **OPEN**.
+In §3.3.4.6 (printed pp. 154–158), p. 154 gives capacity and bulk batch mass,
+pp. 154–156 describe the sequence and waste routing, and p. 155 gives BF₃
+conversion and adduct mass (Table 3.3.4-37). These are design figures.
 Commissioning, sustained output and compliance with the selected commercial
 grade remain **OPEN**.
 
