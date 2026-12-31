@@ -1,0 +1,99 @@
+# Process Atlas manifest of power-generation-coal-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+#
+# The electricity carries no inventory_key (ADR 0028 allows a stated reason): with one, the build
+# would offer this one coal plant as the Atlas producer of `electricity` to every consumer of grid
+# power in the library, whose default is the site's grid mix (lci/mappings.yaml). A study that wants
+# coal power pins this dataset (link.dataset), as power-generation-1 states for its electricity.
+schema: cheme-as-code/process/v1
+id: power-generation-coal-1
+title: Electricity from supercritical pulverised coal, SCR, wet limestone FGD, no CO2 capture (650 MW net)
+summary: >-
+  A supercritical pulverised-coal plant without CO2 capture at the operating point of NETL's Case
+  B12A: boiler with SCR, sorbent injection, fabric filter, wet limestone desulfurisation,
+  single-reheat steam cycle at 24.1 MPa/593 degC/593 degC and a wet cooling tower. Concept stage,
+  650 MW net at 40.2 % (HHV, 41.7 % LHV), 0.779 kg CO2 per kWh at the stack, preliminary
+  gate-to-gate LCI.
+description: |
+  Bituminous coal (Illinois No. 6, 63.75 wt% C and 2.51 wt% S as received) is pulverised and burnt
+  in a once-through supercritical boiler with low-NOx burners. The flue gas passes an SCR, the air
+  preheater with hydrated lime (SO3) and activated carbon (mercury) injection, a fabric filter and
+  a wet limestone absorber with forced oxidation, and leaves a wet stack at 57 degC; the
+  absorber's chloride blowdown is evaporated in the flue gas. The steam turbine has a single
+  reheat, seven feedwater heaters and a deaerator, and exhausts at 50.8 mm Hg to a condenser on a
+  mechanical-draft wet cooling tower. The design point is NETL's Cost and Performance Baseline
+  Revision 4a, Case B12A (DOE/NETL-2023/4320, 2022).
+
+  The inlet flows, temperatures and pressures are NETL's; every outlet of the gas path is
+  calculated from the coal's elements and stoichiometry (C, H, O, N, S, Cl, Ca and ash close) and
+  agrees with NETL's flue gas and stack gas flows within 0.1 %. 0.7664 of the 0.7791 kg of CO2 per
+  kWh come from the coal's carbon, 0.0110 from the limestone and 0.0016 pass through with the air.
+  The turbine's power (686.0 MW gross) and the condenser's duty follow from NETL's steam flows and
+  enthalpies; less 35.95 MW own use, 650.0 MW go to the 345 kV grid: 0.330 kg of coal per kWh.
+  Core has no coal, boiler or steam turbine model, so the cycle's performance is sourced, not
+  predicted (DESIGN.md L-1, L-2). See DESIGN.md for every assumption.
+families: [power-generation]
+keywords: [electricity, power generation, coal, hard coal, pulverised coal, supercritical, Rankine cycle, reheat, steam turbine, SCR, fabric filter, flue-gas desulfurisation, FGD, limestone, gypsum, fly ash, cooling tower, NETL baseline]
+facets:
+  feedstock_basis: [fossil, water, mineral]
+  unit_operations: [combustion, power-generation, heat-exchange, absorption]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The design point is a published
+# reference case; the steam cycle's performance is taken from it, not predicted (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams: every block and step with material streams within tolerance, the reaction extents
+    refound by core; the energy-only steps T901 and U901 are not balanced by core and are closed by
+    the folder's tests, L-3). scripts/pc_balance.py gives the flows, compositions and duties.
+    Against NETL's own outlet streams: flue gas after the filter 2,450.2 t/h (NETL 2,448.3), stack gas
+    2,659.0 t/h (2,657.2), fly ash 19.4 t/h (19.5), gypsum with moisture 35.2 t/h (35.1), gross power
+    686.0 MW (686), condenser 2,593 GJ/h (2,592), net efficiency 40.22 % HHV and 41.70 % LHV (40.2
+    and 41.7). The boiler's heat to steam is 87.7 % of the coal's HHV (NETL 88.0). Those checks are
+    against the design source itself; independent references are in
+    benchmarks/power-generation.yaml. Preliminary gate-to-gate LCI: CO2, SO2, NOx, HCl and NH3 from
+    the balance, dust and mercury from NETL's stack rates, CO, CH4, N2O and VOC from AP-42 Section
+    1.1. The methane of the coal mine is not in this dataset. Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL", note: "Bituminous coal as received (11.12 wt% moisture), 27.1 MJ/kg HHV, 0.330 kg/kWh"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion air, preheater leakage and oxidation air, free; 3.61 kg/kWh"}
+    - {chemical: limestone, role: reactant, inventory_key: "feed:LST", note: "Desulfurisation reagent, 0.0319 kg/kWh, 84.5 wt% CaCO3 equivalent"}
+    - {chemical: ammonium-hydroxide, role: reactant, inventory_key: "feed:NH3W", note: "25 wt% aqueous ammonia for the SCR, 2.30 g/kWh, linked to ammonium-hydroxide-1 in lca/mappings.yaml"}
+    - {chemical: calcium-hydroxide, role: reactant, inventory_key: "feed:HLIME", note: "Hydrated lime for the SO3 capture, 1.82 g/kWh, linked to hydrated-lime-1 in lca/mappings.yaml"}
+    - {chemical: activated-carbon, role: reactant, inventory_key: "feed:PAC", note: "Powdered activated carbon for the mercury capture, 0.072 g/kWh"}
+    - {chemical: water, role: feedstock, note: "feed:RW: raw water to the desulfurisation and the cooling tower, 2.11 kg/kWh; no inventory_key: the slug water links deionised water, which this is not"}
+    - {chemical: water, role: feedstock, note: "feed:DMW: demineralised condenser make-up and ammonia dilution water, 6.5 g/kWh, linked as deionised water by lca/mappings.yaml"}
+  outputs:
+    - {chemical: electricity/high-voltage, role: main-product, note: "product:ELEC: net electricity at 345 kV, 650.0 MW; no inventory_key (see the header)"}
+    - {chemical: gypsum, role: by-product, inventory_key: "product:GYP", note: "FGD gypsum with 10 wt% moisture, 0.0542 kg/kWh; cut-off, burden-free and without credit"}
+    - {chemical: coal-ash, role: waste, inventory_key: "product:FA", note: "Fly ash with spent sorbents and salts, 0.0299 kg/kWh, to landfill"}
+    - {chemical: coal-ash, role: waste, inventory_key: "product:BA", note: "Bottom ash, 0.0067 kg/kWh, to landfill"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 of the coal's carbon, 0.7664 kg/kWh, and the air's CO2 passing through, 0.0016 kg/kWh, counted as fossil (ASSUMED, D-010)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2L", note: "CO2 from the limestone of the desulfurisation, 0.0110 kg/kWh"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "emission:SO2", note: "0.311 g/kWh after 98 % removal"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Water vapour of the stack gas and the cooling tower's evaporation"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BLOWDOWN", note: "Cooling tower blowdown to treatment, 0.428 kg/kWh"}
+basis:
+  capacity: "650.0 MW net (NETL Case B12A: 650 MW), 4.84 TWh/a at 7446 full-load hours (NETL's 85 % capacity factor, ASSUMED as full-load hours; DESIGN.md D-002)"
+  operating_hours_per_year: 7446
+  location: generic site at ISO ambient conditions (NETL's reference site is a greenfield site in the midwestern United States)
+references:
+  - {title: "Schmitt, T., Leptinsky, S., Turner, M., Zoelle, A., White, C. W., Hughes, S., Homsy, S., Woods, M., Hoffman, H., Shultz, T., James, R. (2022) Cost and Performance Baseline for Fossil Energy Plants Volume 1: Bituminous Coal and Natural Gas to Electricity, Revision 4a. National Energy Technology Laboratory, DOE/NETL-2023/4320 (Case B12A: Exhibits 4-62 to 4-73 and 4-76, sections 4.1 and 4.3; Exhibits 2-2 and 2-4)", url: "https://netl.doe.gov/projects/files/CostAndPerformanceBaselineForFossilEnergyPlantsVolume1BituminousCoalAndNaturalGasToElectricity_101422.pdf"}
+  - {title: "U.S. EPA (1998) AP-42, Fifth Edition, Volume I, Section 1.1 Bituminous and Subbituminous Coal Combustion, September 1998, Tables 1.1-3, 1.1-6 and 1.1-19 (CO, dust size, CH4, N2O and VOC)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/1.1_bituminous_and_subbituminous_coal_combustion.pdf"}
+  - {title: "Commission Implementing Decision (EU) 2017/1442, BAT conclusions for large combustion plants, Table 2 (net electrical efficiency of coal-fired units; benchmark only), read in the UK's published copy", url: "https://www.legislation.gov.uk/eudn/2017/1442"}
+  - {title: "U.S. Energy Information Administration (2024) How much carbon dioxide is produced per kilowatthour of U.S. electricity generation? (2023 data; benchmark only)", url: "https://www.eia.gov/tools/faqs/faq.php?id=74&t=11"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/power-generation-coal-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

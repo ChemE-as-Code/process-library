@@ -1,15 +1,16 @@
 # cumene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of the
 # flowsheet-derived dataset lca/dataset.yaml (DESIGN.md D-013); the Tier 0 dataset's keys
-# (feed:benzene, feed:propylene, feed:steam) went with it. Benzene and propylene stay reported
-# gaps: their Atlas suppliers are not chosen here.
+# (feed:benzene, feed:propylene, feed:steam) went with it. Benzene and propylene are linked to
+# their Atlas suppliers since 2026-12-31 (#788, DESIGN.md D-019). Electricity and cooling water
+# are linked by the shared lci/mappings.yaml.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:BZF":
-    atlas: false
-    source: "The supplier is not decided: hda-1 is one route, styrene-1's by-product benzene another and btx-1's reformate extraction a third. Link one explicitly once chosen."
+    dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}
+    source: "the Atlas producer btx-1, benzene 99.86 wt% (0.026 wt% toluene, 0.11 wt% non-aromatics) from the sulfolane extraction of catalytic reformate, a co-product by mass allocation; this feed is taken as pure benzene, linked kg for kg by mass, the 0.14 wt% of impurities not counted (D-003, D-019)"
   "feed:PRF":
-    atlas: false
-    source: "Chemical-grade propylene with 5 mol% propane; the supplier is not decided (ethylene-1's co-product propylene and propylene-pdh-1 are candidates, each at its own grade). Link one explicitly once chosen."
+    dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}
+    source: "the Atlas producer propylene-pdh-1, polymer-grade propylene (99.6 wt%) by propane dehydrogenation; this feed is chemical grade (95 mol% propylene, 5 mol% propane), linked kg for kg by mass of the whole feed, so its 5.2 wt% of propane carries the burden of propylene: about 5 % more than the propylene content alone (D-003, D-019). No content: (ADR 0043), since the feed itself is a mixture"
   "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a), counted as heat delivered (kWh), D-010"}
   "feed:HPS": {use: steam-heat, source: "HP steam 4200 kPa(a), counted as heat delivered (kWh), D-010"}

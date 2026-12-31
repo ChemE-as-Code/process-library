@@ -148,6 +148,14 @@ def test_the_products_and_the_methanol_per_kg_are_the_stated_ones(streams, mater
     assert "2.92 kg of methanol per kg of the two" in _text("README.md")
 
 
+def test_allocation_decision_matches_the_lca():
+    allocation = _load("lca/lca.yaml")["allocation"]
+    decision = _text("DESIGN.md").split("## D-012 ")[1].split("## D-013 ")[0]
+    assert f"{allocation['method']} allocation" in decision
+    assert "HPS" in allocation["coproducts"]
+    assert "Allocation: mass" not in decision
+
+
 def test_the_air_gives_two_percent_oxygen_and_the_caustic_three_to_one(streams, materials):
     flue = streams["S10"]["composition"]["values"]
     dry = {c: v for c, v in flue.items() if c != "H2O" and v}

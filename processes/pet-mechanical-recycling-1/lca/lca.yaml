@@ -1,0 +1,39 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of non-food fibre pellets from sorted post-consumer PET.
+functional_unit: {product: RPET, amount: 1, unit: kg, source: Stream S12 at silo}
+boundary: gate-to-gate
+case: design
+year: 2011
+location: US
+technology: Hot wash and melt filtration of shredded bottles
+rights: CC-BY-4.0, original screening model
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [RPET, CAPS]
+  source: Franklin survey recovered output ratio applied to plant totals (DESIGN.md D-02).
+  deviation: No matched cap and fibre grade prices. Shared line mass allocation includes finishing as an approximation.
+flows:
+  - {key: feed:BALES, free: true, source: Sorted waste at recycling cut-off (D-01)}
+  - {key: feed:POWER, missing: US grid electricity, source: Q1 and Q2}
+  - {key: feed:WATER, missing: Process water supply, source: Stream S4}
+  - {key: feed:BASE, missing: Sodium hydroxide on active basis, source: Stream S5}
+  - {key: feed:AIDS, missing: Mixed cleaning agents of unknown formulation, source: Stream S6}
+  - {key: product:REJECT, missing: Mixed bottle rejects to sanitary landfill, source: Stream S2}
+  - {key: product:SLUDGE, missing: Wash sludge to sanitary landfill on dry basis, source: Stream S8}
+  - {key: product:PURGE, missing: Alkaline industrial wastewater neutralisation and biological treatment, source: Stream S9}
+  - {key: product:LOSS, missing: Unclassified solids with unknown treatment, source: Stream S10}
+consumables:
+  - {id: gas, title: Natural gas, unit: m3, per_year: 615106.52, source: Franklin table 2-9 scaled in D-03, missing: Supply and combustion of natural gas}
+  - {id: lpg, title: LPG, unit: L, per_year: 2452.527, source: Franklin table 2-9 scaled in D-03, missing: Supply and combustion of LPG}
+operation: {hours_per_year: 8000, life_years: 20, source: ASSUMED utilisation and life}
+dataset:
+  version: 0.1.0
+  classification: {isic: "3830"}
+  modelling: {principle: attributional}
+  geography: {description: US reclaimer survey proxy}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: Process library concept for issue 1823

@@ -6075,3 +6075,29 @@ Decision: the Aspen model now also carries the N2/O2 (-0.0159) and N2/Ar (-0.000
 - D-121's model-choice reading is withdrawn. The two columns already balance in both simulators: Aspen condenses 4187 kW in C-3101 and reboils 4145 kW in C-3102, and DWSIM gives 4172 and 4166 kW. Linking them (core#574, closed) would move the reboiler duty by about 1 %.
 - What the difference is made of, from separate Aspen runs (argon in S15). The Aspen EOS-LIT N2 pairs against ChemSep's: 0.14 points, **property data, settled** by this entry. DWSIM's worker gives a column without a condenser one more stage on top, a full-reflux condenser, so it solves C-3102 with 60 stages against the 59 specified; emulated in Aspen, that is 0.11 points. **Convention**, open: ChemE-as-Code/core#576 decides one convention for both routes. About 0.11 points are not attributed: overriding argon's acentric factor in Aspen changed nothing.
 - **Not critical** for the design. The plant's values stay DWSIM's, which meet the O2 specification. The Aspen model misses it by 0.01 points, within the unattributed remainder. Re-examine once core#576 is settled.
+
+## D-124 Package audit: the stage basic gates restated, maturity regenerated with cheme 1.17.0 (2026-12-31)
+Decided by an agent for process-library#173, as an audit of the existing package. No design value
+changes. The findings are in `reviews/2026-12-31-basic-package-audit.md`.
+
+Decision:
+- (1) **Maturity.** `checks/maturity.json` is rewritten with the pinned core (cheme 1.17.0, core
+  c84e4d2). The level stays balanced, which supports `maturity: screening`, and the same three
+  predictive requirements fail as in D-117 (coverage, model basis, property regime) with the plant
+  energy closure unsupported. The committed file was out of date in its inputs: it named the
+  P&IDs as XML and older versions of plant.yaml, the design basis and the equipment list.
+- (2) **Gates.** `process.yaml` no longer says that the gates of stage basic pass. With the pinned
+  core `layout-3d`, `layout-rules` and `layout-review` fail, and `issues-basic` cannot be
+  evaluated without GitHub access. The findings are left open, not accepted: headroom, ladder and
+  escape findings need a layout decision.
+- (3) **Generated files.** BFD, PFD, the layout model, the take-off, the bulk estimate and the LCA
+  records are rebuilt with the pinned core. Only hashes change, no quantity.
+- (4) **LOX and LIN: unresolved discrepancy.** The committed capacity stays 600 kg/h each, in
+  `process.yaml` and `process/design-basis.yaml`. The flowsheet and the simulation make 470 kg/h
+  each, the rate D-017 proposes and leaves for the client to confirm. Neither side is changed until
+  the client confirms; the validation notes of `process.yaml` name the discrepancy.
+- (5) **D-110 pending point closed.** `lca/results.md` and the scenario records carry the
+  not-comparable verdict of the entry "D-110 Regional scenarios". Two entries have the number
+  D-110 (the other is the turndown range); neither is renumbered, because both are cited.
+
+Reason: the manifest must not claim more than the current checks show.

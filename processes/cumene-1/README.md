@@ -21,7 +21,7 @@ facts are now the cross-check of the flowsheet (`DESIGN.md` D-012).
 | PFD | `process/flowsheet.yaml` -> `process/BFD.xml`, `process/PFD.xml` (`cheme process build`) | balances closed (`cheme validate`) |
 | Simulation | `process/simulation.yaml`, `process/simulation-run.json` (D-011) | DWSIM 9.0.5, Peng-Robinson, converged; **not qualified** by core for this mixture: an unqualified cross-check of the script, within about 1 % on product, recycles and column duties |
 | Lists | `equipment/equipment-list.yaml`, `piping/line-list.yaml` (D-014) | concept values, ASSUMED |
-| LCI | `lca/lca.yaml` -> `lca/dataset.yaml` (`cheme assess lca --write`, D-013) | foreground only, exergy allocation over cumene, LPG, heavy ends and exported LP steam; every background a gap |
+| LCI | `lca/lca.yaml` -> `lca/dataset.yaml` (`cheme assess lca --write`, D-013) | foreground only, exergy allocation over cumene, LPG, heavy ends and exported LP steam; the backgrounds are linked in the Atlas LCI build (D-019), so the study itself has no total |
 
 Per t of cumene the flowsheet needs 0.652 t benzene and 0.352 t propylene (the licensor's
 0.651 and 0.352), 2.95 GJ of steam heat (1.58 t, of which 0.30 t is exported back as LP steam)
@@ -37,14 +37,17 @@ concept has no heat integration (I-08).
 - No heat integration, no stage design, no P&IDs, plot plan, estimate or HAZOP (concept only).
 - Air emissions, oily water, vacuum vents and catalyst regeneration are declared exclusions, not
   estimated (lca/lca.yaml).
+- The outlet limits for n-propylbenzene, ethylbenzene, butylbenzenes and bromine index are
+  targets; the model does not show that the product meets them or, with them, 99.95 wt%
+  (D-020, I-03).
 
 ## Linking
 
 The product `product:CUMENE` has the registry slug `cumene`. acetone-1 buys cumene: its
-`feed:CUM` is pinned to this dataset (acetone-1 `lca/mappings.yaml`). Benzene and propylene stay
-reported gaps until their suppliers are chosen (`lca/mappings.yaml`): the Atlas candidates are
-hda-1, styrene-1 and btx-1 for benzene, ethylene-1 and propylene-pdh-1 for propylene (polymer
-grade there, chemical grade here).
+`feed:CUM` is pinned to this dataset (acetone-1 `lca/mappings.yaml`). Benzene comes from
+btx-1 (reformate extraction, 99.86 wt%) and propylene from propylene-pdh-1 (polymer grade there,
+chemical grade here, linked kg for kg: about 5 % overstated), both in `lca/mappings.yaml` with
+the reasons in `DESIGN.md` D-019.
 
 ## Working here
 

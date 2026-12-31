@@ -42,8 +42,13 @@ UK (DESNZ) factors in all three.
 
 The NL and DE values are screening sensitivities of the grid, not like-for-like country
 footprints, and nothing here has independent industrial validation (DESIGN.md D-107, D-110).
-The verdicts follow core's comparison basis; the generated records carry them once
-regenerated after it is merged.
+The verdicts follow core's comparison basis, and `lca/results.md` and `lca/scenarios/` carry them.
+
+## Where the package stands
+
+The audit of 2026-12-31 (`reviews/2026-12-31-basic-package-audit.md`, by an agent, not an
+independent engineering review) lists each basic-engineering deliverable with its check, result
+and gap, the open actions, and a proposed acceptance scope for a person to accept or change.
 
 ## Working here
 
