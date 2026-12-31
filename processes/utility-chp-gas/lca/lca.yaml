@@ -1,0 +1,142 @@
+# Goal and scope of the utility-chp-gas LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv, dataset.yaml,
+# manifest.json); never edit those by hand. Decisions: DESIGN.md D-007 (emissions), D-008
+# (allocation and links).
+#
+# Preliminary gate-to-gate inventory of the two products of a gas turbine CHP plant, allocated by
+# exergy: every exchange of the balanced flowsheet and the combustion emissions the flowsheet does
+# not carry. The backgrounds are linked in the Atlas build by process.yaml's inventory keys and
+# lca/mappings.yaml; here they are `missing:` with what to connect.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of saturated steam at 1100 kPa(a) (the library's
+  MP steam, steam/mp-11bara) and net electricity from a 10 MW class natural-gas turbine with an
+  unfired heat recovery steam generator, at the concept stage: the foreground exchanges per tonne
+  of steam exported, with the electricity as an exergy-allocated co-product. For studies of a site
+  that has such a plant; it is not the library's default steam or electricity. No impact results
+  in the plant's own assessment beyond the direct emissions: its backgrounds are linked in the
+  Atlas build only (D-008).
+functional_unit: {product: steam, amount: 1, unit: t, source: "1 t of saturated steam at 1100 kPa(a) exported to the site header, stream S12 (D-002, D-008), the basis of utility-steam-ng-boiler; 498 kWh of net electricity leave with it as the co-product"}
+# cradle-to-gate so that the purchased inputs remain open gaps instead of being mapped free (the
+# schema's gate-to-gate maps every feed free), as utility-steam-ng-boiler does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Industrial gas turbine generator of 9.95 MW (pressure ratio 17.7, exhaust 489 degC) with a dry low-NOx combustor (15 ppm NOx) and no SCR, fuel gas booster from a 150 psig supply, unfired single-pressure HRSG (stack 151 degC), saturated steam at 1100 kPa(a), deaerator at 120 kPa(a) on demineralised make-up at 15 degC, no condensate return, continuous blowdown 4 % of feedwater; 29.9 % net electrical and 75.3 % total efficiency on LHV; base load at ISO ambient, 8000 h/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA), on facts of the US EPA Catalog of CHP Technologies (2015) and AP-42 Section 3.1 (US government works)"
+system_model: cutoff
+allocation:
+  method: exergy
+  coproducts: [steam, ELEC]
+  properties:
+    steam:
+      exergy: 830.01
+      source: >-
+        kJ per kg: the heat of raising saturated steam at 1100 kPa(a) from the plant's make-up at
+        15 degC, 2716.6 kJ/kg, times the Carnot factor 1 - 298.15 / 429.32 of its thermodynamic mean
+        temperature dh/ds, as core ADR 0105 values exported steam (scripts/balance.py, IAPWS-95;
+        D-008).
+    ELEC:
+      exergy: 3600.0
+      source: "electricity is work: 3600 kJ of exergy per kWh"
+  compare: [none]
+  source: >-
+    D-008: steam and net electricity are co-products of one fuel input. docs/system-model.md section
+    2 and ADR 0056: exported steam is allocated by exergy, never credited in the cut-off build.
+    Per hour: steam 19,727.7 kg x 830.01 kJ/kg = 16,374 MJ, electricity 9823.6 kWh x 3.6 = 35,365
+    MJ; shares 31.65 % and 68.35 %.
+  deviation: >-
+    The steam and the electricity are not products of one separation and the steam does not
+    leave beside material products, so the default rules do not name this case; one is counted in kg
+    and the other in kWh, so the WBCSD price ratio (per kg) does not apply. Exergy is chosen, as ADR
+    0056 does for exported steam, because energy content would weigh a kWh of 184 degC steam like a
+    kWh of work (DESIGN.md D-008).
+flows:
+  # raw materials
+  - key: feed:NG
+    missing: "linked in the Atlas build by lca/mappings.yaml (shared natural-gas entry, by mass as methane, atlas: false): pipeline natural gas, high pressure, at the plant (production, processing, transmission). Its combustion is in this dataset (STACK and the combustion estimate)"
+    source: "S2: 2361.47 kg/h (D-003)"
+  - key: feed:DMW
+    missing: "linked in the Atlas build by process.yaml (registry water): demineralised water, with prefer_atlas the Atlas market of water/demineralised (processes/demineralised-water-1), else the background's deionised water"
+    source: "S6: demineralised make-up, 1.069 t per t of steam exported (D-005)"
+  - {key: feed:AIR, free: true, source: "S1: ambient air, a resource taken without burden"}
+  # outputs to the environment
+  - {key: product:STACK, emission: true, source: "S5: exhaust through the HRSG stack (D-003, D-004)"}
+  - {key: product:VENT, emission: true, source: "S8: deaerator vent, steam to atmosphere (D-005)"}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "S5: the fuel's carbon, complete combustion (D-003); the carbon of the estimated CO, CH4 and NMVOC below is not taken out of it, so the CO2 is counted about 0.1 % high (D-007)"}
+  - {key: emission:H2O, elementary: {compartment: air, flow: water-to-air}, source: "S5 combustion water and S8 vent steam, water vapour to air, as utility-steam-ng-boiler; the water taken is counted at feed:DMW"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the air returned"}
+  - {key: emission:O2, free: true, source: "excess O2 of the air returned (15.7 mol% dry in the stack gas)"}
+  - {key: emission:AR, free: true, source: "argon (with the air's CO2 and traces lumped in it, D-003) of the air returned"}
+  - {key: emission:CH4, elementary: {compartment: air, origin: fossil}, source: "0 kg in the flowsheet after complete combustion (D-003); the unburnt methane is the combustion estimate below (add: true)"}
+  - {key: emission:NOx, elementary: {compartment: air}, source: "combustion estimate, as NO2 (D-007)"}
+  - {key: emission:CO, elementary: {compartment: air, origin: fossil}, source: "combustion estimate (D-007)"}
+  - {key: emission:N2O, elementary: {compartment: air}, source: "combustion estimate (D-007)"}
+  - {key: emission:NMVOC, missing: "a lumped VOC has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry NMVOC (lci/mappings.yaml), to air", source: "combustion estimate (D-007)"}
+  - {key: emission:PM2.5, missing: "particulate matter has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry PM2.5 (lci/mappings.yaml), to air", source: "combustion estimate: AP-42 takes the particulates of gas-fired turbines to be below 1 um, so PM2.5 (D-007)"}
+  # wastes
+  - key: product:BD
+    treatment: {kind: waste, route: wastewater-treatment}
+    missing: "linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp"
+    source: "S14: continuous blowdown, 49.6 kg per t of steam (D-005)"
+  # losses: heat to the surroundings
+  - {key: product:AMBIENT, free: true, source: "Q2 and Q3: turbine, gearbox, generator and HRSG casing losses, heat to the surroundings, no burden (D-003, D-004)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis (D-002): 8000 h/a at the design load and a 25 a life, ASSUMED, as utility-steam-ng-boiler"
+# Emissions the flowsheet does not carry (D-007). Activity: the fuel's HHV input, S2 2361.47 kg/h x
+# 55.49 MJ/kg (methane, chemicals/chemicals.yaml) = 131.038 GJ/h. SRC-1 states lb per MWh of its
+# 9.950 MWe: x 9.950 x 453.59237 g/lb / 131.038 GJ = 34.4424 g/GJ per lb/MWh. AP-42 states
+# lb/MMBtu HHV: x 453.59237 / 1.05505585 = 429.923 g/GJ per lb/MMBtu.
+emission_estimates:
+  - id: gt-combustion
+    title: Dry low-NOx combustor of the gas turbine (GT-101), no SCR
+    method: combustion
+    equipment: [GT-101]
+    add: true
+    activity: {value: 131.038, unit: GJ, source: "fuel input on HHV per hour: S2 2361.47 kg/h x 55.49 MJ/kg (methane HHV, chemicals/chemicals.yaml); SRC-1: 124.2 MMBtu/h"}
+    factors:
+      NOx: {value: 23.765, unit: g/GJ, source: "US EPA Catalog of CHP Technologies (2015) Table 3-8, System 3 before after-treatment: 0.69 lb/MWh (15 ppm at 15 % O2) x 34.4424 (SRC-1, D-007); as NO2"}
+      CO: {value: 24.110, unit: g/GJ, source: "SRC-1 Table 3-8, System 3 before after-treatment: 0.70 lb/MWh (25 ppm) x 34.4424"}
+      NMVOC: {value: 2.755, unit: g/GJ, source: "SRC-1 Table 3-8, System 3 before after-treatment: non-methane hydrocarbons 0.08 lb/MWh (5 ppm) x 34.4424"}
+      CH4: {value: 3.697, unit: g/GJ, source: "US EPA AP-42 Section 3.1 (April 2000) Table 3.1-2a: natural-gas-fired turbines, methane 8.6E-03 lb/MMBtu HHV (rating C) x 429.923 (SRC-2)"}
+      N2O: {value: 1.290, unit: g/GJ, source: "SRC-2 Table 3.1-2a: N2O 0.003 lb/MMBtu HHV (rating E, one turbine with water-steam injection) x 429.923"}
+      PM2.5: {value: 2.837, unit: g/GJ, source: "SRC-2 Table 3.1-2a: PM total 6.6E-03 lb/MMBtu HHV (rating C, turbines with water-steam injection) x 429.923"}
+    cas: {N2O: 10024-97-2, NOx: 10102-44-0, CO: 630-08-0}
+    elementary: {compartment: air}
+    source: >-
+      D-007: the catalogue's stack rates of the same machine before after-treatment for NOx, CO and
+      non-methane hydrocarbons, and AP-42's uncontrolled turbine factors for CH4, N2O and
+      particulates, which the catalogue does not give. SO2 is not estimated: the fuel is taken as
+      methane without sulfur (an exclusion below).
+emission_exclusions:
+  - {id: so2-and-trace-species, method: combustion, equipment: [GT-101], reason: "SO2 from the odorant and the gas's sulfur, formaldehyde and metals of combustion: AP-42 Section 3.1 lists factors, not taken up because the fuel is taken as methane (D-003); TODO with a sourced pipeline-gas composition", source: "D-007"}
+  - {id: start-up, method: non-routine, equipment: [GT-101, H-101], reason: "start-ups, shutdowns and part load, where a dry low-NOx combustor leaves its low-emission range, are not modelled: base load only (D-002)", source: "D-002"}
+  - {id: gas-leaks, method: equipment-leaks, equipment: [K-101, GT-101], reason: "fugitive natural gas of the booster and the fuel skid is not estimated at the concept stage; the pipeline's own losses belong to the natural gas background", source: "D-007"}
+  - {id: blowdown-effluent, method: effluent, exchange: product:BD, reason: "the blowdown's dissolved solids and boiler water treatment chemicals are not modelled: their dosing is not sourced; it goes to treatment (gap above)", source: "D-005"}
+  - {id: vent-gases, method: non-routine, equipment: [D-101], reason: "the O2, N2 and CO2 the deaerator strips from the make-up (mg per kg) leave with the vent; atmospheric gases, not counted", source: "D-005"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "3530"}
+  geography: {description: "Generic site at ISO ambient conditions, country not chosen: no site data. Natural gas and water link to the site's background (install location)"}
+  system_model: cutoff
+  technology_level: current
+  modelling: {principle: attributional}
+  system_boundary:
+    included:
+      - fuel and its combustion CO2 and water
+      - NOx, CO, non-methane hydrocarbons, CH4 slip, N2O and particulates of combustion
+      - demineralised make-up, deaerator vent and continuous blowdown
+      - fuel gas booster and feed pump electricity (taken from the plant's own output)
+    excluded:
+      - "TODO boiler water chemicals (oxygen scavenger, phosphate or polymer, amines) and the turbine's lubricating oil: not sourced (D-005)"
+      - "TODO SO2, formaldehyde and metals of combustion (D-007)"
+      - "condensate return: every kg of steam is made from make-up water, as utility-steam-ng-boiler"
+      - "infrastructure (turbine, HRSG, stack, buildings) and transformer losses"
+    cutoff: "none applied; the excluded flows are not quantified (TODO), not cut by the 1 % criteria"
+    infrastructure: excluded
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, utility-chp-gas concept design (agent run, unreviewed)"
