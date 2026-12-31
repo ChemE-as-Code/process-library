@@ -205,6 +205,27 @@ def test_electricity_climate_result_is_dominated_by_co2_and_methane_and_n2o_foll
     assert _score("electricity-mv", "IN") == pytest.approx(total, rel=1e-9)
 
 
+def test_french_wheat_by_hand_from_the_yield_and_the_rates(gwp) -> None:
+    """Wheat in France 2018 (#1815), per kg: 165 kg N/ha over the FAOSTAT yield, mean of 2017 to 2019.
+    Field N2O by the Tier 1 factors, CO2 of urea and the field diesel; the fertilisers are Atlas datasets or
+    chains of them and are not solved here."""
+    act = _load_open()[("wheat-grain-fr", "FR")]
+    grain = (7253.8 + 6768.0 + 7742.8) / 3  # kg/ha
+    n = 165.0 / grain
+    residue = 435687693.3057 / (35424140.0 * 1000)  # kg N in residues over production, FAOSTAT 2018
+    n2o = 44 / 28 * (n * (0.01 + 0.1 * 0.01 + 0.3 * 0.0075) + residue * (0.01 + 0.3 * 0.0075))
+    urea = n * (961394 * 0.46 + 2428304 * 0.35 * 0.46) / 2169735 / 0.46
+    diesel = 4.47e3 / 43.0 / grain
+    field = [e for e in act["emissions"] if e["source"].startswith("FIELD")]
+    assert sum(e["amount"] for e in field if e["flow"]["name"] == "Dinitrogen monoxide") == pytest.approx(n2o, rel=1e-4)
+    expected = 273 * n2o + urea * 44 / 60 + diesel * (3.16433 + 2.17e-5 * 29.8 + 1.74e-4 * 273 + 0.752) + 0.05 * _score("heat-natural-gas-furnace", "GLO")
+    assert len(SKIPPED["wheat-grain-fr:FR"]) == 3  # urea, ammonium nitrate, potassium chloride (dataset inputs)
+    phosphate = next(i["amount"] for i in act["inputs"] if i.get("use") == "triple-superphosphate")
+    assert phosphate == pytest.approx(19.0 / grain / 0.53628, rel=1e-4)
+    expected += phosphate * _score("triple-superphosphate-rock-phosphoric-acid", "GLO")
+    assert _score("wheat-grain-fr", "FR") == pytest.approx(expected, rel=1e-4)
+
+
 def test_no_activity_of_the_open_files_has_a_negative_or_absurd_climate_result(gwp) -> None:
     """A sweep: every activity solves, no result is negative (a sign slip) or above the figure of the
     heaviest sourced metal (rhodium). Cases that leave a dataset input out are only bounded from below."""

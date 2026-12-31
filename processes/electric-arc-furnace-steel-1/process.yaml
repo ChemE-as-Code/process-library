@@ -1,0 +1,45 @@
+# Process Atlas manifest. Schema: schemas/process.schema.json. A concept-stage engineering project
+# (plant.yaml, process/flowsheet.yaml, lca/lca.yaml): the LCI dataset lca/dataset.yaml is written
+# by `cheme assess lca --write` from the flowsheet. See README.md and DESIGN.md.
+schema: cheme-as-code/process/v1
+id: electric-arc-furnace-steel-1
+title: Crude steel from scrap by the electric arc furnace
+summary: >-
+  Arc furnace shop on scrap only, 125 t/h of cast crude steel: melting with oxy-fuel burners, ladle
+  furnace, continuous casting, bag filter, slag yard; hot rolling excluded. Core solves the balance,
+  a script the furnace's heat balance and electricity. Iron and Steel BREF data. Concept stage, not
+  reviewed.
+families: [iron-steel]
+keywords: [steel, crude steel, electric arc furnace, EAF, scrap, minimill, ladle furnace, continuous casting, recycling, EAF dust, EAF slag]
+facets: {feedstock_basis: [recycled, electricity], product_classes: [materials], unit_operations: [smelting, reaction, casting, combustion, filtration], region: EU}
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: steel-scrap, role: feedstock, inventory_key: "feed:SCRAP", note: "carbon steel scrap, ASSUMED composition; the only iron source"}
+    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:LIME", note: "feed:LIME and feed:LIML: lime-1's quicklime to the arc furnace and the ladle"}
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL", note: "charge and injection carbon (anthracite, coke fines)"}
+    - {chemical: carbon-electrode, role: feedstock, inventory_key: "feed:ELD", note: "graphite electrodes consumed"}
+    - {chemical: magnesium-oxide, role: feedstock, inventory_key: "feed:REF", note: "feed:REF and feed:REFL: magnesia lining of the furnace and the ladle dissolved in the slag"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NGB", note: "feed:NGB and feed:NGL: natural gas to the oxy-fuel burners and the preheaters, taken as methane (library convention)"}
+    - {chemical: oxygen, role: reactant, inventory_key: "feed:OXY", note: "burners, lances and injectors (asu-1)"}
+    - {chemical: ferroalloys, role: feedstock, inventory_key: "feed:ALLOY", note: "manganese and silicon alloys to the ladle"}
+    - {chemical: argon, role: feedstock, inventory_key: "feed:ARG", note: "ladle stirring; released to air"}
+    - {chemical: air, role: reactant, inventory_key: "feed:AIRC", note: "feed:AIRC and feed:LAIR: off-gas system and preheaters; free in the inventory"}
+  outputs:
+    - {chemical: crude-steel, role: main-product, inventory_key: "product:STEEL", note: "carbon steel cast into billets"}
+    - {chemical: steelmaking-slag, role: by-product, inventory_key: "product:SLAGU", note: "slag used or sold as aggregate, cut off at the point of recovery; product:SLAGL is the part landfilled"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "coal, scrap carbon, natural gas and electrodes; about 84 kg per t of crude steel inside the boundary"}
+    - {chemical: carbon-monoxide, role: emission, inventory_key: "emission:CO", note: "estimate (US EPA AP-42)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "high voltage; about 588 kWh per t of cast steel, 475 of the 574 kWh per t of liquid steel to the arc furnace"}
+basis: {capacity: "125 t/h of cast crude steel (1.0 Mt/a at 8000 h/a, ASSUMED)"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Remus, R., Aguado-Monsonet, M.A., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, chapter 8 (Tables 8.1, 8.7, 8.8, 8.10, 8.15; sections 8.2.2.3, 8.2.2.4 and 8.3) and Table 7.3", doi: 10.2791/97469}
+  - {title: "Kirschen, M., Hay, T., Echterhof, T. (2021) Process Improvements for Direct Reduced Iron Melting in the Electric Arc Furnace with Emphasis on Slag Operation. Processes 9, 402 (CC BY 4.0), section 2 and Tables 2 and 3", doi: 10.3390/pr9020402}
+  - {title: "worldsteel (2023) Sustainability indicators 2023 report, p. 3: CO2 emissions intensity by production route", url: "https://worldsteel.org/wp-content/uploads/Sustainability-indicators-report-2023.pdf"}
+  - {title: "US EPA (2009) AP-42, Fifth Edition, Volume I, section 12.5.1 Steel Minimills", url: "https://www.epa.gov/sites/default/files/2020-11/documents/c12s0501.pdf"}
+  - {title: "worldsteel (2026) World Steel in Figures 2026: crude steel by process and direct reduced iron production, 2025", url: "https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf"}
+  - {title: "McBride, B. J., Gordon, S., Reno, M. A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn polynomials Cantera ships)"}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/electric-arc-furnace-steel-1, access: public}
