@@ -422,6 +422,29 @@ share of its result-relevant inputs that come from screening targets. A footprin
 the open profile is therefore never presented as of the same quality as one with a reviewed
 background without that statement.
 
+### Automatic plausibility checks
+
+Run `uv run scripts/check_open_plausibility.py --build dist-open` against the same
+checkout that produced the open results. Flagged rows count towards assessed.
+Markdown lists exceptions and reasons for missing assessments. JSON includes every
+decision. All review thresholds below are **ASSUMED**. They use no licensed results.
+A screening dataset without findings remains unreviewed and `screening`.
+
+- For one kilogram of product, flag outside 0.8–5 kg of direct material inputs.
+  The wide range allows minor omissions and substantial rejects. Dataset inputs
+  include dilution by the stated content fraction. Services and common fuels are
+  excluded. Crops, allocated burdens and missing water can explain low totals.
+- Compare incoming carbon with product plus direct emitted carbon using registry
+  formulas and atomic masses from the chemicals package. Flag a difference over
+  10% of the larger side to allow for rounding and minor losses. Unknown compositions,
+  ambiguous fuel use and possible CO2e proxies prevent assessment.
+- Sum direct electricity and delivered heat in kWh/kg (3.6 MJ/kWh). Outside
+  0–100 suggests a sign or scale error. This excludes upstream and fuel energy.
+- Compare IPCC AR6 GWP100 in kg CO2e/kg within identical reference products
+  (at least five scores for four peers). Flag beyond five median absolute
+  deviations from the median to limit sensitivity to extreme scores. When
+  deviations have median zero, any difference triggers review.
+
 ## 7. Sources and licences
 
 The rules of [ADR 0013](adr/0013-licences-and-no-third-party-content.md) and of the library's

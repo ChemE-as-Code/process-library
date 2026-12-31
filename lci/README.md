@@ -940,3 +940,12 @@ uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpy
   --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 \
   pytest -m brightway tests
 ```
+
+## Open plausibility report
+
+After an open build, run
+`uv run scripts/check_open_plausibility.py --build dist-open --json report.json --markdown report.md`.
+Omit both output paths to print Markdown. Findings are advisory (exit 0, or 1 with
+`--strict`). Invalid inputs are errors. See [background, section 6](../docs/background.md)
+for coverage and assumptions. A screening dataset with no findings is still unreviewed
+and still `screening`.
