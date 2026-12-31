@@ -39,7 +39,7 @@ scripts/readme_counts.py --count` prints the exact figures.
 
 ## Overview
 
-The process library is a collection of 339 chemical processes kept as code, from air separation,
+The process library is a collection of 342 chemical processes kept as code, from air separation,
 ammonia and methanol to chlor-alkali, sulfuric acid and the utilities a plant needs. Each process
 is one folder with a manifest, `process.yaml`: what goes in, what comes out, how far the design
 is taken and who has reviewed it. Most folders are also ChemE-as-Code engineering projects,
@@ -61,9 +61,9 @@ in active development.
 
 ## Features
 
-- **One folder per process**: 156 engineering projects (`plant.yaml`), among them the six library
-  utilities (steam, cooling water, chilled water, instrument air, wastewater treatment, flaring);
-  REFERENCE.md lists them.
+- **One folder per process**: 293 engineering projects (`plant.yaml`), among them the ten library
+  utilities (steam, combined heat and power, cooling water, chilled water, ice water, glycol brine
+  at two temperatures, instrument air, wastewater treatment, flaring); REFERENCE.md lists them.
   The [A2/O wastewater example](processes/wwtp-a2o/) runs a dynamic treatment flowsheet with QSDsan.
 - **A manifest per process** (`process.yaml`, with a JSON Schema): families mapped to the ISIC
   Rev. 4 and NACE Rev. 2 industry classifications, and separate fields for design maturity and
