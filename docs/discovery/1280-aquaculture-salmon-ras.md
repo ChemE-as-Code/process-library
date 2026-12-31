@@ -83,14 +83,25 @@ happens to equal the 2009 mean economic ratio for Norwegian sea farms [3, p. 272
 **Early maturity:** 17–38.5% of the fish in [1] matured early, and males were taken out at 2–3 kg. These fish are not modelled separately. Whether
 they are sold or discarded changes feed per kg of product and stays **OPEN**.
 
-**Oxygen:** the fish part is respired carbon × 32/12, which assumes one mole of oxygen per mole of carbon dioxide. Burning fat needs more: at 0.7
+**Oxygen:** the fish part is respired carbon × 32/12, with one mole of oxygen per mole of carbon dioxide (**ASSUMED**). The [coefficients](#nitrogen-and-phosphorus-balance) are listed below. Burning fat needs more: at 0.7
 moles of carbon dioxide per mole of oxygen (**ASSUMED**) the total is 1,012 kg. Nitrification takes 4.57 kg of oxygen per kg of N [7]. Bacteria that break down solids add to both. An
 independent estimate that oxidises all feed carbon and N not kept in the fish gives about 1.25 kg per kg of feed [7], against 0.74 here.
 
 ## Nitrogen and phosphorus balance
 
-Coefficients come from a salmon waste model [3, Table 1, p. 270]: feed with 7.2% N and 1.2% P in dry matter, fish with 3% N and 0.40% P in live weight, 85% of N and
-50% of P digested, 3% of feed uneaten. Water in feed is 4% of dry matter.
+Coefficients come from a salmon waste model for sea farms [3]. Using them in a RAS is **ASSUMED**. The carbon values feed the oxygen and carbon dioxide rows above.
+
+| Coefficient | Carbon | N | P | Source |
+| --- | ---: | ---: | ---: | --- |
+| Content of feed dry matter | 51% | 7.2% | 1.2% | [3, Table 1, p. 270] |
+| Content of live fish | 16.75% | 3% | 0.40% | [3, Table 1, p. 270]. Carbon is *calculated*: 33.5% dry matter × 50% carbon |
+| Digested share of feed eaten | 80% | 85% | 50% | [3, Table 1, p. 270] |
+| Share of solids that dissolves | not used | 15% | 15% | [3, Table 1, p. 270; text p. 270, equation 8 p. 271], measured on faeces and applied there to uneaten feed too |
+| Feed left uneaten | 3% | 3% | 3% | [3, Table 1 and text, p. 270], itself an assumption of that model |
+| Water in feed, relative to dry matter | 4% | 4% | 4% | [3, Table 1, p. 270] |
+| Capture of particles by the filter | not used | 75% | 75% | **ASSUMED**, see below |
+
+Carbon respired is carbon digested minus carbon kept in weight gain, 230 kg (*calculated*). One mole of oxygen per mole of carbon dioxide is **ASSUMED**.
 
 | kg per functional unit | N | P |
 | --- | ---: | ---: |
@@ -99,12 +110,27 @@ Coefficients come from a salmon waste model [3, Table 1, p. 270]: feed with 7.2%
 | **Total in** | **73.57** | **12.13** |
 | Out: salmon sold | 30.00 | 4.00 |
 | Out: dead and culled fish | 1.36 | 0.18 |
-| Out: sludge | 10.55 | 5.17 |
-| Out: dissolved and fine matter to water treatment | 31.66 | 2.78 |
+| Out: sludge (captured particles) | 7.79 | 3.81 |
+| Out: water to treatment | 34.42 | 4.14 |
+| *of which particles that pass the filter* | *2.60* | *1.27* |
+| *of which dissolved* | *31.82* | *2.87* |
 | **Total out** | **73.57** | **12.13** |
 
-The sludge takes 25% of the released N and 65% of the released P. These are the low ends for a self-cleaning tank with a 40 µm filter [4, Table 6.1, p. 76]. Using them for salmon is **ASSUMED**.
+**From particles to sludge.** Uneaten feed and faeces, less the 15% that dissolves, leave 10.39 kg N and 5.08 kg P as particles. The filter catches 75% of them
+(**ASSUMED**, near the middle of the 60–91% reported for suspended solids with a self-cleaning tank and a 40 µm filter [4, Table 6.1, p. 76]). N and P are
+**ASSUMED** to follow the solids. Sludge can therefore never hold more than the particles, in any case below.
 The water line is what remains **before** denitrification, P removal and gas losses. It is not a discharge figure.
+
+**Independent estimate, not used in the balance.** The same table also reports removal of total N and total P directly. We read these as shares of the load released (**ASSUMED**).
+
+| Share of released load that ends in sludge | N | P |
+| --- | ---: | ---: |
+| This balance, 75% capture | 18.5% | 47.9% |
+| This balance, if every particle were caught | 24.6% | 63.9% |
+| Reported for the filter [4, Table 6.1, p. 76] | 25–32% | 65–84% |
+
+The reported removals exceed what this balance can give even at full capture. Either less N and P dissolves than assumed, or the
+data describe fish and feed with more waste in the solids. The two estimates are not merged. Sludge measurements must settle it (**OPEN**).
 
 **Closure.** The table closes to zero because excretion is found by difference, so that proves nothing. Two tests use independent data:
 
@@ -119,14 +145,17 @@ Nitrogen is usable for screening. **Phosphorus is not settled to better than abo
 
 One input changes at a time.
 
-| Case | Feed, kg | N to water treatment, kg | P to water treatment, kg | Oxygen, kg |
+| Case | Feed, kg | N: particles / sludge / water, kg | P: particles / sludge / water, kg | Oxygen, kg |
 | --- | ---: | ---: | ---: | ---: |
-| Feed conversion 1.00 | 915 | 26.9 | 2.4 | 633 |
-| **Reference, 1.10** | **1,006** | **31.7** | **2.8** | **749** |
-| Feed conversion 1.20 | 1,097 | 36.4 | 3.2 | 866 |
-| Feed conversion 1.30 | 1,189 | 41.2 | 3.5 | 983 |
+| Feed conversion 1.00 | 915 | 9.4 / 7.1 / 28.8 | 4.6 / 3.5 / 3.4 | 633 |
+| **Reference: 1.10, 75% capture** | **1,006** | **10.4 / 7.8 / 34.4** | **5.1 / 3.8 / 4.1** | **749** |
+| Feed conversion 1.20 | 1,097 | 11.3 / 8.5 / 40.0 | 5.5 / 4.2 / 4.8 | 866 |
+| Feed conversion 1.30 | 1,189 | 12.3 / 9.2 / 45.7 | 6.0 / 4.5 / 5.6 | 983 |
+| Particle capture 60% | 1,006 | 10.4 / 6.2 / 36.0 | 5.1 / 3.0 / 4.9 | 749 |
+| Particle capture 91% | 1,006 | 10.4 / 9.5 / 32.8 | 5.1 / 4.6 / 3.3 | 749 |
 
-A tenth more on the feed ratio adds 9% feed but 15% N to the water, because the extra N is not kept in the fish.
+"Water" is the load to treatment: dissolved matter plus the particles the filter misses. Sludge and water add up to the load released.
+Raising the feed ratio from 1.10 to 1.20 adds 9% feed but 16% N to the water, because the extra N is not kept in the fish. Better capture moves P far more than N, since most N is dissolved.
 
 | Electricity case | kWh per functional unit | Change |
 | --- | ---: | ---: |
@@ -138,7 +167,7 @@ A tenth more on the feed ratio adds 9% feed but 15% N to the water, because the 
 The boundaries behind these figures differ or are not stated. Cooling, pumping head, fish size and load may explain part of the spread. None is a design value.
 
 **Water exchange:** RAS with denitrification can run on about 30–40 L of new water per kg of feed [4, p. 81]. At 35 L the farm needs 35 m³ instead of 302 m³.
-Without N removal the outgoing water would then hold about 900 mg N/L instead of 105 mg/L (*calculated*). Low water use therefore requires denitrification, with its carbon source and its nitrous oxide.
+Without N removal the outgoing water would then hold about 980 mg N/L instead of 114 mg/L (*calculated*). Low water use therefore requires denitrification, with its carbon source and its nitrous oxide.
 
 ## Direct emissions
 
@@ -218,25 +247,28 @@ Python 3.9 or newer, standard library only. It gives every *calculated* value ab
 
 ```python
 def farm(fcr=1.10, smolt=0.545, harvest=4.5, loss=0.075, dead=None, fish_n=0.03, fish_p=0.004,
-         feed_n=0.072, feed_p=0.012, water=300, kwh=7.509):
+         feed_n=0.072, feed_p=0.012, water=300, kwh=7.509, capture=0.75):
     dead = dead or (smolt + harvest) / 2          # kg per lost fish
     out = 1000 / harvest                          # fish harvested
     stocked = out / (1 - loss)
     juv, mort = stocked * smolt, (stocked - out) * dead
     gain = 1000 + mort - juv
     feed = fcr * gain
-    dm = feed / 1.04                              # feed water is 4% of dry matter
+    dm = feed / 1.04                              # feed water, [3, Table 1]
     r = dict(stocked=stocked, juveniles=juv, mortalities=mort, gain=gain, feed=feed,
              economic_fcr=feed / (1000 - juv))
-    for e, w, digest, fish, sludge in (("N", feed_n, 0.85, fish_n, 0.25), ("P", feed_p, 0.50, fish_p, 0.65)):
+    # digested shares, 3% uneaten and 15% dissolving: [3, Table 1]; capture: ASSUMED within [4, Table 6.1]
+    for e, w, digest, fish in (("N", feed_n, 0.85, fish_n), ("P", feed_p, 0.50, fish_p)):
         fed = dm * w
         solid = fed * (0.03 + 0.97 * (1 - digest))   # uneaten feed and faeces
         excreted = fed * 0.97 * digest - gain * fish
         lost = solid + excreted
+        particles = solid * 0.85                     # 15% of solids dissolves
+        sludge = capture * particles                 # so sludge never exceeds particles
         r |= {e+"_feed": fed, e+"_juv": juv*fish, e+"_fish": 1000*fish, e+"_mort": mort*fish,
-              e+"_solid": solid*0.85, e+"_dissolved": solid*0.15 + excreted,
-              e+"_sludge": sludge*lost, e+"_effluent": (1-sludge)*lost, e+"_excreted": excreted}
-    c = dm*0.51*0.97*0.80 - gain*0.335*0.50          # carbon respired
+              e+"_released": lost, e+"_particles": particles, e+"_dissolved": lost - particles,
+              e+"_sludge": sludge, e+"_effluent": lost - sludge, e+"_excreted": excreted}
+    c = dm*0.51*0.97*0.80 - gain*0.335*0.50          # carbon respired [3, Table 1]
     r |= dict(CO2=c*44/12, O2_fish=c*32/12, O2_nitrif=r["N_excreted"]*4.57,
               O2_total=c*32/12 + r["N_excreted"]*4.57, O2_low_RQ=c*32/12/0.7 + r["N_excreted"]*4.57,
               alkalinity=r["N_excreted"]*7, water_m3=feed*water/1000, kWh=1000*kwh,
@@ -245,7 +277,7 @@ def farm(fcr=1.10, smolt=0.545, harvest=4.5, loss=0.075, dead=None, fish_n=0.03,
 
 b = farm()
 for k, v in b.items(): print(f"{k:13}{v:10.2f}")
-# Closure tests: independent fish composition [3], then independent release shares [4]
+# Closure tests: measured fish composition [8], then independent release shares [4]
 for e, fish, share in (("N", 0.36*0.074, 4.50/7.2), ("P", 0.36*0.0064, 0.55/1.0)):
     inn = b[e+"_feed"] + b[e+"_juv"]
     base = 0.03 if e == "N" else 0.004
@@ -254,9 +286,13 @@ for e, fish, share in (("N", 0.36*0.074, 4.50/7.2), ("P", 0.36*0.0064, 0.55/1.0)
     print(e, f"missing: {t1:.1f}% with measured fish, {t2:.1f}% with Danish release shares")
 for name, kw in {"FCR 1.00": dict(fcr=1.0), "FCR 1.20": dict(fcr=1.2), "FCR 1.30": dict(fcr=1.3),
                  "smolt 0.34 kg": dict(smolt=0.34), "smolt 0.75 kg": dict(smolt=0.75),
-                 "loss 9.5%": dict(loss=0.095), "water 35 L/kg": dict(water=35)}.items():
+                 "loss 9.5%": dict(loss=0.095), "water 35 L/kg": dict(water=35),
+                 "capture 60%": dict(capture=0.60), "capture 91%": dict(capture=0.91),
+                 "capture 100%": dict(capture=1.0)}.items():
     x = farm(**kw)
-    print(f"{name:14}", *(f"{k}={x[k]:.1f}" for k in ("feed","N_effluent","P_effluent","N_sludge","P_sludge","O2_total","CO2","water_m3")), f"mgN/L={1000*x['N_effluent']/x['water_m3']:.0f}")
+    print(f"{name:14}", *(f"{k}={x[k]:.1f}" for k in ("feed","N_particles","N_sludge","N_effluent","P_particles","P_sludge","P_effluent",
+                                                 "O2_total","CO2","water_m3")), f"mgN/L={1000*x['N_effluent']/x['water_m3']:.0f}",
+          f"sludge share N={100*x['N_sludge']/x['N_released']:.1f}% P={100*x['P_sludge']/x['P_released']:.1f}%")
 ```
 
 Amounts are in kg per 1,000 kg of live salmon unless the name says otherwise.
