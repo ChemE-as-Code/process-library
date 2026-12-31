@@ -1,0 +1,68 @@
+# Markets of p-xylene: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Routes, by where the mixed xylenes come from (the source's division): made on the site from crude
+# oil or naphtha by reforming, or bought. Both recover p-xylene in the same xylene loop
+# (adsorption and isomerisation), which is p-xylene-1; the bought-xylenes route takes it as a
+# proxy, because its xylenes' origin is not in the source. Source: an article on the China
+# Futures Association's site (2023).
+#
+# OPEN, no market (sources tried 2026-12-31): GLO, only a thesis of 2010 with round, undated shares
+# by separation (adsorption about 60 %, crystallisation about 40 %), older than most of today's
+# capacity; RER and US, no open source with route shares found (the LVOC BREF could not be
+# reached: its site was out of service).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: p-xylene
+    region: CN
+    layer: production-mix
+    title: p-Xylene, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption. China also imports p-xylene (from Korea, Japan and Brunei, the source says).
+    statistic:
+      basis: capacity
+      year: 2023
+      note: >-
+        Rounded shares of China's p-xylene plants, in an article dated August 2023 that gives the
+        country's capacity as 43.67 Mt/a; it does not say whether the shares count capacity or
+        plants, and they are taken as capacity. Integrated complexes also convert toluene and C9
+        aromatics to xylenes, which the Atlas chain of p-xylene-1 (mixed xylenes extracted from
+        reformate, btx-1) does not model.
+    suppliers:
+      - process: p-xylene-1
+        technology: reforming-aromatics-complex
+        share:
+          value: 0.94
+          status: cited
+          source: >-
+            新湖期货研究所 (Xinhu Futures research institute), 一文了解 PX 产业链及供需概况, on the site of the
+            China Futures Association: plants with the long route (from crude oil) and the medium
+            route (from bought naphtha) together, both through catalytic reforming and an aromatics
+            complex.
+          url: https://www.cfachina.org/servicesupport/analygarden/nyhgl/fxszh3/202311/P020231113562775383008.pdf
+          locator: "p. 1, section 1.2 on the production process, last sentence"
+          accessed: "2026-12-31"
+      - technology: purchased-mixed-xylenes
+        proxy:
+          process: p-xylene-1
+          reason: >-
+            The short route buys mixed xylenes and runs the same fractionation, adsorption and
+            isomerisation as p-xylene-1. An estimate, because p-xylene-1 takes its xylenes from
+            btx-1 (reformate), while the origin of the bought xylenes is not in the source.
+        share:
+          value: 0.06
+          status: cited
+          source: >-
+            新湖期货研究所 (Xinhu Futures research institute), 一文了解 PX 产业链及供需概况, on the site of the
+            China Futures Association: plants with the short route, from bought mixed xylenes.
+          url: https://www.cfachina.org/servicesupport/analygarden/nyhgl/fxszh3/202311/P020231113562775383008.pdf
+          locator: "p. 1, section 1.2 on the production process, last sentence"
+          accessed: "2026-12-31"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Losses on the way (tank and loading vents): not counted, as no open source with a value was read."

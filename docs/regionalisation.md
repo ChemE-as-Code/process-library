@@ -137,7 +137,8 @@ names it, never as a target of the Atlas's own markets.
 *Today (#1751, [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)): the format,
 the build and the coverage report; statistics for chlorine, crude steel, ammonia, hydrogen,
 methanol, ethanol, primary aluminium, polyvinyl chloride, propylene, sulfuric acid, soda ash,
-titanium dioxide, cement clinker, wood pulp and ethylene ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
+titanium dioxide, cement clinker, wood pulp, ethylene, and p-xylene and acetic acid for China
+([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
 `production-mix` layer of [Markets](markets.md): the producers of one product grade in one
 region, weighted by production. Regionalised, it answers "which routes make this product in this
 region, and in what proportion".
@@ -238,9 +239,10 @@ The reports:
 - every refusal of the compatibility check of [Markets](markets.md) (grade, unit, carrier,
   system model, allocation, boundary), as before.
 
-**What the data allows today.** Installed for CN, PTA's 72 Atlas inputs down its chain take 6
-markets of CN (methanol, chlorine and sulfuric acid, through pins that yield), 20 fall back to
-`GLO` (demineralised water, hydrogen, ammonia, whose CN markets are planned) and 46 are plants.
+**What the data allows today** (2026-12-31, open build). Installed for CN, 16 of PTA's 65 Atlas inputs
+down its chain take a market of CN (p-xylene, acetic acid, methanol, chlorine, ethylene, soda ash and
+sulfuric acid, through pins that yield), 7 fall back to `GLO` (demineralised water, hydrogen and
+ammonia; the CN markets of the last two are planned) and 42 are plants.
 The regional markets the chains still need are listed in ADR 0059 (Consequences): mostly
 production mixes of their own intermediates (#1751).
 

@@ -1,0 +1,62 @@
+# Markets of acetic acid: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Routes: methanol carbonylation is acetic-acid-1. The oxidation of acetaldehyde is a gap:
+# acetic-acid-oxidation-1 models it, but has no inventory dataset yet (its compressor, steam and
+# cooling duties are not evaluated). Source: China Chemical Information Weekly (2017).
+#
+# OPEN, no market (sources tried 2026-12-31): GLO, open sources give methanol carbonylation
+# anything from about 60 % to over 90 % of the world's acetic acid, undated or as a lower bound
+# (China Chemical Information Weekly 2020: over 80 %) and without the other routes; RER and US, no
+# open source with current route shares found (company filings name single plants).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: acetic-acid
+    region: CN
+    layer: production-mix
+    title: Acetic acid, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption. China is a net exporter of acetic acid, the source says.
+    statistic:
+      basis: capacity
+      year: 2017
+      note: >-
+        Capacity at the end of October 2017. China's capacity has grown since, mostly by methanol
+        carbonylation, so the share of the acetaldehyde route is probably lower today.
+        acetic-acid-1 takes its methanol from the methanol market of the install region, and its
+        carbon monoxide from the background.
+    suppliers:
+      - process: acetic-acid-1
+        technology: methanol-carbonylation
+        share:
+          value: 0.948795
+          status: calculated
+          source: >-
+            燕丰, 三驾马车驱动醋酸消费发展, 中国化工信息周刊 (China Chemical Information Weekly) 2017, issue 22.
+            Calculated: 9.450 Mt/a of methanol carbonylation capacity divided by the total of
+            9.960 Mt/a, rounded to six decimals.
+          url: https://www.chemnews.com.cn/c/2017-11-14/582424.shtml
+          locator: "first section, first paragraph: capacity by route at the end of October 2017"
+          accessed: "2026-12-31"
+      - technology: acetaldehyde-oxidation
+        gap: >-
+          Oxidation of acetaldehyde (made from ethanol in the source's plants): acetic-acid-oxidation-1
+          models the oxidation but has no inventory dataset yet, so the route cannot be linked. A gap.
+        share:
+          value: 0.051205
+          status: calculated
+          source: >-
+            燕丰, 三驾马车驱动醋酸消费发展, 中国化工信息周刊 (China Chemical Information Weekly) 2017, issue 22.
+            Calculated: 0.510 Mt/a of capacity by the acetaldehyde-ethanol route divided by the total
+            of 9.960 Mt/a, rounded to six decimals.
+          url: https://www.chemnews.com.cn/c/2017-11-14/582424.shtml
+          locator: "first section, first paragraph: capacity by route at the end of October 2017"
+          accessed: "2026-12-31"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Losses on the way (tank and loading vents): not counted, as no open source with a value was read."
