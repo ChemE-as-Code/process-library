@@ -12,7 +12,8 @@ Per kilogram of powder, *calculated* below from sourced and ASSUMED inputs:
 
 - **About 16 kg of seed** is needed, and nearly all of it leaves again as wet spent seed.
 - **About 1.6 kg of KOH and 1.5 kg of sulphuric acid** are used. They end up as about 2.5 kg of potassium sulphate in
-  the wastewater, more salt than product.
+  the wastewater, more salt than product. This holds only if the alkali solution is reused between extraction stages
+  (ASSUMED). Three washes with fresh solution would triple the KOH.
 - **Yield is the main uncertainty.** A laboratory study recovered about 65% of the pigment, against 86% in the reference
   case. That would raise the seed demand to about 21 kg.
 - **Energy is a placeholder.** No open plant record of heat or electricity was found (**OPEN**).
@@ -67,17 +68,18 @@ contained norbixin. State which basis is used, because sellers also offer liquid
 | | Items |
 | --- | --- |
 | Bought in | Dried, threshed annatto seed, KOH, sulphuric acid, process water, electricity, fuel or steam, packaging |
-| **Inside** | Seed receipt and cleaning, alkaline extraction, seed removal, clarification, hydrolysis, acid precipitation, filtration and washing, drying, milling, packing, neutralisation of wastewater |
-| Outside | Growing, harvesting, threshing and drying of seed, blending with carriers, making liquid colours, dyeing of textiles, use in food |
-| Leaving | Powder, wet spent seed, clarification sludge, salty wastewater, dryer vapour |
+| **Inside** | Seed receipt and cleaning, alkaline extraction, seed removal, clarification, hydrolysis, acid precipitation, filtration and washing, drying, milling, packing |
+| Outside | Growing, harvesting, threshing and drying of seed, blending with carriers, making liquid colours, dyeing of textiles, use in food, **neutralisation and all further treatment of wastewater** |
+| Leaving | Powder, wet spent seed, clarification sludge, **untreated acidic wastewater**, dryer vapour |
 
 **Spent seed carries no credit.** No sale was sourced, so treat it as waste in the first model. Its outlet and price are
 **OPEN**.
 
 ## Process steps
 
-1. **Extract.** Stir whole seed with about 5% (m/v) KOH, one part seed to two parts solution. Repeat until more than 90%
-   of the pigment is removed [6]. The FAO assessment describes this abrasion as cold [1, Table 3].
+1. **Extract.** Stir whole seed with about 5% (m/v) KOH, one part seed to two parts solution. Return the seed for further
+   extraction until more than 90% of the pigment is removed [6]. Reference: three stages in countercurrent (ASSUMED), see
+   [Liquor and alkali](#liquor-and-alkali-over-repeated-extraction). The FAO assessment describes this abrasion as cold [1, Table 3].
 2. **Separate.** Screen out the seed, then centrifuge off co-extracted impurities [6].
 3. **Hydrolyse.** Heat to about 70 °C, which converts bixin into the dissolved norbixin salt [6]. Cool and filter.
 4. **Precipitate.** Add sulphuric acid to below pH 4. Norbixin becomes insoluble [6].
@@ -102,7 +104,8 @@ Molar masses are 394.51 for bixin and 380.48 for norbixin, so 1 kg of bixin give
 | Seed moisture | 10% | Upper end of the 8–10% trade range [7] |
 | Extraction recovery | 90% | Industrial description, "more than 90%" [6] |
 | Recovery after extraction | 95% | **ASSUMED**, all losses to wastewater |
-| Alkali | 100 kg KOH per t of seed | *Calculated*: 2 m³/t at 5% [6]. Assumes no alkali reuse between batches |
+| Fresh alkali solution, total over all stages | 2 m³ per t of seed | **ASSUMED** countercurrent use. The source gives 1:2 for one contact, not a total [6] |
+| Alkali, total over all stages | 100 kg KOH per t of seed | *Calculated*: 2 m³/t at 5% (m/v), so it carries the same assumption |
 | Solution density | 1.04 t/m³ | **ASSUMED** |
 | Acid | 5% above the KOH equivalent, bought at 98% | **ASSUMED** |
 | Wash water | 0.5 m³ per t of seed | **ASSUMED** |
@@ -110,6 +113,28 @@ Molar masses are 394.51 for bixin and 380.48 for norbixin, so 1 kg of bixin give
 | Clarification sludge | 40 kg wet, 10 kg dry, per t of seed | **ASSUMED** |
 | Dissolved seed solids in wastewater | 30 kg per t of seed | **ASSUMED** |
 | Filter cake | 25% solids | **ASSUMED** |
+
+### Liquor and alkali over repeated extraction
+
+The source gives one part seed to two parts solution, and says the seed goes back for more extraction [6]. It does not
+give the number of stages or the total solution used. For the sister bixin process, which it calls similar at this step,
+it names a countercurrent system [6]. The total therefore depends on how the solution moves:
+
+| Arrangement, three stages (ASSUMED) | Fresh solution, m³ per t of seed | KOH, kg per t of seed | KOH, kg per kg of powder |
+| --- | ---: | ---: | ---: |
+| **Countercurrent, reference** | **2** | **100** | **1.62** |
+| Fresh solution at every stage | 6 | 300 | 4.85 |
+
+Totals are *calculated*. Both rows assume the same 90% extraction.
+
+- **Countercurrent (ASSUMED):** fresh solution enters only at the last stage and meets nearly spent seed. The same
+  solution then passes to the earlier stages. Each contact sees about 2 m³/t, but only 2 m³/t is bought in total.
+  No KOH top-up between stages is included (ASSUMED).
+- **Fresh solution each time:** the total is 2 m³/t times the number of stages. Acid rises in the same ratio, from 1.51 to
+  4.54 kg of 98% acid per kg of powder (*calculated*).
+- **Why countercurrent:** the source's limit of 2.5 m³ of effluent per t of seed [6] leaves no room for 6 m³ of solution.
+  This is our inference, since the limit is quoted for the sister process. Stage count, carry-over and actual KOH use
+  are **OPEN**.
 
 ### Pigment
 
@@ -139,12 +164,15 @@ Overall pigment recovery is 85.5%.
 | Wet spent seed | 1,149 | 18.6 |
 | Clarification sludge | 40 | 0.6 |
 | Water evaporated in the dryer | 173 | 2.8 |
-| Wastewater, by difference | 2,250 | 36.4 |
+| Untreated acidic wastewater, by difference | 2,250 | 36.4 |
 | **Total out** | **3,674** | **59.4** |
 
 All values are *calculated*. The wastewater closes the balance, so closure does not test the assumptions. Its potassium
 sulphate is about 155 kg per t of seed, or 2.5 kg per kg of powder. Methanol from the hydrolysis is about 2.2 kg per t of
 seed, counted in the wastewater here. Its split to air is **OPEN**.
+
+**The balance stops before neutralisation.** The wastewater row is the stream as it leaves precipitation and washing, with
+its excess acid. No neutralising agent, and no salt or sludge from it, is counted in any row.
 
 ### How sensitive is it?
 
@@ -154,6 +182,7 @@ seed, counted in the wastewater here. Its split to air is **OPEN**.
 | Poorer seed | 2.5% bixin | 19.4 | 1.94 |
 | Richer seed | 4.0% bixin | 12.1 | 1.21 |
 | Laboratory recovery | 65.7% overall | 21.0 | 2.10 |
+| No reuse of solution | Fresh solution in three stages | 16.2 | 4.85 |
 | Laboratory alkali ratio | 38.5 kg KOH per t of seed | 16.2 | 0.62 |
 
 All results are *calculated*. The two laboratory cases come from a thesis that extracted 200 g batches at about 26 °C and
@@ -172,7 +201,7 @@ precipitated with hydrochloric acid [12]:
 - **Salt does not settle the alkali demand.** Raw effluent from an annatto dye plant held 10.8 g/L of sulphate and
   15.3 g/L of chloride at pH 1.9. After filtering, chloride was only 0.45 g/L [13, §§ 2.2 and 3.1]. At 2.5 m³/t, these
   correspond to 92 kg of KOH per t of seed unfiltered and 31 kg filtered (*calculated*). The reference is 100 kg/t, so it
-  probably sits at the high end.
+  probably sits at the high end. Three stages with fresh solution, at 300 kg/t, fit these figures even less.
 - **Pigment loss may be far larger than assumed.** The same effluent held 31.9 g/L of norbixin equivalent, and 4.7 g/L
   after filtering [13, § 3.1]. At our volume, the filtered value alone is about 11 kg per t of seed, against the 1.3 kg
   assumed (*calculated*). The sample point and that plant's product mix are not known.
@@ -190,13 +219,17 @@ data.
 | Electricity | 60 kWh | 1.0 kWh | **ASSUMED** placeholder for stirring, centrifuge, pumps, fans and mill |
 
 Drying uses 2.36 MJ/kg for evaporation and 3.5 kJ/(kg K) to warm the cake from 25 to 60 °C (**ASSUMED**). Cooling after
-hydrolysis, wastewater treatment energy and measured utilities are **OPEN**. Do not use the electricity value for a design.
+hydrolysis and measured utilities are **OPEN**. Wastewater treatment energy is outside the boundary. Do not use the electricity value for a design.
 
 ## Emissions and waste
 
-- **Wastewater** is acidic, coloured, salty and organic. The boundary includes neutralisation, but not a chosen method for
-  sulphate removal (**OPEN**). The industrial description names chemical precipitation as the main one and calls it costly
-  [6]. Neutralising agent is not in the balance.
+- **Wastewater** is acidic, coloured, salty and organic. It leaves the boundary untreated, and it is not fit for discharge
+  in that state. A later life cycle model must add its treatment as a separate downstream process.
+- **Neutralisation is outside.** The 5% acid excess alone is 4.4 kg of H₂SO₄ per t of seed. It would need about 5.0 kg of
+  KOH, or 0.08 kg per kg of powder (*calculated*, for scale only). Real demand may be higher, because alkali carried out
+  with the spent seed is ignored when sizing the acid. Reagent, salt, sludge and discharge quality are **OPEN**.
+- **Sulphate removal is outside** too. The industrial description names chemical precipitation as the main method and
+  calls it costly [6].
 - **Spent seed** is wet and alkaline. Feed, compost or fuel use needs evidence (**OPEN**).
 - **Dust** from seed and powder handling needs collection. Quantity and explosion data are **OPEN**.
 
@@ -209,8 +242,8 @@ For scale, the FAO assessment estimated in 2006 that food colour uses about 7,50
 ## Open items before a process folder
 
 1. A producer's yield from seed to powder, with the seed assay and its moisture basis.
-2. Alkali reuse between extraction stages, and actual acid use.
-3. Wastewater volume, salt and pigment at a known sample point.
+2. Number of extraction stages, total fresh solution, alkali reuse between stages, and actual acid use.
+3. Wastewater volume, acidity, salt and pigment at a known sample point, and its treatment.
 4. Metered heat and electricity.
 5. A product specification with moisture, ash and residual salt.
 6. A named plant that confirms this route.
