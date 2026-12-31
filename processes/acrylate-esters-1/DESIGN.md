@@ -25,6 +25,7 @@ examples only (operating conditions, ratios, yields, column duties), not for tex
 | SRC-4 | US 6 846 948 B2 (Atofina): preparation of butyl acrylate with the by-product butyl 3-butoxypropionate, https://patents.google.com/patent/US6846948B2/en | the nature of the heavy by-products (Michael adducts of the alcohol and the acid to the double bond), D-005 and L-2 |
 | SRC-5 | `thermo` and `chemicals` 1.5.2 (open-source packages): CRC, YAWS, ATcT and NIST values for formation enthalpies, ideal-gas heat capacities, liquid heat capacities, heats of vaporisation, molar masses and boiling points of the stable components; Joback estimates (the package's method) for the dimer and 4-methoxyphenol | materials.yaml, reactions.yaml and scripts/ester_balance.py (D-005, D-010) |
 | SRC-6 | acrylic-acid-1 of this library (its DESIGN.md D-009): inhibitor and MEHQ practice, product at 99.92 wt% | the acid feed and the stabiliser (D-003, D-009) |
+| SRC-7 | `deployments/acrylate-esters.yaml` of this library: eleven sourced records of real acrylate ester units, each with the pages opened | which esters are made with which catalyst at industrial scale, and which share a plant (D-015) |
 
 ## D-001 Route, boundary and one plant with four cases (2026-12-13)
 Decision: the four esters are made by the same route, the liquid-phase esterification of glacial
@@ -35,13 +36,15 @@ ester purified in a light-ends column and a rectifier (SRC-1). One flowsheet wit
 run at the pressure of each ester (D-006), and each case has its own alcohol feed, idle (zero) in
 the others. The LCA gives each case's dataset (`cheme assess lca --write --case <case>`).
 Reason: the library supports per-case datasets; the four products share the chemistry and the
-train, and one plant making one ester at a time (a multi-product campaign plant, as industry runs
-it) is the honest design, not four plants.
+train, and one plant making one ester at a time (a multi-product campaign plant, ASSUMED for all
+four esters, see D-015) is the honest design, not four plants.
 Rejected: four separate processes (four copies of one model); reactive distillation with an
 entrainer (cyclohexane/azeotropic route, the main alternative of the patents) as the base design:
 only the resin-bed route with a dehydration column is modelled, the entrainer variant is not.
 Assumptions: the plant's four cases are not simultaneous; the bed and the columns are sized for
 the largest flow (2-ethylhexyl acrylate, D-012).
+Amendment (2026-12-31): the text first said that industry runs one campaign plant for the four
+esters. No source supports that; D-015 gives what the sources show.
 
 ## D-002 Capacity, product and operating hours (2026-12-13)
 Decision: the acrylic acid feed is the plant's capacity, fixed at 79.2 kmol/h (5707 kg/h) in every
@@ -270,6 +273,44 @@ Rejected: replacing DWSIM's surrogates by user-defined compounds (Joback data). 
 improve the model, but it is not needed to settle the sizing and is not done here.
 Assumptions: the feed S3 of each case is the flowsheet's (propagated) one, rounded to six digits.
 
+## D-015 Industrial evidence for the route and the campaign plant (2026-12-31)
+Decision (issue #1104): the route, the boundary and all numbers of the four cases stay as they
+are. The resin bed is a design choice from a patent for all four esters, not a route shown here to
+run in an identified plant, and one campaign plant for all four stays ASSUMED. The evidence is in
+`deployments/acrylate-esters.yaml` (SRC-7); no plant there carries `same_route_as`.
+
+| ester | resin catalysis at industrial scale | what the plants opened show |
+|---|---|---|
+| methyl | likely, not stated: OPEN | Satellite, Jiaxing (80 kt/a): fixed-bed catalytic esterification, with spent ion-exchange resin among the wastes; the report does not say that the resin is the catalyst. Arkema Clear Lake: catalyst not stated |
+| ethyl | likely, not stated: OPEN | Satellite, Jiaxing (70 kt/a): the same train and report. Sasol, Sasolburg: catalyst not stated |
+| n-butyl (base case) | contradictory: OPEN | Pinghu Petrochemical (300 kt/a): dissolved sulfonic acid in stirred reactors. Hongxin, Zibo: one filing of the operator says resin, a later and more detailed one p-toluenesulfonic acid |
+| 2-ethylhexyl | not found: OPEN | BASF Freeport: sulfuric acid. Yilong, Pinghu (50 kt/a): benzenesulfonic acid, batch |
+
+SRC-1 itself exemplifies the resin bed for acrylic acid with methanol and with ethanol only. Its
+use for n-butyl and 2-ethylhexyl acrylate in this design is an extension: the examples of SRC-2 and
+SRC-3 for these esters give yields and column data, not evidence for a resin bed.
+Campaign plant: sources show units shared by two esters of similar boiling point, not by four.
+Methyl and ethyl acrylate: Satellite's two units are built to switch (each ran on one ester at
+acceptance), Shenyang Paraffin Chemical shared one unit. n-Butyl and 2-ethylhexyl acrylate: Bohai
+Petrochemical's unit can switch, Shenyang shared a second unit. Shenyang, which made all four, did
+so in two units. Sasol has one plant per ester.
+Boundary: confirmed for the resin route (acid and alcohol in, ester, wastewater and heavy ends
+out). It does not represent a plant with a dissolved acid catalyst, which adds the catalyst
+make-up, its extraction or neutralisation with caustic, and salts of the acid in the wastewater;
+the n-butyl and 2-ethylhexyl datasets must not be read as the average or usual industrial plant.
+Reason: no source shows an error in a flow, yield or duty of the flowsheet, so no number changes.
+The Satellite train (acid column with the acid returned to the bed, alcohol recovery, light-ends
+column, vacuum rectifier) agrees with the order of the train here; it removes the alcohol by
+extraction with water where this design has a decanter.
+Rejected: marking Satellite as the same route from the fixed bed and the spent resin (an
+inference, not a statement); marking Hongxin on one of two contradictory filings; splitting the
+folder into a light-ester and a heavy-ester process now (the two swing pairs suggest it, but it
+needs a sourced dissolved-acid design for the heavy pair, a separate entry).
+Assumptions: one plant for four esters; the resin bed for n-butyl and 2-ethylhexyl acrylate.
+Not reached, so OPEN: the IARC monographs on NCBI Bookshelf (captcha), the Intratec previews,
+ScienceDirect and the DREAL Grand Est page on Arkema Carling (the server refused robots.txt),
+and the environmental report of Shandong Lanwan's methyl acrylate unit (HTTP 404).
+
 ## Method and dependency table
 
 | what | tool | notes |
@@ -306,6 +347,9 @@ Assumptions: the feed S3 of each case is the flowsheet's (propagated) one, round
   default producer of n-butyl acrylate.
 
 ## Open inputs
+- A source that states the esterification catalyst of an operating plant as an ion-exchange resin,
+  per ester; the capacity of a resin-bed plant for n-butyl or 2-ethylhexyl acrylate (D-015).
+- A source for one campaign plant making all four esters (D-015).
 - Commercial ester specifications (water, acid, inhibitor) to compare with the model's purities.
 - An equilibrium or kinetic model of the resin bed, and the by-product selectivities per alcohol.
 - A sized vacuum system and the oxygen sparge; the fate of the vents.
