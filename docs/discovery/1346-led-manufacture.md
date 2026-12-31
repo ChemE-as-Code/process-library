@@ -35,8 +35,10 @@ trimethylindium (TMIn), trimethylaluminium (TMAl), ammonia, hydrogen and
 nitrogen carrier and purge gases, and silicon and magnesium dopant sources.
 
 Include lithography, mesa etching, contact deposition and annealing, probing,
-back grinding, dicing and sorting. Buy photoresist, developer, stripper,
-chlorine-based etch gas and contact metal targets (**ASSUMED** consumables).
+back grinding, dicing and sorting. Buy photoresist, developer, acetone and
+contact metal targets (DOE Table 5-5). Purchase sulfur hexafluoride (SF₆)
+for dielectric etching in GaN patterning (DOE Table 5-5, 0.10 L per 3-inch
+wafer). Additional stripper and chlorine-based etch gas are **ASSUMED**.
 Meter electricity, cooling and [ultrapure water #815](815-ultrapure-water-semiconductor.md)
 at point of use. Exclude water purification, sapphire crystal growth and
 precursor manufacture. [Gallium compounds #1016](1016-gallium-compounds.md)
@@ -48,8 +50,10 @@ and [lamp #1060](1060-lamps.md) and luminaire assembly.
 Include precursor destruction and solids capture followed by ammonia scrubbing
 (**ASSUMED** treatment sequence). Count treatment reagents and water, treated
 vent, captured metal residues, spent media and ammonium-bearing blowdown.
-Removal fractions for each precursor and ammonia are **OPEN**. Track etch
-exhaust treatment separately. Send spent solvents, rinse and etch wastewater,
+Removal fractions for each precursor and ammonia are **OPEN**. Track SF₆ and
+chlorine-based etch exhaust separately from MOCVD exhaust. Account for SF₆
+destruction and residual releases in etch exhaust treatment.
+Send spent solvents, rinse and etch wastewater,
 grinding slurry, kerf, edge scrap and rejected dies to waste management.
 No co-product credit pending evidence of saleable recovery.
 
@@ -66,16 +70,30 @@ No co-product credit pending evidence of saleable recovery.
   Ga 69.72 and N 14.01 g/mol, π × 7.5² × 0.000384 × 0.08462 × 6.15 =
   0.0353 g GaN. Dividing by 83.73 g/mol gives 0.422 mmol each of Ga and N,
   or **29.4 mg Ga and 5.91 mg N** minimum for this layer group.
-  Alloy compositions and additional layer demands remain **OPEN**.
-- Each TMGa and NH₃ molecule supplies one corresponding atom. Divide
-  0.422 mmol by the respective fraction incorporated to obtain each feed.
-  Both fractions are **OPEN**. Halving utilisation doubles purchases at fixed
-  output. Material missing from the film can deposit in the tool or react
-  before abatement, so feed losses alone cannot specify vent emissions.
-- **ASSUMED** MOCVD tool scenario including pumps and heating gives
-  60 kW average × 8 h per cycle / 6 loaded wafers × 0.08462 =
-  **6.77 kWh**. Idle time, downstream tools, cooling and treatment electricity
-  remain **OPEN**.
+  Alloy compositions for the other layers remain **OPEN**.
+- DOE Tables 5-4 to 5-6 give Yole Développement and System Plus Consulting
+  estimates per 3-inch (76.2 mm) wafer. **ASSUMED** scaling by full wafer
+  area gives (150 / 76.2)² ≈ 3.875 times each input per 150 mm wafer.
+  Multiply again by 0.08462 starts for 1,000 good dies.
+- On the 3-inch wafer, the same 3.84 µm film contains
+  π × 3.81² × 0.000384 × 6.15 / 83.73 ≈ 0.001286 mol each of Ga and N.
+  DOE Table 5-4 (buffer + N layer) gives 1.38 g TMGa and 0.42 kg NH₃.
+  Each molecule supplies one corresponding atom. Using molar masses in g/mol,
+  Ga incorporation is 0.001286 / (1.38 / 114.82) ≈ **11%** and N incorporation
+  is 0.001286 / (420 / 17.03) ≈ **0.0052%**.
+- Scaling those feeds gives **0.453 g TMGa and 138 g NH₃ per 1,000 good dies**
+  for the buffer and n-layer alone. Nearly all ammonia goes to exhaust and
+  abatement. Reactions and capture before discharge prevent inferring stack
+  emissions from feed losses alone. Current 150 mm production utilisation
+  remains **OPEN**.
+- The epitaxy steps in DOE Table 5-4 sum to 32.74 kWh per 3-inch wafer,
+  or about 127 kWh per 150 mm wafer and **10.7 kWh per 1,000 good dies**.
+- DOE Table 5-6 gives **42.57 kWh and 240 L ultrapure water per 3-inch wafer**
+  for the whole die fabrication stage, including epitaxy. Use the scaled
+  total of **14.0 kWh and 78.7 L per 1,000 good dies** once. The post-epitaxy
+  steps (DOE Table 5-5) account for the difference of 42.57 − 32.74 =
+  9.83 kWh per 3-inch wafer, or 3.22 kWh per 1,000 good dies. Coverage of
+  idle time, cooling and treatment electricity remains **OPEN**.
 
 ## Recommendation
 
