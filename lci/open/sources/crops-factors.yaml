@@ -1,0 +1,256 @@
+# Factors of the open crop activities (#1815, tracker #1810): scripts/open_crops.py reads this file and
+# lci/open/sources/crops-2018-extract.csv and writes lci/open/crops.yaml. Single facts with their source,
+# in our own form; no table is copied. A value with `basis: ASSUMED` is our estimate and says why.
+# Sources were read on 2026-12-31. `ref` keys name an entry of `sources`.
+reference_year: 2018
+yield_years: [2017, 2018, 2019]
+
+sources:
+  faostat-qcl:
+    citation: "FAO. 2026. FAOSTAT: Crops and livestock products. Accessed on 31 December 2026. https://www.fao.org/faostat/en/#data/QCL Licence: CC-BY-4.0. (yield 2017 to 2019, production 2018)"
+    licence: CC-BY-4.0
+    terms: "FAO Statistical Database Terms of Use, read 2026-12-31: CC BY 4.0, attribution in the form given, no suggestion of an FAO endorsement. Changes: three-year mean, combined with other data."
+    url: https://www.fao.org/faostat/en/#data/QCL
+    file: Production_Crops_Livestock_E_All_Data_(Normalized).csv
+  faostat-gce:
+    citation: "FAO. 2026. FAOSTAT: Emissions from Crops. Accessed on 31 December 2026. https://www.fao.org/faostat/en/#data/GCE Licence: CC-BY-4.0. (nitrogen in crop residues, rice methane and synthetic fertiliser N2O, FAO Tier 1, 2018)"
+    licence: CC-BY-4.0
+    terms: "FAO Statistical Database Terms of Use, read 2026-12-31: CC BY 4.0. Only the rows of source FAO TIER 1 are used. Changes: divided by production, area or nitrogen."
+    url: https://www.fao.org/faostat/en/#data/GCE
+    file: Emissions_crops_E_All_Data_(Normalized).csv
+  faostat-rfb:
+    citation: "FAO. 2026. FAOSTAT: Fertilizers by Product and Fertilizers by Nutrient. Accessed on 31 December 2026. https://www.fao.org/faostat/en/#data/RFB Licence: CC-BY-4.0. (agricultural use of urea, urea ammonium nitrate and nitrogen, 2018)"
+    licence: CC-BY-4.0
+    terms: "FAO Statistical Database Terms of Use, read 2026-12-31: CC BY 4.0. Changes: the urea share of nitrogen computed from the values."
+    url: https://www.fao.org/faostat/en/#data/RFB
+    file: Inputs_FertilizersProduct_E_All_Data_(Normalized).csv
+    file2: Inputs_FertilizersNutrient_E_All_Data_(Normalized).csv
+  fubc:
+    citation: "Ludemann CI, Gruere A, Heffer P, Dobermann A (2022), Global data on fertilizer use by crop and by country, dataset, Dryad, doi:10.5061/dryad.2rbnzs7qh, copy at Zenodo record 6547091 (FUBC report 9, crop years around 2018); described in Scientific Data 9: 501, doi:10.1038/s41597-022-01592-z"
+    licence: CC0-1.0
+    terms: "The Zenodo record states cc-zero (read 2026-12-31). Average rates over the whole crop area."
+    url: https://zenodo.org/records/6547091
+    file: FUBC_1_to_9_data.csv
+  menegat-2022:
+    citation: "Menegat S, Ledo A, Tirado R (2022), Greenhouse gas emissions from global production and use of nitrogen synthetic fertilisers in agriculture, Scientific Reports 12: 14490, doi:10.1038/s41598-022-18773-w (methods: urea emission factor 0.2 t CO2-C per t of urea after IPCC, 0.35 urea per unit of UAN, urea 46.6 % N)"
+    licence: CC-BY-4.0
+    terms: "Open access under CC BY 4.0; single figures with credit."
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9411506/
+  paris-2022:
+    citation: "Paris B, Vandorou F, Balafoutis AT, Vaiopoulos K, Kyriakarakos G, Manolakos D, Papadakis G (2022), Energy use in open-field agriculture in the EU: a critical review, Renewable and Sustainable Energy Reviews 158: 112098 (EU averages of on-farm diesel, Tables A1 and A3)"
+    licence: CC-BY-4.0
+    terms: "Open access under CC BY; single figures with credit, converted from GJ to kg of diesel."
+    url: https://doi.org/10.1016/j.rser.2022.112098
+  pereira-2025:
+    citation: "Pereira LG, Ramos NP, Pighinelli ALMT, et al. (2025), State-Level Inventories and Life Cycle GHG Emissions of Corn, Soybean, and Sugarcane Produced in Brazil, Sustainability 17: 8482, doi:10.3390/su17188482 (Table 3 and Table 4, Brazil averages; limestone emission factors)"
+    licence: CC-BY-4.0
+    terms: "Open access under CC BY 4.0; single figures of the authors' own farm inventory with credit."
+    url: https://www.mdpi.com/2071-1050/17/18/8482
+  argonne-2025:
+    citation: "Argonne National Laboratory (2025), Expansion and Update of the R&D Feedstock Carbon Intensity Calculator (FD-CIC) for R&D GREET 2025, ANL/ESIA-24/23 (Table 3 winter and spring wheat energy from the USDA 2017 survey; Table 4 spring canola farming)"
+    licence: cited-facts
+    terms: "Report of a US national laboratory; single figures used as facts, no table copied."
+    url: https://www.osti.gov/servlets/purl/2999378
+  nguyen-2019:
+    citation: "Nguyen-Van-Hung, Sander BO, Quilty J, et al. (2019), An assessment of irrigated rice production energy efficiency and environmental footprint with in-field and off-field rice straw management practices, Scientific Reports 9: 16887, doi:10.1038/s41598-019-53072-x (87 to 94 L of diesel per ha, Philippines)"
+    licence: CC-BY-4.0
+    terms: "Open access under CC BY 4.0; one range with credit."
+    url: https://www.nature.com/articles/s41598-019-53072-x
+  mekonnen-2011:
+    citation: "Mekonnen MM, Hoekstra AY (2011), The green, blue and grey water footprint of crops and derived crop products, Hydrology and Earth System Sciences 15: 1577-1600, doi:10.5194/hess-15-1577-2011 (blue water per tonne of wheat, rice and sugar cane; blue water of India's crops, Table 6)"
+    licence: cited-facts
+    terms: "The article states CC Attribution 3.0; single figures used as facts with credit."
+    url: https://hess.copernicus.org/articles/15/1577/2011/
+  singh-2023:
+    citation: "Singh et al. (2023), Energy conservation prospects in water intensive paddy-wheat cropping system for groundwater pumping in the semi-arid region of Haryana, PeerJ 11: e14815, doi:10.7717/peerj.14815 (187 billion kWh per year of agricultural pumping in India)"
+    licence: CC-BY-4.0
+    terms: "Open access under CC BY 4.0; single figures with credit."
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9884473/
+  desnz:
+    citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026 (100 % mineral diesel: 3164.33 kg CO2 per tonne; well-to-tank per tonne, litre and kWh; HGV CH4 and N2O), as read for lci/open/lorry.yaml"
+    licence: OGL-UK-3.0
+    terms: "Contains public sector information licensed under the Open Government Licence v3.0."
+    url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+  own:
+    citation: "Library estimate: the crop model of scripts/open_crops.py and the values marked ASSUMED in lci/open/sources/crops-factors.yaml"
+    licence: own-work
+    terms: "Computed by this library from open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+
+field:
+  n2o_per_n2o_n: [44, 28]
+  # the FAO Tier 1 factors, computed from FAOSTAT's own series (tests/test_open_crops.py repeats it with France 2018)
+  ef_direct: {value: 0.01, source: "0.01 kg N2O-N per kg N (IPCC 2006 Tier 1 as FAOSTAT applies it: direct emissions over nitrogen used, FAOSTAT GCE)"}
+  frac_volatilised: {value: 0.1, source: "10 % of synthetic N volatilises (FAOSTAT GCE, volatilised over used N)"}
+  ef_volatilised: {value: 0.01, source: "0.01 kg N2O-N per kg N volatilised (FAOSTAT GCE)"}
+  frac_leached: {value: 0.3, source: "30 % of N leaches (FAOSTAT GCE, leached over used N; applied in every climate, so high for dry regions)"}
+  ef_leached: {value: 0.0075, source: "0.0075 kg N2O-N per kg N leached (FAOSTAT GCE)"}
+  co2_per_urea: {fraction: [44, 60], source: "0.2 kg CO2-C per kg of urea (IPCC, as stated by Menegat et al. 2022) x 44 / 12 = 0.7333 kg CO2 per kg"}
+  co2_per_limestone: {value: 0.44, source: "0.44 kg CO2 per kg of calcitic limestone (Pereira et al. 2025; 0.48 for dolomitic, not used)"}
+
+products:
+  urea_n: {value: 0.46, source: "urea-1's prills, 46 wt-% N"}
+  uan_urea: {value: 0.35, source: "0.35 kg of urea per kg of UAN (Menegat et al. 2022)"}
+  ammonium_nitrate_n: {value: 0.335, source: "ammonium-nitrate-1's prills, 33.5 wt-% N"}
+  tsp_p2o5: {value: 0.53628, source: "P2O5 in the library's triple superphosphate: 0.48168 kg of rock x 0.334 + 0.51832 kg of H3PO4 x 141.945 / 195.988 = 0.53628 kg per kg (dry, no impurities; commercial TSP about 0.46)"}
+  kcl_k2o: {value: 0.63177, source: "K2O in KCl: 94.196 / (2 x 74.548) = 0.63177"}
+
+# share of the nitrogen applied as urea (rest: ammonium nitrate); computed from FAOSTAT where it reports the products
+urea_share:
+  faostat: [AR, BD, CA, FR, ID, IN, UA, US]
+  assumed:
+    AU: {value: 0.5, reason: "no FAOSTAT product data for 2018; ASSUMED half urea"}
+    BR: {value: 0.5, reason: "no FAOSTAT product data for 2018; ASSUMED half urea"}
+    CN: {value: 0.6, reason: "no FAOSTAT product data for 2018; ASSUMED 60 % urea, the rest compound fertiliser"}
+    DE: {value: 0.38, reason: "no FAOSTAT product data for 2018; ASSUMED about France's share"}
+    ES: {value: 0.38, reason: "no FAOSTAT product data for 2018; ASSUMED about France's share"}
+    GB: {value: 0.38, reason: "no FAOSTAT product data for 2018; ASSUMED about France's share"}
+    NL: {value: 0.2, reason: "no FAOSTAT product data for 2018; ASSUMED mostly calcium ammonium nitrate"}
+    PL: {value: 0.38, reason: "no FAOSTAT product data for 2018; ASSUMED about France's share"}
+    RU: {value: 0.25, reason: "no FAOSTAT product data for 2018; ASSUMED mostly ammonium nitrate"}
+    TH: {value: 0.7, reason: "no FAOSTAT product data for 2018; ASSUMED mostly urea, as its neighbours"}
+    VN: {value: 0.7, reason: "no FAOSTAT product data for 2018; ASSUMED mostly urea, as its neighbours"}
+
+diesel:
+  lhv_mj_per_kg: {value: 43.0, source: "DESNZ 2026 well-to-tank 0.7520 kg CO2e per kg over 0.06291 per kWh net = 11.95 kWh per kg"}
+  kg_per_l: {value: 0.83, source: "DESNZ 2026 well-to-tank 0.62409 kg CO2e per litre over 0.7520 per kg"}
+  co2: {value: 3.16433, source: "DESNZ 2026, 3164.33 kg CO2 per tonne of mineral diesel"}
+  ch4: {value: 0.0000217, source: "ASSUMED as a lorry: 7.0e-07 / 0.03225 kg CH4 per kg of diesel (lci/open/lorry.yaml, DESNZ 2026)"}
+  n2o: {value: 0.000174, source: "ASSUMED as a lorry: 5.6e-06 / 0.03225 kg N2O per kg of diesel (lci/open/lorry.yaml, DESNZ 2026); off-road engines differ"}
+
+locations:
+  AR: {name: Argentina, iso3: ARG, faostat: Argentina}
+  AU: {name: Australia, iso3: AUS, faostat: Australia}
+  BD: {name: Bangladesh, iso3: BGD, faostat: Bangladesh}
+  BR: {name: Brazil, iso3: BRA, faostat: Brazil}
+  CA: {name: Canada, iso3: CAN, faostat: Canada}
+  CN: {name: China, iso3: CHN, faostat: "China, mainland"}
+  DE: {name: Germany, iso3: DEU, faostat: Germany}
+  ES: {name: Spain, iso3: ESP, faostat: Spain}
+  FR: {name: France, iso3: FRA, faostat: France}
+  GB: {name: United Kingdom, iso3: GBR, faostat: United Kingdom of Great Britain and Northern Ireland}
+  ID: {name: Indonesia, iso3: IDN, faostat: Indonesia}
+  IN: {name: India, iso3: IND, faostat: India}
+  NL: {name: Netherlands, iso3: NLD, faostat: Netherlands (Kingdom of the)}
+  PL: {name: Poland, iso3: POL, faostat: Poland}
+  RU: {name: Russia, iso3: RUS, faostat: Russian Federation}
+  TH: {name: Thailand, iso3: THA, faostat: Thailand}
+  UA: {name: Ukraine, iso3: UKR, faostat: Ukraine}
+  US: {name: United States, iso3: USA, faostat: United States of America}
+  VN: {name: Viet Nam, iso3: VNM, faostat: Viet Nam}
+
+# Per crop: names in the sources, countries, and the energy and lime rows. `default` applies to every country
+# without its own entry. Diesel: gj_per_ha, l_per_ha, l_per_t or mj_per_kg; heat mj_per_kg; electricity kwh_per_kg.
+crops:
+  wheat:
+    id: wheat-grain
+    label: wheat grain
+    faostat: Wheat
+    fubc: Wheat
+    residue: {faostat: Wheat}
+    countries: [CN, IN, RU, US, FR, CA, AU, UA, DE]
+    diesel:
+      default: {gj_per_ha: 4.47, ref: paris-2022, note: "EU average on-farm diesel of wheat (Table A1); outside the EU ASSUMED the same per hectare"}
+      US: {mj_per_kg: 0.4648, ref: argonne-2025, note: "winter wheat, 15,254 Btu per bushel (27.2155 kg), 63.6 % diesel and 15.0 % gasoline, the gasoline counted as diesel"}
+      CA: {mj_per_kg: 0.4301, ref: argonne-2025, note: "US spring wheat, 12,045 Btu per bushel, 77.0 % diesel and 15.1 % gasoline counted as diesel; ASSUMED for Canada"}
+      AU: {mj_per_kg: 0.4648, ref: argonne-2025, note: "US winter wheat; ASSUMED for Australia's similar dryland system"}
+    heat:
+      FR: {mj_per_kg: 0.05, ref: paris-2022, note: "EU average drying energy of wheat (Table A3)"}
+      DE: {mj_per_kg: 0.05, ref: paris-2022, note: "EU average drying energy of wheat (Table A3)"}
+      US: {mj_per_kg: 0.0148, ref: argonne-2025, note: "winter wheat, LPG 1.7 % and natural gas 0.8 % of 15,254 Btu per bushel, counted as gas heat"}
+      CA: {mj_per_kg: 0.0219, ref: argonne-2025, note: "US spring wheat, LPG 4.0 % and natural gas 0.7 % of 12,045 Btu per bushel, counted as gas heat; ASSUMED for Canada"}
+    electricity:
+      IN: {blue_water_m3_per_t: 342, kwh_per_m3: 0.81}
+      CN: {blue_water_m3_per_t: 342, kwh_per_m3: 0.4}
+      US: {kwh_per_kg: 0.0310, ref: argonne-2025, note: "winter wheat, 18.9 % of 15,254 Btu per bushel, irrigation included"}
+      CA: {kwh_per_kg: 0.0043, ref: argonne-2025, note: "US spring wheat, 3.3 % of 12,045 Btu per bushel; ASSUMED for Canada"}
+  rice:
+    id: rice-paddy
+    label: paddy rice
+    faostat: Rice
+    fubc: Rice
+    residue: {faostat: Rice}
+    methane: true
+    countries: [CN, IN, ID, BD, VN, TH]
+    diesel:
+      default: {l_per_ha: 90, ref: nguyen-2019, note: "middle of 87 to 94 L per ha of mechanised irrigated rice in the Philippines; ASSUMED for the other countries of Asia"}
+    electricity:
+      IN: {blue_water_m3_per_t: 341, kwh_per_m3: 0.81}
+      default: {blue_water_m3_per_t: 341, kwh_per_m3: 0.4}
+  soybeans:
+    id: soybeans
+    label: soybeans
+    faostat: Soya beans
+    fubc: Soybeans
+    residue: {faostat: Soya beans}
+    countries: [BR, US, AR, CN, IN, CA]
+    diesel:
+      default: {l_per_t: 11.23, ref: pereira-2025, note: "Brazil's average (Table 4), a biodiesel blend counted as mineral diesel; outside Brazil ASSUMED the same per tonne"}
+    lime:
+      BR: {kg_per_t: 149.8, ref: pereira-2025, note: "Brazil's average limestone (Table 4), counted as calcitic"}
+  barley:
+    id: barley-grain
+    label: barley grain
+    faostat: Barley
+    fubc: Other cereals
+    fubc_note: "the survey reports `other cereals` (barley, oats, rye, triticale and others) and not barley alone: its rate is ASSUMED for barley, the largest of them in these countries"
+    residue: {faostat: Barley}
+    countries: [RU, FR, DE, AU, CA, ES, GB]
+    diesel:
+      default: {gj_per_ha: 4.50, ref: paris-2022, note: "EU average on-farm diesel of barley (Table A1); outside the EU ASSUMED the same per hectare"}
+      AU: {mj_per_kg: 0.4648, ref: argonne-2025, note: "US winter wheat; ASSUMED for barley in Australia's similar dryland system"}
+      CA: {mj_per_kg: 0.4301, ref: argonne-2025, note: "US spring wheat; ASSUMED for barley in Canada"}
+    heat:
+      FR: {mj_per_kg: 0.05, ref: paris-2022, note: "EU average drying energy of wheat (Table A3), ASSUMED for barley"}
+      DE: {mj_per_kg: 0.05, ref: paris-2022, note: "EU average drying energy of wheat (Table A3), ASSUMED for barley"}
+      GB: {mj_per_kg: 0.05, ref: paris-2022, note: "EU average drying energy of wheat (Table A3), ASSUMED for barley"}
+  rapeseed:
+    id: rapeseed
+    label: rapeseed
+    faostat: Rape or colza seed
+    fubc: Rapeseed
+    residue: {kg_n_per_kg: 0.022216, ref: argonne-2025, note: "22,216 g N in above- and below-ground biomass per tonne of spring canola (Table 4); ASSUMED for every country"}
+    countries: [CA, DE, CN, IN, FR, PL]
+    diesel:
+      default: {gj_per_ha: 5.69, ref: paris-2022, note: "EU average on-farm diesel of rapeseed (Table A1); outside the EU ASSUMED the same per hectare"}
+      CA: {mj_per_kg: 0.4455, ref: argonne-2025, note: "spring canola, 438,891 Btu per tonne, 96.2 % diesel (Table 4, from Canadian farm data)"}
+    heat:
+      CA: {mj_per_kg: 0.0051, ref: argonne-2025, note: "spring canola, 1.1 % natural gas of 438,891 Btu per tonne"}
+    electricity:
+      CA: {kwh_per_kg: 0.0036, ref: argonne-2025, note: "spring canola, 2.8 % electricity of 438,891 Btu per tonne"}
+  potatoes:
+    id: potatoes
+    label: potatoes
+    faostat: Potatoes
+    fubc: Roots/tubers
+    fubc_note: "the survey reports `roots/tubers` and not potatoes alone: its rate is ASSUMED for potatoes, nearly all of them in the temperate countries (in China sweet potatoes are included)"
+    residue: {faostat: Potatoes}
+    countries: [CN, US, DE, FR, NL]
+    diesel:
+      default: {gj_per_ha: 7.33, ref: paris-2022, note: "EU average on-farm diesel of potatoes (Table A1); outside the EU ASSUMED the same per hectare"}
+  sugar-beet:
+    id: sugar-beet
+    label: sugar beet
+    faostat: Sugar beet
+    fubc: Sugar beet
+    residue: {proxy: potatoes, factor: 1.136364, note: "ASSUMED as potatoes, the root-crop class, scaled by dry matter 0.25 / 0.22 (FAOSTAT does not estimate beet residues)"}
+    countries: [RU, FR, US, DE, PL]
+    diesel:
+      default: {gj_per_ha: 7.25, ref: paris-2022, note: "EU average on-farm diesel of sugar beet (Table A1); outside the EU ASSUMED the same per hectare"}
+  sugar-cane:
+    id: sugar-cane
+    label: sugar cane
+    faostat: Sugar cane
+    fubc: Sugar cane
+    residue: {kg_n_per_kg: 0.00056, ref: own, note: "ASSUMED 0.14 kg of dry trash per kg of cane at 0.4 % N, all left on the field"}
+    countries: [BR, IN, CN, TH]
+    diesel:
+      default: {l_per_t: 4.12, ref: pereira-2025, note: "Brazil's average (Table 3), a biodiesel blend counted as mineral diesel; outside Brazil ASSUMED the same per tonne, high where cane is cut by hand"}
+    electricity:
+      IN: {blue_water_m3_per_t: 57, kwh_per_m3: 0.81}
+    lime:
+      BR: {kg_per_t: 11.85, ref: pereira-2025, note: "Brazil's average limestone (Table 3), counted as calcitic"}
+
+irrigation:
+  blue_water: "global average blue water footprint of the crop (Mekonnen and Hoekstra 2011, Table 3), ASSUMED for the country"
+  india: "187 billion kWh per year of agricultural pumping (Singh et al. 2023) over 231.4 billion m3 per year of blue water of India's crops (Mekonnen and Hoekstra 2011, Table 6) = 0.81 kWh per m3 consumed, application losses included"
+  other: "ASSUMED 0.4 kWh per m3 consumed, half of India's, because more of the water is lifted from rivers and canals; no open national figure was read"
