@@ -281,7 +281,8 @@ markets:
 
 # Consumption mixes (#1753): what a country uses, its production less exports plus imports, from
 # Eurostat Comext and PRODCOM, 2024. The production mixes above are unchanged. Method, HS code
-# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes. No input
+# links to a consumption mix by default (ADR 0074).
   - product: polyvinyl-chloride
     region: FR
     layer: consumption-mix
@@ -680,16 +681,20 @@ markets:
       chloride, not mixed with other substances), reporter BG, year 2024, net mass; production from
       Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
       copyright notice authorises reuse, commercial too, with the source acknowledged. Bulgaria,
-      2024, by mass: no production (PRODCOM total production not applicable, sold production 0),
-      exports 0.16 kt, imports 29.16 kt; all supply is imported, and the exports are re-exports.
+      2024, by mass: production ASSUMED 0 (below), exports 0.16 kt, imports 29.16 kt; all supply is
+      imported, and the exports are re-exports. ASSUMED zero production: PRODCOM states no total
+      production for 2024 (flag '-', which its metadata does not define); its sold production is 0
+      (DS-059358), and actual production was 0 in every year from 2002 to 2020 (DS-059359). Own use
+      in 2024 is not excluded.
     suppliers:
       - market: RER
         share:
           value: 0.648522
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 18.91 kt (ES 7.72, HU 3.83, BE 2.63, DE
-            1.47, PL 0.85, FR 0.45, others 1.96) divided by imports 29.16 kt.
+            1.47, PL 0.85, FR 0.45, others 1.96) divided by imports 29.16 kt. ASSUMED: the country
+            makes none itself (trade_source), so its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -708,10 +713,11 @@ markets:
       - market: GLO
         share:
           value: 0.218580
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 6.37 kt (US 5.23, EG 1.05, others 0.09)
-            divided by imports 29.16 kt.
+            divided by imports 29.16 kt. ASSUMED: the country makes none itself (trade_source), so
+            its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -740,10 +746,11 @@ markets:
       - market: RAS
         share:
           value: 0.132898
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 3.87 kt (TR 2.48, KR 1.02, TH 0.37)
-            divided by imports 29.16 kt.
+            divided by imports 29.16 kt. ASSUMED: the country makes none itself (trade_source), so
+            its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
           accessed: "2026-12-31"

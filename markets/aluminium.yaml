@@ -404,7 +404,8 @@ markets:
 
 # Consumption mixes (#1753): what a country uses, its production less exports plus imports, from
 # Eurostat Comext and PRODCOM, 2024. The production mixes above are unchanged. Method, HS code
-# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes. No input
+# links to a consumption mix by default (ADR 0074).
   - product: aluminium
     region: AT
     layer: consumption-mix
@@ -560,17 +561,21 @@ markets:
       Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
       aluminium, not alloyed), reporter BE, year 2024, net mass; production from Eurostat PRODCOM,
       Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
-      authorises reuse, commercial too, with the source acknowledged. Belgium, 2024, by mass: no
-      production (PRODCOM total production not applicable, sold production 0), exports 4.82 kt,
-      imports 100.89 kt; all supply is imported, and the exports are re-exports.
+      authorises reuse, commercial too, with the source acknowledged. Belgium, 2024, by mass:
+      production ASSUMED 0 (below), exports 4.82 kt, imports 100.89 kt; all supply is imported, and
+      the exports are re-exports. ASSUMED zero production: PRODCOM states no total production for
+      2024 (flag '-', which its metadata does not define); its sold production is 0 (DS-059358), and
+      actual production was 0 in every year from 2004 to 2020 (DS-059359). Own use in 2024 is not
+      excluded.
     suppliers:
       - market: RER
         share:
           value: 0.780350
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 78.73 kt (NL 63.34, FR 12.27, others 3.12)
-            divided by imports 100.89 kt.
+            divided by imports 100.89 kt. ASSUMED: the country makes none itself (trade_source), so
+            its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -589,10 +594,11 @@ markets:
       - market: RAS
         share:
           value: 0.216266
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 21.82 kt (MY 21.49, others 0.33) divided
-            by imports 100.89 kt.
+            by imports 100.89 kt. ASSUMED: the country makes none itself (trade_source), so its
+            imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -621,10 +627,11 @@ markets:
       - market: GLO
         share:
           value: 0.003384
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 0.34 kt (ZA 0.34) divided by imports
-            100.89 kt.
+            100.89 kt. ASSUMED: the country makes none itself (trade_source), so its imports are its
+            whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -852,17 +859,21 @@ markets:
       Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
       aluminium, not alloyed), reporter HR, year 2024, net mass; production from Eurostat PRODCOM,
       Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
-      authorises reuse, commercial too, with the source acknowledged. Croatia, 2024, by mass: no
-      production (PRODCOM total production not applicable, sold production 0), exports 1.05 kt,
-      imports 29.44 kt; all supply is imported, and the exports are re-exports.
+      authorises reuse, commercial too, with the source acknowledged. Croatia, 2024, by mass:
+      production ASSUMED 0 (below), exports 1.05 kt, imports 29.44 kt; all supply is imported, and
+      the exports are re-exports. ASSUMED zero production: PRODCOM states no total production for
+      2024 (flag '-', which its metadata does not define); its sold production is 0 (DS-059358), and
+      actual production was 0 in every year from 2012 to 2020 (DS-059359). Own use in 2024 is not
+      excluded.
     suppliers:
       - market: RER
         share:
           value: 0.804462
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 23.68 kt (BA 5.98, FR 4.46, DE 3.70, GR
-            3.13, NL 2.55, IT 1.78, others 2.07) divided by imports 29.44 kt.
+            3.13, NL 2.55, IT 1.78, others 2.07) divided by imports 29.44 kt. ASSUMED: the country
+            makes none itself (trade_source), so its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -881,10 +892,11 @@ markets:
       - market: RAS
         share:
           value: 0.153660
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 4.52 kt (IN 2.67, KZ 1.86) divided by
-            imports 29.44 kt.
+            imports 29.44 kt. ASSUMED: the country makes none itself (trade_source), so its imports
+            are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -913,10 +925,11 @@ markets:
       - market: RME
         share:
           value: 0.041878
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 1.23 kt (AE 1.23) divided by imports 29.44
-            kt.
+            kt. ASSUMED: the country makes none itself (trade_source), so its imports are its whole
+            supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
           accessed: "2026-12-31"

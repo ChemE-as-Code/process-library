@@ -199,11 +199,11 @@ the domestic share is 0 and the excess is a re-export of imports.
   product. Where one HS code covers several registry grades (for example oxygen and nitrogen
   without telling liquid from gas), the market says how the code is split or that it is not
   used.
-- **When a consumption mix becomes the default.** A region has one market that consumers link
-  to ([Markets](markets.md), Layers). A consumption mix replaces the production mix as the
-  default only when its trade data meet a minimum quality ([Markets](markets.md), When a
-  consumption mix is the default: a proposal, not yet decided); until then the production mix
-  states `consumption: {equals_production, reason}`.
+- **When a consumption mix becomes the default.** Not yet: inputs link by default to production
+  mixes only ([ADR 0074](adr/0074-a-consumption-mix-is-never-a-default-link.md)), and a consumption
+  mix is chosen by its code. [Markets](markets.md), When a consumption mix is the default, proposes
+  the minimum data quality for changing that; until then the production mix states
+  `consumption: {equals_production, reason}`.
 
 ## 7. Regional supply chains
 

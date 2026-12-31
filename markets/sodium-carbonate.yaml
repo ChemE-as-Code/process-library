@@ -246,7 +246,8 @@ markets:
 
 # Consumption mixes (#1753): what a country uses, its production less exports plus imports, from
 # Eurostat Comext and PRODCOM, 2024. The production mixes above are unchanged. Method, HS code
-# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes. No input
+# links to a consumption mix by default (ADR 0074).
   - product: sodium-carbonate
     region: FR
     layer: consumption-mix
@@ -455,17 +456,21 @@ markets:
       Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
       carbonate), reporter PT, year 2024, net mass; production from Eurostat PRODCOM, Total
       production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
-      reuse, commercial too, with the source acknowledged. Portugal, 2024, by mass: no production
-      (PRODCOM total production not applicable, sold production 0), exports 13.58 kt, imports 217.91
-      kt; all supply is imported, and the exports are re-exports.
+      reuse, commercial too, with the source acknowledged. Portugal, 2024, by mass: production
+      ASSUMED 0 (below), exports 13.58 kt, imports 217.91 kt; all supply is imported, and the
+      exports are re-exports. ASSUMED zero production: PRODCOM states no total production for 2024
+      (flag '-', which its metadata does not define); its sold production is 0 (DS-059358), and
+      actual production was 0 in every year from 2015 to 2020, and confidential before (DS-059359).
+      Own use in 2024 is not excluded.
     suppliers:
       - market: GLO
         share:
           value: 0.870900
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 189.77 kt (TR 176.04, ES 8.74, others
-            4.99) divided by imports 217.91 kt.
+            4.99) divided by imports 217.91 kt. ASSUMED: the country makes none itself
+            (trade_source), so its imports are its whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=PT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter PT, product 283620, flow import, 2024, by partner"
           accessed: "2026-12-31"
@@ -494,10 +499,11 @@ markets:
       - market: US
         share:
           value: 0.129100
-          status: calculated
+          status: assumed
           source: >-
             Eurostat Comext, 2024. Calculated: imports of 28.13 kt (US 28.13) divided by imports
-            217.91 kt.
+            217.91 kt. ASSUMED: the country makes none itself (trade_source), so its imports are its
+            whole supply.
           url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=PT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
           locator: "DS-045409, reporter PT, product 283620, flow import, 2024, by partner"
           accessed: "2026-12-31"

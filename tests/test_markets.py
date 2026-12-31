@@ -298,6 +298,10 @@ def test_choose_walks_the_region_hierarchy_then_rer() -> None:
     assert mk.choose(found, "hydrogen", None, "DE")[0].region == "DE"
     assert mk.choose(found, "hydrogen", None, "FR")[0].region == "RER"  # its region, before the world
     assert mk.choose(found, "hydrogen", None, "JP")[0].region == "GLO"  # JP -> RAS -> GLO
+    # ADR 0074: a consumption mix is no candidate, at its own region or as the only market
+    mix = market("FR", "consumption-mix")
+    assert mk.choose([*found, mix], "hydrogen", None, "FR") == mk.choose(found, "hydrogen", None, "FR")
+    assert mk.choose([mix], "hydrogen", None, "FR") == (None, [])
     assert mk.choose(found[:2], "hydrogen", None, "JP")[0].region == "RER"  # the last fallback, outside the hierarchy
     assert mk.choose([market("DE"), market("NL")], "hydrogen", None, "FR")[0] is None  # several, none fits: the caller warns
     assert mk.choose(found[:2], "hydrogen", None, "FR")[0].region == "RER"

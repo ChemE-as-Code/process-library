@@ -24,7 +24,9 @@ mix layers that Carbon Minds describes in its published cm.chemicals methodology
 | **consumption mix** | production plus imports minus exports, with transport for the imports | `layer: consumption-mix`; code `market:<product>:<region>`. Its suppliers are domestic plants and the markets of other regions (`market: <region>`), with shares from trade data (`trade_source`) |
 | **integrated site** | a plant on an integrated site takes from the site's own plants first, and the rest from the national consumption mix | documented below; built once a second process exists |
 
-A region has one market that consumers link to: a production mix or a consumption mix.
+A region has one market of a product: a production mix or a consumption mix. Inputs link by default
+to production mixes only; a consumption mix, like a technology market, is chosen explicitly
+([ADR 0074](adr/0074-a-consumption-mix-is-never-a-default-link.md)).
 Trade data is packaged only if its licence allows redistribution under CC BY 4.0: Eurostat Comext
 does, UN Comtrade does not, CEPII BACI is open ([Consumption mixes](#consumption-mixes)). Without
 such data a production mix takes consumption as equal to production and says why.
@@ -149,16 +151,19 @@ Each is `market:<product>:<country>`, in the product's file beside its productio
 | product | HS 2022 | PRODCOM | countries | domestic supply |
 |---|---|---|---|---|
 | ammonia | 2814.10 | 20151075 (counted as nitrogen) | FR, ES, PL, SK, RO | 40 to 99.9 %, on ammonia-1 |
-| polyvinyl chloride | 3904.10 | 20163010 | FR, HU, RO, AT, BG | 65 %, 67 % and 11 % on pvc-1; none in AT and BG |
-| aluminium | 7601.10 | 24421130 | AT, BE, SI, HR, SK | none |
-| methanol | 2905.11 | 20142210 | ES, PT, RO, BG, SK | none (Spain exports more than its 1 kt) |
-| soda ash | 2836.20 | 20134310 | FR, ES, PT, AT, SE | 63 % and 41 % on soda-ash-1; none in PT, AT and SE |
+| polyvinyl chloride | 3904.10 | 20163010 | FR, HU, RO, AT, BG | 65 %, 67 % and 11 % on pvc-1; none in AT and BG (ASSUMED in BG) |
+| aluminium | 7601.10 | 24421130 | AT, BE, SI, HR, SK | none (ASSUMED in BE and HR) |
+| methanol | 2905.11 | 20142210 | ES, PT, RO, BG, SK | none (ASSUMED in PT and BG; Spain exports more than its 1 kt) |
+| soda ash | 2836.20 | 20134310 | FR, ES, PT, AT, SE | 63 % and 41 % on soda-ash-1; none in PT (ASSUMED), AT and SE |
 
 **Shares.** With production *P*, exports *X* and imports *M* by mass, the domestic supply is
 `D = P - X`, its share `D / (D + M)`, and an origin's share `M_i / (D + M)`. Where the exports exceed
 the production, the excess is a re-export of imports: `D = 0`, and every origin gives up the same
 fraction. *P* is PRODCOM's **total** production, which counts what a producer uses itself (most
 ammonia), not only what it sells.
+For six mixes PRODCOM gives no total production for 2024, only the flag `-`, which its metadata does
+not define. There *P* is **ASSUMED** to be 0: the sold production is 0, and the last totals
+PRODCOM states, up to 2020, are 0 (Bulgaria's methanol up to 2019; its 2020 total is confidential). Own use in 2024 is not excluded.
 
 **Suppliers.** The domestic share links to the Atlas plant of the product, on the ASSUMED route
 stated in its source. An origin links to the **production mix** of its country, else of the first
@@ -222,13 +227,12 @@ domestic plants. An import from the European ammonia market carries the same 100
 
 ### When a consumption mix is the default
 
-**Proposal, for the maintainers' decision; no production mix is replaced yet.** A region has one
-market, so today a consumption mix is added only where the region had none. The world, Europe and
-every country with a production mix keep it. A consumer in one of the countries above did fall
-back to Europe's or the world's market; `install(location="FR")` now finds France's mix. No Atlas
-dataset is located in one of these countries, so the build's default links do not change.
+**Today: never** ([ADR 0074](adr/0074-a-consumption-mix-is-never-a-default-link.md)). Adding a
+consumption mix changes no link: a consumer in France, and `install(location="FR")`, still take
+Europe's ammonia market. The mixes are exported beside the others and are linked by their code
+(`market:ammonia:FR`) by whoever wants them.
 
-A consumption mix may replace a region's production mix when all of these hold:
+**Proposal, for the maintainers' decision.** A consumption mix may replace a region's production mix when all of these hold:
 
 1. **Terms**: the trade and the production data may be republished under CC BY 4.0.
 2. **Same year**: production, exports and imports are of one year, at most five years old.
@@ -241,7 +245,10 @@ A consumption mix may replace a region's production mix when all of these hold:
    per region leaves the production mix no code of its own), so it needs a decision and an ADR first.
 7. **It matters**: imports are at least 5 % of the supply; below that the production mix stands.
 
-The mixes above meet 1 to 5. Poland's, Slovakia's and Romania's ammonia would fail 7.
+Nineteen of the 25 mixes above meet 1 to 5. Six **fail 3**, because their zero production is ASSUMED:
+polyvinyl chloride in BG, aluminium in BE and HR, methanol in PT and BG, and soda ash in PT (see
+Shares). Their import shares are marked assumed too. Poland's, Slovakia's and Romania's ammonia
+fail 7.
 
 **Known limits.** Inside the EU, Comext names the country that sent the goods, not the one that
 made them: the Netherlands send Austria 162 kt of unalloyed aluminium, mostly goods in transit, which
@@ -268,7 +275,7 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    unit. A producer of the grade the input names comes first. **A producer of another grade is
    refused**: LIN never stands in for pipeline GAN. A refusal is recorded in `atlas_links`, and
    the input keeps its background link.
-2. **The market** of the input's grade (or of the first candidate's grade when the input names
+2. **The market** (a production mix, ADR 0074) of the input's grade (or of the first candidate's grade when the input names
    only the substance) is the default target: the market of the consumer's region, else of its
    regions up the hierarchy (`lci/regions.yaml`: `FR -> EU -> RER -> GLO`, `JP -> RAS -> GLO`),
    else `RER`, else the only one (`markets.choose`), unless that one holds another country's
