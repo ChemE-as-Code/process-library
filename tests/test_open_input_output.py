@@ -45,6 +45,7 @@ def test_committed_output_is_current() -> None:
 def test_check_fails_when_stale(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (tmp_path / oi.CROSSWALK).parent.mkdir(parents=True)
     shutil.copy(ROOT / oi.CROSSWALK, tmp_path / oi.CROSSWALK)
+    shutil.copy(ROOT / oi.open_categories.FACTORS, tmp_path / oi.open_categories.FACTORS)
     (tmp_path / oi.OUTPUT).write_text("stale\n", encoding="utf-8")
     assert oi.main(["--library", str(tmp_path), "--check"]) == 1
     assert "stale" in capsys.readouterr().err

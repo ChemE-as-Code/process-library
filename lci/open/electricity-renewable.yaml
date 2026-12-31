@@ -4,10 +4,12 @@
 # gives wind in the generated grid mixes (scripts/open_electricity.py), so a kWh of wind weighs the
 # same in a grid mix and here.
 #
-# Climate change only (screening): the IPCC AR5 WGIII Annex III life cycle median per kWh generated
+# Climate change (screening): the IPCC AR5 WGIII Annex III life cycle median per kWh generated
 # carried as fossil CO2, as the grid mixes carry their renewable shares. No grid loss (delivered at
-# the plant's high-voltage connection, ASSUMED) and no storage or firming; every other impact
-# category is zero here, which is not a result for them.
+# the plant's high-voltage connection, ASSUMED) and no storage or firming; no other
+# category than those of #1813 is counted.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: electricity-wind-onshore
@@ -22,6 +24,12 @@ activities:
           IPCC AR5 WGIII Annex III, Table A.III.2: wind onshore, life cycle emissions, median 11 g CO2eq
           per kWh (range 7.0 to 56; offshore median 12), the same single value as electricity-factors.yaml's
           `wind`. A CO2-equivalent carried as fossil CO2: right for climate change (GWP100) only.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 57c71b25-4663-4fad-9167-7ce5be3e8268, name: "Energy, kinetic (in wind), converted", categories: [natural resource, in air], unit: megajoule}
+      amount: 3.6
+      source: "Energy: 3.6 MJ net. wind 1.0000 of the generation, 3.6 MJ / 1 (the electricity itself)."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -29,12 +37,21 @@ activities:
           licence: cited-facts
           terms: "Only the single life cycle median of onshore wind is used, with its table cited; no table is copied (as in electricity-factors.yaml; IPCC's reuse terms were not readable automatically, #1758)."
           url: "https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water and particulate flows)"
+          licence: own-work
+          terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+        # <<< scripts/open_categories.py
       reference_year: 2014
       geography: "Global: the median of the life cycle studies the IPCC collected, used for every site"
       notes: >-
         Climate change only, one CO2e figure carried as fossil CO2. The median spans turbine sizes, wind
         regimes and manufacturing locations; a site's capacity factor moves it within the 7-56 g range.
         Replace by a turbine inventory with elementary flows when an open one with a clear licence exists.
+        Impact categories beyond climate change. Energy resources carried here, the energy generated from;
+        that of building plants and supplying fuel not modelled. Water not modelled, wind turbines use none.
+        Particulate matter and precursors not modelled, no combustion at the plant; construction and fuel
+        supply left out (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Onshore wind electricity per kWh generated, at the turbine's grid connection, life cycle (turbine
       manufacture, erection, operation and end of life as the studies behind the IPCC median count them),

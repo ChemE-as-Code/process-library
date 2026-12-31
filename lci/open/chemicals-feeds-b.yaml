@@ -6,6 +6,8 @@
 # text. Co-product credits are never taken (cut-off); a co-product that shares a reaction with the
 # product is named in the notes. Infrastructure, transport, losses beyond those stated and the water and
 # air of the reactions are not counted unless a row says so.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: activated-carbon-coal-steam-activation
@@ -37,7 +39,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; generic coal-based carbon, a screening estimate
-    notes: 'Carbon balance per kg product: ASSUMED coal 0.75 kg C per kg and product 0.90 kg C per kg: coal 2.2222 x 0.75 = 1.6667 kg C in = 0.9 kg C in the carbon + 0.7667 kg C emitted (2.8091 kg CO2). The rest of the coal (hydrogen, oxygen, sulfur, nitrogen, moisture, ash about 0.2 kg) leaves as ash and combustion gases and is not counted. A wood- or coconut-based carbon (biogenic carbon, other yields) would differ.'
+    notes: 'Carbon balance per kg product: ASSUMED coal 0.75 kg C per kg and product 0.90 kg C per kg: coal 2.2222 x 0.75 = 1.6667 kg C in = 0.9 kg C in the carbon + 0.7667 kg C emitted (2.8091 kg CO2). The rest of the coal (hydrogen, oxygen, sulfur, nitrogen, moisture, ash about 0.2 kg) leaves as ash and combustion gases and is not counted. A wood- or coconut-based carbon (biogenic carbon, other yields) would differ. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Activated carbon, granular or powdered, per kg, from hard coal by carbonisation and steam activation. Counted: the coal''s supply chain, ASSUMED electricity, and the fossil CO2 of the coal carbon that does not stay in the product (volatiles and char burn-off, burnt for the kiln heat). Not counted: the steam''s water, ash and spent-gas pollutants, reagent washes, infrastructure, transport, losses.'
 - id: carbon-dioxide-ammonia-plant-byproduct-gas
   name: carbon dioxide, gaseous, by-product CO2 of ammonia synthesis-gas CO2 removal, cut-off (open Tier-0 estimate)
@@ -56,7 +58,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; the by-product CO2 of an ammonia plant, a screening estimate
-    notes: 'Mass balance per kg: 1 kg of CO2 taken from the vent stream of an ammonia plant (about 98 wt-% CO2 in processes/ammonia-1) = 1 kg delivered, no loss ASSUMED; the 2 wt-% of other gases are not counted. The CO2 stays fossil: it is released, here or at the plant, either way, and no credit is taken for avoiding the vent. A merchant CO2 from a dedicated capture plant is NOT this (see carbon-dioxide-liquid-capture-liquefaction).'
+    notes: 'Mass balance per kg: 1 kg of CO2 taken from the vent stream of an ammonia plant (about 98 wt-% CO2 in processes/ammonia-1) = 1 kg delivered, no loss ASSUMED; the 2 wt-% of other gases are not counted. The CO2 stays fossil: it is released, here or at the plant, either way, and no credit is taken for avoiding the vent. A merchant CO2 from a dedicated capture plant is NOT this (see carbon-dioxide-liquid-capture-liquefaction). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Gaseous CO2 taken from the CO2 removal of an ammonia plant (urea, NPK and capture plants take it). In the cut-off model the by-product CO2 of the ammonia plant leaves it burden-free (the plant''s vent of the CO2 is counted in the ammonia plant, processes/ammonia-1 product:CO2V, as it is vented in any case), so only an ASSUMED transfer electricity is counted. Not counted: drying, compression to the consumer''s pressure beyond the blower, pipelines, losses, infrastructure.'
 - id: phosphate-rock-p2o5-beneficiated
   name: phosphate rock, beneficiated, dry, counted as P2O5, per kg of P2O5 (open Tier-0 estimate)
@@ -79,15 +81,48 @@ activities:
       unit: kilogram
     amount: 0.04754
     source: 'Combustion of the diesel: 0.015 kg x ASSUMED 0.865 kg C per kg x 44.009 / 12.011 = 0.04754 kg CO2 per kg of P2O5, fossil.'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 3.156e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.015 kg of fuel (input diesel 0.015)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 3.0e-07
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.015 kg of fuel (input diesel 0.015)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.000489435
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.015 kg of fuel (input diesel 0.015)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 1.2e-07
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.015 kg of fuel (input diesel 0.015)."
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 1.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 3 kg (3 kg of rock per kg of P2O5, as the activity's diesel)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 0.000135
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 3 kg (3 kg of rock per kg of P2O5, as the activity's diesel)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 0.000156
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 3 kg (3 kg of rock per kg of P2O5, as the activity's diesel)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
     - citation: 'Library estimate: ASSUMED electricity and diesel of phosphate mining and beneficiation'
       licence: own-work
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: global; a sedimentary phosphate mine, a screening estimate
-    notes: 'Basis per kg of P2O5: the rock of processes/phosphoric-acid-1 and npk-fertilizers-1 (79.11 wt-% fluorapatite Ca5(PO4)3F, M 504.298) holds 0.79110 x 1.5 x 141.945 / 504.298 = 0.33400 kg P2O5 per kg of rock. The proxy phosphate-rock of lci/mappings.yaml multiplies this activity by 0.334 to count the rock as it is. Low: the drying fuel and the reagents of flotation are not counted.'
+    notes: 'Basis per kg of P2O5: the rock of processes/phosphoric-acid-1 and npk-fertilizers-1 (79.11 wt-% fluorapatite Ca5(PO4)3F, M 504.298) holds 0.79110 x 1.5 x 141.945 / 504.298 = 0.33400 kg P2O5 per kg of rock. The proxy phosphate-rock of lci/mappings.yaml multiplies this activity by 0.334 to count the rock as it is. Low: the drying fuel and the reagents of flotation are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Beneficiated, dried phosphate rock counted by its P2O5 content, per kg of P2O5. Counted: ASSUMED electricity and diesel of mining and beneficiation. The rock itself is a resource without a burden in the cut-off model. Not counted: the drying fuel, the tailings and slimes, the water, infrastructure, transport, losses.'
 - id: phosphorus-white-electric-furnace
   name: phosphorus, white (P4), by the electrothermal reduction of phosphate rock with coke (open Tier-0 estimate)
@@ -121,7 +156,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic electric phosphorus furnace, a screening estimate
-    notes: 'Phosphorus balance per kg P4: 7.4569 kg rock x 0.14577 = 1.0870 kg P in = 1 kg P4 + 0.0870 kg P to slag (recovery 0.92). Carbon balance: 0.96944 kg C in = 2.2608 kg CO out (10 x 28.010 / 123.896), burnt in the furnace-gas system to 3.5521 kg CO2 (2.2608 x 44.009 / 28.010), fossil. Slag, fluorine and silica are not counted.'
+    notes: 'Phosphorus balance per kg P4: 7.4569 kg rock x 0.14577 = 1.0870 kg P in = 1 kg P4 + 0.0870 kg P to slag (recovery 0.92). Carbon balance: 0.96944 kg C in = 2.2608 kg CO out (10 x 28.010 / 123.896), burnt in the furnace-gas system to 3.5521 kg CO2 (2.2608 x 44.009 / 28.010), fossil. Slag, fluorine and silica are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'White phosphorus (P4), per kg of P, by the submerged-arc furnace reduction of phosphate rock with coke and silica. Counted: rock, coke carbon, an ASSUMED furnace electricity, and the fossil CO2 of the furnace gas (CO burnt). ASSUMED for red phosphorus too: its conversion from white phosphorus by heating takes little energy and is not counted. Not counted: silica flux, electrodes, slag (calcium silicate, about 11 kg per kg P4) and ferrophosphorus handling, the fluorine, scrubbers, infrastructure, losses, transport.'
 - id: phosphorus-trichloride-from-phosphorus-chlorine
   name: phosphorus trichloride, PCl3, from white phosphorus and chlorine (open Tier-0 estimate)
@@ -154,7 +189,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic PCl3 plant, a screening estimate
-    notes: 'Mass balance per kg PCl3: P 0.22554 + Cl2 0.77446 = 1.00000 = PCl3 1. Closes. The chlorine''s allocation share of chlor-alkali-1 is the dataset''s own.'
+    notes: 'Mass balance per kg PCl3: P 0.22554 + Cl2 0.77446 = 1.00000 = PCl3 1. Closes. The chlorine''s allocation share of chlor-alkali-1 is the dataset''s own. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Phosphorus trichloride per kg, by burning white phosphorus in chlorine in a liquid PCl3 heel and distilling the product. Counted: phosphorus (white P4 of the electric furnace estimate), chlorine of chlor-alkali-1, ASSUMED electricity and steam heat. Not counted: PCl5 and POCl3 by-products, the chlorine slip, scrubbing, the heat of reaction (cooled and not recovered), infrastructure, losses, transport.'
 - id: triphenylphosphine-from-pcl3-chlorobenzene-sodium
   name: triphenylphosphine, PPh3, from phosphorus trichloride, chlorobenzene and sodium (open Tier-0 estimate)
@@ -193,7 +228,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic PPh3 plant, a screening estimate
-    notes: 'Mass balance per kg PPh3: PCl3 0.52359 + chlorobenzene 1.28741 + Na 0.52590 = 2.33690 in = PPh3 1 + NaCl 1.33690 out. Chlorobenzene: benzene 0.89344 + Cl2 0.81100 = 1.70444 = 1.28741 + HCl 0.41703. Sodium: NaCl 1.33690 = Na 0.52590 + Cl2 0.81100. All closes; the co-products HCl, Cl2 and NaCl carry no credit.'
+    notes: 'Mass balance per kg PPh3: PCl3 0.52359 + chlorobenzene 1.28741 + Na 0.52590 = 2.33690 in = PPh3 1 + NaCl 1.33690 out. Chlorobenzene: benzene 0.89344 + Cl2 0.81100 = 1.70444 = 1.28741 + HCl 0.41703. Sodium: NaCl 1.33690 = Na 0.52590 + Cl2 0.81100. All closes; the co-products HCl, Cl2 and NaCl carry no credit. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Triphenylphosphine per kg by the sodium (Wurtz-Fittig) route from chlorobenzene and phosphorus trichloride. Counted: PCl3, benzene and chlorine for the chlorobenzene, sodium chloride and ASSUMED electricity for the sodium, ASSUMED steam heat. Not counted: the solvent and its losses, the chlorine and hydrogen chloride co-products (no credit), the salt (NaCl) waste, infrastructure, losses, transport.'
 - id: sodium-methoxide-sodium-hydroxide-methanol
   name: sodium methoxide, NaOMe 100 %, from sodium hydroxide and methanol by reactive distillation (open Tier-0 estimate)
@@ -226,7 +261,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic sodium methoxide plant, a screening estimate
-    notes: 'Mass balance per kg NaOMe: NaOH 0.74036 + methanol 0.59311 = 1.33347 in = NaOMe 1 + water 0.33346 out (to the methanol column''s bottom). Closes to rounding.'
+    notes: 'Mass balance per kg NaOMe: NaOH 0.74036 + methanol 0.59311 = 1.33347 in = NaOMe 1 + water 0.33346 out (to the methanol column''s bottom). Closes to rounding. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Sodium methoxide counted as NaOMe 100 %, per kg, from caustic soda and methanol. Counted: NaOH (100 % basis, the library''s chlor-alkali-1), methanol (methanol-1), ASSUMED electricity and steam heat. Not counted: the methanol recycle losses, the nitrogen blanket, infrastructure, transport.'
 - id: oxalic-acid-sodium-formate-route
   name: oxalic acid, anhydrous, from carbon monoxide and caustic soda via sodium formate and oxalate (open Tier-0 estimate)
@@ -257,7 +292,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; the classical formate route, a screening estimate (the oxidation of carbohydrates or of ethylene glycol is not modelled)
-    notes: 'Mass balance per kg: CO 0.62221 + NaOH 0.88849 + H2SO4 1.08928 = 2.60 in = H2C2O4 1 + Na2SO4 1.57758 + H2 0.02239 = 2.59997 out. Closes to rounding.'
+    notes: 'Mass balance per kg: CO 0.62221 + NaOH 0.88849 + H2SO4 1.08928 = 2.60 in = H2C2O4 1 + Na2SO4 1.57758 + H2 0.02239 = 2.59997 out. Closes to rounding. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Anhydrous oxalic acid per kg by the sodium formate route. Counted: carbon monoxide, caustic soda, sulfuric acid, ASSUMED electricity and steam heat. The sodium sulfate (1.57758 kg) and the hydrogen (0.02239 kg) are co-products without credit (cut-off). Not counted: the dihydrate''s water, recrystallisation, infrastructure, losses, transport.'
 - id: corn-steep-liquor-concentrated-steepwater
   name: corn steep liquor, 50 wt-% water, by evaporation of steepwater from corn wet milling, cut-off (open Tier-0 estimate)
@@ -279,7 +314,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; maize wet milling, a screening estimate
-    notes: 'Mass balance per kg: 5 kg steepwater (10 wt-% solids, ASSUMED) = 1 kg corn steep liquor (50 wt-% solids) + 4 kg of water evaporated. The steepwater itself is not an input row (a burden-free by-product).'
+    notes: 'Mass balance per kg: 5 kg steepwater (10 wt-% solids, ASSUMED) = 1 kg corn steep liquor (50 wt-% solids) + 4 kg of water evaporated. The steepwater itself is not an input row (a burden-free by-product). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Corn steep liquor per kg, the concentrated steepwater of corn wet milling. Corn wet milling is a starch plant; the steepwater is its by-product, taken burden-free in the cut-off model, so only the concentration is counted: ASSUMED steam heat and electricity. Not counted: the steeping chemicals (sulfur dioxide), the corn, storage, transport, losses, infrastructure. A study that gives the steepwater an economic value would add a share of the maize''s burden.'
 - id: n-hexane-from-btx-raffinate
   name: n-hexane, solvent grade, by the fractionation of the raffinate of aromatics extraction (open Tier-0 estimate)
@@ -306,7 +341,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a refinery-type solvent cut, a screening estimate
-    notes: 'Mass balance per kg: raffinate 1.0 kg of the cut and its allocated mass share in, hexane 1 kg out; the other cuts of the raffinate leave with their own mass share of the burden, so the balance closes by the allocation (no credit).'
+    notes: 'Mass balance per kg: raffinate 1.0 kg of the cut and its allocated mass share in, hexane 1 kg out; the other cuts of the raffinate leave with their own mass share of the burden, so the balance closes by the allocation (no credit). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'n-Hexane, solvent grade, per kg, as a cut of the paraffinic raffinate of the library''s aromatics extraction (btx-1). Counted: the raffinate (mass share) and ASSUMED fractionation energy. Not counted: the hydrotreating and the isomer separation that a high-purity n-hexane needs (the cut is mostly hexane isomers, ASSUMED to stand for n-hexane), the other cuts and their credit, infrastructure, losses, transport. A lower bound.'
 - id: carbon-monoxide-natural-gas-steam-reforming
   name: carbon monoxide, CO, from natural gas by steam reforming and cold-box separation (open Tier-0 estimate)
@@ -334,7 +369,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic SMR with a CO cold box, a screening estimate (a partial-oxidation or coal-based syngas CO would differ)
-    notes: 'Mass balance per kg CO: CH4 0.57276 + H2O 0.64316 = 1.21592 in = CO 1 + H2 0.21592 out (the H2 has no credit). Closes. The ''ideal'' stoichiometry has no CO2: all the carbon is taken as CO, the real plant''s CO2 (shift) is not counted.'
+    notes: 'Mass balance per kg CO: CH4 0.57276 + H2O 0.64316 = 1.21592 in = CO 1 + H2 0.21592 out (the H2 has no credit). Closes. The ''ideal'' stoichiometry has no CO2: all the carbon is taken as CO, the real plant''s CO2 (shift) is not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Carbon monoxide per kg, from natural gas by steam methane reforming followed by CO2 removal and a cold-box separation. Counted: methane, water, fired reforming heat (shared by mass with the hydrogen), electricity (shared by mass). The hydrogen co-product (0.21592 kg) carries no credit; the methane and water are charged to the CO whole (the carbon). Not counted: the CO2 removed from the syngas beyond the stoichiometry (there is none: all carbon is in the CO), methane slip, the nitrogen wash, infrastructure, losses, transport.'
 - id: n-butanol-propylene-oxo-synthesis
   name: n-butanol, 1-butanol, by the hydroformylation of propylene and hydrogenation of the butyraldehyde (open Tier-0 estimate)
@@ -370,7 +405,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic low-pressure oxo plant, a screening estimate
-    notes: 'Mass balance per kg n-butanol: propylene 0.56772 + CO 0.37789 + H2 0.05440 = 1.00001 = butanol 1 (selectivity 100 % ASSUMED). Closes.'
+    notes: 'Mass balance per kg n-butanol: propylene 0.56772 + CO 0.37789 + H2 0.05440 = 1.00001 = butanol 1 (selectivity 100 % ASSUMED). Closes. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'n-Butanol per kg by the oxo route from propylene, CO and hydrogen. Counted: propylene (ethylene-1 co-product), CO (the reforming estimate), hydrogen (the Atlas production mix), ASSUMED electricity and steam heat. Not counted: the iso-butanol co-product (ASSUMED zero), catalyst losses (rhodium), heavy ends, infrastructure, losses, transport.'
 - id: ethyl-acetate-acetaldehyde-tishchenko
   name: ethyl acetate by the Tishchenko reaction of acetaldehyde (open Tier-0 estimate)
@@ -400,7 +435,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic acetaldehyde-based plant, a screening estimate
-    notes: 'Mass balance per kg ethyl acetate: acetaldehyde 1.0 kg in = ethyl acetate 1 kg out (an isomerisation of two acetaldehyde into one ester: all atoms are retained). Closes.'
+    notes: 'Mass balance per kg ethyl acetate: acetaldehyde 1.0 kg in = ethyl acetate 1 kg out (an isomerisation of two acetaldehyde into one ester: all atoms are retained). Closes. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Ethyl acetate per kg, from acetaldehyde with an aluminium alkoxide catalyst (the Tishchenko route). Counted: acetaldehyde of acetaldehyde-1, ASSUMED electricity and steam heat. Not counted: the catalyst, by-products (acetic acid, butyl acetate), infrastructure, losses, transport. The esterification of ethanol and acetic acid, the other main route, is not modelled.'
 - id: bromomethane-methanol-hydrogen-bromide
   name: bromomethane, methyl bromide, from methanol and hydrogen bromide (open Tier-0 estimate)
@@ -438,7 +473,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic plant, a screening estimate
-    notes: 'Mass balance per kg CH3Br: CH3OH 0.33750 + HBr 0.85225 = 1.18975 in = CH3Br 1 + water 0.18975 out (the water carried in with the acid is a separate stream, not counted). Closes to rounding.'
+    notes: 'Mass balance per kg CH3Br: CH3OH 0.33750 + HBr 0.85225 = 1.18975 in = CH3Br 1 + water 0.18975 out (the water carried in with the acid is a separate stream, not counted). Closes to rounding. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Bromomethane per kg, from methanol and hydrobromic acid. Counted: methanol (methanol-1), the HBr of hydrogen-bromide-1, ASSUMED electricity and steam heat. Not counted: the water of the acid (0.92 kg per kg) and the reaction water leaving as dilute acid, dimethyl ether, losses, infrastructure, transport. Methyl bromide is a controlled ozone-depleting substance; its supply is a screening figure only.'
 - id: magnesium-pidgeon-process
   name: magnesium, by the silicothermic (Pidgeon) reduction of calcined dolomite (open Tier-0 estimate)
@@ -469,15 +504,38 @@ activities:
       unit: kilogram
     amount: 15.8349
     source: 'Calcination of the dolomite: 2 x 44.009 / 24.305 = 3.6214 kg CO2 per kg of Mg; coal combustion: 4.4444 kg x ASSUMED 0.75 kg C per kg x 44.009 / 12.011 = 12.2135 kg; total 15.8349 kg CO2 per kg, fossil.'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.0123839
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.11467 GJ of fuel (input hard-coal 4.4444 x 25.8 MJ net)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 0.00103199
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.11467 GJ of fuel (input hard-coal 4.4444 x 25.8 MJ net)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 0.000802659
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.11467 GJ of fuel (input hard-coal 4.4444 x 25.8 MJ net)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 0.103199
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.11467 GJ of fuel (input hard-coal 4.4444 x 25.8 MJ net)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.0198371
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.11467 GJ of fuel (input hard-coal 4.4444 x 25.8 MJ net)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
     - citation: 'Library estimate: stoichiometry of the Pidgeon reduction with library silicon and an ASSUMED coal heat; calcination CO2 from the dolomite formula'
       licence: own-work
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: global; Chinese-type coal-fired Pidgeon plants dominate production, a screening estimate
-    notes: 'Mass balance per kg Mg: dolomite 7.5869 -> CaO.MgO + CO2 3.6214 kg out (2 x 44.009 / 24.305); 2 Mg from 2 (CaO.MgO) + Si 0.57778 -> Mg 1 + Ca2SiO4 slag (not counted). The metal''s magnesium balance: 1 kg Mg of 7.5869 kg dolomite. CO2 balance: dolomite 3.6214 + coal 4.4444 x 0.75 x 3.66406 = 12.2135 -> 15.8349 kg.'
+    notes: 'Mass balance per kg Mg: dolomite 7.5869 -> CaO.MgO + CO2 3.6214 kg out (2 x 44.009 / 24.305); 2 Mg from 2 (CaO.MgO) + Si 0.57778 -> Mg 1 + Ca2SiO4 slag (not counted). The metal''s magnesium balance: 1 kg Mg of 7.5869 kg dolomite. CO2 balance: dolomite 3.6214 + coal 4.4444 x 0.75 x 3.66406 = 12.2135 -> 15.8349 kg. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the source); the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Magnesium metal per kg by the Pidgeon process. Counted: dolomite (limestone proxy), silicon of silicon-metal-1, coal for the retort heat, ASSUMED electricity, and the fossil CO2 of the dolomite calcination and of the coal burnt. Not counted: the flux and the refining salts, the SF6 or SO2 cover gas, the slag (calcium silicate), the iron of ferrosilicon, infrastructure, losses, transport. An order of magnitude: the process is energy-intensive and the ASSUMED heat can be off by a factor of two.'
 - id: polyethylene-terephthalate-post-consumer-flake
   name: polyethylene terephthalate, washed post-consumer bottle flake, cut-off (open Tier-0 estimate)
@@ -499,5 +557,5 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a generic bottle recycling line, a screening estimate
-    notes: 'Mass balance per kg flake: bales about 1.1 kg (ASSUMED 10 % loss to labels, caps, moisture and fines) in = flake 1 + rejects 0.1 out. The bales are an input without burden (cut-off); the rejects are not counted.'
+    notes: 'Mass balance per kg flake: bales about 1.1 kg (ASSUMED 10 % loss to labels, caps, moisture and fines) in = flake 1 + rejects 0.1 out. The bales are an input without burden (cut-off); the rejects are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Washed PET flake from post-consumer bottle bales, per kg. In the cut-off model the discarded bottles leave their first life burden-free, so only the sorting, washing and drying are counted: ASSUMED electricity and steam heat. A study that wants virgin PET as the feed takes pet-1''s product (bottle-grade chips) instead. Not counted: the collection and the baling, the caustic and the water of the wash, the label and cap fractions and their disposal, yield loss (ASSUMED 10 %, bale input not an input row), infrastructure, transport.'

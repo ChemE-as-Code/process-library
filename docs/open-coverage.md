@@ -1296,6 +1296,82 @@ isopentane of expandable-polystyrene-1, a gap before, which now carries 3 % of t
 Not reachable, left **OPEN**: the US export file of December 2022 (HTTP 404 at the address the Census page lists), so the
 prices are import prices only; the UN Comtrade terms of use (the page returned no text), so no Comtrade value is used.
 
+### Energy, water and particulate matter for every open activity (2026-12-31, #1813)
+
+The first categories beyond climate change. [`scripts/open_categories.py`](https://github.com/ChemE-as-Code/process-library/blob/main/scripts/open_categories.py)
+writes them from the factors and rules of
+[`category-factors.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/sources/category-factors.yaml),
+for the hand-written files and inside the other generators. An activity carries only what it takes or emits itself; the rest
+comes through its inputs. The notes of each of the 979 activities end with a statement per category: `carried here`,
+`through the inputs` or `not modelled`, with the reason. `tests/test_open_categories.py` fails when a statement and the flows disagree.
+
+| category | what is carried | sources | method |
+|---|---|---|---|
+| energy resources | fuel at its supply, the energy behind electricity, fuel of ships, aircraft and cars; net calorific value | IPCC 2006 Tables 1.2 and 1.4; UN energy balances (nuclear and solar thermal 33 %, geothermal 10 %, hydro, wind and photovoltaic at the electricity) | cumulative energy demand 1.0.0, the library's own: `cumulative_energy_demand` in `category-factors.yaml` ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md)) |
+| water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | Macknick et al. 2011 (NREL/TP-6A20-50900), medians, tower cooling ASSUMED | **inventory only** |
+| particulate matter | PM in three size classes ([ADR 0055](adr/0055-emissions-without-a-flow-of-their-own-count-as-nmvoc-products-or-size-classes.md)), SO2, NOx and NH3 of combustion, engines, mining, coke, glass, sinter, pig iron and arc furnaces; NH3 of fertiliser | EMEP/EEA guidebook 2023, Tier 1 (steel and glass Tier 2) | TRACI 2.2 (US EPA, public domain): `lci/methods/traci-2.2-particulate.yaml` |
+
+**Cumulative energy demand.** The open variant carries and installs it as
+`("ChemE-as-Code", "CED 1.0", "cumulative energy demand", <group>)`, in MJ at the net calorific value. Every energy resource stands in one
+group, and `total` is the sum of the three:
+
+| group | resources | factor per unit of the FEDEFL flow |
+|---|---|---|
+| `fossil` | hard coal, lignite, natural gas, crude oil | 1 MJ per MJ |
+| `nuclear` | uranium ore | 1 MJ per MJ (reactor heat) |
+| `renewable` | hydro, wind, solar, geothermal | 1 MJ per MJ |
+| `renewable` | biomass, which FEDEFL has in kg only | 16.34 MJ per kg (FEDEFL's own alternative unit) |
+
+On biosphere3 flows the factors are the energy contents of `category-factors.yaml` (hard coal 25.8 MJ per kg, for example), and
+biomass, in MJ there, counts 1. The build fails when the two do not agree.
+
+**Why water has no method.**
+
+- The terms of AWARE 2.0 allow its use (CC BY 4.0, [doi:10.5281/zenodo.15133241](https://doi.org/10.5281/zenodo.15133241)).
+  Its factors depend on the country or basin, and the open water flows carry no place, so a factor per flow would be wrong
+  for most sites. The method schema (`schemas/lci-method.schema.json`) also holds emissions to air only. Consumption is the water to air, plus what a user withdraws and does not return.
+
+**Not covered.**
+
+- Energy: the energy the fuel supply chains use themselves, and the construction of plants. The sums are a lower bound.
+- Water: process and cooling water of industrial sites, oil and gas production, evaporation from reservoirs (the median of the
+  report, 0.017 m3 per kWh, charges the whole reservoir to the electricity), once-through cooling, and irrigation (#1815).
+- Particulate matter: process dust and gases without a rule (kilns' raw materials, ferro-alloys, smelters, chemicals), waste
+  incineration, tyre, brake and road wear, aircraft (the guidebook has no factor per kg of fuel in flight), and the supply chains given
+  as one CO2e figure. Particles above 2.5 um are carried but not characterised: the PM10 factor of TRACI includes the part below 2.5 um.
+- The metals after Nuss and Eckelman, the waste factors of EPA and DESNZ and the input-output estimates carry none of the three:
+  their sources, as used here, give greenhouse gases only.
+
+**Read the results as screening values.** The guidebook's Tier 1 SO2 of coal is without desulfurisation (1 % sulfur), and all
+bioenergy of a grid counts as solid biomass with its high PM2.5 default, so grids with coal or bioenergy come out high. The
+grids do not split hard coal from lignite. Some IPCC defaults of calorific value and CO2 are recalled, not re-read: the IPCC site
+refused the download (HTTP 403), which is left **OPEN**. So is the Eurostat page of the primary energy convention
+(temporarily unavailable); the UN publication gives the same convention.
+
+Spot checks by hand (each is a test):
+
+| activity | stated amount | energy that follows | flow carried |
+|---|---|---:|---:|
+| `electricity-coal`, 1 kWh | efficiency 0.39 | 3.6 / 0.39 = 9.231 MJ | 0.35778 kg x 25.8 = 9.231 MJ |
+| `electricity-mv` FR, 1 kWh | nuclear share and grid loss of its notes | share x 3.6 / 0.33 / (1 - loss) | uranium, 8.07 MJ |
+| `heat-natural-gas-furnace`, 1 MJ | 0.031826 m3 of gas; 0.064361 kg CO2 | 1.149 MJ; over 56.1 g per MJ: 1.147 MJ | through `natural-gas-supply`, 1.149 MJ |
+| `container-ship-freight`, 1 t km | direct CO2 0.01592 kg | over 77.4 g per MJ: 0.2057 MJ | 0.0048626 kg x 42.3 = 0.2057 MJ |
+
+Results of the open build for the default site (DE), per unit, over the whole chain:
+
+| product | fossil, MJ | nuclear, MJ | renewable, MJ | withdrawal, m3 | evaporated, m3 | PM2.5-eq (TRACI 2.2), g |
+|---|---:|---:|---:|---:|---:|---:|
+| electricity DE, 1 kWh | 3.71 | 0 | 3.16 | 0.0016 | 0.0011 | 0.32 |
+| electricity FR, 1 kWh | 0.46 | 8.07 | 1.30 | 0.0033 | 0.0020 | 0.045 |
+| electricity CN, 1 kWh | 5.89 | 0.51 | 1.34 | 0.0026 | 0.0018 | 0.33 |
+| average lorry, 1 t km | 1.39 | 0 | 0 | 0 | 0 | 0.024 |
+| cement CEM I, 1 kg | 3.38 | 0 | 0.35 | 0.00018 | 0.00012 | 0.097 |
+| pig iron, 1 kg | 16.5 | 0 | 0.39 | 0.00023 | 0.00014 | 0.20 |
+| container glass, 1 kg | 6.42 | 0 | 1.12 | 0.0019 | 0.00042 | 0.36 |
+| wheat FR, 1 kg | 1.62 | 0 | 0.083 | 0.00017 | 0.00003 | 0.24 |
+
+The climate results did not change: all 3,398 rows of the open variant's results table are the same before and after.
+
 ### Construction materials for power plants and transmission pipelines (#1824)
 
 Six standalone screening activities in `lci/open/infrastructure.yaml` cover three plant equivalents and

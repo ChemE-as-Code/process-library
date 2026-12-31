@@ -18,7 +18,7 @@ import open_crops as oc  # noqa: E402
 def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
     lib = tmp_path_factory.mktemp("lib")
     (lib / "lci/open/sources").mkdir(parents=True)
-    for name in (oc.FACTORS, oc.EXTRACT, oc.OUTPUT):
+    for name in (oc.FACTORS, oc.EXTRACT, oc.OUTPUT, oc.open_categories.FACTORS):
         shutil.copy(ROOT / name, lib / name)
     return lib
 

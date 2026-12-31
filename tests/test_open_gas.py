@@ -21,7 +21,7 @@ CH4 = og.CH4["uuid"]
 def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
     lib = tmp_path_factory.mktemp("lib")
     (lib / "lci/open/sources").mkdir(parents=True)
-    for name in (og.FACTORS, og.EXTRACT, og.EUROSTAT, og.OUTPUT):
+    for name in (og.FACTORS, og.EXTRACT, og.EUROSTAT, og.OUTPUT, og.open_categories.FACTORS):
         shutil.copy(ROOT / name, lib / name)
     return lib
 
@@ -66,7 +66,7 @@ def test_locations_flows_and_licences() -> None:
         assert 0.15 < co2e < 1.0, (code, co2e)  # the GLO well-to-tank is 0.3366
         assert 0.5e-3 < amounts[CH4] < 30e-3, code  # 0.07 % to 4 % of the 0.72 kg per m3
         licences = {s["licence"] for s in a["data_quality"]["sources"]}
-        assert licences <= {"CC-BY-4.0", "public-domain"} and "CC-BY-4.0" in licences
+        assert licences <= {"CC-BY-4.0", "public-domain", "own-work"} and "CC-BY-4.0" in licences
 
 
 def test_norway_intensity_by_hand() -> None:

@@ -7,6 +7,8 @@
 # The DESNZ per-gas columns are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology
 # paper, paragraph 1.9), so a mass is the column divided by the GWP. Rounding of the published column
 # (5 decimals of a CO2e figure) limits the significant digits: CH4 has one.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: diesel-supply
@@ -24,6 +26,12 @@ activities:
           0.61101 per litre): the factor is a CO2e figure that DESNZ does not split by gas, carried here
           as fossil CO2, so it is right for climate change only (GWP100, AR5 basis; the WTT bioenergy
           rows are AR4) and says nothing about acidification, particulates or any other category.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 1.01655
+      source: "Energy: 43 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). IPCC 2006 Table 1.2, gas/diesel oil, as crude of the same energy. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -35,12 +43,22 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: UK supply mix of road diesel (crude and refinery mix of the UK); a screening proxy elsewhere"
       notes: >-
         Climate change only: one CO2e figure carried as fossil CO2. A GWP20 or any other impact method
         weighs the methane share of the chain wrongly. Replace by a diesel chain with elementary flows
         when an open one with a clear licence exists.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Well-to-tank of road diesel per kg, from DESNZ 2026 (OGL v3.0): production and distribution of the
       fuel up to the vehicle's tank, as DESNZ counts it (crude extraction, transport, refining, distribution).
@@ -84,6 +102,20 @@ activities:
           GWP of N2O (265) = 5.62e-06 kg. Two significant digits (the published figure has three, one
           of them uncertain). The emission is a road-vehicle one; it is entered to air outside towns
           (biosphere3's category of the library's other combustion N2O).
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 1.77375e-05
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 1.935e-07
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 0.000836887
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+        amount: 6.45e-07
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -99,14 +131,24 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: the fleet of rigid and articulated HGVs and their average loading (DfT survey, factors published 2026); a screening proxy for any other country"
       notes: >-
         The factors are UK fleet averages: fuel use, vehicle mix, load factor (the empty return runs of
         tankers are in the average load only as the UK fleet has them) and fuel quality are those of
         Great Britain, so the activity is a screening proxy elsewhere, with location GLO. Direct (tank-to-wheel)
-        emissions are CO2, CH4 and N2O only: no NOx, particulates, NMVOC or SO2 (a later addition from
-        the EMEP/EEA guidebook).
+        emissions are CO2, CH4 and N2O of DESNZ and the exhaust NOx, SO2, NH3 and particulates of the
+        EMEP/EEA guidebook; NMVOC and tyre, brake and road wear are not counted.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the
+        inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Road freight per tonne-kilometre of the average non-refrigerated heavy goods vehicle (rigid and
       articulated, all diesel) at the UK fleet's average load, from DESNZ 2026 (OGL v3.0): diesel from

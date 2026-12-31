@@ -8,6 +8,8 @@
 # climate change only. Grid electricity, gas and steam follow the site (ADR 0059): a plant in a country takes that country's
 # grid, so the arc furnace routes are per country through the site. Infrastructure, refractories, slag and transport are
 # not counted.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: iron-ore-sinter
@@ -45,6 +47,17 @@ activities:
     source: 'Process CO2: coke breeze carbon 0.0453 kg x 0.8234 kg C per kg x 3.6641 = 0.1367 plus the limestone''s
       CaCO3 0.163 kg x 0.4397 = 0.0717 (ASSUMED pure CaCO3) = 0.2083 kg per kg; for scale the IPCC 2006 Table 4.1
       Tier 1 factor is 0.20 t per t of sinter (recalled, not re-read)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 8.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter; 1 kg (1 kg of sinter)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter; 1 kg (1 kg of sinter)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 0.0001
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter; 1 kg (1 kg of sinter)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -69,11 +82,17 @@ activities:
         (Tier-0 screening, ASSUMED where a row says so)'
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2013
     geography: Europe (the BREF's plants as modelled in iron-steel-1)
     notes: Fuel and process CO2 of the strand, the ore, limestone and coke of the open activities. CH4 and CO of
       the strand, the fume and the return fines (recycled in the plant) are not counted. The coke carbon fraction
-      is an ASSUMED IPCC default.
+      is an ASSUMED IPCC default. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Sinter per kg: 0.989 kg ore, 0.163 kg limestone, 0.0453 kg coke breeze, 0.0343 kWh and 0.067 MJ ignition
     gas, with the carbon of the breeze and the limestone as CO2 (arithmetic in the row). Tier-0 screening.'
 - id: pig-iron
@@ -119,6 +138,17 @@ activities:
       0.170 x 0.6656 = 0.3684 kg C in, minus 0.045 kg C in the hot metal (ASSUMED 4.5 wt%) = 0.3234 kg C x 3.6641
       = 1.1850 kg CO2 per kg; the sinter''s, pellets'' and coke''s own burdens come with the inputs; the IPCC 2006
       Table 4.1 BOF-route factor is 1.46 t per t of steel (recalled, not read again)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 2.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-8 (p. 33), pig iron; 1 kg (1 kg of pig iron)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 1.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-8 (p. 33), pig iron; 1 kg (1 kg of pig iron)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 1.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-8 (p. 33), pig iron; 1 kg (1 kg of pig iron)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -150,6 +180,12 @@ activities:
         (Tier-0 screening, ASSUMED where a row says so)'
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2013
     geography: Europe (the BREF's integrated works as modelled in iron-steel-1)
     notes: 'Hot metal as the blast furnace''s product, not a market product; in the integrated works it goes to
@@ -157,7 +193,7 @@ activities:
       exports 162 kWh per t of steel as a co-product): the figure is HIGH if gas or power is exported. The lime
       and the flux of the burden, the dust and the slag are not counted (the blast furnace slag leaves with no burden).
       Compare worldsteel 2022: BF-BOF crude steel 2.33 t CO2 per t including the converter and the power plant.
-      Coke carbon content and NCV are ASSUMED IPCC defaults.'
+      Coke carbon content and NCV are ASSUMED IPCC defaults. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Hot metal per kg: 1.10 kg sinter, 0.17 kg lump, 0.33 kg pellets, 0.31 kg coke, 0.17 kg coal, ASSUMED
     oxygen and power; direct CO2 from the carbon balance. Tier-0 screening.'
 - id: direct-reduced-iron
@@ -215,7 +251,7 @@ activities:
     geography: Generic (GLO) gas-based shaft furnace
     notes: 'Gas-based route only (coal-based rotary-kiln DRI of India, the remaining share, has about twice the
       burden); no top gas export. Compare worldsteel 2022: DRI-EAF crude steel 1.37 t CO2 per t including the arc
-      furnace. ASSUMED gas and power.'
+      furnace. ASSUMED gas and power. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'DRI per kg: 1.40 kg pellets, 0.21 kg of natural gas as methane (ASSUMED 10.5 GJ/t) and 0.11 kWh; CO2
     from the gas carbon less the 1.5 % C kept. Tier-0 screening.'
 - id: hot-briquetted-iron
@@ -241,7 +277,7 @@ activities:
     reference_year: 2026
     geography: Generic (GLO) gas-based plant
     notes: Briquetting only on top of the open direct reduced iron; fines recycling and the passivation are not
-      counted. ASSUMED.
+      counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'HBI per kg: 1 kg DRI plus ASSUMED 0.03 kWh of briquetting. Tier-0 screening.'
 - id: crude-steel-eaf
   name: crude steel, electric arc furnace on scrap, cast to billet or slab (open Tier-0)
@@ -290,6 +326,23 @@ activities:
     source: 'Process CO2 of the carbon: injected coal 0.012 kg x 0.6656 kg C per kg + electrode 0.0025 kg x 0.98
       = 0.01044 kg C x 3.6641 = 0.0382 kg CO2 per kg (the burners'' CO2 is in the heat input); for scale the IPCC
       2006 Table 4.1 Tier 1 factor of the arc furnace is 0.08 t per t of steel (recalled, not read again)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 2.1e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 6.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 6.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.00013
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -321,13 +374,19 @@ activities:
         (Tier-0 screening, ASSUMED where a row says so)'
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2013
     geography: 'Generic (GLO) electric arc furnace shop; the grid follows the site (ADR 0059): a plant in a country
       takes its grid'
     notes: 'The grid dominates: at 0.5 kg CO2e per kWh the 0.576 kWh are 0.29 kg, at 0.05 (France) 0.03 kg. Scope
       of worldsteel 2022: scrap-EAF 0.68 t CO2 per t including the direct and the power-related emissions and the
       ladle and casting; this activity covers melting, the lance and the slag. Continuous casting, hot charging
-      and the scrap''s earlier life (cut-off) are not counted. ASSUMED yield and auxiliaries.'
+      and the scrap''s earlier life (cut-off) are not counted. ASSUMED yield and auxiliaries. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Crude steel from scrap per kg: 1.10 kg scrap, 0.576 kWh of arc furnace electricity at the site grid (Iron
     and Steel BREF Table 8.1 midpoint), 0.35 MJ of burner heat, ASSUMED carbon, oxygen, lime, ferroalloys. Tier-0
     screening.'
@@ -377,6 +436,23 @@ activities:
     source: 'Process CO2 of the carbon: injected coal 0.0 kg x 0.6656 kg C per kg + electrode 0.0025 kg x 0.98 =
       0.00245 kg C x 3.6641 = 0.0090 kg CO2 per kg (the burners'' CO2 is in the heat input); for scale the IPCC
       2006 Table 4.1 Tier 1 factor of the arc furnace is 0.08 t per t of steel (recalled, not read again)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 2.1e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 3.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 6.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 6.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.00013
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel; 1 kg (1 kg of steel)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -408,11 +484,17 @@ activities:
         (Tier-0 screening, ASSUMED where a row says so)'
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.C.1 Iron and steel production, Tables 3-2, 3-3, 3-8 and 3-15 (Tier 2)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2013
     geography: 'Generic (GLO) electric arc furnace shop; the grid follows the site (ADR 0059): a plant in a country
       takes its grid'
     notes: 'Helper activity for the world mix of crude steel (no ranking row). Worldsteel 2022: DRI-EAF 1.37 t CO2
-      per t. ASSUMED charge and power.'
+      per t. ASSUMED charge and power. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Crude steel from DRI per kg: 1.12 kg DRI, ASSUMED 0.65 kWh at the site grid, burners, carbon, oxygen,
     lime. Tier-0 screening.'
 - id: crude-steel-world
@@ -453,7 +535,7 @@ activities:
     notes: 'Route shares from worldsteel; the three routes are the library''s own models (iron-steel-1, crude-steel-eaf,
       crude-steel-dri-eaf). The blast furnace route is the Atlas process (a European integrated works), whose gaps
       are its own. Compare worldsteel 2022 global average 1.91 t CO2 per t (scope: direct plus power-related emissions
-      of the steel plant).'
+      of the steel plant). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Crude steel per kg: 0.72 iron-steel-1, 0.21 scrap-EAF, 0.07 DRI-EAF by the shares of worldsteel 2023.
     Tier-0 screening.'
 - id: steel-hot-rolled-coil
@@ -501,7 +583,7 @@ activities:
     geography: Europe for the rolling energy (Commission 2001); crude steel as modelled; the site's grid and gas
     notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
       of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
-      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end.
+      ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Hot-rolled coil per kg: 1.017 kg world-mix crude steel plus reheating gas and rolling electricity (Commission
     2001 midpoints). Tier-0 screening.'
 - id: steel-plate-heavy
@@ -550,7 +632,7 @@ activities:
     notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
       of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
       ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Plate gets an ASSUMED
-      extra heat treatment (normalising) of 0.9 MJ/kg.
+      extra heat treatment (normalising) of 0.9 MJ/kg. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Heavy plate per kg: crude steel 1.017 kg, reheating and rolling as coil plus ASSUMED normalising heat.
     Tier-0 screening.'
 - id: steel-low-alloy
@@ -603,7 +685,7 @@ activities:
     notes: Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
       of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
       ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. The ferroalloys are
-      the open mix (Nuss and Eckelman figures), which is likely low for ferroalloys.
+      the open mix (Nuss and Eckelman figures), which is likely low for ferroalloys. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Low-alloy hot-rolled steel per kg: as hot-rolled coil plus ASSUMED 2 wt% ferroalloys. Tier-0 screening.'
 - id: steel-rebar
   name: steel, reinforcing bar, hot-rolled from billet, half arc furnace steel (open Tier-0)
@@ -656,7 +738,7 @@ activities:
       of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
       ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Long products are
       charged hot or rolled in a short furnace: ASSUMED 0.3 MJ/kg less reheating (the hot-charging potential of
-      Table A.4-10 of the document is larger). The 50 % arc furnace share is ASSUMED.'
+      Table A.4-10 of the document is larger). The 50 % arc furnace share is ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Rebar per kg: 0.5 arc furnace and 0.5 BF-BOF crude steel (x1.017), reheating and rolling as coil with
     ASSUMED hot charging. Tier-0 screening.'
 - id: steel-wire-rod
@@ -709,7 +791,7 @@ activities:
     notes: 'Reheating and rolling as for the existing steel-sections (same Commission figures), on the world mix
       of crude steel. Coating, cutting, transport and the scale and crops (remelted, not counted) are left out.
       ASSUMED where marked. The 2001 data are from Europe; plants today are at the lower end. Wire rod mills roll
-      to a small section at high speed: ASSUMED 0.03 kWh/kg more rolling energy and 0.3 MJ/kg less reheating.'
+      to a small section at high speed: ASSUMED 0.03 kWh/kg more rolling energy and 0.3 MJ/kg less reheating. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Wire rod per kg: as rebar with ASSUMED extra rolling energy. Tier-0 screening.'
 - id: steel-wire-drawn
   name: steel wire, drawn from wire rod (open Tier-0)
@@ -746,7 +828,7 @@ activities:
     reference_year: 2026
     geography: A generic wire mill (GLO)
     notes: Mechanical descaling and dry drawing; pickling acid, lubricant (1 to 4 kg/t, Table A.3-30) and heat treatment
-      are not counted. Energy ASSUMED because the source has no figure.
+      are not counted. Energy ASSUMED because the source has no figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Drawn wire per kg: 1.01 kg wire rod plus ASSUMED 0.17 kWh. Tier-0 screening.'
 - id: steel-reinforcing-mesh
   name: steel, welded reinforcing mesh from drawn wire (open Tier-0)
@@ -769,7 +851,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: A generic mesh welding plant (GLO)
-    notes: Welding only on drawn wire; ASSUMED.
+    notes: Welding only on drawn wire; ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Mesh per kg: 1 kg drawn wire and ASSUMED 0.04 kWh. Tier-0 screening.'
 - id: steel-fasteners
   name: steel fasteners, cold-headed from wire, heat-treated (open Tier-0)
@@ -797,7 +879,7 @@ activities:
     reference_year: 2026
     geography: A generic fastener works (GLO)
     notes: Forming and heat treatment only; zinc or other plating, packaging and the coating line are not counted.
-      ASSUMED.
+      ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Fasteners per kg: 1.05 kg drawn wire, ASSUMED 0.2 kWh and 0.8 MJ. Tier-0 screening.'
 - id: steel-cold-rolled-coil
   name: steel, cold-rolled strip, pickled, rolled, annealed and skin-passed (open Tier-0)
@@ -840,7 +922,7 @@ activities:
     reference_year: 2001
     geography: Europe (Commission 2001); the site's grid, gas and steam
     notes: Pickling acid and its regeneration, rolling oil, protective gas (nitrogen-hydrogen), water treatment,
-      temper rolling and packaging are not counted (small in climate terms). The hot strip is the open steel-hot-rolled-coil.
+      temper rolling and packaging are not counted (small in climate terms). The hot strip is the open steel-hot-rolled-coil. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Cold-rolled coil per kg: 1.03 kg hot coil plus tandem mill, annealing and finishing electricity, annealing
     gas and steam from the Commission''s tables. Tier-0 screening.'
 - id: steel-galvanised-sheet
@@ -880,7 +962,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2001
     geography: Europe (Commission 2001); zinc production mix 2008; the site's grid and gas
-    notes: Dross, flux, chromate passivation, oiling, hydrogen and nitrogen are not counted.
+    notes: Dross, flux, chromate passivation, oiling, hydrogen and nitrogen are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Galvanised sheet per kg: 1 kg cold-rolled coil, 0.0365 kg zinc, line gas and electricity from Table B.3-1.
     Tier-0 screening.'
 - id: tinplate
@@ -928,7 +1010,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: 'Europe (Commission 2001 for the cold rolling); tin: production mix 2008; the site''s grid'
-    notes: Chromium passivation, lacquer and the electrolyte chemicals are not counted. ASSUMED coating and energy.
+    notes: Chromium passivation, lacquer and the electrolyte chemicals are not counted. ASSUMED coating and energy. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Tinplate per kg: 1.02 kg cold-rolled coil, 0.004 kg tin, ASSUMED 0.12 kWh. Tier-0 screening.'
 - id: electrical-steel
   name: electrical steel, 3 % silicon, cold-rolled and annealed (open Tier-0)
@@ -967,7 +1049,7 @@ activities:
     reference_year: 2026
     geography: A generic electrical steel works (GLO)
     notes: Grain-oriented grades (second cold rolling, high-temperature box annealing for 1 to 2 days) need more;
-      the coating (insulation varnish) is not counted. ASSUMED.
+      the coating (insulation varnish) is not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Electrical steel per kg: 1.05 kg cold coil, 0.04 kg ferrosilicon, ASSUMED annealing energy. Tier-0 screening.'
 - id: steel-tube-welded
   name: steel tube, welded, from hot-rolled strip (open Tier-0)
@@ -999,7 +1081,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: A generic tube mill (GLO)
-    notes: Forming and welding only; galvanising and heat treatment of the tube are not counted. ASSUMED.
+    notes: Forming and welding only; galvanising and heat treatment of the tube are not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Welded tube per kg: 1.05 kg hot coil plus ASSUMED 0.12 kWh. Tier-0 screening.'
 - id: steel-tube-seamless
   name: steel tube, seamless, pierced and rolled from round billet (open Tier-0)
@@ -1038,7 +1120,7 @@ activities:
     reference_year: 2026
     geography: A generic seamless tube mill (GLO)
     notes: Crude steel input 1.15 kg per kg (ASSUMED 13 % crop and hollow losses remelted in the works) on the world
-      mix; heat treatment and finishing not counted. ASSUMED.
+      mix; heat treatment and finishing not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Seamless tube per kg: 1.15 kg crude steel, ASSUMED 3.2 MJ fuel and 0.2 kWh. Tier-0 screening.'
 - id: steel-forgings
   name: steel forgings, open- and closed-die, from billet (open Tier-0)
@@ -1069,7 +1151,7 @@ activities:
     reference_year: 2026
     geography: A generic forge (GLO)
     notes: Crude steel input 1.3 kg per kg (ASSUMED 23 % loss as flash, crop and scale, remelted off-site and not
-      credited); machining and surface treatment not counted. ASSUMED.
+      credited); machining and surface treatment not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Forgings per kg: 1.3 kg crude steel, ASSUMED 4 MJ fuel and 0.12 kWh. Tier-0 screening.'
 - id: steel-casting
   name: steel castings, from arc furnace steel (open Tier-0)
@@ -1097,7 +1179,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: A generic steel foundry (GLO)
-    notes: Moulding sand, binders, pattern making and machining not counted. ASSUMED.
+    notes: Moulding sand, binders, pattern making and machining not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Steel castings per kg: 1 kg arc furnace steel, ASSUMED 0.45 kWh and 1.5 MJ. Tier-0 screening.'
 - id: steel-pressure-vessel-fabricated
   name: steel, fabricated pressure vessel, from heavy plate (open Tier-0)
@@ -1125,7 +1207,7 @@ activities:
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: A generic fabrication shop (GLO)
-    notes: Welding wire, flux, testing, nozzles and forged heads' extra losses not counted. ASSUMED.
+    notes: Welding wire, flux, testing, nozzles and forged heads' extra losses not counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Pressure vessel per kg: 1.3 kg plate, ASSUMED 0.25 kWh and 1.0 MJ. Tier-0 screening.'
 - id: cast-iron-foundry
   name: cast iron, foundry products, induction-melted from scrap and pig iron (open Tier-0)
@@ -1175,7 +1257,7 @@ activities:
     reference_year: 2026
     geography: A generic iron foundry (GLO)
     notes: Moulding sand, binders, magnesium treatment, casting losses (the gates are remelted) and machining not
-      counted. ASSUMED.
+      counted. ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Cast iron per kg: 0.9 kg scrap, 0.1 kg pig iron, ASSUMED 0.7 kWh and 20 g recarburiser. Tier-0 screening.'
 - id: tool-steel
   name: tool steel, alloyed with W, Mo, V, Cr, electroslag remelted (open Tier-0)
@@ -1221,7 +1303,7 @@ activities:
     reference_year: 2026
     geography: 'Global (alloying metals: production mix 2008); the site''s grid'
     notes: The alloying elements as the element's global factor, not as ferroalloys. Machining, hardening and coating
-      are not counted. ASSUMED composition.
+      are not counted. ASSUMED composition. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Tool steel per kg: 1.05 kg arc furnace steel, 0.06 W, 0.05 Mo, 0.02 V, 0.04 Cr and ASSUMED 0.9 kWh. Tier-0
     screening.'
 - id: stainless-steel-ferritic
@@ -1281,6 +1363,6 @@ activities:
     geography: Europe for the rolling energy; the site's grid
     notes: The existing open stainless-steel is the 18/8 austenitic grade on iron-steel-1's primary steel and the
       chromium and nickel elements; this ferritic grade is a different model (scrap-based melt with ferrochrome)
-      so the two bracket the range. ASSUMED melt split and AOD consumption.
+      so the two bracket the range. ASSUMED melt split and AOD consumption. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ferritic stainless per kg: 0.80 kg arc furnace steel, 0.283 kg ferrochrome, ASSUMED AOD consumables and
     power, hot strip reheating and rolling. Tier-0 screening.'

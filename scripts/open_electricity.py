@@ -6,7 +6,7 @@ background activities ``electricity-mv``, ``electricity-hv`` and ``electricity-l
 and one activity per generation technology (``technology_activities``, GLO, per kWh generated; #1811),
 to ``lci/open/electricity.yaml``.
 
-Model (phase 1, climate change only): per location the generation shares by source (Ember, 2024,
+Model of climate change (the other categories: ``open_categories.py``, #1813): per location the generation shares by source (Ember, 2024,
 gross generation; net imports ignored), per technology the emissions per kWh generated (fossil:
 IPCC 2006 Table 2.2 Tier 1 combustion factors times the fuel input 3.6 / efficiency, plus the AR5
 upstream as fossil CO2; others: the AR5 Annex III life cycle median as fossil CO2), summed by the
@@ -36,6 +36,10 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import open_categories  # noqa: E402
+
 FACTORS = Path("lci/open/sources/electricity-factors.yaml")
 EXTRACT = Path("lci/open/sources/ember-2024-generation.csv")
 OUTPUT = Path("lci/open/electricity.yaml")
@@ -59,13 +63,16 @@ HEADER = """\
 # Open background activities (ADR 0052, #1758): grid electricity per location, 2024, built from
 # open data only (CC BY 4.0 Ember generation; IPCC single factors; Eurostat and EIA losses).
 #
-# Model, climate change only (phase 1): the generation shares of Ember 2024 (gross generation;
+# Energy resources, water and particulate matter (#1813): scripts/open_categories.py with
+# lci/open/sources/category-factors.yaml; the notes of each activity say what is not modelled.
+#
+# Model of climate change: the generation shares of Ember 2024 (gross generation;
 # net imports ignored, see the net import share in each activity's notes) times per technology
 # emissions per kWh generated: coal, gas and oil/other fossil carry CO2, CH4 and N2O from IPCC 2006
 # Vol 2 Ch 2 Table 2.2 (Tier 1) times the fuel input 3.6 MJ / efficiency, plus the AR5 WGIII Annex
 # III upstream (life cycle median minus direct, g CO2eq/kWh) as `Carbon dioxide, fossil`; nuclear,
 # hydro, wind, solar, bioenergy and other renewables carry the Table A.III.2 life cycle median as
-# `Carbon dioxide, fossil`. Every other impact category is zero for them (climate change only).
+# `Carbon dioxide, fossil`.
 # Biomass stack CO2 is biogenic and not emitted as a flow. Per kWh delivered: the mix is divided by
 # (1 - loss), the loss total from Eurostat (EU members and aggregate) or US EIA (all others), one third of it
 # at transmission (ASSUMED): high voltage carries the transmission loss, medium and low voltage the
@@ -183,6 +190,7 @@ def mix_emissions(shares: dict[str, float], technologies: dict) -> dict[str, flo
 
 def build(library: Path) -> str:
     factors = load_factors(library)
+    categories = open_categories.load_factors(library)
     year = factors["generation_year"]
     technologies = factors["technologies"]
     by_ember = {t["ember_source"]: tid for tid, t in technologies.items()}
@@ -224,8 +232,7 @@ def build(library: Path) -> str:
             note = (
                 f"Ember {year} generation shares: {share_text}. Grid loss {loss * 100:.2f} % at this voltage "
                 f"(total {total_loss * 100:.2f} %: {loss_source}). {import_note}. "
-                f"Climate change only: other impact categories are zero for the non-fossil shares and for the "
-                f"fossil shares' non-combustion part."
+                f"The supply chain and construction count for climate change only."
                 + (f" Low voltage: {losses['low_voltage']}." if vid == "lv" else "")
             )
             emissions = []
@@ -238,7 +245,7 @@ def build(library: Path) -> str:
                 amount = busbar[gas] * gross
                 if amount > 0:
                     emissions.append({"flow": dict(flow), "amount": sig(amount), "source": f"{text}; " + row_source.format(year, gross)})
-            activities.append(
+            activity = (
                 {
                     "id": f"electricity-{vid}",
                     "name": f"grid electricity, {vname}, national generation mix {year} (open)",
@@ -264,14 +271,15 @@ def build(library: Path) -> str:
                         "notes": note,
                     },
                     "source": (
-                        f"Grid electricity at {vname} per kWh delivered: the {year} generation mix of {loc['ember']} (climate change "
-                        f"only; imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third "
+                        f"Grid electricity at {vname} per kWh delivered: the {year} generation mix of {loc['ember']} "
+                        f"(imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third "
                         f"to transmission and the oil and other fossil upstream are ASSUMED where "
                         f"electricity-factors.yaml says so)."
                     ),
                 }
             )
-    activities += technology_activities(factors)
+            activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, shares, gross)))
+    activities += technology_activities(factors, categories)
     body = yaml.dump(
         {"schema": "cheme-as-code/lci-open-background/v1", "activities": activities},
         Dumper=_NoAliases,
@@ -282,7 +290,7 @@ def build(library: Path) -> str:
     return HEADER + body
 
 
-def technology_activities(factors: dict) -> list[dict]:
+def technology_activities(factors: dict, categories: dict) -> list[dict]:
     """One activity per generation technology (``technology_activities``, #1811): the technology's
     factors per kWh generated at the plant's high-voltage connection, GLO, no grid loss."""
     src = factors["sources"]
@@ -315,7 +323,7 @@ def technology_activities(factors: dict) -> list[dict]:
             method = f"combustion at the efficiency {efficiency['value']} ({efficiency['source']}) with the IPCC 2006 defaults, plus the upstream of the fuel"
             year = factors["generation_year"]
         emissions = [{"flow": dict(flow), "amount": sig(per_kwh[gas]), "source": text} for flow, gas, text in rows if per_kwh[gas] > 0]
-        activities.append({
+        activity = {
             "id": oid,
             "name": f"electricity, {spec['label']}, per kWh generated (open)",
             "reference_product": "electricity, high voltage",
@@ -328,8 +336,7 @@ def technology_activities(factors: dict) -> list[dict]:
                 "reference_year": year,
                 "geography": "Global: one technology's factors, used for every site (no country version)",
                 "notes": (
-                    "Climate change only: CO2, CH4 and N2O as stated; every other impact category is zero here, which is not "
-                    "a result for them. Where the technology is a share of the grid mixes (electricity-mv, -hv, -lv), the same "
+                    "CO2, CH4 and N2O as stated. Where the technology is a share of the grid mixes (electricity-mv, -hv, -lv), the same "
                     "factors weigh it there."
                 ),
             },
@@ -337,7 +344,8 @@ def technology_activities(factors: dict) -> list[dict]:
                 f"Electricity from {spec['label']} per kWh generated, at the plant's high-voltage connection: {method}. "
                 "No transmission loss, no storage or backup, no infrastructure beyond what the life cycle median counts."
             ),
-        })
+        }
+        activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, {spec["technology"]: 1.0})))
     return activities
 
 

@@ -20,7 +20,7 @@ GWP = {os_.CO2["uuid"]: 1.0, os_.CH4["uuid"]: 29.8, os_.N2O["uuid"]: 273.0}  # A
 def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
     lib = tmp_path_factory.mktemp("lib")
     (lib / "lci/open/sources").mkdir(parents=True)
-    for rel in (os_.FACTORS, os_.EUROSTAT, os_.MECS, os_.IEO, os_.OUT_MARKETS, os_.OUT_BOILERS):
+    for rel in (os_.FACTORS, os_.EUROSTAT, os_.MECS, os_.IEO, os_.OUT_MARKETS, os_.OUT_BOILERS, os_.open_categories.FACTORS):
         shutil.copy(ROOT / rel, lib / rel)
     return lib
 
@@ -30,7 +30,7 @@ def _acts(path: Path) -> dict[tuple[str, str], dict]:
 
 
 def _co2e(activity: dict) -> float:
-    return sum(e["amount"] * GWP[e["flow"]["uuid"]] for e in activity.get("emissions", []))
+    return sum(e["amount"] * GWP.get(e["flow"]["uuid"], 0.0) for e in activity.get("emissions", []))
 
 
 def test_committed_output_is_current() -> None:
@@ -79,7 +79,8 @@ def test_coal_boiler_by_hand() -> None:
 
 def test_biomass_boiler_emits_no_biogenic_co2() -> None:
     boiler = _acts(ROOT / os_.OUT_BOILERS)[("steam-boiler-biomass", "GLO")]
-    assert {e["flow"]["uuid"] for e in boiler["emissions"]} == {os_.CH4["uuid"], os_.N2O["uuid"]}
+    carbon = {e["flow"]["uuid"] for e in boiler["emissions"] if "Carbon" in e["flow"]["name"] or e["flow"]["uuid"] in GWP}
+    assert carbon == {os_.CH4["uuid"], os_.N2O["uuid"]}
 
 
 def test_germany_shares_by_hand(library: Path) -> None:

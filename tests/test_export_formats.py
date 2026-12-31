@@ -163,9 +163,13 @@ def test_open_jsonld_carries_the_ar6_method_keyed_by_its_own_flows(tmp_path: Pat
     entities = _check_package(tmp_path / "out" / "lci" / "cheme-as-code-atlas-0.1.0-open-olca-jsonld.zip")
     methods = [d for n, d in entities.items() if n.startswith("lcia_methods/")]
     categories = {d["name"]: d for n, d in entities.items() if n.startswith("lcia_categories/")}
-    assert len(methods) == 1 and methods[0]["@id"] == export_formats.atlas_uuid("impact method", "ipcc-ar6-gwp")
-    assert sorted(categories) == ["climate change - GWP100 (IPCC AR6)", "climate change - GWP20 (IPCC AR6)"]
-    assert {c["@id"] for c in methods[0]["impactCategories"]} == {c["@id"] for c in categories.values()}
+    by_id = {m["@id"]: {c["@id"] for c in m["impactCategories"]} for m in methods}
+    assert sorted(categories) == ["climate change - GWP100 (IPCC AR6)", "climate change - GWP20 (IPCC AR6)", *(f"cumulative energy demand - {g} (CED 1.0)" for g in ("fossil", "nuclear", "renewable", "total")), "human health particulate air - PM2.5-eq (TRACI 2.2)"]
+    assert by_id == {
+        export_formats.atlas_uuid("impact method", "ipcc-ar6-gwp"): {d["@id"] for n, d in categories.items() if "IPCC AR6" in n},
+        export_formats.atlas_uuid("impact method", "traci-2-2-particulate"): {d["@id"] for n, d in categories.items() if "TRACI" in n},
+        export_formats.atlas_uuid("impact method", "cumulative-energy-demand"): {d["@id"] for n, d in categories.items() if "CED" in n},
+    }
     gwp100 = categories["climate change - GWP100 (IPCC AR6)"]
     assert gwp100["refUnit"] == "kg CO2-Eq"
     flows = {d["@id"]: d for n, d in entities.items() if n.startswith("flows/")}

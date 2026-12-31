@@ -4387,11 +4387,20 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     # ADR 0060: the crosswalk to the open flow list (FEDEFL) and the method keyed by it, checked in every build
     flows_base = mappings_path.parent if (mappings_path.parent / "flows").is_dir() else _base_dir("lci")
     crosswalk, problems = lci_flows.load_crosswalk(flows_base / "flows" / "fedefl-crosswalk.yaml", _base_dir("schemas") / "lci-flow-crosswalk.schema.json")
-    method, more = lci_flows.load_method(flows_base / "methods" / "ipcc-ar6-gwp.yaml", _base_dir("schemas") / "lci-method.schema.json")
+    # the first is the IPCC AR6 method, the only one of the results table (ADR 0066)
+    methods, more = lci_flows.load_methods(flows_base / "methods", _base_dir("schemas") / "lci-method.schema.json")
     report.errors.extend(f"lci/flows/{m}" for m in problems)
     report.errors.extend(f"lci/methods/{m}" for m in more)
     if report.errors:
         return report
+    # ADR 0074: the cumulative energy demand, from the energy factors of the open background
+    energy_factors = next(p for p in (flows_base / lci_flows.ENERGY_FACTORS, _base_dir("lci") / lci_flows.ENERGY_FACTORS) if p.is_file())
+    energy, problems = lci_flows.load_energy_method(energy_factors, crosswalk)
+    if energy is None:
+        report.errors.extend(f"lci/open/sources/{m}" for m in problems)
+        return report
+    methods.append(energy)
+    method = methods[0]
     foreign = frozenset() if mappings_path.resolve().parent == (library / "lci").resolve() else frozenset(mappings["exchanges"])
     merge_process_mappings(library, mappings, report)
     if report.errors:
@@ -4478,17 +4487,17 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
             return report
     exported = [e for a in [*activities, *proxies, *built.markets, *built.open_activities] for e in a.exchanges]
     input_output = input_output_links([*activities, *proxies, *built.markets, *built.open_activities], built.open_activities) if background == "open" else None
-    flow_rows = lci_flows.flow_table(crosswalk, method)
+    flow_rows = lci_flows.flow_table(crosswalk, *methods)
     tables = {"elementary flows": lci_flows.sheet_rows(lci_flows.FLOW_COLUMNS, flow_rows, (
         "ADR 0060: the crosswalk of the library's elementary flows, biosphere3 to the US EPA Federal LCA Commons Elementary Flow List (FEDEFL "
         f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. "
         + ("This open variant exports the FEDEFL flows; install() creates them as its biosphere database." if background == "open" else
            "This database exports the biosphere3 flows; the open variant (-open) exports the FEDEFL ones.")
     ))}
-    method_rows = lci_flows.method_table(crosswalk, method) if background == "open" else []
+    method_rows = [r for m in methods for r in lci_flows.method_table(crosswalk, m)] if background == "open" else []
     if background == "open":
         tables["method"] = lci_flows.sheet_rows(lci_flows.METHOD_COLUMNS, method_rows, (
-            f"ADR 0060: {method['title']} keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
+            f"ADR 0060, ADR 0074: {'; '.join(m['title'] for m in methods)}, keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
             "Characterisation factors with their source, not impact results (ADR 0015)."
         ))
 
@@ -4505,7 +4514,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     caveat_list = [OPEN_CAVEAT, *CAVEATS[1:]] if background == "open" else list(CAVEATS)
     install_line = (
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, location=<site country>): "
-        "no background database; it creates the FEDEFL flows and the IPCC AR6 GWP method of this workbook (ADR 0052, ADR 0060)."
+        "no background database; it creates the FEDEFL flows and the methods of this workbook (IPCC AR6 GWP, TRACI 2.2 particulate matter, cumulative energy demand) (ADR 0052, ADR 0060, ADR 0074)."
         if background == "open" else
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, background=<your ecoinvent database>, location=<site country>)."
     )
@@ -4537,7 +4546,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
             lci, db_name, multi_output_datasets(processes, activities, products), built.markets, [*proxies, *built.open_activities], model, default,
             mappings["default_site_location"], database_meta, about[:1] + about[3:5], caveat_list,
             extra={"elementary_flows": flow_rows, **({"method": method_rows} if background == "open" else {})},
-            lcia=lci_flows.method_meta(method) if background == "open" else None,
+            lcia=[lci_flows.method_meta(m) for m in methods] if background == "open" else None,
         )
     except export_formats.FormatError as failure:
         report.errors.append(str(failure))
@@ -4655,7 +4664,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     # ADR 0060: the flow list of this build, the crosswalk to the other one, and (open variant) the method it carries
     datapackage["elementary_flows"] = {
         "list": flow_list, "decision": "docs/adr/0060-an-open-elementary-flow-list-and-method-for-the-open-background.md",
-        "crosswalk": lci_flows.crosswalk_meta(crosswalk), **({"method": lci_flows.method_meta(method)} if background == "open" else {}),
+        "crosswalk": lci_flows.crosswalk_meta(crosswalk), **({"method": lci_flows.method_meta(method), "methods": [lci_flows.method_meta(m) for m in methods]} if background == "open" else {}),
         "flows": lci_flows.used_flows(exported, crosswalk, background == "open"),
     }
     if background == "open":
@@ -4693,7 +4702,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         variant = model + ("-open" if background == "open" else "")  # also passed to lci_activities.entries above
         export_formats.write_zip(lci / ecospold2_name, export_ecospold2.build_ecospold2(nodes, activity_facts, db_name, version, variant, background == "open", crosswalk, citation, readme))
         if results_name:
-            result = lci_results.scores(nodes, method_rows, mappings["default_site_location"])
+            result = lci_results.scores(nodes, [r for r in method_rows if r["indicator"] in method["indicators"]], mappings["default_site_location"])
             lci_results.write_results(lci / results_name, lci_results.results_rows(result, nodes, activity_facts, method))
     except (lci_results.NetworkError, export_ecospold2.EcoSpoldError) as failure:
         report.errors.append(str(failure))

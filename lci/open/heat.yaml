@@ -4,10 +4,12 @@
 # electric heat pump and from a hydrogen furnace. Hand-written; standalone screening products that the
 # open build exports whether or not an Atlas process consumes them (ADR 0063).
 #
-# Climate change only (screening, #1791): CO2, CH4 and N2O of combustion from single IPCC 2006 factors,
+# Climate change (screening, #1791): CO2, CH4 and N2O of combustion from single IPCC 2006 factors,
 # the supply chains of the fuels, the grid and the steam from the existing open entries (`use:`), which
 # follow the site where the entry does. Infrastructure, flue-gas cleaning and auxiliaries are not counted
-# unless a row says so. Every other impact category is zero here, which is not a result for them.
+# unless a row says so. Only #1813 adds other categories.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: steam-low-pressure
@@ -35,6 +37,10 @@ activities:
         steam: the burden per MJ is that of the market's boilers, whatever pressure they raise. Condensate
         return, distribution loss and letdown from a higher level are not counted (a lower bound where
         condensate is lost).
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Low-pressure process steam (4.5 bar(a), saturated) per kg, as the heat it carries above make-up water
       at 15 degC, taken from the site steam market. A screening product for studies outside the Atlas
@@ -63,6 +69,10 @@ activities:
         As steam-low-pressure. High-pressure steam is usually superheated; its superheat (about 0.1 to 0.3 MJ
         per kg) is not counted, and the market's burden per MJ does not depend on the pressure raised
         (ASSUMED): a lower bound of a few per cent.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       High-pressure process steam (41 bar(a), saturated) per kg, as the heat it carries above make-up water
       at 15 degC, taken from the site steam market.
@@ -89,6 +99,17 @@ activities:
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
         amount: 1.0e-7
         source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, natural gas, 0.1 kg N2O per TJ = 1.0e-7 kg per MJ"
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 7.80012e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.001 GJ of fuel (input natural-gas-m3 0.027689 x 36.116 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 6.70011e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.001 GJ of fuel (input natural-gas-m3 0.027689 x 36.116 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 7.40012e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.001 GJ of fuel (input natural-gas-m3 0.027689 x 36.116 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -100,6 +121,12 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Global combustion factors; the gas supply chain of the site's country (natural-gas-m3 follows the site, GLO the fallback)"
       notes: >-
@@ -107,6 +134,11 @@ activities:
         glass or ceramics), not per MJ of heat absorbed: the user's specific energy carries the efficiency.
         For heat delivered at a stated furnace efficiency use heat-natural-gas-furnace. Process CO2 of the
         charge (calcination) is the user's.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Natural gas burned in a direct-fired kiln, dryer or furnace, per MJ of fuel on the net calorific value:
       the site's gas supply chain plus the combustion CO2, CH4 and N2O of the IPCC 2006 defaults.
@@ -133,6 +165,23 @@ activities:
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
         amount: 1.5e-6
         source: "IPCC 2006 Vol 2 Ch 2 Table 2.3, other bituminous coal, 1.5 kg N2O per TJ = 1.5e-6 kg per MJ"
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 0.000108
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.001 GJ of fuel (input hard-coal 0.0387597 x 25.8 MJ net)."
+      - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+        amount: 9.0e-06
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.001 GJ of fuel (input hard-coal 0.0387597 x 25.8 MJ net)."
+      - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+        amount: 7.0e-06
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.001 GJ of fuel (input hard-coal 0.0387597 x 25.8 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 0.0009
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.001 GJ of fuel (input hard-coal 0.0387597 x 25.8 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 0.000173
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement; 0.001 GJ of fuel (input hard-coal 0.0387597 x 25.8 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -140,12 +189,23 @@ activities:
           licence: cited-facts
           terms: "Single emission factors and one calorific value used with their tables cited; no table is copied (IPCC's reuse terms were not readable automatically, #1758). Re-read from the text of the chapter PDFs on 2026-12-13."
           url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Global combustion factors; the hard-coal supply chain is the UK average of DESNZ, used as a proxy everywhere"
       notes: >-
         Per MJ of fuel burned (kiln and furnace energy figures), other bituminous coal. Petroleum coke
         (97,500 kg CO2 per TJ in the same table, about 3 % more per MJ) and lignite (101,000 kg CO2 per TJ)
         are not separate activities here. Process CO2 of the charge is the user's.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Hard coal burned in a direct-fired kiln or furnace (cement, lime, ceramics, metallurgy), per MJ of
       fuel on the net calorific value: the coal supply chain plus the combustion CO2, CH4 and N2O of the
@@ -172,6 +232,17 @@ activities:
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
         amount: 1.20992e-7
         source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ times 1.209921 MJ of fuel"
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 1.69389e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0012099 GJ of fuel (input natural-gas-m3 0.033501 x 36.116 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 3.39988e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0012099 GJ of fuel (input natural-gas-m3 0.033501 x 36.116 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 0.000107683
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0012099 GJ of fuel (input natural-gas-m3 0.033501 x 36.116 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -187,6 +258,12 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "A natural gas heating plant; the gas supply chain of the site's country (natural-gas-m3 follows the site)"
       notes: >-
@@ -194,6 +271,11 @@ activities:
         countries) differ by a factor of two in either direction, and their fuel mix is not modelled. The
         steam-boiler reference efficiency is used for a hot-water boiler (hot-water boilers reach a few points
         more; ASSUMED). Network pumping electricity is not counted.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       District heat from a natural gas boiler plant per MJ delivered at the building: fuel at 87 % boiler
       efficiency and a 5 % network loss, with the combustion emissions of the IPCC 2006 defaults.
@@ -220,6 +302,17 @@ activities:
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
         amount: 4.15727e-8
         source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ, allocated as the CO2"
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 5.82019e-08
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.00041573 GJ of fuel (input natural-gas-m3 0.0115109 x 36.116 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 1.16819e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.00041573 GJ of fuel (input natural-gas-m3 0.0115109 x 36.116 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 3.69998e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.00041573 GJ of fuel (input natural-gas-m3 0.0115109 x 36.116 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources: &chp-sources
@@ -230,6 +323,12 @@ activities:
         - citation: "Library estimate: a gas-engine CHP plant with 35 % electrical and 45 % thermal efficiency on the net calorific value (ASSUMED, typical of gas engines and gas turbines with heat recovery; no single source read), heat supplied at 90 degC, allocated by exergy (Carnot factor, T0 = 298.15 K) as the library allocates exported steam (ADR 0056)"
           licence: own-work
           terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "A natural gas CHP plant; the gas supply chain of the site's country (natural-gas-m3 follows the site)"
       notes: >-
@@ -238,6 +337,11 @@ activities:
         electricity 0.812923, heat 0.187077 of the fuel and its emissions (electricity-chp-gas is the other
         product). Energy allocation would give the heat 0.5625 instead (three times as much per MJ). No
         network loss counted (the heat is at the plant's fence).
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Heat from a natural gas CHP plant per MJ at the plant: the exergy share of the gas and its combustion
       emissions (IPCC 2006 defaults). With electricity-chp-gas the two products sum to the plant's fuel.
@@ -263,6 +367,17 @@ activities:
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
         amount: 8.36149e-7
         source: "IPCC 2006 Vol 2 Ch 2 Table 2.2, natural gas, 0.1 kg N2O per TJ times 10.285714 MJ, times 0.812923"
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 1.17061e-06
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0083615 GJ of fuel (input natural-gas-m3 0.231518 x 36.116 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 2.34958e-06
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0083615 GJ of fuel (input natural-gas-m3 0.231518 x 36.116 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 0.000744174
+        source: "Combustion: EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um; 0.0083615 GJ of fuel (input natural-gas-m3 0.231518 x 36.116 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources: *chp-sources
@@ -272,6 +387,11 @@ activities:
         The electricity of the plant of heat-district-chp (see its notes for the allocation). At the plant's
         connection: no grid loss. Ember's grid mixes count CHP electricity within their gas share at the
         combined-cycle factor.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Electricity from a natural gas CHP plant per kWh at the plant: the exergy share of the gas and its
       combustion emissions (IPCC 2006 defaults); the heat is heat-district-chp.
@@ -301,6 +421,10 @@ activities:
       notes: >-
         The Decision's default is conservative (meant as a lower bound of renewable heat); modern units in
         mild climates reach 3 to 4. Refrigerant leakage and the unit's manufacture are not counted.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Heat from an electric air-to-water heat pump per MJ delivered: the low-voltage grid electricity at a
       seasonal performance factor of 2.6.
@@ -329,6 +453,10 @@ activities:
         Burning hydrogen emits no CO2 or methane; NOx (and its N2O share) is not counted. The result is the
         hydrogen's supply chain: grey hydrogen from reforming gives about as much per MJ as natural gas burned
         directly; electrolytic hydrogen from low-carbon power much less.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Heat from a hydrogen-fired furnace per MJ delivered: hydrogen at 0.87 furnace efficiency, no
       combustion emissions.

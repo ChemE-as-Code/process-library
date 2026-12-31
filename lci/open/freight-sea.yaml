@@ -3,6 +3,8 @@
 # (DESNZ and DEFRA), Open Government Licence v3.0, flat file ghg-conversion-factors-2026-flat-format-revised.xlsx
 # (sheet "Factors by Category"). Numbers are used as facts in our own form; no table is copied.
 # Per-gas columns are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology paper, paragraph 1.9).
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: bulk-carrier-freight
@@ -30,6 +32,23 @@ activities:
           DESNZ 2026, same row, kg CO2e of N2O per unit 4e-05 (id 27_320_3221_14_4) divided by the AR5 GWP
           of N2O (265) = 1.5e-07 kg. One significant digit in the published figure; the emission is a
           ship's, entered to air outside towns as the library's other combustion N2O.
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 5.80372e-06
+        source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 1.1161e-05
+        source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 7.71225e-05
+        source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+      # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.00106597
+      source: "Energy: 0.0450904 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship), as crude of the same energy."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -41,12 +60,30 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.d Navigation (shipping), Tables 3-1 and 3-2 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Global fleet average of bulk carriers as DESNZ takes it (all size classes, average laden); location GLO as a screening proxy"
       notes: >-
         Climate change only. The size classes range from 0.0025 (200,000+ dwt) to 0.0292 (under 10,000 dwt)
         kg CO2 per tonne.km; the average row is used. Ship construction, port handling and the empty
         return are not counted separately (the DESNZ factor is per laden tonne.km at average load).
+        Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of
+        its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases
+        only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the
+        supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Sea freight per tonne-kilometre of the average bulk carrier, from DESNZ 2026 (OGL v3.0): the ship's
       direct CO2, CH4 and N2O plus the well-to-tank of its fuel. Excluded: ship construction and
