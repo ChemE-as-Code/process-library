@@ -1,0 +1,88 @@
+"""scripts/open_crops.py: open crop production per country (#1815, ADR 0052)."""
+
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import open_crops as oc  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    lib = tmp_path_factory.mktemp("lib")
+    (lib / "lci/open/sources").mkdir(parents=True)
+    for name in (oc.FACTORS, oc.EXTRACT, oc.OUTPUT):
+        shutil.copy(ROOT / name, lib / name)
+    return lib
+
+
+@pytest.fixture(scope="module")
+def activities() -> dict[str, dict]:
+    return {a["id"]: a for a in yaml.safe_load((ROOT / oc.OUTPUT).read_text(encoding="utf-8"))["activities"]}
+
+
+def test_committed_output_is_current() -> None:
+    assert oc.main(["--library", str(ROOT), "--check"]) == 0
+
+
+def test_check_fails_when_stale_and_a_rewrite_restores_the_bytes(library: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    target = library / oc.OUTPUT
+    original = target.read_bytes()
+    target.write_bytes(original + b"# stale\n")
+    assert oc.main(["--library", str(library), "--check"]) == 1
+    assert "stale" in capsys.readouterr().err
+    assert oc.main(["--library", str(library)]) == 0
+    assert target.read_bytes() == original
+
+
+def test_the_tier_1_factors_are_those_of_faostats_own_series() -> None:
+    """France 2018: every factor of ``field:`` is a ratio of two published FAOSTAT values."""
+    model = oc.Model(ROOT)
+    field = model.f["field"]
+    fr = {e: v for (s, c, i, e, y), v in model.x.items() if (s, c, i) == ("faostat-gce", "FR", "Nutrient nitrogen N (total)")}
+    used, gone, leached = (fr[k] for k in ("Synthetic fertilizers (Agricultural use)", "Nitrogen fertilizer content applied that volatilises", "Nitrogen fertilizer content applied that leaches"))
+    to_n = 1e6 * 28 / 44  # kt N2O to kg N2O-N
+    assert fr["Synthetic fertilizers (Direct emissions N2O)"] * to_n / used == pytest.approx(field["ef_direct"]["value"], rel=1e-4)
+    assert gone / used == pytest.approx(field["frac_volatilised"]["value"], rel=1e-6)
+    assert leached / used == pytest.approx(field["frac_leached"]["value"], rel=1e-6)
+    assert fr["Indirect emissions (N2O that volatilises) (Synthetic fertilizers)"] * to_n / gone == pytest.approx(field["ef_volatilised"]["value"], rel=1e-4)
+    assert fr["Indirect emissions (N2O that leaches) (Synthetic fertilizers)"] * to_n / leached == pytest.approx(field["ef_leached"]["value"], rel=1e-4)
+
+
+def test_nitrogen_and_phosphate_inputs_give_back_the_survey_rates(activities: dict[str, dict]) -> None:
+    """The N and P2O5 of the inputs times the yield are the rates of the survey, for every crop and country."""
+    model = oc.Model(ROOT)
+    for crop in model.f["crops"].values():
+        for code in crop["countries"]:
+            rows = {i.get("use") or i["dataset"]["path"].split("/")[1]: i["amount"] for i in activities[f"{crop['id']}-{code.lower()}"]["inputs"]}
+            per_ha = model.crop_yield(crop, code)
+            nitrogen = rows.get("urea-1", 0.0) * 0.46 + rows.get("ammonium-nitrate-1", 0.0) * 0.335
+            assert nitrogen * per_ha == pytest.approx(model.rate(crop, code, "N")[0], rel=1e-4), (crop["id"], code)
+            assert rows.get("triple-superphosphate", 0.0) * 0.53628 * per_ha == pytest.approx(model.rate(crop, code, "P2O5")[0], rel=1e-4)
+
+
+def test_every_crop_has_three_countries_says_what_it_excludes_and_keeps_field_rows_apart(activities: dict[str, dict]) -> None:
+    crops = oc.load_factors(ROOT)["crops"].values()
+    assert len(crops) >= 6 and all(len(c["countries"]) >= 3 for c in crops)
+    assert len(activities) == sum(len(c["countries"]) for c in crops)
+    for oid, act in activities.items():
+        quality = act["data_quality"]
+        assert "excluding land-use change" in act["name"] and "EXCLUDES LAND-USE CHANGE" in quality["notes"], oid
+        assert "straw" in act["source"] and quality["status"] == "screening" and quality["reference_year"] == 2018, oid
+        field = [e for e in act["emissions"] if e["source"].startswith("FIELD")]
+        assert any("indirect N2O" in e["source"] for e in field) and any("direct N2O of crop residues" in e["source"] for e in field), oid
+        assert any("CH4" in e["source"] for e in field) == oid.startswith("rice-paddy-"), oid
+
+
+def test_the_coverage_rows_name_exactly_these_activities(activities: dict[str, dict]) -> None:
+    rows = yaml.safe_load((ROOT / "lci/open/coverage/candidates.yaml").read_text(encoding="utf-8"))["candidates"]
+    ids = ("wheat", "rice-paddy", "soybeans", "barley", "rapeseed", "potatoes", "sugar-beet", "sugar-cane")
+    named = [c.removeprefix("lci/open: ") for r in rows if r["id"] in ids for c in r["covered_by"]]
+    assert sorted(named) == sorted(activities)
