@@ -7,13 +7,15 @@ under #174 and #306. Discovery priority pending qualification.
 
 Sell **one metric tonne of free-flowing, wax-sealed sulfur-coated urea**
 as bulk nitrogen fertiliser at loadout, before blending, packaging or field use.
-[Penn State Extension, Sulfur-Coated Urea](https://extension.psu.edu/downloadable/download/sample/sample_id/14435/#page=15)
-describes this fertiliser class, including the wax option and typical 32–43% N.
-Wax seals defects in the sulfur shell. Handling damage can accelerate release,
-so test the finished lot after handling.
+[Penn State Extension, “Coated ureas”](https://extension.psu.edu/enhanced-efficiency-nitrogen-fertilizers-for-turfgrasses)
+describes sulfur coating on prills or granules, wax as an optional sealant
+for shell defects and faster nitrogen release from imperfect coatings.
+**OPEN** verify the typical commercial N range and test whether handling
+damages the coating and accelerates release.
 
-[US3991225A, Example III and note b](https://patents.google.com/patent/US3991225A/en)
-reports a large pilot run with flights and a deflector pan at
+[US3991225A, column 11 and Example III, note b](https://patents.google.com/patent/US3991225A/en)
+identifies commercial granular urea (98% −6 +10 mesh) as the substrate.
+Example III names no other substrate. It reports a large pilot run with flights and a deflector pan at
 4,000 lb/h × 0.45359237 kg/lb ÷ 1,000 = **1.81 t/h**. Select the
 20.5% coating case. In the patent's seven-day immersion test (50 g product
 in 250 mL water at 100 ± 1 °F), 14% of the urea dissolved, compared with
@@ -22,6 +24,12 @@ performance benchmark. It measures the fraction of core urea released,
 not the nitrogen grade or a field lifetime. **OPEN** commercial deployment
 of this recipe, sustained saleable throughput, buyer tolerances for release,
 size, abrasion and moisture, and a guaranteed N assay.
+
+**ASSUMED** purchased prills and `urea-1` prills can both achieve the
+granular benchmark of 14% seven-day dissolution at 20.5% coating by mass.
+**OPEN** check each feed’s size distribution and surface suitability for
+uniform coating. Run a coating trial on each feed at that loading and
+repeat the immersion test before and after bulk handling.
 
 ## Mass basis per tonne of accepted product
 
