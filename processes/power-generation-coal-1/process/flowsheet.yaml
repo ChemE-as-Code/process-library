@@ -1,0 +1,857 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# A supercritical pulverised-coal plant without CO2 capture (boiler with SCR, air preheater with
+# sorbent injection, fabric filter, wet limestone desulfurisation, single-reheat steam turbine with
+# seven feedwater heaters and a deaerator, surface condenser on a wet cooling tower) at the
+# operating point of NETL's Case B12A (DESIGN.md D-001 to D-009).
+# Where the values come from:
+# - temperatures and pressures: NETL Case B12A (SRC-1, Exhibits 4-64 and 4-72), given;
+# - flows, compositions and duties: scripts/pc_balance.py (run with `cheme run`): the coal, air,
+#   reagents, water and steam flows are NETL's, every outlet of the gas path follows from the
+#   elements and the reactions of process/reactions.yaml, and the power, the condenser duty and the
+#   boiler's heat from NETL's steam enthalpies.
+# Core has no property data for the lumped coal and no boiler or steam turbine model (L-1, L-2).
+schema: cheme/process/v1
+kind: flowsheet
+title: Supercritical pulverised-coal power plant without CO2 capture, 650 MW net
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: ISO ambient (15 degC, 101.3 kPa, 60 % RH), full load, 686 MW gross, bituminous Illinois No. 6 coal (NETL Case B12A, D-002, D-003)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: COAL, title: "Bituminous coal (Illinois No. 6), as received at the coal silos", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air: combustion air, preheater leakage and oxidation air", category: raw_material, ports: [{id: comb, direction: out}, {id: leak, direction: out}, {id: oxid, direction: out}]}
+  - {id: NH3W, title: "Aqueous ammonia, 25 wt% NH3 (ammonium-hydroxide-1), for the SCR", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HLIME, title: Hydrated lime for the SO3 capture, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAC, title: Brominated powdered activated carbon for the mercury capture, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LST, title: Limestone for the desulfurisation, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: RW, title: "Raw water (municipal and ground water) to the desulfurisation and the cooling tower", category: raw_material, ports: [{id: slurry, direction: out}, {id: fgd, direction: out}, {id: tower, direction: out}]}
+  - {id: DMW, title: Demineralised water to the condenser and for diluting the ammonia, category: raw_material, ports: [{id: dilution, direction: out}, {id: makeup, direction: out}]}
+products:
+  - id: ELEC
+    title: Net electricity to the 345 kV grid (generation less own use)
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: in, direction: in, kind: energy}]
+  - {id: STACK, title: Stack gas to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: BA, title: "Bottom ash, dry, to landfill", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: FA, title: "Fly ash with spent sorbents and salts, to landfill", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: GYP, title: "FGD gypsum, dewatered, to use in wallboard (material recovery)", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Deaerator vent and cycle blowdown, category: emission, ports: [{id: in, direction: in}]}
+  - {id: EVAP, title: Cooling tower evaporation to atmosphere, category: emission, ports: [{id: in, direction: in}]}
+  - {id: BLOWDOWN, title: Cooling tower blowdown to treatment and discharge, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Generator and transformer losses to the surroundings
+    category: utility
+    utility: {kind: other}
+    ports:
+      - {id: gen, direction: in, kind: energy}
+      - {id: tr, direction: in, kind: energy}
+
+blocks:
+  - id: BLR
+    title: "Pulverised-coal boiler with SCR"
+    class: ReactingChemicals
+    ports:
+      - {id: coal, direction: in}
+      - {id: air, direction: in}
+      - {id: ash, direction: out}
+      - {id: nh3, direction: in}
+      - {id: water, direction: in}
+      - {id: out, direction: out}
+      - {id: fw, direction: in}
+      - {id: hp, direction: out}
+      - {id: crh, direction: in}
+      - {id: hrh, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: power_r101, direction: in, kind: energy}
+  - id: PMC
+    title: "Air preheater, sorbent injection and fabric filter"
+    class: Separating
+    ports:
+      - {id: gas, direction: in}
+      - {id: leak, direction: in}
+      - {id: lime, direction: in}
+      - {id: pac, direction: in}
+      - {id: brine, direction: in}
+      - {id: solids, direction: out}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: power_r102, direction: in, kind: energy}
+      - {id: power_f101, direction: in, kind: energy}
+  - id: FGD
+    title: "Wet limestone flue-gas desulfurisation"
+    class: ReactingChemicals
+    ports:
+      - {id: blowdown, direction: out}
+      - {id: gas, direction: in}
+      - {id: limestone, direction: in}
+      - {id: water, direction: in}
+      - {id: makeup, direction: in}
+      - {id: air, direction: in}
+      - {id: stack, direction: out}
+      - {id: gypsum, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: power_m101, direction: in, kind: energy}
+  - id: STC
+    title: "Steam turbine generator, condenser and feedwater train"
+    class: DrivingByTurbine
+    ports:
+      - {id: fw, direction: out}
+      - {id: hp, direction: in}
+      - {id: crh, direction: out}
+      - {id: hrh, direction: in}
+      - {id: dmw, direction: in}
+      - {id: vent, direction: out}
+      - {id: power, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: power_p201, direction: in, kind: energy}
+  - id: CW
+    title: "Circulating water system and wet cooling tower"
+    class: Cooling
+    ports:
+      - {id: makeup, direction: in}
+      - {id: evap, direction: out}
+      - {id: blowdown, direction: out}
+      - {id: heat, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy}
+  - id: EL
+    title: "Step-up transformer, auxiliary power and balance-of-plant loads"
+    class: ProcessStep
+    ports:
+      - {id: gen, direction: in, kind: energy}
+      - {id: cp, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: boiler, direction: out, kind: energy}
+      - {id: idf, direction: out, kind: energy}
+      - {id: fgd, direction: out, kind: energy}
+      - {id: mill, direction: out, kind: energy}
+      - {id: inj, direction: out, kind: energy}
+      - {id: filter, direction: out, kind: energy}
+      - {id: scr, direction: out, kind: energy}
+      - {id: tr, direction: out, kind: energy}
+      - {id: net, direction: out, kind: energy}
+
+steps:
+  - id: B101
+    block: BLR
+    title: "Supercritical pulverised-coal furnace with low-NOx burners and overfire air (gas side)"
+    class: ReactingChemicals
+    reactions: [COMB, CHAR, NOX]
+    reactor: conversion
+    links: [{target: equipment, ref: B-101}]
+    ports:
+      - {id: coal, direction: in, delegates: coal}
+      - {id: air, direction: in, delegates: air}
+      - {id: gas, direction: out}
+      - {id: ash, direction: out, delegates: ash}
+      - {id: heat, direction: out, kind: energy}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: R101
+    block: BLR
+    title: "Selective catalytic reduction of NOx"
+    class: ReactingChemicals
+    reactions: [SCR, NH3_OX, SO3_FORM]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out, delegates: out}
+      - {id: power, direction: in, kind: energy, delegates: power_r101}
+  - id: H101
+    block: BLR
+    title: "Once-through boiler, water/steam side (economiser, evaporator, superheater, reheater)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: B-101}]
+    ports:
+      - {id: fw, direction: in, delegates: fw}
+      - {id: hp, direction: out, delegates: hp}
+      - {id: crh, direction: in, delegates: crh}
+      - {id: hrh, direction: out, delegates: hrh}
+      - {id: heat, direction: in, kind: energy}
+  - id: R102
+    block: PMC
+    title: "Air preheater (gas side) with hydrated lime and carbon injection and the FGD blowdown spray dryer evaporator"
+    class: ReactingChemicals
+    reactions: [DSI]
+    reactor: conversion
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: leak, direction: in, delegates: leak}
+      - {id: lime, direction: in, delegates: lime}
+      - {id: pac, direction: in, delegates: pac}
+      - {id: brine, direction: in, delegates: brine}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_r102}
+  - id: F101
+    block: PMC
+    title: "Pulse-jet fabric filter"
+    class: Separating
+    links: [{target: equipment, ref: F-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: solids, direction: out, delegates: solids}
+      - {id: gas, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_f101}
+  - id: K101
+    block: PMC
+    title: "Induced draught fans"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M101
+    block: FGD
+    title: "Limestone mill and slurry preparation"
+    class: Mixing
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: limestone, direction: in, delegates: limestone}
+      - {id: water, direction: in, delegates: water}
+      - {id: slurry, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_m101}
+  - id: C101
+    block: FGD
+    title: "Wet limestone absorber with forced oxidation and gypsum dewatering"
+    class: ReactingChemicals
+    reactions: [FGD_SO2, FGD_HCL]
+    reactor: conversion
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: blowdown, direction: out, delegates: blowdown}
+      - {id: gas, direction: in, delegates: gas}
+      - {id: slurry, direction: in}
+      - {id: makeup, direction: in, delegates: makeup}
+      - {id: air, direction: in, delegates: air}
+      - {id: stack, direction: out, delegates: stack}
+      - {id: gypsum, direction: out, delegates: gypsum}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: X201
+    block: STC
+    title: "Steam turbine generator (HP, IP and LP sections, single reheat, extractions)"
+    class: DrivingByTurbine
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: hp, direction: in, delegates: hp}
+      - {id: crh, direction: out, delegates: crh}
+      - {id: hrh, direction: in, delegates: hrh}
+      - {id: e7, direction: out}
+      - {id: e6, direction: out}
+      - {id: e5, direction: out}
+      - {id: eda, direction: out}
+      - {id: ebfp, direction: out}
+      - {id: e4, direction: out}
+      - {id: e3, direction: out}
+      - {id: e2, direction: out}
+      - {id: e1, direction: out}
+      - {id: exhaust, direction: out}
+      - {id: power, direction: out, kind: energy, delegates: power}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  - id: E201
+    block: STC
+    title: "Surface condenser"
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: exhaust, direction: in}
+      - {id: bfpx, direction: in}
+      - {id: drain, direction: in}
+      - {id: condensate, direction: out}
+      - {id: dmw, direction: in, delegates: dmw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: P201
+    block: STC
+    title: "Condensate pumps"
+    class: GeneratingFlow
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power_p201}
+  - id: H201
+    block: STC
+    title: "Feedwater train: four LP heaters, deaerator, turbine-driven boiler feed pumps, three HP heaters"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-201}]
+    ports:
+      - {id: fw, direction: out, delegates: fw}
+      - {id: e7, direction: in}
+      - {id: e6, direction: in}
+      - {id: e5, direction: in}
+      - {id: eda, direction: in}
+      - {id: ebfp, direction: in}
+      - {id: e4, direction: in}
+      - {id: e3, direction: in}
+      - {id: e2, direction: in}
+      - {id: e1, direction: in}
+      - {id: bfpx, direction: out}
+      - {id: drain, direction: out}
+      - {id: cond, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+  - id: CT301
+    block: CW
+    title: "Wet cooling tower with circulating water pumps and fans"
+    class: Cooling
+    links: [{target: equipment, ref: CT-301}]
+    ports:
+      - {id: makeup, direction: in, delegates: makeup}
+      - {id: evap, direction: out, delegates: evap}
+      - {id: blowdown, direction: out, delegates: blowdown}
+      - {id: heat, direction: in, kind: energy, delegates: heat}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: T901
+    block: EL
+    title: "Generator step-up transformer and auxiliary power distribution"
+    class: ProcessStep
+    links: [{target: equipment, ref: T-901}]
+    ports:
+      - {id: gen, direction: in, kind: energy, delegates: gen}
+      - {id: cp, direction: out, kind: energy, delegates: cp}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: boiler, direction: out, kind: energy, delegates: boiler}
+      - {id: idf, direction: out, kind: energy, delegates: idf}
+      - {id: fgd, direction: out, kind: energy, delegates: fgd}
+      - {id: mill, direction: out, kind: energy, delegates: mill}
+      - {id: inj, direction: out, kind: energy, delegates: inj}
+      - {id: filter, direction: out, kind: energy, delegates: filter}
+      - {id: scr, direction: out, kind: energy, delegates: scr}
+      - {id: bop, direction: out, kind: energy}
+      - {id: tr, direction: out, kind: energy, delegates: tr}
+      - {id: net, direction: out, kind: energy, delegates: net}
+  - id: U901
+    block: EL
+    title: "Balance-of-plant loads: coal and ash handling, ground water pumps, controls, lighting, HVAC"
+    class: ProcessStep
+    ports:
+      - {id: power, direction: in, kind: energy}
+
+streams:
+  # ---- gas path (D-003 to D-007)
+  - id: S1
+    title: "Coal to the pulverisers, as received"
+    from: COAL.out
+    to: B101.coal
+    template: coal
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 8 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 8 (14.7 psia)"}
+        flow: {value: 214574.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibits 4-64 (stream 8) and 4-65, as-received coal feed"}
+        composition: {basis: mass_fraction, values: {COAL: 0.7918, H2O: 0.1112, ASH: 0.097}, provenance: assumed, source: "scripts/pc_balance.py: the as-received ultimate analysis of SRC-1 Exhibit 2-4 (moisture 11.12, ash 9.70, combustible matter 79.18 wt%), D-003"}
+  - id: S2
+    title: "Combustion air to the furnace (primary, secondary and infiltration)"
+    from: AIR.comb
+    to: B101.air
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 1 (15 degC ambient)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 1 (14.7 psia)"}
+        flow: {value: 2122627.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64: streams 1 less 3, 4 less 6, and 7 (the fans' air less the preheater leakage, plus infiltration), D-004"}
+        composition: {basis: mass_fraction, values: {AR: 0.01273708, CO2: 0.00045754, H2O: 0.00618066, N2: 0.75064108, O2: 0.22998364}, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 1 (ambient air, mole fractions Ar 0.0092, CO2 0.0003, H2O 0.0099, N2 0.7732, O2 0.2074), as mass fractions"}
+  - id: S3
+    title: "Boiler exit gas with fly ash"
+    from: B101.gas
+    to: R101.gas
+    template: flue
+    state:
+      design:
+        temperature: {value: 658.15, provenance: assumed, source: "SRC-1 Exhibit 4-64 stream 11 (385 degC, after the SCR; the same before it, ASSUMED)"}
+        pressure: {value: 98.6, provenance: given, source: "SRC-1 Exhibit 4-64 stream 11 (14.3 psia)"}
+        flow: {value: 2332874.1, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: coal and air burnt (D-004) less the bottom ash"}
+        composition: {basis: mass_fraction, values: {H2O: 0.0528029, ASH: 0.00713752, AR: 0.01158917, CO2: 0.21397308, N2: 0.68402586, O2: 0.02505996, SO2: 0.00461265, HCL: 0.00014239, CARB: 0.00028145, NO2: 0.00037501}, provenance: assumed, source: "scripts/pc_balance.py: complete reaction of the furnace's set (D-004)"}
+  - id: S4
+    title: "Bottom ash"
+    from: B101.ash
+    to: BA.in
+    template: bottom-ash
+    state:
+      design:
+        temperature: {value: 1589.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 9 (1,316 degC, at the furnace bottom)"}
+        pressure: {value: 98.6, provenance: given, source: "SRC-1 Exhibit 4-64 stream 9 (14.3 psia)"}
+        flow: {value: 4326.9, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: 20 % of the ash with its unburnt carbon (SRC-1 Exhibit 4-62); SRC-1 stream 9 4,326 kg/h"}
+        composition: {basis: mass_fraction, values: {ASH: 0.96206309, CARB: 0.03793691}, provenance: assumed, source: "scripts/pc_balance.py: ash and its share of the unburnt carbon (D-004)"}
+  - id: S5
+    title: "Aqueous ammonia, 25 wt%, to the SCR"
+    from: NH3W.out
+    to: R101.nh3
+    template: ammonia-water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-005: ambient"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005: ammonia feed pump discharge"}
+        flow: {value: 1493.8, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the NH3 of SRC-1 Exhibit 4-76, 52.0 short tons a day of 19 wt% solution at full load, as 25 wt% solution (D-005)"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: assumed, source: "scripts/pc_balance.py: 25 wt% NH3 (ammonium-hydroxide-1)"}
+  - id: S22
+    title: "Water diluting the aqueous ammonia to 19 wt%"
+    from: DMW.dilution
+    to: R101.water
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-005: ambient"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005: demineralised water pump discharge"}
+        flow: {value: 471.7, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the rest of SRC-1 Exhibit 4-76's 52.0 short tons a day of 19 wt% solution (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "demineralised water"}
+  - id: S6
+    title: "Flue gas after the SCR"
+    from: R101.out
+    to: R102.gas
+    template: flue
+    state:
+      design:
+        temperature: {value: 658.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 11 (385 degC)"}
+        pressure: {value: 98.6, provenance: given, source: "SRC-1 Exhibit 4-64 stream 11 (14.3 psia)"}
+        flow: {value: 2334839.7, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: S3 + S5 + S22"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05369232, ASH: 0.00713151, AR: 0.01157941, CO2: 0.21379295, N2: 0.68366631, O2: 0.02496442, SO2: 0.00442307, HCL: 0.00014227, CARB: 0.00028122, NO2: 0.00009330, NH3: 0.00000114, SO3: 0.00023208}, provenance: assumed, source: "scripts/pc_balance.py: after the SCR reactions (D-005)"}
+  - id: S7
+    title: "Air leakage of the air preheater"
+    from: AIR.leak
+    to: R102.leak
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 1; the fans' 2 to 9 K rise left out"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 1 (14.7 psia)"}
+        flow: {value: 121368.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 streams 3 + 6"}
+        composition: {basis: mass_fraction, values: {AR: 0.01273708, CO2: 0.00045754, H2O: 0.00618066, N2: 0.75064108, O2: 0.22998364}, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 1 (ambient air, mole fractions Ar 0.0092, CO2 0.0003, H2O 0.0099, N2 0.7732, O2 0.2074), as mass fractions"}
+  - id: S8
+    title: "Hydrated lime (dry sorbent injection)"
+    from: HLIME.out
+    to: R102.lime
+    template: lime
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 10 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 10 (14.7 psia)"}
+        flow: {value: 1181.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 10, 1,169 kg/h solids and 12 kg/h water"}
+        composition: {basis: mass_fraction, values: {CAOH2: 0.98983912, H2O: 0.01016088}, provenance: assumed, source: "scripts/pc_balance.py: the solids taken as pure Ca(OH)2 (ASSUMED, D-006)"}
+  - id: S9
+    title: "Powdered activated carbon"
+    from: PAC.out
+    to: R102.pac
+    template: carbon
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 13 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 13 (14.7 psia)"}
+        flow: {value: 47.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 13"}
+        composition: {basis: mass_fraction, values: {CARB: 1}, provenance: assumed, source: "scripts/pc_balance.py: counted as carbon"}
+  - id: S10
+    title: "FGD blowdown to the spray dryer evaporator"
+    from: C101.blowdown
+    to: R102.brine
+    template: brine
+    state:
+      design:
+        temperature: {value: 330.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 22 (57 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 22 (14.7 psia)"}
+        flow: {value: 12197.2, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the water of SRC-1 Exhibit 4-64 stream 22 with the absorbed chloride (D-007); SRC-1 12,079 kg/h liquid"}
+        composition: {basis: mass_fraction, values: {H2O: 0.9589657, CACL2: 0.0410343}, provenance: assumed, source: "scripts/pc_balance.py: water and CaCl2; NaCl and the 184 kg/h of recirculated solids left out (D-007)"}
+  - id: S11
+    title: "Flue gas to the fabric filter"
+    from: R102.out
+    to: F101.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 416.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 14 (143 degC)"}
+        pressure: {value: 97.2, provenance: given, source: "SRC-1 Exhibit 4-64 stream 14 (14.1 psia)"}
+        flow: {value: 2469632.9, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: S6 to S10; SRC-1 stream 14 2,467,735 kg/h with solids"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05585598, ASH: 0.00674227, AR: 0.01157336, CO2: 0.20214656, N2: 0.68324123, O2: 0.03490421, SO2: 0.00418166, HCL: 0.0001345, CARB: 0.0002849, NO2: 0.00008821, NH3: 0.00000108, CAOH2: 0.00027028, CACL2: 0.00020266, CASO4: 0.0003731}, provenance: assumed, source: "scripts/pc_balance.py: after the SO3 capture (D-006)"}
+  - id: S12
+    title: "Fly ash with spent sorbents and salts"
+    from: F101.solids
+    to: FA.in
+    template: fly-ash
+    state:
+      design:
+        temperature: {value: 416.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 15 (143 degC)"}
+        pressure: {value: 97.2, provenance: given, source: "SRC-1 Exhibit 4-64 stream 15 (14.1 psia)"}
+        flow: {value: 19444.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the solids of S11 (D-006); SRC-1 stream 15 19,473 kg/h; the stack dust (28 kg/h) not deducted (D-010)"}
+        composition: {basis: mass_fraction, values: {ASH: 0.85635476, CARB: 0.03618573, CASO4: 0.04738902, CAOH2: 0.0343296, CACL2: 0.0257409}, provenance: assumed, source: "scripts/pc_balance.py: fly ash, unburnt and activated carbon, CaSO4, unspent Ca(OH)2, CaCl2"}
+  - id: S13
+    title: "Flue gas to the induced draught fan"
+    from: F101.gas
+    to: K101.in
+    template: clean
+    state:
+      design:
+        temperature: {value: 416.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 16 (143 degC)"}
+        pressure: {value: 95.8, provenance: given, source: "SRC-1 Exhibit 4-64 stream 16 (13.9 psia)"}
+        flow: {value: 2450189.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: S11 less S12; SRC-1 stream 16 2,448,262 kg/h"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05629924, AR: 0.0116652, CO2: 0.20375074, N2: 0.68866323, O2: 0.03518119, SO2: 0.00421484, HCL: 0.00013557, NO2: 0.00008891, NH3: 0.00000108}, provenance: assumed, source: "scripts/pc_balance.py: the gas of S11; SRC-1 stream 16: N2 0.7281, O2 0.0329, CO2 0.1372, H2O 0.0911, SO2 0.0020 mole fraction"}
+  - id: S14
+    title: "Flue gas to the absorber"
+    from: K101.out
+    to: C101.gas
+    template: clean
+    state:
+      design:
+        temperature: {value: 429.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 17 (156 degC)"}
+        pressure: {value: 105.5, provenance: given, source: "SRC-1 Exhibit 4-64 stream 17 (15.3 psia)"}
+        flow: {value: 2450189.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: = S13"}
+        composition: {basis: mass_fraction, values: {H2O: 0.05629924, AR: 0.0116652, CO2: 0.20375074, N2: 0.68866323, O2: 0.03518119, SO2: 0.00421484, HCL: 0.00013557, NO2: 0.00008891, NH3: 0.00000108}, provenance: assumed, source: "scripts/pc_balance.py: = S13"}
+  - id: S15
+    title: "Limestone"
+    from: LST.out
+    to: M101.limestone
+    template: limestone
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 23 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 23 (14.7 psia)"}
+        flow: {value: 20757.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibits 4-64 (stream 23 solids) and 4-65"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.84545004, ASH: 0.15454996}, provenance: assumed, source: "scripts/pc_balance.py: CaCO3 from the reagent's carbon, 2,106 kg/h (SRC-1 Exhibit 4-68), the rest inert (D-007)"}
+  - id: S16
+    title: "Raw water to the limestone slurry"
+    from: RW.slurry
+    to: M101.water
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 23 (15 degC)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-007: raw water pump discharge"}
+        flow: {value: 48487.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 23, its liquid"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "raw water, dissolved solids not modelled"}
+  - id: S17
+    title: "Limestone slurry to the absorber"
+    from: M101.slurry
+    to: C101.slurry
+    template: limestone
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 23 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 23 (14.7 psia)"}
+        flow: {value: 69244.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: S15 + S16"}
+        composition: {basis: mass_fraction, values: {CACO3: 0.25343721, ASH: 0.04632883, H2O: 0.70023396}, provenance: assumed, source: "scripts/pc_balance.py: S15 + S16"}
+  - id: S18
+    title: "Raw water make-up to the absorber"
+    from: RW.fgd
+    to: C101.makeup
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 18 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 18 (14.7 psia)"}
+        flow: {value: 87072.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 18"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "raw water, dissolved solids not modelled"}
+  - id: S19
+    title: "Oxidation air to the absorber"
+    from: AIR.oxid
+    to: C101.air
+    template: air
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 19 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 19 (14.7 psia)"}
+        flow: {value: 99902.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 19"}
+        composition: {basis: mass_fraction, values: {AR: 0.01273708, CO2: 0.00045754, H2O: 0.00618066, N2: 0.75064108, O2: 0.22998364}, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 1 (ambient air, mole fractions Ar 0.0092, CO2 0.0003, H2O 0.0099, N2 0.7732, O2 0.2074), as mass fractions"}
+  - id: S20
+    title: "Stack gas"
+    from: C101.stack
+    to: STACK.in
+    template: stack
+    state:
+      design:
+        temperature: {value: 330.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 20 (57 degC)"}
+        pressure: {value: 102.0, provenance: given, source: "SRC-1 Exhibit 4-64 stream 20 (14.8 psia)"}
+        flow: {value: 2659004.1, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the absorber's balance (D-007); SRC-1 stream 20 2,657,150 kg/h"}
+        composition: {basis: mass_fraction, values: {H2O: 0.09526223, AR: 0.01122767, CO2: 0.18776711, N2: 0.66278408, O2: 0.04010807, SO2: 0.00007591, HCL: 0.00000125, NO2: 0.00008192, NH3: 0.00000100, CO2L: 0.00269076}, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 stream 20: N2 0.6803, O2 0.0363, Ar 0.0081, CO2 0.1245 (limestone's included), H2O 0.1508 mole fraction"}
+  - id: S21
+    title: "Gypsum, dewatered"
+    from: C101.gypsum
+    to: GYP.in
+    template: gypsum
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 21 (15 degC)"}
+        pressure: {value: 101.4, provenance: given, source: "SRC-1 Exhibit 4-64 stream 21 (14.7 psia)"}
+        flow: {value: 35205.6, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the absorber's balance (D-007); SRC-1 stream 21 35,056 kg/h"}
+        composition: {basis: mass_fraction, values: {GYPS: 0.77297491, CACO3: 0.03628859, ASH: 0.09112168, H2O: 0.09961483}, provenance: assumed, source: "scripts/pc_balance.py: gypsum with unreacted CaCO3, the limestone's inerts and 3,507 kg/h of moisture (SRC-1 stream 21)"}
+  # ---- water/steam cycle (SRC-1 Exhibits 4-64 and 4-72, D-008); the loop is closed on the turbine's flows
+  - id: S30
+    title: "Feedwater to the boiler"
+    from: H201.fw
+    to: H101.fw
+    template: water
+    state:
+      design:
+        temperature: {value: 563.71, provenance: given, source: "SRC-1 Exhibit 4-72, to boiler (555 degF, 3,691 psia)"}
+        pressure: {value: 25448.55, provenance: given, source: "SRC-1 Exhibit 4-72, to boiler (555 degF, 3,691 psia)"}
+        flow: {value: 1889118.3, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: = S31; SRC-1 Exhibit 4-72 has 16 kg/h more"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S31
+    title: "Main steam to the HP turbine"
+    from: H101.hp
+    to: X201.hp
+    template: water
+    state:
+      design:
+        temperature: {value: 866.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 24 (593 degC, 24.23 MPa)"}
+        pressure: {value: 24230.0, provenance: given, source: "SRC-1 Exhibit 4-64 stream 24 (593 degC, 24.23 MPa)"}
+        flow: {value: 1889118.3, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 24"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S32
+    title: "Cold reheat to the boiler"
+    from: X201.crh
+    to: H101.crh
+    template: water
+    state:
+      design:
+        temperature: {value: 615.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 25 (342 degC, 4.90 MPa)"}
+        pressure: {value: 4900.0, provenance: given, source: "SRC-1 Exhibit 4-64 stream 25 (342 degC, 4.90 MPa)"}
+        flow: {value: 1579312.5, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 25"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S33
+    title: "Hot reheat to the IP turbine"
+    from: H101.hrh
+    to: X201.hrh
+    template: water
+    state:
+      design:
+        temperature: {value: 866.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 26 (593 degC, 4.80 MPa)"}
+        pressure: {value: 4800.0, provenance: given, source: "SRC-1 Exhibit 4-64 stream 26 (593 degC, 4.80 MPa)"}
+        flow: {value: 1579312.5, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 26"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S34
+    title: "HP extraction to feedwater heater 7"
+    from: X201.e7
+    to: H201.e7
+    template: water
+    state:
+      design:
+        temperature: {value: 675.93, provenance: given, source: "SRC-1 Exhibit 4-72, heater 7 (757 degF, 1071 psia)"}
+        pressure: {value: 7384.28, provenance: given, source: "SRC-1 Exhibit 4-72, heater 7 (757 degF, 1071 psia)"}
+        flow: {value: 139664.3, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 307,907 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S35
+    title: "Cold reheat extraction to feedwater heater 6"
+    from: X201.e6
+    to: H201.e6
+    template: water
+    state:
+      design:
+        temperature: {value: 613.71, provenance: given, source: "SRC-1 Exhibit 4-72, heater 6 (645 degF, 682 psia)"}
+        pressure: {value: 4702.22, provenance: given, source: "SRC-1 Exhibit 4-72, heater 6 (645 degF, 682 psia)"}
+        flow: {value: 170141.6, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 375,098 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S36
+    title: "IP extraction to feedwater heater 5"
+    from: X201.e5
+    to: H201.e5
+    template: water
+    state:
+      design:
+        temperature: {value: 733.71, provenance: given, source: "SRC-1 Exhibit 4-72, heater 5 (861 degF, 298 psia)"}
+        pressure: {value: 2054.64, provenance: given, source: "SRC-1 Exhibit 4-72, heater 5 (861 degF, 298 psia)"}
+        flow: {value: 146196.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 322,307 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S37
+    title: "IP exhaust steam to the deaerator"
+    from: X201.eda
+    to: H201.eda
+    template: water
+    state:
+      design:
+        temperature: {value: 542.59, provenance: given, source: "SRC-1 Exhibit 4-72, the deaerator (517 degF, 72 psia)"}
+        pressure: {value: 496.42, provenance: given, source: "SRC-1 Exhibit 4-72, the deaerator (517 degF, 72 psia)"}
+        flow: {value: 72129.8, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 159,019 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S38
+    title: "IP exhaust steam to the boiler feed pump turbines"
+    from: X201.ebfp
+    to: H201.ebfp
+    template: water
+    state:
+      design:
+        temperature: {value: 542.59, provenance: given, source: "SRC-1 Exhibit 4-72, the feed pump turbines (517 degF, 74 psia)"}
+        pressure: {value: 510.21, provenance: given, source: "SRC-1 Exhibit 4-72, the feed pump turbines (517 degF, 74 psia)"}
+        flow: {value: 144255.5, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 318,029 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S39
+    title: "LP extraction to feedwater heater 4"
+    from: X201.e4
+    to: H201.e4
+    template: water
+    state:
+      design:
+        temperature: {value: 454.26, provenance: given, source: "SRC-1 Exhibit 4-72, heater 4 (358 degF, 30 psia)"}
+        pressure: {value: 206.84, provenance: given, source: "SRC-1 Exhibit 4-72, heater 4 (358 degF, 30 psia)"}
+        flow: {value: 61164.2, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 134,844 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S40
+    title: "LP extraction to feedwater heater 3"
+    from: X201.e3
+    to: H201.e3
+    template: water
+    state:
+      design:
+        temperature: {value: 377.59, provenance: given, source: "SRC-1 Exhibit 4-72, heater 3 (220 degF, 13 psia)"}
+        pressure: {value: 89.63, provenance: given, source: "SRC-1 Exhibit 4-72, heater 3 (220 degF, 13 psia)"}
+        flow: {value: 50482.1, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 111,294 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S41
+    title: "LP extraction to feedwater heater 2"
+    from: X201.e2
+    to: H201.e2
+    template: water
+    state:
+      design:
+        temperature: {value: 347.04, provenance: given, source: "SRC-1 Exhibit 4-72, heater 2 (165 degF, 5 psia)"}
+        pressure: {value: 34.47, provenance: given, source: "SRC-1 Exhibit 4-72, heater 2 (165 degF, 5 psia)"}
+        flow: {value: 44535.1, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 98,183 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S42
+    title: "LP extraction to feedwater heater 1"
+    from: X201.e1
+    to: H201.e1
+    template: water
+    state:
+      design:
+        temperature: {value: 327.59, provenance: given, source: "SRC-1 Exhibit 4-72, heater 1 (130 degF, 2 psia)"}
+        pressure: {value: 13.79, provenance: given, source: "SRC-1 Exhibit 4-72, heater 1 (130 degF, 2 psia)"}
+        flow: {value: 29006.3, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 63,948 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S43
+    title: "LP turbine exhaust to the condenser (wet steam)"
+    from: X201.exhaust
+    to: E201.exhaust
+    template: water
+    state:
+      design:
+        temperature: {value: 311.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 28 (38 degC); condenser pressure 50.8 mm Hg (Exhibit 4-62)"}
+        pressure: {value: 6.77, provenance: given, source: "SRC-1 Exhibit 4-64 stream 28 (38 degC); condenser pressure 50.8 mm Hg (Exhibit 4-62)"}
+        flow: {value: 1031543.4, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-64 stream 28"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S44
+    title: "Feed pump turbine exhaust to the condenser"
+    from: H201.bfpx
+    to: E201.bfpx
+    template: water
+    state:
+      design:
+        temperature: {value: 325.37, provenance: given, source: "SRC-1 Exhibit 4-72, feed pump turbine exhaust (126 degF, 2 psia)"}
+        pressure: {value: 13.79, provenance: given, source: "SRC-1 Exhibit 4-72, feed pump turbine exhaust (126 degF, 2 psia)"}
+        flow: {value: 144255.5, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: = S38"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S45
+    title: "Drains of the LP feedwater heaters to the condenser"
+    from: H201.drain
+    to: E201.drain
+    template: water
+    state:
+      design:
+        temperature: {value: 317.04, provenance: given, source: "SRC-1 Exhibit 4-72, heater 1 drain (111 degF, 1 psia)"}
+        pressure: {value: 6.89, provenance: given, source: "SRC-1 Exhibit 4-72, heater 1 drain (111 degF, 1 psia)"}
+        flow: {value: 185187.7, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: S39 to S42; SRC-1 408,304 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S46
+    title: "Condensate from the hotwell"
+    from: E201.condensate
+    to: P201.in
+    template: water
+    state:
+      design:
+        temperature: {value: 311.48, provenance: given, source: "SRC-1 Exhibit 4-72, hotwell (101 degF); condenser pressure 50.8 mm Hg (Exhibit 4-62)"}
+        pressure: {value: 6.77, provenance: given, source: "SRC-1 Exhibit 4-72, hotwell (101 degF); condenser pressure 50.8 mm Hg (Exhibit 4-62)"}
+        flow: {value: 1364772.4, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: the loop closed on S43 to S45 and S48; SRC-1 stream 29 16 kg/h more"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S47
+    title: "Condensate to the feedwater heaters"
+    from: P201.out
+    to: H201.cond
+    template: water
+    state:
+      design:
+        temperature: {value: 312.15, provenance: given, source: "SRC-1 Exhibit 4-64 stream 29 (39 degC, 1.32 MPa)"}
+        pressure: {value: 1320.0, provenance: given, source: "SRC-1 Exhibit 4-64 stream 29 (39 degC, 1.32 MPa)"}
+        flow: {value: 1364772.4, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: = S46"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S48
+    title: "Demineralised water make-up"
+    from: DMW.makeup
+    to: E201.dmw
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: given, source: "SRC-1 Exhibit 4-72, steam turbine make-up (59 degF, 15 psia)"}
+        pressure: {value: 103.42, provenance: given, source: "SRC-1 Exhibit 4-72, steam turbine make-up (59 degF, 15 psia)"}
+        flow: {value: 3785.7, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-72, 8,346 lb/h"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  - id: S49
+    title: "Deaerator vent and cycle blowdown"
+    from: H201.vent
+    to: VENT.in
+    template: water
+    state:
+      design:
+        temperature: {value: 424.82, provenance: given, source: "SRC-1 Exhibit 4-72, deaerator outlet (305 degF, 72 psia)"}
+        pressure: {value: 496.42, provenance: given, source: "SRC-1 Exhibit 4-72, deaerator outlet (305 degF, 72 psia)"}
+        flow: {value: 3785.7, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: = the make-up S48 (SRC-1 Exhibit 4-70 books it as deaerator vent, 17 gpm)"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water"}
+  # ---- cooling tower (SRC-1 Exhibit 4-70, D-009)
+  - id: S50
+    title: "Cooling tower make-up water"
+    from: RW.tower
+    to: CT301.makeup
+    template: water
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-009: at the ambient temperature"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-009: raw water pump discharge"}
+        flow: {value: 1238304.0, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: evaporation + blowdown, SRC-1 Exhibit 4-70 (4,230 + 1,227 gpm; the exhibit's withdrawal 5,458, rounding), 999.1 kg/m3"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "dissolved solids not modelled (D-009)"}
+  - id: S51
+    title: "Evaporation and drift to atmosphere"
+    from: CT301.evap
+    to: EVAP.in
+    template: water
+    state:
+      design:
+        temperature: {value: 300.15, provenance: assumed, source: "D-009: the tower's hot water temperature (27 degC, SRC-1 Exhibit 4-62)"}
+        pressure: {value: 101.3, provenance: assumed, source: "D-009: to atmosphere"}
+        flow: {value: 959872.8, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-70 cooling tower consumption 4,230 gpm, 999.1 kg/m3"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "water vapour and drift"}
+  - id: S52
+    title: "Cooling tower blowdown"
+    from: CT301.blowdown
+    to: BLOWDOWN.in
+    template: water
+    state:
+      design:
+        temperature: {value: 289.15, provenance: assumed, source: "D-009: the cold water temperature (16 degC, SRC-1 Exhibit 4-62)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-009: to treatment"}
+        flow: {value: 278431.2, basis: mass, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-70 cooling tower discharge 1,227 gpm, 999.1 kg/m3"}
+        composition: {basis: mass_fraction, values: {H2O: 1}, provenance: given, source: "dissolved solids not modelled (D-009)"}
+  # ---- energy streams (D-008, D-009)
+  - {id: Q1, title: "Heat from the furnace and flue gas to the water/steam side", kind: energy, from: B101.heat, to: H101.heat, state: {design: {duty: {value: 1416874.9, provenance: assumed, source: "scripts/pc_balance.py: feedwater to main steam plus the reheat on SRC-1's enthalpies (Exhibits 4-64, 4-72); 87.7 % of the coal's HHV, SRC-1 88.0 % (D-008)"}}}}
+  - {id: Q2, title: "Steam turbine generator's power", kind: energy, from: X201.power, to: T901.gen, state: {design: {duty: {value: 685977.0, provenance: assumed, source: "scripts/pc_balance.py: HP, IP and LP expansion on SRC-1's flows and enthalpies x 0.985 (section 4.3.4.2); SRC-1 686 MWe (D-008)"}}}}
+  - {id: Q3, title: "Generator loss", kind: energy, from: X201.loss, to: AMBIENT.gen, state: {design: {duty: {value: 10446.3, provenance: assumed, source: "scripts/pc_balance.py: 1.5 % of the shaft work (SRC-1 section 4.3.4.2, D-008)"}}}}
+  - {id: Q4, title: "Condenser duty to the cooling water", kind: energy, from: E201.cw, to: CT301.heat, state: {design: {duty: {value: 720221.4, provenance: assumed, source: "scripts/pc_balance.py: SRC-1's enthalpies; SRC-1 Exhibit 4-65 2,592 GJ/h (D-008)"}}}}
+  - {id: Q5, title: "Condensate pumps' power", kind: energy, from: T901.cp, to: P201.power, state: {design: {duty: {value: 660.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 condensate pumps"}}}}
+  - {id: Q6, title: "Circulating water pumps' and cooling tower fans' power", kind: energy, from: T901.cw, to: CT301.power, state: {design: {duty: {value: 8040.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66, circulating water pumps 5,300 + cooling tower fans 2,740 kW"}}}}
+  - {id: Q7, title: "Pulverisers' and combustion air fans' power", kind: energy, from: T901.boiler, to: B101.power, state: {design: {duty: {value: 5630.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66, pulverisers 3,220 + forced draft fans 1,100 + primary air fans 1,310 kW"}}}}
+  - {id: Q8, title: "Induced draught fans' power", kind: energy, from: T901.idf, to: K101.power, state: {design: {duty: {value: 10230.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 induced draft fans"}}}}
+  - {id: Q9, title: "Desulfurisation plant's power", kind: energy, from: T901.fgd, to: C101.power, state: {design: {duty: {value: 3320.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 flue gas desulfurizer"}}}}
+  - {id: Q10, title: "Limestone handling and milling power", kind: energy, from: T901.mill, to: M101.power, state: {design: {duty: {value: 1000.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 sorbent handling and reagent preparation"}}}}
+  - {id: Q11, title: "Power of the spray dryer evaporator and the sorbent injections", kind: energy, from: T901.inj, to: R102.power, state: {design: {duty: {value: 330.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66, spray dryer evaporator 240 + dry sorbent injection 60 + activated carbon injection 30 kW"}}}}
+  - {id: Q12, title: "Fabric filter's power", kind: energy, from: T901.filter, to: F101.power, state: {design: {duty: {value: 90.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 baghouse"}}}}
+  - {id: Q13, title: "SCR's power", kind: energy, from: T901.scr, to: R101.power, state: {design: {duty: {value: 30.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 SCR"}}}}
+  - {id: Q14, title: "Balance-of-plant loads", kind: energy, from: T901.bop, to: U901.power, state: {design: {duty: {value: 4470.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66, ash handling 700 + coal handling 470 + ground water pumps 500 + miscellaneous 2,250 + steam turbine auxiliaries 500 kW, and 50 kW by which Exhibit 4-65's total exceeds the items"}}}}
+  - {id: Q15, title: "Transformer losses", kind: energy, from: T901.tr, to: AMBIENT.tr, state: {design: {duty: {value: 2150.0, provenance: assumed, source: "scripts/pc_balance.py: SRC-1 Exhibit 4-66 transformer losses"}}}}
+  - {id: Q16, title: "Net electricity export", kind: energy, from: T901.net, to: ELEC.in, state: {design: {duty: {value: 650027.0, provenance: assumed, source: "scripts/pc_balance.py: the bus T901: Q2 less Q5 to Q15 (D-009); SRC-1 Exhibit 4-65 650 MWe"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,16 @@
+# power-generation-coal-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>). Decisions: DESIGN.md D-010.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:COAL": {use: hard-coal, source: "bituminous coal by mass as received (11.12 wt% moisture), its supply chain only: the combustion is this dataset's own, and mine methane is whatever the shared hard-coal entry carries, so nothing is counted twice (D-010)"}
+  "feed:NH3W": {chemical: ammonium-hydroxide, dataset: {path: processes/ammonium-hydroxide-1/lca/dataset.yaml, product: "product:AQ"}, source: "the Atlas producer ammonium-hydroxide-1, aqueous ammonia at 25.0 wt% NH3, kg for kg (D-005), as power-generation-1"}
+  "feed:HLIME": {dataset: {path: processes/hydrated-lime-1/lca/dataset.yaml, product: "product:hydrated-lime"}, source: "the Atlas producer hydrated-lime-1, dry hydrated lime (96.9 wt% Ca(OH)2), kg for kg of the sorbent injected; NETL's enhanced (high-surface) grade is ASSUMED to have the same inventory (D-006)"}
+  "feed:PAC": {use: activated-carbon, source: "powdered activated carbon by mass; its bromination not counted (D-006)"}
+  "feed:LST": {use: limestone, source: "crushed limestone by mass (84.5 wt% CaCO3 equivalent), milled in the plant with its own power (D-007)"}
+  "feed:RW": {use: water, source: "raw water to the desulfurisation and the cooling tower: ASSUMED the library's deionised water entry, an upper value (the water is only clarified), as power-generation-1"}
+  "feed:DMW": {use: water, source: "demineralised condenser make-up and ammonia dilution water (D-005, D-008)"}
+  "product:BA": {use: inert-waste-landfill, source: "bottom ash to landfill, a mineral non-hazardous solid; ASSUMED inert, leaching not counted (D-010)"}
+  "product:FA": {use: inert-waste-landfill, source: "fly ash with spent sorbents and salts to landfill; ASSUMED inert, leaching of the chloride and trace metals not counted: a lower value for toxicity (D-010)"}
+  "product:GYP": {use: material-recovery, source: "FGD gypsum to wallboard: cut-off at the point of recycling, burden-free and without an avoided-gypsum credit (D-010)"}
+  "product:BLOWDOWN": {use: wastewater, source: "cooling tower blowdown to treatment, kg; with prefer_atlas the library's utility-wwtp (D-009)"}
