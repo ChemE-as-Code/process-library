@@ -2383,6 +2383,9 @@ convection coils therefore use `ExchangingThermalEnergy` and the steam system `P
 | Eurostat ert_bil_eur_a, sts_inppd_a (CC BY 4.0) | USD 2023 annual 1.0813; NL C28 2023 115.4, 2025 121.4 | yes (API, 2026-10-30) | D-045: TEA conversion and escalation |
 | Chemical Engineering, "Inflationary pressures push 2025 CEPCI annual average higher than 2024" (2026-04-02) | open teaser only | yes (teaser, by a sub-agent) | D-045: no 2024/2025 index value openly available |
 | thermo 0.6.1 | `Chemical('water'/'ammonia').Tsat`, `.Hvap`, `.Pc`, `Chemical(CAS).Cpgm` | yes | D-033: latent heats, critical pressure, ideal-gas k |
+| chemicals 1.5.2 (MIT for the code; the bundled ATcT values are facts from Argonne National Laboratory's tables, not read here) | `Hfg` method ATCT_G for CH4, C2H6, C3H8, NH3, CO2, H2O; `Hfl` method ATCT_L for liquid water | yes (package queried 2026-12-31) | D-063: gross and net heating value of the furnace fuel |
+| US 40 CFR Part 98, Subpart C (law.cornell.edu copy) | Table C-2, natural gas, N2O | yes (2026-12-31) | D-063: furnace N2O factor |
+| US EPA AP-42, section 1.4 | Table 1.4-2, N2O rows | yes (2026-12-31) | D-063: comparison of the N2O factor |
 | chemicals 1.5.2 (MIT) | `Tc`, `Pc`, `omega`, method HEOS (reference equations of state), of NH3, H2, N2, CH4, Ar; read at run time | yes (2026-12-23) | D-060: constants of the fit |
 | thermo 0.6.1, IPDB "ChemSep PR" kij (Artistic License 2.0) | scripts/fit_gas_solubility.py, read at run time, not copied | yes (2026-12-23) | D-060: comparison with DWSIM's own kij; gas-gas pairs of the mixture check |
 | IUPAC Solubility Data Series vol. 5/6 (Young 1981), 10 (Battino 1982), 4 (Clever 1980), 27/28 (Clever and Young 1987); iupac.github.io/SolubilityDataSeries; copyright IUPAC (single values used, nothing copied) | H2 pp. 622-629, N2 pp. 476-483, Ar pp. 314-318, CH4 p. 736 | yes (2026-12-23) | D-060: compiled solubilities in liquid ammonia and their evaluation |
@@ -2399,10 +2402,15 @@ convection coils therefore use `ExchangingThermalEnergy` and the steam system `P
 Decision (library issue #310): the N2O of H-101 is an elementary flow to air, 0.0476 kg/h (0.38 t/a),
 and no longer part of the furnace exclusion of D-020.
 - Fuel energy: the combustibles of S64 (natural gas S2 and the tail gas) at 178 894 kg/h of
-  burner mixture, 27.62 kg/kmol, with standard heats of combustion from formation enthalpies
-  (CH4 -74.6, C2H6 -84.0, C3H8 -103.8, NH3 -45.9, CO2 -393.5, H2O gas -241.8, liquid -285.8 kJ/mol):
-  452.0 GJ/h net (125.6 MW), 501.7 GJ/h gross, 2 % of it from hydrogen. The 121.5 MW of D-014
-  is the older balance, before the larger purge of D-062.
+  burner mixture, 27.82 kg/kmol (composition and flow from the flowsheet), times their heats of
+  combustion at 298.15 K: 452.0 GJ/h net (125.6 MW), 501.7 GJ/h gross, 2 % of it from hydrogen.
+  The 121.5 MW of D-014 is the older balance, before the larger purge of D-062.
+- Heats of combustion: from the standard formation enthalpies of the Active Thermochemical Tables
+  (ATcT, Argonne National Laboratory) as `chemicals` 1.5.2 bundles them, queried on 2026-12-31 with
+  `Hfg(CAS, method='ATCT_G')` for the gases and `Hfl('7732-18-5', method='ATCT_L')` for liquid water
+  (section 5; the tables themselves not read). In kJ/mol: CH4 -74.534, C2H6 -83.780, C3H8 -104.390,
+  NH3 -45.558, CO2 -393.474, H2O gas -241.822 (net), H2O liquid -285.825 (gross); H2, O2 and N2
+  are 0 by definition. Products: CO2, H2O and N2 (complete combustion, D-014).
 - Factor: US 40 CFR Part 98, Subpart C, Table C-2, natural gas: 1.0e-4 kg N2O per million Btu
   gross = 0.0948 g/GJ (https://www.law.cornell.edu/cfr/text/40/appendix-Table_C-2_to_subpart_C_of_part_98,
   read 2026-12-31). ASSUMED to hold for the fuel with its hydrogen-bearing tail gas.
