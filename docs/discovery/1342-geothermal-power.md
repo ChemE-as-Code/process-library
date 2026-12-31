@@ -117,17 +117,37 @@ The design NCG flow is 465 × 0.023 / 90 = 119 kg/MWh. Taking CO₂ as 90% of it
 also counts methane, at a factor of 25 [E1]. Use the measured figure for a site inventory and the
 design figure to size gas extraction. Do not add them.
 
-**H₂S at Kawerau is OPEN.** The 12 kg/MWh remainder is a ceiling under the 90% assumption, not
-an estimate. Two Icelandic plants show the spread between fields. In 2012 Hellisheiði (303 MW)
-released 16,900 t of H₂S and Nesjavellir (120 MW) released 11,300 t [H]. Dividing by continuous
-full-load output gives at least **6.4 and 10.7 kg H₂S/MWh gross**, all assigned to power although
-both also sell heat. The same method gives only 16 and 18 kg CO₂/MWh. The H₂S to CO₂ ratio is
-therefore field-specific, and an Icelandic ratio must not be applied to Kawerau.
+### H₂S screening range
+
+**Use 1.4 to 11.3 kg H₂S per MWh net, unabated, with 6.7 as the first screening value
+(all ASSUMED for this plant).** The numbers come from other fields. They are not a Kawerau
+measurement, which is **OPEN**.
+
+| Basis | Derivation | kg H₂S/MWh net |
+| --- | --- | ---: |
+| Low: cost-study basis for The Geysers type of steam [W] | 163 ppm by mass × 453,592 kg/h steam / 53 MW net | 1.4 |
+| First value: Hellisheiði, 303 MW, 16,900 t in 2012 [H] | 6.4 per MWh gross × 95 / 90 | 6.7 |
+| High: Nesjavellir, 120 MW, 11,300 t in 2012 [H] | 10.7 per MWh gross × 95 / 90 | 11.3 |
+
+The Icelandic figures divide annual release by continuous full-load output, so the true values per
+MWh are at least this high. They assign all H₂S to power although both plants also sell heat.
+Treating the capacities as gross and applying this brief's 95 / 90 ratio are **ASSUMED**.
+The low case is steam content before abatement, in a dry steam field.
+The range covers three cases and does not bound every field.
+
+- H₂S is part of the 119 kg/MWh NCG flow, so do not add it to the mass balance. The range fits
+  within the 12 kg/MWh left for other gases, which is a ceiling under the 90% CO₂ assumption
+  and not evidence for Kawerau.
+- Do not scale H₂S from CO₂. The same method gives only 16 and 18 kg CO₂/MWh gross for the
+  Icelandic plants, so the ratio of the two gases is field-specific.
+- Replace the range with a Kawerau steam analysis or stack test before any inventory is published.
+
 Mercury vapour, ammonia, boron and radon are **OPEN**.
 
 ## Library fit
 
-- `power-generation-1` burns natural gas in a combined cycle and draws a purchased fuel. Here
+- [`power-generation-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/power-generation-1)
+  burns natural gas in a combined cycle and draws a purchased fuel. Here
   the heat source is a reservoir fluid, the steam is made by flashing, and CO₂ arrives with it.
 - [Biomass energy #1283](1283-biomass-energy.md) raises steam in a boiler and sells heat as a
   second product. This case has no boiler, fuel or ash and one product.
@@ -180,6 +200,8 @@ Facts are restated and recalculated here. No table, figure or passage is reprodu
 - **[P]** [POWER magazine on Cape Station](https://www.powermag.com/fervos-cape-station-starts-commercial-operations-marking-major-enhanced-geothermal-milestone/), 2026.
 - **[S]** [IPCC SRREN, chapter 4, 2011](https://www.ipcc.ch/site/assets/uploads/2018/03/Chapter-4-Geothermal-Energy-1.pdf),
   section 4.5.1, p. 418, citing Bertani and Thain (2002).
+- **[W]** [Weres, Lawrence Berkeley Laboratory, 1985](https://www.osti.gov/servlets/purl/5500916),
+  air pollution control for geothermal power plants, Table 2 (PDF p. 10), H₂S, steam supply and net power.
 - **[Z]** [Zarrouk and Moon, Geothermics 51, 2014](https://doi.org/10.1016/j.geothermics.2013.11.001),
   abstract and highlights only, as indexed by search. The paper itself was not read.
 - [Kirk-Othmer](https://doi.org/10.1002/0471238961), *Geothermal Energy*, title pointer from the
