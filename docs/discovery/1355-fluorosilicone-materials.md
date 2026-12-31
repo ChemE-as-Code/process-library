@@ -27,50 +27,70 @@ then moulds and cures the compound. Exclude all these operations and masses.
 
 ## Route and boundary
 
-- **Selected batch anionic ring opening.** Start with purchased dry
-  cyclic trimer of methyl(3,3,3-trifluoropropyl)siloxane (fluorinated trimer) and
-  methylvinylcyclotetrasiloxane. Use potassium hydroxide to generate initiating
-  silanolate and an alcohol to limit chain length [2, polymerisation description].
-  Select stearyl alcohol as chain stopper, no separate promoter and phosphoric
-  acid for neutralisation (**ASSUMED**, compatibility and doses **OPEN**).
-  Example 2 [2] reports neutralisation and devolatilisation. Batch size and
-  demonstrated throughput **OPEN**. This route explicitly provides a vinyl feed.
+- **Selected batch anionic ring opening.** Keep batch as the engineering
+  reference because Example 3 [2, col. 12] documents the charge, drying,
+  vinyl feed and finishing endpoint. It combines fluorinated trimer
+  (methyl(3,3,3-trifluoropropyl)siloxane cyclic trimer), methylvinyl cyclic
+  tetramer and a fluorinated silanol stopper (0.49 parts by weight). After drying, sodium
+  fluorosilanolate catalyses polymerisation at 140 °C. Silyl phosphate
+  neutralises the catalyst before devolatilisation at 150–160 °C to
+  0.8 ± 0.5% volatiles. The upper end exceeds the benchmark limit.
+  Example 1 [2, cols. 11–12] uses octadecanol (stearyl alcohol) as stopper,
+  methylvinyl cyclic trimer and sodium hydroxide. Both examples use sodium
+  catalysts and silyl phosphate. Neither uses potassium catalysts or free
+  phosphoric acid.
 - **Cationic ring opening** of the same fluorinated trimer is identified in
   [3, background]. It would require separate evidence for acid removal, chain
   control and vinyl incorporation. Demonstrated scale and grade yield **OPEN**.
-- **Reactive extrusion** could replace the batch mixer. The supplier discusses
-  this approach [1, description], but chemistry, residence time, production rate
-  and assignment to this grade are **OPEN**.
+- **Reactive extrusion** is the likely commercial route. The supplier
+  promotes it as superior to tank reactors and says it can produce any of
+  its fluorosilicone polymer types this way [1]. FSR-0101 is probably
+  not made by the selected batch route, although the supplier does not
+  identify the grade’s production line.
+
+The patent gives 50–2,000 ppm for an alcohol stopper and at least 10 ppm
+(preferably 20–50 ppm) for basic catalyst [2, col. 9]. It describes
+polymerisation at 120–180 °C for 5 min to 4 h and stripping at 150 °C
+for at least 1 h [2, col. 10]. The grade-specific recipe remains **OPEN**.
 
 After neutralisation, vacuum-strip the gum, condense residual trimer and
 redistributed cyclic siloxanes, then cool and test the gum. Segregate condensate
-until its composition and suitability for reuse are known. Track potassium
-phosphates retained in gum or removed with residues, water, vacuum exhaust,
+until its composition and suitability for reuse are known. Track sodium and
+phosphate residues retained in gum or removed with residues, water, vacuum exhaust,
 cleaning waste and rejected gum. Their partition and disposal routes are **OPEN**.
 Heating, mixing, vacuum power and condenser and cooling duties are **OPEN**.
 
 ## Screening balance
 
-Use a cyclic-feed-only balance. **ASSUMED** dry product with negligible
-auxiliary and end-group mass, no off-spec gum, complete condensation and no
-recycle credit. Both cyclic feeds contribute repeat units without a stoichiometric
-by-product. Count unreacted rings and rings reformed by equilibration together
-as a loss from saleable gum, even if initial ring opening is complete.
+The patent reports at most 5% volatiles/cyclics in the equilibration
+mixture [2, col. 7] and 2.0–3.6% volatiles before stripping [2, Table 1].
+Table 1 measures weight loss at 135 °C under vacuum for 45 min in
+Example 1. Use its highest result (3.6%, composition A) as a conservative
+reference for finishing.
+**ASSUMED** for screening, apply these fractions to the Example 3 blend
+and remove all volatiles as cyclics. This dry-gum approximation overstates
+removal if residual volatiles remain. Neglect auxiliary and end-group mass,
+rejects and vent losses, and give no recycle credit.
 
-For net gum fraction y, gross feed F = 1,000/y and segregated cyclics
-C = F − 1,000 (*calculated*, kg per functional unit).
+Example 3 [2, col. 12] removes 25 of 500 parts fluorinated trimer under
+nitrogen at 120–140 °C to bring moisture below 10 ppm before polymerisation.
+Assuming the charge retains all 1.43 parts of vinyl
+tetramer, 476.43 parts cyclics enter polymerisation. For dry gum
+fraction y of that feed, reactor feed F = 1,000/y, drying condensate
+D = F × 25/476.43 and finishing condensate C = F − 1,000.
+Fresh charge is F + D. All masses below are *calculated* kg per tonne of gum.
 
-| Net fraction (**ASSUMED**) | Fresh cyclic blend (*calculated*, kg) | Condensate to waste (*calculated*, kg) |
-| --- | ---: | ---: |
-| 0.80 | 1,250.0 | 250.0 |
-| 0.90 reference | 1,111.1 | 111.1 |
-| 0.95 | 1,052.6 | 52.6 |
+| y (**ASSUMED**) | Fresh charge | Drying trimer D | Reactor feed F | Finishing cyclics C |
+| --- | ---: | ---: | ---: | ---: |
+| 0.950 | 1,107.87 | 55.24 | 1,052.63 | 52.63 |
+| 0.964 reference | 1,091.78 | 54.43 | 1,037.34 | 37.34 |
+| 0.980 | 1,073.95 | 53.54 | 1,020.41 | 20.41 |
 
-Reference closure (*calculated*) is 1,111.1 kg in = 1,000 kg gum + 111.1 kg
-cyclics out. If half the condensate is reusable (**ASSUMED**) at unchanged
-yield, steady-state fresh feed falls to 1,055.6 kg and purge to 55.6 kg
-(*calculated*). Measure vinyl enrichment in the purge before splitting fresh
-feed between monomers.
+At reference conditions, 1,091.78 kg in gives 1,000 kg gum and 91.78 kg
+combined condensate (*calculated* before rounding). If half of each stream
+can return at unchanged yield (**ASSUMED**), steady-state fresh charge
+falls to 1,045.89 kg and purge to 45.89 kg (*calculated*). Check moisture
+in the drying stream and vinyl enrichment in finishing cyclics before reuse.
 
 ## Upstream gaps and overlap
 
@@ -97,10 +117,10 @@ and a batch balance including utilities, emissions and waste treatment.
 ## Source register
 
 1. [Hangzhou Fine Fluorotech, Pureflon FVMQ](https://www.fluorotech.com.cn/p52.html),
-   description and FSR-0101 entry.
-2. [US4317899A](https://patents.google.com/patent/US4317899A/en),
-   [alternate record](https://patents.justia.com/patent/4317899), description
-   and Example 2. Indexed excerpts only. Direct Justia access returned a
-   challenge. Full example and recipe verification **OPEN**.
+   reactive extrusion versus tank reactors and FSR-0101 grade row.
+2. [US4317899A, USPTO page scans](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4317899),
+   col. 7 (equilibration), cols. 9–10 (doses and conditions), Example 1
+   and Table 1 (cols. 11–12), Example 3 (col. 12). Example 2 (col. 12)
+   measures weight loss under wet nitrogen at 350°.
 3. [US6291623B1](https://patents.google.com/patent/US6291623B1),
    background discussion of conventional trifluoropropyl silicones.
