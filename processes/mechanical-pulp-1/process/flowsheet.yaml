@@ -1,0 +1,324 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Thermomechanical pulp
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: CHIPS
+  title: Dry chip solids
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: MOIST
+  title: Chip moisture
+  ports:
+  - id: s2
+    direction: out
+  category: raw_material
+- id: FW
+  title: Wash water
+  ports:
+  - id: s4
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Grid electricity
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+  - id: p2
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: PULP
+  title: Baled TMP
+  ports:
+  - id: s7
+    direction: in
+  category: product
+- id: WW
+  title: Raw effluent
+  ports:
+  - id: s5
+    direction: in
+  category: wastewater
+- id: VENT
+  title: Dryer vapour
+  ports:
+  - id: s6
+    direction: in
+  category: emission
+blocks:
+- id: REF
+  title: Pressurised refining and heat recovery
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+  - id: q1
+    direction: out
+    kind: energy
+  class: ProcessStep
+- id: FIN
+  title: Washing pressing drying and baling
+  ports:
+  - id: s3
+    direction: in
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  - id: s7
+    direction: out
+  - id: p2
+    direction: in
+    kind: energy
+  - id: q1
+    direction: in
+    kind: energy
+  class: ProcessStep
+steps:
+- id: XREF
+  title: Pressurised refining and heat recovery
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+    delegates: s3
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  - id: q1
+    direction: out
+    kind: energy
+    delegates: q1
+  class: ProcessStep
+  block: REF
+- id: XFIN
+  title: Washing pressing drying and baling
+  ports:
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: p2
+    direction: in
+    kind: energy
+    delegates: p2
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: ProcessStep
+  block: FIN
+streams:
+- id: S1
+  title: Dry wood
+  to: XREF.s1
+  state:
+    design:
+      flow:
+        value: 950
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 1.0
+          H2O: 0.0
+        provenance: assumed
+        source: DESIGN.md
+  from: CHIPS.s1
+  template: stock
+- id: S2
+  title: Bound water
+  to: XREF.s2
+  state:
+    design:
+      flow:
+        value: 950
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.0
+          H2O: 1.0
+        provenance: assumed
+        source: DESIGN.md
+  from: MOIST.s2
+  template: stock
+- id: S3
+  title: Refined stock including condensate
+  to: XFIN.s3
+  state:
+    design:
+      flow:
+        value: 1900
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.5
+          H2O: 0.5
+        provenance: assumed
+        source: DESIGN.md
+  from: XREF.s3
+  template: stock
+- id: S4
+  title: Wash water
+  to: XFIN.s4
+  state:
+    design:
+      flow:
+        value: 5000
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.0
+          H2O: 1.0
+        provenance: assumed
+        source: DESIGN.md
+  from: FW.s4
+  template: stock
+- id: S5
+  title: Wash losses
+  to: WW.s5
+  state:
+    design:
+      flow:
+        value: 5100
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.00980392156862745
+          H2O: 0.9901960784313726
+        provenance: assumed
+        source: DESIGN.md
+  from: XFIN.s5
+  template: stock
+- id: S6
+  title: Water vapour
+  to: VENT.s6
+  state:
+    design:
+      flow:
+        value: 800
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.0
+          H2O: 1.0
+        provenance: assumed
+        source: DESIGN.md
+  from: XFIN.s6
+  template: stock
+- id: S7
+  title: Bales
+  to: PULP.s7
+  state:
+    design:
+      flow:
+        value: 1000
+        provenance: assumed
+        source: DESIGN.md
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          WOOD: 0.9
+          H2O: 0.09999999999999998
+        provenance: assumed
+        source: DESIGN.md
+  from: XFIN.s7
+  template: stock
+- id: P1
+  title: Refiner drive
+  to: XREF.p1
+  state:
+    design:
+      duty:
+        value: 2110
+        provenance: assumed
+        source: DESIGN.md
+  from: POWER.p1
+  kind: energy
+- id: P2
+  title: Auxiliaries
+  to: XFIN.p2
+  state:
+    design:
+      duty:
+        value: 250
+        provenance: assumed
+        source: DESIGN.md
+  from: POWER.p2
+  kind: energy
+- id: Q1
+  title: Recovered steam
+  to: XFIN.q1
+  state:
+    design:
+      duty:
+        value: 700
+        provenance: assumed
+        source: DESIGN.md
+  from: XREF.q1
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

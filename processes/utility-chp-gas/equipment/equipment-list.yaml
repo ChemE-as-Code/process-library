@@ -1,0 +1,37 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties scripts/balance.py gives. Design pressures, temperatures, sizes and materials
+# are not set yet (basic engineering). All values ASSUMED unless a source is named.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_gt101
+    TagName: GT-101
+    type: Turbine
+    EquipmentDescription: 'Industrial gas turbine generator, single machine of the 10 MW class with a dry low-NOx combustor, inlet filter, gearbox and generator'
+    note: '9950 kW at ISO conditions, pressure ratio 17.7, exhaust 151.5 t/h at 489 degC (SRC-1 Tables 3-2 and 3-3, System 3; D-003). One conversion step R101.'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: Fuel gas booster compressor
+    note: '2.36 t/h of gas from 1136 to 2599 kPa(a), 113 kW (SRC-1 Table 3-3 for a 150 psig supply, D-006).'
+  - id: eq_h101
+    TagName: H-101
+    type: HeatExchanger
+    EquipmentDescription: 'Unfired single-pressure heat recovery steam generator with economiser, evaporator, drum with continuous blowdown, and stack'
+    note: '15.3 MW to the water side, 23.5 t/h of saturated steam at 1100 kPa(a), stack 151 degC, pinch 19 K (D-004). Steps H101 (gas side) and E101 (water side). No SCR (D-007).'
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: Deaerator with storage tank and vent condenser
+    note: '120 kPa(a), 104.8 degC; 3.7 t/h of let-down steam, 10 % of it vented (D-005).'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: Boiler feed pump
+    note: '24.5 t/h from 120 to 1250 kPa(a), 13.4 kW at 0.60 (D-005); duty and standby.'
+  - id: eq_t901
+    TagName: T-901
+    type: Switchgear
+    EquipmentDescription: Medium-voltage switchgear of the generator and the own use
+    note: '9950 kW in, 126.4 kW own use, 9823.6 kW net to the site grid (D-006); no transformer loss counted.'

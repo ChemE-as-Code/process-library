@@ -451,8 +451,10 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
 
     result = install(out / "lci", background="stub-utilities")
     assert result.unlinked == [], result.summary()
-    # boiler, tower, air blowdown/condensate to the WWTP; chiller, ice water, both brines, air heat to the tower
-    assert len(result.atlas_links) == 8
+    # boiler, tower, air blowdown/condensate to the WWTP; chiller, ice water, both brines, air heat to the tower;
+    # the gas turbine CHP's blowdown to the WWTP once per product (steam, electricity), and nothing links to the CHP
+    assert len(result.atlas_links) == 10
+    assert not [link for link in result.atlas_links if link.provider_code.startswith("utility-chp-gas:")]
     assert result.biosphere_by_uuid >= 1
     tower_code = "utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected"
     tower = bd.get_node(database=db, code=tower_code)

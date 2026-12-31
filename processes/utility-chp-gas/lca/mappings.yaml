@@ -1,0 +1,15 @@
+# utility-chp-gas's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>).
+#
+# The make-up (feed:DMW, registry water) and the blowdown (product:BD, wastewater) link by their
+# process.yaml inventory keys, NMVOC and PM2.5 by the shared biosphere entries (DESIGN.md D-008).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NG":
+    use: natural-gas
+    atlas: false
+    source: >-
+      The turbine burns pipeline natural gas, counted by mass and taken as methane by the shared
+      natural-gas-kg proxy (D-003), as utility-steam-ng-boiler and power-generation-1. An Atlas
+      producer of the slug methane is a process's fuel gas, not a natural gas supply.
