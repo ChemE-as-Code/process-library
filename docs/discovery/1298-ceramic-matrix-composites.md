@@ -21,7 +21,7 @@ stage. Target **ASSUMED** mass fractions are 39% continuous SiC fibre, 1% pyroca
 
 | Matrix route | Evidence of scale | Decision |
 |---|---|---|
-| Chemical vapour infiltration (CVI) | Researchers bought panels from Hyper-Therm HTC and GE Energy-Ceramic Composite Products [1]. Annual output **OPEN**. | Keep. Gas deposition inside woven preforms gives a distinct matrix balance [2]. |
+| Chemical vapour infiltration (CVI) | Researchers bought panels from Hyper-Therm HTC and GE Energy-Ceramic Composite Products [1]. INL’s 2012 nuclear cladding assessment flagged fabrication scalability as unresolved and described CVI as a capital-intensive batch process with low part throughput [2]. Annual output **OPEN**. | Keep. Gas deposition inside woven preforms gives a distinct matrix balance [2]. |
 | Polymer infiltration and pyrolysis (PIP) | Tested SiC/SiC specimens [1] and a scalable process identified in [2]. Series production of equivalent panels **OPEN**. | Reject here. Polymer shrinkage creates pores and requires a separate ceramic yield and volatile balance. |
 | Melt infiltration | GE's LEAP turbine shrouds demonstrate series production [3]. | Reject for this specification. Residual silicon introduces another phase [3]. |
 
@@ -83,8 +83,10 @@ of source material assumed. [4–5] are bibliographic leads only.
 1. [Creep behavior and failure mechanisms of CVI and PIP SiC/SiC composites at temperatures to 1650 °C in air](https://www.sciencedirect.com/science/article/pii/S0955221921003976),
    *Journal of the European Ceramic Society*, public Materials excerpt, opening paragraph,
    and room-temperature tensile results excerpt referring to Fig. 1. Supplier and specimen facts only.
+   See also [NASA/TM-20210021598](https://ntrs.nasa.gov/api/citations/20210021598/downloads/TM-20210021598.pdf?attachment=true#page=7),
+   PDF p. 7, for both CVI panel suppliers and the typical 2.0–2.5 mm thickness range.
 2. Idaho National Laboratory, [Advanced LWR Nuclear Fuel Cladding System technology program plan](https://lwrs.inl.gov/content/uploads/11/2024/03/AdvLWRNucFuelCladdingSys_TPP_December2012.pdf#page=29),
-   December 2012, Table 2, matrix comparison (PIP row), Chemical Vapor Infiltration
+   December 2012, Table 2 (PDF p. 29), matrix comparison (CVI and PIP rows), Chemical Vapor Infiltration
    and Polymer Impregnation and Pyrolysis subsections. Public technical report, process facts only.
 3. [NASA/TM-20240010950](https://ntrs.nasa.gov/api/citations/20240010950/downloads/TM-20240010950.pdf#page=16),
    Introduction, PDF p. 16, paragraphs on LEAP first-stage shrouds and the GE melt-infiltrated system.
