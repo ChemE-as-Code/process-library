@@ -38,7 +38,11 @@ accepted parts requires the actual pattern, speed and reject count.
 - **Electricity** [2]. Cutting, ready time and table exchange sum to
   55.22 + 2.98 + 1.81 = **60.01 kWh** (*calculated*). Of this, 4 kW × 1 h =
   **4 kWh** of beam energy (*calculated*) is internal. Do not add it to the
-  meter total. Separate extraction demand and its inclusion in that total are **OPEN**.
+  meter total. Table 3.3 includes the 3.00 kW exhaust system in the 55.22 kW
+  production load. The 55.22 kWh cutting figure and the 60.01 kWh total
+  therefore already include **3.00 kWh** of extraction during cutting (*calculated*).
+- **Other utilities** [2]. Table 3.7 reports **5.4 m³** of compressed air
+  and **0.13 L** of cooling water.
 - **Assist gas** [2]. Table 3.7 reports 20.31 L for nitrogen, while the
   nozzle correlation in equation 3.3 gives m³/h. Retain the reported quantity
   only as a transcription of the unit basis pending verification. With
@@ -46,13 +50,15 @@ accepted parts requires the actual pattern, speed and reject count.
   equals nitrogen supplied (*calculated* on the same basis). Actual volume
   at specified conditions and mass are **OPEN**. Keep the 10 L resonator
   mixture [2] separate from the jet.
-- **Fume** [2]. Treat the study's interpolated aerosol rate as upstream of
-  collection (**ASSUMED**). At 20 mg/s × 3,600 s the burden is **72 g**
-  (*calculated*). Let h be the fraction reaching the hood and f the fraction
-  retained by the filter. With this **ASSUMED** split, collected dust,
-  stack particles and fugitive particles are respectively 72hf, 72h(1 − f)
-  and 72(1 − h) grams, summing to **72 g** (*calculated*). Both efficiencies
-  are **OPEN**. No removal credit is assigned to gaseous pollutants.
+- **Fume** [2]. The study sampled aerosols in the exhaust duct. Its
+  interpolated rate gives 20 mg/s × 3,600 s = **72 g** reaching the filter
+  (*calculated*). Let h be the fraction of generated aerosol reaching the
+  filter (0 < h ≤ 1) and f the fraction of that load retained (0 ≤ f ≤ 1).
+  Both are **OPEN**. Per productive hour, the filter collects 72f g and the
+  stack releases 72(1 − f) g. Total generation is 72/h g, of which
+  72(1 − h)/h g escapes as fugitive emissions (*calculated*).
+- **Gaseous pollutants** [2]. Table 3.7 reports **324 mg NOₓ** and
+  **36 mg ozone**. No removal credit is assigned to either gas.
 - **Steel**. With **ASSUMED** zero accumulation, incoming metal equals
   metal in blanks, remnants, scrap, dross and airborne or collected material
   combined. Count the aerosol metal once, before the capture split. Its
@@ -65,7 +71,8 @@ accepted parts requires the actual pattern, speed and reject count.
    Read the public service description on gases and production runs. Company claims only, no material reproduced.
 2. [Kellens, Energy and Resource Efficient Manufacturing](https://lirias.kuleuven.be/retrieve/94bcf94e-5af0-498d-a535-44db791424e4#page=106).
    Read chapter 3 on consumables, emission estimates and hourly allocation,
-   especially equation 3.3 and Tables 3.5–3.7. Public thesis, engineering facts only.
+   especially equation 3.3 and Table 3.3 (production load by sub-unit) and
+   Tables 3.5–3.7. Public thesis, engineering facts only.
 3. [Kellens et al., Energy and Resource Efficiency of Laser Cutting Processes](https://lirias.kuleuven.be/retrieve/25d91827-eb00-47e6-b1d5-aa8ce97a2d42).
    Read the discussion of Table 2 and Figure 5 for sheet thickness. Public manuscript, factual use only.
 4. [LC Lasers channel](https://www.youtube.com/channel/UC8b74S4YRMpZz2itcXfFxdw).
@@ -77,8 +84,9 @@ accepted parts requires the actual pattern, speed and reject count.
 ## OPEN and disposition
 
 **OPEN** — obtain a matched job log with alloy, accepted dimensions and yield,
-metered nitrogen with reference conditions, cell and extraction electricity,
-and paired dust collection and discharge measurements.
+metered nitrogen with reference conditions, site-metered cell electricity
+including any additional central extraction load, and measurements of
+fugitive, filter inlet and stack aerosols to determine h and f.
 
 **Close the candidate.** The saleable operation changes sheet geometry.
 It belongs as a fabrication service input where a process needs cut parts.
