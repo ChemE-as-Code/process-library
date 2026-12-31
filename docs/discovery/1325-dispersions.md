@@ -12,8 +12,10 @@ Nothing reacts. One tonne takes 395 kg of black, 50 kg of dispersant solution, 5
 solution and 500 kg of water [1].
 
 - **Recipe and water: usable.** One Chinese permit report gives a full yearly balance for a 1,000 t/a plant [1].
-- **Electricity: weak.** The same report implies 411 kWh/t for the whole site. A second plant implies at most 100 kWh/t.
-  Milling alone has no usable source.
+- **Electricity: weak.** The same report implies 411 kWh/t for the whole site. A second report gives one figure for five
+  products, which cannot be assigned to the black paste. Milling alone has no usable source.
+- **Sale limits: partly sourced.** One named grade has published limits for colour strength and shade [8]. Limits for
+  viscosity, fineness, solids and pH are **OPEN**.
 - **Deployment: partly shown.** The product is on sale [2]. The plant in [1] had only reached trial production before
   it moved, so its figures are design values, not measurements.
 
@@ -46,7 +48,7 @@ and [news ink](1221-printing-inks.md) in mineral oil.
 | Carbon black | 39.5% | *Calculated* from [1, p. 9]. The report says "carbon black and other pigments"; all black is **ASSUMED** |
 | Non-volatile solids, without glycerol | About 42% | *Calculated*: 395 + 27.5 + 2 = 424.5 kg/t, with dispersant at 55% solids (**ASSUMED**, midpoint of the 40–70% in [1, p. 7]) |
 | Density | About 1.24 kg/L | *Calculated* with **ASSUMED** densities in kg/L: black 1.8, glycerol 1.26, dispersant solids 1.5, thickener solids 1.1, water 1.0 |
-| pH, viscosity, particle size, grit | **OPEN** | [1] gives no sale specification |
+| Sale limits | Colour strength and shade sourced; the rest **OPEN** | See [acceptance criteria](#acceptance-criteria) |
 | Storage | At least 12 months at 5–30 °C, protected from frost; stir before use | Supplier statement for a comparable range [2, p. 3] |
 | Package | Drums or 1,000 L containers | [2, p. 4] |
 | **Functional unit** | **1,000 kg net of filtered dispersion with 395 kg of carbon black, in drums at the plant gate** | Our choice |
@@ -57,6 +59,36 @@ and [news ink](1221-printing-inks.md) in mineral oil.
 
 **State the black content with every figure.** The ten grades in [2, p. 4] run from 20% to 45% black, so a tonne of
 product can hold very different amounts of pigment.
+
+### Acceptance criteria
+
+**Named grade: Colanyl Black N 131**, a binder-free water-based black for paint. It has 42% pigment, 49% solids, 20% glycol
+and 31% water [8, p. 3], so it is close to our 39.5% black with 5% glycerol, apart from its higher glycol content. The maker
+publishes these specification tolerances for the whole Colanyl 100 range, which includes N 131 [8, pp. 2–3]:
+
+| Test | Limit | Status |
+| --- | --- | --- |
+| Colour strength, by mass | ±3% | Specification tolerance [8, p. 2] |
+| Colour strength, by volume | ±5% | Specification tolerance [8, p. 2] |
+| Hue difference dH | ±0.5 | Specification tolerance [8, p. 2] |
+| Chroma difference dC | ±0.8 | Specification tolerance [8, p. 2] |
+| Viscosity | **OPEN** | The maker says flow values are part of the specification but prints no limits [8, p. 3] |
+| Fineness or sieve residue, solids, pH, density | **OPEN** | No limits found. The composition above is general information, not a limit [8, p. 3] |
+
+Use the four colour limits as the release test of the reference case (our choice). They compare a batch with the maker's
+colour standard. Test method and standard are **OPEN**. The brochure dates from 2013. The current owner still has a page for
+N 131 but shows no limits there [9], so whether these limits still apply is **OPEN**.
+
+**Search for the missing limits, 2026-12-31.** We searched in English and Chinese for specifications of black dispersions
+and for the grades Colanyl, Hostatint, Levanyl, Aquablak and Luconyl.
+
+| Looked at | Result |
+| --- | --- |
+| Orion DERUSSOL sheet [2, p. 4] | Solids, pH, density and viscosity, but the supplier says they are not a specification |
+| BASF Aurasperse W-7012 sheet [10, p. 1] | 33% pigment. Colour strength held within ±3% of a standard. Its viscosity, pH and fineness are marked as not a specification |
+| Colanyl product page at Heubach, the former owner | Now redirects to a missing page. A search extract showed ranges for viscosity and density. We could not read the page, so they are not used |
+| SpecialChem and one distributor (Multiquimica) | Refused our requests |
+| Chinese standards | The search returned no standard with limits for this product |
 
 ## Routes and demonstrated scale
 
@@ -132,14 +164,28 @@ scrapped adds about 4 kg/t of black (*calculated*).
 | Source | Value | What it covers |
 | --- | ---: | --- |
 | Lishui [1, p. 6] | 411 kWh/t (*calculated*, 410,900 kWh/a) | Site total, not split by unit. Design value |
-| Hangsen expansion [3, p. 41] | At most 100 kWh/t (*calculated*) | 400,000 kWh/a serves five new products. The bound puts all of it on the 4,000 t/a of milled pastes |
+| Hangsen expansion [3, p. 41] | Black paste: **OPEN** | About 400,000 kWh/a of planned extra use for five new products together, 13,000 t/a in all [3, pp. 34, 41]. No split is given |
 | Milling alone | **OPEN** | A search extract of US 12,606,710 mentions 100 kWh/t for a 30% modified black in a laboratory bead mill. The patent file did not download completely, so we have not read it and do not use the value |
 
-The two plants differ by a factor of four or more. The difference is not explained, and black content may be one reason.
-Use 411 kWh/t as an upper screening value and 100 kWh/t as a sensitivity.
+**Hangsen gives no value for the black paste.** What the total allows depends on how it is shared (*calculated*):
 
-**The mill must be cooled.** 100 kWh/t would heat the paste by about 136 K if no heat were lost (*calculated*, with an
-**ASSUMED** heat capacity of 2.64 kJ/(kg K)). A milling patent prefers to stay below 30–40 °C [7, para. 0010]. Cooling therefore
+| Way of sharing 400,000 kWh/a | kWh/t of black paste |
+| --- | ---: |
+| Equally by mass over all 13,000 t/a | 31 |
+| Equally by mass over the two milled pastes, 4,000 t/a | 100 |
+| All to the black paste, 2,000 t/a | 200 |
+
+None of these is evidence for the black paste. The first ignores that only two products are milled. The second gives nothing
+to the other three products, and the third nothing to the other four. The figure is also only the extra use of an existing site, so services that already
+run may be missing.
+
+**The two reports cannot be compared.** Lishui gives the total of a site that makes only colour paste. Hangsen gives the extra
+use of a mixed expansion, and its black content is unclear (see [values not used](#values-not-used)). We therefore draw no
+ratio between them. Use 411 kWh/t as a provisional site value for screening. It is a design figure from one plant, so its
+range is **OPEN**.
+
+**The mill must be cooled.** Every 10 kWh/t put into the paste would heat it by about 14 K if no heat were lost (*calculated*,
+with an **ASSUMED** heat capacity of 2.64 kJ/(kg K)). A milling patent prefers to stay below 30–40 °C [7, para. 0010]. Cooling therefore
 belongs in the first flowsheet.
 
 ## Values not used
@@ -162,7 +208,8 @@ Close these gaps first:
 
 1. **Milling energy:** a metered kWh per tonne at a stated black content and fineness, from a mill supplier or producer.
 2. **Black grade:** confirm that a pelletised furnace black disperses on this route.
-3. **Sale specification:** fineness, viscosity, pH and storage limits for one named grade.
+3. **Sale specification:** limits for viscosity, fineness, solids and pH, and the colour test method, from the maker of
+   Colanyl Black N 131 or a similar grade.
 4. **Losses:** filter residue, off-spec batches, bead wear and wash solids from a plant record.
 5. **Biocide:** type, active content and dose.
 6. **Deployment:** a bead-milling plant with reported output, not only a design figure.
@@ -184,7 +231,10 @@ only; no text, table or figure is copied. Accessed 2026-12-31.
 | 5 | [Orion Engineered Carbons, Technical Information 1375, dispersion guideline, March 2023](https://orioncarbons.com/wp-content/uploads/2023/04/21_03_23_ti_1375_short_dispersion_guideline_emea_web.pdf) | Equipment choice, powder against beads |
 | 6 | [M. Ali and L. Lin, *Progress in Organic Coatings* 119 (2018) 1–7](https://doi.org/10.1016/j.porgcoat.2018.02.007), [accepted manuscript](https://eprints.whiterose.ac.uk/127865/3/Paper%202%20Final%20Unmarked%20Version.pdf), CC BY-NC-ND 4.0, facts only | Laboratory milling time |
 | 7 | [EP 2 212 385 B1, *Improved micromedia milling process*](https://data.epo.org/publication-server/rest/v1.1/patents/EP2212385NWB1/document.pdf) | Preservative dose, milling temperature |
+| 8 | [Clariant, *Colanyl 100 pigment preparations*, DP 6123 E, February 2013](https://yangpin.shop/2aad399f47a7c56aeeeeaee0adea392e.pdf) (copy on a third-party site; PDF pages) | Composition and specification tolerances of the named grade |
+| 9 | [Sudarshan, product page Colanyl Black N 131](https://www.sudarshan.com/products/colanyl-black-n-131/) | The grade is still listed; no limits shown |
+| 10 | [BASF, technical data sheet Aurasperse Carbon Black W-7012, July 2026](https://download.basf.com/p1/8a8084a99f8eb3db019f8fc7f3880006/en/Aurasperse_Carbon_Black_W-7012_Technical_Data_Sheet_English.pdf) | Comparison of sale limits |
 
 The Kirk-Othmer chapter "Dispersions" ([encyclopedia record](https://doi.org/10.1002/0471238961)) is named in the issue. We have
-not read it; edition, DOI and sections are **OPEN**. Google Patents and a product database (SpecialChem) refused our
-requests, and nothing from them is used.
+not read it; edition, DOI and sections are **OPEN**. Google Patents, SpecialChem and Multiquimica
+refused our requests, and nothing from them is used.
