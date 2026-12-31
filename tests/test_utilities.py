@@ -29,7 +29,8 @@ DATASETS = {
     else sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml"))
     for pid in UTILITIES
 }
-# All nine are Tier 2 concept entries now; the chiller's and instrument air's own tests are in
+# All ten are Tier 2 concept entries now; the gas turbine CHP's own tests are in
+# tests/test_utility_chp_gas.py, the chiller's and instrument air's own tests are in
 # tests/test_utility_chiller_air.py, the ammonia refrigeration levels' (ADR 0049) in
 # tests/test_utility_cold_levels.py
 DB = "cheme-as-code-atlas-0.1.0"
@@ -64,7 +65,7 @@ def _params(data: dict) -> dict[str, float]:
 
 def test_the_utility_family_is_there() -> None:
     assert UTILITIES == [
-        "utility-brine-minus-15", "utility-brine-minus-30", "utility-chiller", "utility-cooling-tower", "utility-flare", "utility-ice-water",
+        "utility-brine-minus-15", "utility-brine-minus-30", "utility-chiller", "utility-chp-gas", "utility-cooling-tower", "utility-flare", "utility-ice-water",
         "utility-instrument-air", "utility-steam-ng-boiler", "utility-wwtp",
     ]
     assert all(len(files) == 1 for files in DATASETS.values()), DATASETS
