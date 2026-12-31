@@ -1,0 +1,27 @@
+# electric-arc-furnace-steel-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml,
+# written from the flowsheet (DESIGN.md D-011).
+#
+# Reported gaps, never guesses: the stack dust (no arc furnace size distribution in the shared
+# vocabulary) and the lead emission (no elementary flow there).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:SCRAP": {use: steel-scrap, source: "carbon steel scrap at the cut-off burden: collection and sorting only (docs/system-model.md section 3)"}
+  "feed:LIME": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1, kg for kg: the flowsheet's lime (S2) is lime-1's quicklime composition, as iron-steel-1"}
+  "feed:LIML": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1, ladle lime S14, as feed:LIME"}
+  "feed:COAL": {use: hard-coal, source: "charge and injection carbon by mass, the supply chain only; anthracite and coke fines counted as hard coal (ASSUMED; coke would carry its oven's burden)"}
+  "feed:ELD": {use: carbon-electrode, source: "graphite electrodes by mass; the open profile's electrode is baked, not graphitised, so graphitisation power is missing there"}
+  "feed:ALLOY": {use: ferroalloys, source: "manganese and silicon alloys by mass, the shared ferroalloys entry as iron-steel-1's product group (a proxy for the mix)"}
+  "feed:REF": {use: magnesium-oxide, source: "magnesia lining dissolved in the slag, by its MgO: the calcined magnesite only; sintering, carbon and binder, and brick making are not in it (no refractory entry exists), so it is a lower bound"}
+  "feed:REFL": {use: magnesium-oxide, source: "magnesia ladle lining, as feed:REF"}
+  "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX; its 31 bar(a) is not reduced to the injectors' pressure"}
+  "feed:ARG": {use: argon, source: "stirring argon by mass"}
+  "feed:NGB": {use: natural-gas, atlas: false, source: "pipeline natural gas by mass, taken as methane (library convention), combustion counted in this dataset's CO2; not linked to the Atlas producer of the slug methane (as iron-steel-1)"}
+  "feed:NGL": {use: natural-gas, atlas: false, source: "pipeline natural gas by mass to the preheaters, as feed:NGB"}
+  "feed:POWER": {use: electricity-high-voltage, source: "the furnace transformer takes power above 24 kV (ASSUMED, D-010); the ladle furnace, fans and auxiliaries are lumped with it"}
+  "product:SLAGU": {use: material-recovery, source: "slag used or sold as aggregate: cut-off at the point of recovery, no credit (ADR 0054, ADR 0056, D-009)"}
+  "product:SLAGL": {use: inert-waste-landfill, source: "slag landfilled or stored, a mineral waste, ASSUMED inert (D-009)"}
+  "product:DUST": {use: material-recovery, source: "filter dust to zinc and lead recovery, the route the dataset states: cut-off at the point of recovery, no credit (ADR 0054, D-009)"}
+  "emission:PM-EAF":
+    source: "Dust after the bag filter; the shared vocabulary has no size distribution for an arc furnace yet, so it stays a gap (D-011)."
+    atlas: false

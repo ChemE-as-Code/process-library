@@ -13,6 +13,7 @@ sources:
     url: "https://ember-energy.org/data/yearly-electricity-data/"
     file_url: "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv"
     attribution: "Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12"
+    verified_again: "2026-12-31"  # #1856, identical full file
     downloaded: "2026-12-12"
     last_modified: "2026-12-01"
     sha256: 130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81
@@ -62,6 +63,7 @@ sources:
       Eurostat's reuse policy (commercial reuse allowed with the source, the dataset code and the access date stated, and a note of changes) is equivalent to CC BY 4.0; losses are computed from the published values here.
     url: "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table"
     accessed: "2026-12-12"
+    additions_1856: "2026-12-31, same query without &geo=<code> (all geographies), SHA256 7cdea1c5567069bba12544109a7a0cd9557ecf2b9774ad78e037c969f9164b8d"
     query: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&lang=EN&nrg_bal=DL&nrg_bal=FC_E&siec=E7000&unit=GWH&time=2024&geo=<code>"
   eia:
     citation: "US EIA, International Energy Data (bulk file INTL.zip), electricity series 2-9 Electricity distribution losses and 2-2 Electricity net consumption, billion kilowatthours, annual, 2024 (series INTL.2-9-<geography>-BKWH.A and INTL.2-2-<geography>-BKWH.A)"
@@ -73,14 +75,16 @@ sources:
     accessed: "2026-12-13"
     last_updated: "2026-11-19"
     sha256: 0785dd8fa0aec64ca79e4942951a443a618e14e94f2dcbfe9cc841d08137b83f
+    additions_1856: "2026-12-31, same series and rounding, INTL.txt SHA256 b9ee7b2e7164e7a253da62226cfb8a6924d1c4341973b608b8ccae35ef929a51"
     sha256_note: "sha256 of the unzipped INTL.txt; the 2024 values are copied to losses.eia_bkwh below, rounded to 0.001 billion kWh, no table is committed"
 
-# Locations: the 30 countries of #1758 and 8 more of the 35 largest producers by Ember 2024 generation
+# Original locations: the 30 countries of #1758 and 8 more of the 35 largest producers by Ember 2024 generation
 # (#1811 batch 1: Viet Nam, South Africa, Egypt, Norway, Argentina, Pakistan, the Philippines,
 # Kazakhstan; Iraq left out, its EIA loss share is 51 %, outside the generator's [0, 0.3] check)
 # (ISO 3166-1 alpha-2, as lci/mappings.yaml uses them), GLO from
 # Ember's World and EU from Ember's EU aggregate (no ISO code: Ember's own name, area type Region).
 # `ember` is the Ember Area name (a country is joined by its ISO 3 code, an aggregate by its name).
+# Plus 40 countries (#1856), see docs/background.md for selection and exclusions.
 locations:
   AE: {iso3: ARE, ember: United Arab Emirates, eia: ARE}
   AU: {iso3: AUS, ember: Australia, eia: AUS}
@@ -120,6 +124,47 @@ locations:
   PK: {iso3: PAK, ember: Pakistan, eia: PAK}
   PH: {iso3: PHL, ember: The Philippines, eia: PHL}
   KZ: {iso3: KAZ, ember: Kazakhstan, eia: KAZ}
+  # Additions for #1856
+  CL: {iso3: CHL, ember: "Chile", eia: CHL}
+  DK: {iso3: DNK, ember: "Denmark", eurostat: DK}
+  IS: {iso3: ISL, ember: "Iceland", eia: ISL}
+  NG: {iso3: NGA, ember: "Nigeria", eia: NGA}
+  PT: {iso3: PRT, ember: "Portugal", eurostat: PT}
+  AT: {iso3: AUT, ember: "Austria", eurostat: AT}
+  BW: {iso3: BWA, ember: "Botswana", eia: BWA}
+  FI: {iso3: FIN, ember: "Finland", eurostat: FI}
+  KE: {iso3: KEN, ember: "Kenya", eia: KEN}
+  UY: {iso3: URY, ember: "Uruguay", eia: URY}
+  BG: {iso3: BGR, ember: "Bulgaria", eurostat: BG}
+  CY: {iso3: CYP, ember: "Cyprus", eurostat: CY}
+  CZ: {iso3: CZE, ember: "Czechia", eurostat: CZ}
+  EE: {iso3: EST, ember: "Estonia", eurostat: EE}
+  GR: {iso3: GRC, ember: "Greece", eurostat: EL}
+  HR: {iso3: HRV, ember: "Croatia", eurostat: HR}
+  HU: {iso3: HUN, ember: "Hungary", eurostat: HU}
+  IE: {iso3: IRL, ember: "Ireland", eurostat: IE}
+  LT: {iso3: LTU, ember: "Lithuania", eurostat: LT}
+  LU: {iso3: LUX, ember: "Luxembourg", eurostat: LU}
+  LV: {iso3: LVA, ember: "Latvia", eurostat: LV}
+  MT: {iso3: MLT, ember: "Malta", eurostat: MT}
+  RO: {iso3: ROU, ember: "Romania", eurostat: RO}
+  SI: {iso3: SVN, ember: "Slovenia", eurostat: SI}
+  SK: {iso3: SVK, ember: "Slovakia", eurostat: SK}
+  BD: {iso3: BGD, ember: "Bangladesh", eia: BGD}
+  DZ: {iso3: DZA, ember: "Algeria", eia: DZA}
+  KW: {iso3: KWT, ember: "Kuwait", eia: KWT}
+  CO: {iso3: COL, ember: "Colombia", eia: COL}
+  UZ: {iso3: UZB, ember: "Uzbekistan", eia: UZB}
+  IL: {iso3: ISR, ember: "Israel", eia: ISR}
+  VE: {iso3: VEN, ember: "Venezuela", eia: VEN}
+  PE: {iso3: PER, ember: "Peru", eia: PER}
+  LA: {iso3: LAO, ember: "Lao PDR", eia: LAO}
+  OM: {iso3: OMN, ember: "Oman", eia: OMN}
+  BY: {iso3: BLR, ember: "Belarus", eia: BLR}
+  NZ: {iso3: NZL, ember: "New Zealand", eia: NZL}
+  MA: {iso3: MAR, ember: "Morocco", eia: MAR}
+  PY: {iso3: PRY, ember: "Paraguay", eia: PRY}
+  BH: {iso3: BHR, ember: "Bahrain", eia: BHR}
   EU: {ember: EU, eurostat: EU27_2020}
   GLO: {ember: World, eia: WLD}
 
@@ -228,6 +273,26 @@ losses:
   eia_definition: "L = DL / (DL + NC): EIA electricity distribution losses (series 2-9) over losses plus electricity net consumption (series 2-2), 2024, billion kWh; the same form as the Eurostat reading (the location key `eia` is EIA's geography code, WLD the world)"
   eurostat_gwh:
     BE: {dl: 3316.6, fc_e: 76877.8}
+    # Additions for #1856
+    DK: {dl: 2342.216, fc_e: 31790.692}
+    PT: {dl: 4939.181, fc_e: 50534.067}
+    AT: {dl: 3149.201, fc_e: 63260.755}
+    FI: {dl: 3051.0, fc_e: 74966.0}
+    BG: {dl: 2314.329, fc_e: 31422.559}
+    CY: {dl: 234.607, fc_e: 5283.773}
+    CZ: {dl: 3152.098, fc_e: 54953.222}
+    EE: {dl: 1225.0, fc_e: 6818.486}
+    EL: {dl: 5709.0, fc_e: 49519.075}
+    HR: {dl: 1848.0, fc_e: 16713.02}
+    HU: {dl: 2698.0, fc_e: 40942.0}
+    IE: {dl: 2560.891, fc_e: 32855.86}
+    LT: {dl: 823.7, fc_e: 10816.5}
+    LU: {dl: 96.6, fc_e: 6226.63}
+    LV: {dl: 364.419, fc_e: 6512.948}
+    MT: {dl: 230.433, fc_e: 2863.642}
+    RO: {dl: 5235.259, fc_e: 42969.967}
+    SI: {dl: 865.577, fc_e: 12377.576}
+    SK: {dl: 1526.0, fc_e: 21417.0}
     DE: {dl: 26093.0, fc_e: 453015.0}
     ES: {dl: 23863.394, fc_e: 229901.0}
     EU27_2020: {dl: 176897.043, fc_e: 2370100.851}
@@ -237,6 +302,28 @@ losses:
     PL: {dl: 8633.0, fc_e: 141028.417}
     SE: {dl: 9428.0, fc_e: 121837.63}
   eia_bkwh:
+    # Additions for #1856
+    CHL: {dl: 5.431, nc: 85.94}
+    ISL: {dl: 0.572, nc: 18.584}
+    NGA: {dl: 5.32, nc: 33.2}
+    BWA: {dl: 0.709, nc: 4.245}
+    KEN: {dl: 3.307, nc: 10.043}
+    URY: {dl: 1.309, nc: 13.568}
+    BGD: {dl: 8.057, nc: 109.965}
+    DZA: {dl: 8.845, nc: 90.186}
+    KWT: {dl: 7.984, nc: 81.525}
+    COL: {dl: 7.02, nc: 80.582}
+    UZB: {dl: 3.746, nc: 74.607}
+    ISR: {dl: 3.196, nc: 70.301}
+    VEN: {dl: 16.778, nc: 65.363}
+    PER: {dl: 6.724, nc: 56.433}
+    LAO: {dl: 3.191, nc: 11.892}
+    OMN: {dl: 3.313, nc: 47.698}
+    BLR: {dl: 3.154, nc: 38.914}
+    NZL: {dl: 3.039, nc: 41.467}
+    MAR: {dl: 7.935, nc: 37.087}
+    PRY: {dl: 7.585, nc: 19.099}
+    BHR: {dl: 1.0, nc: 38.483}
     ARE: {dl: 7.544, nc: 169.863}
     AUS: {dl: 13.179, nc: 272.805}
     BRA: {dl: 112.492, nc: 633.067}

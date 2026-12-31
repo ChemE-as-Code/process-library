@@ -1,0 +1,62 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Crude steel from scrap by the electric arc furnace, issue ChemE-as-Code/process-library#1820.
+# Rates come from the Iron and Steel BREF (EUR 25521 EN, SRC-1) and Kirschen et al. 2021 (SRC-2).
+# Values marked ASSUMED are engineering choices of this concept study, not owner or vendor data;
+# every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: crude steel cast into billets at the continuous caster
+  product: {value: 125000, unit: kg/h, provenance: assumed}             # ASSUMED normalisation basis (D-002)
+  product_t_per_d: 3000
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}       # ASSUMED (D-002): 1.0 Mt/a
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Steel scrap
+    terminal: SCRAP
+    source_of_values: "ASSUMED carbon steel scrap with rust, dirt, moisture, zinc coatings, oil and plastics (D-004); the rate is a result, 1042 kg/t of liquid steel (SRC-1 Table 8.1: 1039 to 1232)"
+  - name: Quicklime (furnace and ladle)
+    terminal: LIME
+    source_of_values: "lime-1's quicklime; 35 kg/t to the furnace (SRC-2 Table 2), 10 kg/t to the ladle (ASSUMED)"
+  - name: Charge and injection carbon
+    terminal: COAL
+    source_of_values: "12 kg/t (our choice inside 3 to 28 kg/t, SRC-1 Table 8.1); analysis ASSUMED"
+  - name: Graphite electrodes
+    terminal: ELD
+    source_of_values: "2.5 kg/t (our choice inside 2 to 6 kg/t, SRC-1 Table 8.1)"
+  - name: Oxygen
+    terminal: OXY
+    source_of_values: "a result of the balance, 39.8 Nm3/t (SRC-1 Table 8.1: 5 to 65 m3/t)"
+  - name: Natural gas
+    terminal: NGB
+    source_of_values: "burners 7.5 Nm3/t (midpoint of SRC-2 Table 2); ladle and tundish preheating 100 MJ/t (ASSUMED)"
+  - name: Ferroalloys
+    terminal: ALLOY
+    source_of_values: "12 kg/t (our choice inside 11 to 40 kg/t, SRC-1 Table 8.1); analysis ASSUMED"
+  - name: Argon
+    terminal: ARG
+    source_of_values: "0.875 Nm3/t (midpoint of SRC-1 Table 8.1)"
+products:
+  - name: Crude steel (billets)
+    terminal: STEEL
+    specification: "carbon steel for bar, about 0.12 % C, 0.2 % Si, 1.0 % Mn (ASSUMED); P, S and tramp elements not carried"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: Slag used as aggregate
+    terminal: SLAGU
+    specification: "54.9 % of the slag (SRC-1 Table 8.8)"
+  - name: Filter dust to zinc recovery
+    terminal: DUST
+    specification: "about 27 wt% Zn (SRC-1 Table 8.10: 21 to 43 %)"
+utilities:
+  - {name: Electricity, terminal: POWER, note: "high voltage; the arc furnace's from the heat balance (D-006), ladle furnace, fans and auxiliaries from D-010"}
+site:
+  location: generic EU site (not chosen); ambient 25 C, 101.3 kPa (ASSUMED)
+assumptions:
+  - "ASSUMED: scrap is the only iron source; no direct reduced iron, pig iron or hot metal (D-001)"
+  - "ASSUMED: no scrap preheating and no off-gas heat recovery (D-001)"
+  - "ASSUMED: scrap composition; its silicon and zinc oxidise completely, 60 % of its manganese (D-004, D-005)"
+  - "ASSUMED: raw steel tapped with 0.10 wt% C (D-005)"
+  - "ASSUMED: carbon monoxide burnt after the furnace gives the bath no heat (D-006)"
+  - "ASSUMED: casting yield 97.5 %, the losses charged again (D-008)"
+  - "ASSUMED: ladle furnace electricity 40 kWh/t (D-010)"
+  - "ASSUMED: heats averaged over the year (D-003)"

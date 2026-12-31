@@ -17,8 +17,13 @@ CoolProp 8.0.0. Agent-generated, not reviewed.
 | S4 | skill `tech-heavy-chem-nitric-acid-and-fertilizers` (Speight 2002, Part 2; Ray and Das 2020, Ch 10) | gauze 750-920 degC, about 7 bar, 2-10 % Rh; absorption product about 65 %, azeotrope 68.4 % | packaged skill | facts | plausibility of the gauze temperature and the product strength below the azeotrope (D-002, D-005) |
 | S5 | `thermo` 0.6.1 / `chemicals` 1.5.2 of core's environment (the versions core pins), queried with their default methods: ideal-gas heat capacities from `HeatCapacityGas`, method `TRCIG` for NO, NO2 and HNO3 (coefficients of the TRC Thermodynamic Tables, Thermodynamics Research Center, as thermo bundles them; not read here) and `HEOS_FIT` for NH3, N2, O2, Ar, H2O and N2O (thermo's fits to the ideal-gas part of the CoolProp reference equations of state; the published equations not read here); gas formation enthalpies from `chemicals` `Hfg`, method `ATCT_G` for all nine components (Active Thermochemical Tables, Argonne National Laboratory, as chemicals bundles them; not read here); CoolProp 8.0.0 (its reference equation of state for pure NH3; the published equation not read here) | as called in `scripts/hno3_balance.py` (`CPG`, `HFG`, the NH3 evaporation); values computed at run time, none typed into the library | open-source package queried; single values, facts only; the underlying works not read | facts only; not open data (library ADR 0037): the packages' MIT licence covers their code, not the coefficients they bundle | enthalpies and machine discharge temperatures of the balance (D-010) |
 | S6 | NIST-JANAF / NBS standard formation enthalpies of liquid water (-285.83 kJ/mol) and liquid HNO3 (-174.1 kJ/mol) | standard values at 298.15 K | well-known reference values, typed in the script | facts | liquid enthalpies in the cooler-condenser and absorber duties (D-010) |
+| S7 | European Commission, LVIC-AAF BREF, final text of December 2006 (the text before S2's publication), https://aida.ineris.fr/sites/aida/files/documents-bref/lvic_bref_1206.pdf (the S2 address answered with a service notice on 2026-12-31) | Table 3.5, printed p. 101; section 3.4.7, pp. 127-129; section 3.4.9, pp. 132-133 | read 2026-12-31 | facts only | Pt loss 0.13 g/t HNO3 of an M/H plant; two Fe-zeolite layers with NH3 between them at 420-480 degC; SCR catalyst volume: D-029 |
+| S8 | Umweltbundesamt (Austria), State-of-the-art for the Production of Nitric Acid, Monographien M-150 (2001), https://www.umweltbundesamt.at/fileadmin/site/publikationen/m150.pdf | Table 1, p. 27; pp. 42-46 with Tables 8 and 9 | read 2026-12-31 | facts only | catalyst loss 0.10-0.16 g/t HNO3 at 3-7 bar; SCR charges of two plants and life: D-029 |
+| S9 | US 7,485,276 B2 (Uhde), removal of NOx and N2O from nitric acid tail gas, https://patents.google.com/patent/US7485276 | columns 3 to 6 (catalyst, examples at 10 000 1/h) and claims 14, 15 | page images of the USPTO copy read 2026-12-31 | patent: facts only | Fe-ZSM-5 composition and space velocity: D-029 |
+| S10 | US 11,925,900 B2, reducing NOx and N2O in nitric acid tail gas | columns 2, 3 and 6 (space velocity 5 000 to 50 000 1/h; vanadium catalysts below 400 degC) | page images of the USPTO copy read 2026-12-31 | patent: facts only | range of the space velocity, choice of the SCR catalyst: D-029 |
+| S11 | Chowdhury (KBR), Sustainable N2O abatement technology for nitric acid plants, Nitrogen + Syngas 2022, https://kbr.com/en/document/14481 | p. 5: Fe/zeolite tertiary catalyst expected to stay active for 5 to 7 years | read 2026-12-31 | conference paper: facts only | catalyst life: D-029 |
 
-No vendor, licensor or licensed-database value is used. Nothing above is copied (tables,
+No licensor design or licensed-database value is used; the one vendor statement is S11's catalyst life. Nothing above is copied (tables,
 figures, text); the flowsheet and its drawings are our own.
 
 ## Basis table (sourced / proposed / missing)
@@ -212,7 +217,7 @@ price ratio does not apply. Substitution (avoided site steam, unmapped) stays as
 Catalysts (review 2026-10-27-pfd-lci-review#1): the Pt/Rh gauze loss is a consumable,
 never cut, without a background, ASSUMED 0.15 g/t HNO3 gross loss (50 kg/a, Pt/Rh 90/10, no
 catchment credit) until O-3 gives a sourced value; gauze fabrication and refining, the
-N2O-decomposition and the SCR catalysts are `cutoff:` entries with unknown amounts (O-4, O-5).
+N2O-decomposition and the SCR catalysts are `cutoff:` entries (amounts unknown then; D-029 gives them).
 The Pt consumable has no composition in core's dataset, so the element balance became
 "not assessable" (mass balance still closes); to be raised with cheme-as-code. Direct emissions are
 elementary flows to air (high stack); N2O is characterised by the packaged IPCC AR6 GWP100, NO
@@ -826,14 +831,50 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 Decision: the cross-check (D-027) lists no difference, at its first thresholds or at the share rule for small fractions (ADR 0113). Nothing needs settling.
 - Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
 
+## D-029 Tail-gas catalysts and Pt/Rh loss in the LCI (2026-12-31)
+Decision (library issue #310): the two tail-gas catalysts of R-102 get a composition, a charge and a
+life from open sources. They stay `cutoff:` entries, now with an amount per year.
+
+- Type and composition: two layers of iron zeolite in one vessel with NH3 between them, as S7
+  section 3.4.7 describes for 420-480 degC; R-102 runs at 430 degC (703 K, D-009). S9: Fe-ZSM-5 (MFI),
+  extruded with an aluminosilicate binder such as kaolin, more than 70 wt% zeolite, iron
+  preferably 0.1-10 wt% of the zeolite. A vanadium catalyst (V2O5-WO3/TiO2), the usual SCR type, is
+  rejected for this vessel: S9 and S10 use it below 400 degC. If a later design puts the SCR in
+  a cooler vessel, its vanadium and tungsten may not be cut and the entry becomes a consumable.
+- Gas flow: S27, 169 784 kg/h at 28.25 kg/kmol = 134 700 Nm3/h (3 230 Nm3/t HNO3).
+- N2O layer: 10 000 1/h (S9, about 92 % conversion at 475 degC; S10 gives 5 000-50 000 1/h):
+  13.5 m3, 9 430 kg.
+- SCR layer: 12 860 1/h, from S7 section 3.4.9 (3.75 m3 for 48 235 m3/h, NOx 2000 to 150 ppm;
+  catalyst type not stated, ASSUMED to hold for iron zeolite): 10.5 m3, 7 330 kg. Check: scaling
+  the two charges of S8 (3 400 kg for 110 000 Nm3/h, 2 500 kg for 65 000 Nm3/h) by gas flow gives
+  4 200-5 200 kg of its catalyst, the same order.
+- Bulk density 700 kg/m3: ASSUMED for extrudates, no open figure for this catalyst found.
+- Life: 6 a, the middle of 5-7 a (S11), for both layers. S8 gives 10 a and more for SCR catalysts
+  in cooler service, so 6 a is on the high side for consumption.
+
+| catalyst | charge, kg | per year, kg/a | per t HNO3, g |
+|---|---|---|---|
+| N2O decomposition | 9 430 | 1 572 | 4.7 |
+| SCR | 7 330 | 1 222 | 3.7 |
+
+Together 8.4 g per t HNO3 against about 5.7 t of inputs: 0.00015 %, far below the 1 % mass
+criterion even at 5 000 1/h. Iron, silicon and aluminium are not on the never-cut list.
+
+Pt/Rh loss: the ASSUMED 0.15 g/t HNO3 of D-014 is kept. S8 Table 1 gives 0.10-0.16 g/t for
+ammonia oxidation at 3-7 bar; S7 Table 3.5 gives 0.13 g/t for a 4.6/12 bar plant.
+Searched without a result: a catalyst volume of a built N2O reactor. S7 p. 129 says that the
+cost and life of the catalyst are not available. The Fe-zeolite ageing paper Catal. Sci. Technol.
+2022, issue 24 (d2cy01486f) and Platinum Metals Review 43 (2) 62 (Pt losses) refused the fetch.
+Result: the direct N2O result (0.68 kg CO2-eq/kg HNO3) does not change.
+
 ## Open inputs
 - O-8 (relief study): loads and orifices of all PSVs; the governing case of PSV-316 (E-102 tube rupture) and whether it needs a device close to E-102; K-101 shut-off pressure against the 6 barg set of PSV-111; thermal relief of blocked-in liquid NH3 (NL-101 between XV-101 and LV-102, NL-103) (D-021); E-108 tube rupture: NH3 into the LP steam header and condensate return (D-022).
 - O-9 (HAZOP / vendors): expander bypass for start-up and expander trip (train vendor); X-101 on cold air from SEQ-START-BURNER S2 (the air path opens there) until the gauze is lit; LP steam shutoff to E-108 on I-601/I-602 against PSV-616; NH3 detection and isolation on the E-108 condensate (D-022); CV105 as the boundary between PSV-111 (air to atmosphere) and the PSV-316 system, or PSV-111 to the NOx vent stack (D-022); K-102 full hot recycle time: the I-401 retentive timer (15 min) and its reset after unbroken forward flow (10 min) or a train stop of 60 min (cool-down), the train-start permissive (4 min), a train-start inhibit and the other restart rules of a hot train (restart inhibit, cool-down) and the TI-402 high alarm setting (D-022, D-023, D-024, D-025, D-026); the I-603 opening-stroke delay (30 s) and its closed-position confirmation (2 s, against contact bounce and vibration of ZSC-610) against the XV-610 stroke, the XV-610 valve vendor's (D-025, D-026); an instrument-air dip too short to bring XV-610 onto its seat, not seen by ZSC-610 and so by I-603, with PV-611 failing open (D-026); the SEQ-RESTART-BURNER R1 timeout (30 min) (D-025); FFZ-205 NH3 flow cutoff of I-201 (2 %) and the start-up bypass timers of I-202 (11 min) and I-203 (5 min) (D-023); FZ-206 shared by I-201, I-202 and I-401, TZ-207 by I-203 and I-204, ZSC-610 by I-401 and I-603 (D-025), the FZ-206 in-range failures, and the deviation alarm bands FZ-206/FI-202 and FFZ-205/FFIC-201 (D-023, D-024); the light-off at 600 kPa(a) in SEQ-RESTART-BURNER (PIC-611 ramp down at load, D-024); sensor voting and SIL of I-101 to I-603 (D-019, D-021, D-025).
 - O-7: lower flammability limit of NH3 in air (and with the water vapour of the feed) at the burner inlet conditions, 520 kPa(a) and 462 K, with its source: the trip point of I-201 and the clamp of FFIC-201 (D-019).
 - O-1: check D-005, D-008, D-011 against the BREF consumption and emission ranges (S2 sections 3.3, 3.4) with exact locators: NH3 per t HNO3 (here 0.285 t/t), steam export, power, cooling water, tail-gas NOx.
 - O-2: a sourced NO selectivity for medium-pressure gauzes (with catalyst age), replacing 0.955.
-- O-3: Pt/Rh loss per t HNO3 and gauze recovery (a precious-metal flow, never cut off).
-- O-4: tertiary-abatement and SCR catalyst performance, volume and life (vendor or literature); permit limits for NOx and N2O.
+- O-3 (loss closed by D-029: 0.15 g/t lies in the published range): Pt/Rh recovery by catchment gauzes and at refining, gauze charge and campaign length.
+- O-4 (type, charge and life estimated from open sources in D-029): a vendor's catalyst volume, bulk density, life and guaranteed performance for R-102; permit limits for NOx and N2O.
 - O-5: construction and consumables (catalysts) for the LCI; equipment weights.
 - O-6 (closed): Atlas export of lca/dataset.yaml (library work outside this folder): the strict `scripts/build_lci.py` needed a chemicals-registry entry for ammonia (feed:NH3), `lci/mappings.yaml` entries for emission:NO, emission:HNO3 and consumable:pt-rh-gauze-loss, and a per-kWh steam-heat mapping for feed:LPS (the `steam` slug is per kg). All exist now: `ammonia` in chemicals/chemicals.yaml (linked through `inventory_key: "feed:NH3"` in process.yaml), and `ammonia`, `steam-heat`, `pt-rh-gauze` and the nitric oxide and nitric acid air flows in lci/mappings.yaml, used by lca/mappings.yaml.
 - O-10 (numbered O-6 until 2026-11-19, a duplicate ID): ammonia purity, air filter, site conditions, steam-turbine vs motor drive (D-011).
