@@ -53,6 +53,11 @@ be accepted as basic engineering:
 | `cheme safety hazop check` | 0 errors, 0 warnings; 4 drafts | the same |
 | `cheme process adsorption` | no `process/adsorption.yaml` | the same |
 
+Library checks: `scripts/build_lci.py --strict` passes before and after. `scripts/build_catalog.py
+--strict` **fails before and after**, with the same warnings and no error: drawing previews were
+not rendered for any process, and 17 other warnings concern other processes. CI runs this build
+without `--strict`, and that passes.
+
 Gates that still fail:
 
 | gate | stage | why |
