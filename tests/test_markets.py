@@ -79,7 +79,7 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
+        "market:acetic-acid:CN", "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
         "market:aluminium:RAF", "market:aluminium:RAS", "market:aluminium:RER", "market:aluminium:RLA", "market:aluminium:RME",
         "market:aluminium:RNA", "market:ammonia:CN", "market:ammonia:GLO", "market:ammonia:IN", "market:ammonia:RER",
         "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:benzoic-acid:GLO", "market:bromomethane:GLO", "market:butanone:GLO", "market:calcium-hydroxide:RER",
@@ -99,7 +99,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:methanol:RER", "market:methanol:ZA", "market:n-butanol:GLO", "market:n-methyl-2-pyrrolidone:GLO",
         "market:n-methyldiethanolamine:GLO", "market:n-paraffins-c10-c13:GLO", "market:nitrogen/gan-8barg-10ppm:RER",
         "market:nitrogen/lin:RER", "market:oleum/free-so3-32:GLO", "market:oxalic-acid/dihydrate:GLO", "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
-        "market:phosphorus-pentoxide:GLO",
+        "market:p-xylene:CN", "market:phosphorus-pentoxide:GLO",
         "market:polyvinyl-alcohol:GLO", "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
         "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW",
         "market:sodium-carbonate:CN", "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
@@ -116,6 +116,22 @@ def test_library_markets_load_without_problems() -> None:
             assert fact["status"] in ("cited", "calculated", "assumed") and len(fact["source"]) >= 10
             if fact["status"] == "assumed":
                 assert "ASSUMED" in fact["source"], (market.code, fact["what"])
+
+
+def test_the_pta_chain_has_markets_of_china_for_its_p_xylene_and_acetic_acid() -> None:
+    """#1752: a consumer in CN takes China's route shares. No other region has a sourced market of
+    the two, and it is never given China's shares (ADR 0047): it keeps its plant."""
+    markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
+    assert problems == []
+    atlas = {"p-xylene": 0.821345, "acetic-acid": 0.948795}
+    for chemical, share in atlas.items():
+        chosen, _ = mk.choose(markets, chemical, None, "CN")
+        assert chosen is not None and chosen.code == f"market:{chemical}:CN"
+        coverage = chosen.coverage()
+        assert coverage["atlas"] == pytest.approx(share)
+        assert coverage["statistic"]["basis"] == "capacity"
+        assert coverage["atlas"] + coverage["proxy"] + coverage["gap"] == pytest.approx(1.0)
+        assert mk.choose(markets, chemical, None, "DE")[0] is None
 
 
 def test_asu_markets_are_exported_with_transport_and_losses(tmp_path: Path) -> None:

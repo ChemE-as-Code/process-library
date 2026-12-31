@@ -90,6 +90,7 @@ TOOLING_SCRIPTS = (
     "build_catalog",
     "build_lci",
     "check_mappings",
+    "check_open_background",
     "coverage_report",
     "deployments",
     "export_ecospold2",

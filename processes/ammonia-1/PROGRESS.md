@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-31 | P-110, P-112, line list, X-601, layout and estimate | Increased PG-1109 and FV-1905 to DN 40 for the D-062 purge and refreshed the take-off | #2125, D-064 limits DN 40 to the inlet. I-12 remains open for FV-1905 and downstream sizing |
 | 2026-12-31 | DESIGN.md D-063, source register | Formation enthalpies behind the furnace heating values taken from ATcT (chemicals 1.5.2) and cited; molar mass of S64 corrected 27.62 -> 27.82 kg/kmol; 452.0 GJ/h net and 501.7 GJ/h gross, and the LCI, unchanged | review of the PR for process-library#310 |
 | 2026-12-31 | lca/lca.yaml, lca/ (regenerated), DESIGN.md D-063 (D-014, D-020, I-07 amended) | N2O of the reformer furnace H-101 estimated from the fuel energy and the 40 CFR Part 98 factor, 0.0476 kg/h, an elementary flow to air instead of an exclusion | process-library#310 |
 | 2026-12-27 | control/loops.yaml, lca/README.md, DESIGN.md I-12 | FIC-1905 and TIC-1803 setpoints at the design case of D-062, allocation section refreshed; PG-1109 / FV-1905 undersized recorded | process-library#2121 |

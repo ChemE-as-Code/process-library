@@ -4,7 +4,7 @@
 > build variant ([ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md)): every
 > background entry of the library has an open target, and the open variant has no exchange
 > without one. All 257 open background activities are marked `screening`. Still to come: the
-> strict completeness check (#1789), the share of
+> strict completeness check (#1789; a report exists, section 4), the share of
 > screening data per result (#1791), steam per region (#1750) and the comparison with ecoinvent
 > (section 8). The open variant names its elementary flows from the US EPA's FEDEFL and carries
 > an IPCC AR6 GWP method (#1790, section 5). Sections marked *today* describe the build on `main`; sections marked *planned*
@@ -329,20 +329,48 @@ maintenance pending #1824.
 
 ## 4. Completeness check
 
-*Report only today (ADR 0052; strict planned, #1789).* The library job of CI builds the open
-variant and prints the exchanges without an open target per entry; `--strict` fails on them.
-On 2026-12-13 there are none; the 85 mapping gaps of the default build (#309, #1801) are
-exported unlinked in both variants.
-Under the open profile, the database must solve on its own. The complete check fails when:
+*Report only today (#1789, ADR 0052).* Under the open profile the database must solve on its own.
+`scripts/check_open_background.py` reads a finished open build, changes nothing in it, and reports
+whether it does:
 
-- an exchange is unlinked, or is an `atlas gap` (`lci/gaps.json`);
-- a link resolves to a licensed background name;
-- a supply chain does not end in elementary flows (the technosphere matrix of the open profile
-  must be square and non-singular, as Brightway requires for a calculation).
+```sh
+uv run scripts/build_lci.py --library . --out dist-open --background open
+uv run scripts/check_open_background.py --build dist-open --json report.json --markdown report.md
+```
 
-The check makes the long tail visible: every minor input (catalysts, solvents, make-up
-chemicals) needs at least a Tier-0 target before the open profile is complete. Until then the
-build reports the share of exchanges, per dataset, that resolve fully under the open profile.
+It reports, with the activities involved:
+
+- **Unresolved exchanges**, each with its activity, key and reason: an `atlas gap` (a mapping gap or
+  an entry without an open target), a market's route without an Atlas process (also an `atlas gap`,
+  [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md), counted apart), a name of a background
+  outside the open database, and a link to an activity or elementary flow the database lacks.
+- **The technosphere matrix**: it must be square (every activity makes exactly one product no other
+  makes) and non-singular (no loop of activities that nets to nothing). Unresolved exchanges are
+  not in the matrix.
+- **The install**: `install()` writes the database into an empty temporary Brightway project with no
+  background, and bw2calc solves it for one activity. The gaps are left out for this
+  (`leave_out_gaps=True`) and the report states how many. A solved database is therefore not yet a
+  complete one: what is left out counts as nothing.
+- **The share of exchanges that resolve fully**, per activity and per dataset. The numerator counts
+  the exchanges linked to an elementary flow, or to an activity whose own supply chain has no
+  unresolved exchange at any depth. The denominator is every exchange except the reference product,
+  gaps included. Each exchange counts as 1, whatever its amount, so the share measures coverage and
+  not the error of a result. A multi-output dataset's exchange counts once, and resolves only when
+  it does for every co-product. Markets' missing routes count as unresolved, so one gap in a widely used
+  market lowers many shares; the report lists the activities that break the most chains.
+
+On 2026-12-31 the build has 89 mapping gaps in 38 processes and 103 market routes without an Atlas
+process, no background name and no other unlinked exchange. The matrix (1699 activities) is square
+and non-singular, and the database installs and solves without a background. Of the exchanges of
+the plant datasets, 51 % resolve through the whole chain (5 of 290 datasets fully).
+
+The check exits 0 whatever it finds; a crash or an input that is not an open build does not.
+`--strict` exits 1 on any finding.
+
+*Today in CI:* the library job builds the open variant and prints the exchanges without an open
+target per entry. *Planned (#1789):* the check as a step after that build, report only; the share
+per dataset in `datapackage.json`; and `--strict` in CI once #1756 to #1761 are done and the
+long tail (catalysts, solvents, make-up chemicals) has at least Tier-0 targets, recorded in an ADR.
 
 ## 5. Elementary flows and impact methods
 
@@ -449,7 +477,7 @@ mapping check the same way).
 | natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile); fallback up the region hierarchy (ADR 0059) |
 | water and waste | #1760 | done |
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |
-| completeness check in CI | #1789 | open: report only, strict to follow |
+| completeness check in CI | #1789 | open: the check exists (`scripts/check_open_background.py`, 2026-12-31, section 4), report only; its CI step and strict mode to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, energy and water inventory only ([open-coverage.md](open-coverage.md), section 8) |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
