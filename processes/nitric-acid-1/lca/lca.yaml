@@ -73,19 +73,18 @@ emission_exclusions:
   - {id: leaks, method: equipment-leaks, reason: "not estimated at concept stage: no P&ID component count yet; ammonia and NOx fugitives to be estimated at basic engineering (D-014)", source: "DESIGN.md D-014"}
   - {id: tanks, method: storage-tank, reason: "no storage tank inside the boundary: ammonia and product acid storage are outside (D-001)", source: "DESIGN.md D-001"}
   - {id: combustion, method: combustion, reason: "no combustion unit: the ammonia burner is a catalytic oxidation whose products are all in the flowsheet streams; no fuel is fired (no tail-gas preheater fired, D-009)", source: "DESIGN.md D-009"}
-# Catalysts and the precious-metal loss are known foreground exchanges without a sourced amount
-# yet (DESIGN.md O-3, O-4, O-5): recorded here, amount unknown, so the gap is visible in the
-# dataset's cut-off list. Pt/Rh is a precious metal that the cut-off rule never cuts: it must be
-# quantified and mapped before the dataset is used beyond screening.
+# Tail-gas catalysts of R-102: both layers are iron zeolite, which holds no metal of the never-cut
+# list, so they stay cut flows, now with an amount for the 1 % mass criterion (DESIGN.md D-029).
+# Tail gas S27: 169 784 kg/h at 28.25 kg/kmol = 134 700 Nm3/h. Bulk density 700 kg/m3 and life 6 a.
 cutoff:
   - {id: gauze-fabrication-refining, title: "Gauze fabrication and refining of spent gauze (service)", unit: kg, reason: "campaign length and gauze charge not sourced (O-3, O-5); the metal of the replaced gauze is refined and returned, so its net consumption is the loss counted in consumables pt-rh-gauze-loss; only the fabrication and refining services are left out"}
-  - {id: n2o-decomposition-catalyst, title: "Tertiary N2O-decomposition catalyst (R-102)", unit: kg, catalyst: true, reason: "catalyst type, volume and life not sourced (O-4); should connect to its manufacture and spent-catalyst treatment"}
-  - {id: scr-catalyst, title: "SCR deNOx catalyst", unit: kg, catalyst: true, reason: "catalyst type, volume and life not sourced (O-4); should connect to its manufacture and spent-catalyst treatment"}
-# Pt/Rh is never cut: counted as a consumable without a background. The amount is an ASSUMED
-# order of magnitude until O-3 gives a sourced one: 0.15 g of gauze metal per t HNO3 lost before
-# any catchment recovery, x 333 333 t HNO3/a (1000 t/d, 8000 h/a) = 50 kg/a.
+  - {id: n2o-decomposition-catalyst, title: "Tertiary N2O-decomposition catalyst (R-102, first layer): iron zeolite Fe-ZSM-5 extrudates", unit: kg, per_year: 1572, catalyst: true, contains: [Fe, Si, Al, O], reason: "4.7 g per t HNO3, far below 1 % of the input mass, and no precious or critical metal; should connect to its manufacture and spent-catalyst treatment", source: "DESIGN.md D-029: 134 700 Nm3/h at 10 000 1/h (US 7,485,276 B2, examples) = 13.5 m3, x 700 kg/m3 (ASSUMED) = 9 430 kg, over 6 a (5 to 7 a, KBR 2022)"}
+  - {id: scr-catalyst, title: "SCR deNOx catalyst (R-102, second layer): iron zeolite Fe-ZSM-5 extrudates", unit: kg, per_year: 1222, catalyst: true, contains: [Fe, Si, Al, O], reason: "3.7 g per t HNO3, far below 1 % of the input mass, and no precious or critical metal; should connect to its manufacture and spent-catalyst treatment", source: "DESIGN.md D-029: 134 700 Nm3/h at 12 860 1/h (LVIC-AAF BREF section 3.4.9: 3.75 m3 for 48 235 m3/h) = 10.5 m3, x 700 kg/m3 (ASSUMED) = 7 330 kg, over 6 a (as the first layer)"}
+# Pt/Rh is never cut: counted as a consumable. 0.15 g of gauze metal per t HNO3 lost before any
+# catchment recovery x 333 333 t HNO3/a (1000 t/d, 8000 h/a) = 50 kg/a; inside the published
+# 0.10 to 0.16 g/t for 3 to 7 bar (D-029, O-3).
 consumables:
-  - {id: pt-rh-gauze-loss, title: "Pt/Rh gauze metal lost to the process gas", unit: kg, per_year: 50, catalyst: true, metals: {Pt: 0.9, Rh: 0.1}, missing: "not quantified at concept stage: loss per t HNO3 and the share recovered by catchment gauzes and at refining are open (O-3); should connect to platinum and rhodium supply, with the recovered metal as a disposal to precious-metal refining", source: "DESIGN.md O-3; ASSUMED 0.15 g/t HNO3 gross loss and Pt/Rh 90/10 gauze, no catchment credit"}
+  - {id: pt-rh-gauze-loss, title: "Pt/Rh gauze metal lost to the process gas", unit: kg, per_year: 50, catalyst: true, metals: {Pt: 0.9, Rh: 0.1}, missing: "not linked in this study; the share recovered by catchment gauzes and at refining is open (O-3); should connect to platinum and rhodium supply, with the recovered metal as a disposal to precious-metal refining", source: "DESIGN.md D-029, O-3: 0.15 g/t HNO3 gross loss, ASSUMED within the published 0.10 to 0.16 g/t for ammonia oxidation at 3 to 7 bar (Umweltbundesamt M-150, Table 1); Pt/Rh 90/10 gauze ASSUMED, no catchment credit"}
 operation:
   hours_per_year: 8000
   life_years: 25

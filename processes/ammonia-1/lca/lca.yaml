@@ -64,10 +64,24 @@ flows:
   - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "0 in this design (complete combustion ASSUMED, D-014); furnace CO is open input I-07"}
   - {key: emission:H2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOT ESTIMATED, not a measured zero: 0 only because complete combustion (D-014) and no CO2-vent co-absorption (D-009) are ASSUMED; open input I-07 (emission_exclusions below)"}
   - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in this design (tail-gas NH3 burnt, D-013, D-014); NH3 slip and fugitive NH3 are open input I-07"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O of the reformer furnace H-101 (emission_estimates furnace-n2o, D-063)"}
   - {key: emission:H2O, free: true, source: "water vapour in the flue gas and the CO2 vent: not an inventoried elementary emission in this study (D-020)"}
   - {key: emission:N2, free: true, source: "atmospheric N2 (air, natural gas N2, NH3 combustion) returned to the atmosphere"}
   - {key: emission:O2, free: true, source: "excess combustion O2 returned to the atmosphere"}
   - {key: emission:AR, free: true, source: "atmospheric argon (process and combustion air) returned to the atmosphere"}
+
+# N2O of the fired furnace (D-063). The activity is the fuel's heating value on the gross basis
+# (HHV), the basis of the factor: natural gas S2 plus the tail gas, as mixed in S64.
+emission_estimates:
+  - id: furnace-n2o
+    title: N2O of the primary reformer furnace H-101
+    method: combustion
+    equipment: [H-101]
+    activity: {value: 501.7, unit: GJ, source: "D-063: gross heating value of the combustibles in S64 (natural gas S2 and tail gas), per hour; 452.0 GJ/h net"}
+    cas: {N2O: "10024-97-2"}
+    factors:
+      N2O: {value: 0.09478, unit: g/GJ, source: "US 40 CFR Part 98, Table C-2: natural gas, 1.0e-4 kg N2O per million Btu (HHV), over 1.055056 GJ per million Btu", uncertainty: {gsd2: 3.0, source: "ASSUMED: a default factor for natural gas used for a fuel with 2 % of its heat from hydrogen; other defaults differ by up to a factor of 10 (D-063)"}}
+    source: "D-063: default factor times fuel energy, not a burner guarantee; the hydrogen-bearing tail gas is ASSUMED to take the natural gas factor"
 
 # Emission sources the flowsheet does not carry (review 2026-10-27-pfd-lci-review#2): the zero
 # CH4, CO, H2, NH3, C2H6 and C3H8 above are modelling choices, not a known absence. They are
@@ -78,9 +92,9 @@ emission_exclusions:
     equipment: [H-101]
     reason: >-
       NOT ESTIMATED, open input I-07: the furnace is modelled with complete combustion (D-014),
-      so its CO, CH4, C2H6, C3H8, H2, NH3 slip and its NOx, N2O and particulates are absent from
+      so its CO, CH4, C2H6, C3H8, H2, NH3 slip and its NOx and particulates are absent from
       the flue gas S67. No sourced emission factor has been chosen yet; the zeros in the
-      inventory are not data.
+      inventory are not data. N2O is estimated (emission_estimates furnace-n2o, D-063).
     source: "DESIGN.md D-014, D-020, I-07"
   - id: co2-vent-co-absorption
     method: effluent

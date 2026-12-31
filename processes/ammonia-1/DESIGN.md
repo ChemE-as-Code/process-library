@@ -181,8 +181,8 @@ flue gas, complete combustion, bridgewall 1323 K, casing loss 1.5 % of the fired
 stack 423 K; fuel flow from the radiant balance (radiant heat = R-101 duty), convection heat
 to the process coils first, the rest (0.6 MW) to steam. Fans 5 kPa each, efficiency 0.70.
 Radiant efficiency follows: 68.4 MW to the tubes of about 121.5 MW fuel LHV (56 %; the LHV
-from the 1.5 % loss term of the radiant balance and cheme's H-101 duty of 70.2 MW). NOx, CO, CH4 and N2O in the flue gas
-are not estimated: no sourced emission factor was used (I-07).
+from the 1.5 % loss term of the radiant balance and cheme's H-101 duty of 70.2 MW). NOx, CO and CH4 in the flue gas
+are not estimated: no sourced emission factor was used (I-07). N2O is estimated in the LCI (D-063).
 
 ## D-015 Steam system (2026-10-27)
 Decision: one raised level, MP steam 4600 kPa(a) / 673 K, from boiler feed water at 313 K
@@ -237,7 +237,7 @@ from the air), the zero-flow combustibles and NH3 mapped to air so that a later 
 characterised; N2, O2, Ar and H2O returned free. The zeros are modelling choices, not data
 (review #2): `emission_exclusions` in `lca/lca.yaml` declare the furnace's incomplete
 combustion (H-101) and the CO2-vent co-absorption (C-302) as not estimated, I-07.
-Not quantified (open input I-07): furnace NOx, CO, CH4, N2O and particulates (cheme warns
+Not quantified (open input I-07): furnace NOx, CO, CH4 and particulates (N2O: D-063) (cheme warns
 `lci-emissions-incomplete` for H-101; no factor from memory), methanol and amines in the CO2
 vent and process condensate, fugitive NH3 and CH4, catalysts, ZnO, molecular sieve, aMDEA
 make-up, BFW and cooling water chemicals and their spent wastes (amounts not known).
@@ -2395,6 +2395,26 @@ convection coils therefore use `ExchangingThermalEnergy` and the steam system `P
 | Michels, Dumoulin and van Dijk, Physica 27 (1961) 886 | Ar at 298 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of Ar |
 | Matous, Sobr and Novak, Collect. Czech. Chem. Commun. 35 (1970) 3757 | Ar at 253-303 K; N2/CH4/Ar mixture at 243-303 K as a check | read as compiled there (2026-12-23), original paper not read | D-060: fit of Ar, check of N2, CH4, Ar |
 
+## D-063 N2O of the reformer furnace in the LCI (2026-12-31)
+Decision (library issue #310): the N2O of H-101 is an elementary flow to air, 0.0476 kg/h (0.38 t/a),
+and no longer part of the furnace exclusion of D-020.
+- Fuel energy: the combustibles of S64 (natural gas S2 and the tail gas) at 178 894 kg/h of
+  burner mixture, 27.62 kg/kmol, with standard heats of combustion from formation enthalpies
+  (CH4 -74.6, C2H6 -84.0, C3H8 -103.8, NH3 -45.9, CO2 -393.5, H2O gas -241.8, liquid -285.8 kJ/mol):
+  452.0 GJ/h net (125.6 MW), 501.7 GJ/h gross, 2 % of it from hydrogen. The 121.5 MW of D-014
+  is the older balance, before the larger purge of D-062.
+- Factor: US 40 CFR Part 98, Subpart C, Table C-2, natural gas: 1.0e-4 kg N2O per million Btu
+  gross = 0.0948 g/GJ (https://www.law.cornell.edu/cfr/text/40/appendix-Table_C-2_to_subpart_C_of_part_98,
+  read 2026-12-31). ASSUMED to hold for the fuel with its hydrogen-bearing tail gas.
+- Comparison: US EPA AP-42 section 1.4, Table 1.4-2 (emission factor rating E, the lowest) gives
+  2.2 lb per million scf uncontrolled and 0.64 with low-NOx burners, 0.93 and 0.27 g/GJ gross: up to
+  10 times more. The 40 CFR factor is kept because it is the reporting default. The
+  uncertainty is set to a squared geometric standard deviation of 3 (ASSUMED).
+Rejected: a quantified cut flow (N2O is never cut, docs/system-model.md section 4).
+Result: 0.72 mg N2O per kg NH3 after allocation, +0.0002 kg CO2-eq/kg NH3; the direct result
+stays 1.468 kg CO2-eq/kg NH3. At the higher AP-42 factor it would be +0.0019. The other furnace
+emissions stay open (I-07).
+
 ## 6. Open inputs and gated steps
 
 - I-01 Sourced natural-gas composition, pressure, temperature and sulfur specification.
@@ -2406,7 +2426,7 @@ convection coils therefore use `ExchangingThermalEnergy` and the steam system `P
 - I-05 HDS hydrogen recycle, dryer regeneration, condensate stripper: not modelled.
 - I-06 CO2 removal: licensor or rigorous solvent model for slip, regeneration heat, pumping,
   co-absorption and solvent losses.
-- I-07 Emissions not quantified: furnace NOx/CO/CH4/N2O/PM (sourced factors or burner
+- I-07 Emissions not quantified: furnace NOx/CO/CH4/PM (N2O closed by D-063; sourced factors or burner
   guarantee), LTS methanol and amines in vent and condensate, fugitives; consumables and
   spent catalysts.
 - I-08 HRU recoveries and NH3 wash steam (vendor data).
@@ -2428,7 +2448,7 @@ Each open input is either resolved or kept ASSUMED, with the reason and where it
 | I-04 approaches, kinetics | **kept ASSUMED** | reaction evidence not gathered; it is also what `cheme maturity` (`balanced.model-basis`) asks for | S2 |
 | I-05 HDS recycle, dryer regeneration, condensate stripper | kept: not modelled | small flows; they come with the simulation and the P&IDs | S2, S3 |
 | I-06 CO2 removal | **kept ASSUMED** (D-009) | licensor data or a solvent model is not available in this run | basic (licensor) |
-| I-07 emissions not quantified | kept NOT ESTIMATED, declared in `emission_exclusions` (D-020) | no sourced factor or guarantee; never set to a silent zero | basic (burner and licensor data) |
+| I-07 emissions not quantified | furnace N2O estimated on 2026-12-31 (D-063); the others kept NOT ESTIMATED, declared in `emission_exclusions` (D-020) | no sourced factor or guarantee; never set to a silent zero | basic (burner and licensor data) |
 | I-08 HRU recoveries | **kept ASSUMED** (D-013) | vendor data | basic |
 | I-09 drives | kept: electric drives (D-016) are the concept base | the comparison with steam turbines is a design alternative, not needed to close concept; the screening TEA (D-023) shows the weight of electricity | basic, as a branch alternative |
 | I-10 LCI backgrounds | kept missing (D-020) | licensed backgrounds may not be copied into the library; linking them is outside S1 | LCA stage |

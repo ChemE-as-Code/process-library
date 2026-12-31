@@ -68,11 +68,34 @@ flows:
 operation: {hours_per_year: 8000, life_years: 20, source: "design basis, D-002; life ASSUMED"}
 emission_exclusions:
   - {id: no-combustion, method: combustion, reason: "No fuel is fired inside the boundary: the burner oxidises ammonia catalytically (its products are all in the balance, S5) and the steam comes from the WHB or the site header (the header's combustion is in its background, feed:LPS)", source: "D-013"}
-  - {id: non-routine, method: non-routine, reason: "start-up (gauze ignition, absorber filling), shutdown and burner trips release ammonia, NOx and N2O; not estimated at the concept stage (D-013)", source: "D-013"}
+  - {id: non-routine, method: non-routine, reason: "NH3 and NOx released at start-up (gauze ignition, absorber filling), shutdown and burner trips are not estimated: no open figure for a nitrite plant was found. For nitric acid plants SRC-13 puts the extra NOx below 1 % of the yearly NOx. The N2O of these events is counted (emission_estimates non-routine-n2o, D-014)", source: "D-013, D-014, SRC-13 section 3.4.11"}
   - {id: dust, method: equipment-leaks, equipment: ["DR-301", "DR-401"], reason: "NaNO2 and NaNO3 dust leaving the dryer filters is not estimated at the concept stage (no filter specification); to be added with the dryer datasheets", source: "D-013"}
   - {id: dissolver, method: storage-tank, equipment: ["T-201"], reason: "the soda ash dissolver holds a non-volatile aqueous Na2CO3 solution near 70 degC: no volatile component to breathe out; soda dust at the feeder is filtered (ASSUMED)", source: "D-013"}
   - {id: leaks, method: equipment-leaks, reason: "fugitive NH3 and NOx from flanges and seals are not estimated at the concept stage; to be added with the P&IDs", source: "D-013"}
-  - {id: platinum, method: non-routine, equipment: ["R-101"], reason: "platinum and rhodium lost from the gauze (partly recovered in filters) are a material input and particulate emission not quantified: no open loss rate for nitrite burners was found (open input, D-013)", source: "D-013"}
+# N2O is never cut (docs/system-model.md section 4): the N2O of start-ups and trips is estimated.
+emission_estimates:
+  - id: non-routine-n2o
+    title: N2O released at start-ups and burner trips
+    method: non-routine
+    equipment: [R-101]
+    of: ["emission:N2O"]
+    fraction: {value: 0.01, source: "ASSUMED by analogy: SRC-13 section 3.4.11 (p. 137) puts the extra NOx of start-up and shutdown of nitric acid plants below 1 % of the yearly NOx; no figure for N2O was found (D-014)"}
+    add: true
+    uncertainty: {gsd2: 4.0, source: "ASSUMED: the stoichiometric ceiling of D-014 (all NH3 to N2O during six 45 min start-ups a year) is 4 % of the routine N2O, four times this estimate"}
+    source: "D-014: 1 % of the routine N2O of S10, about 1 t N2O/a at the plant; upper bound about 4 t/a"
+# Pt/Rh is never cut (docs/system-model.md section 5): counted as a consumable (D-014).
+# HNO3 equivalent of the NO formed: 680.19 kg/h NH3 / 17.031 x 0.97 x 63.013 = 2 441 kg/h,
+# x 8 000 h/a = 19 529 t/a; x 0.05 g/t = 0.98 kg/a.
+consumables:
+  - id: pt-rh-gauze-loss
+    title: Pt/Rh gauze metal lost from the ammonia burner (R-101)
+    unit: kg
+    per_year: 0.98
+    catalyst: true
+    metals: {Pt: 0.95, Rh: 0.05}
+    missing: "not linked in this study; the Atlas build links it (lca/mappings.yaml) to the shared pt-rh-gauze proxy, platinum and rhodium by mass. No credit for metal caught in filters or catchment gauzes (D-014)"
+    uncertainty: {gsd2: 1.5, source: "ASSUMED: wider than the source's 0.04 to 0.06 g/t, because a loss per t HNO3 is carried over to a nitrite burner"}
+    source: "D-014: 0.05 g per t HNO3, the middle of 0.04 to 0.06 g/t for ammonia oxidation at 1 bar (SRC-14 Table 1, p. 27), x 19 529 t/a HNO3 equivalent of the NO formed; gross loss; alloy Pt/Rh 95/5 (SRC-3)"
 dataset:
   version: 0.1.0
   geography: {description: "One concept design for an undecided site; no site-specific supply", site: "generic industrial site"}
