@@ -1,0 +1,1647 @@
+{
+  "schema": "cheme/maturity-report/v1",
+  "kind": "maturity-report",
+  "core_version": "1.17.0",
+  "checked_at": "2026-12-31T16:46:38Z",
+  "level": null,
+  "level_index": 0,
+  "evaluated_through": "engineering",
+  "library_maturity": null,
+  "levels": [
+    {
+      "id": "sourced",
+      "title": "Sourced process description",
+      "library_maturity": "concept",
+      "status": "fail",
+      "reached": false,
+      "requirements": [
+        {
+          "id": "sourced.flowsheet",
+          "title": "process flowsheet loads",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-sourced-flowsheet",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {}
+        },
+        {
+          "id": "sourced.design-basis",
+          "title": "design basis: capacity, feeds and products",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-sourced-design-basis",
+          "file": "process/design-basis.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {
+            "fingerprint": "sha256:8e09dd268b4379de0cc93e608a8b91778fffd6b6e105097e664de53e52d18ea3",
+            "assumptions": 7
+          }
+        },
+        {
+          "id": "sourced.boundary",
+          "title": "feeds and products declared; feed flows and compositions given with a source",
+          "status": "fail",
+          "required": true,
+          "rule": "cheme.maturity-sourced-boundary",
+          "file": "process/flowsheet.yaml",
+          "line": 230,
+          "detail": "not given with a source: S1 flow (design), S1 composition (design), S14 flow (design), S14 composition (design), S17 flow (design), S17 composition (design) and 2 more",
+          "hint": "give the feed flows and compositions with provenance given and a source",
+          "evidence": {
+            "feed_values_unsourced": [
+              "S1 flow (design)",
+              "S1 composition (design)",
+              "S14 flow (design)",
+              "S14 composition (design)",
+              "S17 flow (design)",
+              "S17 composition (design)",
+              "S18 flow (design)",
+              "S18 composition (design)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "balanced",
+      "title": "Balanced conceptual PFD",
+      "library_maturity": "screening",
+      "status": "fail",
+      "reached": false,
+      "requirements": [
+        {
+          "id": "balanced.process-rules",
+          "title": "no error in the process rules (units, ports, reactions, reactors)",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-balanced-process-rules",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {
+            "errors": 0
+          }
+        },
+        {
+          "id": "balanced.balances-evaluable",
+          "title": "every block and step balance evaluable in every case (mass and components or elements)",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-balanced-balances-evaluable",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {
+            "not_evaluable": []
+          }
+        },
+        {
+          "id": "balanced.balances-closed",
+          "title": "every balance closes within the flowsheet's explicit tolerance",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-balanced-balances-closed",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {
+            "balances": {
+              "design": [
+                {
+                  "node": "REC",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 8061.37,
+                  "out_kg_h": 8061.37137,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S1"
+                  ],
+                  "streams_out": [
+                    "S2",
+                    "S3"
+                  ],
+                  "residual_kg_h": -0.00137,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "DRY",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 8353.31,
+                  "out_kg_h": 8353.3126,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S3",
+                    "S9"
+                  ],
+                  "streams_out": [
+                    "S5",
+                    "S6"
+                  ],
+                  "residual_kg_h": -0.0026,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "IM",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 8333.34,
+                  "out_kg_h": 8333.344,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S6"
+                  ],
+                  "streams_out": [
+                    "S10",
+                    "S12"
+                  ],
+                  "residual_kg_h": -0.004,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "PK",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 8000.01,
+                  "out_kg_h": 8000.01,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S10"
+                  ],
+                  "streams_out": [
+                    "S11"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "RG",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 333.334,
+                  "out_kg_h": 333.3334,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S12"
+                  ],
+                  "streams_out": [
+                    "S9",
+                    "S13"
+                  ],
+                  "residual_kg_h": 0.0006,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "CT",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 12045.3,
+                  "out_kg_h": 12045.3,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S14"
+                  ],
+                  "streams_out": [
+                    "S15",
+                    "S16"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "BRN",
+                  "kind": "block",
+                  "status": "ok",
+                  "in_kg_h": 859.2038,
+                  "out_kg_h": 859.204,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S17",
+                    "S18"
+                  ],
+                  "streams_out": [
+                    "S19"
+                  ],
+                  "extents_kmol_h": {
+                    "CH4OX": 2.50563
+                  },
+                  "residual_kg_h": -0.0002,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "SIL",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8061.37,
+                  "out_kg_h": 8061.37137,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S1"
+                  ],
+                  "streams_out": [
+                    "S2",
+                    "S3"
+                  ],
+                  "residual_kg_h": -0.00137,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "MX",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8353.31,
+                  "out_kg_h": 8353.31,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S3",
+                    "S9"
+                  ],
+                  "streams_out": [
+                    "S4"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "DR",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8353.31,
+                  "out_kg_h": 8353.3126,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S4"
+                  ],
+                  "streams_out": [
+                    "S5",
+                    "S6"
+                  ],
+                  "residual_kg_h": -0.0026,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "SCR",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8333.34,
+                  "out_kg_h": 8333.34,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S6"
+                  ],
+                  "streams_out": [
+                    "S7"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "MLD",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8333.34,
+                  "out_kg_h": 8333.34,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S7"
+                  ],
+                  "streams_out": [
+                    "S8"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "INS",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8333.34,
+                  "out_kg_h": 8333.344,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S8"
+                  ],
+                  "streams_out": [
+                    "S10",
+                    "S12"
+                  ],
+                  "residual_kg_h": -0.004,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "PCK",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 8000.01,
+                  "out_kg_h": 8000.01,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S10"
+                  ],
+                  "streams_out": [
+                    "S11"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "SOR",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 333.334,
+                  "out_kg_h": 333.3344,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S12"
+                  ],
+                  "streams_out": [
+                    "S13",
+                    "S20"
+                  ],
+                  "residual_kg_h": -0.0004,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "GR",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 300.001,
+                  "out_kg_h": 300.0,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S20"
+                  ],
+                  "streams_out": [
+                    "S9"
+                  ],
+                  "residual_kg_h": 0.001,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "CWT",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 12045.3,
+                  "out_kg_h": 12045.3,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S14"
+                  ],
+                  "streams_out": [
+                    "S15",
+                    "S16"
+                  ],
+                  "residual_kg_h": 0.0,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                },
+                {
+                  "node": "BUR",
+                  "kind": "step",
+                  "status": "ok",
+                  "in_kg_h": 859.2038,
+                  "out_kg_h": 859.204,
+                  "missing": [],
+                  "failing": [],
+                  "streams_in": [
+                    "S17",
+                    "S18"
+                  ],
+                  "streams_out": [
+                    "S19"
+                  ],
+                  "extents_kmol_h": {
+                    "CH4OX": 2.50563
+                  },
+                  "residual_kg_h": -0.0002,
+                  "tolerance": {
+                    "abs_kg_h": 0.01,
+                    "rel": 0.0005
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "balanced.model-basis",
+          "title": "every reactor and separator rests on a sourced model or sourced specified values",
+          "status": "fail",
+          "required": true,
+          "rule": "cheme.maturity-balanced-model-basis",
+          "file": "process/flowsheet.yaml",
+          "line": 218,
+          "detail": "BUR: conversion, specified conversion: unsourced: CH4OX (conversion on the node, no provenance)",
+          "hint": "give the specified values with provenance given and a source (a conversion: or observations of the decided model basis of process/reaction-evidence.yaml that cover it), or declare a reactor/separator model whose data are given",
+          "evidence": {
+            "units": {
+              "DR": "stream-values",
+              "BUR": "conversion"
+            }
+          }
+        },
+        {
+          "id": "balanced.energy-closure",
+          "title": "energy balances of the blocks and steps (stream enthalpies against energy streams)",
+          "status": "missing",
+          "required": false,
+          "rule": "cheme.maturity-balanced-energy-closure",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "no balance evaluable: stream enthalpies or duties missing",
+          "hint": "cheme process props --fill writes the enthalpies",
+          "evidence": {
+            "balances": {
+              "design": [
+                {
+                  "node": "REC",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S1 enthalpy",
+                    "S2 enthalpy",
+                    "S3 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "DRY",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 2416.67,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S3 enthalpy",
+                    "S5 enthalpy",
+                    "S6 enthalpy",
+                    "S9 enthalpy"
+                  ],
+                  "energy_streams": [
+                    "P1"
+                  ]
+                },
+                {
+                  "node": "IM",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 4697.66,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S6 enthalpy",
+                    "S10 enthalpy",
+                    "S12 enthalpy"
+                  ],
+                  "energy_streams": [
+                    "P2",
+                    "P3"
+                  ]
+                },
+                {
+                  "node": "PK",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S10 enthalpy",
+                    "S11 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "RG",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S9 enthalpy",
+                    "S12 enthalpy",
+                    "S13 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "CT",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S14 enthalpy",
+                    "S15 enthalpy",
+                    "S16 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "BRN",
+                  "kind": "block",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S17 enthalpy",
+                    "S18 enthalpy",
+                    "S19 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "SIL",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S1 enthalpy",
+                    "S2 enthalpy",
+                    "S3 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "MX",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S3 enthalpy",
+                    "S4 enthalpy",
+                    "S9 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "DR",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 2416.67,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S4 enthalpy",
+                    "S5 enthalpy",
+                    "S6 enthalpy"
+                  ],
+                  "energy_streams": [
+                    "P1"
+                  ]
+                },
+                {
+                  "node": "SCR",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 2166.67,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S6 enthalpy",
+                    "S7 enthalpy"
+                  ],
+                  "energy_streams": [
+                    "P2"
+                  ]
+                },
+                {
+                  "node": "MLD",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 2530.99,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S7 enthalpy",
+                    "S8 enthalpy"
+                  ],
+                  "energy_streams": [
+                    "P3"
+                  ]
+                },
+                {
+                  "node": "INS",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S8 enthalpy",
+                    "S10 enthalpy",
+                    "S12 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "PCK",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S10 enthalpy",
+                    "S11 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "SOR",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S12 enthalpy",
+                    "S13 enthalpy",
+                    "S20 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "GR",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S9 enthalpy",
+                    "S20 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "CWT",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S14 enthalpy",
+                    "S15 enthalpy",
+                    "S16 enthalpy"
+                  ],
+                  "energy_streams": []
+                },
+                {
+                  "node": "BUR",
+                  "kind": "step",
+                  "status": "not-evaluable",
+                  "enthalpy_in_kW": 0.0,
+                  "enthalpy_out_kW": 0.0,
+                  "energy_in_kW": 0.0,
+                  "energy_out_kW": 0.0,
+                  "residual_kW": null,
+                  "tolerance_kW": null,
+                  "missing": [
+                    "S17 enthalpy",
+                    "S18 enthalpy",
+                    "S19 enthalpy"
+                  ],
+                  "energy_streams": []
+                }
+              ]
+            },
+            "by_status": {
+              "not-evaluable": [
+                "REC (design)",
+                "DRY (design)",
+                "IM (design)",
+                "PK (design)",
+                "RG (design)",
+                "CT (design)",
+                "BRN (design)",
+                "SIL (design)",
+                "MX (design)",
+                "DR (design)",
+                "SCR (design)",
+                "MLD (design)",
+                "INS (design)",
+                "PCK (design)",
+                "SOR (design)",
+                "GR (design)",
+                "CWT (design)",
+                "BUR (design)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "predictive",
+      "title": "Converged predictive simulation",
+      "library_maturity": "screening",
+      "status": "fail",
+      "reached": false,
+      "requirements": [
+        {
+          "id": "predictive.simulation-spec",
+          "title": "process/simulation.yaml translates into a simulator model for every case",
+          "status": "fail",
+          "required": true,
+          "rule": "cheme.maturity-predictive-simulation-spec",
+          "file": "process/flowsheet.yaml",
+          "line": 147,
+          "detail": "refused for case design: DR (class Drying) maps to no unit operation",
+          "hint": "run cheme process simulate --check",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.run-record",
+          "title": "a run record for every case",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-run-record",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded in process/simulation-run.json",
+          "hint": "run cheme process simulate --fill (it records the run)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.current",
+          "title": "every run record is current: simulated from the inputs as they are (fingerprints)",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-current",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded in process/simulation-run.json",
+          "hint": "run cheme process simulate --fill (it records the run)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.converged",
+          "title": "every recorded run converged without errors",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-converged",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded in process/simulation-run.json",
+          "hint": "run cheme process simulate --fill (it records the run)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.solver",
+          "title": "simulator, simulator version, property package and core version recorded",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-solver",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded in process/simulation-run.json",
+          "hint": "run cheme process simulate --fill (it records the run)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.coverage",
+          "title": "every step simulated: none excluded and left at specified values",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-predictive-coverage",
+          "file": "process/simulation.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {
+            "excluded": {}
+          }
+        },
+        {
+          "id": "predictive.balances",
+          "title": "physical validity: the balances of the simulated flowsheet close within tolerance",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-predictive-balances",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.model-basis",
+          "title": "every reactor and separator predicted by a model: specified splits, conversions and stream values cap the level at balanced",
+          "status": "fail",
+          "required": true,
+          "rule": "cheme.maturity-predictive-model-basis",
+          "file": "process/flowsheet.yaml",
+          "line": 147,
+          "detail": "specified: DR (stream-values), specified: BUR (conversion)",
+          "hint": "replace specified splits and conversions by predictive unit models",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.property-package",
+          "title": "the property package is supported and recommended by a recorded method selection (or a recorded substitution)",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-property-package",
+          "file": "process/simulation.yaml",
+          "line": 4,
+          "detail": "no method_selection recorded for property package 'Peng-Robinson (PR)'",
+          "hint": "record method_selection.facts (thermodynamic-model-selection) so the package is checked against the recommendation",
+          "evidence": {
+            "property_package": "Peng-Robinson (PR)",
+            "findings": [
+              {
+                "rule": "cheme.process-sim-method-unrecorded",
+                "level": "info",
+                "message": "no method_selection recorded for property package 'Peng-Robinson (PR)'"
+              }
+            ]
+          }
+        },
+        {
+          "id": "predictive.property-regime",
+          "title": "the property methods are used inside their declared regimes",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-property-regime",
+          "file": "process/simulation.yaml",
+          "line": null,
+          "detail": "no run recorded in process/simulation-run.json",
+          "hint": "run cheme process simulate --fill (the regime is checked on its streams)",
+          "evidence": {
+            "property_package": "Peng-Robinson (PR)",
+            "claim": {
+              "simulator_version": "9.0.5",
+              "components": {
+                "7727-37-9": "nitrogen",
+                "7782-44-7": "oxygen",
+                "7440-37-1": "argon"
+              },
+              "properties": [
+                "bubble and dew temperatures (and at vapour fraction 0.5) at a given pressure and composition",
+                "equilibrium phase compositions (vapour fraction 0.5)",
+                "enthalpy differences, every phase and saturation state, from the gas at 300 K and 100 kPa(a)",
+                "liquid density of the pure fluids where the fluid is a subcritical liquid (below its saturation temperature up to 2000 kPa(a), and at or below 100 K up to 6000 kPa(a)); not in the 170-320 K gas box, where DWSIM labels supercritical oxygen and argon liquid"
+              ],
+              "not_claimed": [
+                "liquid density of mixtures: DWSIM's Rackett mixture density misses the reference by up to 8 % below 110 K (nitrogen-argon 50/50: -7.8 %) and up to 13 % nearer the critical point (120 K, 2000 kPa(a))",
+                "gas density: within 2.2 % of the reference up to 2000 kPa(a) except at isolated states where DWSIM 9.0.5 returns a wrong vapour density while its enthalpy agrees (air at 260 K, 200 kPa(a): -3.6 %; nitrogen-oxygen 50/50 at 250 K, 700 kPa(a): -32 %; crude oxygen at 190 K, 300 kPa(a): -20 %); up to 5 % at 170 K and 6000 kPa(a); at 170 K and 10000 kPa(a) DWSIM labels supercritical oxygen and argon liquid and its Rackett density is wrong by orders of magnitude",
+                "transport properties, solids (argon freezes at 83.8 K), other components"
+              ],
+              "tolerances": {
+                "saturation_temperature_abs_K": 0.3,
+                "equilibrium_mole_fraction_abs": 0.005,
+                "enthalpy_difference_abs_kJ_per_kmol": 200.0,
+                "liquid_density_rel_pure": 0.02
+              },
+              "benchmark": "tests/test_process_simulate_property_package.py"
+            },
+            "states_checked": 0,
+            "feeds_checked": 0
+          }
+        },
+        {
+          "id": "predictive.stream-properties",
+          "title": "every stream with calculated properties lies inside the benchmarked claim of the process's property package",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-predictive-stream-properties",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "no stream has calculated properties",
+          "hint": "",
+          "evidence": {
+            "package": "air-pr-chemsep",
+            "reason": "covers 1 of the 5 component sets of the streams",
+            "benchmark": {
+              "test": "tests/test_process_props.py",
+              "reference": "NIST WebBook reference equations of state (Span 2000 N2, Schmidt-Wagner 1985 O2, Lemmon 2000 air and N2/O2/Ar mixture), values in tests/data/process_props_references.yaml",
+              "tolerances": {
+                "air_density_rel": 0.005,
+                "gas_density_rel": 0.01,
+                "saturation_temperature_abs_K": 0.3,
+                "liquid_density_rel": 0.015,
+                "two_phase_temperature_abs_K": 0.3,
+                "vapor_fraction_abs": 0.03
+              }
+            },
+            "streams_with_calculated_properties": []
+          }
+        },
+        {
+          "id": "predictive.energy-closure",
+          "title": "the simulated plant's enthalpy flows close with its heat and work within tolerance",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-energy-closure",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded",
+          "hint": "run cheme process simulate --fill (it records the energy audit)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.exchangers",
+          "title": "no exchanger temperature cross or approach below its minimum, every utility level can serve its duty",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-exchangers",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no run recorded",
+          "hint": "run cheme process simulate --fill (it records the energy audit)",
+          "evidence": {}
+        },
+        {
+          "id": "predictive.formation-data",
+          "title": "the simulated reaction heat agrees with the formation enthalpies declared in process/materials.yaml",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-predictive-formation-data",
+          "file": "process/simulation-run.json",
+          "line": null,
+          "detail": "no energy audit recorded",
+          "hint": "run cheme process simulate --fill (it records the energy audit)",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "Preliminary/basic engineering package",
+      "library_maturity": "basic-engineering",
+      "status": "fail",
+      "reached": false,
+      "requirements": [
+        {
+          "id": "engineering.equipment-list",
+          "title": "an equipment list",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-engineering-equipment-list",
+          "file": "equipment/equipment-list.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {}
+        },
+        {
+          "id": "engineering.datasheets",
+          "title": "a valid, final datasheet for every equipment item",
+          "status": "fail",
+          "required": true,
+          "rule": "cheme.maturity-engineering-datasheets",
+          "file": "equipment/datasheets/",
+          "line": null,
+          "detail": "the equipment list is empty",
+          "hint": "cheme datasheets fill, then complete them",
+          "evidence": {}
+        },
+        {
+          "id": "engineering.pid",
+          "title": "P&IDs without errors",
+          "status": "missing",
+          "required": true,
+          "rule": "cheme.maturity-engineering-pid",
+          "file": "pid/",
+          "line": null,
+          "detail": "",
+          "hint": "draft the P&IDs (cheme sheet new)",
+          "evidence": {
+            "sheets": [],
+            "not_drawn": []
+          }
+        },
+        {
+          "id": "engineering.process-links",
+          "title": "every flowsheet link resolves against the lists and the sheets",
+          "status": "pass",
+          "required": true,
+          "rule": "cheme.maturity-engineering-process-links",
+          "file": "process/flowsheet.yaml",
+          "line": null,
+          "detail": "",
+          "hint": "",
+          "evidence": {}
+        },
+        {
+          "id": "engineering.consistency",
+          "title": "datasheet duties and sizes cross-checked against the current simulation",
+          "status": "unsupported",
+          "required": false,
+          "rule": "cheme.maturity-engineering-consistency",
+          "file": "equipment/datasheets/",
+          "line": null,
+          "detail": "not cross-checked by this command",
+          "hint": "",
+          "evidence": {}
+        }
+      ]
+    }
+  ],
+  "model_basis": [
+    {
+      "id": "DR",
+      "role": "separator",
+      "basis": "stream-values",
+      "predictive": false,
+      "sourced": true,
+      "simulated": false,
+      "file": "process/flowsheet.yaml",
+      "line": 147,
+      "detail": "outlet values as written in the flowsheet (specified, no model)",
+      "sources": [],
+      "assumptions": [],
+      "limitations": [],
+      "evidence": []
+    },
+    {
+      "id": "BUR",
+      "role": "reactor",
+      "basis": "conversion",
+      "predictive": false,
+      "sourced": false,
+      "simulated": true,
+      "file": "process/flowsheet.yaml",
+      "line": 218,
+      "detail": "specified conversion: unsourced: CH4OX (conversion on the node, no provenance)",
+      "sources": [],
+      "assumptions": [],
+      "limitations": [
+        "specified conversion: selectivity and approach are not predicted"
+      ],
+      "evidence": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "design",
+      "description": "Design case: 8 t/h of 23.5 g preforms (340 426 per hour), 8760 h/a, year averages (D-002)",
+      "default": true,
+      "balanced": true,
+      "simulated": false
+    }
+  ],
+  "assumptions": {
+    "design_basis": [
+      "ASSUMED: the audited plant's preforms weigh 23.5 g on average; the audit gives no weight (D-005)",
+      "ASSUMED: 4 % of the melt is rejected (a published moulding loss, SRC-4, read this way)",
+      "ASSUMED: 10 % of the rejects cannot be reground and leave for recycling (D-004)",
+      "ASSUMED: 0.1 % of the chips leaves as fines at dedusting (D-004)",
+      "ASSUMED: regrind is returned ahead of the dryer and is dry (D-004)",
+      "ASSUMED: 80 % of the make-up water evaporates, 20 % is blown down (D-006)",
+      "ASSUMED: the gas is burnt completely on the site; its use is not recorded (D-006)"
+    ],
+    "assumed_values": {
+      "process/flowsheet.yaml": 51,
+      "process/simulation.yaml": 0,
+      "process/reactions.yaml": 1
+    },
+    "models": {}
+  },
+  "unresolved": [
+    {
+      "requirement": "sourced.boundary",
+      "status": "fail",
+      "file": "process/flowsheet.yaml",
+      "detail": "not given with a source: S1 flow (design), S1 composition (design), S14 flow (design), S14 composition (design), S17 flow (design), S17 composition (design) and 2 more"
+    },
+    {
+      "requirement": "balanced.model-basis",
+      "status": "fail",
+      "file": "process/flowsheet.yaml",
+      "detail": "BUR: conversion, specified conversion: unsourced: CH4OX (conversion on the node, no provenance)"
+    },
+    {
+      "requirement": "predictive.simulation-spec",
+      "status": "fail",
+      "file": "process/flowsheet.yaml",
+      "detail": "refused for case design: DR (class Drying) maps to no unit operation"
+    },
+    {
+      "requirement": "predictive.run-record",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded in process/simulation-run.json"
+    },
+    {
+      "requirement": "predictive.current",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded in process/simulation-run.json"
+    },
+    {
+      "requirement": "predictive.converged",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded in process/simulation-run.json"
+    },
+    {
+      "requirement": "predictive.solver",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded in process/simulation-run.json"
+    },
+    {
+      "requirement": "predictive.model-basis",
+      "status": "fail",
+      "file": "process/flowsheet.yaml",
+      "detail": "specified: DR (stream-values), specified: BUR (conversion)"
+    },
+    {
+      "requirement": "predictive.property-package",
+      "status": "missing",
+      "file": "process/simulation.yaml",
+      "detail": "no method_selection recorded for property package 'Peng-Robinson (PR)'"
+    },
+    {
+      "requirement": "predictive.property-regime",
+      "status": "missing",
+      "file": "process/simulation.yaml",
+      "detail": "no run recorded in process/simulation-run.json"
+    },
+    {
+      "requirement": "predictive.energy-closure",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded"
+    },
+    {
+      "requirement": "predictive.exchangers",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no run recorded"
+    },
+    {
+      "requirement": "predictive.formation-data",
+      "status": "missing",
+      "file": "process/simulation-run.json",
+      "detail": "no energy audit recorded"
+    },
+    {
+      "requirement": "engineering.datasheets",
+      "status": "fail",
+      "file": "equipment/datasheets/",
+      "detail": "the equipment list is empty"
+    },
+    {
+      "requirement": "engineering.pid",
+      "status": "missing",
+      "file": "pid/",
+      "detail": ""
+    }
+  ],
+  "limitations": [
+    {
+      "subject": "BUR",
+      "file": "process/flowsheet.yaml",
+      "line": 218,
+      "limitation": "specified conversion: selectivity and approach are not predicted"
+    },
+    {
+      "subject": "engineering.consistency",
+      "file": "equipment/datasheets/",
+      "line": null,
+      "limitation": "not cross-checked by this command"
+    },
+    {
+      "subject": "engineering",
+      "file": "",
+      "line": null,
+      "limitation": "mechanical design to a code (wall thickness, nozzle loads) is not checked"
+    },
+    {
+      "subject": "engineering",
+      "file": "",
+      "line": null,
+      "limitation": "materials and corrosion selection is not checked"
+    },
+    {
+      "subject": "engineering",
+      "file": "",
+      "line": null,
+      "limitation": "relief and blowdown sizing is not checked"
+    },
+    {
+      "subject": "engineering",
+      "file": "",
+      "line": null,
+      "limitation": "control and dynamic behaviour is not checked"
+    },
+    {
+      "subject": "simulation-route",
+      "file": "process/simulation.yaml",
+      "line": null,
+      "limitation": "no electrolytes: the worker exposes no electrolyte property package"
+    },
+    {
+      "subject": "simulation-route",
+      "file": "process/simulation.yaml",
+      "line": null,
+      "limitation": "no pseudocomponents: every compound must be in DWSIM's database (by CAS number or the name in simulation.yaml); no assay characterisation"
+    },
+    {
+      "subject": "simulation-route",
+      "file": "process/simulation.yaml",
+      "line": null,
+      "limitation": "no solid phase: simulation.yaml has no solid compounds or solid-phase input, and none is tested"
+    },
+    {
+      "subject": "simulation-route",
+      "file": "process/simulation.yaml",
+      "line": null,
+      "limitation": "binary interaction parameters: DWSIM's own database (not inspected by cheme-as-code) unless simulation.yaml interaction_parameters set them (equation-of-state packages only)"
+    }
+  ],
+  "artifacts": {
+    "note": "artifact completeness never establishes calculation maturity",
+    "sheets": [
+      {
+        "id": "BFD",
+        "kind": "bfd",
+        "file": "process/BFD.xml",
+        "exists": true,
+        "generated": true,
+        "fingerprint": "sha256:db7c2924d030513fc8cd7e9f064534660f0a40c3d91b7b2cfbdff7efa51b1284"
+      },
+      {
+        "id": "PFD",
+        "kind": "pfd",
+        "file": "process/PFD.xml",
+        "exists": true,
+        "generated": true,
+        "fingerprint": "sha256:c07e278c4e6105ce6c76f1ce827c6a9ef271a4976d4f641041ff8e4deaf72602"
+      }
+    ],
+    "files": {
+      "design_basis": [
+        "process/design-basis.yaml"
+      ],
+      "equipment_list": [
+        "equipment/equipment-list.yaml"
+      ],
+      "datasheets": [],
+      "line_list": [
+        "piping/line-list.yaml"
+      ],
+      "instrument_list": [
+        "control/instrument-list.yaml"
+      ],
+      "layout": [],
+      "estimate": [
+        "estimate/rates.yaml"
+      ],
+      "lca": [
+        "lca/dataset.yaml",
+        "lca/factors.yaml",
+        "lca/gaps.csv",
+        "lca/inventory.csv",
+        "lca/lca.yaml",
+        "lca/mappings.yaml",
+        "lca/results.csv"
+      ],
+      "simulation_record": []
+    },
+    "boundary": {
+      "complete": true,
+      "categories": {
+        "raw_material": [
+          "CHIPS",
+          "MW",
+          "NG",
+          "AIR"
+        ],
+        "utility": [
+          "POWER"
+        ],
+        "product": [
+          "PREF"
+        ],
+        "solid_waste": [
+          "WASTE",
+          "FINES"
+        ],
+        "emission": [
+          "DV",
+          "EVAP",
+          "FG"
+        ],
+        "wastewater": [
+          "BD"
+        ]
+      },
+      "unassigned_duties": [],
+      "findings": []
+    }
+  },
+  "review": {
+    "note": "set by people only: cheme maturity reads it and never writes it",
+    "manifest_status": "unreviewed",
+    "records": []
+  },
+  "manifest": {
+    "file": "process.yaml",
+    "supported_maturity": null,
+    "claimed_maturity": "concept",
+    "review_status": "unreviewed",
+    "claim_exceeds_evidence": true
+  },
+  "source": {
+    "commit": "6c4d0ecd6f9527cd2eb94861770fc95e3d904052",
+    "dirty": [],
+    "fingerprints": {
+      "equipment/equipment-list.yaml": "sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73",
+      "plant.yaml": "sha256:114dabe88a209181ac381b877a2be4f04a2d0749a4fef29a405043b232c5bfe9",
+      "process.yaml": "sha256:92c2dea7b4d348f727e5a7a897c160c19bac0a4ecfaf5d9a2d275fd9b0fe084a",
+      "process/design-basis.yaml": "sha256:8e09dd268b4379de0cc93e608a8b91778fffd6b6e105097e664de53e52d18ea3",
+      "process/flowsheet.yaml": "sha256:0d11ca8998a1dbc07239be726fb74fc44e131d4b7eabed492c050ba74d634569",
+      "process/materials.yaml": "sha256:f993a3984602906f2b7856ebb54a26b4254f904c4c57005d82b2950e3c2e9d75",
+      "process/reactions.yaml": "sha256:b536e4d70294d6a24b5cea55fecd92179991074386b1ca27f40daa337ed80d46",
+      "process/simulation.yaml": "sha256:a6c3f4a0d84232d0bdbccef6fc112946d5074dafefcf11b5a81a46a033df56ab"
+    }
+  },
+  "findings": [
+    {
+      "file": "process/flowsheet.yaml",
+      "line": 230,
+      "level": "error",
+      "rule": "cheme.maturity-sourced-boundary",
+      "message": "fail: feeds and products declared; feed flows and compositions given with a source (not given with a source: S1 flow (design), S1 composition (design), S14 flow (design), S14 composition (design), S17 flow (design), S17 composition (design) and 2 more)",
+      "hint": "give the feed flows and compositions with provenance given and a source"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "line": 218,
+      "level": "error",
+      "rule": "cheme.maturity-balanced-model-basis",
+      "message": "fail: every reactor and separator rests on a sourced model or sourced specified values (BUR: conversion, specified conversion: unsourced: CH4OX (conversion on the node, no provenance))",
+      "hint": "give the specified values with provenance given and a source (a conversion: or observations of the decided model basis of process/reaction-evidence.yaml that cover it), or declare a reactor/separator model whose data are given"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "line": null,
+      "level": "info",
+      "rule": "cheme.maturity-balanced-energy-closure",
+      "message": "missing: energy balances of the blocks and steps (stream enthalpies against energy streams) (no balance evaluable: stream enthalpies or duties missing)",
+      "hint": "cheme process props --fill writes the enthalpies"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "line": 147,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-simulation-spec",
+      "message": "fail: process/simulation.yaml translates into a simulator model for every case (refused for case design: DR (class Drying) maps to no unit operation)",
+      "hint": "run cheme process simulate --check"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-run-record",
+      "message": "missing: a run record for every case (no run recorded in process/simulation-run.json)",
+      "hint": "run cheme process simulate --fill (it records the run)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-current",
+      "message": "missing: every run record is current: simulated from the inputs as they are (fingerprints) (no run recorded in process/simulation-run.json)",
+      "hint": "run cheme process simulate --fill (it records the run)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-converged",
+      "message": "missing: every recorded run converged without errors (no run recorded in process/simulation-run.json)",
+      "hint": "run cheme process simulate --fill (it records the run)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-solver",
+      "message": "missing: simulator, simulator version, property package and core version recorded (no run recorded in process/simulation-run.json)",
+      "hint": "run cheme process simulate --fill (it records the run)"
+    },
+    {
+      "file": "process/flowsheet.yaml",
+      "line": 147,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-model-basis",
+      "message": "fail: every reactor and separator predicted by a model: specified splits, conversions and stream values cap the level at balanced (specified: DR (stream-values), specified: BUR (conversion))",
+      "hint": "replace specified splits and conversions by predictive unit models"
+    },
+    {
+      "file": "process/simulation.yaml",
+      "line": 4,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-property-package",
+      "message": "missing: the property package is supported and recommended by a recorded method selection (or a recorded substitution) (no method_selection recorded for property package 'Peng-Robinson (PR)')",
+      "hint": "record method_selection.facts (thermodynamic-model-selection) so the package is checked against the recommendation"
+    },
+    {
+      "file": "process/simulation.yaml",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-property-regime",
+      "message": "missing: the property methods are used inside their declared regimes (no run recorded in process/simulation-run.json)",
+      "hint": "run cheme process simulate --fill (the regime is checked on its streams)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-energy-closure",
+      "message": "missing: the simulated plant's enthalpy flows close with its heat and work within tolerance (no run recorded)",
+      "hint": "run cheme process simulate --fill (it records the energy audit)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-exchangers",
+      "message": "missing: no exchanger temperature cross or approach below its minimum, every utility level can serve its duty (no run recorded)",
+      "hint": "run cheme process simulate --fill (it records the energy audit)"
+    },
+    {
+      "file": "process/simulation-run.json",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-predictive-formation-data",
+      "message": "missing: the simulated reaction heat agrees with the formation enthalpies declared in process/materials.yaml (no energy audit recorded)",
+      "hint": "run cheme process simulate --fill (it records the energy audit)"
+    },
+    {
+      "file": "equipment/datasheets/",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-engineering-datasheets",
+      "message": "fail: a valid, final datasheet for every equipment item (the equipment list is empty)",
+      "hint": "cheme datasheets fill, then complete them"
+    },
+    {
+      "file": "pid/",
+      "line": null,
+      "level": "error",
+      "rule": "cheme.maturity-engineering-pid",
+      "message": "missing: P&IDs without errors",
+      "hint": "draft the P&IDs (cheme sheet new)"
+    },
+    {
+      "file": "equipment/datasheets/",
+      "line": null,
+      "level": "info",
+      "rule": "cheme.maturity-engineering-consistency",
+      "message": "unsupported: datasheet duties and sizes cross-checked against the current simulation (not cross-checked by this command)",
+      "hint": "see docs/framework/maturity.md, requirement engineering.consistency"
+    },
+    {
+      "file": "process.yaml",
+      "line": 15,
+      "level": "warning",
+      "rule": "cheme.maturity-claim-exceeds",
+      "message": "design maturity concept claimed; the calculation maturity the evidence reaches supports no design maturity",
+      "hint": "lower the claim, or add the evidence the failing requirements name"
+    }
+  ]
+}
