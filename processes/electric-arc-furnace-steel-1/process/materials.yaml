@@ -1,0 +1,46 @@
+# Components and templates of electric-arc-furnace-steel-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Molar masses in kg/kmol from the IUPAC 2021 abridged standard atomic
+# weights applied to the formulas; normal boiling points in K at 101.325 kPa where the component
+# boils.
+#
+# Model basis (DESIGN.md D-004, L-1, L-2):
+# - steel is FE, C, SI and MN; P, S, Cu, Cr, Ni and Sn are not carried. FE is solid in the scrap and
+#   liquid in the furnace; C is also the carbon of coal, electrodes, oil and plastics (their hydrogen
+#   is H2);
+# - slags are their oxides; the iron of the slag is FEO, that of the filter dust FE2O3;
+# - one CO2 for every source: all of it fossil or geogenic (D-011).
+# No property package covers these melts (L-1): the heat balance is scripts/balance.py with the NASA
+# Glenn data Cantera ships.
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: FE2O3, name: "Iron(III) oxide (rust of the scrap; iron in the filter dust)", formula: Fe2O3, cas: 1309-37-1, molar_mass: 159.687, phase: solid}
+  - {id: FEO, name: "Iron(II) oxide (iron lost to the slag)", formula: FeO, cas: 1345-25-1, molar_mass: 71.844, phase: solid}
+  - {id: FE, name: "Iron (scrap, alloys, steel)", formula: Fe, cas: 7439-89-6, molar_mass: 55.845, phase: solid}
+  - {id: C, name: "Carbon (coal, electrodes, oil and plastics; dissolved in steel)", formula: C, cas: 7440-44-0, molar_mass: 12.011, phase: solid}
+  - {id: SI, name: "Silicon (dissolved in scrap and steel; alloys)", formula: Si, cas: 7440-21-3, molar_mass: 28.085, phase: solid}
+  - {id: MN, name: "Manganese (dissolved in scrap and steel; alloys)", formula: Mn, cas: 7439-96-5, molar_mass: 54.938, phase: solid}
+  - {id: MNO, name: "Manganese(II) oxide (slag)", formula: MnO, cas: 1344-43-0, molar_mass: 70.937, phase: solid}
+  - {id: ZN, name: "Zinc (coatings of the scrap)", formula: Zn, cas: 7440-66-6, molar_mass: 65.38, phase: solid}
+  - {id: ZNO, name: "Zinc oxide (filter dust)", formula: ZnO, cas: 1314-13-2, molar_mass: 81.379, phase: solid}
+  - {id: SIO2, name: "Silica (dirt, ash, slag)", formula: SiO2, cas: 7631-86-9, molar_mass: 60.083, phase: solid}
+  - {id: AL2O3, name: "Alumina (dirt, ash, slag)", formula: Al2O3, cas: 1344-28-1, molar_mass: 101.961, phase: solid}
+  - {id: CAO, name: "Calcium oxide (quicklime, slag)", formula: CaO, cas: 1305-78-8, molar_mass: 56.077, phase: solid}
+  - {id: MGO, name: "Magnesium oxide (lining, slag)", formula: MgO, cas: 1309-48-4, molar_mass: 40.304, phase: solid}
+  - {id: CACO3, name: "Calcium carbonate (residual carbonate of the quicklime)", formula: CaCO3, cas: 471-34-1, molar_mass: 100.086, phase: solid}
+  - {id: CO, name: "Carbon monoxide", formula: CO, cas: 630-08-0, molar_mass: 28.010, normal_boiling_point: 81.6}
+  - {id: CO2, name: "Carbon dioxide", formula: CO2, cas: 124-38-9, molar_mass: 44.009}
+  - {id: H2, name: "Hydrogen (of oil, plastics and coal)", formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.37}
+  - {id: H2O, name: "Water (moisture, combustion water)", formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+  - {id: N2, name: "Nitrogen", formula: N2, cas: 7727-37-9, molar_mass: 28.014, normal_boiling_point: 77.36}
+  - {id: O2, name: "Oxygen", formula: O2, cas: 7782-44-7, molar_mass: 31.998, normal_boiling_point: 90.19}
+  - {id: AR, name: "Argon", formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.3}
+  - {id: CH4, name: "Methane (natural gas)", formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.67}
+templates:
+  - id: shop
+    title: Every stream of the shop (scrap, additions, steel, slags, gases, dust)
+    components: [FE2O3, FEO, FE, C, SI, MN, MNO, ZN, ZNO, SIO2, AL2O3, CAO, MGO, CACO3, CO, CO2, H2, H2O, N2, O2, AR, CH4]
+# property_method is a placeholder: no benchmarked package of core covers melts and slags (L-1).
+property_method:
+  adapter: thermo
+  status: placeholder
