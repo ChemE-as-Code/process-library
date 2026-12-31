@@ -1,0 +1,109 @@
+# Goal and scope of the pet-preform-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results);
+# never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-009), per kg of preforms; 1,000
+# preforms of 23.5 g are 23.5 kg. This study links no background, so every feed carries `missing:`
+# with the activity it should connect to. In the Atlas LCI lca/mappings.yaml makes the links.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of PET preforms for water bottles, at screening
+  level: which resin, energy, water and packaging one kilogram of injection moulded preforms takes,
+  as a packaging conversion step on the library's bottle-grade PET.
+functional_unit: {product: PREF, amount: 1, unit: kg, source: "1 kg of packed PET preforms of 23.5 g each (42.55 preforms) at the moulding plant's gate, stream S11 (D-001, D-002)"}
+# cradle-to-gate, so that the purchased inputs stay gaps or links instead of being mapped free
+boundary: cradle-to-gate
+case: design
+year: 2025
+location: US
+technology: "Bottle-grade PET chips dried with hot dry air to 20 ppm of water, melted in a plasticising screw, injected into cooled multi-cavity moulds, cooled, inspected and packed in returnable boxes and cages; rejects reground and returned ahead of the dryer. Electricity, gas and water of one audited US preform plant of 2025 with 2.5 billion preforms a year, put on a mass basis at 23.5 g per preform (ASSUMED). Bottle blowing, filling and end of life are outside."
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - key: feed:CHIPS
+    missing: "linked in the Atlas LCI to processes/pet-1 (product:PET), bottle-grade chips, kg for kg (lca/mappings.yaml), D-009"
+    source: "flowsheet stream S1, 1.0077 kg/kg as delivered with 0.25 wt% moisture, a result of the balance (D-004)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI to the electricity market of the site's country (medium voltage)"
+    source: "flowsheet energy streams P1 to P3, 0.889 kWh/kg: the audited site's 20.9 kWh per 1,000 preforms (SRC-1) at 23.5 g (ASSUMED), D-005"
+  - key: feed:NG
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml), supply only; its combustion is in this inventory"
+    source: "flowsheet stream S17, 5.02 g/kg: the audited site's 6.55 MJ (HHV) per 1,000 preforms (SRC-1) at 23.5 g, D-006"
+  - key: feed:MW
+    missing: "linked in the Atlas LCI to the shared water entry by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S14, 1.51 kg/kg: the audited site's 35.4 litres per 1,000 preforms (SRC-1) at 23.5 g, D-006"
+  - {key: feed:AIR, free: true, source: "combustion air, stream S18: taken from nature without burden"}
+  - key: product:WASTE
+    treatment: {kind: recyclable, route: "PET purgings and rejects not fit for regrind, sold to an outside recycler"}
+    missing: "cut off at the point of recovery (lca/mappings.yaml: the shared material-recovery decision, no credit)"
+    source: "flowsheet stream S13, 10 % of the rejects (ASSUMED), D-004"
+  - key: product:FINES
+    treatment: {kind: recyclable, route: "PET fines collected at chip dedusting, to an outside recycler with the purgings"}
+    missing: "cut off at the point of recovery, as product:WASTE"
+    source: "flowsheet stream S2, 0.1 % of the chips (ASSUMED), D-004"
+  - key: product:BD
+    treatment: {kind: waste, route: "cooling tower blowdown to wastewater treatment (ASSUMED)"}
+    missing: "linked in the Atlas LCI to the shared wastewater entry (lca/mappings.yaml)"
+    source: "flowsheet stream S16, 20 % of the make-up water (ASSUMED), D-006"
+  - {key: product:DV, emission: true, source: "moisture of the chips released with the dryer's regeneration air, stream S5 (D-003)"}
+  - {key: product:EVAP, emission: true, source: "water evaporated by the cooling tower, stream S15 (D-006)"}
+  - {key: product:FG, emission: true, source: "flue gas of the gas burners, stream S19 (D-006)"}
+  - key: emission:CO2
+    elementary: {compartment: air, origin: fossil}
+    source: "complete combustion of the natural gas, stream S19 (D-006)"
+  - {key: emission:H2O, free: true, source: "water vapour of the dryer, the cooling tower and the flue gas"}
+  - {key: emission:O2, free: true, source: "oxygen of the air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air"}
+  - {key: emission:PET, missing: "not a flow: 0 kg in the dryer vapour S5, whose stream template lists it (declared zero); dust to air is not estimated (emission_exclusions pet-dust)", source: "the dryer vapour S5, flowsheet"}
+  - {key: emission:NOx, elementary: {compartment: air}, source: "estimate gas-burners, as NO2 (D-009)"}
+  - {key: emission:CO, elementary: {compartment: air, origin: fossil}, source: "estimate gas-burners (D-009)"}
+  - {key: emission:CH4, elementary: {compartment: air, origin: fossil}, source: "0 kg in the model's flue gas (complete combustion); estimate gas-burners (D-009)"}
+  - {key: emission:N2O, elementary: {compartment: air}, source: "estimate gas-burners (D-009)"}
+consumables:
+  - id: returnable-packaging
+    title: "Returnable boxes and metal cages, the share used up per trip, counted as steel"
+    unit: kg
+    per_year: 626250
+    missing: "linked in the Atlas LCI to the shared drawn steel wire entry by mass (lca/mappings.yaml), ASSUMED all steel; the plastic boxes are not split out"
+    source: "0.21 kg per 1,000 preforms, mostly metal cages (SRC-2 p. 15 as recorded in the discovery brief, not re-read), 8.94 g/kg x 70 080 t/a, D-007"
+cutoff:
+  - id: colourant
+    title: "Colour concentrate or additive"
+    unit: kg
+    per_year: 70080
+    reason: "The dose is confidential at the plant with the 23.5 g preform and OPEN; ASSUMED 1 g per kg of preforms so that the cut-off rule can be checked, 0.04 % of the input mass. No metal pigment is assumed; not carried in the balance (D-007)"
+    source: "ASSUMED, D-007"
+  - {id: hydraulic-oil, title: "Hydraulic oil, lubricants, refrigerant and water treatment chemicals", unit: kg, per_year: 0, reason: "no open figure read; not quantified (OPEN). Refrigerant leaks have high characterisation factors and must be added before use beyond screening", source: "D-007"}
+  - {id: desiccant, title: "Desiccant of the dryers", unit: kg, per_year: 0, reason: "no open figure read; not quantified (OPEN)", source: "D-007"}
+emission_estimates:
+  - id: gas-burners
+    title: Trace emissions of the gas burners
+    method: combustion
+    stream: S17
+    lhv: {value: 55.49, unit: MJ/kg, source: "gross heating value of methane (chemicals/chemicals.yaml): the factors are on the gross basis"}
+    cas: {NOx: "10102-44-0", CO: "630-08-0", CH4: "74-82-8", N2O: "10024-97-2"}
+    factors:
+      NOx: {value: 42.15, unit: g/GJ, source: "US EPA AP-42 section 1.4, Table 1.4-1, small uncontrolled boilers, on gross heat, as converted in processes/natural-gas-processing-1"}
+      CO: {value: 35.41, unit: g/GJ, source: "US EPA AP-42 section 1.4, Table 1.4-1, as converted there"}
+      CH4: {value: 0.969, unit: g/GJ, source: "US EPA AP-42 section 1.4, Table 1.4-2, as converted there"}
+      N2O: {value: 0.927, unit: g/GJ, source: "US EPA AP-42 section 1.4, Table 1.4-2, uncontrolled, as converted there"}
+    add: true
+    source: "small boilers as a proxy for burners whose use is not recorded (D-009). https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf"
+emission_exclusions:
+  - {id: acetaldehyde, method: non-routine, reason: "Acetaldehyde forms in the melt and partly leaves to the hall air; no open amount was read, not estimated (OPEN, D-009)."}
+  - {id: pet-dust, method: non-routine, reason: "Dust of conveying and grinding to air after filters: no open amount was read, not estimated (OPEN, D-009). The fines collected at dedusting are product:FINES."}
+  - {id: refrigerants, method: equipment-leaks, reason: "Leaks of the chillers' refrigerant: type and charge are not known, not estimated (OPEN, D-007)."}
+operation:
+  hours_per_year: 8760
+  life_years: 15
+  source: "8760 h/a: the audited plant's production hours (SRC-1), D-002; 15 a service life ASSUMED; no construction inventory at this stage"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2220"}   # ISIC Rev.4 2220 Manufacture of plastics products
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling: {principle: attributional}
+  geography: {description: "Screening level. Electricity, gas and water of one audited US plant (Michigan, 2025); preform weight of a Spanish product (2020 data); moulding loss of an EU report (2020). The grid follows the site"}
+  system_model: cutoff

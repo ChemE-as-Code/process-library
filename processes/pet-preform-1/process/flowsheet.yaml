@@ -1,0 +1,476 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# PET preforms by injection moulding (DESIGN.md D-001 to D-003). Where the values come from:
+# - core (`cheme process propagate --fill`) solves the material balance: the design specification
+#   `rate` finds the chips for 8 t/h of preforms, with the reground rejects as the recycle (tear S9);
+# - the reject, purge and fines shares are ASSUMED or a published loss (D-004);
+# - water, gas and electricity are the audited plant's, per preform, at 23.5 g (SRC-1, D-005, D-006);
+#   scripts/balance.py calculates them and checks the energy against the PET's enthalpy.
+# Moulding is cyclic (seconds); the flowsheet holds year averages.
+schema: cheme/process/v1
+kind: flowsheet
+title: PET preforms for water bottles by injection moulding, 8 t/h (70 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 8 t/h of 23.5 g preforms (340 426 per hour), 8760 h/a, year averages (D-002)"
+    default: true
+    capacity: 8 t/h PET preforms
+    provenance: assumed
+    source: "D-002: about the size of the Barbastro plant (70 000 t/a on 14 lines, SRC-5), rounded; a basis for the inventory"
+tolerance: {abs: 0.01, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.0001, rel: 1.0e-8}}
+tears:
+  - {stream: S9, initial: {flow: 300, basis: mass_fraction, composition: {PET: 0.99998, H2O: 0.00002}}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 8060}
+    target: {stream: S11, quantity: flow, value: 8000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 8 t/h of preforms (ASSUMED basis); the chips are a result"
+  - id: water
+    vary: {stream: S14, initial: 12000}
+    target: {stream: S14, quantity: ratio, basis: mass, per: {stream: S11}, value: 1.50566}
+    provenance: given
+    source: "D-006: 23 368 thousand US gallons a year for 2.5 billion preforms (SRC-1), 35.4 kg per 1,000, at 23.5 g each (ASSUMED link, D-005)"
+  - id: gas
+    vary: {stream: S17, initial: 40}
+    target: {stream: S17, quantity: ratio, basis: mass, per: {stream: S11}, value: 0.00502473}
+    provenance: given
+    source: "D-006: 15 526 million Btu a year for 2.5 billion preforms (SRC-1), read as gross heat, as methane of 55.49 MJ/kg (chemicals.yaml), at 23.5 g each (ASSUMED link, D-005)"
+  - id: air
+    vary: {stream: S18, initial: 800}
+    target: {stream: S19, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-006: 3 vol% O2 in the flue gas (ASSUMED); free in the inventory"
+
+feeds:
+  - {id: CHIPS, title: "Bottle-grade PET chips", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MW, title: "Make-up water", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electricity
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: dry, direction: out, kind: energy}
+      - {id: melt, direction: out, kind: energy}
+      - {id: site, direction: out, kind: energy}
+products:
+  - {id: PREF, title: "PET preforms, packed (product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: WASTE, title: "PET purgings and unfit rejects to outside recycling", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: FINES, title: "PET fines from chip dedusting to outside recycling", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: DV, title: "Moisture driven off the chips, to air", category: emission, ports: [{id: in, direction: in}]}
+  - {id: EVAP, title: "Water evaporated by the cooling tower", category: emission, ports: [{id: in, direction: in}]}
+  - {id: BD, title: "Cooling tower blowdown", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: FG, title: "Flue gas of the gas burners", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: REC
+    title: "Chip receiving and dedusting"
+    class: SplittingMaterial
+    ports:
+      - {id: chips, direction: in}
+      - {id: fines, direction: out}
+      - {id: out, direction: out}
+  - id: DRY
+    title: "Drying with hot dry air"
+    class: Drying
+    ports:
+      - {id: chips, direction: in}
+      - {id: regrind, direction: in}
+      - {id: vap, direction: out}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: IM
+    title: "Melting, injection moulding, cooling and inspection"
+    class: Extruding
+    ports:
+      - {id: in, direction: in}
+      - {id: ok, direction: out}
+      - {id: rej, direction: out}
+      - {id: pwm, direction: in, kind: energy}
+      - {id: pws, direction: in, kind: energy}
+  - id: PK
+    title: "Packing in returnable boxes and cages"
+    class: TransportingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: RG
+    title: "Regrinding of rejects"
+    class: Grinding
+    ports:
+      - {id: in, direction: in}
+      - {id: waste, direction: out}
+      - {id: out, direction: out}
+  - id: CT
+    title: "Cooling tower and chillers (water side)"
+    class: SplittingMaterial
+    ports:
+      - {id: mw, direction: in}
+      - {id: evap, direction: out}
+      - {id: bd, direction: out}
+  - id: BRN
+    title: "Gas burners (use not recorded)"
+    class: ReactingChemicals
+    ports:
+      - {id: ng, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+
+steps:
+  - id: SIL
+    block: REC
+    title: "Silo and dedusting: fines taken out"
+    class: SplittingMaterial
+    split: {fines: 0.001}   # ASSUMED, the sales limit for fines (SRC-3), D-004
+    ports:
+      - {id: in, direction: in, delegates: chips}
+      - {id: fines, direction: out, delegates: fines}
+      - {id: out, direction: out, delegates: out}
+  - id: MX
+    block: DRY
+    title: "Dryer hopper inlet: chips and regrind blended"
+    class: Mixing
+    ports:
+      - {id: chips, direction: in, delegates: chips}
+      - {id: regrind, direction: in, delegates: regrind}
+      - {id: out, direction: out}
+  - id: DR
+    block: DRY
+    title: "Desiccant dryer hopper, 160 C"
+    class: Drying
+    recovery:
+      outlets:
+        vap: {H2O: 0.991724}
+      provenance: assumed
+      source: "D-003: dried to 20 ppm of water (SRC-6 column 2, about 20 ppm); the recovery is set by hand to reach it (L-2)"
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: out, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: SCR
+    block: IM
+    title: "Plasticising screw: chips melted, 280 C"
+    class: HeatingElectrical
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pwm}
+  - id: MLD
+    block: IM
+    title: "Injection into cooled moulds, preforms cooled in and after the mould"
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pws}
+  - id: INS
+    block: IM
+    title: "Inspection: rejects, start-up parts and purgings taken out"
+    class: SplittingMaterial
+    split: {rej: 0.04}   # 4 % loss of the preform step (SRC-4), read as a share of the melt (ASSUMED), D-004
+    ports:
+      - {id: in, direction: in}
+      - {id: ok, direction: out, delegates: ok}
+      - {id: rej, direction: out, delegates: rej}
+  - id: PCK
+    block: PK
+    title: "Conveying and packing"
+    class: TransportingMaterial
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out, delegates: out}
+  - id: SOR
+    block: RG
+    title: "Sorting: lumps and contaminated rejects taken out"
+    class: SplittingMaterial
+    split: {waste: 0.10}   # ASSUMED, D-004
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: waste, direction: out, delegates: waste}
+      - {id: out, direction: out}
+  - id: GR
+    block: RG
+    title: "Grinder"
+    class: Grinding
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  - id: CWT
+    block: CT
+    title: "Cooling tower"
+    class: SplittingMaterial
+    split: {evap: 0.80}   # ASSUMED, D-006
+    ports:
+      - {id: mw, direction: in, delegates: mw}
+      - {id: evap, direction: out, delegates: evap}
+      - {id: bd, direction: out, delegates: bd}
+  - id: BUR
+    block: BRN
+    title: "Gas burners"
+    class: ReactingChemicals
+    reactions: [CH4OX]
+    conversion: {CH4OX: 1.0}
+    ports:
+      - {id: ng, direction: in, delegates: ng}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+
+streams:
+  - id: S1
+    title: "PET chips as delivered"
+    from: CHIPS.out
+    to: SIL.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        composition: {basis: mass_fraction, values: {PET: 0.9975, H2O: 0.0025}, provenance: assumed, source: "D-003: 0.25 wt% moisture, the most a resin seller allows as packed (SRC-3 p. 1), so a high value"}
+        flow: {value: 8061.37, provenance: calculated, source: 'cheme process propagate: spec rate (S11 flow kg/h 8000)', fingerprint: 7d6b6377a1acc206}
+  - id: S2
+    title: "Chip fines"
+    from: SIL.fines
+    to: FINES.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8.06137, provenance: calculated, source: 'cheme process propagate: splitter SIL from S1', fingerprint: 0e077b4cf2d56dd7}
+        composition: {basis: mass_fraction, values: {PET: 0.9975, H2O: 0.0025}, provenance: calculated, source: 'cheme process propagate: splitter SIL from S1', fingerprint: aa5b0a59eeb6d102}
+  - id: S3
+    title: "Dedusted chips"
+    from: SIL.out
+    to: MX.chips
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8053.31, provenance: calculated, source: 'cheme process propagate: splitter SIL from S1 S2', fingerprint: fab0ea0d33cef6e8}
+        composition: {basis: mass_fraction, values: {PET: 0.9975, H2O: 0.0025}, provenance: calculated, source: 'cheme process propagate: splitter SIL from S1', fingerprint: aa5b0a59eeb6d102}
+  - id: S4
+    title: "Chips and regrind to the dryer"
+    from: MX.out
+    to: DR.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8353.31, provenance: calculated, source: 'cheme process propagate: mixer MX from S3 S9', fingerprint: 23b244c18f3b6aff}
+        composition: {basis: mole_fraction, values: {PET: 0.974868, H2O: 0.0251322}, provenance: calculated, source: 'cheme process propagate: mixer MX from S3 S9', fingerprint: 82473b00962e5e82}
+  - id: S5
+    title: "Moisture driven off"
+    from: DR.vap
+    to: DV.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-003: at the chip temperature; the drying air is a closed loop and is not carried"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 19.9726, provenance: calculated, source: 'cheme process propagate: separator DR from S4', fingerprint: 227890108bff7845}
+        composition: {basis: mole_fraction, values: {PET: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator DR from S4', fingerprint: 227890108bff7845}
+  - id: S6
+    title: "Dry PET"
+    from: DR.out
+    to: SCR.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 433.15, provenance: assumed, source: "D-003: 160 C, inside the 149 to 166 C of SRC-3 p. 2 (our choice)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8333.34, provenance: calculated, source: 'cheme process propagate: separator DR from S4', fingerprint: 227890108bff7845}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: separator DR from S4', fingerprint: 227890108bff7845}
+  - id: S7
+    title: "PET melt"
+    from: SCR.out
+    to: MLD.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 553.15, provenance: assumed, source: "D-003: 280 C (ASSUMED), above the 246 C melting point of SRC-3 p. 1"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8333.34, provenance: calculated, source: 'cheme process propagate: pass-through SCR from S6', fingerprint: 3473f96825065411}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: pass-through SCR from S6', fingerprint: 3473f96825065411}
+  - id: S8
+    title: "Cooled preforms"
+    from: MLD.out
+    to: INS.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: 40 C (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8333.34, provenance: calculated, source: 'cheme process propagate: pass-through MLD from S7', fingerprint: 82a37b386103818e}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: pass-through MLD from S7', fingerprint: 82a37b386103818e}
+  - id: S9
+    title: "Reground PET to the dryer (recycle)"
+    from: GR.out
+    to: MX.regrind
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 300.0, provenance: calculated, source: 'cheme process propagate: recycle GR from S20 (tear, broyden)', fingerprint: dd301a94fafcca5b}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: recycle GR from S20 (tear, broyden)', fingerprint: dd301a94fafcca5b}
+  - id: S10
+    title: "Good preforms"
+    from: INS.ok
+    to: PCK.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "as S8"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8000.01, provenance: calculated, source: 'cheme process propagate: splitter INS from S8 S12', fingerprint: be7f532d389ef38f}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: splitter INS from S8', fingerprint: 635418f6d55ce29b}
+  - id: S11
+    title: "Packed preforms (product)"
+    from: PCK.out
+    to: PREF.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 8000.01, provenance: calculated, source: 'cheme process propagate: pass-through PCK from S10', fingerprint: f2148cae5f253c25}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: pass-through PCK from S10', fingerprint: f2148cae5f253c25}
+  - id: S12
+    title: "Rejects and purgings"
+    from: INS.rej
+    to: SOR.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "as S8"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 333.334, provenance: calculated, source: 'cheme process propagate: splitter INS from S8', fingerprint: a6629827c8842e3d}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: splitter INS from S8', fingerprint: 635418f6d55ce29b}
+  - id: S13
+    title: "Purgings and unfit rejects"
+    from: SOR.waste
+    to: WASTE.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "as S8"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 33.3334, provenance: calculated, source: 'cheme process propagate: splitter SOR from S12', fingerprint: 63bb790e942927c6}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: splitter SOR from S12', fingerprint: ed5f543769292b6d}
+  - id: S20
+    title: "Rejects to the grinder"
+    from: SOR.out
+    to: GR.in
+    template: pet
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "as S8"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 300.001, provenance: calculated, source: 'cheme process propagate: splitter SOR from S12 S13', fingerprint: e294856362e068e4}
+        composition: {basis: mole_fraction, values: {PET: 0.999787, H2O: 0.000213311}, provenance: calculated, source: 'cheme process propagate: splitter SOR from S12', fingerprint: ed5f543769292b6d}
+  - id: S14
+    title: "Make-up water"
+    from: MW.out
+    to: CWT.mw
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "water, taken as pure"}
+        flow: {value: 12045.3, provenance: calculated, source: 'cheme process propagate: spec water (S14 per S11 (mass) 1.50566)', fingerprint: 7d6b6377a1acc206}
+  - id: S15
+    title: "Evaporated water"
+    from: CWT.evap
+    to: EVAP.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 9636.24, provenance: calculated, source: 'cheme process propagate: splitter CWT from S14', fingerprint: ea86a88631c0183b}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter CWT from S14', fingerprint: 1ed307ce35263dbe}
+  - id: S16
+    title: "Blowdown"
+    from: CWT.bd
+    to: BD.in
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 2409.06, provenance: calculated, source: 'cheme process propagate: splitter CWT from S14 S15', fingerprint: 65f6fb51982dc170}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: splitter CWT from S14', fingerprint: 1ed307ce35263dbe}
+  - id: S17
+    title: "Natural gas"
+    from: NG.out
+    to: BUR.ng
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "natural gas taken as methane (library convention)"}
+        flow: {value: 40.1978, provenance: calculated, source: 'cheme process propagate: spec gas (S17 per S11 (mass) 0.00502473)', fingerprint: 7d6b6377a1acc206}
+  - id: S18
+    title: "Combustion air"
+    from: AIR.out
+    to: BUR.air
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        composition: {basis: mass_fraction, values: {O2: 0.232, N2: 0.768}, provenance: assumed, source: "dry air by mass, argon counted as nitrogen"}
+        flow: {value: 819.006, provenance: calculated, source: 'cheme process propagate: spec air (S19 O2 mole fraction 0.03)', fingerprint: 7d6b6377a1acc206}
+  - id: S19
+    title: "Flue gas"
+    from: BUR.out
+    to: FG.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "200 C (ASSUMED); no result depends on it"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric (ASSUMED); the injection pressure is not modelled"}
+        flow: {value: 859.204, provenance: calculated, source: 'cheme process propagate: reactor BUR from S17 S18', fingerprint: aea6fa802b51ce0e}
+        composition: {basis: mole_fraction, values: {CH4: 0.0, O2: 0.0300002, N2: 0.726709, CO2: 0.0810969, H2O: 0.162194}, provenance: calculated, source: 'cheme process propagate: reactor BUR from S17 S18', fingerprint: dd83ababe6376f13}
+  # energy: scripts/balance.py
+  - id: P1
+    title: "Electricity of the dryers"
+    kind: energy
+    from: POWER.dry
+    to: DR.pw
+    state:
+      design:
+        duty: {value: 2416.67, provenance: assumed, source: "scripts/balance.py: D-005: 0.29 kWh per kg melted, the difference of the two figures in SRC-6 (0.55 with pre-drying, 0.26 without), ASSUMED to fit here"}
+  - id: P2
+    title: "Electricity of the plasticising screws"
+    kind: energy
+    from: POWER.melt
+    to: SCR.pw
+    state:
+      design:
+        duty: {value: 2166.67, provenance: assumed, source: "scripts/balance.py: D-005: 0.26 kWh per kg melted (SRC-6 column 3, the inventor's figure for melting undried PET), ASSUMED to fit here"}
+  - id: P3
+    title: "Electricity of moulds, clamps, chillers, compressed air, grinding, packing and building"
+    kind: energy
+    from: POWER.site
+    to: MLD.pw
+    state:
+      design:
+        duty: {value: 2530.99, provenance: assumed, source: "scripts/balance.py: D-005: the rest of the audited site total of 20.9 kWh per 1,000 preforms (SRC-1)"}
+
+layout: {bfd: {}, pfd: {}}

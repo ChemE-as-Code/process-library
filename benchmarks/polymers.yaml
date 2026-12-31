@@ -1,4 +1,4 @@
-# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6, interfacial polycarbonate and batch polyester polyol. Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of polymers: PET, general-purpose polystyrene (GPPS), suspension PVC, batch polyamide 66, continuous polyamide 6, interfacial polycarbonate, batch polyester polyol and PET preforms. Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent these are:
@@ -34,6 +34,9 @@
 # - The polyester polyol's adipic acid (polyester-polyols-1) follows from the charge and end groups of
 #   one patent example (US 4 845 266 A); the range is the weighed product of another company's patent
 #   (US 4 018 815 A), so nothing is fitted to it. It falls 2.4 % below (out_of_range_reason).
+# - The PET preform electricity (pet-preform-1) is one audited US site's year divided by its count of
+#   preforms and an ASSUMED weight; the range is a trade article on moulding systems that the design
+#   does not use for its total. It falls 78 % above (out_of_range_reason).
 # The PET total energy is bound to the POL BREF's continuous TPA melt phase (Table 10.4, 2087 to
 # 4500 MJ/t) plus its continuous SSP (Table 10.5, 903 to 949 MJ/t), added by us to 2.99-5.45 GJ/t
 # for a plant with both; the BREF's 18500 MJ/t for high-viscosity food-packaging PET has no reason
@@ -441,6 +444,33 @@ kpis:
           locator: Table 4.14, p. 88
           kind: bref
           accessed: "2026-12-26"
+  pet-preform-specific-electricity:
+    title: Electricity per t of PET preforms
+    unit: kWh/t
+    references:
+      - id: petnology-preform-system
+        range: [420, 500]
+        basis: unallocated
+        note: The electricity of a modern preform injection moulding system, 460 kWh/t on average by the same article. Building services are not named as included. A trade article, undated; no measured site.
+        conditions: {technology: "injection moulding system for PET preforms"}
+        source:
+          citation: "PETnology, A strategy for managing resources in the production of preforms (trade article, undated)"
+          url: https://www.petnology.com/online/news-detail/a-strategy-for-managing-resources-in-the-production-of-preforms
+          locator: article text
+          kind: other
+          accessed: "2026-12-31"
+  pet-preform-specific-pet:
+    title: New PET per t of preforms
+    unit: t/t
+    no_open_reference: >-
+      No open source with a plant's PET use per t of preforms found (searched 2026-12-31). Read: a US
+      DOE assessment of a preform plant (MU0063), which counts preforms and gives no resin; a JRC
+      annex (2020) with 4 % loss in the preform step, which is a design input of pet-preform-1 and so
+      no check; a trade article and patents on energy. An EPD of preforms (S-P-07872) records reject
+      reuse, but its server excludes automated clients, so it was not read again (OPEN). The
+      dataset's value follows from the reject recycle, with ASSUMED purge and fines shares
+      (pet-preform-1 DESIGN.md D-004).
+
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -588,6 +618,16 @@ datasets:
     kpis:
       paa-acid: {expression: feed:ACID / product:SOL, per: product:SOL}
       paa-caustic: {expression: feed:BASE / product:SOL, per: product:SOL}
+  - process: pet-preform-1
+    dataset: pet-preforms-for-water-bottles-by-injection-moulding-8-t-h-70-kt-a
+    conditions: {technology: "injection moulding of dried bottle-grade chips, rejects reground", region: US, year: 2025, basis: "whole audited site, put on a mass basis at an ASSUMED 23.5 g per preform"}
+    kpis:
+      pet-preform-specific-electricity:
+        expression: feed:POWER / product:PREF
+        per: product:PREF
+        reference: petnology-preform-system
+        out_of_range_reason: "D-010 in processes/pet-preform-1/DESIGN.md: 889 kWh/t is a whole audited site (also building, chillers, compressed air, packing) and rests on an ASSUMED preform weight of 23.5 g; at 44 g the same audit gives 474 kWh/t. The reference covers the injection moulding system alone. How much of the gap each explains is not known."
+      pet-preform-specific-pet: {expression: feed:CHIPS / product:PREF, per: product:PREF}
   - process: polyvinyl-alcohol-1
     dataset: polyvinyl-alcohol-from-vinyl-acetate-by-solution-polymerisation-and-methanolysis-50-kt-a-concept
     conditions: {technology: "vinyl acetate polymerised in methanol to 50 % conversion, monomer stripped and recycled, methanolysis with sodium methoxide to 98.5 mol%, two-stage methanol wash, drying, methanol recovery by azeotrope column, extractive distillation with water and methanol/water column, no heat integration", basis: "concept balance, unallocated, ASSUMED splits, reflux ratios and drive powers (DESIGN.md D-004 to D-009)"}

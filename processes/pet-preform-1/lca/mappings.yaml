@@ -1,0 +1,13 @@
+# pet-preform-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of lca/dataset.yaml,
+# written from the flowsheet (DESIGN.md D-009). Electricity links through the shared
+# lci/mappings.yaml by its chemical slug in process.yaml. The colourant is cut off (D-007).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:CHIPS": {dataset: {path: processes/pet-1/lca/dataset.yaml, product: "product:PET"}, source: "the Atlas producer pet-1, bottle-grade PET chips (IV about 0.80 dl/g), kg for kg as delivered; the 0.25 % moisture is counted as resin, a slight overcount (D-009)"}
+  "feed:MW": {use: water, atlas: false, source: "bought water by mass: the shared entry is water, deionised, more treatment than cooling tower make-up needs (the tap water entry is per m3)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "pipeline natural gas by mass, taken as methane (library convention), supply only; its CO2 is counted in this dataset"}
+  "consumable:returnable-packaging": {use: steel-wire-drawn, source: "metal cages by mass, ASSUMED all drawn steel wire; the share of plastic boxes is not known (D-007)"}
+  "product:BD": {use: wastewater, source: "cooling tower blowdown by mass to wastewater treatment (ASSUMED, D-006)"}
+  "product:WASTE": {use: material-recovery, source: "PET purgings and unfit rejects to outside recycling: cut off at the point of recovery, no credit (ADR 0054, D-004)"}
+  "product:FINES": {use: material-recovery, source: "PET fines to outside recycling, as product:WASTE"}

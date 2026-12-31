@@ -1,0 +1,42 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# PET preforms for water bottles, issue ChemE-as-Code/process-library#1825, from the discovery brief
+# docs/discovery/1009-food-packaging.md. Values marked ASSUMED are choices of this concept study;
+# every decision and source is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: PET preforms of 23.5 g, packed
+  product: {value: 8000, unit: kg/h, provenance: assumed}            # ASSUMED (D-002): 340 426 preforms/h
+  product_t_per_d: 192
+  operating_time: {value: 8760, unit: h/a, provenance: assumed}      # D-002: the audited plant and Barbastro both run all year
+  turndown_percent: null               # not set at this stage
+feeds:
+  - name: Bottle-grade PET chips
+    terminal: CHIPS
+    source_of_values: "a result of the balance, 1.0078 kg as delivered per kg of preforms; 0.25 wt% moisture is a resin sales limit (SRC-3)"
+  - name: Make-up water
+    terminal: MW
+    source_of_values: "35.4 litres per 1,000 preforms, water bought by the audited plant (SRC-1)"
+  - name: Natural gas
+    terminal: NG
+    source_of_values: "6.55 MJ (HHV) per 1,000 preforms, gas bought by the audited plant (SRC-1)"
+products:
+  - name: PET preforms
+    terminal: PREF
+    specification: "23.5 g each, for water bottles (SRC-2); 1 kg = 42.55 preforms; no food-contact claim"
+    conditions: {temperature: {value: 298.15, unit: K, provenance: assumed}}
+  - name: PET waste to outside recycling
+    terminal: WASTE
+    specification: "purgings and rejects not fit for regrind (ASSUMED share, D-004)"
+utilities:
+  - {name: Electricity, terminal: POWER, note: "20.9 kWh per 1,000 preforms, the whole audited site (SRC-1); the split is ASSUMED (D-005)"}
+site:
+  location: generic site (not chosen); ambient 25 C, 101.3 kPa (ASSUMED)
+assumptions:
+  - "ASSUMED: the audited plant's preforms weigh 23.5 g on average; the audit gives no weight (D-005)"
+  - "ASSUMED: 4 % of the melt is rejected (a published moulding loss, SRC-4, read this way)"
+  - "ASSUMED: 10 % of the rejects cannot be reground and leave for recycling (D-004)"
+  - "ASSUMED: 0.1 % of the chips leaves as fines at dedusting (D-004)"
+  - "ASSUMED: regrind is returned ahead of the dryer and is dry (D-004)"
+  - "ASSUMED: 80 % of the make-up water evaporates, 20 % is blown down (D-006)"
+  - "ASSUMED: the gas is burnt completely on the site; its use is not recorded (D-006)"
