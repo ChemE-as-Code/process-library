@@ -17,12 +17,12 @@ process's functional unit. See [Can this become an entry?](#can-this-become-an-e
 
 **The central fact is a solvent-dominated inventory.** For the reference case below, releasing 96
 compounds at 10 mg each (**0.96 g of product, of which 62 mg is the dry film in the plate and 898 mg
-is the retained re-order stock**) takes about **9.0 kg of purchased material, 99.4 % of it liquid**:
+is the retained re-order stock**) takes about **9.0 kg of purchased material, 99.5 % of it liquid**:
 a mass intensity of about **9,300 kg/kg of released compound** (*calculated* from **ASSUMED**
 volumes). Of that 9.0 kg, **8.46 kg (94.4 %) is solvent** — 5.58 kg of it organic and 2.87 kg
-chromatography water — **0.45 kg (5.0 %) is liquid reagents** (piperidine, trifluoroacetic acid,
-triisopropylsilane) and 56 g is solids. Washing alone is 3.1 kg of the solvent, and what fraction of
-the spent solvent is recovered rather than incinerated is **OPEN**.
+chromatography water — **0.46 kg (5.1 %) is liquid reagents** (piperidine, trifluoroacetic acid,
+DIPEA, triisopropylsilane) and 44 g is solids. Washing alone is 3.1 kg of the solvent, and what
+fraction of the spent solvent is recovered rather than incinerated is **OPEN**.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own
 choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source. No
@@ -147,7 +147,7 @@ brief's percentages below name which group they are taken against.
 | Stream | Role | Per well | g/well | g/library |
 | --- | --- | ---: | ---: | ---: |
 | DMF (swelling, deprotection diluent, coupling, washes) | solvent | 27.0 mL | 25.5 | 2,447 |
-| Dichloromethane (washes, and 8.5 % of the cleavage cocktail) | solvent | 10.1 mL | 13.4 | 1,288 |
+| Dichloromethane (washes, and 8.5 % of the cleavage cocktail) | solvent | 10.1 mL | 13.4 | 1,287 |
 | Methanol (final wash before drying, **ASSUMED** 2 × 0.5 mL) | solvent | 1.0 mL | 0.79 | 76 |
 | Hexane/diethyl ether 1:1, cold (precipitation) | anti-solvent | 4.02 mL | 2.76 | 265 |
 | HPLC water | solvent | 30.0 mL | 29.9 | 2,871 |
@@ -155,28 +155,32 @@ brief's percentages below name which group they are taken against.
 | **Solvents** | | | **88.1** | **8,455** |
 | — of which organic | | | 58.2 | 5,584 |
 | — of which chromatography water | | | 29.9 | 2,871 |
-| Piperidine (20 % of the 10 deprotection charges) | reagent | 1.0 mL | 0.86 | 83 |
-| Trifluoroacetic acid (cocktail and resin washes) | reagent | 2.54 mL | 3.79 | 364 |
-| Triisopropylsilane (scavenger) | reagent | 0.02 mL | 0.02 | 1.5 |
-| **Liquid reagents** | | | **4.67** | **448** |
-| **Purchased liquid** (solvents + liquid reagents) | | | **92.7** | **8,903** |
-| Rink amide AM resin | support | 35.7 mg | 0.036 | 3.4 |
-| Fmoc-amino acids, 4 equiv × 5 couplings (**ASSUMED** mean 370 g/mol) | building block | 500 µmol | 0.185 | 17.8 |
-| HATU, 4 equiv × 5 | reagent | 500 µmol | 0.190 | 18.2 |
-| 6-Cl-HOBt, 2 equiv × 5 | reagent | 250 µmol | 0.043 | 4.1 |
-| DIPEA, 8 equiv × 5 | base | 1,000 µmol | 0.129 | 12.4 |
-| **Solids and dissolved solid reagents** | | | **0.583** | **56.0** |
+| Piperidine (20 % of the 10 deprotection charges) | liquid reagent | 1.0 mL | 0.86 | 83 |
+| Trifluoroacetic acid (cocktail and resin washes) | liquid reagent | 2.54 mL | 3.79 | 364 |
+| DIPEA, 8 equiv × 5 (a liquid base, dosed neat into the coupling) | liquid reagent | 1,000 µmol = 0.17 mL | 0.129 | 12.4 |
+| Triisopropylsilane (scavenger) | liquid reagent | 0.02 mL | 0.02 | 1.5 |
+| **Liquid reagents** | | | **4.80** | **460** |
+| **Purchased liquid** (solvents + liquid reagents) | | | **92.9** | **8,916** |
+| Rink amide AM resin | solid support | 35.7 mg | 0.036 | 3.4 |
+| Fmoc-amino acids, 4 equiv × 5 couplings (**ASSUMED** mean 370 g/mol) | solid building block | 500 µmol | 0.185 | 17.8 |
+| HATU, 4 equiv × 5 | solid reagent | 500 µmol | 0.190 | 18.2 |
+| 6-Cl-HOBt, 2 equiv × 5 | solid reagent | 250 µmol | 0.043 | 4.1 |
+| **Solids** | | | **0.454** | **43.6** |
 | **Total purchased** | | | **93.3** | **8,959** |
 
 **DMF is the largest organic solvent, not the largest single input.** Its 2,447 g per library is
 43.8 % of the organic solvent and 27.3 % of everything purchased, while the 2,871 g of chromatography
-water is the largest stream by mass (*calculated*). Dichloromethane, at 1,288 g, is second among the
-organics.
+water is the largest stream by mass (*calculated*). The organic solvents rank DMF 2,447 g,
+**acetonitrile 1,509 g**, dichloromethane 1,287 g, hexane/diethyl ether 265 g and methanol 76 g: the
+purification eluent's acetonitrile, not the wash dichloromethane, is the second organic charge.
 
 Densities used, in g/mL and **ASSUMED** for screening: DMF 0.944, piperidine 0.861, DCM 1.326,
-methanol 0.792, TFA 1.489, TIS 0.773, hexane/ether 0.686, water 0.997, acetonitrile 0.786. These are
-the usual ambient values; we read no source for them here and no licensed database was touched.
-Equivalents are the 4/4/2 of [2, SI §3.3]; the DIPEA charge is **ASSUMED**.
+methanol 0.792, TFA 1.489, TIS 0.773, hexane/ether 0.686, water 0.997, acetonitrile 0.786, DIPEA
+0.742. These are the usual ambient values; we read no source for them here and no licensed database
+was touched. DIPEA alone is charged by mole and converted to a volume with its density; piperidine,
+TFA and TIS are charged by volume, as a share of the deprotection charge and of the cleavage cocktail,
+and converted to mass. Equivalents are the 4/4/2 of [2, SI §3.3]; the
+DIPEA charge is **ASSUMED**.
 
 ### Closing the balance
 
@@ -190,7 +194,7 @@ Equivalents are the 4/4/2 of [2, SI §3.3]; the DIPEA charge is **ASSUMED**.
 
 **Mass intensity: 8,959 g ÷ 0.96 g = 9,330 kg of purchased material per kg of released compound**
 (*calculated*), or 143,600 kg/kg against the plated film alone. **Solvent is 8,455 g of that, 94.4 %;
-purchased liquid as a whole is 99.4 %** (*calculated*; on solvent alone, 8,808 kg/kg). The
+purchased liquid as a whole is 8,916 g, 99.5 %** (*calculated*; on solvent alone, 8,808 kg/kg). The
 library's existing fine-chemical comparison is the same order, and the two comparisons below are each
 made on their own basis:
 
@@ -206,29 +210,30 @@ would compare everything purchased against organic solvent alone, and is not don
 
 ### Where the purchased liquid goes
 
-The three blocks below are exclusive and sum to the 8,903 g of **purchased liquid** — solvents plus
-the liquid reagents dissolved in them, which cannot be split by step without double counting the
+The three blocks below are exclusive and sum to the 8,916 g of **purchased liquid** — solvents plus
+the liquid reagents dosed into them, which cannot be split by step without double counting the
 piperidine in its DMF and the trifluoroacetic acid in its dichloromethane (the rows are rounded to the
 gram). The wash line is a part of the first block, not a fourth block. The dichloromethane of the
-cleavage cocktail (0.15 g per well) is counted in the cleavage block, not in the washes.
+cleavage cocktail (0.15 g per well) is counted in the cleavage block, not in the washes, and the DIPEA
+in the coupling block.
 
 | Block | g/library | Share of purchased liquid |
 | --- | ---: | ---: |
-| Synthesis: swelling, deprotection, coupling and washes | 3,878 | 43.6 % |
-| — of which the washes alone, every gram of it solvent | 3,085 | 34.7 % |
+| Synthesis: swelling, deprotection, coupling and washes | 3,891 | 43.6 % |
+| — of which the washes alone, every gram of it solvent | 3,085 | 34.6 % |
 | Cleavage, precipitation and crude work-up | 644 | 7.2 % |
-| Preparative purification (30 mL water + 20 mL acetonitrile per compound) | 4,380 | 49.2 % |
-| **Total purchased liquid** | **8,903** | **100 %** |
+| Preparative purification (30 mL water + 20 mL acetonitrile per compound) | 4,380 | 49.1 % |
+| **Total purchased liquid** | **8,916** | **100 %** |
 
 Taken against the solvent alone (8,455 g), the washes are 36.5 % (*calculated*).
 
 Three checks (*calculated*, and they are checks, not confirmations):
 
-- **Washing is 80 % of the synthesis block**, which is where the inventory is made or saved. The
+- **Washing is 79 % of the synthesis block**, which is where the inventory is made or saved. The
   reference case spends 30 mL of the 39 mL of liquid charged in the synthesis block on pushing the
   previous reagent out of the resin bed, not on making bonds — and all 30 mL of it is plain solvent,
   never a reagent.
-- Synthesis plus cleavage is 50.8 % of the purchased liquid and purification 49.2 %, against the
+- Synthesis plus cleavage is 50.9 % of the purchased liquid and purification 49.1 %, against the
   52.6 % / 46.3 % / 1.1 % synthesis / purification / isolation split of the industry survey [6]. The
   agreement is close enough to say the shape of the inventory is right and loose enough that it
   proves nothing: our purification charge is a single **ASSUMED** number.
@@ -263,9 +268,14 @@ Electricity for the synthesiser, the centrifuge, the preparative pump and the pl
 **What fraction is recovered and what fraction is incinerated is OPEN**, and it is the single
 number that would decide this candidate's footprint.
 
-- The streams are not separable by a simple distillation: the wash liquor carries DMF (boiling near
-  153 °C), dichloromethane (near 40 °C), piperidine and dibenzofulvene adducts; the cleavage liquor
-  carries TFA and scavengers; the eluent is water/acetonitrile with acid.
+- The streams are not separable by a simple distillation. The wash liquor carries DMF and
+  dichloromethane together with piperidine and dibenzofulvene adducts, the cleavage liquor carries
+  TFA and scavengers, and the eluent is water/acetonitrile with acid. The two wash solvents boil far
+  apart — DMF near 153 °C against about 40 °C for dichloromethane, and acetonitrile near 82 °C
+  (**ASSUMED**: the usual handbook values at atmospheric pressure, no source read for them here; the
+  library's registry records molar mass and composition for these solvents but no boiling point).
+  A wide-boiling cut is not the difficulty; the dissolved amine, acid and adducts are, and no
+  openly readable figure for what a library laboratory actually recovers was found.
 - No recovery credit is taken here. The screening balance is gross purchased mass.
 - If the residues went off site, the chlorinated and fluorinated fraction would not fit
   `chlorinated-residue-incineration-1`, which recovers hydrochloric acid: TFA would put fluorine in
