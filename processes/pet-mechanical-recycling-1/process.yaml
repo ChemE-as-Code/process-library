@@ -1,0 +1,26 @@
+schema: cheme-as-code/process/v1
+id: pet-mechanical-recycling-1
+title: Mechanical recycling of PET bottles to non-food fibre pellets
+summary: A US screening model processes 1.25 t/h of sorted post-consumer bottle bales by hot washing and melt filtration to produce 1 t/h of recycled PET pellets.
+families: [waste-treatment]
+keywords: [rPET, mechanical recycling, fibre]
+facets: {feedstock_basis: [recycled], product_classes: [polymers], region: US}
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: pet-bottle-bales, role: feedstock, inventory_key: "feed:BALES"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:BASE"}
+    - {chemical: pet-wash-additives, role: feedstock, inventory_key: "feed:AIDS"}
+  outputs:
+    - {chemical: recycled-pet/fibre, role: main-product, inventory_key: "product:RPET"}
+    - {chemical: recovered-cap-mix, role: co-product, inventory_key: "product:CAPS"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis: {capacity: "1 t/h recycled pellets", operating_hours_per_year: 8000}
+lca: {source: auto}
+references:
+  - title: Franklin Associates, recycled HDPE and PET resin study (2011 revision), pp. 2-14 to 2-16
+    url: https://petresin.org/wp-content/uploads/2023/03/Franklin-LCI-Recycled-HDPE-and-PET-Resin-2010-rev-2011.pdf
+publication: {status: public, license: CC-BY-4.0}
