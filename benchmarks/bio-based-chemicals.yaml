@@ -29,6 +29,14 @@ schema: cheme-as-code/benchmarks/v1
 family: bio-based-chemicals
 
 kpis:
+  tmp-power:
+    title: Purchased electricity per tonne of baled TMP
+    unit: kWh/t
+    no_open_reference: BREF Table 5.13 excludes drying and Table 5.10 covers refining alone.
+  tmp-wood:
+    title: Dry chips per air-dry tonne of TMP
+    unit: t/t
+    no_open_reference: BREF Table 5.1 informs the assumed yield. No independent dried bale consumption data verified.
   mpg-specific-glycerol:
     title: Refined glycerol per tonne of industrial MPG
     unit: t/t
@@ -270,3 +278,9 @@ datasets:
     kpis:
       mpg-specific-glycerol: {expression: feed:GLY / product:MPGP, per: product:MPGP}
       mpg-specific-hydrogen: {expression: feed:HYD / product:MPGP, per: product:MPGP}
+  - process: mechanical-pulp-1
+    dataset: thermomechanical-pulp
+    conditions: {technology: Softwood TMP, basis: Bales at 90% solids}
+    kpis:
+      tmp-power: {expression: feed:POWER / product:PULP, per: product:PULP}
+      tmp-wood: {expression: feed:CHIPS / product:PULP, per: product:PULP}
