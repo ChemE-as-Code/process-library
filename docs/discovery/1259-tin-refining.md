@@ -107,8 +107,9 @@ Inorganic chlorides belong on this side of the interface with
 ## Exposure and containment
 
 Exclude wet charge and tools from molten metal to prevent explosive water
-contact [H]. Capture metal fume at melting, skimming and pouring. Lead and
-inorganic arsenic are exposure concerns [N, O] outside the model assay.
+contact [H]. Capture metal fume at melting, skimming and pouring. Lead exposure [N] falls
+outside the model assay. The source for inorganic arsenic exposure remains
+**OPEN** (OSHA returned HTTP 403).
 Proposed checks include feed screening and air and settled dust monitoring. Segregate arsenic-bearing
 aluminium dross under dry containment. Moisture contacting aluminium arsenide
 can release highly toxic arsine [U]. Many smelters use sodium instead of
@@ -149,4 +150,4 @@ Facts only. No redistribution rights assumed for copyrighted publications.
 | T — [tec-science fusion heat](https://www.tec-science.com/thermodynamics/heat/specific-heat-of-fusion-and-heat-of-solidification-latent-heat/), tin row | Site copyright |
 | H — [HSE safety topics](https://www.hse.gov.uk/moltenmetals/safety-topics.htm), molten metal/water explosions | Crown copyright |
 | N — [NIOSH lead exposure](https://www.cdc.gov/niosh/lead/risk-factors/index.html), heating metal and dust | US federal work, public domain |
-| O — [OSHA arsenic](https://www.osha.gov/arsenic), overview | US federal work, public domain |
+| **OPEN** — [OSHA arsenic](https://www.osha.gov/arsenic), inorganic arsenic exposure | Access refused (HTTP 403) with the project User-Agent. Page unread. |
