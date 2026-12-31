@@ -1,0 +1,39 @@
+# Process Atlas manifest. Schema: schemas/process.schema.json. A concept-stage engineering project
+# (plant.yaml, process/flowsheet.yaml, lca/lca.yaml): the LCI dataset lca/dataset.yaml is written
+# by `cheme assess lca --write` from the flowsheet. See README.md and DESIGN.md.
+schema: cheme-as-code/process/v1
+id: pet-preform-1
+title: PET preforms for water bottles by injection moulding
+summary: >-
+  Moulding plant for 8 t/h of 23.5 g PET preforms: chip dedusting, drying, melting, injection
+  moulding, regrinding of rejects, packing. Energy and water from one audited US plant, put on a
+  mass basis with an ASSUMED preform weight. Bottle blowing, filling and end of life excluded.
+  Concept stage, not reviewed.
+families: [polymers]
+keywords: [PET, preform, bottle preform, water bottle, packaging, injection moulding, injection molding, plastics conversion, regrind, desiccant drying]
+facets: {feedstock_basis: [fossil, electricity], product_classes: [materials, polymers], unit_operations: [drying, melting, injection-moulding, grinding, cooling, combustion], region: US}
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: polyethylene-terephthalate, role: feedstock, inventory_key: "feed:CHIPS", note: "bottle-grade chips from pet-1, as delivered with 0.25 wt% moisture"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:MW", note: "water bought by the audited plant, taken as cooling tower make-up (ASSUMED)"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "natural gas, taken as methane (library convention); its use on the audited site is not recorded"}
+    - {chemical: air, role: reactant, inventory_key: "feed:AIR", note: "combustion air; free in the inventory"}
+  outputs:
+    - {chemical: pet-bottle-preform, role: main-product, inventory_key: "product:PREF", note: "packed preforms of 23.5 g; 1,000 preforms are 23.5 kg; no food-contact claim"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "natural gas burnt on the site, about 14 g per kg of preforms"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "medium voltage; 0.889 kWh per kg, the whole audited site: 20.9 kWh per 1,000 preforms at the ASSUMED 23.5 g"}
+basis: {capacity: "8 t/h of packed preforms, about 340,000 an hour (70,080 t/a at 8760 h/a, ASSUMED)", operating_hours_per_year: 8760}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "US DOE Industrial Training and Assessment Centers, assessment MU0063 (2025), plastic preforms, Michigan: annual production, electricity, gas and water (CC BY 4.0)", url: "https://itac.university/assessment/MU0063"}
+  - {title: "Novapet, EPD S-P-07872: PET preforms for water bottles, EPD International library page (unit weight and size)", url: "https://www.environdec.com/library/epd7872"}
+  - {title: "Alpek Polyester, Laser+ D90A product information: moisture, fines, crystallinity, melting point, drying", url: "https://www.alpekpolyester.com/wp-content/uploads/2022/06/Laser-CSD-D90A-PI-3.pdf"}
+  - {title: "JRC (2020) Comparative Life-Cycle Assessment of Alternative Feedstock for Plastics Production, Part II Annexes (draft, June 2020), p. 11: loss of the preform step"}
+  - {title: "US Patent 7,815,833 B2, columns 1 to 3: energy of drying and melting PET, moisture after drying"}
+  - {title: "PETnology: A strategy for managing resources in the production of preforms (electricity per kg of a modern injection system; heat bound in the PET)", url: "https://www.petnology.com/online/news-detail/a-strategy-for-managing-resources-in-the-production-of-preforms"}
+  - {title: "Varma-Nair, M., Wunderlich, B. (1991) Heat Capacity and Other Thermodynamic Properties of Linear Macromolecules X. J. Phys. Chem. Ref. Data 20(2) (heat of fusion of PET)", url: "https://srd.nist.gov/jpcrdreprint/1.555882.pdf"}
+  - {title: "US EPA, AP-42 section 1.4 Natural Gas Combustion (NOx, CO, CH4, N2O factors)", url: "https://www.epa.gov/sites/default/files/2020-09/documents/1.4_natural_gas_combustion.pdf"}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/pet-preform-1, access: public}
