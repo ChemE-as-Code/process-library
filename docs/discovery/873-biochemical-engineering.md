@@ -11,16 +11,40 @@ and Ullmann articles on [processes](https://doi.org/10.1002/14356007.b04_381.pub
 leads for reactor design. They establish neither a customer specification nor
 deployment of the recovery case below.
 
-## Existing coverage and demonstrated scale
+## Existing coverage
 
-The library already separates product cases such as `lactic-acid-1` and
-`monoclonal-antibody-1`. Both `bioethanol-1` and `bioethanol-sugarcane-1`
-describe washing and venting fermentation gas in their process.yaml summaries.
-The missing operation is merchant recovery after that wash. In the corn case
-the available stream is `VENT`. The dryer exhaust `STACK` is separate.
+[The merchant liquid CO₂ brief (#890)](890-carbon-dioxide.md) selects an
+ammonia vent and names ethanol fermentation as the first alternative to
+develop. Both share the purification, drying, liquefaction and storage steps
+and the same food and beverage grade liquid outlet (≥99.9 vol% CO₂).
+Develop the ethanol case under the same [`carbon-capture` coverage entry
+(rank 39)](https://github.com/ChemE-as-Code/process-library/blob/main/coverage.yaml#L637-L644),
+variant `high-purity`, “High-purity source (ammonia, ethanol) conditioning”.
+The [Tier 1 dataset in `carbon-capture-1`](https://github.com/ChemE-as-Code/process-library/blob/main/processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml)
+compresses and glycol-dries ammonia vent gas to 15.3 MPa. That dense CO₂
+outlet is an alternative to merchant liquefaction. Keep its burdens separate.
 
-Only one production route is in scope. At Airgas Carbonic in Blissfield,
-Michigan, the adjoining ethanol works supplied part of its scrubber exhaust
+Both `bioethanol-1` and `bioethanol-sugarcane-1` wash and vent fermentation
+gas. As #890 identifies, the corn plant's `VENT` supplies a potential
+8,633 kg/h of CO₂ (about 207 t/d, D-008). The dryer exhaust `STACK` is
+separate. This brief adds evidence for purchasing the washed gas and uses
+an operating ethanol recovery plant to define the second wash, impurity
+removal and waste streams for that alternative.
+
+## Demonstrated scale
+
+[The source comparison in #890](890-carbon-dioxide.md) reports two liquid
+capacities. [Airgas in Stockton, California](https://ttnews.com/articles/airgas-expands-stockton-calif-new-co2-plant)
+uses ethanol fermentation gas and is rated at about **500 short tons/d
+(454 t/d)** of liquid CO₂. The ammonia-vent reference selected in #890,
+[Kaltim Parna Industri in Bontang](https://carbonherald.com/largest-indonesia-lco2-facility-commences-production/),
+is rated at [**300 t/d** of food-grade liquid](https://www.dunia-energi.com/ubah-limbah-jadi-cuan-tripatra-dan-kaltim-parna-industri-bangun-pabrik-pencairan-co2-terbesar-di-ri/).
+Both capacities exceed the entire corn vent's daily CO₂ supply.
+
+Use **Blissfield as the process reference** because its emissions test
+documents the connection to the ethanol scrubber, the treatment sequence
+and waste outlets during operation. At Airgas Carbonic in
+Blissfield, Michigan, the adjoining ethanol works supplied part of its scrubber exhaust
 to an operating liquid CO₂ and dry ice plant. During the November 2014 emissions
 test, plant records averaged **15.17 ton/h of CO₂ flow** across three hour-long
 runs at maximum routine conditions. This is the reported process rate in the
