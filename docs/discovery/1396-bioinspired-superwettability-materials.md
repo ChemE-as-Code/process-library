@@ -52,13 +52,13 @@ Choose one **ASSUMED** composition within the EPD §2.1 mass ranges.
 Count water across all feeds once. The split between dispersion water and
 added water is **OPEN**, so these are component masses, not purchase orders.
 
-| Component | EPD range by mass | ASSUMED kg |
-| --- | ---: | ---: |
-| Binder | 10–15% | 120 |
-| Mineral filler | 30–40% | 350 |
-| Additives | 1–2% | 15 |
-| Water | 25–35% | 300 |
-| Colourants | 15–25% | 215 |
+| Component | ASSUMED kg |
+| --- | ---: |
+| Binder | 120 |
+| Mineral filler | 350 |
+| Additives | 15 |
+| Water | 300 |
+| Colourants | 215 |
 
 With **ASSUMED** complete transfer, 120 + 350 + 15 + 300 + 215 =
 1,000 kg in = 1,000 kg packed. Actual factory losses are **OPEN**.
