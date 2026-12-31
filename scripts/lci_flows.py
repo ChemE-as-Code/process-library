@@ -3,7 +3,8 @@
 The library names elementary flows by their biosphere3 UUID (ecoinvent's elementary flow list as bw2io
 ships it; ADR 0053, ADR 0055). ``lci/flows/fedefl-crosswalk.yaml`` maps every one of them to the US EPA
 Federal LCA Commons Elementary Flow List (FEDEFL), an open list, and ``lci/methods/ipcc-ar6-gwp.yaml``
-holds the IPCC AR6 global warming potentials keyed by FEDEFL flowables.
+holds the IPCC AR6 global warming potentials keyed by FEDEFL flowables. Every other file of
+``lci/methods/`` (particulate matter, #1813) is a further method of the open variant in the same form.
 
 - **Both builds** carry the crosswalk of the flows the library can emit: a workbook sheet ``elementary
   flows`` (skipped by bw2io's importer, A1 = skip) and ``datapackage.json`` ``elementary_flows``.
@@ -32,6 +33,8 @@ from jsonschema import Draft202012Validator
 
 CROSSWALK_SCHEMA = "cheme-as-code/lci-flow-crosswalk/v1"
 METHOD_SCHEMA = "cheme-as-code/lci-method/v1"
+#: the method the results table and ``elementary_flows.method`` name; the others follow it
+MAIN_METHOD = "ipcc-ar6-gwp.yaml"
 #: FEDEFL units -> Brightway unit names (as bw2io and build_lci.BW_UNITS name them)
 BW_UNITS = {"kg": "kilogram", "MJ": "megajoule", "m3": "cubic meter", "kBq": "kilo Becquerel", "m2*a": "square meter-year", "m2": "square meter"}
 #: the columns of the workbook sheet ``elementary flows``, after the A1 = skip row and a note
@@ -87,6 +90,23 @@ def load_method(path: Path, schema: Path) -> tuple[dict, list[str]]:
     return data, problems
 
 
+def load_methods(folder: Path, schema: Path) -> tuple[list[dict], list[str]]:
+    """Every method of *folder*: :data:`MAIN_METHOD` first, the others by file name. An indicator
+    key names one method only, since the rows of the ``method`` table carry nothing else."""
+    methods, problems, seen = [], [], {}
+    for path in [folder / MAIN_METHOD, *sorted(p for p in folder.glob("*.yaml") if p.name != MAIN_METHOD)]:
+        method, found = load_method(path, schema)
+        problems += found
+        if found:
+            continue
+        for key in method["indicators"]:
+            if key in seen:
+                problems.append(f"{path.name}: indicators.{key} is also one of {seen[key]}")
+            seen[key] = path.name
+        methods.append({**method, "_file": path.name})
+    return methods, problems
+
+
 def entry_of(exchange: dict, crosswalk: dict) -> tuple[str | None, dict | None]:
     """The crosswalk entry of a biosphere3 exchange: by ``atlas flow uuid``, else by its name and
     categories (an entry or a dataset link without a UUID)."""
@@ -132,22 +152,22 @@ def _number(value: float) -> float:
     return 0.0 if rounded == 0 else rounded
 
 
-def open_flows(crosswalk: dict, method: dict) -> list[dict]:
+def open_flows(crosswalk: dict, *methods: dict) -> list[dict]:
     """The open flow list of the library: every FEDEFL flow of the crosswalk and the flow to air of
-    every flowable the method characterises, once each, sorted by name and context."""
+    every flowable the methods characterise, once each, sorted by name and context."""
     found: dict[str, dict] = {}
     for entry in crosswalk["flows"].values():
         fed = entry["fedefl"]
         found.setdefault(fed["uuid"], {"uuid": fed["uuid"], "name": fed["name"], "context": fed["context"], "unit": fed["unit"], **({"cas": fed["cas"]} if fed.get("cas") else {})})
-    for factor in method["factors"]:
+    for factor in (f for method in methods for f in method["factors"]):
         flow = factor["flow"]
         found.setdefault(flow["uuid"], {"uuid": flow["uuid"], "name": factor["flowable"], "context": flow["context"], "unit": flow["unit"], **({"cas": factor["cas"]} if factor.get("cas") else {})})
     return sorted(found.values(), key=lambda f: (f["name"].lower(), f["context"]))
 
 
-def flow_table(crosswalk: dict, method: dict) -> list[dict]:
+def flow_table(crosswalk: dict, *methods: dict) -> list[dict]:
     """The rows of the ``elementary flows`` table: each crosswalk entry (the FEDEFL flow with its
-    biosphere3 flow), then each method flow no entry names (no biosphere3 side)."""
+    biosphere3 flow), then each flow of the methods no entry names (no biosphere3 side)."""
     rows = []
     for uuid, entry in sorted(crosswalk["flows"].items(), key=lambda kv: (kv[1]["fedefl"]["name"].lower(), kv[1]["fedefl"]["context"], kv[0])):
         fed, bio = entry["fedefl"], entry["biosphere3"]
@@ -158,7 +178,7 @@ def flow_table(crosswalk: dict, method: dict) -> list[dict]:
             "match": entry["match"], "review": entry.get("review", ""),
         })
     named = {r["uuid"] for r in rows}
-    for flow in open_flows(crosswalk, method):
+    for flow in open_flows(crosswalk, *methods):
         if flow["uuid"] not in named:
             rows.append({
                 "list": f"fedefl-{crosswalk['to']['version']}", "uuid": flow["uuid"], "name": flow["name"], "categories": "::".join(flow["context"].split("/")),
@@ -190,7 +210,7 @@ def method_meta(method: dict) -> dict:
     return {
         "id": method["id"], "title": method["title"], "indicators": {k: {"name": v["name"], "unit": v["unit"]} for k, v in method["indicators"].items()},
         "source": " ".join(method["source"].split()), "convention": " ".join(method["convention"].split()), "licence": method["licence"],
-        "file": "lci/methods/ipcc-ar6-gwp.yaml",
+        "file": f"lci/methods/{method.get('_file', MAIN_METHOD)}",
     }
 
 

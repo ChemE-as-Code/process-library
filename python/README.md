@@ -61,7 +61,8 @@ import bw2calc as bc
 
 report = install("dist/lci", location="FR")    # background="open" may be given; flows="open"
 # -> biosphere database "fedefl-1.4.0" and the methods
-#    ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100") and ("...", "GWP20")
+#    ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100") and ("...", "GWP20"), and the particulate matter method
+#    ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")
 lca = bc.LCA({act: 1}, ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100"))
 ```
 

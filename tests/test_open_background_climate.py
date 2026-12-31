@@ -300,7 +300,7 @@ def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
     acts = _load_open()
     c2co2 = 44.009 / 12.011
     def direct(open_id: str) -> float:
-        return sum(e["amount"] for e in acts[(open_id, "GLO")]["emissions"])
+        return sum(e["amount"] for e in acts[(open_id, "GLO")]["emissions"] if e["flow"]["name"].startswith("Carbon dioxide"))
     fesi = (0.75 * 24.022 / 28.086 / 0.85 + 0.075 * 0.98 - 0.002) * c2co2
     assert direct("ferrosilicon") == pytest.approx(fesi, rel=2e-4)
     femn = (0.52 * 0.8234 + 0.012 * 0.98 - 0.07) * c2co2

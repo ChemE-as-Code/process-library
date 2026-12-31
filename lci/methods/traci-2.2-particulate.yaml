@@ -1,0 +1,61 @@
+# Particulate matter formation of TRACI 2.2 (US EPA), keyed by the open flow list (FEDEFL 1.4.0) of the open
+# background profile (ADR 0060, #1813). Written by the library: each factor is a single number of the EPA's
+# spreadsheet, cited with its row; TRACI is a work of the US Government.
+#
+# The open build writes this method beside ipcc-ar6-gwp.yaml into the workbook, the multifunctional file and the
+# openLCA package; install() creates it as a Brightway method. The results table of the build (ADR 0066) stays
+# climate change only.
+#
+# Energy resources and water have no method file: the method schema holds factors for emissions to air per kg
+# only, and the AWARE factors depend on the place, which the open water flows do not carry
+# (docs/open-coverage.md section 8).
+schema: cheme-as-code/lci-method/v1
+id: traci-2-2-particulate
+title: TRACI 2.2 human health, particulate air
+indicators:
+  pm25eq:
+    name: [ChemE-as-Code, TRACI 2.2, human health particulate air, PM2.5-eq]
+    unit: kg PM2.5-Eq
+    description: Fine particulate matter formation from primary particles below 2.5 um and the precursors SO2, NOx, NH3 and CO, TRACI 2.2 (US average).
+flow_list: {list: fedefl, version: 1.4.0, contexts: emission/air}
+source: >-
+  US EPA, Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI), version 2.2,
+  traci_2_2.xlsx (updated 2022-03-02, https://www.epa.gov/system/files/documents/2024-01/traci_2_2.xlsx, read
+  2026-12-31), sheet Substances, column "HH Particulate Air (PM2.5 eq / kg substance)", which goes back to
+  Humbert (2009).
+licence: public-domain
+convention: >-
+  US average factors without urban or rural distinction: a screening value for any other region. A factor applies
+  to every compartment below emission/air. Particles above 2.5 um have no factor here: TRACI's PM10 factor
+  (0.228) holds for the whole PM10, including the part below 2.5 um, which this library counts on its own
+  (ADR 0055), so their effect is left out (a lower bound).
+factors:
+  - flowable: "Particulate matter, ≤ 2.5μm"
+    flow: {uuid: 49a9c581-7c83-36b0-b1bd-455ea4c665a6, context: emission/air, unit: kg}
+    pm25eq: 1
+    source: TRACI 2.2, sheet Substances, row 3491 (PM2.5), the reference substance.
+  - flowable: Sulfur dioxide
+    cas: 7446-09-5
+    flow: {uuid: f4973035-59f5-3bdc-b257-b274dcc04e0f, context: emission/air, unit: kg}
+    pm25eq: 0.0611111
+    source: TRACI 2.2, sheet Substances, row 2663 (sulfur dioxide).
+  - flowable: Nitrogen oxides
+    cas: 11104-93-1
+    flow: {uuid: 4382ba18-dd21-3837-80b2-94283ef5490e, context: emission/air, unit: kg}
+    pm25eq: 0.00722222
+    source: TRACI 2.2, sheet Substances, row 3946 (nitrogen oxides; the row of nitrogen dioxide, 2717, has the same value).
+  - flowable: Ammonia
+    cas: 7664-41-7
+    flow: {uuid: 65b5d5dd-95b5-36b2-8cb0-7c5501ff1e32, context: emission/air, unit: kg}
+    pm25eq: 0.0666667
+    source: TRACI 2.2, sheet Substances, row 2675 (ammonia).
+  - flowable: Carbon monoxide
+    cas: 630-08-0
+    flow: {uuid: 187c525c-3715-388c-b303-a0671524a615, context: emission/air, unit: kg}
+    pm25eq: 0.000355556
+    source: TRACI 2.2, sheet Substances, row 1814 (carbon monoxide).
+not_characterised:
+  "Particulate matter, > 2.5μm and ≤ 10μm": TRACI has no factor for this class alone; its PM10 factor (row 3489, 0.228) is per kg of the whole PM10, whose part below 2.5 um is counted by itself here.
+  "Particulate matter, > 10μm": TRACI's factor of TSP (row 3490, 0.228) is per kg of the whole TSP; particles above 10 um alone are hardly inhaled and have no factor.
+  Sulfur trioxide: no row in TRACI's particulate column.
+  Sulfuric acid: no row in TRACI's particulate column.

@@ -9,6 +9,8 @@
 # that DESNZ does not split by gas: they are carried as fossil CO2 (screening). The per-gas columns
 # of the combustion rows are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology
 # paper, paragraph 1.9), so a mass is the column divided by the GWP.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: natural-gas-supply
@@ -28,6 +30,12 @@ activities:
           net CV, so 10.03 kWh net per m3 (36.1 MJ LHV per m3); the well-to-tank rows give 10.06 kWh
           per m3 (rounding). The library's natural-gas-kg proxy (methane at 0 degC, 50 MJ/kg) gives
           35.9 MJ per m3, 0.7 % lower, so the volume basis agrees.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba, name: "Gas, natural", categories: [natural resource, in ground], unit: standard cubic meter}
+      amount: 1.0
+      source: "Energy: 36.116 MJ net / 36.116 MJ per standard cubic meter (the cubic metre of DESNZ 2026, as heat-natural-gas-furnace). 1 m3 delivered at 36.116 MJ per m3 (DESNZ 2026, net), for every location. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -39,6 +47,11 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water and particulate flows)"
+          licence: own-work
+          terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: the UK supply mix of natural gas (domestic and imported, pipeline and LNG); used as a proxy for every site, with location GLO"
       notes: >-
@@ -48,6 +61,10 @@ activities:
         (Climate TRACE, EIA, Eurostat). The entry follows the site, so a site without a country version
         takes this GB-based version through the fallback GLO. Replace it by a supply chain with elementary flows when an open
         one with a clear licence exists.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Production and delivery of natural gas to the user per cubic meter, from DESNZ 2026 (OGL v3.0):
       extraction, processing, transport and distribution up to the burner, as DESNZ counts it (the UK
@@ -88,6 +105,17 @@ activities:
           DESNZ 2026, same fuel, kg CO2e of N2O per m3 0.00095 (id 1_100_1004_1_4) divided by the AR5 GWP
           of N2O (265) = 3.58e-06 kg N2O per m3, times 0.031826 = 1.14e-07 kg per MJ heat. Two significant
           digits; 3e-05 kg CO2e, 0.04 % of the total.
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 8.96554e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+      - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+        amount: 7.70117e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+      - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+        amount: 8.50577e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+      # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -99,6 +127,12 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        # >>> scripts/open_categories.py
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: the UK average natural gas and its combustion factors; a screening proxy elsewhere (GLO)"
       notes: >-
@@ -106,8 +140,13 @@ activities:
         boiler value (processes/utility-steam-ng-boiler, from Commission Delegated Regulation (EU)
         2015/2402 Annex II, whose process-heat row was not read), applied to a fired process furnace
         with heat recovery; a furnace without recovery is lower and the gas input higher in
-        proportion. Direct emissions are CO2, CH4 and N2O only: no NOx, CO or NMVOC. Climate change
+        proportion. Direct emissions are CO2, CH4, N2O, NOx, SO2 and particulates: no CO or NMVOC. Climate change
         only for the gas supply (carried CO2e as fossil CO2, see natural-gas-supply).
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
+        source); the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Heat delivered to the process by an industrial natural-gas furnace per MJ: the gas input at the
       assumed efficiency (natural-gas-m3, with its supply chain) and the direct CO2, CH4 and N2O of its
@@ -125,6 +164,12 @@ activities:
           DESNZ 2026 "WTT- fuels", liquid fuels, Lubricants, tonnes: 1116.83712 kg CO2e per tonne (id
           11_101_1015_15_1; 0.09828 kg CO2e per kWh net CV, id 11_101_1015_7_1), i.e. 1.1168 kg CO2e per
           kg. A CO2e figure carried as fossil CO2, climate change only.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 0.950355
+      source: "Energy: 40.2 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). IPCC 2006 Table 1.2, lubricants, as crude of the same energy. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -132,6 +177,12 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        # >>> scripts/open_categories.py
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: the UK supply of lubricants as a fuel; a screening proxy elsewhere (GLO)"
       notes: >-
@@ -143,6 +194,10 @@ activities:
         use is a small top-up, 1 to 3 g per MWh of cold in the library's chillers). Replaced as the
         open target of the lube-oil and white-mineral-oil entries by lube-base-oils-1's base oil
         (lci/mappings.yaml); kept here as the screening comparison.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Production burden of lubricating oil per kg, proxied by the DESNZ 2026 (OGL v3.0) well-to-tank
       of lubricants. A fuel-supply figure used as a proxy, status screening: do not use it as a
@@ -176,6 +231,10 @@ activities:
         Climate change only. A construction-aggregate factor stands for an inert, mineral,
         non-hazardous solid waste (the library's chlor-alkali brine filtration sludge, ASSUMED inert); a
         sludge with leachable brine needs a residual-material landfill, which this is not.
+        Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source
+        gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases
+        only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases
+        only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Landfill of inert waste per kg, from the DESNZ 2026 (OGL v3.0) disposal factor of construction
       aggregates. A treatment service: the consumer's positive amount is the service bought, so the

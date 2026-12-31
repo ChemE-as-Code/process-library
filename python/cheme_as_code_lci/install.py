@@ -62,7 +62,7 @@ it is installed with no background database, against the biosphere only. An exch
 background activity that follows the site (``atlas open fallback``) takes the activity's version
 at *location*, else the stated fallback location, with a warning in the report. Its elementary
 flows are the US EPA's open FEDEFL list (ADR 0060): ``install`` creates them in their own biosphere
-database (``fedefl-<version>``) and writes the IPCC AR6 GWP methods the workbook carries, so no
+database (``fedefl-<version>``) and writes the methods the workbook carries (IPCC AR6 GWP, TRACI 2.2 particulate matter), so no
 biosphere3 is needed; ``flows="biosphere3"`` links biosphere3 instead (``flows.py``).
 """
 
@@ -785,9 +785,9 @@ def install(
     *background* and *expect* out (or pass ``background="open"``); it links inside itself and to the
     biosphere only. Its elementary flows (ADR 0060): *flows* ``"open"`` (its default) creates the
     FEDEFL flows it names in the biosphere database ``fedefl-<version>`` (or *biosphere*) and, with
-    *methods*, the IPCC AR6 GWP100 and GWP20 methods it carries; ``"biosphere3"`` links the same
+    *methods*, the methods it carries (IPCC AR6 GWP100 and GWP20, TRACI 2.2 particulate matter); ``"biosphere3"`` links the same
     exchanges to biosphere3 (*biosphere*, default as above) through its crosswalk, so that your
-    ecoinvent methods apply, and writes the AR6 methods for those flows too.
+    ecoinvent methods apply, and writes its methods for those flows too.
 
     *leave_out_gaps*: a database with mapping gaps (``atlas gap``, ``lci/gaps.json``) is refused
     by default; ``True`` leaves those exchanges out (they count as nothing, so the results of the

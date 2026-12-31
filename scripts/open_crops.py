@@ -5,7 +5,7 @@ residues, rice methane and fertiliser use; the fertiliser rates by crop and coun
 2022) and the committed factors (``lci/open/sources/crops-factors.yaml``) and writes one activity per
 crop and country, ``<crop>-<country>``, to ``lci/open/crops.yaml``.
 
-Model, per kg of crop at the farm gate (climate change only, screening): fertiliser rates per hectare
+Model, per kg of crop at the farm gate (climate change, screening; the energy, water and particulate flows come from ``open_categories.py``, #1813): fertiliser rates per hectare
 divided by the yield (mean of 2017 to 2019); nitrogen as urea and ammonium nitrate, P2O5 as triple
 superphosphate, K2O as potassium chloride; field diesel, drying heat and irrigation electricity; and the
 field emissions as separate rows: direct N2O of fertiliser and of crop residues, indirect N2O, CO2 of
@@ -28,6 +28,10 @@ import sys
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import open_categories  # noqa: E402
 
 FACTORS = Path("lci/open/sources/crops-factors.yaml")
 EXTRACT = Path("lci/open/sources/crops-2018-extract.csv")
@@ -52,7 +56,7 @@ HEADER = """\
 #
 # EXCLUDES LAND-USE CHANGE (docs/system-model.md section 6; #1816). Field emissions are rows of their own, apart from
 # the inputs. The whole burden goes to the main crop; straw and other residues are burden-free.
-# Climate change only: every other impact category is zero or partial here, which is not a result for it.
+# Energy, water and particulate matter (#1813): the notes of each activity say what is carried and what is not modelled.
 """
 
 
@@ -172,7 +176,7 @@ class Model:
         return spec["mj_per_kg"] / lhv, f"{spec['mj_per_kg']} MJ per kg / {lhv} MJ/kg; {spec['note']}", spec["ref"]
 
 
-def activity(model: Model, crop: dict, code: str) -> dict:
+def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
     f, p, field = model.f, model.f["products"], model.f["field"]
     country = f["locations"][code]["name"]
     per_ha = model.crop_yield(crop, code)
@@ -264,7 +268,10 @@ def activity(model: Model, crop: dict, code: str) -> dict:
     if crop["id"] == "soybeans":
         notes.append("Land-use change is the largest open item: Pereira et al. 2025 put direct land-use change at about 0.7 kg CO2e per kg on top of 0.32 for Brazil's average. Biological N fixation is not an N2O source in Tier 1. Not linked to soybean-oil-refined, which keeps its own farm figure.")
         refs.append("pereira-2025")
-    return {
+    extra = open_categories.Plan()
+    if n > 0:
+        extra.add(categories, "emissions", "nh3", applied * fv * 17.031 / 14.007, f"Fertiliser ammonia: {applied:.5g} kg N per kg x {fv} volatilised ({field['frac_volatilised']['source']}), ASSUMED all as NH3, x 17.031/14.007.")
+    act = {
         "id": f"{crop['id']}-{code.lower()}",
         "name": f"{crop['label']}, {country}, at farm gate, excluding land-use change (open screening estimate)",
         "reference_product": crop["label"],
@@ -284,11 +291,15 @@ def activity(model: Model, crop: dict, code: str) -> dict:
             "The whole burden goes to the main crop; straw and other residues are burden-free. Excludes land-use change."
         ),
     }
+    plan = open_categories.plan_for(act, categories, extra, diesel="farm-diesel")
+    plan.status["Water"] += "; irrigation water not modelled (#1815)"
+    return open_categories.apply(act, categories, plan)
 
 
 def build(library: Path) -> str:
     model = Model(library)
-    activities = [activity(model, crop, code) for _, crop in sorted(model.f["crops"].items()) for code in sorted(crop["countries"])]
+    categories = open_categories.load_factors(library)
+    activities = [activity(model, crop, code, categories) for _, crop in sorted(model.f["crops"].items()) for code in sorted(crop["countries"])]
     return HEADER + yaml.dump({"schema": "cheme-as-code/lci-open-background/v1", "activities": activities}, Dumper=_NoAliases, sort_keys=False, allow_unicode=True, width=1000)
 
 

@@ -6,6 +6,8 @@
 # Oven figures: the EU BAT Reference Document for Iron and Steel Production (JRC, 2013), Section 5.2.2
 # (Table 5.2, Figure 5.11), single figures as facts in our own form (`cited-facts`). No table is copied.
 # Every figure is climate change only.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: coke-oven-coke
@@ -51,7 +53,33 @@ activities:
       default): 3.634 x 0.0444 = 0.16135 kg CO2 per kg coke (161 kg per t, the bottom of the 160 to 860 kg
       per t of CO2 to air in Table 5.2, which depends on the fuel gas); times the allocation share 0.73500 =
       0.11859; divided by 29.294 MJ/kg = 0.0040483 kg per MJ. Charging, pushing, quenching and the flare
-      are not counted separately (the document gives CH4 of 1 to 80 g per t coke and no CO2 split).
+      are not counted separately for climate change (the document gives CH4 of 1 to 80 g per t coke and no CO2 split).
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 1.53049e-06
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.13265e-06
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 5.04309e-06
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 2.0072e-08
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 2.2581e-08
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 9.2833e-08
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  # <<< scripts/open_categories.py
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750, name: "Coal, hard, unspecified", categories: [natural resource, in ground], unit: kilogram}
+    amount: 0.0409614
+    source: "Energy: 1.0568 MJ net / 25.8 MJ per kilogram (IPCC 2006 Table 1.2, other bituminous coal). coal of 42 119 MJ per t of coke (BAT Reference Document Figure 5.11, as the activity's notes) x coke's share 0.73500 / 29 294 MJ per t; the firing gas is the oven's own and not counted again. The energy the supply chain itself uses is not counted."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -70,6 +98,16 @@ activities:
     - citation: "Library estimate: the share of coke in the energy allocation, the midpoint of the coal range and the assumption of coke oven gas as the firing gas"
       licence: own-work
       terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    # >>> scripts/open_categories.py
+    - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+      licence: cited-facts
+      terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+      url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.B.1.b Solid fuel transformation, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: "Coal supply chain: Great Britain (the UK average, used as a proxy for any country); coke oven: EU plants of 2005 (BAT Reference Document), a screening estimate elsewhere (GLO)"
     notes: >-
@@ -92,6 +130,11 @@ activities:
       CO, NOx, SOx, dust, PAH). The result is climate change only. The IPCC net calorific value 28.2 MJ/kg
       of the earlier estimate is replaced by the document's 29.294 MJ/kg; the coke-kg unit proxy
       (lci/mappings.yaml) converts at 29.11 MJ/kg, within 1 %.
+      Impact categories beyond climate change. Energy resources carried here, the net calorific value
+      delivered; the rest through the inputs. Water through the inputs only, as far as each carries it; own
+      process and cooling water not modelled. Particulate matter and precursors carried here, process
+      emissions; the rest through the inputs, any other process dust or gas not modelled (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Metallurgical coke per MJ net calorific value from a by-product coke oven (Tier-0 estimate, the oven
     figures of the example plant of the EU BAT Reference Document for Iron and Steel Production 2013,

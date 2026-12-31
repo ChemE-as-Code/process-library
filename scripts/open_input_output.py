@@ -24,6 +24,10 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import open_categories  # noqa: E402
+
 CROSSWALK = Path("lci/open/sources/input-output-crosswalk.yaml")
 OUTPUT = Path("lci/open/input-output-useeio.yaml")
 IMPORTS = "IMDB2212.ZIP"
@@ -78,7 +82,7 @@ def activity(book: dict, product: dict) -> dict:
     ]
     notes = [
         "LOW RESOLUTION: the average of a US sector, which mixes all its products and routes. Use it to see whether an input matters, never to compare two products.",
-        "Climate change only: every other impact category is zero here, which is not a result for it.",
+        "Greenhouse gases only.",
         "The price is the largest uncertainty and is not quantified: prices of 2022 were high in many markets, and a dear product gets a high footprint whatever its process.",
         "The price is that at the US border, duty paid, while the factor is per USD of purchaser price: trade margins and transport inside the US are missing, which makes the result somewhat low.",
     ]
@@ -131,7 +135,8 @@ class _NoAliases(yaml.SafeDumper):
 
 def build(library: Path) -> str:
     book = load(library)
-    activities = [activity(book, product) for product in sorted(book["products"], key=lambda p: p["id"])]
+    categories = open_categories.load_factors(library)
+    activities = [open_categories.apply(activity(book, product), categories) for product in sorted(book["products"], key=lambda p: p["id"])]
     return HEADER + yaml.dump({"schema": "cheme-as-code/lci-open-background/v1", "activities": activities}, Dumper=_NoAliases, sort_keys=False, allow_unicode=True, width=1000)
 
 

@@ -7,6 +7,8 @@
 # (Kittipongvises 2017, CC BY 4.0); diesel follows with the lorry/diesel entry. Concrete: a C25/30 mix design on
 # the library's cement clinker (cement-clinker-1) with limestone as the aggregate proxy.
 # Platinum group metals are flagged HIGH IMPACT PER KG: a few grams can dominate a process's footprint.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: platinum
@@ -42,7 +44,7 @@ activities:
     geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
     notes: 'HIGH IMPACT PER KG (#1757): about 8000 times the figure of pig iron (1.5) per kg; small masses
       (catalyst gauze losses) can dominate a process''s footprint. Review before use. Climate change only:
-      every other impact category is zero.'
+      every other impact category is zero. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
   source: 'Platinum, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
     2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
     missing). Reference year is that of the paper''s production weights (2008).'
@@ -69,7 +71,7 @@ activities:
     geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
     notes: 'HIGH IMPACT PER KG (#1757): about 23000 times the figure of pig iron (1.5) per kg; the highest
       of the platinum group metals. Review before use. Climate change only: every other impact category
-      is zero.'
+      is zero. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
   source: 'Rhodium, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
     2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
     missing).'
@@ -96,7 +98,7 @@ activities:
     reference_year: 2008
     geography: Global production mix of 2008 (cobalt metal)
     notes: 'ASSUMED: the oxide is CoO (the catalyst compositions state CoO); the energy and emissions
-      of oxidation or calcination are not counted, so the figure is a lower bound. Climate change only.'
+      of oxidation or calcination are not counted, so the figure is a lower bound. Climate change only. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
   source: 'Cobalt oxide per kg: the cobalt metal figure of Nuss and Eckelman 2014 times the metal mass
     fraction of CoO; the oxidation step is not counted (ASSUMED). Screening, climate change only.'
 - id: molybdenum-trioxide
@@ -123,7 +125,7 @@ activities:
     geography: Global production mix of 2008 (molybdenum metal)
     notes: 'ASSUMED: roasting of the concentrate to MoO3 is the main route and is partly inside the metal
       figure; the further oxidation or calcination is not counted, so the figure is a lower bound. Climate
-      change only.'
+      change only. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
   source: 'Molybdenum trioxide per kg: the molybdenum metal figure of Nuss and Eckelman 2014 times the
     metal mass fraction of MoO3; the oxidation step is not counted (ASSUMED). Screening, climate change
     only.'
@@ -171,7 +173,7 @@ activities:
       in iron-steel-1
     notes: Alloying elements, slab reheating by hot charging, coating and cutting are not modelled; ASSUMED.
       The rolling data are from 2001; plants today are at the lower end. iron-steel-1 has input gaps of
-      its own (counted at that process).
+      its own (counted at that process). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Hot-rolled low-alloyed steel per kg: the library''s crude steel (iron-steel-1) times the scale
     loss, plus reheating fuel and rolling electricity from the European Commission''s reference document
     (midpoints of the stated ranges). Fuel and power are background inputs; screening.'
@@ -222,7 +224,7 @@ activities:
       because no open ferrochromium or nickel activity exists yet. Direction of the error is mixed: the
       iron is counted as primary crude steel, high for real stainless that is mostly melted from scrap;
       the refining consumables (oxygen, argon, lime), the burdens of the alloys other than CO2 and the extra
-      reheating of stainless slabs are not counted, low. Climate change only for the alloying metals.'
+      reheating of stainless slabs are not counted, low. Climate change only for the alloying metals. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Chromium steel 18/8 per kg: 0.74 kg of the library''s crude steel, the chromium and nickel
     figures of Nuss and Eckelman 2014 as one fossil CO2 flow, rolling fuel and power and an ASSUMED melting
     electricity. Stoichiometric screening estimate; climate change only for the alloying metals.'
@@ -247,6 +249,29 @@ activities:
     source: 'Combustion of the quarry diesel: 0.00088683 kg times 3.16433 kg CO2 per kg of mineral diesel
       (DESNZ 2026, as lci/open/lorry.yaml); CH4 and N2O of off-road engines are not counted (below 1 %
       of the CO2e)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 1.86589e-06
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00088683 kg of fuel (input diesel 0.00088683)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 1.77366e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00088683 kg of fuel (input diesel 0.00088683)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 2.89364e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00088683 kg of fuel (input diesel 0.00088683)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 7.09464e-09
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00088683 kg of fuel (input diesel 0.00088683)."
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of stone)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 4.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of stone)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 5.2e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of stone)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -265,10 +290,20 @@ activities:
       terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution
         in lci/open/NOTICE.md).
       url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2017
     geography: One quarry in Thailand (annual data of the paper); used as a global Tier-0 value
     notes: 'Left out for now: the explosives (0.2786 kg/t ANFO), washing (the
-      paper has none: the product is crushed, not washed) and the quarry''s land use: a lower bound.'
+      paper has none: the product is crushed, not washed) and the quarry''s land use: a lower bound. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: Crushed limestone per kg from one quarry's electricity and diesel use (Kittipongvises 2017);
     explosives and washing are not counted yet. Tier-0 screening.
 - id: bauxite
@@ -297,6 +332,29 @@ activities:
     amount: 0.0058856
     source: 'Combustion of the mining diesel: 0.00186 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
       as lci/open/lorry.yaml); CH4 and N2O of off-road engines are not counted (below 1 % of the CO2e)'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 3.91344e-06
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00186 kg of fuel (input diesel 0.00186)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 3.72e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00186 kg of fuel (input diesel 0.00186)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 6.06899e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00186 kg of fuel (input diesel 0.00186)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 1.488e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.00186 kg of fuel (input diesel 0.00186)."
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 4.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 5.2e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -316,13 +374,23 @@ activities:
       terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution
         in lci/open/NOTICE.md).
       url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2025
     geography: Global average of bauxite mining (paper, from the International Aluminium Institute); haul
       ASSUMED West Africa to north-west Europe
     notes: 'ASSUMED: the 8500 km sea haul, medium-voltage electricity, and that the per-tonne basis of the paper
       is bauxite as mined (the moisture is not stated). Left out: mine-to-port and port-to-plant legs,
       port handling, overburden and land use, the fuels other than diesel and electricity. Climate change
-      only for the sea leg and diesel; screening.'
+      only for the sea leg and diesel; screening. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Bauxite delivered to a European port per kg: global-average mining inputs (diesel and electricity,
     Lian et al. 2025) and an ASSUMED 8500 km haul on the DESNZ 2026 bulk carrier. Tier-0 screening, climate
     change only for the transport.'
@@ -367,7 +435,7 @@ activities:
     notes: 'The mix is ASSUMED, not a standard or a data set. Cement is taken as clinker plus limestone
       filler: ASSUMED clinker ratio 0.85; gypsum, admixtures, reinforcement, delivery and curing are not
       counted. Cement grinding and batching electricity are ASSUMED. Aggregates are limestone as a proxy.
-      cement-clinker-1 has input gaps of its own (clay, iron ore, hard coal).'
+      cement-clinker-1 has input gaps of its own (clay, iron ore, hard coal). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Concrete C25/30 per m3: the library''s cement clinker and limestone filler as cement (ASSUMED
     clinker ratio 0.85), crushed limestone as aggregate proxy, water, and ASSUMED grinding and mixing
     electricity, in an ASSUMED mix of 300 kg cement, 1850 kg aggregate and 180 kg water. Screening.'

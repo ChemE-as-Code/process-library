@@ -25,7 +25,7 @@ GWP = {CO2: 1.0, CH4: 29.8, N2O: 273.0}
 def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
     lib = tmp_path_factory.mktemp("lib")
     (lib / "lci/open/sources").mkdir(parents=True)
-    for name in (oe.FACTORS, oe.EXTRACT, oe.OUTPUT):
+    for name in (oe.FACTORS, oe.EXTRACT, oe.OUTPUT, oe.open_categories.FACTORS):
         shutil.copy(ROOT / name, lib / name)
     return lib
 
@@ -36,7 +36,7 @@ def _activities(lib: Path) -> dict[tuple[str, str], dict]:
 
 
 def _co2eq(activity: dict) -> float:
-    return sum(e["amount"] * GWP[e["flow"]["uuid"]] for e in activity["emissions"])
+    return sum(e["amount"] * GWP.get(e["flow"]["uuid"], 0.0) for e in activity["emissions"])
 
 
 def test_committed_output_is_current() -> None:
@@ -67,7 +67,8 @@ def test_locations_and_flows(library: Path) -> None:
             a = acts[(vid, code)]
             assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == 2024
             assert a["unit"] == "kilowatt hour" and a["emissions"] and a["data_quality"]["sources"]
-            assert {e["flow"]["uuid"] for e in a["emissions"]} <= {CO2, CH4, N2O}
+            # the climate flows stay first; water and particulates (#1813) have their own test, test_open_categories.py
+            assert a["emissions"][0]["flow"]["uuid"] == CO2 and a["resources"]
         mv, hv = acts[("electricity-mv", code)], acts[("electricity-hv", code)]
         assert _co2eq(hv) < _co2eq(mv)  # high voltage carries a third of the loss only
         assert _co2eq(acts[("electricity-lv", code)]) == pytest.approx(_co2eq(mv))  # the total loss, as medium voltage

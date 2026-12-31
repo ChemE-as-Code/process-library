@@ -9,7 +9,7 @@
 # mining plus an ASSUMED processing energy. Process CO2 is the stoichiometry of the reaction (IPCC 2006 Vol. 3 Ch. 3
 # could not be read in this session: the IPCC site refused automated access), as fossil CO2.
 #
-# Climate change only (screening, #1791): every other impact category is zero here, which is not a result for them.
+# Climate change (screening, #1791); of the other impact categories only those of #1813 are carried.
 # Fugitive losses of the product gas are counted (amendment 2026-12-14 of ADR 0060): R-32, R-125, SF6 and nitrous oxide
 # at an ASSUMED 0.5 % of production each, R-410A at 0.5 % of the blend at blending and filling (no IPCC default was
 # read, IPCC 2006 Vol. 3 Ch. 3 not re-read: the rate is an order of magnitude, stated in each row). Losses in use, at
@@ -17,6 +17,8 @@
 # counted. The flows are in the crosswalk and the AR6 method since that amendment. Hand-written
 # by a scratch generator, committed as the file to edit; every activity is exported by the open build whether or
 # not an Atlas process consumes it (ADR 0063).
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: difluoromethane-from-dichloromethane-hf
@@ -64,7 +66,7 @@ activities:
       of R-32 (a greenhouse gas, GWP100 771 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
       Vol. 3 Ch. 3 not re-read), which adds 0.005 x 771 = 3.855 kg CO2e per kg; the rate is an order of magnitude, not a
       measured plant figure. HFC-23 by-product emission does not arise: the route makes no HCFC-22 (the library has no
-      HCFC-22 activity).'
+      HCFC-22 activity). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'R-32 per kg by the liquid-phase fluorination of dichloromethane, per kg. Counted: dichloromethane and anhydrous
     HF at stoichiometry, electricity and heat ASSUMED. Fugitive loss of the product: ASSUMED 0.5 % to air. Not counted: the catalyst, excess HF and its recycle, by-products,
     the HCl co-product (no credit, no treatment), scrubbing and waste, packaging, infrastructure,
@@ -111,7 +113,7 @@ activities:
     geography: global; generic fluorocarbon plant, a screening estimate
     notes: 'Mass balance per kg R-125: tetrachloroethylene 1.38162 + HF 0.83344 = R-125 1 + HCl 1.21506. HCl uncredited, as
       for R-32. Fugitive loss of R-125 (GWP100 3740 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
-      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 3740 = 18.7 kg CO2e per kg; an order of magnitude, not a plant figure.'
+      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 3740 = 18.7 kg CO2e per kg; an order of magnitude, not a plant figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'R-125 per kg by the catalytic fluorination of tetrachloroethylene, per kg. Counted: tetrachloroethylene and anhydrous
     HF at stoichiometry, electricity and heat ASSUMED. Not counted: catalyst, excess HF and recycle, by-products (R-115, R-124),
     HCl co-product, scrubbing, packaging, infrastructure, transport.'
@@ -162,7 +164,7 @@ activities:
     notes: Production only. The use-phase warming of the ranking row (GWP100 about 2100 per kg of blend if released) is a
       leakage figure, not a product footprint; it needs a leakage rate and is not counted. Fugitive loss at the blending plant is counted at an ASSUMED 0.5 % of the blend
       (0.0025 kg R-32 and 0.0025 kg R-125 per kg, adding 1.9275 + 9.35 = 11.2775 kg CO2e per kg; the loss at the production of
-      the components comes on top through their activities).
+      the components comes on top through their activities). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'R-410A per kg: the library''s R-32 and R-125 estimates at 50:50 by mass plus ASSUMED blending electricity. Fugitive loss of the
     blend at the plant: ASSUMED 0.5 % to air. Not counted: packaging, cylinders, transport, infrastructure.'
 - id: sulfur-hexafluoride-from-sulfur-and-fluorine
@@ -211,7 +213,7 @@ activities:
       kg SF6) is vented or sold uncredited. Fugitive loss of SF6 (AR6 GWP100 24300) is counted at an ASSUMED 0.5 % of production (0.005 kg
       per kg; IPCC 2006 Vol. 3 Ch. 3 not re-read), which adds 0.005 x 24300 = 121.5 kg CO2e per kg and dominates this activity
       (the loss rate is an order of magnitude, so is the total). The ranking''s intensity of 25000 kg CO2e per kg is the use-phase
-      GWP, not the production footprint.'
+      GWP, not the production footprint. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'SF6 per kg by direct fluorination of sulfur with fluorine from HF electrolysis. Counted: sulfur, anhydrous HF and
     the electrolysis electricity (ASSUMED cell data). Fugitive loss of SF6: ASSUMED 0.5 % to air. Not counted: the loss of the lower fluorides, the cell''s
     carbon anodes and infrastructure, the hydrogen, packaging, transport.'
@@ -250,7 +252,7 @@ activities:
     geography: global; generic dry-ice plant, a screening estimate
     notes: The CO2 sublimates in use; that release (1 kg per kg) is a use-phase flow, not counted. The captured CO2 carries
       the burden of its capture and liquefaction (carbon-dioxide-liquid-capture-liquefaction), no credit is taken for the
-      capture.
+      capture. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Dry ice per kg: liquid CO2 with an ASSUMED loss and electricity. Not counted: insulated packaging, transport and
     the cold chain, infrastructure.'
 - id: nitrous-oxide-from-ammonium-nitrate-decomposition
@@ -297,7 +299,7 @@ activities:
     geography: global; generic plant, a screening estimate
     notes: 'Mass balance per kg N2O: ammonium nitrate 1.81862 = N2O 1 + water 0.81862. The N2O is the product (a strong greenhouse
       gas, GWP100 273 in AR6); its release in use is NOT counted; the process loss is counted at an ASSUMED 0.5 % of production
-      (0.005 kg per kg, adding 0.005 x 273 = 1.365 kg CO2e per kg; no IPCC default read, IPCC 2006 Vol. 3 Ch. 3 not re-read).'
+      (0.005 kg per kg, adding 0.005 x 273 = 1.365 kg CO2e per kg; no IPCC default read, IPCC 2006 Vol. 3 Ch. 3 not re-read). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Nitrous oxide per kg: ammonium nitrate decomposed at stoichiometry, energy ASSUMED. Process loss of the product to air: ASSUMED 0.5 %. Not counted: impurities (NO, N2) scrubbed, packaging, infrastructure, transport.'
 - id: sodium-hypochlorite-chlorine-caustic-soda
   name: sodium hypochlorite, counted as NaOCl without water, from chlorine and caustic soda (open Tier-0 estimate)
@@ -334,7 +336,7 @@ activities:
     notes: 'Mass balance per kg NaOCl: Cl2 0.95246 + NaOH 1.07462 = NaOCl 1 + NaCl 0.78507 + water 0.24201. The salt is a
       co-product left in the solution (no credit). Counted per kg of NaOCl, not of the 12-15 wt-% bleach solution (multiply
       by 0.12 to 0.15 per kg of bleach). The sodium hydroxide is chlor-alkali-1''s whole caustic, the chlorine its whole chlorine:
-      the co-product allocation of the plant (ADR 0056) applies.'
+      the co-product allocation of the plant (ADR 0056) applies. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Sodium hypochlorite per kg of NaOCl by absorbing chlorine in caustic soda. Counted: chlorine and caustic at stoichiometry,
     ASSUMED electricity. Not counted: decomposition losses on storage, dilution water, packaging, transport.'
 - id: sodium-bicarbonate-soda-ash-carbon-dioxide
@@ -377,7 +379,7 @@ activities:
     notes: Counted for the refined route (a soda-ash solution carbonated and crystallised), which LVIC-S Section 2 describes
       as the second route beside the crude Solvay intermediate; LVIC-S gives no energy figure for the refined route that could
       be read as a single number, so the energy is ASSUMED. The crude bicarbonate of the Solvay process (an intermediate of
-      soda ash) carries no separate burden here.
+      soda ash) carries no separate burden here. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Sodium bicarbonate per kg by carbonating a soda-ash solution. Counted: soda ash and CO2 at stoichiometry, electricity
     and drying heat ASSUMED. Not counted: the mother-liquor losses, anticaking additives, packaging, infrastructure, transport.'
 - id: sodium-silicate-solid-glass-furnace
@@ -409,6 +411,17 @@ activities:
     source: 'CO2 of the carbonate: 399.6 kg Na2CO3 x 44.009 / 105.989 = 165.9 kg per tonne of glass (the reaction CO2 inside
       the 540 kg per tonne that Table 7.55 gives for reaction and fuel together, the fuel part being counted by the heat input).
       Fossil (geogenic or process carbonate).'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 0.00016
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-7 (p. 20), water glass; 1 kg (1 kg of water glass)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-7 (p. 20), water glass; 1 kg (1 kg of water glass)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.3 Table 3-7 (p. 20), water glass; 1 kg (1 kg of water glass)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -422,11 +435,17 @@ activities:
       licence: own-work
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0
         (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.3 Glass production, Tables 3-1 to 3-5 and 3-7"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: Europe-based furnace data, used as the global screening estimate
     notes: 'Table 7.55 gives one plant with heat recovery; the energy range of LVIC-S is 4 to 5 GJ per tonne for the BAT furnaces
       (revolving hearth to tank). The ratio sand to soda ash fixes a SiO2:Na2O of about 3.4 by weight. Sodium silicate solution
-      (water glass liquor) is the solid dissolved: a consumer counts the solid fraction.'
+      (water glass liquor) is the solid dissolved: a consumer counts the solid fraction. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Solid water glass per kg from sand and soda ash melted in a tank furnace. Counted: sand, soda ash, furnace fuel
     (natural gas ASSUMED) and the carbonate CO2. Not counted: batch preparation electricity, cullet recycle, dissolution to
     liquor (autoclave steam), packaging, transport.'
@@ -461,7 +480,7 @@ activities:
     reference_year: 2026
     geography: global; generic digestion plant, a screening estimate
     notes: 'Counted as anhydrous NaAlO2 (the liquor is about 45 wt-%: multiply by 0.45). Mass balance per kg: hydroxide 0.95160
-      + NaOH 0.48795 = NaAlO2 1 + water 0.43955.'
+      + NaOH 0.48795 = NaAlO2 1 + water 0.43955. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Sodium aluminate per kg as anhydrous NaAlO2 from the library''s aluminium hydroxide and caustic soda at stoichiometry,
     heat and electricity ASSUMED. Not counted: filtration residue, packaging, transport.'
 - id: polyaluminium-chloride-aluminium-hydroxide-hydrochloric-acid
@@ -497,7 +516,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: 'Counted as the solid Al2(OH)3Cl3 of 50 % basicity (ASSUMED; commercial PAC is a 10 to 18 wt-% Al2O3 solution of
-      basicity 40 to 85 %: multiply by the solids fraction). Silicates, sulfate and the iron impurity are not counted.'
+      basicity 40 to 85 %: multiply by the solids fraction). Silicates, sulfate and the iron impurity are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Polyaluminium chloride per kg (solid basis) from aluminium hydroxide and hydrochloric acid at stoichiometry, heat
     and electricity ASSUMED. Not counted: dilution water, packaging, transport.'
 - id: hydrofluoric-acid-40-from-anhydrous-hf
@@ -527,7 +546,7 @@ activities:
     reference_year: 2026
     geography: global; generic dilution, a screening estimate
     notes: Per kg of solution at 40 wt-% HF (ASSUMED grade). HF losses and the fluorosilicic acid of wet-process routes are
-      not counted.
+      not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Hydrofluoric acid solution per kg: anhydrous HF diluted with water. Not counted: absorber losses, packaging in
     plastic drums, transport.'
 - id: magnesium-oxide-magnesite-calcination
@@ -579,7 +598,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: Magnesite with no other carbonates; the 6 to 12 GJ range spans caustic-calcined to dead-burned magnesia (the higher
       values are for sintering). Caustic-calcined magnesia needs less (about 3.5 GJ per tonne in other sources, not used).
-      Impurity carbonates (dolomite) would add CO2.
+      Impurity carbonates (dolomite) would add CO2. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Magnesia per kg by calcining magnesite. Counted: magnesite (as crushed rock, ASSUMED), fired heat at the BREF''s
     mid-point, the carbonate CO2 and ASSUMED electricity. Not counted: heavy-media separation, flotation, oxygen, packaging,
     transport.'
@@ -614,7 +633,7 @@ activities:
     reference_year: 2026
     geography: global; generic hydration, a screening estimate
     notes: Many commercial Mg(OH)2 grades are precipitated from seawater or brine with lime or caustic soda instead; this
-      is the magnesia route only (an upper bound by the calcination).
+      is the magnesia route only (an upper bound by the calcination). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Magnesium hydroxide per kg by hydrating the library''s magnesia. Not counted: brine routes, dispersants, packaging,
     transport.'
 - id: magnesium-chloride-magnesia-hydrochloric-acid
@@ -648,7 +667,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: Counted as anhydrous MgCl2. The world supply is mostly from brines and seawater (Dead Sea, Great Salt Lake), where
-      the burden is evaporation by the sun and the by-product status; this magnesia route is an upper bound.
+      the burden is evaporation by the sun and the by-product status; this magnesia route is an upper bound. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Magnesium chloride per kg (anhydrous basis) from magnesia and hydrochloric acid at stoichiometry, heat and electricity
     ASSUMED. Not counted: brine routes, packaging, transport.'
 - id: magnesium-sulfate-magnesia-sulfuric-acid
@@ -682,7 +701,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: 'Counted as anhydrous MgSO4 (the heptahydrate is 49 wt-% MgSO4: multiply by 0.49). Kieserite is mined in part;
-      this is the magnesia route.'
+      this is the magnesia route. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Magnesium sulfate per kg (anhydrous) from magnesia and sulfuric acid at stoichiometry, heat and electricity ASSUMED.
     Not counted: kieserite mining, packaging, transport.'
 - id: zinc-oxide-zinc-metal-indirect-process
@@ -702,6 +721,18 @@ activities:
   - use: electricity
     amount: 0.247
     source: Electricity 247 kWh per tonne of ZnO for the same row (LVIC-S Table 7.95).
+  # >>> scripts/open_categories.py
+  emissions:
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 6.31019e-06
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.00809 GJ of fuel (input natural-gas-m3 0.224 x 36.116 MJ net)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 5.42029e-06
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.00809 GJ of fuel (input natural-gas-m3 0.224 x 36.116 MJ net)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 0.000598659
+    source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.00809 GJ of fuel (input natural-gas-m3 0.224 x 36.116 MJ net)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -718,12 +749,18 @@ activities:
       terms: Open access under CC BY 4.0; credit the authors (lci/open/NOTICE.md). Used through the existing open activity
         of the element, not copied again.
       url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: Europe (BREF), used as the global screening estimate
     notes: 'The BREF''s other indirect routes (electro-thermal, muffle, rectification, wet chemical) use 120 to 920 kWh and
       54 to 355 Nm3 per tonne; the retort row is one representative choice. The natural gas is counted by its supply chain
       and the combustion of the library''s gas entry (an m3 of gas, no heat conversion): the heat of oxidation of the zinc
-      vapour is not credited. The zinc oxide of the direct routes (from ore or secondary zinc) is not covered.'
+      vapour is not credited. The zinc oxide of the direct routes (from ore or secondary zinc) is not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the source); the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Zinc oxide per kg by burning zinc vapour. Counted: the library''s zinc metal and the gas and electricity of the
     retort row of LVIC-S Table 7.95. Not counted: packaging, abatement, infrastructure, transport.'
 - id: zinc-sulfate-zinc-metal-sulfuric-acid
@@ -757,7 +794,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: global; generic plant, a screening estimate
-    notes: Counted as anhydrous ZnSO4 (the monohydrate is 90 wt-%, the heptahydrate 56 wt-%). The hydrogen is vented uncredited.
+    notes: Counted as anhydrous ZnSO4 (the monohydrate is 90 wt-%, the heptahydrate 56 wt-%). The hydrogen is vented uncredited. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Zinc sulfate per kg (anhydrous) from zinc metal and sulfuric acid at stoichiometry, heat and electricity ASSUMED.
     Not counted: purification, packaging, transport.'
 - id: copper-sulfate-copper-sulfuric-acid-oxidation
@@ -791,7 +828,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: global; generic plant, a screening estimate
-    notes: Counted as anhydrous CuSO4 (the pentahydrate is 64 wt-% CuSO4).
+    notes: Counted as anhydrous CuSO4 (the pentahydrate is 64 wt-% CuSO4). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Copper sulfate per kg (anhydrous) by oxidative dissolution of copper in sulfuric acid, heat and electricity ASSUMED.
     Not counted: purification, packaging, transport.'
 - id: lead-oxide-lead-metal-oxidation
@@ -831,7 +868,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: The BREF states the CO2 of the gas as 38 to 126 kg per tonne of lead, consistent with the fired heat counted here.
       Electric furnaces (390 to 420 kWh per tonne of lead, no CO2) are the alternative. Lead has the burden of the library's
-      lead metal (Nuss and Eckelman, global mix incl. secondary).
+      lead metal (Nuss and Eckelman, global mix incl. secondary). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Lead oxide per kg by oxidising lead metal in a Barton pot or ball mill. Counted: lead metal, and the gas and electricity
     of LVIC-S Table 7.43 at their mid-points. Not counted: dust abatement, packaging, transport.'
 - id: ferrous-sulfate-heptahydrate-copperas-processing
@@ -864,7 +901,7 @@ activities:
     notes: 'Copperas is the by-product of the sulfate route to titanium dioxide: under the cut-off model it is burden-free
       and carries only the energy of its own crystallisation and extraction. The burden of the titanium dioxide plant is not
       charged to it (an economic or mass allocation would charge it; LVIC-S states the energy of the TiO2 route includes it).
-      A lower bound.'
+      A lower bound. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Ferrous sulfate heptahydrate per kg: only the crystallisation and centrifugation energy of LVIC-S Table 7.18. Not
     counted: the sulfate-route plant (cut-off), packaging, transport.'
 - id: iron-oxide-pigment-red-from-copperas
@@ -899,7 +936,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: The BREF's 28 GJ per tonne covers dehydration of the heptahydrate, calcination, milling and finishing of the Fe2O3
       pigment from copperas. Synthetic pigment from scrap iron (Penniman-Zoph, Laux) and natural pigments are other routes,
-      not covered. The SO2 and SO3 are an air emission of the climate-neutral kind (not counted).
+      not covered. The SO2 and SO3 are an air emission of the climate-neutral kind (not counted). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Red iron oxide per kg by calcining copperas. Counted: copperas (the open estimate) and the BREF''s total energy
     as natural gas (ASSUMED). Not counted: electricity beyond the BREF total, SOx abatement, packaging, transport.'
 - id: lithium-carbonate-by-its-lithium
@@ -933,7 +970,7 @@ activities:
     notes: 'The paper models lithium from carbonate: its per-kg-lithium figure is a lithium carbonate equivalent, so counting
       it per kg of contained lithium is consistent for lithium carbonate and a lower bound for lithium hydroxide (the further
       conversion is not counted). 2008 production was brine dominated; the mix has since shifted to spodumene (higher burden
-      per tonne).'
+      per tonne). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'lithium carbonate per kg at the lithium content times the library''s lithium figure. Not counted: conversion steps
     beyond the paper''s boundary, packaging, transport.'
 - id: lithium-hydroxide-by-its-lithium
@@ -968,7 +1005,7 @@ activities:
     notes: 'The paper models lithium from carbonate: its per-kg-lithium figure is a lithium carbonate equivalent, so counting
       it per kg of contained lithium is consistent for lithium carbonate and a lower bound for lithium hydroxide (the further
       conversion is not counted). 2008 production was brine dominated; the mix has since shifted to spodumene (higher burden
-      per tonne).'
+      per tonne). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'lithium hydroxide, anhydrous basis per kg at the lithium content times the library''s lithium figure. Not counted:
     conversion steps beyond the paper''s boundary, packaging, transport.'
 - id: uan-solution-30-urea-ammonium-nitrate-mixing
@@ -1019,7 +1056,7 @@ activities:
     reference_year: 2026
     geography: Europe (BREF), used as the global screening estimate
     notes: The 30 wt-% solution is the BREF's reference grade (UAN solutions run 28 to 32 % N). The corrosion inhibitor, the
-      HNO3 for pH, storage losses and transport are not counted.
+      HNO3 for pH, storage losses and transport are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'UAN-30 per kg of solution, by the BREF''s raw material and utility table: the Atlas urea and ammonium nitrate plus
     water, ammonia and ASSUMED split of the mixing energy.'
 - id: monoammonium-phosphate-ammonia-phosphoric-acid
@@ -1061,7 +1098,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: 'Mass balance per kg MAP: H3PO4 0.85194 + NH3 0.14806 = 1.00000 (the reaction is complete; the water of the acid
       is evaporated). Typical MAP is 11-52-0 (11 % N, 52 % P2O5); the pure salt is 12.2-61.7-0. The impurities of the wet-process
-      acid stay in the product.'
+      acid stay in the product. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'MAP per kg from the library''s merchant-grade phosphoric acid and ammonia at stoichiometry, plus the BREF''s NPK
     granulation and drying energy. Not counted: the acid''s water evaporated beyond the dryer figure, recycle, scrubber effluent,
     packaging, transport.'
@@ -1111,7 +1148,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: 'Granulated SSP: the BREF also lists steam 55 kg per tonne, counted as latent heat of the steam. The reaction and
       curing release the fluorine as HF/SiF4 (scrubbed); the carbonates of the rock consume extra acid (not counted: the product
-      stays near 16 % P2O5).'
+      stays near 16 % P2O5). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'SSP per kg from phosphate rock and sulfuric acid at fluorapatite stoichiometry, plus the BREF''s power, steam and
     fuel of granulated SSP. Not counted: the gypsum (it stays in the product), scrubbing effluent, packaging, transport.'
 - id: triple-superphosphate-rock-phosphoric-acid
@@ -1156,7 +1193,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: 'Table 10.3 gives 2.0 GJ per tonne for directly granulated TSP (0.3 powder, 1.0 granulation, 0.7 evaporation, infoMil
       2001); the Table 10.4 utilities used here sum to about 0.67 GJ of fuel, 0.12 GJ of steam and 36 kWh (0.13 GJ) of electricity
-      per tonne, about 0.9 GJ: below the 2.0 GJ of the other source. No loss of the acid''s P2O5 is counted.'
+      per tonne, about 0.9 GJ: below the 2.0 GJ of the other source. No loss of the acid''s P2O5 is counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'TSP per kg from phosphate rock and phosphoric acid at fluorapatite stoichiometry, plus the BREF''s power, steam
     and fuel for direct granulation. Not counted: scrubber effluent, packaging, transport.'
 - id: ammonium-sulfate-nitrate-double-salt-blend
@@ -1201,7 +1238,7 @@ activities:
     geography: global; blend of Atlas plants, a screening estimate
     notes: 'Nitrogen check: 0.288 kg N per kg (26 wt-% is the commercial grade; the pure double salt is 26.4 %). The salt
       is made industrially by co-crystallisation or granulation of the two solutions (the BREF treats ASN with the NPK plants),
-      here by mass.'
+      here by mass. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'ASN per kg by mass of the Atlas ammonium sulfate and ammonium nitrate plus ASSUMED granulation energy. Not counted:
     conditioning agents, packaging, transport.'
 - id: urea-ammonium-phosphate-urea-diammonium-phosphate-blend
@@ -1237,7 +1274,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: global; blend of Atlas plants, a screening estimate
-    notes: The UAP grade and ratio are ASSUMED (the ranking's row has no grade); the burden scales with the urea share.
+    notes: The UAP grade and ratio are ASSUMED (the ranking's row has no grade); the burden scales with the urea share. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'UAP per kg by mass of urea and DAP, plus ASSUMED granulation energy. Not counted: conditioning, packaging, transport.'
 - id: urea-ammonium-sulfate-urea-ammonium-sulfate-blend
   name: urea ammonium sulfate (UAS, about 38 % N, 7 % S), by mass of urea and ammonium sulfate (open Tier-0 estimate)
@@ -1273,7 +1310,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: global; blend of Atlas plants, a screening estimate
-    notes: The grade and ratio are ASSUMED; the burden scales with the urea share.
+    notes: The grade and ratio are ASSUMED; the burden scales with the urea share. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'UAS per kg by mass of urea and ammonium sulfate, plus ASSUMED granulation energy. Not counted: conditioning, packaging,
     transport.'
 - id: controlled-release-urea-sulfur-coated
@@ -1311,7 +1348,7 @@ activities:
     geography: global; generic coating plant, a screening estimate
     notes: Polymer-coated urea (PCU) is not covered; a thin polymer coat of 2 to 5 wt-% would carry a polyolefin or polyurethane
       burden. The sulfur is a fertiliser nutrient too, but the cut-off model charges the product all burden of the library's
-      sulfur.
+      sulfur. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'SCU per kg: urea prills with an ASSUMED 13 wt-% sulfur coating plus ASSUMED coating energy. Not counted: sealant
     wax, conditioner, packaging, transport.'
 - id: ammonium-polyphosphate-solution-10-34-0
@@ -1345,7 +1382,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: Grade 10-34-0 (the common liquid APP). The balance of the solution is the acid's water and the impurities. The
-      superphosphoric acid step is simplified to an ASSUMED steam figure.
+      superphosphoric acid step is simplified to an ASSUMED steam figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ammonium polyphosphate solution per kg at 10-34-0 from the library''s phosphoric acid and ammonia, ASSUMED energy.
     Not counted: sequestrants, packaging, transport.'
 - id: potassium-nitrate-potassium-chloride-nitric-acid
@@ -1386,7 +1423,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: 'Mass balance per kg KNO3: KCl 0.73735 + HNO3 0.62325 = KNO3 1 + HCl 0.36061. The HCl is not credited (ASSUMED
-      sold or converted; if neutralised it is a waste). The sodium nitrate route (NaNO3 + KCl) is not covered.'
+      sold or converted; if neutralised it is a waste). The sodium nitrate route (NaNO3 + KCl) is not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Potassium nitrate per kg from potash and nitric acid at stoichiometry, ASSUMED energy. Not counted: the HCl co-product,
     the extractant, packaging, transport.'
 - id: calcium-nitrate-limestone-nitric-acid
@@ -1431,7 +1468,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: Counted as anhydrous Ca(NO3)2 (fertiliser grade is the tetrahydrate or the 5Ca(NO3)2.NH4NO3.10H2O double salt,
-      15.5 % N). The route as the by-product of nitrophosphate plants (CNTH, LVIC-AAF Section 7) is not covered.
+      15.5 % N). The route as the by-product of nitrophosphate plants (CNTH, LVIC-AAF Section 7) is not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Calcium nitrate per kg (anhydrous) from limestone and nitric acid, ASSUMED energy. Not counted: packaging, transport.'
 - id: ammonium-bicarbonate-ammonia-carbon-dioxide
   name: ammonium bicarbonate from ammonia, carbon dioxide and water (open Tier-0 estimate)
@@ -1460,7 +1497,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: Counted as the pure salt; carbamate impurities are not counted. The CO2 is bound, not emitted, in the product (it
-      returns in use).
+      returns in use). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ammonium bicarbonate per kg from ammonia and CO2 at stoichiometry, ASSUMED electricity. Not counted: packaging,
     transport.'
 - id: potassium-sulfate-mannheim-process
@@ -1501,7 +1538,7 @@ activities:
     reference_year: 2026
     geography: global; generic Mannheim plant, a screening estimate
     notes: 'Mass balance per kg K2SO4: KCl 0.85563 + H2SO4 0.56282 = K2SO4 1 + HCl 0.41845. The HCl is a co-product, uncredited.
-      Natural-sulfate routes (schoenite, Great Salt Lake) are not covered.'
+      Natural-sulfate routes (schoenite, Great Salt Lake) are not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Potassium sulfate per kg from potash and sulfuric acid at stoichiometry, ASSUMED furnace heat. Not counted: the
     HCl co-product, packaging, transport.'
 - id: potassium-magnesium-sulfate-langbeinite-mining
@@ -1534,7 +1571,7 @@ activities:
     reference_year: 2026
     geography: United States (the main producer), screening estimate
     notes: Langbeinite is mined in New Mexico only (USGS potash chapter, context, no figure used). The proxy mining burden
-      is the potash ore's, not langbeinite's.
+      is the potash ore's, not langbeinite's. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Langbeinite per kg from a proxy underground mine plus ASSUMED processing. Not counted: tailings, packaging, transport.'
 - id: calcium-carbide-electric-arc-furnace
   name: calcium carbide, commercial grade, from lime and coke in an electric arc furnace (open Tier-0 estimate)
@@ -1590,7 +1627,7 @@ activities:
     notes: 'Commercial carbide assumed 80 wt-% CaC2 (the lime figure implies about 82 %); the rest is lime, silicates and
       carbon. Open furnaces vent the CO burning at the top; closed furnaces use it as fuel: counted as burnt to CO2 either
       way (no credit for its heat). The calcium carbide of the ranking at 3.5 kg CO2e per kg is driven by the electricity:
-      it is the grid''s in the study country.'
+      it is the grid''s in the study country. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Calcium carbide per kg by the electric arc furnace route. Counted: lime, coke, electrodes, electricity at the BREF''s
     mid-point and the process CO2 by carbon balance. Not counted: furnace gas dust, slag, packaging, transport.'
 - id: dicyandiamide-calcium-carbide-cyanamide
@@ -1631,7 +1668,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: The nitrolime route is the classical DCD route (the cyanamide process); modern plants may use other routes. CO2
-      for the hydrolysis step is taken as bound to CaCO3 (not counted). Calcium carbonate and carbon sludges are not credited.
+      for the hydrolysis step is taken as bound to CaCO3 (not counted). Calcium carbonate and carbon sludges are not credited. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'DCD per kg from the open carbide estimate and nitrogen by stoichiometry, ASSUMED energy. Not counted: sludge disposal,
     packaging, transport.'
 - id: potassium-carbonate-potassium-hydroxide-carbon-dioxide
@@ -1666,7 +1703,7 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: The routes from potassium chloride by the Engel-Precht or ion-exchange process are not covered; the KOH is the
-      library's membrane-cell estimate, itself a lower bound (see its notes).
+      library's membrane-cell estimate, itself a lower bound (see its notes). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Potassium carbonate per kg from the library''s potassium hydroxide and CO2 at stoichiometry, ASSUMED energy. Not
     counted: packaging, transport.'
 - id: titanium-tetrachloride-chlorination-of-titanium-slag
@@ -1728,7 +1765,7 @@ activities:
     geography: global; generic chlorinator, a screening estimate
     notes: LVIC-S Table 3.16 gives 17 to 29 GJ per tonne of TiO2 for the whole chloride process, of which the chlorination
       is a part; it is not itemised, so no figure of that table is used here. The ranking's row (4 kg CO2e per kg) is TiCl4
-      at the plant gate; its chlorine is the dominant burden. Impurity chlorides (FeCl3 etc.) from the feedstock are not counted.
+      at the plant gate; its chlorine is the dominant burden. Impurity chlorides (FeCl3 etc.) from the feedstock are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'TiCl4 per kg from the open slag, the Atlas chlorine and petroleum coke at stoichiometry, ASSUMED energy, process
     CO2. Not counted: iron chloride waste, the chlorine''s recycle, packaging, transport.'
 - id: graphite-synthetic-acheson-graphitisation
@@ -1757,7 +1794,7 @@ activities:
     geography: global; generic graphitising plant, a screening estimate
     notes: 'Electrodes and synthetic graphite powders for batteries use needle coke and longer cycles (a higher energy: tens
       of kWh per kg in other sources, not read). The ranking''s 8 kg CO2e per kg is the order of magnitude of a grid-powered
-      graphitisation; here the grid is the site''s.'
+      graphitisation; here the grid is the site''s. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Synthetic graphite per kg: baked carbon at the library''s estimate plus ASSUMED graphitisation electricity. Not
     counted: the pack material, the pitch impregnation cycles, packaging, transport.'
 - id: silica-precipitated-water-glass-sulfuric-acid
@@ -1797,7 +1834,7 @@ activities:
     geography: Europe (BREF), used as the global screening estimate
     notes: 'Fumed (pyrogenic) silica from silanes (LVIC-S Tables 5.5, 5.6: silane 2500-2900 kg and 15-18 GJ per tonne) is
       not covered: the ranking''s row is a mix of both, precipitated silica being the larger. Water of 40 m3 per tonne (washing)
-      and the sodium sulfate effluent are not counted.'
+      and the sodium sulfate effluent are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Precipitated silica per kg by neutralising water glass with sulfuric acid, filtering and drying. Counted: BREF
     raw materials and energy (as the open estimates). Not counted: washing water, effluent, packaging, transport.'
 - id: sodium-tripolyphosphate-phosphoric-acid-caustic-soda
@@ -1842,7 +1879,7 @@ activities:
     reference_year: 2026
     geography: Europe (BREF), used as the global screening estimate
     notes: Mid-point of each BREF range; the stoichiometric P2O5 is 0.5788 kg per kg and NaOH 0.5437 kg (the BREF's higher
-      figures include losses). The soda-ash route releases up to 335 kg CO2 per tonne (not used).
+      figures include losses). The soda-ash route releases up to 335 kg CO2 per tonne (not used). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'STPP per kg from the library''s phosphoric acid and caustic soda, with the BREF''s electricity and heat at mid-points.
     Not counted: acid purification, effluent, packaging, transport.'
 - id: sodium-percarbonate-soda-ash-hydrogen-peroxide
@@ -1887,7 +1924,7 @@ activities:
     reference_year: 2026
     geography: Europe (BREF), used as the global screening estimate
     notes: 'The stoichiometric figures are soda ash 0.675 and H2O2 (100 %) 0.325 per kg: the BREF''s ranges are above them
-      (losses and the crystallisation route''s mother-liquor recycle).'
+      (losses and the crystallisation route''s mother-liquor recycle). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Sodium percarbonate per kg from the BREF''s raw material mid-points, ASSUMED energy. Not counted: stabilisers,
     coating, packaging, transport.'
 - id: borax-pentahydrate-by-its-boron
@@ -1917,7 +1954,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: Global production mix of 2008 (the paper's year); mined borates
-    notes: Same basis as boric-acid-by-its-boron. The boron entry's linking is by the open build only.
+    notes: Same basis as boric-acid-by-its-boron. The boron entry's linking is by the open build only. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Borax pentahydrate per kg at the boron content times the library''s boron figure. Not counted: refining beyond
     the paper''s boundary, packaging, transport.'
 - id: sodium-perborate-tetrahydrate-borax-hydrogen-peroxide
@@ -1960,7 +1997,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: Europe (BREF), used as the global screening estimate
-    notes: Perborate has largely been replaced by percarbonate; the figures are the BREF's 2004 data.
+    notes: Perborate has largely been replaced by percarbonate; the figures are the BREF's 2004 data. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Sodium perborate tetrahydrate per kg from the BREF''s raw material mid-points, ASSUMED energy. Not counted: stabilisers,
     packaging, transport.'
 - id: ammonium-persulfate-electrolysis-of-ammonium-sulfate
@@ -1994,7 +2031,7 @@ activities:
     geography: global; generic electrolytic plant, a screening estimate
     notes: 'The sulfuric acid is recycled in the cell (the make-up is the stoichiometric hydrogen sulfate); the hydrogen (0.0088
       kg per kg) is vented. The persulfate is crystallised from the anolyte: the cooling and drying are not counted. Ammonium
-      persulfate is the starting point of sodium and potassium persulfates (not covered).'
+      persulfate is the starting point of sodium and potassium persulfates (not covered). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Ammonium persulfate per kg: ammonium sulfate and acid at stoichiometry plus Faraday electricity at ASSUMED cell
     data. Not counted: crystallisation cooling, platinum losses, packaging, transport.'
 - id: phosphorus-pentasulfide-phosphorus-sulfur
@@ -2023,7 +2060,7 @@ activities:
         (ADR 0052).
     reference_year: 2026
     geography: global; generic plant, a screening estimate
-    notes: The reaction is strongly exothermic; no heat is counted. Sulfur emissions to air are not climate relevant.
+    notes: The reaction is strongly exothermic; no heat is counted. Sulfur emissions to air are not climate relevant. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Phosphorus pentasulfide per kg from white phosphorus and sulfur at stoichiometry, ASSUMED electricity. Not counted:
     packaging under nitrogen, transport.'
 - id: sulfamic-acid-urea-oleum
@@ -2073,7 +2110,7 @@ activities:
     geography: global; generic plant, a screening estimate
     notes: The oleum quantity is the stoichiometric SO3 + H2SO4 of the two-step route, taken against the oleum entry by mass;
       the library's oleum is 32 wt-% SO3 so the free SO3 is short and the upper bound is taken. Sulfamic acid is 1 kg per
-      0.5 kg urea.
+      0.5 kg urea. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Sulfamic acid per kg from urea and oleum at stoichiometry, ASSUMED energy. Not counted: packaging, transport.'
 - id: soda-ash-natural-trona-calcination
   name: soda ash from natural trona by calcination and recrystallisation (open Tier-0 estimate)
@@ -2118,7 +2155,7 @@ activities:
     geography: United States (Green River Basin, the main source), used as the global screening estimate
     notes: Table 2.1 of LVIC-S gives the energy of the whole mineral soda-ash chain at 6.1 to 7.7 GJ per tonne (the EU Solvay
       figure is 9.7 to 13.6). Ore grade and recovery are ASSUMED. The dense/light distinction and the soda ash of the Solvay
-      plant (soda-ash-1) are separate.
+      plant (soda-ash-1) are separate. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Natural soda ash per kg by mining trona and calcining. Counted: an ASSUMED ore proxy, the BREF''s energy, and the
     calcination CO2. Not counted: mine electricity beyond the BREF''s figure, tailings, packaging, transport.'
 - id: calcium-carbonate-ground-limestone-filler
@@ -2150,7 +2187,7 @@ activities:
     reference_year: 2026
     geography: global; generic quarry and mill, a screening estimate
     notes: Coarse (agricultural) and fine (paper coating) grades differ in grinding energy; one mid grade. Dispersants and
-      slurry water are not counted.
+      slurry water are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ground calcium carbonate per kg: the library''s crushed limestone plus ASSUMED milling electricity. Not counted:
     dispersants, packaging, transport.'
 - id: agricultural-lime-ground-limestone
@@ -2182,7 +2219,7 @@ activities:
     reference_year: 2026
     geography: global; generic quarry, a screening estimate
     notes: 'Cradle to gate: the CO2 released when the limestone dissolves in the soil is a field emission (IPCC 2006 Vol.
-      4, 0.12 t C per t of limestone, a use-phase figure, not re-read here) and is NOT counted.'
+      4, 0.12 t C per t of limestone, a use-phase figure, not re-read here) and is NOT counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Agricultural lime per kg: the library''s crushed limestone plus ASSUMED milling electricity. Not counted: the field
     emission, spreading, packaging, transport.'
 - id: calcium-sulfate-anhydrite-quarried
@@ -2214,7 +2251,7 @@ activities:
     reference_year: 2026
     geography: global; generic quarry, a screening estimate
     notes: Natural anhydrite; synthetic anhydrite from HF or titanium dioxide manufacture and the gypsum by-products are burden-free
-      by-products and are not covered.
+      by-products and are not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Natural anhydrite per kg: the library''s crushed limestone as the quarry proxy plus ASSUMED milling electricity.
     Not counted: packaging, transport.'
 - id: barite-mined-ground
@@ -2245,7 +2282,7 @@ activities:
       url: https://pubs.usgs.gov/publication/mcs2025
     reference_year: 2026
     geography: global; generic mine and mill, a screening estimate
-    notes: An ASSUMED 1.8 kg of run-of-mine ore per kg of product (about 55 % recovery).
+    notes: An ASSUMED 1.8 kg of run-of-mine ore per kg of product (about 55 % recovery). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Barite per kg: the library''s crushed limestone as the ore proxy plus ASSUMED beneficiation electricity. Not counted:
     tailings, packaging, transport.'
 - id: talc-mined-milled
@@ -2280,7 +2317,7 @@ activities:
       url: https://pubs.usgs.gov/publication/mcs2025
     reference_year: 2026
     geography: global; generic mine and mill, a screening estimate
-    notes: ASSUMED 1.3 kg of ore per kg of product.
+    notes: ASSUMED 1.3 kg of ore per kg of product. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Talc per kg: the library''s crushed limestone as the ore proxy plus ASSUMED milling and drying. Not counted: tailings,
     packaging, transport.'
 - id: diatomite-mined-calcined
@@ -2315,7 +2352,7 @@ activities:
       url: https://pubs.usgs.gov/publication/mcs2025
     reference_year: 2026
     geography: global; generic mine and plant, a screening estimate
-    notes: 'Natural and calcined grades differ: the calcined filter-aid grade is taken (an upper bound for the natural grade).'
+    notes: 'Natural and calcined grades differ: the calcined filter-aid grade is taken (an upper bound for the natural grade). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Diatomite per kg: the library''s crushed limestone as the ore proxy (ASSUMED 1.5 kg of ore per kg) plus ASSUMED
     drying and calcination. Not counted: tailings, packaging, transport.'
 - id: kaolin-mined-processed
@@ -2351,7 +2388,7 @@ activities:
     reference_year: 2026
     geography: global; generic mine and plant, a screening estimate
     notes: An ASSUMED 4 kg of ore per kg of product (an ore of 25 % kaolin); the grade of a paper-coating kaolin is high.
-      Bleach chemicals are not counted.
+      Bleach chemicals are not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Kaolin per kg: the library''s crushed limestone as the ore proxy plus ASSUMED wet processing and drying. Not counted:
     bleach, tailings, packaging, transport.'
 - id: bentonite-mined-dried-milled
@@ -2386,7 +2423,7 @@ activities:
       url: https://pubs.usgs.gov/publication/mcs2025
     reference_year: 2026
     geography: global; generic mine and plant, a screening estimate
-    notes: Sodium-activated bentonite (with soda ash) is not distinguished.
+    notes: Sodium-activated bentonite (with soda ash) is not distinguished. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Bentonite per kg: the library''s crushed limestone as the ore proxy (ASSUMED 1.2 kg of ore per kg) plus ASSUMED
     drying and milling. Not counted: soda ash activation, packaging, transport.'
 - id: graphite-natural-flake-mined-floated
@@ -2418,6 +2455,6 @@ activities:
     reference_year: 2026
     geography: global; generic mine and plant, a screening estimate
     notes: An ASSUMED 12 kg of ore per kg of concentrate (a 10 % ore, 85 % recovery). The battery grade (spheronising, purification
-      with acid or HF) is not covered.
+      with acid or HF) is not covered. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Natural graphite per kg: the library''s crushed limestone as the ore proxy plus ASSUMED beneficiation electricity.
     Not counted: purification, tailings, packaging, transport.'

@@ -6,7 +6,7 @@ EIA values per country; ``natural-gas-eurostat-2024.csv``: Eurostat import origi
 ``natural-gas-supply`` per location to ``lci/open/natural-gas-country.yaml`` (the GLO version stays in
 ``fuels-waste.yaml`` as the fallback of every site without a country version).
 
-Model (climate change only: fossil CO2 and fossil CH4 of the supply chain up to the high-pressure
+Model (climate change: fossil CO2 and fossil CH4 of the supply chain up to the high-pressure
 grid, 2024): per producing country o, the Climate TRACE emissions of oil and gas production and of
 oil and gas transport (pipelines and, as far as Climate TRACE counts it, liquefaction) are split
 between oil and gas by energy (EIA production, or throughput for transport) and divided by the dry gas
@@ -35,6 +35,10 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import open_categories  # noqa: E402
+
 FACTORS = Path("lci/open/sources/natural-gas-factors.yaml")
 EXTRACT = Path("lci/open/sources/natural-gas-2024-extract.csv")
 EUROSTAT = Path("lci/open/sources/natural-gas-eurostat-2024.csv")
@@ -60,7 +64,8 @@ HEADER = """\
 # open data only (Climate TRACE CC BY 4.0 oil and gas emissions per country, US EIA public domain
 # production, trade and consumption, Eurostat CC BY 4.0 import origins).
 #
-# Model, climate change only: kg fossil CO2 and kg fossil CH4 per m3 of gas delivered to the
+# The gas itself as an energy resource: scripts/open_categories.py (#1813).
+# Model of climate change: kg fossil CO2 and kg fossil CH4 per m3 of gas delivered to the
 # high-pressure grid. Per producer the Climate TRACE production and transport emissions are split
 # between oil and gas by energy (ASSUMED allocation: Climate TRACE does not split them) and divided
 # by the dry gas volume; a consumer takes its own production and its imports by origin. The origin
@@ -235,7 +240,7 @@ def activity(code: str, res: dict, f: dict, year: int) -> dict:
             "reference_year": year,
             "geography": geography,
             "notes": (
-                f"Climate change only (CO2 and CH4 elementary flows; {co2e:.4f} kg CO2e per m3 at GWP100 {gwp}, AR6 fossil methane). "
+                f"Climate change (CO2 and CH4 elementary flows; {co2e:.4f} kg CO2e per m3 at GWP100 {gwp}, AR6 fossil methane). "
                 f"Supply mix: {basis}. Methane {res['ch4'] * 1000:.2f} g per m3. The split of Climate TRACE's combined oil and "
                 f"gas emissions between gas and oil by energy content is ASSUMED, and so is the origin mix outside the EU "
                 f"(exports of each exporter, EIA); liquefaction is in the result only as far as Climate TRACE counts it in the "
@@ -264,6 +269,8 @@ def build(library: Path) -> str:
     activities = [activity(code, model.country(code), f, year) for code in sorted(f["locations"])]
     activities.append(activity("EU", model.eu(), f, year))
     activities.sort(key=lambda a: a["location"])
+    categories = open_categories.load_factors(library)
+    activities = [open_categories.apply(a, categories) for a in activities]
     body = yaml.dump({"schema": "cheme-as-code/lci-open-background/v1", "activities": activities}, Dumper=_NoAliases, sort_keys=False, allow_unicode=True, width=1000)
     return HEADER + body
 
