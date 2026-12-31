@@ -91,6 +91,7 @@ TOOLING_SCRIPTS = (
     "build_lci",
     "check_mappings",
     "check_open_background",
+    "check_open_plausibility",
     "coverage_report",
     "deployments",
     "export_ecospold2",
