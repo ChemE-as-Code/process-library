@@ -40,6 +40,8 @@ comments when agents can read GitHub. Mentioning a paper is not independent vali
 [Text-to-flowsheet candidates #115](https://github.com/ChemE-as-Code/process-library/issues/115)
 use only process names/types as suggestions, not the authors' datasets, expert drawings,
 graphs, code, logs or simulation files.
+The [crosswalk of its 30 process names](discovery/115-text-to-flowsheet-crosswalk.md) compares them with
+the library and lists the candidates.
 [CRYSTAL prioritization #116](https://github.com/ChemE-as-Code/process-library/issues/116)
 uses its 52 hub chemicals (section 5 / Figure 4 / Table S9), distinct from 50 hotspots.
 The 52 structure labels were visually transcribed from Figure 4b (v1 PDF p.11) and mapped
