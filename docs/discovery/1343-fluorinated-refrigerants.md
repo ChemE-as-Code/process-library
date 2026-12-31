@@ -236,9 +236,11 @@ GWP100 values are from IPCC AR6: R-32 771, HFC-23 14,600 and HCFC-31 79.4 [G]. R
 - **HFC-23 outweighs the R-32 loss unless it is destroyed.** The panel calls the data behind its range poor
   [W, p. 44].
 - **Calvert City is the best plant-level figure.** Its numerator covers every HFC the site emits, at the GWPs of the US
-  reporting rule. It includes any HFCs from other products and excludes container losses elsewhere. The denominator is national output, which we take as the
-  site's own because Arkema is the only producer (**ASSUMED** for 2023).
-- **The site abates its HFC-23**, and its HFC-23 emissions fell by 86% from 2012 to 2020 [M, p. 44]. An unabated plant would emit more.
+  reporting rule. It includes any HFCs from other products and excludes container losses elsewhere. The denominator is
+  national output, which we take as the site's own because Arkema is the only producer (**ASSUMED** for 2023).
+- **The one US plant making R-32 abates its HFC-23.** The committee puts its HFC-23 emission at 0.1% or less in 2020, and
+  its reported emissions fell by 86% from 2012 to 2020 [M, p. 44]. The source does not name the site; we take it to be
+  Calvert City. An unabated plant would emit more.
 - Emission of HCFC-31, destruction efficiency and a split of the site total by gas are **OPEN**.
 
 ## Energy
