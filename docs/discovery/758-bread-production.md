@@ -177,7 +177,7 @@ The two records are 1.2 and 7.8 times this heat. The low one leaves little room 
 | Steam for fermentation and proofing | `utility-steam-ng-boiler`, saturated at 11 bar(a) | Amount **OPEN**. Direct steam into dough rooms needs food-grade quality |
 | Natural gas for the oven | Burned in the oven, not taken from the boiler | Amount **OPEN** |
 | Electricity | Grid supply | Amount and split **OPEN** |
-| Other bakery goods | #1384 yeast-leavened, #1383 chemically leavened | Share mixing and oven blocks; recipes and energy do not carry over |
+| Other bakery goods | [#1384 yeast-leavened](1384-yeast-leavened-bakery-products.md), #1383 chemically leavened | Share mixing and oven blocks; recipes and energy do not carry over |
 
 ## Open points
 
