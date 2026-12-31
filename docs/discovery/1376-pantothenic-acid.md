@@ -7,17 +7,20 @@
 **Unreviewed discovery brief.** No process ID is reserved. Calculation maturity is not assessed.
 
 **Recommendation: an entry can be built, at concept stage, for the chemical route.** Every
-reaction step of that route has a published example with charges and a yield, so a gate-to-gate
-material balance closes without inventing a number. What is missing is energy: not one of the
-sources read gives a duty, a steam rate or an electricity demand, so the LCI would be feed and
-waste only until a person decides how to estimate utilities. The fermentation route is documented
-only down to a pilot fermenter and a laboratory column, and the product it makes there is not the
-authorised 98 % additive.
+reaction step of that route has a published example with charges and a yield, so the reacting
+species can be traced from the feeds to the salt. That is not a closed gate-to-gate balance, and
+none is claimed here: only the condensation step is balanced below. The water, the acids, the
+solvents and the liquors of the earlier steps are not quantified in the sources read, and no
+source gives a duty, a steam rate or an electricity demand, so both the overall closure and the
+utilities wait on work a person has to commission. The fermentation route is documented only down
+to a pilot fermenter and a laboratory column, and the product it makes there is not the authorised
+98 % additive.
 
 - **Product: calcium D-pantothenate, solid, minimum 98 % on dry basis.** Free pantothenic acid is
   not the saleable form and is not an authorised EU feed additive [6], [7].
-- **Reference quantity: 1,000 kg of that additive**, of which 980 kg is the salt, worth
-  **901.7 kg of pantothenic acid** (*calculated*).
+- **Reference quantity: 1,000 kg of that additive**, worth **901.7 kg of pantothenic acid**
+  (*calculated*). Its active component is **980 kg of the salt**; what the other 20 kg is, is
+  **OPEN**, so every balance below runs on the 980 kg, not on the tonne of product.
 - **Route:** isobutyraldehyde and formaldehyde → hydroxypivaldehyde → DL-pantolactone →
   resolution to D-pantolactone → condensation with calcium β-alaninate.
 - **Scale of the market:** about **6,000 t** of D-pantothenic acid and its salts in 2001, some
@@ -67,8 +70,10 @@ pharmacopoeial grade, and the particle size and bulk density of the solid.
 ### The reference quantity and its conversions
 
 **1,000 kg of the additive**, dry, assay at the 98 % floor: **980 kg of calcium D-pantothenate**
-and 20 kg of other matter, of which at most 5 kg may be β-alanine [6]. What the rest is, is
-**OPEN**; the balance below treats the 20 kg as a loss and carries only the 980 kg.
+and 20 kg of other matter, of which at most 5 kg may be β-alanine [6]. What the rest of those
+20 kg is, and where it comes from, is **OPEN**: the sources read name only the two limits, not a
+composition. The balances below therefore run on the 980 kg and say nothing about the other 20 kg.
+A real plant would have to account for them before a tonne of product could be balanced.
 
 | Conversion | Value, *calculated* |
 | --- | ---: |
@@ -128,8 +133,8 @@ enantiomers react alike, but no example on D-pantolactone was found.
 ## Reactions
 
 1. (CH<sub>3</sub>)<sub>2</sub>CHCHO + CH<sub>2</sub>O → HOCH<sub>2</sub>C(CH<sub>3</sub>)<sub>2</sub>CHO (aldol, to hydroxypivaldehyde)
-2. HOCH<sub>2</sub>C(CH<sub>3</sub>)<sub>2</sub>CHO + HCN → the cyanohydrin [3]
-3. cyanohydrin + 2 H<sub>2</sub>O + HCl → C<sub>6</sub>H<sub>10</sub>O<sub>3</sub> + NH<sub>4</sub>Cl (DL-pantolactone) [3]
+2. HOCH<sub>2</sub>C(CH<sub>3</sub>)<sub>2</sub>CHO + HCN → C<sub>6</sub>H<sub>11</sub>NO<sub>2</sub> (the cyanohydrin) [3]
+3. C<sub>6</sub>H<sub>11</sub>NO<sub>2</sub> + H<sub>2</sub>O + HCl → C<sub>6</sub>H<sub>10</sub>O<sub>3</sub> + NH<sub>4</sub>Cl (the cyanohydrin to DL-pantolactone) [3]
 4. CH<sub>2</sub>=CHCN + NH<sub>3</sub> → H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>CN [2]
 5. H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>CN + NaOH + H<sub>2</sub>O → H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COONa + NH<sub>3</sub> [2]
 6. 2 H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>COONa + CaCl<sub>2</sub> → Ca(C<sub>3</sub>H<sub>6</sub>NO<sub>2</sub>)<sub>2</sub> + 2 NaCl [2]
@@ -138,39 +143,59 @@ enantiomers react alike, but no example on D-pantolactone was found.
 Reaction 7 adds the lactone to the amine and releases nothing: 130.143 + 89.094 = 219.237, so
 pantothenic acid is the sum of its two halves.
 
+Reaction 3 is written with its **net** water. Hydrolysing the nitrile to the acid takes two moles
+and closing the lactone gives one back, so one mole of water is consumed per mole of pantolactone;
+the patent runs the step in a large excess of water and hydrochloric acid, and neither that excess
+nor the acid left over is quantified here.
+
 Molar masses in kg/kmol (*calculated* from the atomic weights): calcium D-pantothenate 476.536,
 pantothenic acid 219.237, pantolactone 130.143, β-alanine 89.094, calcium β-alaninate 216.250,
 hydroxypivaldehyde 102.133, isobutyraldehyde 72.107, formaldehyde 30.026, acrylonitrile 53.064,
 hydrogen cyanide 27.026, ammonia 17.031, sodium hydroxide 39.997, calcium chloride 110.978,
 sodium chloride 58.440, ammonium chloride 53.489.
 
-## Balance: 1,000 kg of additive
+## Balance: 980 kg of contained calcium D-pantothenate
 
-**Basis:** 980.0 kg of contained calcium D-pantothenate, 2.05651 kmol (*calculated*).
+**Basis: 980.0 kg of calcium D-pantothenate, 2.05651 kmol** (*calculated*) — the active component
+of 1,000 kg of additive at the 98 % floor, **not** the tonne of saleable product.
 
-### The condensation, closed
+The two are not interchangeable. The other 20 kg of that tonne is unidentified: at most 5 kg of it
+may be β-alanine [6], and the rest is **OPEN**. Whether those 20 kg arrive with the feeds counted
+here, are added later, or are water the drier left behind is therefore **OPEN** too, so no figure
+below may be read as a demand per tonne of product. **Only the condensation step is balanced.**
+The overall gate-to-gate closure around the plant is **OPEN**: the water, hydrochloric and
+sulfuric acids, solvents, wash liquors and the drying losses of the earlier steps are not
+quantified in the sources read.
+
+### The condensation step, closed
 
 1. Pantolactone at stoichiometry: 2 × 2.05651 = 4.11302 kmol
 2. At the 95.3 % assay yield [2]: 4.31586 kmol fed, 561.68 kg, and the same kmol of β-alanine,
    fed as 2.15793 kmol of the calcium salt, 466.65 kg
 3. Unconverted: 0.20284 kmol of each, 26.40 kg of pantolactone and 21.93 kg of calcium β-alaninate
 
-| Stream, kg per 1,000 kg of additive | In | Out |
+| Stream, kg per 980 kg of calcium D-pantothenate | In | Out |
 | --- | ---: | ---: |
 | D-pantolactone | 561.68 | |
 | Calcium β-alaninate | 466.65 | |
-| Calcium D-pantothenate in the product | | 980.00 |
+| Calcium D-pantothenate made | | 980.00 |
 | Pantolactone to the liquor | | 26.40 |
 | Calcium β-alaninate to the liquor | | 21.93 |
 | **Total** | **1,028.33** | **1,028.33** |
 
-**Closure residual: 0.00 kg.** Methanol is a solvent on both sides and is left out. **ASSUMED:**
-everything not converted leaves in the liquor and nothing is recovered. The liquor volume, its
-methanol content and the solvent loss are **OPEN**.
+**Closure residual: 0.00 kg, for this step alone.** Methanol is a solvent on both sides and is
+left out. **ASSUMED:** everything not converted leaves in the liquor and nothing is recovered. The
+liquor volume, its methanol content and the solvent loss are **OPEN**. The salt made here is the
+active component; what else the dried, packed additive carries is **OPEN**, so this table does not
+close around the product.
 
 ### Back through the chain
 
-| Step | Factor and source | Demand per 1,000 kg of additive, *calculated* |
+These are demands of the reacting species only, each carried back through one published yield.
+They do not balance: the acids, water, solvents and salt liquors of each step are missing, so the
+rows below are a cascade, not a closure.
+
+| Step | Factor and source | Demand per 980 kg of calcium D-pantothenate, *calculated* |
 | --- | --- | ---: |
 | Resolution with racemisation recycle | 62 g of fresh DL-pantolactone per 54.5 g of pure D-pantolactone at steady state [4, Example 7] | **638.97 kg** DL-pantolactone |
 | Pantolactone from hydroxypivaldehyde | 92 % on hydroxypivaldehyde [3, col. 4] | **545.06 kg** hydroxypivaldehyde |
@@ -180,10 +205,12 @@ methanol content and the solvent loss are **OPEN**.
 | Hydrolysis | 10 % excess caustic [2, Step 2] | **189.88 kg** sodium hydroxide; 73.50 kg ammonia released |
 | Double decomposition | 0.5 mol calcium chloride per mol [2, Step 3] | **239.48 kg** calcium chloride; 252.22 kg sodium chloride made |
 
-So one tonne of the additive takes roughly **0.42 t of isobutyraldehyde, 0.18 t of formaldehyde,
-0.16 t of hydrogen cyanide, 0.37 t of acrylonitrile, 0.19 t of caustic soda and 0.24 t of calcium
-chloride**, and makes at least **0.25 t of sodium chloride** and, if all the nitrogen of the
-cyanohydrin ends there, **0.29 t of ammonium chloride** (*calculated*, ASSUMED).
+So one tonne of the **contained salt** takes roughly **0.43 t of isobutyraldehyde, 0.19 t of
+formaldehyde, 0.16 t of hydrogen cyanide, 0.38 t of acrylonitrile, 0.19 t of caustic soda and
+0.24 t of calcium chloride**, and makes at least **0.26 t of sodium chloride** and, if all the
+nitrogen of the cyanohydrin ends there, **0.29 t of ammonium chloride** (*calculated*, ASSUMED).
+A tonne of the saleable additive carries 0.98 t of that salt, so it needs at least these amounts
+scaled by 0.98; whether its remaining 20 kg brings any further feed is **OPEN**.
 
 Two cautions. The 62 % of the acrylonitrile step is a laboratory preparation reproduced from a
 1955 collection [2, Step 1]; an industrial β-alanine plant should do better, and a sourced
@@ -271,6 +298,11 @@ Kept apart from whether the route works.
 
 - A plant-scale description of any step: the sources read are a 1974, two 1975–76 and a 1976
   filing, all on the bench, plus a 2005 pilot fermentation.
+- **What the other 20 kg of a tonne of additive is.** Only the two limits of the authorisation are
+  sourced, so the product cannot yet be specified stream by stream.
+- **An overall gate-to-gate closure.** One step is balanced here. Closing the plant needs the
+  water, hydrochloric and sulfuric acids, the ether, isoamyl alcohol and methanol inventories, the
+  wash and mother liquors and the drying losses, none of which the sources quantify.
 - Utilities everywhere: the azeotropic dryings, the two vacuum rectifications, the 12 h
   condensation, drying, and the fermenter's air and cooling.
 - The Ph. Eur. 0470 limits, a merchant specification, and the food and pharmaceutical grades.
