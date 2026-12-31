@@ -21,8 +21,7 @@ gaps.
   route shares (each route once, every share cited or calculated with its url and access date);
 - :meth:`Market.weights` and :meth:`Market.gross` are the numbers the builder writes: each
   supplier's share, and the kg taken from the suppliers per kg delivered;
-- :func:`choose` picks the market an input links to by default (``prefer_atlas``): a production
-  mix, never a consumption mix or a technology market (ADR 0074).
+- :func:`choose` picks the market an input links to by default (``prefer_atlas``).
 
 ``build_lci.py`` turns each market into a Brightway activity with the code
 ``market:<product>:<region>`` (``market:<product>:<region>:<technology>`` for a technology
@@ -303,13 +302,12 @@ def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | N
 
 def candidates(markets: list[Market], chemical: str, grade: str | None, exclude: str | None = None) -> list[Market]:
     """The regional markets of ``<chemical>/<grade>`` an input may link to by default, by region:
-    no technology market and no consumption mix (both chosen explicitly; ADR 0074), no planned
-    market, and no market whose only Atlas supplier is *exclude* (the consumer's own process; its
-    gap and proxy routes do not count)."""
+    no technology market (chosen explicitly), no planned market, and no market whose only Atlas
+    supplier is *exclude* (the consumer's own process; its gap and proxy routes do not count)."""
     return sorted(
         (
             m for m in markets
-            if m.chemical == chemical and m.grade == grade and m.layer == "production-mix" and not m.planned
+            if m.chemical == chemical and m.grade == grade and m.layer != "technology" and not m.planned
             and not (exclude and all(s.get("process") == exclude for s in m.suppliers if "process" in s or "market" in s))
         ),
         key=lambda m: m.region,

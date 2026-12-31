@@ -1,0 +1,463 @@
+# Consumption mixes of sodium carbonate (#1753): what a country uses, its production less exports plus
+# imports, from Eurostat Comext and PRODCOM, 2024. Schema: schemas/markets.schema.json. Method, HS
+# code mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+#
+# Not built: the LCI build reads markets/*.yaml only. In that folder a mix would become its
+# country's default market, which is the maintainer's decision. A `market:` supplier is a
+# production mix of ../sodium-carbonate.yaml.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: sodium-carbonate
+    region: FR
+    layer: consumption-mix
+    title: Sodium carbonate, consumption mix of France (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
+      carbonate), reporter FR, year 2024, net mass; production from Eurostat PRODCOM, Total
+      production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
+      reuse, commercial too, with the source acknowledged. France, 2024, by mass: production 605.86
+      kt, exports 194.52 kt, imports 239.60 kt; used 650.94 kt, of it 411.34 kt domestic.
+    suppliers:
+      - process: soda-ash-1
+        technology: solvay
+        share:
+          value: 0.631915
+          status: calculated
+          source: >-
+            Eurostat PRODCOM and Comext, 2024. Calculated: (production 605.86 kt - exports 194.52
+            kt) divided by (production - exports + imports 239.60 kt). ASSUMED route: France's
+            producers are taken as the Solvay process, as in Germany (market:sodium-carbonate:DE).
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059359?format=JSON&lang=EN&freq=A&reporter=FR&product=20134310&time=2024
+          locator: "PRODCOM 20134310, reporter FR, 2024, APRODQNT; exports and imports as for the import shares"
+          accessed: "2026-12-31"
+      - market: GLO
+        share:
+          value: 0.315983
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 205.68 kt (TR 116.32, LU 43.99, ES 14.86,
+            BE 11.43, BG 6.69, NL 6.64, others 5.75) divided by (production - exports + imports)
+            650.94 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=FR&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter FR, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 3250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, BG, ES, GB, LU, NL, TR (99 % of
+                this supplier's mass), weighted by mass, of main port to main port, great-circle
+                legs through the straits and canals, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 450
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, BG, ES, GB, LU, NL, TR (99 % of
+                this supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: DE
+        share:
+          value: 0.026065
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 16.97 kt (DE 16.97) divided by (production
+            - exports + imports) 650.94 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=FR&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter FR, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1150
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins DE (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: US
+        share:
+          value: 0.026037
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 16.95 kt (US 16.95) divided by (production
+            - exports + imports) 650.94 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=FR&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter FR, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 8900
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        The origin's route: HS 2836.20 does not tell natural from synthetic soda ash, nor light from
+        dense; an origin without its own market takes the world mix, also Türkiye, whose own route
+        shares are not in the library.
+
+  - product: sodium-carbonate
+    region: ES
+    layer: consumption-mix
+    title: Sodium carbonate, consumption mix of Spain (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
+      carbonate), reporter ES, year 2024, net mass; production from Eurostat PRODCOM, Total
+      production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
+      reuse, commercial too, with the source acknowledged. Spain, 2024, by mass: production 728.47
+      kt, exports 385.45 kt, imports 499.96 kt; used 842.98 kt, of it 343.02 kt domestic.
+    suppliers:
+      - process: soda-ash-1
+        technology: solvay
+        share:
+          value: 0.406912
+          status: calculated
+          source: >-
+            Eurostat PRODCOM and Comext, 2024. Calculated: (production 728.47 kt - exports 385.45
+            kt) divided by (production - exports + imports 499.96 kt). ASSUMED route: Spain's
+            producers are taken as the Solvay process, as in Germany (market:sodium-carbonate:DE).
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059359?format=JSON&lang=EN&freq=A&reporter=ES&product=20134310&time=2024
+          locator: "PRODCOM 20134310, reporter ES, 2024, APRODQNT; exports and imports as for the import shares"
+          accessed: "2026-12-31"
+      - market: GLO
+        share:
+          value: 0.593088
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 499.96 kt (TR 483.26, others 16.70)
+            divided by (production - exports + imports) 842.98 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=ES&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter ES, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 3050
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins TR (97 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 550
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins TR (97 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        The origin's route: HS 2836.20 does not tell natural from synthetic soda ash, nor light from
+        dense; an origin without its own market takes the world mix, also Türkiye, whose own route
+        shares are not in the library.
+
+  - product: sodium-carbonate
+    region: PT
+    layer: consumption-mix
+    title: Sodium carbonate, consumption mix of Portugal (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
+      carbonate), reporter PT, year 2024, net mass; production from Eurostat PRODCOM, Total
+      production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
+      reuse, commercial too, with the source acknowledged. Portugal, 2024, by mass: production
+      ASSUMED 0 (below), exports 13.58 kt, imports 217.91 kt; all supply is imported, and the
+      exports are re-exports. ASSUMED zero production: PRODCOM states no total production for 2024
+      (flag '-', which its metadata does not define); its sold production is 0 (DS-059358), and
+      actual production was 0 in every year from 2015 to 2020, and confidential before (DS-059359).
+      Own use in 2024 is not excluded.
+    suppliers:
+      - market: GLO
+        share:
+          value: 0.870900
+          status: assumed
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 189.77 kt (TR 176.04, ES 8.74, others
+            4.99) divided by imports 217.91 kt. ASSUMED: the country makes none itself
+            (trade_source), so its imports are its whole supply.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=PT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter PT, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 3850
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins ES, TR (97 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 150
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins ES, TR (97 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: US
+        share:
+          value: 0.129100
+          status: assumed
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 28.13 kt (US 28.13) divided by imports
+            217.91 kt. ASSUMED: the country makes none itself (trade_source), so its imports are its
+            whole supply.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=PT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter PT, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 8550
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        The origin's route: HS 2836.20 does not tell natural from synthetic soda ash, nor light from
+        dense; an origin without its own market takes the world mix, also Türkiye, whose own route
+        shares are not in the library.
+
+  - product: sodium-carbonate
+    region: AT
+    layer: consumption-mix
+    title: Sodium carbonate, consumption mix of Austria (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
+      carbonate), reporter AT, year 2024, net mass; production from Eurostat PRODCOM, Total
+      production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
+      reuse, commercial too, with the source acknowledged. Austria, 2024, by mass: no production (0
+      in PRODCOM), exports 5.55 kt, imports 81.02 kt; all supply is imported, and the exports are
+      re-exports.
+    suppliers:
+      - market: GLO
+        share:
+          value: 0.873499
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 70.77 kt (BA 63.19, PL 3.99, BE 2.94,
+            others 0.64) divided by imports 81.02 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 700
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BA, BE, PL (99 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: DE
+        share:
+          value: 0.126501
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 10.25 kt (DE 10.25) divided by imports
+            81.02 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 700
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins DE (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        The origin's route: HS 2836.20 does not tell natural from synthetic soda ash, nor light from
+        dense; an origin without its own market takes the world mix.
+
+  - product: sodium-carbonate
+    region: SE
+    layer: consumption-mix
+    title: Sodium carbonate, consumption mix of Sweden (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 2836.20 (disodium
+      carbonate), reporter SE, year 2024, net mass; production from Eurostat PRODCOM, Total
+      production (DS-059359), code 20134310, 2024. Licence: Eurostat's copyright notice authorises
+      reuse, commercial too, with the source acknowledged. Sweden, 2024, by mass: no production (0
+      in PRODCOM), exports 0.78 kt, imports 15.60 kt; all supply is imported, and the exports are
+      re-exports.
+    suppliers:
+      - market: GLO
+        share:
+          value: 0.986770
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 15.40 kt (FI 7.75, BE 2.15, ES 1.80, TR
+            1.57, PL 1.47, others 0.66) divided by imports 15.60 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SE&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SE, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 750
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, ES, FI, PL, TR (96 % of this
+                supplier's mass), weighted by mass, of main port to main port, great-circle legs
+                through the straits and canals, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, ES, FI, PL, TR (96 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: DE
+        share:
+          value: 0.013230
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 0.21 kt (DE 0.21) divided by imports 15.60
+            kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SE&product=283620&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SE, product 283620, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1050
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins DE (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        The origin's route: HS 2836.20 does not tell natural from synthetic soda ash, nor light from
+        dense; an origin without its own market takes the world mix, also Türkiye, whose own route
+        shares are not in the library.

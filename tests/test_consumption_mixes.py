@@ -1,11 +1,13 @@
-"""The library's consumption mixes (markets/*.yaml, layer consumption-mix, #1753): each names its
-trade source and year, its shares sum to 1 and follow from the masses it states, every import
-carries transport, and none changes the market an input links to by default (ADR 0074)."""
+"""The library's consumption mixes (markets/consumption/*.yaml, #1753): each passes the build's own
+market rules beside the production mixes it imports from, names its trade source and year, its
+shares sum to 1 and follow from the masses it states, and every import carries transport. The build
+does not read them, so none changes the market an input links to by default."""
 
 from __future__ import annotations
 
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -16,14 +18,30 @@ KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "scripts"))
 
 import markets as mk  # noqa: E402
-import regions as rg  # noqa: E402
 import registry as reg  # noqa: E402
 
+SCHEMA = KIT / "schemas" / "markets.schema.json"
 REGISTRY = reg.load(yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8")))
-MARKETS, PROBLEMS = mk.load(KIT / "markets", KIT / "schemas" / "markets.schema.json", REGISTRY, KIT)
+#: what the build reads
+BUILT, BUILT_PROBLEMS = mk.load(KIT / "markets", SCHEMA, REGISTRY, KIT)
+
+
+def _with_mixes() -> tuple[list[mk.Market], list[str]]:
+    """The markets with the consumption mixes added to their substances' files, through the
+    build's own loader (schema, layer rules, defined imports, one market per product and region)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for path in sorted((KIT / "markets" / "consumption").glob("*.yaml")):
+            mixes = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = yaml.safe_load((KIT / "markets" / path.name).read_text(encoding="utf-8"))
+            assert mixes["schema"] == data["schema"]
+            data["markets"].extend(mixes["markets"])
+            (Path(tmp) / path.name).write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        return mk.load(Path(tmp), SCHEMA, REGISTRY)
+
+
+MARKETS, PROBLEMS = _with_mixes()
 MIXES = [m for m in MARKETS if m.layer == "consumption-mix"]
-PRODUCTION = {(m.product, m.region) for m in MARKETS if m.layer == "production-mix" and not m.planned}
-REGIONS = yaml.safe_load((KIT / "lci" / "regions.yaml").read_text(encoding="utf-8"))["regions"]
+PRODUCTION = {(m.product, m.region) for m in BUILT if m.layer == "production-mix" and not m.planned}
 ZERO_ASSUMED = {
     ("polyvinyl-chloride", "BG"), ("aluminium", "BE"), ("aluminium", "HR"), ("methanol", "PT"), ("methanol", "BG"), ("sodium-carbonate", "PT"),
 }
@@ -33,7 +51,7 @@ each = pytest.mark.parametrize("mix", MIXES, ids=lambda m: m.code)
 
 
 def test_five_products_in_five_regions_each() -> None:
-    assert PROBLEMS == []
+    assert PROBLEMS == BUILT_PROBLEMS == []
     regions: dict[str, set[str]] = {}
     for mix in MIXES:
         regions.setdefault(mix.product, set()).add(mix.region)
@@ -85,14 +103,8 @@ def test_a_zero_production_that_prodcom_does_not_state_is_assumed() -> None:
 
 
 def test_no_consumption_mix_changes_a_default_link() -> None:
-    """ADR 0074: at every country and region the default market is the one without the mixes."""
-    assert not PRODUCTION & {(m.product, m.region) for m in MIXES}
-    hierarchy = rg.default()
-    without = [m for m in MARKETS if m.layer != "consumption-mix"]
-    places = {m.region for m in MARKETS} | hierarchy.regions() | {c for r in REGIONS for c in r["countries"]} | {None, "XX"}
-    for chemical, grade in {(m.chemical, m.grade) for m in MIXES}:
-        for place in places:
-            chosen, others = mk.choose(MARKETS, chemical, grade, place, hierarchy=hierarchy)
-            before, before_others = mk.choose(without, chemical, grade, place, hierarchy=hierarchy)
-            assert chosen is before and others == before_others, (chemical, place)
-    assert mk.choose(MARKETS, "ammonia", None, "FR", hierarchy=hierarchy)[0].code == "market:ammonia:RER"
+    """The build reads no consumption mix, and none takes the place of a production mix, until the
+    maintainers decide when one is a default (docs/markets.md)."""
+    assert not [m.code for m in BUILT if m.layer == "consumption-mix"]
+    assert not {(m.product, m.region) for m in BUILT} & {(m.product, m.region) for m in MIXES}
+    assert mk.choose(BUILT, "ammonia", None, "FR")[0].code == "market:ammonia:RER"

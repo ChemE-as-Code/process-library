@@ -79,9 +79,9 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:acetic-acid:CN", "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:AT", "market:aluminium:BE", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:HR", "market:aluminium:OCE",
+        "market:acetic-acid:CN", "market:acetone:GLO", "market:activated-carbon:RER", "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:OCE",
         "market:aluminium:RAF", "market:aluminium:RAS", "market:aluminium:RER", "market:aluminium:RLA", "market:aluminium:RME",
-        "market:aluminium:RNA", "market:aluminium:SI", "market:aluminium:SK", "market:ammonia:CN", "market:ammonia:ES", "market:ammonia:FR", "market:ammonia:GLO", "market:ammonia:IN", "market:ammonia:PL", "market:ammonia:RER", "market:ammonia:RO", "market:ammonia:SK",
+        "market:aluminium:RNA", "market:ammonia:CN", "market:ammonia:GLO", "market:ammonia:IN", "market:ammonia:RER",
         "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:benzoic-acid:GLO", "market:bromomethane:GLO", "market:butanone:GLO", "market:calcium-hydroxide:RER",
         "market:carbon-black:GLO", "market:cement-clinker:AT", "market:cement-clinker:CN", "market:cement-clinker:IN", "market:cement-clinker:RER",
         "market:cement-clinker:US", "market:chlorine:BE", "market:chlorine:CN", "market:chlorine:DE", "market:chlorine:ES",
@@ -95,14 +95,14 @@ def test_library_markets_load_without_problems() -> None:
         "market:ethanol:US", "market:ethyl-acetate:CN", "market:ethyl-acetate:GLO", "market:ethylene:CN", "market:ferric-chloride/solution-40:GLO",
         "market:formaldehyde:RER", "market:fumaric-acid:GLO", "market:hydrogen-chloride/acid-30:GLO", "market:hydrogen:CN", "market:hydrogen:GLO",
         "market:hydrogen:RAF", "market:hydrogen:RER", "market:hydrogen:US", "market:hydrotreated-pyrolysis-gasoline:GLO", "market:isobutane:GLO",
-        "market:isobutene:GLO:tert-butanol-dehydration", "market:isobutylbenzene:GLO", "market:methanol:BG", "market:methanol:CN", "market:methanol:EG", "market:methanol:ES", "market:methanol:GLO", "market:methanol:PT",
-        "market:methanol:RER", "market:methanol:RO", "market:methanol:SK", "market:methanol:ZA", "market:n-butanol:GLO", "market:n-methyl-2-pyrrolidone:GLO",
+        "market:isobutene:GLO:tert-butanol-dehydration", "market:isobutylbenzene:GLO", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO",
+        "market:methanol:RER", "market:methanol:ZA", "market:n-butanol:GLO", "market:n-methyl-2-pyrrolidone:GLO",
         "market:n-methyldiethanolamine:GLO", "market:n-paraffins-c10-c13:GLO", "market:nitrogen/gan-8barg-10ppm:RER",
         "market:nitrogen/lin:RER", "market:oleum/free-so3-32:GLO", "market:oxalic-acid/dihydrate:GLO", "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:p-xylene:CN", "market:phosphorus-pentoxide:GLO",
-        "market:polyvinyl-alcohol:GLO", "market:polyvinyl-chloride:AT", "market:polyvinyl-chloride:BG", "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:FR", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:HU", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER", "market:polyvinyl-chloride:RO",
-        "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:AT", "market:sodium-carbonate:BW",
-        "market:sodium-carbonate:CN", "market:sodium-carbonate:DE", "market:sodium-carbonate:ES", "market:sodium-carbonate:FR", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:PT", "market:sodium-carbonate:SE", "market:sodium-carbonate:US",
+        "market:polyvinyl-alcohol:GLO", "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS", "market:polyvinyl-chloride:RER",
+        "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW",
+        "market:sodium-carbonate:CN", "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
         "market:sodium-methoxide:GLO", "market:sodium-sulfite:GLO", "market:sulfanilic-acid:GLO", "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER",
         "market:sulfuric-acid:US", "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",
         "market:titanium-dioxide:US", "market:toluene:US", "market:water/demineralised:GLO", "market:wood-pulp:BR", "market:wood-pulp:CA",
@@ -314,10 +314,6 @@ def test_choose_walks_the_region_hierarchy_then_rer() -> None:
     assert mk.choose(found, "hydrogen", None, "DE")[0].region == "DE"
     assert mk.choose(found, "hydrogen", None, "FR")[0].region == "RER"  # its region, before the world
     assert mk.choose(found, "hydrogen", None, "JP")[0].region == "GLO"  # JP -> RAS -> GLO
-    # ADR 0074: a consumption mix is no candidate, at its own region or as the only market
-    mix = market("FR", "consumption-mix")
-    assert mk.choose([*found, mix], "hydrogen", None, "FR") == mk.choose(found, "hydrogen", None, "FR")
-    assert mk.choose([mix], "hydrogen", None, "FR") == (None, [])
     assert mk.choose(found[:2], "hydrogen", None, "JP")[0].region == "RER"  # the last fallback, outside the hierarchy
     assert mk.choose([market("DE"), market("NL")], "hydrogen", None, "FR")[0] is None  # several, none fits: the caller warns
     assert mk.choose(found[:2], "hydrogen", None, "FR")[0].region == "RER"

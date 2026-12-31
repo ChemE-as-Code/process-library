@@ -283,7 +283,6 @@ def test_registry_coverage_and_markets():
     suppliers = {
         m["region"]: {s["technology"]: s.get("process") for s in m["suppliers"]}
         for m in _load("markets/sodium-carbonate.yaml", KIT)["markets"]
-        if m["layer"] == "production-mix"  # a consumption mix's imports name a market, not a route
     }
     for region in ("GLO", "US", "CN", "KE"):
         assert suppliers[region]["natural"] == "soda-ash-trona-1", region

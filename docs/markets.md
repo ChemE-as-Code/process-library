@@ -24,9 +24,8 @@ mix layers that Carbon Minds describes in its published cm.chemicals methodology
 | **consumption mix** | production plus imports minus exports, with transport for the imports | `layer: consumption-mix`; code `market:<product>:<region>`. Its suppliers are domestic plants and the markets of other regions (`market: <region>`), with shares from trade data (`trade_source`) |
 | **integrated site** | a plant on an integrated site takes from the site's own plants first, and the rest from the national consumption mix | documented below; built once a second process exists |
 
-A region has one market of a product: a production mix or a consumption mix. Inputs link by default
-to production mixes only; a consumption mix, like a technology market, is chosen explicitly
-([ADR 0074](adr/0074-a-consumption-mix-is-never-a-default-link.md)).
+A region has one market that consumers link to: a production mix or a consumption mix. The first
+consumption mixes are recorded but not built yet ([Consumption mixes](#consumption-mixes)).
 Trade data is packaged only if its licence allows redistribution under CC BY 4.0: Eurostat Comext
 does, UN Comtrade does not, CEPII BACI is open ([Consumption mixes](#consumption-mixes)). Without
 such data a production mix takes consumption as equal to production and says why.
@@ -146,7 +145,10 @@ the library has a process of it or not:
 ## Consumption mixes
 
 The first consumption mixes (#1753) cover five traded products in five countries each, for 2024.
-Each is `market:<product>:<country>`, in the product's file beside its production mixes.
+Each is an entry of `markets/consumption/<substance>.yaml`, in the format of a market file.
+**They are not in the database yet**: the build reads `markets/*.yaml` only (see
+[When a consumption mix is the default](#when-a-consumption-mix-is-the-default)). A test loads them
+together with the production mixes they import from, under the build's own rules.
 
 | product | HS 2022 | PRODCOM | countries | domestic supply |
 |---|---|---|---|---|
@@ -163,7 +165,8 @@ fraction. *P* is PRODCOM's **total** production, which counts what a producer us
 ammonia), not only what it sells.
 For six mixes PRODCOM gives no total production for 2024, only the flag `-`, which its metadata does
 not define. There *P* is **ASSUMED** to be 0: the sold production is 0, and the last totals
-PRODCOM states, up to 2020, are 0 (Bulgaria's methanol up to 2019; its 2020 total is confidential). Own use in 2024 is not excluded.
+PRODCOM states, up to 2020, are 0 (Bulgaria's methanol up to 2019; its 2020 total is confidential).
+Own use in 2024 is not excluded.
 
 **Suppliers.** The domestic share links to the Atlas plant of the product, on the ASSUMED route
 stated in its source. An origin links to the **production mix** of its country, else of the first
@@ -227,12 +230,15 @@ domestic plants. An import from the European ammonia market carries the same 100
 
 ### When a consumption mix is the default
 
-**Today: never** ([ADR 0074](adr/0074-a-consumption-mix-is-never-a-default-link.md)). Adding a
-consumption mix changes no link: a consumer in France, and `install(location="FR")`, still take
-Europe's ammonia market. The mixes are exported beside the others and are linked by their code
-(`market:ammonia:FR`) by whoever wants them.
+**Not decided; no default changes.** The build links an input to the first market up the region
+hierarchy, of either layer. In `markets/`, France's ammonia mix would replace Europe's market for a
+consumer in France and for `install(location="FR")`. The mixes therefore stay in
+`markets/consumption/`. Building them takes one of two decisions by the maintainers: accept them
+as their countries' defaults (move the entries into `markets/<substance>.yaml`), or change the
+build so that it exports them without linking to them by default (with an ADR).
 
-**Proposal, for the maintainers' decision.** A consumption mix may replace a region's production mix when all of these hold:
+**Proposal, for the maintainers' decision.** A consumption mix may become a region's default market
+when all of these hold:
 
 1. **Terms**: the trade and the production data may be republished under CC BY 4.0.
 2. **Same year**: production, exports and imports are of one year, at most five years old.
@@ -275,7 +281,7 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    unit. A producer of the grade the input names comes first. **A producer of another grade is
    refused**: LIN never stands in for pipeline GAN. A refusal is recorded in `atlas_links`, and
    the input keeps its background link.
-2. **The market** (a production mix, ADR 0074) of the input's grade (or of the first candidate's grade when the input names
+2. **The market** of the input's grade (or of the first candidate's grade when the input names
    only the substance) is the default target: the market of the consumer's region, else of its
    regions up the hierarchy (`lci/regions.yaml`: `FR -> EU -> RER -> GLO`, `JP -> RAS -> GLO`),
    else `RER`, else the only one (`markets.choose`), unless that one holds another country's
@@ -420,8 +426,8 @@ What is behind the numbers:
   `excluded` list in markets/ is the full record.
 - **Production equals consumption:** trade statistics report oxygen (HS 2804.40) and nitrogen
   (HS 2804.30) without telling liquid from gas, so none is packaged. The European ammonia market
-  has no trade data either; single countries do ([Consumption mixes](#consumption-mixes)). Demineralised water is made and used on one site and not
-  traded.
+  has no trade data either; single countries do ([Consumption mixes](#consumption-mixes)).
+  Demineralised water is made and used on one site and not traded.
 - **Representativeness:** the markets without route shares have one Atlas producer each: ASU-1 for oxygen and nitrogen,
   and demineralised-water-1 for demineralised water. A market stands for that plant's technology
   (cryogenic air separation; reverse osmosis and mixed-bed ion exchange), not for the region's
