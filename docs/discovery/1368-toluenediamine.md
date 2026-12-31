@@ -5,12 +5,12 @@
 [Parent #306](https://github.com/ChemE-as-Code/process-library/issues/306)
 
 **P3 · unreviewed · maturity not assessed · no process ID reserved.**
-Discovery priority pending qualification. Commercial deployment of the selected configuration is unverified.
+Discovery priority pending qualification. Commercial deployment of the full selected configuration is unverified.
 
 ## Product and decision
 
 The functional unit is **1,000 kg of isolated molten meta-toluenediamine (TDA) at the plant gate**.
-Choose the common 80:20 grade by mass of 2,4-TDA to 2,6-TDA (A, feed and product analyses).
+Use the 80:20 ratio of 2,4-TDA to 2,6-TDA (A, Example 1). The mass basis is ASSUMED.
 On an ASSUMED dry, impurity-free basis that gives 800 kg and 200 kg respectively.
 The ratio applies only within the meta fraction. The vicinal or ortho cut contains
 2,3-TDA and 3,4-TDA (B). It has a potential outlet in polyol manufacture (C).
@@ -33,7 +33,8 @@ rates are OPEN.
 
 | Hydrogenation variant | Scale and evidence |
 | --- | --- |
-| Selected nickel slurry loop with circulating aqueous TDA and catalyst clarification | A reports 7.5 t/h molten DNT feed in the loop example. Plant identity and sustained run length OPEN. |
+| Selected nickel slurry loop with circulating aqueous TDA and catalyst clarification | A (Example 1, paragraph [0047]) reports that the reactor ran at 7.5 t/h molten DNT feed for 3 months without notable interruption, then another 3 months under the same conditions. Catalyst performance showed no notable decline over the 6 months. Plant identity OPEN. |
+| Stirred-tank slurry reactor | A (Example 2) demonstrates operation at 5 t/h DNT feed for 3 months. |
 | Solvent-free nickel/palladium monolith with hydrogen recycle | D simulates a 1 m³ bed. Demonstrated scale OPEN. |
 
 ### Dedicated purification
@@ -58,6 +59,10 @@ ASSUME complete reduction, no gas losses and a crude TDA pool of
 10 kg to TDA retained in tar. This implies a calculated isolated yield of
 1,000 / 1,060 = 94.34% of theoretical total diamine. Tar is modelled solely
 as lost TDA equivalent. Actual heavy-product chemistry and light by-product yields are OPEN.
+
+The ASSUMED 50 kg vicinal cut represents 50 / 1,060 ≈ 4.7% of crude TDA.
+This is consistent in scale with the approximately 5% other DNT isomers in
+the feed (A, Example 1). Actual vicinal recovery remains OPEN.
 
 | Flow | Calculation | kg in | kg out |
 | --- | --- | ---: | ---: |
@@ -92,13 +97,15 @@ The hydrogen entry in `lci/mappings.yaml` points to the Atlas hydrogen market
 or `hydrogen-pem-electrolysis-1`. No dedicated DNT supplier, DNT or TDA mapping,
 or standalone DNT or TDA inventory in `lci/open/` was found. Purchased DNT remains
 an OPEN upstream burden. The process manifests identify `tdi-1` as the internal
-consumer. No external TDA offtake or ortho co-product credit is assumed.
+consumer. [polyurethane-recycling-1](https://github.com/ChemE-as-Code/process-library/blob/main/processes/polyurethane-recycling-1/DESIGN.md)
+could supply recovered TDA from TDI-based foam via lower-phase hydrolysis.
+Compatibility with the selected grade remains OPEN. No external TDA offtake or ortho co-product credit is assumed.
 
 ## Source register
 
 Read the linked repository passages and the following public excerpts.
 
-- A — [EP2571844B1](https://patents.google.com/patent/EP2571844B1/en), loop reactor example, DNT injection, catalyst dosing and clarifier overflow paragraphs.
+- A — [EP2571844B1](https://patents.google.com/patent/EP2571844B1/en), Example 1 (loop reactor, feed composition, catalyst dosing, clarifier overflow and run duration [0047]) and Example 2 (stirred tank).
 - B — [EP1706370A1](https://patents.google.com/patent/EP1706370A1/en), description of distillative recovery and preferred vicinal compositions.
 - C — [US4397966A](https://patents.google.com/patent/US4397966A/en), description of vicinal initiator mixtures for alkoxylation.
 - D — [EP0978505B1](https://patents.google.com/patent/EP0978505B1/en), example 1, bed construction and simulation basis.
