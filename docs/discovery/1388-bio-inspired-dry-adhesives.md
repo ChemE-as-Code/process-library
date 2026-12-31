@@ -11,9 +11,15 @@ Select a reusable sheet with mushroom-shaped polydimethylsiloxane (PDMS) feature
 on one face for temporary attachment to smooth, hard surfaces. The buyer peels
 away a protective liner and retains the backing.
 
-Setex Technologies offers custom microstructured dry tape with a release film [2].
-This establishes a commercial product class. The page does not establish the
-selected chemistry, tooling cycle or production rate. A laboratory group [3]
+Setex commercially offers film-backed, lined, moulded silicone dry-adhesive
+sheet [2]. Its high-temperature tapes use microstructures moulded from materials
+including silicones. Setex HT has silicone microfibres on Kapton film with a
+release liner and comes in sheets or die-cut pieces. Separately, Setex Tape
+lists PET film as a carrier option, a maximum sheet size of 8 × 16 in and
+microstructures 10–150 µm high. The exact PDMS-on-PET construction, production
+method, volume, yield and cure duty remain **OPEN**.
+
+A laboratory group [3]
 cast Sylgard 184 against a patterned mould for a soft actuator. That experiment
 supports feature replication at specimen scale. Deployment of the backed sheet
 route below remains **unverified**. The encyclopedia title [1] identifies a
@@ -70,7 +76,9 @@ base-to-agent ratio [3, 4] on an **ASSUMED** mass basis.
 | Total | 240.13 | 218.30 | 13.098 | 8.732 |
 
 *Calculated* waste is 21.83 kg, closing the purchased mass at 240.13 kg.
-The laboratory cure was 2 h at 70 °C [3]. Oven energy per accepted area is
+The laboratory group cured an unbacked specimen about 2 mm thick for 2 h at
+70 °C [3]. That schedule does not transfer directly to a 110 µm layer on PET.
+Oven energy per accepted area is
 **OPEN** pending tool thermal mass, loading, heat losses and measured duty.
 
 ## Source register
@@ -79,7 +87,10 @@ Only factual observations are used below in original wording. No licence to
 republish source text, illustrations or tables is assumed.
 
 1. Kirk-Othmer, *Bio-inspired Dry Adhesives: Contact Electrification and Electrostatic Interactions*, [chapter DOI](https://doi.org/10.1002/0471238961.koe00034). Title and DOI only, from the [Waterloo IPR publication list](https://uwaterloo.ca/institute-polymer-research/sites/default/files/uploads/files/2017_ipr_newsletter.pdf#page=16). Proprietary chapter excluded.
-2. [Setex Technologies, tapes](https://www.setextechnologies.com/tapes/). Product availability, substrate and release-film descriptions. Manufacturer copyright, commercial claims only.
+2. Setex Technologies (manufacturer copyright, commercial claims only).
+    - [Mounting & Handling](https://www.setextechnologies.com/applications/mounting-handling/), “High Temperature Glass” → “The Tech” for moulding materials.
+    - [Setex HT data sheet](https://www.setextechnologies.com/wp-content/uploads/2023/10/Setex-Technologies-TDS-High-Temperature-Fiber-tape.pdf), p. 1, product information and layer diagram for supply formats, silicone microfibres, Kapton and release liner.
+    - [Setex Tape data sheet](https://www.setextechnologies.com/wp-content/uploads/2022/10/setextape_tech_sheet_2022.pdf), p. 1, sheet dimensions, microstructure sizes and carrier options.
 3. [Vacuum-powered soft actuator study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10653703/). Artificial dry adhesive fabrication subsection, mixing through oven cure. Open article, experimental facts only.
 4. [Dow, Sylgard 184](https://www.dow.com/en-us/pdp.sylgard-184-silicone-elastomer-kit.01064291z.html). Product description and specific gravity under properties. Manufacturer copyright, property facts only.
 
@@ -90,6 +101,7 @@ Obtain a producer's repeated batch records linking formulation and tool area to
 accepted area per shift. Measure mould life, mixing losses, backing bond strength,
 liner removal damage and adhesion after repeated use against a buyer specification.
 
-**Keep at P3.** Commercial tape availability and laboratory moulding leave the
-industrial yield, cure duty and repeatable performance of this construction
-unverified. No industrial route qualifies yet.
+**Keep at P3.** Setex offers film-backed, lined, moulded silicone dry-adhesive
+sheet [2]. The exact PDMS-on-PET construction, production method, volume,
+yield, cure duty and repeatable performance remain unverified. No industrial
+route qualifies yet.
