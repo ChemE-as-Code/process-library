@@ -19,11 +19,9 @@ Count **1,000 passes of 300 mm silicon wafers**, one implant per wafer.
 [GB2347786A, implantation example](https://patents.google.com/patent/GB2347786A/en)
 describes an arc source fed with boron trifluoride (BF₃), magnetic selection of
 ¹¹B⁺ and implantation at **80 keV** to **5 × 10¹⁵ ions/cm²** with a 7° tilt.
-Applying that example to the commercial diameter and uniformly exposing one full
+The patent used 8-inch wafers. Applying its recipe to 300 mm wafers and uniformly exposing one full
 face without edge exclusion are **ASSUMED**. Deployment of this combination,
 dose uniformity tolerance and reject rate remain **OPEN**.
-Full-text access to the [US disclosure](https://patents.justia.com/patent/20020130271)
-was **OPEN** at screening.
 
 ## Implant boundary
 
@@ -50,11 +48,11 @@ Abatement technology, removal fractions and these stream quantities are **OPEN**
   Retention and electrical activation are **OPEN**.
 - Each BF₃ molecule supplies at most one boron atom. With η defined as incident
   ¹¹B⁺ ions per purchased BF₃ molecule, demand is 3.53 × 10²¹ / η molecules.
-  The ideal minimum is 0.00587 mol using the [SI mole definition](https://www.bipm.org/en/measurement-units/si-base-units/mole).
+  The ideal minimum is 0.00587 mol using the [SI mole definition](https://www.bipm.org/en/si-base-units/mole).
   Gas utilisation η is **OPEN** and includes isotope selection, tuning and beam losses.
 - Incident kinetic energy = 3.53 × 10²¹ × 80,000 eV ×
   1.602 × 10⁻¹⁹ J/eV ÷ 3.6 × 10⁶ J/kWh ≈ 12.6 kWh
-  ([NIST conversion](https://physics.nist.gov/cgi-bin/cuu/Value?tevj)).
+  ([NIST conversion](https://physics.nist.gov/cgi-bin/cuu/Value?evj)).
   Tool electricity is **OPEN**. Beam energy alone cannot establish wall consumption.
 
 ## Recommendation
