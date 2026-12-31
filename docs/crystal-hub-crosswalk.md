@@ -60,12 +60,13 @@ is not**. The other 49 names of the earlier transcription are confirmed by a sec
 - *Issue*: the number given in #116, confirmed by a citation in the process folder. Whether the
   issue is open or closed was not checked.
 - *T2*: the tier credited in `coverage.yaml`.
-- *Gap*: missing variants of the coverage entry, or a grade that the process does not make. `-`
-  means that none is recorded, not that every industrial route is covered.
+- *Gap*: variants, routes or grades that `coverage.yaml` records as missing, and some grades that the
+  process does not make. `-` means that `coverage.yaml` records none, not that every industrial route
+  is covered; the open points in each `DESIGN.md` were not searched.
 
 | Hub | Registry slug | Coverage entry | Routes covered | Process (tier) | Issue | Gap |
 | --- | --- | --- | --- | --- | --- | --- |
-| Acetic acid | `acetic-acid` | `acetic-acid` | methanol carbonylation; acetaldehyde oxidation | `acetic-acid-1` (T2), `acetic-acid-oxidation-1` (T2) | [#128](https://github.com/ChemE-as-Code/process-library/issues/128) | - |
+| Acetic acid | `acetic-acid` | `acetic-acid` | methanol carbonylation; acetaldehyde oxidation | `acetic-acid-1` (T2), `acetic-acid-oxidation-1` (T2) | [#128](https://github.com/ChemE-as-Code/process-library/issues/128) | butane or naphtha oxidation |
 | Acetic anhydride | `acetic-anhydride` | `acetic-anhydride` | ketene from acetic acid | `acetic-anhydride-1` (T2) | [#131](https://github.com/ChemE-as-Code/process-library/issues/131) | - |
 | Acetone | `acetone` | `cumene-phenol`, `acetone` | cumene hydroperoxide; isopropanol dehydrogenation | `acetone-1` (T2), `acetone-ipa-1` (T2) | [#132](https://github.com/ChemE-as-Code/process-library/issues/132) | - |
 | Acetyl chloride | `acetyl-chloride` | `acetyl-chloride` | acetic acid and PCl3 | `acetyl-chloride-1` (T2) | [#142](https://github.com/ChemE-as-Code/process-library/issues/142) | - |
@@ -82,14 +83,14 @@ is not**. The other 49 names of the earlier transcription are confirmed by a sec
 | Di-tert-butyl dicarbonate | `di-tert-butyl-dicarbonate` | `di-tert-butyl-dicarbonate` | tert-butoxide, CO2 and phosgene | `di-tert-butyl-dicarbonate-1` (T2) | [#160](https://github.com/ChemE-as-Code/process-library/issues/160) | - |
 | Dimethylamine | `dimethylamine` | `methylamines` | methanol and ammonia, joint plant | `methylamines-1` (T2) | [#166](https://github.com/ChemE-as-Code/process-library/issues/166) | - |
 | N,N-Dimethylformamide | `dimethylformamide` | `dimethylformamide` | dimethylamine carbonylation | `dmf-1` (T2) | [#127](https://github.com/ChemE-as-Code/process-library/issues/127) | - |
-| Ethanol | `ethanol` | `bioethanol`, `ethanol-synthetic` | corn, sugarcane and corn-stover fermentation; ethylene hydration | `bioethanol-1` (T2), `bioethanol-sugarcane-1` (T2), `cellulosic-ethanol-1` (T2), `ethanol-1` (T2) | [#129](https://github.com/ChemE-as-Code/process-library/issues/129) | - |
+| Ethanol | `ethanol` | `bioethanol`, `ethanol-synthetic` | corn, sugarcane and corn-stover fermentation; ethylene hydration | `bioethanol-1` (T2), `bioethanol-sugarcane-1` (T2), `cellulosic-ethanol-1` (T2), `ethanol-1` (T2) | [#129](https://github.com/ChemE-as-Code/process-library/issues/129) | molasses and annexed sugar mills |
 | Ethylene glycol | `ethylene-glycol` | `ethylene-oxide` | oxygen-based ethylene oxide, hydrated on site | `ethylene-glycol-1` (T2) | [#172](https://github.com/ChemE-as-Code/process-library/issues/172) | air-based and OMEGA variants of the entry |
-| Formaldehyde | `formaldehyde` | `formaldehyde` | metal oxide; silver | `formaldehyde-1` (T2), `formaldehyde-silver-1` (T2) | [#169](https://github.com/ChemE-as-Code/process-library/issues/169) | - |
+| Formaldehyde | `formaldehyde` | `formaldehyde` | metal oxide; silver | `formaldehyde-1` (T2), `formaldehyde-silver-1` (T2) | [#169](https://github.com/ChemE-as-Code/process-library/issues/169) | partial-conversion silver variant |
 | Hydrazine | `hydrazine` | `hydrazine` | peroxide (ketazine), as hydrate | `hydrazine-1` (T2) | [#141](https://github.com/ChemE-as-Code/process-library/issues/141) | anhydrous grade |
 | Hydrogen | `hydrogen` | `hydrogen` | steam reforming; PEM electrolysis | `hydrogen-1` (T2), `hydrogen-pem-electrolysis-1` (T2) | [#117](https://github.com/ChemE-as-Code/process-library/issues/117) | capture variants, coal gasification, alkaline and solid-oxide electrolysis |
 | Hydrogen bromide | `hydrogen-bromide` | `hydrogen-bromide` | burner, 48 wt% acid | `hydrogen-bromide-1` (T2) | [#130](https://github.com/ChemE-as-Code/process-library/issues/130) | anhydrous grade |
 | Hydrogen chloride | `hydrogen-chloride` | `hydrogen-chloride` | burner, 33 wt% acid | `hydrogen-chloride-1` (T2) | [#137](https://github.com/ChemE-as-Code/process-library/issues/137) | anhydrous grade |
-| Hydrogen iodide | `hydrogen-iodide` | `hydrogen-iodide` | hydrogen and iodine over nickel | `hydrogen-iodide-1` (T2) | [#149](https://github.com/ChemE-as-Code/process-library/issues/149) | - |
+| Hydrogen iodide | `hydrogen-iodide` | `hydrogen-iodide` | hydrogen and iodine over nickel | `hydrogen-iodide-1` (T2) | [#149](https://github.com/ChemE-as-Code/process-library/issues/149) | aqueous grade (hydriodic acid) |
 | Hydrogen peroxide | `hydrogen-peroxide` | `hydrogen-peroxide` | anthraquinone autoxidation | `hydrogen-peroxide-1` (T2) | [#170](https://github.com/ChemE-as-Code/process-library/issues/170) | - |
 | Iodine | `iodine` | `iodine` | chlorine oxidation of brine | `iodine-1` (T2) | [#145](https://github.com/ChemE-as-Code/process-library/issues/145) | - |
 | **Iodoethane** | none | none | none | none | none known | **no registry entry, coverage entry or process** |
@@ -101,7 +102,7 @@ is not**. The other 49 names of the earlier transcription are confirmed by a sec
 | Methylmagnesium bromide | `methylmagnesium-bromide` | `methylmagnesium-bromide` | magnesium and methyl bromide | `methylmagnesium-bromide-1` (T2) | [#157](https://github.com/ChemE-as-Code/process-library/issues/157) | - |
 | Methyltriphenylphosphonium bromide | `methyltriphenylphosphonium-bromide` | `methyltriphenylphosphonium-bromide` | triphenylphosphine and methyl bromide | `methyltriphenylphosphonium-bromide-1` (T2) | [#133](https://github.com/ChemE-as-Code/process-library/issues/133) | - |
 | N-Bromosuccinimide | `n-bromosuccinimide` | `n-bromosuccinimide` | succinimide bromination | `n-bromosuccinimide-1` (T2) | [#140](https://github.com/ChemE-as-Code/process-library/issues/140) | - |
-| Nitric acid | `nitric-acid` | `nitric-acid`, `nitric-acid-concentrated` | dual-pressure ammonia oxidation; concentration | `nitric-acid-1` (T2), `nitric-acid-concentrated-1` (T2) | [#119](https://github.com/ChemE-as-Code/process-library/issues/119) | mono-pressure and N2O-abatement variants |
+| Nitric acid | `nitric-acid` | `nitric-acid`, `nitric-acid-concentrated` | dual-pressure ammonia oxidation; concentration | `nitric-acid-1` (T2), `nitric-acid-concentrated-1` (T2) | [#119](https://github.com/ChemE-as-Code/process-library/issues/119) | mono-pressure variant; N2O abatement only as a lumped step in `nitric-acid-1`, with a design brief in `nox-n2o-abatement-1` ([#1554](https://github.com/ChemE-as-Code/process-library/issues/1554)) |
 | Oxalyl chloride | `oxalyl-chloride` | `oxalyl-chloride` | oxalic acid and PCl5 | `oxalyl-chloride-1` (T2) | [#144](https://github.com/ChemE-as-Code/process-library/issues/144) | - |
 | Phosgene | `phosgene` | `phosgene` | CO and chlorine | `phosgene-1` (T2) | [#164](https://github.com/ChemE-as-Code/process-library/issues/164) | - |
 | Phosphorus oxychloride | `phosphorus-oxychloride` | `phosphorus-oxychloride` | phosphorus, chlorine and oxygen | `phosphorus-oxychloride-1` (T2) | [#135](https://github.com/ChemE-as-Code/process-library/issues/135) | - |
@@ -139,7 +140,7 @@ a judgement.
 | --- | --- | --- | --- |
 | 1 | Methanol: syngas production | `methanol-1` starts from an ASSUMED syngas, so its footprint lacks the reformer. `hydrogen-1` and `ammonia-1` already model steam reforming | LVOC BREF, IEA 2018 |
 | 2 | Hydrogen, ammonia and methanol from coal | The coverage plan marks them as needed for market mixes | IEA 2021 and 2023, LVIC-AAF BREF |
-| 3 | Nitric acid: N2O abatement | N2O from nitric acid is one of the burdens that set the GHG criterion of the coverage plan | LVIC-AAF BREF, IPCC 2006 |
+| 3 | Nitric acid: N2O abatement as a designed step | Abatement is already included, but only as a lumped reactor: `nitric-acid-1` lowers N2O from 7.0 to 2.5 kg per t HNO3, the ratio of two IPCC default factors and not a catalyst performance. The dedicated brief `nox-n2o-abatement-1` ([#1554](https://github.com/ChemE-as-Code/process-library/issues/1554)) selects a tertiary iron-zeolite route, but has no flowsheet or dataset and no tier. Proposal: have the brief reviewed and develop it under #1554; no new issue | LVIC-AAF BREF, IPCC 2006 |
 
 ### Proposed roadmap changes
 
