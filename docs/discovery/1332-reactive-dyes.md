@@ -4,7 +4,7 @@
 
 ## Which dye and which gate?
 
-Select **C.I. Reactive Blue 19** (C.I. 61200, CAS 2580-78-1), the disodium sulfate ester C22H16N2Na2O11S3. Sigma R8001 [S] establishes a commercial powder with approximately 40–65% dye. The functional unit is **1,000 kg of powder at 50 wt% active disodium ester** (ASSUMED target within that range). The assay basis and filler of any particular supplier lot are OPEN. The sulfate ester carries the latent vinyl sulfone functionality. Conversion in the alkaline dyebath and fibre fixation lie beyond the gate [U].
+Select **C.I. Reactive Blue 19** (C.I. 61200, CAS 2580-78-1), the disodium sulfate ester C22H16N2Na2O11S3 (nominal 626 kg/kmol). Sigma R8001 [S] establishes a commercial powder with approximately 40–65% dye. The functional unit is **1,000 kg of powder at 50 wt% active disodium ester and 50 wt% NaCl** (ASSUMED target within that range). The assay basis and filler of any particular supplier lot are OPEN. The sulfate ester carries the latent vinyl sulfone functionality. Conversion in the alkaline dyebath and fibre fixation lie beyond the gate [U].
 
 | Chromophore and anchor | Demonstration | Decision |
 |---|---|---|
@@ -15,7 +15,7 @@ Select **C.I. Reactive Blue 19** (C.I. 61200, CAS 2580-78-1), the disodium sulfa
 
 ## Reaction and separation
 
-[P] starts with the meta-substituted aniline solution at pH 6.3, disperses bromamine acid and adds sodium phosphates and copper powder. At 90 °C the pH falls to 5.6 and stabilises within the reported 15 min reaction. This laboratory time excludes batch turnaround. Clarification with filter aid precedes either spray drying or KCl precipitation. Select precipitation to separate soluble salts before drying. Wash, dry and blend with NaCl (ASSUMED finishing sequence). Salt dose, precipitation temperature, cake washing and dryer conditions are OPEN experimentally.
+[P] starts with the meta-substituted aniline solution at pH 6.3, disperses bromamine acid and adds sodium phosphates and copper powder. At 90 °C the pH falls to 5.6 and stabilises within the reported 15 min reaction. This laboratory time excludes batch turnaround. Clarification with filter aid precedes either spray drying or KCl precipitation. [P] states that KCl salting out produces the less soluble potassium salt. To retain the disodium product, **ASSUME** salting out with NaCl, followed by filtration, washing, drying and blending with fresh NaCl. [P] does not establish recovery with NaCl. Salt dose, precipitation temperature, cake washing and dryer conditions are OPEN experimentally.
 
 Calculated formal equations from [P] and [S]. For consistent sodium accounting, purchase both organic feeds as anhydrous monosodium salts (ASSUMED). The patent's charged masses and assays are not used as salt specifications. B is sodium bromaminate, A is sodium 3-(2-sulfatoethylsulfonyl)aniline and D is the disodium product.
 
@@ -25,7 +25,7 @@ C14H7BrNNaO5S + C8H10NNaO6S2 → C22H16N2Na2O11S3 + HBr
 HBr + Na2HPO4 → NaBr + NaH2PO4
 ```
 
-HBr denotes acid equivalents taken up by buffer in the same vessel. The equations describe net substitution and neutralisation. Actual phosphate speciation and the pH trajectory with these salt feeds require testing. [P] reports about 70% yield on bromamine acid and detects both ester and vinyl dye in the filtrate. **ASSUMED** ester yield is 70% on B, using that yield only as a scenario anchor. Treat the balance as unreacted feeds and neglect vinyl formation and copper oxidation for closure. This overstates recoverable starting material if side reactions occur. HPLC percentages cannot establish isolated ester mass.
+HBr denotes acid equivalents taken up by buffer in the same vessel. The equations describe net substitution and neutralisation. Actual phosphate speciation and the pH trajectory with these salt feeds require testing. [P] reports a maximum sulfate ester yield of 70% on bromamine acid and detects both ester and vinyl dye in the filtrate. **ASSUMED** ester yield is 70% on B, using that yield only as a scenario anchor. Treat the balance as unreacted feeds and neglect vinyl formation and copper oxidation for closure. This overstates recoverable starting material if side reactions occur. HPLC percentages cannot establish isolated ester mass.
 
 ## Calculated batch per tonne sold
 
@@ -40,21 +40,21 @@ Use ASSUMED nominal atomic masses (kg/kmol of atoms) H 1, C 12, N 14, O 16, Na 2
 | Copper powder | 72.07 | 60n kg |
 | Filter aid | 10.00 | ASSUMED dry |
 | Process and wash water | 6,000.00 | ASSUMED combined |
-| KCl | 1,000.00 | ASSUMED salting agent |
-| NaCl | 500.00 | ASSUMED dry standardiser |
+| NaCl for precipitation | 1,000.00 | ASSUMED salting agent |
+| NaCl for blending | 500.00 | ASSUMED dry standardiser |
 | **Total before rounding** | **8,945.30** | |
 
 | Leaving stream | kg | Destination and calculated contents |
 |---|---:|---|
-| Standardised powder | 1,000.00 | Sale, 500 ester plus 500 NaCl |
+| Standardised powder | 1,000.00 | Sale, 500 disodium ester plus 500 blending NaCl |
 | Wet clarification residue | 327.64 | Metals treatment, all Cu and aid, 145.57 residual B and 100 water |
-| Mother liquor and washings | 7,117.66 | Wastewater treatment, 5,400 water, 109.18 residual A, 26.32 lost ester and inorganic salts below |
+| Mother liquor and washings | 7,117.66 | Wastewater treatment, 5,400 water, 109.18 residual A, 26.32 lost disodium ester and 1,582.17 inorganic salts including 1,000 NaCl |
 | Dryer vent | 500.00 | Water evaporated from isolated cake, excluding carrier air |
 | **Total** | **8,945.30** | No credited co-product or recycle |
 
-Calculated residual before rounding = **0 kg/t** by stoichiometry and complete allocation (rounded input rows give +0.01 kg/t). Dissolved inorganic salt to aqueous treatment = 1,000 KCl + 103 × 0.70n NaBr + 120 × 1.90n NaH2PO4 + 142 × 1.30n Na2HPO4 = **1,582.17 kg/t** in **7.118 t/t** of liquid. This excludes organic sodium salts and product diluent. Each additional kg of KCl adds one kg to both loads at fixed recovery and water use.
+Calculated residual before rounding = **0 kg/t** by stoichiometry and complete allocation (rounded input rows give +0.01 kg/t). Dissolved inorganic salt to aqueous treatment = 1,000 NaCl + 103 × 0.70n NaBr + 120 × 1.90n NaH2PO4 + 142 × 1.30n Na2HPO4 = **1,582.17 kg/t** in **7.118 t/t** of liquid. This excludes organic sodium salts and product diluent. Each additional kg of NaCl used for precipitation adds one kg to both loads at fixed recovery and water use.
 
-These ideal splits assume complete displacement of cake salts, no potassium exchange, no dissolved Cu or phosphate in clarification solids and no dust losses. [P] describes phosphate in residue and partial copper oxidation, so actual metal and phosphorus loads are OPEN. Dryer energy is **OPEN** pending cake moisture, inlet temperature, exhaust humidity and heat losses. Packaging, feed manufacture, waste treatment and textile use are outside the gate.
+These ideal splits assume complete displacement of cake salts, no dissolved Cu or phosphate in clarification solids and no dust losses. [P] describes phosphate in residue and partial copper oxidation, so actual metal and phosphorus loads are OPEN. Dryer energy is **OPEN** pending cake moisture, inlet temperature, exhaust humidity and heat losses. Packaging, feed manufacture, waste treatment and textile use are outside the gate.
 
 ## Library interfaces
 
@@ -66,7 +66,7 @@ Checked process directories and discovery titles/content against `lci/mappings.y
 | A | No matching meta ester process or brief. The para isomer in 1193 cannot substitute. | Both mapping and open synthesis missing |
 | Phosphate salts | No matching standalone process found | `sodium-dihydrogen-phosphate` and `disodium-hydrogen-phosphate` have open estimates in `chemicals-feeds-c2.yaml` and `chemicals-feeds-w7.yaml` respectively. Hydration and grades OPEN. |
 | Acids and caustic, upstream only | `phosphoric-acid-1`, `sulfuric-acid-1`, `chlor-alkali-1` | `phosphoric-acid` and `sodium-hydroxide` link to process datasets, `sulfuric-acid` to an Atlas market. No separate direct charge. Any pH correction is OPEN. |
-| KCl and NaCl | `potassium-chloride-1` and [1157](1157-sodium-chloride.md) | KCl dataset used directly in `inorganics-gases-fertilisers.yaml`, no dedicated KCl feed key found. `sodium-chloride` uses rock salt in `chemicals-tier0.yaml`. Purification to dye grade OPEN. |
+| NaCl (1,500 kg per tonne for precipitation and blending combined) | [1157](1157-sodium-chloride.md) | `sodium-chloride` uses rock salt in `chemicals-tier0.yaml`. Purification to dye grade OPEN. |
 | Cu and filter aid | `copper-sx-ew-1` and [777](777-primary-copper-smelting.md) concern bulk metal | `copper` has an open estimate. Powder preparation and grade-specific filter aid supply OPEN. |
 
 Before a process entry, obtain a representative plant batch sheet and throughput, feed assays and counterions, a calibrated ester/vinyl/by-product analysis, isolated recoveries, copper recycle and purge measurements, salt solubility and wash trials, effluent analyses, cycle and utility logs, dust control data and a release specification covering moisture, strength and residual metals.
