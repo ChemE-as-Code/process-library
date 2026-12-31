@@ -137,3 +137,56 @@ def test_incomplete(library):
     assert "composition" in reasons["carbon"]
     assert "no direct" in reasons["energy"]
     assert report["counts"]["gwp100"]["not assessed"] == 5
+
+
+@pytest.mark.parametrize(
+    "service", ["inert-waste-landfill", "textile-wet-processing-synthetic"]
+)
+def test_kilogram_service(library, service):
+    mappings = tool.read(library / "lci/mappings.yaml")
+    mappings["technosphere"][service] = {"activity": {"unit": "kilogram"}}
+    activity = {
+        "reference_product": "carbon",
+        "inputs": [{"use": "carbon", "amount": 0.1}, {"use": service, "amount": 1}],
+    }
+    rows = {
+        k: (v, reason)
+        for k, v, _, reason in tool.inventory(activity, mappings, {"carbon": 1}, {})
+    }
+    assert rows["mass"] == (0.1, "")
+    assert rows["carbon"] == (0.9, "")
+
+
+@pytest.mark.parametrize(
+    "name", ["Methane, difluoro-, HFC-32", "Ethane, pentafluoro-, HFC-125"]
+)
+def test_unknown_emission_preserves_identity(library, name):
+    mappings = tool.read(library / "lci/mappings.yaml")
+    activity = {
+        "reference_product": "carbon",
+        "inputs": [{"use": "carbon", "amount": 1}],
+        "emissions": [{"flow": {"name": name, "unit": "kilogram"}, "amount": 1}],
+    }
+    carbon = {"carbon": 1, "methane": 0.75, "ethane": 0.8}
+    reasons = {
+        k: reason for k, _, _, reason in tool.inventory(activity, mappings, carbon, {})
+    }
+    assert reasons["carbon"] == "unknown emission: " + name.lower()
+
+
+def test_known_emission_names(library):
+    mappings = tool.read(library / "lci/mappings.yaml")
+    activity = {
+        "reference_product": "carbon",
+        "inputs": [{"use": "carbon", "amount": 1.75}],
+        "emissions": [
+            {"flow": {"name": name, "unit": "kilogram"}, "amount": 1}
+            for name in ("Methane, non-fossil", "Dinitrogen monoxide")
+        ],
+    }
+    carbon = {"carbon": 1, "methane": 0.75, "nitrous oxide": 0}
+    rows = {
+        k: (v, reason)
+        for k, v, _, reason in tool.inventory(activity, mappings, carbon, {})
+    }
+    assert rows["carbon"] == (0, "")

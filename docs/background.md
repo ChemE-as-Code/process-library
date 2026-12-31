@@ -432,8 +432,11 @@ A screening dataset without findings remains unreviewed and `screening`.
 
 - For one kilogram of product, flag outside 0.8–5 kg of direct material inputs.
   The wide range allows minor omissions and substantial rejects. Dataset inputs
-  include dilution by the stated content fraction. Services and common fuels are
-  excluded. Crops, allocated burdens and missing water can explain low totals.
+  include dilution by the stated content fraction. Wastewater treatment,
+  synthetic textile wet processing and inert waste landfill are services. Their
+  throughput contributes neither material mass nor carbon. The mass check also
+  excludes common fuels, even when used as feedstocks. This can explain low
+  totals, as can oxygen from air, crops, allocated burdens and missing water.
 - Compare incoming carbon with product plus direct emitted carbon using registry
   formulas and atomic masses from the chemicals package. Flag a difference over
   10% of the larger side to allow for rounding and minor losses. Unknown compositions,

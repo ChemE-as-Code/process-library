@@ -24,6 +24,12 @@ ENERGY = (0, 100)  # kWh/kg combined, catch gross scale errors even for intensiv
 MIN_GROUP = 5  # leave at least four peers
 MAD_LIMIT = 5  # raw median absolute deviations, conservative for small groups
 FUELS = {"diesel", "fuel-oil", "gas-oil", "hard-coal", "natural-gas", "natural-gas-m3"}
+# Service amounts describe throughput, even when billed per kilogram.
+SERVICES = {
+    "wastewater-treatment",
+    "textile-wet-processing-synthetic",
+    "inert-waste-landfill",
+}
 CHECKS = ("mass", "carbon", "energy", "gwp100")
 
 
@@ -109,7 +115,7 @@ def inventory(activity, mappings, carbon, scores):
         ):
             has_energy = True
             energy += amount if unit == "kilowatt hour" else amount / 3.6
-        elif key == "wastewater-treatment":
+        elif key in SERVICES:
             continue
         elif key in FUELS:
             fuel = "fuel or feedstock: " + key
@@ -127,7 +133,10 @@ def inventory(activity, mappings, carbon, scores):
     emissions = activity.get("emissions", [])
     for item in emissions:
         flow = item["flow"]
-        name = flow["name"].split(",")[0].lower()
+        # Commas can be part of the chemical identity (e.g. HFC-32).
+        name = re.sub(r", (?:non-)?fossil$", "", flow["name"].lower())
+        if name == "dinitrogen monoxide":
+            name = "nitrous oxide"
         fraction = carbon.get(name)
         if fraction is None or flow["unit"] != "kilogram":
             carbon_gap = "unknown emission: " + name
