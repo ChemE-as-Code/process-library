@@ -70,11 +70,24 @@ scrubber discharge, sweep gas, excess hydrogen, heat and Pd losses remain **OPEN
 
 ## Library demand
 
-Two inventories flag missing backgrounds [4]. In `aniline-1`, `hydrogenation-catalyst`
-is promoted Pd–V–Pb on alumina. In `hydrogen-peroxide-1`, `palladium-catalyst-loss`
-counts replacement metal only. Their Atlas mappings already use `pd-on-alumina-catalyst`
-and `palladium`, respectively. Neither exchange directly maps to manufacture of this
-grade. Confirm the customer specification and metal recovery basis before linking either.
+**Catalyst use without a replacement exchange [4].** The closest consumer,
+`cyclohexanone-1`, uses 1 wt% Pd/Al₂O₃. Its inventory neither includes catalyst
+replacement nor treats it as a cutoff, so there is no exchange to link yet.
+`vinyl-acetate-1` likewise omits Pd/Au catalyst replacement. `pygas-hydrotreating-1`
+lists the first-stage palladium catalyst under `cutoff` and does not model replacement.
+
+**Existing exchanges with Atlas proxies [4].** The following exchanges carry
+`missing` notes but already have mappings.
+
+- `aniline-1` maps `hydrogenation-catalyst` (promoted Pd–V–Pb on alumina) to
+  `pd-on-alumina-catalyst`.
+- `hydrogen-peroxide-1` maps `palladium-catalyst-loss` to `palladium` because
+  it counts only replacement metal.
+- `terephthalic-acid-1` and `isophthalic-acid-1` both map their Pd/C
+  `hydrogenation-catalyst` exchanges to `pd-on-carbon-catalyst`.
+
+None directly represents manufacture of this 0.5 wt% Pd on alumina grade.
+Confirm the customer specification and metal recovery basis before linking.
 
 ## Sources
 
@@ -86,6 +99,8 @@ grade. Confirm the customer specification and metal recovery basis before linkin
    facts only, no vendor content reproduced.
 3. [US3943053A](https://patents.google.com/patent/US3943053A/en), examples 1 and 2,
    catalyst preparation and batch quantity. Public patent facts only, calculations original.
-4. Repository, `processes/<id>/process.yaml` titles for the two alumina entries and
-   `lca/lca.yaml` consumables with corresponding `lca/mappings.yaml` keys for the two
-   consumers above. Library data under CC BY 4.0.
+4. Repository, `processes/<id>/process.yaml` titles for the two alumina entries,
+   `lca/lca.yaml` technology descriptions, replacement notes, cutoffs and consumables
+   for the seven consumers above (see `cyclohexanone-1/lca/lca.yaml`, lines 73–78),
+   and `lca/mappings.yaml` for the four consumers with Atlas proxies.
+   Library data under CC BY 4.0.
