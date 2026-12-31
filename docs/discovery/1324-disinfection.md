@@ -8,7 +8,8 @@
 
 **Recommendation: keep at P3, and model disinfection as a service.** The reference case doses purchased sodium
 hypochlorite into nitrified secondary effluent, holds it in a contact basin, then removes the residual chlorine with
-sodium bisulfite. The Calumet plant in Chicago does this at an average of 270 million US gallons per day (MGD) [1].
+sodium bisulfite. The Calumet plant in Chicago uses this route. Its average design flow is 270 million US gallons
+per day (MGD) [1].
 
 **Treating 1,000 m³ takes about 24 kg of bleach and 4 kg of bisulfite solution** (*calculated* from **ASSUMED** doses).
 Plausible doses move the bleach from 15 to 49 kg.
@@ -179,10 +180,12 @@ chlorine measured in [8].
 ## By-products
 
 - **Trihalomethanes and other chlorinated organics: OPEN.** We found no openly readable plant data for this water.
-- **Nitrification matters.** With 0.21 mg/L of ammonia nitrogen, about 1.1 mg/L of chlorine is enough in theory to oxidise
-  the ammonia (*calculated*, 1.5 mol Cl₂ per mol N). The reference dose exceeds this, so free chlorine is likely. Free
-  chlorine tends to form more trihalomethanes than chloramines do (general chemistry, no plant source
-  read). Effluent with more ammonia needs its own case.
+- **Nitrification matters.** Oxidising 0.21 mg/L of ammonia nitrogen to nitrogen gas takes 1.59 mg/L of chlorine in theory
+  (*calculated*, 1.5 mol Cl₂ per mol N: 0.21 × 1.5 × 70.90 ÷ 14.007). The reference dose of 3.0 mg/L is 1.41 mg/L higher.
+  Free chlorine is therefore possible but not shown, because organics, nitrite and other substances also use chlorine and
+  **their demand is OPEN**. The split of the residual between free chlorine and chloramines is **OPEN** too. It matters
+  because free chlorine tends to form more trihalomethanes than chloramines do (general chemistry, no plant source read).
+  Effluent with more ammonia needs its own case.
 - **Chlorate: OPEN.** It forms as bleach ages, and more so in strong solutions [14]. Bisulfite dosing should not be
   credited with removing it.
 - **Residual chlorine** is toxic to aquatic life. Failures happen: Bay Area sewage plants had 32 violations in 2014–2019
