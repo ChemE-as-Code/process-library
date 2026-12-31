@@ -15,7 +15,7 @@ places dew retting in the field and mechanical extraction before fibre preparati
 
 | Route and outlet | Evidence of scale | Decision |
 | --- | --- | --- |
-| Field dew retting followed by mill scutching for long textile fibre and short tow | [Belgian flax association, processed area per year](https://www.vlasverbond.be/EN/the-belgian-flax-industry) reports about 90,000 t of straw annually. The [Alliance observatory, July 2025 to March 2026 scutching season update](https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory) reports at least 142,000 t of certified long fibre from European mills. Neither series isolates the proposed grade. | Select the mill stage. Long fibre has a market before combing. |
+| Field dew retting followed by mill scutching for long textile fibre and short tow | [Belgian flax association, processed area per year](https://www.vlasverbond.be/EN/the-belgian-flax-industry) reports about 90,000 t of straw processed annually and separately lists 20,000 t/yr of scutched long fibre. Moisture and buyer specifications are **OPEN**. The [Alliance observatory, July 2025 to March 2026 scutching season update](https://allianceflaxlinenhemp.eu/en/flax-linen-hemp-economic-observatory) reports at least 142,000 t of certified long fibre from European mills. | Select the mill stage. Long fibre has a market before combing. |
 | Water retting in tanks followed by scutching | Comparable throughput **OPEN** | Defer pending water demand and treatment data for spent liquor. |
 | Enzyme-assisted retting followed by extraction | Commercial throughput **OPEN** | Defer pending enzyme dose and long-fibre recovery. |
 | Hackling scutched fibre into aligned line and additional short tow | Grade-specific output **OPEN** | Stop before hackling to keep combing losses separate from scutching tow. |
@@ -43,20 +43,37 @@ See [nonwoven fabrics](1198-nonwoven-fabrics.md) and
 
 ## Screening balance
 
-The [LGCgE-hosted brochure, “Valorisation des composantes de la plante”, first paragraph](https://www.lgcge.fr/wp-content/uploads/2018/04/brochure_p2ar.pdf#page=7)
-gives straw-based recoveries. **ASSUMED** joint case using the upper long-fibre
-yield (20%), lower tow and seed yields (10% and 5%) and reported shive share
-(50%). The source does not establish a common moisture basis. Use 10% wet
-basis throughout with no evaporation (**ASSUMED**). All masses below exclude packaging.
+The [Belgian flax association’s annual figures](https://www.vlasverbond.be/EN/the-belgian-flax-industry)
+pair approximately 90,000 t of straw with 20,000 t of scutched long fibre,
+10,000 t of tow, 42,000 t of shives and 9,000 t of linseed. Divide each
+mass by 20,000 to express the balance per tonne of long fibre. The source
+gives no common moisture basis. **ASSUMED** 10% moisture by wet mass in
+every stream, with no evaporation. All masses exclude packaging.
 
-- Purchased straw = 1 / 0.20 = **5.00 t**.
-- Besides 1.00 t long fibre, recover 5 × 0.10 = **0.50 t tow**,
-  5 × 0.50 = **2.50 t shives** and 5 × 0.05 = **0.25 t seed** as potential co-products.
-- The remaining **0.75 t** by difference covers dust and impurities.
-  Treat it as collected waste for screening (**ASSUMED**). Actual recovery,
-  airborne losses and disposal route are **OPEN**.
-- Total output = 5.00 t, matching 4.50 t dry matter and 0.50 t water in.
-  Scutching electricity (kWh/t long fibre) and packaging mass are **OPEN**.
+| Stream | t per t long fibre | Share of straw (rounded) |
+| --- | ---: | ---: |
+| Purchased straw | 4.50 | 100% |
+| Scutched long fibre | 1.00 | 22% |
+| Tow | 0.50 | 11% |
+| Shives | 2.10 | 47% |
+| Linseed | 0.45 | 10% |
+| Unaccounted mass by difference | 0.45 | 10% |
+
+Including the residual, outputs total **4.50 t**, matching the input of
+4.05 t dry matter and 0.45 t water. The approximate annual totals leave
+9,000 t unaccounted for. This gap cannot establish a dust yield.
+
+Classifying the entire gap as collected waste would conflict with the
+[Alliance process map, p. 2](https://allianceflaxlinenhemp.eu/en/document_resources/13/download#page=2),
+which describes waste-free scutching and lists horticultural compost as
+an outlet for dust. Treat captured dust as a potential recovered stream.
+Its mass and destination, airborne losses and any rejects remain **OPEN**.
+
+Scutching electricity (kWh/t long fibre) and packaging mass are **OPEN**.
+For electricity, check the Alliance’s *Life Cycle Assessment (LCA) of
+European Flax™ Scutched Flax* report and the EF 3.1 dataset listed on
+the map, subject to licence terms. Verify that mill consumption can be
+separated from upstream operations.
 
 ## Qualification and priority
 
