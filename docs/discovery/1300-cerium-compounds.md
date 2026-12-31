@@ -86,6 +86,7 @@ Reactions used in the balance (written here, not taken from the patent):
 - 4 CeF₃ + 3 H₃BO₃ + 12 HCl → 4 CeCl₃ + 3 HBF₄ + 9 H₂O
 - HBF₄ + KCl → KBF₄ + HCl
 - 2 CeCl₃ + 3 Na₂CO₃ → Ce₂(CO₃)₃ + 6 NaCl
+- Cl₂ + 2 NaOH → NaCl + NaOCl + H₂O, in the scrubber
 
 **The first reaction releases chlorine.** An earlier Union Oil patent confirms it for this step: the
 leach runs in a closed reactor, the chlorine is purged with air and caustic soda scrubs it
@@ -106,6 +107,7 @@ reducing agent could avoid the chlorine: the control test in [1, col. 7] used hy
 | Cerium in finished carbonate | 82% of feed | [1, col. 8, Example 2] |
 | NaOH and Na₂CO₃ solutions | 50 wt% and 20 wt% | 50% from [1, col. 7], 20% **ASSUMED** |
 | Filter cake | 35 wt% TREO | **ASSUMED** |
+| Chlorine scrubber | 4 wt% NaOH, no excess, all chlorine absorbed | **ASSUMED**. The test in [8, col. 4] trapped chlorine in 1 M NaOH, which is about 4 wt% |
 
 Examples 2 and 3 are combined, which is **ASSUMED** to be valid: Example 3 has the preferred recipe
 but no final yield. Example 2 dissolved 91%, almost the same, and reports the 82%.
@@ -122,16 +124,24 @@ All values are *calculated*.
 | Cerium concentrate, dry | 868.9 | **Cerium carbonate product** | **1,000.0** |
 | Hydrochloric acid, 37% | 2,740.0 | Undissolved solids | 331.9 |
 | Boric acid | 164.0 | KBF₄ | 131.6 |
-| Potassium chloride | 197.8 | Chlorine to scrubber | 49.4 |
+| Potassium chloride | 197.8 | Scrubber liquor | 1,442.6 |
 | Slurry water | 674.1 | Water evaporated in dryer | 285.7 |
-| NaOH solution, 50% | 1,494.5 | NaCl | 1,551.6 |
+| NaOH solution, 50% | 1,494.5 | NaCl in salt liquor | 1,551.6 |
 | Na₂CO₃ solution, 20% | 2,084.2 | Cerium lost after the leach, as CeCl₃ | 74.7 |
-| | | Unused KCl and H₃BO₃ | 219.2 |
-| | | Water in liquor | 4,579.5 |
-| **Total** | **8,223.6** | **Total** | **8,223.6** |
+| NaOH solution to scrubber, 4% | 1,393.2 | Unused KCl and H₃BO₃ | 219.2 |
+| | | Water in salt liquor | 4,579.5 |
+| **Total** | **9,616.8** | **Total** | **9,616.8** |
 
-On a 100% basis the reagents are 1,013.8 kg HCl, 747.2 kg NaOH and 416.8 kg Na₂CO₃. Wash water,
-sulfide, the acid used to return to pH 1.0 and any excess soda ash are left out and are **OPEN**.
+Rows are rounded, so they may differ from the totals by 0.1 kg.
+
+**The balance ends after the chlorine scrubber**, at the same gate as the boundary table. The leach
+releases 49.4 kg chlorine (0.697 kmol), an internal stream. It takes up 55.7 kg NaOH, supplied as
+1,393.2 kg of 4% solution. The scrubber liquor is 40.7 kg NaCl, 51.9 kg NaOCl and 1,350.1 kg water.
+Purge air passes through unchanged and is left out on both sides. Its flow, the caustic excess and
+any chlorine or HCl that slips through are **OPEN**.
+
+On a 100% basis the reagents are 1,013.8 kg HCl, 802.9 kg NaOH (747.2 to the process,
+55.7 to the scrubber) and 416.8 kg Na₂CO₃. Wash water, sulfide, the acid used to return to pH 1.0 and any excess soda ash are left out and are **OPEN**.
 So is where the later cerium loss goes: iron cake, lead cake or liquor. All concentrate that is neither
 cerium nor rare earth in the product is counted as undissolved, although some of its iron, lead and
 alkaline earths will dissolve.
@@ -140,9 +150,10 @@ alkaline earths will dissolve.
 
 | Check | In | Out | Result |
 | --- | ---: | ---: | --- |
-| Total mass, kg | 8,223.6 | 8,223.6 | Closes. Water in the liquor is calculated from the reactions, not used to close the total |
+| Total mass, kg | 9,616.8 | 9,616.8 | Closes. Water in both liquors is calculated from the reactions, not used to close the total |
 | Cerium, kg as CeO₂ | 521.3 | 427.5 product + 41.7 undissolved + 52.1 lost later | Closes. The later loss is the difference between the 92% and 82% yields |
-| Chlorine, kmol Cl | 30.46 | 30.46 | Closes |
+| Chlorine, kmol Cl | 30.458 | 29.065 process streams + 1.393 scrubber liquor | Closes |
+| Sodium, kmol Na | 27.941 | 26.548 salt liquor + 1.393 scrubber liquor | Closes |
 
 These checks show that the arithmetic is consistent. They do not validate the yields. Two results can
 be compared with the sources:
@@ -162,7 +173,8 @@ be compared with the sources:
 | **Base case with boric acid and KCl** | **82%** | **869** |
 
 **Acid excess dominates the reagents.** Two thirds of the HCl is not consumed by the leach and is
-then neutralised, which uses all the NaOH and makes about 70% of the NaCl. Example 1 used only
+then neutralised, which uses all the NaOH outside
+the scrubber and makes about 70% of the NaCl in the salt liquor. Example 1 used only
 85 mL acid per 80 g concentrate but kept 61% of the cerium in solution [1, col. 7]. With no later
 loss, that would mean 1,168 kg concentrate and 1,464 kg acid instead of 2,740 kg. Acid recovery or a
 leaner leach should be the first thing tested.
@@ -178,13 +190,18 @@ leaner leach should be the first thing tested.
 | Fuel for the dryer | 645 / 0.70 | 921 |
 | **Natural gas** | | **about 1,550** |
 
-Heat capacities and both efficiencies are **ASSUMED**. Heat losses during the 9 h leach and all heats
-of reaction in the leach are **OPEN**. Direct CO₂ is about 78 kg, with the gas factor in [7]. The
+The heat of evaporation, 2.257 MJ/kg, is that of water at 100 °C and 1 atm, calculated with IAPWS-IF97
+[9]. That drying needs only this heat is **ASSUMED**: warming the cake and freeing water bound in the
+carbonate are not itemised, but left to the dryer efficiency. Heat capacities and both efficiencies are
+**ASSUMED**. Heat losses during the 9 h leach and all heats of reaction in the leach are **OPEN**. Direct CO₂ is about 78 kg, with the gas factor in [7]. The
 carbonate itself releases none before calcination.
 
 - **Drying depends on the cake.** At 40% TREO in the cake, evaporation falls from 286 to 125 kg.
-- **Neutralisation gives off about 1,040 MJ** (18.7 kmol at 55.8 MJ/kmol, a rounded textbook value).
-  That exceeds the leach heating duty, so cooling is needed and heat recovery is possible.
+- **Neutralisation gives off about 1,040 MJ** (18.7 kmol at 55.8 MJ/kmol). The molar value is
+  *calculated* from the formation enthalpies of liquid water, −285.830 kJ/mol, and aqueous OH⁻,
+  −230.015 kJ/mol [10]. It holds at 25 °C and infinite dilution. Using it for this strong acid and
+  50% caustic is **ASSUMED**, and leaves out their heats of dilution. Scrubber heat is **OPEN**.
+  The release exceeds the leach heating duty, so cooling is needed and heat recovery is possible.
 - **Electricity is OPEN.** No open figure for the filters, pumps, stirring or scrubber was found.
 
 ## Wastes and hazards
@@ -195,7 +212,7 @@ carbonate itself releases none before calcination.
 | KBF₄ | Formed with the residue in one filter cake in Example 3. Adding KCl after filtration, as in Example 2, keeps it separate. No sale is credited |
 | Iron and lead cakes | Lead sulfide is hazardous. Amounts are **OPEN** |
 | Salt liquor | About 1.55 t NaCl per tonne of product, with boron. Boron may limit discharge or reuse |
-| Chlorine | About 49 kg per tonne, *calculated*. Scrubbing it needs at least 56 kg NaOH (2 mol per mol Cl₂), which is not in the balance |
+| Chlorine | About 49 kg per tonne, *calculated*, absorbed in the scrubber. The liquor holds about 52 kg NaOCl, which must be destroyed or used before discharge. How is **OPEN** |
 
 Where thorium goes must be measured before any model is built. It may follow the residue, the iron
 cake or the product.
@@ -247,7 +264,7 @@ material than this grade, so no link is proposed.
 
 ## Source register
 
-Links were read on 2026-12-31, except source 7. Only facts are used, in our own words. No text,
+Links were read on 2026-12-31, except sources 7 and 9. Only facts are used, in our own words. No text,
 table or figure is copied, and no licensed database was used.
 
 | Key | Source | Parts used | Reuse basis |
@@ -259,7 +276,9 @@ table or figure is copied, and no licensed database was used.
 | 5 | USGS (2026), [Mineral Commodity Summaries, Rare Earths](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf) | p. 1 | US government work. Prices are credited there to Argus Media, three values cited |
 | 6 | Thermo Scientific, [certificate of analysis 15295, lot F25N16](https://assets.fishersci.com/TFS-Assets/GC/certificate/Certificate-of-Analysis/015295-F25N16.pdf) | p. 1 | Copyrighted, two values cited |
 | 7 | US EIA, [Carbon Dioxide Emissions Coefficients by Fuel](https://www.eia.gov/environment/emissions/co2_vol_mass.php) | Natural gas, 52.91 kg CO₂ per million Btu, taken from the [#1293 brief](1293-calcium-sulfate.md) and not read again | US government work |
-| 8 | [US 4,980,139](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4980139) (1990), Method for removing chlorine from a gas stream | col. 1 and 3 | Patent, facts cited |
+| 8 | [US 4,980,139](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4980139) (1990), Method for removing chlorine from a gas stream | col. 1, 3 and 4 | Patent, facts cited |
+| 9 | [IAPWS-IF97](https://iapws.org/relguide/IF97-Rev.html) water and steam formulation, run with the `iapws` Python package | Saturated liquid and vapour enthalpy at 0.101325 MPa | Public formulation, own calculation. The linked page was not read |
+| 10 | CODATA, [Key Values for Thermodynamics](https://www.codata.info/resources/databases/key1.html) | Rows H₂O (l) and OH⁻ (aq), formation enthalpy at 298.15 K | Two values cited as facts |
 
 **Encyclopedia chapters.** The Kirk-Othmer and Ullmann chapters named in the issue were not read. No
 value here comes from them, and their relevant sections are **OPEN**.
