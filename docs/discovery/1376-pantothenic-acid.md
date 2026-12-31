@@ -172,7 +172,10 @@ quantified in the sources read.
 1. Pantolactone at stoichiometry: 2 × 2.05651 = 4.11302 kmol
 2. At the 95.3 % assay yield [2]: 4.31586 kmol fed, 561.68 kg, and the same kmol of β-alanine,
    fed as 2.15793 kmol of the calcium salt, 466.65 kg
-3. Unconverted: 0.20284 kmol of each, 26.40 kg of pantolactone and 21.93 kg of calcium β-alaninate
+3. Unconverted, 4.7 % of each feed: **0.20284 kmol of pantolactone**, 26.40 kg, and
+   **0.10142 kmol of calcium β-alaninate**, 21.93 kg. The calcium salt carries two β-alanine
+   units, so those 0.10142 kmol are the 0.20284 kmol of β-alanine equivalents that match the
+   lactone mole for mole.
 
 | Stream, kg per 980 kg of calcium D-pantothenate | In | Out |
 | --- | ---: | ---: |
