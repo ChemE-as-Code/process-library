@@ -36,7 +36,7 @@ of the open background.
   converts the unit with a stated factor and links to the background entry it `use`s.
 - **Site locations.** An entry with `location: site` takes the country passed to
   `install(location=...)`; without one, `default_site_location` (`DE`) is used and the install
-  report says so. Today grid electricity (medium and high voltage) and natural gas follow the
+  report says so. Today grid electricity (low, medium and high voltage) and natural gas follow the
   site. Steam does not (see [Regionalisation](regionalisation.md), section 3).
 - **Atlas first.** An input that another Atlas process makes links, with `prefer_atlas` (the
   default), to the Atlas market of its grade or to the plant ([Markets](markets.md)). The
@@ -85,7 +85,7 @@ dependency.
 | | `platinum`, `rhodium` | market for platinum / rhodium | GLO | Nuss and Eckelman (2014), primary and secondary mix | #1757 |
 | | `limestone` | market for limestone, crushed, washed | RoW | Tier-0 quarry | #1757 |
 | | `concrete` | market for concrete, normal strength | RoW | C25/30 from cement and aggregate | #1757 |
-| electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take their region's (an EU member state the EU's), else GLO (ADR 0059) | #1758 |
+| electricity | `electricity-low-voltage`, `electricity`, `electricity-high-voltage` | market for electricity, low / medium / high voltage | site | grid mix of the site's country, 78 countries, EU and GLO. Others take their region's, else GLO (ADR 0059) | #1758 |
 | fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
 | | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
@@ -197,12 +197,93 @@ distribution losses up to the voltage level (open national statistics).
   country without data falls back to its region, and the install report says so
   ([Regionalisation](regionalisation.md), section 4).
 - **Today** (`scripts/open_electricity.py`, generated `lci/open/electricity.yaml`): Ember 2024
-  generation shares for 30 countries, the EU and `GLO`, climate change only; combustion factors
+  generation shares for 78 countries, the EU and `GLO`, climate change only; combustion factors
   from the IPCC 2006 guidelines and upstream and non-fossil life-cycle medians from AR5 WGIII
   Annex III as cited single facts; losses from Eurostat (EU) and the US EIA (all others); net
   imports ignored, their share stated per country. A country without a version takes the version of
   its first region up the hierarchy of `lci/regions.yaml` that has one (an EU member state the EU
   mix), else `GLO` (ADR 0059).
+
+#### Electricity expansion (Refs #1856)
+
+All 80 locations have low, medium and high voltage screening mixes. Medium and low
+voltage include the full grid loss. High voltage includes one third (ASSUMED).
+The first ten additions cover countries named by markets or deployments. Ukraine
+has no 2024 generation in the pinned Ember file. Next come the remaining EU members,
+then the largest remaining generators by 2024 TWh, a proxy for electricity use
+that ignores trade. Iraq remains excluded because EIA losses exceed 30% (51%).
+
+On 2026-12-31, installing the strict open build with
+`install(path, location="AT", leave_out_gaps=True)` in a temporary Brightway project
+selected Austrian grid providers for 872 medium, 44 high and 2 low voltage links.
+None fell back to the EU. The run omitted the same 81 preliminary mapping gaps
+reported by the default build.
+
+The comparison uses kg CO₂e/kWh throughout. MV is delivered electricity and the last
+column removes losses. The percentage compares MV with [Ember Yearly Electricity
+Data](https://ember-energy.org/data/yearly-electricity-data/) (CC BY 4.0, accessed
+2026-12-31), 2024 total generation intensity converted from g/kWh. Both are life-cycle
+intensities, not direct stack emissions. Ember intensities are for comparison only.
+
+| Country | Reason | MV | Ember | Difference | Before losses |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chile (CL) | Market/deployment | 0.2648 | 0.2609 | +1.5% | 0.2490 |
+| Denmark (DK) | Deployment | 0.1588 | 0.1323 | +20.1% | 0.1479 |
+| Iceland (IS) | Deployment | 0.0290 | 0.0278 | +4.1% | 0.0281 |
+| Nigeria (NG) | Deployment | 0.4150 | 0.4757 | -12.8% | 0.3577 |
+| Portugal (PT) | Deployment | 0.1343 | 0.1106 | +21.4% | 0.1224 |
+| Austria (AT) | Market | 0.1268 | 0.1035 | +22.6% | 0.1208 |
+| Botswana (BW) | Market | 1.0743 | 0.8394 | +28.0% | 0.9205 |
+| Finland (FI) | Market | 0.0842 | 0.0668 | +26.0% | 0.0809 |
+| Kenya (KE) | Market | 0.1441 | 0.0835 | +72.5% | 0.1084 |
+| Uruguay (UY) | Market | 0.0841 | 0.0688 | +22.3% | 0.0767 |
+| Bulgaria (BG) | EU | 0.2913 | 0.2791 | +4.4% | 0.2714 |
+| Cyprus (CY) | EU | 0.7770 | 0.5130 | +51.5% | 0.7440 |
+| Czechia (CZ) | EU | 0.4214 | 0.4142 | +1.7% | 0.3985 |
+| Estonia (EE) | EU | 0.5656 | 0.3442 | +64.4% | 0.4795 |
+| Greece (GR) | EU | 0.3616 | 0.3218 | +12.4% | 0.3242 |
+| Croatia (HR) | EU | 0.2038 | 0.1705 | +19.5% | 0.1835 |
+| Hungary (HU) | EU | 0.2039 | 0.1839 | +10.9% | 0.1913 |
+| Ireland (IE) | EU | 0.3204 | 0.2708 | +18.3% | 0.2973 |
+| Lithuania (LT) | EU | 0.1538 | 0.1161 | +32.5% | 0.1429 |
+| Luxembourg (LU) | EU | 0.1483 | 0.1217 | +21.8% | 0.1460 |
+| Latvia (LV) | EU | 0.1778 | 0.1345 | +32.2% | 0.1684 |
+| Malta (MT) | EU | 0.4563 | 0.4881 | -6.5% | 0.4223 |
+| Romania (RO) | EU | 0.2747 | 0.2597 | +5.8% | 0.2449 |
+| Slovenia (SI) | EU | 0.2465 | 0.2305 | +7.0% | 0.2304 |
+| Slovakia (SK) | EU | 0.1227 | 0.0972 | +26.3% | 0.1146 |
+| Bangladesh (BD) | Generation | 0.6705 | 0.6933 | -3.3% | 0.6247 |
+| Algeria (DZ) | Generation | 0.5323 | 0.6332 | -15.9% | 0.4848 |
+| Kuwait (KW) | Generation | 0.7091 | 0.6353 | +11.6% | 0.6459 |
+| Colombia (CO) | Generation | 0.3172 | 0.2982 | +6.4% | 0.2918 |
+| Uzbekistan (UZ) | Generation | 0.4764 | 1.0384 | -54.1% | 0.4536 |
+| Israel (IL) | Generation | 0.5160 | 0.5407 | -4.6% | 0.4936 |
+| Venezuela (VE) | Generation | 0.1078 | 0.0859 | +25.4% | 0.0857 |
+| Peru (PE) | Generation | 0.2373 | 0.2555 | -7.2% | 0.2120 |
+| Lao PDR (LA) | Generation | 0.3004 | 0.2321 | +29.4% | 0.2369 |
+| Oman (OM) | Generation | 0.5041 | 0.5281 | -4.6% | 0.4714 |
+| Belarus (BY) | Generation | 0.3573 | 0.3292 | +8.5% | 0.3305 |
+| New Zealand (NZ) | Generation | 0.1219 | 0.1116 | +9.2% | 0.1136 |
+| Morocco (MA) | Generation | 0.7910 | 0.5802 | +36.3% | 0.6516 |
+| Paraguay (PY) | Generation | 0.0352 | 0.0249 | +41.5% | 0.0252 |
+| Bahrain (BH) | Generation | 0.4991 | 0.9025 | -44.7% | 0.4864 |
+
+Differences over 25% reflect the delivery boundary and the use of common technology
+factors across countries. Compare Ember with the last column to isolate the effect of technology factors.
+
+- VE, LA and PY agree within 3% before losses. BW and MA also include a higher coal
+  factor (about 0.94 here versus 0.86 and 0.83 in Ember).
+- CY, EE and KE use the oil proxy for other fossil generation (about 0.96 including
+  upstream versus Ember’s 0.66). Kenya also loses nearly a quarter of grid input.
+- FI and SK use 0.012 for nuclear versus about 0.005 in Ember. The other fossil
+  proxy also raises Finland’s result. LT and LV use about 0.49 for gas including
+  upstream versus 0.38 and 0.36.
+- UZ and BH are gas dominated. Ember's intensities are 1.27 and 0.90 kg per kWh of gas generation
+  against about 0.49 here. Ember takes life-cycle gas factors per country, for the year 2017, with
+  upstream methane and the efficiency of the national plants ([Ember methodology](https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf),
+  accessed 2026-12-31). This model gives every country a modern combined cycle (55 %, AR5 median) and one
+  global upstream median, so the UZ and BH mixes are probably too low. Read them as lower
+  estimates until the gas factors differ by country.
 
 ### 3.4 Fuels, heat and steam (#1759, #1750)
 
@@ -233,12 +314,18 @@ utilities) and #45.
 
 ### 3.6 Freight transport (#1761)
 
-Road freight per tonne-kilometre: tank-to-wheel from open emission factors (the UK
-government's greenhouse gas conversion factors for company reporting, Open Government Licence;
-the EMEP/EEA air pollutant emission inventory guidebook), well-to-tank from the fuel datasets of
-section 3.4. Vehicle and road infrastructure are counted or excluded with a stated reason. Rail,
-barge, sea tanker and pipeline follow as markets need them. Today: lorry freight (HGV average)
-and bulk sea freight (for bauxite), both from the UK conversion factors 2026.
+Freight services use net tonne-kilometres. Road options include average and class-specific
+lorries, refrigerated and tanker trips, vans and electric hydrogen trailers. Rail includes
+diesel and electric traction and a dedicated chemical tank wagon. Other options include
+inland barges, bulk, container and tanker ships, ferries, refrigerated shipping and air freight.
+Fuelled modes combine direct emissions with upstream fuel supply or explicit well-to-tank
+factors. Electric services draw from the study grid.
+
+The [screening scenarios](open-coverage.md#8-batches-written) include electric pumping for
+crude, refined products and dense CO₂, and electric natural gas recompression. Apply these
+only to additional transport beyond the supply inventory. Gas supply already represents
+transport methane. The new scenarios exclude vehicle and infrastructure construction and
+maintenance pending #1824.
 
 ## 4. Completeness check
 
@@ -353,7 +440,7 @@ mapping check the same way).
 | tracker: provider profiles and comparison | #1755 | open; the profile is built (ADR 0052), the comparison waits for a licence holder |
 | chemicals and materials | #1756 | done: every entry has an Atlas or Tier-0 target |
 | metals and minerals | #1757 | done: Nuss and Eckelman metals, steel, minerals |
-| grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback up the region hierarchy (ADR 0059) |
+| grid electricity per country | #1758 | done for phase 1 (78 countries, EU, GLO); fallback up the region hierarchy (ADR 0059) |
 | natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile); fallback up the region hierarchy (ADR 0059) |
 | water and waste | #1760 | done |
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |

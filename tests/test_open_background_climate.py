@@ -550,3 +550,21 @@ def test_batch_1811_7_plastics_recycling_and_conversion_by_hand(gwp) -> None:
     # flexible foam: the CO2 of 3.5 parts of water, fossil, per kg of foam
     co2 = acts["polyurethane-flexible-foam"]["emissions"][0]["amount"]
     assert co2 == pytest.approx(3.5 / 18.015 * 44.01 / (100 + 44 + 3.5 + 1.5 - 3.5 / 18.015 * 44.01), rel=1e-3)
+
+
+def test_freight_1822_by_hand(gwp) -> None:
+    """Net tonne-km with site electricity, including empty returns for dedicated vehicles."""
+    mv = _score("electricity-mv", SITE)
+    lv = _score("electricity-lv", SITE)
+    hv = _score("electricity-hv", SITE)
+    for mode, expected in {
+        "pipeline-gas": 0.518 * 288 * 0.262364 / 75 / 3.6 * mv,
+        "pipeline-oil": 60 / 850 / 0.75 / 3.6 * mv,
+        "pipeline-products": 0.125 / 3.6 * mv,
+        "pipeline-co2": 1 / 12 / 3.6 * mv,
+        "cryogenic-lorry": 2.2 / 2.7 * mv,
+        "pressurised-gas-trailer": 2.2 / 0.765 * mv,
+        "last-mile-van": 0.25862 / 0.36 * lv,
+        "tank-wagon-chemicals": 0.14 * 110 / (3.6 * 85) * hv,
+    }.items():
+        assert _score(f"freight-{mode}", "GLO") == pytest.approx(expected, rel=1e-5)
