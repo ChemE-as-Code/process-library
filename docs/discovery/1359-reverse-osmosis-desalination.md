@@ -44,7 +44,7 @@ marks our arithmetic, and **OPEN** marks what we could not source. MGD means mil
 | Route | Evidence | Decision |
 | --- | --- | --- |
 | **SWRO, single pass, pressure exchangers** | All US seawater desalination plants use RO [2, PDF p. 29]. Carlsbad runs this route [1] | **Selected** |
-| SWRO with a partial second pass | 3.6–3.8 kWh/m³ in one review [3] | Variant if boron or chloride limits require it |
+| SWRO with a second pass | One review gives 4–4.6 kWh/m³ for a partial second pass, and 3.6–3.8 for a split partial second pass, which re-treats only the saltier permeate from the rear membranes [3] | Variant if boron or chloride limits require it |
 | Brackish-water RO | Widely used in the US [2, PDF p. 29] | Not selected. Inland brine disposal depends on the site, and the library already has low-salt RO |
 | Thermal distillation | 11 kWh/m³ electricity-equivalent for the best case [2, PDF p. 40] | Not selected. Open activity `water-desalinated-thermal` exists |
 
@@ -128,7 +128,7 @@ The dilution seawater, D, follows from the salt balance at 42 g/kg:
 
 **Total seawater intake is then 5.79 m³ per m³ of permeate.** The permit allows up to 196 MGD of dilution water for 60 MGD of
 product [1, PDF p. 110], or 3.27 m³ per m³ (*calculated*). Our figure is higher because our seawater is saltier. At the
-33.4 ppt that the permit uses as background, the same sum gives 2.61 m³.
+33.4 ppt that the permit uses as background, the same sum gives 2.60 m³.
 
 - **The limit is tight in practice.** The highest daily salinity from July 2019 to July 2025 was 41.92 ppt [1, PDF p. 113].
 - **A multiport diffuser is the main variant.** It avoids the extra intake. California treats dilution with
@@ -193,8 +193,8 @@ Checked against `processes/`, `lci/mappings.yaml` and `lci/open/`.
 | Flow | Library item | Fit |
 | --- | --- | --- |
 | Electricity | Mapping `electricity` | Good. Medium-voltage grid of the site |
-| Ferric coagulant | `ferric-chloride-1`, mapping `ferric-chloride` | Good for the chloride. The mapping is per kg of 40% solution, so 21.2 g FeCl₃ is 52.9 g. No ferric sulfate process was found |
-| Lime | `lime-1` | Partial. It makes quicklime, so slaking has to be added |
+| Ferric coagulant | `ferric-chloride-1`, mapping `ferric-chloride` | Good for the chloride. The mapping counts FeCl₃ without water, so enter 21.2 g; it converts to the 40% solution itself. Enter 52.9 g of solution only if the product of `ferric-chloride-1` is linked directly, without that conversion. No ferric sulfate process was found |
+| Lime | `hydrated-lime-1`, mapping `calcium-hydroxide` | Good. The mapping counts Ca(OH)₂ by mass, so enter 29.2 g. The process makes dry hydrate with 96.9% Ca(OH)₂, so a direct link takes 30.1 g (29.2 / 0.969) |
 | Carbon dioxide | Mapping `carbon-dioxide-liquid` | Usable |
 | Hypochlorite | `sodium-hypochlorite-1` | Usable |
 | Brine | None | **Do not send it to `utility-wwtp`.** It is an ocean discharge with its own salt and water flows |
