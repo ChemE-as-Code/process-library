@@ -165,6 +165,9 @@ top. SRC-7 gives 0.21 to 0.24 kWh/kg for heating **and** cooling the PET, which 
   wastewater treatment (ASSUMED). Water and gas use the shared entries by mass.
 - The burners' NOx, CO, CH4 and N2O are screening estimates for small boilers (SRC-11). NOx and CO
   have no climate factor and show as gaps in `lca/gaps.csv`.
+- `emission:PET` is 0 kg: core lists every component of a separator's outlet, so the dryer vapour
+  carries PET as a declared zero. The Atlas build has no elementary flow for it, reports it as a
+  mapping gap and marks the process preliminary. The gap holds no missing burden.
 - Not estimated (OPEN): acetaldehyde, PET dust, refrigerant leaks. No plant construction.
 - The product is its own registry entry, `pet-bottle-preform`: as a grade of
   `polyethylene-terephthalate` it could be offered to consumers of PET resin.
@@ -209,6 +212,12 @@ No HAZOP and no P&ID exist at this stage.
   `cheme process simulate` was not run and the enthalpies come from the script.
 - **L-2** A design specification cannot vary a separator's recovery, so the dryer's recovery is set by
   hand to reach 20 ppm.
+
+## Calculation maturity
+
+`checks/maturity.json` (written by `cheme maturity --write`) records the level **none**: core's first
+level asks for feed flows and compositions given with a source, and here the feed flows are results
+and the compositions ASSUMED. The design maturity stays `concept`, unreviewed.
 
 ## Open inputs
 
