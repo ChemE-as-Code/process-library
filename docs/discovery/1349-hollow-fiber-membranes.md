@@ -159,15 +159,17 @@ found by difference. Only about 12% of the PVP stays in the fibre.
 
 ### Sensitivity
 
-| Case | PES types, g/m² | NMP, g/m² | NMP in coagulation and rinse water |
-| --- | ---: | ---: | ---: |
-| **Reference** | **101** | **320** | **0.67%** |
-| Porosity 75% | 112 | 353 | 0.74% |
-| Porosity 80% | 90 | 287 | 0.60% |
-| No scrap | 96 | 304 | 0.67% |
-| 20% scrap | 120 | 380 | 0.67% |
-| 10 kg water per m² spun | 101 | 320 | 2.9% |
-| 300 kg water per m² spun | 101 | 320 | 0.10% |
+The results are *calculated*; the changed input has the basis shown.
+
+| Case | Basis of the case | PES types, g/m² | NMP, g/m² | NMP in coagulation and rinse water |
+| --- | --- | ---: | ---: | ---: |
+| **Reference** | As above | **101** | **320** | **0.67%** |
+| Porosity 75% | Low end of [3, Table 3, p. 8] | 112 | 353 | 0.74% |
+| Porosity 80% | High end of [3, Table 3, p. 8] | 90 | 287 | 0.60% |
+| No scrap | **ASSUMED**, ideal limit | 96 | 304 | 0.67% |
+| 20% scrap | **ASSUMED**, high case | 120 | 380 | 0.67% |
+| 10 kg water per m² spun | **ASSUMED**, strong water saving | 101 | 320 | 2.9% |
+| 300 kg water per m² spun | Assumption of the polysulfone study [9, pp. 6–7] | 101 | 320 | 0.10% |
 
 **Cutting for modules wastes more than spinning does here.** The industrial line loses 78 of 415 m², or 19%, when bundles
 are cut [8, Table 12]. That belongs to module assembly, but it raises the fibre needed per m² of module.
@@ -190,7 +192,8 @@ recovered 95% of the NMP at 99.97% purity [10, abstract]. We use that only as th
 | 95% | 16 | 16 |
 
 **The heat depends almost only on dilution.** Water boils well below NMP, so distillation must evaporate it. The table
-counts only its latent heat, 2.26 MJ/kg, with no reflux and no heat reuse (**ASSUMED**):
+counts only its latent heat at 100 °C, 2,675.5 − 419.1 = 2,256 kJ/kg or 2.26 MJ/kg [14], with no reflux and no heat reuse
+(**ASSUMED**). The feeds of 3%, 5% and 10% are **ASSUMED** test points:
 
 | NMP in the feed | Water per kg of NMP | Heat, MJ per kg of NMP (*calculated*) |
 | ---: | ---: | ---: |
@@ -219,8 +222,11 @@ would collect with the NMP and need their own outlet.
 | Cooling and degassing | 0.18 |
 
 - **Our bath would need more heat.** The line coagulates at 35 °C [8, Table 5]; the patent uses 85 °C. Heating 25.1 kg from
-  10 °C (**ASSUMED**) takes 25.1 × 4.18 × 75 / 3,600 = **2.2 kWh per m² spun**, without heat recovery.
-- **Drying is small.** Heating and evaporating 0.246 kg of water takes about 0.18 kWh/m² (*calculated*). Dryer losses are
+  10 °C (**ASSUMED**) takes 25.1 × 4.18 × 75 / 3,600 = **2.2 kWh per m² spun**, without heat recovery. The 4.18 kJ/(kg K)
+  is the heat capacity of liquid water at 25 °C and 1 atm [14]. The mean from 10 to 85 °C, (356.05 − 42.12) / 75 = 4.19 [14], gives
+  the same 2.2 kWh.
+- **Drying is small.** Heating 0.246 kg of water from 20 °C (**ASSUMED**) and evaporating it at 100 °C takes
+  0.246 × (2,675.5 − 84.0) / 3,600 = 0.18 kWh/m² (*calculated*, enthalpies from [14]). Dryer losses are
   **OPEN**.
 - **The published electricity totals cannot be compared directly.** The 3.35 kWh/m² in [11] covers the module as well, and we
   could not rebuild it from [8].
@@ -230,10 +236,24 @@ would collect with the NMP and need their own outlet.
 is **OPEN**.
 
 **Wastewater needs biological treatment or better.** Without recovery, the load is about 0.89 kg of chemical oxygen demand
-(COD) and 0.05 kg of nitrogen per m², or roughly 18 g of COD per litre (*calculated*). The oxygen factors, with nitrogen
-left as ammonia, are 1.94 g/g for NMP, 2.02 for PVP and 1.22 for glycerol. PVP may degrade slowly; that and the treatment
-performance are **OPEN**. A survey cited in [12, p. 2] found that up to 69% of membrane makers' wastewater went untreated.
-We could not open the survey itself.
+(COD) per m², or roughly 18 g per litre over the 48.8 kg of wastewater, taken as 1 kg/L (**ASSUMED**). The oxygen factors
+are *calculated* for full oxidation to CO₂ and water, with nitrogen left as ammonia. PVP is counted per repeat unit:
+
+- NMP: C₅H₉NO + 6 O₂ → 5 CO₂ + 3 H₂O + NH₃
+- PVP: C₆H₉NO + 7 O₂ → 6 CO₂ + 3 H₂O + NH₃
+- Glycerol: C₃H₈O₃ + 3.5 O₂ → 3 CO₂ + 4 H₂O
+
+| Substance | Oxygen factor, g O₂ per g | In wastewater, g/m² | COD, g/m² |
+| --- | --- | ---: | ---: |
+| NMP | 6 × 31.998 / 99.13 = 1.94 | 319.9 | 619.5 |
+| PVP | 7 × 31.998 / 111.14 = 2.02 | 39.0 | 78.6 |
+| Glycerol | 3.5 × 31.998 / 92.09 = 1.22 | 157.4 | 191.4 |
+| **Total** | | | **889.5** |
+
+COD uses unrounded factors. Nitrogen is 319.9 × 14.007 / 99.13 + 39.0 × 14.007 / 111.14 = 50 g/m² (*calculated*).
+
+PVP may degrade slowly; that and the treatment performance are **OPEN**. A survey cited in [12, p. 2] found that up to 69%
+of membrane makers' wastewater went untreated. We could not open the survey itself.
 
 ## Library interfaces
 
@@ -295,6 +315,7 @@ Read on 31 December 2026. Only facts were taken, restated in our own words. No t
 | 11 | Prézélus et al., [J. Cleaner Production 337, 130476](https://doi.org/10.1016/j.jclepro.2022.130476), 2022, read as the [accepted manuscript](https://hal.inrae.fr/hal-03652805/document), with its page numbers | Module electricity and water | Publisher copyright, facts only. Its ecoinvent-based data were not used |
 | 12 | Hackett et al., [Separation and Purification Technology 332, 125752](https://par.nsf.gov/servlets/purl/10517909), 2024 | Untreated wastewater | CC BY-NC-ND 4.0, facts only |
 | 13 | [Regulation (EU) 2018/588](https://www.legislation.gov.uk/eur/2018/588) | NMP limits | EU law, reuse under Decision 2011/833/EU |
+| 14 | NIST Chemistry WebBook, SRD 69, [Thermophysical properties of water](https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7732185&Type=IsoBar&Digits=5&P=1.01325&THigh=105&TLow=10&TInc=5&RefState=DEF&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fkg), isobar at 1.01325 bar | Heat capacity and enthalpies of water | NIST reference data, facts only |
 
 **Could not be read, no values used:**
 
