@@ -15,7 +15,8 @@ an antimony catalyst.** Per tonne of R-32:
 
 - **Feeds:** about 1.69 t of dichloromethane and 0.78 t of HF.
 - **Co-product:** about 1.41 t of hydrogen chloride (HCl), more than the refrigerant itself.
-- **Largest climate risk:** the by-product HFC-23. One kilogram per tonne, if vented, equals 14.6 t of CO₂.
+- **Climate:** losses of R-32 and of the by-product HFC-23 both matter, and which is larger is **OPEN**. HFC-23 is
+  estimated at 0.1 to 1 kg per tonne, or 1.5 to 14.6 t of CO₂-eq if all of it is vented. The assumed R-32 loss is 3.9 t.
 - **Main gap:** one operating plant publishes its yearly feeds and utilities, but its element balances do not close.
 
 Names used here: R-32 is HFC-32, HCFC-31 is chlorofluoromethane (the intermediate), HFC-23 is trifluoromethane and
@@ -73,12 +74,14 @@ net:  CH2Cl2 + 2 HF -> CH2F2 + 2 HCl
 | --- | --- | --- |
 | Temperature, pressure | 70–90 °C, 11–12 kg/cm² gauge [P2, claims 1 and 3]; 90 °C, 6 kg/cm² gauge [P1, Example 5] | 250 °C, 12 bar absolute [P3, Example 2] |
 | HF per mole of organic feed | About 2 [P1; P2] | 3 [P3, Example 2] |
-| Dichloromethane converted per pass | 93.6% [P2, Table 1, run 3] | 61% [P3, Example 2] |
+| Dichloromethane converted in a single pass | 93.6% [P2, Table 1, run 3]; about 57% (*calculated* from [P1, Table 5]) | 61% [P3, Example 2] |
+| Selectivity to R-32 in a single pass | 95.0 mol% (*calculated* from [P2, Table 1, run 3]) | 96% with recycle, 75 mol% without [P3, Examples 1 and 2] |
 | By-products | Below 0.1% of the R-32 with recycle [P1, Example 5] | HFC-23 is 2 mol% and HCFC-22 1 mol% of the reaction products at the column top [P3, Example 2] |
-| Main weakness | Corrosion, above all where HF condenses [P1, Tables 2 and 3]; antimony waste | More recycle, more HFC-23 |
+| Main weakness | Corrosion, above all where HF condenses [P1, Tables 2 and 3]; antimony waste | More HFC-23 in the example read |
 
-**Why A:** it has the only plant data, converts more per pass and makes less HFC-23 in the examples read. These are
-patent runs by different owners, so the comparison is indicative. **The share of each route in world output is OPEN.**
+**Why A:** it has the only plant data and makes fewer by-products in the examples read. Single-pass conversion does not
+decide it, because the liquid-phase runs lie on both sides of the gas-phase one. These are patent runs by different
+owners, so the comparison is indicative. **The share of each route in world output is OPEN.**
 
 ### Evidence of scale
 
@@ -135,9 +138,9 @@ patent runs by different owners, so the comparison is indicative. **The share of
 | **Total** | **49.9** | **2.7** |
 
 The loop is less than a third of the nearly 9 t/t found for R-134a in #1128. It still carries 0.8 t of toxic HCFC-31 per
-tonne of product. The pilot run in [P2, Table 1, run 3] converts more per pass, so its loop would be smaller.
-Its printed HF conversion is about 5% lower than its own organic products require (*calculated*: 1.74 against 1.83 mol HF
-per mol of dichloromethane fed).
+tonne of product. In this run, 16.1 of the 28.1 mol of dichloromethane entering the reactor react, a single-pass
+conversion of about 57%. The pilot run used in the balance below converts 93.6% and needs a loop of only 0.24 t/t.
+**The loop size is therefore uncertain by a factor of about ten.**
 
 ## Screening balance per tonne of R-32
 
@@ -154,26 +157,74 @@ Molar masses: dichloromethane 84.933, HF 20.006, R-32 52.023, HCl 36.461, HFC-23
 | HCl | 2 × 19.222 × 36.461 | 1,401.7 |
 | **Total out** | | **2,401.7** |
 
-**Screening case.** Its choices:
+**Screening case.** It has three steps: what the reactor does in a single pass, what the recycle recovers, and what
+the whole plant yields.
 
-- **Dichloromethane fed: 1.69 t/t**, the middle of the 1.67–1.71 t/t reported for Chinese industry [M, p. 78].
-- **Conversion per pass: 93.6%** [P2, Table 1, run 3]. Unconverted feed and HCFC-31 return to the reactor.
-- **Selectivity of converted dichloromethane: 99.9%.** The other 0.1% is taken as 1.0 kg of HFC-23, the upper estimate
-  of the UN technology panel (about 1 kg/t) [W, pp. 39 and 44]. It agrees with the by-product limit of [P1]. It forms by
-  CH₂Cl₂ + Cl₂ + 3 HF → CHF₃ + 4 HCl.
+**Step 1: single pass.** From the liquid-phase pilot run [P2, Table 1, run 3]:
+
+| Quantity | Calculation | Result |
+| --- | --- | ---: |
+| Conversion of dichloromethane, X | Printed | 93.6% |
+| Conversion of HF | Printed | 86.92% |
+| HCFC-31 and R-32 in the product gas | Printed | 6.48 and 93.52 wt% |
+| Selectivity to R-32, S | (93.52 / 52.023) / (93.52 / 52.023 + 6.48 / 68.478) | 95.0 mol% |
+| Selectivity to HCFC-31 | 100 − 95.0 | 5.0 mol% |
+| **Single-pass yield of R-32** | X × S = 0.936 × 0.950 | **88.9%** |
+
+- The patent does not say if its conversions refer to one pass or to the plant with its small recycle. We read them as
+  single-pass values (**ASSUMED**).
+- S counts only the two products the patent lists. Unconverted dichloromethane is not in it.
+
+**Step 2: recycle.** HCFC-31 is an intermediate, not a loss: it returns and reacts to R-32. The selectivity that remains
+after recycle counts only true by-products. These stay below 0.1% of the R-32 in a run with recycle [P1, Example 5]. We
+take them as 1.0 kg of HFC-23, the upper estimate of the UN technology panel (about 1 kg/t) [W, pp. 39 and 44]. It forms
+by CH₂Cl₂ + Cl₂ + 3 HF → CHF₃ + 4 HCl.
+
+**Step 3: whole plant.** Further choices:
+
+- **Fresh dichloromethane: 1.69 t/t**, the middle of the 1.67–1.71 t/t reported for Chinese industry [M, p. 78].
+- **Dichloromethane not accounted for** leaves the recycle as organic waste (**ASSUMED**).
 - **Chlorine: 9.9 kg**, as at the Hunan plant [E, Table 3.2-3]. The excess goes to caustic (**ASSUMED**).
-- **R-32 lost: 5 kg**, 0.5% (**ASSUMED**, as in the open estimate). **HF lost to washes: 1%** of the feed (**ASSUMED**).
-- **Dichloromethane not accounted for** leaves as organic waste (**ASSUMED**).
+- **R-32 lost: 5 kg**, 0.5% (**ASSUMED**, as in the open estimate). **HF lost to washes: 1%** of the fresh feed
+  (**ASSUMED**).
 
-| Step | Calculation | kmol |
+| Quantity | Calculation | kmol |
 | --- | --- | ---: |
 | R-32 made | 1,005 / 52.023 | 19.318 |
 | HFC-23 made | 1.0 / 70.014 | 0.014 |
 | Dichloromethane reacted | 19.318 + 0.014 | 19.333 |
-| Dichloromethane to waste | 1,690 / 84.933 − 19.333 | 0.566 |
+| **Dichloromethane entering the reactor** | 19.333 / X = 19.333 / 0.936 | 20.654 |
+| Dichloromethane unconverted | 20.654 − 19.333 | 1.322 |
+| Fresh dichloromethane | 1,690 / 84.933 | 19.898 |
+| Dichloromethane to waste | 19.898 − 19.333 | 0.566 |
+| Dichloromethane recycled | 1.322 − 0.566 | 0.756 |
+| **HCFC-31 recycled** | 19.318 × (1 − S) / S = 19.318 × 0.0526 | 1.017 |
 | HF reacted | 2 × 19.318 + 3 × 0.014 | 38.679 |
-| HF fed | 38.679 / 0.99 | 39.070 |
+| HF entering the reactor | 38.679 / 0.8692 | 44.500 |
+| Fresh HF | 38.679 / 0.99 | 39.070 |
+| HF recycled | 44.500 − 39.070 | 5.430 |
 | HCl made | 2 × 19.318 + 4 × 0.014 | 38.694 |
+
+Values come from unrounded numbers, so the last digit may differ. HCFC-31 enters and leaves the reactor in equal
+amounts, so it does not change the net feeds. The loop carries 64 kg of dichloromethane, 70 kg of HCFC-31 and 109 kg of
+HF. The HF entering is 2.15 mol per mol of dichloromethane, against 2.0 in the run: its printed HF conversion is about
+5% lower than its own organic products require.
+
+**Single pass against overall:**
+
+| Measure for dichloromethane | Calculation | Value | Dichloromethane needed for 1 t sold |
+| --- | --- | ---: | ---: |
+| Single-pass yield, nothing recycled | X × S | 88.9% | 1,845 kg |
+| Overall selectivity to R-32, everything recycled | 19.318 / 19.333 | 99.9% | 1,642 kg |
+| Overall conversion | 19.333 / 19.898 | 97.2% | – |
+| **Overall yield, R-32 made** | 19.318 / 19.898 | **97.1%** | **1,690 kg** |
+| Overall yield, R-32 sold | 19.222 / 19.898 | 96.6% | 1,690 kg |
+
+All needs include the 5 kg of R-32 lost. Recycle saves about 155 kg of dichloromethane per tonne. **The 97.1% rests on
+the industry feed ratio, not on the pilot run.** With recycle, the single-pass values set the size of the loop, not the
+net feed.
+
+The balance around the whole plant follows. The recycles stay inside it.
 
 | Flow, kg | Mass | C | H | F | Cl |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -192,7 +243,7 @@ Molar masses: dichloromethane 84.933, HF 20.006, R-32 52.023, HCl 36.461, HFC-23
 | **Residual, in − out** | 0.0 | −0.1 | 0.1 | 0.0 | 0.0 |
 
 The residuals are rounding. The balance closes by construction, so closure does not confirm the assumed losses. Between
-1.67 and 1.71 t/t, the organic waste runs from 28 to 68 kg.
+1.67 and 1.71 t/t, the organic waste runs from 28 to 68 kg and the overall yield (R-32 made) from 98.2 to 95.9%.
 
 ### Check against an operating plant
 
@@ -226,15 +277,19 @@ GWP100 values are from IPCC AR6: R-32 771, HFC-23 14,600 and HCFC-31 79.4 [G]. R
 | Case | Loss | t CO₂-eq |
 | --- | --- | ---: |
 | Balance above, R-32 | 5 kg, amount **ASSUMED** | 3.9 |
-| Balance above, HFC-23 if vented | 1.0 kg | 14.6 |
-| HFC-23 at the low end of the estimated range [W, p. 44] | 0.1 kg | 1.5 |
+| HFC-23, high end of the estimate (as in the balance), all vented | 1.0 kg [W, p. 44] | 14.6 |
+| HFC-23, low end of the estimate, all vented | 0.1 kg [W, p. 44] | 1.5 |
 | IPCC default without abatement, all taken as R-32 (**ASSUMED**) | 40 kg [I, Table 3.28a] | 31 |
 | IPCC range, same assumption | 1 to 200 kg | 0.8 to 154 |
 | Calvert City, 2023, all HFCs of the site | 59,649 t CO₂-eq [S] over 22,486 t [U] | 2.7 |
 | Gas-phase example, if its 2 mol% is per mole of R-32 (**ASSUMED**) [P3] | 27 kg HFC-23 | 393 |
 
-- **HFC-23 outweighs the R-32 loss unless it is destroyed.** The panel calls the data behind its range poor
-  [W, p. 44].
+- **Whether HFC-23 or lost R-32 matters more is OPEN.** Against the assumed 5 kg of R-32 (3.9 t CO₂-eq), vented HFC-23 is
+  3.8 times as large at the high end of its range but only 0.4 times at the low end. The two are equal at 0.26 kg of HFC-23
+  per tonne (*calculated*: 3.9 / 14.6). Destroying the HFC-23 lowers its share further.
+- **Both sides of that comparison are weak.** The panel rates the HFC-23 data as poor [W, p. 44] and says some routes may
+  make practically none [W, p. 40]. The R-32 loss is our assumption: at the IPCC default of 40 kg it would exceed even the
+  high HFC-23 case.
 - **Calvert City is the best plant-level figure.** Its numerator covers every HFC the site emits, at the GWPs of the US
   reporting rule. It includes any HFCs from other products and excludes container losses elsewhere. The denominator is
   national output, which we take as the site's own because Arkema is the only producer (**ASSUMED** for 2023).
@@ -293,7 +348,7 @@ A hazard review is needed before any design.
 | --- | --- |
 | Dichloromethane 1.632 kg/kg | 1.67–1.71 in industry, 2–5% more |
 | HF 0.769 kg/kg | 0.782 here, 2% more, with an **ASSUMED** loss |
-| **"HFC-23 by-product emission does not arise"** | **Contradicted** by [M, pp. 44–45] and [W, p. 39]. It could add up to 14.6 kg CO₂-eq/kg if vented |
+| **"HFC-23 by-product emission does not arise"** | **Contradicted** by [M, pp. 44–45] and [W, p. 39]. If all of it is vented, it adds about 1.5 to 14.6 kg CO₂-eq/kg |
 | R-32 loss 0.5%, ASSUMED | Its 3.9 kg CO₂-eq/kg is above the 2.7 of all HFCs at Calvert City |
 | Electricity 0.3 kWh/kg, ASSUMED | Probably low: 1.17 at the Hunan plant |
 
@@ -310,9 +365,10 @@ The HFC-23 statement deserves its own correction issue.
 
 Still needed before a folder is opened, most important first:
 
-1. HFC-23 made and destroyed per tonne, by route, with the destruction efficiency.
+1. HFC-23 made and destroyed per tonne, by route, and the R-32 loss of a plant. They decide which gas dominates.
 2. A plant balance that closes for chlorine and fluorine, and the fate of the missing dichloromethane.
-3. Steam and refrigeration demand of the columns.
+3. Single-pass conversion and selectivity of a commercial reactor, which set the loop, and the steam and refrigeration
+   demand of the columns.
 4. Phase equilibria of HF with R-32, HCFC-31 and dichloromethane. They fix the recycle and the HF left in the product.
 5. Grade, fluoride content, price and buyer of the HCl.
 6. Catalyst life, and disposal of the antimony waste.
@@ -336,15 +392,15 @@ All links in this table were opened on 2026-12-31. Only facts are used, in our o
 | [N1] | [NIOSH Pocket Guide, hydrogen fluoride](https://www.cdc.gov/niosh/npg/npgd0334.html) | US government work |
 | [N2] | [NIOSH Pocket Guide, methylene chloride](https://www.cdc.gov/niosh/npg/npgd0414.html) | US government work |
 | [P1] | [US 5,744,659](https://patentimages.storage.googleapis.com/pdfs/US5744659.pdf), Daikin, 1998, col. 3, Examples 2, 3 and 5, Table 5 | Patent text, no reuse licence assumed. Facts only |
-| [P2] | [US 5,495,057](https://patentimages.storage.googleapis.com/pdfs/US5495057.pdf), 1996, Example, Table 1 and claims | As [P1] |
-| [P3] | [US 6,635,790](https://patentimages.storage.googleapis.com/pdfs/US6635790.pdf), 2003, col. 1 and Example 2 | As [P1] |
+| [P2] | [US 5,495,057](https://patentimages.storage.googleapis.com/pdfs/US5495057.pdf), 1996, Example, Table 1 and claims (all in cols. 5–8) | As [P1] |
+| [P3] | [US 6,635,790](https://patentimages.storage.googleapis.com/pdfs/US6635790.pdf), 2003, col. 1, Examples 1 and 2 | As [P1] |
 | [P4] | [US 6,841,705](https://patentimages.storage.googleapis.com/pdfs/US6841705.pdf), 2005, cols. 1–2 and Example | As [P1] |
 | [P5] | [US 8,084,653](https://patentimages.storage.googleapis.com/pdfs/US8084653.pdf), Honeywell, abstract | As [P1] |
 | [S] | [US EPA Envirofacts, greenhouse gas emissions by facility and subpart](https://data.epa.gov/efservice/PUB_FACTS_SUBP_GHG_EMISSION/FACILITY_ID/1005721/JSON), facility 1005721 (Arkema, Calvert City), 2023, HFCs as one total | US government data |
 | [T1] | [US International Trade Commission, Publication 5165](https://www.usitc.gov/publications/701_731/pub5165.pdf), R-32 from China, final, pp. I-11 to I-12, Table III-1 | US government work |
 | [T2] | [US International Trade Commission, Publication 5767](https://www.usitc.gov/publications/701_731/pub5767.pdf), R-32 from China, review, July 2026, p. 7 | US government work |
 | [U] | [US EPA, Expanded HFC Data, reporting year 2023](https://19january2025snapshot.epa.gov/climate-hfcs-reduction/hfc-data-hub/expanded-hfc-data), table "2023 HFC Production", HFC-32 | US government data |
-| [W] | [TEAP, September 2026, Volume 3](https://ozone.unep.org/system/files/documents/TEAP-reponse-to-decision-XXXVII-2.pdf), printed pp. 39 and 44 | Copyright UNEP. Facts only |
+| [W] | [TEAP, September 2026, Volume 3](https://ozone.unep.org/system/files/documents/TEAP-reponse-to-decision-XXXVII-2.pdf), printed pp. 39, 40 and 44 | Copyright UNEP. Facts only |
 
 Atomic masses are those of the [`chemicals`](https://github.com/CalebBell/chemicals) package (MIT), as in #1128.
 
