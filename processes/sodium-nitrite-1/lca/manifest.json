@@ -8,11 +8,11 @@
     "process.yaml": "sha256:4cd64ab631e5bd4f6b6a8a64d53f061e5748dbd84918787a4059b85c489b2a72",
     "process/materials.yaml": "sha256:b9e86f41ab7261473371efb0e02a31671bcecba30452b2a9868ec9490d533be6",
     "process/flowsheet.yaml": "sha256:13b31e6fcdf41f7b9cb5c72cc7e291c041b7a464e2075e7364a56876083328fa",
-    "lca/lca.yaml": "sha256:fa923d87885cf1c1515d07f95c42922d35c159cebbc594c3f45cad7457ee0667",
+    "lca/lca.yaml": "sha256:4baa47dc9420842f2c612758ec76bc5fb97d89c5bc329f8d1a23efa966541f8b",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
   },
-  "results": "sha256:568ea07ca7e6651815951ad374011fe7319b4997a74067b074451f54f1c93994",
-  "mapping": "sha256:ce7f686889c3f72db8438cc4fd9b4801d98a84256e4fa6f789e78cd9ace3c99f",
+  "results": "sha256:04e83af0d6730357404437447e8937aef934ef188fabdc4b422a1b7ab12b76b0",
+  "mapping": "sha256:8b121f8bec95c3be91026a8cfb69209d257d4002f6768089f37aa4a186a06e0a",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -42,7 +42,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 7,
+    "gaps": 8,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -67,22 +67,24 @@
       "emission:NH3": "none",
       "emission:NO": "none",
       "emission:NO2": "none",
-      "emission:O2": "none"
+      "emission:O2": "none",
+      "emission:N2O.non-routine": "PUBLISHED",
+      "consumable:pt-rh-gauze-loss": "gap"
     }
   },
   "data_quality": {
     "TeR": 3.0,
     "GeR": 3.0,
-    "TiR": 1.0,
-    "dqr": 2.3333,
-    "P": 4.0,
+    "TiR": 1.0157,
+    "dqr": 2.3386,
+    "P": 3.9922,
     "C": 4.0,
-    "dqr_pef": 2.75,
+    "dqr_pef": 2.752,
     "primary_share": 0.0,
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 12
+    "exchanges": 14
   },
   "balance": {
     "dataset": "sodium-nitrite-from-ammonia-oxidation-and-soda-absorption-2.5-t-h-nano2-nano3-co-product",
@@ -91,15 +93,18 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "closed",
-      "lci-carbon-origin": "closed"
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
     },
-    "problems": [],
+    "problems": [
+      "element balance not assessable: no composition for consumable:pt-rh-gauze-loss (no composition)",
+      "carbon balance not assessable: no composition for consumable:pt-rh-gauze-loss (no composition)"
+    ],
     "mass": {
       "unit": "kg",
-      "in": 13118.54,
+      "in": 13118.54012,
       "out": 13118.54906,
-      "residual": -0.009062031,
+      "residual": -0.008939531,
       "relative": -1e-06,
       "closed": true
     },
@@ -148,7 +153,9 @@
         "closed": true
       }
     },
-    "no_composition": {},
+    "no_composition": {
+      "consumable:pt-rh-gauze-loss": "no composition"
+    },
     "carbon": {
       "unit": "kg C",
       "inputs": {
@@ -184,6 +191,7 @@
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "emission:N2O.non-routine": "estimated (emission_estimates non-routine-n2o): an emission-factor estimate, outside the flowsheet's mass balance",
       "feed:LPS": "energy: in the energy closure",
       "feed:POWER": "energy: in the energy closure",
       "product:CW": "energy: in the energy closure",
@@ -212,11 +220,6 @@
         "unit": "kg"
       },
       "emission-excluded:non-routine": {
-        "direction": "output",
-        "amount": null,
-        "unit": "kg"
-      },
-      "emission-excluded:platinum": {
         "direction": "output",
         "amount": null,
         "unit": "kg"
