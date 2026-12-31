@@ -24,7 +24,7 @@ stand, clean lint, press and wrap bales. Include conveying, dust collection
 and seed and trash handling [A, D, E]. Purchase electricity, dryer fuel,
 ties and wrapping. Packaging leaves with the bale. Whole fuzzy cottonseed
 leaves for sale as a co-product. Delinting and oil milling are downstream.
-Treat collected trash as waste pending a local outlet [F].
+Treat collected trash as waste pending a local outlet.
 
 Farming is the main upstream burden to investigate, particularly irrigation
 and fertiliser. Exclude cultivation, harvest and inbound haulage. Spinning,
@@ -34,14 +34,19 @@ are outside the gate.
 ## Screening balance
 
 Use 1,000 kg net baled lint as the calculation basis. All stream masses
-are wet. This is a constructed lot. Harvest method changes the debris load
-[F], so transferring the turnout to stripper-harvested cotton would be unreliable.
+are wet. This is a constructed lot.
+F gives examples of about 100 lb of waste per machine-picked bale in the
+Mississippi Delta and 700 lb per stripper-harvested bale, so
+transferring the turnout to stripper-harvested cotton would be unreliable.
 
 - **ASSUMED** seed/lint ratio of 1.40 kg/kg, rounded from B's illustrative
   1.412, gives 1,400 kg seed.
-- **ASSUMED** waste of 120 lb per nominal 480 lb bale within F's picked
-  range of 75–150 lb. Calculated trash is 1,000 × 120/480 = 250 kg,
-  including fines pending a separate airborne split.
+- **ASSUMED** waste of 120 lb per nominal 480 lb bale of lint.
+  Calculated trash is 1,000 × 120/480 = 250 kg,
+  including fines pending a separate airborne split. As a cross-check,
+  250/2,700 = 9.26% of incoming mass falls within the 7.0–17.3% input
+  trash range in F's machine-picked cotton cleaner test, assuming all
+  incoming trash is removed.
 - **ASSUMED** net evaporation of 50 kg with no water addition. Calculated
   seed cotton required is 1,000 + 1,400 + 250 + 50 = **2,700 kg**.
   Wet mass residual is zero and lint turnout is 1,000/2,700 = **37.04%**.
@@ -57,18 +62,39 @@ air and packaging require separate balances.
 
 Use A's nominal bale for E (**ASSUMED** comparable weights). With the
 exact pound definition of 0.45359237 kg, 480 lb gives 217.724 kg rounded,
-or 4.59296 bales per tonne calculated before rounding. E reports 34.5 kWh
-per saw-ginned bale, giving **158.46 kWh per tonne** before allocation.
-Dryer fuel per bale and controlled particulate emissions are **OPEN**.
+or 4.59296 bales per tonne calculated before rounding. E reports a US saw gin
+average of 34.5 kWh/bale (158.46 kWh/t). For South Carolina use the
+Mid-South and Southeast average of **34.94 kWh/bale** (E, Table 1),
+giving **160.48 kWh/t** before allocation. Dryer fuel remains **OPEN**.
 
 Under the [system model, section 2](../system-model.md), first meter
 lint-only operations such as pressing separately. For shared burdens,
 neither fuel nor thermodynamic separation rules fit. Both products exceed
 the 1% mass threshold. Use economic allocation if the higher price per kg
-exceeds five times the lower, mass otherwise. Comparable local prices are
-OPEN. As a sensitivity, treating all electricity as shared gives lint
-1,000/2,400 = 41.67% by mass, or **66.02 kWh** of the gross 158.46 kWh
-(calculated). Waste receives no share.
+exceeds five times the lower, mass otherwise. For illustration, treat all
+electricity as shared. Waste receives no share.
+
+| Allocation | Lint share | kWh/t lint (regional) | kWh/t lint (US) |
+| --- | --- | ---: | ---: |
+| Mass | 1/(1 + 1.40) = 41.67% | 66.87 | 66.02 |
+| Economic (illustrative 2015 prices) | 1,040/(1,040 + 1.40 × 185) = 80.06% | 128.48 | 126.86 |
+
+B's Figure 2 uses 52 cents/lb lint ($1,040 per 2,000 lb short ton) and
+$185 per short ton of seed. The price ratio of 5.62 exceeds five, so
+**economic allocation applies at those prices**. Current local prices
+remain **OPEN**. Calculations use unrounded shares and bale weights.
+
+## Controlled particulate emissions
+
+EPA [D, Table 9.7-1] gives two alternative gin totals. Multiply lb/bale
+by 1,000/480 to obtain kg/t of lint. PM-10 is part of total PM.
+
+| Exhaust controls | EPA rating for both factors | Total PM (lb/bale) | PM-10 (lb/bale) | Total PM (kg/t) | PM-10 (kg/t) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| All high-efficiency cyclones | D | 2.4 | 0.82 | 5.00 | 1.71 |
+| Screened lint cleaner and condenser exhausts, high-efficiency cyclones elsewhere | E | 3.1 | 1.2 | 6.46 | 2.50 |
+
+Site-specific stack data remain **OPEN**.
 
 Before entry obtain matched seasonal weigh tickets, harvest and variety
 records, stream moisture tests, classing reports, seed sales and lint prices,
@@ -81,11 +107,11 @@ control equipment and bale counts. Deduct escaping solids from gross trash.
 Open excerpts read for this screen, with locators for the facts used:
 
 - A. [USDA ERS, Cotton Sector at a Glance](https://www.ers.usda.gov/topics/crops/cotton-and-wool/cotton-sector-at-a-glance), opening bale example and harvest discussion.
-- B. [Cotton Incorporated, Loan Valuation Program](https://www.cottoninc.com/wp-content/uploads/2016/01/Cotton-Loan-Valuation-Program-Documentation-2015.pdf), p. 2, general input example and base price note.
+- B. [Cotton Incorporated, Loan Valuation Program](https://www.cottoninc.com/wp-content/uploads/2016/01/Cotton-Loan-Valuation-Program-Documentation-2015.pdf), p. 2, Figure 2 input and price example and base price note.
 - C. [USDA ARS, Pima in the Southeast](https://www.ars.usda.gov/ARSUserFiles/60820500/Manuscripts/2021/man1114.pdf), PDF p. 3, introduction on gin types and regional production.
-- D. [EPA AP-42, fourth edition](https://www.epa.gov/system/files/documents/2024-04/ap42_4thed_orig.pdf#page=439), §6.3.2, cleaning and stand operation.
-- E. [Funk and Hardin, gin energy](https://journal.cotton.org/wp-content/uploads/2025/11/JCS21-156.pdf), p. 156, audit summary referring to Table 1.
-- F. [Utilization of Cotton Gin Waste](https://www.cotton.org/beltwide/proceedings/getPDF.cfm?paper=F018.pdf&year=2002), p. 1, harvest comparison and waste uses.
+- D. [EPA AP-42, §9.7 Cotton Ginning](https://www.epa.gov/sites/default/files/2020-10/documents/c9s07.pdf), §9.7.2 process description and Table 9.7-1, totals 1 and 2, notes v and w.
+- E. [Funk and Hardin, gin energy](https://journal.cotton.org/wp-content/uploads/2025/11/JCS21-156.pdf), p. 156 audit summary and Table 1, Total for Gin Facility.
+- F. [USDA, Cotton Ginners’ Handbook, Agriculture Handbook 503](https://www.depts.ttu.edu/aaec/icac/archive/pdf/Ginning_optimized/Cotton_Ginners_Handbook-Agricultural_Handbook_No_503.pdf), chapter 3, six-cylinder cleaner test preceding Table 3-4, and chapter 7, harvest examples accompanying Table 7-3.
 
 Unread leads only from the issue: Kirk-Othmer [Cotton](https://doi.org/10.1002/0471238961)
 (collection DOI, chapter details OPEN), Ullmann [Cellulose](https://doi.org/10.1002/14356007.a05_375.pub2)
