@@ -17,6 +17,10 @@ comes from `processes/ethylene-1`. The decisions, sources and assumptions are in
 the balance in `process/flowsheet.yaml` (BFD and PFD generated from it) with its DWSIM model in
 `process/simulation.yaml`; the preliminary cradle-to-gate LCI, allocated by mass, in `lca/`.
 
+Shell operates the SHOP route at Geismar. This 200 kt/a concept (ASSUMED) ends at
+fractionation, before isomerisation and metathesis. See DESIGN.md D-019 for the
+[plant evidence](../../deployments/linear-alpha-olefins.yaml) and capacity comparison.
+
 Known limits (DESIGN.md, open items): the C4 cut carries about 10 mol% ethylene; the
 distribution is a model, not fitted to a plant; the property method (Peng-Robinson) is not
 qualified; no heat integration; catalyst and solvent make-up ASSUMED.
