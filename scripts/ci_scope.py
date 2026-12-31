@@ -103,6 +103,7 @@ TOOLING_SCRIPTS = (
     "lci_results",
     "markets",
     "open_coverage_report",
+    "open_crops",
     "open_electricity",
     "open_gas",
     "open_steam",
