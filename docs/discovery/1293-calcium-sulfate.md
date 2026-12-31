@@ -59,8 +59,9 @@ pieces of at least about 13 mm [3, col. 1].
 **By-product gypsum needs a different route.** FGD (flue-gas desulfurisation) gypsum is a fine,
 wet solid that cannot be steamed as lumps. A 1996 patent says the conditions for natural gypsum do
 not work for FGD waste, and that commercial alpha plaster from it had not yet succeeded
-[2, col. 2]. Its own answer is to treat a slurry with additives. Whether FGD-based alpha
-plants run today is **OPEN**.
+[2, col. 2]. It proposes a slurry route instead: atmospheric pressure, above 80 °C, pH 3–6
+and a polyhydric alcohol as stabiliser [2, abstract]. Whether FGD-based alpha plants run today is
+**OPEN**.
 
 ## Route and boundary
 
@@ -239,7 +240,7 @@ is copied, and no licensed database was used.
 | Key | Source | Pages used | Reuse basis |
 | --- | --- | --- | --- |
 | 1 | Oklahoma DEQ (2022), [draft permit memorandum 2001-306-C (M-5)](https://applications.deq.ok.gov/permitspublic/storedpermits/8335.pdf), ACG Materials, Mooreland | pp. 1–4 process, 8–10 equipment lists | Public record, facts cited |
-| 2 | [US 5,562,892](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5562892) (1996), alpha-hemihydrate from flue gas sludge | col. 1–2 | Patent, facts cited |
+| 2 | Kirk and Tong (1996), [US 5,562,892](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5562892), alpha-hemihydrate from flue gas sludge | Abstract, col. 1–2 | Patent, facts cited |
 | 3 | O'Neill, United States Gypsum (1982), [US 4,309,391](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4309391) | col. 1–6, Examples 1 and 3 | Patent, facts cited |
 | 4 | USG (2016), [Statuary Hydrocal sheet IG1380](https://cdn.shoplightspeed.com/shops/606431/files/51167184/ig1380-usg-statuary-hydrocal-gypsum-cement-southar.pdf), reseller copy | p. 1 | Copyrighted, two values cited |
 | 5 | Bentz, Prasad and Yang, NIST (2006), [Fire and Materials 30, 311–321](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=101178) | p. 315, Table I (PDF p. 5) | Copyrighted, single values cited |
