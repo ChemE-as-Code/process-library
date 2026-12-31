@@ -25,6 +25,9 @@ quality. The buyer flags sensitivity to ammelide and ammonium salts.
 
 The acid screen in [#937](937-cyanuric-acid-cyanuric-chloride.md) leaves two routes.
 Cyanuric chloride stays with #937 and chlorinated isocyanurates with #1576.
+B (col. 1) describes simply melting and heating urea as the most common method.
+It also reports that solvent pyrolysis generally falls short of commercial purity,
+making acid digestion customary.
 
 - **Dry pyrolysis.** Apply urea melt to a moving bed of recycled cyanuric acid in a
   rotary kiln. B describes nitrate addition to suppress amino impurities. This avoids
@@ -36,9 +39,11 @@ Cyanuric chloride stays with #937 and chlorinated isocyanurates with #1576.
 - **Selected continuous solvent route.** C, Example 1, feeds 20 wt% urea in
   high-boiling sulfolane to a circulating crystallizer at 205 °C and 175 mmHg.
   Reduced pressure helps strip ammonia as the acid precipitates. The continuous
-  example connects operating conditions to isolated yield and a dried product with
-  0.55% total aminotriazine. That makes it more useful for screening than B's bench
-  charges. The aggregate impurity test establishes neither the split between ammelide
+  example connects operating conditions to a dried product with
+  0.55% total aminotriazine. C (col. 2) says digestion is generally required when
+  ammelide or ammeline exceeds 1%. The total in Example 1 falls below that threshold
+  for either impurity, supporting selection of this loop for screening without
+  digestion. The aggregate impurity test establishes neither the split between ammelide
   and ammeline nor compliance with A. **Deployment OPEN** for this specific loop.
 
 ## Gate and stream destinations
@@ -67,10 +72,17 @@ including the amino compounds observed in C. The balance covers net reaction and
 product moisture before gas absorption. Circulating solvent cancels. Makeup and
 losses, excess wash water and absorber flows are excluded pending measurements.
 
-C reports **86% on urea converted**. Interpret this as isolated acid relative to
-the stoichiometric maximum from converted urea. ASSUMED all fresh urea eventually
-reacts after recycle with no unconverted purge. Fresh demand would increase with
-urea losses. The ideal case assumes complete selective conversion.
+**The yield basis is ambiguous.** C, Example 1, reports 86% on urea converted.
+Yet Table I (col. 6) lists 83–92% under one-pass conversion for runs 2–12,
+described as repeats of Example 1. The returned liquor contains 1–8% unreacted
+urea and/or biuret (col. 4).
+
+The conservative case interprets 86% as isolated acid yield on converted urea,
+assuming all fresh urea eventually reacts without purge losses. This gives
+1590.61 kg fresh urea and 222.69 kg unresolved outputs. If 86% instead measures
+one-pass conversion with recycle, part or all of the 222.69 kg could be recycled
+urea. With high selectivity and negligible losses, fresh demand could approach
+the ideal 1367.92 kg.
 
 Calculated using D's molar masses in kg/kmol and N = 28.014 / 2 = 14.007 (calculated from E). Let n = 3 × 980 /
 129.075 kmol and y be fractional yield. Urea input U = n × 60.056 / y and ammonia
@@ -78,7 +90,7 @@ associated with recovered acid A = n × 17.031. Assign U × (1 − y) to unresol
 outputs at the elemental composition of urea in aggregate. These may include extra
 ammonia, lost acid and side products. Actual by-product flows are **OPEN**.
 
-| Calculated kg per functional unit | Ideal | C yield case |
+| Calculated kg per functional unit | Ideal | Conservative case |
 |---|---:|---:|
 | Urea in | 1367.92 | 1590.61 |
 | Water in | 20.00 | 20.00 |
@@ -101,7 +113,8 @@ the recoverable ammonia rate.
 - Review ammonia inhalation and corrosive exposure (F), loss of vacuum or cooling,
   hot solvent releases, slurry blockage, centrifuge containment and dryer dust exposure.
   Establish relief loads, gas capture performance and solvent exposure controls.
-- **OPEN** plant throughput, run length, feed purity, single-pass conversion,
+- **OPEN** plant throughput, run length, feed purity, the basis of Example 1’s 86%,
+  overall yield on fresh urea,
   recycle accumulation, purge composition, solvent stability, crystal recovery,
   lot assays and wastewater loads. Obtain a component balance over sustained operation.
 - **Energy OPEN.** Measure reaction and dissolution heats, circulation and evaporation
@@ -114,9 +127,11 @@ Read the following open material and repository sections.
 - A. [Thermo Fisher specification 181022500](https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?countryCode=cn&erp_type=CN_E1_LCD&rootSku=18102&sku=181022500),
   p. 1, identification and specification tables for identity, form and assay.
 - B. [US 4093808](https://patentimages.storage.googleapis.com/pdfs/US4093808.pdf),
-  cols. 1–4, digestion background, kiln description and bench examples.
+  cols. 1–4, digestion background, kiln description and bench examples. For molten urea
+  fed onto the kiln bed, see Example 4 (col. 5) and cols. 7–8.
 - C. [US 4294962](https://patentimages.storage.googleapis.com/pdfs/US4294962.pdf),
-  cols. 2–5, ammonia removal, solvent return and Example 1 (col. 5, lines 10–45).
+  cols. 2–6, digestion threshold, ammonia removal, solvent return, Example 1
+  (col. 5, lines 10–45) and Table I (col. 6).
 - D. Linked briefs above, #937 paragraph “Left for #1320” for stoichiometry and
   masses, #1576 feed specification and yield-adjusted TCCA balance tables.
 - E. [Registry](https://github.com/ChemE-as-Code/process-library/blob/main/chemicals/chemicals.yaml),
