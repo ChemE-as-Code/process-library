@@ -12,14 +12,15 @@ geography are **OPEN**. Commercial deployment of the route as a *library* plant 
 The title names a *method*, not a product. The one manufacturing activity inside it — making
 a plate of screening compounds by parallel solid-phase synthesis — is a multiproduct campaign on a
 multipurpose train, which [ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md) puts out
-of scope, and its 96 products have no slug in `chemicals/chemicals.yaml` and cannot get one. See
-[Can this become an entry?](#can-this-become-an-entry).
+of scope, and its 96 co-equal products cannot be reduced to the one main product that names a
+process's functional unit. See [Can this become an entry?](#can-this-become-an-entry).
 
-**The central fact is a solvent-dominated inventory.** For the reference case below, one released
-plate of 96 compounds at 10 mg each (0.96 g of product) takes about **9.0 kg of purchased material,
-99.4 % of it solvent**: a mass intensity of about **9,300 kg/kg** (*calculated* from **ASSUMED**
-volumes). Washing alone is 3.1 kg of that, and what fraction of the spent solvent is recovered
-rather than incinerated is **OPEN**.
+**The central fact is a solvent-dominated inventory.** For the reference case below, releasing 96
+compounds at 10 mg each (**0.96 g of product, of which 62 mg is the dry film in the plate and 898 mg
+is the retained re-order stock**) takes about **9.0 kg of purchased material, 99.4 % of it
+solvent**: a mass intensity of about **9,300 kg/kg of released compound** (*calculated* from
+**ASSUMED** volumes). Washing alone is 3.1 kg of that, and what fraction of the spent solvent is
+recovered rather than incinerated is **OPEN**.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own
 choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source. No
@@ -30,8 +31,13 @@ encyclopedia text, table or figure is used; only the chapter title from the issu
 Read as a service, the way [disinfection](1324-disinfection.md) is read: the output is not a
 kilogram of a named chemical but a **delivered, characterised set of compounds**.
 
-**Functional unit: one released 96-well plate — 96 distinct compounds, 10 mg each at 90 % purity
-or better, as a dry lyophilised solid (0.96 g in total).**
+**Functional unit: one released library — 96 distinct compounds, 10 mg each at 90 % purity or
+better, as a dry lyophilised solid (0.96 g in total), delivered as a filled 96-well plate plus the
+retained stock of the same compounds.**
+
+The unit is the *released mass*, not the plate. The two are not the same thing, and conflating them
+would misstate the result by more than an order of magnitude — see
+[Plate, stock and functional unit](#plate-stock-and-functional-unit) below.
 
 | Element | Reference case | Basis |
 | --- | --- | ---: |
@@ -40,12 +46,36 @@ or better, as a dry lyophilised solid (0.96 g in total).**
 | Scale per well | 25 µmol of resin-bound sites | **ASSUMED**; a quarter of the 0.1 mmol batch of [3] |
 | Mass released per compound | 10 mg | *Calculated*: 25 µmol × 650 g/mol (**ASSUMED** mean mass) × 0.98⁵ coupling yield × 0.70 recovery from preparative HPLC, all **ASSUMED** = 10.3 mg |
 | Purity gate | ≥ 90 % | The purity a screening facility states for a drug-like diversity set [4, *Maybridge HitFinder*]. The analytical method behind it is **OPEN** |
-| Release form | Dry film in the plate, plus retained stock | A vendor plates 1 µmol per well in a 96-well plate and 0.25 µmol in a 384-well plate, and holds about 95 % of its collection in stocks above 5 mg [5, *Supply formats*, *Availability and stock quantities*] |
+| Plated per well | 1 µmol as a dry film = 0.65 mg (*calculated* at the **ASSUMED** 650 g/mol) | A vendor plates 1 µmol per well in a 96-well plate and 0.25 µmol in a 384-well plate [5, *Supply formats*] |
+| Retained per compound | 9.35 mg, in a vial (*calculated*, 10 − 0.65) | The same vendor holds about 95 % of its collection in stocks above 5 mg and 90 % above 50 mg, and sells re-orders from them [5, *Availability and stock quantities*] |
 
 **The gate is what makes this a manufacturing activity.** A compound only counts when it is
 released: purified past the purity gate, dried, weighed and filled. Resin-bound material, a crude
-cleavage liquor and a well that failed the gate are not product. The gate is also why the 10 mg is
-larger than the 1 µmol a plate well holds: the same synthesis has to leave a re-order stock [5].
+cleavage liquor and a well that failed the gate are not product.
+
+#### Plate, stock and functional unit
+
+The plate is a *package*, not the output. One synthesis at 25 µmol per well releases 10 mg per
+compound and fills two packages from it (*calculated*, all masses **ASSUMED** through the 650 g/mol):
+
+| Package | Per compound | Per library | Why it is product |
+| --- | ---: | ---: | --- |
+| Dry film in the 96-well plate | 0.65 mg | **62 mg** | What the vendor format holds, 1 µmol per well [5] |
+| Retained stock in vials | 9.35 mg | **898 mg** | Sold as re-orders from the same synthesis [5]; the same substance, another package |
+| **Released, the functional unit** | **10 mg** | **0.96 g** | Both packages passed the same gate |
+
+**Which of the two the result is reported against changes it by a factor of 15.** On the released
+0.96 g the mass intensity is 9,330 kg/kg; on the plated 62 mg alone it would be about
+**143,600 kg/kg** (*calculated*). The second number is not wrong, it answers a different question —
+what a plate of *screening material* costs — and it would only be the honest denominator if the
+stock were treated as a co-product or thrown away. We report against the released mass, because the
+synthesis is sized by it and the vendor sells both packages [5]. Any future entry must say which
+denominator it uses in the same sentence as the number.
+
+A consequence worth stating: the plate's own 62 mg is why nobody sizes a library train by plate
+demand. **Were the stock not retained, the same 9 kg of solvent would deliver 62 mg**, and a
+deliberately plate-only process would instead be run at a fifteenth of the scale, with its own
+(unsourced) wash volumes — **OPEN**, and not what is modelled here.
 
 ### What is not a manufacturing activity
 
@@ -76,7 +106,7 @@ display and encoded methods reach [1]. The reference case is one plate of that a
 | **Inside** | Resin swelling; five deprotection/wash/coupling/wash cycles; cleavage from the resin and resin separation; precipitation, centrifugation and washing of the crude; preparative reversed-phase purification; pooling, concentration and lyophilisation; weighing, plate filling and release testing |
 | **Outside, upstream** | Making the building blocks, the resin and the reagents; making the solvents (the library already holds `dmf-1` for DMF); plate and consumable manufacture |
 | **Outside, downstream** | Screening assays, hit decoding, data handling and informatics; storage and shipping of the plate; off-site destruction of the waste (`waste-incineration-1`, `chlorinated-residue-incineration-1`) |
-| **Co-product** | None. The spent resin is a waste, not a co-product; the retained stock above 10 mg per compound is the same product in another package |
+| **Co-product** | None. The spent resin is a waste, not a co-product, and the retained stock is the same released product in another package, counted inside the functional unit |
 
 A deliberate choice: **building-block synthesis stays outside**, as in the library's other
 fine-chemical entries, and the purchased Fmoc-amino acids enter at their own gate. This matters
@@ -101,13 +131,15 @@ same resin: 10 mL of TFA/DCM/TIS 90:8.5:1.5 for 1 h, a 5 mL cocktail wash and 3 
 25 mL of cocktail, 12.5 mL of wash and 37.5 mL of TFA; per mmol of sites, 107 mL of precipitant and
 54 mL of precipitate wash (*calculated*).
 
-Purification is **ASSUMED**: one semi-preparative injection per compound, 50 mL of 60:40
-water/acetonitrile eluent. Lyophilisation is **ASSUMED** to see 10 mL of pooled fractions per
-compound.
+Purification is **ASSUMED**: one semi-preparative injection per compound and 50 mL of eluent, taken
+as 60:40 water/acetonitrile by volume — 30 mL of water and 20 mL of acetonitrile, a mean density of
+0.913 g/mL (*calculated*). Of those 50 mL, **ASSUMED** 10 mL (20 %) is pooled as the product-bearing
+fraction and goes to the freeze dryer; the other 40 mL (80 %) is waste at the fraction collector. The
+eluent's acid modifier is neglected.
 
-### Purchased, per well and per plate
+### Purchased, per well and per library
 
-| Stream | Per well | g/well | g/plate |
+| Stream | Per well | g/well | g/library |
 | --- | ---: | ---: | ---: |
 | DMF (swelling, deprotection diluent, coupling, washes) | 27.0 mL | 25.5 | 2,447 |
 | Piperidine (20 % of 10 deprotection charges) | 1.0 mL | 0.86 | 83 |
@@ -134,32 +166,39 @@ Equivalents are the 4/4/2 of [2, SI §3.3]; the DIPEA charge is **ASSUMED**.
 
 ### Closing the balance
 
-| Leaves the boundary | g/plate | How |
+| Leaves the boundary | g/library | How |
 | --- | ---: | --- |
-| **Released product** | **0.96** | 96 × 10 mg, dry, past the purity gate |
+| **Released product, plated** | **0.062** | 96 × 1 µmol dry film in the plate [5] |
+| **Released product, retained stock** | **0.898** | 96 × 9.35 mg in vials, the same gate |
 | Spent resin with cleaved linker | 3.43 | Filtered off after cleavage, solvent-wet |
-| Spent solvent, reagent residues, lost product and rejected fractions | 8,954.8 | Wash liquors, cleavage liquor, precipitation liquor and the discarded 90 % of the eluent |
+| Spent solvent, reagent residues, lost product and rejected fractions | 8,954.9 | Wash liquors, cleavage liquor, precipitation liquor, the 80 % of the eluent that is not pooled, and the 877 g of pooled eluent the freeze dryer removes |
 | **Total** | **8,959** | *Calculated*: equals the total purchased, by construction |
 
 **Mass intensity: 8,959 g ÷ 0.96 g = 9,330 kg of purchased material per kg of released compound**
-(*calculated*). **Solvent is 99.4 % of it.** The library's existing fine-chemical comparison is the
-same order: the peptide-manufacture brief records a mean process mass intensity of 13,063 kg/kg for
-late-stage and commercial solid-phase peptide processes, from an open industry survey [6], against
-61 kg of organic solvent per kg for a solution-phase dipeptide in the same brief [6]. The gap of two
-orders of magnitude between that solution route and this one is the finding.
+(*calculated*), or 143,600 kg/kg against the plated film alone. **Solvent is 99.4 % of it.** The
+library's existing fine-chemical comparison is the same order: the peptide-manufacture brief records
+a mean process mass intensity of 13,063 kg/kg for late-stage and commercial solid-phase peptide
+processes, from an open industry survey [6], against 61 kg of organic solvent per kg for a
+solution-phase dipeptide in the same brief [6]. The gap of two orders of magnitude between that
+solution route and this one is the finding.
 
 ### Where the solvent goes
 
-| Block | g/plate | Share of solvent |
+The three blocks below are exclusive and sum to the 8,903 g of solvent (the rows are rounded to the
+gram); the wash line is a part of the first block, not a fourth block. The dichloromethane of the cleavage cocktail (0.15 g per well)
+is counted in the cleavage block, not in the washes.
+
+| Block | g/library | Share of solvent |
 | --- | ---: | ---: |
-| Synthesis: swelling, deprotection, coupling, washes | 3,894 | 43.7 % |
-| Cleavage, precipitation and crude work-up | 630 | 7.1 % |
-| Preparative purification | 4,380 | 49.2 % |
-| **Washing alone, inside the synthesis block** | **3,086** | **34.7 %** |
+| Synthesis: swelling, deprotection, coupling and washes | 3,878 | 43.6 % |
+| — of which the washes alone | 3,085 | 34.7 % |
+| Cleavage, precipitation and crude work-up | 644 | 7.2 % |
+| Preparative purification (30 mL water + 20 mL acetonitrile per compound) | 4,380 | 49.2 % |
+| **Total solvent** | **8,903** | **100 %** |
 
 Three checks (*calculated*, and they are checks, not confirmations):
 
-- **Washing is 79 % of the synthesis block**, which is where the inventory is made or saved. The
+- **Washing is 80 % of the synthesis block**, which is where the inventory is made or saved. The
   reference case spends 30 mL of the 39 mL of synthesis solvent per well on pushing the previous
   reagent out of the resin bed, not on making bonds.
 - Synthesis plus cleavage is 50.8 % of the solvent and purification 49.2 %, against the 52.6 % /
@@ -177,11 +216,11 @@ register). We did not take a number from a search summary.
 
 ### Lyophilisation and chilled water
 
-| Load | Arithmetic, all inputs **ASSUMED** | Per plate |
+| Load | Arithmetic, all inputs **ASSUMED** | Per library |
 | --- | --- | ---: |
-| Water removed by freeze drying | 10 mL of pooled fractions × 96, counted as water | 0.96 kg |
-| Sublimation duty | 0.96 kg × 2.83 MJ/kg | 2.7 MJ = 0.75 kWh |
-| Electricity for the freeze dryer | **ASSUMED** 3 × the sublimation duty for shelves, condenser and vacuum pump | **about 2.3 kWh** |
+| Pooled fraction removed by freeze drying | 10 mL × 0.913 g/mL × 96 | 0.877 kg |
+| Sublimation duty | 0.877 kg × 2.83 MJ/kg, the latent heat of water taken for the mixture | 2.48 MJ = 0.69 kWh |
+| Electricity for the freeze dryer | **ASSUMED** 3 × the sublimation duty for shelves, condenser and vacuum pump | **about 2.1 kWh** |
 | Condenser refrigeration | **OPEN** | — |
 
 The 3× factor is a placeholder, not a measurement, and the condenser load is **OPEN** on purpose: a
@@ -218,31 +257,57 @@ Compared with the library's fine-chemical batch entries, the boundary above is r
 | `dmf-1` | 50 kt/a of DMF | **Supplies this candidate.** Its product is the dominant input here |
 | `waste-incineration-1`, `chlorinated-residue-incineration-1` | Destruction with energy or HCl recovery | Possible downstream of the waste. Neither covers a fluorinated residue |
 
-Three rules of the library block an entry, and each one blocks it independently:
+**One rule decides it, and two more make the entry impractical.** We state them in that order, and
+with what each document actually says.
 
-1. **[ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md):** a batch folder describes one
-   *dedicated* train, and campaigns on a multipurpose plant are explicitly out of scope until a
-   later campaign ADR. A library plant is the limiting case of a multipurpose plant: it runs 96
+1. **ADR 0035 decides it.**
+   [ADR 0035](../adr/0035-batch-processes-on-a-dedicated-train.md) is explicit: a batch or
+   semi-batch process folder describes **one dedicated train**, a real multipurpose plant is
+   described *as if* the train were dedicated to this product, and **campaigns on a multipurpose
+   plant are out of scope** until a later campaign ADR takes up option 1 or 2 of its context
+   (CONTRIBUTING.md repeats this in *A batch process*, adding that changeovers between products are
+   outside the boundary). A library plant is the limiting case of a multipurpose plant: it runs 96
    products *simultaneously* in one run, so there is no product to dedicate the train to, and the
-   changeover cleaning that ADR 0035 excludes is most of what a library train does between plates.
-   The usual workaround — "describe it as if the train were dedicated to this product" — produces a
-   plant that makes one compound 96 times, which is not a combinatorial library.
-2. **One folder holds one product's route ([ADR 0002](../adr/0002-one-folder-per-process-single-source.md),
-   cited in ADR 0035).** Ninety-six routes in one
-   folder is not an exception to that rule, it is its negation.
-3. **The chemicals registry.** Every chemical under `chemistry` must be a slug of
-   `chemicals/chemicals.yaml` (CONTRIBUTING.md §3). The 96 products of a diversity library are by
-   construction compounds nobody has named or registered, and a registry entry needs a CAS number,
-   an InChIKey and sourced properties. The inputs would mostly be fine: `dimethylformamide`,
-   `dichloromethane`, `methanol`, `acetonitrile`, `n-hexane` and `polystyrene` are registered today;
-   piperidine, trifluoroacetic acid, triisopropylsilane, diethyl ether and the Fmoc building blocks
-   are not. The *outputs* cannot be made to fit at all.
+   changeover cleaning ADR 0035 puts outside the boundary is most of what such a train does between
+   libraries. The permitted workaround produces a plant that makes one compound 96 times — which is
+   a single-compound solid-phase plant, not combinatorial chemistry. **This exclusion stands on its
+   own**, whatever the rest of this section says.
+2. **The main product and the functional unit make it impractical.**
+   A process lists its main product with `role: main-product` and `inventory_key: product:<id>`
+   (CONTRIBUTING.md §3, *Main product*). [docs/registry.md](../registry.md) explains why that
+   matters: the main product links producers to consumers in the Atlas graph, the LCI export names
+   it as the reference product, the catalog labels the LCA functional unit from it
+   ([ADR 0040](../adr/0040-functional-unit-named-from-the-main-product-note.md)), and the catalog
+   build warns for a process without one. The library's 96 compounds are co-equal. Declaring one of
+   them main and ninety-five co-products is formally possible, but it then needs an allocation of
+   the 9 kg of shared solvent between them — and the bases the library allows do not discriminate:
+   the released masses are equal by construction, and `chemicals/chemicals.yaml` records no prices,
+   so the WBCSD fallback to mass (*Missing prices*) splits every burden into 96 identical
+   ninety-sixths. The arithmetic would run; it would carry no information.
+3. **The registry makes it costly, not forbidden.**
+   Every chemical under `chemistry` must be a slug of `chemicals/chemicals.yaml`, and **new ones are
+   added in the same change**, with CAS, InChIKey and ChEBI *where they exist* and properties only
+   with a source (CONTRIBUTING.md §3). So a novel compound is not barred — the registry is built to
+   take one. What does not scale is the shape: 96 new entries per library, most of them compounds
+   with no CAS number and no published property, a fresh 96 for the next library, in a registry
+   whose purpose is to be the shared graph that joins one process's product to another's feed. On
+   the input side there is nothing to solve: `dimethylformamide`, `dichloromethane`, `methanol`,
+   `acetonitrile`, `n-hexane` and `polystyrene` are registered today, and piperidine, trifluoroacetic
+   acid, triisopropylsilane, diethyl ether and the Fmoc building blocks would be ordinary additions.
 
-**A functional unit of "a plate" does not rescue it.** The disinfection brief could define a service
-unit because the service acts on one named stream with one named duty. Here the unit would stand for
-96 unnamed molecules whose only common property is that someone will assay them — and the LCI would
-have to allocate 9 kg of shared solvent over 96 reference products with no mass, no price and no
-physical basis to allocate on.
+For completeness: [ADR 0002](../adr/0002-one-folder-per-process-single-source.md) is often quoted
+here, but it decides repository structure — one folder per process, the folder as the unit that is
+added, reviewed and published as a whole, and its slug fixed forever because it is the Atlas URL. It
+does not itself say "one product per folder"; that reading comes from ADR 0035's context, which
+describes a folder as holding one engineering project (ADR 0002) **and** one product's route. We
+rest the argument on ADR 0035 and on the main-product rule, which say it directly.
+
+**A functional unit of "a plate" does not rescue it either.** The disinfection brief could define a
+service unit because the service acts on one named stream with one named duty, and its result is
+reported per 1,000 m³ of that stream. Here the unit would stand for 96 unnamed molecules whose only
+common property is that someone will assay them; the LCI would still have to name a reference product
+(point 2), and a plate is a package, not a product — as the factor of 15 between the plated film and
+the released mass above shows.
 
 ## Open items
 
@@ -251,19 +316,21 @@ physical basis to allocate on.
 | One real plate protocol with metered volumes: mL per wash per well, washes per cycle, cleavage and eluent volumes | Every volume in the balance above is **ASSUMED**. The mass intensity moves proportionally |
 | Measured released mass and purity per well across a whole plate, and the failure rate | Fixes the functional unit, and tells us what fraction of the solvent is spent on wells that never pass the gate |
 | The recovered/incinerated split of the spent solvent, measured | The decisive number, and taken as zero recovery here |
-| Freeze-dryer and synthesiser electricity, and the condenser refrigeration duty | Both **OPEN**; the 2.3 kWh is a placeholder |
+| Freeze-dryer and synthesiser electricity, and the condenser refrigeration duty | Both **OPEN**; the 2.1 kWh is a placeholder |
 | Whether anyone operates a *dedicated* library train at a stated annual output | Deployment of a library plant as a plant is **unverified**. Vendor collections of 10,000 to 51,000 compounds [4, 5] prove a catalogue, not a train |
-| A campaign ADR (ADR 0035's own follow-up, core#166) | Without it, rule 1 above stands |
+| A campaign ADR (ADR 0035's own follow-up, core#166), with a rule for allocating shared equipment and changeovers | Without it, the ADR 0035 exclusion stands and no library plant can be an entry |
 | Sources we could not reach | Listed in the register. Recorded as **OPEN**, not retried behind another identity |
 
 ## Recommendation
 
 **Close the candidate.** Do not reserve a process ID, do not add a `coverage.yaml` entry, and do not
 open a folder. The reason is not that the chemistry is uninteresting — it is that the deliverable
-cannot be written down under the library's current rules: ADR 0035 excludes the plant, ADR 0002
-excludes the 96-product folder, and the registry excludes the products. A folder opened anyway would
-either describe a dedicated single-compound train, which is not combinatorial chemistry, or
-quietly break three rules at once.
+cannot be written down under the library's current rules. **ADR 0035 excludes the plant**: a batch
+folder is one dedicated train and campaigns on a multipurpose plant are out of scope. On top of that,
+the main-product rule leaves a 96-product library without a reference product to name its functional
+unit, and an allocation between 96 equal masses with no registry prices would carry no information. A
+folder opened anyway would either describe a dedicated single-compound train, which is not
+combinatorial chemistry, or publish a 1/96 allocation dressed as a result.
 
 **What to keep.** The solvent finding is reusable and belongs to the library whether or not this
 candidate ever becomes an entry: solid-phase, wash-driven fine chemistry sits near 10⁴ kg/kg, about
