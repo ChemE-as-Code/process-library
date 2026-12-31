@@ -19,13 +19,24 @@ from higher chlorides. [US2240962, PDF p. 2, opening paragraphs](https://patenti
 reports approximately **60% ortho and 40% para** in that cut, with little meta.
 Applying this historical split to the selected catalyst is **ASSUMED**.
 
-Reject direct isomer fractionation for this screen because the narrow boiling gap
-(US2240962, same page) makes the required reflux and stage count a concern.
-Instead use cyclic vapour adsorption on calcium-exchanged X zeolite, desorb with
-toluene then monochlorobenzene, distil the solvents for reuse and recycle the
-mixed fraction. [US4795839A](https://patents.google.com/patent/US4795839A/en),
-claims 1–2, preferred adsorbents and discussion of Fig. 3, gives a way to recover both
-isomers. Energy savings over fractionation remain unproven.
+[US4795839A](https://patents.google.com/patent/US4795839A/en) reports about
+**0.3% meta** (col. 1, lines 22–23) and identifies superfractionation as the
+most common method for isolating ortho (col. 1, lines 27–30).
+Despite the narrow boiling gap,
+[US2240962, PDF p. 3](https://patentimages.storage.googleapis.com/7b/5b/56/38048b9a1ea263/US2240962.pdf#page=3)
+reports **99.5% ortho** with 120 plates, about 55 mm Hg top pressure and about
+20:1 reflux. For 98% purity, reflux could be as low as **10.6:1**.
+
+Cyclic adsorption offers an alternative. US4795839A specifies calcium-exchanged
+X zeolite in claim 3 and reports **80 kg zeolite per kg mixture fed** for 99%
+purity (col. 7, lines 1–3). Select **vacuum fractionation** as the reference
+because it demonstrates the target purity and avoids the zeolite inventory
+and desorbent recovery. Relative energy costs remain **OPEN**.
+
+**Over-chlorination.** US5993607A, Example 1 (col. 3), reports FeCl₃ crude with
+80.7 wt% monochlorotoluenes, 18.6 wt% dichlorotoluenes and 0.7 wt% trichlorotoluenes.
+The example and claim 4 target dichlorotoluenes and recycle monochlorotoluenes
+(col. 4, lines 1–3). Selectivity for a monochlorotoluene campaign remains **OPEN**.
 
 [Kirk-Othmer](https://doi.org/10.1002/0471238961), *Chlorotoluenes, Ring*, is
 **unread**. Only the issue's title was available. Edition, chapter DOI and relevant
@@ -33,15 +44,15 @@ sections remain **OPEN**. No design data come from the encyclopedia.
 
 ## Gate-to-gate boundary
 
-The proposed boundary includes reaction, gas recovery and scrubbing, separation,
-solvent recovery and recycle. The following dispositions are **ASSUMED**.
+The proposed boundary includes reaction, gas recovery and scrubbing, toluene recycle,
+higher-chloride removal and vacuum fractionation. The following dispositions are **ASSUMED**.
 
-- Purchase toluene, chlorine, ferric chloride, zeolite, monochlorobenzene makeup,
+- Purchase toluene, chlorine, ferric chloride,
   water, caustic and utilities. Exclude their production and downstream uses.
 - Ship ortho as main product and 4-chlorotoluene (para) as co-product.
   Absorb HCl in water for an acid co-product subject to buyer acceptance.
   Off-spec acid goes to waste treatment. Para and acid specifications are **OPEN**.
-- Send dichlorotoluenes and heavier bottoms, spent catalyst and adsorbent,
+- Send dichlorotoluenes and heavier bottoms, spent catalyst,
   contaminated purges and scrubber liquor to waste treatment. Count residual
   scrubbed vents as emissions. Give no credit for these streams.
 
@@ -50,16 +61,22 @@ side chain and `benzyl-alcohol-1` hydrolyses that benzyl chloride. Here chlorine
 replaces ring hydrogen and the methyl group remains intact. `chlor-alkali-1` could
 supply chlorine. HCl oxidation in `chlorine-from-hcl-1` is outside the gate and
 would require checking feed compatibility before diverting acid.
-[Brief #906](906-chlorobenzenes.md) chlorinates benzene and could supply the
-desorbent. [Brief #933](933-cresols-xylenols.md) methylates phenol to xylenol
+[Brief #906](906-chlorobenzenes.md) chlorinates benzene and shares chlorine and HCl
+handling. Vacuum fractionation needs no monochlorobenzene from that route.
+[Brief #933](933-cresols-xylenols.md) methylates phenol to xylenol
 via cresol and shares no product cut.
 
 ## Screening balance
 
 **ASSUMED basis** of 1,000 kg contained ortho in shipped product, with complete
 isomer recovery and toluene recycle. GC assay is not a mass fraction.
-Use only C₇H₈ + Cl₂ → C₇H₇Cl + HCl. Meta and over-chlorination yields are
-**OPEN** and omitted, as are solvent losses and vent losses. Each further
+Use only C₇H₈ + Cl₂ → C₇H₇Cl + HCl. Retain the rounded 60:40
+split for the binary balance below. Taking meta as 0.3% of the full cut
+and keeping 60:40 among the other isomers would add approximately
+(1,000 / 0.60) × 0.003 / 0.997 = **5.0 kg meta** per 1,000 kg ortho.
+Treat this as a separate estimate because the split and trace concentration
+come from different sources. Omit higher chlorides and vent losses.
+Each further
 ring substitution would consume another mole of chlorine and release another
 mole of HCl per mole substituted.
 
@@ -74,14 +91,15 @@ atomic masses C 12.011, H 1.008 and Cl 35.450 kg/kmol. Isomers have equal molar 
 - Elemental chlorine in = n × 70.900 = 933.511 kg. Organic chlorine and HCl
   each carry n × 35.450 kg, together 933.511 kg before rounding.
 
-Closure covers reacting material only. Absorption water, catalyst, adsorbent,
-scrubber and solvent inventories require separate balances.
+Closure covers reacting material only. Absorption water, catalyst and
+scrubber inventories require separate balances.
 
 ## Before starting a process folder
 
 Confirm a producer and throughput, obtain a catalyst-specific conversion and full
-isomer and higher-chloride analysis, and measure how meta partitions on recycle.
-Check bed life, recovery at the target assay, solvent carryover and utilities
-against direct distillation. Establish co-product buyers, vent loads and waste
+isomer and higher-chloride analysis, and measure how meta partitions
+between product cuts. Verify plate efficiency, vacuum and reflux requirements,
+utilities and isomer recoveries at the target GC assay.
+Establish co-product buyers, vent loads and waste
 treatment requirements. **Keep P3** until plant evidence and a separation
 balance support the proposed product slate.
