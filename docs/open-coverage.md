@@ -1371,3 +1371,38 @@ Results of the open build for the default site (DE), per unit, over the whole ch
 | wheat FR, 1 kg | 1.62 | 0 | 0.083 | 0.00017 | 0.00003 | 0.24 |
 
 The climate results did not change: all 3,398 rows of the open variant's results table are the same before and after.
+
+### Construction materials for power plants and transmission pipelines (#1824)
+
+Six standalone screening activities in `lci/open/infrastructure.yaml` cover three plant equivalents and
+three alternative wall thicknesses per metre of 36-inch steel oil pipeline. No dataset links these
+activities yet. Existing results still exclude explicit infrastructure. Adding a separate plant to
+a life-cycle electricity factor could count construction twice.
+
+[Peterson (2008), p. 14](https://rael.berkeley.edu/old_drupal/sites/default/files/old-site-files/apsenergy/4.4%20Peterson%20Mar%202.2008.pdf#page=14)
+expresses steel and concrete per average MW. Multiply by rated MW times capacity factor to obtain
+the inventory. For this check alone, divide the open build's plant GWP100 by rated MW × 1000 ×
+capacity factor × 8760 hours/year × design life. Each unit represents 1 MW of a utility-scale plant under ASSUMED linear scaling.
+
+| Plant | Capacity factor | Years | kg CO₂e/kWh from materials |
+| --- | ---: | ---: | ---: |
+| Onshore wind, 1 MW | 25% | 15 | 0.00823 |
+| Coal steam, 1 MW | 78% | 30 | 0.000853 |
+| Gas combined cycle, 1 MW (structures and piping only) | 75% | 30 | 0.0000489 |
+
+For scale, [IPCC AR5 WGIII Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
+puts onshore wind infrastructure and supply chains at 0.015 kg CO₂e/kWh, within a factor of two
+even for this older turbine design. The corresponding pulverised coal and combined-cycle gas
+estimates (0.0096 and 0.0016 kg CO₂e/kWh) are about 11 and 33 times higher. Their boundary includes
+supplying fuel throughout operation. Here only the initial steel and concrete count, with no fuel
+extraction, processing or delivery, equipment fabrication or site work.
+
+The gas inventory also excludes equipment steel. [Meier (2002), Table A21](https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1181.pdf#page=135)
+counts about 1,543 t of structural steel, rebar, panelling and pipe. Dividing by 620 MW × 0.75
+gives Peterson’s rounded 3.3 t per average MW. Meier accounts for equipment separately by cost
+(section 5.1.A.4). The 33-fold gap therefore cannot establish how much steel the whole plant uses.
+
+For wind and coal, [Pacca and Horvath (2002), Tables 3 and 4](https://energyandthebuiltenvironment.weebly.com/uploads/4/3/2/3/43239083/pacca_gha_emissions_from_power_plants_2002.pdf#page=4)
+report aggregate steel totals. Equipment steel coverage could not be verified. The wind reference
+year is the assumed midpoint of Peterson’s 1990s vintage (1995, 6.4 m/s). Coal and gas use the
+underlying studies’ publication year (2002). These comparisons do not set inventory inputs.
