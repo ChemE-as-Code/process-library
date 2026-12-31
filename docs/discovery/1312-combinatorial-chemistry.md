@@ -17,10 +17,12 @@ process's functional unit. See [Can this become an entry?](#can-this-become-an-e
 
 **The central fact is a solvent-dominated inventory.** For the reference case below, releasing 96
 compounds at 10 mg each (**0.96 g of product, of which 62 mg is the dry film in the plate and 898 mg
-is the retained re-order stock**) takes about **9.0 kg of purchased material, 99.4 % of it
-solvent**: a mass intensity of about **9,300 kg/kg of released compound** (*calculated* from
-**ASSUMED** volumes). Washing alone is 3.1 kg of that, and what fraction of the spent solvent is
-recovered rather than incinerated is **OPEN**.
+is the retained re-order stock**) takes about **9.0 kg of purchased material, 99.4 % of it liquid**:
+a mass intensity of about **9,300 kg/kg of released compound** (*calculated* from **ASSUMED**
+volumes). Of that 9.0 kg, **8.46 kg (94.4 %) is solvent** — 5.58 kg of it organic and 2.87 kg
+chromatography water — **0.45 kg (5.0 %) is liquid reagents** (piperidine, trifluoroacetic acid,
+triisopropylsilane) and 56 g is solids. Washing alone is 3.1 kg of the solvent, and what fraction of
+the spent solvent is recovered rather than incinerated is **OPEN**.
 
 Numbers in brackets refer to the [source register](#source-register). **ASSUMED** marks our own
 choices, *calculated* marks our arithmetic, and **OPEN** marks what we could not source. No
@@ -73,7 +75,7 @@ synthesis is sized by it and the vendor sells both packages [5]. Any future entr
 denominator it uses in the same sentence as the number.
 
 A consequence worth stating: the plate's own 62 mg is why nobody sizes a library train by plate
-demand. **Were the stock not retained, the same 9 kg of solvent would deliver 62 mg**, and a
+demand. **Were the stock not retained, the same 9 kg of purchased liquid would deliver 62 mg**, and a
 deliberately plate-only process would instead be run at a fifteenth of the scale, with its own
 (unsourced) wash volumes — **OPEN**, and not what is modelled here.
 
@@ -110,7 +112,7 @@ display and encoded methods reach [1]. The reference case is one plate of that a
 
 A deliberate choice: **building-block synthesis stays outside**, as in the library's other
 fine-chemical entries, and the purchased Fmoc-amino acids enter at their own gate. This matters
-because the building blocks are 185 mg per well against 93 g of solvent — moving that line changes
+because the building blocks are 185 mg per well against 88 g of solvent — moving that line changes
 almost nothing in the balance below, and everything in a cradle-to-gate result.
 
 ## Screening mass balance per functional unit
@@ -139,25 +141,37 @@ eluent's acid modifier is neglected.
 
 ### Purchased, per well and per library
 
-| Stream | Per well | g/well | g/library |
-| --- | ---: | ---: | ---: |
-| DMF (swelling, deprotection diluent, coupling, washes) | 27.0 mL | 25.5 | 2,447 |
-| Piperidine (20 % of 10 deprotection charges) | 1.0 mL | 0.86 | 83 |
-| Dichloromethane (washes, and 8.5 % of the cocktail) | 10.1 mL | 13.4 | 1,288 |
-| Methanol (final wash before drying, **ASSUMED** 2 × 0.5 mL) | 1.0 mL | 0.79 | 76 |
-| Trifluoroacetic acid (cocktail and resin washes) | 2.54 mL | 3.79 | 364 |
-| Triisopropylsilane | 0.02 mL | 0.02 | 1.5 |
-| Hexane/diethyl ether 1:1, cold | 4.02 mL | 2.76 | 265 |
-| HPLC water | 30.0 mL | 29.9 | 2,871 |
-| HPLC acetonitrile | 20.0 mL | 15.7 | 1,509 |
-| **Solvents and liquid reagents** | | **92.7** | **8,903** |
-| Rink amide AM resin | 35.7 mg | 0.036 | 3.4 |
-| Fmoc-amino acids, 4 equiv × 5 couplings (**ASSUMED** mean 370 g/mol) | 500 µmol | 0.185 | 17.8 |
-| HATU, 4 equiv × 5 | 500 µmol | 0.190 | 18.2 |
-| 6-Cl-HOBt, 2 equiv × 5 | 250 µmol | 0.043 | 4.1 |
-| DIPEA, 8 equiv × 5 | 1,000 µmol | 0.129 | 12.4 |
-| **Solids and dosed reagents** | | **0.583** | **56.0** |
-| **Total purchased** | | **93.3** | **8,959** |
+Grouped as solvents, liquid reagents and solids, because the three are not interchangeable and the
+brief's percentages below name which group they are taken against.
+
+| Stream | Role | Per well | g/well | g/library |
+| --- | --- | ---: | ---: | ---: |
+| DMF (swelling, deprotection diluent, coupling, washes) | solvent | 27.0 mL | 25.5 | 2,447 |
+| Dichloromethane (washes, and 8.5 % of the cleavage cocktail) | solvent | 10.1 mL | 13.4 | 1,288 |
+| Methanol (final wash before drying, **ASSUMED** 2 × 0.5 mL) | solvent | 1.0 mL | 0.79 | 76 |
+| Hexane/diethyl ether 1:1, cold (precipitation) | anti-solvent | 4.02 mL | 2.76 | 265 |
+| HPLC water | solvent | 30.0 mL | 29.9 | 2,871 |
+| HPLC acetonitrile | solvent | 20.0 mL | 15.7 | 1,509 |
+| **Solvents** | | | **88.1** | **8,455** |
+| — of which organic | | | 58.2 | 5,584 |
+| — of which chromatography water | | | 29.9 | 2,871 |
+| Piperidine (20 % of the 10 deprotection charges) | reagent | 1.0 mL | 0.86 | 83 |
+| Trifluoroacetic acid (cocktail and resin washes) | reagent | 2.54 mL | 3.79 | 364 |
+| Triisopropylsilane (scavenger) | reagent | 0.02 mL | 0.02 | 1.5 |
+| **Liquid reagents** | | | **4.67** | **448** |
+| **Purchased liquid** (solvents + liquid reagents) | | | **92.7** | **8,903** |
+| Rink amide AM resin | support | 35.7 mg | 0.036 | 3.4 |
+| Fmoc-amino acids, 4 equiv × 5 couplings (**ASSUMED** mean 370 g/mol) | building block | 500 µmol | 0.185 | 17.8 |
+| HATU, 4 equiv × 5 | reagent | 500 µmol | 0.190 | 18.2 |
+| 6-Cl-HOBt, 2 equiv × 5 | reagent | 250 µmol | 0.043 | 4.1 |
+| DIPEA, 8 equiv × 5 | base | 1,000 µmol | 0.129 | 12.4 |
+| **Solids and dissolved solid reagents** | | | **0.583** | **56.0** |
+| **Total purchased** | | | **93.3** | **8,959** |
+
+**DMF is the largest organic solvent, not the largest single input.** Its 2,447 g per library is
+43.8 % of the organic solvent and 27.3 % of everything purchased, while the 2,871 g of chromatography
+water is the largest stream by mass (*calculated*). Dichloromethane, at 1,288 g, is second among the
+organics.
 
 Densities used, in g/mL and **ASSUMED** for screening: DMF 0.944, piperidine 0.861, DCM 1.326,
 methanol 0.792, TFA 1.489, TIS 0.773, hexane/ether 0.686, water 0.997, acetonitrile 0.786. These are
@@ -175,38 +189,52 @@ Equivalents are the 4/4/2 of [2, SI §3.3]; the DIPEA charge is **ASSUMED**.
 | **Total** | **8,959** | *Calculated*: equals the total purchased, by construction |
 
 **Mass intensity: 8,959 g ÷ 0.96 g = 9,330 kg of purchased material per kg of released compound**
-(*calculated*), or 143,600 kg/kg against the plated film alone. **Solvent is 99.4 % of it.** The
-library's existing fine-chemical comparison is the same order: the peptide-manufacture brief records
-a mean process mass intensity of 13,063 kg/kg for late-stage and commercial solid-phase peptide
-processes, from an open industry survey [6], against 61 kg of organic solvent per kg for a
-solution-phase dipeptide in the same brief [6]. The gap of two orders of magnitude between that
-solution route and this one is the finding.
+(*calculated*), or 143,600 kg/kg against the plated film alone. **Solvent is 8,455 g of that, 94.4 %;
+purchased liquid as a whole is 99.4 %** (*calculated*; on solvent alone, 8,808 kg/kg). The
+library's existing fine-chemical comparison is the same order, and the two comparisons below are each
+made on their own basis:
 
-### Where the solvent goes
+| Basis | This brief | The library's record | Ratio |
+| --- | ---: | ---: | ---: |
+| Total purchased per kg of product | 9,330 kg/kg | 13,063 kg/kg mean for late-stage and commercial solid-phase peptide processes, from an open industry survey [6] | 0.7 |
+| Organic solvent per kg of product | 5,820 kg/kg | 61 kg/kg for the solution-phase dipeptide of brief #1206 [6] | 95 |
 
-The three blocks below are exclusive and sum to the 8,903 g of solvent (the rows are rounded to the
-gram); the wash line is a part of the first block, not a fourth block. The dichloromethane of the cleavage cocktail (0.15 g per well)
-is counted in the cleavage block, not in the washes.
+The second row is the finding: **a solid-phase, wash-driven route takes about two orders of magnitude
+more organic solvent per kg than the solution-phase route the library already models**, while sitting
+in the same band as the industrial solid-phase processes. Comparing our 9,330 kg/kg with that 61 kg/kg
+would compare everything purchased against organic solvent alone, and is not done here.
 
-| Block | g/library | Share of solvent |
+### Where the purchased liquid goes
+
+The three blocks below are exclusive and sum to the 8,903 g of **purchased liquid** — solvents plus
+the liquid reagents dissolved in them, which cannot be split by step without double counting the
+piperidine in its DMF and the trifluoroacetic acid in its dichloromethane (the rows are rounded to the
+gram). The wash line is a part of the first block, not a fourth block. The dichloromethane of the
+cleavage cocktail (0.15 g per well) is counted in the cleavage block, not in the washes.
+
+| Block | g/library | Share of purchased liquid |
 | --- | ---: | ---: |
 | Synthesis: swelling, deprotection, coupling and washes | 3,878 | 43.6 % |
-| — of which the washes alone | 3,085 | 34.7 % |
+| — of which the washes alone, every gram of it solvent | 3,085 | 34.7 % |
 | Cleavage, precipitation and crude work-up | 644 | 7.2 % |
 | Preparative purification (30 mL water + 20 mL acetonitrile per compound) | 4,380 | 49.2 % |
-| **Total solvent** | **8,903** | **100 %** |
+| **Total purchased liquid** | **8,903** | **100 %** |
+
+Taken against the solvent alone (8,455 g), the washes are 36.5 % (*calculated*).
 
 Three checks (*calculated*, and they are checks, not confirmations):
 
 - **Washing is 80 % of the synthesis block**, which is where the inventory is made or saved. The
-  reference case spends 30 mL of the 39 mL of synthesis solvent per well on pushing the previous
-  reagent out of the resin bed, not on making bonds.
-- Synthesis plus cleavage is 50.8 % of the solvent and purification 49.2 %, against the 52.6 % /
-  46.3 % / 1.1 % synthesis / purification / isolation split of the industry survey [6]. The
+  reference case spends 30 mL of the 39 mL of liquid charged in the synthesis block on pushing the
+  previous reagent out of the resin bed, not on making bonds — and all 30 mL of it is plain solvent,
+  never a reagent.
+- Synthesis plus cleavage is 50.8 % of the purchased liquid and purification 49.2 %, against the
+  52.6 % / 46.3 % / 1.1 % synthesis / purification / isolation split of the industry survey [6]. The
   agreement is close enough to say the shape of the inventory is right and loose enough that it
   proves nothing: our purification charge is a single **ASSUMED** number.
-- **Our DMF share is lower than the industry's.** DMF is 54 % of the synthesis and cleavage solvent
-  here (*calculated*), against the 89.2 % of synthesis solvent the survey reports [6], because the
+- **Our DMF share is lower than the industry's.** DMF is 54 % of the liquid charged in the synthesis
+  and cleavage blocks here, and 60 % of the solvent in them (*calculated*), against the 89.2 % of
+  synthesis solvent the survey reports [6]. Part of the gap is the denominator, the rest is that the
   cited laboratory protocols interleave DCM washes. A plant protocol would likely be DMF-only, and
   the dichloromethane inventory would move into DMF.
 
@@ -254,7 +282,7 @@ Compared with the library's fine-chemical batch entries, the boundary above is r
 | `penicillin-g-1` | 2,000 t/a of one crystalline salt from nine staggered fed-batch fermenters | One product, one train, a year average per kg. Here: 96 products per run, and the year average of any one of them is meaningless |
 | `n-bromosuccinimide-1` | 500 t/a of NBS in 1,495 batches on a dedicated train | The first entry written under ADR 0035, and the shape an entry must have: one product, one recipe, one batch size |
 | [Peptide manufacture, #1206](1206-peptide-manufacture.md) | L-carnosine by solution-phase coupling, with a solid-phase comparator | The same chemistry family and the same solvent question, already covering the solid-phase comparator for *one* peptide |
-| `dmf-1` | 50 kt/a of DMF | **Supplies this candidate.** Its product is the dominant input here |
+| `dmf-1` | 50 kt/a of DMF | **Supplies this candidate.** Its product is the largest organic solvent charge here, 2,447 g per library, 43.8 % of the organic solvent; the largest stream by mass is the 2,871 g of chromatography water |
 | `waste-incineration-1`, `chlorinated-residue-incineration-1` | Destruction with energy or HCl recovery | Possible downstream of the waste. Neither covers a fluorinated residue |
 
 **One rule decides it, and two more make the entry impractical.** We state them in that order, and
@@ -280,7 +308,8 @@ with what each document actually says.
    ([ADR 0040](../adr/0040-functional-unit-named-from-the-main-product-note.md)), and the catalog
    build warns for a process without one. The library's 96 compounds are co-equal. Declaring one of
    them main and ninety-five co-products is formally possible, but it then needs an allocation of
-   the 9 kg of shared solvent between them — and the bases the library allows do not discriminate:
+   the 9 kg of shared solvent and reagents between them — and the bases the library allows do not
+   discriminate:
    the released masses are equal by construction, and `chemicals/chemicals.yaml` records no prices,
    so the WBCSD fallback to mass (*Missing prices*) splits every burden into 96 identical
    ninety-sixths. The arithmetic would run; it would carry no information.
@@ -315,7 +344,7 @@ the released mass above shows.
 | --- | --- |
 | One real plate protocol with metered volumes: mL per wash per well, washes per cycle, cleavage and eluent volumes | Every volume in the balance above is **ASSUMED**. The mass intensity moves proportionally |
 | Measured released mass and purity per well across a whole plate, and the failure rate | Fixes the functional unit, and tells us what fraction of the solvent is spent on wells that never pass the gate |
-| The recovered/incinerated split of the spent solvent, measured | The decisive number, and taken as zero recovery here |
+| The recovered/incinerated split of the 8.5 kg of spent solvent, measured | The decisive number, and taken as zero recovery here |
 | Freeze-dryer and synthesiser electricity, and the condenser refrigeration duty | Both **OPEN**; the 2.1 kWh is a placeholder |
 | Whether anyone operates a *dedicated* library train at a stated annual output | Deployment of a library plant as a plant is **unverified**. Vendor collections of 10,000 to 51,000 compounds [4, 5] prove a catalogue, not a train |
 | A campaign ADR (ADR 0035's own follow-up, core#166), with a rule for allocating shared equipment and changeovers | Without it, the ADR 0035 exclusion stands and no library plant can be an entry |
@@ -333,9 +362,10 @@ folder opened anyway would either describe a dedicated single-compound train, wh
 combinatorial chemistry, or publish a 1/96 allocation dressed as a result.
 
 **What to keep.** The solvent finding is reusable and belongs to the library whether or not this
-candidate ever becomes an entry: solid-phase, wash-driven fine chemistry sits near 10⁴ kg/kg, about
-two orders above the solution-phase routes the library already models, and its inventory is set by
-wash volume and cycle count, not by stoichiometry. That belongs in the peptide-manufacture brief
+candidate ever becomes an entry: solid-phase, wash-driven fine chemistry sits near 10⁴ kg of
+purchased material per kg, of which about 94 % is solvent, which is about two orders above the
+solution-phase routes the library already models, and its inventory is set by wash volume and cycle
+count, not by stoichiometry. That belongs in the peptide-manufacture brief
 (#1206), which already carries the solid-phase comparator for a single peptide.
 
 **If the candidate is reopened**, it should be reopened as *one* named compound made by solid-phase
