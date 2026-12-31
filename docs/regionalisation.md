@@ -20,7 +20,7 @@ follow the region, while the foreground of a process stays one design.
 | natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
 | steam and heat | coal-fired versus gas-fired industrial steam | open variant: **follows the site** (per-country fuel mix, 49 locations, `GLO`, ADR 0058); default build: fixed to `RER` | default build per country (not planned, section 3) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
-| origin of the inputs | imports of a feedstock from other regions | production taken as consumption | consumption mixes, section 6 (#1753) |
+| origin of the inputs | imports of a feedstock from other regions | consumption mixes for five products in five EU countries each, else production taken as consumption | more products and regions, section 6 (#1753) |
 | regional supply chains | a plant in one country buying that country's intermediates | **follows the install location**: `install(location=...)` links every Atlas input to the market of that location along the region hierarchy, down the chain, and reports each fallback (sections 4 and 7, ADR 0059) | more regional markets (#1751) |
 | plant performance | older or smaller plants, other efficiencies | one design case per process | design cases and deployments (outside this page) |
 
@@ -177,8 +177,10 @@ route shares; section 4), and the report records each fallback.
 
 ## 6. Consumption mixes
 
-*Planned (#1753).* A consumption mix is the `consumption-mix` layer of [Markets](markets.md):
-what a region uses, from its own production and from imports.
+*Today (#1753): ammonia, polyvinyl chloride, aluminium, methanol and soda ash in five EU countries
+each, from Eurostat data for 2024 ([Markets](markets.md), Consumption mixes). Planned: countries
+outside the EU, once a trade source allows it.* A consumption mix is the `consumption-mix` layer of
+[Markets](markets.md): what a region uses, from its own production and from imports.
 
 **Method.** For product *p* in region *r*, the supply shares are
 
@@ -187,19 +189,21 @@ what a region uses, from its own production and from imports.
 
 with *P* production, *X* exports, *M* imports and `M(i -> r)` the imports from region *i*. Each
 import share links to the market of the exporting region (its production mix), with a transport
-leg by mode and distance. A domestic share links to the region's own production mix.
+leg by mode and distance. The domestic share links to the region's Atlas plants. Where *X* exceeds *P*,
+the domestic share is 0 and the excess is a re-export of imports.
 
-- **Trade data**: Eurostat Comext for EU countries, UN Comtrade (or the CEPII BACI reconciliation
-  of it) elsewhere. As [Markets](markets.md) says, trade data is packaged only if its licence
-  allows redistribution under CC BY 4.0; the terms are checked and recorded first.
+- **Trade data**: Eurostat Comext for EU countries. UN Comtrade forbids republication without
+  permission and is not used; the CEPII BACI reconciliation of it is open. [Markets](markets.md),
+  Trade sources, records the check.
 - **Product codes.** Trade statistics use HS codes; the registry records HS and CPC codes per
   product. Where one HS code covers several registry grades (for example oxygen and nitrogen
   without telling liquid from gas), the market says how the code is split or that it is not
   used.
 - **When a consumption mix becomes the default.** A region has one market that consumers link
   to ([Markets](markets.md), Layers). A consumption mix replaces the production mix as the
-  default only when its trade data meet a minimum quality set with the implementation; until
-  then the production mix states `consumption: {equals_production, reason}`.
+  default only when its trade data meet a minimum quality ([Markets](markets.md), When a
+  consumption mix is the default: a proposal, not yet decided); until then the production mix
+  states `consumption: {equals_production, reason}`.
 
 ## 7. Regional supply chains
 

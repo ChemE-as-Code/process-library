@@ -278,3 +278,506 @@ markets:
           accessed: "2026-12-12"
     excluded:
       - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+# Consumption mixes (#1753): what a country uses, its production less exports plus imports, from
+# Eurostat Comext and PRODCOM, 2024. The production mixes above are unchanged. Method, HS code
+# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+  - product: polyvinyl-chloride
+    region: FR
+    layer: consumption-mix
+    title: Polyvinyl chloride, consumption mix of France (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 3904.10 (polyvinyl
+      chloride, not mixed with other substances), reporter FR, year 2024, net mass; production from
+      Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
+      copyright notice authorises reuse, commercial too, with the source acknowledged. France, 2024,
+      by mass: production 1017.3 kt, exports 728.68 kt, imports 156.48 kt; used 445.06 kt, of it
+      288.58 kt domestic.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-based
+        share:
+          value: 0.648405
+          status: calculated
+          source: >-
+            Eurostat PRODCOM and Comext, 2024. Calculated: (production 1017.3 kt - exports 728.68
+            kt) divided by (production - exports + imports 156.48 kt). ASSUMED route: France's
+            producers are taken as vinyl chloride from ethylene, the main European route
+            (market:polyvinyl-chloride:RER).
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059359?format=JSON&lang=EN&freq=A&reporter=FR&product=20163010&time=2024
+          locator: "PRODCOM 20163010, reporter FR, 2024, APRODQNT; exports and imports as for the import shares"
+          accessed: "2026-12-31"
+      - market: RER
+        share:
+          value: 0.332164
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 147.83 kt (DE 51.05, BE 49.45, ES 18.63,
+            NL 17.81, others 10.90) divided by (production - exports + imports) 445.06 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=FR&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter FR, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 800
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, DE, ES, NL (93 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: GLO
+        share:
+          value: 0.019431
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 8.65 kt (US 6.80, EG 1.32, TW 0.32, CN
+            0.18, others 0.03) divided by (production - exports + imports) 445.06 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=FR&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter FR, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 8950
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US, TW, CN (100 % of this
+                supplier's mass), weighted by mass, of main port to main port, great-circle legs
+                through the straits and canals, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US, TW, CN (100 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+
+  - product: polyvinyl-chloride
+    region: HU
+    layer: consumption-mix
+    title: Polyvinyl chloride, consumption mix of Hungary (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 3904.10 (polyvinyl
+      chloride, not mixed with other substances), reporter HU, year 2024, net mass; production from
+      Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
+      copyright notice authorises reuse, commercial too, with the source acknowledged. Hungary,
+      2024, by mass: production 265.68 kt, exports 228.16 kt, imports 18.80 kt; used 56.32 kt, of it
+      37.53 kt domestic.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-based
+        share:
+          value: 0.666270
+          status: calculated
+          source: >-
+            Eurostat PRODCOM and Comext, 2024. Calculated: (production 265.68 kt - exports 228.16
+            kt) divided by (production - exports + imports 18.80 kt). ASSUMED route: Hungary's
+            producers are taken as vinyl chloride from ethylene, the main European route
+            (market:polyvinyl-chloride:RER).
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059359?format=JSON&lang=EN&freq=A&reporter=HU&product=20163010&time=2024
+          locator: "PRODCOM 20163010, reporter HU, 2024, APRODQNT; exports and imports as for the import shares"
+          accessed: "2026-12-31"
+      - market: RER
+        share:
+          value: 0.330997
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 18.64 kt (DE 9.78, BE 3.34, PL 2.13, FR
+            1.66, SE 0.83, IT 0.41, others 0.49) divided by (production - exports + imports) 56.32
+            kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HU&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter HU, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, DE, FR, IT, PL, SE (97 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: GLO
+        share:
+          value: 0.002733
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 0.15 kt (KR 0.12, CN 0.03) divided by
+            (production - exports + imports) 56.32 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HU&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter HU, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 16050
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, CN (99 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 600
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, CN (99 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+
+  - product: polyvinyl-chloride
+    region: RO
+    layer: consumption-mix
+    title: Polyvinyl chloride, consumption mix of Romania (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 3904.10 (polyvinyl
+      chloride, not mixed with other substances), reporter RO, year 2024, net mass; production from
+      Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
+      copyright notice authorises reuse, commercial too, with the source acknowledged. Romania,
+      2024, by mass: production 9.29 kt, exports 0.35 kt, imports 70.22 kt; used 79.17 kt, of it
+      8.95 kt domestic.
+    suppliers:
+      - process: pvc-1
+        technology: ethylene-based
+        share:
+          value: 0.113008
+          status: calculated
+          source: >-
+            Eurostat PRODCOM and Comext, 2024. Calculated: (production 9.29 kt - exports 0.35 kt)
+            divided by (production - exports + imports 70.22 kt). ASSUMED route: Romania's producers
+            are taken as vinyl chloride from ethylene, the main European route
+            (market:polyvinyl-chloride:RER).
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059359?format=JSON&lang=EN&freq=A&reporter=RO&product=20163010&time=2024
+          locator: "PRODCOM 20163010, reporter RO, 2024, APRODQNT; exports and imports as for the import shares"
+          accessed: "2026-12-31"
+      - market: RER
+        share:
+          value: 0.753101
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 59.62 kt (HU 43.25, BE 5.70, PL 4.03, DE
+            4.00, others 2.65) divided by (production - exports + imports) 79.17 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=RO&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter RO, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1050
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, DE, HU, PL (96 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: GLO
+        share:
+          value: 0.099031
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 7.84 kt (EG 6.75, US 1.09) divided by
+            (production - exports + imports) 79.17 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=RO&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter RO, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 3300
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RAS
+        share:
+          value: 0.034860
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 2.76 kt (TR 1.98, KR 0.73, others 0.05)
+            divided by (production - exports + imports) 79.17 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=RO&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter RO, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 4350
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, TR (98 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 700
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, TR (98 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+
+  - product: polyvinyl-chloride
+    region: AT
+    layer: consumption-mix
+    title: Polyvinyl chloride, consumption mix of Austria (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 3904.10 (polyvinyl
+      chloride, not mixed with other substances), reporter AT, year 2024, net mass; production from
+      Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
+      copyright notice authorises reuse, commercial too, with the source acknowledged. Austria,
+      2024, by mass: no production (0 in PRODCOM), exports 0.75 kt, imports 15.09 kt; all supply is
+      imported, and the exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.998948
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 15.07 kt (NL 6.33, DE 5.84, IT 1.16, HU
+            0.74, SE 0.69, others 0.30) divided by imports 15.09 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 950
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins DE, HU, IT, NL, SE (98 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: GLO
+        share:
+          value: 0.001052
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 0.02 kt (US 0.01, TR 0.00) divided by
+            imports 15.09 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 12000
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US, TR (98 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 550
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins US, TR (98 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+
+  - product: polyvinyl-chloride
+    region: BG
+    layer: consumption-mix
+    title: Polyvinyl chloride, consumption mix of Bulgaria (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 3904.10 (polyvinyl
+      chloride, not mixed with other substances), reporter BG, year 2024, net mass; production from
+      Eurostat PRODCOM, Total production (DS-059359), code 20163010, 2024. Licence: Eurostat's
+      copyright notice authorises reuse, commercial too, with the source acknowledged. Bulgaria,
+      2024, by mass: no production (PRODCOM total production not applicable, sold production 0),
+      exports 0.16 kt, imports 29.16 kt; all supply is imported, and the exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.648522
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 18.91 kt (ES 7.72, HU 3.83, BE 2.63, DE
+            1.47, PL 0.85, FR 0.45, others 1.96) divided by imports 29.16 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 2100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BE, CZ, DE, ES, FR, GR, HU, PL (94 % of
+                this supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: GLO
+        share:
+          value: 0.218580
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 6.37 kt (US 5.23, EG 1.05, others 0.09)
+            divided by imports 29.16 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 10550
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US (99 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 500
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins EG, US (99 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RAS
+        share:
+          value: 0.132898
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 3.87 kt (TR 2.48, KR 1.02, TH 0.37)
+            divided by imports 29.16 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BG&product=390410&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BG, product 390410, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 5250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, TH, TR (100 % of this supplier's
+                mass), weighted by mass, of main port to main port, great-circle legs through the
+                straits and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 900
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins KR, TH, TR (100 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.

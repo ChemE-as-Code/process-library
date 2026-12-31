@@ -401,3 +401,609 @@ markets:
     excluded:
       - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
       - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+# Consumption mixes (#1753): what a country uses, its production less exports plus imports, from
+# Eurostat Comext and PRODCOM, 2024. The production mixes above are unchanged. Method, HS code
+# mapping, transport of imports and data quality: docs/markets.md, Consumption mixes.
+  - product: aluminium
+    region: AT
+    layer: consumption-mix
+    title: Aluminium, consumption mix of Austria (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
+      aluminium, not alloyed), reporter AT, year 2024, net mass; production from Eurostat PRODCOM,
+      Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
+      authorises reuse, commercial too, with the source acknowledged. Austria, 2024, by mass: no
+      production (0 in PRODCOM), exports 2.65 kt, imports 204.61 kt; all supply is imported, and the
+      exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.937835
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 191.89 kt (NL 162.29, DE 14.60, IT 8.60,
+            others 6.40) divided by imports 204.61 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1150
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins DE, IT, NL (97 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RME
+        share:
+          value: 0.041440
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 8.48 kt (AE 5.61, BH 2.87) divided by
+            imports 204.61 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 7650
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AE, BH (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 450
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AE, BH (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: OCE
+        share:
+          value: 0.014203
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 2.91 kt (NZ 2.71, AU 0.19) divided by
+            imports 204.61 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 18600
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AU, NZ (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 450
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AU, NZ (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: GLO
+        share:
+          value: 0.006522
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 1.33 kt (IN 0.57, MY 0.27, ZA 0.19, ID
+            0.18, BR 0.12) divided by imports 204.61 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=AT&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter AT, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 10000
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BR, ID, IN, MY, ZA (100 % of this
+                supplier's mass), weighted by mass, of main port to main port, great-circle legs
+                through the straits and canals, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 450
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BR, ID, IN, MY, ZA (100 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        Secondary metal: HS 7601.10 does not tell primary metal from remelted unalloyed metal, and
+        all of it is taken as primary; alloyed metal (HS 7601.20) is not counted.
+
+  - product: aluminium
+    region: BE
+    layer: consumption-mix
+    title: Aluminium, consumption mix of Belgium (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
+      aluminium, not alloyed), reporter BE, year 2024, net mass; production from Eurostat PRODCOM,
+      Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
+      authorises reuse, commercial too, with the source acknowledged. Belgium, 2024, by mass: no
+      production (PRODCOM total production not applicable, sold production 0), exports 4.82 kt,
+      imports 100.89 kt; all supply is imported, and the exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.780350
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 78.73 kt (NL 63.34, FR 12.27, others 3.12)
+            divided by imports 100.89 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins FR, NL (96 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RAS
+        share:
+          value: 0.216266
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 21.82 kt (MY 21.49, others 0.33) divided
+            by imports 100.89 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 16300
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins MY (98 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 150
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins MY (98 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: GLO
+        share:
+          value: 0.003384
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 0.34 kt (ZA 0.34) divided by imports
+            100.89 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=BE&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter BE, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 12900
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins ZA (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 150
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins ZA (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        Secondary metal: HS 7601.10 does not tell primary metal from remelted unalloyed metal, and
+        all of it is taken as primary; alloyed metal (HS 7601.20) is not counted.
+
+  - product: aluminium
+    region: SI
+    layer: consumption-mix
+    title: Aluminium, consumption mix of Slovenia (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
+      aluminium, not alloyed), reporter SI, year 2024, net mass; production from Eurostat PRODCOM,
+      Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
+      authorises reuse, commercial too, with the source acknowledged. Slovenia, 2024, by mass: no
+      production (0 in PRODCOM), exports 3.75 kt, imports 107.27 kt; all supply is imported, and the
+      exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.699320
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 75.02 kt (IT 33.52, PL 24.36, NL 10.82, HR
+            3.86, others 2.46) divided by imports 107.27 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SI&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SI, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 850
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins HR, IT, NL, PL (97 % of this supplier's
+                mass), weighted by mass, of 1.3 times the great circle between the capitals, or from
+                the port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RAF
+        share:
+          value: 0.200682
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 21.53 kt (MZ 14.60, ZA 6.63, others 0.30)
+            divided by imports 107.27 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SI&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SI, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 10400
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins MZ, ZA (99 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins MZ, ZA (99 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RAS
+        share:
+          value: 0.071637
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 7.68 kt (KZ 5.45, IN 2.24) divided by
+            imports 107.27 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SI&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SI, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 2300
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins IN, KZ (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 3850
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins IN, KZ (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RME
+        share:
+          value: 0.022649
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 2.43 kt (SA 1.98, BH 0.45) divided by
+            imports 107.27 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SI&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SI, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 7950
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BH, SA (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BH, SA (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: GLO
+        share:
+          value: 0.005712
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 0.61 kt (AU 0.34, BR 0.27) divided by
+            imports 107.27 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SI&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SI, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 15100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AU, BR (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 100
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AU, BR (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        Secondary metal: HS 7601.10 does not tell primary metal from remelted unalloyed metal, and
+        all of it is taken as primary; alloyed metal (HS 7601.20) is not counted.
+
+  - product: aluminium
+    region: HR
+    layer: consumption-mix
+    title: Aluminium, consumption mix of Croatia (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
+      aluminium, not alloyed), reporter HR, year 2024, net mass; production from Eurostat PRODCOM,
+      Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
+      authorises reuse, commercial too, with the source acknowledged. Croatia, 2024, by mass: no
+      production (PRODCOM total production not applicable, sold production 0), exports 1.05 kt,
+      imports 29.44 kt; all supply is imported, and the exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 0.804462
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 23.68 kt (BA 5.98, FR 4.46, DE 3.70, GR
+            3.13, NL 2.55, IT 1.78, others 2.07) divided by imports 29.44 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 1050
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins BA, DE, FR, GR, IT, NL, SE, SI (100 %
+                of this supplier's mass), weighted by mass, of 1.3 times the great circle between
+                the capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+      - market: RAS
+        share:
+          value: 0.153660
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 4.52 kt (IN 2.67, KZ 1.86) divided by
+            imports 29.44 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 4600
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins IN, KZ (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 2250
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins IN, KZ (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+      - market: RME
+        share:
+          value: 0.041878
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 1.23 kt (AE 1.23) divided by imports 29.44
+            kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=HR&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter HR, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: ship
+            use: freight-sea-bulk
+            distance:
+              value: 7450
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AE (100 % of this supplier's mass),
+                weighted by mass, of main port to main port, great-circle legs through the straits
+                and canals, rounded to 50 km; docs/markets.md, Transport of imports.
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 200
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins AE (100 % of this supplier's mass),
+                weighted by mass, of 1.3 times the great circle between the capitals, or from the
+                port of entry for sea freight, rounded to 50 km; docs/markets.md, Transport of
+                imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        Secondary metal: HS 7601.10 does not tell primary metal from remelted unalloyed metal, and
+        all of it is taken as primary; alloyed metal (HS 7601.20) is not counted.
+
+  - product: aluminium
+    region: SK
+    layer: consumption-mix
+    title: Aluminium, consumption mix of Slovakia (2024)
+    trade_source: >-
+      Eurostat Comext, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), HS 7601.10 (unwrought
+      aluminium, not alloyed), reporter SK, year 2024, net mass; production from Eurostat PRODCOM,
+      Total production (DS-059359), code 24421130, 2024. Licence: Eurostat's copyright notice
+      authorises reuse, commercial too, with the source acknowledged. Slovakia, 2024, by mass: no
+      production (0 in PRODCOM), exports 0.05 kt, imports 11.51 kt; all supply is imported, and the
+      exports are re-exports.
+    suppliers:
+      - market: RER
+        share:
+          value: 1.000000
+          status: calculated
+          source: >-
+            Eurostat Comext, 2024. Calculated: imports of 11.51 kt (PL 5.83, NL 2.96, CZ 1.89, IT
+            0.58, SI 0.25) divided by imports 11.51 kt.
+          url: https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=EN&freq=A&reporter=SK&product=760110&flow=1&flow=2&indicators=QUANTITY_IN_100KG&time=2024
+          locator: "DS-045409, reporter SK, product 760110, flow import, 2024, by partner"
+          accessed: "2026-12-31"
+        transport:
+          - mode: lorry
+            use: lorry
+            distance:
+              value: 800
+              unit: km
+              status: assumed
+              source: >-
+                ASSUMED, own estimate: mean over the origins CZ, IT, NL, PL, SI (100 % of this
+                supplier's mass), weighted by mass, of 1.3 times the great circle between the
+                capitals, or from the port of entry for sea freight, rounded to 50 km;
+                docs/markets.md, Transport of imports.
+    losses: []
+    excluded:
+      - >-
+        Delivery inside the country to the consumer: not counted, as no open source with a distance
+        was read.
+      - >-
+        Losses on the way: not estimated, as no open source with a value was read; none is counted,
+        rather than an invented fraction.
+      - >-
+        Where imports were made: Comext names the country of origin for goods from outside the EU,
+        but the country of consignment for goods from inside it, so goods in transit (for example
+        through the Netherlands) count as the consigning country's.
+      - >-
+        Secondary metal: HS 7601.10 does not tell primary metal from remelted unalloyed metal, and
+        all of it is taken as primary; alloyed metal (HS 7601.20) is not counted.
