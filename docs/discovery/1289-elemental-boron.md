@@ -14,12 +14,15 @@ Every other number is marked ASSUMED, calculated or OPEN.
 
 - **Route:** a US government profile names it the most widely used commercial process for boron and
   gives 90–92 % B for its product [1, p. 127].
-- **Theoretical need:** 3.220 kg B₂O₃ and 3.373 kg Mg per kg of contained boron (calculated).
+- **Theoretical need:** 3.220 kg B₂O₃ and 3.373 kg Mg per kg of **fully reduced** elemental boron
+  (calculated). The product is sold on **total assayed** boron, which is a
+  [different basis](#two-boron-bases).
 - **Boric oxide is charged in excess**, about three times the theoretical amount for this grade.
-  At least 68 % of the charged boron therefore ends in the slag, not in the product (calculated).
-  Whether it is recovered decides the boron demand of the plant.
-- **Production yield, utilities, emissions and plant capacity:** OPEN. The best evidence is one
-  worked patent example that made 11 kg of powder.
+  In the idealised stoichiometric case, 32 % of the charged boron is reduced and 68 % stays in the
+  slag (calculated). These are not bounds on the assayed boron recovered. How much slag boron is
+  recovered strongly affects the boron demand of the plant.
+- **Actual boron recovery, production yield, utilities, emissions and plant capacity:** OPEN. The
+  best evidence is one worked patent example that made 11 kg of powder.
 
 ## Product
 
@@ -39,10 +42,16 @@ commercial uses [2].
 | Mean particle size | at most 0.8 µm | Grade II [4]; SB Boron 90 at most 1 µm, by another method [3] |
 | Packing | 15 kg steel drum with polyethylene liner | Grade II [4] |
 
-**Purity basis.** The percentages are total boron by mass of powder. They include boron bound in
-magnesium borides, borates and oxides, so 90 % B does not mean 90 % free element. A producer's
-assay method is OPEN. **Reference flow:** 1 kg of contained boron, which is 1.111 kg of powder at
-exactly 90.0 % B.
+### Two boron bases
+
+| Basis | Meaning | Used for |
+| --- | --- | --- |
+| **Fully reduced boron** | Boron in oxidation state zero, formed by the ideal reaction | Theoretical requirement, idealised charge balance, reaction heat |
+| **Total assayed boron** ("contained boron") | All boron found in the powder: free element plus boron bound in magnesium borides, borates, oxides and suboxides | Product limits, reference flow, patent recoveries |
+
+So 90 % B does not mean 90 % free element. We read the producers' limits as total boron (ASSUMED);
+their assay methods, and the split between free and bound boron, are OPEN. **Reference flow:** 1 kg
+of total assayed boron, which is 1.111 kg of powder at exactly 90.0 % B.
 
 A laboratory study started from magnesium-reduced powder close to this grade: 90.18 % B, 5.67 % Mg
 and 4.15 % O, with the acid-insoluble phases Mg₂B₂O₅ and MgB₄ [5, p. 228]. It would meet the three
@@ -139,7 +148,7 @@ Leaching of the magnesia: **MgO + 2 HCl → MgCl₂ + H₂O**
 Atomic weights in g/mol: B 10.81, O 15.999, Mg 24.305, H 1.008, Cl 35.45 [9]. So B₂O₃ is 69.617,
 MgO 40.304, HCl 36.458, MgCl₂ 95.205, H₂O 18.015 and H₃BO₃ 61.831.
 
-Per **1 kg of contained boron** at 100 % reaction and 100 % recovery: 1000 / 10.81 = 92.507 mol B,
+Per **1 kg of fully reduced elemental boron**, at 100 % reaction and 100 % recovery: 1000 / 10.81 = 92.507 mol B,
 which needs 46.253 mol B₂O₃ and 138.760 mol Mg (all calculated).
 
 | Reduction | kg | Calculation |
@@ -147,32 +156,53 @@ which needs 46.253 mol B₂O₃ and 138.760 mol Mg (all calculated).
 | B₂O₃ in | 3.220 | 46.253 × 69.617 / 1000 |
 | Mg in | 3.373 | 138.760 × 24.305 / 1000 |
 | **In** | **6.593** | |
-| B out | 1.000 | basis |
+| B out, fully reduced | 1.000 | basis |
 | MgO out | 5.593 | 138.760 × 40.304 / 1000 |
 | **Out** | **6.593** | |
 
 If the feed is boric acid, 5.720 kg H₃BO₃ gives the 3.220 kg of B₂O₃ and releases 2.500 kg of water.
 Dissolving the MgO takes 10.118 kg HCl (100 % basis) and gives 13.211 kg MgCl₂ and 2.500 kg water.
 
-**These are lower limits, not consumption figures.** To scale them, divide by the yield that applies:
-the magnesium need by the yield on magnesium, the boron need by the yield on boron.
+**These are idealised stoichiometric results, not consumption figures.** On the basis of total
+assayed boron they mean different things:
+
+- **Magnesium: 3.373 kg is not an absolute minimum.** Boron that stays bound to oxygen in the powder
+  counts in the assay but was not fully reduced, so it needs less magnesium. Magnesium held in
+  borides, or lost unreacted, raises the need.
+- **Boron: 3.220 kg B₂O₃ holds exactly 1 kg of boron in any form.** It is therefore the least net
+  boron input per kg of assayed boron, by conservation. Recycle and other boron feeds count in it.
+
+*Size of the effect in one sample (calculated from the assay in [5]).* If all 4.15 % oxygen were
+bound to boron, the powder would need 0.070 kg less Mg per kg of assayed boron (2.1 % of 3.373 kg).
+If all 5.67 % magnesium were held as boride, it would need 0.063 kg more. The real split between
+phases is OPEN, and one laboratory feed powder sets no limit for a product.
+
+Actual magnesium and boric oxide consumption per kg of assayed boron is **OPEN**.
 
 ## Effect of the charge ratio
 
 The theoretical B₂O₃ to Mg mass ratio is 0.955 (calculated). Practice uses more boric oxide.
 
-| Charge ratio, kg B₂O₃/kg Mg | Reported result after acid leaching | Highest possible boron yield per pass (calculated) |
+| Charge ratio, kg B₂O₃/kg Mg | Reported result after acid leaching | Idealised share of charged boron fully reduced per pass (calculated) |
 | ---: | --- | ---: |
 | 1 | Upgradeable, but the reaction is quite violent [6, col. 1, l. 57–62] | 95 % |
 | 1.5 | About 87 % B, free of suboxides; upgradeable to 95 % [6, col. 1, l. 25–28 and 50–57] | 64 % |
 | 2 | 89.1 % B, 7.8 % Mg [7, col. 3, l. 19–36] | 48 % |
 | 3 | About 90 % B, with suboxides; upgradeable only to 92 % [6, col. 1, l. 20–25 and 45–49] | 32 % |
 
-The yield limit is 0.9548 divided by the ratio: magnesium is then the limiting reactant.
+The last column is 0.9548 divided by the ratio. It assumes that magnesium is the limiting reactant,
+that it is used only to form fully reduced boron and MgO, and that nothing is lost.
+
+**It is not a ceiling on assayed boron recovery.** At ratio 3 the ideal split is 32 % reduced and
+68 % left in the slag. The powder can also keep some of that unreduced boron as borate, oxide or
+suboxide, and the assay counts it. Recovery of assayed boron could then exceed 32 %, and the slag
+share could fall below 68 %. Incomplete reaction, borides and losses act the other way. The
+**actual recovery and slag share at ratio 3 are OPEN**.
 
 **Selected ratio: 3** (ASSUMED for the 90–92 % grade). A second patent also reports that the
-literature finds the highest purity near this ratio [7, col. 2, l. 62–66]. Per kg of contained
-boron, with full use of the magnesium and no losses (calculated):
+literature finds the highest purity near this ratio [7, col. 2, l. 62–66]. The idealised balance per
+kg of **fully reduced** boron, with full use of the magnesium, no bound boron in the product and no
+losses, is (calculated):
 
 | Stream | In, kg | Out, kg |
 | --- | ---: | ---: |
@@ -180,29 +210,31 @@ boron, with full use of the magnesium and no losses (calculated):
 | Mg | 3.373 | – |
 | HCl, no excess | 10.118 | – |
 | Net water consumed (5.355 to boric acid − 2.500 from MgO) | 2.855 | – |
-| B | – | 1.000 |
+| B, fully reduced | – | 1.000 |
 | MgCl₂ | – | 13.211 |
 | H₃BO₃ in the liquor | – | 12.253 |
 | **Total** | **26.464** | **26.464** |
 
 The excess is 2.14 mol B₂O₃ per 3 mol MgO. The slag must therefore be modelled as magnesium
 borates with some glassy boric oxide, not as magnesia. Its phases and how fast they dissolve are
-OPEN. The table assumes that all of it dissolves.
+OPEN. The table assumes that all of it dissolves. It is a consistency check, not a plant balance.
 
 ## Yield evidence from the patents
 
-These yields are **calculated** by us from reported masses. They are not plant yields and they
+These figures are **calculated** by us from reported masses and boron assays, so they count **total
+assayed boron**, including any bound boron. They are not reduction yields or plant yields, and they
 belong to other charge ratios than the selected one, so none is used as a design value.
 
-| Case | Basis | Yield on magnesium | Yield on charged boron |
+| Case | Basis | Assayed boron ÷ ideal reduced boron from the magnesium | Assayed boron ÷ boron charged |
 | --- | --- | ---: | ---: |
 | [6], ratio 1.5, after first leach and flotation | 27.61 lb at 86.75 % B = 23.95 lb B, from 100 lb Mg and 150 lb B₂O₃ | 80.8 % | 51.4 % |
 | [6], same batch after upgrading | 24.24 lb at 95.10 % B = 23.05 lb B | 77.7 % | 49.5 % |
 | [7], ratio 2, after leaching | Solid is about 10 % of the charge, at 89.1 % B | about 90 % | about 43 % |
 
-Magnesium at full use would give 29.65 lb B per 100 lb, which is the divisor in the first yield
-column. The boron yield counts only the B₂O₃ in the reduction charge. The yield at ratio 3 and
-the final product recovery through drying, screening and packing are OPEN.
+In the ideal reaction, 100 lb Mg gives 29.65 lb of fully reduced boron, which is the divisor in the
+first ratio. That ratio compares two bases, so it is an index and 100 % is not a strict limit. The
+second ratio counts only the B₂O₃ in the reduction charge. The recovery of assayed boron at ratio 3,
+and its recovery through drying, screening and packing, are OPEN.
 
 **Boron recycle in [6].** The boron-bearing liquors were neutralised with 246.9 lb of sodium
 tetraborate pentahydrate. Cooling to 30 °C gave 645 lb of boric acid, and 13.8 lb was bought as
@@ -214,9 +246,9 @@ feed. This loop includes the upgrading melt, so it cannot be scaled directly to 
 
 **Reaction heat (calculated).** With formation enthalpies of −1273.5 kJ/mol for solid B₂O₃ [10] and
 −601.6 kJ/mol for MgO [11], the reaction at 25 °C gives 3 × (−601.6) + 1273.5 = **−531.3 kJ/mol**,
-or −24.6 MJ/kg B. Heat from borate formation is not included.
+or −24.6 MJ per kg of fully reduced boron. Heat from borate formation is not included.
 
-| Charge ratio | Heat per kg of charge, MJ (calculated) |
+| Charge ratio | Idealised heat released per kg of charge, MJ (calculated) |
 | ---: | ---: |
 | 0.955 | 3.73 |
 | 1.5 | 2.92 |
@@ -225,7 +257,7 @@ or −24.6 MJ/kg B. Heat from borate formation is not included.
 The excess boric oxide dilutes the heat, so the ratio sets safety as well as purity and yield. The
 reduction needs only ignition. Energy goes to the wet end: leaching, washing, evaporation, drying
 and boric acid fusion. In [6] the pulp, first leach and melt extraction took 4,274 lb of water, or
-185 kg per kg of refined boron (calculated); part of that belongs to the upgrading step.
+185 kg per kg of assayed boron in the refined powder (calculated); part of that belongs to the upgrading step.
 
 **Electricity, steam, fuel, argon and cooling per kg are OPEN.** No metered plant data were found.
 
@@ -256,7 +288,7 @@ about 1.5, because boron suboxides formed at ratio 3 do not dissolve in the melt
 | Fluoride roast | 100 % KBF₄ and 100 % KHF₂ by mass of crude, 1000 °C, about 40 min, then acid [7, col. 4, run F] | 89.1 → 97.0 % B; 7.8 → 0.7 % Mg |
 | Calcination with B₂O₃ (laboratory) | 800 °C, 4 h; water, then HNO₃–HCl [5, pp. 228–229, 232–233] | 90.18 → 97.34 % B; 5.67 → 0.96 % Mg |
 
-The first method kept 96 % of the boron in the crude (calculated from [6]). Its product passes 95 %
+The first method kept 96 % of the assayed boron in the crude (calculated from [6]). Its product passes 95 %
 B but not the 0.8 % magnesium limit of Höganäs Grade I [4]. The fluoride roast meets that limit but
 adds a fluoride waste stream. Which method any producer uses is OPEN.
 
@@ -264,11 +296,12 @@ adds a fluoride waste stream. Which method any producer uses is OPEN.
 
 Model one batch campaign: mixing, sealed argon vessel, crusher and mill, two-stage acid leach,
 filters, vacuum dryer, and a boric acid recovery loop with a bleed. Report boron, magnesium and
-chloride balances separately.
+chloride balances separately, and track free and bound boron as separate components.
 
 Data needed first, in order of effect:
 
-1. Yield and product assay at ratio 3 under argon, with a slag analysis.
+1. Recovery of assayed boron at ratio 3 under argon, with free and bound boron in the powder and a
+   slag analysis.
 2. Boron recovered from the acid liquor, and the bleed composition.
 3. Acid excess, wash water and evaporation duty.
 4. Metered steam, electricity and argon use.
