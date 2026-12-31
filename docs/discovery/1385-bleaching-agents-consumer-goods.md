@@ -88,8 +88,17 @@ formed in the wash is not a product of this plant.
 - Step 2: DAED + 2 acetic anhydride → TAED + 2 acetic acid
 - **Net:** EDA + 2 acetic anhydride → TAED + 2 water
 
-Molar masses in kg/kmol: EDA 60.10, acetic anhydride 102.09, acetic acid 60.05, DAED 144.17,
-TAED 228.25, water 18.02.
+Molar masses are **calculated** from the abridged standard atomic weights H 1.0080, C 12.011,
+N 14.007 and O 15.999 [9]:
+
+| Substance | Formula | kg/kmol |
+| --- | --- | ---: |
+| Ethylenediamine (EDA) | C₂H₈N₂ | 60.100 |
+| Acetic anhydride | C₄H₆O₃ | 102.089 |
+| Acetic acid | C₂H₄O₂ | 60.052 |
+| DAED | C₆H₁₂N₂O₂ | 144.174 |
+| TAED | C₁₀H₁₆N₂O₄ | 228.248 |
+| Water | H₂O | 18.015 |
 
 ### Assumptions
 
@@ -97,16 +106,21 @@ TAED 228.25, water 18.02.
 - **All lost EDA leaves as DAED (ASSUMED).** The real mix is **OPEN**.
 - **All acetic acid and distilled anhydride return to step 1 (ASSUMED).** The patent permits
   anhydride there [4, col. 2] but does not demonstrate this closed loop.
-- **Pure feeds, no handling losses (ASSUMED).** Wash and granulation water are left out of the
-  table, because what is added also leaves.
+- **Pure feeds, no handling losses (ASSUMED).** The table counts only the 10 kg of water that stays in
+  the granules. Wash water and evaporated granulation water are left out of both sides.
 
 ### Arithmetic
 
-- TAED: 920 / 228.25 = 4.031 kmol
-- EDA fed: 4.031 / 0.86 = 4.687 kmol
-- EDA lost as DAED: 4.687 − 4.031 = 0.656 kmol
-- Anhydride: 2 × 4.031 + 0.656 = 8.718 kmol. Each mole supplies two acetyl groups, and DAED holds two.
-- Water formed: one mole per mole of anhydride = 8.718 kmol
+Amounts carry five decimals and masses two, so that each line can be recomputed and the total closes.
+The digits do not express accuracy.
+
+- TAED: 920 / 228.248 = 4.03070 kmol
+- EDA fed: 4.03070 / 0.86 = 4.68686 kmol, × 60.100 = 281.68 kg
+- EDA lost as DAED: 4.68686 − 4.03070 = 0.65616 kmol, × 144.174 = 94.60 kg
+- Anhydride: 2 × 4.03070 + 0.65616 = 8.71756 kmol, × 102.089 = 889.97 kg. TAED takes two moles
+  net. DAED holds two acetyl groups and so takes one mole.
+- Net reaction water: 8.71756 kmol, × 18.015 = 157.05 kg. In the closed acid loop each mole of
+  anhydride ends as two acetyl groups on nitrogen and one mole of water.
 
 | In | kg | Out | kg |
 | --- | ---: | --- | ---: |
@@ -118,7 +132,10 @@ TAED 228.25, water 18.02.
 
 Product check: 1,251.65 − 94.60 − 157.05 = **1,000.00 kg**, made up of 920 TAED + 70 CMC + 10 water.
 
-Internal loop: step 2 releases 2 × 4.031 = 8.061 kmol, or 484 kg, of acetic acid. Step 1 uses all of it.
+**Water check through the two steps.** Step 1 needs 2 × 4.68686 = 9.37372 kmol of acetic acid and
+forms as much water. Step 2 returns 2 × 4.03070 = 8.06140 kmol (484 kg) of acid. The missing
+1.31232 kmol comes from 0.65616 kmol of anhydride, which takes up 0.65616 kmol of that water to form
+acid. Net water is 9.37372 − 0.65616 = **8.71756 kmol**, the same as above.
 
 ### How far this could be wrong
 
@@ -138,7 +155,7 @@ anhydride for 402 g of TAED, plus an unstated amount for washing. That scales to
 920 × 720 / 402 = **1,648 kg per tonne**, 1.9 times the base case. Much of the excess leaves in the
 distillate and final liquor, so its recovery decides the real demand.
 
-Using anhydride in both steps gives a similar figure even without losses: 4 × 4.031 kmol = 1,646 kg
+Using anhydride in both steps gives a similar figure even without losses: 4 × 4.03070 kmol = 1,646 kg
 of anhydride, with 968 kg of acetic acid to sell or recycle.
 
 ### Granulation water
@@ -167,8 +184,8 @@ Rewetting it would raise the water load by up to the same factor.
 decision on the reagent for step 1.
 
 **Hazards to carry forward.** Acetic anhydride reacts violently with water and strong bases, is
-corrosive, and forms explosive vapour mixtures above 49 °C [7]. Ethylenediamine is corrosive, can
-sensitise skin and airways, and does so above 34 °C [8]. The water wash follows an anhydride wash, so
+corrosive, and forms explosive vapour mixtures above 49 °C [7]. Ethylenediamine is corrosive and can
+sensitise skin and airways. Separately, it forms explosive vapour mixtures above 34 °C [8]. The water wash follows an anhydride wash, so
 residual anhydride on the filter cake needs attention. Dust explosion was not assessed.
 
 ## Sources
@@ -186,6 +203,7 @@ figure is reproduced.
 | 6 | CHEManager (10 December 2012), [Warwick Chemicals acquires IDC](https://chemanager-online.com/en/news/warwick-chemicals-acquires-idc-international-detergent-chemicals) | Trade news |
 | 7 | ILO/WHO (November 2023), [ICSC 0209, acetic anhydride](https://www.inchem.org/documents/icsc/icsc/eics0209.htm) | Fire, chemical and health dangers |
 | 8 | ILO/WHO (May 2018), [ICSC 0269, ethylenediamine](https://www.inchem.org/documents/icsc/icsc/eics0269.htm) | Fire, chemical and health dangers |
+| 9 | IUPAC Commission on Isotopic Abundances and Atomic Weights, [abridged standard atomic weights](https://www.ciaaw.org/abridged-atomic-weights.htm) | Values for H, C, N and O |
 
 **Encyclopedia chapter.** The scope record is "Bleaching Agents in Consumer Goods: Fabric, Home, and
 Hair Care Applications", *Kirk-Othmer Encyclopedia of Chemical Technology* (16 March 2020),
