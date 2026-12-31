@@ -24,9 +24,10 @@ Three findings matter most:
   the inventory.
 - **The balance below covers reaction yields only, and that is not enough to judge the library's
   open activity.** Reaction yields alone give 1.187 kg of sorbitol per kg of product; adding the
-  one cited recovery figure (85 % for 2-KGA) and the cited 1 % clarification loss already takes it
-  to 1.410 kg/kg, within reach of the 1.591 kg/kg the open Tier-0 activity assumes, and the
-  purification loss on top of that is **OPEN**. **No change to `lci/open` is recommended.**
+  one cited recovery figure (85 % for 2-KGA) and the cited 1 % clarification loss — the latter
+  **ASSUMED** here to fall proportionally on the 2-KGA — already takes it to 1.410 kg/kg, within
+  reach of the 1.591 kg/kg the open Tier-0 activity assumes, and the purification loss on top of
+  that is **OPEN**. **No change to `lci/open` is recommended.**
 
 ## How the encyclopedia title was read
 
@@ -81,14 +82,22 @@ first sourced description.
 
 | Route | Chemistry | Demonstrated scale | Verdict |
 | --- | --- | --- | --- |
-| **Two-step fermentation** (reference) | Sorbitol → L-sorbose (*Gluconobacter oxydans*); L-sorbose → 2-KGA (*Ketogulonicigenium vulgare* with a helper *Bacillus*); 2-KGA → ascorbic acid, chemically | **Industrial.** More than 80 % of world output comes from Chinese manufacturers [5, §2], and one reported pairing of its two biotransformations is called the process applied at industrial scale [5, §3.2]. **No tonnage for any named plant was sourced: OPEN** | **Selected** |
-| Reichstein–Grüssner | Glucose → sorbitol (Ni); sorbitol → L-sorbose (*Acetobacter*); acetone + sulfuric acid → diacetone-L-sorbose; oxidation over platinum to diacetone-2-KGA; hydrolysis; lactonisation | **Industrial, historical.** The Dalry site in Scotland has made vitamin C since 1979 and is described by its owner as the only Western producer [6]. **Which route Dalry runs today is OPEN** | Variant. Kept for the acetone and solvent questions it raises |
+| **Two-step fermentation** (reference) | Sorbitol → L-sorbose (*Gluconobacter oxydans*); L-sorbose → 2-KGA (*Ketogulonicigenium vulgare* with a helper *Bacillus*); 2-KGA → ascorbic acid, chemically | **Industrial.** One reported pairing of its two biotransformations is called the preferred process applied at industrial scale for vitamin C [5, §3.2], and the enzymes of its first organism are said to be used by industrial producers in China [5, §3.2]. **No share of world production is attributed to this route by any source read** (see the note below), and no tonnage for any named plant was sourced: both **OPEN** | **Selected** |
+| Reichstein–Grüssner | Glucose → sorbitol (Ni); sorbitol → L-sorbose (*Acetobacter*); acetone + sulfuric acid → diacetone-L-sorbose; oxidation over platinum to diacetone-2-KGA; hydrolysis; lactonisation | **Industrial.** The same review states that current industrial production methods are based on this process [5, §3.1] — see the note below. The Dalry site in Scotland has made vitamin C since 1979 and is described by its owner as the only Western producer [6]. **Which route Dalry runs today is OPEN** | Variant. Kept for the acetone and solvent questions it raises |
 | Two-stage 2,5-diketo-D-gluconate route | Glucose → calcium 2,5-diketo-D-gluconate (*Erwinia* sp. mutant); stereospecific reduction to calcium 2-keto-L-gulonate (*Corynebacterium* sp. mutant) | **Pilot/demonstration.** Four runs in 10 m³ fermenters averaged 106.3 mg/mL of the calcium salt at 84.6 % yield on D-glucose [7, abstract] | Not selected. The highest single sourced yield on glucose, but no evidence of commercial operation |
 | One-step fermentation to ascorbic acid | Engineered yeasts, fungi and mixed cultures | **Laboratory.** Titres of 3.58 mg/L (*S. cerevisiae* YLAA), 14.40 mg/L (*K. lactis*), 170 mg/L (*A. niger*) [5, §3.3] | Not selected. Three orders of magnitude below the two-step route |
 
 **Why the reference route and not Reichstein.** The two-step route replaces the acetone protection,
 the platinum oxidation and the hydrolysis with one more fermentation. It is also the route the open
 Tier-0 activity already assumes, so a sourced balance for it is directly usable by the library.
+
+**No source read here gives either route a share of production, and the one review contradicts
+itself on which is current.** Section 3.1 says current industrial methods are based on the
+Reichstein process; section 3.2 calls the two-step fermentation the preferred process applied at
+industrial scale [5, §3.1, §3.2]. Its conclusions, which a machine summary suggested settle the
+point, **could not be read** (see the source register). The reference route above is therefore a
+choice of *this brief*, defended by §3.2 and by the library's own open activity — **not** a sourced
+statement that most of the world's vitamin C is made this way.
 
 **Reichstein's own yield is contradictory in the one open source read.** [5, §3.1] states that only
 15–18 % of the glucose becomes vitamin C, while the step yields in the same article's Figure 5
@@ -105,7 +114,7 @@ route below — a difference large enough to decide the route on feed cost alone
 | 1. Medium preparation and sterilisation | L-sorbose or sorbitol with urea, corn steep liquor, CaCO₃, MgSO₄, KH₂PO₄ | Medium composition of the 68.94 g/L result [5, §3.2] |
 | 2. First oxidation | Sorbitol → L-sorbose over *G. oxydans*, aerated, about 24 h; substrate conversion up to 98 % | [5, §3.2] |
 | 3. Second oxidation | L-sorbose → 2-KGA, *K. vulgare* with a *Bacillus* helper; sorbose conversion raised from 82.7 % to 95 % with a mutant pair; a second reported pairing gives 97 % | [5, §3.2] |
-| 4. Broth clarification | Cells and protein removed by filtration or ultrafiltration; about 1 % of total mass lost | [5, §4] |
+| 4. Broth clarification | Cells and protein removed by filtration or ultrafiltration; about 1 % of **total mass** lost — the source does not say how much of that is 2-KGA | [5, §4] |
 | 5. 2-KGA recovery | Cation exchange then crystallisation of 2-KGA monohydrate, 85 % recovery in the cited invention | [5, §4] |
 | 6. Lactonisation | Acid-catalysed conversion of 2-KGA to ascorbic acid | Two options below |
 | 7. Isolation | Vacuum concentration, cold crystallisation in acid medium, drying | [5, §4] |
@@ -176,7 +185,8 @@ gives **81.26 g of pure ascorbic acid** inside 85.9 g of 94.6 % crude. Per 1,000
 
 **Scope of the balance: reaction yields only.** It converts the three reactions at their cited
 yields and nothing else. It deliberately leaves out every recovery and purification loss — the
-85 % recovery of 2-KGA from the broth [5, §4], the ~1 % mass loss on clarification [5, §4], the
+85 % recovery of 2-KGA from the broth [5, §4], the ~1 % mass loss on clarification [5, §4] (whose
+split between water, biomass and product is **ASSUMED** below), the
 mother liquor of the crystallisation, and the recrystallisation of the 94.6 % crude [4, Ex. 1] to a
 sale grade. The feed figures below are therefore **lower bounds**, not an inventory;
 [what they become when the cited recovery is added](#what-the-recovery-does-to-the-feed) is shown
@@ -227,13 +237,17 @@ tonne over the minimum.
 
 The one recovery figure in the sources read is 85 % for 2-KGA, by cation exchange and
 crystallisation of the monohydrate, and about 1 % of total mass lost on clarification [5, §4]. Both
-sit between R2 and R3 and multiply straight into the feed:
+sit between R2 and R3. The recovery multiplies straight into the feed; the clarification figure does
+not, because the source states it as a loss of **total mass** — mostly water and biomass — and not
+as a loss of 2-KGA. Applying it as a proportional 2-KGA loss is **ASSUMED**, and it is an upper
+bound in that reading: if the solids carry no product, the true factor is 1.00 and the third row
+below collapses onto the second.
 
 | Accounting scope | Combined molar yield on sorbitol | Sorbitol per kg of product |
 | --- | ---: | ---: |
 | Reactions only (the balance above) | 0.8717 | 1.187 kg |
 | Reactions × 85 % 2-KGA recovery [5, §4] | 0.7409 | **1.396 kg** |
-| … and × the 1 % clarification loss [5, §4] | 0.7335 | **1.410 kg** |
+| … and × a 1 % clarification loss on the 2-KGA (**ASSUMED**, from the 1 % of *total mass* in [5, §4]) | 0.7335 | **1.410 kg** |
 | Purification of the 94.6 % crude to grade | **OPEN** — above the 1.410 kg either way | **OPEN** |
 | `lci/open` today (ASSUMED 0.65) | 0.65 | 1.591 kg |
 
@@ -272,10 +286,13 @@ water, not the reactions.
 - **Market size, the only sourced scale figure:** the world market for vitamin C and derivatives was
   USD 1.24 billion in 2022, exports up 22.06 % on USD 1.01 billion, with China at USD 773 million,
   the USA at USD 86.1 million and the UK at USD 81.6 million [5, §1]. This is value, not tonnage.
-- **Where it is made:** more than 80 % of world production is Chinese [5, §2]; Northeast
-  Pharmaceutical Group, Weisheng Pharmaceutical and Aland Nutraceutical are named [5, §2]. That
-  *all* Chinese producers use the two-step route is stated in the review's conclusions but **was not
-  verified in the text we read** — treat it as likely, not sourced.
+- **Where it is made, by country and not by route:** more than 80 % of current world vitamin C
+  production comes from Chinese manufacturers [5, §2]; Northeast Pharmaceutical Group, Weisheng
+  Pharmaceutical and Aland Nutraceutical are named [5, §2]. **That section ties no manufacturing
+  route to the share**, and no other passage read attributes a production share to a route. The
+  review's conclusions, where a machine summary placed such a statement, **could not be read**. So
+  the 80 % is used here as a geographic share only; an earlier draft of this brief read it as the
+  share of output made by the two-step route, and that reading is withdrawn.
 - **Outside China:** Dalry, Scotland, operating since 1979 and described by its owner as the only
   Western vitamin C site [6]. **Its route, capacity and present status are OPEN**; a 2023 company
   restructuring refocusing vitamin C on Dalry was reported in the trade press, which we did not
@@ -287,8 +304,8 @@ water, not the reactions.
   columns [9, Ex. 10] and a two-week continuous run at 65–75 mL/min [9, Ex. 12]. Both of the latter
   are the patentee's own pilot work, not a plant.
 
-**Status: the route is commercial — more than 80 % of world output is made this way [5, §2] — but
-no single plant has been tied to it with a capacity in this brief, and no tonnage figure survived
+**Status: the route is in industrial use [5, §3.2], but its share of world output is OPEN, no
+single plant has been tied to it with a capacity in this brief, and no tonnage figure survived
 verification.**
 
 ## Health, safety and environment (separate from the balance)
@@ -327,8 +344,8 @@ plus the one cited recovery figure land within 11 % of that activity's ASSUMED 0
 purification loss that would close the gap is OPEN. Its energy figures stay ASSUMED either way. Any
 change to that activity needs the recovery train measured first, and its own issue.
 
-**Recommended priority: keep at P3.** The product is real and the route is commercial, and the
-stoichiometry is firm, but no plant capacity survived verification, every utility and every recovery
+**Recommended priority: keep at P3.** The product is real, the route is in industrial use and the
+stoichiometry is firm, but no plant capacity and no route share survived verification, every utility and every recovery
 rate is OPEN, and the one step that would be modelled as chemistry rather than biology has no
 sourced isolated yield for the route a new plant would actually use. The useful next step is
 sourcing the recovery train and one plant capacity, not a process folder and not an `lci/open` edit.
@@ -344,7 +361,7 @@ reproduced, and no licensed database was used.
 | 2 | Pullar, Carr and Vissers (2017), *The Roles of Vitamin C in Skin Health*, Nutrients 9(8):866, [PMC5579659](https://pmc.ncbi.nlm.nih.gov/articles/PMC5579659) | Abstract and summary statements on collagen synthesis, UV photodamage and lower vitamin C in aged skin. Full text **not read** | Open-access article; qualitative facts cited |
 | 3 | *In re Vitamin C Antitrust Litigation*, US District Court E.D.N.Y. (2008), 584 F. Supp. 2d 546 | **Nothing. The opinion could not be read** (see Not reached), so **no figure from it is used**: the capacity and world-share numbers an earlier draft took from search-result summaries are withdrawn and the tonnage is **OPEN** | US court record; not used |
 | 4 | Merck Patent GmbH, [US 5,744,618 A](https://patents.google.com/patent/US5744618A/en) (1998), lactonisation of 2-keto-L-gulonic acid | Description and Examples 1–4 and the comparative example | Patent note |
-| 5 | Tucaliuc, Cîșlaru, Kloetzer and Blaga (2022), *Strain Development, Substrate Utilization, and Downstream Purification of Vitamin C*, Processes 10(8):1595, [doi:10.3390/pr10081595](https://doi.org/10.3390/pr10081595) | Sections 1, 2, 3.1–3.3 and the first part of section 4, read as page text. **Tables 1 and 2, the conclusions and the later part of section 4 are unread**, and nothing from them is used. The Figure 5 step yields are used only to show the contradiction noted above | MDPI open access (licence stated as CC BY on the journal's pages; **not verified on the article page**). Facts cited, nothing reproduced |
+| 5 | Tucaliuc, Cîșlaru, Kloetzer and Blaga (2022), *Strain Development, Substrate Utilization, and Downstream Purification of Vitamin C*, Processes 10(8):1595, [doi:10.3390/pr10081595](https://doi.org/10.3390/pr10081595) | Sections 1, 2, 3.1–3.3 and the first part of section 4, read as page text (both the article URL and its `/htm` view stop in section 4, at about 40,000 of 97,000 characters). **Tables 1 and 2, the conclusions, the later part of section 4 and the reference list are unread**, and nothing from them is used; the PDF on the publisher's CDN returned compressed streams with no readable body text. Two consequences: the review's conclusions cannot be used to attribute a share of production to a route, and §3.1 ("current industrial methods … are based on" the Reichstein process) stands unreconciled against §3.2 ("the preferred process applied for the industrial-scale production"). Its §2 share of more than 80 % is for **Chinese manufacturers** and names no route. The Figure 5 step yields are used only to show the contradiction noted above | MDPI open access (the journal publishes under CC BY 4.0; **the licence line is not in the page text we could read**). Facts cited, nothing reproduced |
 | 6 | dsm-firmenich, [Committing to quality and sustainability with Quali-C](https://www.dsm-firmenich.com/en/businesses/health-nutrition-care/news/talking-nutrition/committing-to-quality-and-sustainability-with-quali-c.html) | The Dalry site's "only Western producer" claim and its 1979 start, from the page summary. The page itself was **not fetched directly** | Company statement, copyrighted; two facts cited, both marked as the company's own claim |
 | 7 | Sonoyama *et al.* (1982), *Production of 2-keto-L-gulonic acid from D-glucose by two-stage fermentation*, Appl. Environ. Microbiol. 43(5):1064–1069, [PMC244186](https://pmc.ncbi.nlm.nih.gov/articles/PMC244186) | **Abstract only**: organisms, 328.6 and 106.3 mg/mL, 94.5 % and 84.6 % yields, 10 m³ fermenters, 26 h and ~50 h stages. The body pages are page images and were not read | ASM copyright; numeric facts cited |
 | 8 | C. Bell and contributors, [`chemicals`](https://github.com/CalebBell/chemicals) (`molecular_weight`, `simple_formula_parser`) | Molar masses only | MIT licence |
