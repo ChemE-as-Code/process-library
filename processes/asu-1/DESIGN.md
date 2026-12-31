@@ -6092,9 +6092,10 @@ Decision:
   escape findings need a layout decision.
 - (3) **Generated files.** BFD, PFD, the layout model, the take-off, the bulk estimate and the LCA
   records are rebuilt with the pinned core. Only hashes change, no quantity.
-- (4) **LOX and LIN.** `process.yaml` now gives 470 kg/h each, the design case of D-017.
-  `process/design-basis.yaml` keeps 600 kg/h: D-017 waits for the client, so the design basis is
-  not changed here.
+- (4) **LOX and LIN: unresolved discrepancy.** The committed capacity stays 600 kg/h each, in
+  `process.yaml` and `process/design-basis.yaml`. The flowsheet and the simulation make 470 kg/h
+  each, the rate D-017 proposes and leaves for the client to confirm. Neither side is changed until
+  the client confirms; the validation notes of `process.yaml` name the discrepancy.
 - (5) **D-110 pending point closed.** `lca/results.md` and the scenario records carry the
   not-comparable verdict of the entry "D-110 Regional scenarios". Two entries have the number
   D-110 (the other is the turndown range); neither is renumbered, because both are cited.

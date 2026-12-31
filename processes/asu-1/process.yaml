@@ -48,6 +48,8 @@ validation:
     component split, the plant energy closure is unsupported (D-097), and the property regime
     fails (feed and streams outside the property package's benchmarked claim, D-117, D-124). An Aspen
     Plus cross-check of the same model (D-119 to D-123) does not lift these limits.
+    Unresolved: the committed capacity is 600 kg/h each of LOX and LIN, but the flowsheet and the
+    simulation make 470 kg/h each; the client has to confirm the rate (D-017, D-124).
     Design reviews are recorded in reviews/; no independent engineering review has been made.
 chemistry:
   inputs:
@@ -63,7 +65,7 @@ chemistry:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "6.6 kV; MAC, GOX and GAN compressors, electric regeneration heater"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C, heat rejected"}
 basis:
-  capacity: "500 t/d GOX (14,600 Nm3/h) and 10,000 Nm3/h GAN; LOX and LIN 470 kg/h each in the design case (D-017, client to confirm; process/design-basis.yaml still states 600)"
+  capacity: "500 t/d GOX (14,600 Nm3/h) and 10,000 Nm3/h GAN; LOX and LIN 600 kg/h each"
   operating_hours_per_year: 8400
   location: Assumed coastal industrial site
 # The sources the engineering files cite (DESIGN.md, process/design-basis.yaml, estimate/,

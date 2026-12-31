@@ -213,7 +213,7 @@ Findings of this audit. Those that would change a design value are only recorded
 | id | sheet | item | finding | severity | status | proposed action |
 |---|---|---|---|---|---|---|
 | 2026-12-31-basic-package-audit#1 | layout | VP-2, VP-3, VP-5, VP-7, CB-1 | 16 headroom, ladder and escape findings are neither fixed nor accepted, so `layout-3d` and `layout-rules` fail. Three platforms have no connected stair. | medium | open | layout revision, then an independent layout review |
-| 2026-12-31-basic-package-audit#2 | - | `process/design-basis.yaml` liquid production | The design basis states 600 kg/h LOX and LIN and a refill of 17 / 21 days. The flowsheet, simulation and D-017 use 470 kg/h (22 / 27 days). | medium | open | the client or owner confirms 470 or 600 kg/h; then change one of them |
+| 2026-12-31-basic-package-audit#2 | - | `process/design-basis.yaml` liquid production | **Unresolved, pending client confirmation under D-017.** The committed capacity (`process.yaml`, design basis) is 600 kg/h each of LOX and LIN, with a refill of 17 / 21 days. The flowsheet and the simulation make 470 kg/h each (22 / 27 days), the rate D-017 proposes. | medium | open | the client confirms the rate; then either the capacity or the flowsheet and simulation change |
 | 2026-12-31-basic-package-audit#3 | - | GOX purity | The purity margin rests on one simulator: 99.71 % in DWSIM, 99.49 % in the Aspen draft, 99.5 % specified. | medium | open | settle core#576, have the Aspen model reviewed, then repeat the cross-check |
 | 2026-12-31-basic-package-audit#4 | - | specific power | Separation-only power is about 382 kWh/t, more than the lower recovery explains against the near-atmospheric figure in the register. | low | open | reviewer checks the MAC basis and the split of the remaining loads |
 | 2026-12-31-basic-package-audit#5 | - | "500 t/d GOX" | The basis does not say gross or contained O2 (500.6 against 498.8 t/d). | low | open | owner states the denominator |
@@ -279,7 +279,8 @@ work on failing basic gates, it needs no input from the client, a vendor or the 
 
 ## What was changed
 
-- `process.yaml`: the claim that all basic gates pass is removed; LOX / LIN 470 kg/h; the LCA factors
+- `process.yaml`: the claim that all basic gates pass is removed; the committed LOX / LIN capacity
+  of 600 kg/h each is kept and the simulated 470 kg/h named as unresolved (D-017); the LCA factors
   are no longer called placeholders. `maturity` and `validation.status` are unchanged.
 - `README.md`: a sentence on LCA records still to be regenerated is replaced; pointer to this record.
 - `DESIGN.md` D-124, one line in `PROGRESS.md`.
