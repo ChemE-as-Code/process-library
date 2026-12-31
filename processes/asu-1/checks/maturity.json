@@ -1,8 +1,8 @@
 {
   "schema": "cheme/maturity-report/v1",
   "kind": "maturity-report",
-  "core_version": "1.2.1",
-  "checked_at": "2026-11-01T05:34:24Z",
+  "core_version": "1.17.0",
+  "checked_at": "2026-12-31T17:05:14Z",
   "level": "balanced",
   "level_index": 2,
   "evaluated_through": "engineering",
@@ -38,7 +38,7 @@
           "detail": "",
           "hint": "",
           "evidence": {
-            "fingerprint": "sha256:0498974de4c64d23299e4a93fc56382beeae4c20493d14612a3c0912288757e0",
+            "fingerprint": "sha256:4f0fdd7e51029eafcf48243fd59f36669968a4b82652571a3fac69998f747f2e",
             "assumptions": 7
           }
         },
@@ -1633,7 +1633,7 @@
                   "package": null,
                   "status": "not-covered",
                   "rule": "cheme.process-property-unsupported",
-                  "reason": "component H2O (7732-18-5) is outside the supported mixture (argon, nitrogen, oxygen); no package covers it; the nearest, syngas-pr-vapor, lacks component 7732-18-5 (7732-18-5)"
+                  "reason": "component H2O (7732-18-5) is outside the supported mixture (argon, nitrogen, oxygen); no package covers it; the nearest, syngas-pr-vapor, lacks component water (7732-18-5)"
                 },
                 {
                   "id": "S12D",
@@ -1661,7 +1661,7 @@
           "file": "process/simulation-run.json",
           "line": null,
           "detail": "the plant closure is not evaluated (case design: unsupported: V2101: the sign of the component separator's energy imbalance is not established; C3102: the sign of the column top's residual duty is not established): a reacting unit without a heat-of-formation basis (its property package's enthalpy reference is not verified, or the run did not report DWSIM's formation enthalpies), or a unit whose duty sign is not established, so energy conservation cannot be shown",
-          "hint": "satisfied once every unit's closure is evaluable: reactors on a verified package (simulation/energy.py FORMATION_PACKAGES) in a current run; no component separator or column top without condenser",
+          "hint": "satisfied once every unit's closure is evaluable: reactors on a verified package (simulation/energy.py FORMATION_PACKAGES) in a current run; no column top without condenser; a component separator recorded before ADR 0038: simulate again",
           "evidence": {
             "design": {
               "feeds": [
@@ -1794,10 +1794,10 @@
           "hint": "",
           "evidence": {
             "sheets": [
-              "pid/P-01.xml",
-              "pid/P-02.xml",
-              "pid/P-03.xml",
-              "pid/P-04.xml"
+              "pid/P-01.dexpi.yaml",
+              "pid/P-02.dexpi.yaml",
+              "pid/P-03.dexpi.yaml",
+              "pid/P-04.dexpi.yaml"
             ],
             "not_drawn": []
           }
@@ -2104,34 +2104,34 @@
       {
         "id": "P-01",
         "kind": "pid",
-        "file": "pid/P-01.xml",
+        "file": "pid/P-01.dexpi.yaml",
         "exists": true,
         "generated": false,
-        "fingerprint": "sha256:c3b9a332a2200a9738e68801bf15e1f94c58264fbbd1e506c03c7045725ba5af"
+        "fingerprint": "sha256:5fb576c3896da303dfc2acf37ac8a6efeca95237bde3105063e306fd91fa5f91"
       },
       {
         "id": "P-02",
         "kind": "pid",
-        "file": "pid/P-02.xml",
+        "file": "pid/P-02.dexpi.yaml",
         "exists": true,
         "generated": false,
-        "fingerprint": "sha256:0dceb586f3c906470008f82a57ebfc8c1cbe20d3dba8e467a611460acbb69d84"
+        "fingerprint": "sha256:5ce5e198bc114033311ede6dd48c2d7624241bf8620c72395937cd5ae3d8818d"
       },
       {
         "id": "P-03",
         "kind": "pid",
-        "file": "pid/P-03.xml",
+        "file": "pid/P-03.dexpi.yaml",
         "exists": true,
         "generated": false,
-        "fingerprint": "sha256:18660f1a09049fdbb41d074a72b7ae3f3f8aaffae6ad4bf27703ef363bc7544a"
+        "fingerprint": "sha256:27403b80a6ecb82723c00f2ac63fb9043bafcde742aacc17f0350547c3424916"
       },
       {
         "id": "P-04",
         "kind": "pid",
-        "file": "pid/P-04.xml",
+        "file": "pid/P-04.dexpi.yaml",
         "exists": true,
         "generated": false,
-        "fingerprint": "sha256:d7e998e9232b7ca5620915a63f15b90f4210d8349d0e6dd04b637a4f4bea1d8a"
+        "fingerprint": "sha256:c49f0afefc6f3325c7ea364c955e895c33fd7ac4cb3f92cf9d7c1d30506771c5"
       },
       {
         "id": "BFD",
@@ -2139,7 +2139,7 @@
         "file": "process/BFD.xml",
         "exists": true,
         "generated": true,
-        "fingerprint": "sha256:46eea8e7d9aa5ac1981747660d1c1e07b58c99235dda71260e959977a5e4ffc9"
+        "fingerprint": "sha256:1e7a874fa4fca486a9d871153df2fd726a77a4791025d222d02db2aed821fab2"
       },
       {
         "id": "PFD",
@@ -2147,7 +2147,7 @@
         "file": "process/PFD.xml",
         "exists": true,
         "generated": true,
-        "fingerprint": "sha256:c086b654823903a6578537532f8e588febfadce0298f3115a359a51921b86ced"
+        "fingerprint": "sha256:4f1722ed1d26c5c16dc24625af418228611273510969c51ac892e4e8a5ede70d"
       }
     ],
     "files": {
@@ -2422,17 +2422,17 @@
         "approved_by": null
       },
       {
-        "path": "reviews/2026-10-21-layout-rereview.md",
-        "topic": "layout",
-        "reviewer_kind": "agent",
-        "reviewed_commit": "f2a7582600d526daa29e75514995110c1196010f",
-        "approved_by": null
-      },
-      {
         "path": "reviews/2026-10-21-layout.md",
         "topic": "layout",
         "reviewer_kind": "agent",
         "reviewed_commit": "51f918d6d49802073c550d19f7096e0c92c5d49f",
+        "approved_by": null
+      },
+      {
+        "path": "reviews/2026-10-21-layout-rereview.md",
+        "topic": "layout",
+        "reviewer_kind": "agent",
+        "reviewed_commit": "f2a7582600d526daa29e75514995110c1196010f",
         "approved_by": null
       },
       {
@@ -2749,6 +2749,13 @@
         "reviewer_kind": "agent",
         "reviewed_commit": "a793d37d4b397f229afa41db8163fac005b93d9e",
         "approved_by": null
+      },
+      {
+        "path": "reviews/2026-12-31-basic-package-audit.md",
+        "topic": "package-audit",
+        "reviewer_kind": "self",
+        "reviewed_commit": "00aac1cda3b97fe65c63af9127ead3f0d5848b6c",
+        "approved_by": null
       }
     ]
   },
@@ -2760,13 +2767,13 @@
     "claim_exceeds_evidence": false
   },
   "source": {
-    "commit": "fa2c2d39f480608b1f3fb5b3574be0b5e5498a08",
+    "commit": "14b002daefb4e81c9aed8de8a5ffca8e17fd0aa9",
     "dirty": [],
     "fingerprints": {
-      "equipment/equipment-list.yaml": "sha256:7dd6ae258db62812479ac0e0e7c520b82a46de4f02ee2020db2f5d4013870490",
-      "plant.yaml": "sha256:29c11e86f63f787667f3f4fc3482aea28c430c883f3977b9bccbed9c5cc272ed",
-      "process.yaml": "sha256:c26c7e2d4a7b18fbfea03226f9670c0a1e6cf4e90e0343aedf825a41e0ad0f53",
-      "process/design-basis.yaml": "sha256:0498974de4c64d23299e4a93fc56382beeae4c20493d14612a3c0912288757e0",
+      "equipment/equipment-list.yaml": "sha256:b42741168c961c03835e5e4e468ba1c12d27ae60985f44c2504cc033a2d6c7ac",
+      "plant.yaml": "sha256:8907a21f8cbfe4ebe7304f39887cffe066b415c2774b000a2fec762868a956c6",
+      "process.yaml": "sha256:df4c4e5fbdf6658542fd06e94deea977a6caa4ebef431d5d210e8b47ef0d56c9",
+      "process/design-basis.yaml": "sha256:4f0fdd7e51029eafcf48243fd59f36669968a4b82652571a3fac69998f747f2e",
       "process/flowsheet.yaml": "sha256:55cd2ae5678e325e705eedf0b15cce079e9c606f611e4c853f84fd12fe6d439b",
       "process/materials.yaml": "sha256:e1aa43b3af061ae5c0e3982cba36fd9956884476745037db75c8ca937e2fbbcd",
       "process/simulation-run.json": "sha256:3e227e41149c4c416902257a4fa8b031a5b4183b00dd6f0489171aa42121349a",
@@ -2812,7 +2819,7 @@
       "level": "error",
       "rule": "cheme.maturity-predictive-energy-closure",
       "message": "unsupported: the simulated plant's enthalpy flows close with its heat and work within tolerance (the plant closure is not evaluated (case design: unsupported: V2101: the sign of the component separator's energy imbalance is not established; C3102: the sign of the column top's residual duty is not established): a reacting unit without a heat-of-formation basis (its property package's enthalpy reference is not verified, or the run did not report DWSIM's formation enthalpies), or a unit whose duty sign is not established, so energy conservation cannot be shown)",
-      "hint": "satisfied once every unit's closure is evaluable: reactors on a verified package (simulation/energy.py FORMATION_PACKAGES) in a current run; no component separator or column top without condenser"
+      "hint": "satisfied once every unit's closure is evaluable: reactors on a verified package (simulation/energy.py FORMATION_PACKAGES) in a current run; no column top without condenser; a component separator recorded before ADR 0038: simulate again"
     },
     {
       "file": "equipment/datasheets/",
