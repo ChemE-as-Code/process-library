@@ -9,6 +9,12 @@
 is a discovery lead only. Chapter edition, DOI and relevant sections remain **OPEN**.
 All engineering evidence below comes from independent open references.
 
+[Brief #1337](1337-air-emission-control.md) gives the fuller balance for the
+same forced-oxidation wet limestone service through vacuum filtration, per
+tonne of SO₂ removed. This brief adds Pleasant Prairie’s wallboard gypsum
+sales precedent, buyer limits and Israel Electric’s operating ratio. Both
+briefs should inform **one future process entry**.
+
 ## Service and saleable output
 
 Remove SO₂ from particulate-controlled coal boiler exhaust by wet limestone
@@ -24,15 +30,24 @@ target of **95% SO₂ removal on a 30-day rolling average** for the design coal
 operating period are inlet gas flow, temperature, humidity, SO₂ concentration,
 chloride and ash loads, achieved removal and accepted sales tonnage.
 
+Provisionally use the [NETL B12A inlet from #1337](1337-air-emission-control.md#gas-case)
+at 1,854,000 Nm³/h wet, 156 °C and 9.11 vol% water, with 6,121 mg SO₂/Nm³
+dry at 3.62 vol% dry O₂. Apply the 95% target here. The 98% removal case
+in #1337 treats less gas per tonne removed at the same inlet concentration.
+
 Use an **ASSUMED** buyer screen of at least 95% dihydrate in dry solids,
 at most 10% free water in shipped cake and at most 200 mg chloride per kg
 dry solids. These choices fall within the range of buyer limits in the
-[We Energies Coal Combustion Products Utilization Handbook](https://acaa-usa.org/wp-content/uploads/free-publications/ccp_utilization_handbook.pdf#page=250),
-Table 7-2. The following purity and free-moisture discussions report
+[We Energies Coal Combustion Products Utilization Handbook](https://acaa-usa.org/wp-content/uploads/free-publications/ccp_utilization_handbook.pdf#page=249),
+Table 7-2 (PDF p. 249). The purity and free-moisture discussions on PDF p. 250 report
 97.5% average purity across two sources in 2010 and about 8% free moisture
 in supplied gypsum. These observations do not constitute a paired assay for
 Pleasant Prairie. **OPEN** are the buyer's test bases, limits for sulfite,
 ash and particle size, and lot rejection rate.
+
+The downstream [gypsum plasterboard brief #1125](1125-gypsum-plasterboard.md)
+assumes an FGD cake feed with 97.7% dry dihydrate purity and 10% free
+moisture. Passing the buyer screen alone does not establish that purity.
 
 ## Boundary through filtration
 
@@ -74,7 +89,12 @@ At exactly 95% removal, 1.053 t SO₂ enters and 0.053 t remains in the gas.
 reports typical gypsum operation at 1.03 mol Ca per mol sulfur removed.
 [EPA’s 2024 wet FGD cost methodology, PDF p. 6](https://www.epa.gov/system/files/documents/2024-05/13527-002-wet-fgd-cost-methodology_final_march-2024.pdf#page=6)
 uses that ratio and 90% CaCO₃. Applying this **ASSUMED** case gives
-1.562 × 1.03 / 0.90 = **1.79 t limestone**. Actual weighed consumption
+1.562 × 1.03 / 0.90 = **1.79 t limestone**. The [#1337 balance](1337-air-emission-control.md#screening-balance)
+uses the same Ca/S ratio but needs only **1.726 t delivered** because its
+stone is richer (96% CaCO₃ dry), even after allowing for 1% moisture and
+extra carbonate for HCl capture. The 1.79 t estimate omits both adjustments.
+
+Actual weighed consumption
 and stone assay at the reference plant remain **OPEN**. Excess reagent and
 inerts cannot all enter high-purity cake without compromising its grade.
 
