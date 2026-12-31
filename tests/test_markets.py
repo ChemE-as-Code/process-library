@@ -123,12 +123,13 @@ def test_the_pta_chain_has_markets_of_china_for_its_p_xylene_and_acetic_acid() -
     the two, and it is never given China's shares (ADR 0047): it keeps its plant."""
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
-    atlas = {"p-xylene": 0.94, "acetic-acid": 0.948795}
+    atlas = {"p-xylene": 0.821345, "acetic-acid": 0.948795}
     for chemical, share in atlas.items():
         chosen, _ = mk.choose(markets, chemical, None, "CN")
         assert chosen is not None and chosen.code == f"market:{chemical}:CN"
         coverage = chosen.coverage()
         assert coverage["atlas"] == pytest.approx(share)
+        assert coverage["statistic"]["basis"] == "capacity"
         assert coverage["atlas"] + coverage["proxy"] + coverage["gap"] == pytest.approx(1.0)
         assert mk.choose(markets, chemical, None, "DE")[0] is None
 

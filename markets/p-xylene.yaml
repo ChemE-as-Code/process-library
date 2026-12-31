@@ -1,11 +1,14 @@
 # Markets of p-xylene: production mixes with route shares (ADR 0047). Schema:
 # schemas/markets.schema.json; rules: docs/markets.md.
 #
-# Routes, by where the mixed xylenes come from (the source's division): made on the site from crude
-# oil or naphtha by reforming, or bought. Both recover p-xylene in the same xylene loop
-# (adsorption and isomerisation), which is p-xylene-1; the bought-xylenes route takes it as a
-# proxy, because its xylenes' origin is not in the source. Source: an article on the China
-# Futures Association's site (2023).
+# Routes, by the feed of the plant (the source's division): the long route starts from crude oil in
+# an integrated refinery, the medium and short routes from bought naphtha, condensate, fuel oil or
+# mixed xylenes. All recover p-xylene in a xylene loop, which is p-xylene-1; the plants on bought
+# feeds take it as a proxy, because the source does not split them by feed. Source: a report of
+# Huatai Futures (2025) with the plants' capacities.
+#
+# Not used: the 94 % / 6 % split (long and medium / short) of an article on the China Futures
+# Association's site (2023), which does not say whether it counts capacity or plants.
 #
 # OPEN, no market (sources tried 2026-12-31): GLO, only a thesis of 2010 with round, undated shares
 # by separation (adsorption about 60 %, crystallisation about 40 %), older than most of today's
@@ -23,45 +26,48 @@ markets:
       reason: >-
         No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
         redistribution under CC BY 4.0), so the market stands for the region's production, not its
-        consumption. China also imports p-xylene (from Korea, Japan and Brunei, the source says).
+        consumption.
     statistic:
       basis: capacity
-      year: 2023
+      year: 2025
       note: >-
-        Rounded shares of China's p-xylene plants, in an article dated August 2023 that gives the
-        country's capacity as 43.67 Mt/a; it does not say whether the shares count capacity or
-        plants, and they are taken as capacity. Integrated complexes also convert toluene and C9
-        aromatics to xylenes, which the Atlas chain of p-xylene-1 (mixed xylenes extracted from
-        reformate, btx-1) does not model.
+        Operating capacity at the end of July 2025, 42.54 Mt/a: the total of 43.67 Mt/a without three
+        plants idle for long, whose routes the source does not list. The source's own 17.4 % for the
+        medium and short routes divides by the total instead. Some of the plants on bought feeds
+        run on both naphtha and mixed xylenes, so the two are not split. Integrated complexes also
+        convert toluene and C9 aromatics to xylenes, which the Atlas chain of p-xylene-1 (mixed
+        xylenes extracted from reformate, btx-1) does not model.
     suppliers:
       - process: p-xylene-1
-        technology: reforming-aromatics-complex
+        technology: integrated-refinery
         share:
-          value: 0.94
-          status: cited
+          value: 0.821345
+          status: calculated
           source: >-
-            新湖期货研究所 (Xinhu Futures research institute), 一文了解 PX 产业链及供需概况, on the site of the
-            China Futures Association: plants with the long route (from crude oil) and the medium
-            route (from bought naphtha) together, both through catalytic reforming and an aromatics
-            complex.
-          url: https://www.cfachina.org/servicesupport/analygarden/nyhgl/fxszh3/202311/P020231113562775383008.pdf
-          locator: "p. 1, section 1.2 on the production process, last sentence"
+            华泰期货研究院 (Huatai Futures research institute), 化工装置深挖系列二: 聚酯产业链上下游配套与边际装置分析,
+            2025-09-22. Calculated: 42.54 Mt/a of operating capacity less 7.60 Mt/a of the medium and
+            short routes gives 34.94 Mt/a of the long route, divided by 42.54 Mt/a, rounded to six
+            decimals.
+          url: https://htfc.com/wz_upload/png_upload/20250922/1758523770676852a65.pdf
+          locator: "p. 8, section 2, first paragraph (operating capacity); pp. 9-10, paragraph on the routes, and Table 5 (medium and short routes)"
           accessed: "2026-12-31"
-      - technology: purchased-mixed-xylenes
+      - technology: purchased-feedstocks
         proxy:
           process: p-xylene-1
           reason: >-
-            The short route buys mixed xylenes and runs the same fractionation, adsorption and
-            isomerisation as p-xylene-1. An estimate, because p-xylene-1 takes its xylenes from
-            btx-1 (reformate), while the origin of the bought xylenes is not in the source.
+            The medium route (bought naphtha, condensate or fuel oil) reforms its feed and the short
+            route buys mixed xylenes; both then run the fractionation, adsorption and isomerisation
+            of p-xylene-1. An estimate, because the Atlas chain starts every plant from reformate
+            (btx-1), and the origin of the bought xylenes is not in the source.
         share:
-          value: 0.06
-          status: cited
+          value: 0.178655
+          status: calculated
           source: >-
-            新湖期货研究所 (Xinhu Futures research institute), 一文了解 PX 产业链及供需概况, on the site of the
-            China Futures Association: plants with the short route, from bought mixed xylenes.
-          url: https://www.cfachina.org/servicesupport/analygarden/nyhgl/fxszh3/202311/P020231113562775383008.pdf
-          locator: "p. 1, section 1.2 on the production process, last sentence"
+            华泰期货研究院 (Huatai Futures research institute), 化工装置深挖系列二: 聚酯产业链上下游配套与边际装置分析,
+            2025-09-22. Calculated: 7.60 Mt/a of operating plants with the medium and short routes
+            divided by 42.54 Mt/a of operating capacity, rounded to six decimals.
+          url: https://htfc.com/wz_upload/png_upload/20250922/1758523770676852a65.pdf
+          locator: "p. 8, section 2, first paragraph (operating capacity); pp. 9-10, paragraph on the routes, and Table 5 (medium and short routes)"
           accessed: "2026-12-31"
     excluded:
       - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
