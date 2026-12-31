@@ -22,6 +22,14 @@ support screening a physical manufacturing route without assuming a farm recipe.
 
 ## Functional unit and gate
 
+Treat the coarse agricultural grade for ponds as a **grade variant** of
+[#1123 ground calcium carbonate](1123-ground-calcium-carbonate.md).
+That route takes purchased crushed limestone through a dry ball mill
+(with a table roller mill option), air classifier and fabric filter to a
+bulk silo per 1,000 kg of product. The filler targets d97 = 20 ± 2 µm.
+The pond grade uses a coarser sieve limit and a minimum carbonate assay.
+These acceptance tests do not justify a separate process.
+
 One metric tonne of dry ground limestone loaded into a bulk truck at the mill.
 **ASSUMED** screening specification of at least 90 mass % CaCO₃ on dry solids
 and all solids passing a 0.25 mm sieve. These translate the limestone range
@@ -34,9 +42,12 @@ limits for moisture, sieve residue, neutralizing value and trace contaminants.
 | Finish [2] | Roller mill, air classification, coarse return to mill, dust collection | Air enters and filtered air leaves. Residual particulate emissions are **OPEN**. |
 | Dispatch | Silo, lot testing and bulk loading | Powder leaves as sole product. Unusable collected fines leave as solid waste for external management. No co-product credit. Transport and pond operations are downstream. |
 
-The registry mixture `limestone` has no dedicated quarry producer in the
-library. Neither `lime-1` (consumes stone for quicklime) nor `hydrated-lime-1`
-(slaking) supplies this feed. No existing chemical producer is needed.
+No process folder produces limestone. The library maps crushed stone to
+the open quarry activity `limestone` [4]. The open LCI activity
+`agricultural-lime-ground-limestone` already represents ground agricultural
+limestone using 1.0 kg of quarry product plus milling electricity per kg
+sold [4]. This brief adds pond-grade acceptance tests, bulk truck loading
+and a sensitivity case for solids losses.
 `power-generation-1` could represent a specific gas-fired supply scenario
 only. The purchased grid mix remains **OPEN** [4].
 
@@ -51,6 +62,10 @@ Air and electricity are outside this dry-solids calculation.
 - *Calculated* waste = 1,010.10 − 1,000 = 10.10 kg. Classifier returns cancel across the gate.
 - *Calculated* CaCO₃ = 0.90 × 1,010.10 = 909.09 kg in, split between 900 kg sold and 9.09 kg discarded.
 - *Calculated* other minerals = 101.01 kg in, 100 kg sold and 1.01 kg discarded.
+
+The existing agricultural lime milling proxy [4] is **ASSUMED** and
+unsourced at 0.02 kWh/kg of product (20 kWh/t). The loss case changes
+fresh stone demand while retaining this product-based electricity estimate.
 
 At this limiting assay, carbonate enrichment in the rejects would put the
 product below specification. **OPEN** paired feed and product assays, dust
@@ -71,6 +86,6 @@ disclosure linking a mill, annual dispatches and a pond product specification.
 | [1] [FAO fish pond manual, chapter 5](https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6709e/x6709e05.htm), §5.2 paragraph 3 and table 12 | Material identity, assay range and sieve fact only, independently expressed. |
 | [2] [US EPA AP-42, August 2004](https://www.epa.gov/sites/default/files/2020-10/documents/c11s1902.pdf), §11.19.2.1, pp. 11.19.2-1–2 | Federal process description, unit operations summarized independently. |
 | [3] [USGS Mineral Commodity Summaries 2024, crushed stone](https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-stone-crushed.pdf), PDF p. 1, domestic production and use | Federal statistical facts only. Agricultural subtotal calculated here. |
-| [4] Library registry, `chemicals/chemicals.yaml` limestone entry and named producers' `process.yaml` product declarations | Repository data under CC BY 4.0, used for supply matching. |
+| [4] Library registry (`chemicals/chemicals.yaml`), process product declarations, `limestone` in `lci/open/metals-minerals.yaml` and `lci/mappings.yaml`, and `agricultural-lime-ground-limestone` in `lci/open/inorganics-gases-fertilisers.yaml` | Repository data under CC BY 4.0, used for supply matching and the assumed milling proxy. |
 | [Kirk-Othmer](https://doi.org/10.1002/0471238961), Aquaculture Chemicals | Issue title only. Edition, chapter DOI, pages and sections **OPEN**. No design data used. |
 | [UF/IFAS FA028](https://edis.ifas.ufl.edu/publication/FA028) and [Mississippi State Extension](https://extension.msstate.edu/publications/liming-fish-ponds) | **OPEN** redirect loop and HTTP 404 respectively. No pages or data used. |
