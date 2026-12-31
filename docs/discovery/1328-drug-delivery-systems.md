@@ -176,8 +176,10 @@ rate-controlling coat (*calculated*). All of it evaporates; none is in the produ
 **The alcohol is a solution, not pure ethanol.** The source charges "Alcohol 95% (Ethanol)" [2,
 Table 6.1], so each 540.0 g charged per 1,000 doses carries **513.0 g of ethanol and 27.0 g of
 water** at an **ASSUMED** 95 % w/w. Whether the source means 95 % by mass or by volume is not
-stated — at 95 % v/v the ethanol content would be about 92 % w/w instead — so that split is
-**OPEN**; the solution mass itself is the documented figure. Totals, therefore: **0.680 kg of
+stated — and on the volume reading the mass fraction would be lower, **ASSUMED** about 92 % w/w,
+since converting a volume fraction of ethanol in water needs a mixture-density table that we did not
+source (**OPEN**; ethanol and water contract on mixing, so the conversion is not arithmetic). That
+split is therefore **OPEN**; the solution mass itself is the documented figure. Totals, therefore: **0.680 kg of
 acetone and 0.540 kg of 95 % alcohol charged, containing 1.193 kg of organic solvent, with
 0.537 kg of water** (0.510 kg purified plus 0.027 kg carried in the alcohol) (*calculated*).
 
@@ -309,8 +311,15 @@ the fact that its charges are documented, is why it was chosen as the basis.
 3. **Losses the balance cannot close.** Agglomeration during the *sub-coating* step, which Table 5.1
    does not report for this solvent ratio, and rejection at compression, fines, sampling and line
    clearance. Each one raises the purchase column, which is a lower bound until they are known.
-4. **The strength of the alcohol.** Whether the charged "Alcohol 95%" is 95 % by mass or by volume,
-   which moves the ethanol content of every spray solution by about three percentage points.
+4. **The strength of the alcohol.** Whether the charged "Alcohol 95%" is 95 % by mass or by volume.
+   The three-percentage-point difference applies to **the purchased alcohol**, not to the mixed
+   spray solutions: on the **ASSUMED** 92 % w/w reading, the 568.4 g of alcohol bought per 1,000
+   released tablets carries 522.9 g of ethanol instead of 540.0 g and 45.5 g of water instead of
+   28.4 g (*calculated*), so the organic total falls from 1.256 to 1.239 kg and the ethanol removal
+   duty from 98.93 % to 98.89 %. Inside a spray solution the shift is smaller still, scaled by the
+   alcohol's share of that solution — 40 % of the rate-controlling solvent and 37.5 % of the
+   sub-coat solvent (*calculated*), so about 1.2 and 1.1 percentage points of ethanol respectively.
+   No conclusion in this brief turns on it.
 5. **Release and in-process specification.** The approved dissolution criteria, the filed
    residual-solvent limits, and the pellet size distribution and friability.
 6. **The marketed formulation.** Quantities for the marketed product, including the outer film
