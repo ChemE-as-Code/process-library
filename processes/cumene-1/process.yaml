@@ -55,8 +55,11 @@ validation:
     example at a higher benzene ratio (process/reaction-evidence.yaml, D-005). Yields and
     consumptions agree with a licensor's figures (Versalis brochure); the steam use is about six
     times the licensor's net figure (no heat integration, D-012). The LCI is a cradle-to-gate
-    study with the foreground inventory only, every background open (6 gaps): no impact result,
-    and no LCA result passed to the catalog (lca.source none). Not reviewed.
+    study with the foreground inventory only. The library's Atlas LCI links its backgrounds,
+    benzene to btx-1 and propylene to propylene-pdh-1 (D-019); the study itself links none (6
+    gaps), so it has no impact result of its own. The outlet limits for n-propylbenzene,
+    ethylbenzene, butylbenzenes and bromine index are assumed targets, compliance not shown
+    (D-020). Not reviewed.
 chemistry:
   inputs:
     - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Fresh benzene, 0.652 kg/kg cumene (ASSUMED pure)"}
@@ -77,16 +80,18 @@ basis:
   location: generic (not chosen)
 references:
   - {title: "Versalis (2018) Cumene: proprietary process technology, licensing brochure 11-2018 (manufacturer literature)", url: "https://versalis.eni.com/assets/documents/versalis/it/documentazione/licensing/2022/Cumene.pdf"}
+  - {title: "UOP LLC (2016) UOP Q-Max Process, data sheet UOP4522-31b (manufacturer literature; impurity levels of commercial cumene, DESIGN.md D-020)", url: "https://www.honeywell.com/content/dam/uop/en-us/documents/industry-solutions/petrochemicals/aromatic-derivatives/honeywell-uop-q-max-process-datasheet.pdf"}
+  - {title: "Production of high purity cumene from non-extracted feed and hydrocarbon composition useful therein. US 7,683,228 B2 (n-propylbenzene from transalkylation, DESIGN.md D-020)", url: "https://patents.google.com/patent/US7683228B2/en"}
   - {title: "Innes, R.A., Zones, S.I., Nacamuli, G.J. (1990) Liquid phase alkylation or transalkylation process using zeolite beta. US 4,891,458 A (Chevron Research)", url: "https://patents.google.com/patent/US4891458A/en"}
   - {title: "Dandekar, A.B., Hryniszak, M., Stern, D.L. (2005) Process for producing cumene. US 6,888,037 B2 (ExxonMobil Chemical Patents)", url: "https://patents.google.com/patent/US6888037B2/en"}
   - {title: "Meyer, D.E., Cashman, S., Gaglione, A. (US EPA) Data mining applied to life cycle inventory modeling for cumene and sodium hydroxide manufacturing, dataset (public domain)", doi: 10.23719/1503030}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279), section 2.1.1.5", doi: 10.2760/77304}
   - {title: "Szargut, J., Morris, D.R., Steward, F.R. (1988) Exergy Analysis of Thermal, Chemical, and Metallurgical Processes. Hemisphere (standard element exergies for the exergy allocation)"}
-# source: none until a background is linked: every LCA contribution is a gap (ADR 0029; the
-# hda-1 precedent, its D-013). Back to auto once linked.
+# auto since the feeds are linked in the Atlas LCI (D-019). The study's own files still have no
+# total, which the catalog reports as not computed (ADR 0029).
 lca:
-  source: none
-  notes: "Foreground LCI only (lca/dataset.yaml, per kg cumene by exergy allocation), every background a gap (D-013): no impact result. A cradle-to-gate study whose upstream is not yet linked."
+  source: auto
+  notes: "Foreground LCI (lca/dataset.yaml, per kg cumene by exergy allocation); the upstream is linked in the library's Atlas LCI (lca/mappings.yaml, D-019), not in the study, which therefore has no total of its own."
 maintainers:
   - {name: Artur Schweidtmann}
 repository:
