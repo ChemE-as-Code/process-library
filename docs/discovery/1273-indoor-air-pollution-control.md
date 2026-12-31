@@ -29,25 +29,30 @@ target. Each cylinder is 595 mm long and 148 mm in diameter. A bank of
 per cylinder** (calculated as 3,400 / 16 assuming equal flow). The sheet
 lists up to 40 °C and 0–70% relative humidity. Pressure drop alone cannot
 establish gas removal. As EPA explains, sorbent performance depends on the
-pollutant. Challenge species, inlet concentration, minimum efficiency and
-time to breakthrough at specified humidity remain **OPEN** for this build.
+pollutant. Base the gas-removal specification on ISO 10121-2:2014, the
+test standard cited in the Camfil product sheet. The challenge gas, inlet
+concentration, minimum efficiency, capacity and time to breakthrough at
+specified humidity remain **OPEN** for this build.
 
 ## Assembly gate and waste
 
-Buy screened granular activated carbon, molded plastic frames and caps,
-retaining scrims, elastomer seals, adhesive and electricity. The library's
-`activated-carbon-1` supplies a possible coal-based feed. Its granule size,
+Camfil describes fully welded, adhesive-free ABS cylinders, two TPE
+gaskets co-molded with the inlet cap and vibratory filling of the media.
+
+**ASSUMED purchases** include molded ABS cylinders, inlet caps with both
+gaskets co-molded, retaining scrims, screened granular activated carbon
+and electricity. The library's `activated-carbon-1` supplies a possible coal-based feed. Its granule size,
 dust release and dynamic VOC capacity need qualification for this bed.
 Exclude carbon manufacture, molding, packaging, the mounting bank, fan
 operation and installation. This article treats indoor VOCs, distinct from
 the emissions duty of `nox-n2o-abatement-1`, CO₂ separation in
 `carbon-capture-1` and the [stone-wool building board](1048-insulation.md).
 
-**ASSUMED assembly sequence** based on the published construction. Fit
-scrims to the concentric walls, meter carbon into the annulus under dust
-extraction, settle the bed, bond the cap and fit the seal. Check fill mass,
-leakage and pressure drop before release. Collect fines, trim, adhesive
-residue and unreworked rejects as waste. No saleable co-product identified.
+**ASSUMED step order and operating details**. Fit scrims to the concentric
+walls, meter carbon into the annulus under vibration and dust extraction,
+then weld the inlet cap in place. Check fill mass, leakage and pressure
+drop before release. Collect fines, trim and unreworked rejects as waste.
+No saleable co-product identified.
 
 The factory boundary ends with unused cartridges. At replacement outside
 that gate, segregate spent cartridges for waste characterization based on
@@ -65,13 +70,13 @@ and W total material losses in kg, including any uncaptured emissions.
 | Flow per functional unit | Screening quantity |
 | --- | --- |
 | Retained carbon | C kg, **OPEN** pending filled and empty weights |
-| Retained frame, caps, scrims, seals and adhesive | 3,800 − C kg, calculated by difference |
+| Retained ABS cylinders, inlet caps with co-molded gaskets and scrims | 3,800 − C kg, calculated by difference |
 | Gross purchased materials | C + (3,800 − C) + W = 3,800 + W kg, calculated |
 | Waste and emissions | W kg, **OPEN** pending yield and loss measurements |
-| Purchased electricity for filling, extraction, closure and testing | **OPEN** kWh per batch. Ventilation pressure drop cannot supply assembly energy. |
+| Purchased electricity for vibratory filling, extraction, welding and testing | **OPEN** kWh per batch. Ventilation pressure drop cannot supply assembly energy. |
 
 **Keep P3.** Before opening a folder, obtain a line reference with annual
-accepted output, a weighed bill of materials, closure method, measured
+accepted output, a weighed bill of materials, welding method, measured
 rejects and dust losses, and metered utilities per accepted batch. Require
-a breakthrough curve and pressure-drop test with the proposed carbon grade
-and confirm a disposal route for the intended contaminant load.
+a breakthrough curve from an ISO 10121-2:2014 test and a separate pressure-drop
+test, both with the proposed carbon grade. Confirm a disposal route for the intended contaminant load.
