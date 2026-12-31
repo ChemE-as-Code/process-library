@@ -44,9 +44,11 @@ The [crosswalk of its 30 process names](discovery/115-text-to-flowsheet-crosswal
 the library and lists the candidates.
 [CRYSTAL prioritization #116](https://github.com/ChemE-as-Code/process-library/issues/116)
 uses its 52 hub chemicals (section 5 / Figure 4 / Table S9), distinct from 50 hotspots.
-The 52 structure labels were visually transcribed from Figure 4b (v1 PDF p.11) and mapped
-to issues in #116: 47 new candidate tickets #126–#172 and five reused tickets. Table S9,
-absent from checked v1, remains an identity/transcription cross-check. No inventory import is requested.
+The [CRYSTAL hub crosswalk](crystal-hub-crosswalk.md) maps the hubs to the registry, the coverage
+plan, processes and issues (47 candidate tickets #126–#172 and five reused tickets). The names are
+read from Figure 4b, because v1, the only version on 31 December 2026, leaves Table S9 out: the
+check against it is **OPEN**. A second reading corrected three labels; #151 (chloromethane) is not a
+hub ticket, and iodoethane is a hub without a ticket. No inventory import is requested.
 
 ## GitHub Project setup
 
