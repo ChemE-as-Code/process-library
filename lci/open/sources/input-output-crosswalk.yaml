@@ -1,0 +1,341 @@
+# Our own product-to-sector crosswalk of the input-output backstop (#1812, ADR 0062), with the figures the
+# estimates of lci/open/input-output-useeio.yaml are computed from (scripts/open_input_output.py). Not an activity file.
+#
+# sectors: the USEEIO factors used, in kg per USD of 2022 at purchaser price, cradle to factory gate ("without margins"),
+#   by NAICS 2017 code: co2, ch4 and n2o of the by-gas file, co2e (IPCC AR5 GWP100) of the CO2e file.
+# products: covers (rows of coverage/candidates.yaml), naics (the sector chosen), hts (lines of the US import statistics,
+#   a 4-digit entry means the whole heading), and over those lines, imports for consumption of the calendar year 2022:
+#   cif_usd (cost, insurance and freight), duty_usd (calculated duty), kg. price = (cif_usd + duty_usd) / kg.
+# The sector is that of the Census concordance of the import file for the lines used, unless sector_note says otherwise.
+# Single figures read from public-domain files of the US Government on 2026-12-31; no table is copied.
+sources:
+  useeio:
+    citation: Ingwersen W. (2024), Supply Chain Greenhouse Gas Emission Factors v1.3 by NAICS-6, US EPA Office of Research
+      and Development, computed with USEEIO v2.2.22-GHG, doi:10.23719/1531143, accessed 2026-12-31
+    licence: public-domain
+    terms: Work of the US EPA, public domain (17 U.S.C. 105; EPA data licence, https://pasteur.epa.gov/license/sciencehub-license.html).
+      Single factors used, no table copied.
+    url: https://doi.org/10.23719/1531143
+  census:
+    citation: 'US Census Bureau, U.S. Imports of Merchandise, December 2022 (file IMDB2212: year-to-date imports for
+      consumption by HTS 10-digit commodity, and its concordance to NAICS), accessed 2026-12-31'
+    licence: public-domain
+    terms: Work of the US Government, public domain. Sums over the lines named and unit values are our own calculation.
+    url: https://www.census.gov/trade/downloads/2022/Merch/im_m/IMDB2212.ZIP
+model: USEEIO v2.2.22-GHG (Supply Chain GHG Emission Factors v1.3.0)
+region: US
+currency: USD2022
+year: 2022
+sectors:
+  '212311':
+    title: Dimension Stone Mining and Quarrying
+    useeio: '212310'
+    co2e: 0.193
+    co2: 0.171
+    ch4: 0.000476
+    n2o: 2.63e-05
+  '313210':
+    title: Broadwoven Fabric Mills
+    useeio: '313200'
+    co2e: 0.48
+    co2: 0.398
+    ch4: 0.00103
+    n2o: 0.00019
+  '322220':
+    title: Paper Bag and Coated and Treated Paper Manufacturing
+    useeio: '322220'
+    co2e: 0.33
+    co2: 0.298
+    ch4: 0.000638
+    n2o: 4.17e-05
+  '325110':
+    title: Petrochemical Manufacturing
+    useeio: '325110'
+    co2e: 0.794
+    co2: 0.706
+    ch4: 0.00254
+    n2o: 6.02e-05
+  '325120':
+    title: Industrial Gas Manufacturing
+    useeio: '325120'
+    co2e: 1.163
+    co2: 1.02
+    ch4: 0.0012
+    n2o: 7.48e-05
+  '325180':
+    title: Other Basic Inorganic Chemical Manufacturing
+    useeio: '325180'
+    co2e: 0.974
+    co2: 0.928
+    ch4: 0.000869
+    n2o: 6.82e-05
+  '325199':
+    title: All Other Basic Organic Chemical Manufacturing
+    useeio: '325190'
+    co2e: 1.166
+    co2: 0.949
+    ch4: 0.00244
+    n2o: 0.000547
+  '325211':
+    title: Plastics Material and Resin Manufacturing
+    useeio: '325211'
+    co2e: 1.022
+    co2: 0.922
+    ch4: 0.00167
+    n2o: 0.000188
+  '325510':
+    title: Paint and Coating Manufacturing
+    useeio: '325510'
+    co2e: 0.264
+    co2: 0.228
+    ch4: 0.000517
+    n2o: 7.29e-05
+  '325520':
+    title: Adhesive Manufacturing
+    useeio: '325520'
+    co2e: 0.502
+    co2: 0.442
+    ch4: 0.000945
+    n2o: 0.000111
+  '325998':
+    title: All Other Miscellaneous Chemical Product and Preparation Manufacturing
+    useeio: 3259A0
+    co2e: 0.472
+    co2: 0.418
+    ch4: 0.000848
+    n2o: 8.46e-05
+  '327991':
+    title: Cut Stone and Stone Product Manufacturing
+    useeio: '327991'
+    co2e: 0.148
+    co2: 0.131
+    ch4: 0.000348
+    n2o: 2.06e-05
+products:
+- id: cotton-fabric-io
+  product: cotton fabric, woven
+  covers:
+  - cotton-fabric
+  naics: '313210'
+  hts:
+  - '5208'
+  - '5209'
+  cif_usd: 618598453
+  duty_usd: 50800888
+  kg: 55815093
+  scope: Woven fabrics of at least 85 % cotton, unbleached to printed, all weights (every line of headings 5208 and 5209).
+    Knitted fabric is not in the price.
+  sector_note: One line of heading 5208 (5208116000) is NAICS 313220 in the Census concordance; the heading is taken
+    whole.
+- id: paint-water-based-io
+  product: paint, water-based
+  covers:
+  - paint-water-based
+  naics: '325510'
+  hts:
+  - '3209100000'
+  - '3209900000'
+  cif_usd: 424616730
+  duty_usd: 14887052
+  kg: 76952288
+  scope: Paints and varnishes on synthetic polymers in an aqueous medium, per kg as sold, water included.
+- id: paint-solvent-based-io
+  product: paint, solvent-based
+  covers:
+  - paint-solvent-based
+  naics: '325510'
+  hts:
+  - '3208100000'
+  - '3208200000'
+  - '3208900000'
+  cif_usd: 843912330
+  duty_usd: 18807701
+  kg: 100798021
+  scope: Paints and varnishes on synthetic polymers in a non-aqueous medium, per kg as sold, solvent included. The solvent
+    that evaporates in use is not counted.
+- id: stone-slab-io
+  product: marble and granite slab, cut to size
+  covers:
+  - marble-granite-slab
+  naics: '327991'
+  hts:
+  - '6802910500'
+  - '6802911500'
+  - '6802930025'
+  cif_usd: 1851111842
+  duty_usd: 114628045
+  kg: 1770681000
+  scope: Marble, polished or worked, in slabs and other forms, and granite cut to size.
+- id: pesticide-herbicide-io
+  product: herbicide, active ingredient
+  covers:
+  - pesticide-herbicide-generic
+  naics: '325199'
+  hts:
+  - '2926902500'
+  - '2931490020'
+  - '2933392500'
+  - '2933591000'
+  - '2934991500'
+  cif_usd: 1612061674
+  duty_usd: 78264845
+  kg: 124963525
+  scope: 'Technical active ingredients, not formulated products: the chapter 29 lines named as herbicides, and glyphosate,
+    which is most of the mass. Herbicides in lines named only as pesticides are not in the price.'
+- id: stone-dimension-io
+  product: dimension stone, rough blocks
+  covers:
+  - stone-natural-dimension
+  naics: '212311'
+  hts:
+  - '2515110000'
+  - '2515121000'
+  - '2515122000'
+  - '2516110000'
+  - '2516120030'
+  - '2516120060'
+  cif_usd: 21918895
+  duty_usd: 501371
+  kg: 52416000
+  scope: Marble, travertine and granite, crude, roughly trimmed or cut to blocks.
+- id: adhesive-polyurethane-io
+  product: adhesive, polyurethane
+  covers:
+  - adhesive-polyurethane
+  naics: '325520'
+  hts:
+  - '3506915000'
+  cif_usd: 518235467
+  duty_usd: 14824411
+  kg: 87854939
+  scope: The price is that of all adhesives on synthetic polymers or rubber; no trade line is specific to polyurethane.
+- id: pesticide-glyphosate-io
+  product: glyphosate
+  covers:
+  - pesticide-herbicide-glyphosate
+  naics: '325199'
+  hts:
+  - '2931490020'
+  cif_usd: 906362103
+  duty_usd: 31681052
+  kg: 103357809
+  scope: Glyphosate acid, its salts and esters, technical grade.
+- id: sealant-silicone-io
+  product: sealant, silicone
+  covers:
+  - sealant-silicone
+  naics: '325520'
+  hts:
+  - '3214100010'
+  cif_usd: 231395677
+  duty_usd: 6213926
+  kg: 47263177
+  scope: The price is that of all caulking compounds; no trade line is specific to silicone.
+- id: manganese-dioxide-io
+  product: manganese dioxide
+  covers:
+  - manganese-dioxide
+  naics: '325180'
+  hts:
+  - '2820100000'
+  cif_usd: 11940425
+  duty_usd: 476687
+  kg: 3918310
+  scope: Manganese dioxide of all grades, electrolytic grade included; not manganese ore, which is an open activity of
+    its own.
+  chemical: manganese-dioxide
+- id: paper-labels-self-adhesive-io
+  product: paper labels, self-adhesive
+  covers:
+  - paper-labels-self-adhesive
+  naics: '322220'
+  hts:
+  - '4821902000'
+  cif_usd: 112003033
+  duty_usd: 3816809
+  kg: 17051675
+  scope: Pressure-sensitive paper labels, not printed.
+- id: polymer-stabiliser-pvc-io
+  product: polymer heat stabiliser, for PVC
+  covers:
+  - polymer-stabiliser-heat-pvc
+  naics: '325998'
+  hts:
+  - '3812399000'
+  cif_usd: 333179019
+  duty_usd: 24225456
+  kg: 38300945
+  scope: The price is that of the residual line of antioxidant and stabiliser preparations for rubber or plastics; no
+    trade line is specific to PVC.
+- id: refrigerant-r1234yf-io
+  product: refrigerant R-1234yf
+  covers:
+  - refrigerant-r1234yf
+  naics: '325120'
+  hts:
+  - '2903511000'
+  cif_usd: 50853279
+  duty_usd: 1858792
+  kg: 2385929
+  scope: The line holds R-1234yf, R-1234ze and one further hydrofluoroolefin. Losses of the refrigerant in use are not
+    counted.
+  sector_note: The Census concordance puts this line in NAICS 325199; fluorinated refrigerant gases are taken as industrial
+    gases, NAICS 325120 (our choice; the two factors differ by less than 1 %).
+- id: enamel-frit-io
+  product: enamel frit
+  covers:
+  - enamel-frit
+  naics: '325510'
+  hts:
+  - '3207401000'
+  - '3207405000'
+  cif_usd: 143408152
+  duty_usd: 5195879
+  kg: 44508876
+  scope: Glass frit and other glass as powder, granules or flakes, for every use.
+- id: isopentane-io
+  product: isopentane
+  covers:
+  - isopentane
+  naics: '325110'
+  hts:
+  - '2901103000'
+  cif_usd: 8428370
+  duty_usd: 0
+  kg: 7304794
+  scope: The line holds n-pentane and isopentane.
+  chemical: isopentane
+- id: polyvinylidene-fluoride-io
+  product: polyvinylidene fluoride
+  covers:
+  - polyvinylidene-fluoride
+  naics: '325211'
+  hts:
+  - '3904695000'
+  cif_usd: 371810313
+  duty_usd: 40252084
+  kg: 14090617
+  scope: The price is that of all fluoropolymers except polytetrafluoroethylene and elastomers.
+- id: polyarylene-sulfide-sulfone-io
+  product: polyphenylene sulfide and polysulfone
+  covers:
+  - polyphenylene-sulfide
+  - polysulfone
+  naics: '325211'
+  hts:
+  - '3911902500'
+  cif_usd: 237424029
+  duty_usd: 15125689
+  kg: 17884278
+  scope: The line holds thermoplastic polysulfides, polysulfones and related polymers with aromatic monomer units.
+- id: vanillin-io
+  product: vanillin
+  covers:
+  - vanillin
+  naics: '325199'
+  hts:
+  - '2912410000'
+  cif_usd: 140387074
+  duty_usd: 11945467
+  kg: 4461551
+  scope: Vanillin; the line does not tell synthetic from natural.
