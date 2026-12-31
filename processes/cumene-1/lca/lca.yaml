@@ -3,11 +3,12 @@
 # manifest.json); never edit those by hand.
 #
 # A cradle-to-gate study with the foreground inventory only (DESIGN.md D-013): every exchange
-# comes from the balanced and simulated flowsheet (process/flowsheet.yaml, design case). No
-# background is linked here: every feed, utility and treatment is `missing:` with the activity
-# it should connect to, so the inventory carries them as gaps (never 0) and no impact result is
-# claimed (process.yaml lca.source none). The library LCI build links what its mappings allow
-# (lca/mappings.yaml). Known omissions are declared below (emission_exclusions, cutoff). No
+# comes from the balanced and simulated flowsheet (process/flowsheet.yaml, design case). The
+# backgrounds are linked in the library's Atlas LCI build (lca/mappings.yaml and the shared
+# lci/mappings.yaml; benzene to btx-1, propylene to propylene-pdh-1, D-019), not in this study:
+# core reads no dataset outside this folder, so every feed, utility and treatment is `missing:`
+# here with what it is linked to, a gap of this study (never 0), and the study has no total of
+# its own. Known omissions are declared below (emission_exclusions, cutoff). No
 # values from licensed databases are used. This dataset replaces the pilot's hand-written Tier 0
 # dataset (lca/datasets/cumene-zeolite-alkylation.yaml, retired in D-013).
 schema: cheme/lca/v1
@@ -16,8 +17,8 @@ goal: >-
   Preliminary cradle-to-gate life cycle inventory of cumene from liquid-phase zeolite
   alkylation of benzene with propylene and transalkylation of the diisopropylbenzenes at the
   concept stage (issue #313), foreground inventory only: the foreground exchanges per kg of
-  cumene at the plant gate, with their provenance; the upstream (every background) is a gap
-  until background datasets are chosen. Not an impact assessment (D-013).
+  cumene at the plant gate, with their provenance; the upstream is linked in the library's
+  Atlas LCI (D-019), not in this study. Not an impact assessment (D-013).
 functional_unit: {product: CUMENE, amount: 1, unit: kg}
 boundary: cradle-to-gate
 case: design
@@ -67,23 +68,23 @@ allocation:
 flows:
   # ---- inputs
   - key: feed:BZF
-    missing: "no background chosen yet: benzene, market for (from catalytic reformate extraction such as btx-1, pyrolysis gasoline, styrene by-product as styrene-1 or toluene hydrodealkylation such as hda-1), delivered to the plant"
-    source: "fresh benzene S1 (design basis D-003)"
+    missing: "linked to processes/btx-1 (lca/mappings.yaml): benzene 99.86 wt% from the solvent extraction of catalytic reformate, kg for kg"
+    source: "fresh benzene S1 (design basis D-003; supplier D-019)"
   - key: feed:PRF
-    missing: "no background chosen yet: propylene, chemical grade (95 mol%, with 5 mol% propane), from a steam cracker such as ethylene-1, propane dehydrogenation such as propylene-pdh-1 or a refinery splitter; link per kg of feed and count the propane with it, or split it"
-    source: "propylene feed S4 (design basis D-003)"
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): polymer-grade propylene for this chemical-grade feed (95 mol%, with 5 mol% propane), kg for kg of the feed, its propane counted as propylene"
+    source: "propylene feed S4 (design basis D-003; supplier D-019)"
   - key: feed:POWER
-    missing: "no background chosen yet: electricity, medium voltage, market for the site's grid (site not chosen)"
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, market for the site's grid (site not chosen)"
     source: "benzene, propylene and DIPB recycle pumps P-101, P-102, P-103 (Q1-Q3; D-010)"
   - key: feed:MPS
-    missing: "no background chosen yet: steam, in chemical industry, 1500 kPa(a) (site boiler on natural gas), per kWh of condensing heat"
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, in chemical industry, 1500 kPa(a) (site boiler on natural gas), per kWh of condensing heat"
     source: "transalkylator feed heater E-102 and benzene column reboiler (Q5, Q8; D-010)"
   - key: feed:HPS
-    missing: "no background chosen yet: steam, in chemical industry, 4200 kPa(a), per kWh of condensing heat"
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam, in chemical industry, 4200 kPa(a), per kWh of condensing heat"
     source: "depropaniser, cumene and DIPB column reboilers (Q6, Q10, Q13; D-010)"
   # ---- outputs
   - key: product:CW
-    missing: "no background chosen yet: cooling water circulation per kWh rejected (pump and fan power, make-up water, blowdown, treatment chemicals); processes/utility-cooling-tower is a candidate"
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: cooling water circulation per kWh rejected (pump and fan power, make-up water, blowdown, treatment chemicals); processes/utility-cooling-tower is a candidate"
     source: "column condensers and the cumene product cooler (Q7, Q9, Q11, Q12, Q14; D-010)"
 emission_exclusions:
   - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive benzene, propylene, propane and cumene from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage; the pilot's US EPA facility figures (about 6, 8 and 19 g/t of benzene, propylene and cumene to air, doi:10.23719/1503030) are kept as the order of magnitude in DESIGN.md D-012, not as this plant's emissions", source: "D-012, D-013"}

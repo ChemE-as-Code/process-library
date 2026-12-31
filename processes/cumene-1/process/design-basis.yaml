@@ -12,19 +12,19 @@ capacity:
   operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
   turndown: {value: 60, unit: "%", provenance: assumed}                # ASSUMED, not checked
 feeds:
-  - name: Fresh benzene (from an aromatics complex or tank farm, outside the boundary)
+  - name: Fresh benzene (from the extraction of catalytic reformate, library process btx-1, D-019; outside the boundary)
     source_of_values: ASSUMED (D-003)
     composition: {basis: mole, unit: "%", values: {benzene: 100.0}}   # ASSUMED: pure; real benzene carries traces of toluene, non-aromatics, water and sulfur, not modelled
     conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 303.15, unit: K, provenance: assumed}}   # ASSUMED battery limit
     flow: set by the product rate through the balance (D-007); stream S1 of process/flowsheet.yaml
-  - name: Propylene, chemical grade (from a steam cracker or refinery splitter, outside the boundary)
+  - name: Propylene, chemical grade (library supplier propylene-pdh-1, which makes polymer grade, D-019; outside the boundary)
     source_of_values: ASSUMED (D-003)
     composition: {basis: mole, unit: "%", values: {propylene_propene: 95.0, propane: 5.0}}   # ASSUMED (D-003): chemical grade, propane the only impurity
     conditions: {pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}  # ASSUMED: liquid at the battery limit
     flow: set by the product rate through the balance (D-007); stream S4
 products:
   - name: Cumene
-    purity: "99.95 wt% cumene or higher (ASSUMED design target, D-002, the typical figure of the Versalis brochure, PDF p. 3); benzene and DIPB the impurities; n-propylbenzene, ethylbenzene, butylbenzenes and bromine index are outside the model"
+    purity: "99.95 wt% cumene or higher (ASSUMED design target, D-002, the typical figure of the Versalis brochure, PDF p. 3); benzene and DIPB the modelled impurities. Outlet limits on what the model leaves out, ASSUMED (D-020) from the typical commercial levels of a licensor (UOP 2016, Q-Max data sheet UOP4522-31b, p. 2): n-propylbenzene at most 300 wt-ppm, ethylbenzene at most 100 wt-ppm, butylbenzenes at most 15 wt-ppm, bromine index at most 5. Targets, not results: compliance is not shown (I-03)"
     delivery: {pressure: {value: 120, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: product tanks or acetone-1 (outside the boundary)}
   - name: Propane (LPG)
     purity: "98 mol% propane, 2 mol% benzene (ASSUMED, D-008)"
