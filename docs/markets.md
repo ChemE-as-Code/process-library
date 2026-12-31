@@ -24,9 +24,11 @@ mix layers that Carbon Minds describes in its published cm.chemicals methodology
 | **consumption mix** | production plus imports minus exports, with transport for the imports | `layer: consumption-mix`; code `market:<product>:<region>`. Its suppliers are domestic plants and the markets of other regions (`market: <region>`), with shares from trade data (`trade_source`) |
 | **integrated site** | a plant on an integrated site takes from the site's own plants first, and the rest from the national consumption mix | documented below; built once a second process exists |
 
-A region has one market that consumers link to: a production mix or a consumption mix.
-Trade data (UN Comtrade, CEPII BACI) is packaged only if its licence allows redistribution under
-CC BY 4.0. Until then a production mix takes consumption as equal to production and says why.
+A region has one market that consumers link to: a production mix or a consumption mix. The first
+consumption mixes are recorded but not built yet ([Consumption mixes](#consumption-mixes)).
+Trade data is packaged only if its licence allows redistribution under CC BY 4.0: Eurostat Comext
+does, UN Comtrade does not, CEPII BACI is open ([Consumption mixes](#consumption-mixes)). Without
+such data a production mix takes consumption as equal to production and says why.
 
 ## A market file
 
@@ -139,6 +141,124 @@ the library has a process of it or not:
   share of the region's production. `index.json` lists the three per market, the market's
   comment and a caveat state them, `build_lci.py` prints a summary, and the change report
   (`--previous`) lists the markets whose coverage changed.
+
+## Consumption mixes
+
+The first consumption mixes (#1753) cover five traded products in five countries each, for 2024.
+Each is an entry of `markets/consumption/<substance>.yaml`, in the format of a market file.
+**They are not in the database yet**: the build reads `markets/*.yaml` only (see
+[When a consumption mix is the default](#when-a-consumption-mix-is-the-default)). A test loads them
+together with the production mixes they import from, under the build's own rules.
+
+| product | HS 2022 | PRODCOM | countries | domestic supply |
+|---|---|---|---|---|
+| ammonia | 2814.10 | 20151075 (counted as nitrogen) | FR, ES, PL, SK, RO | 40 to 99.9 %, on ammonia-1 |
+| polyvinyl chloride | 3904.10 | 20163010 | FR, HU, RO, AT, BG | 65 %, 67 % and 11 % on pvc-1; none in AT and BG (ASSUMED in BG) |
+| aluminium | 7601.10 | 24421130 | AT, BE, SI, HR, SK | none (ASSUMED in BE and HR) |
+| methanol | 2905.11 | 20142210 | ES, PT, RO, BG, SK | none (ASSUMED in PT and BG; Spain exports more than its 1 kt) |
+| soda ash | 2836.20 | 20134310 | FR, ES, PT, AT, SE | 63 % and 41 % on soda-ash-1; none in PT (ASSUMED), AT and SE |
+
+**Shares.** With production *P*, exports *X* and imports *M* by mass, the domestic supply is
+`D = P - X`, its share `D / (D + M)`, and an origin's share `M_i / (D + M)`. Where the exports exceed
+the production, the excess is a re-export of imports: `D = 0`, and every origin gives up the same
+fraction. *P* is PRODCOM's **total** production, which counts what a producer uses itself (most
+ammonia), not only what it sells.
+For six mixes PRODCOM gives no total production for 2024, only the flag `-`, which its metadata does
+not define. There *P* is **ASSUMED** to be 0: the sold production is 0, and the last totals
+PRODCOM states, up to 2020, are 0 (Bulgaria's methanol up to 2019; its 2020 total is confidential).
+Own use in 2024 is not excluded.
+
+**Suppliers.** The domestic share links to the Atlas plant of the product, on the ASSUMED route
+stated in its source. An origin links to the **production mix** of its country, else of the first
+region up the hierarchy (`lci/regions.yaml`) that has an exported one, never to another
+consumption mix, so that no market is its own supplier through a loop. A market with under 0.5 %
+of the supply joins the next one up. The world market is therefore often the supplier: it stands
+for Trinidad and Tobago's ammonia and Türkiye's soda ash with the world's routes, including its gaps.
+The European market includes the importing country's own plants.
+
+### Trade sources
+
+| source | terms (read 2026-12-31) | decision |
+|---|---|---|
+| Eurostat Comext (`DS-045409`; by transport mode `DS-059334`) and PRODCOM (`DS-059359`) | [Copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice): reuse of the data, commercial too, is authorised with the source acknowledged. Among its exceptions for commercial reuse are data for countries outside the EU, EFTA and the candidates, trade declared by Switzerland and Liechtenstein, and trade declared by Austria at eight digits | **used**: only what EU member states declare, at six digits, as shares and rounded masses in our own form |
+| UN Comtrade | [Licence agreement](https://comtrade.un.org/en/license-agreement), section 5: copying, automated downloading, redistribution, publication and commercial use need the United Nations' prior written permission | **not used**; nothing in the library's consumption mixes comes from it. Whether derived shares could be published is a question for the UN Statistics Division |
+| CEPII BACI | [Item page](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37): Etalab 2.0 (as noted in #1753, 2026-12-14) | **OPEN, not used**: it is built from UN Comtrade, and whether that agreement carries over is a question for CEPII |
+
+Consumption mixes outside the EU wait for a source whose terms allow them, for example a country's own
+open customs statistics.
+
+### HS codes and registry grades
+
+A consumption mix uses the six-digit HS code that holds its product, and says what else the code
+holds. A code that covers several registry grades is used only for a market of the substance; it
+is never split between grades without a source.
+
+| HS 2022 | registry | what the code does not tell apart | use |
+|---|---|---|---|
+| 2814.10 | `ammonia` | one product (anhydrous); aqueous ammonia is 2814.20 | used |
+| 3904.10 | `polyvinyl-chloride` | suspension and emulsion resin (one registry entry) | used |
+| 7601.10 | `aluminium` | primary metal and remelted unalloyed metal; alloyed metal is 7601.20 | used, taken as primary |
+| 2905.11 | `methanol` | one product; fossil and renewable alike | used |
+| 2836.20 | `sodium-carbonate`, `sodium-carbonate/dense` | dense and light, natural and synthetic | used for the substance |
+| 2804.40 | `oxygen/lox`, `oxygen/gox-30barg-99.5` | liquid and gas | not used |
+| 2804.30 | `nitrogen/lin`, `nitrogen/gan-8barg-10ppm` | liquid and gas | not used |
+| 2804.21 | `argon/lar`, `argon/gar` | liquid and gas | not used |
+| 2804.10 | `hydrogen` and its four co-product gases | purity and origin | not used |
+| 2807.00 | `sulfuric-acid`, `oleum/free-so3-32` | acid and oleum (two registry entries) | not used |
+
+Other products of `markets/` have no mapping yet.
+
+### Transport of imports
+
+Every distance is an ASSUMED own estimate, rounded to 50 km: Comext states no distance. Each
+import has up to two legs, the mean over its origins weighted by mass (origins under 2 % of the
+supplier's mass are left out of the mean):
+
+- **Mode.** For an origin outside the EU, the mode at the EU border in `DS-059334` where the origin
+  can be reached by land; every other origin goes by sea. Kazakhstan is taken overland. Trade inside
+  the EU has no mode in Comext and is ASSUMED to go by road.
+- **Sea** (`ship`): from a main port of the origin to one of the importing country (Koper for
+  Austria, Slovakia and Hungary), along great-circle legs through the straits and canals. Asia and
+  the Gulf go through Suez, although many ships took the Cape in 2024. The background's bulk
+  carrier stands in for the ammonia and methanol tankers.
+- **Road** (`road-tanker`, `lorry`): 1.3 times the great circle (an ASSUMED detour) between the two
+  capitals, or from the port of entry to the capital. Rail and inland waterway are counted as road,
+  which overstates their burden.
+
+Delivery inside the importing country is not counted, except ammonia's 100 km placeholder from the
+domestic plants. An import from the European ammonia market carries the same 100 km inside it.
+
+### When a consumption mix is the default
+
+**Not decided; no default changes.** The build links an input to the first market up the region
+hierarchy, of either layer. In `markets/`, France's ammonia mix would replace Europe's market for a
+consumer in France and for `install(location="FR")`. The mixes therefore stay in
+`markets/consumption/`. Building them takes one of two decisions by the maintainers: accept them
+as their countries' defaults (move the entries into `markets/<substance>.yaml`), or change the
+build so that it exports them without linking to them by default (with an ADR).
+
+**Proposal, for the maintainers' decision.** A consumption mix may become a region's default market
+when all of these hold:
+
+1. **Terms**: the trade and the production data may be republished under CC BY 4.0.
+2. **Same year**: production, exports and imports are of one year, at most five years old.
+3. **Production is stated**: not confidential, not an estimate, and in the unit of the trade data or
+   converted with a stated factor.
+4. **Origins are known**: origins kept secret are under 5 % of the imports.
+5. **One grade**: the HS code holds one registry grade, or the market is of the substance.
+6. **Routes are not lost**: the domestic supply keeps the route shares of the production mix it
+   replaces. The format cannot state this yet (a consumption mix takes no gaps, and one market
+   per region leaves the production mix no code of its own), so it needs a decision and an ADR first.
+7. **It matters**: imports are at least 5 % of the supply; below that the production mix stands.
+
+Nineteen of the 25 mixes above meet 1 to 5. Six **fail 3**, because their zero production is ASSUMED:
+polyvinyl chloride in BG, aluminium in BE and HR, methanol in PT and BG, and soda ash in PT (see
+Shares). Their import shares are marked assumed too. Poland's, Slovakia's and Romania's ammonia
+fail 7.
+
+**Known limits.** Inside the EU, Comext names the country that sent the goods, not the one that
+made them: the Netherlands send Austria 162 kt of unalloyed aluminium, mostly goods in transit, which
+then link to Europe's smelters. Romania sends Bulgaria methanol although it makes none.
 
 ## In the database
 
@@ -304,11 +424,10 @@ What is behind the numbers:
   refrigerated storage (its product leaves the plant dataset at the battery limit, stream S60);
   for demineralised water, the site's header and the consumers' storage tanks. Each market's
   `excluded` list in markets/ is the full record.
-- **Production equals consumption:** UN Comtrade and CEPII BACI report oxygen (HS 2804.40) and
-  nitrogen (HS 2804.30) without telling liquid from gas, and their terms are not yet checked for
-  redistribution, so none is packaged. For ammonia the same terms are not yet checked, so no
-  trade data is packaged either. Demineralised water is made and used on one site and not
-  traded.
+- **Production equals consumption:** trade statistics report oxygen (HS 2804.40) and nitrogen
+  (HS 2804.30) without telling liquid from gas, so none is packaged. The European ammonia market
+  has no trade data either; single countries do ([Consumption mixes](#consumption-mixes)).
+  Demineralised water is made and used on one site and not traded.
 - **Representativeness:** the markets without route shares have one Atlas producer each: ASU-1 for oxygen and nitrogen,
   and demineralised-water-1 for demineralised water. A market stands for that plant's technology
   (cryogenic air separation; reverse osmosis and mixed-bed ion exchange), not for the region's
