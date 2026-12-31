@@ -14,7 +14,7 @@ One tonne of CuO takes **815 kg of scrap at 99% copper and 201 kg of oxygen** (*
 copper **ASSUMED** to stay unreacted). Two results shape a model:
 
 - **The filter cake sets the reagent use.** Ammonia and sulfate leave with the liquor held in the moist cake, about
-  3.5 kg of ammonia per tonne of CuO.
+  3.5 kg of ammonia per tonne of CuO at the recipe's ammonia ratio.
 - **The scrap grade sets the product grade.** Scrap at 99% copper can meet a 98.6% oxide specification. Scrap at 97%
   meets it only if more than half of the impurities are removed.
 
@@ -110,6 +110,10 @@ the same scrap to make copper sulfate. The two are parallel users of copper; nei
 **Why ammonium sulfate.** In bench tests it raised the rate 2.7 to 5.5 times over ammonia alone; ammonium carbonate
 gave only 1.5 times [1, Tables 2 and 3]. It also dissolved less lead than the acetate [1, Table 1].
 
+**The ammonia ratio is not settled.** The recipe uses 0.25 mol per mol of copper, but the patent also mentions a
+production embodiment at about 3 [1, col. 5]. The bench rates above were measured at about 2.2 (*calculated* from
+[1, col. 6]). Whether the same gain holds at 0.25 is **OPEN**.
+
 ## Reaction
 
 **Cu + ½ O₂ → CuO** [1, col. 5]
@@ -182,6 +186,8 @@ concentration.
 
 The cake removes 6.5% of the liquor per batch. This also acts as the only purge for soluble impurities such as zinc and
 nickel. **Drier cake saves reagents**: at 10% water, make-up falls to 2.2 kg of ammonia and 1.5 kg of acid.
+**More ammonia raises the loss steeply**: at 3 mol per mol of copper, the cake would carry off about 57 kg of ammonia
+per tonne of CuO instead of 3.5 kg, with all other choices unchanged.
 Washing the cake lowers its ammonia but adds water to the loop [1, col. 5]. Beyond about 170 kg per tonne, the make-up
 water in the table, wash water creates an effluent.
 
@@ -250,15 +256,15 @@ Which US effluent limits apply is **OPEN**: the eCFR site refused automated acce
 3. **Dissolved copper** in the filtrate at 50 °C, and the liquor purge.
 4. **Losses** of ammonia at the vent and scrubber.
 5. **Utilities:** steam, power, cooling and oxygen excess.
-6. **Batch time with ammonium sulfate** at plant scale, for vessel size.
+6. **Ammonia ratio and batch time with ammonium sulfate** at plant scale, for reagent use and vessel size.
 7. **Product limits** for trace metals and moisture.
 8. **Furnace route data**, so that route C can be compared fairly.
 9. **Scrap supply data** in the library.
 
 ## Recommendation
 
-**Keep P3.** If an entry is built, use route A at concept level, with No. 1 scrap, cake moisture and copper loss as
-variables. Do not present it as proven industrial practice until item 1 is closed. If a furnace plant with open data
+**Keep P3.** If an entry is built, use route A at concept level, with No. 1 scrap, and with ammonia ratio, cake
+moisture and copper loss as variables. Do not present it as proven industrial practice until item 1 is closed. If a furnace plant with open data
 turns up first, choose route C instead.
 
 ## Source register
