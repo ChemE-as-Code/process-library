@@ -7,13 +7,14 @@ Discovery brief for [#1328](https://github.com/ChemE-as-Code/process-library/iss
 **Unreviewed.** No process ID is reserved; no folder, registry, coverage, LCI, schema or ADR change
 belongs to this brief. Calculation maturity and review are **not assessed**.
 
-**Selected product: metoprolol succinate extended-release film-coated tablets, 190 mg of metoprolol
-succinate per tablet (the strength labelled as equivalent to 200 mg of metoprolol tartrate), built
-as a multiple-unit pellet system (MUPS)** — drug layered on inert cores, each pellet given a
-water-insoluble ethylcellulose membrane, the pellets compressed into a tablet and film-coated.
-Sources were read on 2026-12-31. Numbers in square brackets point to the
-[source register](#source-register); **ASSUMED** marks a screening choice, **OPEN** a fact we could
-not source, and *calculated* our own arithmetic.
+**Selected product: metoprolol succinate extended-release tablets, 190 mg of metoprolol succinate
+per tablet (the strength labelled as equivalent to 200 mg of metoprolol tartrate), built as a
+multiple-unit pellet system** — a sub-coated inert sugar sphere, a drug layer sprayed on from
+aqueous dispersion, an ethylcellulose rate-controlling film sprayed on from ethanol–acetone–water,
+and the pellets blended with an external powder phase and compressed. Sources were read on
+2026-12-31. Numbers in square brackets point to the [source register](#source-register);
+**ASSUMED** marks a screening choice, **OPEN** a fact we could not source, and *calculated* our own
+arithmetic.
 
 **The boundary starts at purchased drug substance and ends at the released dosage form.** No API
 synthesis is in scope. This brief therefore does not overlap
@@ -27,21 +28,23 @@ handover and share no unit operation.
 
 Three findings matter most:
 
-- **This is a solvent plant, not a powder plant.** On the screening formulation below, 1,000 tablets
-  weigh 0.585 kg but carry about 1.52 kg of charged organic solvent (*calculated*), roughly
-  **2.6 kg of solvent per kg of dosage form**, almost all of it dichloromethane in the drug-layering
-  and membrane-coating steps. Recovery or oxidation of the coater and dryer exhaust — not
-  compression — sets the energy and emission profile.
-- **The release specification sets a very high solvent-removal duty.** The ICH Q3C Option 1 limit
-  for dichloromethane, 600 ppm, allows 0.351 mg per 0.585 g tablet (*calculated* from [3]), against
-  about 1,124 mg charged per tablet: **99.969 % removal** (*calculated*). Even the least demanding
-  reading, Option 2 at one tablet a day, needs 99.47 %.
-- **The quantitative formulation could not be verified and is the first thing to source.** The
-  marketed excipient identities are confirmed from a public label [1], and the architecture and the
-  blend ratio from the originator patent's readable text [2], but every per-batch amount in that
-  patent sits past the point where our page reader truncated, and both routes we tried to a verbatim
-  copy refused our crawler ([2], [6]). The balance below is therefore a **frame with ASSUMED
-  loadings**, not a formulation.
+- **A complete quantitative recipe exists in the open literature.** The working example of a
+  published European application [2, Table 6.1] gives every charge of a 5,750-dose batch, including
+  the three spray solvents, and its layer percentages and per-unit amounts reproduce exactly when
+  recomputed (*calculated*; see [the balance](#screening-balance-per-1000-released-tablets)). The
+  balance below is built on those documented charges, not on assumed loadings.
+- **The solvent mass is about the mass of the product, and it is a Class 3 solvent duty.** Per 1,000
+  released tablets the documented recipe charges **1.284 kg of ethanol and acetone and 0.544 kg of
+  water** against 1.160 kg of tablets (*calculated*). Acetone and ethanol are ICH Q3C Class 3 [3],
+  so the release limit is 5,000 ppm — about 5.8 mg per tablet (*calculated*) — which needs
+  **99.2 % removal of the acetone charged** rather than the near-complete removal a chlorinated
+  route would demand. No dichloromethane appears anywhere in this recipe.
+- **Two process losses are documented, and together they put 6.6 % of the drug into waste.** The
+  same application reports 5 % of pellets rejected as agglomerates at the screen after the
+  rate-controlling coating, for exactly the solvent ratio its working example uses [2, Tables 5.1,
+  6.1], and an assay of 98.3 % of the labelled amount when the drug is layered at the fine particle
+  size [2, Table 4.1]. Applying both gives **203.5 g of drug substance purchased for 190 g in
+  product** (*calculated*). Tablet rejection at compression is **OPEN** and is not in that figure.
 
 ## How the encyclopedia title was read
 
@@ -60,204 +63,278 @@ manufacturing route.
 | Strengths marketed | 23.75, 47.5, 95 and 190 mg of metoprolol succinate, labelled as equivalent to 25, 50, 100 and 200 mg of metoprolol tartrate USP | Label [1] |
 | Functional unit here | 1,000 released tablets of the 190 mg strength | Our choice |
 | Drug substance | Metoprolol succinate USP, molecular weight 652.8, freely soluble in water | Label [1] |
-| Excipients named on the label | Acetyl tributyl citrate, carnauba wax, colloidal silicon dioxide, ethylcellulose, glyceryl dibehenate, hydroxypropyl cellulose, hypromellose, microcrystalline cellulose, polyethylene glycol, sodium stearyl fumarate, titanium dioxide | Label [1] |
-| Quantities of excipients | Not stated on the label | **OPEN** |
-| Release test | The label notes that the approved dissolution specification differs from the USP one; the numeric acceptance criteria are not in the label | **OPEN** |
-| Residual solvent limits | Dichloromethane: Class 2, PDE 6.0 mg/day, Option 1 limit 600 ppm. Ethanol, 2-propanol and acetone: Class 3, 50 mg/day or less (5,000 ppm under Option 1) acceptable without justification, higher amounts possible if realistic for GMP manufacture | ICH Q3C(R8) [3] |
-| Initial US approval of the dosage form | 1992 | Label [1] |
+| Drug substance particle size | d(0.9) not more than 30 µm in the recipe used below; the application shows assay falling from 98.3 % to 90.7 % of the labelled amount when d(0.9) is relaxed from 25 µm to 80 µm | Application [2, Table 4.1 and Ex. 6] |
+| Excipients named on the marketed label | Acetyl tributyl citrate, carnauba wax, colloidal silicon dioxide, ethylcellulose, glyceryl dibehenate, hydroxypropyl cellulose, hypromellose, microcrystalline cellulose, polyethylene glycol, sodium stearyl fumarate, titanium dioxide | Label [1] |
+| Quantities of the marketed excipients | Not stated on the label | **OPEN** |
+| Release test | The label notes that the approved dissolution specification differs from the USP one; the numeric acceptance criteria are not in the label. The application's own in-process target is 20–50 % of the drug dissolved at 8 h (paddle, 50 rpm, 500 mL of 0.05 M phosphate buffer pH 6.8, 37 °C), and its working-example tablets gave 4, 22, 48 and 87 % at 1, 4, 8 and 24 h | Label [1]; application [2, §0049 and Table 6.2] |
+| Blend uniformity criterion cited for the example | Average assay of ten samples 90–110 % of the dose, RSD not more than 5 % | Application [2, Ex. 6] |
+| Residual solvent limits | Acetone, ethanol and 2-propanol: Class 3, 50 mg/day or less (5,000 ppm under Option 1) acceptable without justification, higher amounts possible if realistic for GMP manufacture. For comparison, dichloromethane is Class 2 with a PDE of 6.0 mg/day and an Option 1 limit of 600 ppm | ICH Q3C(R8) [3] |
+| Initial US approval of the dosage form | 1992; the label read here is an approved abbreviated application, ANDA 216916 | Label [1] |
 
-The ICH Option 1 concentration limit is derived as 1000 × PDE (mg/day) ÷ dose (g/day) with an
-assumed 10 g daily product mass; Option 2 instead applies the PDE to the actual maximum daily dose
-and requires evidence that the solvent was reduced to the practical minimum [3]. A Step 2b draft of
-Q3C(R10), in consultation from 11 December 2026 to 11 February 2027, revisits the dichloromethane
-PDE [4], so the 6.0 mg/day figure should be re-checked before it is used for design.
+The ICH Option 1 concentration limit is 1000 × PDE (mg/day) ÷ dose (g/day) with an assumed 10 g
+daily product mass; Option 2 instead applies the PDE to the actual maximum daily dose and requires
+evidence that the solvent was reduced to the practical minimum [3].
+
+**The recipe used for the balance is not the marketed product's.** It comes from a published
+application by a different company [2]. It matches the marketed label on architecture
+(sub-coated inert core, drug layer, ethylcellulose rate-controlling layer), on the strengths and on
+several excipient identities (ethylcellulose, polyethylene glycol, colloidal silicon dioxide), but
+it uses povidone where the label names hydroxypropyl cellulose, dibutyl sebacate where the label
+names acetyl tributyl citrate, a lactose–starch filler where the label names microcrystalline
+cellulose, magnesium stearate where the label names sodium stearyl fumarate, and it has **no outer
+cosmetic film coat**, which the marketed product must have because the label names titanium dioxide
+and carnauba wax. The composition of that outer coat is **OPEN** and is not in the balance.
 
 ## Route screen
 
-Candidate dosage forms for "drug delivery systems", with what each one can be shown to make at
-commercial scale.
+Candidate dosage forms for "drug delivery systems", with the scale evidence we could actually cite.
+Where a cell says **OPEN**, we searched and did not find a figure; the screening reason in the last
+column is our judgement against this library's needs, not a claim about the technology.
 
-| Candidate | Demonstrated scale | Decision |
-| --- | --- | --- |
-| **Coated-pellet (MUPS) extended-release tablet — selected** | Named plant: Granules India Limited, Hyderabad-500 081, India, manufacturing metoprolol succinate ER tablets for Granules Pharmaceuticals Inc., Chantilly, Virginia, under NDC 62207-140 to -143 [1]. The dosage form has been marketed in the US since 1992 [1]. A query of the DailyMed label API on 2026-12-31 returns **221 current label records** for the drug name "metoprolol succinate" [5], i.e. many label holders and repackagers of the same dosage form. Plant capacity in tablets or dosages per year is **OPEN**: the manufacturer's facilities page serves no text to our crawler and its exchange filing timed out ([6]) | **Selected.** Established route, named plant, excipient identities public, architecture and blend ratio in an expired patent [2], solvents that are library products or a known library gap |
-| Matrix extended-release tablet (hydrophilic polymer matrix) | Same plant class and same equipment train as the selected route, minus the pellet-coating line. No separate named plant or output was sourced: **OPEN** | Not selected, but the closest second. It would share the compression and film-coating steps and drop the organic-solvent coating, which is exactly the interesting part here |
-| Osmotic-pump extended-release tablet | **OPEN.** No named plant, capacity or unit output sourced | Not selected. The semipermeable cellulose-acetate coat is also applied from solvent, so it adds little new chemistry over the selected route, and no quantitative open formulation was found |
-| PLGA microsphere depot injectable | **OPEN.** Open sources we reached describe the technology as hard to scale and cite gram-to-kilogram GMP pilot batches rather than plant output; no named plant with a capacity was sourced | Not selected. Aseptic, low-tonnage, and the polymer would be purchased, so the flowsheet reduces to emulsification, solvent extraction and lyophilisation with the hardest data gaps of the set |
-| Transdermal patch | **OPEN.** The market-leading manufacturer names its sites but publishes no annual patch output | Not selected. Web-coating and laminating equipment has no counterpart in the library |
-| Liposomal injectable | **OPEN.** No named plant, capacity or unit output sourced | Not selected. Lipid identities and quantities are proprietary; nothing could be anchored |
+| Candidate | Scale evidence we could cite | Quantitative open formulation found | Decision |
+| --- | --- | --- | --- |
+| **Coated-pellet (MUPS) extended-release tablet — selected** | The dosage form has been marketed in the US since 1992, and the label read here is an approved US abbreviated application (ANDA 216916) whose stated manufacturer is Granules India Limited [1]. A query of the DailyMed label API on 2026-12-31 returned **221 current label records** for the drug name "metoprolol succinate" [5], i.e. many label holders and repackagers of the same dosage form. **No plant output or capacity**: see the note on sites below. **OPEN** | Yes: a full batch with all charges and process solvents [2, Table 6.1], at 5,750 doses — a laboratory or small-pilot fluid-bed batch, not a production batch | **Selected.** Documented charges, documented losses, and two of its three spray solvents are library products |
+| Matrix extended-release tablet (hydrophilic polymer matrix) | **OPEN** | Not searched in detail | Not selected, but the closest second: it would share the blending and compression train and avoid organic spray solvent altogether |
+| Osmotic-pump extended-release tablet | **OPEN** | None found | Not selected. No quantitative open recipe was found during this brief |
+| PLGA microsphere depot injectable | **OPEN.** We searched for a named plant with a capacity or unit output and found none | None found | Not selected. The polymer would be purchased and the aseptic core of the process sits outside what this library models, so little of the flowsheet would be ours |
+| Transdermal patch | **OPEN.** The sites of the largest contract manufacturer are named in public material, but no annual output figure was found | None found | Not selected. Web coating and laminating have no counterpart anywhere in `processes/` |
+| Liposomal injectable | **OPEN** | None found | Not selected. Nothing quantitative could be anchored |
 
-Prescriptions or units sold per year for the selected product were not sourced: the drug-statistics
-database we tried has no record under the names we used [7]. **OPEN.**
+**The manufacturer's address is not a verified production site.** The label names Granules India
+Limited, Hyderabad-500 081, India as manufacturer and Granules Pharmaceuticals Inc., Chantilly,
+Virginia as the party it is manufactured for, and the SPL carries two organisation identifiers
+(DUNS 915000087 for the labeller and 918609236 for a nested establishment, both under the same
+company name) [1]. That is a labelled company and a city-level postal address: **the SPL records no
+business-operation code, no plant address and no site activity**, and we did not verify any
+establishment against FDA establishment data. Which plant makes these tablets, and its output, are
+**OPEN**. The manufacturer's own facilities page serves no text to our crawler and its exchange
+filing timed out [6], so no capacity figure is cited anywhere in this brief.
 
 ## Gate-to-gate boundary
 
-**In:** receipt of drug substance and excipients, drug layering, membrane coating, drying, blending,
-compression, film coating, polishing, in-process and release testing, solvent handling and the
-abatement or recovery of coater and dryer exhaust.
+**In:** receipt of drug substance and excipients, sub-coating of the inert cores, drug layering,
+rate-controlling coating, drying, screening, blending, compression, in-process and release testing,
+solvent handling, and the recovery or abatement of fluid-bed exhaust.
 
 **Out, explicitly:** manufacture of the drug substance (see [#767](767-metoprolol.md)), manufacture
-of any excipient, GMP systems (qualification, cleaning validation, environmental monitoring,
-documentation), primary and secondary packaging, serialisation, distribution, and all clinical,
-bioequivalence and medical content. Nothing in this brief is a statement about a product's quality,
-safety or performance.
+of any excipient or of the sugar spheres, GMP systems (qualification, cleaning validation,
+environmental monitoring, documentation), the outer cosmetic film coat of the marketed product,
+primary and secondary packaging, serialisation, distribution, and all clinical, bioequivalence and
+medical content. Nothing in this brief is a statement about a product's quality, safety or
+performance.
 
 | Stream | Content |
 | --- | --- |
-| Purchased in | Metoprolol succinate USP; inert cores (colloidal silicon dioxide per the label [1]; the patent sprays the drug onto silicon dioxide cores [2]); hydroxypropyl cellulose; ethylcellulose; hypromellose; acetyl tributyl citrate; microcrystalline cellulose; sodium stearyl fumarate; glyceryl dibehenate; polyethylene glycol; titanium dioxide; carnauba wax; dichloromethane; ethanol; isopropanol; purified water |
-| Product out | Released extended-release film-coated tablets |
+| Purchased in | Metoprolol succinate; sugar spheres 250–355 µm; ethylcellulose 7 cps and 100 cps; polyethylene glycol 400; dibutyl sebacate; povidone K-30; a spray-dried lactose–maize-starch filler; colloidal silicon dioxide; crospovidone; magnesium stearate; ethanol 95 %; acetone; purified water [2, Table 6.1] |
+| Product out | Released extended-release tablets |
 | Co-product out | None. A pellet system has no saleable side stream |
-| Solvent streams | Coater and dryer exhaust laden with dichloromethane, ethanol and isopropanol, and the condensate or scrubber liquor from it. Whether the plant recovers and re-uses the solvent or destroys it is **OPEN** and decides most of the inventory |
-| Reject streams | Out-of-size pellets and fines from the fluid bed, out-of-weight or damaged tablets, line clearance and sampling losses, cleaning washings carrying drug substance and polymer |
-| Aqueous waste | Granulation and film-coating condensate, equipment washings |
+| Solvent streams | Fluid-bed exhaust carrying the evaporated ethanol, acetone and water, and the condensate or scrubber liquor from it. Whether a plant recovers and re-uses the solvent or destroys it is **OPEN** and decides most of the purchase figure |
+| Reject streams | Agglomerates screened out after the rate-controlling coating (quantified below), drug that does not deposit during layering (quantified below), fines, out-of-weight tablets and line clearance (**OPEN**), cleaning washings carrying drug substance and polymer |
+| Aqueous waste | Equipment washings; the drug-layer water leaves with the exhaust, not as liquid effluent |
 
 ## Screening balance per 1,000 released tablets
 
-Anchors: 190 mg of metoprolol succinate per tablet [1]; the drug sprayed onto silicon dioxide cores
-and the coated beads mixed with the additives **in equal portions** with a lubricant at 0.1 %, then
-compressed and pan-coated [2]. Everything else below is **ASSUMED**, because the patent's per-batch
-amounts could not be read verbatim ([2], [6]). The arithmetic uses the mass of one tablet and is
-multiplied by 1,000; figures are rounded for display but computed unrounded.
+**Basis.** Working example 6 of [2], a batch charging 1,092.5 g of metoprolol succinate. At the
+190 mg strength [1, 2] that batch is *calculated* to be 1,092.5 ÷ 0.190 = **5,750 doses** exactly.
+Three internal checks confirm the reading of the table: the layer solids sum to 713.00, 1,368.50 and
+592.26 g, i.e. 26.67 %, 51.18 % and 22.15 % of the 2,673.76 g of pellets against the 26.6 %, 51.2 %
+and 22.2 % printed in the source (*calculated*); the final-blend items are 51.1 %, 2.6 %, 5.1 % and
+1.2 % of the 6,671.16 g blend as printed (*calculated*); and dividing the batch by 5,750 reproduces
+the per-unit amounts of the application's other examples exactly — 104 mg of sugar spheres, 16 mg of
+ethylcellulose 7 cps, 3 mg of PEG 400, 1 mg of dibutyl sebacate, 190 mg of drug and 48 mg of
+povidone [2, Tables 3.1 and 4.1].
 
-**ASSUMED** loadings: binder at 5 % of the drug mass; the inert core at 20 % of the uncoated bead;
-the membrane at 12 % of the coated bead, split 76:18:6 ethylcellulose, hypromellose and acetyl
-tributyl citrate; a film coat at 3 % of the tablet core, split 4:1:1 hypromellose, polyethylene
-glycol and titanium dioxide; a wax polish at 0.05 %.
+**Theoretical quantities** are what the 1,000 tablets contain: the batch scaled by
+1,000 ÷ 5,750 = 0.173913. The *calculated* tablet mass is 6,671.16 ÷ 5,750 = **1.1602 g**, of which
+the drug is 16.38 wt%. The application states no tablet mass, so this is our arithmetic on its
+composition.
 
-*Calculated* chain: layered solids = 190 + 0.05 × 190 = **199.5 mg**; uncoated bead =
-199.5 ÷ 0.80 = **249.4 mg**, of which **49.9 mg** is core; coated bead = 249.4 ÷ 0.88 =
-**283.4 mg**, of which **34.0 mg** is membrane; additive granules, in equal portions, **283.4 mg**;
-lubricant = 0.001 × (283.4 + 283.4) = **0.57 mg**; tablet core = **567.3 mg**; film coat =
-0.03 × 567.3 = **17.0 mg**; wax = **0.28 mg**; **tablet = 584.6 mg**, so 1,000 tablets weigh
-**0.585 kg** and the drug is 32.5 wt% of it.
+| Component | Batch [2], g | Theoretical, g per 1,000 tablets |
+| --- | ---: | ---: |
+| Sugar spheres 250–355 µm | 598.00 | 104.0 |
+| Ethylcellulose 7 cps (sub-coat) | 92.00 | 16.0 |
+| Polyethylene glycol 400 (sub-coat) | 17.25 | 3.0 |
+| Dibutyl sebacate (sub-coat) | 5.75 | 1.0 |
+| Metoprolol succinate | 1,092.50 | 190.0 |
+| Povidone K-30 | 276.00 | 48.0 |
+| Ethylcellulose 100 cps (rate-controlling) | 473.80 | 82.4 |
+| Polyethylene glycol 400 (rate-controlling) | 59.23 | 10.3 |
+| Dibutyl sebacate (rate-controlling) | 59.23 | 10.3 |
+| Lactose–maize-starch filler | 3,408.60 | 592.8 |
+| Colloidal silicon dioxide | 170.20 | 29.6 |
+| Crospovidone | 338.10 | 58.8 |
+| Magnesium stearate | 80.50 | 14.0 |
+| **Tablet mass** | **6,671.16** | **1,160.2** |
 
-| Component, per 1,000 tablets | kg | Basis |
-| --- | ---: | --- |
-| Metoprolol succinate | 0.190 | Label [1] |
-| Hydroxypropyl cellulose (layering binder) | 0.010 | ASSUMED 5 % of drug |
-| Colloidal silicon dioxide (cores) | 0.050 | ASSUMED 20 % of uncoated bead |
-| Ethylcellulose | 0.026 | ASSUMED membrane split |
-| Hypromellose (membrane) | 0.006 | ASSUMED membrane split |
-| Acetyl tributyl citrate | 0.002 | ASSUMED membrane split |
-| Additive granules (microcrystalline cellulose, glyceryl dibehenate and the rest) | 0.283 | Equal portions [2]; the internal split is **OPEN** |
-| Sodium stearyl fumarate | 0.001 | 0.1 % lubricant [2]; the patent uses magnesium stearate, the marketed product sodium stearyl fumarate [1] |
-| Film coat (hypromellose, polyethylene glycol, titanium dioxide) | 0.017 | ASSUMED 3 % and 4:1:1 |
-| Carnauba wax | 0.0003 | ASSUMED 0.05 % |
-| **Tablet mass** | **0.585** | *Calculated* sum |
+Process solvents, theoretical (i.e. as charged in the example, per 1,000 doses of it): ethanol 95 %
+60.0 g to the sub-coat and 480.0 g to the rate-controlling coat; acetone 80.0 g and 600.0 g;
+purified water 20.0 g to the sub-coat, 370.0 g to the drug dispersion and 120.0 g to the
+rate-controlling coat — **1.220 kg of organic solvent and 0.510 kg of water** (*calculated*). All of
+it evaporates; none is in the product.
 
-**Solvents charged** (**ASSUMED** 15 wt% solids in a 70:30 dichloromethane–ethanol layering
-suspension, 8 wt% solids in an 85:15 dichloromethane–isopropanol membrane solution, 25 wt% water on
-the additive granules and 12 wt% solids in the aqueous film coat):
+### Theoretical quantities versus purchases
 
-| Stream, per 1,000 tablets | kg | *Calculated* as |
-| --- | ---: | --- |
-| Dichloromethane, drug layering | 0.791 | 0.1995 × (85/15) × 0.70 |
-| Ethanol, drug layering | 0.339 | 0.1995 × (85/15) × 0.30 |
-| Dichloromethane, membrane | 0.332 | 0.0340 × (92/8) × 0.85 |
-| Isopropanol, membrane | 0.059 | 0.0340 × (92/8) × 0.15 |
-| **Organic solvent total** | **1.522** | 2.60 kg per kg of dosage form |
-| Purified water, granulation and film coat | 0.196 | 0.25 × 0.283 + 0.017 × (88/12) |
+Two losses are documented in the same application and both fall on the pellet train:
 
-### Residual solvent, losses and rejects
+- **Agglomerates, 5 %.** Table 5.1 reports the percentage of pellets agglomerating during the
+  rate-controlling coating, screened on about 25 mesh and "rejected from the batch", for seven
+  solvent compositions: 5 % at ethanol 40 / acetone 50 / water 10, rising to 34–73 % for the others
+  [2, Ex. 5]. The working example's rate-controlling solvent is 2,760 : 3,450 : 690 g, i.e. exactly
+  40 : 50 : 10 (*calculated*), so the 5 % figure is the one that belongs with this recipe. Its
+  sub-coat solvent is 37.5 : 50 : 12.5, close to the same entry; **ASSUMED** the same 5 %.
+- **Layering assay, 98.3 %.** Table 4.1 reports an assay of 98.3 % of the labelled amount for drug
+  layered at d(0.9) not more than 25 µm, against 90.7 % at 80 µm [2, Ex. 4]. The working example
+  specifies not more than 30 µm, so **ASSUMED** the 98.3 % applies; the 1.7 % shortfall is treated
+  as drug and binder that never reach the pellets.
 
-- **Residual dichloromethane.** Option 1 allows 600 ppm [3], i.e. 600e-6 × 0.5846 g = **0.351 mg per
-  tablet** (*calculated*), against **1,124 mg charged** per tablet, so **99.969 %** of the charged
-  dichloromethane must leave in the exhaust or be destroyed, and only 0.031 % may stay in the solid.
-  Under Option 2 at an **ASSUMED** maximum of one tablet a day, the PDE of 6.0 mg/day corresponds to
-  about 10,300 ppm (*calculated*) and 99.47 % removal, but Option 2 requires demonstrating the
-  practical minimum [3], and the label's maximum daily dose was not read, so the maximum daily
-  number of tablets is **OPEN**.
-- **Residual ethanol and isopropanol.** Class 3 [3]: 5,000 ppm, i.e. 2.9 mg per tablet each
-  (*calculated*), is acceptable without justification, so they are a drying question rather than a
-  release risk.
-- **Coating losses.** **ASSUMED** 90 % spray efficiency, which raises the membrane solids and the
-  solvent charged by 11.1 % (*calculated*: 1/0.90) and sends the rest to the filter and the walls.
-  No measured coating efficiency, spray rate, inlet temperature or air volume was sourced: **OPEN**,
-  and this is the figure the solvent inventory is most sensitive to.
-- **Reject rate.** **OPEN.** No sourced figure for out-of-size pellets, fines, out-of-weight tablets
-  or line-clearance losses. For screening we would carry an **ASSUMED** 2 % of tablets rejected and
-  2 % of pellets off-specification, giving 1,042 tablets to be started for 1,000 released
-  (*calculated*: 1/0.98²), but nothing supports those two numbers.
-- **Aqueous-dispersion alternative.** The patent notes that the ethylcellulose membrane can also be
-  applied as a latex [2]. That would remove the membrane dichloromethane entirely — 0.332 kg per
-  1,000 tablets, 22 % of the organic charge — at the price of a longer, more delicate drying step.
-  Worth screening as a second variant if a folder is opened.
+Purchases are then the theoretical quantities divided by 0.95 for everything that passes through the
+rate-controlling coating, and additionally by 0.983 for the drug and its binder. Everything added
+after the coating — filler, silica, crospovidone, lubricant — is unchanged, because **tablet
+rejection at compression is OPEN**: no sourced figure exists, and none is invented here. The
+purchase column is therefore a lower bound.
+
+| Stream | Theoretical, g | Purchased, g per 1,000 **released** tablets | Divisor |
+| --- | ---: | ---: | --- |
+| Metoprolol succinate | 190.0 | **203.5** | 0.95 × 0.983 |
+| Povidone K-30 | 48.0 | 51.4 | 0.95 × 0.983 |
+| Sugar spheres | 104.0 | 109.5 | 0.95 |
+| Ethylcellulose 7 cps | 16.0 | 16.8 | 0.95 |
+| Ethylcellulose 100 cps | 82.4 | 86.7 | 0.95 |
+| Polyethylene glycol 400 (both coats) | 13.3 | 14.0 | 0.95 |
+| Dibutyl sebacate (both coats) | 11.3 | 11.9 | 0.95 |
+| Lactose–maize-starch filler | 592.8 | 592.8 | 1 (**OPEN**) |
+| Colloidal silicon dioxide | 29.6 | 29.6 | 1 (**OPEN**) |
+| Crospovidone | 58.8 | 58.8 | 1 (**OPEN**) |
+| Magnesium stearate | 14.0 | 14.0 | 1 (**OPEN**) |
+| Ethanol 95 % | 540.0 | 568.4 | 0.95 |
+| Acetone | 680.0 | 715.8 | 0.95 |
+| Purified water | 510.0 | 543.6 | 0.95, drug-layer water also 0.983 |
+
+*Calculated* consequences per 1,000 released tablets:
+
+- **Drug substance purchased 203.5 g for 190 g in product**, so **13.5 g (6.6 %) leaves as waste** —
+  *calculated* as 10.2 g carried out on rejected agglomerates and 3.3 g that never deposited
+  (190 ÷ 0.983 = 193.3 g before the agglomerate loss, 193.3 ÷ 0.95 = 203.5 g charged).
+- **Pellet solids charged 493.8 g against 465.0 g in product**, so **28.8 g of coated pellets are
+  rejected or lost**, a stream that carries drug, polymer and plasticiser and would need its own
+  disposal or recovery route.
+- **Organic solvent purchased 1.284 kg** (0.568 kg ethanol, 0.716 kg acetone), i.e. **1.11 kg per kg
+  of tablets**, plus 0.544 kg of water.
+
+### Residual solvent and the removal duty
+
+The tablet is 1.1602 g (*calculated*), so the Class 3 Option 1 ceiling of 5,000 ppm is **5.80 mg per
+tablet** for each solvent (*calculated* from [3]).
+
+| Solvent | Charged, mg per tablet | Removal to reach 5,000 ppm | Removal to reach 50 mg/day at one tablet a day |
+| --- | ---: | ---: | ---: |
+| Acetone | 716 | **99.19 %** | 93.0 % |
+| Ethanol | 568 | **98.98 %** | 91.2 % |
+
+Both are Class 3, where the guideline accepts 50 mg/day or less without justification and allows
+higher amounts if they are realistic for GMP manufacture [3]. The duty is therefore demanding but
+ordinary for a fluid-bed dryer, and far below what a Class 2 chlorinated solvent would require
+(600 ppm, i.e. 0.70 mg per tablet of this mass, *calculated*) — one concrete reason to prefer this
+recipe over the originator's methylene-chloride route. The maximum daily number of tablets was not
+read from the label, so the Option 2 column rests on an **ASSUMED** one tablet a day; the filed
+residual-solvent acceptance criteria are **OPEN**.
+
+### What cannot be concluded about energy
+
+The example's own process data are an inlet air temperature of about 45–50 °C for both coating steps
+and 55–65 °C for the drug layer, with an air flow of 30–60 m³/h in a named bench-scale fluid-bed
+coater, for a batch of 6.67 kg of blend [2, Ex. 6]. **That is a laboratory or small-pilot machine**,
+so those figures size nothing. What the balance does establish is the evaporation load: about
+**1.83 kg of liquid removed per 1.16 kg of tablets** (*calculated*), spread over three spraying
+steps. Whether drying and solvent abatement dominate the energy of a commercial line, and what the
+specific energy is, are **OPEN** — no commercial batch size, air rate or recovery scheme was
+sourced, and none is estimated here.
 
 ## Fit with the library
 
 | Input | Library status |
 | --- | --- |
 | Metoprolol succinate | Drug-substance sourcing brief exists, [#767](767-metoprolol.md). No process folder |
-| Isopropanol | `isopropanol-1` (direct hydration of propylene) |
+| Acetone | `acetone-1` (cumene route) and `acetone-ipa-1` (isopropanol dehydrogenation) |
 | Ethanol | `ethanol-1`, `bioethanol-1`, `bioethanol-sugarcane-1`, `cellulosic-ethanol-1` |
-| Titanium dioxide | `titanium-dioxide-1` |
-| Dichloromethane | Known library **gap**: `polycarbonate-1` already buys its dichloromethane from outside the library. This brief would be a second consumer of the same gap |
-| Microcrystalline cellulose, hypromellose, hydroxypropyl cellulose, ethylcellulose | Not covered as products. There is a discovery brief for [ethylcellulose](723-ethylcellulose.md) and one for [ethyl hydroxyethylcellulose](724-ethyl-hydroxyethylcellulose.md); cellulose ethers at this purity are otherwise a gap |
-| Colloidal silicon dioxide | Gap. `quartz-sand-1` is washed sand, a different material |
-| Acetyl tributyl citrate, glyceryl dibehenate, sodium stearyl fumarate, polyethylene glycol, carnauba wax | Gaps |
+| Isopropanol (an alternative spray solvent tested in [2, Ex. 5]) | `isopropanol-1` |
+| Dibutyl sebacate | The ester is not covered; both its building blocks are: `sebacic-acid-1` and the butanols of `oxo-butanols-1` |
+| Ethylcellulose | Not a product. Discovery briefs exist for [ethylcellulose](723-ethylcellulose.md) and [ethyl hydroxyethylcellulose](724-ethyl-hydroxyethylcellulose.md) |
+| Polyethylene glycol 400, povidone, crospovidone, colloidal silicon dioxide, magnesium stearate, sugar spheres, lactose–starch filler | Gaps. `quartz-sand-1` is washed sand, a different material from colloidal silica |
 
-That is the reason for choosing this dosage form over the microsphere, patch and liposome
-candidates: its two bulk solvents are a library product and a gap the library already carries, and
-its drug substance is the one API in the library with a sourcing brief.
+Compared with the originator's bead patent, which sprays from methylene chloride and ethanol [4],
+this recipe replaces the chlorinated solvent with two solvents the library already makes. That, and
+the fact that its charges are documented, is why it was chosen as the basis.
 
 ## Open points, in the order they block a folder
 
-1. **The formulation.** Per-batch or per-tablet amounts for the layering suspension, the membrane
-   and the tablet blend. Every loading in the balance above is ASSUMED. A verbatim copy of the
-   originator patent's examples, or any other open formulation with quantities, settles it.
-2. **Coating efficiency and the solvent loop.** Measured spray efficiency, and whether the exhaust
-   is condensed and the solvent re-used or sent to thermal oxidation. This decides both the purchase
-   figure and the emission figure, and no sourced value exists.
-3. **Plant scale.** Tablets or dosages per year for a named finished-dosage plant, and a batch size
-   for a pellet line. Needed before any capacity or utility figure can be written.
-4. **Release and in-process specification.** The approved dissolution criteria, the residual-solvent
-   acceptance criteria actually filed, and the pellet size distribution.
-5. **Reject and recovery rates** for pellets, tablets and cleaning losses.
+1. **Commercial scale.** A production batch size for a pellet line, and tablets or dosages per year
+   for an identified plant. The only documented batch is 5,750 doses in a bench-scale coater, so
+   every equipment and utility figure would be an extrapolation today.
+2. **The solvent loop.** Whether the fluid-bed exhaust is condensed and the ethanol–acetone mixture
+   re-used, or oxidised. This decides both the purchase figure (1.284 kg per 1,000 tablets) and the
+   emission figure, and no sourced value exists.
+3. **Tablet-stage losses.** Rejection at compression, fines, sampling and line clearance. The
+   purchase column above is a lower bound until these are known.
+4. **Release and in-process specification.** The approved dissolution criteria, the filed
+   residual-solvent limits, and the pellet size distribution and friability.
+5. **The marketed formulation.** Quantities for the marketed product, including the outer film
+   coat, if the entry is ever to represent a specific product rather than a published example.
 
 ## Recommendation
 
-**Keep P3, and do not open a process folder yet.** The product class is unambiguously commercial and
-the boundary is clean, but the one thing a Tier-0 entry needs — quantities — is entirely
-unverified here, and inventing them would put ASSUMED numbers in front of a real medicine. Source
-item 1 and item 2 above first. If they come in, this is a worthwhile entry: a batch dosage-form
-train whose dominant flow is a solvent, with a release specification that fixes the removal duty to
-four decimal places, which is a different shape of problem from every continuous flowsheet in the
-library. If they do not, the matrix extended-release tablet is the fallback candidate, because an
-aqueous route needs fewer unsourced numbers.
+**Keep P3, and open no process folder yet.** The product class is unambiguously commercial, the
+boundary is clean, and — unlike at the first draft of this brief — the formulation is now
+documented end to end, with two quantified process losses. What is still missing is the scale:
+every charge here comes from a bench-scale batch of 5,750 doses, and a Tier-0 entry would have to
+invent a production batch size, an air rate and a solvent-recovery scheme to get from here to a
+flowsheet. Source items 1 and 2 before opening a folder. If they arrive, this is a worthwhile
+entry: a batch dosage-form train whose dominant flow is a solvent that is removed three times and
+whose release specification fixes how completely, which is a different shape of problem from every
+continuous flowsheet in the library.
 
 ## Source register
 
 1. [DailyMed SPL, metoprolol succinate extended-release tablets, Granules India Limited](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aec38606-2009-4933-b9d7-5031be85e898)
-   (set id `aec38606-2009-4933-b9d7-5031be85e898`, SPL effective 2026-10-07, label revision 03/2023;
-   read through the public DailyMed v2 API on 2026-12-31). Used for: strengths and their tartrate
-   equivalents, the pellet architecture, the inactive-ingredient identities, the manufacturer and
-   site, the NDC codes and the 1992 initial US approval. Public label; facts only, no text
-   reproduced.
-2. [US 4,957,745 A, "Pharmaceutical preparation"](https://patents.google.com/patent/US4957745A/en)
-   (priority 1985-10-11, granted 1990-09-18). Used for: the bead architecture (metoprolol salt
-   sprayed onto silicon dioxide cores, ethylcellulose or ethylcellulose–hypromellose membrane), the
-   0.4–0.63 mm coated-bead fraction, the equal-portions blend with 0.1 % lubricant, pan film
-   coating, the fluidised bed, the latex alternative and the 190 mg preparation of its example 4.
-   **The examples' amounts were not used**: they fall past the truncation point of the page reader,
-   and we could not obtain a verbatim copy (see [6]). Expired public patent; facts only.
+   (set id `aec38606-2009-4933-b9d7-5031be85e898`, SPL effective 2026-10-07, label revision 03/2023,
+   ANDA 216916, NDC 62207-140 to -143; read through the public DailyMed v2 API on 2026-12-31). Used
+   for: strengths and their tartrate equivalents, the pellet architecture, the inactive-ingredient
+   identities, the labelled manufacturer and its address, the organisation identifiers, the
+   dissolution-specification note and the 1992 initial US approval. Public label; facts only, no
+   text reproduced.
+2. [EP 1 842 534 A1, "Metoprolol succinate extended release tablets and methods for their
+   preparation"](https://data.epo.org/publication-server/rest/v1.2/patents/EP1842534NWA1/document.pdf)
+   (Teva Pharmaceutical Industries Ltd., application 06252598.5, filed 18 May 2006, priority
+   24 February 2006, published 10 October 2007, Bulletin 2007/41). Read
+   by us as the PDF served by the EPO publication server on 2026-12-31 and extracted locally, so
+   every number taken from it is from the document itself. Used for: the working example's charges
+   and process solvents (Table 6.1), the manufacturing sequence and its air temperatures and flows,
+   the agglomeration rejection percentages by solvent composition (Table 5.1), the assay against
+   drug particle size (Table 4.1), the per-unit formulations (Tables 1.1 and 3.1), the dissolution
+   target and profile, and the strengths. Published patent application; facts and numbers only, no
+   text reproduced.
 3. ICH Q3C(R8), *Impurities: guideline for residual solvents*, Step 4 text, read from the public PDF
-   at `database.ich.org` on 2026-12-31. Used for: the Class 2 entry for dichloromethane
-   (PDE 6.0 mg/day, 600 ppm), the Class 3 position on ethanol, 2-propanol and acetone (§4.3), and
-   the Option 1 and Option 2 method (§3.3). Public guideline; numbers and section references only.
-4. [EMA scientific-guideline page for ICH Q3C(R8)](https://www.ema.europa.eu/en/ich-q3c-r8-residual-solvents-scientific-guideline).
-   Used for: the adopted status and 20 November 2021 effective date of R8, and the existence of the
-   Q3C(R10) Step 2b draft in consultation from 11 December 2026 to 11 February 2027 that revisits
-   the dichloromethane PDE. Public page; facts only.
+   at `database.ich.org` on 2026-12-31. Used for: the Class 3 position on acetone, ethanol and
+   2-propanol (§4.3), the Class 2 entry for dichloromethane (PDE 6.0 mg/day, 600 ppm) used only for
+   comparison, and the Option 1 and Option 2 method (§3.3). Public guideline; numbers and section
+   references only. [The EMA page for the same guideline](https://www.ema.europa.eu/en/ich-q3c-r8-residual-solvents-scientific-guideline)
+   gives its adopted status and 20 November 2021 effective date, and records a Q3C(R10) Step 2b
+   draft in consultation from 11 December 2026 to 11 February 2027 that revisits the dichloromethane
+   PDE.
+4. [US 4,957,745 A, "Pharmaceutical preparation"](https://patents.google.com/patent/US4957745A/en)
+   (priority 1985-10-11, granted 1990-09-18). Used only for the statement that the originator bead
+   route sprays from methylene chloride and ethanol and that the ethylcellulose membrane can also be
+   applied as a latex. **None of its example amounts is used**: they fall past the truncation point
+   of the page reader we could use, and no verbatim copy was obtainable (see [6]). Expired public
+   patent; facts only.
 5. DailyMed v2 label API, `spls.json?drug_name=metoprolol%20succinate`, queried 2026-12-31: 221
    records, database published 2026-12-30. Our own count of a public API response.
 6. **OPEN — what we could not reach.** `patents.google.com` answered our crawler with HTTP 503 and
-   `uspto.report` with HTTP 403, so no verbatim copy of [2]'s examples was obtained; the ICH and EMA
-   PDFs of [3] carry no extractable text layer for the page reader, which is why that document was
-   read locally instead; `granulesindia.com` serves its facilities page as script only, with no
-   capacity text in the response; the manufacturer's exchange filing on `nsearchives.nseindia.com`
-   timed out twice; `freepatentsonline.com` answered HTTP 403; and the drug-statistics database at
-   `clincalc.com` has no record under the product names we tried [7]. Each refusal is recorded here
-   and was not retried behind another identity.
-7. ClinCalc DrugStats (`clincalc.com/DrugStats`), queried 2026-12-31: no record returned for the
-   names used, so no prescription or unit figure is cited.
-8. [Kirk-Othmer, *Drug Delivery Systems*](https://doi.org/10.1002/0471238961). Title pointer from
+   `uspto.report` with HTTP 403, so no verbatim copy of [4]'s examples was obtained;
+   `freepatentsonline.com` answered HTTP 403; `granulesindia.com` serves its facilities page as
+   script only, with no capacity text in the response; the manufacturer's exchange filing on
+   `nsearchives.nseindia.com` timed out twice; and the drug-statistics database at `clincalc.com`
+   returned no record under the product names we tried, so no prescription or unit figure is cited.
+   Each refusal is recorded here and was not retried behind another identity.
+7. [Kirk-Othmer, *Drug Delivery Systems*](https://doi.org/10.1002/0471238961). Title pointer from
    the issue only. **Unread**; no content or value from it enters this brief.
