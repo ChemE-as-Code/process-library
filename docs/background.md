@@ -447,7 +447,7 @@ mapping check the same way).
 | completeness check in CI | #1789 | open: report only, strict to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
-| input-output backstop | #1812 | open: the machinery and the licence decision are in (ADR 0062, USEEIO only); no estimate, sector crosswalk or price data yet |
+| input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
 ## References
 

@@ -1,8 +1,10 @@
-# Benchmarks of power generation: for now the natural-gas combined cycle (power-generation-1,
-# #469). Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from
+# Benchmarks of power generation: the natural-gas combined cycle (power-generation-1, #469) and
+# the supercritical pulverised-coal plant (power-generation-coal-1, #1819). Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from
 # the cited source, in our own form.
 #
-# How independent they are: the reference is NETL's comparison of currently offered F- and
+# How independent they are. Coal: the EU's BAT conclusions and the US fleet statistics of the EIA,
+# neither of them related to the NETL Case B12A model that dataset reproduces. Combined cycle: the
+# reference is NETL's comparison of currently offered F- and
 # H-class machines (Exhibit 5-2, compiled from one manufacturer's published ratings: GE's 7F and
 # 7HA fact sheets and a trade article on GE's H class, NETL references [131] to [133]), a
 # different figure from the Case B31A model the dataset reproduces, but in the same report. It
@@ -37,6 +39,42 @@ kpis:
       NETL Revision 4a, whose Case B31A (342 kg/MWh net, Exhibit 5-11) is the dataset's basis and
       so not independent. The IEA, IPCC AR6 WGIII Annex III and the EU LCP BREF were not read in
       this run.
+  pc-coal-energy:
+    title: Coal per kWh of net electricity on the lower heating value, pulverised coal
+    unit: MJ/kWh
+    references:
+      - id: eu-bat-lcp-2017-coal-new
+        range: [7.826, 8.0]
+        basis: unallocated
+        note: "BAT-associated net electrical efficiency of new coal-fired units of 1,000 MWth and more, 45 to 46 % on LHV: 3.6 / 0.46 to 3.6 / 0.45 MJ/kWh. A footnote allows that the lower end be missed by up to four percentage points for the type of cooling or the location."
+        conditions: &batcond {technology: "coal-fired units of 1,000 MWth and more, yearly average BAT-AEEL", region: EU, year: 2017}
+        source: &bat
+          citation: "European Commission (2017) Implementing Decision (EU) 2017/1442 establishing best available techniques (BAT) conclusions for large combustion plants"
+          url: https://www.legislation.gov.uk/eudn/2017/1442
+          locator: "Annex, section 2.1.2, Table 2 (net electrical efficiency, coal-fired, 1,000 MWth and more) with its footnotes"
+          kind: bref
+          accessed: "2026-12-31"
+      - id: eu-bat-lcp-2017-coal-existing
+        range: [8.182, 10.746]
+        basis: unallocated
+        note: "The same table for existing units: 33.5 to 44 % on LHV, 3.6 / 0.44 to 3.6 / 0.335 MJ/kWh."
+        conditions: *batcond
+        source: *bat
+  pc-co2-direct:
+    title: Direct CO2 at the stack per kWh of net electricity, coal
+    unit: kg/kWh
+    references:
+      - id: eia-2023-us-coal-fleet
+        range: [1.048, 1.048]
+        basis: unallocated
+        note: "All US utility-scale coal power in 2023: 2.31 lb of CO2 per kWh of net generation (709 million tonnes over 675,115 GWh gives 1.050). One fleet average, not a range; it covers every unit, coal rank and load of the year."
+        conditions: {technology: "US coal-fired fleet average", region: US, year: 2023}
+        source:
+          citation: "U.S. Energy Information Administration (2024) How much carbon dioxide is produced per kilowatthour of U.S. electricity generation?"
+          url: https://www.eia.gov/tools/faqs/faq.php?id=74&t=11
+          locator: "Table of 2023 net generation, CO2 emissions and pounds per kWh, row coal"
+          kind: government
+          accessed: "2026-12-31"
 
 datasets:
   - process: power-generation-1
@@ -51,3 +89,23 @@ datasets:
       ngcc-co2-direct:
         expression: emission:CO2 / product:ELEC
         per: product:ELEC
+  - process: power-generation-coal-1
+    dataset: supercritical-pulverised-coal-power-plant-without-co2-capture-650-mw-net
+    conditions: {technology: "supercritical pulverised coal, 24.1 MPa/593 degC/593 degC, wet cooling tower, no CO2 capture, NETL Case B12A operating point", region: "generic, ISO conditions"}
+    constants:
+      coal-lhv:
+        value: 26.151
+        unit: MJ/kg
+        provenance: sourced
+        source: "LHV of the Illinois No. 6 coal as received, 26,151 kJ/kg: NETL Revision 4a (DOE/NETL-2023/4320), Exhibit 2-4, p. 36"
+    kpis:
+      pc-coal-energy:
+        expression: feed:COAL * const:coal-lhv / product:ELEC
+        per: product:ELEC
+        reference: eu-bat-lcp-2017-coal-new
+        out_of_range_reason: "D-001 and D-009 in processes/power-generation-coal-1/DESIGN.md: a 593 degC supercritical cycle on a wet cooling tower with a 50.8 mm Hg condenser reaches 41.70 % on LHV (8.63 MJ/kWh), 3.3 points below the range for new EU units and within the four points its footnote allows for cooling and location; it lies inside the range for existing units (33.5 to 44 %)"
+      pc-co2-direct:
+        expression: (emission:CO2 + emission:CO2L) / product:ELEC
+        per: product:ELEC
+        reference: eia-2023-us-coal-fleet
+        out_of_range_reason: "D-001 in processes/power-generation-coal-1/DESIGN.md: a new supercritical unit on bituminous coal at full load (0.779 kg/kWh, 41.70 % LHV) against the 2023 average of the whole US coal fleet, which covers units of every age, coal rank and load; that these explain the difference is this library's reading (ASSUMED), not a statement of the EIA"

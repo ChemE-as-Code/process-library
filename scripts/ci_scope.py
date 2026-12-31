@@ -106,6 +106,7 @@ TOOLING_SCRIPTS = (
     "open_crops",
     "open_electricity",
     "open_gas",
+    "open_input_output",
     "open_steam",
     "publication",
     "reactions",

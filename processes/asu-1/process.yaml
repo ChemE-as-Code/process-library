@@ -30,21 +30,26 @@ facets:
 # specification (D-099), so the S1 air feed is given with a source and cheme maturity reaches
 # balanced, which supports screening. basic-engineering needs the engineering level, which
 # needs predictive: coverage (C1102), the TSA model basis (V2101), the plant energy closure and
-# the property regime all block it (D-117; cheme 1.2.1, checks/maturity.json: the energy closure is
-# unsupported; the property regime fails, as the feed and streams lie outside the package's
-# benchmarked claim and simulation.yaml sets the Ar/O2 kij).
+# the property regime all block it (D-117, D-124; cheme 1.17.0 at core c84e4d2, checks/maturity.json:
+# the energy closure is unsupported; the property regime fails, as the feed and streams lie outside
+# the package's benchmarked claim and simulation.yaml sets the Ar/O2 kij).
 maturity: screening
 validation:
   status: unreviewed
   notes: >-
     The deliverables of basic engineering exist (P&IDs, lists, datasheets, layout, estimate, LCA,
-    HAZOP draft) and the engineering gates of stage basic pass (ChemE-as-Code checks). The
-    calculation evidence reaches balanced, which supports screening (cheme maturity,
+    HAZOP draft), but not every gate of stage basic passes with the current core: the 3D layout
+    has unaccepted headroom, ladder and escape findings, and the layout review is older than the
+    files it covers (audit of 2026-12-31 in reviews/, D-124). The HAZOP is an agent's draft that no
+    team has accepted. The calculation evidence reaches balanced, which supports screening (cheme maturity,
     checks/maturity.json): the air feed is the owner's design specification (D-099), the
     balances close, and the whole plant but the evaporative cooler is simulated in DWSIM.
     Predictive is not reached: the evaporative cooler is not simulated, the TSA is a specified
     component split, the plant energy closure is unsupported (D-097), and the property regime
-    fails in cheme 1.2.1 (feed and streams outside the property package's benchmarked claim, D-117).
+    fails (feed and streams outside the property package's benchmarked claim, D-117, D-124). An Aspen
+    Plus cross-check of the same model (D-119 to D-123) does not lift these limits.
+    Unresolved: the committed capacity is 600 kg/h each of LOX and LIN, but the flowsheet and the
+    simulation make 470 kg/h each; the client has to confirm the rate (D-017, D-124).
     Design reviews are recorded in reviews/; no independent engineering review has been made.
 chemistry:
   inputs:
@@ -89,7 +94,9 @@ references:
   - {title: "Air Liquide Engineering & Construction (2017) Standard Plants: fully-packaged modular solutions, brochure, p. 8 (Yango specific energy, benchmark; manufacturer literature)", url: "https://engineering-technologies.airliquide.com/sites/engineering/files/2022-09/air-liquide-e-c-standard-plants-september-2017.pdf"}
 lca:
   source: auto
-  notes: Screening-level cradle-to-gate carbon footprint; the characterisation factors are placeholders.
+  notes: >-
+    Screening-level cradle-to-gate carbon footprint; open background factors (UK DESNZ 2026) stand in as
+    proxies for an undecided site, and 18 exchanges have no factor (D-092).
 maintainers:
   - {name: Artur Schweidtmann}
 repository:
