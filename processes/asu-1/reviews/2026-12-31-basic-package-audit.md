@@ -279,7 +279,8 @@ work on failing basic gates, it needs no input from the client, a vendor or the 
 - `README.md`: a sentence on LCA records still to be regenerated is replaced; pointer to this record.
 - `DESIGN.md` D-124, one line in `PROGRESS.md`.
 - `checks/maturity.json` rewritten with cheme 1.17.0: same level, same unmet requirements.
-- BFD, PFD, layout model, take-off and bulk estimate rebuilt: only hashes differ.
+- BFD, PFD, layout model, take-off, bulk estimate and the LCA records rebuilt: only hashes differ. The
+  LCA records went out of date with the `process.yaml` text, which they fingerprint.
 - No design value, benchmark range or `accept` entry was changed or added.
 
 ## Not checked

@@ -6090,8 +6090,8 @@ Decision:
   core `layout-3d`, `layout-rules` and `layout-review` fail, and `issues-basic` cannot be
   evaluated without GitHub access. The findings are left open, not accepted: headroom, ladder and
   escape findings need a layout decision.
-- (3) **Generated files.** BFD, PFD, the layout model, the take-off and the bulk estimate are
-  rebuilt with the pinned core. Only generator and model hashes change, no quantity.
+- (3) **Generated files.** BFD, PFD, the layout model, the take-off, the bulk estimate and the LCA
+  records are rebuilt with the pinned core. Only hashes change, no quantity.
 - (4) **LOX and LIN.** `process.yaml` now gives 470 kg/h each, the design case of D-017.
   `process/design-basis.yaml` keeps 600 kg/h: D-017 waits for the client, so the design basis is
   not changed here.
