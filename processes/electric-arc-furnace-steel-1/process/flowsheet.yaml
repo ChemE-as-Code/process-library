@@ -1,0 +1,701 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Crude steel from scrap in an electric arc furnace, with ladle treatment, continuous casting, the
+# off-gas system and the slag yard (DESIGN.md D-001 to D-003). Where the values come from:
+# - the scrap, carbon and alloys are ASSUMED compositions (D-004, D-008); their flows are solved by
+#   core's design specifications (`specs:`) for sourced or ASSUMED rates per t of liquid steel
+#   (SRC-1 the Iron and Steel BREF, EUR 25521 EN; SRC-2 Kirschen, Hay and Echterhof 2021);
+# - the oxygen, the scrap, the slags, the dust and the CO2 are results of the balance;
+# - the electricity comes from scripts/balance.py (D-006, D-010): core has no model for melts (L-1).
+# Batch operation (heats of about an hour) is averaged over the year (D-003).
+schema: cheme/process/v1
+kind: flowsheet
+title: Crude steel from scrap by the electric arc furnace, ladle furnace and continuous caster, 125 t/h of cast steel
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 125 t/h of cast crude steel, 8000 h/a (1.0 Mt/a), one arc furnace, year averages (D-002, D-003)"
+    default: true
+    capacity: 125 t/h crude steel
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+tears:
+  - {stream: S22, initial: {flow: 3200, basis: mass_fraction, composition: {FE: 0.9895, C: 0.0012, SI: 0.0018, MN: 0.0075}}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 135000}
+    target: {stream: S21, quantity: flow, value: 125000, unit: kg/h}
+    provenance: assumed
+    source: "D-002: 125 t/h of cast crude steel (ASSUMED basis); the scrap sets the shop's rate"
+  - id: lime
+    vary: {stream: S2, initial: 4490}
+    target: {stream: S2, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.035}
+    provenance: given
+    source: "D-004: 35 kg/t of liquid steel, the top of 23 to 35 kg/t of slag formers for scrap heats (SRC-2 Table 2), our choice; with the ladle lime 45 kg/t, inside 25 to 140 kg/t (SRC-1 Table 8.1)"
+  - id: coal
+    vary: {stream: S3, initial: 1540}
+    target: {stream: S3, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.012}
+    provenance: assumed
+    source: "D-004: 12 kg/t of liquid steel (our choice), inside 3 to 28 kg/t (SRC-1 Table 8.1) and above the 2 to 9 kg/t of SRC-2 Table 2"
+  - id: electrode
+    vary: {stream: S4, initial: 321}
+    target: {stream: S4, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.0025}
+    provenance: assumed
+    source: "D-004: 2.5 kg/t of liquid steel (our choice), in the lower part of 2 to 6 kg/t (SRC-1 Table 8.1), as for a carbon steel furnace"
+  - id: lining
+    vary: {stream: S5, initial: 641}
+    target: {stream: S5, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.005}
+    provenance: assumed
+    source: "D-004: 5 kg/t of liquid steel dissolved in the slag (ASSUMED), low in 4 to 60 kg/t of lining use (SRC-1 Table 8.1)"
+  - id: burner-gas
+    vary: {stream: S6, initial: 689}
+    target: {stream: S6, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.0053685}
+    provenance: given
+    source: "D-004: 7.5 m3/t, the midpoint of 5 to 10 m3/t for scrap heats (SRC-2 Table 2), read as Nm3 of methane at 0.7158 kg/Nm3"
+  - id: oxygen
+    vary: {stream: S7, initial: 6000}
+    target: {stream: S10, component: C, quantity: fraction, basis: mass, value: 0.001}
+    provenance: assumed
+    source: "D-005: raw steel tapped with 0.10 wt% carbon (ASSUMED); the oxygen is what the oxidation reactions need, a result to compare with SRC-1 and SRC-2"
+  - id: alloys
+    vary: {stream: S13, initial: 1540}
+    target: {stream: S13, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.012}
+    provenance: assumed
+    source: "D-008: 12 kg/t of liquid steel (our choice), at the low end of 11 to 40 kg/t for carbon steel (SRC-1 Table 8.1): a reinforcing or merchant bar grade"
+  - id: ladle-lime
+    vary: {stream: S14, initial: 1282}
+    target: {stream: S14, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.01}
+    provenance: assumed
+    source: "D-008: 10 kg/t of liquid steel (ASSUMED), for a ladle slag of about 12 kg/t, low in 10 to 80 kg/t (SRC-1 Table 8.1)"
+  - id: ladle-lining
+    vary: {stream: S15, initial: 256}
+    target: {stream: S15, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.002}
+    provenance: assumed
+    source: "D-008: 2 kg/t of liquid steel (ASSUMED)"
+  - id: argon
+    vary: {stream: S16, initial: 200}
+    target: {stream: S16, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.001561}
+    provenance: given
+    source: "D-008: 0.875 m3/t, the midpoint of 0.3 to 1.45 m3/t (SRC-1 Table 8.1, our choice), read as Nm3 at 1.784 kg/Nm3"
+  - id: canopy-air
+    vary: {stream: S23, initial: 1475000}
+    target: {stream: S23, quantity: ratio, basis: mass, per: {stream: S18}, value: 11.5}
+    provenance: assumed
+    source: "D-007: set so that the stack carries about 9000 Nm3/t of liquid steel, the midpoint of 8000 to 10 000 (SRC-1 Table 8.1)"
+  - id: ladle-gas
+    vary: {stream: S27, initial: 256}
+    target: {stream: S27, quantity: ratio, basis: mass, per: {stream: S18}, value: 0.002}
+    provenance: assumed
+    source: "D-008: 100 MJ/t of liquid steel for ladle and tundish preheating (ASSUMED) at the LHV of methane, 50.01 MJ/kg"
+  - id: ladle-air
+    vary: {stream: S28, initial: 5200}
+    target: {stream: S29, component: O2, quantity: fraction, basis: mole, value: 0.03}
+    provenance: assumed
+    source: "D-008: 3 vol% O2 in the preheaters' flue gas (ASSUMED)"
+
+feeds:
+  - {id: SCRAP, title: "Steel scrap", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LIME, title: "Quicklime to the arc furnace", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COAL, title: "Charge and injection carbon (anthracite, coke fines)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ELD, title: "Graphite electrodes", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: REF, title: "Magnesia lining and gunning mix, arc furnace", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NGB, title: "Natural gas to the oxy-fuel burners", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: OXY, title: "Oxygen (air separation)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALLOY, title: "Ferroalloys", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LIML, title: "Quicklime to the ladle", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: REFL, title: "Magnesia lining, ladle", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ARG, title: "Argon for ladle stirring", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRC, title: "Air to the off-gas system", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NGL, title: "Natural gas to the ladle and tundish preheaters", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: LAIR, title: "Combustion air of the preheaters", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electricity from the high-voltage grid
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: eaf, direction: out, kind: energy}
+      - {id: lf, direction: out, kind: energy}
+      - {id: fan, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+products:
+  - {id: STEEL, title: "Crude steel, cast billets (product)", category: product, ports: [{id: in, direction: in}]}
+  - {id: SLAGU, title: "Slag used or sold as aggregate", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: SLAGL, title: "Slag landfilled or stored", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: DUST, title: "Filter dust to zinc recovery", category: solid_waste, ports: [{id: in, direction: in}]}
+  - {id: STK, title: "Cleaned off-gas of the shop to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STKL, title: "Preheater flue gas", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: EAF
+    title: Electric arc furnace (scrap melting and refining)
+    class: ReactingChemicals
+    ports:
+      - {id: scrap, direction: in}
+      - {id: crop, direction: in}
+      - {id: lime, direction: in}
+      - {id: coal, direction: in}
+      - {id: eld, direction: in}
+      - {id: ref, direction: in}
+      - {id: ng, direction: in}
+      - {id: oxy, direction: in}
+      - {id: steel, direction: out}
+      - {id: slag, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: LF
+    title: Ladle furnace (alloying, refining, argon stirring)
+    class: ReactingChemicals
+    ports:
+      - {id: steel, direction: in}
+      - {id: alloy, direction: in}
+      - {id: lime, direction: in}
+      - {id: ref, direction: in}
+      - {id: ar, direction: in}
+      - {id: steelo, direction: out}
+      - {id: slag, direction: out}
+      - {id: gas, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: CCM
+    title: Continuous caster
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: cast, direction: out}
+      - {id: crop, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: OG
+    title: Off-gas system (combustion gap, cooling, bag filter)
+    class: ReactingChemicals
+    ports:
+      - {id: gas, direction: in}
+      - {id: lfg, direction: in}
+      - {id: air, direction: in}
+      - {id: dust, direction: out}
+      - {id: stack, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: LPH
+    title: Ladle and tundish preheaters
+    class: ReactingChemicals
+    ports:
+      - {id: ng, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: out}
+  - id: SY
+    title: Slag yard (cooling, crushing, metal recovery)
+    class: Mixing
+    ports:
+      - {id: eaf, direction: in}
+      - {id: lf, direction: in}
+      - {id: use, direction: out}
+      - {id: fill, direction: out}
+
+steps:
+  - id: EAF1
+    block: EAF
+    title: "Arc furnace, melting: burners, oxidation of Si, Mn, Zn and some iron, rust and lime dissolved in the slag"
+    class: ReactingChemicals
+    reactions: [CH4OX, H2OX, SIOX, MNOX, ZNOX, RUST, FEOX, CALC]
+    conversion: {CH4OX: 1.0, H2OX: 1.0, SIOX: 1.0, MNOX: 0.60, ZNOX: 1.0, RUST: 1.0, FEOX: 0.0130, CALC: 1.0}   # FEOX set by hand to about 32 wt% FeO in the slag, SRC-1 Table 8.7 (L-4)
+    ports:
+      - {id: scrap, direction: in, delegates: scrap}
+      - {id: crop, direction: in, delegates: crop}
+      - {id: lime, direction: in, delegates: lime}
+      - {id: coal, direction: in, delegates: coal}
+      - {id: eld, direction: in, delegates: eld}
+      - {id: ref, direction: in, delegates: ref}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: oxy, direction: in, delegates: oxy}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: EAF2
+    block: EAF
+    title: "Arc furnace, refining: the rest of the oxygen burns carbon to CO (foaming slag)"
+    class: ReactingChemicals
+    reactions: [DCO]
+    conversion: {DCO: 1.0}
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: EAF3
+    block: EAF
+    title: "Tapping: steel to the ladle, slag to the pot, gas and fume to the fourth hole"
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        steel: {FE: 1.0, C: 1.0, SI: 1.0, MN: 1.0}
+        slag: {FE2O3: 1.0, FEO: 0.84, MNO: 0.88, SIO2: 0.97, AL2O3: 0.96, CAO: 0.956, MGO: 0.92, CACO3: 1.0}
+      provenance: assumed
+      source: "D-007: metal and slag leave apart; the rest of each oxide and all the zinc oxide leave with the gas as fume, shares ASSUMED so that the dust lies inside the amount and composition ranges of SRC-1 Tables 8.1 and 8.10"
+    ports:
+      - {id: in, direction: in}
+      - {id: steel, direction: out, delegates: steel}
+      - {id: slag, direction: out, delegates: slag}
+      - {id: gas, direction: out, delegates: gas}
+  - id: LF1
+    block: LF
+    title: "Ladle furnace: alloys, lime and argon"
+    class: ReactingChemicals
+    reactions: [CALC]
+    conversion: {CALC: 1.0}
+    ports:
+      - {id: steel, direction: in, delegates: steel}
+      - {id: alloy, direction: in, delegates: alloy}
+      - {id: lime, direction: in, delegates: lime}
+      - {id: ref, direction: in, delegates: ref}
+      - {id: ar, direction: in, delegates: ar}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: LF2
+    block: LF
+    title: "Ladle: steel, slag and gas part"
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        steel: {FE: 1.0, C: 1.0, SI: 1.0, MN: 1.0}
+        slag: {FE2O3: 1.0, FEO: 1.0, ZNO: 1.0, MNO: 1.0, SIO2: 1.0, AL2O3: 1.0, CAO: 1.0, MGO: 1.0, CACO3: 1.0}
+      provenance: assumed
+      source: "D-008: metal, slag and gas leave apart (ASSUMED)"
+    ports:
+      - {id: in, direction: in}
+      - {id: steel, direction: out, delegates: steelo}
+      - {id: slag, direction: out, delegates: slag}
+      - {id: gas, direction: out, delegates: gas}
+  - id: CC
+    block: CCM
+    title: "Continuous caster; crops and skulls returned to the charge"
+    class: SplittingMaterial
+    split: {cast: 0.975}   # ASSUMED casting yield (D-008)
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: cast, direction: out, delegates: cast}
+      - {id: crop, direction: out, delegates: crop}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: PC1
+    block: OG
+    title: "Combustion gap, hood and gas cooling: CO and hydrogen burnt, iron fume oxidised, diluted with canopy air"
+    class: ReactingChemicals
+    reactions: [COOX, H2OX, FUME]
+    conversion: {COOX: 1.0, H2OX: 1.0, FUME: 1.0}
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: lfg, direction: in, delegates: lfg}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out}
+  - id: BF1
+    block: OG
+    title: "Bag filter and fans"
+    class: Separating
+    symbol: box
+    recovery:
+      outlets:
+        dust: {FE2O3: 1.0, FEO: 1.0, ZNO: 1.0, MNO: 1.0, SIO2: 1.0, AL2O3: 1.0, CAO: 1.0, MGO: 1.0, CACO3: 1.0}
+      provenance: assumed
+      source: "D-007: every solid leaves as filter dust; the few grams per tonne that pass the bags are an LCI estimate (lca/lca.yaml)"
+    ports:
+      - {id: in, direction: in}
+      - {id: dust, direction: out, delegates: dust}
+      - {id: gas, direction: out, delegates: stack}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: LH
+    block: LPH
+    title: "Ladle and tundish preheating burners"
+    class: ReactingChemicals
+    reactions: [CH4OX]
+    conversion: {CH4OX: 1.0}
+    ports:
+      - {id: ng, direction: in, delegates: ng}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: flue}
+  - id: SY1
+    block: SY
+    title: "Slag pots and cooling yard"
+    class: Mixing
+    ports:
+      - {id: eaf, direction: in, delegates: eaf}
+      - {id: lf, direction: in, delegates: lf}
+      - {id: out, direction: out}
+  - id: SY2
+    block: SY
+    title: "Crushing and screening; slag to use or to landfill"
+    class: SplittingMaterial
+    split: {use: 0.549}   # SRC-1 Table 8.8, carbon steels in 2008: 17.1 % external use plus 37.8 % sold (D-009)
+    ports:
+      - {id: in, direction: in}
+      - {id: use, direction: out, delegates: use}
+      - {id: fill, direction: out, delegates: fill}
+
+streams:
+  # ------------------------------------------------------------ electric arc furnace (D-004 to D-006)
+  - id: S1
+    title: "Steel scrap as charged"
+    from: SCRAP.out
+    to: EAF1.scrap
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {FE: 0.939, C: 0.0046, SI: 0.002, MN: 0.006, ZN: 0.004, FE2O3: 0.015, SIO2: 0.012, AL2O3: 0.004, CAO: 0.002, MGO: 0.001, H2O: 0.01, H2: 0.0004}, provenance: assumed, source: "D-004: carbon steel scrap, ASSUMED: metal with 0.2 % C, 0.2 % Si, 0.6 % Mn and 0.4 % Zn (coatings), 1.5 % rust, 1.9 % mineral dirt, 1.0 % moisture and 0.3 % oil and plastics as CH2 (0.26 % C, 0.04 % H); copper and other tramp elements not carried"}
+        flow: {value: 133573.0, provenance: calculated, source: 'cheme process propagate: spec rate (S21 flow kg/h 125000)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S2
+    title: "Quicklime to the arc furnace"
+    from: LIME.out
+    to: EAF1.lime
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {CAO: 0.936117, CACO3: 0.034097, MGO: 0.015944, SIO2: 0.007534, AL2O3: 0.004731, FE2O3: 0.001577}, provenance: assumed, source: "D-004: lime-1's quicklime (its stream S9) by mass, the producer it links to"}
+        flow: {value: 4487.18, provenance: calculated, source: 'cheme process propagate: spec lime (S2 per S18 (mass) 0.035)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S3
+    title: "Charge and injection carbon"
+    from: COAL.out
+    to: EAF1.coal
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 0.85, H2: 0.02, O2: 0.015, N2: 0.005, H2O: 0.01, SIO2: 0.055, AL2O3: 0.03, FE2O3: 0.01, CAO: 0.003, MGO: 0.002}, provenance: assumed, source: "D-004: anthracite and coke fines, ASSUMED analysis: C 85, H 2, O 1.5, N 0.5, moisture 1, ash 10 wt%"}
+        flow: {value: 1538.46, provenance: calculated, source: 'cheme process propagate: spec coal (S3 per S18 (mass) 0.012)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S4
+    title: "Graphite electrodes consumed (arc furnace and ladle furnace)"
+    from: ELD.out
+    to: EAF1.eld
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {C: 1.0}, provenance: assumed, source: "graphite, taken as pure carbon (ASSUMED)"}
+        flow: {value: 320.513, provenance: calculated, source: 'cheme process propagate: spec electrode (S4 per S18 (mass) 0.0025)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S5
+    title: "Furnace lining worn into the slag"
+    from: REF.out
+    to: EAF1.ref
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {MGO: 1.0}, provenance: assumed, source: "D-004: magnesia lining and gunning mix, taken as MgO (ASSUMED)"}
+        flow: {value: 641.026, provenance: calculated, source: 'cheme process propagate: spec lining (S5 per S18 (mass) 0.005)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S6
+    title: "Natural gas to the oxy-fuel burners"
+    from: NGB.out
+    to: EAF1.ng
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 400, provenance: assumed, source: "works gas network (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "natural gas taken as methane (library convention)"}
+        flow: {value: 688.269, provenance: calculated, source: 'cheme process propagate: spec burner-gas (S6 per S18 (mass) 0.0053685)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S7
+    title: "Oxygen to the burners, lances and injectors"
+    from: OXY.out
+    to: EAF1.oxy
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 1200, provenance: assumed, source: "injector supply pressure about 12 bar(a) (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {O2: 1.0}, provenance: assumed, source: "oxygen from air separation, taken as pure (as iron-steel-1)"}
+        flow: {value: 7281.76, provenance: calculated, source: 'cheme process propagate: spec oxygen (S10 C mass fraction 0.001)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S8
+    title: "Bath after melting and oxidation"
+    from: EAF1.out
+    to: EAF2.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0225115, FE: 0.748197, C: 0.0619244, SI: 0.0, MN: 0.00201225, MNO: 0.00301837, ZN: 0.0, ZNO: 0.00270554, SIO2: 0.0127109, AL2O3: 0.00195365, CAO: 0.0269098, MGO: 0.00697576, CACO3: 0.0, CO: 0.0, CO2: 0.0147095, H2: 0.0, H2O: 0.067064, N2: 9.09077e-05, O2: 0.0292165, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor EAF1 from S1 S2 S3 S4 S5 S6 S7 S22', fingerprint: aa0e3b2b8d605a51}
+        flow: {value: 151735.0, provenance: calculated, source: 'cheme process propagate: reactor EAF1 from S1 S2 S3 S4 S5 S6 S7 S22', fingerprint: 590aec9dfd4eab75}
+  - id: S9
+    title: "Bath, slag, gas and fume at the end of refining"
+    from: EAF2.out
+    to: EAF3.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.023189, FE: 0.770715, C: 0.00359648, SI: 0.0, MN: 0.00207281, MNO: 0.00310921, ZN: 0.0, ZNO: 0.00278697, SIO2: 0.0130934, AL2O3: 0.00201245, CAO: 0.0277197, MGO: 0.0071857, CACO3: 0.0, CO: 0.0601916, CO2: 0.0151522, H2: 0.0, H2O: 0.0690823, N2: 9.36436e-05, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor EAF2 from S8', fingerprint: 70a4b5306dc0da6a}
+        flow: {value: 151735.0, provenance: calculated, source: 'cheme process propagate: reactor EAF2 from S8', fingerprint: 51bd0c0ad86740bc}
+  - id: S10
+    title: "Raw steel tapped to the ladle"
+    from: EAF3.steel
+    to: LF1.steel
+    template: shop
+    state:
+      design:
+        temperature: {value: 1893.15, provenance: assumed, source: "D-005: tapping at 1620 C, inside the 1600 to 1635 C of scrap heats (SRC-2 Table 2), our choice"}
+        flow: {value: 126667.0, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.992698, C: 0.00463235, SI: 0.0, MN: 0.00266982, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+  - id: S11
+    title: "Arc furnace slag"
+    from: EAF3.slag
+    to: SY1.eaf
+    template: shop
+    state:
+      design:
+        temperature: {value: 1893.15, provenance: assumed, source: "slag tapped at the steel's temperature (ASSUMED)"}
+        flow: {value: 12626.5, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.278434, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0391105, ZN: 0.0, ZNO: 0.0, SIO2: 0.181545, AL2O3: 0.0276158, CAO: 0.378798, MGO: 0.0944969, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+  - id: S12
+    title: "Raw off-gas with fume"
+    from: EAF3.gas
+    to: PC1.gas
+    template: shop
+    state:
+      design:
+        temperature: {value: 1673.15, provenance: assumed, source: "D-007: mean off-gas temperature 1400 C (ASSUMED); not used by the electricity balance, which takes the off-gas heat of SRC-1"}
+        flow: {value: 12442.0, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0241461, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.00242816, ZN: 0.0, ZNO: 0.0181375, SIO2: 0.00255634, AL2O3: 0.000523878, CAO: 0.00793755, MGO: 0.00374114, CACO3: 0.0, CO: 0.391725, CO2: 0.09861, H2: 0.0, H2O: 0.449585, N2: 0.000609429, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator EAF3 from S9', fingerprint: 1ab4a35a118f7c9d}
+  # ------------------------------------------------------------ ladle treatment and casting (D-008)
+  - id: S13
+    title: "Ferroalloys"
+    from: ALLOY.out
+    to: LF1.alloy
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {MN: 0.65, SI: 0.17, FE: 0.16, C: 0.02}, provenance: assumed, source: "D-008: a mix of silicomanganese, ferromanganese and ferrosilicon, ASSUMED: Mn 65, Si 17, Fe 16, C 2 wt%"}
+        flow: {value: 1538.46, provenance: calculated, source: 'cheme process propagate: spec alloys (S13 per S18 (mass) 0.012)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S14
+    title: "Quicklime to the ladle"
+    from: LIML.out
+    to: LF1.lime
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {CAO: 0.936117, CACO3: 0.034097, MGO: 0.015944, SIO2: 0.007534, AL2O3: 0.004731, FE2O3: 0.001577}, provenance: assumed, source: "lime-1's quicklime, as S2"}
+        flow: {value: 1282.05, provenance: calculated, source: 'cheme process propagate: spec ladle-lime (S14 per S18 (mass) 0.01)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S15
+    title: "Ladle lining worn into the slag"
+    from: REFL.out
+    to: LF1.ref
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mass_fraction, values: {MGO: 1.0}, provenance: assumed, source: "D-008: magnesia ladle lining, taken as MgO (ASSUMED)"}
+        flow: {value: 256.41, provenance: calculated, source: 'cheme process propagate: spec ladle-lining (S15 per S18 (mass) 0.002)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S16
+    title: "Stirring argon"
+    from: ARG.out
+    to: LF1.ar
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 900, provenance: assumed, source: "argon supply (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {AR: 1.0}, provenance: assumed, source: "argon, taken as pure"}
+        flow: {value: 200.128, provenance: calculated, source: 'cheme process propagate: spec argon (S16 per S18 (mass) 0.001561)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S17
+    title: "Ladle contents after treatment"
+    from: LF1.out
+    to: LF2.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 5.39813e-06, FEO: 0.0, FE: 0.965428, C: 0.00558855, SI: 0.00397043, MN: 0.0103522, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 6.85418e-05, AL2O3: 2.5363e-05, CAO: 0.00931109, MGO: 0.0029287, CACO3: 0.0, CO: 0.0, CO2: 0.000186219, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.00213594, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor LF1 from S10 S13 S14 S15 S16', fingerprint: 99431dac4d696d21}
+        flow: {value: 129944.0, provenance: calculated, source: 'cheme process propagate: reactor LF1 from S10 S13 S14 S15 S16', fingerprint: 731deb34290c4b4b}
+  - id: S18
+    title: "Liquid steel to the caster"
+    from: LF2.steel
+    to: CC.in
+    template: shop
+    state:
+      design:
+        temperature: {value: 1853.15, provenance: assumed, source: "D-008: ladle to the caster at 1580 C (ASSUMED)"}
+        flow: {value: 128205.0, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.979793, C: 0.0056717, SI: 0.00402951, MN: 0.0105062, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+  - id: S19
+    title: "Ladle slag"
+    from: LF2.slag
+    to: SY1.lf
+    template: shop
+    state:
+      design:
+        temperature: {value: 1853.15, provenance: assumed, source: "at the steel's temperature (ASSUMED)"}
+        flow: {value: 1519.24, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.000437482, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.00555485, AL2O3: 0.0020555, CAO: 0.754601, MGO: 0.237351, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+  - id: S20
+    title: "Ladle gas to the off-gas system"
+    from: LF2.gas
+    to: PC1.lfg
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.0801922, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.919808, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+        flow: {value: 219.349, provenance: calculated, source: 'cheme process propagate: separator LF2 from S17', fingerprint: 89c8ab40556829ad}
+  - id: S21
+    title: "Crude steel, cast billets"
+    from: CC.cast
+    to: STEEL.in
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-002: billets counted at ambient; their heat is not recovered (ASSUMED)"}
+        flow: {value: 125000.0, provenance: calculated, source: 'cheme process propagate: splitter CC from S18', fingerprint: 50f8451333ce8612}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.979793, C: 0.0056717, SI: 0.00402951, MN: 0.0105062, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter CC from S18', fingerprint: c665c9e02f95f861}
+  - id: S22
+    title: "Crops, tundish skulls and scrapped billets back to the charge"
+    from: CC.crop
+    to: EAF1.crop
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.979793, C: 0.00567174, SI: 0.00402952, MN: 0.0105062, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle CC from S18 (tear, broyden)', fingerprint: 7a0d75f73fbd6ec1}
+        flow: {value: 3205.13, provenance: calculated, source: 'cheme process propagate: recycle CC from S18 (tear, broyden)', fingerprint: 7a0d75f73fbd6ec1}
+        temperature: {value: 1853.15, provenance: calculated, source: 'cheme process propagate: splitter CC from S18', fingerprint: e58121345147857f}
+  # ------------------------------------------------------------ off-gas (D-007)
+  - id: S23
+    title: "Air drawn into the furnace, the combustion gap and the canopy hood"
+    from: AIRC.out
+    to: PC1.air
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 with the trace gases)"}
+        flow: {value: 1474360.0, provenance: calculated, source: 'cheme process propagate: spec canopy-air (S23 per S18 (mass) 11.5)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S24
+    title: "Burnt and diluted off-gas"
+    from: PC1.out
+    to: BF1.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.000106101, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 2.13392e-05, ZN: 0.0, ZNO: 0.000159396, SIO2: 2.24657e-05, AL2O3: 4.60395e-06, CAO: 6.97569e-05, MGO: 3.2878e-05, CACO3: 0.0, CO: 0.0, CO2: 0.00431769, H2: 0.0, H2O: 0.00395105, N2: 0.775636, O2: 0.206304, AR: 0.00937518, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor PC1 from S12 S20 S23', fingerprint: 5569eb259dc97bb9}
+        flow: {value: 1487020.0, provenance: calculated, source: 'cheme process propagate: reactor PC1 from S12 S20 S23', fingerprint: c821619535d3ecdc}
+  - id: S25
+    title: "Filter dust"
+    from: BF1.dust
+    to: DUST.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.254719, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0512296, ZN: 0.0, ZNO: 0.382666, SIO2: 0.053934, AL2O3: 0.0110528, CAO: 0.167467, MGO: 0.0789311, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BF1 from S24', fingerprint: 7f6bb722c3c4f107}
+        flow: {value: 1973.06, provenance: calculated, source: 'cheme process propagate: separator BF1 from S24', fingerprint: 7f6bb722c3c4f107}
+  - id: S26
+    title: "Cleaned off-gas to the stack"
+    from: BF1.gas
+    to: STK.in
+    template: shop
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-007: 80 C after dilution with canopy air (ASSUMED)"}
+        flow: {value: 1485050.0, provenance: calculated, source: 'cheme process propagate: separator BF1 from S24', fingerprint: 7f6bb722c3c4f107}
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.00431949, H2: 0.0, H2O: 0.00395269, N2: 0.775959, O2: 0.20639, AR: 0.00937908, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator BF1 from S24', fingerprint: 7f6bb722c3c4f107}
+  # ------------------------------------------------------------ ladle and tundish preheating (D-008)
+  - id: S27
+    title: "Natural gas to the ladle and tundish preheaters"
+    from: NGL.out
+    to: LH.ng
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 300, provenance: assumed, source: "works gas network (ASSUMED)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "natural gas taken as methane (library convention)"}
+        flow: {value: 256.41, provenance: calculated, source: 'cheme process propagate: spec ladle-gas (S27 per S18 (mass) 0.002)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S28
+    title: "Combustion air of the preheaters"
+    from: LAIR.out
+    to: LH.air
+    template: shop
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (ASSUMED)"}
+        pressure: {value: 101.325, provenance: assumed, source: "atmospheric"}
+        composition: {basis: mole_fraction, values: {N2: 0.781109, O2: 0.209548, AR: 0.009343}, provenance: given, source: "dry air of the U.S. Standard Atmosphere 1976 (N2 with the trace gases)"}
+        flow: {value: 5233.22, provenance: calculated, source: 'cheme process propagate: spec ladle-air (S29 O2 mole fraction 0.03)', fingerprint: 7c52de5ee5d49c3a}
+  - id: S29
+    title: "Preheater flue gas"
+    from: LH.out
+    to: STKL.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 0.0, FEO: 0.0, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.0, ZN: 0.0, ZNO: 0.0, SIO2: 0.0, AL2O3: 0.0, CAO: 0.0, MGO: 0.0, CACO3: 0.0, CO: 0.0, CO2: 0.08126, H2: 0.0, H2O: 0.16252, N2: 0.717636, O2: 0.0300002, AR: 0.00858379, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor LH from S27 S28', fingerprint: 275773f365191536}
+        flow: {value: 5489.63, provenance: calculated, source: 'cheme process propagate: reactor LH from S27 S28', fingerprint: 727b56e32fd6444f}
+  # ------------------------------------------------------------ slag yard (D-009)
+  - id: S30
+    title: "Mixed slag, cooled"
+    from: SY1.out
+    to: SY2.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 5.40893e-05, FEO: 0.244009, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.034275, ZN: 0.0, ZNO: 0.0, SIO2: 0.159786, AL2O3: 0.0244556, CAO: 0.425261, MGO: 0.112159, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer SY1 from S11 S19', fingerprint: dddacffdbbaa75fd}
+        flow: {value: 14145.7, provenance: calculated, source: 'cheme process propagate: mixer SY1 from S11 S19', fingerprint: 60917c59a977ad8a}
+  - id: S31
+    title: "Slag used as aggregate"
+    from: SY2.use
+    to: SLAGU.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 5.40893e-05, FEO: 0.244009, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.034275, ZN: 0.0, ZNO: 0.0, SIO2: 0.159786, AL2O3: 0.0244556, CAO: 0.425261, MGO: 0.112159, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SY2 from S30', fingerprint: d7813c971f537ce5}
+        flow: {value: 7765.99, provenance: calculated, source: 'cheme process propagate: splitter SY2 from S30', fingerprint: ed0d5f87e3b4dbd9}
+  - id: S32
+    title: "Slag to landfill"
+    from: SY2.fill
+    to: SLAGL.in
+    template: shop
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {FE2O3: 5.40893e-05, FEO: 0.244009, FE: 0.0, C: 0.0, SI: 0.0, MN: 0.0, MNO: 0.034275, ZN: 0.0, ZNO: 0.0, SIO2: 0.159786, AL2O3: 0.0244556, CAO: 0.425261, MGO: 0.112159, CACO3: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, H2O: 0.0, N2: 0.0, O2: 0.0, AR: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter SY2 from S30', fingerprint: d7813c971f537ce5}
+        flow: {value: 6379.71, provenance: calculated, source: 'cheme process propagate: splitter SY2 from S30 S31', fingerprint: f6e44b8b545fb44f}
+  # ------------------------------------------------------------ energy
+  - id: P1
+    title: Arc furnace electricity
+    kind: energy
+    from: POWER.eaf
+    to: EAF1.pw
+    state:
+      design:
+        duty: {value: 60853.9, provenance: assumed, source: "scripts/balance.py: D-006: the heat balance of the arc furnace"}
+  - id: P2
+    title: Ladle furnace electricity
+    kind: energy
+    from: POWER.lf
+    to: LF1.pw
+    state:
+      design:
+        duty: {value: 5128.2, provenance: assumed, source: "scripts/balance.py: D-010: 40 kWh/t of liquid steel (ASSUMED)"}
+  - id: P3
+    title: Dedusting fans
+    kind: energy
+    from: POWER.fan
+    to: BF1.pw
+    state:
+      design:
+        duty: {value: 3076.9, provenance: assumed, source: "scripts/balance.py: D-010: 24 kWh/t of liquid steel, the midpoint of 20 to 28 kWh/t (SRC-1 section 8.3, bag filter with building evacuation)"}
+  - id: P4
+    title: Casting, water circuits, cranes and scrap yard
+    kind: energy
+    from: POWER.aux
+    to: CC.pw
+    state:
+      design:
+        duty: {value: 4469.4, provenance: assumed, source: "scripts/balance.py: D-010: 125.5 MJ/t of liquid steel, the midpoint of 35 to 216 MJ/t of a BOF steel shop with ladle treatment and casting (SRC-1 Table 7.3), ASSUMED for the arc furnace shop without its furnace"}
+
+layout: {bfd: {}, pfd: {}}
