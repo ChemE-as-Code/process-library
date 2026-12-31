@@ -30,9 +30,12 @@ def _num(value: float) -> str:
 
 def counts(rows: list[dict]) -> str:
     n = {s: sum(r["status"] == s for r in rows) for s in STATUSES}
+    # an input-output estimate is no process data (ADR 0062): its id ends in -io, and the count says so
+    io = sum(r["status"] == "open-activity" and any(c.endswith("-io") for c in r["covered_by"]) for r in rows)
     head = (
         f"{len(rows)} candidates: **{n['atlas-product']} are Atlas products**, **{n['open-activity']} have an open "
-        f"activity**,\n**{n['uncovered']} are not covered** (all open activities are at `screening`, #1791). By category:\n"
+        f"activity**,\n**{n['uncovered']} are not covered** (all open activities are at `screening`, #1791). Of the open activities, {io} are\n"
+        f"input-output estimates of low resolution, not process data (ADR 0062). By category:\n"
     )
     lines = ["", "| category | candidates | Atlas product | open activity | uncovered |", "|---|---:|---:|---:|---:|"]
     for cat in sorted({r["category"] for r in rows}):
