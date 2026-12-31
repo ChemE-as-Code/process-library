@@ -12,7 +12,7 @@ is our addition.
 
 One tonne of product needs about 7.4 t of C5 cut and returns 6.3 t of C5 raffinate. The plant therefore
 belongs next to a cracker, with a user for the raffinate. The largest gaps are a C5 cut in the library,
-the trimer column, and energy data for this route.
+the trimer column, energy data for this route, and a cyclopentadiene balance that is 4% off.
 
 Numbers in parentheses point to the [sources](#sources); "12:3" means column 12, line 3 of a patent.
 **ASSUMED** marks our own choice, **OPEN** a gap, and *calculated* a value from the
@@ -155,21 +155,50 @@ trimer goes to the residue.
 | CPD | 1,032.3 | 88.5 | – | – |
 | C6 and heavier | 405.6 | 404.4 | 1.1 | – |
 | DCPD | 147.5 | 64.9 | 933.1 | 49.1 |
-| Codimers | – | 7.7 | 58.6 | – |
+| Propenylnorbornene (a codimer) | – | 13.3 | 31.0 | – |
+| Other codimers | – | **−5.5** | 27.7 | – |
 | Trimer | – | 1.5 | 0.6 | 56.9 |
 | **Total** | **7,373.7** | **6,267.6** | **1,000.0** | **106.0** |
 
 Totals can differ by 0.1 from the sum of the rows because of rounding. Inhibitor, at most 0.2 kg/t, is left out.
 
-**Closure.**
+**The −5.5 kg/t of other codimers in the raffinate is not physical.** It is −0.75 parts per 1,000 parts of cut:
+−0.60 in the first overhead and −0.15 in the second. The patent's figures give 3.0 parts in the reactor outlet, 3.6 in
+the first bottoms and 3.75 in the crude.
 
-- **Total mass: 100.0%, but this proves little.** The overheads are differences, and the patent's analyses add up to 100%.
-- **CPD, free or bound: 104.0% across the reactor.** That is 1,180 kg in and 1,227 kg out, counting DCPD and trimer fully and
-  codimers at 49%. This is a real check, and the 47 kg/t excess is unexplained. Rounded analyses may contribute.
-- **C5 dienes:** the cut brings 885 kg/t of isoprene and 553 kg/t of piperylene (*calculated* from 1, Table 1). At most
-  81 kg/t of C5 other than CPD reacts. What remains of each diene in the raffinate is **OPEN**.
-- **By difference, some heavy traces in the overheads come out slightly negative**, down to −0.6 parts per 1,000. This is
-  the size of the rounding error.
+- **Rounding does not explain it.** The printed 0.3 wt% allows at most 3.5 parts in the reactor outlet, but the printed
+  2.5 wt% needs at least 3.7 parts in 150 parts of crude. The crude flow would have to be below about 143 parts.
+- **The cause is OPEN.** Codimers could form in the columns at 120 °C, or an analysis or flow could be off. The patent
+  does not say.
+- **Its effect:** adding codimers to one line would show +7.7 kg/t and hide the problem. The product figures use the crude
+  analysis directly, so they do not change. The raffinate analysis is uncertain by at least this amount.
+
+The first overhead alone also gives −0.2 parts of propenylnorbornene and −0.4 parts of trimer. Those two do lie within
+the rounding of the printed analyses, and both are positive in the combined raffinate.
+
+### Does it close?
+
+| Overall check, cut in against all outlets | In, kg/t | Out, kg/t | Closure |
+| --- | ---: | ---: | ---: |
+| Total mass | 7,373.7 | 7,373.7 | 100.0%, by construction |
+| CPD, free or bound | 1,179.8 | 1,227.2 | **104.0%** |
+| All C5 dienes (CPD, isoprene, piperylene), free or bound | 2,617.7 | 2,617.7 to 2,665.1 | 100.0 to 101.8%, **bounds only** |
+| Carbon | 6,372 | 6,373 to 6,377 | 100.0 to 100.1%, **weak check** |
+
+- **Total mass proves little.** The overheads are differences, and the patent's analyses add up to 100%.
+- **CPD does not close.** This counts DCPD and trimer fully and codimers at 49%. The outlets are 158.7 kg/t in the
+  raffinate, 962.5 in the product and 106.0 in the residue. Rounding can explain at most 3.0 of the 6.4 parts per 1,000 in
+  excess, so **an excess of at least 25 kg/t is unexplained**.
+- **Measured C5-diene closure is OPEN.** The cut brings 885 kg/t of isoprene and 553 kg/t of piperylene (*calculated* from 1,
+  Table 1), but the patent reports the C5 after the reactor as one lump. The bounds depend on how much of the lost
+  C5 was isoprene or piperylene; that all codimers contain one of these two is **ASSUMED**. That loss is 81 kg/t, while the codimers need only 34 kg/t of diene. If all of it was diene, the balance closes at 100.0%; if
+  only the codimers used diene, at 101.8%.
+- **The two gaps match:** 47 kg/t too much CPD and 47 kg/t too much C5 lost. They must, because total mass is forced to close. The
+  patent's split between CPD and other C5 may be wrong, but that is a guess.
+- **Carbon hides this error,** because all C5 species have a similar carbon content, 83 to 91 wt%. C3–C4 is counted as C4H8 and C6 and
+  heavier as benzene (**ASSUMED**). Both pass through unchanged, so this choice hardly matters.
+
+A process entry needs a C5-resolved analysis of the raffinate before these figures are used for design.
 
 **Does the product meet the grade?** *Calculated*: DCPD 93.3 wt%, codimers 5.9%, trimer 0.06%. These pass. The
 table reports no CPD in the crude. C6 and heavier is 0.11%, or 1,100 ppm, and the share of benzene is unknown, so the
@@ -198,7 +227,7 @@ quotes a limit of 1 ppm. The isoprene plant must remove the rest.
 | Item | Value | Basis |
 | --- | --- | --- |
 | Heat released in the soak | 0.54 GJ/t | *Calculated* from 75 kJ/mol of dimer (9, p. 11); other reactions left out |
-| Heat removed in the three condensers | about 4 GJ/t | *Calculated* from the reflux ratios; latent heat of C5 0.37 MJ/kg and reflux ratio 1 in step 4 **ASSUMED**. A lower bound for scale, not a design value |
+| Heat removed in the three condensers | about 4 GJ/t | *Calculated* from the reflux ratios; DCPD 38.5 kJ/mol (9, Table 1.1, p. 1, which gives no temperature). **ASSUMED**: 0.37 MJ/kg for both C5 overheads, reflux ratio 1 in step 4, and that overhead counted as pure DCPD. For scale only |
 | Route B: steam | about 4.2 t/t | *Calculated* from 10 t/h, 25 t/h of feed and 20.9 kt/a of the 94% grade (8) |
 | Route B: cooling water | about 205 m³/t | *Calculated* from 490 m³/h (8), taken to be the DCPD unit's share |
 
@@ -259,6 +288,8 @@ half = M["CPD"]/M["CODIMER"]                       # CPD share of a CPD + C5H8 c
 units = lambda s: s["CPD"] + s["DCPD"] + s["TCPD"] + half*(s["PN"] + s["CODIMER"])
 
 F, R, B1, B2 = parts(feed, 1000), parts(s14, 1000), parts(s16, 200), parts(s18, 150)
+hi = lambda s, k, flow: (s[k] + 0.05)*flow/100     # largest value that rounds to the printed one
+lo = lambda s, k, flow: (s[k] - 0.05)*flow/100
 top1, top2 = minus(R, B1), minus(B1, B2)           # overheads by difference
 raff = {k: top1[k] + top2[k] for k in KEYS}
 print("totals", total(F), total(R), total(B1), total(B2))
@@ -267,6 +298,25 @@ print("lost: CPD", F["CPD"]-R["CPD"], "C5", F["C5"]-R["C5"],
       "made", {k: round(R[k]-F[k], 2) for k in KEYS[4:]})
 print("top 1", {k: round(v, 2) for k, v in top1.items()})
 print("top 2", {k: round(v, 2) for k, v in top2.items()})
+for q in KEYS[4:]:
+    print("printed range, parts", q, "outlet", [round(f(s14, q, 1000), 2) for f in (lo, hi)],
+          "bottoms 1", [round(f(s16, q, 200), 2) for f in (lo, hi)],
+          "crude", [round(f(s18, q, 150), 2) for f in (lo, hi)])
+print("crude flow at which codimer rounding would suffice", hi(s14, "CODIMER", 1000)/lo(s18, "CODIMER", 1))
+print("largest rounding error in CPD units, parts", 0.5*2 + 0.5*3 + 0.5*half*2, "excess", units(R)-units(F))
+# C5 dienes (CPD, isoprene, piperylene), free or bound; the outlet does not resolve the C5
+bound = (1 - half)*(R["PN"] + R["CODIMER"])        # isoprene or piperylene inside codimers
+d_in = units(F) + 120 + 75
+for n, lost in (("only codimers use diene", bound), ("all C5 lost is diene", F["C5"] - R["C5"])):
+    d_out = units(R) + bound + 195 - lost
+    print("C5 dienes:", n, "in", d_in, "out", d_out, "%", 100*d_out/d_in)
+# Carbon: C3-C4 and C6+ are unchanged across the reactor and taken as C4H8 and benzene (ASSUMED)
+cf = lambda c, h: c*C/(c*C + h*H)
+c_in = 20*cf(4, 8) + 410*cf(5, 12) + 130*cf(5, 10) + (120+75+30)*cf(5, 8) + 160*cf(5, 6) + 55*cf(6, 6)
+made = (R["DCPD"]-F["DCPD"]+R["TCPD"])*cf(5, 6) + (R["PN"]+R["CODIMER"])*cf(10, 14)
+for n, h in (("diene", 8), ("paraffin", 12)):
+    d = made - 128*cf(5, 6) - 11*cf(5, h)
+    print("carbon: C5 lost as", n, "kg/t in", 7.3737*c_in, "out", 7.3737*(c_in + d), "%", 100*(c_in + d)/c_in)
 
 def finish(r_dcpd, r_trimer=0.99):
     """ASSUMED column: r_dcpd of the DCPD overhead, r_trimer of the trimer to residue."""
@@ -287,7 +337,7 @@ for r in (0.90, 0.95, 0.99):
         print("  CPD units kg/t", {n: round(v, 1) for n, v in us.items()})
         q = (F["CPD"]-R["CPD"])/M["CPD"]/2*75      # MJ per 1000 kg of cut, 75 kJ/mol dimer
         print("  soak heat MJ/t", k*q, "adiabatic K", q/2.0)         # 2.0 kJ/(kg K) ASSUMED
-        c1, c2, c3 = 800*1.5*.37, 50*1.5*.37, total(P)*2*38.5/M["DCPD"]
+        c1, c2, c3 = 800*1.5*.37, 50*1.5*.37, total(P)*2*38.5/M["DCPD"]   # 38.5 kJ/mol: source 9
         print("  condensers GJ/t", [round(k*x/1000, 2) for x in (c1, c2, c3)], k*(c1+c2+c3)/1000)
         print("  15 kt/a: cut kt/a", 15*k, "t/h", 15e3/8000*k, "raffinate kt/a", 15*k*.85)
         print("  from 120 kt/a cut", 120/k)
