@@ -1312,12 +1312,21 @@ capacity factor × 8760 hours/year × design life. Each unit represents 1 MW of 
 | --- | ---: | ---: | ---: |
 | Onshore wind, 1 MW | 25% | 15 | 0.00823 |
 | Coal steam, 1 MW | 78% | 30 | 0.000853 |
-| Gas combined cycle, 1 MW | 75% | 30 | 0.0000489 |
+| Gas combined cycle, 1 MW (structures and piping only) | 75% | 30 | 0.0000489 |
 
 For scale, [IPCC AR5 WGIII Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
 puts onshore wind infrastructure and supply chains at 0.015 kg CO₂e/kWh, within a factor of two
 even for this older turbine design. The corresponding pulverised coal and combined-cycle gas
 estimates (0.0096 and 0.0016 kg CO₂e/kWh) are about 11 and 33 times higher. Their boundary includes
 supplying fuel throughout operation. Here only the initial steel and concrete count, with no fuel
-extraction, processing or delivery, equipment fabrication or site work. The gas design in particular
-uses little structural material per average MW. These comparisons do not set inventory inputs.
+extraction, processing or delivery, equipment fabrication or site work.
+
+The gas inventory also excludes equipment steel. [Meier (2002), Table A21](https://fti.neep.wisc.edu/fti.neep.wisc.edu/pdf/fdm1181.pdf#page=135)
+counts about 1,543 t of structural steel, rebar, panelling and pipe. Dividing by 620 MW × 0.75
+gives Peterson’s rounded 3.3 t per average MW. Meier accounts for equipment separately by cost
+(section 5.1.A.4). The 33-fold gap therefore cannot establish how much steel the whole plant uses.
+
+For wind and coal, [Pacca and Horvath (2002), Tables 3 and 4](https://energyandthebuiltenvironment.weebly.com/uploads/4/3/2/3/43239083/pacca_gha_emissions_from_power_plants_2002.pdf#page=4)
+report aggregate steel totals. Equipment steel coverage could not be verified. The wind reference
+year is the assumed midpoint of Peterson’s 1990s vintage (1995, 6.4 m/s). Coal and gas use the
+underlying studies’ publication year (2002). These comparisons do not set inventory inputs.
