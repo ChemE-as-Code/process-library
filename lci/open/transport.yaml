@@ -1221,3 +1221,238 @@ activities:
       Average, km; direct CO2, CH4, N2O plus the fuel''s well-to-tank. Per passenger-km at an ASSUMED occupancy of 1.1 persons
       per motorcycle (DESNZ is per vehicle-km). Vehicle manufacture is not counted.'
 
+
+  - id: freight-pipeline-gas
+    name: freight transport, natural gas pipeline recompression, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, natural gas pipeline recompression
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.144965002
+      source: >-
+        ASSUMED ideal methane at 288 K, isothermal efficiency including drive 75%, 50 to 65 bar absolute
+        every 100 km. Specific gas constant 8.314/16.04 ≈ 0.518 kJ/kg/K.
+        0.518 × 288 × ln(65/50) × 1000 / (0.75 × 100 × 3600) kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: Generic overland route, site grid
+      notes: >-
+        RIVM direct energy starts at 0.56 MJ/tkm versus 0.522 here.
+        natural-gas-m3 already includes transport methane in natural-gas-supply (Climate TRACE
+        production and transport, aggregate WTT for GLO). Leave leakage there. Use only for
+        incremental compression beyond supplied gas. Standalone service omits fugitive gas.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://www.rivm.nl/bibliotheek/rapporten/773002020.pdf
+
+  - id: freight-pipeline-oil
+    name: freight transport, crude oil pipeline pumping, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, crude oil pipeline pumping
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.0261437908
+      source: >-
+        ASSUMED level line at steady flow, 60000 Pa friction loss per km, density 850 kg/m3,
+        75% wire-to-fluid efficiency. Pressure times volume = 60000 × (1000/850) / 0.75 / 3600000 kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: Generic overland route, site grid
+      notes: >-
+        RIVM crude benchmark 0.10 MJ/tkm versus 0.094 here.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://www.rivm.nl/bibliotheek/rapporten/773002020.pdf
+
+  - id: freight-pipeline-products
+    name: freight transport, refined petroleum products pipeline pumping, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, refined petroleum products pipeline pumping
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.0347222222
+      source: >-
+        ASSUMED level line at steady flow, 75000 Pa friction loss per km, density 800 kg/m3,
+        75% wire-to-fluid efficiency. Pressure times volume = 75000 × (1000/800) / 0.75 / 3600000 kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: Generic overland route, site grid
+      notes: >-
+        RIVM products lower bound 0.11 MJ/tkm versus 0.125 here.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "RIVM report 773002020, English summary Table 1, direct pipeline energy comparison"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://www.rivm.nl/bibliotheek/rapporten/773002020.pdf
+
+  - id: freight-pipeline-co2
+    name: freight transport, dense CO2 pipeline pumping, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, dense CO2 pipeline pumping
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.0231481481
+      source: >-
+        ASSUMED level line at steady flow, 50000 Pa friction loss per km, density 800 kg/m3,
+        75% wire-to-fluid efficiency. Pressure times volume = 50000 × (1000/800) / 0.75 / 3600000 kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: Generic overland route, site grid
+      notes: >-
+        VITO gives 50 bar allowable drop at the low end. Over an ASSUMED 100 km this implies the modelled 0.083 MJ/tkm. Initial densification and injection excluded.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "VITO, Pipeline Transport, booster station spacing and pressure limits"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://emis.vito.be/sites/emis/files/2025-06/Infosheet%20-%20Pipeline%20Transport_v2.pdf
+
+  - id: freight-cryogenic-lorry
+    name: freight transport, cryogenic liquid hydrogen tanker, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, cryogenic liquid hydrogen tanker
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.814814815
+      source: >-
+        Volvo FH Electric 40 t road test 1.1 kWh/km. ASSUMED same draw on both legs given heavy tare,
+        full 3 t hydrogen payload (Danish Energy Agency), empty return and 90% charging efficiency.
+        2 × 1.1 / (0.90 × 3) kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: European truck scenario, site grid
+      notes: >-
+        Hydrogen only. Excludes product conditioning, residual gas and boil-off.
+        ASSUMED tractor performance transfers to specialist trailer within range.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "Volvo Trucks, FH Electric independent efficiency test, January 2022"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://www.volvotrucks.com/en-en/news-stories/press-releases/2022/jan/volvos-heavy-duty-electric-truck-is-put-to-the-test-excels-in-both-range-and-energy-efficiency.html
+      - citation: "Danish Energy Agency, Transport of hydrogen by road, Fig. 19 and composite trailers"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://ens.dk/media/7680/download
+
+  - id: freight-pressurised-gas-trailer
+    name: freight transport, compressed hydrogen composite tube trailer, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, compressed hydrogen composite tube trailer
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 2.87581699
+      source: >-
+        Volvo FH Electric 40 t road test 1.1 kWh/km. ASSUMED same draw on both legs given heavy tare,
+        full 0.85 t hydrogen payload (Danish Energy Agency), empty return and 90% charging efficiency.
+        2 × 1.1 / (0.90 × 0.85) kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: European truck scenario, site grid
+      notes: >-
+        Hydrogen only. Excludes product conditioning, residual gas and boil-off.
+        ASSUMED tractor performance transfers to specialist trailer within range.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "Volvo Trucks, FH Electric independent efficiency test, January 2022"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://www.volvotrucks.com/en-en/news-stories/press-releases/2022/jan/volvos-heavy-duty-electric-truck-is-put-to-the-test-excels-in-both-range-and-energy-efficiency.html
+      - citation: "Danish Energy Agency, Transport of hydrogen by road, Fig. 19 and composite trailers"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://ens.dk/media/7680/download
+
+  - id: freight-last-mile-van
+    name: freight transport, urban electric delivery van, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, urban electric delivery van
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity-low-voltage
+      amount: 0.718388889
+      source: >-
+        Sicily EDV paths 2 and 1, 400 kg outbound and empty return. ASSUMED equal distances,
+        90% charging efficiency. (143.18 + 115.44) / (1000 × 0.90 × 0.4) kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: Sicily urban test proxy, site grid
+      notes: >-
+        Single delivery on a low gradient. Test paths differ in driven axle.
+        ASSUMED consumption measured at battery.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "Freight distribution with electric vehicles, Sicily delivery van study, EDV test paths"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://iris.cnr.it/retrieve/b15bba11-216b-43be-8685-1a0b20cd802e/1-s2.0-S2666691X2100004X-main.pdf
+
+  - id: freight-tank-wagon-chemicals
+    name: freight transport, chemical tank wagon by electric rail, electric operation (ASSUMED 2026 scenario)
+    reference_product: freight transport, chemical tank wagon by electric rail
+    unit: ton kilometer
+    location: GLO
+    inputs:
+    - use: electricity-high-voltage
+      amount: 0.0503267974
+      source: >-
+        Europe’s Rail 0.14 MJ/tkm. ASSUMED reference loaded both ways, 60 t cargo and 25 t tare,
+        energy proportional to gross mass. Dedicated empty return gives
+        0.14 / 3.6 × (85 + 25) / 85 kWh/tkm.
+    source: >-
+      Electricity per net tonne-km including upstream grid supply. No direct exhaust.
+      Vehicle, equipment and infrastructure manufacture, construction and maintenance excluded (#1824).
+    data_quality:
+      status: screening
+      reference_year: 2026
+      geography: European rail scenario, site grid
+      notes: >-
+        Illustrative adjustment. Fleet average may already include some empty running.
+        Tank washing and heating excluded.
+        Infrastructure share counted is zero.
+      sources:
+      - citation: "Europe’s Rail JU, Net-Zero Logistics, June 2025, section 2.3.4"
+        licence: cited-facts
+        terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
+        url: https://rail-research.europa.eu/wp-content/uploads/2025/06/250617_NZL_Final-Report-final-version.pdf
