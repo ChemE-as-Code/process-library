@@ -164,3 +164,14 @@ def test_text_files_are_lf():
             if p.is_file() and ".claude" not in p.parts and p.suffix in {".yaml", ".md", ".py", ".csv", ".json", ".xml"}
             and b"\r\n" in p.read_bytes()]
     assert crlf == []
+
+
+def test_deployment_matches_require_evidence_of_solution_polymerisation():
+    record = _load("../../deployments/polybutadiene.yaml")
+    assert record["issue"] == 809
+    assert record["processes"] == [PROCESS.name]
+    matched = {
+        plant["id"] for plant in record["plants"]
+        if PROCESS.name in plant.get("same_route_as", [])
+    }
+    assert matched == {"arlanxeo-orange", "arlanxeo-triunfo"}
