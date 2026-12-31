@@ -39,9 +39,9 @@ scripts/readme_counts.py --count` prints the exact figures.
 
 ## Overview
 
-The process library is a collection of 342 chemical processes kept as code, from air separation,
-ammonia and methanol to chlor-alkali, sulfuric acid and the utilities a plant needs. Each process
-is one folder with a manifest, `process.yaml`: what goes in, what comes out, how far the design
+The process library is a collection of more than 300 chemical processes kept as code, from air
+separation, ammonia and methanol to chlor-alkali, sulfuric acid and the utilities a plant needs. Each
+process is one folder with a manifest, `process.yaml`: what goes in, what comes out, how far the design
 is taken and who has reviewed it. Most folders are also ChemE-as-Code engineering projects,
 checked by the `cheme` toolkit: each has a block and a process flow diagram in the DEXPI exchange
 standard, a flowsheet and an equipment list; the most advanced (`asu-1`, `ammonia-1`) also have

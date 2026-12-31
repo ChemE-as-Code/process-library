@@ -1,0 +1,64 @@
+# The reactions of power-generation-coal-1 (DESIGN.md D-004 to D-007). Schema `cheme schema
+# process-reactions`. Model basis: conversions per step, not kinetics; no heat of reaction is given,
+# because the coal is a lump without a formation enthalpy (L-1): the boiler's heat is the steam
+# cycle's (D-008). CO, CH4, N2O, VOC, dust and mercury are not in the balance: the LCA counts them by
+# factors (lca/lca.yaml, D-010).
+# Stoichiometry of the coal lump per kmol of C100000H84111O8267N1681S1475Cl80: H2O (84111 - 80) / 2 =
+# 42015.5; O2 100000 + 1475 + 42015.5 / 2 - 8267 / 2 = 118349.25; N2 1681 / 2 = 840.5.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: COMB
+    title: Combustion of the coal
+    equation: C100000H84111O8267N1681S1475Cl80 + 118349.25 O2 -> 100000 CO2 + 42015.5 H2O + 840.5 N2 + 1475 SO2 + 80 HCl
+    stoichiometry: {COAL: -1, O2: -118349.25, CO2: 100000, H2O: 42015.5, N2: 840.5, SO2: 1475, HCL: 80}
+    reversible: false
+    conversion: {key: COAL, value: 0.994, provenance: given, source: "SRC-1 Exhibit 4-62: carbon conversion 99.4 % (D-004); all sulfur to SO2 and all chlorine to HCl, the fuel nitrogen to N2 (ASSUMED, D-004)"}
+  - id: CHAR
+    title: Coal whose carbon stays unburnt in the ash
+    equation: C100000H84111O8267N1681S1475Cl80 + 18349.25 O2 -> 100000 C + 42015.5 H2O + 840.5 N2 + 1475 SO2 + 80 HCl
+    stoichiometry: {COAL: -1, O2: -18349.25, CARB: 100000, H2O: 42015.5, N2: 840.5, SO2: 1475, HCL: 80}
+    reversible: false
+    conversion: {key: COAL, value: 0.006, provenance: given, source: "SRC-1 Exhibit 4-62: the 0.6 % of the carbon not converted (D-004)"}
+  - id: NOX
+    title: Nitrogen oxides formed in the furnace (fuel and thermal NOx, as NO2)
+    equation: N2 + 2 O2 -> 2 NO2
+    stoichiometry: {N2: -1, O2: -2, NO2: 2}
+    reversible: false
+    conversion: {key: N2, value: 0.0001671716, provenance: assumed, source: "scripts/pc_balance.py: NETL's stack NOx (Exhibit 4-67, 1,622 t/a) before the SCR's 75.1 % (Exhibit 4-62), on the combustion air's N2; bookkeeping, not a mechanism (D-005)"}
+  - id: SCR
+    title: Selective catalytic reduction of NOx by ammonia (NOx counted as NO2)
+    equation: 4 NH3 + 4 NO2 -> 4 N2 + 6 H2O + O2
+    stoichiometry: {NH3: -4, NO2: -4, N2: 4, H2O: 6, O2: 1}
+    reversible: false
+    conversion: {key: NH3, value: 0.6512715136, provenance: assumed, source: "scripts/pc_balance.py: 75.1 % of the NOx (SRC-1 Exhibit 4-62), one NH3 per NOx as in 4 NO + 4 NH3 + O2 -> 4 N2 + 6 H2O, on NETL's ammonia supply of 52.0 ton/d of 19 wt% solution (Exhibit 4-76) (D-005)"}
+  - id: NH3_OX
+    title: Oxidation of the excess ammonia
+    equation: 4 NH3 + 3 O2 -> 2 N2 + 6 H2O
+    stoichiometry: {NH3: -4, O2: -3, N2: 2, H2O: 6}
+    reversible: false
+    conversion: {key: NH3, value: 0.3416179554, provenance: assumed, source: "scripts/pc_balance.py: the ammonia neither used by the SCR reaction nor slipping (2 ppmv), ASSUMED oxidised to N2 (D-005)"}
+  - id: SO3_FORM
+    title: Oxidation of a little SO2 to SO3 (furnace and SCR catalyst)
+    equation: 2 SO2 + O2 -> 2 SO3
+    stoichiometry: {SO2: -2, O2: -1, SO3: 2}
+    reversible: false
+    conversion: {key: SO2, value: 0.0402927966, provenance: assumed, source: "scripts/pc_balance.py: the 217 kg/h of sulfur NETL finds in the fabric filter's solids (Exhibit 4-69), all of it as SO3 caught by the hydrated lime (ASSUMED, D-006)"}
+  - id: DSI
+    title: SO3 capture by the injected hydrated lime
+    equation: SO3 + CaH2O2 -> CaSO4 + H2O
+    stoichiometry: {SO3: -1, CAOH2: -1, CASO4: 1, H2O: 1}
+    reversible: false
+    conversion: {key: SO3, value: 1.0, provenance: assumed, source: "D-006: complete; the SO3 that passes (about 4 kg/h of sulfur in SRC-1 Exhibit 4-69) is not counted"}
+  - id: FGD_SO2
+    title: SO2 absorption in the limestone slurry with forced oxidation to gypsum
+    equation: 2 SO2 + 2 CaCO3 + O2 + 4 H2O -> 2 CaH4O6S + 2 CO2
+    stoichiometry: {SO2: -2, CACO3: -2, O2: -1, H2O: -4, GYPS: 2, CO2L: 2}
+    reversible: false
+    conversion: {key: SO2, value: 0.9804541296, provenance: assumed, source: "scripts/pc_balance.py: the SO2 at the absorber inlet less NETL's stack SO2 (Exhibit 4-67, 1,503 t/a); NETL's design efficiency is 98 % (Exhibit 4-62) (D-007)"}
+  - id: FGD_HCL
+    title: HCl absorption in the limestone slurry
+    equation: 2 HCl + CaCO3 -> CaCl2 + CO2 + H2O
+    stoichiometry: {HCL: -2, CACO3: -1, CACL2: 1, CO2L: 1, H2O: 1}
+    reversible: false
+    conversion: {key: HCL, value: 0.99, provenance: given, source: "SRC-1 section 4.1.7: 99 % HCl removal in the FGD unit (D-007)"}
