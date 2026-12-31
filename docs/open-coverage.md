@@ -51,8 +51,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **543 have an open activity**,
-**221 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **187 are Atlas products**, **550 have an open activity**,
+**214 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
@@ -72,7 +72,7 @@ crude steel and its two routes) is not additive.
 | plastics | 64 | 12 | 43 | 9 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
-| transport | 35 | 0 | 28 | 7 |
+| transport | 35 | 0 | 35 | 0 |
 | waste-treatment | 48 | 0 | 28 | 20 |
 | water | 20 | 3 | 8 | 9 |
 <!-- coverage:counts:end -->
@@ -368,6 +368,38 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
+
+### Freight services (#1822, 2026-12-31)
+
+Eight new electric screening scenarios cover the seven remaining ranked freight services
+and dense CO₂ pumping outside the ranking. No modes skipped. No existing product links
+changed. The road scenarios assume depot charging and equal outbound and return distances.
+The two specialist trailers carry hydrogen, so their small payloads make them poor proxies
+for denser cargo. Construction and maintenance remain open under #1824.
+
+German grid results use IPCC AR6 GWP100 per net tonne-kilometre. Energy comparisons are
+checks on the assumed operating conditions. Grid emissions depend on the installation site.
+
+| Service | kWh/tkm | kg CO₂e/tkm (DE) | Comparison |
+|---|---:|---:|---|
+| Natural gas | 0.145 | 0.0545 | 0.522 MJ/tkm, near the RIVM lower bound of 0.56 |
+| Crude oil | 0.0261 | 0.00983 | 0.094 MJ/tkm against RIVM 0.10 |
+| Refined products | 0.0347 | 0.0131 | 0.125 MJ/tkm within the RIVM range |
+| Dense CO₂ | 0.0231 | 0.00871 | 2.31 kWh/t over 100 km at VITO's low pressure drop |
+| Chemical tank wagon | 0.0503 | 0.0182 | 29% above the EU-Rail electric average with empty return |
+| Liquid hydrogen tanker | 0.815 | 0.306 | 3 t payload |
+| Hydrogen tube trailer | 2.88 | 1.08 | 0.85 t payload |
+| Last-mile van | 0.718 | 0.270 | 400 kg outbound, empty return |
+
+The [RIVM study](https://www.rivm.nl/bibliotheek/rapporten/773002020.pdf#page=15)
+compares direct energy across drive types. The gas estimate covers electric compression
+alone. A larger discrepancy arises for CO₂. A
+[German review citing VGB 2002](https://edocs.tib.eu/files/e01fb08/559674988.pdf#page=97)
+implies 106 − 93 = 13 kWh/t after removing liquefaction over 100 km, about 5.6 times our
+estimate. That liquid transport residual would require 281 bar of lift at our density and
+efficiency if entirely pumping. We model only a 50 bar dense-phase booster, excluding
+initial compression, cooling and injection. The residual's breakdown remains OPEN.
+No independent matched climate benchmarks were identified for the specialist trips.
 
 ### Batch 1: energy carriers, utilities and water (2026-12-13)
 
@@ -698,6 +730,38 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
+
+### Freight services (#1822, 2026-12-31)
+
+Eight new electric screening scenarios cover the seven remaining ranked freight services
+and dense CO₂ pumping outside the ranking. No modes skipped. No existing product links
+changed. The road scenarios assume depot charging and equal outbound and return distances.
+The two specialist trailers carry hydrogen, so their small payloads make them poor proxies
+for denser cargo. Construction and maintenance remain open under #1824.
+
+German grid results use IPCC AR6 GWP100 per net tonne-kilometre. Energy comparisons are
+checks on the assumed operating conditions. Grid emissions depend on the installation site.
+
+| Service | kWh/tkm | kg CO₂e/tkm (DE) | Comparison |
+|---|---:|---:|---|
+| Natural gas | 0.145 | 0.0545 | 0.522 MJ/tkm, near the RIVM lower bound of 0.56 |
+| Crude oil | 0.0261 | 0.00983 | 0.094 MJ/tkm against RIVM 0.10 |
+| Refined products | 0.0347 | 0.0131 | 0.125 MJ/tkm within the RIVM range |
+| Dense CO₂ | 0.0231 | 0.00871 | 2.31 kWh/t over 100 km at VITO's low pressure drop |
+| Chemical tank wagon | 0.0503 | 0.0182 | 29% above the EU-Rail electric average with empty return |
+| Liquid hydrogen tanker | 0.815 | 0.306 | 3 t payload |
+| Hydrogen tube trailer | 2.88 | 1.08 | 0.85 t payload |
+| Last-mile van | 0.718 | 0.270 | 400 kg outbound, empty return |
+
+The [RIVM study](https://www.rivm.nl/bibliotheek/rapporten/773002020.pdf#page=15)
+compares direct energy across drive types. The gas estimate covers electric compression
+alone. A larger discrepancy arises for CO₂. A
+[German review citing VGB 2002](https://edocs.tib.eu/files/e01fb08/559674988.pdf#page=97)
+implies 106 − 93 = 13 kWh/t after removing liquefaction over 100 km, about 5.6 times our
+estimate. That liquid transport residual would require 281 bar of lift at our density and
+efficiency if entirely pumping. We model only a 50 bar dense-phase booster, excluding
+initial compression, cooling and injection. The residual's breakdown remains OPEN.
+No independent matched climate benchmarks were identified for the specialist trips.
 
 ### Batch 1: energy carriers, utilities and water (2026-12-13)
 
