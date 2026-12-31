@@ -1,5 +1,5 @@
-# Benchmarks of the family steam-and-heat: for now the natural-gas steam boiler
-# (utility-steam-ng-boiler, #122). Schema: schemas/benchmarks.schema.json; rules:
+# Benchmarks of the family steam-and-heat: the natural-gas steam boiler
+# (utility-steam-ng-boiler, #122) and the gas turbine CHP plant (utility-chp-gas, #1750). Schema: schemas/benchmarks.schema.json; rules:
 # docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # How independent they are: the fuel KPI's reference is the U.S. DOE table of combustion
@@ -8,6 +8,11 @@
 # the table checks the stack loss of the dataset's own flue gas. Combustion efficiency counts the
 # stack loss only, a boiler's efficiency also its shell, blowdown and deaerator losses: the
 # dataset is expected above the range by those losses (out_of_range_reason).
+#
+# The CHP plant is built on System 3 of the US EPA's CHP catalogue. Its fuel range is taken from the
+# catalogue's other four systems: different machines, but the same report, so it checks the
+# conversion and the size class, not the catalogue. Its power-to-heat reference is EU law and
+# independent of the design.
 schema: cheme-as-code/benchmarks/v1
 family: steam-and-heat
 
@@ -36,6 +41,36 @@ kpis:
       #4 and #18 (no auxiliary power), EU Delegated Regulation 2015/2402 Annex II (efficiency
       only). The dataset's 1.76 kWh/t is the pump's and the fan's first-principles power at
       ASSUMED heads and efficiencies (utility-steam-ng-boiler DESIGN.md D-007).
+  gas-turbine-chp-fuel:
+    title: Natural gas (as methane) per kg of saturated MP steam of a gas turbine CHP plant, before allocation to the electricity
+    unit: kg/kg
+    references:
+      - id: epa-chp-catalog-other-systems
+        range: [0.1173, 0.1490]
+        basis: unallocated
+        note: "Fuel input over steam output (both MMBtu/h, fuel on HHV) of the catalogue's Systems 1, 2, 4 and 5: 47.1/19.66, 83.1/34.44, 208.7/77.82 and 422.1/138.72, lowest 2.396, highest 3.043. System 3, the dataset's own basis, is left out. Converted with the heat of saturated steam at 11 bar(a) above water at 15 degC, 2.717571 MJ/kg (IAPWS-95), and methane's HHV, 55.49 MJ/kg (chemicals/chemicals.yaml). The catalogue's steam is the HRSG's gross output; the dataset's is the export after the deaerator, above make-up at 15 degC."
+        conditions: {technology: "gas turbines with unfired HRSG, saturated steam at 150 psig, ISO ambient, base load", capacity: "3.3 to 44.5 MW net electricity", region: "US", year: 2015}
+        source:
+          citation: "U.S. EPA Combined Heat and Power Partnership (2015) Catalog of CHP Technologies, Section 3 Technology Characterization: Combustion Turbines"
+          url: https://www.epa.gov/sites/default/files/2015-07/documents/catalog_of_chp_technologies.pdf
+          locator: "Table 3-2, pp. 3-6 and 3-7"
+          kind: government
+          accessed: "2026-12-31"
+  gas-turbine-chp-power-to-heat:
+    title: Net electricity per t of saturated MP steam of a gas turbine CHP plant (its power-to-heat ratio)
+    unit: kWh/t
+    references:
+      - id: eu-eed-2012-27-default-ratio
+        range: [415.2, 415.2]
+        basis: unallocated
+        note: "The directive's default power-to-heat ratio of a gas turbine with heat recovery, 0.55, for units whose own ratio is not known. One value, not a range, and a statistical default rather than a performance figure. Converted with the heat of saturated steam at 11 bar(a) above water at 15 degC, 2717.571 kJ/kg = 754.88 kWh/t (IAPWS-95): 0.55 x 754.88 = 415.2 kWh/t."
+        conditions: {technology: "gas turbine with heat recovery, any size and age", region: "EU", year: 2012}
+        source:
+          citation: "Directive 2012/27/EU of the European Parliament and of the Council on energy efficiency, Annex I, Part I"
+          url: https://www.legislation.gov.uk/eudr/2012/27/annex/I
+          locator: "Annex I Part I(b), table of default power-to-heat ratios"
+          kind: government
+          accessed: "2026-12-31"
 
 datasets:
   - process: utility-steam-ng-boiler
@@ -50,3 +85,16 @@ datasets:
       steam-boiler-electricity:
         expression: feed:POWER / product:steam
         per: product:steam
+  - process: utility-chp-gas
+    dataset: gas-turbine-chp-steam-mp-11bara-and-electricity
+    conditions: {technology: "9.95 MW gas turbine with unfired HRSG, saturated steam at 1100 kPa(a), no condensate return, booster and feed pump deducted from the electricity", capacity: "9.82 MW net electricity, 19.7 t/h steam", region: "generic, ISO ambient"}
+    kpis:
+      gas-turbine-chp-fuel:
+        expression: feed:NG / product:steam
+        per: product:steam
+        reference: epa-chp-catalog-other-systems
+      gas-turbine-chp-power-to-heat:
+        expression: product:ELEC / product:steam
+        per: product:steam
+        reference: eu-eed-2012-27-default-ratio
+        out_of_range_reason: "D-009 in processes/utility-chp-gas/DESIGN.md: 498 kWh/t, a ratio of 0.66 against the directive's default of 0.55 for units of any size and age; the ratio rises with the turbine's size and efficiency (0.57 to 1.09 over the five systems of the US EPA catalogue, 3.3 to 44.5 MW)"

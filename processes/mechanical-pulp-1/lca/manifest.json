@@ -1,0 +1,149 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PULP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:3e729dda6c6199cd902d7328b65ae15afc615977e791290997a93f3f7b95d21f",
+    "process/materials.yaml": "sha256:c4aec4c27a46423a4e26627c381911512d2c397171e644fa7a7fb36d412d944b",
+    "process/flowsheet.yaml": "sha256:30196f8018828d6c3377196af13c79d51b1d16f551871acb81b64627082be995",
+    "lca/lca.yaml": "sha256:042c2c067c9d4ec13fd68809362537264251b88e06428cadae1865a10fb3994b",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:37b269d5198ad02b873d867186cc40feb1bd33e3a32bb54f05920164a4134eb6",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 4,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:CHIPS": "gap",
+      "feed:MOIST": "none",
+      "feed:FW": "gap",
+      "feed:POWER": "gap",
+      "product:PULP": "none",
+      "product:WW": "gap",
+      "product:VENT": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 4
+  },
+  "balance": {
+    "dataset": "thermomechanical-pulp",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for feed:CHIPS (no readable formula for WOOD), product:PULP (no readable formula for WOOD), product:WW (no readable formula for WOOD)",
+      "carbon balance not assessable: no composition for feed:CHIPS (no readable formula for WOOD), product:PULP (no readable formula for WOOD), product:WW (no readable formula for WOOD)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 6900.0,
+      "out": 6900.0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "H": {
+        "in": 665.8451291,
+        "out": 89.5253955,
+        "residual": 576.3197336,
+        "relative": 0.865546,
+        "closed": false
+      },
+      "O": {
+        "in": 5284.154871,
+        "out": 710.4746045,
+        "residual": 4573.680266,
+        "relative": 0.865546,
+        "closed": false
+      }
+    },
+    "no_composition": {
+      "feed:CHIPS": "no readable formula for WOOD",
+      "product:PULP": "no readable formula for WOOD",
+      "product:WW": "no readable formula for WOOD"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 2360.0
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure"
+    },
+    "cutoff": {}
+  }
+}

@@ -1,0 +1,54 @@
+# Process Atlas manifest of a library utility (process-library#1750). Schema:
+# schemas/process.schema.json. An engineering project at the concept stage (Tier 2): flowsheet
+# with a balance solved by core and scripts/balance.py, and its LCI dataset lca/dataset.yaml
+# written by `cheme assess lca --write` (DESIGN.md).
+#
+# The steam and the electricity carry no inventory_key (ADR 0028 allows a stated reason): with
+# one, the build would offer this one CHP plant as an Atlas producer of `steam` and `electricity`
+# to every consumer in the library, whose defaults are utility-steam-ng-boiler (or the site's
+# steam market in the open build) and the site's grid mix. A study of a site with a CHP plant pins
+# this dataset (link.dataset), as power-generation-1 states for its electricity. The natural gas
+# is `methane` without an inventory_key for the same reason as there (lca/mappings.yaml:
+# natural-gas, atlas: false).
+schema: cheme-as-code/process/v1
+id: utility-chp-gas
+title: "Combined heat and power, natural-gas turbine with heat recovery, saturated steam 11 bar(a)"
+summary: >-
+  Library utility: net electricity and saturated steam at 11 bar(a) from a 10 MW class natural-gas turbine with an unfired heat recovery steam generator. Machine data from the US EPA CHP catalogue, exhaust and generator output balanced by core, water side by an IAPWS-95 script; 30 % electrical and 75 % total efficiency (LHV), burdens allocated by exergy.
+families: [steam-and-heat]
+keywords: [utility, CHP, cogeneration, combined heat and power, gas turbine, heat recovery steam generator, HRSG, steam, MP steam, electricity, natural gas, combustion, exergy allocation]
+facets: {feedstock_basis: [fossil, water], unit_operations: [combustion, power-generation, heat-exchange], region: generic}
+# Honest claim: concept is the lowest level of the manifest. The machine's performance is a
+# published rating, not a prediction (DESIGN.md L-2).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams). Core calculates the turbine exhaust and, from the same step's energy balance, the
+    generator's output; the losses that make it 9950 kW are the residual of the EPA catalogue's own
+    data, so the output is reproduced, not predicted. The energy balance of the whole plant closes
+    within 0.2 kW of 32.8 MW fuel input (LHV) in scripts/balance.py. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: methane, role: feedstock, note: "feed:NG: natural gas, taken as pure methane (ASSUMED, D-003), 119.7 kg per t of steam before allocation, 37.9 after; no inventory_key (see the header), linked as natural gas by lca/mappings.yaml"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "demineralised make-up at 15 degC, no condensate return; 1.069 t per t of steam"}
+    - {chemical: air, role: feedstock, note: "feed:AIR: combustion and dilution air of the turbine, free; 7.56 t per t of steam"}
+  # emission:NOx, CO, N2O, PM2.5 and NMVOC are not listed: the registry has no slug for them.
+  # emission:CH4 stays with them until they can be listed together. See lca/lca.yaml.
+  outputs:
+    - {chemical: steam/mp-11bara, role: main-product, note: "product:steam: saturated steam at 1100 kPa(a), 19.73 t/h, 31.6 % of the burdens by exergy (D-008); no inventory_key (see the header)"}
+    - {chemical: electricity/medium-voltage, role: co-product, note: "product:ELEC: net electricity to the site grid, 9.82 MW, 498 kWh per t of steam, 68.4 % of the burdens by exergy (D-008); no inventory_key (see the header)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+    - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour and the deaerator vent's steam"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:BD", note: "continuous blowdown, 49.6 kg per t of steam"}
+basis: {capacity: "9.82 MW net electricity and 19.7 t/h of saturated steam at 1100 kPa(a) (8000 h/a, ASSUMED), 32.8 MW fuel (LHV); one gas turbine at base load and ISO ambient"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "U.S. EPA Combined Heat and Power Partnership (2015) Catalog of CHP Technologies, March 2015, Section 3 Technology Characterization: Combustion Turbines, Tables 3-2, 3-3 and 3-8 (System 3)", url: "https://www.epa.gov/sites/default/files/2015-07/documents/catalog_of_chp_technologies.pdf"}
+  - {title: "U.S. EPA (2000) AP-42, Fifth Edition, Volume I, Section 3.1 Stationary Gas Turbines, April 2000, Table 3.1-2a", url: "https://www.epa.gov/sites/default/files/2020-10/documents/c03s01.pdf"}
+  - {title: "Commission Delegated Regulation (EU) 2015/2402 of 12 October 2015 reviewing harmonised efficiency reference values for separate production of electricity and heat, Annexes I and II", url: "https://www.legislation.gov.uk/eur/2015/2402/annex/I"}
+  - {title: "Directive 2012/27/EU on energy efficiency, Annex I General principles for the calculation of electricity from cogeneration", url: "https://www.legislation.gov.uk/eudr/2012/27/annex/I"}
+  - {title: "Wagner, W. and Pruss, A. (2002) The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use, J. Phys. Chem. Ref. Data 31:387"}
+  - {title: "Bell, I. H., Wronski, J., Quoilin, S. and Lemort, V. (2014) Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp, Ind. Eng. Chem. Res. 53:2498"}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/utility-chp-gas, access: public}

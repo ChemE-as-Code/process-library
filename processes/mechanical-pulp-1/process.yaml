@@ -1,0 +1,37 @@
+schema: cheme-as-code/process/v1
+id: mechanical-pulp-1
+title: Unbleached thermomechanical market pulp
+summary: Softwood chips to washed, pressed and dried TMP with refiner steam recovery.
+description: Screening balance for baled pulp at 90% solids. The mill sends wash losses to external treatment.
+families: [bio-based-chemicals]
+keywords: [TMP, mechanical pulp, softwood]
+facets:
+  feedstock_basis: [biogenic]
+  product_classes: [materials]
+  unit_operations: [washing, drying]
+  region: generic
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: wood-chips, role: feedstock, inventory_key: "feed:CHIPS"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:MOIST", note: Moisture included in wet chips measured dry.}
+    - {chemical: water, role: feedstock, inventory_key: "feed:FW"}
+  outputs:
+    - {chemical: wood-pulp/thermomechanical, role: main-product, inventory_key: "product:PULP"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis: {capacity: "1 ADt/h (ASSUMED normalization)", location: GLO}
+lca: {source: auto}
+references:
+  - {title: "Suhr et al. (2015), JRC Pulp, Paper and Board BREF, chapter 5", doi: 10.2791/370629}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/mechanical-pulp-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
