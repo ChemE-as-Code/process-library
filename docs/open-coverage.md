@@ -51,25 +51,26 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **550 have an open activity**,
-**214 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **187 are Atlas products**, **569 have an open activity**,
+**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 19 are
+input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
-| building-materials | 53 | 0 | 28 | 25 |
+| building-materials | 53 | 0 | 34 | 19 |
 | cement-lime | 27 | 2 | 24 | 1 |
-| chemicals-inorganic | 108 | 35 | 67 | 6 |
-| chemicals-organic | 189 | 94 | 89 | 6 |
+| chemicals-inorganic | 108 | 35 | 68 | 5 |
+| chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
 | electricity | 23 | 1 | 17 | 5 |
-| fertilisers | 23 | 2 | 14 | 7 |
-| fibres-textiles | 13 | 0 | 6 | 7 |
+| fertilisers | 23 | 2 | 16 | 5 |
+| fibres-textiles | 13 | 0 | 7 | 6 |
 | fuels | 41 | 15 | 19 | 7 |
-| glass | 18 | 0 | 12 | 6 |
-| industrial-gases | 23 | 10 | 8 | 5 |
+| glass | 18 | 0 | 13 | 5 |
+| industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
-| paper-pulp | 24 | 2 | 15 | 7 |
-| plastics | 64 | 12 | 43 | 9 |
+| paper-pulp | 24 | 2 | 16 | 6 |
+| plastics | 64 | 12 | 47 | 5 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
 | transport | 35 | 0 | 35 | 0 |
@@ -110,13 +111,13 @@ the batches.
 | 105 | `palm-oil` | crops-food | 78 Mt/a | 3.3 | 257 | 8 |
 | 108 | `yoghurt-fresh-dairy` | crops-food | 100 Mt/a | 2.5 | 250 | 8 |
 | 110 | `shale-oil-tight-oil` | fuels | 400 Mt/a | 0.6 | 240 | 1 |
-| 114 | `cotton-fabric` | fibres-textiles | 20 Mt/a | 12 | 240 | 9 |
 | 115 | `sugar-raw-cane` | crops-food | 120 Mt/a | 2 | 240 | 8 |
 | 116 | `waste-municipal-open-dump-burning` | waste-treatment | 400 Mt/a | 0.6 | 240 | 2 |
 | 117 | `palm-fruit` | crops-food | 770 Mt/a | 0.3 | 231 | 8 |
 | 123 | `synthetic-crude-oil-sands` | fuels | 200 Mt/a | 1 | 200 | 1 |
 | 127 | `processed-meat-sausage` | crops-food | 25 Mt/a | 8 | 200 | 8 |
 | 135 | `coffee-green` | crops-food | 11 Mt/a | 17 | 187 | 8 |
+| 152 | `beer` | crops-food | 190 Mt/a | 0.8 | 152 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -1224,3 +1225,73 @@ residues, 0.20 of its 0.29 kg; Tier 1 has no emission for fixation. Wheat of Ger
 not counted here. No open published value was read for potatoes and sugar beet. The ranking's figures (from memory, after Poore
 and Nemecek 2018, retail and with land-use change) are 1.4 to 8 times higher for wheat, rice, soybeans, barley and potatoes; they are no benchmark.
 
+### Input-output backstop: products without a process dataset (2026-12-31, #1812)
+
+**These are not process data.** 18 estimates cover 19 candidates that neither an Atlas process nor a process-based open
+activity supplies ([ADR 0062](adr/0062-an-input-output-backstop-for-the-open-background.md)). Each is the average of
+a US sector per USD, turned into a value per kg with a price. Use one to see whether an input matters, never to compare
+two products. The ids end in `-io`, and every exchange linked to one says that it is a low-resolution estimate.
+
+Method: emission per kg = sector factor (kg per USD) x price (USD per kg).
+
+- **Factors:** US EPA, Supply Chain GHG Emission Factors v1.3 (USEEIO v2.2.22-GHG), cradle to factory gate without
+  margins, per USD of 2022 at purchaser price; public domain. CO2, CH4 and N2O are rows of their own, the fluorinated
+  gases one row of CO2e.
+- **Prices:** US imports for consumption of 2022 (US Census Bureau, public domain): CIF value plus calculated duty over
+  mass. Price year and model year are both 2022, so **no deflator is needed**. Trade margins and transport inside the
+  US are missing, which makes the results somewhat low.
+- **Sector:** our own crosswalk, following the concordance to NAICS in the Census file. The two exceptions are recorded
+  in [`input-output-crosswalk.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/sources/input-output-crosswalk.yaml) (`sector_note`).
+
+| estimate | candidate | sector: NAICS 2017 (USEEIO code) | US import lines (HTS) | USD 2022 per kg | kg CO2e per USD (EPA, AR5) | kg CO2e per kg (AR6 GWP100) | ranking figure |
+|---|---|---|---|---:|---:|---:|---:|
+| `cotton-fabric-io` | `cotton-fabric` | 313210 Broadwoven Fabric Mills (313200) | all of 5208, all of 5209 | 12 | 0.48 | 5.8 | 12 |
+| `paint-water-based-io` | `paint-water-based` | 325510 Paint and Coating Manufacturing (325510) | 3209100000, 3209900000 | 5.71 | 0.264 | 1.5 | 2.5 |
+| `paint-solvent-based-io` | `paint-solvent-based` | 325510 Paint and Coating Manufacturing (325510) | 3208100000, 3208200000, 3208900000 | 8.56 | 0.264 | 2.3 | 3.5 |
+| `pesticide-herbicide-io` | `pesticide-herbicide-generic` | 325199 All Other Basic Organic Chemical Manufacturing (325190) | 2926902500, 2931490020, 2933392500, 2933591000, 2934991500 | 13.5 | 1.166 | 16 | 10 |
+| `stone-slab-io` | `marble-granite-slab` | 327991 Cut Stone and Stone Product Manufacturing (327991) | 6802910500, 6802911500, 6802930025 | 1.11 | 0.148 | 0.17 | 0.3 |
+| `stone-dimension-io` | `stone-natural-dimension` | 212311 Dimension Stone Mining and Quarrying (212310) | 2515110000, 2515121000, 2515122000, 2516110000, 2516120030, 2516120060 | 0.428 | 0.193 | 0.083 | 0.1 |
+| `adhesive-polyurethane-io` | `adhesive-polyurethane` | 325520 Adhesive Manufacturing (325520) | 3506915000 | 6.07 | 0.502 | 3.1 | 4 |
+| `pesticide-glyphosate-io` | `pesticide-herbicide-glyphosate` | 325199 All Other Basic Organic Chemical Manufacturing (325190) | 2931490020 | 9.08 | 1.166 | 11 | 8 |
+| `sealant-silicone-io` | `sealant-silicone` | 325520 Adhesive Manufacturing (325520) | 3214100010 | 5.03 | 0.502 | 2.5 | 6 |
+| `manganese-dioxide-io` | `manganese-dioxide` | 325180 Other Basic Inorganic Chemical Manufacturing (325180) | 2820100000 | 3.17 | 0.974 | 3.1 | 3 |
+| `paper-labels-self-adhesive-io` | `paper-labels-self-adhesive` | 322220 Paper Bag and Coated and Treated Paper Manufacturing (322220) | 4821902000 | 6.79 | 0.33 | 2.3 | 2 |
+| `polymer-stabiliser-pvc-io` | `polymer-stabiliser-heat-pvc` | 325998 All Other Miscellaneous Chemical Product and Preparation Manufacturing (3259A0) | 3812399000 | 9.33 | 0.472 | 4.4 | 4 |
+| `enamel-frit-io` | `enamel-frit` | 325510 Paint and Coating Manufacturing (325510) | 3207401000, 3207405000 | 3.34 | 0.264 | 0.89 | 1.5 |
+| `isopentane-io` | `isopentane` | 325110 Petrochemical Manufacturing (325110) | 2901103000 | 1.15 | 0.794 | 0.92 | 0.5 |
+| `polyvinylidene-fluoride-io` | `polyvinylidene-fluoride` | 325211 Plastics Material and Resin Manufacturing (325211) | 3904695000 | 29.2 | 1.022 | 30 | 12 |
+| `polyarylene-sulfide-sulfone-io` | `polyphenylene-sulfide`, `polysulfone` | 325211 Plastics Material and Resin Manufacturing (325211) | 3911902500 | 14.1 | 1.022 | 14 | 5; 6 |
+| `refrigerant-r1234yf-io` | `refrigerant-r1234yf` | 325120 Industrial Gas Manufacturing (325120) | 2903511000 | 22.1 | 1.163 | 26 | 5 |
+| `vanillin-io` | `vanillin` | 325199 All Other Basic Organic Chemical Manufacturing (325190) | 2912410000 | 34.1 | 1.166 | 40 | 12 |
+
+The last column is the unverified order of magnitude of the ranking, not a benchmark. Six estimates are more than a
+factor of 2 away from it. R-1234yf (5 times higher), vanillin (3.3), polyvinylidene fluoride (2.5) and the estimate of
+polyphenylene sulfide (2.9) and polysulfone (2.4) are dear products of sectors dominated by cheap ones. Silicone sealant
+(2.4 times lower) takes the price and sector of all caulking compounds, and cotton fabric is 2.1 times lower.
+
+**A process dataset wins, also over part of a product.** Products that are mostly one material the library already makes
+got no estimate, because a process activity (that material plus its forming) is within reach and the estimate would
+stand beside it. A trial with the same method shows why this matters. The sector average came out below the library's
+result for the material alone for structural steel (0.69 against 1.56 kg CO2e per kg of hot-rolled coil), aluminium windows
+(1.6 against 10.3 for extrusions), PVC pipe and window profile (1.3 and 1.2 against 1.96 for PVC), PE pipe (0.93 against
+2.29 for HDPE), extruded polystyrene (1.25 against 2.2 for polystyrene) and fibre-cement board (0.19 against 0.87 for
+cement, of which it is a part). They stay `uncovered` with their batch, for a process activity.
+
+| left out | reason |
+|---|---|
+| `steel-structural-fabricated`, `aluminium-window-frame`, `copper-pipe`, `rebar-epoxy-coated`, `pvc-pipe`, `pvc-window-profile`, `pe-pipe`, `insulation-xps`, `cement-board-fibre`, `cement-fibre-pipe`, `carpet-synthetic`, `polytetrafluoroethylene`, `carbon-fibre`, `adhesive-epoxy`, `adhesive-acrylic-dispersion`, `glass-flat-laminated`, `glass-vial-pharma`, `paperboard-cartonboard-liquid-packaging`, `timber-treated` | mostly one material, or made from one, that the library makes |
+| `cast-iron-pipe`, `insulation-eps`, `insulation-pur-foam`, `pulp-chemical-kraft-unbleached` | supplied in substance by `cast-iron-foundry`, `plastic-foam-packaging-eps`, `polyurethane-rigid-foam` and kraft-pulp-1; whether a row is then covered is for its batch to decide |
+| `pesticide-insecticide-generic`, `pesticide-fungicide-generic` | the import lines named so hold only newer, dear compounds, not the class |
+| `rare-earth-oxides`, `sodium-borohydride` | prices from 5 to 59 USD per kg between lines; no line of its own |
+| `leather-bovine`, `glass-display-lcd`, `glass-optical-fibre`, `helium` and the other rare gases | traded by area, length or volume, without a mass |
+| crops, food, feed and natural fibres | #1815 and #1816 |
+| waste, water, energy and fuels | services and carriers without a price per kg, or a batch of their own |
+
+The other uncovered rows were not examined.
+
+Every estimate has an entry in `lci/mappings.yaml` (`open: {io: <id>}`). One exchange of the library uses one today: the
+isopentane of expandable-polystyrene-1, a gap before, which now carries 3 % of that product's GWP100 (flag
+`input-output estimate 3%` in the results table). The other estimates wait for a consumer.
+
+Not reachable, left **OPEN**: the US export file of December 2022 (HTTP 404 at the address the Census page lists), so the
+prices are import prices only; the UN Comtrade terms of use (the page returned no text), so no Comtrade value is used.

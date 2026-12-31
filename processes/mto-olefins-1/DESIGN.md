@@ -9,8 +9,8 @@ HAZOP, TEA, datasheets.
 
 Starting point (2026-11-19): library `main` with the core pin 0e85885 (v1.12.0 with QSDsan).
 Templates: `ethylene-1` (the recovery-train conventions: quench, five-stage compression with a
-caustic wash and dryers, cold separation with refrigeration, mass allocation (exergy since
-2026-12-13, D-012), the steam exchanges as heat), `oxalyl-chloride-1` (structure and depth of a recent entry), `methanol-1`
+caustic wash and dryers, cold separation with refrigeration, the steam exchanges as heat),
+`oxalyl-chloride-1` (structure and depth of a recent entry), `methanol-1`
 (the feed). Requires cheme-as-code 1.12 (plant.yaml).
 
 ## Source register
@@ -26,7 +26,7 @@ in this work (Google Patents machine text, 2026-11-19).
 | SRC-4 | US 7 256 318 B2, J. R. Lattner, K. H. Kuechler, N. P. Coute, P. N. Chisholm (ExxonMobil Chemical Patents), filed 2003-03-28, granted 2007-08-14: Regeneration temperature control in a catalytic reaction system, https://patents.google.com/patent/US7256318B2/en | description: the coked catalyst regenerated at 500 to 700 C (most preferred range); because of the high heat of reaction and the frequent regeneration a fluidised bed reactor and regenerator are used and the heat of reaction is removed by steam generation; part of the feed may enter liquid to take up heat; the recovery system may include a demethaniser, deethaniser, depropaniser, caustic wash tower, quench tower, absorbers, C2 and C3 splitters | read; patent, facts only | D-001, D-007, D-010 |
 | SRC-5 | US 6 403 854 B1, L. W. Miller, J. J. Senetar (UOP LLC), filed 2000-10-19, granted 2002-06-11: Two-stage quench tower for use with oxygenate conversion process, https://patents.google.com/patent/US6403854B1/en | description: the hot effluent is quenched in two stages to recover the heat of reaction; organic acids in the effluent are neutralised with caustic, ammonia or amines in the quench pumparound and leave with a drag stream; catalyst fines carried over are washed out | read; patent, facts only | D-008, D-012 |
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment) | via materials.yaml of ethylene-1 and methanol-1 and `cheme chemistry thermo`: ideal-gas formation enthalpies (methods ATCT_G, Active Thermochemical Tables, and CRC); standard entropies (method CRC, and method YAWS, Yaws' handbook, for propane, 1,3-butadiene, 1-butene, n-butane and 1-pentene); ideal-gas heat capacities (method Poling, Poling, Prausnitz and O'Connell, The Properties of Gases and Liquids, 5th ed., for methanol; Cp/R fitted to thermo's TRCIG method, the coefficients of the TRC thermodynamic tables, for most components, and to HEOS_FIT for water); critical constants (method HEOS, CoolProp's equations of state). In scripts/balance.py: the CRC tables `phase_change.Hvap_data_CRC` (heats of vaporisation at the normal boiling point: methanol 35.21, DME 21.51, water 40.65, ethylene 13.53, propylene 18.42, propane 19.04, ethane 14.69, 1-butene 22.07, 1,3-butadiene 22.47, n-butane 22.44, 1-pentene 25.20 kJ/mol, with the table's normal boiling points) and `heat_capacity.CRC_standard_data` (liquid heat capacities: methanol 81.1, water 75.3 J/(mol K)); `reaction.Hfs`/`Hfl`, method CRC (solid NaOH -425.8, solid Na2CO3 -1130.7, liquid water -285.825 kJ/mol); `iapws.iapws95_Psat` (water vapour pressure by IAPWS-95, 7.385 kPa at 313.15 K); thermo's `VaporPressure` (its default methods) and its Peng-Robinson equation of state with ChemSep's PR binary interaction parameters (`IPDB`, 'ChemSep PR'); thermo's `HeatCapacitySolid` for graphite, method JANAF (NIST-JANAF tables; mean 14.72 J/(mol K) over 298.15 to 748.15 K) | open-source packages queried 2026-11-19; single values, facts only, with their source; not open data (library ADR 0037). The underlying works were not read here: the CRC Handbook, Yaws' handbook and Poling et al. (licensed), the TRC tables, the Active Thermochemical Tables, the IAPWS-95 release, the NIST-JANAF tables and ChemSep's parameter set; the values are the ones packaged in `chemicals` and `thermo` | materials, reactions, scripts/balance.py |
-| SRC-7 | processes/methanol-1, ethylene-1, chlor-alkali-1 (this library) | Grade AA methanol (the feed); the recovery-train conventions (compressor efficiency 0.78, refrigeration at 60 % of the Carnot COP, 3 mol NaOH per mol CO2, steam levels, mass allocation, steam counted as heat); 50 wt% caustic soda | library, internal | D-003, D-009 to D-012 |
+| SRC-7 | processes/methanol-1, ethylene-1, chlor-alkali-1 (this library) | Grade AA methanol (the feed); the recovery-train conventions (compressor efficiency 0.78, refrigeration at 60 % of the Carnot COP, 3 mol NaOH per mol CO2, steam levels, steam counted as heat); 50 wt% caustic soda | library, internal | D-003, D-009 to D-012 |
 | SRC-8 | Ye, M., Tian, P., Liu, Z. (2021) DMTO: A Sustainable Methanol-to-Olefins Technology. Engineering 7(1):17-21, doi:10.1016/j.eng.2020.12.001 | the DMTO reactor-regenerator description (turbulent fluidised bed, bubbling-bed regenerator); section 2: about 2.97 t of methanol per t of light olefins (ethylene and propylene) in a continuous 72 h performance test of the first commercial DMTO unit (Shenhua Baotou, designed for 1800 kt/a of methanol); section 5.1: 2.85 t/t in the Baofeng Ningxia phase II unit with a newer DMTO catalyst | read (publisher's page, 2026-11-19); facts only. Not retracted: Crossref records no retraction, correction or other update for the DOI, and the publisher's retraction query for the article returns none (corrected 2026-11-19: an earlier note read the page's hidden, empty notice templates as a retraction) | route lead (D-001); the benchmark of the methanol consumption (D-002) |
 
 Searched and not read or not found openly (2026-11-19): an open-access review of MTO (RSC J.
@@ -234,7 +234,7 @@ steam are usual).
 
 ## D-012 Preliminary gate-to-gate LCI (2026-11-19)
 Decision: `cheme assess lca --write` per kg of ethylene from the flowsheet. Methanol is linked to
-methanol-1 (Grade AA) and the steam exchanges to the shared `steam-heat` entry (kWh), as
+methanol-1 (Grade AA) and the imported steam to the shared `steam-heat` entry (kWh), as
 ethylene-1 does (`lca/mappings.yaml`). Every other background is a gap with the activity it
 should connect to: electricity, cooling water, wastewater treatment of the reaction water and
 of the spent caustic, and the 10 wt% caustic (chlor-alkali-1 exports 50 wt% caustic per kg of
@@ -242,13 +242,12 @@ solution; a kg-for-kg link would count five times the NaOH, so it stays a gap wi
 0.2 kg of chlor-alkali-1's caustic and 0.8 kg of water per kg). The catalyst make-up is
 excluded (`emission_exclusions` catalyst-fines), not counted as zero: no open make-up rate was
 read, and a `consumables:` entry needs one; it is an open item of the inventory.
-Allocation: mass among ethylene, propylene, the C4 cut, the C5+ cut and the tail gas (ethylene
-34.6 %), as ethylene-1; the exported HP steam is outside the allocation and without a burden,
-so the figures are gross. Amended 2026-12-03 (#596): the exported HP steam (product:HPS) is no longer
-mapped to `steam-heat`. A technosphere exchange is a consumption, so that override booked the
-27.5 MWh/h export as steam heat bought in; the Atlas build now refuses an output linked to a
-supply (library ADR 0042). The export is a reported gap, as ethylene-1's and acrylonitrile-1's,
-until its credit or allocation is decided.
+
+The original inventory allocated by mass among the five hydrocarbon products and
+left exported HP steam outside the allocation. On 2026-12-03 (#596) we removed the
+`steam-heat` mapping for `product:HPS` because it counted the 27.5 MWh/h export as
+purchased heat (library ADR 0042). The export remained a gap until the amendment below.
+
 Amended 2026-12-13 (library ADR 0056): the allocation is by exergy over ethylene, propylene,
 the C4 cut, the C5+ cut, the tail gas and the exported HP steam, the library's rule for exported
 steam (docs/system-model.md section 2), so the steam is a co-product with its share and no

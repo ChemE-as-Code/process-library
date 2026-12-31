@@ -1,0 +1,58 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Supercritical pulverised-coal power plant, issue ChemE-as-Code/process-library#1819. The design
+# point is NETL's Case B12A (SRC-1: Cost and Performance Baseline for Fossil Energy Plants Volume 1,
+# Revision 4a, DOE/NETL-2023/4320, 2022), cited by exhibit; values marked ASSUMED are choices of
+# this concept study. Every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: "net electricity delivered to the 345 kV grid, generation less the plant's own use (D-001, D-002)"
+  net_power: {value: 650.0, unit: MW}                 # this model (Q16); SRC-1 Exhibit 4-65: 650 MWe
+  gross_power: {value: 686.0, unit: MW}               # Q2; SRC-1 Exhibit 4-65: 686 MWe
+  configuration: "one supercritical pulverised-coal boiler and one single-reheat steam turbine generator, 24.1 MPa/593 degC/593 degC"
+  operating_time: {value: 7446, unit: h/a, provenance: assumed}      # SRC-1 capacity factor 85 % (Exhibit 4-76) x 8760 h, taken as full-load hours: ASSUMED (D-002)
+  load: "full load at ISO conditions; part load, start-ups and ambient variation not modelled (ASSUMED, D-002)"
+feeds:
+  - name: Bituminous coal (Illinois No. 6)
+    terminal: COAL
+    source_of_values: "SRC-1 Exhibit 2-4, AS RECEIVED basis (moisture 11.12 wt%)"
+    composition_wt_percent_as_received: {moisture: 11.12, C: 63.75, H: 4.50, N: 1.25, Cl: 0.15, S: 2.51, ash: 9.70, O: 7.02}
+    heating_value_as_received: {HHV: {value: 27113, unit: kJ/kg}, LHV: {value: 26151, unit: kJ/kg}}
+  - name: Ambient air
+    terminal: AIR
+    source_of_values: "SRC-1 Exhibits 2-2 and 4-64 stream 1"
+    conditions: {pressure: {value: 101.4, unit: "kPa{a}"}, temperature: {value: 288.15, unit: K}, relative_humidity: {value: 60, unit: "%"}}
+  - {name: Aqueous ammonia 25 wt%, terminal: NH3W, source_of_values: "the NH3 of SRC-1 Exhibit 4-76's 52.0 short tons a day of 19 wt% solution; diluted on site (D-005)"}
+  - {name: Hydrated lime, terminal: HLIME, source_of_values: "SRC-1 Exhibit 4-64 stream 10"}
+  - {name: Powdered activated carbon, terminal: PAC, source_of_values: "SRC-1 Exhibit 4-64 stream 13"}
+  - {name: Limestone, terminal: LST, source_of_values: "SRC-1 Exhibits 4-65 (flow) and 4-68 (its carbon: 84.5 wt% CaCO3 equivalent)"}
+  - {name: Raw water, terminal: RW, source_of_values: "SRC-1 Exhibits 4-64 and 4-70: desulfurisation and cooling tower, half municipal and half ground water"}
+  - {name: Demineralised water, terminal: DMW, source_of_values: "condenser make-up of SRC-1 Exhibit 4-72, 8,346 lb/h (made on site from raw water; here a boundary feed, D-008), and the ammonia's dilution water (D-005)"}
+products:
+  - name: Electricity, high voltage
+    terminal: ELEC
+    delivery: {voltage: {value: 345, unit: kV}, battery_limit: "the high-voltage side of the step-up transformer (SRC-1 p. 478)"}
+  - name: Stack gas
+    terminal: STACK
+    items: "saturated flue gas at 57 degC from a 152 m stack; SO2, NOx (as NO2), HCl and NH3 in the balance, dust, CO, CH4, N2O, VOC and mercury by factors in the LCA (D-010)"
+  - {name: Bottom ash, terminal: BA, items: "dry, to landfill (D-010)"}
+  - {name: Fly ash, terminal: FA, items: "with spent hydrated lime, activated carbon and the salts of the FGD blowdown, which make it unfit for concrete (SRC-1 section 4.1.5), to landfill (D-010)"}
+  - {name: Gypsum, terminal: GYP, items: "dewatered, 10 wt% moisture; leaves burden-free without credit (cut-off, D-010)"}
+  - {name: Deaerator vent and cycle blowdown, terminal: VENT}
+  - {name: Cooling tower evaporation and drift, terminal: EVAP}
+  - {name: Cooling tower blowdown, terminal: BLOWDOWN, items: "to treatment outside the boundary (D-009)"}
+utilities:
+  - {name: Electric power, use: "own use from the plant's generation (SRC-1 Exhibit 4-66)", note: "inside the boundary: the export is net (D-009)"}
+  - {name: Cooling water, use: "condenser", note: "the plant's own wet cooling tower, inside the boundary (D-009)"}
+site:
+  location: "ASSUMED generic site; SRC-1's is a greenfield site in the midwestern United States at sea level (Exhibit 2-1)"
+  design_ambient_temperature: {value: 288.15, unit: K}            # ISO, SRC-1 Exhibit 2-2
+  wet_bulb_temperature: {value: 283.95, unit: K}                  # SRC-1 Exhibit 2-2 (10.8 degC)
+  atmospheric_pressure_kPa: 101.3     # SRC-1 Exhibit 2-2 (0.101 MPa)
+assumptions:
+  - "D-002 one operating point, NETL Case B12A at ISO ambient and full load; 7446 full-load hours a year ASSUMED from the 85 % capacity factor"
+  - "D-004 all sulfur of the coal to SO2 and all chlorine to HCl, the fuel nitrogen to N2 apart from the NOx, ASSUMED"
+  - "D-005 2 ppmv ammonia slip all the time, the other excess ammonia oxidised to N2, ASSUMED"
+  - "D-007 the limestone is CaCO3 (by its carbon) and inerts, ASSUMED"
+  - "D-009 cooling tower water from NETL's water balance at 999.1 kg/m3, ASSUMED; dissolved solids not modelled"
+  - "Construction, maintenance, start-up fuel and decommissioning are outside the preliminary LCI (D-010)"

@@ -168,7 +168,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 55 | `biogas` | Biogas and biomethane | biogas | n/a, to be sourced | medium; CH4 slip | anaerobic-digestion, upgrading | steam-generation, hydrogen | 2 | biogas-1 (T2) |
 | 56 | `hydrogen-peroxide` | Hydrogen peroxide (anthraquinone process) | inorganic-chemicals | n/a, to be sourced | low | - | propylene-oxide | 0 | hydrogen-peroxide-1 (T2) |
 | 57 | `titanium-dioxide` | Titanium dioxide | inorganic-chemicals | n/a, to be sourced | medium; acid waste (sulfate route) | sulfate, chloride | - | 0 | titanium-dioxide-1 (T2) |
-| 58 | `power-generation` | Electricity generation (on-site and grid technologies) | power-generation | n/a, to be sourced | high | - | air-separation, chlor-alkali, hydrogen, aluminium | 2 | power-generation-1 (T2) |
+| 58 | `power-generation` | Electricity generation (on-site and grid technologies) | power-generation | n/a, to be sourced | high | - | air-separation, chlor-alkali, hydrogen, aluminium | 2 | power-generation-1 (T2), power-generation-coal-1 (T2) |
 | 59 | `demineralised-water` | Demineralised water | utilities | n/a, to be sourced | low | - | steam-generation, hydrogen | 1 | demineralised-water-1 (T2) |
 | 60 | `refrigeration` | Refrigeration and compressed air | utilities | n/a, to be sourced | low; refrigerant leaks (HFCs) | - | - | 2 | utility-chiller (T2), utility-instrument-air (T2) |
 | 61 | `mto-olefins` | Methanol to olefins | olefins | n/a, to be sourced | high | - | polyethylene, polypropylene | 0 | mto-olefins-1 (T2) |
@@ -386,6 +386,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `niobium` | Niobium (contained Nb across products) | inorganic-chemicals | <1 (usgs-mcs-2025-niobium) | n/a | ferroniobium, pentoxide, refined-metal | - | 0 | - |
 | - | `nitric-acid-concentrated` | Concentrated nitric acid | nitric-acid | n/a, to be sourced | low | - | - | 2 | nitric-acid-concentrated-1 (T2) |
 | - | `nox-n2o-abatement` | Tail-gas NOx and N2O abatement | waste-treatment | n/a, to be sourced | high; N2O, NOx | tertiary-fe-zeolite, scr-vanadia-titania, nscr, secondary-den2o | - | 2 | - |
+| - | `pet-mechanical-recycling` | Mechanical recycling of PET bottles | waste-treatment | n/a, to be sourced | n/a | - | - | 2 | pet-mechanical-recycling-1 (T2) |
+| - | `pet-preform` | PET preforms for bottles (packaging conversion) | polymers | n/a, to be sourced | n/a | - | pet | 2 | pet-preform-1 (T2) |
 | - | `phenylenediamines` | Phenylenediamines | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | m-phenylenediamine-1 (T2) |
 | - | `phenylhydrazine` | Phenylhydrazine and arylhydrazines | nitrogen-organics | <1 (cicad-19-phenylhydrazine) | low; sodium chloride and sulfate brine, aquatic toxicity, carcinogen | sulfite-reduction-hydrochloride, sulfite-reduction-free-base, diazosulfonate-hydrogenation, continuous-flow | - | 2 | - |
 | - | `pinacolone` | Pinacolone (3,3-dimethyl-2-butanone) | oxygenates | n/a, to be sourced | n/a; spent acid, chlorinated by-products | prins, ketonization | - | 2 | - |

@@ -1,0 +1,435 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: PET mechanical recycling
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  default: true
+  description: ASSUMED 1 t/h recycled pellets
+feeds:
+- id: BALES
+  title: Sorted PET bottle bales
+  ports:
+  - id: pS1
+    direction: out
+  category: raw_material
+- id: WATER
+  title: Wash makeup
+  ports:
+  - id: pS4
+    direction: out
+  category: raw_material
+- id: BASE
+  title: Active caustic
+  ports:
+  - id: pS5
+    direction: out
+  category: raw_material
+- id: AIDS
+  title: Wash additives
+  ports:
+  - id: pS6
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Grid electricity
+  ports:
+  - id: pQ1
+    direction: out
+    kind: energy
+  - id: pQ2
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: RPET
+  title: Non-food fibre pellets
+  ports:
+  - id: pS12
+    direction: in
+  category: product
+- id: CAPS
+  title: Recovered cap mix
+  ports:
+  - id: pS7
+    direction: in
+  category: by_product
+- id: REJECT
+  title: Sorting rejects
+  ports:
+  - id: pS2
+    direction: in
+  category: solid_waste
+- id: SLUDGE
+  title: Dry sludge solids
+  ports:
+  - id: pS8
+    direction: in
+  category: solid_waste
+- id: PURGE
+  title: Spent wash liquor
+  ports:
+  - id: pS9
+    direction: in
+  category: wastewater
+- id: LOSS
+  title: Unclassified bale losses
+  ports:
+  - id: pS10
+    direction: in
+  category: solid_waste
+blocks:
+- id: B101
+  title: Bale opening, sorting and shredding
+  ports:
+  - id: pS1
+    direction: in
+  - id: pS2
+    direction: out
+  - id: pS3
+    direction: out
+  class: ProcessStep
+- id: B201
+  title: Hot caustic wash, sink-float, rinse and drying
+  ports:
+  - id: pS3
+    direction: in
+  - id: pS4
+    direction: in
+  - id: pS5
+    direction: in
+  - id: pS6
+    direction: in
+  - id: pS7
+    direction: out
+  - id: pS8
+    direction: out
+  - id: pS9
+    direction: out
+  - id: pS10
+    direction: out
+  - id: pS11
+    direction: out
+  - id: pQ1
+    direction: in
+    kind: energy
+  class: ProcessStep
+- id: B301
+  title: Extrusion, melt filtration and pelletising
+  ports:
+  - id: pS11
+    direction: in
+  - id: pS12
+    direction: out
+  - id: pQ2
+    direction: in
+    kind: energy
+  class: ProcessStep
+steps:
+- id: U101
+  links: [{target: equipment, ref: U-101}]
+  title: Bale opening, sorting and shredding
+  ports:
+  - id: pS1
+    direction: in
+    delegates: pS1
+  - id: pS2
+    direction: out
+    delegates: pS2
+  - id: pS3
+    direction: out
+    delegates: pS3
+  block: B101
+  class: ProcessStep
+- id: U201
+  links: [{target: equipment, ref: U-201}]
+  title: Hot caustic wash, sink-float, rinse and drying
+  ports:
+  - id: pS3
+    direction: in
+    delegates: pS3
+  - id: pS4
+    direction: in
+    delegates: pS4
+  - id: pS5
+    direction: in
+    delegates: pS5
+  - id: pS6
+    direction: in
+    delegates: pS6
+  - id: pS7
+    direction: out
+    delegates: pS7
+  - id: pS8
+    direction: out
+    delegates: pS8
+  - id: pS9
+    direction: out
+    delegates: pS9
+  - id: pS10
+    direction: out
+    delegates: pS10
+  - id: pS11
+    direction: out
+    delegates: pS11
+  - id: pQ1
+    direction: in
+    kind: energy
+    delegates: pQ1
+  block: B201
+  class: ProcessStep
+- id: U301
+  links: [{target: equipment, ref: U-301}]
+  title: Extrusion, melt filtration and pelletising
+  ports:
+  - id: pS11
+    direction: in
+    delegates: pS11
+  - id: pS12
+    direction: out
+    delegates: pS12
+  - id: pQ2
+    direction: in
+    kind: energy
+    delegates: pQ2
+  block: B301
+  class: ProcessStep
+streams:
+- id: S1
+  title: Bales
+  from: BALES.pS1
+  to: U101.pS1
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 1250
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          PET: 0.8
+          Other: 0.2
+- id: S2
+  title: Landfill rejects
+  from: U101.pS2
+  to: REJECT.pS2
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 210
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          Other: 1.0
+- id: S3
+  title: Dirty flake
+  from: U101.pS3
+  to: U201.pS3
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 1040
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          PET: 0.9615384615384616
+          Other: 0.038461538461538464
+- id: S4
+  title: H2O
+  from: WATER.pS4
+  to: U201.pS4
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 402.79350059
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+- id: S5
+  title: Caustic
+  from: BASE.pS5
+  to: U201.pS5
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 24.28571429
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          NaOH: 1.0
+- id: S6
+  title: Additives
+  from: AIDS.pS6
+  to: U201.pS6
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 6.86734694
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          Aids: 1.0
+- id: S7
+  title: Floats
+  from: U201.pS7
+  to: CAPS.pS7
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 20.40816327
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          Other: 1.0
+- id: S8
+  title: Landfill sludge
+  from: U201.pS8
+  to: SLUDGE.pS8
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 14.48979592
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          Other: 1.0
+- id: S9
+  title: Purge
+  from: U201.pS9
+  to: PURGE.pS9
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 436.98737814
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          H2O: 0.9217508805487721
+          NaOH: 0.05557532208114668
+          Aids: 0.01571520662210576
+          Other: 0.0069585907479755085
+- id: S10
+  title: Unresolved loss
+  from: U201.pS10
+  to: LOSS.pS10
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 2.06122449
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          Other: 1.0
+- id: S11
+  title: Clean flake
+  from: U201.pS11
+  to: U301.pS11
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 1000
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          PET: 1.0
+- id: S12
+  title: Pellets
+  from: U301.pS12
+  to: RPET.pS12
+  template: bulk
+  state:
+    design:
+      flow:
+        value: 1000
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+      composition:
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+        basis: mass_fraction
+        values:
+          PET: 1.0
+- id: Q1
+  title: All flake line drives
+  from: POWER.pQ1
+  to: U201.pQ1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 467.91990341
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits
+- id: Q2
+  title: Finishing drives
+  from: POWER.pQ2
+  to: U301.pQ2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 480.60773156
+        provenance: assumed
+        source: DESIGN.md D-02 and D-03, Franklin survey proxy and ASSUMED splits

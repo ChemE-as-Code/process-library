@@ -865,7 +865,7 @@ entries:
     feeds: [air-separation, chlor-alkali, hydrogen, aluminium]
     open_sources: [bref-lcp]
     tier: 2
-    covered_by: [{process: power-generation-1, tier: 2, note: "natural-gas combined cycle, 2x1 F-class with three-pressure reheat HRSGs, SCR and a wet cooling tower at NETL's Case B31A operating point, 726 MW net, 53.6 % HHV; gas turbines by core's conversion-step energy balance, steam cycle on NETL's stream table; concept, unreviewed"}]
+    covered_by: [{process: power-generation-1, tier: 2, note: "natural-gas combined cycle, 2x1 F-class with three-pressure reheat HRSGs, SCR and a wet cooling tower at NETL's Case B31A operating point, 726 MW net, 53.6 % HHV; gas turbines by core's conversion-step energy balance, steam cycle on NETL's stream table; concept, unreviewed"}, {process: power-generation-coal-1, tier: 2, note: "supercritical pulverised coal with SCR, fabric filter, wet limestone FGD and a wet cooling tower, no CO2 capture, at NETL's Case B12A operating point, 650 MW net, 40.2 % HHV; gas path by stoichiometry, steam cycle on NETL's flows and enthalpies; concept, unreviewed"}]
   - rank: 59
     id: demineralised-water
     title: Demineralised water
@@ -4051,6 +4051,32 @@ entries:
       processes/nox-n2o-abatement-1 is a design brief only, without a flowsheet or a dataset, so it
       reaches no tier and the entry names no covering process. nitric-acid-1 and adipic-acid-1 carry
       their own lumped N2O abatement.
+  - id: pet-mechanical-recycling
+    title: Mechanical recycling of PET bottles
+    chemical: recycled-pet
+    family: waste-treatment
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: pet-mechanical-recycling-1, tier: 2, note: "US bottle bales to non-food fibre pellets, concept, unreviewed"}]
+    note: "Unranked (#1823). Global throughput unknown."
+  - id: pet-preform
+    title: PET preforms for bottles (packaging conversion)
+    chemical: pet-bottle-preform
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [pet]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: pet-preform-1, tier: 2, note: "bottle-grade chips dedusted, dried to 20 ppm of water, melted, injection moulded and packed, 23.5 g each, 8 t/h (70 kt/a); 4 % of the melt rejected, 90 % of the rejects reground; electricity 0.889 kWh/kg, gas and water from one audited US plant (MU0063, 2025) at an ASSUMED weight; dataset 2026-12-31"}]
+    note: >-
+      Not ranked yet (ADR 0073): added with its covering folder, not judged on the criteria of
+      docs/coverage.md. Issue #1825 (manufactured and consumer goods; only this packaging good).
+      Bottle blowing, filling and end of life are outside. No open world production figure was
+      read, so the band stays n/a.
   - id: phenylenediamines
     title: Phenylenediamines
     chemical: m-phenylenediamine

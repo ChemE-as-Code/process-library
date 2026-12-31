@@ -1,0 +1,122 @@
+# Goal and scope of the power-generation-coal-1 LCA. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv, dataset.yaml,
+# manifest.json); never edit those by hand. Decisions: DESIGN.md D-010.
+#
+# Preliminary gate-to-gate inventory per kWh of net electricity at the 345 kV busbar: every
+# exchange of the balanced flowsheet and the emissions the flowsheet does not carry (CO, CH4, N2O,
+# VOC by AP-42, dust and mercury by NETL's stack rates). The backgrounds are linked in the Atlas
+# build by lca/mappings.yaml; here they are `missing:` with what to connect.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of electricity from a supercritical
+  pulverised-coal plant without CO2 capture at NETL's Case B12A operating point (650 MW net, full
+  load, ISO ambient), for the concept stage: the foreground exchanges per kWh of net electricity
+  delivered at high voltage, ready to be linked to background datasets (coal supply first). No
+  impact assessment is claimed.
+functional_unit: {product: ELEC, amount: 1, unit: kWh}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: "Supercritical pulverised-coal boiler, bituminous coal (27.1 MJ/kg HHV as received, 2.5 wt% S), single-reheat steam cycle 24.1 MPa/593 degC/593 degC, low-NOx burners with SCR, hydrated lime and activated carbon injection, fabric filter, wet limestone desulfurisation with forced oxidation, mechanical-draft wet cooling tower; 650 MW net, 40.2 % net efficiency (HHV), 41.7 % (LHV); no CO2 capture"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA), on numbers of NETL's Cost and Performance Baseline Revision 4a (a US government report)"
+case: design
+system_model: cutoff
+flows:
+  # raw materials
+  - {key: feed:COAL, missing: "not linked here: bituminous coal at the plant (mining, preparation, transport); linked in the Atlas build by lca/mappings.yaml (hard-coal). Its combustion is in this dataset; the methane of the coal mine is NOT (it belongs to the coal supply, D-010)", source: "S1: 214,574 kg/h as received, 0.330 kg/kWh (D-003)"}
+  - {key: feed:AIR, free: true, source: "S2, S7, S19: ambient air, a resource taken without burden"}
+  - {key: feed:NH3W, missing: "not linked here: aqueous ammonia, 25 wt% NH3; linked in the Atlas build to processes/ammonium-hydroxide-1 (lca/mappings.yaml)", source: "S5: the SCR's ammonia (D-005)"}
+  - {key: feed:HLIME, missing: "not linked here: hydrated lime; linked in the Atlas build to processes/hydrated-lime-1 (lca/mappings.yaml)", source: "S8: dry sorbent injection for SO3 (D-006)"}
+  - {key: feed:PAC, missing: "not linked here: powdered activated carbon; linked in the Atlas build by lca/mappings.yaml (activated-carbon); its bromination is not counted", source: "S9: activated carbon for mercury (D-006)"}
+  - {key: feed:LST, missing: "not linked here: crushed limestone; linked in the Atlas build by lca/mappings.yaml (limestone)", source: "S15: 20,757 kg/h (D-007)"}
+  - {key: feed:RW, missing: "not linked here: untreated raw water for the desulfurisation and the cooling tower (half municipal, half ground water in SRC-1); a water resource", source: "S16, S18, S50 (D-007, D-009)"}
+  - {key: feed:DMW, missing: "not linked here: demineralised water; linked in the Atlas build by lca/mappings.yaml (water, deionised)", source: "S48 condenser make-up and S22 ammonia dilution (D-005, D-008)"}
+  # outputs to the environment
+  - {key: product:STACK, emission: true, source: "S20: stack gas to atmosphere through a 152 m stack (D-007)"}
+  - {key: product:VENT, emission: true, source: "S49: deaerator vent and cycle blowdown, water only (D-008)"}
+  - {key: product:EVAP, emission: true, source: "S51: cooling tower evaporation and drift (D-009)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "S20: CO2 of the coal's burnt carbon (498,201 kg/h, 0.7664 kg/kWh) and the air's CO2 passing through (1,072 kg/h, 0.0016 kg/kWh, 0.2 % of the flow), counted as fossil with the rest (ASSUMED, D-010, as power-generation-1)"}
+  - {key: emission:CO2L, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "S20: CO2 set free from the limestone by the SO2 and HCl absorption (7,155 kg/h, 0.0110 kg/kWh), kept apart from the coal's (D-007)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "S20: SRC-1 Exhibit 4-67, 1,503 t/a (D-007)"}
+  - {key: emission:NO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "S20: NOx as NO2, SRC-1 Exhibit 4-67, 1,622 t/a (D-005)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "S20: SCR slip at the 2 ppmv design limit of the end of the catalyst's life (SRC-1 Exhibit 4-62), ASSUMED all the time and through the absorber: an upper value (D-005)"}
+  - {key: emission:HCL, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "S20: 1 % of the coal's chlorine (SRC-1 section 4.1.7, D-007)"}
+  - {key: emission:H2O, free: true, source: "water vapour of the stack gas and the cooling tower, and the cycle's vent (S20, S51, S49); the water taken is counted at feed:RW and feed:DMW"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the air and the coal's nitrogen as N2"}
+  - {key: emission:O2, free: true, source: "excess O2 of the air returned"}
+  - {key: emission:AR, free: true, source: "argon of the air returned"}
+  # emissions by factors (D-010)
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "combustion estimate (D-010)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "combustion estimate, unburnt methane at the stack only, not the coal mine's (D-010)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "combustion estimate (D-010)"}
+  - {key: emission:NMVOC, missing: "a lumped VOC has no CAS number: 'NMVOC, non-methane volatile organic compounds, to air'; the Atlas build links the component NMVOC by the shared lci/mappings.yaml biosphere entry", source: "combustion estimate (D-010)"}
+  - {key: emission:Hg, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "combustion estimate (D-010)"}
+  - {key: emission:PM2.5, missing: "particulate matter has no CAS number: 'particulate matter, < 2.5 um, to air'; linked in the Atlas build by the shared biosphere entry", source: "combustion estimate (D-010)"}
+  - {key: emission:PM2.5-10, missing: "particulate matter has no CAS number: 'particulate matter, > 2.5 um and < 10 um, to air'; linked in the Atlas build by the shared biosphere entry", source: "combustion estimate (D-010)"}
+  - {key: emission:PM10-plus, missing: "particulate matter has no CAS number: 'particulate matter, > 10 um, to air'; linked in the Atlas build by the shared biosphere entry", source: "combustion estimate (D-010)"}
+  # residues and wastes
+  - key: product:BA
+    treatment: {kind: waste, route: "landfill of coal ash"}
+    missing: "not linked here: landfill of bottom ash; linked in the Atlas build by lca/mappings.yaml (inert-waste-landfill, ASSUMED)"
+    source: "S4: 4.3 t/h dry (D-004)"
+  - key: product:FA
+    treatment: {kind: waste, route: "landfill of coal ash"}
+    missing: "not linked here: landfill of fly ash with spent sorbents and salts; linked in the Atlas build by lca/mappings.yaml (inert-waste-landfill, ASSUMED: leaching is not counted)"
+    source: "S12: 19.4 t/h; not saleable to concrete because of the injected sorbents (SRC-1 section 4.1.5, D-010)"
+  - key: product:GYP
+    treatment: {kind: waste, route: "material recovery: wallboard (gypsum plaster)"}
+    missing: "not linked here: FGD gypsum to use in wallboard; a cut-off exclusion in the Atlas build (material-recovery): it leaves burden-free and no credit is given (D-010)"
+    source: "S21: 35.2 t/h with 10 wt% moisture (D-007)"
+  - key: product:BLOWDOWN
+    treatment: {kind: waste, route: wastewater-treatment}
+    missing: "not linked here: treatment of cooling tower blowdown; linked in the Atlas build by lca/mappings.yaml (wastewater, the library's utility-wwtp)"
+    source: "S52 (D-009)"
+  # losses: heat to the surroundings
+  - {key: product:AMBIENT, free: true, source: "Q3, Q15: generator and transformer losses, heat to the surroundings, no burden (D-008, D-009)"}
+operation:
+  hours_per_year: 7446
+  life_years: 30
+  source: "design basis: SRC-1's 85 % capacity factor x 8760 h taken as full-load hours (ASSUMED, D-002); 30 a operating period as SRC-1 levelises its costs"
+# Emissions the flowsheet does not carry (D-010), per tonne of coal as fired (214.574 t/h).
+emission_estimates:
+  - id: boiler-combustion
+    title: Pulverised-coal boiler (B-101), after the fabric filter (F-101) and the absorber (C-101)
+    method: combustion
+    equipment: [B-101, F-101, C-101]
+    add: true
+    activity: {value: 214.574, unit: t, source: "coal as fired per hour, S1 (SRC-1 Exhibit 4-65)"}
+    factors:
+      CO: {value: 0.25, unit: kg/t, source: "US EPA AP-42 section 1.1 (9/98), Table 1.1-3: PC, dry bottom, wall-fired, bituminous, 0.5 lb/ton (rating A) x 0.5 (SRC-2)"}
+      CH4: {value: 0.02, unit: kg/t, source: "US EPA AP-42 section 1.1 (9/98), Table 1.1-19: PC-fired, dry bottom, wall fired, 0.04 lb/ton (rating B) x 0.5 (SRC-2)"}
+      N2O: {value: 0.015, unit: kg/t, source: "US EPA AP-42 section 1.1 (9/98), Table 1.1-19: PC-fired, dry bottom, wall fired, 0.03 lb/ton (rating B) x 0.5 (SRC-2); N2O formed over the SCR catalyst not counted"}
+      NMVOC: {value: 0.03, unit: kg/t, source: "US EPA AP-42 section 1.1 (9/98), Table 1.1-19: total non-methane organic compounds, 0.06 lb/ton (rating B) x 0.5 (SRC-2)"}
+      Hg: {value: 4.348e-06, unit: kg/t, source: "SRC-1 Exhibit 4-67: 1.36E-6 kg per gross MWh x 686 MW / 214.574 t/h (97.1 % removed, section 4.3.4.1)"}
+      PM2.5: {value: 0.06933, unit: kg/t, source: "SRC-1 Exhibit 4-67: 209 t/a of particulate / 7446 h / 214.574 t/h = 0.13081 kg/t, x 53 % at or below 2.5 um (AP-42 Table 1.1-6, dry bottom PC boiler after a baghouse, rating E, SRC-2)"}
+      PM2.5-10: {value: 0.05102, unit: kg/t, source: "0.13081 kg/t x (92 - 53) % (AP-42 Table 1.1-6, baghouse, SRC-2)"}
+      PM10-plus: {value: 0.01046, unit: kg/t, source: "0.13081 kg/t x (100 - 92) % (AP-42 Table 1.1-6, baghouse, SRC-2)"}
+    cas: {CO: 630-08-0, CH4: 74-82-8, N2O: 10024-97-2, Hg: 7439-97-6}
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: >-
+      D-010: NETL's own stack rates of dust and mercury for this plant, AP-42's factors for the
+      species NETL does not give. The carbon of CO, CH4 and VOC (about 32 kg/h, 0.02 % of the
+      stack's) is not taken out of the CO2, and the dust (28 kg/h) not out of the fly ash.
+emission_exclusions:
+  - {id: trace-elements, method: combustion, equipment: [B-101, F-101, C-101], reason: "HF and trace metals other than mercury: SRC-1 gives none and does not state the coal's fluorine or metal contents; not estimated, a known gap for the toxicity categories (D-010)", source: "D-010"}
+  - {id: so3-slip, method: combustion, equipment: [C-101], reason: "SO3 and sulfuric acid mist passing the filter, about 4 kg/h of sulfur by SRC-1 Exhibit 4-69 less Exhibit 4-67: counted with the gypsum's sulfur here (D-006)", source: "D-006"}
+  - {id: startup, method: non-routine, equipment: [B-101], reason: "start-ups (natural gas), shutdowns and part load are not modelled (D-002)", source: "D-002"}
+  - {id: coal-and-ash-dust, method: non-routine, reason: "diffuse dust and methane of the coal pile and dust of the ash handling are not estimated at the concept stage", source: "D-010"}
+  - {id: blowdown-effluent, method: effluent, exchange: product:BLOWDOWN, reason: "the blowdown's dissolved solids and treatment chemicals are not modelled; it goes to treatment", source: "D-009"}
+cutoff:
+  - {id: scr-catalyst, title: "SCR catalyst replacement, 12.5 ft3 a day after an initial 13,656 ft3 (SRC-1 Exhibit 4-76)", direction: input, unit: kg, reason: "given by volume only; no density or composition sourced", source: "D-010"}
+  - {id: water-treatment-chemicals, title: "Make-up and waste water treatment chemicals (SRC-1 Exhibit 4-76, 13.0 a day)", direction: input, unit: kg, reason: "the exhibit's unit (lb or ton) is not clear and the chemicals are not named", source: "D-010"}
+  - {id: construction, title: "Construction, maintenance and decommissioning of the plant", direction: input, unit: kg, reason: "part of issue #1824", source: "D-010"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "3510", cpc: "17100"}
+  geography: {description: "Generic site at ISO ambient conditions, country not chosen (NETL's reference site is in the midwestern United States, burning Illinois No. 6 coal); no regional background applied"}
+  system_model: cutoff
+  technology_level: current
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, power-generation-coal-1 concept design (agent run, unreviewed)"

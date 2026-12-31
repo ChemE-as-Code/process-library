@@ -328,17 +328,92 @@ ADR 0118: the design models every column stage by stage. `cheme process rigorous
 
 **Aspen.** All three columns are RADFRAC (ADR 0118, 0119). C-203 at the DWSIM design (32 stages, feed 16, MOLE-RR 0.65, bottoms 41.6632 kmol/h): condenser 4 757 kW (DWSIM 4 746, +0.2 %), reboiler 4 502 kW (4 485, +0.4 %). C-201 (the rigorous-spec seed works in Aspen): 36 stages, feed stage 17, reflux 1.94, distillate 15.3075 kmol/h (the propane draw of the DWSIM solution): propane in the bottoms 9e-12 (limit 5e-04), benzene in the LPG 0.0111 (limit 0.02); condenser 175 kW, reboiler 2 520 kW (shortcut 199 / 2 532 kW: -12.2 % / -0.4 %). C-202: 40 stages, feed stage 14, reflux 0.6, distillate 1 477.1 kmol/h: benzene in the bottoms 5e-17 (limit 2e-04), cumene in the distillate 2.1e-04 (limit 5e-04); condenser 22 915 kW, reboiler 20 854 kW (shortcut 21 369 / 19 342 kW: +7.2 % / +7.8 %). The seed's 25 stages and reflux 0.5 meet both keys only at the exact bottoms flow of the standalone check; in the plant loop the cumene key was missed by 8 % (distillate 1 477.58 kmol/h) or the benzene key by 5x (1 476.5), so the stages went to 40 and the reflux to 0.6. The benzene recycle of the plant is a neutral loop (the fresh benzene is balanced by the benzene consumed and lost, so only a fixed flow pins it): C-201's and C-202's distillate flows are the DWSIM solution's, not their bottoms flows, which drift. The differences between the shortcut columns of the DWSIM model and these rigorous columns are **model choice**; the rest of the cross-check stands as classified in D-016 and D-017 (Q5 +0.8 %, the C-204 duties -4.7 % / -8.5 %: property data). Sizing takes the more demanding value: C-201 reboiler 2 532 kW (DWSIM) and condenser 199 kW (DWSIM), C-202 22 915 / 20 854 kW (Aspen), C-203 4 757 / 4 502 kW (Aspen). The rigorous design of C-201 and C-202 needs an AspenTech licence to rerun; the DWSIM model alone reproduces their shortcut.
 
+### D-019 Benzene from btx-1, propylene from propylene-pdh-1 (2026-12-31)
+Decision (#788): the Atlas LCI links `feed:BZF` to btx-1's `product:BENZENE` and `feed:PRF` to
+propylene-pdh-1's `product:propylene`, both kg for kg (lca/mappings.yaml). The flowsheet, its
+feeds (D-003) and the sizing do not change.
+
+**Benzene.** The library's producers, by the composition in their datasets. Last column: cymenes
+per kg of cumene if all the toluene in 22.16 t/h of benzene were propylated and stayed in the
+product, an upper bound (toluene kg/h x 134.22 / 92.14 / 34.0 t/h):
+
+| producer | benzene, wt% | toluene, wt% | make, t/h | cymenes in cumene, wt-ppm |
+|---|---|---|---|---|
+| btx-1 (reformate extraction) | 99.86 | 0.026 | 0.89 | 246 |
+| hda-1 (toluene hydrodealkylation) | 99.88 | 0.118 | 12.5 | 1120 |
+| styrene-1 (by-product) | 99.44 | 0.557 | 0.29 | 5285 |
+
+Reason: toluene is the benzene impurity that turns into a product impurity (cymenes; UOP data
+sheet, D-020), and the 99.95 wt% target leaves 500 wt-ppm for everything. btx-1 has the least
+toluene, 4 to 21 times below the others. Its route is an established main source of benzene
+(about 45 % of US benzene in the early 1990s: US EPA 1998, EPA-454/R-98-011, p. 3-5, as read in
+docs/discovery/866-benzene-crude-benzole.md), and nitrobenzene-1 and the open background's
+benzene entry already take it.
+Rejected: hda-1 (more toluene in the product, and a further conversion step, since it starts from
+purchased toluene); styrene-1 (a by-product stream below any purchase grade); no choice (the gap
+#788 asks to close).
+
+**Propylene.** propylene-pdh-1 makes 60 t/h (this feed is 12.6 t/h), as its one main product, and
+is the producer the library's other propylene consumers link. It sells polymer grade, 99.59 wt%
+propylene and 0.41 wt% propane; no library process sells a chemical grade.
+Rejected: ethylene-1 (99.48 wt%, but 3.3 t/h, a quarter of the need: an ethane cracker makes
+little propylene). Also possible at polymer grade, not chosen: ethylene-naphtha-1 and
+mto-olefins-1.
+
+**Grade and what is not counted.**
+- Benzene: the feed is modelled pure; btx-1's 0.14 wt% of impurities is not modelled. Its
+  non-aromatics (0.11 wt%, 24 kg/h) do not react: they would build up in the benzene loop and
+  need a purge this concept does not have (I-01).
+- Propylene: the feed is 94.77 wt% propylene and 5.23 wt% propane (660 kg/h, which leaves as
+  LPG). Kg for kg, the propane carries the burden of polymer-grade propylene. The 11.96 t/h of
+  propylene contained is in 12.01 t/h of propylene-pdh-1's product, so the link draws 5.1 % more
+  than that: an overstatement, stated and not scaled away. A `content:` (ADR 0043) does not
+  apply, because the feed itself is a mixture.
+- A plant that really bought polymer grade would have about 0.05 t/h of propane to purge instead
+  of 0.66: C-201 and the LPG product would nearly disappear. The chemical-grade design stands.
+- Not counted: transport and storage between the plants, and the small pressure differences (the
+  suppliers deliver at 3.5 and 18 bar(a), this plant takes 4 and 20).
+- Scale: btx-1 makes 0.89 t/h of benzene and this plant needs 22.2, the output of 25 such units.
+  The link is per kg, a statement on route and burden, not a physical one-to-one supply.
+
+**Where the link acts.** In the Atlas LCI build. Core reads no dataset outside the plant's own
+folder ("outside the repository", tried on c84e4d2), so in this study's own files
+(lca/results.*, lca/gaps.csv) both feeds stay `missing:`, now with the supplier named, as in the
+library's other linked processes (nitrobenzene-1, propylene-oxide-1). The study still has no
+total of its own; process.yaml goes back to `lca.source: auto`, and the catalog reports the
+footprint as not computed, with the reason (ADR 0029). This amends D-013.
+
+### D-020 Outlet specification of the cumene (2026-12-31)
+Decision: the boundary product is isolated cumene to storage or acetone-1, at least 99.95 wt%
+(D-002). For the impurities the model leaves out, the design basis now sets limits, ASSUMED:
+n-propylbenzene at most 300, ethylbenzene at most 100 and butylbenzenes at most 15 wt-ppm, and
+bromine index at most 5.
+Source: the typical commercial levels a licensor of the same route states for high-purity feeds
+(UOP LLC, 2016, Q-Max Process data sheet UOP4522-31b, p. 2; free to read, copyrighted, facts
+only). They are what a plant reaches, taken here as limits; they are not a purchase
+specification. The same sheet says that cymenes depend on the toluene in the benzene.
+Not used: ASTM D4077 is the trade specification of cumene. It covers these impurities, but its
+limits are only in the paid standard, which was not read; no value here is from it. The Versalis
+brochure (re-read 2026-12-31) gives the total purity only. US 7,683,228 B2 reports 1200 to 3000
+wt-ppm n-propylbenzene in the product of the transalkylation step, against 80 in its alkylation
+product: the transalkylator matters for this limit, and the model does not cover it.
+Result: **compliance is not shown.** The simulated product holds 184 wt-ppm of benzene and DIPB.
+With the three organic impurities at their limits (415 wt-ppm) that is about 600 wt-ppm, or
+99.94 wt% cumene, just under the target; with btx-1's cymenes at their upper bound (246) it is
+99.92 wt%. Meeting 99.95 wt% then needs less benzene and DIPB in the product (C-202 and C-203
+specifications, D-008), or less toluene in the benzene. The columns are not changed here (I-03).
+
 ## Open inputs
 
 | id | what | why it matters | status |
 |---|---|---|---|
-| I-01 | fresh benzene purity (toluene, non-aromatics, water, sulfur) | impurities, product spec | ASSUMED pure |
-| I-02 | propylene grade (propane content), supply pressure | depropaniser size, propane recycle | ASSUMED 95 mol% |
-| I-03 | commercial cumene specification (n-propylbenzene, ethylbenzene, butylbenzenes, bromine index) | n-propylbenzene forms on zeolite and is not separable from cumene | not modelled |
+| I-01 | fresh benzene purity (toluene, non-aromatics, water, sulfur) | impurities, product spec, a purge of the benzene loop | supplier chosen: btx-1, 99.86 wt% (D-019); still modelled as pure; water and sulfur unknown |
+| I-02 | propylene grade (propane content), supply pressure | depropaniser size, propane recycle | supplier chosen: propylene-pdh-1, polymer grade at 18 bar(a) (D-019); the design keeps the ASSUMED 95 mol% at 20 bar(a), inside the 92-99.5 mol% the UOP data sheet gives for chemical to polymer grade |
+| I-03 | commercial cumene specification (n-propylbenzene, ethylbenzene, butylbenzenes, bromine index) | n-propylbenzene forms on zeolite and is not separable from cumene | limits recorded, ASSUMED from an open source (D-020); formation not modelled and compliance not shown; ASTM D4077's limits not read |
 | I-04 | benzene/propylene ratio, bed count, propylene staging | DIPB make against benzene recycle and column duties | ASSUMED 4, one cooled reactor |
 | I-05 | transalkylation equilibrium and DIPB conversion | recycle size | ASSUMED 0.40, not checked |
 | I-06 | LP steam level and its user (acetone-1's CHP concentration uses LP steam) | the export's value and allocation | ASSUMED 250 kPa(a) |
 | I-07 | oily water, vacuum vents, drains (licensor names them) | emissions | not quantified |
 | I-08 | heat integration (benzene column, product cooler, reactor heat level) | steam use six times the licensor's | open |
 | I-09 | selectivity split at the design ratio, heavy-end species | yield, heavy ends | ASSUMED, informed by US4891458A Ex. 4 |
-| I-10 | registry slugs for propane (LPG) and polyalkylbenzene heavy ends | listing the by-products under chemistry | missing in chemicals/chemicals.yaml |
+| I-10 | registry slugs for propane (LPG) and polyalkylbenzene heavy ends | listing the by-products under chemistry | `propane` exists now, the LPG is not named under chemistry yet (it would become the Atlas's propane producer: a decision of its own); heavy ends missing |
