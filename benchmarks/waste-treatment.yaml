@@ -141,6 +141,15 @@ kpis:
       The dataset's value follows from the residues' chlorine content and its ASSUMED 30 wt%
       strength and 99.9 % absorption (D-006).
 
+  pet-bale-yield:
+    title: Recycled pellet mass per mass of sorted bales
+    unit: kg/kg
+    no_open_reference: Franklin (2011) reviewed 2026-12-31 is the design source. The open plastics conversion model starts with flake and gives no independent bale yield.
+  pet-grid:
+    title: Plant electricity per kg of pellets
+    unit: kWh/kg
+    no_open_reference: Franklin (2011) reviewed 2026-12-31 supplies the design. The open plastics conversion model uses a sheet extrusion proxy without bale preparation.
+
 datasets:
   - process: waste-incineration-1
     dataset: incineration-of-mixed-municipal-solid-waste-on-a-moving-grate-with-heat-oriented-chp-20-t-h
@@ -191,3 +200,11 @@ datasets:
           about 3e-6 (relative) below the single reference value. Not a deviation of the design.
       cri-acid-per-residue:
         expression: product:HCLAQ / (feed:HE + feed:LE)
+  - process: pet-mechanical-recycling-1
+    dataset: pet-mechanical-recycling
+    conditions: {technology: Hot wash and melt filtration, basis: US survey proxy before allocation}
+    kpis:
+      pet-bale-yield:
+        expression: product:RPET / feed:BALES
+      pet-grid:
+        expression: feed:POWER / product:RPET
