@@ -24,7 +24,8 @@ marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are me
 | Item | Reference case | Basis |
 | --- | --- | --- |
 | Product | Poly(ethylene oxide) homopolymer powder, CAS 25322-68-3 | [2, p. 2] |
-| Molecular weight | About 4,000,000 g/mol | POLYOX WSR-301 [3, p. 15]. The maker's value comes from flow measurements; other methods may differ [4, p. 5] |
+| Molecular weight, nominal | About 4,000,000 g/mol | POLYOX WSR-301 [3, pp. 15, 16]. The maker's value comes from flow measurements; other methods may differ [3, p. 16; 4, p. 5] |
+| Molecular weight range of this grade | **OPEN** | The sources we read give one approximate value for WSR-301, with no minimum, maximum or distribution |
 | Viscosity, 1% in water at 25 °C | 1,650 to 5,500 mPa·s | [3, p. 15] |
 | Anti-caking agent | 0.5% colloidal silica | Patent example [1, col. 5]. The safety sheet of a sister grade allows up to 3% fumed silica [2, p. 2] |
 | Catalyst residue | At most 1.0% alkaline earth metals, counted as CaO | [3, p. 18] |
@@ -35,6 +36,11 @@ marks our arithmetic, and **OPEN** marks what we could not source. Tonnes are me
 **Use:** pumping aid for concrete, binder and lubricant for ceramics, and thickener for denture adhesives
 [3, pp. 8, 9, 11].
 
+**The nominal 4,000,000 g/mol and the viscosity window together define the reference case.** With the grade's own range
+OPEN, a powder counts as this grade if its 1% solution falls between 1,650 and 5,500 mPa·s at 25 °C. We do not convert
+that window into a molecular-weight range, because the result would depend on the method and formula chosen. The
+100,000 to 8,000,000 g/mol quoted below covers the whole product family, not WSR-301.
+
 **Functional unit: 1,000 kg of dried, stabilised powder at the plant gate.** Compare it only with grades of similar
 solution viscosity.
 
@@ -42,7 +48,7 @@ solution viscosity.
 
 | Product | Size | How it is made |
 | --- | --- | --- |
-| **This product** | 100,000 to 8,000,000 g/mol across the commercial range [3, p. 3] | Metal catalyst, solid grains in a hydrocarbon. No starter is dosed |
+| **This product** | Nominal 4,000,000 g/mol. The POLYOX family as a whole spans about 100,000 to 8,000,000 g/mol [3, p. 3] | Metal catalyst, solid grains in a hydrocarbon. No starter is dosed |
 | Polyethylene glycol (PEG) | Much shorter chains of the same repeat unit. The upper limit of commercial grades is **OPEN** | EO is added to water or a glycol with a base catalyst. The starter sets the chain length (textbook chemistry, no plant source read) |
 | Polyether polyol, [brief #1147](1147-polyether-polyols.md) | About 3,000 g/mol for its reference triol | Mostly propylene oxide, added to glycerol with potassium hydroxide |
 
@@ -224,7 +230,7 @@ are not known. A process entry today would mostly repeat the footprint of `ethyl
 2. **Isopentane:** slurry concentration, recovery and losses, plus a supply dataset.
 3. **Steam, electricity and nitrogen** per tonne, from a plant or an equipment calculation.
 4. **Batch data:** reaction time, conversion, peak cooling load and catalyst induction time.
-5. **Product specification:** residual EO, moisture, stabiliser and silica for the 4,000,000 g/mol grade.
+5. **Product specification:** molecular-weight range and distribution, with the test method, plus residual EO, moisture, stabiliser and silica for the 4,000,000 g/mol grade.
 6. **Catalyst supply:** calcium metal data, ammonia recovery and the calcium basis of the plant yields.
 7. **Heat of polymerisation** in a hydrocarbon slurry, to narrow the 2.0 to 2.6 GJ/t range.
 8. **A hazard review** by qualified people.
@@ -237,7 +243,7 @@ Facts are restated in our own words. No table, figure or passage is reproduced.
 | --- | --- | --- | --- |
 | 1 | [US 4,267,309](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4267309) (1981), olefin oxide polymerisation catalysts | Cols. 1 to 10. Plant table checked on the page image | Patent; single facts only. Plant not named, data from the 1970s |
 | 2 | Specialty Products US, LLC (2018), [safety data sheet, POLYOX WSR 308](https://www.chempoint.com/products/download?grade=5357&type=msds) | Composition, stability and regulatory sections | Company copyright; single facts only. A heavier sister grade, not WSR-301 |
-| 3 | Dow (March 2002), [POLYOX Water-Soluble Resins brochure](https://cms.chempoint.com/ic/getattachment/784dc4c2-9358-4db9-a1c9-2588fbb0854e/attachment.aspx) | PDF pp. 3, 8, 9, 11, 15, 18 | Company copyright; single facts only. Typical values, not a specification |
+| 3 | Dow (March 2002), [POLYOX Water-Soluble Resins brochure](https://cms.chempoint.com/ic/getattachment/784dc4c2-9358-4db9-a1c9-2588fbb0854e/attachment.aspx) | PDF pp. 3, 8, 9, 11, 15, 16, 18 | Company copyright; single facts only. Typical values, not a specification |
 | 4 | DuPont, [POLYOX industrial brochure](https://cms.chempoint.com/ic/getattachment/813d5b2d-a040-4f3f-9745-50e421058833/attachment.aspx), undated | PDF pp. 2 to 7 | Company copyright; single facts only |
 | 5 | [US 9,598,536](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9598536) (2017), high molecular weight epoxide polymers | Background and the polymer recovery passage | Patent; single facts only. Read by text recognition |
 | 6 | [US 3,624,008](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/3624008) (1971), catalyst and method for EO polymerisation | Cols. 1 to 8, on page images | Patent; single facts only. Example V's stated EO feed rate and time give more EO than the polymer made, so we take no conversion from it |
@@ -257,4 +263,5 @@ Facts are restated in our own words. No table, figure or passage is reproduced.
 - *Ethylene Oxide Polymers*, Kirk-Othmer Encyclopedia ([collection DOI](https://doi.org/10.1002/0471238961)), and
   [*Polyoxyalkylenes*, Ullmann's Encyclopedia](https://doi.org/10.1002/14356007.a21_579). Neither chapter was opened. The
   Ullmann notes in the issue only pointed to topics.
+- A molecular-weight range or distribution for WSR-301. Two web searches on 2026-12-31 found only the nominal value.
 - Plant capacities of Sumitomo Seika and Meisei Chemical Works, two Japanese suppliers. Our web searches found none.
