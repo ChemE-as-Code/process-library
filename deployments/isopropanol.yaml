@@ -1,0 +1,294 @@
+# Real plants, a sample and not a census: facts in our own words, each with its sources.
+# docs/deployments.md; ADR 0045. What the sources do not say (a catalyst, "direct") is in the notes.
+schema: cheme-as-code/deployments/v1
+id: isopropanol
+title: Isopropanol (2-propanol)
+processes: [isopropanol-1]
+issue: 1129
+plants:
+- id: haike-xinyuan-dongying-ipa
+  operator: Haike Xinyuan (Shandong Haike Chemical Group)
+  site:
+    name: Dongying, Shandong
+    country: CN
+  route: Direct hydration of propylene with a dedicated resin catalyst; the operator describes it with the gas-liquid route over a cation-exchange resin
+  same_route_as: [isopropanol-1]
+  licensor: Dalian Institute of Chemical Physics (DICP)
+  capacity:
+    value: 30000
+    unit: t/a
+    product: isopropanol
+  status: operating
+  dates:
+    startup: "2005-11"
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: https://www.chemnews.com.cn/c/2006-01-10/541723.shtml
+    kind: press
+    published: "2006-01"
+    retrieved: "2026-12-31"
+    supports: [operator, route, licensor, capacity, startup, scale]
+  - url: http://dicp.cas.cn/yjxt_1/dnl12/yjcg/
+    kind: licensor
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, licensor, capacity, startup, scale]
+  - url: https://www.cnfin.com/gs-lb/detail/20251113/4334418_1.html
+    kind: press
+    published: "2025-11"
+    retrieved: "2026-12-31"
+    supports: [operator, status]
+  note: "The resin is the operator's statement (interview of January 2006). A review by the licensor's staff of August 2005 (https://dmto.dicp.ac.cn/dnl12eng/2005-15.PDF) describes DICP's hydration catalyst as a modified beta zeolite, and DICP's own pages say only solid acid, so the catalyst is contested. The November 2025 article lists one isopropanol unit of 45,000 t/a among the company's plants, without its catalyst or its operating rate."
+- id: kailing-zhangjiagang-ipa
+  operator: Kailing Chemical (Zhangjiagang) Co., Ltd.
+  site:
+    name: Yangtze River Chemical Industrial Park, Zhangjiagang, Jiangsu
+    country: CN
+  route: Hydration of propylene vapour with liquid water over fixed beds of a resin catalyst, unconverted propylene recycled
+  licensor: Dalian Institute of Chemical Physics (DICP)
+  capacity:
+    value: 50000
+    unit: t/a
+    product: isopropanol
+  status: operating
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: http://www.jsxrhjjc.com/UpLoad/202307/2023071758957929.pdf
+    kind: company
+    published: "2023-06"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, status, scale]
+  - url: https://zcc.dicp.ac.cn/nengyuanhuagong2024.pdf
+    kind: licensor
+    published: "2024"
+    retrieved: "2026-12-31"
+    supports: [operator, route, licensor, capacity]
+  note: "Environmental acceptance report, written by the company; built March 2023 and run at full rate on the two test days of June 2023. It names the spent catalyst a resin but not an ion-exchange resin, so no same_route_as, although the reactor conditions are those of the resin route (isopropanol-1 DESIGN.md D-014). Diisopropyl ether, 3,000 t/a, is recovered as a by-product."
+- id: jiangsu-xinhua-binhai-ipa
+  operator: Jiangsu Xinhua Chemical Co., Ltd.
+  owner: Zhejiang Xinhua Chemical Co., Ltd.
+  site:
+    name: Binhai coastal chemical park, Yancheng, Jiangsu
+    country: CN
+  route: Direct hydration of propylene
+  licensor: Dalian Institute of Chemical Physics (DICP)
+  capacity:
+    value: 50000
+    unit: t/a
+    product: isopropanol
+  status: operating
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2025/2025-4/2025-04-29/11022472.PDF
+    kind: company
+    published: "2025-04"
+    retrieved: "2026-12-31"
+    supports: [owner, route, licensor, capacity, status, scale]
+  - url: https://dmto.dicp.ac.cn/info/1076/1458.htm
+    kind: licensor
+    retrieved: "2026-12-31"
+    supports: [operator, route, licensor, capacity]
+  - url: https://www.skysevenchem.com/newslist.php?id=867
+    kind: press
+    published: "2025-05"
+    retrieved: "2026-12-31"
+    supports: [operator, owner, site]
+  note: "Catalyst not named by the sources (DICP: a solid acid), so no same_route_as. The May 2025 article gives 45,000 t/a and a planned second line of 50,000 t/a. The owner also makes isopropanol from acetone in a separate unit."
+- id: ineos-moers-ipa
+  operator: INEOS Solvents Germany GmbH
+  site:
+    name: Moers
+    country: DE
+  route: Propylene reacted with water by a process developed in-house
+  capacity:
+    value: 155000
+    unit: t/a
+    product: isopropanol (approximate annual quantity the site can make)
+  status: operating
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.brd.nrw.de/system/files/media/document/2026-10/20261022_5_53_beka_bimschg_ineos.pdf
+    kind: permit
+    published: "2026-10"
+    retrieved: "2026-12-31"
+    supports: [operator, site, status]
+  - url: https://www.ineos-solvents.de/fileadmin/pdf/2024_Environmental_declaration_INEOS_Solvents.pdf
+    kind: company
+    published: "2024"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, scale]
+  note: "The sources do not say direct hydration and do not name the catalyst (a solid that is replaced and disposed of), so no same_route_as. A link to the Deutsche Texaco process of US 4,760,203 was not found in a source read. Diisopropyl ether is a by-product."
+- id: ineos-moers-acetone-ipa
+  operator: INEOS Solvents Germany GmbH
+  site:
+    name: Moers
+    country: DE
+  route: Isopropanol from acetone, with a hydrogen purification unit
+  capacity:
+    value: 66000
+    unit: t/a
+    product: isopropanol (permitted maximum)
+  status: announced
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.brd.nrw.de/system/files/media/document/2026-03/amtsblatt_2026_nr_8_dsgvo.pdf
+    kind: permit
+    published: "2026-02"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, scale]
+  - url: https://www.ineos-solvents.de/fileadmin/pdf/2026_Umwelterklaerung_INEOS_Solvents.pdf
+    kind: company
+    published: "2026-04"
+    retrieved: "2026-12-31"
+    supports: [operator, site, status]
+  note: "Permit of 14 November 2025. The company's 2026 declaration says the project is stretched, with completion now foreseen for 2028, and is to replace part of the output of the propylene plant. Some site area was sealed for it in 2024; construction progress is not stated."
+- id: ineos-herne-ipa
+  operator: INEOS Solvents Germany GmbH
+  site:
+    name: Herne
+    country: DE
+  route: Propylene reacted with water, by a process like the site's ethanol process
+  capacity:
+    value: 85000
+    unit: t/a
+    product: isopropanol (approximate annual quantity the site can make)
+  status: operating
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: https://www.ineos-solvents.de/fileadmin/pdf/2021_Umwelterklaerung_INEOS_Solvents.pdf
+    kind: company
+    published: "2021"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, scale]
+  - url: https://www.ineos-solvents.de/fileadmin/pdf/Sicherheitsinformationen_Herne_2023_07_07.pdf
+    kind: company
+    published: "2023-07"
+    retrieved: "2026-12-31"
+    supports: [operator, site, status]
+  note: "The safety information lists phosphoric acid and cyclohexane for the isopropanol plant; the sources do not state what either is used for and do not say direct hydration. No same_route_as."
+- id: shell-pernis-ipa
+  operator: Shell Nederland Chemie
+  site:
+    name: Pernis
+    country: NL
+  route: Direct hydration of chemical-grade propylene with propylene recycle, water removed with cyclohexane as entrainer
+  capacity:
+    value: 150
+    unit: kt/a
+    product: isopropanol
+  status: operating
+  scale: commercial
+  confidence: low
+  sources:
+  - url: https://www.pbl.nl/sites/default/files/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis_4274.pdf
+    kind: press
+    published: "2020-10"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, status, scale]
+  note: "One source, a report of the Dutch environmental assessment agency PBL and TNO (no source kind fits a public study, so it counts as press). It does not name the plant's catalyst: no same_route_as."
+- id: dfpcl-taloja-ipa
+  operator: Deepak Fertilisers and Petrochemicals Corporation Limited
+  site:
+    name: MIDC Taloja, Maharashtra
+    country: IN
+  route: Direct hydration of propylene; phosphoric acid is dosed to the catalyst system
+  capacity:
+    value: 70200
+    unit: t/a
+    product: isopropanol (consented maximum)
+  status: operating
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.ecmpcb.in/cms_authorization/download/MThmNmY3Y2EzYzI1ZmE1YzdmMGNmZDcyNWQzZDljM2YucGRm
+    kind: permit
+    published: "2024-03"
+    retrieved: "2026-12-31"
+    supports: [operator, site, capacity, scale]
+  - url: https://www.bseindia.com/xml-data/corpfiling/AttachHis/3602a7b0-16c9-4a8b-bfdb-0300c1238637.pdf
+    kind: company
+    published: "2024-08"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, status]
+  note: "Direct hydration, but the phosphoric acid dosing points to a phosphoric acid catalyst and not to a resin: no same_route_as. DICP lists a licence of November 2017 to this company for a 100,000 t/a plant; whether it was built was not established."
+- id: lg-chem-yeosu-ipa
+  operator: LG Chem
+  site:
+    name: Yeosu
+    country: KR
+  route: Isopropanol from propylene
+  capacity:
+    value: 165000
+    unit: t/a
+    product: propylene-based isopropanol
+  status: operating
+  scale: commercial
+  confidence: medium
+  sources:
+  - url: https://mbiz.heraldcorp.com/article/10872754
+    kind: press
+    published: "2026-09"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, status, scale]
+  - url: https://www.lgchem.com/product-detail/ipa
+    kind: company
+    retrieved: "2026-12-31"
+    supports: [operator, route]
+  note: "Neither source says whether the hydration is direct or indirect, or names a catalyst: no same_route_as. The company also makes isopropanol from acetone."
+- id: moeve-palos-ipa
+  operator: Moeve (formerly Cepsa)
+  site:
+    name: Palos de la Frontera
+    country: ES
+  route: Isopropanol from acetone and hydrogen
+  capacity:
+    value: 80000
+    unit: t/a
+    product: isopropanol
+  status: operating
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.pcimag.com/articles/115619-new-european-solvent-plant-adds-80-000-tons-of-annual-capacity
+    kind: press
+    published: "2026-12"
+    retrieved: "2026-12-31"
+    supports: [operator, site, capacity, status, scale]
+  - url: https://chemanager-online.com/en/news/cepsa-begins-construction-of-an-isopropyl-alcohol-plant-in-spain
+    kind: press
+    published: "2024-06"
+    retrieved: "2026-12-31"
+    supports: [operator, site, route, capacity, scale]
+- id: deepak-phenolics-dahej-ipa
+  operator: Deepak Phenolics Limited
+  owner: Deepak Nitrite Limited
+  site:
+    name: Dahej, Gujarat
+    country: IN
+  route: Isopropanol from the acetone of the site's phenol plant
+  capacity:
+    value: 30000
+    unit: t/a
+    product: isopropanol
+  status: operating
+  dates:
+    startup: "2020-04"
+  scale: commercial
+  confidence: high
+  sources:
+  - url: https://www.prnewswire.com/in/news-releases/deepak-nitrite-subsidiary-deepak-phenolics-commences-commercial-production-of-ipa-used-in-pharmaceuticals-and-manufacturing-of-sanitizers-839019467.html
+    kind: company
+    published: "2020-04"
+    retrieved: "2026-12-31"
+    supports: [operator, owner, site, route, capacity, status, startup, scale]
+  - url: https://www.indianchemicalnews.com/chemical/deepak-phenolics-starts-ipa-production-5089
+    kind: press
+    published: "2020-04"
+    retrieved: "2026-12-31"
+    supports: [operator, owner, site, route, capacity, status]
+  note: "Capacity at start-up; an undated page of the company shows both 30,000 and 60,000 t/a."
