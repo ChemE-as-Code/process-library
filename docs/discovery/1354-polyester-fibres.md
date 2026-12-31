@@ -42,8 +42,14 @@ steps A–D. Transferring them to bright FDY is **ASSUMED**.
   (*calculated*). Assume the hotter roll provides thermal setting (**ASSUMED**). Residence time and
   resulting shrinkage are **OPEN**. Wind at 2,800–3,200 m/min.
 
-**Staple variant [1].** Gather quenched, finished filaments into tow in cans. Combine and draw the tow,
-heat set, crimp for bulk, cut to length and bale. Crimper settings, cut length, bale moisture and yield are
+The EU polymers BREF [5, §§10.2.6 and 10.2.8] describes chip blending, agitated crystallisation
+to prevent sticking and drying with dehumidified air. Both step A temperatures fit its 150–200 °C
+range for each operation. It confirms extrusion, manifold distribution, spinnerets and package winding.
+It lists drawing before dressing and intermingling, so pre-draw finish here follows [2].
+
+**Staple variant [1, 5 §10.2.7].** Filter the melt before the spinneret, air-quench the filaments
+and collect tow in cans. Apply spin draw finish, combine and draw the tows, crimp for bulk, dry,
+apply final finish, cut to length and bale. Crimper settings, cut length, bale moisture and yield are
 **OPEN**. A bale of short fibres requires its own inventory. Partially oriented yarn for later draw texturing
 also leaves at a different stage from FDY.
 
@@ -74,17 +80,36 @@ Dry PET matches the saleable mass only because assumed losses offset finish and 
 
 The pooled `polyester-fibre` activity [3] assumes 1.0 kg chips and 1.0 kWh electricity per kg fibre.
 Here chips are 1.002 kg/kg as received or 1.000 dry (*calculated* by dividing by 1,000).
-Electricity for drives, extrusion, drying and air conditioning is **OPEN**. Purchased heat for drying,
-melt distribution and heated rolls is also **OPEN**. The temperatures give no utility split or specific demand.
-The inventory's electricity assumption remains unverified and omitted heat cannot be taken as zero.
 
-For a future revision, distinguish chip FDY, direct FDY and staple. Specify chip moisture, add finish and
-waste flows, and meter utilities by route before changing the factors. No inventory change is proposed from
-the assumed yield alone.
+The BREF [5, Table 10.6] reports the following per tonne of PET product.
 
-- `pet-1` [4] finishes with solid-state polycondensation for bottle grade. Its product is unsuitable as a
-  confirmed fibre feed without viscosity and additive qualification. Check a melt take-off before chip cutting
-  for direct spinning and qualify separately purchased fibre chips for the reference.
+| Product | Total energy (MJ/t) | Finish (printed kt/t) | Polymer waste (g/t) |
+| --- | ---: | ---: | ---: |
+| Filament yarn | up to 27,400 | up to 18 | up to 100,000 |
+| Staple fibre | 4,400–8,600 | 3.0–18 | up to 7,700 |
+
+**Energy.** The **ASSUMED** electricity input in [3] converts to 1.0 × 1,000 × 3.6 = 3,600 MJ/t,
+below the staple total range and about 13% of the filament ceiling. That ceiling gives no typical
+FDY demand. The electricity/heat split and delivered versus primary energy basis remain **OPEN**.
+For a future inventory revision, distinguish chip FDY, direct FDY and staple, specify chip moisture,
+include finish and waste, and meter electricity and heat separately on a common basis.
+
+**Finish.** Read kt/t as a likely misprint for kg/t (**ASSUMED**), since even 3 kt would mean
+3,000 t of finish per tonne of fibre. The 0.9% retained finish gives 9 kg/t on saleable yarn and
+9.091 kg/t dry input including rejects. Both fall below the filament ceiling and within the staple
+range on this reading. The table does not distinguish dry solids from formulated finish.
+
+**Reject sensitivity** (*calculated*). The **ASSUMED** 1% gross reject gives 10 kg PET waste per
+saleable tonne. The filament ceiling is 100 kg/t (10% of saleable mass), versus 7.7 kg/t for staple.
+Assigning all 100 kg to rejected PET at unchanged composition gives 100 / 0.990 = 101.010 kg rejected
+yarn, or 9.17% of gross yarn. With the same 2 kg chip water, dry PET rises to 1,090 kg and emulsion
+to 99.091 kg. Water leaving with air is 2 + 0.90 × 99.091 − 1.101 = 90.081 kg.
+**Closure** is 1,092.000 + 99.091 = 1,000 + 101.010 + 90.081 = 1,191.091 kg.
+The table covers polymer waste generally and cannot establish a typical winding reject rate.
+
+- `pet-1` [4, D-001] covers amorphous fibre-grade chip (intrinsic viscosity about 0.6 dL/g)
+  through the pelletiser (S35), before solid-state polycondensation for bottle grade. Use that upstream
+  boundary for purchased chips and assess a melt take-off before pelletising for direct spinning.
 - [#991](991-polyamide-fibre.md) shares drawing and winding equipment. PA6 moisture uptake cannot set PET composition.
 - [#993](993-polyolefin-fibre.md) shares tow finishing with the staple variant but uses polypropylene.
 - [#1198](1198-nonwoven-fabrics.md) forms a bonded web directly, outside either product gate.
@@ -103,3 +128,6 @@ The route is documented but deployment and the largest utility assumptions remai
    preferred conditions for steps A–D and the 150 dtex slub yarn embodiment. Indexed excerpts only.
 3. Repository `lci/open/fibres-textiles.yaml`, `polyester-fibre` inputs and source notes.
 4. Repository `processes/pet-1/DESIGN.md`, opening scope and D-001.
+5. European Commission JRC, [Production of Polymers BREF](https://aida.ineris.fr/sites/aida/files/documents-bref/pol_bref_1006.pdf),
+   October 2006, §§10.2.6–10.2.8 (spinning chips, staple and filament yarn, printed pp. 167–169)
+   and §10.3.3, Table 10.6 (PET processing, printed p. 171).
