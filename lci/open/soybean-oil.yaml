@@ -13,6 +13,8 @@
 #     Pradhan et al. 2009, pp. 12-13; hulls excluded), the library's physical default (docs/system-model.md section 2).
 #     Refining is not allocated (it handles the oil only).
 # Per kg of refined oil the allocation factor on farming and crushing is 1.0256 x 0.206 = 0.211274.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: soybean-oil-refined
@@ -68,6 +70,10 @@ activities:
       mass (20.6 % to the oil); energy or economic allocation (33 to 39 % to the oil) would raise the allocated burden by about 1.6 to 1.9 times.
       Climate change only: the farming figure is one CO2e flow carried as fossil CO2; every other impact category of farming (and the biogenic
       carbon of the oil) is not counted. Farming is Brazilian, the US value is about 0.2 kg CO2e per kg of beans (CARB 2009, cross-check only).
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Refined, bleached soybean oil per kg, cradle to gate, excluding land-use change, mass allocation (20.6 % to the oil): farming as one cited
     CO2e fact, crushing and refining inputs from JRC 2019 v1d on existing library entries. A lower bound: add +2 to +4 kg CO2e per kg for land-use change.

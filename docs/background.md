@@ -386,7 +386,7 @@ variant then exports each under its open identity.
 - **Crosswalk** `lci/flows/fedefl-crosswalk.yaml`: one entry per biosphere3 flow the library can
   emit (140 on 2026-12-13: 98 exact, 42 near with the reason, none unmatched), with the FEDEFL
   UUID, flowable, context and unit and a unit factor where they differ (water m3 to kg, hydrogen
-  kg to MJ). FEDEFL publishes no ecoinvent mapping, so the crosswalk is the library's own: by
+  kg to MJ, fuels kg or m3 to MJ of net calorific value). FEDEFL publishes no ecoinvent mapping, so the crosswalk is the library's own: by
   curated name, same name or CAS number, and a compartment rule. A test fails on a flow the build
   can emit without an entry.
 - **Both builds carry the crosswalk** (workbook sheet `elementary flows`, the multifunctional
@@ -399,6 +399,14 @@ variant then exports each under its open identity.
   without an AR6 row are listed with the reason. The open variant carries it as the sheet
   `method`; the installer writes it as the Brightway methods
   `("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")` and `GWP20`.
+- **A second method**, `lci/methods/traci-2.2-particulate.yaml` (#1813): fine particulate matter of TRACI 2.2 (US EPA, public
+  domain) for PM2.5, SO2, NOx, NH3 and CO, carried and installed in the same way as
+  `("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")`. The published results table stays climate change only
+  ([ADR 0066](adr/0066-publish-computed-gwp-results-of-the-open-variant.md)). Water is inventory only; the reasons are in
+  [open-coverage.md](open-coverage.md), section 8.
+- **Cumulative energy demand 1.0** ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md), #1813): the
+  library's own sum of the energy resources in MJ (net calorific value), as fossil, nuclear, renewable and total, defined in
+  `lci/open/sources/category-factors.yaml` and installed as `("ChemE-as-Code", "CED 1.0", "cumulative energy demand", "total")` and so on.
 - **Install** (`python/`): the open variant installs its FEDEFL flows as the biosphere database
   `fedefl-1.4.0` and the methods, with no biosphere3 needed; `flows="biosphere3"` links the open
   technosphere to biosphere3 through the crosswalk instead, so that ecoinvent's LCIA methods
@@ -474,6 +482,7 @@ mapping check the same way).
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |
 | completeness check in CI | #1789 | open: the check exists (`scripts/check_open_background.py`, 2026-12-31, section 4), report only; its CI step and strict mode to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
+| energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, cumulative energy demand 1.0 for energy, water inventory only ([open-coverage.md](open-coverage.md), section 8) |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
 | input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
@@ -496,5 +505,9 @@ mapping check the same way).
   2026, Open Government Licence v3.0.
 - European Commission (2013). *Best Available Techniques (BAT) Reference Document for Iron and
   Steel Production*.
+- US EPA (2022). *Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI)*, version 2.2.
+- European Environment Agency (2023). *EMEP/EEA air pollutant emission inventory guidebook 2023*.
+- Macknick, J., Newmark, R., Heath, G., Hallett, K. C. (2011). *A Review of Operational Water Consumption and Withdrawal
+  Factors for Electricity Generating Technologies*. NREL/TP-6A20-50900.
 - US EPA, Federal LCA Commons Elementary Flow List (FEDEFL).
 - European Commission, JRC, Environmental Footprint reference package 3.1.

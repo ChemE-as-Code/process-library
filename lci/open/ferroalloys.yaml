@@ -4,6 +4,8 @@
 # kg of nickel on the Nuss and Eckelman (2014, CC BY 4.0) ferronickel row. Hand-written Tier-0 estimates, screening, climate
 # change only. The furnace electricity follows the site (ADR 0059): ferro-alloys are grid-dominated, so a plant in a country
 # takes that country's grid. Reductant carbon is fossil coke (real plants also use charcoal and woodchips).
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: ferrosilicon
@@ -65,7 +67,7 @@ activities:
       kg. Microsilica, a co-product, is not credited (no allocation); a part of the carbon is biogenic charcoal
       in practice (here fossil coke: HIGH). Slag and the dust are not counted. The IPCC 2006 Table 4.5 Tier 1 factor
       for FeSi75 is 4.0 t CO2 per t (recalled, not re-read), above the 3.0 here, which has a stoichiometric carbon
-      with a silicon yield of 0.85 and no excess. ASSUMED yield, energy, coke.'
+      with a silicon yield of 0.85 and no excess. ASSUMED yield, energy, coke. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Ferrosilicon per kg: 1.89 kg quartz, 0.26 kg scrap, 0.76 kg coke, 0.075 kg electrode, ASSUMED 8.55 kWh;
     direct CO2 from the carbon balance. Tier-0 screening.'
 - id: chromite
@@ -91,6 +93,29 @@ activities:
     amount: 0.009493
     source: 'Combustion of the mine diesel: 0.003 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
       as lci/open/lorry.yaml) = 0.009493'
+  # >>> scripts/open_categories.py
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 6.312e-06
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.003 kg of fuel (input diesel 0.003)."
+  - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
+    amount: 6.0e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.003 kg of fuel (input diesel 0.003)."
+  - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
+    amount: 9.7887e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.003 kg of fuel (input diesel 0.003)."
+  - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+    amount: 2.4e-08
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.003 kg of fuel (input diesel 0.003)."
+  - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+    amount: 5.0e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+    amount: 4.5e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+    amount: 5.2e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -104,11 +129,21 @@ activities:
         (Tier-0 screening, ASSUMED where a row says so)'
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    # >>> scripts/open_categories.py
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 2.A.5.a Quarrying and mining of minerals other than coal, Table 3-1 (Tier 1)"
+      licence: cited-facts
+      terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+      url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+    # <<< scripts/open_categories.py
     reference_year: 2026
     geography: A generic chromite mine (GLO); the site's grid
     notes: 'ASSUMED figures, order of magnitude only (Nuss and Eckelman 2014 Table S38 gives the chromite concentrate
       row as 0 kg CO2-eq per kg at their rounding, 5.6 MJ per kg). Not counted: explosives, tailings, land use,
-      transport (rail, port, sea). Underground mines in South Africa and Kazakhstan use more power.'
+      transport (rail, port, sea). Underground mines in South Africa and Kazakhstan use more power. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest through the inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).'
   source: 'Chromite per kg: ASSUMED 0.03 kWh and 3 g diesel (with its CO2 0.009493 kg). Tier-0 screening, ASSUMED.'
 - id: ferrochrome
   name: ferrochrome, high carbon, 60 % Cr, from chromite in a submerged-arc furnace (open Tier-0)
@@ -163,7 +198,7 @@ activities:
     notes: The grid dominates (South Africa, China, Kazakhstan, India run on coal power at about 0.7 to 0.9 kg CO2
       per kWh). The electrode (0.02 kg per kg ASSUMED) is in the carbon balance but not as a separate input row.
       The ferrochrome of the Nuss and Eckelman 2014 Cr TOTAL row is 1.9 kg CO2-eq per kg of FeCr, much lower than
-      this estimate. Slag, dust and the pelletising are not counted separately. ASSUMED figures.
+      this estimate. Slag, dust and the pelletising are not counted separately. ASSUMED figures. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ferrochrome per kg: 2.45 kg chromite, 0.55 kg coke, 0.02 kg electrode (in the carbon balance), ASSUMED
     3.8 kWh; direct CO2 from the carbon balance. Tier-0 screening.'
 - id: silicomanganese
@@ -221,7 +256,7 @@ activities:
       takes its grid'
     notes: The grid dominates. Dolomite and limestone flux and the slag (reused to make ferromanganese) are not
       counted. The IPCC 2006 Table 4.5 Tier 1 factor for silicomanganese is 1.4 t CO2 per t (recalled, not re-read),
-      the same order as the 1.4 here. ASSUMED recovery, coke, energy.
+      the same order as the 1.4 here. ASSUMED recovery, coke, energy. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Silicomanganese per kg: 1.69 kg manganese ore, 0.43 kg quartz, 0.45 kg coke, 0.02 kg electrode, ASSUMED
     4.0 kWh; direct CO2 from the carbon balance. Tier-0 screening.'
 - id: ferromanganese-high-carbon
@@ -277,7 +312,7 @@ activities:
       takes its grid'
     notes: The grid dominates. The blast furnace route of ferromanganese (about 1.6 kg coke per kg, no electricity)
       is not modelled. The IPCC 2006 Table 4.5 Tier 1 factor for ferromanganese (7 % C) is 1.3 t CO2 per t (recalled,
-      not re-read), the same order as the 1.4 here. ASSUMED recovery, coke, energy.
+      not re-read), the same order as the 1.4 here. ASSUMED recovery, coke, energy. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
   source: 'Ferromanganese per kg: 2.04 kg manganese ore, 0.52 kg coke, 0.012 kg electrode, ASSUMED 2.6 kWh; direct
     CO2 from the carbon balance. Tier-0 screening.'
 - id: ferronickel
@@ -311,7 +346,7 @@ activities:
     reference_year: 2008
     geography: Global production mix of 2008 (Nuss and Eckelman 2014)
     notes: Rotary-kiln electric-furnace ferronickel. The alloy row divided by its nickel grade; counted per kg of
-      nickel. Every other impact category is zero here, which is not a result for them.
+      nickel. Every other impact category is zero here, which is not a result for them. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
   source: 'Ferronickel per kg of nickel: the global ferronickel row of Nuss and Eckelman 2014 (25 % Ni) per kg of
     contained Ni as one fossil CO2 flow. Single published factor, screening.'
 - id: nickel-pig-iron
@@ -347,6 +382,6 @@ activities:
     notes: 'Nickel pig iron of China and Indonesia is smelted in rotary-kiln electric furnaces or blast furnaces
       on coal power: the burden is typically HIGHER than a global ferronickel mix (an outlier risk, not modelled).
       The alloy row divided by its nickel grade; counted per kg of nickel. Every other impact category is zero here,
-      which is not a result for them.'
+      which is not a result for them. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).'
   source: 'Ferronickel per kg of nickel: the global ferronickel row of Nuss and Eckelman 2014 (25 % Ni) per kg of
     contained Ni as one fossil CO2 flow. Single published factor, screening.'

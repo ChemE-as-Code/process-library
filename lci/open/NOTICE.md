@@ -314,3 +314,14 @@ no amount.
   Changes: the year's CIF value, calculated duty and mass are summed over the lines named and divided to a unit value.
 
 Neither agency endorses the result. No table is copied; the assignment of products to sectors is our own.
+
+## Energy, water and particulate matter (#1813)
+
+The flows that `scripts/open_categories.py` adds to the files of `lci/open/` use single figures as cited facts, in our own
+form (`sources/category-factors.yaml` names the table of each). No table is copied:
+
+- European Environment Agency, EMEP/EEA air pollutant emission inventory guidebook 2023 (default emission factors).
+- Macknick J. et al. (2011), NREL/TP-6A20-50900, https://www.osti.gov/servlets/purl/1009674 (median water factors).
+- United Nations Statistics Division, 2016 Energy Balances (efficiencies of the primary energy convention).
+- IPCC 2006 Guidelines, Volume 2, Chapter 1, Tables 1.2 and 1.4 (net calorific values, CO2 per GJ).
+- US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore and of biomass; `lci/flows/NOTICE.md`).

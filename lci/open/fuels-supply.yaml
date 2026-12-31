@@ -8,6 +8,8 @@
 # CO2e figures that DESNZ does not split by gas; they are carried as fossil CO2 (right for GWP100 only).
 # DESNZ figures describe the UK supply; they are used as a proxy elsewhere (GLO). Biogenic CO2 of the
 # biofuels' combustion is not the supply chain's and is not counted.
+# Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
+# marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
 activities:
   - id: gasoline-supply
@@ -21,6 +23,12 @@ activities:
         source: >-
           DESNZ 2026 "WTT- fuels", Liquid fuels, Petrol (100% mineral petrol), tonnes: 815.93523 kg CO2e per
           tonne (id 11_101_1018_15_1), i.e. 0.81594 kg CO2e per kg; carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a, name: "Oil, crude", categories: [natural resource, in ground], unit: kilogram}
+      amount: 1.04728
+      source: "Energy: 44.3 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). IPCC 2006 Table 1.2, motor gasoline, as crude of the same energy. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -29,11 +37,21 @@ activities:
           licence: OGL-UK-3.0
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        # >>> scripts/open_categories.py
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "Great Britain: the UK supply chain of mineral petrol (crude production, refining, transport); a screening proxy elsewhere (GLO)"
       notes: >-
         The supply chain only; the combustion (DESNZ: 3.135 t CO2 per t) is the user's. Ethanol blending is
         not included (100 % mineral petrol).
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Motor gasoline (petrol) supply chain per kg, well-to-tank: DESNZ 2026, 815.93523 kg CO2e per tonne,
       carried as fossil CO2. The combustion is the user's.
@@ -61,6 +79,10 @@ activities:
       notes: >-
         A proxy, not a bitumen inventory. Bitumen is not burned: its carbon stays in the road or the roof
         (no end-of-life emission counted here).
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Bitumen (asphalt binder) per kg at the refinery gate: the supply chain of residual fuel oil, ASSUMED
       the same per kg.
@@ -83,6 +105,23 @@ activities:
           ASSUMED from the IPCC 2006 Tier 1 defaults for surface mining as recalled, not re-read (the chapter
           PDF refused automated access on 2026-12-13): 1.2 m3 CH4 per tonne mined (average) plus 0.1 m3 per
           tonne after mining, times 0.67 kg per m3 (the Guidelines' conversion at 20 degC) = 0.871 kg per tonne.
+      # >>> scripts/open_categories.py
+      - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
+        amount: 5.0e-06
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+      - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
+        amount: 3.7e-05
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+      - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
+        amount: 4.7e-05
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+      # <<< scripts/open_categories.py
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 024c9722-1e88-412b-8c4b-10c532be8dca, name: "Coal, brown", categories: [natural resource, in ground], unit: kilogram}
+      amount: 1.0
+      source: "Energy: 11.9 MJ net / 11.9 MJ per kilogram (IPCC 2006 Table 1.2, lignite). IPCC 2006 Table 1.2, lignite. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -93,12 +132,27 @@ activities:
         - citation: "Library estimate: the electricity of an open-pit lignite mine"
           licence: own-work
           terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+        # >>> scripts/open_categories.py
+        - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
+          licence: cited-facts
+          terms: "IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31)."
+          url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.B.1.a Coal mining and handling, Table 3-2 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        # <<< scripts/open_categories.py
       reference_year: 2026
       geography: "A generic open-pit lignite mine at its power plant (GLO); the grid of the site's country"
       notes: >-
         Lignite is burned at the mine mouth: no transport. Overburden removal by diesel trucks, land use and
         mine drainage are not counted. The combustion (IPCC 2006 Table 2.2, 101,000 kg CO2 per TJ, net
         calorific value 11.9 MJ per kg) is the user's. To be re-sourced when the IPCC chapter is read.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the rest through the inputs. Water through the inputs only, as far as each carries it; own
+        process and cooling water not modelled. Particulate matter and precursors carried here, process
+        emissions; the rest through the inputs, any other process dust or gas not modelled (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Lignite (brown coal) per kg at the mine: the methane released by surface mining and the mine's
       electricity. The combustion is the user's.
@@ -114,6 +168,12 @@ activities:
         source: >-
           DESNZ 2026 "WTT- bioenergy", WTT- biomass, Wood logs, tonnes: 52.14 kg CO2e per tonne (id
           12_901_1043_15_1) = 0.05214 kg per kg as delivered; carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+      amount: 14.7
+      source: "Energy: 14.7 MJ net. DESNZ 2026: 0.05214 kg CO2e per kg over 0.01277 per kWh = 4.083 kWh per kg. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -124,6 +184,10 @@ activities:
         Per kg as DESNZ delivers it (seasoned logs; the per-kWh row, 0.01277 kg CO2e, gives about 4.1 kWh per
         kg). Forest carbon change and land use are not counted (#1816); the biogenic CO2 of burning is not a
         flow, its CH4 and N2O are the user's.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Fuelwood (logs) per kg, supply chain: DESNZ 2026, 52.14 kg CO2e per tonne, carried as fossil CO2.
 
@@ -138,6 +202,12 @@ activities:
         source: >-
           DESNZ 2026 "WTT- bioenergy", WTT- biomass, Wood pellets, tonnes: 177 kg CO2e per tonne (id
           12_901_1045_15_1) = 0.177 kg per kg; carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+      amount: 17.0
+      source: "Energy: 17 MJ net. ASSUMED net calorific value of dry pellets. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -146,6 +216,10 @@ activities:
       geography: "Great Britain: the UK supply of wood pellets (largely imported: drying, pelletising, shipping); a proxy elsewhere (GLO)"
       notes: >-
         Forest carbon change is not counted (#1816); the biogenic CO2 of burning is not a flow.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Wood pellets per kg, supply chain: DESNZ 2026, 177 kg CO2e per tonne, carried as fossil CO2.
 
@@ -161,6 +235,12 @@ activities:
           DESNZ 2026 "WTT- bioenergy", WTT- biogas, Biogas, tonnes: 102.85714 kg CO2e per tonne (id
           12_902_1047_15_1) = 0.10286 kg per kg; 0.01851 per kWh (id 12_902_1047_5_1), so DESNZ's biogas has
           about 5.56 kWh (20.0 MJ) per kg; carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+      amount: 20.0
+      source: "Energy: 20 MJ net. DESNZ 2026: 0.10286 kg CO2e per kg over 0.01851 per kWh = 5.557 kWh per kg. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -171,6 +251,10 @@ activities:
         Methane leakage of digesters varies by a factor of ten between plants; DESNZ's figure is one average.
         Under the cut-off model the feedstock (manure, food waste) carries no burden. Used by electricity-biogas
         (the same factor per kWh).
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Raw biogas per kg from anaerobic digestion, supply chain: DESNZ 2026, 102.85714 kg CO2e per tonne,
       carried as fossil CO2. Its combustion's CH4 and N2O are the user's; its CO2 is biogenic.
@@ -186,6 +270,12 @@ activities:
         source: >-
           DESNZ 2026 "WTT- bioenergy", WTT- biofuel, Biomethane (compressed), kg: 0.77405 kg CO2e per kg (id
           12_900_1033_3_1; 15.797 per GJ); carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+      amount: 50.0
+      source: "Energy: 50 MJ net. the net calorific value of methane, 50.0 MJ per kg. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -195,6 +285,10 @@ activities:
       notes: >-
         Includes digestion, upgrading and compression as DESNZ counts them; the feedstock mix is the UK's
         (mostly wastes). Grid injection rather than compression would be lower.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Biomethane per kg, upgraded and compressed, supply chain: DESNZ 2026, 0.77405 kg CO2e per kg, carried
       as fossil CO2.
@@ -210,6 +304,12 @@ activities:
         source: >-
           DESNZ 2026 "WTT- bioenergy", WTT- biofuel, Avtur (renewable), kg: 0.67052 kg CO2e per kg (id
           12_900_1049_3_1; 15.256 per GJ); carried as fossil CO2.
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f, name: "Energy, gross calorific value, in biomass", categories: [natural resource, biotic], unit: megajoule}
+      amount: 44.1
+      source: "Energy: 44.1 MJ net. IPCC 2006 Table 1.2, jet kerosene, ASSUMED for the renewable fuel. The energy the supply chain itself uses is not counted."
+    # <<< scripts/open_categories.py
     data_quality:
       status: screening
       sources:
@@ -219,6 +319,10 @@ activities:
       notes: >-
         A waste-based feedstock carries no burden under the cut-off model; a crop-based fuel would be
         higher (land use not counted, #1816). Fischer-Tropsch e-kerosene is the Atlas process e-fuels-1.
+        Impact categories beyond climate change. Energy resources carried here, the net calorific value
+        delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
+        source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
+        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Renewable aviation turbine fuel per kg, supply chain: DESNZ 2026, 0.67052 kg CO2e per kg, carried as
       fossil CO2. Its combustion CO2 is biogenic; CH4 and N2O of combustion are the user's.
