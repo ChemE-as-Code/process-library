@@ -1,0 +1,90 @@
+# Equipment list. Schema: `cheme schema equipment`.
+# The main items of the PFD (process/flowsheet.yaml), concept stage: no P&ID, no sizing of our own.
+# Ratings are NETL Case B12A's major equipment list (SRC-1, section 4.3.5, pp. 473-478), whose design
+# conditions carry a 10 % contingency on flows and duties and 21 % on pump and fan heads; single
+# facts in our own words. Balance-of-plant items (coal yard, water treatment, fire water, air
+# compressors, auxiliary boiler, switchgear, DCS) are not separate PFD steps and are left out (D-011).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- boiler island (BLR)
+  - id: eq_b101
+    TagName: B-101
+    type: Boiler
+    EquipmentDescription: 'Pulverised-coal boiler, supercritical once-through, wall-fired, with low-NOx burners and overfire air, six pulverisers and the forced draught and primary air fans'
+    note: 'About 2,080 t/h of steam at 24.1 MPa/593 degC/593 degC (SRC-1 p. 476); 88.0 % boiler efficiency on HHV (Exhibit 4-62). Gas side B101, water/steam side H101.'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'SCR reactors (2) with three catalyst layers and space for a spare, with ammonia storage and feed'
+    note: '75.1 % NOx removal (Exhibit 4-62); catalyst about 13,700 ft3 initially and 12.5 ft3 a day (Exhibit 4-76).'
+  # ---- air preheater and particulate removal (PMC)
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Regenerative air preheater, with the injection of hydrated lime before it and of activated carbon after it, and the spray dryer evaporator of the FGD blowdown'
+    note: 'Flue gas 385 to 143 degC (Exhibit 4-64 streams 11 and 12); the evaporator takes a side stream of hot flue gas, not drawn (D-006).'
+  - id: eq_f101
+    TagName: F-101
+    type: Filter
+    EquipmentDescription: 'Fabric filter, single stage, pulse-jet cleaned (2 casings)'
+    note: 'About 1,350 t/h of gas each, 99.9 % efficiency (SRC-1 p. 476).'
+  - id: eq_k101
+    TagName: K-101
+    type: Fan
+    EquipmentDescription: 'Induced draught fans, centrifugal (2)'
+    note: 'About 27,300 m3/min each at 114 cm water gauge (SRC-1 p. 476); 10,230 kW together (Exhibit 4-66).'
+  # ---- desulfurisation (FGD)
+  - id: eq_m101
+    TagName: M-101
+    type: Mill
+    EquipmentDescription: 'Limestone ball mill with weigh feeder, slurry tanks and feed pumps (1 operating, 1 spare)'
+    note: 'About 23 t/h (SRC-1 p. 474).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Desulfurisation absorber, counter-current open spray, with oxidation air blowers, recirculation pumps, hydrocyclones and vacuum belt filters'
+    note: 'One module for about 46,000 m3/min; five operating recirculation pumps of about 159,000 L/min each (SRC-1 p. 476); wet stack 152 m high (p. 477).'
+  # ---- steam turbine, condenser and feedwater (STC)
+  - id: eq_x201
+    TagName: X-201
+    type: Turbine
+    EquipmentDescription: 'Steam turbine generator, tandem compound, single reheat, with extractions to eight feedwater heaters and hydrogen-cooled generator'
+    note: 'Rated about 722 MW at 24.1 MPa/593 degC/593 degC, generator 800 MVA, 24 kV (SRC-1 p. 477); 686 MWe at the design case (Exhibit 4-65). The eight heaters are the seven surface heaters and the deaerator.'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: 'Surface condenser, single pass with divided waterbox and vacuum pumps'
+    note: 'Cooling water in at 16 degC with an 11 K rise (SRC-1 p. 477); 2,592 GJ/h at the design case at 50.8 mm Hg (Exhibits 4-62, 4-65).'
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: 'Condensate pumps, vertical canned (2 operating, 1 spare)'
+    note: 'About 12,600 L/min at 200 m (SRC-1 p. 475); 660 kW (Exhibit 4-66).'
+  - id: eq_h201
+    TagName: H-201
+    type: HeatExchanger
+    EquipmentDescription: 'Feedwater train: four LP heaters (each in four parallel shells), spray-type deaerator and three HP heaters (two parallel shells each)'
+    note: 'Condensate 38 degC to feedwater 291 degC (Exhibit 4-72); one step H201 with the feed pumps P-202 (D-008).'
+  - id: eq_p202
+    TagName: P-202
+    type: Pump
+    EquipmentDescription: 'Boiler feed pumps, barrel type, multi-stage, driven by condensing steam turbines (2 operating, 2 spare)'
+    note: 'About 17,000 L/min at 3,500 m each (SRC-1 p. 475). Driven by the steam S38, so not among the electrical loads (Exhibit 4-66, note A). In H201.'
+  # ---- cooling water (CW)
+  - id: eq_ct301
+    TagName: CT-301
+    type: CoolingTower
+    EquipmentDescription: 'Wet cooling tower, evaporative, mechanical draft, multi-cell'
+    note: 'Design 2,970 GJ/h at 11 degC wet bulb, 16 degC cold and 27 degC hot water (SRC-1 p. 477); fans 2,740 kW (Exhibit 4-66).'
+  - id: eq_p301
+    TagName: P-301
+    type: Pump
+    EquipmentDescription: 'Circulating water pumps, vertical wet pit (2 operating, 1 spare)'
+    note: 'About 532,000 L/min at 30 m each (SRC-1 p. 477); 5,300 kW together (Exhibit 4-66). In CT301 with the fans (energy stream Q6).'
+  # ---- electrical (EL)
+  - id: eq_t901
+    TagName: T-901
+    type: Transformer
+    EquipmentDescription: 'Generator step-up transformer, 24/345 kV, and the auxiliary transformers'
+    note: '760 MVA, oil-filled (SRC-1 p. 478); transformer losses 2,150 kW (Exhibit 4-66).'
