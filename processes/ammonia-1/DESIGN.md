@@ -2290,7 +2290,7 @@ Most of these duties rose against main (E-502 +7 %, E-503 +15 % on Aspen, E-504 
 - Purge S50: 4154 kg/h (DWSIM; Aspen 4082), 3.0 times the 1384 kg/h before the fitted kij, with 758 kg/h H2 and 1185 kg/h N2 (before: 154 and 715 kg/h) going with the washed purge gas to fuel / H2 recovery (X-601, D-013, D-026): the H2 and N2 lost to fuel. That is the cost of holding the inert level.
 - Other values (DWSIM; Aspen Plus where it gives them), before the fitted kij / now: S44 circulation 294.7 / 255.4 t/h (Aspen 252.1); S50 1384 / 4154 kg/h (Aspen 4082); E-502 Q23 43071 / 46234 kW (Aspen 44744); E-503 Q24 7501 / 7854 kW (Aspen 8607); E-504 Q25 22516 / 23755 kW (Aspen 23081); Q27 10476 kW, Q28 36456 kW, Q29 347 kW, Q31 357 kW (script; `check_balance_scripts.py` 0 failing).
 - **Open item (I-11): the loop gas is H2-rich.** S44 has H2 0.629 and N2 0.071 (H2/N2 about 8.9, against about 3.0 before the fitted kij and at the stoichiometric ratio), because the make-up gas is fixed in its ratio while the larger purge removes gas at the loop ratio. A real plant trims the make-up ratio by the process air to the secondary reformer (R-102B); that is a front-end change and is **not done here**. The inert level and the production are met without it; the partial pressures at R-501 differ from the earlier design for this reason and the circulation is lower. R-501 stays as sized (the Aspen cross-check agrees on the loop: S44 H2 0.623, N2 0.074).
-- The setpoints of FIC-1905 (4153.98 kg/h) and TIC-1803 (493.033 K) follow the design case (2026-12-27). D-064 closes I-12 for the revised purge.
+- The setpoints of FIC-1905 (4153.98 kg/h) and TIC-1803 (493.033 K) follow the design case (2026-12-27). D-064 leaves purge outlet sizing open under I-12.
 - Tear guesses S44, S46, S48, S88 of `process/simulation.yaml` are left at the converged values of the 0.00600735 split (D-061): DWSIM converges from them (about 110 iterations at 0.0215), and changing them would change the input fingerprints of all records.
 - Not changed: the remaining listed Aspen/DWSIM differences of D-061 (property data), the datasheet-stale warnings of E-201, R-201, R-202, R-501 and the dimension mismatches of the exchangers' inside diameters against the equipment list (D-022) existed before this entry.
 
@@ -2431,10 +2431,24 @@ The line list basis of 20 m/s gives a bore of sqrt(4Q/(πv)) = 37 mm.
 Using nominal diameter as bore (ASSUMED), DN 40 gives 17.1 m/s versus
 43.8 m/s in the former DN 25 selected for 1384 kg/h.
 
-Use DN 40 from the T1108 branch on P-110 through to X-601 N1 on P-112.
-Select a line-size DN 40 globe body for FV-1905 (ASSUMED for the estimate).
-Confirm the actual bore against the pipe schedule and size the trim against
-the available valve pressure drop in detailed design.
+DN 40 and 17.1 m/s apply only to the first ~1.5 m of PG-1109 from
+T1108 to FV-1905 on P-110. The DN 40 globe body is ASSUMED for costing.
+
+For the remaining run to X-601 N1 on P-112 (almost all of ~155 m),
+use 1700 kPa(a) at the valve outlet (ASSUMED from S57/M601 at the
+X-601 feed, neglecting line loss). At unchanged temperature and flow,
+the same method gives 6.21 kg/m³ and 0.186 m³/s, or 148 m/s in DN 40.
+At 20 m/s the required bore is 109 mm (provisional DN 125). Even at
+2950 kPa(a), DN 40 gives 85 m/s and the required bore is 83 mm.
+
+I-12 remains open. Confirm valve trim, outlet conditions, pressure loss
+and schedule bore before specifying the outlet pipe and N1. PG-1109 has
+one diameter in the line list. Downstream DN 40 on the drawings, datasheet
+and layout is a placeholder carried into the take-off, estimate and LCA.
+Update these together when the outlet size is resolved.
+
+HAZOP H-01 needs reassessment against the changed P-110 and P-112
+before renewing its review stamp.
 
 ## 6. Open inputs and gated steps
 
@@ -2474,7 +2488,7 @@ Each open input is either resolved or kept ASSUMED, with the reason and where it
 | I-09 drives | kept: electric drives (D-016) are the concept base | the comparison with steam turbines is a design alternative, not needed to close concept; the screening TEA (D-023) shows the weight of electricity | basic, as a branch alternative |
 | I-10 LCI backgrounds | kept missing (D-020) | licensed backgrounds may not be copied into the library; linking them is outside S1 | LCA stage |
 | I-11 H2-rich loop gas | **open**: S44 H2/N2 about 8.9 against 3.0, a consequence of the fixed make-up and the larger purge (D-062) | trimming the process air to the secondary reformer is a front-end change, not done with the purge split; production and inert level are met without it | owner, with the front-end review |
-| I-12 purge line PG-1109 and FV-1905 | **closed** (D-064) | DN 40 on P-110 and P-112, layout, take-off and estimate updated | 2026-12-31 |
+| I-12 purge line PG-1109 and FV-1905 | **open** (D-064) | DN 40 upstream only. Confirm FV-1905 sizing, downstream PG-1109 and X-601 N1 (provisional DN 125) | 2026-12-31 |
 
 Review 2026-10-27-pfd-lci-review: closing or carrying each finding (the reviewer of this branch
 records the status; an author does not close a finding in someone else's record):
