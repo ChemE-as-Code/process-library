@@ -314,12 +314,18 @@ utilities) and #45.
 
 ### 3.6 Freight transport (#1761)
 
-Road freight per tonne-kilometre: tank-to-wheel from open emission factors (the UK
-government's greenhouse gas conversion factors for company reporting, Open Government Licence;
-the EMEP/EEA air pollutant emission inventory guidebook), well-to-tank from the fuel datasets of
-section 3.4. Vehicle and road infrastructure are counted or excluded with a stated reason. Rail,
-barge, sea tanker and pipeline follow as markets need them. Today: lorry freight (HGV average)
-and bulk sea freight (for bauxite), both from the UK conversion factors 2026.
+Freight services use net tonne-kilometres. Road options include average and class-specific
+lorries, refrigerated and tanker trips, vans and electric hydrogen trailers. Rail includes
+diesel and electric traction and a dedicated chemical tank wagon. Other options include
+inland barges, bulk, container and tanker ships, ferries, refrigerated shipping and air freight.
+Fuelled modes combine direct emissions with upstream fuel supply or explicit well-to-tank
+factors. Electric services draw from the study grid.
+
+The [screening scenarios](open-coverage.md#8-batches-written) include electric pumping for
+crude, refined products and dense CO₂, and electric natural gas recompression. Apply these
+only to additional transport beyond the supply inventory. Gas supply already represents
+transport methane. The new scenarios exclude vehicle and infrastructure construction and
+maintenance pending #1824.
 
 ## 4. Completeness check
 
