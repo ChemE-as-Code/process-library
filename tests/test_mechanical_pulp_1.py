@@ -20,7 +20,10 @@ def test_tmp_balances():
         assert mass["S3"] + mass["S4"] == pytest.approx(mass["S5"] + mass["S6"] + mass["S7"])
         assert mass["S7"] == pytest.approx(900 if component == "WOOD" else 100)
     assert streams["Q1"]["duty"]["value"] * 3.6 == 2520
-    assert sum(streams[k]["duty"]["value"] for k in ("P1", "P2")) == 2410
+    assert streams["P1"]["duty"]["value"] == 2110
+    assert streams["P2"]["duty"]["value"] == 50 + 50 + 150
+    dataset = yaml.safe_load((path.parents[1] / "lca/dataset.yaml").read_text())
+    assert next(e["amount"] for e in dataset["exchanges"] if e["key"] == "feed:POWER") == 2360
 
 
 def test_tmp_market_proxy():

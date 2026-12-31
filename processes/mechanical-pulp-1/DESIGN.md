@@ -42,12 +42,20 @@ of untreated solids to the environment is assumed.
 ## Energy per ADt
 
 Table 5.13 (p. 517) gives 2,110 kWh refining within 2,350 kWh for newsprint
-pulp. We retain the 240 kWh difference for handling, washing and pressing
-and add ASSUMED 60 kWh for dryer fans and baling (a quarter of ancillary
-power). Purchased power is 2,410 kWh. Table 5.10 (p. 516) spans
-1,800–3,600 kWh per oven-dry tonne for refining, or 1,620–3,240 per ADt.
-Both numbers fall inside, but only 2,110 has the same boundary. An independent
-whole dried mill range remains OPEN.
+pulp. Of the remaining 240 kWh, retain wood handling (50) and washing
+and screening (50). Omit bleaching (75), bleach chemical preparation (5)
+and bleached stock screening (35), together 115 kWh, and the power boiler
+(25). This unbleached route has no boiler. Use the 150 kWh dryer load
+from Table 5.15 (p. 518) as an ASSUMED proxy for drying and finishing.
+Pressing and baling have no separate allowance. P2 is thus 250 kWh and
+purchased electricity totals 2,360 kWh. Only the 2,110 kWh refiner load
+is comparable to Table 5.10 (p. 516), which gives 1,800–3,600 kWh per
+oven-dry tonne, or 1,620–3,240 per ADt.
+
+Table 5.15 provides a whole dried mill comparison. The non-integrated
+Finnish CTMP mill buys 1,800 kWh/t including drying, 560 below this
+estimate. TMP refining alone exceeds that total by 310 kWh. Chemical
+pretreatment in CTMP limits direct comparison of refining loads.
 
 Of 7.596 GJ drive input, ASSUMED 2.520 GJ (700 kWh thermal, 33.2%)
 reaches the dryer as steam heat, near the midpoint of the Swedish and
@@ -55,7 +63,19 @@ Finnish cases (1.5 and 3.45 GJ, Table 5.14, p. 518). The other 5.076 GJ
 heats chips and water, supplies internal preheating and leaves as low-grade
 heat and losses. At ASSUMED 2.1 MJ/kg useful condensation heat for a
 low-pressure loop, 1,200 kg steam circulates and returns per ADt.
-Drying uses it all (3.15 MJ/kg evaporation including heating and losses).
+At 50% press solids only 800 kg evaporates. ASSUMED specific consumption
+of 3.15 MJ/kg allows roughly 2.3 MJ/kg for vaporisation and 0.85 MJ/kg
+for warming stock and losses. This requires 2,520 MJ, using all recovery.
+
+Table 5.15 reports 5,600 MJ/ADt for drying, supplied by 2,700 MJ recovered
+steam and 2,900 MJ boiler heat. At our specific consumption that duty
+would evaporate 1,778 kg, equivalent to about 32% inlet solids for the
+same bale. This is an illustrative calculation, not a reported Finnish
+press dryness. At our assumed press dryness the Finnish duty would mean
+7 MJ/kg evaporated. The base case therefore depends on both effective
+pressing and low dryer losses. If drying needs 5,600 MJ with our recovery,
+external heat rises from zero to 3,080 MJ/ADt. Actual cake solids, dryer
+efficiency and the supplemental heat source remain OPEN.
 Steam quality and temperature approach need verification. No supplemental
 heat is modelled. Equipment envelopes and spacing are ASSUMED reservations
 to separate refining, drying and bale access, without equipment sizing.

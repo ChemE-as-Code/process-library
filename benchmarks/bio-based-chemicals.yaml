@@ -32,19 +32,39 @@ kpis:
   tmp-power:
     title: Purchased electricity per tonne of baled TMP
     unit: kWh/t
-    no_open_reference: BREF Table 5.13 excludes drying and Table 5.10 covers refining alone.
+    references:
+      - id: bref-2015-ctmp-power
+        range: [1800, 1800]
+        basis: unallocated
+        conditions: {technology: "Non-integrated Finnish CTMP mill with pulp dryer"}
+        note: "External electricity including drying. Chemical pretreatment differs from the unbleached TMP route."
+        source:
+          citation: "Suhr et al. (2015), European Commission JRC, Pulp, Paper and Board BREF"
+          url: https://doi.org/10.2791/370629
+          locator: Table 5.15, p. 518
+          kind: bref
   tmp-wood:
     title: Dry chips per air-dry tonne of TMP
     unit: t/t
-    no_open_reference: BREF Table 5.1 informs the assumed yield. No independent dried bale consumption data verified.
+    references:
+      - id: bref-2015-tmp-wood
+        range: [0.923, 0.968]
+        basis: unallocated
+        conditions: {technology: "Thermomechanical pulping"}
+        note: "0.9 t dry fibre divided by 97.5% and 93% yields. Feed was chosen from this same table, so this checks consistency only."
+        source:
+          citation: "Suhr et al. (2015), European Commission JRC, Pulp, Paper and Board BREF"
+          url: https://doi.org/10.2791/370629
+          locator: Table 5.1, p. 487
+          kind: bref
   mpg-specific-glycerol:
     title: Refined glycerol per tonne of industrial MPG
     unit: t/t
-    no_open_reference: No independent open consumption figure verified for refined feed including vacuum recovery losses in the issue 1519 discovery references.
+    no_open_reference: No independent open consumption figure verified for refined feed including vacuum recovery losses in the issue 1519 source review in propylene-glycol-glycerol-1/DESIGN.md (searched 2026-12-31).
   mpg-specific-hydrogen:
     title: Fresh hydrogen per tonne of industrial MPG
     unit: t/t
-    no_open_reference: No independent open hydrogen makeup including purge and dissolved losses verified for the acetol route in the issue 1519 discovery references.
+    no_open_reference: No independent open hydrogen makeup including purge and dissolved losses verified for the acetol route in the issue 1519 source review in propylene-glycol-glycerol-1/DESIGN.md (searched 2026-12-31).
   bioethylene-specific-ethanol:
     title: Ethanol (counted as ethanol) per t of bio-ethylene
     unit: t/t
@@ -282,5 +302,9 @@ datasets:
     dataset: thermomechanical-pulp
     conditions: {technology: Softwood TMP, basis: Bales at 90% solids}
     kpis:
-      tmp-power: {expression: feed:POWER / product:PULP, per: product:PULP}
-      tmp-wood: {expression: feed:CHIPS / product:PULP, per: product:PULP}
+      tmp-power:
+        reference: bref-2015-ctmp-power
+        expression: feed:POWER / product:PULP
+        per: product:PULP
+        out_of_range_reason: "TMP refining alone uses 2110 kWh/t, exceeding the Finnish CTMP mill's entire 1800 kWh/t external supply. Auxiliary loads add 250 kWh/t. CTMP uses chemical pretreatment before refining."
+      tmp-wood: {reference: bref-2015-tmp-wood, expression: feed:CHIPS / product:PULP, per: product:PULP}
