@@ -58,6 +58,30 @@ Library checks: `scripts/build_lci.py --strict` passes before and after. `script
 not rendered for any process, and 17 other warnings concern other processes. CI runs this build
 without `--strict`, and that passes.
 
+Library tests, all modules, run on 2026-12-31 at commit `58d223372` (this branch with `main` merged
+in, after the changes of this audit; not run on the audited commit). They were run as the four
+shards of the CI job `library-tests`, for `N` = 1 to 4, from the repository root:
+
+```sh
+export ATLAS_REQUIRE_BRIGHTWAY=1 ATLAS_REQUIRE_CORE=1
+CORE="cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+python3 scripts/select_tests.py --library . --shard N --shards 4 > modules.txt
+uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema \
+  --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 \
+  --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" \
+  pytest -q $(cat modules.txt) -m "not engineering" -n 4
+```
+
+| shard | passed | skipped | failed | exit code |
+|---|---:|---:|---:|---:|
+| 1 | 1,270 | 47 | 0 | 0 |
+| 2 | 1,883 | 0 | 0 | 0 |
+| 3 | 855 | 1 | 0 | 0 |
+| 4 | 780 | 1 | 0 | 0 |
+| **all** | **4,788** | **49** | **0** | |
+
+The tests marked `engineering` were not run: they regenerate other processes' designs.
+
 Gates that still fail:
 
 | gate | stage | why |
