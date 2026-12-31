@@ -1,5 +1,5 @@
-# Benchmarks of iron and steel: the integrated BF-BOF route and the by-product coke oven. Schema:
-# schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
+# Benchmarks of iron and steel: the integrated BF-BOF route, the scrap electric arc furnace and the
+# by-product coke oven. Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
 # Independence (coke-oven-1 DESIGN.md D-014): the dry coal is a result of the element balance, but of
@@ -14,6 +14,13 @@
 # the converter's oxygen and the converter slag rate are results of the balance (the burden
 # compositions, the slag basicity, the metal's carbon and silicon), so they test the model. The
 # direct CO2 has no open reference with the entry's boundary.
+#
+# Independence (electric-arc-furnace-steel-1 DESIGN.md D-012): the arc furnace's electricity is a
+# result of its heat balance and the scrap, oxygen, slag, dust and CO2 are results of the material
+# balance, but not free ones: the slag iron oxide, the fume shares, the wall and off-gas heat and the
+# carbon and lime rates are chosen from the same BREF chapter, so a value inside its range shows a
+# consistent balance, not a validated furnace. The BREF's table pools carbon, alloy and stainless
+# steel furnaces.
 schema: cheme-as-code/benchmarks/v1
 family: iron-steel
 
@@ -107,6 +114,81 @@ kpis:
       per plant (coke 0.794, sinter 0.200, BF 1.219, BOS 0.181 t/t). For context only (our
       arithmetic, iron-steel-1 DESIGN.md D-014): the IPCC Tier 1 factors at the entry's coke and
       sinter add about 0.17 and 0.18 t/t, and none of these figures is a range.
+  eaf-electricity:
+    title: Electricity of a scrap arc furnace shop per t of liquid steel
+    unit: kWh/t
+    references:
+      - id: bref-is-eaf-electricity-2004
+        range: [404, 748]
+        basis: unallocated
+        note: "Electricity input of EU arc furnace shops (about 37 Mt of steel in 2004). Read from a copy on a public authority's site while the EIPPCB site was out of service (electric-arc-furnace-steel-1 DESIGN.md, source register)."
+        conditions: {technology: "electric arc furnace shop, carbon, alloy and stainless steel", region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 8.1, p. 429
+          kind: bref
+          accessed: "2026-12-31"
+  eaf-direct-co2:
+    title: Direct CO2 of an arc furnace shop per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-eaf-co2-2004
+        range: [72, 180]
+        basis: unallocated
+        note: "Emission to air of the same shops; the source does not state its carbon sources."
+        conditions: {technology: "electric arc furnace shop, carbon, alloy and stainless steel", region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 8.1, p. 429
+          kind: bref
+          accessed: "2026-12-31"
+  eaf-scrap:
+    title: Scrap charged to the arc furnace per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-eaf-scrap-2004
+        range: [1039, 1232]
+        basis: unallocated
+        note: "Same shops; some of them also charge pig iron or direct reduced iron, which the table lists apart."
+        conditions: {technology: "electric arc furnace shop, carbon, alloy and stainless steel", region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 8.1, p. 429
+          kind: bref
+          accessed: "2026-12-31"
+  eaf-oxygen:
+    title: Oxygen to the arc furnace per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-eaf-oxygen-2004
+        range: [7.1, 92.9]
+        basis: unallocated
+        note: "The source gives 5 to 65 m3/t; converted at 1.429 kg/Nm3, the density of oxygen at 0 C and 101.325 kPa, reading the m3 as Nm3 (ASSUMED, the source does not say)."
+        conditions: {technology: "electric arc furnace shop, carbon, alloy and stainless steel", region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 8.1, p. 429
+          kind: bref
+          accessed: "2026-12-31"
+  eaf-dust:
+    title: Filter dust of an arc furnace shop per t of liquid steel
+    unit: kg/t
+    references:
+      - id: bref-is-eaf-dust-2004
+        range: [10, 30]
+        basis: unallocated
+        note: "Same shops. Not independent of electric-arc-furnace-steel-1, whose fume shares are ASSUMED so that the dust lies inside this range."
+        conditions: {technology: "electric arc furnace shop, carbon, alloy and stainless steel", region: EU, year: 2004}
+        source:
+          citation: "Remus, R. et al. (2013) Best Available Techniques (BAT) Reference Document for Iron and Steel Production. JRC Reference Report EUR 25521 EN, doi:10.2791/97469"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf
+          locator: Table 8.1, p. 429
+          kind: bref
+          accessed: "2026-12-31"
   coke-dry-coal:
     title: Dry coal charged per t of dry coke, by-product coke oven
     unit: kg/t
@@ -203,6 +285,21 @@ datasets:
         per: product:COKE
         reference: bref-is-coke-co2-2005
         out_of_range_reason: "D-010 in processes/coke-oven-1/DESIGN.md: 159.5 kg/t, 0.3 % below the range's lower end; the ovens burn only their own hydrogen-rich gas (40.4 kg CO2/GJ, IPCC default 44.4), while the range includes plants fired with blast furnace gas"
+  - process: electric-arc-furnace-steel-1
+    dataset: crude-steel-from-scrap-by-the-electric-arc-furnace-ladle-furnace-and-continuous-caster-125-t-h-of-cast-steel
+    conditions: {technology: "one arc furnace on cold scrap alone, oxy-fuel burners and oxygen injection, no scrap preheating, ladle furnace, continuous casting", basis: concept design (flowsheet), region: EU, year: 2004}
+    constants:
+      ls-per-cast:
+        value: 1.025641
+        unit: t/t
+        provenance: assumed
+        source: "electric-arc-furnace-steel-1 D-008: casting yield 97.5 % (ASSUMED), so 1 / 0.975 t of liquid steel (S18) per t of cast steel (S21)"
+    kpis:
+      eaf-electricity: {expression: feed:POWER / product:STEEL / const:ls-per-cast, per: product:STEEL, reference: bref-is-eaf-electricity-2004}
+      eaf-direct-co2: {expression: emission:CO2 / product:STEEL / const:ls-per-cast, per: product:STEEL, reference: bref-is-eaf-co2-2004}
+      eaf-scrap: {expression: feed:SCRAP / product:STEEL / const:ls-per-cast, per: product:STEEL, reference: bref-is-eaf-scrap-2004}
+      eaf-oxygen: {expression: feed:OXY / product:STEEL / const:ls-per-cast, per: product:STEEL, reference: bref-is-eaf-oxygen-2004}
+      eaf-dust: {expression: product:DUST / product:STEEL / const:ls-per-cast, per: product:STEEL, reference: bref-is-eaf-dust-2004}
   - process: iron-steel-1
     dataset: crude-steel-integrated-works-sinter-plant-blast-furnace-basic-oxygen-furnace-process-gas-power-plant-500-t-h-of-liquid-steel
     conditions: {technology: "sinter plant, blast furnace with PCI, BOF with 80 % gas recovery, process-gas power plant; coke and pellets bought", basis: concept design (flowsheet), region: EU, year: 2004}

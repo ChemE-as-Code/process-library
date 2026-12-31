@@ -1,0 +1,157 @@
+# Goal and scope of the electric-arc-furnace-steel-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results);
+# never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the shop with
+# its amount from the design case of process/flowsheet.yaml. This study links no background, so every
+# feed carries `missing:` with the activity it should connect to, never zero, and no values from
+# licensed databases. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml makes the links.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of crude steel made from scrap in an electric arc
+  furnace, with ladle treatment and continuous casting, at the concept stage: which scrap, energy,
+  gases, additions, residues and emissions the shop exchanges per t of cast steel, as the scrap
+  route beside the integrated works of iron-steel-1.
+functional_unit: {product: STEEL, amount: 1, unit: t, source: "1 t of crude steel cast into billets, stream S21 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "One arc furnace charged with cold carbon steel scrap only (no direct reduced iron, pig iron or hot metal, no scrap preheating), 125 t/h of cast steel: oxy-fuel burners, oxygen and carbon injection with a foaming slag, 32 wt% FeO in the slag; ladle furnace with ferroalloys, lime and argon; continuous casting of billets with the crops returned to the charge; off-gas burnt, diluted with canopy air and cleaned in a bag filter, the dust to zinc recovery; slag partly used as aggregate, partly landfilled; hot rolling excluded (Iron and Steel BREF 2013 data for EU furnaces in 2004; Kirschen et al. 2021)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:SCRAP
+    missing: "linked in the Atlas LCI to the shared steel-scrap entry (lca/mappings.yaml): burden-free under the cut-off model apart from its collection and sorting (docs/system-model.md section 3)"
+    source: "flowsheet stream S1 (D-004)"
+  - key: feed:LIME
+    missing: "linked in the Atlas LCI to processes/lime-1 (product:quicklime) kg for kg (lca/mappings.yaml), D-011"
+    source: "flowsheet stream S2, 35 kg/t of liquid steel (D-004)"
+  - key: feed:LIML
+    missing: "linked in the Atlas LCI to processes/lime-1 (product:quicklime) kg for kg (lca/mappings.yaml), D-011"
+    source: "flowsheet stream S14, 10 kg/t of liquid steel (D-008)"
+  - key: feed:COAL
+    missing: "linked in the Atlas LCI to the shared hard-coal entry by mass (lca/mappings.yaml), supply only; its combustion is in this inventory"
+    source: "flowsheet stream S3, 12 kg/t of liquid steel (D-004)"
+  - key: feed:ELD
+    missing: "linked in the Atlas LCI to the shared carbon-electrode entry by mass (lca/mappings.yaml); its carbon is burnt in this inventory"
+    source: "flowsheet stream S4, 2.5 kg/t of liquid steel (D-004)"
+  - key: feed:REF
+    missing: "linked in the Atlas LCI to the shared magnesium-oxide entry (calcined magnesite) by mass (lca/mappings.yaml), a lower bound; better: magnesia refractory (fired or carbon-bonded brick, gunning mix), per kg"
+    source: "flowsheet stream S5, the part of the lining that dissolves in the slag (D-004)"
+  - key: feed:REFL
+    missing: "linked in the Atlas LCI to the shared magnesium-oxide entry, as feed:REF; better: magnesia refractory brick for steel ladles, per kg"
+    source: "flowsheet stream S15 (D-008)"
+  - key: feed:ALLOY
+    missing: "linked in the Atlas LCI to the shared ferroalloys entry by mass (lca/mappings.yaml), a proxy for the mix"
+    source: "flowsheet stream S13, 12 kg/t of liquid steel (D-008)"
+  # --- gases, fuels and power
+  - key: feed:OXY
+    missing: "linked in the Atlas LCI to processes/asu-1 GOX (lca/mappings.yaml), D-011"
+    source: "flowsheet stream S7, a result of the balance (D-005)"
+  - key: feed:ARG
+    missing: "linked in the Atlas LCI to the shared argon entry by mass (lca/mappings.yaml)"
+    source: "flowsheet stream S16 (D-008)"
+  - key: feed:NGB
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); its combustion is in this inventory"
+    source: "flowsheet stream S6, oxy-fuel burners (D-004)"
+  - key: feed:NGL
+    missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); its combustion is in this inventory"
+    source: "flowsheet stream S27, ladle and tundish preheating (D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI to the shared high-voltage electricity entry of the site's country (lca/mappings.yaml), D-010"
+    source: "flowsheet energy streams P1 (arc furnace, heat balance), P2 (ladle furnace), P3 (dedusting) and P4 (casting and auxiliaries), D-006, D-010"
+  - {key: feed:AIRC, free: true, source: "air of the off-gas system, stream S23: taken from nature without burden"}
+  - {key: feed:LAIR, free: true, source: "preheater combustion air, stream S28"}
+  # --- residues (D-009)
+  - key: product:SLAGU
+    treatment: {kind: recyclable, route: "arc furnace and ladle slag, crushed and screened, used or sold as aggregate for road construction (SRC-1 section 8.2.2.3.1 and Table 8.8)"}
+    missing: "cut-off at the point of recovery (lca/mappings.yaml: the shared material-recovery decision, no credit)"
+    source: "flowsheet stream S31, 54.9 % of the slag (D-009)"
+  - key: product:SLAGL
+    treatment: {kind: waste, route: "arc furnace and ladle slag landfilled or stored (SRC-1 Table 8.8); a mineral waste, ASSUMED inert, although free lime makes its leachate alkaline"}
+    missing: "linked in the Atlas LCI to the shared inert-waste landfill (lca/mappings.yaml), ASSUMED inert"
+    source: "flowsheet stream S32, 45.1 % of the slag (D-009)"
+  - key: product:DUST
+    treatment: {kind: recyclable, hazardous: true, route: "filter dust with about 27 wt% zinc to the recovery of zinc and lead, the route of the vast majority of EU dust (SRC-1 section 8.2.2.3.2)"}
+    missing: "cut-off at the point of recovery (lca/mappings.yaml: the shared material-recovery decision, no credit); the zinc recycler carries the treatment"
+    source: "flowsheet stream S25 (D-007, D-009)"
+  # --- emissions to air
+  - {key: product:STK, emission: true, source: "cleaned off-gas of the furnace, the ladle furnace and the canopy hood, stream S26 (D-007)"}
+  - {key: product:STKL, emission: true, source: "preheater flue gas, stream S29 (D-008)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of both stacks: coal, electrodes, natural gas, the scrap's carbon, oil and plastics, the alloys' carbon, and the residual carbonate of the lime (geogenic, reported as fossil), D-011"
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in the model (complete combustion); estimate melt-shop gives the CO that escapes. Its carbon (0.4 kg/t) is counted as CO2 as well: a double count of about 1.4 kg CO2/t (D-011)"}
+  - {key: emission:H2O, free: true, source: "water vapour (moisture, combustion water)"}
+  - {key: emission:O2, free: true, source: "oxygen of the air"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air and the coal"}
+  - {key: emission:AR, free: true, source: "argon of the air and the stirring argon"}
+  # template components, zero in both stacks: metal, slag and dust leave elsewhere and the fuels
+  # burn completely in the model
+  - {key: emission:FE2O3, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:FEO, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:FE, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:C, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:SI, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:SIO2, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:AL2O3, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:CAO, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:MGO, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:CACO3, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:H2, free: true, source: "zero in both stacks (template completeness)"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero in both stacks (complete combustion in the model); not burden-free"}
+  - {key: emission:MN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in both stacks (it leaves with steel, slag or filter dust); not burden-free. The traces that pass the filter are not estimated (trace-pollutants)"}
+  - {key: emission:MNO, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in both stacks (it leaves with steel, slag or filter dust); not burden-free. The traces that pass the filter are not estimated (trace-pollutants)"}
+  - {key: emission:ZN, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in both stacks (it leaves with steel, slag or filter dust); not burden-free. The traces that pass the filter are not estimated (trace-pollutants)"}
+  - {key: emission:ZNO, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "zero in both stacks (it leaves with steel, slag or filter dust); not burden-free. The traces that pass the filter are not estimated (trace-pollutants)"}
+  # pollutants the flowsheet does not carry (emission_estimates)
+  - {key: emission:NOx, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate melt-shop, as NO2 (D-011)"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate melt-shop (D-011)"}
+  - {key: emission:Pb, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate melt-shop (D-011)"}
+  - {key: emission:Hg, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate melt-shop (D-011)"}
+  - {key: emission:NMVOC, missing: "NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, to air'", source: "estimate melt-shop (D-011)"}
+  - {key: emission:PM-EAF, missing: "particulate matter has no CAS number, and the shared vocabulary has no size distribution for an arc furnace's bag filter yet: connect to particulate matter by size (< 2.5 um, 2.5 to 10 um, > 10 um), to air", source: "estimate melt-shop (D-011)"}
+emission_estimates:
+  - id: melt-shop
+    title: Melt shop stack (arc furnace, ladle furnace, casting) after the bag filter
+    method: combustion
+    stream: S21
+    source: "D-011: US EPA AP-42 section 12.5.1 (April 2009), Tables 12.5.1-1 and 12.5.1-4 to 12.5.1-9, arc furnace, ladle metallurgy and melt shop, lb per short ton of steel produced (1 lb/ton = 0.5 kg/t), times the cast steel S21; US minimills, inside the EU ranges of the Iron and Steel BREF Table 8.1"
+    add: true
+    cas: {NOx: "10102-44-0", SO2: "7446-09-5", CO: "630-08-0", Pb: "7439-92-1", Hg: "7439-97-6"}
+    factors:
+      NOx: {value: 110, unit: g/t, source: "AP-42 Table 12.5.1-4: 0.22 lb/ton (rating B); BREF Table 8.1: 13 to 460 g/t"}
+      CO: {value: 900, unit: g/t, source: "AP-42 Table 12.5.1-5: 1.8 lb/ton (rating B); BREF Table 8.1: 50 to 4500 g/t"}
+      SO2: {value: 100, unit: g/t, source: "AP-42 Table 12.5.1-6: 0.20 lb/ton (rating C); BREF Table 8.1: 5 to 210 g/t"}
+      Pb: {value: 0.28, unit: g/t, source: "AP-42 Table 12.5.1-7: 5.6E-4 lb/ton with bag filter (rating C); BREF Table 8.1: 75 to 2850 mg/t"}
+      NMVOC: {value: 11.5, unit: g/t, source: "AP-42 Table 12.5.1-8: VOC 2.3E-2 lb/ton (rating C), counted as NMVOC"}
+      Hg: {value: 0.055, unit: g/t, source: "AP-42 Table 12.5.1-9: 1.1E-4 lb/ton (rating D); BREF Table 8.1: 2 to 200 mg/t"}
+      PM-EAF: {value: 10, unit: g/t, source: "AP-42 Table 12.5.1-1: filterable PM 2.0E-2 lb/ton after direct shell evacuation, canopy hood and bag filter (rating B); BREF Table 8.1: 4 to 300 g/t"}
+emission_exclusions:
+  - {id: trace-pollutants, method: combustion, reason: "Zn, Cr, Ni, Cd, Cu, HF, HCl, benzene, chlorobenzenes, PAH, PCB and PCDD/F are given per t by the Iron and Steel BREF (Table 8.1) over ranges of one to five orders of magnitude; not estimated at the concept stage (D-011). They matter for toxicity categories, not for climate."}
+  - {id: preheater-stack, method: combustion, equipment: ["LH*"], reason: "NOx of the ladle and tundish preheaters: AP-42's melt shop factor includes ladle preheating; not counted twice (D-011)."}
+  - {id: diffuse-dust, method: non-routine, reason: "Diffuse dust of the scrap yard, slag pouring, slag crushing and the roof is not estimated at the concept stage (D-011)."}
+cutoff:
+  - {id: refractory-waste, title: "Linings beyond the part dissolved in the slag, and the spent bricks", unit: kg, per_year: 0, reason: "BREF Table 8.1: 4 to 60 kg/t of lining used and 1.6 to 22.8 kg/t of waste refractories; the balance carries only the 7 kg/t that dissolve; the rest is not quantified (TODO)", source: "D-004"}
+  - {id: casting-consumables, title: "Casting powder, tundish linings, moulds, ladle slide gates", unit: kg, per_year: 0, reason: "no per-t figure read for an arc furnace shop; not quantified (TODO)", source: "D-008"}
+  - {id: scale, title: "Scale formed on the strand", unit: kg, per_year: 0, reason: "BREF Table 7.3 gives 2.3 to 7.7 kg/t of mill scale for BOF shops; the balance returns all casting losses to the charge (D-008)", source: "D-008"}
+  - {id: water, title: "Make-up of the closed cooling circuits and casting water", unit: kg, per_year: 0, reason: "BREF Table 8.1: 1 to 42.8 m3/t, mixing once-through and closed systems; not quantified (TODO)", source: "D-011"}
+  - {id: nitrogen, title: "Nitrogen for stirring and purging", unit: kg, per_year: 0, reason: "BREF Table 8.1: 0.8 to 12 m3/t (1 to 15 kg/t); not carried (argon stirs the ladle here), not quantified (TODO)", source: "D-008"}
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 30 a service life ASSUMED; no construction inventory at this stage"
+dataset:
+  version: 1.0.0
+  classification: {isic: "2410"}   # ISIC Rev.4 2410 Manufacture of basic iron and steel
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU site, not chosen; EU furnace data of the BREF (2004) and US emission factors (AP-42, 2009); one design case; the grid follows the site"}
+  system_model: cutoff
