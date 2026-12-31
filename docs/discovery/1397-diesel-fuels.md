@@ -19,9 +19,9 @@ The following screening limits come from [DieselNet's EU automotive fuel review]
 - Keep sulfur at or below 10 mg/kg and density at 15 °C within 820–845 kg/m³.
   More treated light cycle oil (LCO) raises both in this example.
 - Require a cetane number of at least 51 and a cetane index of at least 46.
-  Component ignition data and the finished blend test are **OPEN**. Give no credit for ignition improver.
-- For grade B, the cold filter plugging point must be at most 0 °C. Test the actual mixture
-  with its FAME lot and additive package. A weighted average of component temperatures cannot establish compliance.
+  Give no credit for ignition improver.
+- For grade B, the cold filter plugging point (CFPP) must be at most 0 °C.
+- Limit polycyclic aromatic hydrocarbons to 8 wt% (DieselNet, tables 1 and 2).
 
 ## Purchased stocks and balance
 
@@ -42,6 +42,27 @@ All quantities purchased and both remaining assays are **ASSUMED**.
 - With additive volumes **ASSUMED**, 849.8/829 + 80/919 + 70/880 + 0.2/900 = 1.19191 m³.
   Density is 1,000/1.19191 = 839.0 kg/m³ and FAME is 100 × (70/880)/1.19191 = 6.67 vol%.
 - Sulfur is (849.8 × 5 + 80 × 23 + 70 × 10 + 0.2 × 10)/1,000 = 6.791 mg/kg.
+
+### Ignition, cold flow and aromatics
+
+[Blažek and Maxa, Table 4, p. 91](https://doi.org/10.35933/paliva.2012.03.05)
+report the following values for the two hydrotreated oils.
+
+| Property | Straight-run gas oil | LCO |
+| --- | ---: | ---: |
+| Cetane index | 60 | 26 |
+| CFPP (°C) | −5 | −25 |
+| Polycyclic aromatic hydrocarbons (wt%) | 1 | 8 |
+
+- LCO is the main ignition penalty. Its cetane index of 26 is far below the minimum of 46.
+  With a volume-linear mixing rule **ASSUMED**, the cetane index for the two oils alone is
+  (60 × 849.8/829 + 26 × 80/919)/(849.8/829 + 80/919) ≈ 57.
+  Cetane number, the FAME contribution and the finished blend ignition test remain **OPEN**.
+- Both component CFPP values are below the grade B limit of 0 °C. Neither the component values
+  nor their weighted average proves blend compliance. The FAME effect is **OPEN**.
+  Test the finished mixture with its actual FAME lot and additive package.
+- With zero polycyclic aromatics **ASSUMED** for FAME and the additive package, the blend contains
+  an estimated (849.8 × 1 + 80 × 8)/1,000 ≈ 1.5 wt%, below the 8 wt% limit.
 
 These screens leave room for the LCO despite its individual sulfur content.
 Release still depends on full grade testing, including ignition quality, cold flow,
