@@ -10,7 +10,7 @@ belongs to this brief. Calculation maturity and review are **not assessed**.
 **Selected product: metoprolol succinate extended-release tablets, 190 mg of metoprolol succinate
 per tablet (the strength labelled as equivalent to 200 mg of metoprolol tartrate), built as a
 multiple-unit pellet system** — a sub-coated inert sugar sphere, a drug layer sprayed on from
-aqueous dispersion, an ethylcellulose rate-controlling film sprayed on from ethanol–acetone–water,
+aqueous dispersion, an ethylcellulose rate-controlling film sprayed on from 95 % alcohol, acetone and water,
 and the pellets blended with an external powder phase and compressed. Sources were read on
 2026-12-31. Numbers in square brackets point to the [source register](#source-register);
 **ASSUMED** marks a screening choice, **OPEN** a fact we could not source, and *calculated* our own
@@ -34,8 +34,9 @@ Three findings matter most:
   recomputed (*calculated*; see [the balance](#screening-balance-per-1000-released-tablets)). The
   balance below is built on those documented charges, not on assumed loadings.
 - **The solvent mass is about the mass of the product, and it is a Class 3 solvent duty.** Per 1,000
-  released tablets the documented recipe charges **1.284 kg of ethanol and acetone and 0.544 kg of
-  water** against 1.160 kg of tablets (*calculated*). Acetone and ethanol are ICH Q3C Class 3 [3],
+  released tablets the documented recipe charges **0.716 kg of acetone and 0.568 kg of 95 % alcohol
+  — 1.256 kg of organic solvent once the alcohol's water is taken out — plus 0.544 kg of purified
+  water**, against 1.160 kg of tablets (*calculated*). Acetone and ethanol are ICH Q3C Class 3 [3],
   so the release limit is 5,000 ppm — about 5.8 mg per tablet (*calculated*) — which needs
   **99.2 % removal of the acetone charged** rather than the near-complete removal a chlorinated
   route would demand. No dichloromethane appears anywhere in this recipe.
@@ -43,8 +44,9 @@ Three findings matter most:
   same application reports 5 % of pellets rejected as agglomerates at the screen after the
   rate-controlling coating, for exactly the solvent ratio its working example uses [2, Tables 5.1,
   6.1], and an assay of 98.3 % of the labelled amount when the drug is layered at the fine particle
-  size [2, Table 4.1]. Applying both gives **203.5 g of drug substance purchased for 190 g in
-  product** (*calculated*). Tablet rejection at compression is **OPEN** and is not in that figure.
+  size [2, Table 4.1]. Applying both in process order gives **203.5 g of drug substance purchased
+  for 190 g in product** (*calculated*): 3.5 g lost at layering, then 10.0 g on the agglomerates
+  screened out downstream. Tablet rejection at compression is **OPEN** and is not in that figure.
 
 ## How the encyclopedia title was read
 
@@ -97,7 +99,7 @@ column is our judgement against this library's needs, not a claim about the tech
 | Matrix extended-release tablet (hydrophilic polymer matrix) | **OPEN** | Not searched in detail | Not selected, but the closest second: it would share the blending and compression train and avoid organic spray solvent altogether |
 | Osmotic-pump extended-release tablet | **OPEN** | None found | Not selected. No quantitative open recipe was found during this brief |
 | PLGA microsphere depot injectable | **OPEN.** We searched for a named plant with a capacity or unit output and found none | None found | Not selected. The polymer would be purchased and the aseptic core of the process sits outside what this library models, so little of the flowsheet would be ours |
-| Transdermal patch | **OPEN.** The sites of the largest contract manufacturer are named in public material, but no annual output figure was found | None found | Not selected. Web coating and laminating have no counterpart anywhere in `processes/` |
+| Transdermal patch | **OPEN.** We searched for a named plant with an annual patch output and found none; no manufacturer claim is made here | None found | Not selected. Web coating and laminating have no counterpart anywhere in `processes/` |
 | Liposomal injectable | **OPEN** | None found | Not selected. Nothing quantitative could be anchored |
 
 **The manufacturer's address is not a verified production site.** The label names Granules India
@@ -125,10 +127,10 @@ performance.
 
 | Stream | Content |
 | --- | --- |
-| Purchased in | Metoprolol succinate; sugar spheres 250–355 µm; ethylcellulose 7 cps and 100 cps; polyethylene glycol 400; dibutyl sebacate; povidone K-30; a spray-dried lactose–maize-starch filler; colloidal silicon dioxide; crospovidone; magnesium stearate; ethanol 95 %; acetone; purified water [2, Table 6.1] |
+| Purchased in | Metoprolol succinate; sugar spheres 250–355 µm; ethylcellulose 7 cps and 100 cps; polyethylene glycol 400; dibutyl sebacate; povidone K-30; a spray-dried lactose–maize-starch filler; colloidal silicon dioxide; crospovidone; magnesium stearate; 95 % alcohol; acetone; purified water [2, Table 6.1] |
 | Product out | Released extended-release tablets |
 | Co-product out | None. A pellet system has no saleable side stream |
-| Solvent streams | Fluid-bed exhaust carrying the evaporated ethanol, acetone and water, and the condensate or scrubber liquor from it. Whether a plant recovers and re-uses the solvent or destroys it is **OPEN** and decides most of the purchase figure |
+| Solvent streams | Fluid-bed exhaust carrying the evaporated acetone, ethanol and water, and the condensate or scrubber liquor from it. Whether a plant recovers and re-uses the solvent or destroys it is **OPEN** and decides most of the purchase figure |
 | Reject streams | Agglomerates screened out after the rate-controlling coating (quantified below), drug that does not deposit during layering (quantified below), fines, out-of-weight tablets and line clearance (**OPEN**), cleaning washings carrying drug substance and polymer |
 | Aqueous waste | Equipment washings; the drug-layer water leaves with the exhaust, not as liquid effluent |
 
@@ -166,32 +168,53 @@ composition.
 | Magnesium stearate | 80.50 | 14.0 |
 | **Tablet mass** | **6,671.16** | **1,160.2** |
 
-Process solvents, theoretical (i.e. as charged in the example, per 1,000 doses of it): ethanol 95 %
-60.0 g to the sub-coat and 480.0 g to the rate-controlling coat; acetone 80.0 g and 600.0 g;
-purified water 20.0 g to the sub-coat, 370.0 g to the drug dispersion and 120.0 g to the
-rate-controlling coat — **1.220 kg of organic solvent and 0.510 kg of water** (*calculated*). All of
-it evaporates; none is in the product.
+Process solvents, scaled the same way (as charged in the example, per 1,000 doses of it):
+**95 % alcohol** 60.0 g to the sub-coat and 480.0 g to the rate-controlling coat; acetone 80.0 g and
+600.0 g; purified water 20.0 g to the sub-coat, 370.0 g to the drug dispersion and 120.0 g to the
+rate-controlling coat (*calculated*). All of it evaporates; none is in the product.
+
+**The alcohol is a solution, not pure ethanol.** The source charges "Alcohol 95% (Ethanol)" [2,
+Table 6.1], so each 540.0 g charged per 1,000 doses carries **513.0 g of ethanol and 27.0 g of
+water** at an **ASSUMED** 95 % w/w. Whether the source means 95 % by mass or by volume is not
+stated — at 95 % v/v the ethanol content would be about 92 % w/w instead — so that split is
+**OPEN**; the solution mass itself is the documented figure. Totals, therefore: **0.680 kg of
+acetone and 0.540 kg of 95 % alcohol charged, containing 1.193 kg of organic solvent, with
+0.537 kg of water** (0.510 kg purified plus 0.027 kg carried in the alcohol) (*calculated*).
 
 ### Theoretical quantities versus purchases
 
-Two losses are documented in the same application and both fall on the pellet train:
+Two losses are documented in the same application and both fall on the pellet train. They happen in
+process order — layering first, rate-controlling coating second — and the balance applies them in
+that order.
 
-- **Agglomerates, 5 %.** Table 5.1 reports the percentage of pellets agglomerating during the
-  rate-controlling coating, screened on about 25 mesh and "rejected from the batch", for seven
-  solvent compositions: 5 % at ethanol 40 / acetone 50 / water 10, rising to 34–73 % for the others
-  [2, Ex. 5]. The working example's rate-controlling solvent is 2,760 : 3,450 : 690 g, i.e. exactly
-  40 : 50 : 10 (*calculated*), so the 5 % figure is the one that belongs with this recipe. Its
-  sub-coat solvent is 37.5 : 50 : 12.5, close to the same entry; **ASSUMED** the same 5 %.
-- **Layering assay, 98.3 %.** Table 4.1 reports an assay of 98.3 % of the labelled amount for drug
-  layered at d(0.9) not more than 25 µm, against 90.7 % at 80 µm [2, Ex. 4]. The working example
-  specifies not more than 30 µm, so **ASSUMED** the 98.3 % applies; the 1.7 % shortfall is treated
-  as drug and binder that never reach the pellets.
+- **Layering assay, 98.3 % (first).** Table 4.1 reports an assay of 98.3 % of the labelled amount
+  for drug layered at d(0.9) not more than 25 µm, against 90.7 % at 80 µm [2, Ex. 4]. The working
+  example specifies not more than 30 µm, so **ASSUMED** the 98.3 % applies; the 1.7 % shortfall is
+  treated as drug and binder that never reach the pellets.
+- **Agglomerates, 5 % (second).** Table 5.1 reports the percentage of pellets agglomerating
+  **during the rate-controlling coating**, screened on about 25 mesh and rejected from the batch,
+  for seven solvent compositions: 5 % at alcohol 40 / acetone 50 / water 10, rising to 34–73 % for
+  the others [2, Ex. 5]. The working example's rate-controlling solvent is 2,760 : 3,450 : 690 g,
+  i.e. exactly 40 : 50 : 10 (*calculated*), so the 5 % figure is the one that belongs with this
+  recipe.
 
-Purchases are then the theoretical quantities divided by 0.95 for everything that passes through the
-rate-controlling coating, and additionally by 0.983 for the drug and its binder. Everything added
-after the coating — filler, silica, crospovidone, lubricant — is unchanged, because **tablet
-rejection at compression is OPEN**: no sourced figure exists, and none is invented here. The
-purchase column is therefore a lower bound.
+**Where the 5 % is applied, and what it does not cover.** Agglomerates rejected at that screen are
+finished pellets: each one carries its core, its sub-coat, its drug layer and its rate-controlling
+film, and the solvent that was sprayed to put them there was spent. So the single 0.95 divisor
+applies to *everything already in the pellet at that point* — sugar spheres, both ethylcellulose
+grades, both plasticiser charges, drug, binder, and all three spray solvents — and not because the
+sub-coating step itself is assumed to lose 5 %. **Agglomeration during the sub-coating step is not
+reported for this solvent ratio and is OPEN** (the sub-coat solvent, 37.5 : 50 : 12.5, is close to
+but not identical with the 40 : 50 : 10 entry, and Table 5.1's figures are for the rate-controlling
+coating). A sub-coat-stage rejection of *x* would multiply every sub-coat and upstream purchase by a
+further 1/(1 − *x*); the earlier draft of this brief asserted 5 % there without putting it in the
+arithmetic, and that assumption is now withdrawn rather than double-counted.
+
+Purchases are therefore the theoretical quantities divided by 0.95 for everything that passes
+through the rate-controlling coating, and additionally by 0.983 for the drug and its binder.
+Everything added after the coating — filler, silica, crospovidone, lubricant — is unchanged, because
+**tablet rejection at compression is OPEN**: no sourced figure exists, and none is invented here.
+With that and the unquantified sub-coat stage, the purchase column is a lower bound.
 
 | Stream | Theoretical, g | Purchased, g per 1,000 **released** tablets | Divisor |
 | --- | ---: | ---: | --- |
@@ -206,30 +229,38 @@ purchase column is therefore a lower bound.
 | Colloidal silicon dioxide | 29.6 | 29.6 | 1 (**OPEN**) |
 | Crospovidone | 58.8 | 58.8 | 1 (**OPEN**) |
 | Magnesium stearate | 14.0 | 14.0 | 1 (**OPEN**) |
-| Ethanol 95 % | 540.0 | 568.4 | 0.95 |
+| 95 % alcohol, as the solution charged | 540.0 | 568.4 | 0.95 |
+| — of which ethanol (**ASSUMED** 95 % w/w) | 513.0 | 540.0 | 0.95 |
+| — of which water | 27.0 | 28.4 | 0.95 |
 | Acetone | 680.0 | 715.8 | 0.95 |
-| Purified water | 510.0 | 543.6 | 0.95, drug-layer water also 0.983 |
+| Purified water (sub-coat, drug dispersion, coating) | 510.0 | 543.6 | 0.95, drug-layer water also 0.983 |
 
 *Calculated* consequences per 1,000 released tablets:
 
-- **Drug substance purchased 203.5 g for 190 g in product**, so **13.5 g (6.6 %) leaves as waste** —
-  *calculated* as 10.2 g carried out on rejected agglomerates and 3.3 g that never deposited
-  (190 ÷ 0.983 = 193.3 g before the agglomerate loss, 193.3 ÷ 0.95 = 203.5 g charged).
-- **Pellet solids charged 493.8 g against 465.0 g in product**, so **28.8 g of coated pellets are
-  rejected or lost**, a stream that carries drug, polymer and plasticiser and would need its own
-  disposal or recovery route.
-- **Organic solvent purchased 1.284 kg** (0.568 kg ethanol, 0.716 kg acetone), i.e. **1.11 kg per kg
-  of tablets**, plus 0.544 kg of water.
+- **Drug substance purchased 203.5 g for 190 g in product**, so **13.5 g (6.6 %) leaves as waste**.
+  In process order: 203.5 g charged, of which 1.7 % — **3.5 g** — does not deposit during layering,
+  leaving 200.0 g on the pellets; the 5 % agglomerate rejection then takes **10.0 g** out with the
+  screened pellets, leaving 190.0 g (203.5 × 0.983 = 200.0, 200.0 × 0.95 = 190.0).
+- **Pellet solids charged 493.8 g against 465.0 g in product**, so **28.8 g is rejected or lost**: of
+  that, 24.5 g leaves as finished agglomerates (5 % of the 489.5 g that reaches the screen) and
+  4.3 g as drug and binder that never deposited. The agglomerate stream carries drug, polymer and
+  plasticiser and would need its own disposal or recovery route.
+- **Organic solvent purchased 1.256 kg** (0.540 kg of ethanol inside 0.568 kg of 95 % alcohol, plus
+  0.716 kg of acetone), i.e. **1.08 kg per kg of tablets**, with 0.572 kg of water alongside it
+  (0.544 kg purified, 0.028 kg carried in the alcohol).
 
 ### Residual solvent and the removal duty
 
 The tablet is 1.1602 g (*calculated*), so the Class 3 Option 1 ceiling of 5,000 ppm is **5.80 mg per
 tablet** for each solvent (*calculated* from [3]).
 
+The charge column counts the solvent itself, so the alcohol row is its ethanol content (540 mg),
+not the 568 mg of 95 % solution it arrives in.
+
 | Solvent | Charged, mg per tablet | Removal to reach 5,000 ppm | Removal to reach 50 mg/day at one tablet a day |
 | --- | ---: | ---: | ---: |
 | Acetone | 716 | **99.19 %** | 93.0 % |
-| Ethanol | 568 | **98.98 %** | 91.2 % |
+| Ethanol | 540 | **98.93 %** | 90.7 % |
 
 Both are Class 3, where the guideline accepts 50 mg/day or less without justification and allows
 higher amounts if they are realistic for GMP manufacture [3]. The duty is therefore demanding but
@@ -245,7 +276,8 @@ The example's own process data are an inlet air temperature of about 45–50 °C
 and 55–65 °C for the drug layer, with an air flow of 30–60 m³/h in a named bench-scale fluid-bed
 coater, for a batch of 6.67 kg of blend [2, Ex. 6]. **That is a laboratory or small-pilot machine**,
 so those figures size nothing. What the balance does establish is the evaporation load: about
-**1.83 kg of liquid removed per 1.16 kg of tablets** (*calculated*), spread over three spraying
+**1.83 kg of liquid removed per 1.16 kg of tablets** (*calculated*: 0.716 kg of acetone, 0.568 kg of
+95 % alcohol and 0.544 kg of purified water, on the purchase basis), spread over three spraying
 steps. Whether drying and solvent abatement dominate the energy of a commercial line, and what the
 specific energy is, are **OPEN** — no commercial batch size, air rate or recovery scheme was
 sourced, and none is estimated here.
@@ -256,7 +288,7 @@ sourced, and none is estimated here.
 | --- | --- |
 | Metoprolol succinate | Drug-substance sourcing brief exists, [#767](767-metoprolol.md). No process folder |
 | Acetone | `acetone-1` (cumene route) and `acetone-ipa-1` (isopropanol dehydrogenation) |
-| Ethanol | `ethanol-1`, `bioethanol-1`, `bioethanol-sugarcane-1`, `cellulosic-ethanol-1` |
+| Ethanol (bought as 95 % alcohol) | `ethanol-1`, `bioethanol-1`, `bioethanol-sugarcane-1`, `cellulosic-ethanol-1`; the dilution to 95 % is not a library step |
 | Isopropanol (an alternative spray solvent tested in [2, Ex. 5]) | `isopropanol-1` |
 | Dibutyl sebacate | The ester is not covered; both its building blocks are: `sebacic-acid-1` and the butanols of `oxo-butanols-1` |
 | Ethylcellulose | Not a product. Discovery briefs exist for [ethylcellulose](723-ethylcellulose.md) and [ethyl hydroxyethylcellulose](724-ethyl-hydroxyethylcellulose.md) |
@@ -271,14 +303,17 @@ the fact that its charges are documented, is why it was chosen as the basis.
 1. **Commercial scale.** A production batch size for a pellet line, and tablets or dosages per year
    for an identified plant. The only documented batch is 5,750 doses in a bench-scale coater, so
    every equipment and utility figure would be an extrapolation today.
-2. **The solvent loop.** Whether the fluid-bed exhaust is condensed and the ethanol–acetone mixture
-   re-used, or oxidised. This decides both the purchase figure (1.284 kg per 1,000 tablets) and the
-   emission figure, and no sourced value exists.
-3. **Tablet-stage losses.** Rejection at compression, fines, sampling and line clearance. The
-   purchase column above is a lower bound until these are known.
-4. **Release and in-process specification.** The approved dissolution criteria, the filed
+2. **The solvent loop.** Whether the fluid-bed exhaust is condensed and the acetone–alcohol mixture
+   re-used, or oxidised. This decides both the purchase figure (1.284 kg of acetone and 95 % alcohol
+   per 1,000 tablets) and the emission figure, and no sourced value exists.
+3. **Losses the balance cannot close.** Agglomeration during the *sub-coating* step, which Table 5.1
+   does not report for this solvent ratio, and rejection at compression, fines, sampling and line
+   clearance. Each one raises the purchase column, which is a lower bound until they are known.
+4. **The strength of the alcohol.** Whether the charged "Alcohol 95%" is 95 % by mass or by volume,
+   which moves the ethanol content of every spray solution by about three percentage points.
+5. **Release and in-process specification.** The approved dissolution criteria, the filed
    residual-solvent limits, and the pellet size distribution and friability.
-5. **The marketed formulation.** Quantities for the marketed product, including the outer film
+6. **The marketed formulation.** Quantities for the marketed product, including the outer film
    coat, if the entry is ever to represent a specific product rather than a published example.
 
 ## Recommendation
