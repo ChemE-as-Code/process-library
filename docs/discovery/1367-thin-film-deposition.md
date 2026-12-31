@@ -88,7 +88,7 @@ A plasma treatment of the film before or after coating is offered as an option [
 
 ## Deposited mass and wire use
 
-**Deposited mass.** 45 × 10⁻⁹ m × 2,700 kg/m³ × 1,000 m² = 0.1215 kg = **121.5 g**. The density is that of bulk aluminium, ASSUMED for the film.
+**Deposited mass.** 45 × 10⁻⁹ m × 2,700 kg/m³ × 1,000 m² = 0.1215 kg = **121.5 g**. NIST lists 2.699 g/cm³ for bulk aluminium [15], rounded here to 2,700 kg/m³. That the thin film has the bulk density is ASSUMED.
 
 *Check.* A 1991 industry paper says 1 kg of aluminium covers 9,200 m² [12, p. 86]. That is 109 g per 1,000 m², or 40 nm (*calculated*). It agrees with the thickness range, so it appears to count metal on the film and not wire bought.
 
@@ -201,6 +201,7 @@ All sources were read on 2026-12-31. Only facts are used; no text, table or figu
 | 12 | Djubek and Ainscough 1991, Society of Vacuum Coaters, [energy conservation and vacuum metallising](https://www.svc.org/clientuploads/directory/resource_library/91_083.pdf) | Whole text. Written by a metalliser |
 | 13 | NIST Chemistry WebBook, [aluminium](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7429905&Mask=7) | Liquid and gas heat data, molar mass |
 | 14 | Spence et al. 2026, *Sustainability* 18(14), 7240, [doi:10.3390/su18147240](https://doi.org/10.3390/su18147240) | **Abstract only**, from the Crossref record |
+| 15 | NIST, X-Ray Mass Attenuation Coefficients, [Table 1](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html) | Density of aluminium and the table note |
 
 **Not reached or not used:**
 
@@ -214,7 +215,7 @@ Python 3, standard library only. It prints the balance, sensitivities and energy
 
 ```python
 from math import pi
-t, rho = 45e-9, 2700.0          # m, kg/m3 (bulk, ASSUMED for the film)
+t, rho = 45e-9, 2700.0          # m, kg/m3 (bulk [15], ASSUMED for the film)
 eta, rej = 0.50, 0.02           # collection, rejected coated film; both ASSUMED
 W, v, P, cw = 2.6, 860.0, 308.0, 107.0   # m, m/min, kW, m3/h [1]
 D, d, tf, bare = 1.000, 0.152, 20e-6, 400.0  # m; roll [1], core and film [3], bare film [2]
