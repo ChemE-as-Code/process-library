@@ -32,18 +32,21 @@ product forms and groups cream with compressed yeast. This supports
 historical industrial deployment. Current capacity for blocks alone is OPEN.
 
 Use the following gate-to-gate boundary (E, pp. 9.13.4-1–4, and B).
-Purchase beet molasses from sugar manufacture, ammonia, phosphoric acid,
+Purchase beet molasses from [sugar manufacture (#1160)](1160-sugar.md), ammonia, phosphoric acid,
 other nutrients, water, finishing and packing materials, electricity and
 steam. Beet alone is an ASSUMED supply choice. Take air from the atmosphere.
 
 - Include dilution, clarification and heat treatment of molasses, seed
   propagation and aerated fed-batch fermentation with cooling.
 - Include centrifugal separation, washing (ASSUMED within scope), cream
-  filtration, blending, extrusion and packing. Only packed blocks leave
-  as saleable product. Cream is internal and drying is outside.
+  filtration, blending, extrusion and packing. Cream is internal and drying is outside.
 - Vent spent air with CO₂, moisture and volatile organics including
-  ethanol. Send spent liquor, washes, filtrate and cleaning drains to
-  wastewater treatment. Track clarification residue separately.
+  ethanol. Track clarification residue separately.
+- COFALEC (C, PDF p. 5) shows liquid vinasse as a possible co-product
+  separate from washing wastewater. ASSUMED for this boundary,
+  only packed blocks are sold and the plant sends spent liquor, washes, filtrate
+  and cleaning drains to wastewater treatment. Vinasse quantity and
+  allocation of burdens between yeast and recovered vinasse remain OPEN.
 - Exclude farming, sugar refining and allocation of upstream burdens to
   molasses, utility generation, downstream waste treatment, distribution
   and baking. Brewer’s and distiller’s yeast recovery are separate routes.
@@ -65,7 +68,7 @@ is calculated from these choices. Actual plant consumption remains OPEN.
 | Nitrogen and phosphorus | Ammonia and phosphoric acid (E, p. 9.13.4-1), both amounts OPEN |
 | Air and oxygen uptake | Both OPEN |
 | Packed contents | 300 dry biomass + 700 water = 1,000 |
-| Off-gas | Scenario CO₂ below. Actual CO₂, ethanol and water vapour OPEN |
+| Off-gas | Trade fermentation only (E, Table 9.13.4-1, rating E) gives 2.5 kg VOC (as ethanol) per Mg yeast produced. EPA does not specify wet or dry basis. Stage factors cannot be summed. Ethanol accounts for about 80–90% of VOC (E, p. 9.13.4-4). Plant totals remain OPEN. |
 | Water and wastes | Fresh intake, cooling makeup, residue mass, effluent volume and COD or BOD load OPEN |
 
 ### Sugar carbon check
@@ -81,6 +84,11 @@ streams are zero for this check only. EPA reports ethanol emissions
   molecular masses of 44 for CO₂ and 12 for C in kg/kmol gives
   (240 − 144) × 44 / 12 = 352 kg CO₂.
 - *Calculated* residual is 240 − 144 − 352 × 12 / 44 − 0 = **0 kg C**.
+
+For scale only, an ASSUMED wet block basis gives 2.5 kg VOC as ethanol
+per functional unit from trade fermentation. Treating that equivalent as
+ethanol (46 kg/kmol, rounded) gives 2.5 × 24 / 46 ≈ 1.30 kg C, about
+1.4% of the 96 kg C assigned to CO₂ in the zero-ethanol check.
 
 Product water also closes by construction. Non-sugar organic carbon,
 cell losses and dissolved carbon need measurement before a whole-plant
@@ -109,12 +117,24 @@ users independently. Leave the mapping unchanged.
 
 Hazards, calculation maturity and review are each **not assessed**.
 
+## Open questions
+
+- How much electricity, steam and water does each operation use?
+- How much nitrogen and phosphorus are supplied, how much air is fed
+  and how much oxygen is consumed?
+- What are the wastewater flow and COD or BOD load?
+- How much vinasse is recovered and how should burdens be allocated?
+- What is current production capacity for compressed blocks alone?
+- Do equal solids give equivalent leavening in the bread recipe?
+
 ## Source register
 
 - **C** — [COFALEC, yeast carbon footprint](https://cofalec.com/wp-content/uploads/2022/03/20120327155707_Yeast_Carbon_Footprint_COFALEC_28english-version29.pdf#page=6),
-  PDF p. 6, product solids only. Industry publication, no open licence assumed.
+  PDF p. 5, vinasse and washing wastewater, and p. 6, product solids.
+  Industry publication, no open licence assumed.
 - **E** — [US EPA, AP-42, Yeast Production](https://www.epa.gov/sites/default/files/2020-10/documents/c9s13-4.pdf),
-  pp. 9.13.4-1–4, industry scale, inputs, operations and emissions.
+  pp. 9.13.4-1–4, industry scale, inputs, operations and emissions,
+  and p. 9.13.4-6, Table 9.13.4-1 and notes, stage VOC factors and rating.
   US federal work, public domain in the US for agency-authored material.
 - **B** — [Blanco et al., industrial baker’s yeast study](https://uvadoc.uva.es/bitstream/handle/10324/55563/Improving-inductrial-full-scale-production-of-bakers-yeast.pdf?isAllowed=y&sequence=1),
   PDF p. 1 and industrial trials, yield convention and deployment.
