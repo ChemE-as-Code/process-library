@@ -180,3 +180,13 @@ def test_text_files_are_lf():
             if p.is_file() and ".claude" not in p.parts and p.suffix in {".yaml", ".md", ".py", ".csv", ".json", ".xml"}
             and b"\r\n" in p.read_bytes()]
     assert crlf == []
+
+
+def test_deployment_route_matches():
+    records = yaml.safe_load((KIT / "deployments/linear-alpha-olefins.yaml").read_text())
+    assert records["processes"] == [PROCESS.name]
+    for plant in records["plants"]:
+        if plant["id"] == "shell-geismar":
+            assert plant["same_route_as"] == [PROCESS.name]
+        if "trimerisation" in plant["route"]:
+            assert "same_route_as" not in plant

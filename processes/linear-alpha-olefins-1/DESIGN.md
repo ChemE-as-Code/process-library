@@ -39,9 +39,8 @@ Rejected: the Ziegler chain-growth route with aluminium alkyls (stoichiometric, 
 catalyst destroyed in a hydrolysis step: more material to model and no open design data read); the
 on-purpose Cr trimerisation and tetramerisation (1-hexene and 1-octene at high selectivity, but
 the library asks for the full range with 1-decene and the coproducts, and the on-purpose route
-is a candidate for a separate entry); the SHOP isomerisation and metathesis loop for the C12 and
-heavier cuts (the loop turns them into propylene-based internal olefins, not linear alpha-olefins,
-and is outside the issue's scope).
+is a candidate for a separate entry). Stop at fractionation before SHOP isomerisation and
+metathesis to retain the seven alpha-olefin cuts (D-019).
 Assumptions: none of the numbers of the route are given by a licensor; see D-004.
 
 ## D-002 Capacity (2026-12-13)
@@ -211,6 +210,31 @@ error. ADR 0113 selects the more demanding of usable results, as in
 cyclohexanone-1 D-013 for C-204. Keep E-102 in DWSIM to determine S7.
 A given Q4 preserves the Aspen value on simulation refill. The internal
 cause remains with ChemE-as-Code/core#586.
+
+## D-019 Commercial route and product boundary (2026-12-31)
+
+The [deployment records](../../deployments/linear-alpha-olefins.yaml) link Shell’s Geismar
+fourth unit to SHOP. [CaRLa’s SHOP reaction schemes](https://www.carla-hd.de/wp-content/uploads/2018/07/Higher-Olefins.pdf#page=1)
+identify nickel-catalysed ethylene oligomerisation and distinguish it from subsequent
+isomerisation and metathesis. The match covers the main conversion. The specific catalyst
+formulation, solvent, K and separation train at Geismar remain OPEN.
+
+[Shell’s NEODENE product range](https://www.shell.com/business-customers/chemicals/our-products/shell-performance-olefins/neodene-linear-alpha-and-internal-olefins.html)
+includes SHOP 1-hexene and 1-octene for polyethylene and 1-decene for lubricant intermediates.
+Keep all seven cuts at the fractionator outlets. Isomerisation moves terminal double bonds
+and metathesis redistributes chain lengths to make internal olefins. Including those steps
+would change the products and allocation basis. D-001’s former restriction to C12+ and
+description of a propylene origin were unsupported. Actual cut routing, recoveries and
+whether Geismar sells all seven cuts remain OPEN.
+
+The ASSUMED 200 kt/a total is just under half the 425 kt/a alpha-olefin increment at
+Geismar. Cedar Bayou’s 250 kt/a counts only selective 1-hexene (model C6 output
+22.5 kt/a). The same chromium trimerisation route at Mesaieed and Al Jubail also
+targets only 1-hexene among the three. Capacities there and the individual C6, C8 and C10
+products of Cedar Bayou’s separate full-range units remain OPEN in these records.
+The sample establishes neither market shares nor plant yields. Retain the concept basis
+and mass allocation. Re-rating the columns against a measured distribution remains OPEN
+pending plant data and an Aspen rerun.
 
 ## Open items
 - Partial condenser or deethenizer on C-201 (D-008).
