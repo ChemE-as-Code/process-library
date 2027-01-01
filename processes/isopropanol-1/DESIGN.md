@@ -361,7 +361,7 @@ arithmetic on the report's annual figures):
 |---|---|---|
 | propylene conversion per pass | about 65 %, unconverted propylene recycled | 97.2 % in counterflow, no recycle (D-005) |
 | propylene feed | at least 99.9 %, 0.749 kg/kg | 92 mol% cut, 0.7065 kg/kg converted (D-003) |
-| propylene to the ether | about 6.6 % (3 kt/a of ether sold) | 0.6 %, ether to fuel (D-012) |
+| propylene to the ether | about 6.6 % (3 kt/a of ether, a by-product) | 0.6 %, ether to fuel (D-012) |
 | drying | a column with an organic reflux phase rich in the ether; no cyclohexane among the raw materials | cyclohexane (D-007) |
 | water | recycled, about 1.3 kt/a discharged | recycled, no purge (L-10) |
 
@@ -372,8 +372,8 @@ counterflow mode this entry describes, D-012 already bounds the effect (0.763 kg
 ether), and Kailing runs another flow scheme, so its report does not show an error in them. The
 cyclohexane drying does have a plant: Pernis uses it in a closed cycle (SRC-12).
 
-**Capacity.** 100 kt/a stays ASSUMED. It is about three and two times the plants with a resin stated by a
-source (30 and 50 kt/a) and below the largest propylene-based plants recorded (150 to 165 kt/a at
+**Capacity.** 100 kt/a stays ASSUMED. It is three and two times the plants with a stated resin
+(30 and 50 kt/a) and below the largest propylene-based plants recorded (150 to 165 kt/a at
 Pernis, Moers and Yeosu, catalyst not stated); Taloja has 70.2 kt/a and Herne 85 kt/a. DICP lists
 a 2017 licence for 100 kt/a (Taloja's operator); no evidence was found that it was built.
 
