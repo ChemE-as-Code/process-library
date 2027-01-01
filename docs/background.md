@@ -1,11 +1,10 @@
 # Background data and the open background profile
 
-> **Status: built at screening level, 2026-12-13.** The open background profile exists as a
+> **Status: built at screening level, 2027-01-01.** The open background profile exists as a
 > build variant ([ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md)): every
 > background entry of the library has an open target, and the open variant has no exchange
-> without one. All 257 open background activities are marked `screening`. Still to come: the
-> strict completeness check (#1789; a report exists, section 4), the share of
-> screening data per result (#1791), steam per region (#1750) and the comparison with ecoinvent
+> without one. All 985 open background activities are marked `screening`. Still to come: the
+> strict completeness check (#1789; a report exists, section 4), steam per region (#1750) and the comparison with ecoinvent
 > (section 8). The open variant names its elementary flows from the US EPA's FEDEFL and carries
 > an IPCC AR6 GWP method (#1790, section 5). Sections marked *today* describe the build on `main`; sections marked *planned*
 > describe work still open. The page was first written on 2026-12-12 for the tracker #1755.
@@ -419,16 +418,21 @@ variant then exports each under its open identity.
 
 ## 6. Data quality of the open background
 
-*Partly built (#1791).* Today every open background activity carries its sources and a
-`data_quality` status, and all 257 are `screening`. The share of screening data per foreground
-result is not computed yet.
+All 985 open activities carry sources, reference year, geography and a `screening` mark
+in `data_quality`. Screening covers estimates, single factors and proxies. Reserve
+`sourced` for activities built from cited data specific to that activity.
 
-Every open background dataset carries the same quality fields as a foreground dataset (pedigree
-per exchange, a data quality rating, source, year and geography), plus a **screening** or
-**sourced** mark. The install report and `datapackage.json` state, per foreground dataset, the
-share of its result-relevant inputs that come from screening targets. A footprint computed with
-the open profile is therefore never presented as of the same quality as one with a reviewed
-background without that statement.
+**Report open footprints as screening results** with the foreground dataset's
+`screening_share` from `datapackage.json` or the install report's
+`screening_shares[(process_id, dataset_id)]` after site selection.
+This fraction counts direct inputs, so it cannot establish equivalence to a reviewed
+background or tell how much of an impact comes from screening data.
+
+Under [ADR 0076](adr/0076-count-direct-screening-inputs.md), result-relevant inputs
+are distinct exported technosphere keys with a nonzero amount on any co-product,
+including treatments and credits. Count gaps, markets, proxies and Atlas links in
+the denominator. Only direct targets marked `screening` in the open background count
+in the numerator. Do not follow upstream links. An empty denominator gives zero.
 
 ### Automatic plausibility checks
 
@@ -510,7 +514,7 @@ mapping check the same way).
 | completeness check in CI | #1789 | open: the check exists (`scripts/check_open_background.py`, 2026-12-31, section 4), report only; its CI step and strict mode to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, cumulative energy demand 1.0 for energy, water inventory only ([open-coverage.md](open-coverage.md), section 8) |
-| data-quality marks | #1791 | open: marks are in; screening share per result to follow |
+| data-quality marks | #1791 | activity marks and direct screening shares built (section 6). Per-exchange pedigree for open activities remains open |
 | input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
 ## References

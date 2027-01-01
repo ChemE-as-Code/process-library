@@ -1004,6 +1004,29 @@ def _build_open(library: Path, out: Path) -> build_lci.Report:
     return build_lci.build(library, out, "0.1.0", commit="fixture", background="open")
 
 
+@pytest.mark.parametrize("hydrogen", ["default", "market", "dataset", "gap"])
+def test_screening_share_for_every_dataset(library: Path, tmp_path: Path, hydrogen: str) -> None:
+    background = None if hydrogen == "default" else "open"
+    _open_library(library, hydrogen=hydrogen != "gap")
+    if hydrogen == "dataset":
+        _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["hydrogen"].update(
+            open={"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:H2"}, "source": "fixture"}))
+    out = tmp_path / "out"
+    assert not build_lci.build(library, out, "fixture", background=background).errors
+    package = _json(out / "lci" / "datapackage.json")
+    # Ammonia takes electricity, hydrogen (market, dataset or gap) and a nitrogen proxy.
+    # Electrolysis takes electricity, steel, wastewater treatment and sourced water.
+    expected = {"fixture-ammonia": (1, 3), "fixture-electrolysis": (3, 4)}
+    for process in package["processes"]:
+        screening, total = expected.pop(process["id"])
+        for dataset in process["datasets"]:
+            assert dataset["screening_definition"] == "direct-nonzero-technosphere-keys-v1"
+            assert dataset["relevant_inputs"] == total
+            assert dataset["screening_inputs"] == (screening if background else 0)
+            assert dataset["screening_share"] == (screening / total if background else 0.0)
+    assert not expected
+
+
 def test_open_variant_links_every_input_inside_its_own_database(library: Path, tmp_path: Path) -> None:
     _open_library(library)
     report = _build_open(library, tmp_path / "out")

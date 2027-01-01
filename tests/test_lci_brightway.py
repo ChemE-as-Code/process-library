@@ -611,6 +611,10 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     # the stub method is keyed by biosphere3: the open variant's FEDEFL flows are linked back to it (ADR 0060)
     result = install(out / "lci", location="DE", flows="biosphere3")
     assert result.ok, result.summary()
+    assert result.screening_shares == {
+        ("fixture-ammonia", "fixture-ammonia-hb"): 1 / 3,
+        ("fixture-electrolysis", "fixture-electrolysis"): 3 / 4,
+    }
     assert result.background == "" and "no background" in result.summary() and result.warnings == []
     assert {l.provider_code for l in result.atlas_links} >= {"open:grid-electricity-mv:DE", "market:hydrogen:GLO", "open:water-deionised"}
     assert _score(h2, db) == pytest.approx(expected(0.4)[0], rel=1e-6)
