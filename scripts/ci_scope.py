@@ -86,6 +86,7 @@ NO_PLANT = (
 #: balance-scripts job reads one of them. ``ci_scope.py`` (it decides the scope) and
 #: ``check_balance_scripts.py`` and ``run_check_scripts.py`` (BALANCE) are not in the list.
 TOOLING_SCRIPTS = (
+    "annual_sources",
     "benchmarks",
     "build_catalog",
     "build_lci",
@@ -115,6 +116,12 @@ TOOLING_SCRIPTS = (
     "reactions",
     "readme_counts",
     "reference_impacts",
+    "refetch_climate_trace",
+    "refetch_eia",
+    "refetch_ember",
+    "refetch_eurostat",
+    "refetch_faostat",
+    "refetch_usgs",
     "regions",
     "registry",
     "release_metadata",
