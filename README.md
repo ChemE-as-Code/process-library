@@ -114,7 +114,8 @@ them there. To add a process, copy
 
 ## Citation
 
-Both papers are in preparation and their titles are working titles; neither has a DOI yet. If you
+The ChemE-as-Code paper is a preprint on arXiv. The Process Atlas paper is in preparation: its
+title is a working title, and it has no DOI yet. If you
 use the library, please cite the Process Atlas paper, and ChemE-as-Code for the toolkit. If you use
 the LCI database, cite the Process Atlas paper (in preparation, 2026), by Artur M. Schweidtmann and
 Jana M. Weber, and the database version. See also
@@ -131,10 +132,12 @@ Jana M. Weber, and the database version. See also
 
 @misc{schweidtmann_cheme_as_code,
   author = {Schweidtmann, Artur M.},
-  title  = {ChemE-as-Code: An Open-Source Platform for AI-Accelerated Chemical Process Engineering (working title)},
-  url    = {https://cheme-as-code.org},
+  title  = {{ChemE-as-Code}: An Open-Source Platform for Agentic {AI} in Chemical Engineering},
   year   = {2026},
-  note   = {in preparation}
+  eprint = {2611.07947},
+  archivePrefix = {arXiv},
+  doi    = {10.48550/arXiv.2611.07947},
+  url    = {https://doi.org/10.48550/arXiv.2611.07947}
 }
 ```
 
