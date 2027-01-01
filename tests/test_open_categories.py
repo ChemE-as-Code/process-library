@@ -131,6 +131,24 @@ def test_coal_electricity_by_hand(activities, factors) -> None:
     assert (act["emissions"][0]["amount"] - 0.060) / 0.0946 == pytest.approx(fuel, rel=1e-4)
 
 
+@pytest.mark.parametrize(
+    ("activity", "expected_kg"),
+    [
+        ("coke-oven-coke", 3e-12 * 0.025090),  # kg I-TEQ per MJ
+        ("iron-ore-sinter", 8e-12),
+        ("iron-ore-pellets", 1e-13),
+        ("pig-iron", 2e-15),
+        ("crude-steel-eaf", 3e-12),
+        ("crude-steel-dri-eaf", 3e-12),
+        ("lead", 4.5e-12),
+    ],
+)
+def test_process_dioxins_by_hand(activity, expected_kg, activities, factors) -> None:
+    """1 µg I-TEQ/Mg product gives 1e-9 kg / 1000 kg = 1e-12 kg/kg."""
+    found = _amounts(activities[(activity, "GLO")], factors)
+    assert found["teq"] == pytest.approx(expected_kg, rel=1e-6, abs=0)
+
+
 def test_french_grid_energy_by_hand(activities, factors) -> None:
     """Every share of the mix, from the shares in the notes, over the grid loss."""
     act = activities[("electricity-mv", "FR")]
