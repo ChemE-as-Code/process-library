@@ -43,7 +43,7 @@ Links marked # identify existing issues through their briefs or issue pages.
 | 23 | Ullmann | Fibers, 3. General Production Technology | operation lead | Compare spinning and drawing for PA6 yarn in [#991](991-polyamide-fibre.md). See 26. |
 | 24 | Ullmann | Fibers, 4. Synthetic Organic | linked issue | [#993](993-polyolefin-fibre.md) — Polypropylene staple is one organic fibre. See 26 and 51. |
 | 25 | Ullmann | Fibers, 5. Synthetic Inorganic | linked issue | [#987](987-glass-fibre.md) — Direct-melt glass fibre gives one inorganic route. See 26. |
-| 26 | Kirk-Othmer | Fibers | linked issue | [#990](990-carbon-fibre.md) — PAN-derived carbon fibre extends the comparison in 22–25. See 70 for plant sources. |
+| 26 | Kirk-Othmer | Fibers | linked issue | [#990](990-carbon-fibre.md) — PAN-derived carbon fibre extends the comparison in 22–25. See 70 for cotton and flax. |
 | 27 | Ullmann | Foods, 2. Food Technology | linked issue | [#977](977-edible-oil-refining.md) — Soybean oil refining covers one edible fat. See 73. |
 | 28 | Ullmann | Foods, 3. Food Additives | linked issue | [#726](726-modified-starch.md) — Acetylated distarch adipate narrows the search to one modified starch. See 72. |
 | 29 | Ullmann | Functional Foods | deferred/historical | Identify a fortified food and its processing boundary before using the ingredient leads in 77 and 90. |
@@ -87,15 +87,15 @@ Links marked # identify existing issues through their briefs or issue pages.
 | 67 | Kirk-Othmer | Copolymers | linked issue | [#1155](1155-styrene-butadiene-rubber.md) — Cold emulsion styrene-butadiene rubber supplies one monomer pair. See 49. |
 | 68 | Kirk-Othmer | Elastomers, Synthetic | linked issue | [#1118](1118-ethylene-propylene-rubber.md) — Solution EPDM adds a distinct rubber family to 67. |
 | 69 | Kirk-Othmer | Engineering Thermoplastics | linked issue | [#1508](1508-polyamide-11.md) — PA11 from aminoundecanoic acid covers one engineering nylon. See 46 and 49. |
-| 70 | Kirk-Othmer | Fibers, Vegetable | deferred/historical | Cotton finishing in 57 leaves raw fibre isolation unresolved. See 22–26. |
+| 70 | Kirk-Othmer | Fibers, Vegetable | linked issue | [#1318](1318-cotton-ginning.md) and [#1341](1341-flax-fibre-production.md) cover raw fibre isolation through cotton ginning (baled lint) and flax scutching (scutched flax fibre), respectively. See 57 for cotton finishing. See 22–26. |
 | 71 | Kirk-Othmer | Fine Chemicals | linked issue | [#1393](1393-chiral-pharmaceuticals.md) — A single clopidogrel salt narrows the chiral product search in 12. See 91. |
 | 72 | Kirk-Othmer | Food Additives | linked issue | [#726](726-modified-starch.md) — Use the modified starch in 28 for thickener production only. |
 | 73 | Kirk-Othmer | Food Processing | linked issue | [#1160](1160-sugar.md) — Beet sugar production adds crystallisation to the food operations in 27. |
 | 74 | Kirk-Othmer | Metallurgy, Extractive | linked issue | [#1194](1194-nickel-metal-and-alloys.md) — Matte-to-cathode nickel defines a feed boundary for 43–44. |
-| 75 | Kirk-Othmer | Minerals Recovery and Processing | linked issue | [#794](794-lithium-recovery.md) — Lithium recovery from mineral concentrates narrows the ore family. See 74. |
+| 75 | Kirk-Othmer | Minerals Recovery and Processing | linked issue | [#794](794-lithium-recovery.md) — The separate Greenbushes section covers processing crushed ore into spodumene concentrate. The reference case produces lithium carbonate from Silver Peak brine. See 74. |
 | 76 | Kirk-Othmer | Nanotechnology | linked issue | [#1097](1097-nanostructured-materials.md) — Fumed silica supplies a specific particulate product. |
 | 77 | Kirk-Othmer | Nutraceuticals | linked issue | [#1665](1665-vitamin-d3.md) — Vitamin D3 is an ingredient lead for 29 and 90. |
-| 78 | Kirk-Othmer | Ocean Raw Materials | deferred/historical | Identify a recovered salt before treating seawater desalination in 61 as mineral recovery. |
+| 78 | Kirk-Othmer | Ocean Raw Materials | deferred/historical | [#1074](1074-magnesium-compounds.md) lists seawater magnesia as a comparison route. Its intake, reagent and discharge balances remain open. See 61 for desalination. |
 | 79 | Kirk-Othmer | Packaging, Containers for Industrial Materials | deferred/historical | Specify a drum or bulk container material separately from food preforms in 81. |
 | 80 | Kirk-Othmer | Packaging, Converting | operation lead | Investigate carton sealing with the adhesive in 3 separately from glue formulation. |
 | 81 | Kirk-Othmer | Packaging, Food | linked issue | [#1009](1009-food-packaging.md) — PET preforms in `pet-preform-1` cover an intermediate before bottle forming. |
@@ -127,9 +127,9 @@ Overlapping titles count once per source record, including separately listed par
 
 | Disposition | Ullmann | Kirk-Othmer | Total |
 | --- | ---: | ---: | ---: |
-| linked issue | 34 | 29 | 63 |
+| linked issue | 34 | 30 | 64 |
 | route under an existing issue | 3 | 2 | 5 |
 | operation lead | 3 | 3 | 6 |
-| deferred/historical | 8 | 7 | 15 |
+| deferred/historical | 8 | 6 | 14 |
 | out of scope | 4 | 0 | 4 |
 | **Total** | 52 | 41 | 93 |
