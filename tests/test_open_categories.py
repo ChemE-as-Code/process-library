@@ -1,4 +1,4 @@
-"""Energy, water and particulate matter of the open background (#1813): every activity of lci/open/*.yaml
+"""The impact categories beyond climate change of the open background (#1813, #1818): every activity of lci/open/*.yaml
 carries the flows of each category or says which it does not model, the generated and edited files are current,
 and the figures follow from the stated fuel and electricity amounts.
 
@@ -21,11 +21,17 @@ sys.path.insert(0, str(KIT / "scripts"))
 import lci_flows  # noqa: E402
 import open_categories as oc  # noqa: E402
 
-ENERGY, WATER, PM = oc.CATEGORIES
+ENERGY, WATER, PM, ACID, SMOG, NUTRIENTS, MINERALS, ODP, RADIATION = oc.CATEGORIES
 KINDS = {
     ENERGY: {"coal-hard", "coal-brown", "gas", "oil", "uranium", "hydro", "wind", "solar", "geothermal", "biomass"},
     WATER: {"water-cooling", "water-any", "water-river", "water-well", "water-sea", "water-to-air", "water-to-river"},
     PM: {"pm25", "pm10", "tsp", "so2", "nox", "nh3"},
+    ACID: {"so2", "nox", "nh3"},
+    SMOG: {"nox", "nmvoc", "co", "co-bio", "ch4"},
+    NUTRIENTS: {"nitrate", "phosphate"},
+    MINERALS: {k for k, f in oc.load_factors(KIT)["flows"].items() if f["categories"] == ["natural resource", "in ground"] and "mj" not in f},
+    ODP: set(),
+    RADIATION: set(),
 }
 
 
@@ -44,10 +50,12 @@ def activities() -> dict[tuple[str, str], dict]:
 
 
 def _amounts(act: dict, factors: dict) -> dict[str, float]:
-    """The flows of the three categories by the key of category-factors.yaml."""
+    """The flows of the categories by the key of category-factors.yaml."""
     keys = {f["uuid"]: k for k, f in factors["flows"].items()}
     # SO2 from a high stack is the same pollutant in another compartment (chemicals-tier0.yaml)
     keys["78c3efe4-421c-4d30-82e4-b97ac5124993"] = "so2"
+    # methane comes from the activities themselves, not from the category factors
+    keys |= dict.fromkeys(("0795345f-c7ae-410c-ad25-1845784c75f5", "da1157e2-7593-4dfd-80dd-a3449b37a4d8"), "ch4")
     found: dict[str, float] = {}
     for item in [*(act.get("emissions") or []), *(act.get("resources") or [])]:
         key = keys.get(item["flow"]["uuid"])
@@ -65,7 +73,7 @@ def _statement(act: dict) -> dict[str, str]:
     notes = " ".join(act["data_quality"]["notes"].split())
     assert notes.count(oc.STATEMENT) == 1 and notes.endswith(oc.LAST), act["id"]
     text = notes.split(oc.STATEMENT)[1]
-    pattern = rf" {ENERGY} (.*)\. {WATER} (.*)\. {PM} (.*) {re.escape(oc.LAST)}"
+    pattern = " " + r"\. ".join(rf"{c} (.*)" for c in oc.CATEGORIES) + f" {re.escape(oc.LAST)}"
     match = re.fullmatch(pattern, text)
     assert match, (act["id"], text)
     return dict(zip(oc.CATEGORIES, match.groups(), strict=True))
@@ -73,7 +81,7 @@ def _statement(act: dict) -> dict[str, str]:
 
 @pytest.mark.parametrize("category", oc.CATEGORIES)
 def test_every_activity_carries_the_category_or_says_what_it_does_not_model(category, activities, factors) -> None:
-    """The acceptance of #1813: carried here if and only if a flow is here, through the inputs only where there
+    """The acceptance of #1813 and #1818: carried here if and only if a flow is here, through the inputs only where there
     are inputs, else not modelled with a reason. A silent omission fails."""
     problems = []
     for (oid, location), act in activities.items():
@@ -207,18 +215,96 @@ def test_the_open_flows_give_the_calorific_values_back(factors) -> None:
             assert entry["fedefl"]["unit"] == "MJ" and entry.get("factor", 1) == spec["mj"], key
 
 
+#: the TRACI 2.2 methods: id -> indicator key and unit
+TRACI = {
+    "traci-2-2-acidification": ("so2eq", "kg SO2-Eq"), "traci-2-2-ozone-depletion": ("cfc11eq", "kg CFC-11-Eq"),
+    "traci-2-2-ozone-formation": ("o3eq", "kg O3-Eq"), "traci-2-2-particulate": ("pm25eq", "kg PM2.5-Eq"),
+}
+
+
+@pytest.fixture(scope="module")
+def traci() -> dict[str, dict]:
+    methods, problems = lci_flows.load_methods(KIT / "lci/methods", KIT / "schemas/lci-method.schema.json")
+    assert problems == []
+    return {m["id"]: m for m in methods if m["id"] in TRACI}
+
+
 def test_every_method_file_gives_every_factor_a_source() -> None:
     methods, problems = lci_flows.load_methods(KIT / "lci/methods", KIT / "schemas/lci-method.schema.json")
-    assert problems == [] and [m["id"] for m in methods] == ["ipcc-ar6-gwp", "traci-2-2-particulate"]
+    assert problems == [] and [m["id"] for m in methods] == ["ipcc-ar6-gwp", *TRACI]
     for method in methods:
         assert method["source"] and method["licence"] and all(f["source"].strip() for f in method["factors"])
-    particulate = {f["flowable"]: f["pm25eq"] for f in methods[1]["factors"]}
-    assert particulate["Particulate matter, ≤ 2.5μm"] == 1 and all("TRACI 2.2" in f["source"] for f in methods[1]["factors"])
+    particulate = {f["flowable"]: f["pm25eq"] for f in methods[-1]["factors"]}
+    assert particulate["Particulate matter, ≤ 2.5μm"] == 1 and all("TRACI 2.2" in f["source"] for m in methods[1:] for f in m["factors"])
+
+
+def test_the_traci_methods_state_their_unit_and_name_known_flows(traci, crosswalk) -> None:
+    """Every factor's flow is the crosswalk's flow to air of that name. The refrigerants, solvents and halons the
+    library does not emit are in the ozone depletion method only, as NF3 is in the AR6 one."""
+    air = {e["fedefl"]["name"]: e["fedefl"]["uuid"] for e in crosswalk["flows"].values() if e["fedefl"]["context"] == "emission/air"}
+    for mid, (key, unit) in TRACI.items():
+        assert {k: v["unit"] for k, v in traci[mid]["indicators"].items()} == {key: unit}
+        outside = {f["flowable"] for f in traci[mid]["factors"] if air.get(f["flowable"]) != f["flow"]["uuid"]}
+        if mid != "traci-2-2-ozone-depletion":
+            assert outside == set(), mid
+        else:
+            assert "Methyl bromide" not in outside and not outside & set(air)
+        assert all(f[key] > 0 and re.search(r"row \d+", f["source"]) for f in traci[mid]["factors"])
+
+
+def test_the_factors_are_the_values_of_traci(traci) -> None:
+    """Spot check against traci_2_2.xlsx, sheet Substances (rows 2663, 3946, 2675; 3946, 3821, 1814; 165, 212)."""
+    value = {(mid, f["flowable"]): f[TRACI[mid][0]] for mid in TRACI for f in traci[mid]["factors"]}
+    acid, smog, odp = ("traci-2-2-acidification", "traci-2-2-ozone-formation", "traci-2-2-ozone-depletion")
+    assert [value[acid, n] for n in ("Sulfur dioxide", "Nitrogen oxides", "Ammonia")] == [1, 0.7, 1.88]
+    assert [value[smog, n] for n in ("Nitrogen oxides", "Volatile organic compounds", "Carbon monoxide")] == [24.7936, 3.59536, 0.0556223]
+    assert [value[odp, n] for n in ("Methyl bromide", "CFC-11")] == [0.51, 1]
+
+
+def test_the_new_methods_decide_the_species_of_the_crosswalk(traci, crosswalk) -> None:
+    """No air emission of the library is left out of ozone formation silently, no halogenated one of ozone depletion."""
+    air = {e["fedefl"]["name"] for e in crosswalk["flows"].values() if e["fedefl"]["context"].startswith("emission/air")}
+    decided = {mid: {f["flowable"] for f in m["factors"]} | set(m["not_characterised"]) for mid, m in traci.items()}
+    assert air - decided["traci-2-2-ozone-formation"] == set()
+    halogenated = {n for n in air if re.search(r"(?i)chloro|HFC|bromi|chlorine|iodine|phosgene|vinyl chl|methylene chl|hydrochl.*acid|trichloride", n)} - {"2,3,7,8-Tetrachlorodibenzo-p-dioxin", "Sodium hypochlorite", "Sodium chlorate"}
+    assert halogenated - decided["traci-2-2-ozone-depletion"] == set()
+    assert {n for n in air if re.search(r"(?i)acid$|^sulf|^nitr|ammonia|hydrogen sulf", n)} - {"Nitrogen"} - decided["traci-2-2-acidification"] == set()
+
+
+def test_coal_electricity_acidification_and_ozone_by_hand(activities, traci, crosswalk) -> None:
+    """EMEP Table 3-2, g per GJ: SO2 820, NOx 209, CO 8.7, NMVOC 1.0; over 3.6 / 0.39 MJ of coal."""
+    act, gj = activities[("electricity-coal", "GLO")], 3.6 / 0.39 / 1000
+    acid = _characterised(act, crosswalk, traci["traci-2-2-acidification"])["so2eq"]
+    smog = _characterised(act, crosswalk, traci["traci-2-2-ozone-formation"])["o3eq"]
+    assert acid == pytest.approx((820 + 0.7 * 209) * gj / 1000, rel=1e-5)
+    assert smog == pytest.approx((24.7936 * 209 + 0.0556223 * 8.7 + 3.59536 * 1.0) * gj / 1000, rel=1e-5)
+
+
+def test_wheat_nutrients_by_hand(activities, factors) -> None:
+    """Nitrate is the leached nitrogen behind the indirect N2O of the same activity; phosphorus 5 % of what is applied."""
+    act = activities[("wheat-grain-fr", "FR")]
+    found = _amounts(act, factors)
+    n_applied = found_n = None
+    for item in act["emissions"]:
+        if item["source"].startswith("Nitrate leached"):
+            n_applied, found_n = (float(x) for x in re.findall(r"([\d.]+) kg N of", item["source"]))
+    assert found["nitrate"] == pytest.approx((n_applied + found_n) * 0.3 * 62.004 / 14.007, rel=1e-3)
+    tsp = next(i["amount"] for i in act["inputs"] if i.get("use") == "triple-superphosphate")
+    assert found["phosphate"] == pytest.approx(tsp * 0.53628 * 61.948 / 141.945 * 0.05 * 94.971 / 30.974, rel=1e-4)
+
+
+def test_every_mine_carries_its_mineral(activities, factors) -> None:
+    flows = factors["flows"]
+    for oid, (flow, amount, basis) in factors["minerals"].items():
+        act = next(a for (i, _), a in activities.items() if i == oid)
+        assert basis and "mj" not in flows[flow] and flow in KINDS[MINERALS]
+        assert _amounts(act, factors)[flow] == pytest.approx(amount), oid
+    assert {"lead-secondary", "copper-secondary", "limestone"}.isdisjoint(factors["minerals"])
 
 
 def test_the_particulate_method_decides_every_particulate_flow_of_the_open_files(factors) -> None:
     crosswalk, _ = lci_flows.load_crosswalk(KIT / "lci/flows/fedefl-crosswalk.yaml", KIT / "schemas/lci-flow-crosswalk.schema.json")
-    method = lci_flows.load_methods(KIT / "lci/methods", KIT / "schemas/lci-method.schema.json")[0][1]
+    method = next(m for m in lci_flows.load_methods(KIT / "lci/methods", KIT / "schemas/lci-method.schema.json")[0] if m["id"] == "traci-2-2-particulate")
     decided = {f["flowable"] for f in method["factors"]} | set(method["not_characterised"])
     assert {crosswalk["flows"][factors["flows"][k]["uuid"]]["fedefl"]["name"] for k in KINDS[PM]} <= decided
 

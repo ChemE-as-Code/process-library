@@ -58,7 +58,13 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Nitrogen and phosphorus to water not modelled, no inputs, and the source gives
+        greenhouse gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse
+        gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the
+        open activities. Ionising radiation not modelled, the open flow list of the library holds no
+        radionuclide (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Well-to-tank of road diesel per kg, from DESNZ 2026 (OGL v3.0): production and distribution of the
       fuel up to the vehicle's tank, as DESNZ counts it (crude extraction, transport, refining, distribution).
@@ -105,16 +111,22 @@ activities:
       # >>> scripts/open_categories.py
       - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
         amount: 1.77375e-05
-        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
       - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
         amount: 1.935e-07
-        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
       - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
         amount: 0.000836887
-        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
       - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
         amount: 6.45e-07
-        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.000196725
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
+      - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+        amount: 2.9025e-05
+        source: "Diesel engines: EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14); 0.03225 kg of fuel (input diesel 0.03225)."
       # <<< scripts/open_categories.py
     data_quality:
       status: screening
@@ -132,7 +144,7 @@ activities:
           terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
         # >>> scripts/open_categories.py
-        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-5, 3-6, 3-7 and 3-14 (Tier 1)"
           licence: cited-facts
           terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
           url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
@@ -148,7 +160,14 @@ activities:
         Impact categories beyond climate change. Energy resources through the inputs only, as far as each
         carries it. Water through the inputs only, as far as each carries it; own process and cooling water
         not modelled. Particulate matter and precursors carried here, diesel engines; the rest through the
-        inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
+        inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the
+        rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the
+        rest through the inputs. Nitrogen and phosphorus to water through the inputs only, as far as each
+        carries it; own effluent or field losses not modelled. Mineral resources through the inputs only, as
+        far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss
+        of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled,
+        the open flow list of the library holds no radionuclide (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Road freight per tonne-kilometre of the average non-refrigerated heavy goods vehicle (rigid and
       articulated, all diesel) at the UK fleet's average load, from DESNZ 2026 (OGL v3.0): diesel from

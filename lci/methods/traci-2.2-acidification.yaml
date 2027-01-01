@@ -1,0 +1,93 @@
+# TRACI 2.2 acidification, air (US EPA), keyed by the open flow list (FEDEFL 1.4.0) of the open background
+# profile (ADR 0060, #1818). Written by the library: each factor is a single number of the EPA's spreadsheet,
+# cited with its row, for the acid gases the Atlas emits; no table is copied.
+# TRACI is a work of the US Government. The open build writes the method beside ipcc-ar6-gwp.yaml; the results
+# table of the build (ADR 0066) stays climate change only.
+schema: cheme-as-code/lci-method/v1
+id: traci-2-2-acidification
+title: TRACI 2.2 acidification, air
+indicators:
+  so2eq:
+    name: [ChemE-as-Code, TRACI 2.2, acidification air, SO2-Eq]
+    unit: kg SO2-Eq
+    description: Acidification potential of emissions to air, TRACI 2.2 (US average).
+flow_list: {list: fedefl, version: 1.4.0, contexts: emission/air}
+source: >-
+  US EPA, Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI), version 2.2,
+  traci_2_2.xlsx (updated 2022-03-02, https://www.epa.gov/system/files/documents/2024-01/traci_2_2.xlsx, read
+  2027-01-01), sheet Substances, column "Acidification Air (kg SO2 eq / kg substance)".
+licence: public-domain
+convention: >-
+  US factors without a place: a screening value for any other region. It is the release of acidity, not the exceedance
+  of a critical load, so it does not compare with the accumulated exceedance of EF 3.1. A factor applies to every
+  compartment below emission/air. Acids released to water have no factor here.
+factors:
+  - flowable: Ammonia
+    cas: 7664-41-7
+    flow: {uuid: 65b5d5dd-95b5-36b2-8cb0-7c5501ff1e32, context: emission/air, unit: kg}
+    so2eq: 1.88
+    source: "TRACI 2.2, sheet Substances, row 2675 (ammonia)."
+  - flowable: Hydrochloric acid
+    cas: 7647-01-0
+    flow: {uuid: e2230ed6-8d5e-3315-8bc9-ce337d1283ce, context: emission/air, unit: kg}
+    so2eq: 0.88
+    source: "TRACI 2.2, sheet Substances, row 2672 (hydrochloric acid)."
+  - flowable: Hydrofluoric acid
+    cas: 7664-39-3
+    flow: {uuid: 1c288388-0f32-30f1-8267-19b8d72c80df, context: emission/air, unit: kg}
+    so2eq: 1.6
+    source: "TRACI 2.2, sheet Substances, row 2674 (hydrofluoric acid)."
+  - flowable: Hydrogen sulfide
+    cas: 7783-06-4
+    flow: {uuid: f8cbcd43-8201-3b05-b19a-82d305414af4, context: emission/air, unit: kg}
+    so2eq: 1.88
+    source: "TRACI 2.2, sheet Substances, row 2687 (hydrogen sulfide)."
+  - flowable: Nitric acid
+    cas: 7697-37-2
+    flow: {uuid: 53ba40b0-e966-32ba-9a31-d50049e5f77a, context: emission/air, unit: kg}
+    so2eq: 0.51
+    source: "TRACI 2.2, sheet Substances, row 2679 (nitric acid)."
+  - flowable: Nitric oxide
+    cas: 10102-43-9
+    flow: {uuid: e4683d80-6078-3dd4-b381-6489015df3db, context: emission/air, unit: kg}
+    so2eq: 1.07
+    source: "TRACI 2.2, sheet Substances, row 2716 (nitric oxide)."
+  - flowable: Nitrogen oxides
+    cas: 11104-93-1
+    flow: {uuid: 4382ba18-dd21-3837-80b2-94283ef5490e, context: emission/air, unit: kg}
+    so2eq: 0.7
+    source: "TRACI 2.2, sheet Substances, row 3946 (nitrogen oxides); nitric oxide has its own, higher value."
+  - flowable: Phosphoric acid
+    cas: 7664-38-2
+    flow: {uuid: f5a53702-66dc-3a71-be2c-58deadbe1dc1, context: emission/air, unit: kg}
+    so2eq: 0.98
+    source: "TRACI 2.2, sheet Substances, row 2673 (phosphoric acid)."
+  - flowable: Sulfur dioxide
+    cas: 7446-09-5
+    flow: {uuid: f4973035-59f5-3bdc-b257-b274dcc04e0f, context: emission/air, unit: kg}
+    so2eq: 1
+    source: "TRACI 2.2, sheet Substances, row 2663 (sulfur dioxide)."
+  - flowable: Sulfur trioxide
+    cas: 7446-11-9
+    flow: {uuid: e7db2838-8512-3079-a3fc-bd3361d22943, context: emission/air, unit: kg}
+    so2eq: 0.8
+    source: "TRACI 2.2, sheet Substances, row 2664 (sulfur trioxide)."
+  - flowable: Sulfuric acid
+    cas: 7664-93-9
+    flow: {uuid: 0838fbf7-0add-3353-ba9a-b187edeb85d6, context: emission/air, unit: kg}
+    so2eq: 0.65
+    source: "TRACI 2.2, sheet Substances, row 2676 (sulfuric acid)."
+not_characterised:
+  "Acetic acid": no row in the acidification column
+  "Acrylic acid": no row in the acidification column
+  "Bromine": no row in the acidification column
+  "Chlorine": no row in the acidification column
+  "Cyanide": no row in the acidification column
+  "Ethanolamine": no row in the acidification column
+  "Fluosilicic acid": no row in the acidification column
+  "Iodine": no row in the acidification column
+  "Nitrous oxide": no row in the acidification column
+  "Phosgene": no row in the acidification column
+  "Phosphorus trichloride": no row in the acidification column
+  "Silane, tetrafluoro-": no row in the acidification column
+  "Sulfur hexafluoride": no row in the acidification column

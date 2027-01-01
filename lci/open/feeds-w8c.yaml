@@ -20,6 +20,12 @@ activities:
     amount: 12.6
     source: >-
       Nuss and Eckelman 2014 Table S38, W TOTAL: 12.6 kg CO2-eq per kg (95 % interval 9.6 to 16.3). Carried as fossil CO2 (screening, climate change only).
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: ebcc1f0c-6b19-501d-86a4-629df2a457b5, name: "Tungsten", categories: [natural resource, in ground], unit: kilogram}
+    amount: 1.0
+    source: "Extraction: the metal itself, ASSUMED all from ore, high where the mix holds recycled metal."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -27,14 +33,25 @@ activities:
       licence: CC-BY-4.0
       terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
       url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    # >>> scripts/open_categories.py
+    - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
+      licence: own-work
+      terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    # <<< scripts/open_categories.py
     reference_year: 2008
     geography: Global production mix of 2008
     notes: >-
-      Climate change only: every other impact category is zero.
+      Climate change only: every other emission is missing.
       Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives
       greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only.
-      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only
-      (rules in lci/open/sources/category-factors.yaml).
+      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only.
+      Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone
+      formation not modelled, no inputs, and the source gives greenhouse gases only. Nitrogen and phosphorus
+      to water not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources carried
+      here, tungsten taken from the ground, losses counted only where the row says so. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Tungsten, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only).
 - id: boron
@@ -47,6 +64,12 @@ activities:
     amount: 1.5
     source: >-
       Nuss and Eckelman 2014 Table S38, B TOTAL: 1.5 kg CO2-eq per kg (95 % interval 0.9 to 2.4). Carried as fossil CO2 (screening, climate change only). The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: b053aa52-bfac-5435-a0b1-4ca374b0e991, name: "Boron", categories: [natural resource, in ground], unit: kilogram}
+    amount: 1.0
+    source: "Extraction: the metal itself, ASSUMED all from ore, high where the mix holds recycled metal."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -54,14 +77,25 @@ activities:
       licence: CC-BY-4.0
       terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
       url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    # >>> scripts/open_categories.py
+    - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
+      licence: own-work
+      terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    # <<< scripts/open_categories.py
     reference_year: 2008
     geography: Global production mix of 2008
     notes: >-
-      Climate change only: every other impact category is zero. The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
+      Climate change only: every other emission is missing. The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
       Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives
       greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only.
-      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only
-      (rules in lci/open/sources/category-factors.yaml).
+      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only.
+      Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone
+      formation not modelled, no inputs, and the source gives greenhouse gases only. Nitrogen and phosphorus
+      to water not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources carried
+      here, boron taken from the ground, losses counted only where the row says so. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Boron, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only). The paper models boron through borax and boric acid, so the figure is read here per kg of contained boron (ASSUMED reading of the unit).
 - id: boric-acid-by-its-boron
@@ -81,7 +115,7 @@ activities:
       terms: Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: global; a screening estimate
-    notes: 'The paper models boron through borax and boric acid, so the acid is its boron; refining beyond that boundary is not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).'
+    notes: 'The paper models boron through borax and boric acid, so the acid is its boron; refining beyond that boundary is not counted. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Nitrogen and phosphorus to water through the inputs only, as far as each carries it; own effluent or field losses not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide (rules in lci/open/sources/category-factors.yaml).'
   source: Boric acid per kg, by its boron content at Nuss and Eckelman 2014's boron figure.
 - id: lithium
   name: "lithium, primary and secondary production mix, cradle to gate (open)"
@@ -93,6 +127,12 @@ activities:
     amount: 7.1
     source: >-
       Nuss and Eckelman 2014 Table S38, Li TOTAL: 7.1 kg CO2-eq per kg (95 % interval 5.7 to 8.9). Carried as fossil CO2 (screening, climate change only).
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: 7d2c1cdd-a64a-5936-a577-5b82db0c0d1b, name: "Lithium", categories: [natural resource, in ground], unit: kilogram}
+    amount: 1.0
+    source: "Extraction: the metal itself, ASSUMED all from ore, high where the mix holds recycled metal."
+  # <<< scripts/open_categories.py
   data_quality:
     status: screening
     sources:
@@ -100,13 +140,24 @@ activities:
       licence: CC-BY-4.0
       terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
       url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    # >>> scripts/open_categories.py
+    - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
+      licence: own-work
+      terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    # <<< scripts/open_categories.py
     reference_year: 2008
     geography: Global production mix of 2008
     notes: >-
-      Climate change only: every other impact category is zero.
+      Climate change only: every other emission is missing.
       Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives
       greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only.
-      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only
-      (rules in lci/open/sources/category-factors.yaml).
+      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only.
+      Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone
+      formation not modelled, no inputs, and the source gives greenhouse gases only. Nitrogen and phosphorus
+      to water not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources carried
+      here, lithium taken from the ground, losses counted only where the row says so. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Lithium, global production mix, cradle to gate, per kg of the element: the paper's GWP as one flow of fossil CO2 (screening, climate change only).
