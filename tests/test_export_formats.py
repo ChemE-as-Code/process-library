@@ -33,7 +33,7 @@ FIXTURES = KIT / "tests" / "fixtures"
 ASU = FIXTURES / "asu-lca"
 CLASSES = {
     "processes": o.Process, "flows": o.Flow, "locations": o.Location, "unit_groups": o.UnitGroup, "flow_properties": o.FlowProperty,
-    "lcia_methods": o.ImpactMethod, "lcia_categories": o.ImpactCategory,
+    "lcia_methods": o.ImpactMethod, "lcia_categories": o.ImpactCategory, "flow_mappings": o.FlowMap,
 }
 ALLOCATION_KEY = re.compile(r"^Atlas key (\S+?)[.;]")
 
@@ -142,13 +142,110 @@ def test_jsonld_entities_load_with_olca_schema_and_references_resolve(fixture_bu
     entities = _check_package(path)
     folders = {name.split("/")[0] for name in entities}
     # ADR 0064: units and flow properties travel with the package; the default variant carries no method
-    assert folders == {"processes", "flows", "locations", "unit_groups", "flow_properties"}
+    assert folders == {"processes", "flows", "locations", "unit_groups", "flow_properties", "flow_mappings"}
     groups = {d["name"]: d for n, d in entities.items() if n.startswith("unit_groups/")}
     assert {u["name"]: u["conversionFactor"] for u in groups["Units of energy"]["units"]} == {"MJ": 1.0, "kWh": 3.6}
     with zipio.ZipReader(path) as reader:
         # the electrolyser (H2 and O2, one multi-output process), ammonia and the hydrogen market
         assert len(reader.ids_of(o.Process)) == 3
         assert all(reader.read_process(pid).exchanges for pid in reader.ids_of(o.Process))
+
+
+def _canonical(library: Path) -> dict[str, dict]:
+    """The dataset files of a library, read here and not by the build: {"<process>:<dataset id>": data}."""
+    paths = [*library.glob("processes/*/lca/dataset.yaml"), *library.glob("processes/*/lca/datasets/*.yaml")]
+    found = {}
+    for path in paths:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        found[f"{path.relative_to(library).parts[1]}:{data['id']}"] = data
+    return found
+
+
+def test_jsonld_matches_the_canonical_datasets(fixture_build: Path) -> None:
+    """process-library#51: the written zip, read back with olca-schema, against the dataset files
+    themselves (not the workbook, which the same build writes): the process count, every reference
+    product with its amount, and the electrolyser's full exchange list."""
+    library = FIXTURES / "library"
+    datasets = _canonical(library)
+    markets = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in library.glob("markets/*.yaml")]
+    assert len(datasets) == 2 and len(markets) == 1
+    with zipio.ZipReader(fixture_build / "cheme-as-code-atlas-0.1.0-olca-jsonld.zip") as reader:
+        processes = [reader.read_process(pid) for pid in reader.ids_of(o.Process)]
+    assert len(processes) == len(datasets) + len(markets)
+
+    def key(exchange: o.Exchange) -> str:
+        return re.match(r"Atlas key ([^\s;]+?)[.;]", exchange.description).group(1)
+
+    by_category = {p.category: p for p in processes}
+    for code, data in datasets.items():
+        process = by_category[f"ChemE-as-Code Atlas/{code.split(':')[0]}"]
+        products = {e["key"]: (e["amount"], e["unit"]) for e in data["exchanges"] if e["type"] == "product"}
+        ids = {export_formats.atlas_uuid("flow", f"{code}:{k}"): k for k in products}
+        found = {ids[e.flow.id]: (e.amount, e.unit.name) for e in process.exchanges if e.flow.id in ids}
+        assert found == products, code
+        assert [ids[e.flow.id] for e in process.exchanges if e.is_quantitative_reference] == [next(iter(products))]
+
+    # every exchange of the electrolyser: amount and unit per basis, direction, flow
+    code = "fixture-electrolysis:fixture-electrolysis"
+    mappings = yaml.safe_load((library / "lci" / "mappings.yaml").read_text(encoding="utf-8"))
+    expected = {}
+    for e in datasets[code]["exchanges"]:
+        amount, unit, name = e["amount"], e["unit"], None
+        if e["type"] in ("input", "output"):
+            factor = (e.get("link") or {}).get("factor") or {"feed:WATER": "water"}[e["key"]]
+            name = mappings["technosphere"][factor]["activity"]["reference_product"]
+        elif e["type"] in ("emission", "resource"):
+            short = e["key"].split(":")[1]
+            if e["type"] == "emission" and short in mappings["pass_through"]:
+                continue  # feed water evaporated: a recorded decision not to export it
+            flow = next((f for f in e.get("flow", []) if f["list"] == "biosphere3"), None) or mappings["biosphere"][short]["flow"]
+            name, unit, amount = flow["name"], flow.get("unit", unit), amount * flow.get("per_unit", 1)
+        expected[e["key"]] = (pytest.approx(amount), unit, e["type"] in ("input", "output", "resource"), name)
+    process = by_category["ChemE-as-Code Atlas/fixture-electrolysis"]
+    found = {key(e): (e.amount, e.unit.name, bool(e.is_input), None if key(e).startswith("product:") else e.flow.name) for e in process.exchanges}
+    assert len(found) == len(process.exchanges) == 8
+    assert found == expected
+
+
+def test_flow_mapping_names_every_flow_the_user_must_map(fixture_build: Path) -> None:
+    """ADR 0079: the package's FlowMap has one entry, without a target, for exactly the flows
+    that nothing in the package provides and no published flow list identifies."""
+    entities = _entities(fixture_build / "cheme-as-code-atlas-0.1.0-olca-jsonld.zip")
+    (name, data), = ((n, d) for n, d in entities.items() if n.startswith("flow_mappings/"))
+    assert name == f"flow_mappings/{export_formats.atlas_uuid('flow mapping', 'default')}.json"
+    entries = o.FlowMap.from_dict(data).mappings
+    assert all(e.to is None and e.conversion_factor == 1.0 for e in entries)
+    flows = {d["@id"]: d for n, d in entities.items() if n.startswith("flows/")}
+    exchanges = [e for n, d in entities.items() if n.startswith("processes/") for e in d["exchanges"]]
+    provided = {e["flow"]["@id"] for e in exchanges if not e.get("isInput") and flows[e["flow"]["@id"]]["flowType"] == "PRODUCT_FLOW"}
+    unprovided = {e["flow"]["@id"] for e in exchanges if flows[e["flow"]["@id"]]["flowType"] == "PRODUCT_FLOW"} - provided
+    hydrogen = export_formats.atlas_uuid("flow", "elementary", "Hydrogen", "air", "kilogram")  # no biosphere3 UUID
+    mapped = [e.from_.flow.id for e in entries]
+    assert len(mapped) == len(set(mapped)) and set(mapped) == unprovided | {hydrogen}
+    units = {e["flow"]["@id"]: e["unit"]["name"] for e in exchanges}
+    for e in entries:
+        flow = flows[e.from_.flow.id]
+        assert (e.from_.flow.name, e.from_.flow.category, e.from_.flow.flow_type.value) == (flow["name"], flow["category"], flow["flowType"])
+        assert e.from_.unit.name == units[flow["@id"]]
+    # the providers the exchanges name, collected in the flow (electricity: both plants')
+    electricity = next(d for d in flows.values() if d["name"] == "electricity, medium voltage")
+    assert "market for electricity, medium voltage | electricity, medium voltage | DE (the plant site: replace it with yours) (2 exchanges)" in electricity["description"]
+    assert "SEVERAL" not in electricity["description"]
+
+
+def test_a_background_flow_with_several_providers_says_so() -> None:
+    builder = export_formats._Olca("db", "cutoff", True, "DE")
+    for place in ("RER", "GLO", "GLO"):
+        builder.exchange_flow({"type": "technosphere", "name": "market for x", "reference product": "x", "unit": "kilogram", "location": place, "database": "bg"}, "here")
+    builder.flow_mapping()
+    flow, = (e for (folder, _), e in builder.entities.items() if folder == "flows")
+    assert "market for x | x | GLO (2 exchanges); market for x | x | RER (1 exchange). The exchanges name SEVERAL providers" in flow.description
+
+
+def test_a_package_with_nothing_to_map_has_no_flow_mapping() -> None:
+    builder = export_formats._Olca("db", "cutoff", True, "DE")
+    builder.flow_mapping()
+    assert builder.entities == {}
 
 
 def test_open_jsonld_carries_the_ar6_method_keyed_by_its_own_flows(tmp_path: Path) -> None:

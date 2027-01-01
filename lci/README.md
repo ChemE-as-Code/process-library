@@ -786,8 +786,14 @@ linking): there is no second source of truth. `index.json` lists each file with 
   `install(prefer_atlas=True)`. A background input is a product flow named by its reference
   product (ecoinvent 3.11 cut-off naming, unchecked), with the provider by name, reference
   product and location in the exchange's description: map these flows to your background with
-  openLCA's flow mapping. An input your background models as a waste treatment must be mapped to
+  the package's own **flow mapping** (next point). An input your background models as a waste treatment must be mapped to
   the waste flow as an output (the build cannot tell; the Brightway installer flips its sign);
+- `flow_mappings/<id>.json` (ADR 0079) is an olca-schema `FlowMap` for openLCA's flow mapping tool: one
+  entry per flow you must map (background products, mapping gaps, elementary flows with an Atlas
+  identifier), **without a target**, because the build does not know your background's identifiers. A
+  background flow's description lists the providers its exchanges name. A package with nothing to
+  map has no such file. Steps: [Using the LCI database](../docs/using-the-lci-database.md#openlca);
+- there are **no parameters**: the datasets state fixed amounts;
 - the package holds the **unit groups and flow properties** it uses (ADR 0064), written by the
   build with openLCA's reference-data UUIDs as identifiers (`olca_schema.units`), only the units the
   package uses and our own conversion factors (`export_formats.UNIT_GROUPS`): it imports into an
@@ -971,7 +977,8 @@ the multi-output datasets give the workbook's activities code for code (fixture 
 ASU-1); re-allocated by mass, ASU-1 conserves the unallocated total.
 
 `tests/test_export_formats.py` checks the **JSON-LD** structurally: every entity loads with
-olca-schema and writes back unchanged, every reference resolves inside the package (units among
+olca-schema and writes back unchanged, the processes, reference products and one full exchange list are
+those of the dataset files, the flow mapping names exactly the flows to map, every reference resolves inside the package (units among
 its own unit groups, which carry openLCA's reference identifiers), elementary flows keep their
 biosphere3 UUIDs, the open variant's AR6 method has the method file's factors on the package's
 flows, and openLCA's allocation of each multi-output process gives the workbook's amounts per unit

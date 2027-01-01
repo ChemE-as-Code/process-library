@@ -112,8 +112,25 @@ openLCA's reference data).
   the package's own FEDEFL flows. Create a product system from any Atlas process with that
   method: it calculates without anything else in the database.
 - **Default variant:** its background inputs are product flows without a provider. Import it
-  into the database that holds your ecoinvent, or link those inputs to your background yourself;
-  the elementary flows carry biosphere3 identifiers.
+  into the database that holds your ecoinvent (choose not to overwrite existing entities) and map
+  those inputs; the elementary flows carry biosphere3 identifiers.
+
+To map the default variant's inputs, use the flow mapping in the package
+([ADR 0079](adr/0079-the-openlca-package-carries-the-flows-to-map.md)):
+
+1. After the import, open the same zip in openLCA's flow mapping tool and select the mapping
+   "...: flows to map to your background". It lists every flow that needs a target.
+2. Set your database as both the source and the target system.
+3. For each entry, choose the target flow and its provider. The entry has the ecoinvent 3.11 name of
+   the product; the flow's description lists the providers (activity, product, location) to look
+   for. Choose them by hand: automatic matching in one database matches an Atlas flow to itself.
+4. Check the mappings, then apply them to the database, to the Atlas processes only.
+
+Three things the mapping cannot do for you: where a flow's description says that its exchanges name
+**several providers**, set the others in the process; where your background models a **waste
+treatment**, change the input to an output of the waste flow; and an entry in "unlinked (mapping
+gaps)" has no known background product, so an entry you leave out counts as nothing. We have not
+tested these steps in a running openLCA.
 
 The EcoSpold2 archive can also be imported into openLCA, but the JSON-LD package is the native
 and complete route.
