@@ -25,6 +25,19 @@ industrial large water excess, conversion reactors, no evaporation train, and th
 drawn twice (shortcut and rigorous column). It confirms the stoichiometry and says nothing about
 the utilities.
 
+The values read (rigorous train B of the file `DWSIM_Flowsheeting_v06_18Jul2017.dwxmz`,
+[flowsheet 26](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/38), CC BY-SA
+4.0, by its FOSSEE contributor), per hour:
+
+| quantity | stream | value | for comparison |
+|---|---|---:|---|
+| propylene oxide fed | S1 | 1.194 t (20.6 kmol) | |
+| water fed | S2 | 0.370 t (20.5 kmol): 1.0 mol per mol PO | library 15 mol/mol (propylene-glycol-1 D-003) |
+| MPG product | Bottoms-B | 1.250 t at 99.99 wt% | |
+| PO per MPG | S1 / Bottoms-B | 0.955 kg/kg | library 0.854, UNRAVEL P31 0.847; the distillate (0.31 t/h, 38 wt% PO) is not recycled |
+| reactor and column pressure | S4, Bottoms-B | 1.0 bar | |
+| property package | | Raoult's law | |
+
 So the FOSSEE flowsheets cannot be compared as they come. Each needs screening first:
 
 - industrial or teaching scale, and the conditions against the library design's;
@@ -32,20 +45,24 @@ So the FOSSEE flowsheets cannot be compared as they come. Each needs screening f
 - utilities present (heaters, coolers, column duties), and which;
 - property package appropriate to the system (the pilot uses Raoult's law for water and glycols).
 
-## Open question for the owner: the licence
+## Licence: a few numbers cited, never whole tables
 
 The library publishes under CC BY 4.0; FOSSEE is CC BY-SA 4.0. The library's rules allow facts
 and numbers from a source in our own form with a citation, and forbid openly licensed material
-whose licence does not allow publication under the library's (CLAUDE.md). A comparison that
-cites a handful of values per flowsheet is facts. Extracting whole stream tables into a
-`reference.json`, as the UNRAVEL folder does with a CC BY source, may amount to an adapted
-database under the share-alike term. Until that is decided, nothing of the flowsheet files is
-stored here: `candidates.yaml` holds titles, years and links only.
+whose licence does not allow publication under the library's (CLAUDE.md). Extracting whole
+stream tables into a `reference.json`, as the UNRAVEL folder does with a CC BY source, could
+amount to an adapted database under the share-alike term.
+
+**Decision (the owner, 2027-01-01):** a FOSSEE comparison cites a few numbers per flowsheet (the
+KPIs it compares, each with the flowsheet's number, title, link and the stream or unit it comes
+from), never whole stream tables, and stores no flowsheet file, abstract text or drawing. So a
+FOSSEE comparison has no `reference.json`: its pairs file holds the few external values directly,
+each with its locator. `candidates.yaml` holds titles, years and links only.
 
 ## Next steps
 
-1. Decide the licence question above.
-2. Screen the candidates (the four points above), starting with the processes UNRAVEL also covers
+1. Screen the candidates (the four points above), starting with the processes UNRAVEL also covers
    or that have several FOSSEE flowsheets (ethylene glycol 3, styrene 4, methanol 4, ammonia 3,
    ethylbenzene 3, HDA 3, DME 3).
-3. For the flowsheets that pass, pairs and bands frozen first, as in `../unravel/`.
+2. For the flowsheets that pass, pairs and bands frozen first, as in `../unravel/`, with the
+   external values cited in the pairs file (the licence decision above).
