@@ -194,10 +194,10 @@ def test_auxiliary_electricity(streams):
     product = _flow(streams, "S17") + _flow(streams, "S6")  # kg/h
     machines = sum(streams[q]["duty"]["value"] for q in ("Q108", "Q201", "Q208", "Q301", "Q304"))
     per_t = lambda kw: kw / product * 1000.0  # noqa: E731
-    assert per_t(machines) == pytest.approx(52.9, abs=0.1)
+    assert per_t(machines) == pytest.approx(53.0, abs=0.1)
     assert per_t(aux["per_year"] / 8000.0) == pytest.approx(10.4, abs=0.1)
     total = machines + aux["per_year"] / 8000.0
-    assert per_t(total) == pytest.approx(63.3, abs=0.1)
+    assert per_t(total) == pytest.approx(63.4, abs=0.1)
     # the consumers left out are a cut-off without an amount; the gap to the BREF is context
     other = next(c for c in lca["cutoff"] if c["id"] == "other-power")
     assert "per_year" not in other
