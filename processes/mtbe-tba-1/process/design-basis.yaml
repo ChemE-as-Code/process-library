@@ -1,0 +1,43 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# MTBE from the isobutene of tert-butanol dehydration and methanol, process-library#1887 (the MTBE
+# half of #1909). Values marked ASSUMED are engineering choices of this concept study, not owner,
+# licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: MTBE product from the bottoms of the column C-101, cooled, delivered as a liquid
+  product: {value: 450, unit: t/d}      # 18.75 t/h
+  product_kg_per_h: 18750               # 150 kt/a, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Isobutene
+    terminal: IBF
+    source_of_values: "the product of the library's isobutene-tba-1 (its stream S9: 99.997 wt% isobutene, about 34 ppm(wt) water), D-003; flow solved for 150 kt/a of product"
+    composition_wt: {isobutene: {value: 99.997, unit: "%", provenance: given}, water: {value: 0.0034, unit: "%", provenance: given}}
+    conditions: {pressure: {value: 800, unit: "kPa{a}", provenance: given}, temperature: {value: 323.76, unit: K, provenance: given}}
+  - name: Methanol
+    terminal: MEOF
+    source_of_values: "the product of the library's methanol-1 (its stream S18, Grade AA, 500 ppm(wt) water), D-003; flow solved for 1.1 mol methanol per mol isobutene at the reactor inlet"
+    composition_wt: {methanol: {value: 99.95, unit: "%", provenance: given}, water: {value: 0.05, unit: "%", provenance: given}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+products:
+  - name: MTBE
+    terminal: MTBEP
+    purity: "99.66 wt% MTBE with 0.26 wt% diisobutene and 0.08 wt% tert-butanol (calculated from ASSUMED selectivities, D-004); no commercial specification read (I-04)"
+    conditions: {pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}   # ASSUMED (D-002)
+  - name: Recycle purge
+    terminal: PUR
+    use: "0.5 % of C-101's distillate (27 kg/h of MTBE, methanol and isobutene) to incineration, D-006"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.05, unit: K, provenance: assumed}, use: "reboiler of C-101 (404 K bottoms)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-007); both reactors, the intercooler, C-101's condenser and the product cooler"}
+  - {name: Electric power, use: "process pumps (electric drives ASSUMED, D-007)"}
+site:
+  location: ASSUMED generic site beside a tert-butanol dehydration plant, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Two cooled beds of strongly acidic ion-exchange resin in series, 343 and 318 K, about 15 bar(a), liquid only; conversion steps ASSUMED below the calculated equilibrium (D-004)."
+  - "One column at 700 kPa(a) takes all the methanol overhead with the unreacted isobutene and 16 % of the MTBE, after US 4,198,530 A; the split is ASSUMED and checked by scripts/limits_check.py (D-005)."
+  - "No inert C4 and no light impurity in the feeds; a 0.5 % purge of the recycle is provided for them, ASSUMED (D-006)."

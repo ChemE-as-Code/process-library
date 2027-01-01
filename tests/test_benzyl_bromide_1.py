@@ -43,6 +43,7 @@ DESIGN.md, process.yaml and lca/ is checked against them:
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import math
 import re
@@ -235,10 +236,10 @@ def test_every_energy_flow_reaches_the_lci(model):
     design, manifest = _text("DESIGN.md"), _text("process.yaml")
     for figure in ("0.666 kWh", "0.046 kWh", "0.431 kWh", "0.160 kWh"):
         assert figure in design and figure in manifest, figure
-    inventory = {row.split(",")[0]: row for row in (PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines()[1:]}
+    inventory = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines())}
     assert {"product:CW", "product:BRINE", "feed:LPS", "feed:POWER"} <= set(inventory)
-    assert inventory["product:CW"].endswith(",Q2 Q3 Q4 Q6 Q8 Q11 Q15")
-    assert inventory["product:BRINE"].endswith(",Q5 Q10 Q16")
+    assert inventory["product:CW"]["streams"] == "Q2 Q3 Q4 Q6 Q8 Q11 Q15"
+    assert inventory["product:BRINE"]["streams"] == "Q5 Q10 Q16"
     # Q2 counts the light the content absorbs (30 % of the lamps' power) and the 3 kW agitator
     assert "agitator" in streams["Q2"]["state"]["design"]["duty"]["source"]
     assert _duty(model, "Q3") == pytest.approx(0.7 * _duty(model, "P1"), rel=1e-3)
@@ -497,10 +498,9 @@ def test_the_stills_steam_is_the_model_and_the_sensible_heat_is_recorded(model, 
     assert "22.58 kW for ST101 (sensible -1.51) and 18.52 for ST102 with ST103 (-1.33)" in design
     # "5.2 % high" of the LCI's steam: the models' Q7, Q9 and Q14 with the heat-up Q1, as feed:LPS
     lps = sum(_duty(model, q) for q in ("Q1", "Q7", "Q9", "Q14"))
-    inventory = (PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines()
-    row = next(line for line in inventory if line.startswith("feed:LPS,"))
-    assert row.endswith(",Q1 Q7 Q9 Q14")
-    assert float(row.split(",kWh/h,")[0].rsplit(",", 1)[1]) == pytest.approx(lps, abs=1e-3)
+    row = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines())}["feed:LPS"]
+    assert row["streams"] == "Q1 Q7 Q9 Q14"
+    assert float(row["plant"]) == pytest.approx(lps, abs=1e-3)
     assert 2.84 / lps == pytest.approx(0.052, abs=5e-4)
     # still.heat_up (ADR 0063) gives none: both charges enter above their bubble points
     assert _temperature(model, "S6") > _bubble(materials, {k: v for k, v in _state(model, "S6")["composition"]["values"].items() if v}, 15.0)

@@ -1,0 +1,396 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# MTBE from the isobutene of tert-butanol dehydration (processes/isobutene-tba-1) and methanol,
+# 150 kt/a: the second half of the PO/TBA chain (D-001, D-002). Where the values come from:
+# - the feeds are the products of the library's isobutene-tba-1 and methanol-1 (D-003); there is no
+#   inert C4, so what does not leave as MTBE can go back to the reactor;
+# - R-101 (343 K) and R-102 (318 K), two cooled beds of acidic resin in series, are conversion
+#   steps: 88 % and then 54 % of the isobutene entering, ASSUMED below the equilibrium of
+#   scripts/limits_check.py (D-004);
+# - the MTBE column C-101 at 700 kPa(a) is a component split whose shares come from the stage
+#   calculation of scripts/limits_check.py: at that pressure the methanol/MTBE azeotrope takes all
+#   the methanol overhead with the unreacted isobutene, and MTBE leaves at the bottom (D-005, after
+#   US 4,198,530 A); the distillate is recycled, 0.5 % of it purged (D-006);
+# - two design specifications (the methanol ratio at the reactor inlet, 150 kt/a of product) are
+#   solved with the recycle S10 as a tear; `cheme process propagate --fill` writes every flow and
+#   composition but the feeds' compositions;
+# - the duties of R101 and R102 are core's conversion-step duties; the others, the temperatures and
+#   the pump powers come from scripts/balance.py (D-007).
+schema: cheme/process/v1
+kind: flowsheet
+title: MTBE from the isobutene of tert-butanol dehydration and methanol (150 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 150 kt/a of MTBE product in 8000 h (D-002)"
+    default: true
+    capacity: 18.75 t/h MTBE product
+    provenance: assumed
+    source: "D-002: 150 kt/a ASSUMED, about what the 100 kt/a of isobutene of processes/isobutene-tba-1 can feed"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S10
+    initial: {flow: 5000, unit: kg/h, basis: mole_fraction, composition: {IB: 0.15, MEOH: 0.38, MTBE: 0.47, TBA: 0.0, DIB: 0.0, H2O: 0.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 12050}
+    target: {stream: S13, quantity: annual, value: 150000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 150 kt/a of MTBE product in 8000 h, ASSUMED"
+  - id: methanol
+    vary: {stream: S2, initial: 6850}
+    target: {stream: S3, component: MEOH, quantity: ratio, basis: mole, value: 1.1, per: {stream: S3, component: IB}}
+    provenance: assumed
+    source: "D-004: 10 % methanol excess at the reactor inlet, ASSUMED inside the 2 to 20 % of US 4,198,530 A"
+
+feeds:
+  - {id: IBF, title: "Isobutene from tert-butanol dehydration (99.997 wt%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEOF, title: "Methanol, Grade AA", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-007"}
+      supply_temperature: {value: 421.05, provenance: assumed, source: "saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-007"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: feed, direction: out, kind: energy}
+      - {id: col, direction: out, kind: energy}
+products:
+  - {id: MTBEP, title: "MTBE to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: PUR, title: "Recycle purge (MTBE, methanol, isobutene) to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: e103, direction: in, kind: energy}
+
+blocks:
+  - id: ETH
+    title: Etherification (feed pumps, two cooled resin beds in series)
+    class: ReactingChemicals
+    ports:
+      - {id: ib, direction: in}
+      - {id: me, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: SEP
+    title: MTBE recovery (column C-101, recycle and purge, product cooling)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: pur, direction: out}
+      - {id: prod, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- etherification (D-003, D-004)
+  - id: M101
+    block: ETH
+    title: Isobutene, methanol and recycle (each pumped to the reactor pressure)
+    class: Mixing
+    ports:
+      - {id: ib, direction: in, delegates: ib}
+      - {id: me, direction: in, delegates: me}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: R101
+    block: ETH
+    title: First reactor R-101 (resin in cooled tubes, 343 K)
+    class: ReactingChemicals
+    reactions: [ETH, DIM, HYD]
+    reactor: conversion
+    energy_port: cw
+    selectivity:
+      key: IB
+      conversion: 0.88
+      products: {MTBE: 0.99457, DIB: 0.0022, TBA: 0.00103}
+      provenance: assumed
+      source: "D-004: 88 % of the isobutene entering, ASSUMED below the equilibrium at 343 K (scripts/limits_check.py); 99.5 mol% to MTBE over both beds, as the MIDDEN report (Yong and Keys 2021) cites a licensor data sheet not read here, the rest booked as diisobutene and, for about 97 % of the water in the feeds, tert-butanol (ASSUMED)"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E101
+    block: ETH
+    title: Intercooler (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: R102
+    block: ETH
+    title: Second reactor R-102 (resin, cooled, 318 K)
+    class: ReactingChemicals
+    reactions: [ETH]
+    reactor: conversion
+    energy_port: cw
+    selectivity:
+      key: IB
+      conversion: 0.54
+      products: {MTBE: 1.0}
+      provenance: assumed
+      source: "D-004: 54 % of the isobutene left, 94.5 % over both beds, ASSUMED below the equilibrium at 318 K (scripts/limits_check.py); the by-products are booked in R-101"
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # ---------------------------------------------------------------- MTBE recovery (D-005, D-006)
+  - id: E102C
+    block: SEP
+    title: Column feed heated by the product (E-102, cold side)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: in, kind: energy}
+  - id: C101
+    block: SEP
+    title: MTBE column (isobutene, methanol and some MTBE overhead, MTBE at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IB: 1.0, MEOH: 0.9999, MTBE: 0.16, TBA: 0.02, DIB: 0.0, H2O: 0.5}
+      provenance: assumed
+      source: "D-005: after the stage calculation of scripts/limits_check.py (30 equilibrium stages, reflux ratio 2, 700 kPa(a), modified UNIFAC), with 16 % of the MTBE overhead to carry the methanol, ASSUMED; the water's share is ASSUMED"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: X101
+    block: SEP
+    title: Distillate to the recycle, with a purge
+    class: SplittingMaterial
+    split: {pur: 0.005}
+    ports:
+      - {id: in, direction: in}
+      - {id: pur, direction: out, delegates: pur}
+      - {id: rec, direction: out, delegates: rec}
+  - id: E102H
+    block: SEP
+    title: Product cooled against the column feed (E-102, hot side)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: out, kind: energy}
+  - id: E103
+    block: SEP
+    title: Product cooler (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+
+streams:
+  - id: S1
+    title: Isobutene feed
+    from: IBF.out
+    to: M101.ib
+    template: mix
+    state:
+      design:
+        temperature: {value: 323.76, provenance: given, source: "processes/isobutene-tba-1, its product stream S9 (D-003)"}
+        pressure: {value: 800, provenance: given, source: "processes/isobutene-tba-1, its product stream S9 (D-003)"}
+        phase: {value: liquid, provenance: given, source: "processes/isobutene-tba-1, its product stream S9 (D-003)"}
+        composition: {basis: mole_fraction, values: {IB: 0.999893, MEOH: 0.0, MTBE: 0.0, TBA: 0.0, DIB: 0.0, H2O: 0.000107}, provenance: given, source: "processes/isobutene-tba-1, its product stream S9: 99.997 wt% isobutene, about 34 ppm(wt) water (D-003)"}
+        flow: {value: 11969.1, provenance: calculated, source: 'cheme process propagate: spec rate (S13 t/a 150000)', fingerprint: e6ee6506a9e618e6}
+  - id: S2
+    title: Methanol feed
+    from: MEOF.out
+    to: M101.me
+    template: mix
+    state:
+      design:
+        temperature: {value: 313.15, provenance: given, source: "processes/methanol-1, its product stream S18 (D-003)"}
+        pressure: {value: 300, provenance: given, source: "processes/methanol-1, its product stream S18 (D-003)"}
+        phase: {value: liquid, provenance: given, source: "processes/methanol-1, its product stream S18 (D-003)"}
+        composition: {basis: mole_fraction, values: {IB: 0.0, MEOH: 0.999111, MTBE: 0.0, TBA: 0.0, DIB: 0.0, H2O: 0.000889}, provenance: given, source: "processes/methanol-1, its product stream S18: 500 ppm(wt) water, its dissolved-gas traces left out (D-003)"}
+        flow: {value: 6808.02, provenance: calculated, source: 'cheme process propagate: spec methanol (S3 MEOH per S3 IB (mole) 1.1)', fingerprint: e6ee6506a9e618e6}
+  - id: S3
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 330.22, provenance: assumed, source: "scripts/balance.py: S1, S2 and S10 mixed adiabatically (D-007)"}
+        pressure: {value: 1600, provenance: assumed, source: "D-004: pumped; R-101's inlet"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 24165.6, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S10', fingerprint: d311b5b58b816531}
+        composition: {basis: mole_fraction, values: {IB: 0.438794, MEOH: 0.482673, MTBE: 0.0780995, TBA: 8.07537e-06, DIB: 0.0, H2O: 0.000425563}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S10', fingerprint: acaef001385fd692}
+  - id: S4
+    title: R-101 effluent
+    from: R101.out
+    to: E101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-004: ASSUMED inside the 32 to 77 C of US 4,198,530 A; the tubes are cooled"}
+        pressure: {value: 1500, provenance: assumed, source: "D-004: about the 14 bar(g) the MIDDEN report (Yong and Keys 2021) gives for the beds"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: above the bubble pressure (scripts/balance.py prints the check)"}
+        flow: {value: 24165.6, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3', fingerprint: 67a763d70a89e6c5}
+        composition: {basis: mole_fraction, values: {IB: 0.0856586, MEOH: 0.160451, MTBE: 0.751803, TBA: 0.000660145, DIB: 0.00138196, H2O: 4.52898e-05}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3', fingerprint: 86fc3c94a3202914}
+  - id: S5
+    title: Cooled feed of R-102
+    from: E101.out
+    to: R102.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-004: 45 C, ASSUMED, 10 K above the cooling-water return"}
+        pressure: {value: 1450, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 24165.6, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 36ac7bd597d0bd9d}
+        composition: {basis: mole_fraction, values: {IB: 0.0856586, MEOH: 0.160451, MTBE: 0.751803, TBA: 0.000660145, DIB: 0.00138196, H2O: 4.52898e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 36ac7bd597d0bd9d}
+  - id: S6
+    title: R-102 effluent
+    from: R102.out
+    to: E102C.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-004: the bed held at 45 C by its cooling, ASSUMED"}
+        pressure: {value: 1350, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 24165.6, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: 1c9ee34482101ca7}
+        composition: {basis: mole_fraction, values: {IB: 0.041314, MEOH: 0.119734, MTBE: 0.836764, TBA: 0.000692161, DIB: 0.00144898, H2O: 4.74863e-05}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: b0429f8bcb8fc1cc}
+  - id: S7
+    title: Preheated feed of C-101
+    from: E102C.out
+    to: C101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 371.19, provenance: assumed, source: "scripts/balance.py: S6 heated by the product in E-102 (D-007)"}
+        pressure: {value: 1300, provenance: assumed, source: "D-005: let down into C-101"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: below its bubble point at this pressure"}
+        flow: {value: 24165.6, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S6', fingerprint: 2059b24428163d57}
+        composition: {basis: mole_fraction, values: {IB: 0.041314, MEOH: 0.119734, MTBE: 0.836764, TBA: 0.000692161, DIB: 0.00144898, H2O: 4.74863e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S6', fingerprint: 2059b24428163d57}
+  - id: S8
+    title: C-101 distillate (isobutene, methanol, MTBE)
+    from: C101.top
+    to: X101.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 367.74, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-101's 700 kPa(a) top, total condenser (D-005)"}
+        pressure: {value: 700, provenance: assumed, source: "D-005: ASSUMED at the lower end of the 7 to 25 atm of US 4,198,530 A, so that LP steam can heat the reboiler"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 5415.59, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 5f54dde17192dcda}
+        composition: {basis: mole_fraction, values: {IB: 0.140068, MEOH: 0.405898, MTBE: 0.453906, TBA: 4.69332e-05, DIB: 0.0, H2O: 8.04973e-05}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 5f54dde17192dcda}
+  - id: S9
+    title: Purge to incineration
+    from: X101.pur
+    to: PUR.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 367.74, provenance: assumed, source: "scripts/balance.py: as S8 (D-006)"}
+        pressure: {value: 700, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 27.078, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8', fingerprint: 09c966b304e768b6}
+        composition: {basis: mole_fraction, values: {IB: 0.140068, MEOH: 0.405898, MTBE: 0.453906, TBA: 4.69332e-05, DIB: 0.0, H2O: 8.04973e-05}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S8', fingerprint: b517dc18b27ee9da}
+  - id: S10
+    title: Recycle of unreacted isobutene and methanol with MTBE
+    from: X101.rec
+    to: M101.rec
+    template: mix
+    state:
+      design:
+        temperature: {value: 367.74, provenance: assumed, source: "scripts/balance.py: as S8 (D-006)"}
+        pressure: {value: 1600, provenance: assumed, source: "D-006: pumped to the reactor"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 5388.51, provenance: calculated, source: 'cheme process propagate: recycle X101 from S8 (tear, broyden)', fingerprint: 0506250e151d8f49}
+        composition: {basis: mole_fraction, values: {IB: 0.140068, MEOH: 0.405899, MTBE: 0.453906, TBA: 4.69332e-05, DIB: 0.0, H2O: 8.04987e-05}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S8 (tear, broyden)', fingerprint: 0506250e151d8f49}
+  - id: S11
+    title: MTBE (C-101 bottoms)
+    from: C101.bot
+    to: E102H.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 404.28, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-101's 720 kPa(a) (D-005)"}
+        pressure: {value: 720, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 18750.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 5f54dde17192dcda}
+        composition: {basis: mole_fraction, values: {IB: 0.0, MEOH: 1.69825e-05, MTBE: 0.996932, TBA: 0.000962092, DIB: 0.00205516, H2O: 3.36761e-05}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 5f54dde17192dcda}
+  - id: S12
+    title: MTBE after the feed/product exchanger
+    from: E102H.out
+    to: E103.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "D-007: 20 K above the cold feed S6, ASSUMED"}
+        pressure: {value: 670, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 18750.0, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: c67f734302810ea6}
+        composition: {basis: mole_fraction, values: {IB: 0.0, MEOH: 1.69825e-05, MTBE: 0.996932, TBA: 0.000962092, DIB: 0.00205516, H2O: 3.36761e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: c67f734302810ea6}
+  - id: S13
+    title: MTBE product to storage
+    from: E103.out
+    to: MTBEP.in
+    template: mix
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-002: cooled for storage, ASSUMED"}
+        pressure: {value: 600, provenance: assumed, source: "D-002"}
+        phase: {value: liquid, provenance: assumed, source: "D-002"}
+        flow: {value: 18750.0, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S12', fingerprint: 48b0d1b5322695c4}
+        composition: {basis: mole_fraction, values: {IB: 0.0, MEOH: 1.69825e-05, MTBE: 0.996932, TBA: 0.000962092, DIB: 0.00205516, H2O: 3.36761e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S12', fingerprint: 48b0d1b5322695c4}
+  # energy streams: Q1 and Q3 are core's conversion-step duties of R101 and R102; the rest from
+  # scripts/balance.py (D-007)
+  - {id: Q1, title: "Reactor R-101 cooling", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 1951.27, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S3 S4', fingerprint: e1b3adb837ec84d8}}}}
+  - {id: Q2, title: "Intercooler E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 390.8, provenance: assumed, source: "scripts/balance.py: S4 cooled to S5"}}}}
+  - {id: Q3, title: "Reactor R-102 cooling", kind: energy, from: R102.cw, to: CW.r102, state: {design: {duty: {value: 156.998, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S5 S6', fingerprint: 2d9b3eb6dd5f13bb}}}}
+  - {id: Q4, title: "Feed/product exchanger E-102", kind: energy, from: E102H.hx, to: E102C.hx, state: {design: {duty: {value: 846.0, provenance: assumed, source: "scripts/balance.py: S11 cooled to S12"}}}}
+  - {id: Q5, title: "C-101 reboiler (LP steam)", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 2424.1, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q6"}}}}
+  - {id: Q6, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 2002.0, provenance: assumed, source: "scripts/balance.py: the distillate at reflux ratio 2, ASSUMED, condensed at its bubble point"}}}}
+  - {id: Q7, title: "Product cooler E-103", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 293.5, provenance: assumed, source: "scripts/balance.py: S12 cooled to S13"}}}}
+  - {id: P1, title: "Pumps of the reactor feed: isobutene, methanol, recycle", kind: energy, from: POWER.feed, to: M101.pw, state: {design: {duty: {value: 15.5, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+  - {id: P2, title: "Pump of C-101's reflux", kind: energy, from: POWER.col, to: C101.pw, state: {design: {duty: {value: 1.4, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,41 @@
+# Reactions of mtbe-tba-1 (DESIGN.md D-004). Schema cheme/reactions/v1.
+# Model basis: a conversion specification, not kinetics. Isobutene and methanol react in the
+# liquid to MTBE over a strongly acidic ion-exchange resin. The conversions per pass are set on the
+# steps R101 and R102 (`selectivity:` in process/flowsheet.yaml) below the equilibrium that
+# scripts/limits_check.py calculates. Side reactions in the same beds: a little isobutene dimerises
+# (DIM), and the traces of water in the two feeds hydrate isobutene to tert-butanol (HYD).
+# Heats of reaction on the liquid basis at 298.15 K: the ideal-gas formation enthalpies of
+# process/materials.yaml less thermo 0.6.1's heats of vaporization at 298.15 K (kJ/mol: isobutene
+# 20.14, methanol 37.46, water 43.99, all HEOS_FIT; MTBE 30.17 and tert-butanol 46.88,
+# DIPPR_PERRY_8E; diisobutene 34.98, MORGAN_KOBAYASHI, an estimate). Negative = exothermic, kJ/kmol
+# of extent.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ETH
+    title: Etherification of isobutene with methanol to MTBE (acidic ion-exchange resin)
+    equation: C4H8 + CH4O <=> C5H12O
+    stoichiometry: {IB: -1, MEOH: -1, MTBE: 1}
+    reversible: true
+    phase: liquid
+    catalyst: "strongly acidic sulfonated ion-exchange resin in the H form (US 4,198,530 A)"
+    heat_of_reaction: {value: -37979, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K (header): -313 872 + 37 736 + 238 157 kJ/kmol; the MIDDEN report uses 37.3 kJ/mol (Yong and Keys 2021, as read for docs/discovery/1909-mtbe-from-tert-butanol.md) (D-007)"}
+    sources: ["US 4,198,530 A (Atlantic Richfield, 1980) Production of tertiary butyl methyl ether, https://patents.google.com/patent/US4198530A/en", "Murat, Mohamed, Bhatia (2003) IIUM Engineering Journal 4(2) 13-30, equations 7 to 11"]
+  - id: DIM
+    title: Dimerisation of isobutene to C8 olefins (side reaction on the same resin)
+    equation: 2 C4H8 -> C8H16
+    stoichiometry: {IB: -2, DIB: 1}
+    reversible: false
+    phase: liquid
+    catalyst: "same acidic resin; held back by the methanol excess (US 4,198,530 A)"
+    heat_of_reaction: {value: -70006, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K (header): -145 478 + 2 x 37 736 kJ/kmol, as processes/isobutene-tba-1 (D-007)"}
+    sources: ["US 4,198,530 A: diisobutylene as the by-product the methanol excess represses"]
+  - id: HYD
+    title: Hydration of isobutene to tert-butanol by the water traces of the feeds
+    equation: C4H8 + H2O <=> C4H10O
+    stoichiometry: {IB: -1, H2O: -1, TBA: 1}
+    reversible: true
+    phase: liquid
+    catalyst: "same acidic resin"
+    heat_of_reaction: {value: -35830, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K (header): -359 376 + 37 736 + 285 809 kJ/kmol (rounded), the reverse of processes/isobutene-tba-1's dehydration (D-007)"}
+    sources: ["processes/isobutene-tba-1, reaction DEH, the reverse reaction on the same kind of resin"]

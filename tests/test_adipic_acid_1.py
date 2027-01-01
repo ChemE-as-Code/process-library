@@ -108,15 +108,17 @@ def test_reactions_balance_and_heats(comps):
         assert r["heat_of_reaction"]["value"] == pytest.approx(dh, abs=5), r["id"]
 
 
-def test_n2o_generation_abatement_and_benchmark(streams, comps):
+@pytest.mark.parametrize("case, availability", [("design", 0.97), ("ipcc-tier-1", 0.89)])
+def test_n2o_generation_abatement_and_benchmark(case, availability, comps):
+    sheet = _load("process/flowsheet.yaml")
+    streams = {s["id"]: s["state"][case] for s in sheet["streams"] if "state" in s}
     t = _kg(streams["S33"], comps)["AA"] / 1000.0
     generated = _kg(streams["S13"], comps)["N2O"] / t
     emitted = _kg(streams["S17"], comps)["N2O"] / t
     assert generated == pytest.approx(229.2, abs=0.5)  # D-005
-    assert emitted == pytest.approx(generated * (1 - 0.89 * 0.925), rel=1e-3)  # IPCC defaults
-    sheet = _load("process/flowsheet.yaml")
-    x301 = next(s for s in sheet["steps"] if s["id"] == "X301")
-    assert x301["split"] == {"byp": 0.11}
+    assert emitted == pytest.approx(generated * (1 - availability * 0.925), rel=1e-3)
+    assert streams["S14"]["flow"]["value"] == pytest.approx(
+        streams["S13"]["flow"]["value"] * (1 - availability), rel=1e-4)
     rx = {r["id"]: r for r in _load("process/reactions.yaml")["reactions"]}
     assert rx["DEC"]["conversion"]["value"] == 0.925
     bench = _load("benchmarks/oxygenates.yaml", KIT)
@@ -154,7 +156,13 @@ def test_links_and_publication():
     pa66 = _load("lca/mappings.yaml", KIT / "processes" / "polyamide-66-1")["exchanges"]
     assert pa66["feed:AAF"]["dataset"] == {"path": "processes/adipic-acid-1/lca/dataset.yaml",
                                            "product": "product:PROD"}
-    assert not (PROCESS / "lca" / "datasets").exists()
+    design = _load("lca/dataset.yaml")
+    assert design["provenance"]["case"] == "design"
+    sensitivity = _load(f"lca/datasets/{design['id']}-ipcc-tier-1.yaml")
+    assert sensitivity["provenance"]["case"] == "ipcc-tier-1"
+    for dataset, expected in ((design, 0.0235221), (sensitivity, 0.0404626)):
+        amounts = {row["key"]: row["amount"] for row in dataset["exchanges"]}
+        assert amounts["emission:N2O"] / amounts["product:PROD"] == pytest.approx(expected, rel=1e-4)
     manifest = _load("process.yaml")
     assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert manifest["maturity"] == "concept"
