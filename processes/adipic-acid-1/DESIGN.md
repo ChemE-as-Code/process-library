@@ -155,18 +155,33 @@ cyclohexanone, ASSUMED) as 54 wt% acid, back to the reactor feed (SRC-1 4.2.1). 
 recovered (ASSUMED) leaves as 3.1 kg NO per t (4.7 kg/t as NO2), between SRC-1's controlled 3.2
 to 3.7 and uncontrolled 26.5 kg/t (as NO2). No water vapour or acid mist in the gases.
 
-## D-008 N2O abatement (2026-12-03)
-Decision: catalytic decomposition of the tail gas, 2 N2O -> 2 N2 + O2, in R301, 92.5 % of the N2O
-fed (SRC-4's default for catalytic destruction), and an 11 % bypass X301 that stands for the
-unit's downtime in the yearly average (SRC-4's default utilisation 89 %). The decomposition heat
-(0.99 MW after the gas leaves the waste-heat boiler at 473 K, core's conversion duty) goes to
-C201's reboiler as steam. Removal over the year: 1 - 0.89 x 0.925 = 82.3 %.
-Result: 40.5 kg N2O per t of adipic acid to the stack (5.9 mol% of the treated gas), inside
-SRC-5's 18.1 to 41.0 kg/t for German production of 2001 to 2007 (benchmark), at its upper end.
-With GWP100 273 (IPCC AR6, the library's factors) that is 11.05 kg CO2-eq per kg of adipic acid,
-99.8 % of the plant's direct climate result.
+## D-008 N2O abatement (updated 2027-01-01)
+
+R301 represents redundant, well-maintained catalytic trains. Both cases destroy 92.5 % of
+the N2O treated (SRC-4, IPCC 2006 catalytic default, 2 N2O -> 2 N2 + O2). For `design`,
+97 % availability is **ASSUMED** by analogy with SRC-4's thermal destruction availability.
+Redundancy allows maintenance while another train treats the gas. Actual uptime remains
+open (O-4). The `ipcc-tier-1` sensitivity retains SRC-4's catalytic availability of 89 %.
+At constant production X301 sends 3 % or 11 % of S13 to bypass S14 on an annual basis.
+Recalculate those flows if throughput changes. R301 supplies C201 with 1.08 or 0.99 MW
+of recovered heat respectively after cooling the gas to 473 K.
+
+D-005 gives 229 kg N2O/t for cyclohexanone in both cases. Multiplying by
+(1 − availability × 0.925) gives 23.5 kg/t emitted in design and 40.5 kg/t in the
+sensitivity. At AR6 GWP100 273, including direct CO2, the partial foreground results
+are 6.45 and 11.07 t CO2-eq/t of dried product. Purchased inputs remain gaps here.
+
+At SRC-5's GWP of 310, N2O alone contributes 7.29 and 12.54 t CO2-eq/t, both inside
+the German 2001–2007 range of 5.6–12.7, with the sensitivity near the upper end.
+Even the design's direct emissions exceed the EU ETS adipic acid allocation benchmarks
+of 2.79 allowances/t ([Commission Decision 2011/278/EU, Annex I](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011D0278))
+and 2.12 allowances/t for 2021–2025 ([Commission Implementing Regulation (EU) 2021/447,
+Annex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0447)).
+These allocation values serve as scale checks only. They do not measure plant uptime.
+Even continuous operation at 92.5 % destruction leaves about 17 kg N2O/t (4.7 t CO2-eq/t).
+
 What is and is not modelled:
-- modelled: the catalytic decomposition at the IPCC defaults, its heat, the NOx and CO2 passing
+- modelled: the catalytic decomposition at the stated availability, its heat, the NOx and CO2 passing
   through it;
 - not modelled: thermal decomposition (reduction with fuel), recycling the N2O to nitric acid or
   using it as an oxidant, the dilution of the 39 mol% N2O feed by recycled product gas that real
@@ -174,9 +189,7 @@ What is and is not modelled:
   decomposition catalyst (O-3).
 Sensitivity (same generation, 229 kg/t): unabated 229 kg/t (62.5 kg CO2-eq/kg); catalytic at 98 %
 availability 21.4 kg/t; thermal destruction at SRC-4's defaults (98.5 % at 97 %) 10.2 kg/t (2.8 kg
-CO2-eq/kg). The IPCC defaults are conservative for a modern EU plant; they are kept because they
-are the open, citable figures (as in the Tier 1 dataset) and because a better availability has no
-open source read here (O-4).
+CO2-eq/kg).
 Rejected: thermal destruction as the design case: the catalytic route is the one SRC-7 names for
 the large producers and the one the Tier 1 entry and polyamide-66-1's link assumed.
 
@@ -191,7 +204,7 @@ ideal-gas heat capacities; crystallising and dissolving adipic acid take its hea
 stand-in for its heat of solution (ASSUMED). ASSUMED parameters: C201 reflux 0.5 and top 318 K
 (10 kPa(a)), dryer efficiency 0.65, liquor pumps 400 kPa at 0.70, centrifuges 150 kW, dryer fans
 60 kW, compressor efficiency 0.75. LP steam at 450 kPa(a).
-Result per t of adipic acid: 1586 kWh LP steam (water column 1337 after 79 from R301, purge
+Result per t of adipic acid: 1579 kWh LP steam (water column 1330 after 86 from R301, purge
 evaporator 32, dissolver 184, dryer 33), 38 kWh electricity, 3130 kWh to cooling water (the
 crystalliser K201 1424, the water column's condenser 1268, the reactors 158).
 Benchmarks: SRC-6's 18.5 to 25.7 GJ/t steam (5140 to 7140 kWh/t) cover cyclohexane to adipic
@@ -274,8 +287,8 @@ dicarboxylic acids), high-temperature alloy for R-301. Not sized.
   the script's constant heat capacities stand in (D-009).
 - **L-3: no column, crystalliser or dryer duty model for these liquors.** The duties of C201,
   K201, C202, M401, K401 and D401 come from scripts/balance.py.
-- **L-4: no operating-time weighting.** The abatement's downtime (11 % of the year) is a bypass
-  splitter in the one steady design case, so that the LCI carries the yearly average. A
+- **L-4: no operating-time weighting.** Each steady case represents downtime with a bypass
+  splitter so that the LCI carries the yearly average. A
   flowsheet cannot state two operating modes (abatement on and off) and weight them by time into
   one LCI; opened as core#406.
 
@@ -287,6 +300,6 @@ dicarboxylic acids), high-temperature alloy for R-301. Not sized.
 - **O-3:** the copper and vanadium loss per t and the N2O decomposition catalyst (type, volume,
   life).
 - **O-4:** a current, open availability and destruction factor for N2O abatement at EU plants
-  (the IPCC 2006 defaults are used, D-008).
+  (design availability ASSUMED, D-008).
 - **O-5:** the split of the ketone's reduced nitrogen between N2O and NO for a pure-ketone feed
   (D-005).
