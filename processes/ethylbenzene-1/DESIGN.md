@@ -48,7 +48,8 @@ Reason: the route the issue names; in the BREF's data collection four of five EB
 zeolites (Table 5.9), and large-pore zeolites are named for the liquid phase (5.2.2.1.3.4).
 Zeolite plants need no catalyst handling and washing units and run in carbon steel (5.2.2.1.2).
 Rejected: AlCl3 (catalyst preparation, washes and their effluents), vapour-phase ZSM-5 (higher
-temperature, not the issue's route). DWSIM or FOSSEE flowsheet files were not used for anything.
+temperature, not the issue's route). No DWSIM or FOSSEE flowsheet file was used for the design
+(one was compared afterwards, D-022).
 
 ### D-002 Capacity and product specification (2026-11-03)
 Decision: 400 kt/a EB product stream at 8000 h/a = 50 t/h; EB with benzene and DEB traces as the
@@ -359,6 +360,23 @@ ADR 0118 and 0119: the design models every column stage by stage. `cheme process
 
 **Aspen RADFRAC designs** (same keys, flowsheet's pressures; the whole loop runs in the cross-check). C-201: **50 stages, feed stage 25, reflux 0.7, distillate 1 547.44 kmol/h** (the benzene recycle of the DWSIM solution). The recycle is a neutral loop (the fresh benzene is balanced by consumption and the benzene lost to the bottoms, so only a fixed flow pins it; with the bottoms flow fixed instead, the recycle drifted to half). Benzene in the bottoms 4.9e-04 (limit 5e-04), EB in the distillate 2.4e-05 (limit 1e-03). In a standalone check at the DWSIM feed: 40 stages need reflux 1.32, 45 to 60 stages 0.7 to 0.66, 40 stages at 0.66 miss both keys. Condenser 19 994 kW, reboiler 18 162 kW (shortcut 19 446 / 17 734, +2.8 % / +2.4 %). C-202: the DWSIM design, bottoms flow varied by a RADFRAC spec to hold EB at 0.005 (a fixed bottoms flow of 38.8 does not converge the loop): EB 0.0050, DEB in the distillate 8e-13; condenser 8 977 kW, reboiler 7 125 kW (DWSIM rigorous 8 966 / 7 095, +0.1 % / +0.4 %). C-203: the seed, 16 stages, feed 12, reflux 0.3, bottoms by spec to hold DEB at 0.02: PETB in the distillate 1.7e-10 (limit 1e-04); condenser 607 kW (shortcut 603, +0.6 %), reboiler 353 kW (shortcut 423 in the DWSIM run with the rigorous C-202 feed, -16.6 %). The remaining differences of the cross-check are those of D-017 to D-019 (E-102 +14.9 %, temperatures of the C-202 bottoms +20 K: property data); the column differences above are **model choice** (the DWSIM shortcut against the stage-by-stage column). Sizing takes the more demanding value: C-201 19 994 / 18 162 kW (Aspen), C-202 8 977 / 7 125 kW (Aspen), C-203 607 kW condenser (Aspen) and 423 kW reboiler (DWSIM). The rigorous design of C-201 and C-203 needs an Aspen Plus licence to rerun; the DWSIM model alone reproduces their shortcut.
 
+### D-022 Blind comparison with the DWSIM/FOSSEE entry 557 (2027-01-01)
+Decision: the comparison that #313 plans was made after the design was complete, on a private copy
+of the file kept outside the repository. Stored results were read; nothing was rerun. **No value
+or topology of this design changes**, and none of the file's values is recorded here.
+Agrees: liquid-phase alkylation followed by three columns; benzene and ethylene use per t of EB
+within about 2 %. Both lie close to the stoichiometric need, so this is a weak check.
+Deviates:
+- The file feeds benzene and ethylene in equal moles. This design keeps benzene in fourfold
+  excess (D-004), inside the BREF's plant range.
+- The file fixes one conversion and has no polyethylbenzenes, no transalkylator and no heavy
+  residue. It cannot check the yield loss, the flux oil or the PEB loop (D-005, D-007, D-008).
+- Unreacted ethylene reaches the file's columns, whose stored overhead temperatures are far
+  below what cooling water can reach. Its recycle carries mostly product.
+- The file's product is less pure than this design's.
+Consequence: the file adds no evidence to I-02. The paper it cites (Luyben 2011, AIChE J.,
+doi:10.1002/aic.12289) has no open copy listed in OpenAlex and was not read.
+
 ## LCI summary (lca/inventory.csv, per kg ethylbenzene)
 
 | exchange | amount | unit | provenance (flowsheet) | background to link later |
@@ -404,7 +422,8 @@ catalyst deactivation.
 | `chemicals`/`thermo` Python packages (bundled with cheme) | ATcT, CRC, API TDB, TRC, Yaws, HEOS, IUPAC, PinaMartines, ChemSep PR kij | used | MIT; underlying data facts | formation data, critical constants, PR flash |
 | DWSIM 9.0.5 compound databases (ChemSep, ChEDL Thermo) | p-diethylbenzene, pentaethylbenzene | used inside the simulation | GPL v3 software; no flowsheet file used | simulation |
 
-No DWSIM or FOSSEE flowsheet file and no licensed database value is used.
+No DWSIM or FOSSEE flowsheet file and no licensed database value is used in the design. Entry 557
+was opened only for the blind comparison (D-022).
 
 ## Open inputs
 
