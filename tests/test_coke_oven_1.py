@@ -156,3 +156,21 @@ def test_unknown_inputs_are_gaps_not_zero_cutoffs():
     gaps = (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
     assert all(f"consumable:{name},missing" in gaps for name in unknown)
     assert not [c["id"] for c in study["cutoff"] if c.get("direction", "input") == "input" and not c.get("per_year")]
+
+
+def test_coking_coal_supply():
+    mappings = yaml.safe_load((PROCESS / "lca/mappings.yaml").read_text())
+    key = mappings["exchanges"]["feed:COAL"]["use"]
+    shared = yaml.safe_load((KIT / "lci/mappings.yaml").read_text())["technosphere"]
+    feeds = yaml.safe_load((KIT / "lci/open/steel-feeds.yaml").read_text())
+    by_id = {a["id"]: a for a in feeds["activities"]}
+    blend = by_id[shared[key]["open"]["activity"]]
+    coal, = blend["inputs"]
+    assert coal["use"] == "hard-coal" and coal["amount"] == 1
+
+    def fossil_co2(activity):
+        return sum(e["amount"] for e in activity["emissions"]
+                   if e["flow"]["name"] == "Carbon dioxide, fossil")
+
+    # DESNZ 2026 WTT coking coal, kg CO2e/kg delivered (steel-feeds.yaml).
+    assert fossil_co2(by_id["hard-coal"]) + fossil_co2(blend) == pytest.approx(0.49773658)

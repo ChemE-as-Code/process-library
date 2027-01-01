@@ -12,3 +12,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2026-12-23 | scripts/balance.py, process/flowsheet.yaml | heats, duties and powers from the scripted heat balance (balance-output contract); underfiring gas and quench water iterated with propagate | D-005, D-007, D-008 |
 | 2026-12-23 | process/materials.yaml, reactions.yaml, flowsheet.yaml, design-basis.yaml | coal and coke by elements, yield step, wet quenching, gas cooling and cleaning, Claus plant, underfiring; mass and elements closed | issue #970, D-001 to D-007 |
 | 2026-12-23 | folder | scaffolded with `cheme init` | new library entry coke-oven-1 |
+
+## 2027-01-01 (#1843)
+
+Use the DESNZ coking grade for coal supply in the open build (D-013).
