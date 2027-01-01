@@ -8,8 +8,8 @@
 from tert-butanol. The isobutene half is the entry
 [isobutene-tba-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/isobutene-tba-1);
 this brief covers the MTBE half, which that entry leaves open. It proposes two steps: isobutene
-from `isobutene-tba-1`, then etherification with methanol in a plant of its own. No process ID,
-capacity or plant design is approved.
+from `isobutene-tba-1`, then etherification with methanol in a plant of its own, now the unreviewed
+concept entry `mtbe-tba-1`. No capacity or plant design is approved.
 
 Letters in brackets refer to the source register at the end.
 
@@ -167,10 +167,18 @@ blending, wastewater treatment, steam and power supply.
 
 ## Gaps and next deliverable
 
-After review, and after the PO/TBA route, the next bounded deliverable is a **Tier 2 concept entry
-for the etherification of `isobutene-tba-1`'s isobutene**, compared with node M6's yields.
+The next bounded deliverable was a **Tier 2 concept entry for the etherification of
+`isobutene-tba-1`'s isobutene**, compared with node M6's yields. Since 2027-01-01 the library has
+it, unreviewed:
+[mtbe-tba-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/mtbe-tba-1).
+It was made for the tracker #1887 before this brief was accepted. It differs from the brief in
+two points:
 
-Still open:
+- a recycle replaces the 99 % conversion, which is above the equilibrium it calculates for one pass;
+- a column at 7 bar returns the methanol to the reactor, with no wash.
+
+Still open (the entry has calculated answers, not sourced ones, for the column splits, the duties
+and the azeotrope):
 
 - how the Botlek ethers are supplied with isobutene, and which dehydration the site runs;
 - column splits and duties for a feed without inert C4;
