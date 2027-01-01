@@ -212,3 +212,12 @@ def test_finishing_column_is_simulated(streams, materials):
     text = _text("DESIGN.md")
     for stated in ("D-012", "Peng-Robinson", "96-24-2", "unqualified"):
         assert stated in text, stated
+
+
+def test_deployment_route_matches():
+    records = _load("../../deployments/epichlorohydrin.yaml")
+    plants = {plant["id"]: plant for plant in records["plants"]}
+    for site in ("dow-freeport", "shell-norco"):
+        assert PROCESS.name in plants[site]["same_route_as"]
+    assert "same_route_as" not in plants["vinythai-map-ta-phut"]
+    assert "capacity" not in plants["shell-norco"]  # Shell reports the sites together.
