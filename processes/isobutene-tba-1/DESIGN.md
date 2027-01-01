@@ -38,7 +38,7 @@ source read with a complete example; more energy to evaporate the feed). MTBE co
 in Rotterdam's node M6 (SRC-3): #1909 names MTBE too, but this entry leaves MTBE synthesis from
 tert-butanol out of scope and makes isobutene only; the library's `mtbe-1` makes MTBE by
 another route (raffinate isobutene and methanol). The MTBE part of #1909 has a discovery brief,
-`docs/discovery/1909-mtbe-from-tert-butanol.md`, and no plant yet (I-08).
+`docs/discovery/1909-mtbe-from-tert-butanol.md`, and since 2027-01-01 the entry `mtbe-tba-1` (I-08).
 Reactive distillation (no column model in core).
 
 Assumptions: the resin's life and its acid release are not modelled (I-04).
@@ -254,8 +254,8 @@ and a share between this route and `isobutene-1` (MTBE cracking) would be a gues
 `no_open_reference`: the patents are this dataset's own basis, and node M6 cannot be split from
 its MTBE (D-012). Coverage entry `isobutene-tba` at rank 192, fed by `tert-butanol`.
 
-Consumers: no library process takes isobutene of this grade as a feed (`tert-butanol-1` and
-`mtbe-1` take the isobutene of a C4 raffinate), so no consumer is linked.
+Consumers: `mtbe-tba-1` takes this isobutene (since 2027-01-01). `tert-butanol-1` and `mtbe-1` take
+the isobutene of a C4 raffinate and are not linked.
 
 ## D-012 Cross-check with the Rotterdam dataset and deviations (2026-12-17)
 
@@ -268,7 +268,7 @@ product state (D-002) and compared below; none sets a design value beyond those.
 |---|---|---|---|
 | isobutene purity | 99.997 wt% | 99.76 wt% (PS-IB) | D-006: no tert-butanol or methanol in this model's product |
 | isobutene yield on tert-butanol | 99.84 mol% | about 95 % as isobutene equivalent (calculated: PS-IB plus the isobutene of PS-MTBE, over the tert-butanol of FS-TBA) | the node loses tert-butanol and isobutene in its wastewater (WS-WTR1), a hydrocarbon purge (WS-WTR2) and a stack gas (WS-GAS1); this model has the patent's selectivity and loses only the C8 purge and about 45 ppm in the water |
-| steam per t isobutene | 7.32 GJ/t (no integration) | about 3.1 GJ/t isobutene equivalent net, 3.9 GJ/t without its low-pressure steam export (calculated from the node's steam energies per year) | the node's balance covers MTBE synthesis too and exports low-pressure steam, so it cannot be split; the gap points at heat integration and C-401's reflux (I-03, I-01) |
+| steam per t isobutene | 7.32 GJ/t (no integration) | about 2.2 GJ/t isobutene equivalent net, 3.1 GJ/t without its low-pressure steam export (calculated from the node's steam energies per year in its UNRAVEL workbook, `benchmarks/comparisons/unravel/reference.json`; corrected 2027-01-01 from 3.1 and 3.9, which that workbook does not reproduce) | the node's balance covers MTBE synthesis too and exports low-pressure steam, so it cannot be split; the gap points at heat integration and C-401's reflux (I-03, I-01) |
 | electricity per t | 6.85 kWh/t (pumps) | about 33 kWh/t isobutene equivalent (calculated) | I-05: this model counts the pumps only |
 | feed | dry tert-butanol, 313 K | 97.27 wt% tert-butanol, 90 degC, from P1 (FS-TBA) | D-003 |
 | product state | liquid, 800 kPa(a), 324 K | liquid, 8 bar, 61.4 degC (PS-IB) | D-002 |
@@ -368,8 +368,10 @@ parameters, and 35 engineering assumptions (16 pressures, 16 phases, 3 temperatu
   probably optimistic (D-013): decide whether to redesign for about 22 % per pass, which raises
   the steam by about 18 %. The C8 rate has only SRC-2's selectivities beside it (99.9 to 100 mol%
   at 120 degC, against about 99.95 % here).
-- I-08: #1909 also names MTBE from tert-butanol, as in Rotterdam node M6; this entry does not
-  cover it (`mtbe-1` is the raffinate and methanol route). The route, boundary and balance are
-  in the discovery brief `docs/discovery/1909-mtbe-from-tert-butanol.md`, unreviewed; an entry
-  is still to be made.
+- I-08 (closed 2027-01-01): #1909 also names MTBE from tert-butanol, as in Rotterdam node M6. The
+  entry `mtbe-tba-1` makes it from this plant's isobutene (concept, unreviewed). For the PO/TBA
+  chain this plant would have to take its tert-butanol from `propylene-oxide-tba-1`, which holds
+  0.7 wt% hydroperoxide; a peroxide removal step ahead of the resin is not modelled here (I-09).
+- I-09: take the tert-butanol of `propylene-oxide-tba-1`, with peroxide removal, in place of
+  `tert-butanol-1`'s.
 - No P&IDs, control, HAZOP or layout yet.
