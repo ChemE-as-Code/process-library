@@ -590,6 +590,8 @@ def build_multifunctional(datasets: list[dict], proxies: list, markets: list, db
         row = single.row
         production = {"name": row["reference product"], "unit": row["unit"], "amount": 1.0, "type": "production", "functional": True}
         own = {"atlas market": single.metadata["atlas market"], "atlas layer": single.metadata.get("atlas layer")} if single.metadata.get("atlas market") else {"atlas proxy": single.metadata.get("atlas proxy")}
+        if single.metadata.get("atlas open"):
+            own = {key: single.metadata[key] for key in ("atlas open", "atlas data quality")}
         processes.append(
             {
                 "code": row["code"], "name": row["name"], "reference product": row["reference product"], "unit": row["unit"], "location": row["location"], "type": "process",

@@ -56,6 +56,7 @@ from cheme_as_code_lci.install import (
     _relocate,
     _route_gaps,
     _route_stand_ins,
+    _screening_shares,
     _sha256,
     _site_version,
     _yield_pin,
@@ -174,6 +175,7 @@ def install_multifunctional(
                     ("atlas plant ", exc["atlas plant code"], "pinned", exc.get("atlas plant check")) if plant
                     else ("atlas ", exc["atlas activity code"], exc.get("atlas link") or "plant", exc.get("atlas check"))
                 )
+                exc.pop("atlas proxy", None)
                 exc["input"] = (name, code)
                 provider = f"{exc[f'{prefix}activity']} | {exc[f'{prefix}reference product']}"
                 report.atlas_links.append(AtlasLink(_label(ds), ds["code"], str(exc.get("atlas key") or ""), provider, code, kind, check or "", requested, *region))
@@ -189,6 +191,8 @@ def install_multifunctional(
                 exc["input"] = (name, ds["code"])  # a single-output process makes its own product
             ds["exchanges"].append(exc)
         importer.data.append(ds)
+
+    report.screening_shares = _screening_shares(importer.data, rows)
 
     # functional edges are linked by multifunctional (to the allocated processes it creates)
     functional = {id(e) for ds in importer.data if ds["type"] == "multifunctional" for e in ds["exchanges"] if e.get("functional")}

@@ -70,6 +70,13 @@ report = install("dist/lci", location="FR")    # background="open" may be given;
 lca = bc.LCA({act: 1}, ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100"))
 ```
 
+Report this GWP100 value as a **screening-level result** alongside
+`report.screening_shares[(process_id, dataset_id)]`. Both `install` and
+`install_multifunctional` report the fraction of distinct nonzero direct technosphere
+keys supplied by proxies (including unit conversions) or screening open activities.
+Only proxies count in the default variant. This fraction measures input coverage,
+not the share of GWP100.
+
 `flows="biosphere3"` links the same open technosphere to the project's biosphere3 through the
 crosswalk the build carries, so that ecoinvent's LCIA methods apply; `methods=False` writes no
 method. The default (ecoinvent) build installs exactly as above.

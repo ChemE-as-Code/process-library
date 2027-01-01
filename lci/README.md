@@ -107,6 +107,14 @@ to handle.
 | `lci/index.json` | what the Atlas site reads: file names, sizes, sha256, `format` and `format_version` of every file, activities per process, exported markets, caveats, system model, `gaps` per process and `preliminary` |
 | `lci/changes.json`, `lci/CHANGES.md` | with `--previous`: the change report against the earlier build (below) |
 
+Each `processes[].datasets[]` entry records `screening_definition`
+(`direct-nonzero-technosphere-keys-v1`) and `screening_share` =
+`screening_inputs` / `relevant_inputs` (zero if empty). Count nonzero direct technosphere
+keys once across co-products, including gaps, markets and proxies. The numerator counts direct
+proxies (including unit conversions) and open activities marked `screening`. In the default
+variant only proxies enter the numerator. Both installers report `screening_shares` after
+site and provider selection. See [ADR 0077](../docs/adr/0077-count-direct-screening-inputs.md).
+
 `datapackage.json` also records the **system model** (`system_model`: id, label, methodology
 document and version, the exchanges excluded under cut-off with their decisions, allocation
 findings), the **markets** (every market of `markets/` with its status, suppliers and shares,
