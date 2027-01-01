@@ -949,6 +949,21 @@ kpis:
     title: Methanol consumed per kg of MTBE
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of MTBE found (searched 2026-11-19: Murat et al. 2003 and Svandova et al. 2007 read, which model the column with its methanol feed but not the recovery; US 4 918 243 A and US 5 336 841 A read, which recover the excess methanol and give no consumption). The stoichiometric floor is 0.3635 kg/kg (32.042 / 88.148), a limit, not a range of real plants."
+  mtbe-tba-specific-steam:
+    title: Steam heat per t of MTBE, etherification of isobutene and product distillation
+    unit: GJ/t
+    references:
+      - id: bref-refining-2015-etherification-steam
+        range: [2.9, 5.7]
+        basis: unallocated
+        note: "The refining BREF's 1 to 2 t of steam per t for etherification units, converted to heat by the MIDDEN report of Yong and Keys (2021). The units work on C4 streams, so the steam also distils the inert C4 and recovers methanol from wash water."
+        conditions: {technology: "refinery etherification units on C4 streams", region: EU, year: 2015}
+        source:
+          citation: "European Commission, JRC (2015) Best Available Techniques Reference Document for the Refining of Mineral Oil and Gas; conversion to GJ: Yong, W.X.T.; Keys, A.J. (2021) Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam, PBL and TNO"
+          url: https://publications.jrc.ec.europa.eu/repository/handle/JRC94879
+          locator: "printed p. 190, as restated in docs/discovery/1909-mtbe-from-tert-butanol.md"
+          kind: government
+          accessed: "2027-01-01"
   dme-specific-methanol:
     title: Methanol feed per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)
     unit: kg/kg
@@ -1897,6 +1912,16 @@ datasets:
         reference: bao-2002-isobutene-conversion
         out_of_range_reason: "The KPI is per kg of the product, 99.10 wt% MTBE with 0.90 wt% C4 (Murat et al.'s bottoms, 1.4 mol% C4): 0.634 kg/kg. Per kg of the MTBE it holds, 0.6397 kg/kg, at the dataset's 99.5 % conversion (Murat et al.'s own model), inside the range. The reference's source is also the dataset's, for its own model's conversion; the bound figures are the other two columns it reports."
       mtbe-specific-methanol: {expression: feed:MEOH / product:MTBEP, per: product:MTBEP}
+  - process: mtbe-tba-1
+    dataset: mtbe-from-the-isobutene-of-tert-butanol-dehydration-and-methanol-150-kt-a
+    conditions: {technology: "etherification of 99.997 wt% isobutene with methanol over acidic resin in two cooled beds (343 and 318 K), one column at 700 kPa(a) that recycles the unreacted isobutene and methanol; 150 kt/a", basis: "concept balance solved by core; conversions ASSUMED below the calculated equilibrium, column split checked by a 30-stage calculation (DESIGN.md D-004, D-005)", region: generic, year: 2027}
+    kpis:
+      mtbe-specific-methanol: {expression: feed:MEOF / product:MTBEP, per: product:MTBEP}
+      mtbe-tba-specific-steam:
+        expression: feed:LPS / product:MTBEP
+        per: product:MTBEP
+        reference: bref-refining-2015-etherification-steam
+        out_of_range_reason: "0.465 GJ/t, a sixth of the lower bound: the feed has no inert C4 to distil and the plant has no methanol wash or methanol column. The reboiler also follows from an ideal stage calculation without losses, so it is a lower estimate. The steam of the tert-butanol dehydration, about 4.7 GJ/t, is in isobutene-tba-1's dataset (DESIGN.md D-009)."
   - process: dimethyl-ether-1
     dataset: dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a
     conditions: {technology: "gas-phase dehydration of 99.95 wt% methanol over gamma-alumina in an adiabatic fixed bed (inlet 493 K, 980 kPa(a), 80 % conversion per pass), one feed/effluent exchanger, DME column at 880 kPa(a) (10 ppm methanol), methanol column at 120 kPa(a) with the methanol recycled; 50 kt/a", basis: "DWSIM balance on NRTL, shortcut columns; conversion and column specifications from Toyo, US 4 560 807 A and EP 0 270 852 B1, the process water's methanol from Tan et al. node M4, the rest ASSUMED (dimethyl-ether-1 DESIGN.md D-004 to D-008)", region: generic, year: 2026}

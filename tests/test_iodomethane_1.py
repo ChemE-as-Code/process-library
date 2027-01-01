@@ -39,6 +39,7 @@ them:
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import math
 import re
@@ -414,7 +415,7 @@ def test_the_models_write_q2_q3_q8_q10_and_q2_is_the_reactions_heat_less_the_dos
 
 
 def test_every_heat_stream_reaches_the_lci(streams):
-    rows = {r.split(",")[0]: r.split(",") for r in (PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines()[1:]}
+    rows = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines())}
     duty = lambda *ids: sum(streams[i]["duty"]["value"] for i in ids)  # noqa: E731
     groups = {
         "feed:LPS": ("Q1", "Q3", "Q4", "Q8"),
@@ -427,8 +428,8 @@ def test_every_heat_stream_reaches_the_lci(streams):
     stated = {"feed:LPS": 0.27024, "product:CW": 0.26916, "product:CHW": 0.18333, "product:BRINE": 0.00702, "feed:POWER": 0.08573}
     design = _text("DESIGN.md")
     for key, ids in groups.items():
-        assert float(rows[key][5]) == pytest.approx(duty(*ids), abs=1e-3), key
-        assert sorted(rows[key][-1].split()) == sorted(ids), key
+        assert float(rows[key]["plant"]) == pytest.approx(duty(*ids), abs=1e-3), key
+        assert sorted(rows[key]["streams"].split()) == sorted(ids), key
         assert duty(*ids) / product == pytest.approx(stated[key], abs=5e-5), key
     assert "LP steam 0.2702 kWh, cooling water 0.2692 kWh, chilled water 0.1833 kWh and brine 0.0070 kWh" in design
     assert "electricity 0.0857 kWh" in design

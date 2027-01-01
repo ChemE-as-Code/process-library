@@ -28,6 +28,7 @@ process.yaml are checked against them:
 
 from __future__ import annotations
 
+import csv
 import math
 import re
 from pathlib import Path
@@ -247,9 +248,9 @@ def test_the_still_writes_the_reboiler_and_the_condenser(sheet, streams):
     still = _step(sheet, "ST101")
     assert still["energy_port"] == "steam" and still["still"]["condenser_port"] == "condenser"
     # the LCI's LP steam is the reboiler alone; the cooling water takes every cooler
-    inventory = (PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines()
-    assert next(line for line in inventory if line.startswith("feed:LPS,")).endswith(",Q4")
-    assert next(line for line in inventory if line.startswith("product:CW,")).endswith(",Q2 Q3 Q5 Q7 Q8")
+    inventory = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines())}
+    assert inventory["feed:LPS"]["streams"] == "Q4"
+    assert inventory["product:CW"]["streams"] == "Q2 Q3 Q5 Q7 Q8"
 
 
 def test_the_vent_capacity_covers_the_gas_release_at_the_mtsr(sheet):

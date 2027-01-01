@@ -159,11 +159,11 @@ column and the coolers come from DWSIM (D-008).
 
 | stream | duty, kW | what |
 |---|---|---|
-| Q8 | 9921.0 | C-102's reboiler E-104 (Aspen RADFRAC, D-014; 4829.8 from DWSIM's shortcut column until 2027-01-01) |
+| Q8 | 9921.0 | C-102's reboiler E-104 (Aspen RADFRAC, D-014; 4802.0 from DWSIM's shortcut column before D-014) |
 | Q1, Q17 | 7644.7, 30.8 | all of R-101's heat (hydroformylation, heavies) to that reboiler through its cooling register (SRC-2) |
 | Q19 | 2245.5 | the part of the reboiler that R-101's heat does not cover, on MP steam (D-014) |
-| Q18 | 0.0 | the rest of R-101's heat to its trim cooler on cooling water: none in the design case (2814.9 until 2027-01-01) |
-| Q5 | 10025.0 | C-102's condenser (Aspen RADFRAC, D-014; 6564.8 from DWSIM's shortcut column until 2027-01-01) |
+| Q18 | 0.0 | the rest of R-101's heat to its trim cooler on cooling water: none in the design case (2842.7 before D-014) |
+| Q5 | 10025.0 | C-102's condenser (Aspen RADFRAC, D-014; 6564.8 from DWSIM's shortcut column before D-014) |
 | Q4 | 12.4 | C-102's vent and decanted water cooled to 313 K in its overhead |
 | Q6, Q7 | 11.9, 506.4 | the isobutanal and n-butanal coolers (DWSIM) |
 | P1 | 17.8 | K-101 (isentropic 0.75, drive 0.95, ASSUMED) |
@@ -176,6 +176,15 @@ MW at 393 K, is below C-102's reboiler need of 9.92 MW at 366 K: all of it goes 
 covers the rest. The water's boil-up and condensation in C-102 (about 0.1 MW, L-5) is in neither
 simulator's column: it would add about 0.1 MW to the steam (0.007 kWh/kg) and to the cooling
 water, not counted.
+
+Update 2027-01-01 (core v1.18.0 pin): the DWSIM run was recorded again with unchanged inputs. Q1
+4829.8 became 4802.0 kW, Q6 35.0 became 11.9 kW and Q7 511.0 became 506.4 kW, and
+scripts/balance.py's Q18 (R-101's heat less Q1) 2814.9 became 2842.7 kW; cooling water stays
+0.656 kWh/kg. The core pin before (c84e4d2) gives the same values: the record of
+2026-12-12 predates DWSIM worker changes that left its fingerprint unchanged. Q6 is now 2 % below
+Aspen's 12.2 kW (the -65 % of D-010's cross-check is gone) and Q7 1.4 % above Aspen's 499.3 kW.
+This is the model before D-014 (the feed at 200 kPa(a), reflux 70, no steam), whose Q1 was the whole
+reboiler duty; the table above is the design since.
 
 ## D-008 The DWSIM model (2026-12-12)
 
@@ -431,7 +440,7 @@ feed: 94 stages, feed stage 78, reflux ratio 110 (D-012, unchanged), reboiler 9 
   **2 245.5 kW (Q19)** and the trim cooler (Q18) has no duty. Per kg of n-butanal product (15 193.9
   kg/h), before allocation: **MP steam from 0 to 0.148 kWh**, cooling water from 0.656 to 0.695 kWh.
   Both changes are measured from the flowsheet as it stood, which still carried DWSIM's shortcut
-  duties at reflux 70 (4 830 and 6 565 kW), so they hold the reflux of D-012 as well as the feed
+  duties at reflux 70 (4 802 and 6 565 kW), so they hold the reflux of D-012 as well as the feed
   state: the vapour feed at reflux 110 (8 115 kW) would already have needed about 440 kW of steam.
   The level of 1500 kPa(a) is 2-ethylhexanol-1's, ASSUMED; the bottoms at 366 K would do with
   low-pressure steam.
