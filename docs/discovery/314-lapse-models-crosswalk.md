@@ -7,9 +7,11 @@
 **Use LAPSE to find publications.** A record is a lead. It establishes neither the existence of a
 library process nor its validation. The strongest leads here are the boiler teaching paper, the
 formaldehyde report and the cement-to-methanol report. All three have existing roadmap targets.
-LAPSE identifies three reports as EURECHA student design contest submissions. Formaldehyde
-(2025.0589) was the 2025 runner-up, cement-to-methanol (2026.0603) the 2026 Bachelor’s winner
-and textile recycling (2026.0607) the 2026 Master’s winner. Confirm their figures independently.
+LAPSE identifies five reports as EURECHA student design contest submissions. In 2025, ethylene
+(2025.0587) was a winning submission and formaldehyde (2025.0589) was the runner-up. In 2026,
+cement-to-methanol (2026.0603) won the Bachelor’s category. Textile recycling (2026.0607) won
+the Master’s category and acetic acid (2026.0605) was the runner-up. Confirm figures independently
+for all five reports.
 Coverage, ranking, maturity and review status remain unchanged.
 
 ## Sources and limits
@@ -36,7 +38,7 @@ A linked simulation supplies no evidence of convergence or qualification.
 
 ## Record crosswalk
 
-Of **32 process records**, 6 are **covered** at product or operation level, 17 are **covered, other route**,
+Of **32 process records**, 7 are **covered** at product or operation level, 16 are **covered, other route**,
 1 is **planned**, 1 is a **new candidate** and 7 were **screened out**. The candidate supports
 the gas-to-liquids lead already deferred under [#650](https://github.com/ChemE-as-Code/process-library/issues/650).
 The remaining **10 excluded** records fall outside the process set. Counts are by record, so the
@@ -86,7 +88,7 @@ publication. Full text remains **OPEN** for all leads, as does any unlisted publ
 | [2021.0590](https://psecommunity.org/LAPSE:2021.0590) | CC BY 4.0 (2027-01-01) | Butanol | Macroalgae conversion | covered, other route | `n-butanol` | `oxo-butanols-1` | Macroalgae thermochemical route, check isomer ([10.1016/j.enconman.2016.06.054](https://doi.org/10.1016/j.enconman.2016.06.054)) |
 | [2021.0570](https://psecommunity.org/LAPSE:2021.0570) | CC BY-SA 4.0 (2027-01-01) | CO₂ | Oxyfuel gas purification | covered, other route | `carbon-capture` | `carbon-capture-1` | Conditioning only. Publication OPEN (the “Full Article” link targets a ZIP) |
 | [2021.0261](https://psecommunity.org/LAPSE:2021.0261) | CC BY-NC 4.0 (2027-01-01) | Butanol | Recovery from fermentation mixture | covered, other route | `n-butanol` | `oxo-butanols-1` | Separation only (2018.0132) |
-| [2021.0100](https://psecommunity.org/LAPSE:2021.0100) | CC BY-ND 4.0 (2027-01-01) | Hydrogen | Rectisol gas cleanup | covered, other route | `hydrogen` | `hydrogen-1` | Operation only. Abstract cites Adams et al. (2014), pp. 163–232 for simulation and ANL/ESD-24 (1994) for process design |
+| [2021.0100](https://psecommunity.org/LAPSE:2021.0100) | CC BY-ND 4.0 (2027-01-01) | Treated syngas | Rectisol cold methanol wash | covered | none | `acid-gas-removal-1` | Operation only. The model removes CO₂ from shifted SMR syngas. The #1482 brief specifies selective H₂S/COS/CO₂ removal from residue-POX gas. See shortlist item 6. |
 | [2020.1034](https://psecommunity.org/LAPSE:2020.1034) | None specified (2027-01-01) | Tyre products | Polygeneration optimisation | excluded | none | none | Algorithm outside flowsheet set. Abstract names *Optimal design and operation of a waste tire feedstock polygeneration system* |
 | [2020.0904](https://psecommunity.org/LAPSE:2020.0904) | None specified (2027-01-01) | Electricity | Fuel cell and turbine | covered, other route | `power-generation` | `power-generation-1` | Related analyses 2018.0809 and 2021.0525 |
 | [2019.1261](https://psecommunity.org/LAPSE:2019.1261) | None specified (2027-01-01) | Synthetic natural gas | Waste tyres | screened out | none | none | Compare 2020.0530 and the linked paper ([10.1016/j.energy.2020.117830](https://doi.org/10.1016/j.energy.2020.117830)) with the [coal](1392-coal-conversion-processes.md) and [wood](1109-bio-sng.md) briefs before treating tyres as a separate target |
@@ -104,16 +106,16 @@ for this brief. For any related publication without a label here or below, the l
 
 | Publication | Type | Publication licence | Scope limit |
 | --- | --- | --- | --- |
-| [2026.0605](https://psecommunity.org/LAPSE:2026.0605) | Report | CC BY-NC-ND 4.0 | Acetic acid electrolysis only |
+| [2026.0605](https://psecommunity.org/LAPSE:2026.0605) | Report | CC BY-NC-ND 4.0 | Acetic acid electrolysis only. EURECHA submission. Confirm figures independently. |
 | [2026.0321](https://psecommunity.org/LAPSE:2026.0321) | Article | CC BY-SA 4.0 | Does not license the polystyrene model |
 | [2025.0724](https://psecommunity.org/LAPSE:2025.0724) | Preprint | CC BY-SA 4.0 | Hydrogen distribution |
-| [2025.0587](https://psecommunity.org/LAPSE:2025.0587) | Report | CC BY-NC-ND 4.0 | Electrochemical ethylene |
+| [2025.0587](https://psecommunity.org/LAPSE:2025.0587) | Report | CC BY-NC-ND 4.0 | Electrochemical ethylene. EURECHA submission. Confirm figures independently. |
 | [2018.0393](https://psecommunity.org/LAPSE:2018.0393) | Preprint | CC BY-NC-ND 4.0 | More restrictive than the integrated fuels model |
 | [2018.0439](https://psecommunity.org/LAPSE:2018.0439) | Preprint | CC BY-NC-ND 4.0 | More restrictive than the petcoke model |
 
 ## Publication shortlist for maintainers
 
-These are follow-ups within existing work. No new issue is proposed. Each licence below comes
+These are follow-ups within existing work. No new issue is proposed. Each licence in items 1–5 comes
 from the linked publication page on 2027-01-01. LAPSE identifies items 2–4 as EURECHA student
 design contest submissions. Independently confirm their numbers before use.
 
@@ -136,6 +138,11 @@ design contest submissions. Independently confirm their numbers before use.
 5. **Ethanol operations.** Use the [course article, 2025.0510](https://psecommunity.org/LAPSE:2025.0510)
    (CC BY-SA 4.0) to identify fermentation and recovery boundaries. Keep batch teaching cases
    separate from the continuous dry mill.
+6. **Rectisol [#1482](https://github.com/ChemE-as-Code/process-library/issues/1482).**
+   The [2021.0100 abstract](https://psecommunity.org/LAPSE:2021.0100) cites Adams et al. (2014),
+   pp. 163–232 for simulation and ANL/ESD-24 (1994) for process design. Licence and access
+   are **OPEN** for both. Check how feed composition and sulfur selectivity affect the brief’s
+   open estimates for solvent circulation, refrigeration, steam and power.
 
 The main saving is knowing which publication and which boundary to check first. The survey
 cannot establish how many leads will support a Tier 2 process flow diagram, life cycle inventory
