@@ -4312,7 +4312,7 @@ def _review(value: Any) -> dict:
 
 
 def _screening_shares(built: Built) -> dict[tuple[str, str], dict]:
-    """ADR 0076: count each input key once across allocated co-products."""
+    """ADR 0077: count each input key once across allocated co-products."""
     screening = {a.row["code"] for a in built.open_activities if a.row["data_quality"]["status"] == "screening"}
     inputs = {}
     for activity in built.activities:

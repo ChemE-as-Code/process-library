@@ -438,7 +438,7 @@ and `sourced` activities ([ADR 0076](adr/0076-a-data-quality-rating-over-the-sup
 This fraction counts direct inputs, so it cannot establish equivalence to a reviewed
 background or tell how much of an impact comes from screening data.
 
-Under [ADR 0076](adr/0076-count-direct-screening-inputs.md), result-relevant inputs
+Under [ADR 0077](adr/0077-count-direct-screening-inputs.md), result-relevant inputs
 are distinct exported technosphere keys with a nonzero amount on any co-product,
 including treatments and credits. Count gaps, markets, proxies and Atlas links in
 the denominator. Count all direct proxies (including unit conversions) and open activities

@@ -300,7 +300,7 @@ class InstallReport:
     #: ``leave_out_gaps=True``: the mapping gaps left out of the database (process-library ADR 0065)
     gaps_left_out: list[str] = field(default_factory=list)
 
-    #: ADR 0076: fraction of direct nonzero technosphere keys targeting proxies or screening open activities
+    #: ADR 0077: fraction of direct nonzero technosphere keys targeting proxies or screening open activities
     screening_shares: dict[tuple[str, str], float] = field(default_factory=dict)
 
     @property
@@ -754,7 +754,7 @@ def _label(ds: dict) -> str:
 
 
 def _screening_shares(data: list[dict], rows: dict) -> dict[tuple[str, str], float]:
-    """ADR 0076. Multifunctional exchanges already carry the selected input tuple."""
+    """ADR 0077. Multifunctional exchanges already carry the selected input tuple."""
     inputs = {}
     for ds in data:
         if ds.get("atlas dataset"):

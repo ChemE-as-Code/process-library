@@ -1,4 +1,4 @@
-# 0076. Count direct screening inputs per foreground dataset
+# 0077. Count direct screening inputs per foreground dataset
 
 - **Status:** Proposed, 2027-01-01
 - **Deciders:** Library maintainers (pending review)
