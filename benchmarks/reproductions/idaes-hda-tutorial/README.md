@@ -14,6 +14,8 @@ built on the same property and reaction assumptions, not validation.
 | `reruns/` | later runs of `case/` kept as evidence, with released core v1.4.0 and v1.4.1 (comparison.md) |
 | `case/` | the minimal cheme project that restates the case (`simulator: idaes`) |
 | `comparison.md` | reference vs cheme, deviations and explanations |
+| `reference_run.py` | runs the reference base case itself, and variants that isolate each data difference |
+| `reference-results.json` | its results: stream table by phase, duties, balances, versions, solver status |
 
 Run (needs core with the IDAES backend and `CHEME_IDAES_PYTHON`):
 
@@ -21,3 +23,24 @@ Run (needs core with the IDAES backend and `CHEME_IDAES_PYTHON`):
 cd case
 cheme process simulate --fill
 ```
+
+## Rerun the reference
+
+`reference_run.py` builds the flowsheet from `source.yaml` and imports the tutorial's property and
+reaction modules from a scratch checkout; none of that code is in this repository. It needs Linux,
+`uv`, and the solver build that IDAES distributes (IPOPT 3.13.2, which needs the system libraries
+libgfortran5, liblapack3 and libblas3). Keep the checkout and the solver outside the repository:
+
+```sh
+export IDAES_DATA=/tmp/idaes-data && mkdir -p "$IDAES_DATA"
+uvx --python 3.11 --from idaes-pse==2.13.0 idaes get-extensions --distro ubuntu2204
+git init /tmp/examples-pse
+git -C /tmp/examples-pse fetch --depth 1 https://github.com/IDAES/examples-pse b9606eeddf24ddcb24b27eabe84a911d148abc93
+git -C /tmp/examples-pse checkout FETCH_HEAD
+uv run --python 3.11 reference_run.py /tmp/examples-pse --tables
+```
+
+It rewrites `reference-results.json` (`--output` chooses another file) and prints the tables of
+`comparison.md`. The committed results ran on Ubuntu 26.04 with the three libraries from
+conda-forge on `LD_LIBRARY_PATH`. This run is a diagnosis made after the frozen comparison; it
+changes no verdict.
