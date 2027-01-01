@@ -28,5 +28,6 @@ No stream of this design is copied from the dataset; its flows come from this en
 The node's table is not redistributed.
 
 The component properties in `process/materials.yaml` and `scripts/balance.py` come from the
-`chemicals` 1.5.2 and `thermo` 0.6.1 packages (MIT licence), used as single facts with the package
-named.
+`chemicals` 1.5.2 and `thermo` 0.6.1 packages. The MIT licence covers their code, not the handbook
+data they carry. The values are used as single facts; no coefficients or tables are copied. DESIGN.md
+("Property register") names the method or table and the underlying work of each.

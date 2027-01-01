@@ -20,7 +20,8 @@ vaporisation at that temperature (both are close to their critical temperatures,
 Phase equilibrium: Raoult's law with thermo's vapour pressures (extrapolated in 1/T for propylene
 above 350 K); ideal gases. Oxygen with propylene in E-201 and E-202 is Peng-Robinson instead,
 interaction parameter 0 (ASSUMED). Heats of mixing, pressure effects, pump heat and heat losses
-left out.
+left out. The method thermo selects per property and component, and the work behind it, are in
+DESIGN.md, property register (SRC-8).
 
 Adapted from processes/propylene-oxide-sm-1/scripts/balance.py.
 
@@ -258,7 +259,7 @@ def compress(n: dict, t1: float, p1: float, p2: float) -> tuple[float, float]:
 
 def lhv(n: dict) -> float:
     """Lower heating value, kJ/kg of the liquid stream at 298.15 K (CO2 and water vapour)."""
-    product = {"C": -393510.0, "H": -120913.0}
+    product = {"C": -393510.0, "H": -120913.0}  # J/mol: CO2, half of H2O(g); CODATA key values (SRC-9)
     total = sum(v * (hl(c, T0) - sum(product.get(e, 0.0) * k for e, k in chem(c).atoms.items())) for c, v in n.items() if c not in GASES)
     return total / kg(n)
 

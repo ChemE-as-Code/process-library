@@ -249,6 +249,21 @@ def test_the_rotterdam_dataset_is_attributed():
     assert ROTTERDAM in {r.get("doi") for r in _load("process.yaml")["references"]}
 
 
+def test_the_package_properties_have_a_full_register(comps):
+    """ADR 0037: package and version, method or table, underlying work (not read), values, decisions."""
+    design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
+    row = next(line for line in design.splitlines() if line.startswith("| SRC-8 |"))
+    for part in ("`chemicals` 1.5.2", "`thermo` 0.6.1", "open-source package queried; single values, facts only",
+                 "not read here", "process/materials.yaml", "D-011"):
+        assert part in row, part
+    register = design.split("### Property register (SRC-8)")[1].split("\n## ")[0]
+    methods, works = register.split("Underlying works, none of them read here:")
+    cited = {w for line in methods.splitlines() if line.startswith("|") for w in re.findall(r"W-\d+", line)}
+    assert cited == set(re.findall(r"^- \*\*(W-\d+)\.\*\*", works, re.MULTILINE))
+    values = {line.split("|")[1].strip() for line in works.splitlines() if line.startswith("|")}
+    assert set(comps) <= values
+
+
 def test_manifest_coverage_and_forms_name_the_process():
     manifest = _load("process.yaml")
     assert manifest["maturity"] == "concept"

@@ -10,7 +10,8 @@ issue #1520.
 
 ## Sources
 
-"Read" says what was read for this entry on 2027-01-01. Nothing else is cited.
+"Read" says what was read for this entry on 2027-01-01. The only works cited without being read are
+those behind the package values of SRC-8; the property register below says so for each.
 
 | id | source | read | used for |
 |---|---|---|---|
@@ -21,9 +22,110 @@ issue #1520.
 | SRC-5 | EP 0 671 394 A1, integrated process with a mass balance | full text | comparison (D-005, D-012) |
 | SRC-6 | MIDDEN: Yong and Keys (2021), Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam, PBL and TNO, https://publications.tno.nl/publication/34638347/XNBvJD/yong-2021-decarbonisation.pdf | process and energy sections, table 10 | comparison (D-012) |
 | SRC-7 | Rotterdam dataset: Tan et al. (2024), 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 (`NOTICE.md`) | node P1 (PO/TBA) | scale, catalyst loss, octane make-up, comparison (D-002, D-008, D-010, D-012). An Aspen Plus model, not plant data |
-| SRC-8 | the `chemicals` 1.5.2 and `thermo` 0.6.1 packages | by CAS number | properties (D-011) |
+| SRC-8 | the `chemicals` 1.5.2 and `thermo` 0.6.1 packages (Caleb Bell, MIT), with CoolProp 8.0.0 called by thermo; methods, tables and underlying works in "Property register" below | open-source package queried; single values, facts only. The underlying works were not read here | boiling points in `process/materials.yaml`; enthalpies, vapour pressures, liquid volumes and critical constants in `scripts/balance.py` (D-003, D-004, D-005, D-006, D-007, D-008, D-010, D-011) |
+| SRC-9 | CODATA Key Values for Thermodynamics, https://codata.info/resources/databases/key1.html | the web table, two values | formation enthalpies of CO2 (-393.51 kJ/mol) and water vapour (-241.826 kJ/mol) for the heating values (D-010) |
 
-The patents were read on Google Patents. No Ullmann or licensed-database number is used.
+The patents were read on Google Patents. No Ullmann or licensed-database number is used. The handbook
+values that the packages carry are facts from those handbooks (library ADR 0037).
+
+### Property register (SRC-8)
+
+The methods are the ones the packages select by default for each CAS number, read from the property
+objects while `scripts/balance.py` ran (2027-01-01). **For every row only the package was consulted.**
+The works are cited as the packages' documentation names them and were not read here. No coefficients
+or tables are copied. Components as in `process/materials.yaml`.
+
+| property, where used | components | method or table | underlying work |
+|---|---|---|---|
+| normal boiling point, printed in `process/materials.yaml` | IC4, PO, C3, ACE, MEOH, O2, AR | `chemicals.Tb`, HEOS | W-1 |
+| | TBA | `chemicals.Tb`, CRC_ORG | W-2 |
+| formation enthalpy, ideal gas (D-005, D-010, D-011) | IC4, C3, ACE, MEOH; O2 and AR are zero | `Hfgm`, ATCT_G | W-3 |
+| | TBHP, TBA | `Hfgm`, CRC | W-2 |
+| | PO | `Hfgm`, WEBBOOK | W-4 |
+| ideal-gas heat capacity (D-011) | IC4, PO, C3, ACE, MEOH, O2, AR | `HeatCapacityGas`, HEOS_FIT | W-1 |
+| | TBA | TRCIG | W-5 |
+| | TBHP | JOBACK, a group-contribution **estimate** | W-6 |
+| heat of vaporisation (D-010, D-011) | IC4, PO, C3, ACE, MEOH | `EnthalpyVaporization`, HEOS_FIT | W-1 |
+| | TBA | DIPPR_PERRY_8E | W-7 |
+| | TBHP | MORGAN_KOBAYASHI, a corresponding-states **estimate** | W-8 |
+| vapour pressure (D-003, D-004, D-006, D-007, D-008, D-011) | IC4, PO, C3, ACE, MEOH | `VaporPressure`, HEOS_FIT | W-1 |
+| | TBA | WAGNER_POLING | W-9 |
+| | TBHP | LANDOLT | W-10 |
+| liquid volume at saturation, for the pumps (D-011) | PO | `VolumeLiquid`, HEOS_FIT | W-1 |
+| | TBA | DIPPR_PERRY_8E | W-7 |
+| | TBHP | MMSNM0, a corresponding-states **estimate** | W-11 |
+| liquid volume at pressure, for the pumps (D-011) | IC4, C3, ACE, MEOH | COOLPROP | W-12 |
+| | PO, TBA, TBHP | COSTALD_COMPRESSED, a correction of the saturated volume | W-13 |
+| critical temperature, pressure and acentric factor (inputs of the estimates and of Peng-Robinson; 0.9 of the critical temperature caps the liquid volumes) | IC4, PO, C3, ACE, MEOH, O2 | `Tc`, `Pc`, `omega`, HEOS | W-1 |
+| | TBA | `Tc`, `Pc`: IUPAC; `omega`: PSRK | W-14, W-15 |
+| | TBHP | `Tc`, `Pc`, `Vc`: PINAMARTINES; `omega`: YAWS | W-16, W-17 |
+| oxygen and propylene equilibrium (D-006) | O2, C3 | `PRMIX`, interaction parameter 0 (ASSUMED) | W-18 |
+
+Underlying works, none of them read here:
+
+- **W-1.** Helmholtz-energy equations of state as calculated with NIST REFPROP: Huber et al., Ind. Eng.
+  Chem. Res. 61 (2022) 15449, doi:10.1021/acs.iecr.2c01427. HEOS_FIT is thermo's own fit to such
+  results. The packages do not say which equation stands behind each fluid, so none is cited.
+- **W-2.** CRC Handbook of Chemistry and Physics, Haynes, Bruno and Lide (eds.), 95th ed., CRC Press,
+  2014. The documentation of `Hfg` gives the year but no edition number. A licensed book.
+- **W-3.** Active Thermochemical Tables, version 1.112: Ruscic et al., J. Phys. Conf. Ser. 16 (2005)
+  561, doi:10.1088/1742-6596/16/1/078.
+- **W-4.** NIST Chemistry WebBook, doi:10.18434/T4M88Q.
+- **W-5.** Thermodynamics of Organic Compounds in the Gas State, vol. II, 1994, which thermo cites under
+  Kabo and Roganov.
+- **W-6.** Joback and Reid, Chem. Eng. Commun. 57 (1987) 233, doi:10.1080/00986448708960487.
+- **W-7.** Perry's Chemical Engineers' Handbook, 8th ed., Green and Perry (eds.), McGraw-Hill, 2007, which
+  draws on the DIPPR 801 database. A licensed book; DIPPR 801 itself was not consulted.
+- **W-8.** Morgan and Kobayashi, Fluid Phase Equilib. 94 (1994) 51, doi:10.1016/0378-3812(94)87051-9.
+- **W-9.** Poling, The Properties of Gases and Liquids, 5th ed., McGraw-Hill, 2000. A licensed book.
+- **W-10.** Landolt-Börnstein volumes on vapour pressure and Antoine constants, Hall and Dykyj,
+  Springer, 1999 to 2000. thermo names three volumes and not the one used per compound; the volume on
+  oxygen-containing compounds (Dykyj and Hall, 2000) is the likely one. A licensed book.
+- **W-11.** Mchaweh, Alsaygh, Nasrifar and Moshfeghian, Fluid Phase Equilib. 224 (2004) 157,
+  doi:10.1016/j.fluid.2004.06.054.
+- **W-12.** CoolProp: Bell et al., Ind. Eng. Chem. Res. 53 (2014) 2498, doi:10.1021/ie4033999. Its
+  bibliography names the equations of state: isobutane, Bücker and Wagner, J. Phys. Chem. Ref. Data 35
+  (2006) 929; acetone, Lemmon and Span, J. Chem. Eng. Data 51 (2006) 785; methanol, de Reuck and Craven,
+  International Thermodynamic Tables of the Fluid State 12, Blackwell, 1993; propylene, Lemmon,
+  Overhoff, McLinden and Wagner, unpublished (personal communication to CoolProp).
+- **W-13.** Thomson, Brobst and Hankinson, AIChE J. 28 (1982) 671, doi:10.1002/aic.690280420.
+- **W-14.** Vapor-Liquid Critical Properties of Elements and Compounds, the review series in J. Chem.
+  Eng. Data. The package cites all twelve parts together; part 4, aliphatic alkanols (Gude and Teja, 40
+  (1995) 1025, doi:10.1021/je00021a001), is the likely one.
+- **W-15.** Horstmann et al., Fluid Phase Equilib. 227 (2005) 157, doi:10.1016/j.fluid.2004.11.002.
+- **W-16.** Piña-Martinez, Privat and Jaubert, AIChE J., e17518, doi:10.1002/aic.17518, supporting material.
+- **W-17.** Yaws, Thermophysical Properties of Chemicals and Hydrocarbons, 2nd ed., Gulf, 2014. A
+  licensed book; the package warns that its data points carry no source.
+- **W-18.** Peng and Robinson, Ind. Eng. Chem. Fundam. 15 (1976) 59, doi:10.1021/i160057a011.
+
+Values used. The script evaluates the temperature-dependent properties at the temperatures of the
+flowsheet; the two middle columns show them at 298.15 K, the basis of the heats of reaction and of the
+heating values.
+
+| component | formation enthalpy, gas, kJ/mol | heat of vaporisation, kJ/mol | ideal-gas heat capacity, J/(mol K) | critical temperature, K; pressure, MPa; acentric factor |
+|---|---|---|---|---|
+| IC4 | -135.36 | 19.12 | 96.6 | 407.81; 3.629; 0.184 |
+| TBHP | -245.9 | 49.44 (estimate) | 125.2 (estimate) | 552.0; 4.34; 0.668 |
+| TBA | -312.5 | 46.88 | 113.9 | 506.2; 3.972; 0.618 |
+| PO | -95.35 | 28.09 | 73.0 | 488.11; 5.437; 0.249 |
+| C3 | 20.37 | 14.09 | 64.4 | 364.211; 4.555; 0.146 |
+| ACE | -216.07 | 31.03 | 74.6 | 508.1; 4.692; 0.307 |
+| MEOH | -200.70 | 37.46 | 44.0 | 513.38; 8.216; 0.563 |
+| O2 | 0 | not used | 29.4 | 154.581; 5.043; 0.0222 |
+| AR | 0 | not used | 20.8 | not used |
+
+Outside the range of a method the packages extrapolate:
+
+- TBHP's vapour pressure ends at 388 K. C-101's bottom is at 393.2 K, so it is extrapolated by 5 K there.
+- TBA's vapour pressure, heat of vaporisation and liquid volume start at 298.97 K. They are extrapolated
+  at C-102's top (291.3 K), for the vent condensate of V-101 (283 K, heat of vaporisation) and, by less
+  than 1 K, at 298.15 K (heat of vaporisation).
+- Propylene above 350 K (vapour pressure), and propylene above 340 K and isobutane above 385 K (heat of
+  vaporisation), follow the script's own rules (D-011, docstring of `scripts/balance.py`).
+
+The hydroperoxide is the weak point: its heat capacity, heat of vaporisation and liquid volume are
+estimates. For its formation enthalpy the packages also hold a NIST WebBook value, -236.2 kJ/mol, 9.7 above
+the CRC value used. The heat of its formation (D-011) is as uncertain as that.
 
 ## D-001 Route: liquid-phase oxidation, molybdenum-catalysed epoxidation (2027-01-01)
 
