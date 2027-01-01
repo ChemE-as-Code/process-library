@@ -25,6 +25,9 @@ def imports(table, geo, year, old):
             values[partner] = dict(tj_gcv=value, changed=round(value) != old.get(partner, 0))
     if "TOTAL" not in values:
         raise ValueError("Missing gas import total")
+    missing = old.keys() - values.keys()
+    if missing:
+        raise ValueError(f"Missing Eurostat partners: {', '.join(sorted(missing))}")
     return values
 
 

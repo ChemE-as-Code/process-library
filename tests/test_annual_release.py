@@ -58,11 +58,15 @@ def test_other_source_reviews():
     rows = [{"country": "ABC", "emissions": {"co2": 1, "ch4": 2}}]
     old = {"ABC": {"prod_co2_t": 1, "prod_ch4_t": 3}}
     assert trace.observations(rows, 2025, "production", old)["ABC"]["ch4"]["changed"]
+    with pytest.raises(ValueError, match="Missing Climate TRACE countries: DEF, GHI"):
+        trace.observations(rows, 2025, "production", {**old, "GHI": {}, "DEF": {}})
     crop = dict(Area="Example", Item="Crop", Year="2025", Element="Production", Unit="t", Value="2")
     assert faostat.production([crop], 2025, {"Example": "EX"}, {("EX", "Crop"): 1})["EX/Crop"]["changed"]
     codes = dict(geo="EX", time="2025", unit="TJ_GCV", siec="G3000", partner="TOTAL")
     dims = {k: {"category": {"index": {v: 0}}} for k, v in codes.items()}
     table = dict(id=list(codes), size=[1]*5, dimension=dims, value={"0": 2})
     assert eurostat.imports(table, "EX", 2025, {"TOTAL": 2})["TOTAL"]["changed"] is False
+    with pytest.raises(ValueError, match="Missing Eurostat partners: DE, FR"):
+        eurostat.imports(table, "EX", 2025, {"TOTAL": 2, "FR": 1, "DE": 1})
     with pytest.raises(ValueError):
         eurostat.imports(table, "EX", 2024, {})

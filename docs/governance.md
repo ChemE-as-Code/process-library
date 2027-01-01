@@ -57,11 +57,14 @@ The process manifest has no version of its own (`schemas/process.schema.json`).
   reference product, unit, location, categories);
 - the system model and methodology version of both builds.
 
-The report is at **exchange level**. It gives no impact delta: the stub background of the CI
-round trip is built inside the Brightway test from one process's example factors, not a
-library-wide reference background, so a GWP delta from it would be a placeholder number. A
-reference impact set (e.g. GWP100 per functional unit under a stated background) is a
-follow-up.
+The build report covers exchange changes. For the open variant, run
+`release_metadata.py --compare previous/lci current/lci` with the release options in
+[the LCI guide](lci.md). The resulting `GWP100.csv` compares GWP100 per functional unit
+across builds and reports percentage changes for comparable products with a nonzero
+baseline. See [ADR 0075](adr/0075-annual-open-data-releases.md) for the review process.
+
+**Open item** — `release.yml` does not yet run the open build with `--previous` or
+the metadata comparison with `--compare`. Run both manually for the release review.
 
 ## 3. Releases and DOIs
 

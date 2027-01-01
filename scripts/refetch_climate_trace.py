@@ -20,6 +20,9 @@ def observations(rows, year, kind, old):
         for gas in ("co2", "ch4"):
             tonnes = float(row["emissions"][gas])
             values[code][gas] = dict(tonnes=tonnes, changed=round(tonnes) != old[code][f"{prefix}_{gas}_t"])
+    missing = old.keys() - values.keys()
+    if missing:
+        raise ValueError(f"Missing Climate TRACE countries: {', '.join(sorted(missing))}")
     return values
 
 
