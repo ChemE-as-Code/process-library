@@ -1,6 +1,6 @@
 # Regulation, management and general reference
 
-**Reviewed 2027-01-01** for all rows below. The source list and order come from
+**Unreviewed** · Title inventory dated 2027-01-01. The source list and order come from
 [#833](https://github.com/ChemE-as-Code/process-library/issues/833).
 This P3 bibliography review applies the inventory categories in
 [#174](https://github.com/ChemE-as-Code/process-library/issues/174)
@@ -9,8 +9,8 @@ to public title metadata only. Article editions and section contents remain **OP
 **No title establishes an industrial or laboratory route.** Keep the deferred
 records for a search for a named product and manufacturing route, or a specific
 waste stream, treatment and output. Out-of-scope records can inform design or
-assessment without defining a process. Links in the notes illustrate narrower
-discovery work. They do not establish that a chapter covers that route.
+assessment without defining a process. The notes link to existing library entries and
+discovery briefs as examples. These links do not establish what a chapter covers.
 
 ## [Ullmann’s Encyclopedia of Industrial Chemistry](https://doi.org/10.1002/14356007)
 
@@ -32,7 +32,7 @@ discovery work. They do not establish that a chapter covers that route.
 | U14 | Toxicology | Out of scope | General hazard information supports material selection. |
 | U15 | Toxicology, 1. Fundamentals | Out of scope | Toxicological principles define no material conversion. |
 | U16 | Toxicology, 2. Assessment Methods | Out of scope | A hazard test measures an effect without defining a manufacturing route. |
-| U17 | Waste, 3. Waste Management in the Chemical Industry | Deferred/historical | Identify the effluent and treatment objective first, as in [dyehouse wastewater treatment](958-textile-dye-wastewater.md). |
+| U17 | Waste, 3. Waste Management in the Chemical Industry | Deferred/historical | Identify the waste stream and treatment objective. The library entry on [chlorinated residue incineration](https://github.com/ChemE-as-Code/process-library/blob/main/processes/chlorinated-residue-incineration-1/README.md) gives a chemical-industry example that burns EDC/VCM residues to recover HCl and steam. |
 
 ## [Kirk-Othmer Encyclopedia of Chemical Technology](https://doi.org/10.1002/0471238961)
 
@@ -53,8 +53,8 @@ discovery work. They do not establish that a chapter covers that route.
 | K13 | Technology Transfer | Out of scope | Transferring know-how leaves the underlying technology unspecified. |
 | K14 | Toxicology | Out of scope | Hazard assessment is a supporting discipline, retained separately from U14. |
 | K15 | Trademarks | Out of scope | A brand identifies commercial origin without specifying production. |
-| K16 | Waste Management, Hazardous | Deferred/historical | Seek a waste composition and destruction or recovery method. Compare [battery salt recovery from black mass](1108-lithium-ion-battery-recycling.md) for a bounded recovery case. |
-| K17 | Waste Management, Radioactive | Deferred/historical | Separate storage policy from possible conditioning operations by identifying the feed and final waste form. |
+| K16 | Waste Management, Hazardous | Deferred/historical | Seek a waste composition and destruction or recovery method. The library entry on [chlorinated residue incineration](https://github.com/ChemE-as-Code/process-library/blob/main/processes/chlorinated-residue-incineration-1/README.md) defines a specific hazardous-waste case. It burns EDC/VCM residues and recovers HCl and steam. |
+| K17 | Waste Management, Radioactive | Deferred/historical | Separate storage policy from possible conditioning operations by identifying the feed and final waste form. The adjacent [nuclear fuel fabrication brief](2860-nuclear-fuel-fabrication.md) ends at fresh fuel assembly shipment and excludes waste conditioning. |
 | K18 | Industrial Ecology | Out of scope | Resource exchanges between facilities need identified streams before a recovery process can be scoped. |
 | K19 | Process Energy Management | Out of scope | Energy optimisation names no reusable operation or heat source and sink. |
 | K20 | U.S. Food and Drug Administration (FDA) and The Products It Regulates | Out of scope | Regulatory jurisdiction spans product groups with different manufacturing methods. |
