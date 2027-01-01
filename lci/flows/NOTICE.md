@@ -48,10 +48,10 @@ from IPCC (2021), Climate Change 2021: The Physical Science Basis, Working Group
 and its Supplementary Material, Table 7.SM.7. They are cited facts in our own form, each with its table and
 row; no table is copied.
 
-## TRACI 2.2, particulate matter
+## TRACI 2.2
 
-`lci/methods/traci-2.2-particulate.yaml` uses five factors of the US EPA's Tool for Reduction and Assessment of Chemicals and
-Other Environmental Impacts, version 2.2 (traci_2_2.xlsx, updated 2022-03-02), sheet Substances, column of particulate air. TRACI
+The files `lci/methods/traci-2.2-*.yaml` (particulate matter, acidification, ozone formation, ozone depletion) use single factors of the US EPA's Tool for Reduction and Assessment of Chemicals and
+Other Environmental Impacts, version 2.2 (traci_2_2.xlsx, updated 2022-03-02), sheet Substances, the air column of each category. TRACI
 is a work of the US Government; each factor is cited with its row.
 
 ## Not used: AWARE 2.0

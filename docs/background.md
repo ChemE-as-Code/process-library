@@ -404,6 +404,9 @@ variant then exports each under its open identity.
   `("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")`. The published results table stays climate change only
   ([ADR 0066](adr/0066-publish-computed-gwp-results-of-the-open-variant.md)). Water is inventory only; the reasons are in
   [open-coverage.md](open-coverage.md), section 8.
+- **Three more of TRACI 2.2** (#1818), carried and installed in the same way: `("ChemE-as-Code", "TRACI 2.2", "acidification air", "SO2-Eq")`,
+  `(..., "photochemical ozone formation air", "O3-Eq")` and `(..., "ozone depletion air", "CFC-11-Eq")`. Nutrients to water and
+  minerals from the ground are inventory only: the method schema holds factors on emissions to air in kg.
 - **Cumulative energy demand 1.0** ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md), #1813): the
   library's own sum of the energy resources in MJ (net calorific value), as fossil, nuclear, renewable and total, defined in
   `lci/open/sources/category-factors.yaml` and installed as `("ChemE-as-Code", "CED 1.0", "cumulative energy demand", "total")` and so on.
@@ -510,6 +513,7 @@ mapping check the same way).
 | completeness check in CI | #1789 | open: the check exists (`scripts/check_open_background.py`, 2026-12-31, section 4), report only; its CI step and strict mode to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, cumulative energy demand 1.0 for energy, water inventory only ([open-coverage.md](open-coverage.md), section 8) |
+| acidification, ozone, nutrients, minerals | #1818 | done at screening level (2027-01-01): TRACI 2.2 for acidification, ozone formation and ozone depletion; nutrients to water and minerals inventory only; no open activity counts an ozone-depleting loss; ionising radiation not modelled ([open-coverage.md](open-coverage.md), section 8) |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
 | input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
@@ -534,6 +538,7 @@ mapping check the same way).
   Steel Production*.
 - US EPA (2022). *Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI)*, version 2.2.
 - European Environment Agency (2023). *EMEP/EEA air pollutant emission inventory guidebook 2023*.
+- European Commission (2021). Recommendation (EU) 2021/2279 on the use of the Environmental Footprint methods. OJ L 471.
 - Macknick, J., Newmark, R., Heath, G., Hallett, K. C. (2011). *A Review of Operational Water Consumption and Withdrawal
   Factors for Electricity Generating Technologies*. NREL/TP-6A20-50900.
 - US EPA, Federal LCA Commons Elementary Flow List (FEDEFL).
