@@ -1383,27 +1383,23 @@ compares the statement with the flows.
 | acidification | SO2, NOx and NH3 to air, the flows of #1813 | EMEP/EEA guidebook 2023 | TRACI 2.2 (US EPA, public domain), SO2 equivalents: [`traci-2.2-acidification.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-acidification.yaml) |
 | photochemical ozone formation | NOx; new: NMVOC and CO (CO of biomass apart) of combustion, engines, coal mining, coke, glass wool, sinter, pellets and arc furnaces; the methane already there | EMEP/EEA guidebook 2023 | TRACI 2.2, O3 equivalents: [`traci-2.2-ozone-formation.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-formation.yaml) |
 | ozone depletion | **no flow**: no open activity counts a loss of an ozone-depleting substance | - | TRACI 2.2, CFC-11 equivalents: [`traci-2.2-ozone-depletion.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-depletion.yaml); it acts on the methyl bromide of the process datasets and on what a study adds |
-| freshwater eutrophication (phosphorus to water) | phosphate from the fields of the crops; the wastewater plant of the library has its own effluent | 5 % of the phosphorus applied, Recommendation (EU) 2021/2279 | **inventory only**, decision open |
-| marine eutrophication (nitrogen to water) | nitrate from the fields of the crops; the wastewater plant has its own effluent | 30 % of the nitrogen leached, the share the crops already use for N2O (IPCC) | **inventory only**, decision open |
-| mineral resources | the metal or mineral in the product of 16 mines and ore compounds, and 40 primary metals | composition of the product, grades ASSUMED where the row says so | **inventory only**, decision open |
+| freshwater eutrophication (phosphorus to water) | phosphate from the fields of the crops; the wastewater plant of the library has its own effluent | 5 % of the phosphorus applied, Recommendation (EU) 2021/2279 | **inventory only**, accepted |
+| marine eutrophication (nitrogen to water) | nitrate from the fields of the crops; the wastewater plant has its own effluent | 30 % of the nitrogen leached, the share the crops already use for N2O (IPCC) | **inventory only**, accepted |
+| mineral resources | the metal or mineral in the product of 16 mines and ore compounds, and 40 primary metals | composition of the product, grades ASSUMED where the row says so | **inventory only**, accepted |
 | fossil resources | the fuels of #1813 | as there | cumulative energy demand 1.0.0, group `fossil` |
 | ionising radiation | nothing | - | not modelled |
 
-**Why eutrophication and minerals have no method: an open decision.** The method schema (`schemas/lci-method.schema.json`) accepts a
-factor only on the context `emission/air` and in kg. A factor on a flow to water or on a resource in the ground is refused.
-#1818 asks for these categories and also excludes a change of the schema, so the two cannot both be met. **The maintainer has not
-decided this yet**; inventory only is the state of the library, not an accepted end state. The choices:
+**Eutrophication and minerals are inventory only.** The maintainer accepted this coverage for #1818, for freshwater eutrophication, marine
+eutrophication and mineral resources: the activities carry the flows, and no method characterises them. The method schema
+(`schemas/lci-method.schema.json`) stays as it is. It fixes two constants for the flow of every factor, `context: emission/air` and
+`unit: kg`, so it refuses a factor on a flow to water or on a resource in the ground. ADR 0074 met the same limit for energy.
 
-1. **Widen the schema.** `factors[].flow.context` takes `emission/water/fresh water body` and `resource/ground` beside `emission/air`; the
-   unit stays kg. Tried on a copy on 2027-01-01 with placeholder factors: the loader and the method table of `scripts/lci_flows.py` carry
-   such factors unchanged. CLAUDE.md asks for an ADR with a schema change. Each method then needs its factors:
-   - *freshwater and marine eutrophication*: the site-generic spreadsheet of TRACI 2.2 has no eutrophication column. The EPA gives
-     separate, spatial factors (Henderson et al. 2021, [doi:10.1007/s11367-021-01956-4](https://doi.org/10.1007/s11367-021-01956-4)). Its page links a data.gov entry that
-     returned "not found" on 2027-01-01, so the factors and an average for flows without a place are **OPEN**.
-   - *mineral resources*: TRACI has no such category. A method whose terms allow publication is still to be chosen, **OPEN**.
-2. **Accept inventory only** for the three, and record it in the issue.
-
-The flows are there either way: a method needs no new inventory. ADR 0074 met the same limit for energy.
+- **OPEN** ([#1791](https://github.com/ChemE-as-Code/process-library/issues/1791)): characterisation methods for the three categories. They need
+  a schema whose `emission/air` constant also admits `emission/water/fresh water body` and `resource/ground`, and whose `kg` constant is
+  reviewed for the method chosen (the flows here are in kg). That change needs its own ADR. The factors are to be sourced too: the
+  site-generic spreadsheet of TRACI 2.2 has none for these categories. The EPA's spatial eutrophication factors (Henderson et al. 2021,
+  [doi:10.1007/s11367-021-01956-4](https://doi.org/10.1007/s11367-021-01956-4)) could not be reached: the data.gov entry its page links returned "not found" on
+  2027-01-01. A method for mineral resources whose terms allow publication is still to be chosen. The inventory can stay as it is.
 
 **Not covered.**
 

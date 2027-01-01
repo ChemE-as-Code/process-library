@@ -407,7 +407,7 @@ variant then exports each under its open identity.
 - **Three more of TRACI 2.2** (#1818), carried and installed in the same way: `("ChemE-as-Code", "TRACI 2.2", "acidification air", "SO2-Eq")`,
   `(..., "photochemical ozone formation air", "O3-Eq")` and `(..., "ozone depletion air", "CFC-11-Eq")`. Nutrients to water and
   minerals from the ground are inventory only: the method schema holds factors on emissions to air in kg,
-  and whether to widen it is open ([open-coverage.md](open-coverage.md), section 8).
+  which the maintainer accepted for #1818; methods for them are open under #1791 ([open-coverage.md](open-coverage.md), section 8).
 - **Cumulative energy demand 1.0** ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md), #1813): the
   library's own sum of the energy resources in MJ (net calorific value), as fossil, nuclear, renewable and total, defined in
   `lci/open/sources/category-factors.yaml` and installed as `("ChemE-as-Code", "CED 1.0", "cumulative energy demand", "total")` and so on.
@@ -514,7 +514,7 @@ mapping check the same way).
 | completeness check in CI | #1789 | open: the check exists (`scripts/check_open_background.py`, 2026-12-31, section 4), report only; its CI step and strict mode to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, cumulative energy demand 1.0 for energy, water inventory only ([open-coverage.md](open-coverage.md), section 8) |
-| acidification, ozone, eutrophication, minerals | #1818 | done at screening level (2027-01-01): TRACI 2.2 for acidification, ozone formation and ozone depletion; freshwater eutrophication, marine eutrophication and minerals inventory only, **their methods open: the schema needs a maintainer decision**; no open activity counts an ozone-depleting loss; ionising radiation not modelled ([open-coverage.md](open-coverage.md), section 8) |
+| acidification, ozone, eutrophication, minerals | #1818 | done at screening level (2027-01-01): TRACI 2.2 for acidification, ozone formation and ozone depletion; freshwater eutrophication, marine eutrophication and minerals inventory only, accepted by the maintainer, with their methods open under #1791; no open activity counts an ozone-depleting loss; ionising radiation not modelled ([open-coverage.md](open-coverage.md), section 8) |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
 | input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
