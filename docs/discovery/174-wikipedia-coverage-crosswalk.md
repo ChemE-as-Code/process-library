@@ -15,7 +15,7 @@ no data and no coverage entry, and it changes no ranking.
   [separate pages](#ullmanns-encyclopedia).
 - **Coverage plan:** each of the 61 entries named in the issue now has at least one process folder. All folders are
   unreviewed, and many entries still lack a route.
-- **New leads:** [six](#new-leads) have no brief or process in the repository. A maintainer decides whether to open issues.
+- **New leads:** [seven](#new-leads) have no brief or process in the repository. A maintainer decides whether to open issues.
 
 ## Sources and access
 
@@ -50,9 +50,9 @@ All pages were read on 1 January 2027 with the library's own User-Agent, at most
 | Disposition | Direct entries read on the page | Direct entries confirmed from their articles | Subcategories | Selected leads |
 | --- | ---: | ---: | ---: | ---: |
 | linked issue | 37 | 7 | 7 | 29 |
-| route under an existing issue | 35 | 13 | 0 | 20 |
+| route under an existing issue | 35 | 12 | 0 | 20 |
 | operation lead | 47 | 13 | 10 | 10 |
-| deferred | 9 | 4 | 1 | 11 |
+| deferred | 9 | 5 | 1 | 11 |
 | historical | 16 | 5 | 1 | 6 |
 | out of scope | 56 | 17 | 8 | 0 |
 | **Total** | **200** | **59** | **27** | **76** |
@@ -72,6 +72,7 @@ These names matched no brief, process folder or coverage entry as a product or s
 | Gas to liquids | Natural gas to Fischer-Tropsch products | [`e-fuels-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/e-fuels-1), which starts from CO2 and hydrogen | Whether it is a variant of `e-fuels` or an entry |
 | LNG import and regasification | LNG unloading, storage and send-out | [`lng-terminal-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/lng-terminal-1) (export) and [#1645](1645-natural-gas-liquefaction.md) | Vaporiser type and cold use |
 | Torrefied biomass fuel | Wood chips to torrefied pellets | [#903](903-charcoal.md) (charcoal) and [#1283](1283-biomass-energy.md) | Evidence of a plant in commercial use |
+| Solvent-based PVC recovery (VinyLoop type) | Sorted PVC waste to recovered PVC compound, with solvent recovery and the insoluble residue | [#1145](1145-mechanical-plastics-recycling.md), mechanical recycling of PE, PP and PET whose brief excludes PVC, and [`pvc-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/pvc-1) (virgin resin) | Whether any plant still operates, and an open solvent balance |
 
 Two existing briefs look like duplicates: [#883](883-calcium-carbide.md) and [#887](887-calcium-carbide.md) both describe calcium carbide from lime and coke. We suggest
 choosing one as the canonical issue.
@@ -551,7 +552,7 @@ These belong to the second page of the category, which we could not open. Each i
 | Vaporization | out of scope | - | Phenomenon. |
 | Vapor–liquid–solid method | out of scope | - | Crystal growth for research. |
 | Verneuil method | route under an existing issue | [#1578](1578-sapphire-ruby.md) | Flame fusion of sapphire and ruby. |
-| VinyLoop | route under an existing issue | [#1145](1145-mechanical-plastics-recycling.md) | Solvent recycling of PVC. Current operation **OPEN**. |
+| VinyLoop | deferred | - | Solvent-based recovery of PVC from waste. Current operation **OPEN**: see [new leads](#new-leads). |
 | Visbreaker | linked issue | [#1630](1630-visbreaking.md) | Visbreaking of vacuum residue. |
 | Vulcanization | operation lead | [#1260](1260-tire-manufacture.md), [#1231](1231-rubber-compounding.md) | Curing step of tire making. |
 | Water–gas shift reaction | operation lead | [`hydrogen-1`](https://github.com/ChemE-as-Code/process-library/tree/main/processes/hydrogen-1) | Step of hydrogen production. |
@@ -687,5 +688,5 @@ events. They have no individual row.
 | Ullmann topic indices | **OPEN**, access refused |
 | Canonical issue and route list per production family | **Partly.** Done for the 61 coverage entries, except two issue numbers |
 | Each coverage entry with feeds, utilities, recycling and co-products | **Done** from the repository's own records, which may have gaps |
-| Article-specific sources and boundaries for each new candidate | **OPEN** for the six new leads |
+| Article-specific sources and boundaries for each new candidate | **OPEN** for the seven new leads |
 | Exclusions and unresolved leads recorded | **Done** for the names read; grouped for the subcategories |
