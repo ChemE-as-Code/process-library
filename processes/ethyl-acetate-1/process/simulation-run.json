@@ -4,26 +4,25 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T17:16:50Z",
-      "tool": "cheme-as-code 1.17.0",
+      "run_at": "2027-01-01T19:02:29Z",
+      "tool": "cheme-as-code 1.18.0",
       "simulator": {
         "name": "dwsim",
         "version": "9.0.5.0",
         "method": "NRTL"
       },
       "property_package": "NRTL",
-      "model_fingerprint": "b9ea55f1ed2c2c89",
+      "model_fingerprint": "50b5e216deaa8ef0",
       "inputs": {
-        "commit": "aa535ef907af66f29ec69a896e0ae3a935300c73",
+        "commit": "058aef5ca8b557a629661821193bb5a5d389789c",
         "dirty": [
-          "process/flowsheet.yaml",
-          "process/simulation.yaml"
+          "process/flowsheet.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:706bce6cf9bbd32cd5dac44ac1405849ea4e4d71e0a7e35bccaf940857443316",
+          "process/flowsheet.yaml": "sha256:e18942742b707e022080514fc8dcaf86b873f24645f6073c394a95d991a3f994",
           "process/materials.yaml": "sha256:3385b9b3663dd9b9b55dfafc977f60e314e3bbdadf05e940a4db20c753ebdbed",
           "process/reactions.yaml": "sha256:924eca2be72897791deac3ef1b32cf4c4c1e1647e83db0191118017d14c8be1d",
-          "process/simulation.yaml": "sha256:5951c348b209118fd9485842a95a0296a4693b323ec7abd2019347982f8d3d64"
+          "process/simulation.yaml": "sha256:8476a30a6c12296d5673b951fdf08a810faba5ea58348108a1a3f773487b14ee"
         }
       },
       "converged": true,
@@ -558,7 +557,7 @@
           "line": 21,
           "level": "info",
           "rule": "cheme.process-sim-method-substituted",
-          "message": "property package 'NRTL' is a substitution for NRTL liquid phase activity coefficient model with Nothagel vapor phase model (NRTL-NTH) (loses: vapour-phase association (Nothnagel); an ideal-gas (phase) or the package's own (simulation) vapour); accepted: NRTL with an ideal vapour for NRTL-HOC (or UNIQUAC-HOC): the selection (Carlson tree) for a polar mixture at about 4 bar(a) with known interaction parameters, a liquid-liquid split and a vapour-associating acid recommends an activity-coefficient model with the Hayden-O'Connell vapour fugacity, which the DWSIM route does not run; methods.yml names NRTL as the executable one. Known weak spots: the vapour of acetic acid (its dimerisation raises the apparent volatility of the acid near atmospheric pressure, so the acid-water separation and the acid in the overhead are off) and the missing liquid-liquid flash (DWSIM's flash here is VLE only: the decanter inside X-101 is a specified split, D-007). Proposed in D-006 and to be confirmed by the reviewer.",
+          "message": "property package 'NRTL' is a substitution for NRTL liquid phase activity coefficient model with Nothagel vapor phase model (NRTL-NTH) (loses: vapour-phase association (Nothnagel); an ideal-gas (phase) or the package's own (simulation) vapour); accepted: NRTL with an ideal vapour for NRTL-HOC (or UNIQUAC-HOC): the selection (Carlson tree) for a polar mixture at about 4 bar(a) with known interaction parameters, a liquid-liquid split and a vapour-associating acid recommends an activity-coefficient model with the Hayden-O'Connell vapour fugacity, which the DWSIM route does not run; methods.yml names NRTL as the executable one. Known weak spots: the vapour of acetic acid (its dimerisation raises the apparent volatility of the acid near atmospheric pressure, so the acid-water separation and the acid in the overhead are off) and the missing liquid-liquid flash (DWSIM's flash here is VLE only: the decanter inside X-101 is a specified split, D-007). What the substitute cannot capture: the association of acetic acid in the vapour changes the vapour enthalpy and the relative volatilities of acid against water, ethanol and ester, so the reboiler and condenser duties of C-102 and C-103, their stage counts and the acid's route through the columns are affected; the effect was not quantified (no HOC run is possible in DWSIM here), so it is unquantified, not small. DWSIM's own NRTL parameters also differ from Lai et al. Table 1 for the ester/water pair (D-006), so the liquid-phase equilibria of the columns are not those of the published design. Proposed in D-006 and to be confirmed by the reviewer.",
           "ids": [
             "NRTL"
           ],
@@ -567,7 +566,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 49,
+          "line": 55,
           "level": "info",
           "rule": "cheme.process-sim-energy-unsupported",
           "message": "R101: energy closure not evaluated: a reacting unit needs enthalpies on a heat-of-formation basis; DWSIM's enthalpy reference for 'NRTL' is not verified (verified: Peng-Robinson (PR), Peng-Robinson 1978 (PR78), Soave-Redlich-Kwong (SRK))",
