@@ -1481,3 +1481,48 @@ For wind and coal, [Pacca and Horvath (2002), Tables 3 and 4](https://energyandt
 report aggregate steel totals. Equipment steel coverage could not be verified. The wind reference
 year is the assumed midpoint of Peterson’s 1990s vintage (1995, 6.4 m/s). Coal and gas use the
 underlying studies’ publication year (2002). These comparisons do not set inventory inputs.
+
+### Trace emissions to air (2027-01-01, #1817)
+
+**Inventory only.** Human toxicity and freshwater ecotoxicity in the activity notes describe
+the availability of trace flows. Neither category has an installed score. The published results
+remain climate change only.
+
+The screening model applies European defaults from the
+[EMEP/EEA 2023 guidebook](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023)
+across locations and years. In `lci/open/sources/category-factors.yaml`, each `trace_mg` key
+uses the pollutant rows of the corresponding set. Metals are mass of element. The biosphere
+species are ASSUMED Hg(II), Cd(II), Pb(II), Cr(III), Ni(II) and arsenic ion of unknown valence.
+FEDEFL represents the last as total As. Benzo[a]pyrene represents itself only. PCDD/F I-TEQ
+is carried as equivalent TCDD mass, not a measured release of that congener.
+
+- Electricity uses 1.A.1.a tables 3-2, 3-4, 3-6 and 3-8 for hard coal, gas, heavy oil and solid
+  biomass. Industrial firing uses the same factors per net GJ as a coarse ASSUMED proxy.
+  Gas uses the Pb, Cd, Cr and Ni limits as upper estimates. Only the burner counts fuel
+  emissions. A steam market inherits its boilers. Coal Hg per kWh is
+  1.4 mg/GJ × 0.0036 GJ / 0.39 = 1.29231e-8 kg. The source range is 1.02–2.38 mg/GJ.
+- Coke ovens use 1.B.1.b table 3-1 (continuation on p. 11), with the existing allocation
+  per MJ. Sinter, pellets, pig iron and electric arc steel use 2.C.1 tables 3-2, 3-3, 3-8 and 3-15. Lead production uses
+  2.C.5 table 3-1, so 1.8 g Pb per tonne gives 1.8e-6 kg/kg.
+- Municipal waste uses 5.C.1.a table 3-1 as a proxy for controlled incineration with energy
+  recovery. Its 18.8 mg Hg per tonne gives 1.88e-8 kg/kg. The PCDD/F row lacks an explicit
+  I-TEQ basis. It is omitted. No extrapolation to individual waste fractions.
+- For sensitivity analysis vary each coarse estimate from 0.1 to 10 times the inventory
+  (ASSUMED scenario range, not a confidence interval). Fuel composition, controls and
+  metal speciation can dominate. A missing factor does not establish zero emissions.
+
+**OPEN inventory gaps.** No register ratio was derived. We lack same-year output matched
+to the reporting facilities in E-PRTR, TRI or NEI, so dividing reported releases by national
+production could dilute the factors. Clinker is a foreground dataset linked from the cement
+activities. Kiln releases belong there, outside these background rules. Other organics,
+trace releases to water and soil and crop pesticides (#1815) remain unmodelled pending
+verified compartment factors and, for pesticides, matched application rates and release fractions.
+
+**OPEN characterisation.** The EPA [TRACI 2.2 workbook](https://www.epa.gov/system/files/documents/2024-01/traci_2_2.xlsx)
+(Substances E–F and M–P, inspected 2027-01-01) has freshwater ecotoxicity and human
+cancer and non-cancer factors for urban and continental air. References cites USEtox 1.00
+(2010-02-15). The [USEtox licence](https://usetox.org/model/license) restricts redistribution
+of components. We could not verify permission to republish those factors under CC BY 4.0
+through TRACI or directly. EF 3.1 redistribution is also unresolved (see [background](background.md)).
+An explicit grant or independently redistributable factors are needed before method installation
+and non-zero toxicity score tests.

@@ -66,3 +66,10 @@ The EF 3.1 reference package of the European Commission's JRC (elementary flows 
 factors) states no licence on its download page (Knowledge for Policy, "Reference package 3.1", read
 2026-12-13), and the package could not be retrieved without the site's interactive download. Its terms
 for redistribution under CC BY 4.0 are not verified, so it is not used (ADR 0060).
+
+### Trace flows (#1817)
+
+The air mappings use the bw2io 3.9 elementary exchange XML and US EPA FEDEFL 1.4.0
+ChemicalsFlowables and ChemicalsFlowablePrimaryContexts under the terms above.
+UUIDs follow flowlist.py and esupy.make_uuid (flowable, context and unit).
+The TRACI ozone decisions cite Substances column AC. No USEtox factors are included.

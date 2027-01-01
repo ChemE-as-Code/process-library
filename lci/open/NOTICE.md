@@ -331,3 +331,9 @@ form (`sources/category-factors.yaml` names the table of each). No table is copi
 - United Nations Statistics Division, 2016 Energy Balances (efficiencies of the primary energy convention).
 - IPCC 2006 Guidelines, Volume 2, Chapter 1, Tables 1.2 and 1.4 (net calorific values, CO2 per GJ).
 - US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore and of biomass; `lci/flows/NOTICE.md`).
+
+### Trace emissions (#1817)
+
+European Environment Agency, [EMEP/EEA air pollutant emission inventory guidebook 2023](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023),
+chapters 1.A.1, 1.B.1.b, 2.C.1, 2.C.5 and 5.C.1.a. Individual cited facts in our
+screening model, converted to mg/GJ or mg/kg in category-factors.yaml.
