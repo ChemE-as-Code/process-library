@@ -40,6 +40,7 @@ README.md and process.yaml are checked against them:
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import math
 import re
@@ -496,12 +497,12 @@ def test_e103s_load_is_taken_per_source_and_the_vent_fraction_is_its_upper_bound
 
 
 def test_every_heat_stream_reaches_the_lci(streams):
-    rows = {r.split(",")[0]: r.split(",") for r in (PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines()[1:]}
+    rows = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").read_text(encoding="utf-8").splitlines())}
     duty = lambda *ids: sum(streams[i]["duty"]["value"] for i in ids)  # noqa: E731
-    assert float(rows["feed:LPS"][5]) == pytest.approx(duty("Q1", "Q3"), abs=1e-3)
-    assert rows["feed:LPS"][-1].split() == ["Q1", "Q3"]
-    assert float(rows["product:CW"][5]) == pytest.approx(duty("Q2", "Q4", "Q5", "Q9"), abs=1e-3)
-    assert rows["product:CW"][-1].split() == ["Q2", "Q4", "Q5", "Q9"]
+    assert float(rows["feed:LPS"]["plant"]) == pytest.approx(duty("Q1", "Q3"), abs=1e-3)
+    assert rows["feed:LPS"]["streams"].split() == ["Q1", "Q3"]
+    assert float(rows["product:CW"]["plant"]) == pytest.approx(duty("Q2", "Q4", "Q5", "Q9"), abs=1e-3)
+    assert rows["product:CW"]["streams"].split() == ["Q2", "Q4", "Q5", "Q9"]
     product = streams["S10"]["flow"]["value"]
     assert duty("Q2", "Q4", "Q5", "Q9") / product == pytest.approx(0.2322, abs=5e-5)
     assert duty("Q1", "Q3") / product == pytest.approx(0.2244, abs=5e-5)
@@ -509,7 +510,7 @@ def test_every_heat_stream_reaches_the_lci(streams):
     assert "0.224 kWh/kg of LP steam" in _text("process.yaml")
     assert "cooling water 0.232 kWh removed" in _text("DESIGN.md")
     # the brine: E-103's Q6 per source (review of #393), 0.0051 kWh/kg on the 1.8.0 basis
-    assert float(rows["product:BRINE"][5]) == pytest.approx(duty("Q6"), abs=1e-4)
+    assert float(rows["product:BRINE"]["plant"]) == pytest.approx(duty("Q6"), abs=1e-4)
     assert duty("Q6") / product == pytest.approx(0.0014, abs=5e-5)
     assert "0.0014 kWh/kg removed by brine" in _text("process.yaml")
     assert "brine 0.0014 kWh removed (0.0051 until core 1.9.0, D-014)" in _text("DESIGN.md")

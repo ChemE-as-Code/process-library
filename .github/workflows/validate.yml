@@ -19,7 +19,15 @@ concurrency:
 permissions:
   contents: read
 
-# core main c84e4d2 (2026-12-27, core main to #628; its version still reads 1.17.0): Aspen Plus is
+# core v1.18.0 e90a7b8 (the v1.18.0 release, 2027-01-01): every lca/inventory.csv has the column
+# allocation_share (core #572/#631), the simulation fingerprint rounds floats to 12 significant
+# digits (ADR 0125, core #629: every DWSIM run record refreshed with simulate --fill, whose
+# Aspen cross-check records now name the older run), a unit's electricity beside its duty stays
+# in the hand balance (ADR 0124), a column without condenser solves at its stated stage count
+# in DWSIM (core #576; values change only when a plant is rerun with --refresh) and ipcc2021
+# stays AR6 as published (ADR 0126). LCA run manifests, datasets, inventories and scenario
+# records rewritten (on linux/amd64).
+# Earlier: core main c84e4d2 (2026-12-27, core main to #628; its version still reads 1.17.0): Aspen Plus is
 # the primary model where no DWSIM package qualifies (ADR 0122, ADR 0113), rigorous columns for
 # the design and shortcut columns for screening (ADR 0118, ADR 0119, cheme process rigorous-spec),
 # an Aspen model carries its activity-coefficient binary parameters and the plant's kij (ADR 0120),
@@ -133,11 +141,11 @@ jobs:
           enable-cache: true
           cache-dependency-glob: ".github/workflows/validate.yml"
           cache-suffix: validate
-      # core c84e4d2 (1.17.0 and core main to #628), pinned by commit (tests/test_workflows.py), with
+      # core e90a7b8 (the v1.18.0 release), pinned by commit (tests/test_workflows.py), with
       # the props extra: the consistency rules that screen a stream's phase and density
       # (cheme.line-velocity and the line_flow_shares check, ADR 0098/0101) find nothing without
-      # it. Every plant's LCA files check current with it (linux/amd64, 2026-12-13).
-      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+      # it. Every plant's LCA files check current with it (linux/amd64, 2027-01-01).
+      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@e90a7b8e4acead791e5933fa291678eeb2855fab"
       - if: matrix.part == 'all' || matrix.part == 'validate'
         run: cheme fmt --check
       - if: matrix.part == 'all' || matrix.part == 'validate'
@@ -232,8 +240,8 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     env:
-      # core c84e4d2 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+      # core e90a7b8 (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@e90a7b8e4acead791e5933fa291678eeb2855fab"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # full history, as before the split: some tests read the library's own git log
@@ -274,8 +282,8 @@ jobs:
     # 7-8 min in Dec 2026 without the tests
     timeout-minutes: 30
     env:
-      # core c84e4d2 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+      # core e90a7b8 (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@e90a7b8e4acead791e5933fa291678eeb2855fab"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # Full history here only: the catalog records each process folder's last commit
@@ -340,8 +348,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      # core c84e4d2 (the same commit as every job, tests/test_workflows.py)
-      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+      # core e90a7b8 (the same commit as every job, tests/test_workflows.py)
+      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@e90a7b8e4acead791e5933fa291678eeb2855fab"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -379,9 +387,9 @@ jobs:
           enable-cache: true
           cache-dependency-glob: ".github/workflows/validate.yml"
           cache-suffix: balance-scripts
-      # core c84e4d2 with the property extras the balance scripts import (thermo,
+      # core e90a7b8 with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
-      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@c84e4d28e77925ac8c07b9eefcb529dd3cc78031"
+      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@e90a7b8e4acead791e5933fa291678eeb2855fab"
       - name: balance scripts reproduce the flowsheet
         env:
           FULL: ${{ needs.discover.outputs.full }}
