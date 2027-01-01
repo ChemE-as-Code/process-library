@@ -195,7 +195,7 @@ distribution losses up to the voltage level (open national statistics).
 - **Coverage.** The largest chemical-producing countries first, then regions and `GLO`; a
   country without data falls back to its region, and the install report says so
   ([Regionalisation](regionalisation.md), section 4).
-- **Today** (`scripts/open_electricity.py`, generated `lci/open/electricity.yaml`): Ember 2024
+- **Today** (`scripts/open_electricity.py`, generated `lci/open/electricity.yaml`): Ember 2025 (2024 for QA, BW, DZ, VE, LA and BH)
   generation shares for 78 countries, the EU and `GLO`, climate change only; combustion factors
   from the IPCC 2006 guidelines and upstream and non-fossil life-cycle medians from AR5 WGIII
   Annex III as cited single facts; losses from Eurostat (EU) and the US EIA (all others); net
@@ -218,7 +218,7 @@ selected Austrian grid providers for 872 medium, 44 high and 2 low voltage links
 None fell back to the EU. The run omitted the same 81 preliminary mapping gaps
 reported by the default build.
 
-The comparison uses kg CO₂e/kWh throughout. MV is delivered electricity and the last
+The historical 2024 comparison uses kg CO₂e/kWh throughout. MV is delivered electricity and the last
 column removes losses. The percentage compares MV with [Ember Yearly Electricity
 Data](https://ember-energy.org/data/yearly-electricity-data/) (CC BY 4.0, accessed
 2026-12-31), 2024 total generation intensity converted from g/kWh. Both are life-cycle
