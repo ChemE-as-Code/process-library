@@ -23,10 +23,10 @@ The deferred/historical label makes no claim about a title's age.
 
 | Disposition | Ullmann | Kirk-Othmer | Total |
 | --- | ---: | ---: | ---: |
-| linked issue | 8 | 4 | 12 |
+| linked issue | 12 | 4 | 16 |
 | route under an existing issue | 2 | 0 | 2 |
 | operation lead | 1 | 1 | 2 |
-| deferred/historical | 55 | 12 | 67 |
+| deferred/historical | 51 | 12 | 63 |
 | out of scope | 0 | 1 | 1 |
 | **Total** | **66** | **18** | **84** |
 
@@ -39,7 +39,7 @@ The deferred/historical label makes no claim about a title's age.
 | U03 | Ullmann | Analgesics and Antipyretics | linked issue | One active, `paracetamol-1`. See U04–05 for the numbered records. |
 | U04 | Ullmann | Analgesics and Antipyretics, 1. Introduction | deferred/historical | Introductory context for U03 and U05 gives no separate manufacturing target. |
 | U05 | Ullmann | Analgesics and Antipyretics, 2. Nonsteroidal Anti-inflammatory Drugs | linked issue | One active, `ibuprofen-1`. Compare U03–04 and U10. |
-| U06 | Ullmann | Analgesics, Centrally Acting | deferred/historical | The mechanism qualifier alone cannot assign U03’s product. |
+| U06 | Ullmann | Analgesics, Centrally Acting | linked issue | One product, the [celecoxib–tramadol hydrochloride co-crystal](1319-crystal-engineering.md). The process purchases tramadol hydrochloride and excludes its synthesis. |
 | U07 | Ullmann | Anesthetics (N01). | deferred/historical | N01 leaves both anesthetic identity and physical form open. |
 | U08 | Ullmann | Anthelmintics | deferred/historical | No individual anthelmintic compound is selected. |
 | U09 | Ullmann | Anti-Dementia Drugs (N06D) | deferred/historical | N06D identifies a group without a named active. |
@@ -66,7 +66,7 @@ The deferred/historical label makes no claim about a title's age.
 | U30 | Ullmann | Antimycotics | deferred/historical | The narrower subject within U28 still leaves the antifungal unspecified. |
 | U31 | Ullmann | Antineoplastic Agents, 1. Nonhormonal | deferred/historical | Excluding hormonal agents leaves multiple possible actives. See U32–33 and U41. |
 | U32 | Ullmann | Antineoplastic Agents, Hormonally Acting | deferred/historical | The hormonal branch of U33 names no compound. Compare U31. |
-| U33 | Ullmann | Antineoplastic and Immunomodulating Agents (L) | deferred/historical | Generic IgG1 in `monoclonal-antibody-1` identifies no specific L product. See U31–32 and U41. |
+| U33 | Ullmann | Antineoplastic and Immunomodulating Agents (L) | linked issue | One product, [interferon alfa](1613-recombinant-protein-microbial.md) (ATC L03). Generic IgG1 in `monoclonal-antibody-1` identifies no specific L product. See U31–32 and U41. |
 | U34 | Ullmann | Antiparasitics (PC) | deferred/historical | The group gives no individual substance for comparison with U08. |
 | U35 | Ullmann | Antipsychotics | deferred/historical | No named molecule distinguishes the general heading from U36. |
 | U36 | Ullmann | Antipsychotics (Neuroleptics, N05A) | deferred/historical | The synonym and code add no product identity to U35. |
@@ -82,11 +82,11 @@ The deferred/historical label makes no claim about a title's age.
 | U46 | Ullmann | Contraception | deferred/historical | No choice of active, device or finished preparation. |
 | U47 | Ullmann | Dermatologicals (D), 3. Antipsoriatics (D05), Antibiotics and Chemotherapeutics (D06), and Corticosteroids (D07) for Dermatological Use | deferred/historical | The three groups identify no skin preparation. U16 alone cannot establish one. |
 | U48 | Ullmann | Diuretics | deferred/historical | No individual diuretic for a product-level link to U43. |
-| U49 | Ullmann | Drugs for Constipation (A06) | deferred/historical | A06 does not specify a substance or mixture. Compare U53. |
+| U49 | Ullmann | Drugs for Constipation (A06) | linked issue | One product, [lactulose concentrate](1602-lactulose.md) (ATC A06), shared with U53. |
 | U50 | Ullmann | Drugs for Functional Gastrointestinal Disorders (A03) | deferred/historical | No named ingredient to test for overlap with U66. |
 | U51 | Ullmann | Drugs for the Musculo-Skeletal System (M). | linked issue | One product, `ibuprofen-1`, shared with U05. See also U10 and U65. |
 | U52 | Ullmann | Hypnotics and Sedatives (N05C) | deferred/historical | Neither branch names a compound. Compare U63. |
-| U53 | Ullmann | Laxatives | deferred/historical | No selected material to distinguish this lead from U49. |
+| U53 | Ullmann | Laxatives | linked issue | One product, [lactulose concentrate](1602-lactulose.md) (ATC A06), shared with U49. |
 | U54 | Ullmann | Ophthalmological Preparations | deferred/historical | No finished eye product or physical form is specified. See U64. |
 | U55 | Ullmann | Oral Antidiabetic Drugs | deferred/historical | Oral administration narrows U22 without identifying an ingredient. |
 | U56 | Ullmann | Parasympathomimetics, Anti-Addiction Drugs, Anti-Vertigo Drugs, and Other Nervous System Drugs (N07) | deferred/historical | The N07 grouping leaves several unrelated product choices. |
@@ -109,7 +109,7 @@ The deferred/historical label makes no claim about a title's age.
 | K02 | Kirk-Othmer | Antiobesity Drugs | deferred/historical | Spelling differs from U11 but supplies no product distinction. |
 | K03 | Kirk-Othmer | Antiviral Agents | deferred/historical | No antiviral compound or production route is specified. See U29. |
 | K04 | Kirk-Othmer | Blood Coagulation and Anticoagulant Drugs | deferred/historical | No coagulation product is named. Chirality in K17 cannot establish this match. |
-| K05 | Kirk-Othmer | Cardiovascular Agents | linked issue | One product, [nifedipine](882-calcium-antagonist.md), already indexed at U43–44. |
+| K05 | Kirk-Othmer | Cardiovascular Agents | linked issue | One product, [nifedipine](882-calcium-antagonist.md), already indexed at U43–44. See also the [metoprolol succinate API brief](767-metoprolol.md) for the active in K06. |
 | K06 | Kirk-Othmer | Drug Delivery Systems | linked issue | One finished product, [metoprolol succinate extended-release tablets](1328-drug-delivery-systems.md). Compare U57 and K18. |
 | K07 | Kirk-Othmer | Enzyme Inhibitors | deferred/historical | No molecule selected across the target groups in U61 and K15. |
 | K08 | Kirk-Othmer | Macrolide Antibiotics | deferred/historical | The U16 penicillin example does not identify a macrolide. |
