@@ -1,0 +1,47 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Propylene oxide and tert-butanol by the tert-butyl hydroperoxide (PO/TBA) route, library issues
+# ChemE-as-Code/process-library#1887 and #1520. Values marked ASSUMED are engineering choices of
+# this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Propylene oxide product; the tert-butanol follows from the chemistry
+  product: {value: 250000, unit: t/a, provenance: assumed}          # ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Isobutane
+    composition: "taken as pure isobutane, ASSUMED; n-butane would need a purge (L-1)"
+    origin: "butane-isomerisation-1 of this library (D-010)"
+    conditions: {pressure: {value: 650, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+  - name: Oxygen
+    composition: "99.7 mol% oxygen, the rest taken as argon"
+    origin: "asu-1 of this library (D-003)"
+    conditions: {pressure: {value: 3100, unit: "kPa{a}", provenance: given, source: "processes/asu-1 process/flowsheet.yaml, GOX product"}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+  - name: Propylene
+    composition: "polymer grade, taken as pure propylene, ASSUMED; a chemical grade would need a propane purge (L-1)"
+    origin: "propylene-pdh-1 of this library (D-010)"
+    conditions: {pressure: {value: 2500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+products:
+  - name: Propylene oxide
+    purity: "at least 99.95 wt%, ASSUMED target (D-007)"
+    delivery: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}, battery_limit: "liquid under nitrogen to storage"}
+  - name: tert-Butanol
+    purity: "at least 99 wt%, dry, with the unconverted hydroperoxide (below 1 wt%), ASSUMED target (D-008)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "warm liquid to storage"}
+  - name: Light oxygenates
+    use: "acetone and methanol cut, fuel on site, no credit (D-010, L-5)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-011)}
+  - {name: Chilled water, supply_temperature: {value: 279.15, unit: K, provenance: assumed}, use: "two vent condensers and the propylene oxide product chiller", note: ASSUMED (D-011)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.0, unit: K, provenance: assumed}, note: ASSUMED (D-011)}
+  - {name: Steam raised on site, pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 384.5, unit: K, provenance: assumed}, use: "reboilers of C-302, C-301 and part of C-401", note: "from the heat of the oxidation, ASSUMED level (D-009)"}
+  - {name: Electric power, use: "isobutane and propylene compressors, pumps", note: "ASSUMED electric drives (D-011)"}
+site:
+  location: ASSUMED generic site with isobutane, oxygen and propylene supply, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Conversions and selectivities are single patent examples, specified and not kinetic (D-003, D-005, L-2)."
+  - "Every separation is a specified recovery; the propylene oxide purification train is one step (D-007, L-1)."
+  - "Raoult's law and ideal gases, Peng-Robinson for the oxygen and propylene vent; columns at 1.3 times the Underwood minimum reflux with a floor (D-011, L-3)."

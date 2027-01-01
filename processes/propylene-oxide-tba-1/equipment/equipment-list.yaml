@@ -1,0 +1,107 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps with
+# the duties of scripts/balance.py. No sizes, design pressures, design temperatures or materials
+# are set. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: "Isobutane feed pump"
+    note: "168 t/h of fresh and recycled isobutane from 580 to 3200 kPa(a), 0.35 MW, part of P1 (D-011)."
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: "Isobutane oxidation reactor, liquid-full, oxygen sparged, external circulation"
+    note: "410 K, 3000 kPa(a); 37 % of the isobutane converted. The liquid holds about 20 mol% hydroperoxide: see the hazards in DESIGN.md D-013. Volume not sized (D-003)."
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: "Steam boiler in the circulation of R-101"
+    note: "34.6 MW (Q1, Q2 and Q11) at 384.5 K, 150 kPa(a); the circulation leaves at 398 K (D-009)."
+  - id: eq_p102
+    TagName: P-102
+    type: Pump
+    EquipmentDescription: "Circulation pump of R-101"
+    note: "About 3940 t/h, 20 times the net oxidate (US 5,149,885 A example), over 300 kPa ASSUMED; 0.92 MW, part of P1 (D-003)."
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: "Vent separator with chilled vent condenser"
+    note: "Vent at 283 K and 2900 kPa(a), 0.19 MW (Q3) to chilled water (D-003)."
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: "High-pressure debutaniser"
+    note: "600 kPa(a) top, 318.4 K; 620 kPa(a) and 393.2 K at the bottom; reflux ratio 0.31 (Underwood estimate 0.24 at the minimum); reboiler 0.91 MW (Q4). Its condenser is E-101 (D-004)."
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: "Low-pressure debutaniser"
+    note: "150 kPa(a) top, 291.3 K; 170 kPa(a) and 380.1 K at the bottom; reflux ratio 1.53 (Underwood estimate 1.18 at the minimum); reboiler 0.51 MW (Q5). Its reflux is condensate of E-101, let down (D-004)."
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: "Isobutane recycle compressor"
+    note: "150 to 600 kPa(a), 0.70 MW (P2), with the reflux loop of C-102 (D-004)."
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: "Isobutane condenser"
+    note: "313 K, 580 kPa(a), 14.2 MW (Q6) to cooling water (D-004)."
+  - id: eq_p201
+    TagName: P-201
+    type: Pump
+    EquipmentDescription: "Epoxidation feed pumps (hydroperoxide solution, fresh and recycled propylene)"
+    note: "To 3600 kPa(a), 0.26 MW (P3)."
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: "Epoxidation reactors with soluble molybdenum (two zones in one step)"
+    note: "393 K, 3500 kPa(a), 2.56 mol propylene per mol hydroperoxide; cooling 24.6 MW (Q7) (D-005)."
+  - id: eq_c201
+    TagName: C-201
+    type: Column
+    EquipmentDescription: "Propylene column"
+    note: "400 kPa(a) top, 263.1 K; 420 kPa(a) and 378.1 K at the bottom; reflux ratio 0.70 (Underwood estimate 0.54 at the minimum); reboiler 1.5 MW (Q8). Its reflux is condensate of E-201, let down (D-006)."
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: "Propylene recycle compressor"
+    note: "400 to 1800 kPa(a), 2.9 MW (P4), with the reflux loop of C-201 (D-006)."
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: "Propylene condenser with vent drum"
+    note: "313 K, 1700 kPa(a), 7.3 MW (Q9) to cooling water. The drum vapour goes to E-202 (D-006)."
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: "Vent condenser on the drum of E-201 (reflux condenser)"
+    note: "Drum vapour from 313 to 300 K at 1700 kPa(a), 1.3 MW (Q10) to chilled water; the condensate runs back. The vent holds 23.6 mol% oxygen in propylene (D-006, D-013)."
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: "Crude propylene oxide column"
+    note: "150 kPa(a) top, 318.7 K; 180 kPa(a) and 368.3 K at the bottom; reflux ratio 1.79 (Underwood estimate 1.38 at the minimum); reboiler 9.3 MW (Q2), condenser 11.5 MW (Q12). P5 (0.10 MW) counts all reflux and transfer pumps (D-007)."
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: "Propylene oxide purification (stands for a distillation and an octane extractive distillation)"
+    note: "150 kPa(a) top, 318.7 K; reflux ratio 5.0, ASSUMED for the lumped train (D-007); reboilers 24.2 MW (Q1), condensers and coolers 24.3 MW (Q13)."
+  - id: eq_e302
+    TagName: E-302
+    type: HeatExchanger
+    EquipmentDescription: "Propylene oxide product chiller"
+    note: "Product from 313 to 298 K, 0.29 MW (Q14) to chilled water (D-007)."
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: "Light oxygenates column"
+    note: "150 kPa(a) top, 345.2 K; 180 kPa(a) and 371.1 K at the bottom; reflux ratio 11.1 (Underwood estimate 8.6 at the minimum); reboilers 14.1 MW (Q11 and Q15), condenser 14.0 MW (Q16) (D-008)."
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: "tert-Butanol evaporator with condenser"
+    note: "366.3 K, 150 kPa(a); evaporator 9.9 MW (Q17), condenser and cooler 14.1 MW (Q18); 1.1 t/h of residue with the catalyst (D-008)."
