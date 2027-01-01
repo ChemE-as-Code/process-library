@@ -12,7 +12,7 @@ reference:
     - path: pkg/idaes_examples/common/hda/hda_reaction.py
       use: reaction basis (single vapour-phase reaction, stoichiometric reactor)
     - path: pkg/idaes_examples/common/hda/hda_ideal_VLE.py
-      use: property basis (ideal VLE, four components); not read for numbers here
+      use: property basis (ideal VLE, four components); imported, not copied, by reference_run.py
   docs: https://idaes.github.io/examples-pse/latest/Tutorials/Basics/HDA_flowsheet_solution_doc.html
   licence:
     name: IDAES PSE Framework licence (3-clause BSD style), LICENSE.md at the pinned commit
@@ -29,6 +29,21 @@ case:
   # all four components in vapour-liquid equilibrium: hda_ideal_VLE.py at b9606ee, phase_comp
   # (Liq and Vap for every component) and the component list (hydrogen and methane with Vap and Liq)
   property_basis: ideal VLE (Raoult's law, ideal gas); all four components, hydrogen and methane included, in vapour-liquid equilibrium
+  # Read in the module on 2027-01-01; this qualifies property_basis above for the two light gases.
+  light_gas_equilibrium:
+    liquid_mole_fraction: 1.0e-6   # hydrogen and methane each, in every state block with phase equilibrium
+    note: >-
+      Hydrogen and methane do not follow Raoult's law in the module: their equilibrium equation sets
+      the liquid mole fraction to this constant, whatever the temperature, pressure and vapour
+      composition. They are formally in both phases, but practically absent from the liquid.
+    locator: hda_ideal_VLE.py at b9606ee, _fug_liq_comp (line 1047) and _fug_vap_comp (line 1106)
+  heat_of_reaction:
+    value: -1.08e5
+    unit: J/mol
+    basis: >-
+      added to enthalpies that count from liquid benzene and toluene and gaseous hydrogen and methane
+      at 298.15 K
+    locator: hda_reaction.py at b9606ee, dh_rxn_dict (line 92); hda_ideal_VLE.py, _enth_mol_comp_vap (line 1134)
   reaction: {equation: "toluene + hydrogen -> benzene + methane", phase: vapour, model: stoichiometric (specified conversion)}
   units:
     M101: {kind: mixer, inlets: [toluene feed, hydrogen feed, vapour recycle]}

@@ -278,7 +278,7 @@ def build(library: Path) -> str:
                     ),
                 }
             )
-            activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, shares, gross)))
+            activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, shares, gross, activity["emissions"])))
     activities += technology_activities(factors, categories)
     body = yaml.dump(
         {"schema": "cheme-as-code/lci-open-background/v1", "activities": activities},
@@ -345,7 +345,7 @@ def technology_activities(factors: dict, categories: dict) -> list[dict]:
                 "No transmission loss, no storage or backup, no infrastructure beyond what the life cycle median counts."
             ),
         }
-        activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, {spec["technology"]: 1.0})))
+        activities.append(open_categories.apply(activity, categories, open_categories.electricity_plan(categories, technologies, {spec["technology"]: 1.0}, emissions=activity["emissions"])))
     return activities
 
 

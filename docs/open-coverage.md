@@ -1302,7 +1302,7 @@ The first categories beyond climate change. [`scripts/open_categories.py`](https
 writes them from the factors and rules of
 [`category-factors.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/sources/category-factors.yaml),
 for the hand-written files and inside the other generators. An activity carries only what it takes or emits itself; the rest
-comes through its inputs. The notes of each of the 979 activities end with a statement per category: `carried here`,
+comes through its inputs. The notes of each activity end with a statement per category: `carried here`,
 `through the inputs` or `not modelled`, with the reason. `tests/test_open_categories.py` fails when a statement and the flows disagree.
 
 | category | what is carried | sources | method |
@@ -1340,7 +1340,7 @@ biomass, in MJ there, counts 1. The build fails when the two do not agree.
   incineration, tyre, brake and road wear, aircraft (the guidebook has no factor per kg of fuel in flight), and the supply chains given
   as one CO2e figure. Particles above 2.5 um are carried but not characterised: the PM10 factor of TRACI includes the part below 2.5 um.
 - The metals after Nuss and Eckelman, the waste factors of EPA and DESNZ and the input-output estimates carry none of the three:
-  their sources, as used here, give greenhouse gases only.
+  their sources, as used here, give greenhouse gases only. The metals carry their mineral since #1818, below.
 
 **Read the results as screening values.** The guidebook's Tier 1 SO2 of coal is without desulfurisation (1 % sulfur), and all
 bioenergy of a grid counts as solid biomass with its high PM2.5 default, so grids with coal or bioenergy come out high. The
@@ -1371,6 +1371,81 @@ Results of the open build for the default site (DE), per unit, over the whole ch
 | wheat FR, 1 kg | 1.62 | 0 | 0.083 | 0.00017 | 0.00003 | 0.24 |
 
 The climate results did not change: all 3,398 rows of the open variant's results table are the same before and after.
+
+### Acidification, ozone, nutrients and minerals for every open activity (2027-01-01, #1818)
+
+The categories after those of #1813, written by the same script from the same factor file, with the same rule: the notes of
+each of the 985 activities say for every category `carried here`, `through the inputs` or `not modelled`, and a test
+compares the statement with the flows.
+
+| category | what is carried | sources | method and version |
+|---|---|---|---|
+| acidification | SO2, NOx and NH3 to air, the flows of #1813 | EMEP/EEA guidebook 2023 | TRACI 2.2 (US EPA, public domain), SO2 equivalents: [`traci-2.2-acidification.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-acidification.yaml) |
+| photochemical ozone formation | NOx; new: NMVOC and CO (CO of biomass apart) of combustion, engines, coal mining, coke, glass wool, sinter, pellets and arc furnaces; the methane already there | EMEP/EEA guidebook 2023 | TRACI 2.2, O3 equivalents: [`traci-2.2-ozone-formation.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-formation.yaml) |
+| ozone depletion | **no flow**: no open activity counts a loss of an ozone-depleting substance | - | TRACI 2.2, CFC-11 equivalents: [`traci-2.2-ozone-depletion.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-depletion.yaml); it acts on the methyl bromide of the process datasets and on what a study adds |
+| freshwater eutrophication (phosphorus to water) | phosphate from the fields of the crops; the wastewater plant of the library has its own effluent | 5 % of the phosphorus applied, Recommendation (EU) 2021/2279 | **inventory only**, accepted |
+| marine eutrophication (nitrogen to water) | nitrate from the fields of the crops; the wastewater plant has its own effluent | 30 % of the nitrogen leached, the share the crops already use for N2O (IPCC) | **inventory only**, accepted |
+| mineral resources | the metal or mineral in the product of 16 mines and ore compounds, and 40 primary metals | composition of the product, grades ASSUMED where the row says so | **inventory only**, accepted |
+| fossil resources | the fuels of #1813 | as there | cumulative energy demand 1.0.0, group `fossil` |
+| ionising radiation | nothing | - | not modelled |
+
+**Eutrophication and minerals are inventory only.** The maintainer accepted this coverage for #1818, for freshwater eutrophication, marine
+eutrophication and mineral resources: the activities carry the flows, and no method characterises them. The method schema
+(`schemas/lci-method.schema.json`) stays as it is. It fixes two constants for the flow of every factor, `context: emission/air` and
+`unit: kg`, so it refuses a factor on a flow to water or on a resource in the ground. ADR 0074 met the same limit for energy.
+
+- **OPEN** ([#1791](https://github.com/ChemE-as-Code/process-library/issues/1791)): characterisation methods for the three categories. They need
+  a schema whose `emission/air` constant also admits `emission/water/fresh water body` and `resource/ground`, and whose `kg` constant is
+  reviewed for the method chosen (the flows here are in kg). That change needs its own ADR. The factors are to be sourced too: the
+  site-generic spreadsheet of TRACI 2.2 has none for these categories. The EPA's spatial eutrophication factors (Henderson et al. 2021,
+  [doi:10.1007/s11367-021-01956-4](https://doi.org/10.1007/s11367-021-01956-4)) could not be reached: the data.gov entry its page links returned "not found" on
+  2027-01-01. A method for mineral resources whose terms allow publication is still to be chosen. The inventory can stay as it is.
+
+**Not covered.**
+
+- Acidification and ozone formation: the processes without a guidebook rule (see #1813 above: kilns' raw materials, ferro-alloys,
+  smelters, chemicals), solvent and storage losses, and supply chains given as one CO2e figure.
+- Ozone depletion: losses of refrigerants, solvents and feedstock halocarbons. We have no sourced loss rate for the open activities, so none is
+  invented. **A score of zero means not modelled, not none.** TRACI gives N2O no factor either, although it depletes ozone.
+- Freshwater eutrophication: wastewater of industrial sites and mines, and soil erosion.
+- Marine eutrophication: the same wastewater, and the NOx and NH3 deposited from the air, which the notes name under acidification only. All
+  nitrogen leached is counted as nitrate that reaches surface water (ASSUMED, an upper value).
+- Minerals: what is lost in mining and refining (the copper concentrate alone includes it), co-products and gangue, rock,
+  sand and clay. Primary metals count 1 kg per kg, ASSUMED all from ore.
+- Ionising radiation: the flow list of the library holds no radionuclide, and its main source, the nuclear fuel chain, is one
+  CO2e figure here.
+- The TRACI factors are US averages without a place. They are screening values elsewhere and do not compare with EF 3.1.
+
+Factors checked against the spreadsheet of the EPA (each is a test):
+
+| method | factors |
+|---|---|
+| acidification, kg SO2-eq per kg | SO2 1; NOx 0.7; NH3 1.88 |
+| ozone formation, kg O3-eq per kg | NOx 24.7936; NMVOC (unspecified) 3.59536; CO 0.0556223 |
+| ozone depletion, kg CFC-11-eq per kg | methyl bromide 0.51; CFC-11 1 |
+
+By hand, 1 kWh of `electricity-coal` burns 9.231 MJ at 820 g SO2 and 209 g NOx per GJ: (820 + 0.7 x 209) x 0.009231 / 1000 =
+0.00892 kg SO2-eq, as the activity gives.
+
+Results of the open build for the default site (DE), per unit, over the whole chain:
+
+| product | acidification, g SO2-eq | ozone formation, g O3-eq |
+|---|---:|---:|
+| electricity DE, 1 kWh | 2.5 | 18 |
+| electricity FR, 1 kWh | 0.17 | 1.9 |
+| electricity CN, 1 kWh | 5.5 | 30 |
+| average lorry, 1 t km | 0.59 | 21 |
+| cement CEM I, 1 kg | 1.3 | 25 |
+| pig iron, 1 kg | 0.46 | 8.4 |
+| container glass, 1 kg | 1.3 | 17 |
+| wheat FR, 1 kg | 5.7 | 13 |
+
+Of the inventory-only flows, 1 kg of wheat FR releases 0.047 kg nitrate and 0.00018 kg phosphate to water, 1 kg of pig iron takes
+1.01 kg iron from the ground, and 1 kg of copper concentrate 1.11 kg copper, the
+copper lost to the tailings included.
+
+The climate results did not change: all 3,416 values of the open variant's results table are the same before and after. Its `main
+sources` and `flags` columns differ in some rows, because they also read the sources and ASSUMED marks of the new flows.
 
 ### Construction materials for power plants and transmission pipelines (#1824)
 

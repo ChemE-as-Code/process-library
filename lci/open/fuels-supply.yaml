@@ -51,7 +51,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Motor gasoline (petrol) supply chain per kg, well-to-tank: DESNZ 2026, 815.93523 kg CO2e per tonne,
       carried as fossil CO2. The combustion is the user's.
@@ -82,7 +89,15 @@ activities:
         Impact categories beyond climate change. Energy resources through the inputs only, as far as each
         carries it. Water through the inputs only, as far as each carries it; own process and cooling water
         not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
-        own process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide (rules in
+        lci/open/sources/category-factors.yaml).
     source: >-
       Bitumen (asphalt binder) per kg at the refinery gate: the supply chain of residual fuel oil, ASSUMED
       the same per kg.
@@ -108,13 +123,16 @@ activities:
       # >>> scripts/open_categories.py
       - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
         amount: 5.0e-06
-        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
       - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
         amount: 3.7e-05
-        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
       - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
         amount: 4.7e-05
-        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
+      - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+        amount: 0.0008
+        source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
       # <<< scripts/open_categories.py
     # >>> scripts/open_categories.py
     resources:
@@ -151,8 +169,15 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the rest through the inputs. Water through the inputs only, as far as each carries it; own
         process and cooling water not modelled. Particulate matter and precursors carried here, process
-        emissions; the rest through the inputs, any other process dust or gas not modelled (rules in
-        lci/open/sources/category-factors.yaml).
+        emissions; the rest through the inputs, any other process dust or gas not modelled. Acidification
+        through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone
+        formation carried here, NMVOC and methane; the rest through the inputs. Freshwater eutrophication
+        through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine
+        eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled.
+        Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not
+        modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Lignite (brown coal) per kg at the mine: the methane released by surface mining and the mine's
       electricity. The combustion is the user's.
@@ -187,7 +212,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Fuelwood (logs) per kg, supply chain: DESNZ 2026, 52.14 kg CO2e per tonne, carried as fossil CO2.
 
@@ -219,7 +251,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Wood pellets per kg, supply chain: DESNZ 2026, 177 kg CO2e per tonne, carried as fossil CO2.
 
@@ -254,7 +293,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Raw biogas per kg from anaerobic digestion, supply chain: DESNZ 2026, 102.85714 kg CO2e per tonne,
       carried as fossil CO2. Its combustion's CH4 and N2O are the user's; its CO2 is biogenic.
@@ -288,7 +334,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Biomethane per kg, upgraded and compressed, supply chain: DESNZ 2026, 0.77405 kg CO2e per kg, carried
       as fossil CO2.
@@ -322,7 +375,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the net calorific value
         delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
         source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the
-        source gives greenhouse gases only (rules in lci/open/sources/category-factors.yaml).
+        source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives
+        greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives
+        greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives
+        greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
+        gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
+        Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
+        (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Renewable aviation turbine fuel per kg, supply chain: DESNZ 2026, 0.67052 kg CO2e per kg, carried as
       fossil CO2. Its combustion CO2 is biogenic; CH4 and N2O of combustion are the user's.
