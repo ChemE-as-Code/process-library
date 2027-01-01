@@ -5,8 +5,9 @@
 """Draft the archive metadata of an Atlas LCI release: ``.zenodo.json`` and ``CITATION.cff`` with
 the release's version and date, and the release notes (``RELEASE_NOTES.md``: the variants, where
 each is in the draft, the user guide and the checksums, ADR 0067), written into the release folder
-for the owner to check. All describe the same work, the LCI database (the title of
-``.zenodo.json``), not the whole library.
+for the owner to check. With ``--compare`` also the comparison of two open builds: ``GWP100.csv``,
+``dataset-changes.json`` and a ``README.md`` naming both commits by SHA. The drafts describe the
+same work, the LCI database (the title of ``.zenodo.json``), not the whole library.
 
 Nothing is uploaded, tagged or published: the release decision is the owner's
 (docs/governance.md, "Releases and DOIs"). The repository's own files are not changed; the DOI
@@ -112,8 +113,61 @@ def gwp_results(folder: Path) -> dict:
     return results
 
 
+SHA = re.compile(r"[0-9a-f]{40}")
+
+
+def comparison_readme(log: dict, rows: list[dict]) -> str:
+    """The README of a comparison, from ``dataset-changes.json`` (``log``) and the rows of
+    ``GWP100.csv`` only, so its text cannot differ from them. It names the base and the candidate
+    commit by full SHA; a build without one is refused, and one from a tree with uncommitted
+    changes is marked, since its SHA does not identify it."""
+    table = []
+    for label, side in (("base", log["from"]), ("candidate", log["to"])):
+        commit = side["library_commit"]
+        if not SHA.fullmatch(commit or ""):
+            raise ValueError(f"The {label} build records no full commit SHA ({commit!r}): build it from a git checkout")
+        # None: the build did not record it
+        tree = {False: "clean", True: "**uncommitted changes: the SHA does not reproduce this build**"}.get(side.get("dirty"), "not recorded")
+        table.append(f"| {label} | `{commit}` | {side['version']} | {tree} | `{side['results_sha256']}` |")
+    threshold = log["review_above_percent"]
+    products = [row for row in rows if not row["code"].startswith("open:") and ":product:" in row["code"]]
+    moved = sum(row["status"] == "review" for row in products)
+    flagged = [row for row in rows if row["status"] == "review"]
+    electricity = [row for row in flagged if row["code"].startswith("open:electricity-")]
+    other = [row for row in flagged if row not in electricity]
+    count = {status: sum(row["status"] == status for row in rows) for status in ("added", "removed", "incomparable")}
+    datasets = [d["status"] for d in log["datasets"]]
+    lines = [
+        "# GWP100 comparison of two open builds",
+        "",
+        "Written by `scripts/release_metadata.py --compare`; every figure is from the two files beside it.",
+        "See [the review procedure](https://docs.cheme-as-code.org/process-library/lci/#annual-open-data-review).",
+        "",
+        "| build | library commit | version | working tree | SHA-256 of the results table |",
+        "|---|---|---|---|---|",
+        *table,
+        "",
+        f"- [Dataset log](dataset-changes.json): {len(datasets)} foreground datasets ("
+        + ", ".join(f"{datasets.count(s)} {s}" for s in sorted(set(datasets)))
+        + f"); exchanges differ in {len(log['activities'].get('changed', []))} activities.",
+        f"- [GWP100 comparison](GWP100.csv): {len(rows)} activities, {len(products)} of them foreground products; "
+        + ", ".join(f"{n} {status}" for status, n in count.items()) + ".",
+        f"- Foreground products flagged for review (moved by more than {threshold}% or from zero): {moved}.",
+        f"- All activities flagged for review: {len(flagged)}, of which {len(electricity)} open electricity activities "
+        f"in {len({row['location'] for row in electricity})} locations and {len(other)} others"
+        + (", listed here." if other else "."),
+    ]
+    if other:
+        lines += ["", "| activity | location | unit | old | new | change |", "|---|---|---|---|---|---|"]
+        for row in other:
+            change = f"{float(row['percent']):+.1f}%" if row["percent"] else "from zero"
+            lines.append(f"| `{row['code']}` | {row['location']} | {row['unit']} | {row['old']} | {row['new']} | {change} |")
+    return "\n".join(lines) + "\n"
+
+
 def release_diff(previous: Path, current: Path, archive: Path) -> None:
-    """Compare every activity, including all foreground products and regional backgrounds."""
+    """Compare every activity, including all foreground products and regional backgrounds, and
+    write ``GWP100.csv``, ``dataset-changes.json`` and the ``README.md`` naming both commits."""
     changes = json.loads((current / "changes.json").read_text(encoding="utf-8"))
     old, new = gwp_results(previous), gwp_results(current)
     if changes["from"].get("system_model") != changes["to"].get("system_model"):
@@ -122,6 +176,7 @@ def release_diff(previous: Path, current: Path, archive: Path) -> None:
         package = json.loads((folder / "datapackage.json").read_text(encoding="utf-8"))
         if package["name"] != changes[side]["database"] or package["library"]["commit"] != changes[side]["library_commit"]:
             raise ValueError(f"{folder} does not match changes.json")
+        changes[side]["dirty"] = package["library"].get("dirty")
         # Development snapshots may share a version and HEAD.
         results, = folder.glob("*-open-lcia-results.csv")
         changes[side]["results_sha256"] = hashlib.sha256(results.read_bytes()).hexdigest()
@@ -144,14 +199,17 @@ def release_diff(previous: Path, current: Path, archive: Path) -> None:
             status = "review" if review else ""
         rows.append([code, (b or a)["reference product"], (b or a)["location"], (b or a)["value unit"],
                      a.get("reference year"), b.get("reference year"), a.get("value"), b.get("value"), percent, status])
-    with (archive / "GWP100.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["code", "product", "location", "unit", "old_year", "new_year", "old", "new", "percent", "status"])
-        writer.writerows(rows)
     log = {key: changes[key] for key in ("from", "to", "datasets")}
     log["activities"] = {key: sorted(values) for key, values in changes["activities"].items()}
     log["review_above_percent"] = REVIEW_PERCENT
     log["review"] = [row[0] for row in rows if row[-1] == "review"]
+    header = ["code", "product", "location", "unit", "old_year", "new_year", "old", "new", "percent", "status"]
+    readme = comparison_readme(log, [dict(zip(header, row)) for row in rows])  # refuses before anything is written
+    with (archive / "GWP100.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(header)
+        writer.writerows(rows)
+    (archive / "README.md").write_text(readme, encoding="utf-8")
     (archive / "dataset-changes.json").write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
 
 

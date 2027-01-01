@@ -22,19 +22,31 @@ def test_source_outputs():
         refetch_eia.production(lines, 2026, ["ABC"])
 
 
-def test_release_comparison(tmp_path):
+ROOT = Path(__file__).resolve().parents[1]
+BASE, CANDIDATE = "a" * 40, "b" * 40
+
+
+def snapshots(tmp_path, base=BASE, candidate=CANDIDATE, dirty=False):
+    """Two small open builds, the second with the change report of the first."""
     old, new = tmp_path / "old", tmp_path / "new"
     changes = {"datasets": [{"dataset": "example", "status": "changed"}], "activities": {"changed": {"x": {}}}}
     for folder, side, values in [(old, "from", dict(x=10, y=0, z=-10, gone=1)),
                                  (new, "to", dict(x=10.5, y=2, z=-11, added=1))]:
         folder.mkdir()
-        changes[side] = {"database": side, "library_commit": side}
-        (folder / "datapackage.json").write_text(json.dumps({"name": side, "library": {"commit": side}}))
+        commit = {"from": base, "to": candidate}[side]
+        changes[side] = {"database": side, "library_commit": commit, "version": "0.0.0-dev"}
+        package = {"name": side, "library": {"commit": commit, "dirty": dirty and side == "to"}}
+        (folder / "datapackage.json").write_text(json.dumps(package))
         with (folder / "fixture-open-lcia-results.csv").open("w") as stream:
             stream.write("code,indicator,value,value unit,reference product,location\n")
             for code, value in values.items():
                 stream.write(f"{code},IPCC AR6 GWP100,{value},kg/kg,test,GLO\n")
     (new / "changes.json").write_text(json.dumps(changes))
+    return old, new, changes
+
+
+def test_release_comparison(tmp_path):
+    old, new, changes = snapshots(tmp_path)
     release_metadata.release_diff(old, new, tmp_path)
     log = json.loads((tmp_path / "dataset-changes.json").read_text())
     assert log["datasets"] == changes["datasets"]
@@ -43,6 +55,42 @@ def test_release_comparison(tmp_path):
         rows = {r["code"]: r for r in csv.DictReader(stream)}
     assert rows["added"]["status"] == "added" and rows["gone"]["status"] == "removed"
     assert rows["z"]["percent"] == "-10" and rows["y"]["percent"] == ""
+
+
+def test_report_readme_names_both_commits(tmp_path):
+    old, new, _ = snapshots(tmp_path)
+    release_metadata.release_diff(old, new, tmp_path)
+    text = (tmp_path / "README.md").read_text()
+    assert f"| base | `{BASE}` |" in text and f"| candidate | `{CANDIDATE}` |" in text
+    assert "uncommitted" not in text
+    assert "| `y` | GLO | kg/kg | 0 | 2 | from zero |" in text and "| -10 | -11 | -10.0% |" in text
+
+
+def test_report_marks_uncommitted_changes(tmp_path):
+    old, new, _ = snapshots(tmp_path, candidate=BASE, dirty=True)
+    release_metadata.release_diff(old, new, tmp_path)
+    base, candidate = [line for line in (tmp_path / "README.md").read_text().splitlines() if f"`{BASE}`" in line]
+    assert "| clean |" in base and "uncommitted changes" in candidate
+
+
+@pytest.mark.parametrize("sides", [{"base": None}, {"candidate": None}, {"candidate": "main"}, {"base": "a" * 7}])
+def test_report_without_a_commit_is_refused(tmp_path, sides):
+    old, new, _ = snapshots(tmp_path, **sides)
+    with pytest.raises(ValueError, match="records no full commit SHA"):
+        release_metadata.release_diff(old, new, tmp_path)
+    assert not any((tmp_path / name).exists() for name in ("README.md", "GWP100.csv", "dataset-changes.json"))
+
+
+@pytest.mark.parametrize("report", sorted(p.parent for p in (ROOT / "reports").glob("annual-*/GWP100.csv")), ids=lambda p: p.name)
+def test_committed_report_is_the_generated_one(report):
+    """The committed README is the generator's text for the committed files, then review notes."""
+    log = json.loads((report / "dataset-changes.json").read_text())
+    with (report / "GWP100.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    text = (report / "README.md").read_text(encoding="utf-8")
+    assert text.startswith(release_metadata.comparison_readme(log, rows))
+    assert log["from"]["library_commit"] in text and log["to"]["library_commit"] in text
+    assert log["review"] == [row["code"] for row in rows if row["status"] == "review"]
 
 
 def test_other_source_reviews():
