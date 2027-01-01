@@ -42,6 +42,7 @@ use only process names/types as suggestions, not the authors' datasets, expert d
 graphs, code, logs or simulation files.
 The [crosswalk of its 30 process names](discovery/115-text-to-flowsheet-crosswalk.md) compares them with
 the library and lists the candidates.
+The [LAPSE model crosswalk](discovery/314-lapse-models-crosswalk.md) maps simulation records to existing routes and identifies publications to check for design and inventory facts.
 [CRYSTAL prioritization #116](https://github.com/ChemE-as-Code/process-library/issues/116)
 uses its 52 hub chemicals (section 5 / Figure 4 / Table S9), distinct from 50 hotspots.
 The [CRYSTAL hub crosswalk](crystal-hub-crosswalk.md) maps the hubs to the registry, the coverage
