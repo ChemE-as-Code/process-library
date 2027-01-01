@@ -1,0 +1,57 @@
+schema: cheme-as-code/deployments/v1
+id: epichlorohydrin
+title: Epichlorohydrin
+processes: [epichlorohydrin-1]
+issue: 1119
+plants:
+  - id: dow-freeport
+    operator: Dow Chemical Company
+    site: {name: "Freeport, Texas", country: US}
+    route: Allyl chloride via dichlorohydrins and alkaline ring closure
+    same_route_as: [epichlorohydrin-1]
+    capacity: {value: 210000, unit: tons/year, product: epichlorohydrin}
+    status: operating
+    scale: commercial
+    confidence: medium
+    note: EPA's 1984 operating snapshot. Capacity from the separate 1986 industry profile B4, Table 3-1.
+    sources:
+      - &epa_sites
+        url: https://19january2021snapshot.epa.gov/sites/static/files/2020-11/documents/epichlorohydrin.pdf
+        kind: registry
+        published: "1985-09"
+        retrieved: "2026-12-31"
+        supports: [operator, site, route, status, scale]
+      - &epa_profile
+        url: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000EKQ0.TXT
+        kind: registry
+        published: "1986-10"
+        retrieved: "2026-12-31"
+        supports: [operator, site, route, capacity]
+  - id: shell-norco
+    operator: Shell Chemical Company
+    site: {name: "Norco, Louisiana", country: US}
+    route: Allyl chloride via dichlorohydrins to crude epichlorohydrin
+    same_route_as: [epichlorohydrin-1]
+    status: operating
+    scale: commercial
+    confidence: medium
+    note: EPA reports crude production in 1984 with finishing in Deer Park, Texas. B4 gives no separate Norco capacity.
+    sources:
+      - *epa_sites
+      - <<: *epa_profile
+        supports: [operator, site, route]
+  - id: vinythai-map-ta-phut
+    operator: Vinythai Public Company Ltd
+    site: {name: Map Ta Phut, country: TH}
+    route: Epicerol conversion of glycerin from biodiesel production
+    capacity: {value: 100, unit: kilotons/year, product: epichlorohydrin}
+    dates: {startup: "2012"}
+    status: operating
+    scale: commercial
+    confidence: medium
+    sources:
+      - url: https://www.solvay.com/sites/solvay_solvay/files/2018-10/2012%20Annual%20Report_0_0.pdf
+        kind: company
+        published: "2013"
+        retrieved: "2026-12-31"
+        supports: [operator, site, route, capacity, startup, status, scale]
