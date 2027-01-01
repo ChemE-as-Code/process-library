@@ -20,6 +20,8 @@ Save the previous open build, including its workbook, datapackage and results.
 Review licence, source URL, year, geography and digest before changing pinned
 inputs. Run these commands separately at the repository root with PyYAML installed.
 The example uses the January 2027 review year for publication planning and 2025 observations.
+Commit the refreshed inputs before the build, and build both sides from clean checkouts with the
+output folders outside them: the comparison names each build by its library commit, and marks one with uncommitted changes.
 
 ```sh
 python3 scripts/refetch_ember.py 2025
@@ -60,6 +62,12 @@ Recalculate US sulfuric acid route weights manually from the cited facts
 in markets/sulfuric-acid.yaml. The chapter digest alone cannot establish
 a change in shares. Record missing
 years explicitly. Never advance an observation merely because a release is due.
+
+The comparison writes release/archive/README.md with the full SHA of the base and the candidate
+commit, the digests of both results tables and the flagged activities. It refuses a build that
+records no commit. To keep a report in the repository, copy README.md, GWP100.csv and
+dataset-changes.json to `reports/annual-<year>/` and add review notes below the generated text
+only: a test compares that text with the two files.
 
 Inspect current/lci/CHANGES.md for exchange details and release/archive/dataset-changes.json
 for dataset versions, changed activities and review codes. GWP100.csv includes
