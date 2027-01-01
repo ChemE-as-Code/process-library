@@ -25,6 +25,11 @@ Files (``<out>/lci/``):
   system calculates in openLCA with nothing else imported. The default variant carries no method:
   its biosphere3 flows meet your ecoinvent background, whose own methods characterise every flow,
   where one keyed by the library's flows alone would leave the background's other flows out.
+  A package with flows the user must map also holds ``flow_mappings/<id>.json`` (ADR 0079), an
+  olca-schema ``FlowMap`` for openLCA's flow mapping tool: one entry per such flow (background
+  products, mapping gaps, elementary flows with an Atlas identifier) with its unit and **no target**,
+  because the build knows no identifier of a licensed background. No parameters are written: the
+  canonical datasets state fixed amounts.
 - ``<database>-multifunctional.json``: the same multi-output datasets for Brightway 2.5's
   ``multifunctional`` package (``MultifunctionalDatabase``), with the allocation properties per
   co-product (mass for products in kg, exergy, energy, price: only the values the dataset or
@@ -181,6 +186,10 @@ class _Olca:
         self.entities: dict[tuple[str, str], Any] = {}
         #: (name, reference product, location, unit) of an Atlas activity -> (flow ref, process ref)
         self.atlas: dict[tuple, tuple[o.Ref, o.Ref]] = {}
+        #: flow id -> its FlowMapRef, for the flows the user must map (ADR 0079)
+        self.to_map: dict[str, o.FlowMapRef] = {}
+        #: background flow id -> {provider by name: number of exchanges that name it}
+        self.providers: dict[str, dict[str, int]] = {}
         #: the openLCA unit symbols the package uses (ADR 0064: their groups and flow properties are written)
         self.symbols: set[str] = set()
 
@@ -258,6 +267,33 @@ class _Olca:
             last_change=None, version=None,
         ))
 
+    def map_flow(self, ref: o.Ref, kind: o.FlowType, bw_unit: str, where: str) -> None:
+        """Note a flow the user must map to their own database (ADR 0079)."""
+        unit, prop = self.units(bw_unit, where)
+        flow = o.Ref(ref_type=o.RefType.Flow, id=ref.id, name=ref.name, category=ref.category, flow_type=kind)
+        self.to_map.setdefault(ref.id, o.FlowMapRef(flow=flow, flow_property=prop, unit=unit))
+
+    def flow_mapping(self) -> None:
+        """ADR 0079: the flows to map as a FlowMap without targets, and in each background flow's
+        description the providers its exchanges name (a mapping has one provider per flow)."""
+        for fid, named in self.providers.items():
+            listed = "; ".join(f"{text} ({count} exchange{'s' if count > 1 else ''})" for text, count in sorted(named.items()))
+            warning = " The exchanges name SEVERAL providers: one mapping gives all of them the same one, so set the others per exchange." if len(named) > 1 else ""
+            self.entities[("flows", fid)].description += f" Providers by name (activity | reference product | location): {listed}.{warning}"
+        if not self.to_map:
+            return
+        refs = sorted(self.to_map.values(), key=lambda r: (r.flow.category, r.flow.name, r.flow.id))
+        self.add("flow_mappings", o.FlowMap(
+            id=atlas_uuid("flow mapping", "default" if self.default else self.model), name=f"{self.db_name}: flows to map to your background",
+            description=(
+                "The flows of this package that have no provider or no identifier of a published flow list: choose the target flow (and provider) of each in your "
+                "database. No target is filled in: the background names are ecoinvent 3.11 cut-off's, unchecked against a licensed copy, and its identifiers are not "
+                "known to the build. The conversion factor 1 holds for a target in the same unit. An input your background models as a waste "
+                "treatment must be mapped to the waste flow as an output."
+            ),
+            mappings=[o.FlowMapEntry(from_=ref, conversion_factor=1.0) for ref in refs], last_change=None, version=None,
+        ))
+
     def location(self, code: str) -> o.Ref:
         entity = o.Location(id=atlas_uuid("location", code), name=code, code=code, last_change=None, version=None)
         entity.description = "Atlas location by its code (ISO 3166-1 alpha-2, a world region such as RER or RAS, GLO or RoW); an Atlas identifier, not openLCA's reference location: merge or replace it with yours."
@@ -291,6 +327,7 @@ class _Olca:
             kind = o.FlowType.ELEMENTARY_FLOW if entry["type"] == "biosphere" else o.FlowType.PRODUCT_FLOW
             fid = atlas_uuid("flow", "gap", entry["type"], entry["name"], entry["unit"])
             ref = self.flow(fid, entry["name"], kind, entry["unit"], where, "ChemE-as-Code Atlas/unlinked (mapping gaps)", "UNLINKED: a mapping gap of a preliminary LCI; map it before use.")
+            self.map_flow(ref, kind, entry["unit"], where)
             return ref, None, f"UNLINKED ({entry['atlas gap']})."
         if entry["type"] == "biosphere":
             categories = [c for c in str(entry.get("categories", "")).split("::") if c]
@@ -307,6 +344,8 @@ class _Olca:
                 fid = atlas_uuid("flow", "elementary", entry["name"], "::".join(categories), entry["unit"])
                 note = "Atlas identifier (uuid5), NOT an EF 3.1 or ecoinvent UUID: map this flow to your elementary flow list by name and category."
             ref = self.flow(fid, entry["name"], o.FlowType.ELEMENTARY_FLOW, entry["unit"], where, "Elementary flows/" + "/".join(categories), note)
+            if not entry.get("atlas flow uuid"):
+                self.map_flow(ref, o.FlowType.ELEMENTARY_FLOW, entry["unit"], where)
             return ref, None, ""
         if entry.get("atlas activity"):
             # another Atlas process makes this input (or takes this utility output): linked to it,
@@ -325,7 +364,11 @@ class _Olca:
             fid, name, o.FlowType.PRODUCT_FLOW, entry["unit"], where, "ChemE-as-Code Atlas/background (map to your database)",
             "Background product named as in ecoinvent 3.11 cut-off (unchecked against a licensed copy); an Atlas identifier: map it to your background's flow (openLCA flow mapping).",
         )
-        return ref, None, f"Provider by name: {self._background_text(entry)}."
+        self.map_flow(ref, o.FlowType.PRODUCT_FLOW, entry["unit"], where)
+        provider_text = self._background_text(entry)
+        named = self.providers.setdefault(fid, {})
+        named[provider_text] = named.get(provider_text, 0) + 1
+        return ref, None, f"Provider by name: {provider_text}."
 
     def _background_text(self, entry: dict) -> str:
         location = entry.get("location") or ""
@@ -491,6 +534,7 @@ def build_jsonld(datasets: list[dict], proxies: list, markets: list, db_name: st
     for method in lcia or []:
         builder.method(method, (extra or {}).get("method") or [], (extra or {}).get("elementary_flows") or [])
     builder.unit_groups()
+    builder.flow_mapping()
     files = {"olca-schema.json": json.dumps({"version": 2}).encode("utf-8")}
     for (folder, eid), entity in sorted(builder.entities.items()):
         data = entity.to_dict()
