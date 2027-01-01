@@ -8,6 +8,14 @@
   "required": ["schema", "id", "title", "summary", "families", "maturity", "validation", "chemistry"],
   "properties": {
     "schema": {"const": "cheme-as-code/process/v1"},
+    "brief": {
+      "description": "Phase-2 design brief in DESIGN.md. Derive the planning gate from brief-acceptance.json (ADR 0081).",
+      "type": "object", "additionalProperties": false, "required": ["issue", "author"],
+      "properties": {
+        "issue": {"type": "integer", "minimum": 1},
+        "author": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"}
+      }
+    },
     "id": {
       "description": "Stable slug, equal to the folder name. Used in URLs; never reuse or rename once listed.",
       "type": "string",
