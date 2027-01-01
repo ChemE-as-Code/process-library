@@ -3,8 +3,8 @@
 [Issue #828](https://github.com/ChemE-as-Code/process-library/issues/828) supports
 [inventory #174](https://github.com/ChemE-as-Code/process-library/issues/174). P3, unreviewed.
 
-**37 records = 32 reusable topics + 4 route leads + 1 probable repeat.**
-The four leads already have discovery briefs. Continue the evidence review there.
+**37 records = 31 reusable topics + 5 route leads + 1 probable repeat.**
+The five leads already have discovery briefs. Continue the evidence review there.
 No coverage ranking changes follow from this screen.
 
 ## Title review
@@ -25,7 +25,7 @@ Neither a chapter title nor a model establishes industrial or laboratory scale.
 | 5 | K | Biocatalysis | Topic | Independent overview overlapping row 2. Index with #1175 only for the immobilized subset. |
 | 6 | U | Carbonylation | Route | Coverage includes methanol to acetic acid in `acetic-acid-1`. [#1180](1180-carbonylation-product.md) targets a different ester from ethylene. |
 | 7 | U | Coal Pyrolysis | Route | `coke-oven-1` targets metallurgical coke. [#1187](1187-coal-pyrolysis.md) targets stabilised char. |
-| 8 | U | Diazo Compounds and Diazo Reactions | Topic | `phenylhydrazine-1` uses diazotisation. That diazonium intermediate alone cannot establish a diazo compound match. Product OPEN. |
+| 8 | U | Diazo Compounds and Diazo Reactions | Route | [#1192](1192-diazo-compounds.md) screens production of isolated Fast Red TR salt. In `phenylhydrazine-1` the diazonium salt is an intermediate. |
 | 9 | U | Nonimmobilized Biocatalysts in Industrial Fine Chemical Synthesis | Repeat | Same title as row 4 after removing the series prefix. Count once for follow-up pending chapter DOI confirmation. |
 | 10 | U | On-Line Monitoring of Chemical Reactions | Topic | Instrumentation belongs with a reactor and measured variable, both OPEN. |
 | 11 | U | Oxidation | Topic | `terephthalic-acid-1` supplies a specific p-xylene oxidation example. |
@@ -44,30 +44,31 @@ Neither a chapter title nor a model establishes industrial or laboratory scale.
 | 24 | K | Alkylation | Topic | `cumene-1` covers aromatic alkylation. [#1275](1275-isobutane-alkylation.md) concerns isobutane instead. |
 | 25 | K | Catalysis | Topic | [#1294](1294-catalysis.md) selects reforming catalyst manufacture as one product boundary. |
 | 26 | K | Catalysts, Supported | Topic | [#1296](1296-catalysts-supported.md) specifies palladium on alumina pellets. Support alone cannot identify a formulation. |
-| 27 | K | Chemical Vapor Deposition | Route | [#1148](1148-polysilicon.md) deposits silicon on rods. `silicon-metal-1` ends at a different grade. |
+| 27 | K | Chemical Vapor Deposition | Route | [#1302](1302-chemical-vapor-deposition.md) selects SnO₂:F-coated float glass. [#1148](1148-polysilicon.md) covers a separate route depositing silicon on rods. |
 | 28 | K | Microwave Technology | Topic | Heating equipment. `bhet-pet-glycolysis-1` cites microwave literature, which alone cannot establish heater selection. |
 | 29 | K | Microwave Technology?Chemical Synthesis Applications | Topic | Preserve the supplied separator, punctuation OPEN. Synthesis subset of row 28 by title. See the microwave reference in `cocarboxylase-1`. |
 | 30 | K | Photocatalysis | Topic | Row 14 establishes light use only. Catalyst and product pairing OPEN. |
 | 31 | K | Photochemical Technology | Topic | Cross-index reactor technology with row 14 and its light-driven bromination example. |
 | 32 | K | Pyrolysis, Flash Vacuum | Topic | Pressure regime distinguishes this search from row 7. Feed and condensate OPEN. |
 | 33 | K | Supercritical Fluids | Topic | [#831](831-aerogels.md) uses supercritical carbon dioxide for blanket drying, a unit operation. |
-| 34 | K | Ziegler-Natta Catalysts | Topic | `polypropylene-1` consumes the catalyst. Manufacture of the catalyst itself remains OPEN. |
+| 34 | K | Ziegler-Natta Catalysts | Topic | `polypropylene-1` consumes the catalyst. Manufacture of the catalyst itself remains OPEN. [#1088](1088-metallocene-catalysts.md) covers manufacture of a different catalyst family, supported metallocenes. |
 | 35 | K | Microfluidics | Topic | Flow device or platform. Feed, reaction and collection boundary OPEN. |
 | 36 | K | Diels-Alder Reaction | Route | [#1391](1391-diels-alder-reaction.md) joins products of `butadiene-1` and `maleic-anhydride-1` into a distinct anhydride. |
 | 37 | K | Heat-Resistant Polymers Prepared Through C–N Coupling Reaction | Topic | [#1353](1353-aramid-polymer-and-fibre.md) is a polymer comparator. Monomers and coupling chemistry must match before merging. OPEN. |
 
-The U subtotal is 18 topics, two routes and one repeat. K adds 14 topics and two routes.
+The U subtotal is 17 topics, three routes and one repeat. K adds 14 topics and two routes.
 No titles repeat verbatim. Related titles from different encyclopedias remain separate bibliography records.
 
-## Public evidence for the four leads
+## Public evidence for the five leads
 
 These public references come from the linked briefs. Each lead has a distinct output or conversion
 for which this review found no corresponding process folder and coverage variant.
-Direct access to the patent and NASA record was **OPEN** during this check.
+Direct access to the row 6 patent was **OPEN** during this check.
 
 | Row | Product and route | Independent reference | OPEN for a process model |
 |---|---|---|---|
 | 6 | Methyl propionate from ethylene, carbon monoxide and methanol | [US20120277474A1, Fig. 1](https://patents.google.com/patent/US20120277474A1/en) describes separation and recycle. | Verify catalyst losses and deployment independently of the patent. |
 | 7 | Stabilised char by mild pyrolysis of sub-bituminous coal | [DOE assessment of ENCOAL](https://www.osti.gov/servlets/purl/792805) documents the demonstration project. | Reconcile char moisture and liquid coproduct recovery over the same run. |
-| 27 | Polysilicon by trichlorosilane deposition | [Shimizu, JPL workshop proceedings](https://ntrs.nasa.gov/citations/19860017210) gives historical process context. | Establish electricity use and chlorosilane recycle for the selected grade and plant boundary. |
+| 8 | Fast Red TR salt by aqueous diazotisation and zinc chloride double-salt precipitation | [Sigma-Aldrich F8764](https://www.sigmaaldrich.com/US/en/product/sigma/f8764) lists the isolated powder. | Confirm the manufacturing route, isolation yield and powder composition. |
+| 27 | SnO₂:F-coated float glass by atmospheric-pressure chemical vapour deposition on the hot ribbon | [US 5,698,262, cols. 3–7](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5698262) gives tin oxide coating examples. | Measure exhaust flow and utilities for oxidation and scrubbing. |
 | 36 | Tetrahydrophthalic anhydride from butadiene and maleic anhydride | [Polynt Ravenna environmental statement, §7.5.1](https://www.polynt.com/media/mhohsw42/dichiarazione-ambientale-ravenna-2025.pdf) identifies the site and route. | Obtain isolated yield and unit utilities separately from site totals. |
