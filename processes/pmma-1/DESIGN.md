@@ -28,7 +28,7 @@ where stated, the tables packaged in the `chemicals` Python package).
 | SRC-5 | Mitsubishi Chemical, Methyl methacrylate product data, https://www.m-chemical.co.jp/en/products/departments/mcc/mma_pmma/product/1201253_9386.html | liquid heat capacity 1.89 J/(g K); heat of polymerisation 54.4 kJ/mol | read in a search excerpt only (not the page) | D-005, D-006 (cross-check of SRC-4's 1.91) |
 | SRC-6 | Heats of polymerisation: Composites Part A (2017), Kinetics and temperature evolution during the bulk polymerization of methyl methacrylate for vacuum-assisted resin transfer molding (57.8 kJ/mol), https://www.sciencedirect.com/science/article/abs/pii/S1359835X17303809; arXiv 1311.5448 (DSC of methacrylate polymerisation, 54.2 +/- 2.7 kJ/mol), https://arxiv.org/pdf/1311.5448; NIST J. Res. 44 (1950) 221, Heats of polymerization (methyl acrylate 18.7 kcal/mol, about 78 kJ/mol), https://nvlpubs.nist.gov/nistpubs/jres/44/jresv44n3p221_A1b.pdf | the values only | read in search excerpts, not the documents (the NIST PDF exceeded the fetch limit) | D-005 |
 | SRC-7 | Wikipedia, Poly(methyl methacrylate), https://en.wikipedia.org/wiki/Poly(methyl_methacrylate) | CAS 9011-14-7; density 1.17 to 1.20 g/cm3; glass transition about 105 C | read in a search excerpt | process/materials.yaml, D-006 |
-| SRC-8 | processes/methyl-methacrylate-1, acrylic-acid-1, methanol-1, asu-1 (this library) | the MMA feed (its product `product:MMAP`, pure MMA with MEHQ); the acrylic acid and methanol of the methyl acrylate proxy | library, internal | D-003, D-011 |
+| SRC-8 | processes/methyl-methacrylate-1, acrylic-acid-1, methanol-1, asu-1 (this library) | the MMA feed (its product `product:MMAP`, pure stabilised MMA); the acrylic acid and methanol of the methyl acrylate proxy | library, internal | D-003, D-011 |
 | SRC-9 | DWSIM 9.0.5 (the `cheme-dwsim:9.0.5` image), Peng-Robinson package, compound database | MMA (CAS 80-62-6) and ethyl acetate found; methyl acrylate (CAS 96-33-3) not in its database (listed 2026-12-13) | software output | D-012 |
 
 Searched and not found openly (2026-12-13): a plant's specific energy and utility split for PMMA
@@ -57,9 +57,8 @@ out), a tubular or plug-flow reactor (US 6,362,296 B1 and others, not read).
 
 **Decided.** 60 kt/a of pellets in 8000 h, 7.5 t/h (ASSUMED, one line). The product is a
 copolymer of 95 wt% MMA and 5 wt% methyl acrylate units without additives, colourants, impact
-modifier or lubricant; stabilisers and compounding are outside the boundary. **Why.** A
-moulding-compound line of tens of kt/a is the usual unit size (not sourced); the capacity is a
-design input, and nothing else depends on it but the equipment sizes.
+modifier or lubricant. Stabilisers and compounding are outside the boundary. The assumed
+throughput sets the equipment sizing basis. See D-014 for the site comparison.
 
 ## D-003 Feed (2026-12-13)
 
@@ -229,6 +228,32 @@ Temperatures, pressures and the condenser outlet are authored by the case, so th
 - Everything else agrees: Q4 (E-103) 758.5 against 759.4 kW (-0.1 %), P3 (K-101) +0.1 %, S10 +0.3 K, S16 +0.03 K, compositions within 3e-07. The nearly exact agreement follows from the case authoring T, P and duty everywhere: the check tests the mixing, the booster and the condenser, not the vapour-liquid equilibrium of the receiver beyond the vent.
 
 Open: none. The tracker is #1942.
+## D-014 Feed grade, saleable product and deployment evidence (2026-12-31, #1217)
+
+**Feed.** Accept pure, stabilised MMA from `methyl-methacrylate-1` at the gate
+([MMAP stream](../methyl-methacrylate-1/process/flowsheet.yaml), `product:MMAP` in
+[lca/mappings.yaml](lca/mappings.yaml)). The balance treats it as pure. MEHQ identity and
+dose in D-003 are ASSUMED for this feed. Supplier impurity and inhibitor limits remain OPEN.
+The same mapping already links `feed:SC` to the methyl case of `acrylate-esters-1` (D-011).
+The ethyl acetate substitution applies only to the DWSIM recovery model.
+
+**Saleable product.** Target unmodified PMMA moulding pellets. The polymer contains
+95 wt% MMA and 5 wt% methyl acrylate units (ASSUMED, D-004). The roughly 0.3 wt% residual
+monomer in finished pellets is a model result from the assumed vent splits (D-007).
+As a commercial comparison, [Petro Rabigh](https://www.petrorabigh.com/en/OurProducts/Polymer/Pages/Poly%20Methyl%20Methacrylate%20PMMA.aspx)
+reports a Vicat softening temperature of 109 °C for its MH grade. Its comonomer content
+is undisclosed on that page, so this design makes no claim to meet the MH specification.
+Commercial release limits for residual monomer and melt flow remain OPEN. Include recovery,
+strand pelletising, cooling, drying and transfer to silos. Exclude monomer manufacture,
+sheet casting, downstream sheet extrusion and suspension bead production.
+
+**Scale.** The [plant records and operator sources](../../deployments/pmma.yaml) put the
+ASSUMED 60 kt/a line 20% above both Jurong Island's 50 kt/a of SUMIPEX resin and Petro
+Rabigh's 50 kt/a of PMMA, and 50% above SAMAC Jubail's 40 kt/a of PMMA. These capacities
+cover site products across grades. Only Jurong confirms continuous bulk MMA polymerisation.
+The exact recipe, reactor train and capacity per line remain OPEN at all three sites.
+The [Mitsubishi Rayon Daesan announcement](https://www.m-chemical.co.jp/news/mrc/p11/110224.html) could not be opened and remains OPEN.
+
 ## Core features used and limits hit
 
 - Conversion reactors writing their duties (core ADR 0059), component separators with a specified
@@ -247,5 +272,4 @@ Open: none. The tracker is #1942.
 - A plant's specific energy and utility figures for PMMA moulding compound (a BREF or a paper).
 - Reactivity ratios and a rate law with the gel effect; reactor sizing on them.
 - Impurity and dimer build-up and the oligomer knock-out of SRC-1; their effect on the purge.
-- Methyl acrylate as a library process (esterification) in place of the estimate proxy.
 - HAZOP of the reactors, relief sizing, P&IDs, layout, TEA, datasheets (later stages).
