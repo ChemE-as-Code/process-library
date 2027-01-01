@@ -388,7 +388,8 @@ variant then exports each under its open identity.
   UUID, flowable, context and unit and a unit factor where they differ (water m3 to kg, hydrogen
   kg to MJ, fuels kg or m3 to MJ of net calorific value). FEDEFL publishes no ecoinvent mapping, so the crosswalk is the library's own: by
   curated name, same name or CAS number, and a compartment rule. A test fails on a flow the build
-  can emit without an entry.
+  can emit without an entry. What FEDEFL has no flow for (land transformation, m2) has a flow of the library's own in
+  `lci/flows/library-flows.yaml`, labelled `atlas-<version>` in every output ([ADR 0075](adr/0075-open-crops-carry-direct-land-use-change-as-a-component-of-its-own.md)).
 - **Both builds carry the crosswalk** (workbook sheet `elementary flows`, the multifunctional
   file, `datapackage.json` `elementary_flows`); the default build keeps biosphere3 on every
   exchange. The open variant exports FEDEFL names, contexts, units and UUIDs, with the biosphere3

@@ -106,7 +106,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.0
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.00 t C per ha x 44/12 / 20 years / 2080 kg/ha. Carbon lost: 0.003 forest at 74.0 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.997 grassland at 2.87 less 5.0 of the crop (IPCC 2006 Tier 1, warm temperate dry, high-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.00 t C per ha x 44/12 / 20 years / 2080 kg/ha. Carbon lost: 0.003 forest at 74.0 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.997 grassland, or land of unknown previous use counted as such, at 2.87 less 5.0 of the crop (IPCC 2006 Tier 1, warm temperate dry, high-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -199,6 +199,42 @@ activities:
       unit: square meter-year
     amount: 4.80723
     source: 'Land occupation: 10,000 m2 / 2080 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000191663
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.003 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2080 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0762314
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.997 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2080 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2080 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.076423
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.3180 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 2080 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -247,7 +283,7 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Australia, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.213 kg CO2 per kg, biomass 0 and soil 0.213; 0.3180 of the crop''s area is cropland gained in 20 years, 0% of it from forest and the rest from grassland, a transformation of 0.0764 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.27 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.213 kg CO2 per kg, biomass 0 and soil 0.213; 0.3180 of the crop''s area is cropland gained in 20 years, 0% of it from forest, 100% from grassland and 0% without a known previous use, a transformation of 0.0764 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.27 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without
       climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Fertiliser: the survey reports `other cereals` (barley, oats, rye, triticale and others) and not barley alone: its rate is ASSUMED for barley, the largest of them in these countries. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here,
       nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Barley grain per kg as harvested and reported by FAOSTAT, Australia, yield 2080 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
@@ -440,6 +476,42 @@ activities:
       unit: square meter-year
     amount: 2.71766
     source: 'Land occupation: 10,000 m2 / 3680 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -688,6 +760,42 @@ activities:
       unit: square meter-year
     amount: 1.54005
     source: 'Land occupation: 10,000 m2 / 6493 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -929,6 +1037,42 @@ activities:
       unit: square meter-year
     amount: 3.40097
     source: 'Land occupation: 10,000 m2 / 2940 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -1173,6 +1317,42 @@ activities:
       unit: square meter-year
     amount: 1.53307
     source: 'Land occupation: 10,000 m2 / 6523 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -1421,6 +1601,42 @@ activities:
       unit: square meter-year
     amount: 1.60107
     source: 'Land occupation: 10,000 m2 / 6246 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -1662,6 +1878,42 @@ activities:
       unit: square meter-year
     amount: 4.17438
     source: 'Land occupation: 10,000 m2 / 2396 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -1903,6 +2155,42 @@ activities:
       unit: square meter-year
     amount: 0.505477
     source: 'Land occupation: 10,000 m2 / 19783 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -2144,6 +2432,42 @@ activities:
       unit: square meter-year
     amount: 0.247536
     source: 'Land occupation: 10,000 m2 / 40398 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -2385,6 +2709,42 @@ activities:
       unit: square meter-year
     amount: 0.240467
     source: 'Land occupation: 10,000 m2 / 41586 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -2537,7 +2897,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 5.86389e-05
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.39 t C per ha x 44/12 / 20 years / 41527 kg/ha. Carbon lost: 0.000 forest at 65.5 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland at 6.39 less 5.0 of the crop (IPCC 2006 Tier 1, cool temperate moist, high-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.39 t C per ha x 44/12 / 20 years / 41527 kg/ha. Carbon lost: 0.000 forest at 65.5 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland, or land of unknown previous use counted as such, at 6.39 less 5.0 of the crop (IPCC 2006 Tier 1, cool temperate moist, high-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -2630,6 +2990,42 @@ activities:
       unit: square meter-year
     amount: 0.240806
     source: 'Land occupation: 10,000 m2 / 41527 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 41527 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000115053
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.000 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 41527 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 41527 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000115053
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0096 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 41527 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -2678,9 +3074,9 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Netherlands, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0013 kg CO2 per kg, biomass 5.86e-05 and soil 0.00124; 0.0096 of the crop''s area is cropland gained in 20 years, 0% of it from forest and the rest from grassland, a transformation of 0.000115 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0141 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier
-      1 factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Fertiliser: the survey reports `roots/tubers` and not potatoes alone: its rate is ASSUMED for potatoes, nearly all of them in the temperate countries (in China sweet potatoes are included). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine
-      eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0013 kg CO2 per kg, biomass 5.86e-05 and soil 0.00124; 0.0096 of the crop''s area is cropland gained in 20 years, 0% of it from forest, 100% from grassland and 0% without a known previous use, a transformation of 0.000115 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0141 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1
+      factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Fertiliser: the survey reports `roots/tubers` and not potatoes alone: its rate is ASSUMED for potatoes, nearly all of them in the temperate countries (in China sweet potatoes are included). Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication
+      carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Potatoes per kg as harvested and reported by FAOSTAT, Netherlands, yield 41527 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: potatoes-us
   name: potatoes, United States, at farm gate, including direct land-use change (open screening estimate)
@@ -2871,6 +3267,42 @@ activities:
       unit: square meter-year
     amount: 0.20152
     source: 'Land occupation: 10,000 m2 / 49623 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -3122,6 +3554,42 @@ activities:
       unit: square meter-year
     amount: 4.33338
     source: 'Land occupation: 10,000 m2 / 2308 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -3367,6 +3835,42 @@ activities:
       unit: square meter-year
     amount: 4.94144
     source: 'Land occupation: 10,000 m2 / 2024 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -3612,6 +4116,42 @@ activities:
       unit: square meter-year
     amount: 3.13545
     source: 'Land occupation: 10,000 m2 / 3189 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -3857,6 +4397,42 @@ activities:
       unit: square meter-year
     amount: 2.98279
     source: 'Land occupation: 10,000 m2 / 3353 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -4106,6 +4682,42 @@ activities:
       unit: square meter-year
     amount: 7.10026
     source: 'Land occupation: 10,000 m2 / 1408 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -4355,6 +4967,42 @@ activities:
       unit: square meter-year
     amount: 3.73413
     source: 'Land occupation: 10,000 m2 / 2678 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -4611,6 +5259,42 @@ activities:
       unit: square meter-year
     amount: 2.12188
     source: 'Land occupation: 10,000 m2 / 4713 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -4875,6 +5559,42 @@ activities:
       unit: square meter-year
     amount: 1.42833
     source: 'Land occupation: 10,000 m2 / 7001 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -5135,6 +5855,42 @@ activities:
       unit: square meter-year
     amount: 1.94985
     source: 'Land occupation: 10,000 m2 / 5129 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -5399,6 +6155,42 @@ activities:
       unit: square meter-year
     amount: 2.53381
     source: 'Land occupation: 10,000 m2 / 3947 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -5570,7 +6362,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.00294983
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 3027 kg/ha. Carbon lost: 0.000 forest at 105.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 3027 kg/ha. Carbon lost: 0.000 forest at 105.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland, or land of unknown previous use counted as such, at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -5663,6 +6455,42 @@ activities:
       unit: square meter-year
     amount: 3.30378
     source: 'Land occupation: 10,000 m2 / 3027 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3027 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3027 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.00313034
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3027 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.00313034
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0190 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 3027 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -5719,8 +6547,8 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Thailand, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.00295 kg CO2 per kg, biomass 0.00295 and soil 0; 0.0190 of the crop''s area is cropland gained in 20 years, 0% of it from forest and the rest from grassland, a transformation of 0.00313 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0945 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate
-      or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. The direct N2O uses the general factor and not a lower one for flooded rice: an upper value. One harvest, not one year. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.00295 kg CO2 per kg, biomass 0.00295 and soil 0; 0.0190 of the crop''s area is cropland gained in 20 years, 0% of it from forest, 0% from grassland and 100% without a known previous use, a transformation of 0.00313 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0945 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or
+      soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. The direct N2O uses the general factor and not a lower one for flooded rice: an upper value. One harvest, not one year. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through
       the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Paddy rice per kg as harvested and reported by FAOSTAT, Thailand, yield 3027 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: rice-paddy-vn
@@ -5830,7 +6658,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.00226546
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 5734 kg/ha. Carbon lost: 0.000 forest at 42.2 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 5734 kg/ha. Carbon lost: 0.000 forest at 42.2 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland, or land of unknown previous use counted as such, at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -5923,6 +6751,42 @@ activities:
       unit: square meter-year
     amount: 1.74391
     source: 'Land occupation: 10,000 m2 / 5734 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 5734 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 5734 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0024041
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 5734 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0024041
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0276 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 1.000, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 5734 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -5979,8 +6843,8 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Viet Nam, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.00227 kg CO2 per kg, biomass 0.00227 and soil 0; 0.0276 of the crop''s area is cropland gained in 20 years, 0% of it from forest and the rest from grassland, a transformation of 0.0024 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.253 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate
-      or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. The direct N2O uses the general factor and not a lower one for flooded rice: an upper value. One harvest, not one year. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.00227 kg CO2 per kg, biomass 0.00227 and soil 0; 0.0276 of the crop''s area is cropland gained in 20 years, 0% of it from forest, 0% from grassland and 100% without a known previous use, a transformation of 0.0024 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.253 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or
+      soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. The direct N2O uses the general factor and not a lower one for flooded rice: an upper value. One harvest, not one year. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through
       the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Paddy rice per kg as harvested and reported by FAOSTAT, Viet Nam, yield 5734 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: soybeans-ar
@@ -6045,7 +6909,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.563362
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 16.11 t C per ha x 44/12 / 20 years / 2940 kg/ha. Carbon lost: 0.196 forest at 81.7 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.804 grassland at 6.35 less 5.0 of the crop (IPCC 2006 Tier 1, warm temperate moist, high-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 16.11 t C per ha x 44/12 / 20 years / 2940 kg/ha. Carbon lost: 0.196 forest at 81.7 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.804 grassland, or land of unknown previous use counted as such, at 6.35 less 5.0 of the crop (IPCC 2006 Tier 1, warm temperate moist, high-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -6130,6 +6994,42 @@ activities:
       unit: square meter-year
     amount: 3.40105
     source: 'Land occupation: 10,000 m2 / 2940 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0186878
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.196 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2940 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0766883
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.804 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2940 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 2940 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0953761
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.5609 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.982, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 2940 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -6178,7 +7078,7 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Argentina, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 1.52 kg CO2 per kg, biomass 0.563 and soil 0.954; 0.5609 of the crop''s area is cropland gained in 20 years, 20% of it from forest and the rest from grassland, a transformation of 0.0954 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 1.12 kg CO2 per kg. Indirect land-use change is not counted. Not counted: nitrogen fertiliser (the survey gives none), potash (the survey gives none), liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 1.52 kg CO2 per kg, biomass 0.563 and soil 0.954; 0.5609 of the crop''s area is cropland gained in 20 years, 20% of it from forest, 80% from grassland and 0% without a known previous use, a transformation of 0.0954 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 1.12 kg CO2 per kg. Indirect land-use change is not counted. Not counted: nitrogen fertiliser (the survey gives none), potash (the survey gives none), liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s
       country: install it for that country. Field emissions are Tier 1 factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Pereira et al. 2025 put direct land-use change at about 0.7 kg CO2e per kg on top of 0.32 for Brazil''s average, a check of scale only. Biological N fixation is not an N2O source in Tier 1. Not linked to soybean-oil-refined, which keeps its own farm figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through
       the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Soybeans per kg as harvested and reported by FAOSTAT, Argentina, yield 2940 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
@@ -6289,7 +7189,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.963727
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 92.27 t C per ha x 44/12 / 20 years / 3318 kg/ha. Carbon lost: 0.973 forest at 99.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.027 grassland at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 92.27 t C per ha x 44/12 / 20 years / 3318 kg/ha. Carbon lost: 0.973 forest at 99.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.027 grassland, or land of unknown previous use counted as such, at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -6382,6 +7282,42 @@ activities:
       unit: square meter-year
     amount: 3.01398
     source: 'Land occupation: 10,000 m2 / 3318 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.027718
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.973 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3318 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000768104
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.027 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3318 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 3318 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0284861
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1890 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 3318 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -6430,9 +7366,9 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Brazil, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 1.22 kg CO2 per kg, biomass 0.964 and soil 0.255; 0.1890 of the crop''s area is cropland gained in 20 years, 97% of it from forest and the rest from grassland, a transformation of 0.0285 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.851 kg CO2 per kg. Indirect land-use change is not counted. Not counted: drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or soil,
-      good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Pereira et al. 2025 put direct land-use change at about 0.7 kg CO2e per kg on top of 0.32 for Brazil''s average, a check of scale only. Biological N fixation is not an N2O source in Tier 1. Not linked to soybean-oil-refined, which keeps its own farm figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the
-      rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 1.22 kg CO2 per kg, biomass 0.964 and soil 0.255; 0.1890 of the crop''s area is cropland gained in 20 years, 97% of it from forest, 3% from grassland and 0% without a known previous use, a transformation of 0.0285 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.851 kg CO2 per kg. Indirect land-use change is not counted. Not counted: drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or soil, good
+      to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Pereira et al. 2025 put direct land-use change at about 0.7 kg CO2e per kg on top of 0.32 for Brazil''s average, a check of scale only. Biological N fixation is not an N2O source in Tier 1. Not linked to soybean-oil-refined, which keeps its own farm figure. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest
+      through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Soybeans per kg as harvested and reported by FAOSTAT, Brazil, yield 3318 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: soybeans-ca
   name: soybeans, Canada, at farm gate, including direct land-use change (open screening estimate)
@@ -6623,6 +7559,42 @@ activities:
       unit: square meter-year
     amount: 3.63363
     source: 'Land occupation: 10,000 m2 / 2752 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -6868,6 +7840,42 @@ activities:
       unit: square meter-year
     amount: 5.26519
     source: 'Land occupation: 10,000 m2 / 1899 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -7109,6 +8117,42 @@ activities:
       unit: square meter-year
     amount: 9.46044
     source: 'Land occupation: 10,000 m2 / 1057 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -7354,6 +8398,42 @@ activities:
       unit: square meter-year
     amount: 3.03015
     source: 'Land occupation: 10,000 m2 / 3300 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -7599,6 +8679,42 @@ activities:
       unit: square meter-year
     amount: 0.136509
     source: 'Land occupation: 10,000 m2 / 73255 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -7840,6 +8956,42 @@ activities:
       unit: square meter-year
     amount: 0.114267
     source: 'Land occupation: 10,000 m2 / 87515 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -8085,6 +9237,42 @@ activities:
       unit: square meter-year
     amount: 0.161962
     source: 'Land occupation: 10,000 m2 / 61743 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -8326,6 +9514,42 @@ activities:
       unit: square meter-year
     amount: 0.230399
     source: 'Land occupation: 10,000 m2 / 43403 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -8567,6 +9791,42 @@ activities:
       unit: square meter-year
     amount: 0.146587
     source: 'Land occupation: 10,000 m2 / 68219 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -8730,7 +9990,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.0346017
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 92.27 t C per ha x 44/12 / 20 years / 74563 kg/ha. Carbon lost: 0.973 forest at 99.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.027 grassland at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 92.27 t C per ha x 44/12 / 20 years / 74563 kg/ha. Carbon lost: 0.973 forest at 99.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 0.027 grassland, or land of unknown previous use counted as such, at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -8823,6 +10083,42 @@ activities:
       unit: square meter-year
     amount: 0.134115
     source: 'Land occupation: 10,000 m2 / 74563 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000995187
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.973 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 74563 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 2.7578e-05
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.027 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 74563 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 74563 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.00102277
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1525 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.296, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 74563 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -8871,9 +10167,9 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Brazil, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0438 kg CO2 per kg, biomass 0.0346 and soil 0.00917; 0.1525 of the crop''s area is cropland gained in 20 years, 97% of it from forest and the rest from grassland, a transformation of 0.00102 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0379 kg CO2 per kg. Indirect land-use change is not counted. Not counted: drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or
-      soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no
-      loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0438 kg CO2 per kg, biomass 0.0346 and soil 0.00917; 0.1525 of the crop''s area is cropland gained in 20 years, 97% of it from forest, 3% from grassland and 0% without a known previous use, a transformation of 0.00102 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.0379 kg CO2 per kg. Indirect land-use change is not counted. Not counted: drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1 factors without climate or soil,
+      good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of
+      an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Sugar cane per kg as harvested and reported by FAOSTAT, Brazil, yield 74563 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: sugar-cane-cn
   name: sugar cane, China, at farm gate, including direct land-use change (open screening estimate)
@@ -9064,6 +10360,42 @@ activities:
       unit: square meter-year
     amount: 0.12949
     source: 'Land occupation: 10,000 m2 / 77226 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -9308,6 +10640,42 @@ activities:
       unit: square meter-year
     amount: 0.130831
     source: 'Land occupation: 10,000 m2 / 76435 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -9468,7 +10836,7 @@ activities:
       - non-urban air or from high stacks
       unit: kilogram
     amount: 0.000694392
-    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 71055 kg/ha. Carbon lost: 0.000 forest at 105.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
+    source: 'LUC, biomass carbon, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 2.57 t C per ha x 44/12 / 20 years / 71055 kg/ha. Carbon lost: 0.000 forest at 105.8 t C per ha (FAOSTAT, living biomass of the country''s forest) and 1.000 grassland, or land of unknown previous use counted as such, at 7.57 less 5.0 of the crop (IPCC 2006 Tier 1, tropical moist, low-activity clay, ASSUMED for the country), not below 0.'
   - flow:
       uuid: e4e9febc-07c1-403d-8d3a-6707bb4d96e6
       name: Carbon dioxide, from soil or biomass stock
@@ -9561,6 +10929,42 @@ activities:
       unit: square meter-year
     amount: 0.140737
     source: 'Land occupation: 10,000 m2 / 71055 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from forest (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 71055 kg/ha / 20 years.'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 0.000 from grassland (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 71055 kg/ha / 20 years.'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000736886
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 1.000 without a known previous use (net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT) x 10,000 m2 / 71055 kg/ha / 20 years.'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.000736886
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.1047 of the crop''s area is cropland gained in 20 years (growth of its harvested area x 0.241, the cropland gained over the growth of all growing crops, FAOSTAT) x 10,000 m2 / 71055 kg/ha / 20 years.'
   data_quality:
     status: screening
     sources:
@@ -9609,8 +11013,8 @@ activities:
       url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     reference_year: 2018
     geography: Thailand, national average
-    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0073 kg CO2 per kg, biomass 0.000694 and soil 0.0066; 0.1047 of the crop''s area is cropland gained in 20 years, 0% of it from forest and the rest from grassland, a transformation of 0.000737 m2 per kg (no flow in the open flow list). Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.00402 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier
-      1 factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone
+    notes: 'LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0.0073 kg CO2 per kg, biomass 0.000694 and soil 0.0066; 0.1047 of the crop''s area is cropland gained in 20 years, 0% of it from forest, 0% from grassland and 100% without a known previous use, a transformation of 0.000737 m2 per kg. Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): 0.00402 kg CO2 per kg. Indirect land-use change is not counted. Not counted: liming (no open rate read), drying, irrigation energy; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change on land that stays cropland, machinery, buildings, storage and transport from the farm. The electricity, where there is any, is the grid of the site the database is installed for, not of the crop''s country: install it for that country. Field emissions are Tier 1
+      factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled; irrigation water not modelled (#1815). Particulate matter and precursors carried here, diesel engines and fertiliser ammonia; the rest through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication carried here, phosphate run off; the rest through the inputs. Marine eutrophication carried here, nitrate leached; the rest through the inputs. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone
       depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
   source: Sugar cane per kg as harvested and reported by FAOSTAT, Thailand, yield 71055 kg/ha, by the crop model of scripts/open_crops.py. The whole burden goes to the main crop; straw and other residues are burden-free. Includes direct land-use change over 20 years as rows of its own (ADR 0075).
 - id: wheat-grain-au
@@ -9802,6 +11206,42 @@ activities:
       unit: square meter-year
     amount: 5.9083
     source: 'Land occupation: 10,000 m2 / 1693 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the crop''s harvested area did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -10049,6 +11489,42 @@ activities:
       unit: square meter-year
     amount: 2.98832
     source: 'Land occupation: 10,000 m2 / 3346 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -10297,6 +11773,42 @@ activities:
       unit: square meter-year
     amount: 1.81483
     source: 'Land occupation: 10,000 m2 / 5510 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -10549,6 +12061,42 @@ activities:
       unit: square meter-year
     amount: 1.38157
     source: 'Land occupation: 10,000 m2 / 7238 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -10793,6 +12341,42 @@ activities:
       unit: square meter-year
     amount: 1.37839
     source: 'Land occupation: 10,000 m2 / 7255 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -11041,6 +12625,42 @@ activities:
       unit: square meter-year
     amount: 2.96986
     source: 'Land occupation: 10,000 m2 / 3367 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -11294,6 +12914,42 @@ activities:
       unit: square meter-year
     amount: 3.50795
     source: 'Land occupation: 10,000 m2 / 2851 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -11535,6 +13191,42 @@ activities:
       unit: square meter-year
     amount: 2.50198
     source: 'Land occupation: 10,000 m2 / 3997 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:
@@ -11786,6 +13478,42 @@ activities:
       unit: square meter-year
     amount: 3.06354
     source: 'Land occupation: 10,000 m2 / 3264 kg/ha (FAOSTAT yield, mean 2017 to 2019) x 1 year per harvest (ASSUMED; an upper value where the land bears more than one harvest a year).'
+  - flow:
+      uuid: 0930b6b8-d9c6-4462-966f-ac7495b63bed
+      name: Transformation, from forest, unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from forest, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c12ed8b5-8452-43ca-9986-a814e908e792
+      name: Transformation, from grassland, natural, for livestock grazing
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from grassland, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: 29630a65-f38c-48a5-9744-c0121f586640
+      name: Transformation, from unspecified
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, from unspecified, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
+  - flow:
+      uuid: c3f83a91-4888-41a4-add9-fd01678a1e5f
+      name: Transformation, to annual crop
+      categories:
+      - natural resource
+      - land
+      unit: square meter
+    amount: 0.0
+    source: 'Land transformation, to annual crop, direct land-use change, 20 years (1998 to 2018), country statistics, ADR 0075: 0, because the country''s cropland did not grow (FAOSTAT).'
   data_quality:
     status: screening
     sources:

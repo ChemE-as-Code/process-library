@@ -87,6 +87,40 @@ def _luc(act: dict) -> dict[str, float]:
     return {e["source"].split(",")[1].split()[0]: e["amount"] for e in rows}
 
 
+def _land(act: dict) -> dict[str, float]:
+    """The land transformed, m2 per kg, by the name of its flow."""
+    return {r["flow"]["name"].removeprefix("Transformation, "): r["amount"] for r in act["resources"] if r["flow"]["unit"] == "square meter"}
+
+
+def test_every_crop_carries_land_transformation_in_m2_and_what_is_taken_is_what_is_turned_into_crop(activities: dict[str, dict]) -> None:
+    flows = {f["uuid"] for f in (*oc.TRANSFORMED.values(), oc.TO_CROP)}
+    for oid, act in activities.items():
+        rows = [r for r in act["resources"] if r["flow"]["unit"] == "square meter"]
+        assert {r["flow"]["uuid"] for r in rows} == flows and len(rows) == 4, oid
+        assert all(r["source"].startswith("Land transformation, ") and "20 years (1998 to 2018)" in r["source"] and "FAOSTAT" in r["source"] for r in rows), oid
+        land = _land(act)
+        to_crop = land.pop("to annual crop")
+        assert to_crop == pytest.approx(sum(land.values()), rel=1e-5), oid
+        # carbon is lost where, and only where, land is transformed
+        assert (to_crop > 0) == (sum(_luc(act).values()) > 0), oid
+
+
+def test_land_transformation_by_hand(activities: dict[str, dict]) -> None:
+    """Brazilian soybeans from FAOSTAT: the new share of the area, over 20 years, by the net loss of forest and of pasture."""
+    grain = (3378.5 + 3390.4 + 3184.7) / 3
+    then, now = (11.486478 + 13.303656 + 13.06141) / 3, (33.959879 + 34.777936 + 35.895207) / 3
+    total = (now - then) / now * (63.494 - 52.964) / 35.554442 * 10000 / grain / 20
+    forest, pasture = 572.26495 - 507.6237, 175.1521 - 173.3608
+    assert _land(activities["soybeans-br"]) == pytest.approx({
+        "from forest, unspecified": total * forest / (forest + pasture), "from grassland, natural, for livestock grazing": total * pasture / (forest + pasture),
+        "from unspecified": 0.0, "to annual crop": total}, rel=1e-4, abs=1e-12)
+    assert total == pytest.approx(0.0285, rel=1e-2)
+    # Viet Nam: forest grew and pasture did not shrink, so the statistics show no previous use
+    rice = _land(activities["rice-paddy-vn"])
+    assert rice["from unspecified"] == rice["to annual crop"] > 0
+    assert set(_land(activities["wheat-grain-fr"]).values()) == {0.0}
+
+
 def test_every_crop_reports_land_use_change_as_a_component_with_method_period_and_sensitivity(activities: dict[str, dict]) -> None:
     for oid, act in activities.items():
         rows = [e for e in act["emissions"] if e["source"].startswith("LUC, ")]

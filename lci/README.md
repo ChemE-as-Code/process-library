@@ -470,7 +470,7 @@ refused); the default build does not change with anything below.
   it is stale; #1815). Wheat, barley, paddy rice, soybeans, rapeseed, potatoes, sugar beet and sugar cane, 48 crop
   and country versions, each its own id (`wheat-grain-fr`), per kg at the farm gate, crop years around 2018, screening,
   **direct land-use change over 20 years included** as two rows marked `LUC` (biomass and soil carbon, ADR 0075;
-  `lci/open/sources/crops-land-use-extract.csv`) and land occupation as a resource flow. Inputs: FAOSTAT yields, residue nitrogen, rice methane and
+  `lci/open/sources/crops-land-use-extract.csv`) and land occupation and transformation (m2) as resource flows. Inputs: FAOSTAT yields, residue nitrogen, rice methane and
   fertiliser products (CC BY 4.0) and fertiliser rates by crop (Ludemann et al. 2022, CC0), as the extract
   `lci/open/sources/crops-2018-extract.csv` (`--extract` rebuilds it from the raw files), and
   `lci/open/sources/crops-factors.yaml`, every factor with its source or ASSUMED. The field emissions are rows of

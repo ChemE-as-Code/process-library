@@ -10,7 +10,8 @@ divided by the yield (mean of 2017 to 2019); nitrogen as urea and ammonium nitra
 superphosphate, K2O as potassium chloride; field diesel, drying heat and irrigation electricity; and the
 field emissions as separate rows: direct N2O of fertiliser and of crop residues, indirect N2O, CO2 of
 urea and lime, methane of paddy rice, and the exhaust of the field diesel; nitrate and phosphate to surface water (#1818). The whole burden goes to the
-main crop, straw is burden-free. Land occupation is a resource flow, and direct land-use change over 20 years
+main crop, straw is burden-free. Land occupation (m2 for a year) and
+transformation (m2) are resource flows, and direct land-use change over 20 years
 (``lci/open/sources/crops-land-use-extract.csv``, ADR 0075, #1816) is two emission rows of its own, marked ``LUC``:
 the carbon of biomass and the carbon of soil.
 
@@ -55,6 +56,13 @@ N2O_ENGINE = {"uuid": "afd6d670-bbb0-4625-9730-04088a5b035e", "name": "Dinitroge
 CO2_BIOMASS = {"uuid": "78eb1859-abd9-44c6-9ce3-f3b5b33d619c", "name": "Carbon dioxide, from soil or biomass stock", "categories": ["air", "non-urban air or from high stacks"], "unit": "kilogram"}
 CO2_SOIL = {"uuid": "e4e9febc-07c1-403d-8d3a-6707bb4d96e6", "name": "Carbon dioxide, from soil or biomass stock", "categories": ["air"], "unit": "kilogram"}
 OCCUPATION = {"uuid": "c5aafa60-495c-461c-a1d4-b262a34c45b9", "name": "Occupation, annual crop", "categories": ["natural resource", "land"], "unit": "square meter-year"}
+#: the land transformed, by where it came from (the key of Expansion), and what it became; flows of lci/flows/library-flows.yaml
+TRANSFORMED = {
+    "forest": {"uuid": "0930b6b8-d9c6-4462-966f-ac7495b63bed", "name": "Transformation, from forest, unspecified", "categories": ["natural resource", "land"], "unit": "square meter"},
+    "grassland": {"uuid": "c12ed8b5-8452-43ca-9986-a814e908e792", "name": "Transformation, from grassland, natural, for livestock grazing", "categories": ["natural resource", "land"], "unit": "square meter"},
+    "unspecified": {"uuid": "29630a65-f38c-48a5-9744-c0121f586640", "name": "Transformation, from unspecified", "categories": ["natural resource", "land"], "unit": "square meter"},
+}
+TO_CROP = {"uuid": "c3f83a91-4888-41a4-add9-fd01678a1e5f", "name": "Transformation, to annual crop", "categories": ["natural resource", "land"], "unit": "square meter"}
 C_TO_CO2 = 44 / 12
 
 HEADER = """\
@@ -179,7 +187,8 @@ class Expansion:
     cropland: float  # ha gained, net; 0 when the cropland shrank
     harvested: float  # ha harvested of all primary crops now
     explained: float  # share of the growth of the growing crops that is new cropland
-    forest: float  # share of the new cropland taken from forest, the rest from grassland
+    forest: float  # share of the new cropland taken from forest
+    grassland: float  # share taken from permanent meadows and pastures; the rest has no known previous use
     biomass: float  # t C per ha lost from biomass
     soil: float  # t C per ha lost from soil
     biomass_text: str
@@ -212,9 +221,10 @@ class Model:
         cropland = max(0.0, area("Cropland", now) - area("Cropland", then))
         harvested, growth = (self.land["faostat-qcl", code, ALL_CROPS, element, self.year] for element in ("Area harvested", "Growth of area harvested"))
         if not cropland:
-            return Expansion(0.0, harvested, 0.0, 0.0, 0.0, 0.0, "", "")
+            return Expansion(0.0, harvested, 0.0, 0.0, 0.0, 0.0, 0.0, "", "")
         forest, grass = lost("Forest land"), lost("Permanent meadows and pastures")
-        share = forest / max(cropland, forest + grass)
+        source = max(cropland, forest + grass)
+        share, grass_share = forest / source, grass / source
         stock = self.land_mean("faostat-rl", code, "Forest land", "Carbon stock in living biomass", then) * 1e6 / area("Forest land", then)
         place = luc["countries"][code]
         zone = luc["zones"][place["zone"]]
@@ -222,9 +232,9 @@ class Model:
         biomass = max(0.0, share * stock + (1 - share) * grass_stock - crop_stock)
         soil = place["soc_t_per_ha"] * (1 - zone["f_lu"])
         where = f"{place['zone'].replace('-', ' ')}, {place['soil']}, ASSUMED for the country"
-        biomass_text = f"{share:.3f} forest at {stock:.1f} t C per ha (FAOSTAT, living biomass of the country's forest) and {1 - share:.3f} grassland at {grass_stock} less {crop_stock} of the crop (IPCC 2006 Tier 1, {where}), not below 0"
+        biomass_text = f"{share:.3f} forest at {stock:.1f} t C per ha (FAOSTAT, living biomass of the country's forest) and {1 - share:.3f} grassland, or land of unknown previous use counted as such, at {grass_stock} less {crop_stock} of the crop (IPCC 2006 Tier 1, {where}), not below 0"
         soil_text = f"native stock {place['soc_t_per_ha']} t C per ha x (1 - {zone['f_lu']}) (IPCC 2006 Tier 1, {where})"
-        return Expansion(cropland, harvested, min(1.0, cropland / growth), share, biomass, soil, biomass_text, soil_text)
+        return Expansion(cropland, harvested, min(1.0, cropland / growth), share, grass_share, biomass, soil, biomass_text, soil_text)
 
     def new_land(self, crop: dict, code: str) -> float:
         """The share of the crop's present area that is cropland gained within the period."""
@@ -276,8 +286,8 @@ class Model:
         return spec["mj_per_kg"] / lhv, f"{spec['mj_per_kg']} MJ per kg / {lhv} MJ/kg; {spec['note']}", spec["ref"]
 
 
-def land_rows(model: Model, crop: dict, code: str, per_ha: float) -> tuple[dict, list[dict], str]:
-    """The land occupation, the two rows of direct land-use change and the note that states the component."""
+def land_rows(model: Model, crop: dict, code: str, per_ha: float) -> tuple[list[dict], list[dict], str]:
+    """The land occupation and transformation, the two rows of direct land-use change and the note that states the component."""
     luc, years = model.f["land_use_change"], f"{model.f['land_use_change']['start_years'][1]} to {model.year}"
     period, change, new = luc["period"], model.expansion(code), model.new_land(crop, code)
     square_metres = 10000.0 / per_ha
@@ -294,17 +304,25 @@ def land_rows(model: Model, crop: dict, code: str, per_ha: float) -> tuple[dict,
         why = f"{area} (growth of its harvested area x {change.explained:.3f}, the cropland gained over the growth of all growing crops, FAOSTAT)"
         rows = [(CO2_BIOMASS, biomass, "biomass", change.biomass_text), (CO2_SOIL, soil, "soil", soil_text)]
         emissions = [{"flow": dict(flow), "amount": amount, "source": f"LUC, {what} carbon, {method}: {why} x {lost[what]:.2f} t C per ha x 44/12 / {period} years / {per_ha:.0f} kg/ha. Carbon lost: {text}."} for flow, amount, what, text in rows]
-        shown = f"{area}, {change.forest:.0%} of it from forest and the rest from grassland, a transformation of {sig(new * square_metres / period, 3)} m2 per kg (no flow in the open flow list)"
+        shares = {"forest": change.forest, "grassland": change.grassland, "unspecified": max(0.0, round(1 - change.forest - change.grassland, 12))}
+        origins = {name: new * share * square_metres / period for name, share in shares.items()}
+        losses = "net loss of forest land and of permanent meadows and pastures over the larger of the growth of cropland and the two losses together, FAOSTAT"
+        land = lambda share: f"{why} x {share}10,000 m2 / {per_ha:.0f} kg/ha / {period} years"  # noqa: E731
+        transformed = [(TRANSFORMED[name], amount, f"from {name}", land(f"{shares[name]:.3f} {'without a known previous use' if name == 'unspecified' else 'from ' + name} ({losses}) x ")) for name, amount in origins.items()]
+        transformed.append((TO_CROP, sum(origins.values()), "to annual crop", land("")))
+        shown = f"{area}, {change.forest:.0%} of it from forest, {change.grassland:.0%} from grassland and {shares['unspecified']:.0%} without a known previous use, a transformation of {sum(origins.values()):.3g} m2 per kg"
     else:
         reason = "the country's cropland did not grow" if not change.cropland else "the crop's harvested area did not grow"
         emissions = [{"flow": dict(flow), "amount": 0.0, "source": f"LUC, {what} carbon, {method}: 0, because {reason} (FAOSTAT)."} for flow, what in ((CO2_BIOMASS, "biomass"), (CO2_SOIL, "soil"))]
+        transformed = [(flow, 0.0, what, f"0, because {reason} (FAOSTAT)") for flow, what in ((*((TRANSFORMED[name], f"from {name}") for name in TRANSFORMED), (TO_CROP, "to annual crop")))]
         shown = f"0 because {reason}; conversions inside a country that net out are not seen"
+    resources = [occupation, *({"flow": dict(flow), "amount": sig(amount), "source": f"Land transformation, {what}, {method}: {text}."} for flow, amount, what, text in transformed)]
     statistical = change.cropland * (change.biomass + change.soil) * 1000 * C_TO_CO2 / period / change.harvested / per_ha
     note = (
         f"LAND-USE CHANGE INCLUDED as a component of its own (rows marked LUC), {method}: {biomass + soil:.3g} kg CO2 per kg, biomass {biomass:.3g} and soil {soil:.3g}; {shown}. "
         f"Sensitivity, statistical land-use change (the same carbon over all crops of the country by harvested area): {statistical:.3g} kg CO2 per kg. Indirect land-use change is not counted."
     )
-    return occupation, emissions, note
+    return resources, emissions, note
 
 
 def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
@@ -386,7 +404,7 @@ def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
     for flow, gas in ((CO2, "co2"), (CH4_FOSSIL, "ch4"), (N2O_ENGINE, "n2o")):
         emissions.append({"flow": dict(flow), "amount": sig(diesel * engine[gas]["value"]), "source": f"Exhaust of the field diesel: {engine[gas]['source']}."})
 
-    occupation, land_use_change, land_note = land_rows(model, crop, code, per_ha)
+    land, land_use_change, land_note = land_rows(model, crop, code, per_ha)
     emissions += land_use_change
     refs += f["land_use_change"]["refs"]
 
@@ -417,7 +435,7 @@ def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
         "location": code,
         "inputs": inputs,
         "emissions": emissions,
-        "resources": [occupation],
+        "resources": land,
         "data_quality": {
             "status": "screening",
             "sources": [{k: f["sources"][r][k] for k in ("citation", "licence", "terms", "url") if k in f["sources"][r]} for r in [*dict.fromkeys(r for r in refs if r != "own"), "own"]],

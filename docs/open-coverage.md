@@ -1250,7 +1250,11 @@ The other 38 are 0 because the country's cropland did not grow; net statistics d
 country. Brazil's soybeans compare with about 0.69 in Pereira et al. 2025 (from maps, 2000 to 2019), 1.8 times lower; no open value was
 read for the others.
 
-**OPEN:** the area transformed stands in the notes only (the open flow list has no flow for it); occupation of forestry and mining; wood
+Land transformation is in the inventory too, in m2 per kg: from forest, from grassland, from unspecified (the statistics show no
+previous use) and to annual crop, for example 0.0285 for `soybeans-br` and 0.0954 for `soybeans-ar`. FEDEFL has no such flow, so
+these four are flows of the library's own list (`lci/flows/library-flows.yaml`).
+
+**OPEN:** occupation of forestry and mining; wood
 products and perennial crops; maps instead of national statistics; characterisation of land use (#1790).
 
 ### Input-output backstop: products without a process dataset (2026-12-31, #1812)

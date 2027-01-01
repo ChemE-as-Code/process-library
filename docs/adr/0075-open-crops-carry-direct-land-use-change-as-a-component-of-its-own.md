@@ -4,8 +4,8 @@
 - **Deciders:** the maintainer; drafted by an agent session for #1816, whose plan asked for a direct method from country
   statistics with statistical land-use change as a sensitivity only
 - **Scope:** the LCI pipeline: `scripts/open_crops.py`, `lci/open/crops.yaml`, `lci/open/sources/crops-factors.yaml`
-  (`land_use_change`), `lci/open/sources/crops-land-use-extract.csv`, three entries of `lci/flows/fedefl-crosswalk.yaml`.
-  It adds to [ADR 0060](0060-an-open-elementary-flow-list-and-method-for-the-open-background.md); no schema and no
+  (`land_use_change`), `lci/open/sources/crops-land-use-extract.csv`, three entries of `lci/flows/fedefl-crosswalk.yaml`,
+  the new `lci/flows/library-flows.yaml` and its reading in `scripts/lci_flows.py`, the exports and the installer that name the list. It adds to [ADR 0060](0060-an-open-elementary-flow-list-and-method-for-the-open-background.md); no schema and no
   impact method changes.
 
 ## Context
@@ -33,8 +33,8 @@ and can be checked by hand).
    grew). The rest of the growth came from other crops, fallow or a second harvest. Nothing is counted where the cropland or
    the crop did not grow.
 3. **Previous use.** Forest share = net loss of forest land / max(growth of cropland, net loss of forest + net loss of
-   permanent meadows and pastures). The rest counts as grassland, also where neither loss explains it (ASSUMED, so that
-   unexplained land is not free of carbon).
+   permanent meadows and pastures). Grassland has its share in the same way. What neither loss explains has no known
+   previous use; its carbon is counted as grassland's (ASSUMED, so that unexplained land is not free of carbon).
 4. **Carbon.** Biomass: FAOSTAT's living biomass of the country's forest per hectare at the start, or the IPCC grassland default,
    less that of an annual crop. Soil: the native reference stock x (1 - the factor of long-term cultivation), 0 to 30 cm, lost in
    the 20 years. All IPCC defaults are those of 2006, as FAO's EX-ACT guidelines restate them. One climate and one soil class
@@ -47,9 +47,18 @@ and can be checked by hand).
 6. **Biogenic carbon.** The CO2 of a lost stock counts as fossil CO2. Uptake by the crop and its release stay at 0 (ADR 0060).
 7. **Sensitivity.** The note of each crop gives the statistical land-use change: the carbon of the country's whole cropland growth
    over all harvested area. It is never in the result. Indirect land-use change is not counted.
-8. **Land.** Occupation is a resource flow, 10,000 m2 / yield x one year per harvest (ASSUMED). FEDEFL has one flowable, `Land use`
-   (m2 for a year), and **none for transformation**: the area transformed stands in the crop's note. Land use is not
-   characterised until #1790 decides the methods.
+8. **Land.** Occupation is a resource flow, 10,000 m2 / yield x one year per harvest (ASSUMED), exported as FEDEFL's `Land use`.
+   Transformation is four resource flows in m2 per kg: from forest, from grassland, from unspecified, and to annual crop, which is
+   their sum. Each is new land x share x 10,000 m2 / yield / 20 years, and every crop has all four, also when they are 0. Land use is
+   not characterised until #1790 decides the methods.
+9. **Flows of the library's own.** FEDEFL 1.4.0 has no flow in m2 and none for transformation. Its `Land use` is m2 for a year: using it
+   would count a one-time change as occupation. So `lci/flows/library-flows.yaml` defines the four flows, with a version,
+   stable identifiers (uuid5 in the Atlas namespace) and FEDEFL's contexts. `load_crosswalk` reads it beside the crosswalk and
+   refuses a flow that stands in both. No output calls them FEDEFL flows: the workbook and the multifunctional file give the list
+   `atlas-1.0.0`, `datapackage.json` has them under `library`, the openLCA and EcoSpold2 notes say so, and the installer
+   records the list on the flow. They install into the same biosphere database as the FEDEFL flows, and link to biosphere3's
+   transformation flows with `flows="biosphere3"`. The crosswalk file and its schema stay purely FEDEFL, as ADR 0074 left the method
+   schema as it is. A flow goes here only when FEDEFL has none, and moves to the crosswalk when it gets one.
 
 ## Consequences
 
@@ -63,13 +72,14 @@ and can be checked by hand).
   tropical soil loss to about a third on the same reference stock.
 - Occupation is an upper value where the land bears two or three harvests a year (rice in Asia).
 - The crops' names change from "excluding" to "including direct land-use change"; their ids stay.
-- Open: occupation of forestry and mining, wood products, perennial crops, maps instead of statistics, a flow for
-  transformation, and `soybean-oil-refined`, which keeps its own farm figure without land-use change (#1804).
+- A tool that knows only FEDEFL does not recognise the four transformation flows; a method for them has to name them (or biosphere3's).
+- Open: occupation of forestry and mining, wood products, perennial crops, maps instead of statistics, and `soybean-oil-refined`, which keeps its own farm figure without land-use change (#1804).
 
 ## Evidence
 
 - Issue #1816 (tracker #1810); `lci/open/crops.yaml`; `docs/open-coverage.md`, section 8.
 - `tests/test_open_crops.py`: Brazilian and Argentine soybeans against hand sums from the FAOSTAT values, the zero cases, and
-  the component in every crop. `tests/test_flow_crosswalk.py`: the flows against bw2io's list.
+  the component in every crop, the land transformed by hand and its balance. `tests/test_flow_crosswalk.py`: the flows against bw2io's
+  list, the library's own flows labelled as such and refused when FEDEFL has them.
 - FAOSTAT Land Use and Crops and livestock products (CC BY 4.0); Bernoux et al. 2016, EX-ACT Technical Guidelines v7 (FAO), cited
   facts; GHG Protocol, Land Sector and Removals Standard v1.1. The IPCC site refuses automated access and was not read.

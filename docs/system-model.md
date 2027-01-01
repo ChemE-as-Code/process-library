@@ -212,7 +212,7 @@ the review checklist ([governance.md](governance.md)).
   result is stated with and without them. The name says that it is included; the note gives the component, the method, the
   period and the sensitivity (statistical land-use change, the same carbon spread over all crops of the country). The CO2
   of a lost carbon stock counts as fossil CO2 does; biogenic CO2 of the crop itself stays at 0 (ADR 0060). Indirect
-  land-use change is never in a result. Land occupation is a resource flow (m2 for a year); there is no characterisation
+  land-use change is never in a result. Land occupation (m2 for a year) and transformation (m2, by the previous use) are resource flows; there is no characterisation
   of land use until the methods are decided (#1790). An activity that takes its farm figure from a source without
   land-use change says "excluding land-use change" in its name and gives the sensitivity in its note (soybean oil: #1804).
 - **Data freshness:** primary data at most 5 years old and secondary data at most 10 years old

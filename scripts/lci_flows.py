@@ -5,6 +5,8 @@ ships it; ADR 0053, ADR 0055). ``lci/flows/fedefl-crosswalk.yaml`` maps every on
 Federal LCA Commons Elementary Flow List (FEDEFL), an open list, and ``lci/methods/ipcc-ar6-gwp.yaml``
 holds the IPCC AR6 global warming potentials keyed by FEDEFL flowables. Every other file of
 ``lci/methods/`` (particulate matter, #1813) is a further method of the open variant in the same form.
+What FEDEFL has no flow for (the transformation of land) has a flow of the library's own in
+``lci/flows/library-flows.yaml``, labelled as its own list in every output (ADR 0075).
 The cumulative energy demand is read from ``lci/open/sources/category-factors.yaml``, where the energy
 content of every resource stands (:func:`load_energy_method`, ADR 0074).
 
@@ -37,6 +39,8 @@ CROSSWALK_SCHEMA = "cheme-as-code/lci-flow-crosswalk/v1"
 METHOD_SCHEMA = "cheme-as-code/lci-method/v1"
 #: the method the results table and ``elementary_flows.method`` name; the others follow it
 MAIN_METHOD = "ipcc-ar6-gwp.yaml"
+#: the library's own flows, where FEDEFL has none (ADR 0075), beside the crosswalk
+LIBRARY_FLOWS = "library-flows.yaml"
 #: the energy factors, their sources and the definition of the cumulative energy demand (ADR 0074), below lci/
 ENERGY_FACTORS = "open/sources/category-factors.yaml"
 #: the resource groups of the cumulative energy demand; ``total`` is their sum
@@ -78,8 +82,36 @@ def load_crosswalk(path: Path, schema: Path) -> tuple[dict, list[str]]:
             problems.append(f"{path.name}: flows.{uuid}: FEDEFL {fed['uuid']} is {seen[fed['uuid']]} in another entry, {identity} here")
         if entry["match"] == "near" and not entry.get("review"):
             problems.append(f"{path.name}: flows.{uuid}: a near match needs its review text")
+    problems += _add_library_flows(data, path.with_name(LIBRARY_FLOWS))
     data["_by_name"] = {(e["biosphere3"]["name"], tuple(e["biosphere3"]["categories"])): u for u, e in data["flows"].items()}
     return data, problems
+
+
+def _add_library_flows(crosswalk: dict, path: Path) -> list[str]:
+    """Add the library's own flows to the entries of *crosswalk* (in place), each with its ``list``. The open side
+    stays under the key ``fedefl``, which every reader of an entry takes; ``match: none`` and ``list`` say it is not
+    FEDEFL's. Returns the problems; a library without the file has no such flow."""
+    if not path.is_file():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    missing = [k for k in ("list", "version", "title", "source", "licence", "flows") if not data.get(k)]
+    if missing:
+        return [f"{path.name}: no {', '.join(missing)}"]
+    name, problems = f"{data['list']}-{data['version']}", []
+    taken = {e["fedefl"]["uuid"] for e in crosswalk["flows"].values()}
+    for uuid, entry in data["flows"].items():
+        bio, flow = entry.get("biosphere3") or {}, entry.get("flow") or {}
+        if not (entry.get("review") and {"name", "categories", "unit"} <= set(bio) and {"uuid", "name", "context", "unit"} <= set(flow)):
+            problems.append(f"{path.name}: flows.{uuid}: needs biosphere3 (name, categories, unit), flow (uuid, name, context, unit) and review")
+        elif uuid in crosswalk["flows"] or flow["uuid"] in taken:
+            problems.append(f"{path.name}: flows.{uuid}: stands in {name} and in the FEDEFL crosswalk, or twice")
+        elif BW_UNITS.get(flow["unit"]) != bio["unit"]:
+            problems.append(f"{path.name}: flows.{uuid}: unit {flow['unit']} is not {bio['unit']}")
+        else:
+            taken.add(flow["uuid"])
+            crosswalk["flows"][uuid] = {"biosphere3": bio, "fedefl": flow, "match": "none", "by": "library flow", "review": entry["review"], "list": name}
+    crosswalk["_library"] = {"file": f"lci/flows/{path.name}", "list": name, "title": data["title"], "source": " ".join(data["source"].split()), "licence": data["licence"], "decision": "docs/adr/0075-open-crops-carry-direct-land-use-change-as-a-component-of-its-own.md"}
+    return problems
 
 
 def load_method(path: Path, schema: Path) -> tuple[dict, list[str]]:
@@ -199,6 +231,8 @@ def to_open(exchanges: list[dict], crosswalk: dict, where: str) -> None:
         exchange["unit"] = BW_UNITS[fed["unit"]]
         exchange["atlas flow uuid"] = fed["uuid"]
         exchange["atlas biosphere3 uuid"] = uuid
+        if entry.get("list"):
+            exchange["atlas flow list"] = entry["list"]  # the library's own flow, not FEDEFL's (ADR 0075)
         if factor != 1.0:
             exchange["atlas biosphere3 factor"] = _number(1.0 / factor)
             exchange["amount"] = _number(float(exchange["amount"]) * factor)
@@ -233,7 +267,7 @@ def flow_table(crosswalk: dict, *methods: dict) -> list[dict]:
     for uuid, entry in sorted(crosswalk["flows"].items(), key=lambda kv: (kv[1]["fedefl"]["name"].lower(), kv[1]["fedefl"]["context"], kv[0])):
         fed, bio = entry["fedefl"], entry["biosphere3"]
         rows.append({
-            "list": f"fedefl-{crosswalk['to']['version']}", "uuid": fed["uuid"], "name": fed["name"], "categories": "::".join(fed["context"].split("/")),
+            "list": entry.get("list") or f"fedefl-{crosswalk['to']['version']}", "uuid": fed["uuid"], "name": fed["name"], "categories": "::".join(fed["context"].split("/")),
             "unit": BW_UNITS[fed["unit"]], "cas": fed.get("cas", ""), "biosphere3 uuid": uuid, "biosphere3 name": bio["name"],
             "biosphere3 categories": "::".join(bio["categories"]), "biosphere3 unit": bio["unit"], "factor": float(entry.get("factor", 1.0)),
             "match": entry["match"], "review": entry.get("review", ""),
@@ -282,6 +316,7 @@ def crosswalk_meta(crosswalk: dict) -> dict:
     return {
         "file": "lci/flows/fedefl-crosswalk.yaml", "from": crosswalk["from"]["list"], "to": f"{to['list']}-{to['version']}", "title": to["title"],
         "source": " ".join(to["source"].split()), "licence": to["licence"], "notice": "lci/flows/NOTICE.md",
+        **({"library_flows": crosswalk["_library"]} if crosswalk.get("_library") else {}),
     }
 
 
@@ -307,7 +342,8 @@ def used_flows(exchanges: list[dict], crosswalk: dict, open_list: bool) -> list[
         fed, bio = entry["fedefl"], entry["biosphere3"]
         found.setdefault(uuid, {
             "biosphere3": {"uuid": uuid, "name": bio["name"], "categories": list(bio["categories"]), "unit": bio["unit"]},
-            "fedefl": {"uuid": fed["uuid"], "name": fed["name"], "context": fed["context"], "unit": BW_UNITS[fed["unit"]]},
+            # a flow of the library's own stands under "library", never under "fedefl" (ADR 0075)
+            "library" if entry.get("list") else "fedefl": {"uuid": fed["uuid"], "name": fed["name"], "context": fed["context"], "unit": BW_UNITS[fed["unit"]], **({"list": entry["list"]} if entry.get("list") else {})},
             "factor": float(entry.get("factor", 1.0)), "match": entry["match"], **({"review": entry["review"]} if entry.get("review") else {}),
         })
     return sorted(found.values(), key=lambda f: (f["biosphere3"]["name"].lower(), f["biosphere3"]["categories"]))
