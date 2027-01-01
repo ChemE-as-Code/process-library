@@ -479,3 +479,26 @@ def test_ammonia_energy_kpis_are_bound_with_their_constants() -> None:
     assert kpis["natural-gas-feed-plus-fuel"]["constants"]["ng-lhv"]["unit"] == "MJ/kg"
     assert "runs/benchmark-kpis.md" in kpis["steam-net-export"]["constants"]["mp-steam-enthalpy"]["source"]
     assert "constants" not in kpis["process-co2"]
+
+
+def test_ammonia_run_accounting():
+    """Reconcile the published cumulative totals at each historical job boundary."""
+    import csv
+    from decimal import Decimal
+
+    ledger = KIT / "processes/ammonia-1/runs/ledger.csv"
+    with ledger.open(encoding="utf-8", newline="") as stream:
+        sessions = [r for r in csv.DictReader(stream) if r["section"] != "basis (pre-existing)"]
+    report = (KIT / "docs/benchmarks.md").read_text(encoding="utf-8").splitlines()
+    fields = ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "turns", "wall_s")
+    for label, job in (
+        ("First complete draft (S9)", "S9-review-detail-gates-r1"),
+        ("Basic merge", "S5e-merge"),
+        ("Blind KPI report", "bench-kpis"),
+        ("Total through S11", "S11-review-layout-r1"),
+    ):
+        end = next(i for i, row in enumerate(sessions, 1) if row["job"] == job)
+        rows = sessions[:end]
+        cost = sum(Decimal(row["cost_usd"]) for row in rows)
+        totals = [str(sum(int(row[field]) for row in rows)) for field in fields]
+        assert "| " + " | ".join([label, str(end), f"{cost:.2f}", *totals]) + " |" in report

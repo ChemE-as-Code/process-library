@@ -199,3 +199,58 @@ build and the strict catalog build fail on it (`tests/test_benchmarks.py`).
    conditions match.
 4. Build with `--strict`. A value outside its range is either a data error to fix or a real
    difference to explain in `out_of_range_reason`.
+
+## Ammonia-1 blind comparison and run cost
+
+The natural-gas reforming case reached **balanced** calculation maturity and
+**screening** design maturity. At S11 (`32b630f`), concept passed 7/7 gates,
+basic 13/13 and detail 4/5. Datasheet weights and nozzle locations remained open.
+Agents performed the reviews and basic sign-off. The HAZOP remained proposed.
+
+### What the blind calculation found
+
+These results use the signed-off design at `7535684`, per tonne of liquid product.
+See [the calculation](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ammonia-1/runs/benchmark-kpis.md)
+and [the cited BREF and IEA references](https://github.com/ChemE-as-Code/process-library/blob/main/benchmarks/ammonia.yaml).
+The run withheld the registry. Blindness was partial because a design agent consulted
+the BREF and the KPI agent saw a range quoted in D-034 during a search.
+
+| Indicator | Design | Reference | Comparison |
+|---|---:|---:|---|
+| Net energy, GJ/t LHV | 26.97 | 27.6–31.8 | Below |
+| Gross energy, GJ/t LHV | 30.13 | 32.4 | Below |
+| Gas feed and fuel, GJ/t LHV | 28.01 | 29.3–31.1 and 32.1 | Below both |
+| Process CO₂, t/t | 1.164 | 1.15–1.40 | Inside |
+| Total direct CO₂, t/t | 1.558 | 1.8 | Below |
+| Net steam export, GJ/t | +3.16 | +4.8 | Below |
+| Loop pressure, bar(a) | 154 | 100–250 | Inside |
+| Conversion per pass, % | 25.5 | 20–30 | Inside on total gas, slightly above at 30.2 on H₂ + N₂ |
+| Reformer NOₓ, mg/Nm³ | Unknown | 90–230 | Unmodelled |
+| NOₓ, kg/t | Unknown | 0.29–0.32 and 0.6–1.3 | Unmodelled |
+
+The low energy figures warrant investigation. Imported electric drives shift emissions
+off site and count electricity at delivered energy. The furnace assumes complete
+combustion and 1.5% casing loss. Steam export uses enthalpy, and steam and refrigeration
+use separate calculations. Without whole-plant energy closure these results cannot
+establish an efficiency advantage. The catalog now evaluates the four energy and two
+CO₂ indicators on the current inventory, which changed after the D-062 purge split.
+
+### Cumulative session accounting
+
+The [ledger](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ammonia-1/runs/ledger.csv)
+includes core fixes and interrupted jobs. Following the run plan, these totals exclude
+the three pre-existing basis sessions. Wall seconds sum session durations.
+
+| Through | Sessions | USD | Input | Output | Cache read | Cache write | Turns | Wall seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First complete draft (S9) | 50 | 197.25 | 5960 | 2502022 | 443631130 | 10922540 | 4242 | 63735 |
+| Basic merge | 59 | 241.16 | 7208 | 2903599 | 537222097 | 13990734 | 5061 | 79968 |
+| Blind KPI report | 60 | 243.30 | 7280 | 2934075 | 541155635 | 14137606 | 5106 | 80461 |
+| Total through S11 | 77 | 311.59 | 9420 | 3593515 | 657263421 | 20506926 | 6421 | 115355 |
+
+Summing session costs before rounding gives USD 311.5932922. The
+[issue addendum](https://github.com/ChemE-as-Code/process-library/issues/304)
+adds rounded subtotals (243.30 + 68.30), giving USD 311.60.
+The [intervention log](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ammonia-1/runs/interventions.md)
+records owner decisions and orchestration. The ledger lacks per-session permission
+denial counts and numeric exit codes. Costs after S11 are outside this snapshot.
