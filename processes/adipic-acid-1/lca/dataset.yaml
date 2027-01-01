@@ -15,9 +15,10 @@ boundary: gate-to-gate foreground of the plant
 technology: Oxidation of cyclohexanone with nitric acid over Cu/V at 313-343 K and 0.3-0.4 MPa(a) in a
   circulating mother liquor (40 mol HNO3 per mol ketone, 60 wt% acid on acid and water), 94 % to adipic
   acid; NOx bleached with air and absorbed to nitric acid; the tail gas (39 mol% N2O) through catalytic
-  N2O decomposition (92.5 % destruction, 89 % availability); water removed by vacuum distillation; crystallisation
-  by cooling, mother liquor recycled with a purge from which the nitric acid is recovered; recrystallisation
-  from water and drying; 100 kt/a in 8000 h
+  N2O decomposition (92.5 % destruction, 97 % availability ASSUMED for redundant trains in design, 89
+  % in ipcc-tier-1); water removed by vacuum distillation; crystallisation by cooling, mother liquor recycled
+  with a purge from which the nitric acid is recovered; recrystallisation from water and drying; 100 kt/a
+  in 8000 h
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:n2o-decomposition-catalyst
@@ -49,8 +50,7 @@ cutoff:
 uuid: a97468e0-fe94-54b7-812c-1ac2bb525e54
 version: 0.2.0
 geography:
-  description: Generic site beside the cyclohexanone and nitric acid plants, not chosen (GLO); one design
-    case
+  description: Generic site beside the cyclohexanone and nitric acid plants, not chosen (GLO)
 time:
   start: 2026
 valid_until: 2031
@@ -185,7 +185,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 19854.5
+  amount: 19765.4
   unit: kWh
   link:
     source: flowsheet energy streams Q4 (the water column's reboiler, after R-301's heat Q3), Q7 (purge
@@ -341,11 +341,11 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2O: 0.085811268
-      'NO': 0.006568167
-      CO2: 0.055048787
-      N2: 0.678355336
-      O2: 0.174216443
+      N2O: 0.049884672
+      'NO': 0.006568163
+      CO2: 0.055048686
+      N2: 0.70122187
+      O2: 0.187276609
     formulas:
       N2O: N2O
       'NO': 'NO'
@@ -480,7 +480,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 324.8852802
+  amount: 324.8846833
   unit: kg
   provenance: calculated
   link:
@@ -586,7 +586,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 4003.497169
+  amount: 4138.450195
   unit: kg
   provenance: calculated
   free: true
@@ -608,14 +608,14 @@ exchanges:
 - key: emission:N2O
   title: N2O to the environment
   type: emission
-  amount: 506.4383643
+  amount: 294.4078609
   unit: kg
   provenance: calculated
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: 'N2O after catalytic decomposition: 92.5 % destroyed in the 89 % of the year the unit runs
-      (IPCC 2006 defaults, D-008)'
+    source: 'N2O after catalytic decomposition: 92.5 % destruction while online (IPCC 2006), 97 % availability
+      ASSUMED in design or 89 % IPCC Tier 1 default in ipcc-tier-1 (D-008)'
   cas: 10024-97-2
   flow:
   - list: ef-3.1
@@ -629,8 +629,8 @@ exchanges:
   streams:
   - S17
   - S35
-  source: 'N2O after catalytic decomposition: 92.5 % destroyed in the 89 % of the year the unit runs (IPCC
-    2006 defaults, D-008)'
+  source: 'N2O after catalytic decomposition: 92.5 % destruction while online (IPCC 2006), 97 % availability
+    ASSUMED in design or 89 % IPCC Tier 1 default in ipcc-tier-1 (D-008)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -644,7 +644,7 @@ exchanges:
 - key: emission:NO
   title: NO to the environment
   type: emission
-  amount: 38.7638104
+  amount: 38.76378547
   unit: kg
   provenance: calculated
   link:
@@ -670,7 +670,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 1028.185376
+  amount: 1105.263475
   unit: kg
   provenance: calculated
   free: true
@@ -740,7 +740,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:7c058fb562143b2ecc1fcd975c24a64f7d46521c29a20e518b6b13499ab2b609
-    lca/lca.yaml: sha256:ed097fb5f1abdef34800b1492b15943c4abe6e8354b467334dad6d7b0b37b9fc
-    process.yaml: sha256:9402c2cd959caf55a0cec347fa2ab35e5842b5ad145e19b4d9c12a6072831d87
-    process/flowsheet.yaml: sha256:4f2a808a0fda839cc815d5381ac1af02e0f695c127dcc84c2aac643066abafc8
+    lca/lca.yaml: sha256:aab13ecf6ba7c2fbf26f31f6cbf16a176affdab9b5fd85427af024697b44f0ea
+    process.yaml: sha256:1e5bd85178d05a1dac2ba239f24b676c19184363e50bc37c04e24db759e7f2f1
+    process/flowsheet.yaml: sha256:b25f784764d3779a5237c48ad29386e0f343629a36c3c985d01b050b92759e01
     process/materials.yaml: sha256:46c39008e52da383fb1b286d7fe5ee33f802fea0ed59d4cf2125763da2efea72
