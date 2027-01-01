@@ -1,0 +1,124 @@
+# Goal and scope of the propylene-oxide-tba-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of propylene oxide from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the feeds, steam, chilled water and wastes; the shared lci/mappings.yaml
+# links electricity and cooling water.
+#
+# Two products of one hydroperoxide, propylene oxide and tert-butanol: mass allocation, with its
+# reason and sensitivity below (D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of propylene oxide and tert-butanol made together
+  from isobutane, oxygen and propylene through tert-butyl hydroperoxide (PO/TBA route), at the
+  concept stage: which raw materials, utilities and wastes the plant exchanges, as the foreground
+  for a cradle-to-gate study with the library's isobutane, oxygen and propylene producers and for a
+  comparison with the other propylene oxide routes.
+functional_unit: {product: POP, amount: 1, unit: kg, source: "1 kg of propylene oxide (99.99 wt%) at the plant gate to storage, stream S29 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Isobutane oxidised by oxygen in the liquid phase at 410 K and 3 MPa without a catalyst (37 % per pass, 55 mol% to the hydroperoxide, 41 mol% to tert-butanol), raising steam used on site; isobutane distilled off at two pressures; propylene epoxidised with soluble molybdenum at 393 K and 3.5 MPa (2.56 mol propylene per mol hydroperoxide); 250 kt/a of propylene oxide and 585 kt/a of tert-butanol in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [POP, TBP]
+  source: >-
+    D-010: mass allocation between propylene oxide and tert-butanol, step 3 of the library
+    hierarchy (docs/system-model.md section 2). Subdivision is not possible for the oxidation, the
+    isobutane loop and the epoxidation, which make both products from one hydroperoxide; the two
+    are chemicals, not fuels or cuts of one separation, so no physical relationship of step 2
+    applies.
+  deviation: >-
+    Step 3 asks for the ratio of the two prices: economic allocation above 5, mass below. The
+    registry holds no price for propylene oxide or tert-butanol and this work sourced none, so the
+    ratio is not shown and mass, the rule's fallback for missing prices (docs/registry.md), is
+    used. Sensitivity, share of propylene oxide: mass 29.9 %; energy (LHV 30.7 and 32.7 MJ/kg)
+    28.6 %; economic 39.1 % at a propylene oxide price 1.5 times that of tert-butanol and 46.1 % at
+    twice (price ratios chosen for illustration, not sourced). To revisit with open prices (D-010).
+  properties:   # only for the energy sensitivity in lca/results.md; the method is mass
+    POP: {energy: 30692, source: "LHV of stream S29, liquid at 298.15 K, from formation enthalpies (scripts/balance.py, D-010)"}
+    TBP: {energy: 32656, source: "LHV of stream S33, liquid at 298.15 K, from formation enthalpies (scripts/balance.py, D-010)"}
+flows:
+  # --- raw materials
+  - key: feed:ICF
+    missing: "linked in the Atlas LCI to processes/butane-isomerisation-1 (lca/mappings.yaml); connect to: isobutane, per kg"
+    source: "flowsheet stream S1, 1.994 kg per kg of propylene oxide before allocation (D-003, D-004)"
+  - key: feed:OXF
+    missing: "linked in the Atlas LCI to processes/asu-1 (lca/mappings.yaml); connect to: oxygen, gaseous, 30 bar, per kg"
+    source: "flowsheet stream S2, 0.876 kg per kg of propylene oxide before allocation (D-003)"
+  - key: feed:PRF
+    missing: "linked in the Atlas LCI to processes/propylene-pdh-1 (lca/mappings.yaml); connect to: propylene, polymer grade, per kg"
+    source: "flowsheet stream S20, 0.765 kg per kg of propylene oxide before allocation (D-005, D-006)"
+  # --- utilities
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam 450 kPa(a) from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q4, Q5, Q8, Q15 and Q17, 0.825 kWh per kg of propylene oxide before allocation (D-011)"
+    notes: "The 1.108 kWh per kg of steam that R-101 raises is used inside the plant (Q1, Q2, Q11) and is not an exchange (D-009)."
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5, 0.167 kWh per kg of propylene oxide before allocation (D-011)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system, per kWh"
+    source: "all heat rejected to cooling water, 3.52 kWh per kg of propylene oxide before allocation (D-011)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI to chilled water (lca/mappings.yaml); connect to: cold from a chiller at 279 K, per kWh"
+    source: "flowsheet energy streams Q3, Q10 and Q14, 0.055 kWh per kg of propylene oxide before allocation (D-003, D-006, D-007)"
+  # --- wastes
+  - key: product:OXC
+    treatment: {kind: waste, route: "burnt as liquid fuel on site with energy recovery"}
+    missing: "cut-off at the point of energy recovery in the Atlas LCI (lca/mappings.yaml); its CO2 is not in this inventory (D-010, L-5); connect to: energy recovery from an acetone and methanol cut, per kg"
+    source: "flowsheet stream S35, 0.2135 kg per kg of propylene oxide before allocation (D-007, D-008)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of a tert-butanol residue with molybdenum"}
+    missing: "linked in the Atlas LCI to incineration (lca/mappings.yaml); connect to: hazardous-waste incineration of an organic residue with molybdenum, per kg"
+    source: "flowsheet stream S34, 0.03627 kg per kg of propylene oxide before allocation (D-008)"
+  - key: product:OVT
+    treatment: {kind: waste, route: "to the on-site fuel system with energy recovery"}
+    missing: "cut-off at the point of energy recovery in the Atlas LCI (lca/mappings.yaml); connect to: energy recovery from a lean isobutane gas, per kg"
+    source: "flowsheet stream S6, 0.00392 kg per kg of propylene oxide before allocation (D-003)"
+  - key: product:PVT
+    treatment: {kind: waste, route: "burnt as fuel gas on site with energy recovery"}
+    missing: "cut-off at the point of energy recovery in the Atlas LCI (lca/mappings.yaml); connect to: energy recovery from a propylene-rich gas, per kg"
+    source: "flowsheet stream S26, 0.04070 kg per kg of propylene oxide before allocation (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene oxide, propylene, isobutane and tert-butanol are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Breathing of the propylene oxide and tert-butanol tanks is not estimated (D-010)."}
+  - {id: combustion-of-residues, method: combustion, reason: "The CO2 of burning the light oxygenates and the two vents on site is left to the user of that energy by the cut-off rule; about 0.53 kg CO2 per kg of propylene oxide before allocation (D-010, L-5)."}
+cutoff:
+  - {id: molybdenum-catalyst, title: "Molybdenum of the soluble epoxidation catalyst (as Mo)", unit: kg, per_year: 281000, reason: "no open inventory of the molybdenum complex was linked; the amount is 1.12 g Mo per kg of propylene oxide, the upper of two patent figures (D-005)", source: "US 5,274,138 A experiment 6685-30: 262 ppm Mo in the primary charge (D-005)"}
+  - {id: octane-make-up, title: "Octane make-up of the propylene oxide extractive distillation", unit: kg, per_year: 1358000, reason: "the solvent loop is not modelled (D-007, L-1); 5.43 g per kg of propylene oxide", source: "node P1 of the Rotterdam dataset (Tan et al. 2024, CC BY 4.0): 1.34 kt/a for 246.77 kt/a of propylene oxide"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with isobutane, oxygen and propylene supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "oxidation with steam raising, isobutane recovery, epoxidation with propylene recovery, propylene oxide purification (one lumped step), light oxygenates removal and tert-butanol evaporation"
+      - "the process duties of LP steam, cooling water and chilled water, and the power of the compressors and pumps"
+    excluded:
+      - "The energy use is a concept estimate and probably low: steam and power are far below the two open figures found for this route (D-012), since the octane extraction, wash and stripping steps, heat losses, tracing and start-up are not counted."
+      - "The molybdenum catalyst and the octane make-up (cut-off records with their amounts), fugitive and storage emissions (L-4)."
+      - "The combustion of the light oxygenates and the two vents, at the cut-off (L-5)."
+    cutoff: "no flow of the flowsheet is cut off by mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1887, unreviewed"

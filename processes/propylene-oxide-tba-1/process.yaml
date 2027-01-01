@@ -1,0 +1,81 @@
+# Process Atlas manifest of propylene-oxide-tba-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: propylene-oxide-tba-1
+title: Propylene oxide and tert-butanol by the tert-butyl hydroperoxide route (PO/TBA, 250 kt/a propylene oxide, concept)
+summary: >-
+  Propylene oxide (250 kt/a) and tert-butanol (585 kt/a) from isobutane, oxygen and propylene:
+  liquid-phase oxidation to tert-butyl hydroperoxide, isobutane recovery, epoxidation with soluble
+  molybdenum, product distillation. Conversions from patents, compared with the MIDDEN report and
+  the Port of Rotterdam dataset. Concept.
+description: |
+  Isobutane is oxidised with oxygen in the liquid phase at 137 C and 30 bar(a), without a catalyst,
+  at 37 % conversion per pass, to tert-butyl hydroperoxide and tert-butanol. The heat of reaction
+  raises steam that reboils three columns of the plant. The unreacted isobutane is distilled off at
+  two pressures and returned. The hydroperoxide, in its tert-butanol, epoxidises propylene (2.56 mol
+  per mol) with a soluble molybdenum catalyst at 120 C and 35 bar. The propylene is recycled, and
+  the propylene oxide is purified in a step that stands for a distillation and an extractive
+  distillation with octane. The tert-butanol is freed from acetone and methanol and evaporated off
+  the catalyst.
+
+  The two recycles are solved in the flowsheet. The plant makes 2.34 t of tert-butanol per t of
+  propylene oxide and uses 1.99 t of isobutane. Its bought steam (2.97 GJ/t of propylene oxide, 6.96
+  with the steam raised on site) and its power (167 kWh/t) are a lower estimate: the MIDDEN report
+  gives 17.6 GJ/t and about 770 kWh/t for this route (DESIGN.md D-012). The burdens are allocated
+  between the two products by mass (D-010).
+
+  The PO/SM route is in propylene-oxide-sm-1, the hydrogen peroxide route in propylene-oxide-1.
+families: [oxygenates]
+keywords: [propylene oxide, tert-butanol, tert-butyl alcohol, PO/TBA, POTBA, tert-butyl hydroperoxide, TBHP, isobutane oxidation, epoxidation, molybdenum catalyst, co-production, Port of Rotterdam]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, evaporation, compression, heat-exchange]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. Conversions and selectivities are
+    two patent examples (L-2). Every separation is a specified recovery, and one step stands for the
+    propylene oxide purification train (L-1). Ideal thermodynamics, but for the oxygen and propylene
+    vent (L-3, D-006). Steam and power are far below the open figures for this route, a lower
+    estimate (D-012). Hydroperoxide decomposition and the flammability of the two vents are listed,
+    not assessed (D-013). Neither Aspen Plus nor DWSIM was run.
+chemistry:
+  inputs:
+    - {chemical: isobutane, role: feedstock, inventory_key: "feed:ICF", note: "62.3 t/h, 1.994 kg per kg of propylene oxide, linked to butane-isomerisation-1"}
+    - {chemical: oxygen, role: feedstock, inventory_key: "feed:OXF", note: "27.4 t/h of 99.7 mol% oxygen, 0.876 kg per kg of propylene oxide, linked to asu-1"}
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:PRF", note: "Polymer grade, 23.9 t/h, 0.765 kg per kg of propylene oxide, linked to propylene-pdh-1"}
+  outputs:
+    - {chemical: propylene-oxide, role: main-product, inventory_key: "product:POP", note: "31.25 t/h, above 99.99 wt%, an outcome of ASSUMED splits (D-007)"}
+    - {chemical: tert-butanol, role: co-product, inventory_key: "product:TBP", note: "73.2 t/h, 99.2 wt% with 0.7 wt% tert-butyl hydroperoxide, 2.34 kg per kg of propylene oxide (D-008)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 25.8 MW; a further 34.6 MW of steam is raised and used on site"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "5.2 MW: isobutane and propylene compressors, circulation and other pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "110 MW rejected"}
+basis:
+  capacity: "250 kt/a propylene oxide (31.25 t/h in 8000 h) with 585 kt/a tert-butanol, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with isobutane, oxygen and propylene supply (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 1887 (Port of Rotterdam dataset: compare and close the gaps)", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "ChemE-as-Code/process-library issue 1520 (request: propylene oxide by hydroperoxide routes)", url: "https://github.com/ChemE-as-Code/process-library/issues/1520"}
+  - {title: "US 5,149,885 A (Google Patents): oxidation of isobutane to tert-butyl hydroperoxide, reactor and vent", url: "https://patents.google.com/patent/US5149885A/en"}
+  - {title: "US 5,436,375 A (Google Patents): oxidation of isobutane, conditions and by-products", url: "https://patents.google.com/patent/US5436375A/en"}
+  - {title: "US 5,274,138 A (Google Patents): epoxidation of propylene with tert-butyl hydroperoxide in two zones", url: "https://patents.google.com/patent/US5274138A/en"}
+  - {title: "US 5,133,839 A (Google Patents): purification of propylene oxide from this route", url: "https://patents.google.com/patent/US5133839A/en"}
+  - {title: "EP 0 671 394 A1 (Google Patents): process with a mass balance for propylene oxide and tert-butanol", url: "https://patents.google.com/patent/EP0671394A1/en"}
+  - {title: "Yong and Keys (2021) Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam, MIDDEN, PBL and TNO", url: "https://publications.tno.nl/publication/34638347/XNBvJD/yong-2021-decarbonisation.pdf"}
+  - {title: "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0 (node P1)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-oxide-tba-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

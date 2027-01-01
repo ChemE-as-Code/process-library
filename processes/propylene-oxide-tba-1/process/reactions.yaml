@@ -1,0 +1,54 @@
+# Reactions of propylene-oxide-tba-1 (DESIGN.md D-003, D-005). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications from two patent examples, not
+# kinetics. Reactions of one reactor that share a key are parallel: each conversion is a fraction
+# of the key entering the reactor.
+# - R101 (OXP, OXA, OXC): from the oxidate of US 5,149,885 A's example, 62 mol% isobutane, 20
+#   hydroperoxide, 15 tert-butanol and 3 of others. The others are taken as 1.5 acetone and 1.5
+#   methanol, one pair per isobutane cleaved (ASSUMED), so 98.5 mol of isobutane were fed per
+#   100 mol of oxidate.
+# - R201 (EPO, EPD, EPC): 99 % hydroperoxide conversion, 93.5 % to propylene oxide and 96.1 % to
+#   tert-butanol (US 5,274,138 A, experiment 6685-30). The 1 % left stays hydroperoxide.
+# No heat_of_reaction: the duties come from scripts/balance.py on formation enthalpies (D-011),
+# not from core's conversion-step duty.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: OXP
+    title: "Oxidation of isobutane to tert-butyl hydroperoxide"
+    equation: C4H10 + O2 -> C4H10O2
+    stoichiometry: {IC4: -1, O2: -1, TBHP: 1}
+    phase: liquid
+    conversion: {key: IC4, value: 0.203046, provenance: given, source: "20 / 98.5: 20 mol% hydroperoxide in the oxidate of US 5,149,885 A's example (D-003)"}
+  - id: OXA
+    title: "Oxidation of isobutane to tert-butanol"
+    equation: 2 C4H10 + O2 -> 2 C4H10O
+    stoichiometry: {IC4: -2, O2: -1, TBA: 2}
+    phase: liquid
+    conversion: {key: IC4, value: 0.152284, provenance: given, source: "15 / 98.5: 15 mol% tert-butanol in the oxidate of US 5,149,885 A's example (D-003)"}
+  - id: OXC
+    title: "Oxidative cleavage of isobutane to acetone and methanol"
+    equation: C4H10 + O2 -> C3H6O + CH4O
+    stoichiometry: {IC4: -1, O2: -1, ACE: 1, MEOH: 1}
+    phase: liquid
+    conversion: {key: IC4, value: 0.015228, provenance: assumed, source: "1.5 / 98.5: the 3 mol% of others in the oxidate of US 5,149,885 A's example, ASSUMED to be acetone and methanol in equal moles; US 5,436,375 A names both among the by-products (D-003)"}
+  - id: EPO
+    title: "Epoxidation of propylene"
+    equation: C3H6 + C4H10O2 -> C3H6O + C4H10O
+    stoichiometry: {C3: -1, TBHP: -1, PO: 1, TBA: 1}
+    phase: liquid
+    catalyst: "soluble molybdenum complex"
+    conversion: {key: TBHP, value: 0.92565, provenance: given, source: "0.99 x 0.935: overall hydroperoxide conversion x selectivity to propylene oxide, US 5,274,138 A experiment 6685-30 (D-005)"}
+  - id: EPD
+    title: "Decomposition of the hydroperoxide to tert-butanol and oxygen"
+    equation: 2 C4H10O2 -> 2 C4H10O + O2
+    stoichiometry: {TBHP: -2, TBA: 2, O2: 1}
+    phase: liquid
+    catalyst: "soluble molybdenum complex"
+    conversion: {key: TBHP, value: 0.02574, provenance: assumed, source: "0.99 x (0.961 - 0.935): tert-butanol made beyond the propylene oxide, US 5,274,138 A experiment 6685-30; ASSUMED to release oxygen (D-005)"}
+  - id: EPC
+    title: "Cleavage of the hydroperoxide to acetone and methanol"
+    equation: C4H10O2 -> C3H6O + CH4O
+    stoichiometry: {TBHP: -1, ACE: 1, MEOH: 1}
+    phase: liquid
+    catalyst: "soluble molybdenum complex"
+    conversion: {key: TBHP, value: 0.03861, provenance: assumed, source: "0.99 x (1 - 0.961): hydroperoxide converted to neither product, US 5,274,138 A experiment 6685-30; ASSUMED to end as acetone and methanol (D-005)"}

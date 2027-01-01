@@ -1,0 +1,826 @@
+# Flowsheet of propylene-oxide-tba-1: propylene oxide and tert-butanol from isobutane, oxygen and
+# propylene through tert-butyl hydroperoxide (PO/TBA route, concept).
+#
+# How this file is solved (DESIGN.md D-011):
+# - the reactors are conversion steps with the reactions of process/reactions.yaml, the
+#   separations specified recoveries; `cheme process propagate --fill` writes every flow and
+#   composition but the feeds' compositions;
+# - two tears: the isobutane recycle S3 and the propylene recycle S19;
+# - three design specifications set the three feeds: isobutane for 250 kt/a of propylene oxide,
+#   oxygen for the vent's ratio of oxygen to inerts, propylene for 2.56 mol per mol hydroperoxide;
+# - temperatures core does not derive, duties and powers come from scripts/balance.py.
+schema: cheme/process/v1
+kind: flowsheet
+title: Propylene oxide and tert-butanol by the tert-butyl hydroperoxide (PO/TBA) route (250 kt/a propylene oxide)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 250 kt/a of propylene oxide in 8000 h, tert-butanol as it comes (D-002)"
+    default: true
+    capacity: 31.25 t/h propylene oxide product
+    provenance: assumed
+    source: "D-002: 250 kt/a ASSUMED, close to the 246.8 kt/a of node P1 of the Rotterdam dataset (Tan et al. 2024, CC BY 4.0); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 105000, unit: kg/h, basis: mass_fraction, composition: {IC4: 0.997, ACE: 0.001, MEOH: 0.001, TBA: 0.001}}
+  - stream: S19
+    initial: {flow: 39000, unit: kg/h, basis: mass_fraction, composition: {C3: 0.985, PO: 0.005, O2: 0.01}}
+convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 61700}
+    target: {stream: S29, quantity: annual, value: 250000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 250 kt/a of propylene oxide in 8000 h, ASSUMED"
+  - id: oxygen
+    vary: {stream: S2, initial: 27100}
+    target: {stream: S6, component: O2, quantity: ratio, basis: mole, per: {stream: S6, component: AR}, value: 0.083333}
+    provenance: given
+    source: "US 5,149,885 A example: 1 mol% oxygen and 12 mol% inerts in the reactor's vent gas (D-003)"
+  - id: propylene
+    vary: {stream: S20, initial: 24000}
+    target: {stream: S21, component: C3, quantity: ratio, basis: mole, per: {stream: S21, component: TBHP}, value: 2.56}
+    provenance: given
+    source: "US 5,274,138 A experiment 6685-30: 1.63 lb/h and 1.0 lb/h of propylene to its two reaction zones per 2.2 lb/h of hydroperoxide (D-005)"
+
+feeds:
+  - id: ICF
+    title: "Isobutane (fresh)"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: OXF
+    title: "Oxygen"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: PRF
+    title: "Propylene, polymer grade (fresh)"
+    category: raw_material
+    ports:
+      - {id: out, direction: out}
+  - id: LPS
+    title: "LP steam 450 kPa(a)"
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "ASSUMED level, D-011"}
+      supply_temperature: {value: 421.0, provenance: assumed, source: "saturation at 450 kPa(a), D-011"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c401, direction: out, kind: energy}
+      - {id: e402, direction: out, kind: energy}
+  - id: POWER
+    title: "Electric power"
+    category: utility
+    utility:
+      kind: electricity
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+      - {id: m201, direction: out, kind: energy}
+      - {id: c301, direction: out, kind: energy}
+products:
+  - id: POP
+    title: "Propylene oxide to storage"
+    category: product
+    ports:
+      - {id: in, direction: in}
+  - id: TBP
+    title: "tert-Butanol (crude, with hydroperoxide) to storage"
+    category: product
+    ports:
+      - {id: in, direction: in}
+  - id: OXC
+    title: "Light oxygenates cut to on-site fuel"
+    category: solid_waste
+    ports:
+      - {id: in, direction: in}
+  - id: RES
+    title: "Catalyst residue to incineration"
+    category: solid_waste
+    ports:
+      - {id: in, direction: in}
+  - id: OVT
+    title: "Oxidation vent to the fuel system"
+    category: off_gas
+    ports:
+      - {id: in, direction: in}
+  - id: PVT
+    title: "Propylene and oxygen vent to the fuel system"
+    category: off_gas
+    ports:
+      - {id: in, direction: in}
+  - id: CW
+    title: "Cooling water return"
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-011"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-011"}
+    ports:
+      - {id: e101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+  - id: CHW
+    title: "Chilled water return"
+    category: utility
+    utility:
+      kind: refrigerant
+      level: chilled water
+      supply_temperature: {value: 279.15, provenance: assumed, source: "design basis, D-011"}
+      return_temperature: {value: 284.15, provenance: assumed, source: "design basis, D-011"}
+    ports:
+      - {id: v101, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+
+blocks:
+  - id: OXI
+    title: "Oxidation of isobutane (reactor with steam raising, vent condenser)"
+    class: ReactingChemicals
+    ports:
+      - {id: s1, direction: in}
+      - {id: s2, direction: in}
+      - {id: s3, direction: in}
+      - {id: s6, direction: out}
+      - {id: s7, direction: out}
+      - {id: q1, direction: out, kind: energy}
+      - {id: q2, direction: out, kind: energy}
+      - {id: q3, direction: out, kind: energy}
+      - {id: q11, direction: out, kind: energy}
+      - {id: p1, direction: in, kind: energy}
+  - id: ICR
+    title: "Isobutane recovery and recycle"
+    class: Distilling
+    ports:
+      - {id: s3, direction: out}
+      - {id: s7, direction: in}
+      - {id: s12, direction: out}
+      - {id: q4, direction: in, kind: energy}
+      - {id: q5, direction: in, kind: energy}
+      - {id: q6, direction: out, kind: energy}
+      - {id: p2, direction: in, kind: energy}
+  - id: EPX
+    title: "Epoxidation and propylene recycle"
+    class: ReactingChemicals
+    ports:
+      - {id: s12, direction: in}
+      - {id: s20, direction: in}
+      - {id: s24, direction: out}
+      - {id: s26, direction: out}
+      - {id: q7, direction: out, kind: energy}
+      - {id: q8, direction: in, kind: energy}
+      - {id: q9, direction: out, kind: energy}
+      - {id: q10, direction: out, kind: energy}
+      - {id: p3, direction: in, kind: energy}
+      - {id: p4, direction: in, kind: energy}
+  - id: POR
+    title: "Propylene oxide recovery and purification"
+    class: Distilling
+    ports:
+      - {id: s24, direction: in}
+      - {id: s28, direction: out}
+      - {id: s29, direction: out}
+      - {id: s30, direction: out}
+      - {id: q1, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+      - {id: q12, direction: out, kind: energy}
+      - {id: q13, direction: out, kind: energy}
+      - {id: q14, direction: out, kind: energy}
+      - {id: p5, direction: in, kind: energy}
+  - id: TBR
+    title: "tert-Butanol recovery"
+    class: Distilling
+    ports:
+      - {id: s28, direction: in}
+      - {id: s30, direction: in}
+      - {id: s33, direction: out}
+      - {id: s34, direction: out}
+      - {id: s35, direction: out}
+      - {id: q11, direction: in, kind: energy}
+      - {id: q15, direction: in, kind: energy}
+      - {id: q16, direction: out, kind: energy}
+      - {id: q17, direction: in, kind: energy}
+      - {id: q18, direction: out, kind: energy}
+
+steps:
+  # -------------------- OXI
+  - id: M101
+    block: OXI
+    title: "Oxidation feed (fresh and recycled isobutane, pumped)"
+    class: Mixing
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: ic4, direction: in, delegates: s1}
+      - {id: rec, direction: in, delegates: s3}
+      - {id: out, direction: out}
+  - id: R101
+    block: OXI
+    title: "Oxidation reactor R-101 (liquid-full, oxygen sparged, external circulation through a steam boiler)"
+    class: ReactingChemicals
+    reactions: [OXP, OXA, OXC]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: E-102}, {target: equipment, ref: P-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: ox, direction: in, delegates: s2}
+      - {id: out, direction: out}
+      - {id: st1, direction: out, kind: energy, delegates: q1}
+      - {id: st2, direction: out, kind: energy, delegates: q2}
+      - {id: st3, direction: out, kind: energy, delegates: q11}
+      - {id: pw, direction: in, kind: energy, delegates: p1}
+  - id: V101
+    block: OXI
+    title: "Vent separator and chilled vent condenser V-101"
+    class: Separating
+    recovery:
+      outlets:
+        gas: {O2: 1.0, AR: 1.0, IC4: 0.000126}
+      provenance: assumed
+      source: "D-003: scripts/balance.py, Raoult's law: isobutane saturation of the vent at 283.15 K and 2900 kPa(a), its condensate returned; the script stops when this fraction does not meet it. Gas dissolved in the liquid left out (L-3)"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: s6}
+      - {id: liq, direction: out, delegates: s7}
+      - {id: chw, direction: out, kind: energy, delegates: q3}
+  # -------------------- ICR
+  - id: C101
+    block: ICR
+    title: "High-pressure debutaniser C-101 (600 kPa(a))"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IC4: 0.9, TBA: 0.001, ACE: 0.005, MEOH: 0.01}
+      provenance: assumed
+      source: "D-004: ASSUMED; the share of the isobutane that condenses on cooling water without compression"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: s7}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: q4}
+  - id: C102
+    block: ICR
+    title: "Low-pressure debutaniser C-102 (150 kPa(a))"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {IC4: 1.0, TBA: 0.003, ACE: 0.02, MEOH: 0.05}
+      provenance: assumed
+      source: "D-004: ASSUMED; the isobutane left in the hydroperoxide solution is not modelled (L-1)"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s12}
+      - {id: stm, direction: in, kind: energy, delegates: q5}
+  - id: K101
+    block: ICR
+    title: "Isobutane recycle compressor K-101"
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: p2}
+  - id: E101
+    block: ICR
+    title: "Isobutane condenser E-101"
+    class: Mixing
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: out, direction: out, delegates: s3}
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: cw, direction: out, kind: energy, delegates: q6}
+  # -------------------- EPX
+  - id: M201
+    block: EPX
+    title: "Epoxidation feed pumps and mixing (2.56 mol propylene per mol hydroperoxide)"
+    class: Mixing
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: per, direction: in, delegates: s12}
+      - {id: c3, direction: in, delegates: s20}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: p3}
+  - id: R201
+    block: EPX
+    title: "Epoxidation reactors R-201 (two zones in one step, soluble molybdenum)"
+    class: ReactingChemicals
+    reactions: [EPO, EPD, EPC]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q7}
+  - id: C201
+    block: EPX
+    title: "Propylene column C-201 (400 kPa(a))"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {C3: 0.9999, O2: 1.0, PO: 0.005}
+      provenance: assumed
+      source: "D-006: ASSUMED; 100 ppm of the propylene left in the crude"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s24}
+      - {id: stm, direction: in, kind: energy, delegates: q8}
+  - id: K201
+    block: EPX
+    title: "Propylene recycle compressor K-201"
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: p4}
+  - id: E201
+    block: EPX
+    title: "Propylene condenser E-201 with vent drum and reflux vent condenser E-202"
+    class: Separating
+    recovery:
+      outlets:
+        vent: {O2: 0.815, C3: 0.0255}
+      provenance: assumed
+      source: "D-006: scripts/balance.py, Peng-Robinson: condensate in equilibrium with the drum vapour at 313.15 K and 1700 kPa(a), vent with its condensate at 300.15 K in E-202; the script stops when these fractions do not meet the equilibrium"
+    links: [{target: equipment, ref: E-201}, {target: equipment, ref: E-202}]
+    ports:
+      - {id: liq, direction: out}
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: s26}
+      - {id: cw, direction: out, kind: energy, delegates: q9}
+      - {id: chw, direction: out, kind: energy, delegates: q10}
+  # -------------------- POR
+  - id: C301
+    block: POR
+    title: "Crude propylene oxide column C-301"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PO: 0.9995, C3: 1.0, ACE: 0.03, MEOH: 0.05, TBA: 0.0004}
+      provenance: assumed
+      source: "D-007: ASSUMED so that the crude holds about what US 5,133,839 A gives for it: at least 3000 ppm acetone, at least 1500 ppm methanol, up to 1000 ppm tert-butanol"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in, delegates: s24}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s28}
+      - {id: st2, direction: in, kind: energy, delegates: q2}
+      - {id: cw, direction: out, kind: energy, delegates: q12}
+      - {id: pw, direction: in, kind: energy, delegates: p5}
+  - id: C302
+    block: POR
+    title: "Propylene oxide purification C-302 (distillation and octane extraction columns in one)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PO: 0.99, C3: 0.1, MEOH: 0.001, ACE: 0.001}
+      provenance: assumed
+      source: "D-007: ASSUMED lumped split for the sequence of US 5,133,839 A"
+    links: [{target: equipment, ref: C-302}, {target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: s29}
+      - {id: bot, direction: out, delegates: s30}
+      - {id: st1, direction: in, kind: energy, delegates: q1}
+      - {id: cw, direction: out, kind: energy, delegates: q13}
+      - {id: chw, direction: out, kind: energy, delegates: q14}
+  # -------------------- TBR
+  - id: C401
+    block: TBR
+    title: "Light oxygenates column C-401"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {PO: 1.0, ACE: 0.99, MEOH: 0.98, TBA: 0.005}
+      provenance: assumed
+      source: "D-008: ASSUMED"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in, delegates: s28}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: st3, direction: in, kind: energy, delegates: q11}
+      - {id: stm, direction: in, kind: energy, delegates: q15}
+      - {id: cw, direction: out, kind: energy, delegates: q16}
+  - id: E402
+    block: TBR
+    title: "tert-Butanol evaporator E-402 (leaves the catalyst) with condenser"
+    class: Separating
+    recovery:
+      outlets:
+        top: {ACE: 1.0, MEOH: 1.0, TBA: 0.985, TBHP: 0.9465}
+      provenance: assumed
+      source: "D-008: 1.5 % of the tert-butanol stays with the catalyst, ASSUMED, as in node P1 of the Rotterdam dataset (Tan et al. 2024: 9.1 of about 596 kt/a); the hydroperoxide from one equilibrium stage (scripts/balance.py)"
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: s33}
+      - {id: bot, direction: out, delegates: s34}
+      - {id: stm, direction: in, kind: energy, delegates: q17}
+      - {id: cw, direction: out, kind: energy, delegates: q18}
+  - id: M401
+    block: TBR
+    title: "Light oxygenates joined"
+    class: Mixing
+    ports:
+      - {id: a, direction: in, delegates: s30}
+      - {id: b, direction: in}
+      - {id: out, direction: out, delegates: s35}
+
+streams:
+  - id: S1
+    title: "Fresh isobutane"
+    from: ICF.out
+    to: M101.ic4
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: ASSUMED"}
+        pressure: {value: 650, provenance: assumed, source: "D-003: butane-isomerisation-1 delivers at 5.5 bar(a), pumped up, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {IC4: 1.0}, provenance: assumed, source: "D-003: taken as pure, ASSUMED; butane-isomerisation-1's product holds 0.09 wt% n-butane"}
+        flow: {value: 62324.7, provenance: calculated, source: 'cheme process propagate: spec rate (S29 t/a 250000)', fingerprint: 82dcd9c0ce8d3721}
+  - id: S2
+    title: "Oxygen"
+    from: OXF.out
+    to: R101.ox
+    template: oxygen
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: ASSUMED"}
+        pressure: {value: 3100, provenance: given, source: "processes/asu-1 process/flowsheet.yaml: GOX at 31.0 bar(a) (D-003)"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {O2: 0.997, AR: 0.003}, provenance: given, source: "processes/asu-1 lca/dataset.yaml: GOX of 99.7 mol% oxygen; the rest taken as argon (D-003)"}
+        flow: {value: 27363.8, provenance: calculated, source: 'cheme process propagate: spec oxygen (S6 O2 per S6 AR (mole) 0.083333)', fingerprint: 82dcd9c0ce8d3721}
+  - id: S3
+    title: "Isobutane recycle"
+    from: E101.out
+    to: M101.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: condensed on cooling water, ASSUMED"}
+        pressure: {value: 580, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 106116.0, provenance: calculated, source: 'cheme process propagate: recycle E101 from S11 S8 (tear, broyden)', fingerprint: 26845470e7abb24c}
+        composition: {basis: mole_fraction, values: {IC4: 0.99689, TBHP: 0.0, TBA: 0.000967997, PO: 0.0, C3: 0.0, ACE: 0.000615941, MEOH: 0.00152597, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E101 from S11 S8 (tear, broyden)', fingerprint: 26845470e7abb24c}
+  - id: S4
+    title: "Oxidation feed"
+    from: M101.out
+    to: R101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003: S1 and S3 mixed, both at 313.15 K; the pump's heat left out"}
+        pressure: {value: 3200, provenance: assumed, source: "D-011: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 168441.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3', fingerprint: 3f73dbd748a8e8a0}
+        composition: {basis: mole_fraction, values: {IC4: 0.99804, TBHP: 0.0, TBA: 0.000609923, PO: 0.0, C3: 0.0, ACE: 0.000388097, MEOH: 0.000961495, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3', fingerprint: 6488851ef5eb5fa5}
+  - id: S5
+    title: "Oxidate and vent gas"
+    from: R101.out
+    to: V101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 410.15, provenance: given, source: "US 5,149,885 A example: 137 degC (D-003)"}
+        pressure: {value: 3000, provenance: assumed, source: "D-003: inside the 400 to 450 psig US 5,149,885 A prefers (its example: 435 psig), 1 bar below the oxygen supply, ASSUMED"}
+        phase: {value: two-phase, provenance: assumed, source: "D-003"}
+        flow: {value: 195805.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4', fingerprint: 9bd12d39619ea099}
+        composition: {basis: mole_fraction, values: {O2: 7.23012e-05, AR: 0.00087033, IC4: 0.618221, TBHP: 0.199426, TBA: 0.150169, PO: 0.0, C3: 0.0, ACE: 0.0153384, MEOH: 0.0159027}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S2 S4', fingerprint: a8610557be451f05}
+  - id: S6
+    title: "Oxidation vent"
+    from: V101.gas
+    to: OVT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-003: vent condenser on chilled water at 279 K, ASSUMED"}
+        pressure: {value: 2900, provenance: assumed, source: "D-003: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        flow: {value: 122.567, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 38943c4b3b278480}
+        composition: {basis: mole_fraction, values: {IC4: 0.076329, TBHP: 0.0, TBA: 0.0, PO: 0.0, C3: 0.0, ACE: 0.0, MEOH: 0.0, O2: 0.0708469, AR: 0.852824}, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 38943c4b3b278480}
+  - id: S7
+    title: "Oxidate"
+    from: V101.liq
+    to: C101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 410.15, provenance: assumed, source: "D-003: as S5; the vent's condensate is small"}
+        pressure: {value: 3000, provenance: assumed, source: "D-003: as S5"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 195682.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 38943c4b3b278480}
+        composition: {basis: mole_fraction, values: {IC4: 0.618775, TBHP: 0.19963, TBA: 0.150322, PO: 0.0, C3: 0.0, ACE: 0.0153541, MEOH: 0.0159189, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S5', fingerprint: 38943c4b3b278480}
+  - id: S8
+    title: "High-pressure isobutane overhead"
+    from: C101.top
+    to: E101.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.4, provenance: assumed, source: "scripts/balance.py: dew point of the overhead (D-011)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-011"}
+        flow: {value: 95308.5, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 231cd8ab33877698}
+        composition: {basis: mole_fraction, values: {IC4: 0.999307, TBHP: 0.0, TBA: 0.00026974, PO: 0.0, C3: 0.0, ACE: 0.000137758, MEOH: 0.000285652, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 231cd8ab33877698}
+  - id: S9
+    title: "High-pressure debutaniser bottoms"
+    from: C101.bot
+    to: C102.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 393.2, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms (D-011)"}
+        pressure: {value: 620, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 100373.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 231cd8ab33877698}
+        composition: {basis: mole_fraction, values: {IC4: 0.139768, TBHP: 0.450921, TBA: 0.339205, PO: 0.0, C3: 0.0, ACE: 0.0345082, MEOH: 0.0355978, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S7', fingerprint: 231cd8ab33877698}
+  - id: S10
+    title: "Low-pressure isobutane overhead"
+    from: C102.top
+    to: K101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 291.3, provenance: assumed, source: "scripts/balance.py: dew point of the overhead (D-011)"}
+        pressure: {value: 150, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-011"}
+        flow: {value: 10807.8, provenance: calculated, source: 'cheme process propagate: separator C102 from S9', fingerprint: bb7a49689434e93c}
+        composition: {basis: mole_fraction, values: {IC4: 0.975654, TBHP: 0.0, TBA: 0.00710349, PO: 0.0, C3: 0.0, ACE: 0.00481771, MEOH: 0.0124246, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S9', fingerprint: bb7a49689434e93c}
+  - id: S11
+    title: "Compressed isobutane"
+    from: K101.out
+    to: E101.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 337.6, provenance: assumed, source: "scripts/balance.py: discharge of K-101 (D-011)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-011"}
+        flow: {value: 10807.8, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 3ea18196c9125c3f}
+        composition: {basis: mole_fraction, values: {IC4: 0.975654, TBHP: 0.0, TBA: 0.00710349, PO: 0.0, C3: 0.0, ACE: 0.00481771, MEOH: 0.0124246, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S10', fingerprint: 3ea18196c9125c3f}
+  - id: S12
+    title: "Hydroperoxide solution"
+    from: C102.bot
+    to: M201.per
+    template: mixture
+    state:
+      design:
+        temperature: {value: 380.1, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms (D-011)"}
+        pressure: {value: 170, provenance: assumed, source: "D-004: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 89565.2, provenance: calculated, source: 'cheme process propagate: separator C102 from S9', fingerprint: bb7a49689434e93c}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.526319, TBA: 0.394735, PO: 0.0, C3: 0.0, ACE: 0.0394727, MEOH: 0.0394726, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S9', fingerprint: bb7a49689434e93c}
+  - id: S19
+    title: "Propylene recycle"
+    from: E201.liq
+    to: M201.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensed on cooling water, ASSUMED"}
+        pressure: {value: 1700, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 39579.4, provenance: calculated, source: 'cheme process propagate: recycle E201 from S25 (tear, broyden)', fingerprint: 26845470e7abb24c}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0, PO: 0.00290703, C3: 0.995267, ACE: 0.0, MEOH: 0.0, O2: 0.00182578, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E201 from S25 (tear, broyden)', fingerprint: 26845470e7abb24c}
+  - id: S20
+    title: "Fresh propylene, polymer grade"
+    from: PRF.out
+    to: M201.c3
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-005: ASSUMED"}
+        pressure: {value: 2500, provenance: assumed, source: "D-005: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        composition: {basis: mole_fraction, values: {C3: 1.0}, provenance: assumed, source: "D-005: ASSUMED pure"}
+        flow: {value: 23915.5, provenance: calculated, source: 'cheme process propagate: spec propylene (S21 C3 per S21 TBHP (mole) 2.56)', fingerprint: 82dcd9c0ce8d3721}
+  - id: S21
+    title: "Epoxidation feed"
+    from: M201.out
+    to: R201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 345.8, provenance: assumed, source: "scripts/balance.py: S12, S19 and S20 mixed (D-011)"}
+        pressure: {value: 3600, provenance: assumed, source: "D-011: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 153060.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S12 S19 S20', fingerprint: e8fb888fe6b79bb4}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.223835, TBA: 0.167875, PO: 0.00104118, C3: 0.573021, ACE: 0.0167871, MEOH: 0.0167871, O2: 0.000653917, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S12 S19 S20', fingerprint: bd74f96d7cc5ca99}
+  - id: S22
+    title: "Epoxidate"
+    from: R201.out
+    to: C201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 393.15, provenance: given, source: "120 degC, first reactor of US 5,274,138 A experiment 6685-30 (the second ran at 130 degC) (D-005)"}
+        pressure: {value: 3500, provenance: given, source: "about 500 psig, US 5,274,138 A experiment 6685-30; MIDDEN (Yong and Keys 2021) gives 3.5 MPa (D-005)"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 153060.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S21', fingerprint: efd1877b870faf4d}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.00221285, TBA: 0.376491, PO: 0.205862, C3: 0.361661, ACE: 0.0251397, MEOH: 0.0251397, O2: 0.00349441, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S21', fingerprint: 1a8f06daa0781e82}
+  - id: S23
+    title: "Propylene overhead"
+    from: C201.top
+    to: K201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 263.1, provenance: assumed, source: "scripts/balance.py: dew point of the overhead (D-011)"}
+        pressure: {value: 400, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-011"}
+        flow: {value: 40851.5, provenance: calculated, source: 'cheme process propagate: separator C201 from S22', fingerprint: 162ebdb33ca10627}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0, PO: 0.00281118, C3: 0.987645, ACE: 0.0, MEOH: 0.0, O2: 0.00954369, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S22', fingerprint: 162ebdb33ca10627}
+  - id: S24
+    title: "Crude products without propylene"
+    from: C201.bot
+    to: C301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 378.1, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms (D-011)"}
+        pressure: {value: 420, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 112208.0, provenance: calculated, source: 'cheme process propagate: separator C201 from S22', fingerprint: 162ebdb33ca10627}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.00349111, TBA: 0.593973, PO: 0.323155, C3: 5.70576e-05, ACE: 0.0396618, MEOH: 0.0396618, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S22', fingerprint: 162ebdb33ca10627}
+  - id: S25
+    title: "Compressed propylene"
+    from: K201.out
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 339.7, provenance: assumed, source: "scripts/balance.py: discharge of K-201 (D-011)"}
+        pressure: {value: 1800, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-011"}
+        flow: {value: 40851.5, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S23', fingerprint: 9c144e71656ce59b}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0, PO: 0.00281118, C3: 0.987645, ACE: 0.0, MEOH: 0.0, O2: 0.00954369, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S23', fingerprint: 9c144e71656ce59b}
+  - id: S26
+    title: "Propylene and oxygen vent"
+    from: E201.vent
+    to: PVT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 300.15, provenance: assumed, source: "D-006: vent condenser on chilled water, ASSUMED"}
+        pressure: {value: 1700, provenance: assumed, source: "D-006: ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1272.0, provenance: calculated, source: 'cheme process propagate: separator E201 from S25', fingerprint: d945aa34380e7968}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0, PO: 0.0, C3: 0.764036, ACE: 0.0, MEOH: 0.0, O2: 0.235964, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E201 from S25', fingerprint: d945aa34380e7968}
+  - id: S27
+    title: "Crude propylene oxide"
+    from: C301.top
+    to: C302.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 318.7, provenance: assumed, source: "scripts/balance.py: bubble point (D-011)"}
+        pressure: {value: 150, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 31821.5, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 8745595cdbb6e288}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.000727772, PO: 0.989378, C3: 0.000174776, ACE: 0.0036447, MEOH: 0.00607451, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 8745595cdbb6e288}
+  - id: S28
+    title: "Crude tert-butanol"
+    from: C301.bot
+    to: C401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 368.3, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms (D-011)"}
+        pressure: {value: 180, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 80386.5, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 8745595cdbb6e288}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.00518324, TBA: 0.881516, PO: 0.000239893, C3: 0.0, ACE: 0.0571191, MEOH: 0.0559414, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S24', fingerprint: 8745595cdbb6e288}
+  - id: S29
+    title: "Propylene oxide product"
+    from: C302.top
+    to: POP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: storage temperature, on chilled water, ASSUMED"}
+        pressure: {value: 400, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 31249.6, provenance: calculated, source: 'cheme process propagate: separator C302 from S27', fingerprint: 337608129ee2eb11}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0, PO: 0.999972, C3: 1.78432e-05, ACE: 3.72094e-06, MEOH: 6.20157e-06, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S27', fingerprint: 337608129ee2eb11}
+  - id: S30
+    title: "Cut from the propylene oxide purification"
+    from: C302.bot
+    to: M401.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cooled on cooling water, ASSUMED"}
+        pressure: {value: 150, provenance: assumed, source: "D-007: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 571.886, provenance: calculated, source: 'cheme process propagate: separator C302 from S27', fingerprint: 337608129ee2eb11}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0355213, PO: 0.482898, C3: 0.00767746, ACE: 0.177714, MEOH: 0.29619, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S27', fingerprint: 337608129ee2eb11}
+  - id: S31
+    title: "Acetone and methanol cut"
+    from: C401.top
+    to: M401.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 345.2, provenance: assumed, source: "scripts/balance.py: bubble point (D-011)"}
+        pressure: {value: 150, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 6098.9, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 370126a9ea3710dd}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0379905, PO: 0.00206772, C3: 0.0, ACE: 0.487407, MEOH: 0.472535, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 370126a9ea3710dd}
+  - id: S32
+    title: "tert-Butanol with catalyst"
+    from: C401.bot
+    to: E402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 371.1, provenance: assumed, source: "scripts/balance.py: bubble point of the bottoms (D-011)"}
+        pressure: {value: 180, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 74287.6, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 370126a9ea3710dd}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.00586352, TBA: 0.992225, PO: 0.0, C3: 0.0, ACE: 0.000646157, MEOH: 0.00126567, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S28', fingerprint: 370126a9ea3710dd}
+  - id: S33
+    title: "tert-Butanol product"
+    from: E402.top
+    to: TBP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: cooled on cooling water, above tert-butanol's melting point of about 299 K, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-008"}
+        flow: {value: 73154.1, provenance: calculated, source: 'cheme process propagate: separator E402 from S32', fingerprint: 1a7d773bb3eb8367}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.00563546, TBA: 0.992423, PO: 0.0, C3: 0.0, ACE: 0.000656128, MEOH: 0.0012852, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E402 from S32', fingerprint: 1a7d773bb3eb8367}
+  - id: S34
+    title: "Catalyst residue"
+    from: E402.bot
+    to: RES.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 366.3, provenance: assumed, source: "scripts/balance.py: bubble point (D-011)"}
+        pressure: {value: 150, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 1133.52, provenance: calculated, source: 'cheme process propagate: separator E402 from S32', fingerprint: 1a7d773bb3eb8367}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.020642, TBA: 0.979358, PO: 0.0, C3: 0.0, ACE: 0.0, MEOH: 0.0, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E402 from S32', fingerprint: 1a7d773bb3eb8367}
+  - id: S35
+    title: "Light oxygenates to fuel"
+    from: M401.out
+    to: OXC.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 342.7, provenance: assumed, source: "scripts/balance.py: S30 and S31 mixed (D-011)"}
+        pressure: {value: 150, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-011"}
+        flow: {value: 6670.79, provenance: calculated, source: 'cheme process propagate: mixer M401 from S30 S31', fingerprint: 4af987c4d2c9299f}
+        composition: {basis: mole_fraction, values: {IC4: 0.0, TBHP: 0.0, TBA: 0.0377958, PO: 0.0399795, C3: 0.000605341, ACE: 0.462989, MEOH: 0.458631, O2: 0.0, AR: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S30 S31', fingerprint: fb7da7ad9ea156c8}
+  # -------------------- energy
+  - {id: Q1, title: "Steam raised in E-102 to the reboiler of C-302", kind: energy, from: R101.st1, to: C302.st1, state: {design: {duty: {value: 24161.0, provenance: assumed, source: "scripts/balance.py: column heat balance, lumped (D-007, D-009)"}}}}
+  - {id: Q2, title: "Steam raised in E-102 to the reboiler of C-301", kind: energy, from: R101.st2, to: C301.st2, state: {design: {duty: {value: 9307.0, provenance: assumed, source: "scripts/balance.py: column heat balance (D-007, D-009)"}}}}
+  - {id: Q3, title: "Vent condenser V-101", kind: energy, from: V101.chw, to: CHW.v101, state: {design: {duty: {value: 185.0, provenance: assumed, source: "scripts/balance.py: vent cooled from 410 to 283 K, its isobutane and oxygenates returned (D-003)"}}}}
+  - {id: Q4, title: "Reboiler of C-101", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 912.0, provenance: assumed, source: "scripts/balance.py: column heat balance (D-004)"}}}}
+  - {id: Q5, title: "Reboiler of C-102", kind: energy, from: LPS.c102, to: C102.stm, state: {design: {duty: {value: 512.0, provenance: assumed, source: "scripts/balance.py: column heat balance (D-004)"}}}}
+  - {id: Q6, title: "Isobutane condenser E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 14159.0, provenance: assumed, source: "scripts/balance.py: both overheads and both refluxes condensed at 313 K (D-004)"}}}}
+  - {id: Q7, title: "Cooling of R-201", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 24557.0, provenance: assumed, source: "scripts/balance.py: heat balance on formation enthalpies (D-005)"}}}}
+  - {id: Q8, title: "Reboiler of C-201", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 1498.0, provenance: assumed, source: "scripts/balance.py: column heat balance (D-006)"}}}}
+  - {id: Q9, title: "Propylene condenser E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 7285.0, provenance: assumed, source: "scripts/balance.py: recycle and reflux condensed at 313 K (D-006)"}}}}
+  - {id: Q10, title: "Vent condenser E-202", kind: energy, from: E201.chw, to: CHW.e201, state: {design: {duty: {value: 1253.0, provenance: assumed, source: "scripts/balance.py: drum vapour from 313 to 300 K, its propylene condensed and returned (D-006)"}}}}
+  - {id: Q11, title: "Steam raised in E-102 to the reboiler of C-401", kind: energy, from: R101.st3, to: C401.st3, state: {design: {duty: {value: 1151.0, provenance: assumed, source: "scripts/balance.py: the rest of R-101's heat (D-009)"}}}}
+  - {id: Q12, title: "Condenser of C-301", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 11513.0, provenance: assumed, source: "scripts/balance.py: overhead condensed with its reflux (D-007)"}}}}
+  - {id: Q13, title: "Condensers of C-302", kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 24274.0, provenance: assumed, source: "scripts/balance.py: overhead condensed with its reflux, products cooled to 313 K (D-007)"}}}}
+  - {id: Q14, title: "Propylene oxide product chiller E-302", kind: energy, from: C302.chw, to: CHW.c302, state: {design: {duty: {value: 291.0, provenance: assumed, source: "scripts/balance.py: propylene oxide from 313 to 298 K (D-007)"}}}}
+  - {id: Q15, title: "Reboiler of C-401, LP steam", kind: energy, from: LPS.c401, to: C401.stm, state: {design: {duty: {value: 12989.0, provenance: assumed, source: "scripts/balance.py: column heat balance less Q11 (D-008, D-009)"}}}}
+  - {id: Q16, title: "Condenser of C-401", kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 14034.0, provenance: assumed, source: "scripts/balance.py: overhead condensed with its reflux (D-008)"}}}}
+  - {id: Q17, title: "tert-Butanol evaporator E-402", kind: energy, from: LPS.e402, to: E402.stm, state: {design: {duty: {value: 9879.0, provenance: assumed, source: "scripts/balance.py: the tert-butanol evaporated (D-008)"}}}}
+  - {id: Q18, title: "tert-Butanol condenser", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 14146.0, provenance: assumed, source: "scripts/balance.py: condensed and cooled to 313 K (D-008)"}}}}
+  - {id: P1, title: "Isobutane feed pump and reactor circulation pump", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 1272.0, provenance: assumed, source: "scripts/balance.py: V dP, 65 % efficiency; circulation 20.1 times the net oxidate (US 5,149,885 A example) over 300 kPa, ASSUMED (D-003)"}}}}
+  - {id: P2, title: "Isobutane recycle compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 703.0, provenance: assumed, source: "scripts/balance.py: 75 % isentropic, C-102's reflux loop included (D-004, D-011)"}}}}
+  - {id: P3, title: "Epoxidation feed pumps", kind: energy, from: POWER.m201, to: M201.pw, state: {design: {duty: {value: 257.0, provenance: assumed, source: "scripts/balance.py: V dP, 65 % efficiency (D-011)"}}}}
+  - {id: P4, title: "Propylene recycle compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 2882.0, provenance: assumed, source: "scripts/balance.py: 75 % isentropic, C-201's reflux loop included (D-006, D-011)"}}}}
+  - {id: P5, title: "Reflux and transfer pumps", kind: energy, from: POWER.c301, to: C301.pw, state: {design: {duty: {value: 104.0, provenance: assumed, source: "scripts/balance.py: V dP, 65 % efficiency (D-011)"}}}}
+layout: {bfd: {}, pfd: {}}

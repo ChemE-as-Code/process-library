@@ -1,0 +1,78 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Molar masses: from the formulas with the IUPAC 2021 abridged atomic weights (C 12.011, H 1.008,
+# O 15.999, Ar 39.95), so that every reaction closes on mass.
+# Normal boiling points: chemicals 1.5.2 (Tb). The hydroperoxide decomposes before it boils at
+# atmospheric pressure, so none is given for it.
+# No ideal_gas block: core derives no temperature or duty here. scripts/balance.py takes the
+# enthalpies and vapour pressures from thermo 0.6.1 by CAS number (DESIGN.md D-011).
+# ACE and MEOH stand for all small oxygenates of the two reactors (D-003, D-005, L-4).
+# AR stands for all inerts of the oxygen (D-003).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: IC4
+    name: "Isobutane (2-methylpropane)"
+    formula: C4H10
+    cas: 75-28-5
+    molar_mass: 58.124
+    normal_boiling_point: 261.40
+  - id: TBHP
+    name: "tert-Butyl hydroperoxide"
+    formula: C4H10O2
+    cas: 75-91-2
+    molar_mass: 90.122
+  - id: TBA
+    name: "tert-Butanol (2-methylpropan-2-ol)"
+    formula: C4H10O
+    cas: 75-65-0
+    molar_mass: 74.123
+    normal_boiling_point: 355.45
+  - id: PO
+    name: "Propylene oxide (methyloxirane)"
+    formula: C3H6O
+    cas: 75-56-9
+    molar_mass: 58.08
+    normal_boiling_point: 307.27
+  - id: C3
+    name: "Propylene (propene)"
+    formula: C3H6
+    cas: 115-07-1
+    molar_mass: 42.081
+    normal_boiling_point: 225.53
+  - id: ACE
+    name: "Acetone (with methanol, stands for the small oxygenates)"
+    formula: C3H6O
+    cas: 67-64-1
+    molar_mass: 58.08
+    normal_boiling_point: 329.22
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    molar_mass: 32.042
+    normal_boiling_point: 337.63
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.998
+    normal_boiling_point: 90.19
+  - id: AR
+    name: "Argon (stands for the inerts of the oxygen)"
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.95
+    normal_boiling_point: 87.30
+templates:
+  - {id: oxygen, title: Oxygen, components: [O2, AR]}
+  - id: mixture
+    title: Process streams
+    components: [IC4, TBHP, TBA, PO, C3, ACE, MEOH, O2, AR]
+# property_method is a placeholder: no property package qualified by core covers these mixtures.
+# The balance is specified splits and conversions; temperatures and duties are Raoult's law with
+# thermo 0.6.1's pure-component correlations, an unqualified estimate (DESIGN.md D-011, L-3).
+property_method:
+  adapter: thermo
+  status: placeholder
