@@ -423,6 +423,41 @@ kpis:
           locator: Table 1, p. 15, and Table 13, p. 51
           kind: iea
           accessed: "2026-11-05"
+  potba-specific-isobutane:
+    title: Isobutane per t of propylene oxide, PO/TBA, unallocated
+    unit: t/t
+    references:
+      - id: midden-2021-potba-isobutane
+        range: [1.94, 1.94]
+        basis: unallocated
+        note: "Table 10's isobutane for 1 t of propylene oxide, approximated by the source from a 53.4 % molar selectivity to the hydroperoxide, 98 % hydroperoxide conversion and 98.5 % selectivity to propylene oxide, with all isobutane converted; not a measured plant consumption."
+        conditions: {technology: "isobutane oxidation to tert-butyl hydroperoxide and tert-butanol, epoxidation of propylene", region: NL, year: 2020}
+        source: &midden-potba
+          citation: "Yong, W.X.T. and Keys, A.J. (2021) Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam. PBL Netherlands Environmental Assessment Agency and TNO, MIDDEN report"
+          url: https://publications.tno.nl/publication/34638347/XNBvJD/yong-2021-decarbonisation.pdf
+          locator: "Table 10, p. 26"
+          kind: government
+          accessed: "2027-01-01"
+  potba-specific-steam:
+    title: Steam (as heat) per t of propylene oxide, PO/TBA, unallocated
+    unit: kWh/t
+    references:
+      - id: midden-2021-potba-steam
+        range: [4883, 4883]
+        basis: unallocated
+        note: "Table 10's 17.58 GJ/t, converted by us at 3.6 MJ/kWh; the source takes the steam input of a published process model and a heat content of 3042 MJ/t of steam. Whether steam raised by the oxidation is netted is not stated."
+        conditions: {technology: "isobutane oxidation to tert-butyl hydroperoxide and tert-butanol, epoxidation of propylene", region: NL, year: 2020}
+        source: *midden-potba
+  potba-specific-electricity:
+    title: Electricity per t of propylene oxide, PO/TBA, unallocated
+    unit: kWh/t
+    references:
+      - id: midden-2021-potba-electricity
+        range: [769, 769]
+        basis: unallocated
+        note: "Table 10's 2.77 GJ/t, taken by the source from a published process model and converted by us at 3.6 MJ/kWh; what the model's electricity includes is not stated in the report."
+        conditions: {technology: "isobutane oxidation to tert-butyl hydroperoxide and tert-butanol, epoxidation of propylene", region: NL, year: 2020}
+        source: *midden-potba
   pg-specific-propylene-oxide:
     title: Propylene oxide per t of propylene glycol (MPG), non-catalytic hydration, unallocated
     unit: t/t
@@ -1657,6 +1692,25 @@ datasets:
         per: product:POP
         reference: iea-2009-po-steam
         out_of_range_reason: "The dataset's 1768 kWh/t (6.37 GJ/t) is below the IEA's best-practice figure for propylene oxide (route not named, which covers the steam-hungry co-product routes): since #1896 the methanol is separated in two columns at 600 and 1200 kPa(a), the high-pressure column's condenser reboiling the low-pressure one, whose top vapour reboils the pre-evaporator and the extractive column, after US 8,134,018 B2 (DESIGN.md D-011). That is 34 % of the 5126 kWh/t the same flowsheet needed without heat integration; the patent claims a 40 to 70 % saving against a one-pressure distillation. Its examples all use the coupled two-pressure columns (about 676 kW per t/h of methanol for the methanol stage) and need 383 to 428 kW per t/h for the whole work-up when the first column's top vapour also heats the other stages, 904 to 1068 kW when grid steam does; the dataset's steam column takes 442 kW per t/h of the distillate's methanol (the patent does not define its basis; this reading is ASSUMED). The IEA figures are not route-specific."
+  - process: propylene-oxide-tba-1
+    dataset: propylene-oxide-and-tert-butanol-by-the-tert-butyl-hydroperoxide-po-tba-route-250-kt-a-propylene-oxide
+    conditions: {technology: "PO/TBA: isobutane oxidised with oxygen at 410 K and 3 MPa, propylene epoxidised with soluble molybdenum at 393 K and 3.5 MPa; 250 kt/a", basis: "concept balance solved by core; conversions of US 5,149,885 A and US 5,274,138 A examples, duties from scripts/balance.py (DESIGN.md D-003, D-005, D-011)", region: generic, year: 2026}
+    kpis:
+      potba-specific-isobutane:
+        expression: feed:ICF / product:POP
+        per: product:POP
+        reference: midden-2021-potba-isobutane
+        out_of_range_reason: "1.99 t/t, 3 % above the source's single value, which converts all isobutane and loses none; here 1.5 mol% of the isobutane per pass and 4 % of the hydroperoxide end as acetone and methanol (DESIGN.md D-012)."
+      potba-specific-steam:
+        expression: feed:LPS / product:POP
+        per: product:POP
+        reference: midden-2021-potba-steam
+        out_of_range_reason: "825 kWh/t of bought steam, a lower estimate: the plant raises and uses a further 1108 kWh/t from the oxidation heat, and even the two together are 40 % of the source. One lumped step stands for the octane extractive distillation; washing, water, peroxide decomposition, losses and tracing are not counted (DESIGN.md D-012)."
+      potba-specific-electricity:
+        expression: feed:POWER / product:POP
+        per: product:POP
+        reference: midden-2021-potba-electricity
+        out_of_range_reason: "167 kWh/t for the two recycle compressors and the pumps; the oxygen's compression is in asu-1's dataset and chilled water in its own. The source does not state what its figure includes. Node P1 of the Port of Rotterdam dataset (Tan et al. 2024, CC BY 4.0, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545), another model, has 166 kWh/t (DESIGN.md D-012)."
   - process: propylene-glycol-1
     dataset: propylene-glycol-by-non-catalytic-hydration-of-propylene-oxide-80-kt-a-mpg
     conditions: {technology: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor, four-effect evaporator (steam economy 3.2), vacuum drying column, MPG, DPG and TPG vacuum columns; 80 kt/a MPG", basis: "concept balance solved by core; glycol split from a consecutive-reaction model fitted to EP 2 108 639 A1, ASSUMED splits and refluxes, the evaporator on the FDM BREF's steam economy (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
