@@ -496,7 +496,7 @@ refused); the default build does not change with anything below.
     and open boilers for hard coal, fuel oil and wood chips (`steam-boilers.yaml`, IPCC 2006 Table 2.3,
     efficiencies of Regulation (EU) 2015/2402, per kWh of heat) weighted by the fuel mix of industrial heat.
     The entry `heat-from-steam` follows the site through `open: {site: true, fallback: GLO}` although its
-    licensed activity stays `RER`; the steam-mp and steam-heat-kwh proxies reach it, so steam follows
+    licensed activity stays `RER`; the steam-mp and steam-heat-kwh proxies (the latter per kWh of condensing duty, ADR 0080) reach it, so steam follows
     `install(location=...)` in the open variant. No gas CHP, no distribution loss, climate change only;
   - `wastewater-treatment.yaml`: wastewater treatment per m3 through processes/utility-wwtp;
   - `lorry.yaml`: road diesel well-to-tank and the average HGV per tonne-kilometre (DESNZ 2026,
