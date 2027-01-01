@@ -44,6 +44,11 @@ import yaml
 HERE = Path(__file__).resolve().parent
 KT = 1.0e6  # kg per kt
 TJ = 1.0e6  # MJ per TJ
+# outputs / inputs of the streams read must be within this of 1: a stream the parser drops shows
+# here. P3's own stream table sums to 0.9943 as read (not investigated further); it is the one
+# exception and is listed with its closure in README.md.
+CLOSURE_TOLERANCE = 0.001
+CLOSURE_EXCEPTIONS = {"P3": 0.007}
 SECTIONS = (("raw material", "raw"), ("product", "product"), ("waste", "waste"))
 NOT_A_STREAM = re.compile(r"(?i)^total\b|efficiency|emissions|yield|balance|percent error|raw materials$|^products$|waste streams$")
 KEY_CHARS = re.compile(r"[^A-Za-z0-9_.\-]+")
@@ -96,11 +101,13 @@ def mass_balances(ws) -> tuple[list[dict], dict]:
         for pair in pairs:
             section, i_name, i_flow = pair
             name = cells[i_name] if i_name < len(cells) else ""
-            if name and section_of(name):  # a section label in the Stream column, numbers beside it
+            flow = number(row[i_flow]) if i_flow < len(row) else None
+            # a section label in the Stream column (the other block's numbers may stand beside it,
+            # its own flow cell is empty); a stream named like a section ("Waste water") has a flow
+            if name and section_of(name) and flow is None:
                 labels[i_name] = section_of(name)
                 pair[0] = None  # until the section's own Stream/Flowrate header
                 continue
-            flow = number(row[i_flow]) if i_flow < len(row) else None
             if section and name and flow is not None and not NOT_A_STREAM.search(name):
                 streams.append({"section": section, "name": name, "amount": flow * KT, "unit": "kg/a", "sheet": "Mass balances", "row": r})
     return streams, indicators
@@ -169,8 +176,9 @@ def main() -> int:
                 "indicators": indicators,
                 "closure": closure,
             })
-            if closure is None or abs(closure - 1) > 0.01:
-                problems.append(f"{record['label']} {file['name']}: the streams close to {closure} (outputs / inputs), more than 1 % off")
+            tolerance = CLOSURE_EXCEPTIONS.get(record["label"], CLOSURE_TOLERANCE)
+            if closure is None or abs(closure - 1) > tolerance:
+                problems.append(f"{record['label']} {file['name']}: the streams close to {closure} (outputs / inputs), more than {tolerance:.1%} off")
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1

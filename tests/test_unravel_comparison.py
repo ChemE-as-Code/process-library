@@ -1,6 +1,7 @@
-"""The UNRAVEL comparison (benchmarks/comparisons/unravel/, ADR 0080) resolves and its protocol
-files are consistent. It does not test the stored result against the current datasets: a process
-change must not fail on a comparison it does not know about (compare.py --check reports that)."""
+"""The protocol files of the UNRAVEL comparison (benchmarks/comparisons/unravel/, ADR 0080) are
+consistent. Nothing here reads the library's datasets: a process change must not fail on a
+comparison it does not know about. Whether every pair still resolves and the stored result is
+current is compare.py --check, which CI runs as a warning."""
 
 from __future__ import annotations
 
@@ -25,12 +26,23 @@ def load(name: str):
     return yaml.safe_load((FOLDER / name).read_text(encoding="utf-8"))
 
 
-def test_every_pair_resolves_and_computes():
-    pytest.importorskip("chemeascode.foundation.units")
-    rows, problems = module("compare").resolve(ROOT)
-    assert problems == []
+def test_every_kpi_expression_parses_into_known_key_kinds():
+    compare = module("compare")
+    for pair in load("pairs.yaml")["pairs"]:
+        for kid, kpi in pair["kpis"].items():
+            library = compare.keys_of(kpi["library"])
+            external = compare.keys_of(kpi["external"])
+            assert library and external, (pair["id"], kid)
+            assert all(k.split(":")[0] in {"feed", "product", "emission"} for k in library), (pair["id"], kid)
+            assert all(k.split(":")[0] in {"raw", "product", "waste", "utility", "indicator"} for k in external), (pair["id"], kid)
+
+
+def test_stored_result_covers_every_kpi_of_pairs():
+    import json
+
+    stored = json.loads((FOLDER / "comparison.json").read_text(encoding="utf-8"))
     pairs = load("pairs.yaml")["pairs"]
-    assert {(r["pair"], r["kpi"]) for r in rows} == {(p["id"], k) for p in pairs for k in p["kpis"]}
+    assert {(r["pair"], r["kpi"]) for r in stored["rows"]} == {(p["id"], k) for p in pairs for k in p["kpis"]}
 
 
 def test_bands_are_ascending_with_an_open_last_band():
@@ -66,7 +78,7 @@ def test_pairs_name_open_workbooks_and_every_open_record_is_accounted_for():
         assert set(kpis) <= set(kpi_ids), pid
 
 
-def test_fossee_candidates_name_library_processes_once_each():
+def test_fossee_candidates_are_listed_once_and_name_existing_processes():
     data = yaml.safe_load((ROOT / "benchmarks" / "comparisons" / "fossee-dwsim" / "candidates.yaml").read_text(encoding="utf-8"))
     numbers = [c["fossee"] for c in data["candidates"]]
     assert len(numbers) == len(set(numbers))

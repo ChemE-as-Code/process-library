@@ -1,15 +1,14 @@
 {
  "schema": "cheme-as-code/comparison-result/v1",
  "dataset": "unravel",
- "library_commit": "c645c1d466ca39996ae366ed6f8585e8a830e2a0",
+ "library_commit": "cec1443626ca4004d2e555873a48e55275e30dd4",
  "bands_frozen": "2027-01-01",
  "summary": {
   "kpis": 41,
-  "counted": 32,
+  "counted": 31,
   "bands": {
    "agrees": 13,
    "differs": 5,
-   "external-zero": 1,
    "large": 13
   },
   "unexplained": 2
@@ -85,7 +84,7 @@
    "band": "large",
    "counted": true,
    "needs_explanation": true,
-   "explanation": "Design, library side lower: a four-effect evaporator with a steam economy of 3.2 (D-005, from the Food, Drink and Milk BREF's 3 to 6 units of water per unit of steam) and the reactor effluent's sensible heat flashed in the first effect. The datasheet's evaporation configuration was not read; its steam is what fewer effects would need."
+   "explanation": "Design, library side lower: a four-effect evaporator with a steam economy of 3.2 (D-005, from the Food, Drink and Milk BREF's 3 to 6 units of water per unit of steam) and the reactor effluent's sensible heat flashed in the first effect. The datasheet's evaporation configuration was not read."
   },
   {
    "pair": "p31-propylene-glycol",
@@ -175,7 +174,7 @@
    "band": "large",
    "counted": true,
    "needs_explanation": true,
-   "explanation": "Heat recovery, library side without it. The datasheet raises 3.75 GJ/t of LP steam (net -300 TJ/a) from the reaction heat; the library rejects the hydrogenation heat to cooling water (processes/propylene-glycol-glycerol-1/DESIGN.md, R102 and Q6) and raises no steam. The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP steam)."
+   "explanation": "Heat recovery, in part. The datasheet exports 3.75 GJ/t of LP steam (net -300 TJ/a); where it raises it was not read. The library raises no steam: it rejects the R102 effluent's heat (Q6, about 200 kW or about 1.1 GJ/t) to cooling water (processes/propylene-glycol-glycerol-1/DESIGN.md, energy section), which could close about 1.1 of the 1.78 GJ/t gap; the reaction heat alone (about 1.7 GJ/t, D-004) could not supply 3.75 GJ/t. The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP steam). The rest is unexplained until the datasheet's energy breakdown is read; #3082 takes up the heat recovery."
   },
   {
    "pair": "bp31-propylene-glycol-from-glycerol",
@@ -191,7 +190,7 @@
    "external": 0.0,
    "difference": null,
    "band": "external-zero",
-   "counted": true,
+   "counted": false,
    "needs_explanation": false,
    "explanation": null
   },
@@ -211,7 +210,7 @@
    "band": "large",
    "counted": true,
    "needs_explanation": true,
-   "explanation": "The same cause as net-steam: the heat the datasheet recovers as LP steam goes to cooling water in the library."
+   "explanation": "Follows net-steam: the heat the datasheet recovers as LP steam goes to cooling water in the library (Q5, Q6), in part."
   },
   {
    "pair": "mo1-methanol-to-olefins",
@@ -283,7 +282,7 @@
    "band": "large",
    "counted": true,
    "needs_explanation": true,
-   "explanation": "Convention and scope. The library's 22.7 MW are 7.9 MW of product-gas compression (K-201, K-301) and 14.9 MW of refrigeration compression (K701), all electric (processes/mto-olefins-1/DESIGN.md D-011). The datasheet's electricity breakdown holds the methanol pump and the regeneration air compressor only; its refrigeration is listed as 757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no product-gas compressor appears in the breakdown read."
+   "explanation": "Convention and scope. The library's 22.7 MW are 6.7 MW of product-gas compression (K-301), 1.2 MW of regenerator air blower (K-201) and 14.9 MW of refrigeration compression (K701), all electric (processes/mto-olefins-1/DESIGN.md D-007, D-011). The datasheet's electricity breakdown holds the methanol pump and the regeneration air compressor only; its refrigeration is listed as 757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no product-gas compressor appears in the breakdown read."
   },
   {
    "pair": "mo1-methanol-to-olefins",
@@ -301,7 +300,7 @@
    "band": "large",
    "counted": true,
    "needs_explanation": true,
-   "explanation": "Coke yield. The library burns coke at 2.85 % of the methanol's CH2 equivalent (UOP's yield structure, US 7 138 557 B2, D-005 and D-007). If all of the datasheet's 37.7 kt/a of CO2 comes from the coke burn, its coke is about 1.0 % of the 1007 kt/a CH2 equivalent of its methanol; its coke yield itself was not read."
+   "explanation": "Coke yield. The library burns 2.9 % of the methanol's carbon as coke (UOP's yield structure, US 7 138 557 B2: coke 2.85 % of the methanol's CH2 equivalent; D-005 and D-007). If all of the datasheet's 37.7 kt/a of CO2 (10.3 kt/a of carbon) comes from the coke burn, its coke is about 1.2 % of the about 863 kt/a of carbon in its methanol; its coke yield itself was not read."
   },
   {
    "pair": "mo1-methanol-to-olefins",
@@ -581,7 +580,7 @@
    "independence": "shared-basis",
    "route": "same",
    "kpi": "isobutane-per-po",
-   "title": "Isobutane per kg of propylene oxide",
+   "title": "C4 feed stream per kg of propylene oxide (stream totals)",
    "unit": "kg/kg",
    "library": 1.994,
    "external": 2.334,
@@ -599,7 +598,7 @@
    "independence": "shared-basis",
    "route": "same",
    "kpi": "oxygen-per-po",
-   "title": "Oxygen per kg of propylene oxide",
+   "title": "Oxygen feed stream per kg of propylene oxide (stream totals)",
    "unit": "kg/kg",
    "library": 0.8757,
    "external": 1.073,
@@ -617,7 +616,7 @@
    "independence": "shared-basis",
    "route": "same",
    "kpi": "tba-per-po",
-   "title": "tert-Butanol per kg of propylene oxide",
+   "title": "tert-Butanol product stream per kg of propylene oxide (stream totals)",
    "unit": "kg/kg",
    "library": 2.341,
    "external": 2.445,

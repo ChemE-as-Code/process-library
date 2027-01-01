@@ -160,9 +160,10 @@ and every large difference gets a stated reason.
 
 The first is the [UNRAVEL comparison](https://github.com/ChemE-as-Code/process-library/tree/main/benchmarks/comparisons/unravel):
 nine library datasets against open Aspen Plus datasheets of TU Delft's UNRAVEL project (CC BY
-4.0). Feeds and product splits agree within 10 % wherever the route is the same; utilities
-differ, mostly where the library is optimistic by design, leaves heat unrecovered, or drives
-compressors electrically.
+4.0). Most feed ratios and product splits agree within 10 % where the route is the same, and
+three differ by 13 to 18 %; utilities differ more, mostly where the library is optimistic by
+design, leaves heat unrecovered, or drives compressors electrically. It is a comparison between
+two models, not validation against a plant.
 
 ## ASU-1
 

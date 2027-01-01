@@ -22,8 +22,8 @@ converged results that are easy to read (material streams with flow, temperature
 composition; energy streams in kW; the unit operations). But the model is at teaching scale: 1.25
 t/h of MPG, about one mole of water per mole of propylene oxide at 1 bar instead of the
 industrial large water excess, conversion reactors, no evaporation train, and the same train
-drawn twice (shortcut and rigorous column). It confirms the stoichiometry and says nothing about
-the utilities.
+drawn twice (shortcut and rigorous column). Its propylene oxide per MPG is 12 % above the
+library's because it does not recycle its distillate, and it says nothing about the utilities.
 
 The values read (rigorous train B of the file `DWSIM_Flowsheeting_v06_18Jul2017.dwxmz`,
 [flowsheet 26](https://dwsim.fossee.in/flowsheeting-project/dwsim-flowsheet-run/38), CC BY-SA

@@ -81,7 +81,9 @@ def external_amounts(workbook: dict) -> tuple[dict[str, tuple[float, str]], set[
         key = f"utility:{slug(utility['name'])}"
         if key in amounts:
             ambiguous.add(key)
-        amounts[key] = (utility["net"] or 0.0, "MJ")
+        if utility["net"] is None:
+            continue  # no net in the workbook: a KPI that uses it is reported as missing, never 0
+        amounts[key] = (utility["net"], "MJ")
     co2 = next((v for k, v in workbook["indicators"].items() if k.lower().startswith("direct co2 emissions")), None)
     if co2 is not None:
         amounts["indicator:direct-co2"] = (co2 * 1.0e6, "kg")  # kt/a
@@ -152,8 +154,10 @@ def resolve(root: Path = ROOT) -> tuple[list[dict], list[str]]:
             difference = None if external_value == 0 else (library_value - external_value) / abs(external_value)
             band = band_of(difference, bands)
             # a derived pair takes some compared results from the node: those KPIs say so
-            # themselves (derived: true), the rest of the pair is the library's own
-            counted = pair["route"] == "same" and not kpi.get("derived", False)
+            # themselves (derived: true), the rest of the pair is the library's own. A KPI whose
+            # external value is zero has no relative difference (often a value the datasheet does
+            # not report) and is listed, not counted.
+            counted = pair["route"] == "same" and not kpi.get("derived", False) and difference is not None
             explanation = " ".join(str((explanations.get(pair["id"]) or {}).get(kid, "")).split()) or None
             rows.append({
                 "pair": pair["id"],

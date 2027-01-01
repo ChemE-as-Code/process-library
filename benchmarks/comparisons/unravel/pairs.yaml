@@ -16,6 +16,10 @@
 #             A stream or utility name is the workbook's, with every run of characters other
 #             than letters, digits, '_', '.', '-' replaced by '_'.
 # Both sides are converted to the KPI's unit by core. The bases (1 h, 1 a) cancel in a ratio.
+# External values are whole-stream totals, not the named component: a feed or product stream of
+# the datasheet may carry a few per cent of other components (P1's C4 feed is about 95 wt% one
+# butane, its TBA product about 97 wt% TBA with water), so a ratio of streams can differ from a
+# ratio of components by that much. The titles of such KPIs say "stream".
 # `derived: true` on a KPI marks it as taken from the node.
 #
 # Conventions: steam is counted as the heat it delivers (the library's kWh of steam, the
@@ -160,9 +164,9 @@ pairs:
       are its own.
     kpis:
       propylene-per-po: {title: Propylene per kg of propylene oxide, unit: kg/kg, library: feed:PRF / product:POP, external: raw:FS-PROPY / product:PS-PO}
-      isobutane-per-po: {title: Isobutane per kg of propylene oxide, unit: kg/kg, library: feed:ICF / product:POP, external: raw:FS-C4 / product:PS-PO}
-      oxygen-per-po: {title: Oxygen per kg of propylene oxide, unit: kg/kg, library: feed:OXF / product:POP, external: raw:FS-O2-1 / product:PS-PO}
-      tba-per-po: {title: tert-Butanol per kg of propylene oxide, unit: kg/kg, library: product:TBP / product:POP, external: product:PS-TBA / product:PS-PO}
+      isobutane-per-po: {title: C4 feed stream per kg of propylene oxide (stream totals), unit: kg/kg, library: feed:ICF / product:POP, external: raw:FS-C4 / product:PS-PO}
+      oxygen-per-po: {title: Oxygen feed stream per kg of propylene oxide (stream totals), unit: kg/kg, library: feed:OXF / product:POP, external: raw:FS-O2-1 / product:PS-PO}
+      tba-per-po: {title: tert-Butanol product stream per kg of propylene oxide (stream totals), unit: kg/kg, library: product:TBP / product:POP, external: product:PS-TBA / product:PS-PO}
       net-steam: {title: Net steam heat per t of propylene oxide, unit: GJ/t, library: feed:LPS / product:POP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PO}
       electricity: {title: Electricity per t of propylene oxide, unit: kWh/t, library: feed:POWER / product:POP, external: utility:Electricity / product:PS-PO}
 
@@ -175,7 +179,7 @@ pairs:
     route: same
     note: >-
       The library follows node P3: its capacity and its product split are derived from the
-      node's outputs (DESIGN.md D-002), so the feed ratios and the DPGME ratio are not evidence.
+      node's outputs (DESIGN.md D-002 and D-004), so the feed ratios and the DPGME ratio are not evidence.
       The utilities are its own. The library's methanol excludes the 70 wt% methanol of its
       catalyst solution (feed:CAT).
     kpis:
@@ -204,32 +208,37 @@ explanations:
       Design, library side lower: a four-effect evaporator with a steam economy of 3.2 (D-005,
       from the Food, Drink and Milk BREF's 3 to 6 units of water per unit of steam) and the
       reactor effluent's sensible heat flashed in the first effect. The datasheet's evaporation
-      configuration was not read; its steam is what fewer effects would need.
+      configuration was not read.
     cooling: >-
       Follows the steam: the heat to cooling water is mostly the last effect's and the columns'
       condensing duty, which scales with the steam (see net-steam).
   bp31-propylene-glycol-from-glycerol:
     net-steam: >-
-      Heat recovery, library side without it. The datasheet raises 3.75 GJ/t of LP steam (net
-      -300 TJ/a) from the reaction heat; the library rejects the hydrogenation heat to cooling
-      water (processes/propylene-glycol-glycerol-1/DESIGN.md, R102 and Q6) and raises no steam.
-      The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP steam).
+      Heat recovery, in part. The datasheet exports 3.75 GJ/t of LP steam (net -300 TJ/a); where
+      it raises it was not read. The library raises no steam: it rejects the R102 effluent's heat
+      (Q6, about 200 kW or about 1.1 GJ/t) to cooling water
+      (processes/propylene-glycol-glycerol-1/DESIGN.md, energy section), which could close about
+      1.1 of the 1.78 GJ/t gap; the reaction heat alone (about 1.7 GJ/t, D-004) could not supply
+      3.75 GJ/t. The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP
+      steam). The rest is unexplained until the datasheet's energy breakdown is read; #3082 takes
+      up the heat recovery.
     cooling: >-
-      The same cause as net-steam: the heat the datasheet recovers as LP steam goes to cooling
-      water in the library.
+      Follows net-steam: the heat the datasheet recovers as LP steam goes to cooling water in
+      the library (Q5, Q6), in part.
   mo1-methanol-to-olefins:
     electricity: >-
-      Convention and scope. The library's 22.7 MW are 7.9 MW of product-gas compression
-      (K-201, K-301) and 14.9 MW of refrigeration compression (K701), all electric
-      (processes/mto-olefins-1/DESIGN.md D-011). The datasheet's electricity breakdown holds the
-      methanol pump and the regeneration air compressor only; its refrigeration is listed as
-      757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no product-gas compressor appears
-      in the breakdown read.
+      Convention and scope. The library's 22.7 MW are 6.7 MW of product-gas compression (K-301),
+      1.2 MW of regenerator air blower (K-201) and 14.9 MW of refrigeration compression (K701),
+      all electric (processes/mto-olefins-1/DESIGN.md D-007, D-011). The datasheet's electricity
+      breakdown holds the methanol pump and the regeneration air compressor only; its
+      refrigeration is listed as 757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no
+      product-gas compressor appears in the breakdown read.
     direct-co2: >-
-      Coke yield. The library burns coke at 2.85 % of the methanol's CH2 equivalent (UOP's yield
-      structure, US 7 138 557 B2, D-005 and D-007). If all of the datasheet's 37.7 kt/a of CO2
-      comes from the coke burn, its coke is about 1.0 % of the 1007 kt/a CH2 equivalent of its
-      methanol; its coke yield itself was not read.
+      Coke yield. The library burns 2.9 % of the methanol's carbon as coke (UOP's yield structure,
+      US 7 138 557 B2: coke 2.85 % of the methanol's CH2 equivalent; D-005 and D-007). If all of
+      the datasheet's 37.7 kt/a of CO2 (10.3 kt/a of carbon) comes from the coke burn, its coke is
+      about 1.2 % of the about 863 kt/a of carbon in its methanol; its coke yield itself was not
+      read.
   bo1-water-electrolysis:
     heat-rejected: >-
       Convention, external side incomplete. The datasheet's listed utilities reject 4.3 kWh/kg

@@ -17,8 +17,17 @@ from the following UNRAVEL process datasheets (TU Delft, Zenodo community
 | P31 | Fossil-based P31. PG (80kt) production | Stepchuk, I.; Manalal, J. T.; Tan, M.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14906587](https://doi.org/10.5281/zenodo.14906587) |
 | PO1 | ACS-based PO1. Plastic pyrolysis (1055kt/y Naphtha) | Manalal, J. T.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14894590](https://doi.org/10.5281/zenodo.14894590) |
 
-`reference.json` also carries the balances of the other open records of `source.yaml`, with the
-same licence and the authors listed there.
+`reference.json` also carries the balances of the other open records, not compared (same
+licence):
+
+| label | record | authors | DOI |
+|---|---|---|---|
+| BM61 | ACS-based BM61. Isobutene production (360 kt) | Stepchuk, I.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14826089](https://doi.org/10.5281/zenodo.14826089) |
+| BP32 | ACS-based BP32. PO (23kt) & (60kt) production | Stepchuk, I.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14910579](https://doi.org/10.5281/zenodo.14910579) |
+| CO1 | ACS-based CO1. CO2 to olefin production (329kt/y Ethylene) | Manalal, J. T.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14894342](https://doi.org/10.5281/zenodo.14894342) |
+| CP4 | ACS-based CP4. Polyol (70kt) production | Stepchuk, I.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14910447](https://doi.org/10.5281/zenodo.14910447) |
+| P4 | Fossil-based P4. Polyol (70kt) production | Stepchuk, I.; Tan, M.; Manalal, J. T.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14906619](https://doi.org/10.5281/zenodo.14906619) |
+| U6 | Fossil-based U6.I1&2 LLPs production (1671 kt) | Tan, M.; Stepchuk, I.; Manalal, J. T.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14825977](https://doi.org/10.5281/zenodo.14825977) |
 
 **Changes made.** Stream flows, net utility duties and the stated direct CO2 were read from the
 "Mass balances" and "Energy balances" sheets, converted from kt/a and TJ/a to kg/a and MJ/a, and
