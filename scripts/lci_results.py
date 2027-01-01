@@ -13,7 +13,7 @@ with the installed workbook:
   market's route without an Atlas process (ADR 0047), which the installer cuts too;
 - :func:`scores`: the open variant's cradle-to-gate results with the library's IPCC AR6 method (ADR
   0060), from one sparse LU factorisation of the technosphere matrix: ``A^T y = B^T c`` gives every
-  activity's score at once (the same factorisation answers the flags, below). No result enters an
+  activity's score at once; each activity's flags come from a walk of the same network (:func:`reaching`). No result enters an
   entry of ``datapackage.json`` (ADR 0015);
 - :func:`results_rows` and :func:`write_results`: ``lci/<database>-lcia-results.csv``, one row per
   activity and indicator with the activity's data-quality status, reference year, main sources and
@@ -166,6 +166,25 @@ def _assumed(activity: Any) -> bool:
     return any("ASSUMED" in str(e.get("comment") or "") for e in activity.exchanges[1:])
 
 
+def reaching(nodes: dict[str, Node], marked: set[str]) -> set[str]:
+    """The activities whose supply chain holds one of *marked*, themselves included: a walk from
+    *marked* to their consumers over every exchange with a nonzero amount, each activity visited once
+    (so loops are safe). Not a solve: signed, netted amounts would lose what lies behind a credit, or
+    behind a purchase and a credit that cancel, though each counts in a data quality rating (ADR 0076)."""
+    consumers: dict[str, list[str]] = {}
+    for code, node in nodes.items():
+        for target, amounts in node.input_amounts.items():
+            if any(amounts):
+                consumers.setdefault(target, []).append(code)
+    found, stack = set(marked), list(marked)
+    while stack:
+        for code in consumers.get(stack.pop(), ()):
+            if code not in found:
+                found.add(code)
+                stack.append(code)
+    return found
+
+
 @dataclass
 class Scores:
     codes: list[str]
@@ -218,8 +237,9 @@ def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = N
         found = through_chain(direct)
         values[indicator] = {c: float(found[i]) for c, i in index.items()}
 
-    def reached(marked: list[bool]) -> np.ndarray:
-        return through_chain(np.array(marked, dtype=float)) > 1e-12
+    def reached(marked: list[bool]) -> list[bool]:
+        found = reaching(nodes, {c for c, m in zip(codes, marked, strict=True) if m})
+        return [c in found for c in codes]
 
     gap = reached([any(k == "gap" for k, _ in nodes[c].unlinked) for c in codes])
     route = reached([any(k == "route" for k, _ in nodes[c].unlinked) for c in codes])

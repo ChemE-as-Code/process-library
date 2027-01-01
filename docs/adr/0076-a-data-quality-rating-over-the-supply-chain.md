@@ -56,7 +56,10 @@ computed from the database alone (and may not be computed from ecoinvent here).
    only if the market has emissions of its own, which none has today.
 6. **A gap has no rating that could count.** A mapping gap or a market route without an Atlas process has
    no known GWP100, so no weight, and any default score would change nothing. Its stated default is to be
-   left out and named: `incomplete` lists `mapping gap` and `route cut off` when the chain holds one.
+   left out and named: `incomplete` lists `mapping gap` and `route cut off` when the chain holds one. The
+   chain is walked over every nonzero exchange, not solved with net amounts, so a gap behind a credit, or
+   behind a credit that cancels a purchase, is named too (`lci_results.reaching`). The flags of ADR 0066
+   come from the same walk.
 7. **The weights of each variant.** The open variant uses its own network, the solve of its results table.
    The default and the substitution builds link the same foreground, with their own system model, to the
    open background in memory and use that. `basis` says which. Their rating therefore describes the open
@@ -94,7 +97,7 @@ computed from the database alone (and may not be computed from ecoinvent here).
 
 - Issue #1854; #1791, #1827; ADR 0015, 0039, 0047, 0052, 0062, 0066.
 - `tests/test_lci_results.py`: a hand-computed chain with an estimate, a credit and a gap; a purchase and a
-  credit from one provider; a loop solved
+  credit from one provider; gaps behind credits; a loop solved
   by hand; the defaults; every activity of the default, substitution and open fixture builds.
   `tests/test_build_lci.py::test_open_targets_leave_the_default_build_unchanged`.
 - Together for Sustainability, *The Product Carbon Footprint Guideline for the Chemical Industry*,

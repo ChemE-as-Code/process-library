@@ -197,6 +197,30 @@ def test_a_purchase_and_a_credit_of_one_provider_do_not_cancel_in_the_rating() -
     assert found["swap"]["weighted"] and found["swap"]["dqr"] == 4 and found["swap"]["inputs"] == [{"code": "power", "share": 1.0, "credit_share": 0.5}]
 
 
+def test_a_gap_behind_a_credit_makes_the_rating_incomplete() -> None:
+    """What a credited provider lacks is named, also when a purchase cancels the credit, further down
+    the chain and in a loop; an exchange of amount 0 reaches nothing."""
+    gap = {"type": "technosphere", "amount": 1.0, "atlas gap": "no mapping", "atlas key": "feed:Y", "name": "Y", "unit": "kilogram"}
+    heat = _activity("heat", "H", [_co2(1.0), gap])
+    mix = _activity("market:mix:GLO", "M", [_co2(1.0), {**gap, "atlas key": "route:other"}])
+    credited = _activity("credited", "C", [_input("heat", "H", -0.5), _input("market:mix:GLO", "M", -0.5), _co2(2.0)])
+    cancelled = _activity("cancelled", "D", [_input("heat", "H", 1.0), _input("heat", "H", -1.0), _co2(1.0)])
+    user = _activity("user", "U", [_input("credited", "C", 1.0)])
+    loop_a = _activity("loop-a", "LA", [_input("loop-b", "LB", 0.5), _co2(1.0)])
+    loop_b = _activity("loop-b", "LB", [_input("loop-a", "LA", 0.5), _input("heat", "H", -0.1), _co2(1.0)])
+    unused = _activity("unused", "N", [_input("heat", "H", 0.0), _co2(1.0)])
+    nodes = lci_results.network([heat, mix, credited, cancelled, user, loop_a, loop_b, unused], DB)
+    result = lci_results.scores(nodes, METHOD_ROWS)
+    found = lci_results.supply_chain_quality(nodes, result, lci_results.own_ratings(nodes, {}))
+    # |2| + |-0.5| + |-0.5| = 3: the credited providers do weigh in the rating
+    assert [i["share"] for i in found["credited"]["inputs"]] == pytest.approx([1 / 6, 1 / 6], abs=1e-4)
+    assert {c: q["incomplete"] for c, q in found.items()} == {
+        "heat": ["mapping gap"], "market:mix:GLO": ["route cut off"], "credited": ["mapping gap", "route cut off"], "cancelled": ["mapping gap"],
+        "user": ["mapping gap", "route cut off"], "loop-a": ["mapping gap"], "loop-b": ["mapping gap"], "unused": [],
+    }
+    assert result.flags["credited"][:2] == ["mapping gap", "route cut off"]  # the results table says the same
+
+
 def test_the_supply_chain_rating_is_cycle_safe() -> None:
     """a <- 0.5 b, b <- 0.5 a, 1 kg CO2 each: both 2 kg, half own and half the other's rating, so
     Qa = 1/2 + Qb/2 and Qb = 4/2 + Qa/2: Qa = 2, Qb = 3. A loop without a burden keeps its own ratings."""
