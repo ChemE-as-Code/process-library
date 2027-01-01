@@ -1,0 +1,87 @@
+schema: cheme-as-code/process/v1
+id: polypropylene-gas-phase-1
+title: Isotactic polypropylene by gas-phase polymerisation in a fluidised bed (300 kt/a)
+summary: Polymer-grade propylene and hydrogen feed a Ziegler-Natta fluidised bed. A compressor returns cooled monomer
+  gas. Nitrogen strips the powder before extrusion and pelletising.
+description: Polymer-grade propylene and hydrogen feed a Ziegler-Natta fluidised bed. A compressor returns cooled
+  monomer gas. Nitrogen strips the powder before extrusion and pelletising. Mixed purge gas goes to flare. Concept
+  inventory per kg of homopolymer pellets.
+families:
+- polyolefins
+keywords:
+- polypropylene
+- fluidised bed
+- gas phase
+- Ziegler-Natta
+- homopolymer
+facets:
+  feedstock_basis:
+  - fossil
+  product_classes:
+  - polymers
+  unit_operations:
+  - reaction
+  - compression
+  - extrusion
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Unreviewed concept with assumed gas circulation, impurity purge, chain length and utility loads (DESIGN.md).
+chemistry:
+  inputs:
+  - chemical: propylene
+    role: feedstock
+    inventory_key: feed:C3F
+    note: Polymer grade, ASSUMED 0.1 wt% propane
+  - chemical: hydrogen
+    role: feedstock
+    inventory_key: feed:H2F
+    note: Chain transfer agent
+  - chemical: nitrogen/gan-8barg-10ppm
+    role: utility
+    inventory_key: feed:NIT
+    note: Powder stripping
+  outputs:
+  - chemical: polypropylene
+    role: main-product
+    inventory_key: product:PELLETS
+    note: Isotactic polypropylene homopolymer pellets, additives excluded from mass
+  utilities:
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+    note: '0.229 kWh/kg: the extruder (0.160), pelletising, conveying and blending (0.027), the loops'' axial pumps
+      (0.021), the dryer and powder conveying (0.012), the propylene pumps and the recycle compressor (0.009)'
+  - chemical: steam
+    role: utility
+    inventory_key: feed:LPS
+    note: '0.078 kWh/kg of LP steam 450 kPa(a): the flash line (3.26 MW) and the dryer''s nitrogen heater (0.63
+      MW)'
+  - chemical: cooling-water
+    role: utility
+    inventory_key: product:CW
+    note: '0.798 kWh/kg removed by cooling water: the loops'' jackets (26.3 MW), the recycle condenser (4.8 MW),
+      the pelletiser''s water loop (7.6 MW), the steamer condenser and K-201''s coolers'
+basis:
+  capacity: 300 kt/a of polypropylene homopolymer (37.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)
+  operating_hours_per_year: 8000
+  location: generic site integrated with a propylene producer (propane dehydrogenation), not chosen
+references:
+- title: "US20120116029A1, paragraphs 24\u201327 and 59, propylene fluidised bed"
+  url: https://patents.google.com/patent/US20120116029A1/en
+- title: US4543399A, claim 37, gas recycle
+  url: https://patents.google.com/patent/US4543399A/en
+- title: Plastics Europe 2026 Eco-profile of Polyolefins, pp. 6 and 9, system boundary
+  url: https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip
+lca:
+  source: auto
+maintainers:
+- name: Artur Schweidtmann
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/polypropylene-gas-phase-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

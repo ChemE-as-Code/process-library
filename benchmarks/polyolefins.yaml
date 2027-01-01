@@ -481,3 +481,19 @@ datasets:
         per: product:PELLETS
         reference: bref-pol-hdpe-direct-energy-for-pp
         out_of_range_reason: "The flowsheet's 354 kWh/t (229 electricity, 78 LP steam heat, 48 live steam) is 38 % below the BREF's 1999 HDPE top-half average of 570 kWh/t, and below the Plastics Europe 2011 PP average (0.352 kWh/kg of electricity and 0.808 MJ/kg of net thermal energy, about 576 kWh/t). Bulk PP has no diluent to recover; the flowsheet counts only the process duties as delivered (no steam losses, no heat tracing, no utilities and offsites, no thermal oxidiser fuel), and its electric drives are ASSUMED (processes/polypropylene-1/DESIGN.md D-009, D-012). An open input, not a validation."
+  - process: polypropylene-gas-phase-1
+    dataset: isotactic-polypropylene-by-gas-phase-polymerisation-in-a-fluidised-bed-300-kt-a
+    conditions: {technology: "Fluidised bed PP homopolymer, nitrogen stripping and pelletising", basis: "ASSUMED gas circulation and purge, DESIGN.md D-002 and D-003. PE ranges are screening proxies only.", region: generic, year: 2026}
+    kpis:
+      pp-specific-propylene: {expression: feed:C3F / product:PELLETS, per: product:PELLETS, reference: bref-pol-lldpe-monomer-for-pp}
+      pp-specific-electricity:
+        expression: feed:POWER / product:PELLETS
+        per: product:PELLETS
+        reference: iea-2009-pp-electricity
+        out_of_range_reason: "237.5 kWh/t falls below 250 because only circulation and finishing drives are counted. The ideal gas pressure rise and finishing work are ASSUMED. Site auxiliaries and feed preparation are excluded."
+      pp-specific-steam: {expression: feed:LPS / product:PELLETS, per: product:PELLETS, reference: iea-2009-pp-steam}
+      pp-direct-energy:
+        expression: (feed:POWER + feed:LPS) / product:PELLETS
+        per: product:PELLETS
+        reference: bref-pol-hdpe-direct-energy-for-pp
+        out_of_range_reason: "277.5 kWh/t is below the HDPE proxy for bulk PP. Dry gas circulation with purchased vapour avoids solvent recovery and onsite vaporisation. Only the bin jacket uses steam and offsites are omitted. No directly comparable gas-phase PP range verified."
