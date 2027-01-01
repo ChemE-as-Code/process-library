@@ -428,6 +428,10 @@ All 985 open activities carry sources, reference year, geography and a `screenin
 in `data_quality`. Screening covers estimates, single factors and proxies. Reserve
 `sourced` for activities built from cited data specific to that activity.
 
+The supply chain data quality rating weights each input, including open background
+activities, by its share of GWP100. It uses ASSUMED default scores for `screening`
+and `sourced` activities ([ADR 0076](adr/0076-a-data-quality-rating-over-the-supply-chain.md)).
+
 **Report open footprints as screening results** with the foreground dataset's
 `screening_share` from `datapackage.json` or the install report's
 `screening_shares[(process_id, dataset_id)]` after site selection.
