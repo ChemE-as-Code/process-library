@@ -13,11 +13,15 @@ with the installed workbook:
   market's route without an Atlas process (ADR 0047), which the installer cuts too;
 - :func:`scores`: the open variant's cradle-to-gate results with the library's IPCC AR6 method (ADR
   0060), from one sparse LU factorisation of the technosphere matrix: ``A^T y = B^T c`` gives every
-  activity's score at once (the same factorisation answers the flags, below). No result enters an
+  activity's score at once; each activity's flags come from a walk of the same network (:func:`reaching`). No result enters an
   entry of ``datapackage.json`` (ADR 0015);
 - :func:`results_rows` and :func:`write_results`: ``lci/<database>-lcia-results.csv``, one row per
   activity and indicator with the activity's data-quality status, reference year, main sources and
-  ``flags``: what the result contains or leaves out anywhere in its supply chain (``RESULT_FLAGS``).
+  ``flags``: what the result contains or leaves out anywhere in its supply chain (``RESULT_FLAGS``);
+- :func:`own_ratings` and :func:`supply_chain_quality`: every activity's data quality rating over its
+  supply chain (ADR 0076), each input's own supply-chain rating weighted by its absolute share of the
+  activity's GWP100, in every variant (``datapackage.json`` ``activities[].supply_chain_quality``; in
+  the open variant also columns of the results table).
 
 Numbers are computed results of the library's own CC BY 4.0 data and method; no third-party value
 is used.
@@ -35,6 +39,8 @@ from typing import Any
 RESULT_COLUMNS = (
     "code", "activity", "reference product", "location", "unit", "indicator", "value", "value unit",
     "data-quality status", "reference year", "main sources", "flags",
+    # ADR 0076: appended, so that a reader of the earlier columns is unaffected
+    "own-process DQR", "supply-chain TeR", "supply-chain GeR", "supply-chain TiR", "supply-chain DQR", "supply-chain DQR (PEF-style)", "supply-chain DQR basis",
 )
 RESULTS_FORMAT = "Atlas LCIA results (CSV)"
 RESULTS_SCHEMA = "cheme-as-code/lci-lcia-results/v1"
@@ -48,6 +54,35 @@ RESULT_FLAGS = {
     "site inputs at": "inputs that follow the plant site (grid electricity, steam, ...) are taken at this location, the build's default site",
 }
 
+#: ADR 0076: the rated indicators, 1 (best) to 5, as core's ``lca.quality`` gives them: technological,
+#: geographical and temporal representativeness, and precision (the pedigree's reliability)
+QUALITY_INDICATORS = ("TeR", "GeR", "TiR", "P")
+#: ADR 0076: the (TeR, P) of an activity that states no rating of its own, by what it is. ASSUMED
+#: conventions of this library until #1791 settles the open background's scale, not values of a guideline.
+QUALITY_DEFAULTS = {
+    "open background, sourced": (2, 3),
+    "open background, screening": (4, 4),
+    "input-output estimate": (5, 4),  # a sector average, never the process (ADR 0062)
+    "estimate proxy": (4, 4),  # TeR as the penalty of ADR 0039
+    "screening proxy": (4, 4),
+    "market": (3, 3),
+    "dataset without a rating": (5, 5),
+}
+#: ADR 0076: the kinds whose supply-chain rating is never better than their own default: an estimate
+#: made only of well-rated inputs is still an estimate
+QUALITY_ESTIMATES = frozenset({"open background, screening", "input-output estimate", "estimate proxy", "screening proxy"})
+#: ADR 0076: the year an open activity's reference year is aged against; fixed, so that a rebuild of the
+#: same data gives the same rating
+QUALITY_YEAR = 2026
+#: ADR 0076: TiR without a stated year: of a proxy (secondary data, as core scores it), of anything else (core: undeclared)
+UNDATED_PROXY, UNDATED = 3, 5
+QUALITY_BASIS = "IPCC AR6 GWP100, absolute contributions"
+#: ADR 0076: what the weights were solved on, per variant
+QUALITY_NETWORKS = {
+    "own": "this database",
+    "open": "the same foreground linked to the library's open background (ADR 0052), which stands in for the background this database only names",
+}
+
 
 class NetworkError(Exception):
     """A technosphere exchange whose provider is not an activity of the database."""
@@ -57,8 +92,11 @@ class NetworkError(Exception):
 class Node:
     code: str
     activity: Any
-    #: provider code -> amount per unit of this activity's product
+    #: provider code -> net amount per unit of this activity's product (the technosphere matrix)
     inputs: dict[str, float] = field(default_factory=dict)
+    #: provider code -> the signed amount of each exchange with it, not netted: a purchase and a credit
+    #: of one provider are two contributions to a data quality rating (ADR 0076)
+    input_amounts: dict[str, list[float]] = field(default_factory=dict)
     #: elementary flow UUID (``atlas flow uuid``) -> amount per unit
     flows: dict[str, float] = field(default_factory=dict)
     #: background inputs linked by name (the default variant): the exchanges as the workbook has them
@@ -116,6 +154,7 @@ def network(activities: list, db_name: str) -> dict[str, Node]:
                     node.links.append(("background", None))
                 else:
                     node.inputs[target] = node.inputs.get(target, 0.0) + amount
+                    node.input_amounts.setdefault(target, []).append(amount)
                     node.links.append(("activity", target))
         nodes[code] = node
     return nodes
@@ -127,6 +166,25 @@ def _assumed(activity: Any) -> bool:
     return any("ASSUMED" in str(e.get("comment") or "") for e in activity.exchanges[1:])
 
 
+def reaching(nodes: dict[str, Node], marked: set[str]) -> set[str]:
+    """The activities whose supply chain holds one of *marked*, themselves included: a walk from
+    *marked* to their consumers over every exchange with a nonzero amount, each activity visited once
+    (so loops are safe). Not a solve: signed, netted amounts would lose what lies behind a credit, or
+    behind a purchase and a credit that cancel, though each counts in a data quality rating (ADR 0076)."""
+    consumers: dict[str, list[str]] = {}
+    for code, node in nodes.items():
+        for target, amounts in node.input_amounts.items():
+            if any(amounts):
+                consumers.setdefault(target, []).append(code)
+    found, stack = set(marked), list(marked)
+    while stack:
+        for code in consumers.get(stack.pop(), ()):
+            if code not in found:
+                found.add(code)
+                stack.append(code)
+    return found
+
+
 @dataclass
 class Scores:
     codes: list[str]
@@ -134,6 +192,8 @@ class Scores:
     values: dict[str, dict[str, float]]
     #: code -> its flags (``RESULT_FLAGS`` names; ``input-output estimate`` with its share)
     flags: dict[str, list[str]]
+    #: indicator -> the score of the activity's own elementary exchanges per code
+    direct: dict[str, dict[str, float]] = field(default_factory=dict)
 
 
 def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = None) -> Scores:
@@ -177,8 +237,9 @@ def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = N
         found = through_chain(direct)
         values[indicator] = {c: float(found[i]) for c, i in index.items()}
 
-    def reached(marked: list[bool]) -> np.ndarray:
-        return through_chain(np.array(marked, dtype=float)) > 1e-12
+    def reached(marked: list[bool]) -> list[bool]:
+        found = reaching(nodes, {c for c, m in zip(codes, marked, strict=True) if m})
+        return [c in found for c in codes]
 
     gap = reached([any(k == "gap" for k, _ in nodes[c].unlinked) for c in codes])
     route = reached([any(k == "route" for k, _ in nodes[c].unlinked) for c in codes])
@@ -208,7 +269,171 @@ def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = N
         if sited[i] and site:
             found.append(f"site inputs at {site}")
         flags[c] = found
-    return Scores(codes, values, flags)
+    return Scores(codes, values, flags, {k: {c: float(found[i]) for c, i in index.items()} for k, found in direct_by.items()})
+
+
+# --- data quality over the supply chain (ADR 0076) -----------------------------------------------
+
+
+def geographical_score(location: str) -> int:
+    """GeR of data declared for *location*, as core's ``lca.quality.geographical``: 1 for a country
+    or a part of one, 3 for a region, 5 undeclared."""
+    if not location:
+        return 5
+    return 3 if location == "EU" or len(location.split("-")[0]) > 2 else 1
+
+
+def temporal_score(year: int | None) -> int:
+    """TiR by the age of the data against ``QUALITY_YEAR``: the ecoinvent pedigree's temporal steps
+    (less than 3, 6, 10 and 15 years; Weidema et al. 2013)."""
+    if not year:
+        return UNDATED
+    age = abs(QUALITY_YEAR - int(year))
+    return next((score for score, limit in ((1, 3), (2, 6), (3, 10), (4, 15)) if age < limit), 5)
+
+
+@dataclass
+class Own:
+    """The rating of an activity's own process."""
+
+    #: by ``QUALITY_INDICATORS``
+    scores: tuple[float, float, float, float]
+    source: str
+    #: an estimate (``QUALITY_ESTIMATES``): its supply-chain rating is never better than this
+    estimate: bool = False
+
+
+def aggregate(values: Any) -> dict:
+    """The TfS DQR (mean of TeR, GeR and TiR), the PEF-style DQR (with P) and the weakest of the
+    TfS indicators, of one value per ``QUALITY_INDICATORS``."""
+    found = dict(zip(QUALITY_INDICATORS, (float(v) for v in values), strict=True))
+    named = ("TeR", "GeR", "TiR")
+    return {
+        **{k: round(v, 4) for k, v in found.items()},
+        "dqr": round(sum(found[k] for k in named) / 3, 4),
+        "dqr_pef": round(sum(found.values()) / 4, 4),
+        "weakest": max(named, key=lambda k: round(found[k], 4)),  # the first of equals, as core
+    }
+
+
+def own_ratings(nodes: dict[str, Node], ratings: dict[str, dict | None]) -> dict[str, Own]:
+    """Each activity's own-process rating: a dataset's from *ratings* (code -> its ``data_quality``,
+    ``lca/manifest.json``), else the mean of its exported exchanges' pedigrees; an open activity's from
+    its ``data_quality`` block (status, reference year) and location; a proxy's and a market's, and
+    what states nothing, the default of ``QUALITY_DEFAULTS``."""
+    out: dict[str, Own] = {}
+    for code, node in nodes.items():
+        row = node.activity.row
+        place = geographical_score(row.get("location") or "")
+        kind = code.split(":", 1)[0]
+        if kind == "open":
+            quality = row.get("data_quality") or {}
+            default = "input-output estimate" if row.get("input_output") else f"open background, {quality.get('status', 'screening')}"
+            year = temporal_score(quality.get("reference_year"))
+        elif kind == "proxy":
+            default = "estimate proxy" if node.activity.metadata.get("atlas estimate") else "screening proxy"
+            year = UNDATED_PROXY
+        elif kind == "market":
+            default, year = "market", UNDATED
+        else:
+            rating = ratings.get(code) or {}
+            if all(rating.get(k) is not None for k in QUALITY_INDICATORS):
+                out[code] = Own(tuple(float(rating[k]) for k in QUALITY_INDICATORS), "lca/manifest.json data_quality")
+                continue
+            pedigrees = [[int(x) for x in str(e["atlas pedigree"]).split(",")] for e in node.activity.exchanges[1:] if e.get("atlas pedigree")]
+            if pedigrees:
+                reliability, _, temporal, geographical, technological = (sum(p[i] for p in pedigrees) / len(pedigrees) for i in range(5))
+                out[code] = Own((technological, geographical, temporal, reliability), "mean of its exchanges' pedigrees (no rating in lca/manifest.json)")
+                continue
+            default, year = "dataset without a rating", UNDATED
+        technological, reliability = QUALITY_DEFAULTS[default]
+        out[code] = Own((technological, place, year, reliability), f"default: {default} (ADR 0076)", default in QUALITY_ESTIMATES)
+    return out
+
+
+def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, Own], network_of: str = "own") -> dict[str, dict]:
+    """ADR 0076: per activity its data quality rating over the supply chain. With ``d`` the GWP100 of
+    the activity's own elementary exchanges and ``c_i`` = amount x GWP100 of each technosphere exchange
+    (both of *result*), per indicator
+
+        Q = (|d| own + sum |c_i| Q_i) / (|d| + sum |c_i|)
+
+    where ``Q_i`` is the input's own supply-chain rating; an estimate takes at least its own rating.
+    Absolute values per exchange, so a credit counts as what it is, a contribution, also beside a
+    purchase from the same provider (the solve itself nets the two).
+
+    Loops are safe: it is a fixed point, not a walk. Each row of weights sums to 1 and a set of
+    activities that feed only each other without a burden of their own has GWP100 0 (the technosphere
+    matrix is regular), so it gets no weights: every weighted chain ends in own ratings, the iteration
+    contracts, and its solution is unique. Started at 1 (the best score) it rises to it."""
+    import numpy as np
+    from scipy.sparse import csr_matrix
+
+    codes = result.codes
+    index = {c: i for i, c in enumerate(codes)}
+    values, direct = result.values["gwp100"], result.direct["gwp100"]
+    base = np.array([own[c].scores for c in codes], dtype=float)
+    floor = np.array([own[c].scores if own[c].estimate else (1.0,) * len(QUALITY_INDICATORS) for c in codes], dtype=float)
+    #: per activity and provider: the absolute share, and the part of it that is negative contributions
+    parts: dict[str, dict[str, tuple[float, float]]] = {}
+    own_share = np.ones(len(codes))
+    unweighted: set[str] = set()
+    rows, cols, data = [], [], []
+    for c, i in index.items():
+        found = {}
+        for t, amounts in nodes[c].input_amounts.items():
+            contributions = [a * values[t] for a in amounts]
+            found[t] = (sum(abs(v) for v in contributions), sum(-v for v in contributions if v < 0))
+        total = abs(direct[c]) + sum(gross for gross, _ in found.values())
+        if total <= 1e-15:  # no GWP100 (or rounding of the solve): nothing to weight by
+            parts[c] = {}
+            unweighted.add(c)
+            continue
+        parts[c] = {t: (gross / total, credit / total) for t, (gross, credit) in found.items() if gross}
+        own_share[i] = abs(direct[c]) / total
+        for t, (share, _) in parts[c].items():
+            rows.append(i)
+            cols.append(index[t])
+            data.append(share)
+    weights = csr_matrix((data, (rows, cols)), shape=(len(codes), len(codes)))
+    constant = own_share[:, None] * base
+    rating = np.ones_like(base)
+    for _ in range(100_000):
+        new = np.maximum(constant + weights @ rating, floor)
+        moved = float(np.abs(new - rating).max(initial=0.0))
+        rating = new
+        if moved < 1e-12:
+            break
+    else:
+        raise NetworkError("the supply-chain data quality rating does not converge (ADR 0076)")
+    mean = constant + weights @ rating
+    out: dict[str, dict] = {}
+    for c, i in index.items():
+        weighted = c not in unweighted
+        out[c] = {
+            **aggregate(rating[i]),
+            "weighted": weighted,
+            "basis": f"{QUALITY_BASIS}; {QUALITY_NETWORKS[network_of]}" if weighted else "own process (no GWP100 in the supply chain to weight by)",
+            "own_process": {**aggregate(own[c].scores), "source": own[c].source, "share": round(float(own_share[i]), 4)},
+            # dimensionless shares, no impact value (ADR 0015); one that rounds to 0 is left out
+            "inputs": [
+                {"code": t, "share": round(share, 4), **({"credit_share": round(credit, 4)} if round(credit, 4) > 0 else {})}
+                for t, (share, credit) in sorted(parts[c].items(), key=lambda p: (-round(p[1][0], 4), p[0])) if round(share, 4) > 0
+            ],
+            # an estimate better on paper than itself: the indicators its own rating holds up
+            "raised_to_own": [k for k, before, after in zip(QUALITY_INDICATORS, mean[i], rating[i], strict=True) if after - before > 1e-9],
+            # a gap's burden is unknown, so it has no weight: the rating leaves it out and says so
+            "incomplete": [f for f in result.flags[c] if f in ("mapping gap", "route cut off")],
+        }
+    return out
+
+
+def unrated_quality(own: Own) -> dict:
+    """The entry of an activity the network that gives the weights does not hold: its own rating, said so."""
+    return {
+        **aggregate(own.scores), "weighted": False, "basis": "own process (the activity is not in the open background network that gives the weights)",
+        "own_process": {**aggregate(own.scores), "source": own.source, "share": 1.0}, "inputs": [], "raised_to_own": [], "incomplete": [],
+    }
 
 
 def _number(value: float) -> str:
@@ -216,20 +441,24 @@ def _number(value: float) -> str:
     return "0" if text in ("-0", "0") else text
 
 
-def results_rows(result: Scores, nodes: dict[str, Node], facts: dict[str, dict], method: dict) -> list[dict]:
+def results_rows(result: Scores, nodes: dict[str, Node], facts: dict[str, dict], method: dict, quality: dict[str, dict]) -> list[dict]:
     """The rows of the results table: per activity (sorted by code) and indicator (the method's
     order), its score with the activity's facts (``facts``: per code its ``status``, ``year`` and
-    ``sources``)."""
+    ``sources``) and its data quality ratings (*quality*, :func:`supply_chain_quality`)."""
     out = []
     for code in result.codes:
         row = nodes[code].activity.row
         fact = facts.get(code, {})
+        rated = quality[code]
         for key, indicator in method["indicators"].items():
             out.append({
                 "code": code, "activity": row["name"], "reference product": row["reference product"], "location": row["location"], "unit": row["unit"],
                 "indicator": f"IPCC AR6 {indicator['name'][-1]}", "value": _number(result.values[key][code]), "value unit": f"{indicator['unit']} per {row['unit']}",
                 "data-quality status": fact.get("status", ""), "reference year": str(fact.get("year") or ""), "main sources": fact.get("sources", ""),
                 "flags": "; ".join(result.flags[code]),
+                "own-process DQR": _number(rated["own_process"]["dqr"]),
+                **{f"supply-chain {k}": _number(rated[k]) for k in ("TeR", "GeR", "TiR")},
+                "supply-chain DQR": _number(rated["dqr"]), "supply-chain DQR (PEF-style)": _number(rated["dqr_pef"]), "supply-chain DQR basis": rated["basis"],
             })
     return out
 

@@ -1256,7 +1256,8 @@ def test_an_open_activity_is_told_apart_from_the_atlas_activities(library: Path,
 def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path: Path, hydrogen: str) -> None:
     """Every kind of target (an open activity that follows the site and fixed ones, a proxy, an
     Atlas market or a dataset) and lci/open/ change no byte of the default build, nor of the
-    public one. (The library's own default build was compared against its base the same way.)"""
+    public one, but the supply-chain data quality ratings, which the open background weights (ADR
+    0076). (The library's own default build was compared against its base the same way.)"""
     for public in (False, True):
         build_lci.build(library, tmp_path / f"before-{public}", "0.1.0", commit="fixture", public=public)
     _open_library(library)
@@ -1270,7 +1271,15 @@ def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path:
         names = sorted(p.name for p in before.iterdir())
         assert names == sorted(p.name for p in after.iterdir())
         for name in names:
-            assert (before / name).read_bytes() == (after / name).read_bytes(), (public, name)
+            if name not in ("datapackage.json", "index.json"):
+                assert (before / name).read_bytes() == (after / name).read_bytes(), (public, name)
+        packages, indexes = [_json(d / "datapackage.json") for d in (before, after)], [_json(d / "index.json") for d in (before, after)]
+        for package in packages:
+            assert all(entry.pop("supply_chain_quality") for entry in package["activities"])
+        for index in indexes:
+            listed = next(f for f in index["files"] if f["name"] == "datapackage.json")
+            del listed["sha256"], listed["bytes"]
+        assert packages[0] == packages[1] and indexes[0] == indexes[1]
 
 
 def test_the_open_variant_is_built_with_the_cutoff_model_only(library: Path, tmp_path: Path) -> None:
