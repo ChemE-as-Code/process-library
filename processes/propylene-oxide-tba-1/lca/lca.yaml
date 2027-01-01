@@ -63,7 +63,13 @@ flows:
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam 450 kPa(a) from a natural-gas-fired site boiler, per kWh of condensing heat"
     source: "flowsheet energy streams Q4, Q5, Q8, Q15 and Q17, 0.825 kWh per kg of propylene oxide before allocation (D-011)"
-    notes: "The 1.108 kWh per kg of steam that R-101 raises is used inside the plant (Q1, Q2, Q11) and is not an exchange (D-009)."
+    notes: >-
+      Bought steam is a lower bound (D-012). The design lumps purification into one step,
+      omits washing and peroxide decomposition, and assumes ideal thermodynamics at 1.3 times
+      minimum reflux. UNRAVEL node P1, an independent Aspen model of the same route, needs
+      about three times the design's total steam including steam raised on site
+      (benchmarks/comparisons/unravel/comparison.md).
+      The 1.108 kWh per kg of steam that R-101 raises is used inside the plant (Q1, Q2, Q11) and is not an exchange (D-009).
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 to P5, 0.167 kWh per kg of propylene oxide before allocation (D-011)"

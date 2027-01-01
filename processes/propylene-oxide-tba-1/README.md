@@ -38,8 +38,10 @@ Library issues ChemE-as-Code/process-library#1887 and #1520. The PO/SM route is 
 `propylene-oxide-sm-1`, the hydrogen peroxide route in `propylene-oxide-1`.
 
 Limits to read first:
-- Steam is far below the two open figures found for this route (7.0 against 17.6 and 22.9 GJ per t of
-  propylene oxide, including steam raised on site): a lower estimate, for the reasons in D-012.
+- Treat bought steam as a **lower bound** given the simplified purification and ideal
+  thermodynamics (D-012). The independent Aspen model for this route,
+  [UNRAVEL node P1](../../benchmarks/comparisons/unravel/comparison.md), needs about three times
+  our total steam per tonne of propylene oxide, including steam raised on site.
 - Conversions are two patent examples; every separation is a specified recovery, and one step stands
   for the propylene oxide purification train (L-1, L-2).
 - Thermodynamics are ideal (L-3). Neither Aspen Plus nor DWSIM was run.

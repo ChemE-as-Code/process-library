@@ -10,3 +10,4 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2027-01-01 | scripts/balance.py, process/flowsheet.yaml, equipment/equipment-list.yaml | temperatures, duties, powers and three equilibrium splits from the scripted energy balance (balance-output contract); equipment of the PFD | D-011 |
 | 2027-01-01 | process/ | components, six reactions, five-block flowsheet with two tears and three design specifications, closed mass and element balances | issues #1887 and #1520, D-001 to D-009 |
 | 2027-01-01 | folder | scaffolded with `cheme init` | new library entry propylene-oxide-tba-1 |
+| 2027-01-01 | lca/, README.md, DESIGN.md | Marked bought steam as a lower bound and compared total steam with UNRAVEL P1 | D-012, #3080 |

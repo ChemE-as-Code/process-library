@@ -335,7 +335,9 @@ steam and electricity come from a published process model. SRC-5's balance (140 
 - no wash, no water, no peroxide decomposition, no second epoxidation separation;
 - ideal thermodynamics at 1.3 times the minimum reflux, and no losses, tracing or stand-by use.
 
-The result is a lower estimate, not evidence of a better plant.
+**Decision.** Keep the concept design's bought steam in the LCI as a lower bound even though
+[UNRAVEL node P1](../../benchmarks/comparisons/unravel/comparison.md), an independent Aspen model
+of this route, needs about three times our total steam including steam raised on site.
 
 **Power** agrees with node P1. That is partly chance, since the refrigeration differs widely. SRC-6's
 figure is over four times higher; what it includes is not stated in what was read.
