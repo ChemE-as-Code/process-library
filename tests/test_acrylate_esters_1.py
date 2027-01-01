@@ -13,6 +13,7 @@ README.md, process.yaml, design-basis.yaml and lca/ are checked against them:
 - the specific consumptions stated in README.md and process.yaml follow from S1, S2B and S23;
 - the bed's duty is core's and the preheater's DWSIM's (calculated), the other duties the script's (assumed);
 - every heat stream reaches the LCI, and the case datasets of the non-main cases exist;
+- the deployment records cover the four esters, and claim the resin route only where it is stated (D-015);
 - the process is public with CC-BY-4.0 and requires cheme-as-code 1.17.
 """
 
@@ -200,3 +201,25 @@ def test_published_public_with_cc_by():
 
 def test_requires_core_1_17():
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.17"
+
+
+def _plants() -> list[dict]:
+    data = yaml.safe_load((KIT / "deployments" / "acrylate-esters.yaml").read_text(encoding="utf-8"))
+    assert data["processes"] == ["acrylate-esters-1"] and data["issue"] == 1104
+    return data["plants"]
+
+
+@pytest.mark.parametrize("ester", ["methyl acrylate", "ethyl acrylate", "n-butyl acrylate", "2-ethylhexyl acrylate"])
+def test_deployments_cover_each_ester_with_a_capacity(ester):
+    products = [p["capacity"]["product"] for p in _plants() if "capacity" in p]
+    assert any(product.startswith(ester) for product in products)
+
+
+def test_same_route_needs_a_stated_resin_and_the_folder_says_what_is_open():
+    """D-015: a plant is the design's route only if its sourced route names the resin."""
+    same = [p for p in _plants() if "acrylate-esters-1" in p.get("same_route_as", [])]
+    assert all("resin" in p["route"] for p in same)
+    assert same == [], "a plant now claims the resin route: update D-015, README.md and process.yaml"
+    for rel in ("README.md", "process.yaml"):
+        assert "D-015" in _text(rel) and "all four" in _text(rel) and "ASSUMED" in _text(rel)
+    assert "as industry runs it" not in _text("DESIGN.md")

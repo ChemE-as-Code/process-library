@@ -26,6 +26,10 @@ inhibitor feeds and the duties no core model gives. DESIGN.md lists the sources,
 and the core limits hit.
 
 Headline numbers and their caveats:
+- Industrial evidence (DESIGN.md D-015, `deployments/acrylate-esters.yaml`): the resin bed is likely
+  but not stated for the methyl and ethyl acrylate plants found; the n-butyl and 2-ethylhexyl
+  acrylate plants whose catalyst is clearly documented use a dissolved acid instead. Units shared by
+  two esters are documented (methyl/ethyl, n-butyl/2-ethylhexyl); one plant for all four is ASSUMED.
 - 0.575 kg of acrylic acid and 0.579 kg of n-butanol per kg of n-butyl acrylate; the yield of
   acid to ester is 97.7 % (butyl), 97.4 % (methyl), 97.6 % (ethyl) and 97.5 % (2-ethylhexyl),
   against 96.6 to 97.8 % in the patents' examples. The by-products are lumped as the acrylic acid
