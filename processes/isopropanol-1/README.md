@@ -19,6 +19,12 @@ isopropanol/water mixture just below the azeotrope overhead. An azeotropic colum
 cyclohexane and a decanter dries it to 99.9 wt% isopropanol. The indirect sulfuric-acid
 hydration and the acetone hydrogenation are recorded as alternatives (DESIGN.md D-001).
 
+Plants of this product are recorded in `deployments/isopropanol.yaml`. Direct hydration is in
+industrial use, and one operator states a resin catalyst of the cation-exchange route (30 kt/a,
+contested by a paper of its licensor); a second plant (50 kt/a) reports a resin catalyst with
+propylene recycle and about ten times this design's ether. No plant with the patent's counterflow train was
+found (D-014). The boundary ends at solvent-grade isopropanol after distillation.
+
 `cheme process propagate` solves the whole material balance: three design specifications
 (`specs:`, core ADR 0070) set the feeds for 100 kt/a and the entrainer's make-up, together with
 three tear streams (ADR 0060), the conversion step of the reactor train and the component

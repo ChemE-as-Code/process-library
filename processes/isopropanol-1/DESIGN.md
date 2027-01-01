@@ -26,6 +26,12 @@ process, so not a template for the reactor).
 | SRC-8 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid heat capacities (HeatCapacityLiquid), heats of vaporization, vapour pressures, modified UNIFAC (Dortmund) groups and interaction parameters for the bubble points and the isopropanol/water azeotrope (an estimate near 88 wt%, the patent's value) | open-source packages queried 2026-12; single values with the package named, not open data (library ADR 0037); the underlying works were not read | materials, reactions, scripts/balance.py, D-006 to D-008 |
 | SRC-9 | Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Data from: Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam (record title: Representative model of the Port of Rotterdam input data), 4TU.ResearchData, doi 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (related article doi 10.1007/s43615-024-00410-5) | node P7 (isopropyl alcohol) of node_data.json and its material links: cyclohexane make-up 2.648 kt/a, LP steam 1973 TJ/a, the light ends (56.7 wt% ether) and the purge streams, on about 156.5 kt/a of isopropanol in its two product streams (104.7 kt/a dried to 99.9 wt%, 51.8 kt/a sent on as about 87 wt% aqueous isopropanol to node P8; about 160 kt/a with the isopropanol in its light ends, purge and waste water) (our arithmetic: 16.9 kg/t cyclohexane, 12.6 GJ/t LP steam, about 6 % of the converted propylene to the ether) | CC BY 4.0, open; single values cited with attribution (NOTICE.md); an Aspen Plus model, not plant data, its route not stated to be the counterflow train | D-012 |
 | SRC-10 | US 4,340,769 A (Deutsche Texaco AG, 1982): continuous production of lower aliphatic alcohols over a sulfonated styrene-divinylbenzene resin, https://patents.google.com/patent/US4340769A/en | description of the prior art: an earlier resin process, DE 1 210 768 (flow mode not stated), at its best (135 degC, 22 % conversion) 69 mol% of the propylene to isopropanol, 28 mol% to the ether and 3 mol% to propylene polymers | read (Google Patents full text, 2026-12); patent, facts only | D-012 |
+| SRC-11 | Kailing Chemical (Zhangjiagang) Co., Ltd. (2023): environmental acceptance monitoring report of its isopropanol project, http://www.jsxrhjjc.com/UpLoad/202307/2023071758957929.pdf (in Chinese) | tables of products, equipment, raw materials and solid waste, process description (section 3.5), operation on the test days (section 9): a 50 kt/a propylene hydration plant with a resin catalyst | read (2026-12); company document, facts only | D-014 |
+| SRC-12 | Block, T. J.; Gamboa Palacios, S.; van Dril, A. W. N. (2020) Decarbonisation options for large volume organic chemical production, Shell Pernis. PBL and TNO, no. 4274, https://www.pbl.nl/sites/default/files/downloads/pbl-2020-decarbonisation-options-for-large-volume-organic-chemical-production-shell-pernis_4274.pdf | section on isopropanol: direct hydration, its liquid-phase and vapour-phase conditions, the Pernis plant's separation; indirect hydration as the older route on refinery-grade propylene; acetone hydrogenation where acetone is in excess | read (2026-12); open report, facts only | D-001, D-014 |
+| SRC-13 | Liu Zhongmin et al. (2005) review of isopropanol by direct hydration of propylene, Fine and Specialty Chemicals 13 (15), https://dmto.dicp.ac.cn/dnl12eng/2005-15.PDF (in Chinese) | the three direct-hydration processes in industrial use and their conditions; drawbacks of the indirect route; DICP's own catalyst, a modified beta zeolite | read (2026-12); facts only | D-001, D-014 |
+| SRC-14 | Request for correction no. 05002 to the US EPA on the listing of isopropyl alcohol (2005), https://www.epa.gov/sites/production/files/2019-04/documents/05002.pdf | the industry's description of the strong-acid, weak-acid and catalytic processes and of where each is used | read (2026-12); an industry submission, not an EPA finding; facts only | D-001 |
+| SRC-15 | Technip Energies / Badger Licensing: isopropyl alcohol technology leaflet, https://ten.com/sites/energies/files/2025-01/badger_ipa_flysheet.pdf | acetone hydrogenation in a trickle bed over supported nickel, distillation near the azeotrope | read (2026-12); licensor's leaflet, facts only | D-001 |
+| SRC-16 | `deployments/isopropanol.yaml` (this library) | eleven plant records with their own sources | library | D-002, D-014 |
 
 ## D-001 Route: direct hydration of propylene over acidic resin
 
@@ -41,24 +47,29 @@ and the by-product (SRC-1), where the others are named in the BREF without figur
 uses a 92 mol% propylene cut, which is what a refinery or steam-cracker C3 splitter supplies
 cheaply (D-003).
 
-Rejected, and recorded for later work (the descriptions below are general knowledge of the
-routes, ASSUMED, with no source read here beyond the BREF's naming of them):
+Rejected, and recorded for later work (descriptions sourced on 2026-12-31 where a source is
+named, else still ASSUMED general knowledge):
 
-- Indirect sulfuric-acid hydration: no open source with a closed mass balance was found; it
-  needs a sulfuric-acid concentration loop and makes a diisopropyl ether and polymer by-product
-  stream and a dilute-acid waste. It would also take propylene of lower purity.
-- Acetone hydrogenation over a nickel or copper catalyst (about 100 degC, 20 bar): attractive
-  where acetone is in surplus (cumene-1 and phenol), but it makes isopropanol from a co-product,
-  not from propylene, and so belongs in an entry of its own that links acetone from cumene-1.
-- Gas-phase hydration over supported phosphoric acid or a tungsten oxide catalyst (about 250 degC,
-  250 bar, low per-pass conversion, a large propylene recycle): a different reactor and a
-  recycle compressor; no open source with figures was read here, so it is not designed.
+- Indirect sulfuric-acid hydration: propylene is absorbed in sulfuric acid (about 60 % in the
+  weak-acid process) and the sulfates are hydrolysed; the crude contains diisopropyl ether, acetone
+  and polymer oils (SRC-14). It takes refinery-grade propylene (SRC-12) of low concentration, and
+  the hydrolysis and the acid regeneration use much steam, with corrosion and waste-water
+  problems (SRC-13). No open source with a closed mass balance was found.
+- Acetone hydrogenation: in a trickle bed over supported nickel (SRC-15), suited to sites with
+  excess acetone (SRC-12; cumene-1 and phenol). About 100 degC and 20 bar and a copper catalyst
+  stay ASSUMED. It makes isopropanol from a co-product, not from propylene, and so belongs in an
+  entry of its own that links acetone from cumene-1.
+- Gas-phase hydration over supported phosphoric acid: 180 to 260 degC at about 2.0 to 2.5 MPa with
+  5 to 7 % conversion per pass (SRC-13), or about 180 degC and 35 bar (SRC-12), so a large
+  propylene recycle. The text before 2026-12-31 gave 250 bar for this route, ASSUMED; that was
+  wrong for it. About 20 MPa belongs to the liquid-phase process with a dissolved tungsten
+  catalyst at 240 to 280 degC (SRC-13). A supported tungsten oxide variant stays ASSUMED. These
+  are different reactors and recycles and are not designed.
 
 ## D-002 Capacity, time basis and product grade
 
-100 kt/a of isopropanol in 8000 h, 12.5 t/h (ASSUMED: no open source read here sizes a
-plant of this route, and a plant of this size is a judgement within the range of world-scale
-direct-hydration units). The product is isopropanol of 99.96 wt% (0.04 wt% water, about 4 wppm
+100 kt/a of isopropanol in 8000 h, 12.5 t/h (ASSUMED: a judgement; D-014 compares it with
+recorded plants). The product is isopropanol of 99.96 wt% (0.04 wt% water, about 4 wppm
 cyclohexane), meeting the common 99.9 wt% grade; no commercial specification was read. It leaves
 the azeotropic column at 369 K and is cooled to 313 K for storage (E-301, ASSUMED). The
 functional unit is 1 kg of this product (stream S24).
@@ -321,6 +332,69 @@ read back; the check of the reactor feed temperature and of Q1 that D-011 names 
 DWSIM. The cross-check therefore tests the mixing arithmetic and the feed definition only, not
 the property data. No difference is critical and none stays open.
 
+## D-014 Industrial evidence for the route, the capacity and the boundary (2026-12-31)
+
+Issue #1129 left the deployment of the chosen route unverified. `deployments/isopropanol.yaml`
+(SRC-16) now records eleven plants, a sample and not a census.
+
+**Route: evidenced in kind, not in this form.** Direct hydration of propylene is stated by the
+sources for five plants (Dongying, Zhangjiagang and Binhai in China, Pernis, Taloja). For the
+resin:
+
+- Dongying (Haike Xinyuan, 30 kt/a, started November 2005): the operator names a dedicated resin
+  catalyst and places the plant in the gas-liquid route over a cation-exchange resin. This is the
+  only plant marked `same_route_as`. The evidence is contested: the licensor's review of the same
+  year describes its catalyst as a modified beta zeolite (SRC-13).
+- Zhangjiagang (Kailing, 50 kt/a, built 2023): the acceptance report lists the spent hydration
+  catalyst as a resin (SRC-11). It does not say ion-exchange resin, so the plant is not marked,
+  but it is the best documented one and close to this design in its reactor: propylene vapour and
+  liquid water at 8.4 MPa and 140 to 170 degC over staged fixed beds.
+
+Moers, Herne and Yeosu make isopropanol from propylene, but their sources do not state direct
+hydration or do not name a catalyst; Taloja doses phosphoric acid, which points to another
+catalyst.
+
+**How the documented resin plant differs from this design.** Kailing (SRC-11; ratios are our
+arithmetic on the report's annual figures):
+
+| item | Kailing | this design |
+|---|---|---|
+| propylene conversion per pass | about 65 %, unconverted propylene recycled | 97.2 % in counterflow, no recycle (D-005) |
+| propylene feed | at least 99.9 %, 0.749 kg/kg | 92 mol% cut, 0.7065 kg/kg converted (D-003) |
+| propylene to the ether | about 6.6 % (3 kt/a of ether, a by-product) | 0.6 %, ether to fuel (D-012) |
+| drying | a column with an organic reflux phase rich in the ether; no cyclohexane among the raw materials | cyclohexane (D-007) |
+| water | recycled, about 1.3 kt/a discharged | recycled, no purge (L-10) |
+
+The counterflow train of US 4,760,203 with 97 % conversion was not found in a plant. The 6.6 %
+lies near the patent's co-current 7 to 8 % and the Rotterdam model's 6 % (D-012), so 0.6 % is
+optimistic for a plant like Kailing's. The numbers stay: they are the patent's for the
+counterflow mode this entry describes, D-012 already bounds the effect (0.763 kg/kg at 8 %
+ether), and Kailing runs another flow scheme, so its report does not show an error in them. The
+cyclohexane drying does have a plant: Pernis uses it in a closed cycle (SRC-12).
+
+**Capacity.** 100 kt/a stays ASSUMED. It is three and two times the plants with a stated resin
+(30 and 50 kt/a) and below the largest propylene-based plants recorded (150 to 165 kt/a at
+Pernis, Moers and Yeosu, catalyst not stated); Taloja has 70.2 kt/a and Herne 85 kt/a. DICP lists
+a 2017 licence for 100 kt/a (Taloja's operator); no evidence was found that it was built.
+
+**Boundary.** Confirmed as the issue asks: from propylene and water at the plant's inlet, through
+hydration and distillation, to solvent-grade isopropanol (99.96 wt%, D-002) cooled to storage.
+Pernis and Zhangjiagang end the same way, with dried isopropanol from a distillation train.
+Outside: propylene production (linked, D-010), further purification to electronic grade, and
+recovery of the ether for sale. Zhangjiagang also has a light-ends and a heavy-ends column after
+the drying, which this design does not (L-11).
+
+**OPEN:**
+
+- a plant with the counterflow train of US 4,760,203, and any tie of Moers to that process;
+- the catalysts of Moers, Herne, Pernis, Yeosu and Binhai, and the conflict on Dongying's;
+- a plant record for indirect hydration (none of the sources read states it for a named site);
+- a commercial specification for the solvent grade;
+- not reached: the pages of ExxonMobil and S&P Global (robots.txt refused, HTTP 403), the Indian
+  clearance portal's process description for the Taloja expansion (certificate not verifiable),
+  and the J-STAGE papers on the Tokuyama process and on the history of the routes (connection
+  closed).
+
 ## Limits
 
 - L-1 No column model: the columns are component splits with ASSUMED shares; stages, reflux
@@ -352,3 +426,6 @@ the property data. No difference is critical and none stays open.
 - L-10 No purge of the water recycle and no aqueous waste water: the crude column's bottoms are
   all recycled (D-006, D-012); resin leachates and acids that would build up in the water loop
   are not modelled.
+- L-11 No light-ends or heavy-ends column after the drying, which the plant at Zhangjiagang has
+  (D-014): the product's purity rests on the ASSUMED splits, with no other organic by-products in
+  the flowsheet.
