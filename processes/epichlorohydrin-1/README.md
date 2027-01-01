@@ -4,6 +4,11 @@ Concept-stage design of one continuous train making 6250 kg/h (50 kt/a, ASSUMED 
 epichlorohydrin (ECH) from allyl chloride, chlorine and lime. Issue
 ChemE-as-Code/process-library#1119. Public, CC BY 4.0. Research output, not engineering advice.
 
+EPA documented commercial use of the allyl chloride route at Freeport and Norco in 1984.
+The [plant records](../../deployments/epichlorohydrin.yaml) distinguish the glycerol route
+at Map Ta Phut. The US sites' ring-closure bases remain OPEN. This design includes finishing,
+which Shell carried out separately at Deer Park (DESIGN.md D-014).
+
 ## Route
 
 1. Hypochlorination: allyl chloride and chlorine (as hypochlorous acid) in dilute water, 4.0 wt%

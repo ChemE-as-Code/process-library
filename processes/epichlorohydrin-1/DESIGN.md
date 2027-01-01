@@ -53,8 +53,8 @@ the calcium chloride brine to wastewater treatment and the organic phase and hea
 site's thermal oxidiser with HCl recovery, all outside the boundary (D-009).
 
 Why: it is the route the open patents describe in numbers (SRC-1 to SRC-5), its raw materials are
-three library processes (allyl-chloride-1, chlor-alkali-1, lime-1) and the issue's first named
-route; the open data are enough for a concept balance.
+three library processes (allyl-chloride-1, chlor-alkali-1, lime-1) and EPA documents this conversion at Freeport
+and Norco (D-014). The open data support a concept balance.
 
 Alternative recorded, not built: **glycerol to epichlorohydrin (Epicerol type)**. Glycerol is
 hydrochlorinated with anhydrous HCl over a carboxylic acid catalyst to the dichlorohydrins, which
@@ -84,8 +84,7 @@ Rejected for the first build:
 ## D-002 Capacity, product and operating hours (2026-12-13)
 
 One train making 6250 kg/h of epichlorohydrin, 50 kt/a in 8000 h: ASSUMED, a normalisation basis
-for the inventory and a size inside the range of one large plant's train, not a claim about a
-commercial plant. A design specification (`capacity`) sets the chlorine so that the product
+for the inventory. D-014 compares site capacities. Individual train sizes remain OPEN. A design specification (`capacity`) sets the chlorine so that the product
 stream carries 6250 kg/h. The product is the finishing column's distillate: calculated above
 99.9 wt% epichlorohydrin (trichloropropane the only impurity carried) from the ASSUMED splits
 (D-007); no open sales specification was found.
@@ -429,6 +428,30 @@ fit (Clausius-Clapeyron), ASSUMED. Result: condenser 1142 kW, reboiler 1047 kW (
 against Aspen PR), top 362.1 K, bottom 375.4 K. The conclusions do not change; the model choice
 cannot be tested without measured binary data (not recorded). The design is not changed on this
 basis.
+
+## D-014 Commercial route and plant boundary (2026-12-31)
+
+Retain D-001 to D-003. The [EPA emissions report](https://19january2021snapshot.epa.gov/sites/static/files/2020-11/documents/epichlorohydrin.pdf) (September 1985,
+sections 3 and 4) identifies Dow Freeport and Shell Norco as US producers in 1984.
+[EPA/530-SW-86-042](https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=2000EKQ0.TXT) (October 1986, profile B4, sections 3, 5 and 6)
+confirms that both made allyl chloride from propylene and chlorine. The route match in
+[deployments](../../deployments/epichlorohydrin.yaml) covers conversion of allyl chloride
+through dichlorohydrins to ECH. We take allyl chloride at the gate and include finishing.
+Shell shipped crude ECH from Norco to Deer Park for finishing and reported unspecified
+differences from EPA's generic process.
+
+B4 describes aqueous NaOH or lime for ring closure and a calcium chloride stream with
+residual lime. The emissions report also allows carbonates. Which base each site used
+is OPEN. Slaking quicklime on site and the D-005 dosage remain design choices.
+B4's industry inputs do not establish site balances or a common feed purity basis.
+
+The ASSUMED 50 kt/a train is smaller than Freeport (210000 tons/year, B4 Table 3-1).
+Norco's separate capacity is OPEN because the table groups Shell's sites. The train is
+half the reported annual scale of Map Ta Phut (100 kilotons/year,
+[Solvay 2012 annual report](https://www.solvay.com/sites/solvay_solvay/files/2018-10/2012%20Annual%20Report_0_0.pdf), Emerging Biochemicals).
+That plant started in 2012 on the glycerol route and serves only as a scale comparison.
+Current operation, route shares and site-specific consumption remain OPEN. Keep the
+concept flowsheet and LCI unchanged.
 
 ## Limits
 
