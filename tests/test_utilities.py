@@ -568,3 +568,23 @@ def test_an_explicit_link_outside_the_range_is_an_error(tmp_path: Path) -> None:
     assert any("feed:steam" in e and "outside its operating range" in e for e in errors), errors
     consumer = _consumer({"carrier": {"kind": "steam", "pressure": 6.0}, "link": link})
     assert _build(_library(tmp_path / "ok", consumer), tmp_path / "ok").errors == []
+
+
+def test_a_kwh_of_steam_heat_is_condensing_duty_with_the_stated_condensate_return() -> None:
+    """ADR 0081 (#1795): kg of steam per kWh from the latent heat at 11 bar(a), and the boiler's heat
+    per kg from the feed water that the ASSUMED condensate return leaves. IAPWS-95 enthalpies, kJ/kg."""
+    vapour, liquid, returned, makeup = 2780.648, 781.028, 377.063, 63.077  # 11 bar(a) sat., 90 degC, 15 degC
+    share = 0.80
+    mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))
+    (steam,) = mappings["proxies"]["steam-mp"]["inputs"]
+    (heat,) = mappings["proxies"]["steam-heat-kwh"]["inputs"]
+    assert mappings["technosphere"]["steam-heat"]["proxy"] == "steam-heat-kwh"
+    assert steam["use"] == heat["use"] == "heat-from-steam"  # one boiler chain, in both builds
+    kg = 3600 / (vapour - liquid)
+    assert kg == pytest.approx(1.800341, rel=1e-5)
+    assert steam["amount"] == pytest.approx((vapour - makeup) / 1000, rel=1e-6)
+    drained = kg * steam["amount"]
+    assert heat["amount"] == pytest.approx(drained - kg * share * (returned - makeup) / 1000, rel=1e-5)
+    assert 3.6 < heat["amount"] < drained  # all returned at saturation; all drained
+    for stated in ("1.800341 kg", "80 % condensate returned at 90 degC", "ASSUMED"):
+        assert stated in heat["source"]

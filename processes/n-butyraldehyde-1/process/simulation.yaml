@@ -2,10 +2,11 @@
 # process-simulation`). Decision D-008 in DESIGN.md. Every spec repeats a design choice of
 # DESIGN.md (source given) or is ASSUMED with its reason.
 #
-# Scope: the separation of the butanals, the n/iso column C-102 and the coolers E-102 and E-103,
-# from the degassed and dried crude S17 (a feed of the simulated part with propagate's flow and
-# composition and the temperature of scripts/balance.py). Its components are the two butanals
-# and the heavies (butyl butyrate); the light gases and the water are zero there (C102V).
+# Scope: the separation of the butanals, the let-down valve VLV102, the n/iso column C-102 and the
+# coolers E-102 and E-103, from the degassed and dried crude S23 (a feed of the simulated part
+# with propagate's flow and composition, the temperature of scripts/balance.py and the
+# stripper's pressure, D-014). Its components are the two butanals and the heavies (butyl
+# butyrate); the light gases and the water are zero there (C102V).
 schema: cheme/simulation/v1
 kind: simulation
 simulator: dwsim
@@ -15,7 +16,7 @@ simulator: dwsim
 property_package: NRTL
 method_selection:
   facts:
-    pressure_value: 2                 # the highest pressure of the simulated part: the column feed S17, 200 kPa(a) (D-005)
+    pressure_value: 50.8              # the highest pressure of the simulated part: the liquid S23 ahead of the let-down valve, 5080 kPa(a) (D-014); every phase split is at 1-2 bar(a)
     pressure_unit: bar(a)
     is_polar: true                    # the butanals are polar (carbonyl group), though not associating
     is_electrolyte: false             # no ions
@@ -31,9 +32,12 @@ method_selection:
     mixture is close to ideal, so the column's split, reflux and duties rest on the pure
     components' vapour pressures, which NRTL with zero or DWSIM's own parameters keeps. Known
     limitation: no activity-coefficient check of the n/iso pair against measured VLE; the
-    minimum reflux (63.6) carries that uncertainty. The water and the dissolved gases are taken
+    minimum reflux (63.6 with the vapour feed of D-008, 45.7 with the let-down feed of D-014)
+    carries that uncertainty. The water and the dissolved gases are taken
     out ahead of the column (C102V), so no liquid-liquid split is simulated. Proposed by the
-    agent in D-008; accepted by the owner on 2026-12-12 (D-008 amendment).
+    agent in D-008; accepted by the owner on 2026-12-12 (D-008 amendment), when the simulated
+    part began at 200 kPa(a). Since D-014 it begins with the liquid at 5080 kPa(a) ahead of the
+    let-down valve, where the package gives only the liquid's enthalpy, no phase split.
 # DWSIM has no n-butyl butyrate: it stands in with its isomer n-hexyl acetate (C8H16O2, molar
 # mass 144.21 as butyl butyrate's, normal boiling point 444.7 K against 438.1 K), itself a
 # stand-in for the heavies (L-4). A property surrogate for about 1 wt% of the crude; D-008.
@@ -47,6 +51,10 @@ components:
 # collector M501.
 exclude: [M101, R101, R102, V101, P101, C101, X101, K101, C102V, M501]
 specs:
+  # ---- the let-down of the column's feed (D-014): isenthalpic, the liquid flashes
+  VLV102:
+    unit: valve
+    outlet_pressure: {value: 200, provenance: assumed, source: "D-005, D-014: C-102's feed plate"}
   # ---- C-102, the n/iso column (D-005): the key specs are SRC-1's product purities as mole
   # fractions (overhead 99.9 wt% isobutanal with 0.1 wt% n-butanal; bottoms 0.2 wt%
   # isobutanal, 0.002 by mole with the heavies); head and bottom pressures for SRC-1's head and
@@ -57,7 +65,7 @@ specs:
     heavy_key: NBAL
     light_key_in_bottoms: 0.002       # D-005: SRC-1, bottoms 0.2 wt% isobutanal
     heavy_key_in_distillate: 0.001    # D-005: SRC-1, overhead 0.1 wt% n-butanal
-    reflux_ratio: 70                  # D-005: 1.1 x the Underwood minimum DWSIM finds (63.6), ASSUMED factor
+    reflux_ratio: 110                 # D-012, D-014: the reflux of the rigorous design in Aspen RADFRAC (94 stages), not a multiple of this shortcut's minimum (70 before, D-005)
     condenser: total
     condenser_pressure: {value: 100, provenance: assumed, source: "D-005: the head pressure at which isobutanal boils at SRC-1's 60-70 C"}
     reboiler_pressure: {value: 170, provenance: assumed, source: "D-005: 0.7 kPa per theoretical plate over 100 plates, ASSUMED"}
