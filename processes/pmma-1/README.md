@@ -19,6 +19,11 @@ kPa(a)), the vapours are condensed (DWSIM) and recycled with a 2 wt% purge, and 
 strand-pelletised under water, dried and conveyed to the silos. Initiator and chain transfer agent
 are consumables of the LCI only.
 
+The feed is pure, stabilised MMA. The 95/5 polymer composition and 60 kt/a line size are
+ASSUMED. Pellet finishing through silo delivery is included. Sheet manufacture is outside
+the boundary. [Decision D-014](DESIGN.md) compares the design with three reported plants
+and identifies the grade specifications still OPEN.
+
 cheme-as-code solves the flowsheet: two design specifications (60 kt/a of pellets, a purge of 2 wt%
 of the pellets) set the fresh monomer and the purge fraction together with the recycle's tear
 stream, and the two conversion reactors write their own duties. The monomer recovery (vacuum
