@@ -1,0 +1,38 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps, with
+# the conditions the balance gives. Sizes, materials and design conditions are not set yet. All
+# values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'First etherification reactor: acidic ion-exchange resin in cooled tubes'
+    note: 'Liquid, 343 K outlet, 1600 to 1500 kPa(a); 88 % of the isobutene converted; 1.95 MW to cooling water (Q1, core''s conversion-step duty). At least about 0.7 t of resin by the intrinsic rate law (scripts/limits_check.py), a lower bound; tubes not sized (D-004, I-06).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Intercooler (cooling water)
+    note: '24.2 t/h from 343 to 318 K, 0.39 MW (Q2, scripts/balance.py).'
+  - id: eq_r102
+    TagName: R-102
+    type: Reactor
+    EquipmentDescription: 'Second etherification reactor: acidic ion-exchange resin, cooled'
+    note: 'Liquid, 318 K, 1450 to 1350 kPa(a); 54 % of the isobutene left converted; 0.16 MW to cooling water (Q3, core''s conversion-step duty). At least about 2.6 t of resin by the intrinsic rate law, a lower bound (D-004).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Column feed against hot product
+    note: '0.85 MW (Q4): feed from 318 to 371 K, product from 404 to 338 K; approaches 20 K cold, 33 K hot (D-007).'
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'MTBE column: isobutene, methanol and some MTBE overhead, MTBE at the bottom'
+    note: 'Top 700 kPa(a), 367.7 K (total condenser on cooling water, 2.00 MW, Q6), bottom 720 kPa(a), 404.3 K (LP steam reboiler, 2.42 MW, Q5); reflux ratio 2; 30 equilibrium stages with the condenser and the reboiler, feed on 12, checked by scripts/limits_check.py (D-005).'
+  - id: eq_e103
+    TagName: E-103
+    type: HeatExchanger
+    EquipmentDescription: Product cooler (cooling water)
+    note: '18.75 t/h of MTBE from 338 to 313 K, 0.29 MW (Q7, scripts/balance.py).'

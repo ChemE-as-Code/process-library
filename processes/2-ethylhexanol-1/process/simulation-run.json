@@ -4,25 +4,23 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T18:36:34Z",
-      "tool": "cheme-as-code 1.17.0",
+      "run_at": "2027-01-01T20:21:29Z",
+      "tool": "cheme-as-code 1.18.0",
       "simulator": {
         "name": "dwsim",
         "version": "9.0.5.0",
         "method": "NRTL"
       },
       "property_package": "NRTL",
-      "model_fingerprint": "4a8d40fab960ec0f",
+      "model_fingerprint": "e373febe82777c81",
       "inputs": {
-        "commit": "97944acbba4bf11583f226bc87dd130126140df2",
-        "dirty": [
-          "process/simulation.yaml"
-        ],
+        "commit": null,
+        "dirty": [],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:58452ec2980339d72f1befc40e6d4edfa58295e6b16aeeb60407dcf886a498de",
+          "process/flowsheet.yaml": "sha256:d52e2ad3599a1749668ab778782a6368ed87fc60abacb7f9cb28a3054652137c",
           "process/materials.yaml": "sha256:441a94111e8e084308a739fa9913a4d643a8b910ff416b2cb2d1218ab4e1907a",
           "process/reactions.yaml": "sha256:8320c8cb63bf2d0dcf7249de8f8abff4827534c4bc3945a16b8a7b73b2c68ca7",
-          "process/simulation.yaml": "sha256:48dd757c609a1a0f4a7a77605885d466f78450cc49aec032a27a0777e91146d9"
+          "process/simulation.yaml": "sha256:72a9be0884e2e0e75d0852b4d8c1ad208dbf6d583679ea33186ac9cbf383cab0"
         }
       },
       "converged": true,
@@ -595,10 +593,10 @@
       "findings": [
         {
           "file": "process/simulation.yaml",
-          "line": 43,
+          "line": 61,
           "level": "info",
           "rule": "cheme.process-sim-method-substituted",
-          "message": "property package 'NRTL' is neither recommended nor the table's substitute for a recommended model; accepted: NRTL for UNIFAC: the Carlson selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this polar, non-electrolyte mixture at about 5 bar(a) with no sourced interaction parameters, no liquid-liquid split and no vapour association, and the DWSIM route runs none of them. NRTL with DWSIM's own parameters (Raoult's law for a pair it holds none for) is the closest package it runs; it is the substitution of n-butyraldehyde-1 (accepted by the owner on 2026-12-12) and oxo-butanols-1. UNIQUAC is not run by the route either. The simulated part is sensible and latent heat of one organic (2-ethylhexanol or 2-ethylhexenal) in hydrogen or alone, with 1 wt% of water, so its duties rest on the pure components' enthalpy and vapour-pressure correlations in DWSIM's compound database, not on binary activity coefficients. Known limitations: no check of any binary against measured VLE; the hydrogen is a permanent gas in a package without Henry constants (no gas solubility, as in the balance); 2-ethylhexanol and 2-ethylhexenal are not in DWSIM's database and enter by surrogate (below), so the duties carry the surrogates' heat capacities and heats of vaporization. A first run with Peng-Robinson and user-defined 2-ethylhexanol and 2-ethylhexenal (constants of thermo 0.6.1) was not kept: its liquid enthalpy and vapour pressure for the alcohol placed the C-402 distillate (409 K, 20 kPa(a), a saturated liquid in the design) in the two-phase region, so E-401 included a condensation (D-011). Proposed by the agent; not reviewed.",
+          "message": "property package 'NRTL' is neither recommended nor the table's substitute for a recommended model; accepted: NRTL for UNIFAC: the Carlson selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this polar, non-electrolyte mixture at about 5 bar(a) with no sourced interaction parameters, no liquid-liquid split and no vapour association, and the DWSIM route runs none of them. NRTL with DWSIM's own parameters (Raoult's law for a pair it holds none for) is the closest package it runs; it is the substitution of n-butyraldehyde-1 (accepted by the owner on 2026-12-12) and oxo-butanols-1. UNIQUAC is not run by the route either. The simulated part is sensible and latent heat of one organic (2-ethylhexanol or 2-ethylhexenal) in hydrogen or alone, with 1 wt% of water, so its duties rest on the pure components' enthalpy and vapour-pressure correlations in DWSIM's compound database, not on binary activity coefficients. Known limitations: no check of any binary against measured VLE; the hydrogen is a permanent gas in a package without Henry constants (no gas solubility, as in the balance); 2-ethylhexanol and 2-ethylhexenal are not in DWSIM's database and enter by surrogate (below), so the duties carry the surrogates' heat capacities and heats of vaporization. A first run with Peng-Robinson and user-defined 2-ethylhexanol and 2-ethylhexenal (constants of thermo 0.6.1, none recorded in materials.yaml) was not kept: its E-401 duty was 2454 kW against the balance's 1183 kW and the cause is the cubic equation's liquid enthalpy for a user-defined polar alcohol (a cooling of the distillate from 405 K as a subcooled liquid still gave 2420 kW; the condensation of the distillate placed in the two-phase region by the equation's vapour pressure explains only about 34 kW), not the vapour pressure (D-011). Proposed by the agent; not reviewed.",
           "ids": [
             "NRTL"
           ],
@@ -607,7 +605,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 85,
+          "line": 105,
           "level": "info",
           "rule": "cheme.process-sim-default",
           "message": "K301 (compressor): outlet pressure from its outlet stream S33 (440, assumed)",
@@ -620,7 +618,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 887,
+          "line": 890,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S26 (design): temperature simulated 331.85 K, assumed 341.22 K",
@@ -632,7 +630,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 887,
+          "line": 890,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S26 (design): composition simulated x(H2) 0.9011, calculated 0.9 (mole fraction)",
@@ -644,7 +642,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 899,
+          "line": 902,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S27 (design): composition simulated x(H2) 0.9011, calculated 0.9 (mole fraction)",
@@ -656,7 +654,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1007,
+          "line": 1010,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S36 (design): pressure simulated 2400 kPa(a), assumed 2300 kPa(a)",
@@ -668,7 +666,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1103,
+          "line": 1106,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S44 (design): temperature simulated 427.72 K, assumed 439.57 K",
@@ -680,7 +678,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1103,
+          "line": 1106,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S44 (design): pressure simulated 30 kPa(a), assumed 40 kPa(a)",
@@ -692,7 +690,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1127,
+          "line": 1130,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S46 (design): pressure simulated 20 kPa(a), assumed 300 kPa(a)",
@@ -704,7 +702,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1202,
+          "line": 1206,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream Q9 (design): duty simulated 4151.53 kW, assumed 4449 kW",
@@ -716,7 +714,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 1207,
+          "line": 1211,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream Q14 (design): duty simulated 985.615 kW, assumed 1182.7 kW",
