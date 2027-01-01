@@ -66,9 +66,9 @@ def load():
     return comps, streams, energy
 
 
-def kmol(stream, comps):
+def kmol(stream, comps, case):
     """Component flows, kmol/h, of a stream as propagate wrote it."""
-    st = stream["state"]["design"]
+    st = stream["state"][case]
     flow = st["flow"]["value"]
     comp = st["composition"]
     x = comp["values"]
@@ -113,26 +113,25 @@ def solve_t(target_kw, flows, vapour, comps, lo=250.0, hi=900.0):
     return (lo + hi) / 2
 
 
-def main() -> None:
-    comps, streams, energy = load()
+def balance(case, comps, streams, energy):
     temps: dict[str, float] = {}
 
     def t_of(sid):
         if sid in temps:
             return temps[sid]
-        return streams[sid]["state"]["design"]["temperature"]["value"]
+        return streams[sid]["state"][case]["temperature"]["value"]
 
     def p_of(sid):
-        return streams[sid]["state"]["design"]["pressure"]["value"]
+        return streams[sid]["state"][case]["pressure"]["value"]
 
     def is_vapour(sid):
-        return streams[sid]["state"]["design"].get("phase", {}).get("value") == "vapor"
+        return streams[sid]["state"][case].get("phase", {}).get("value") == "vapor"
 
     def f(sid):
-        return kmol(streams[sid], comps)
+        return kmol(streams[sid], comps, case)
 
     def mass(sid):
-        return streams[sid]["state"]["design"]["flow"]["value"]
+        return streams[sid]["state"][case]["flow"]["value"]
 
     def h(sid, t=None, vapour=None):
         v = is_vapour(sid) if vapour is None else vapour
@@ -144,7 +143,7 @@ def main() -> None:
         return temps[out_sid]
 
     def duty_of(qid):
-        return energy[qid].get("state", {}).get("design", {}).get("duty", {}).get("value")
+        return energy[qid].get("state", {}).get(case, {}).get("duty", {}).get("value")
 
     out: dict[str, dict] = {}
 
@@ -235,10 +234,16 @@ def main() -> None:
     if q4 < 0:
         raise SystemExit("R-301's heat exceeds C-201's reboiler: route the excess (D-009)")
 
+    return out
+
+
+def main() -> None:
+    data = load()
+    cases = {case: balance(case, *data) for case in data[1]["S13"]["state"]}
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
         doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
-               "cases": {"design": out}}
+               "cases": cases}
         Path(target).write_text(json.dumps(doc, indent=1, default=float), encoding="utf-8")
 
 

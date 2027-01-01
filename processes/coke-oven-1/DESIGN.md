@@ -286,9 +286,11 @@ dust. **PAH** has an amount but no elementary flow in the shared vocabulary, so 
 
 ## D-013 Links (2026-12-23)
 
-**Coal.** The library has no coking coal entry, so `feed:COAL` uses the shared `hard-coal` entry by mass
-as charged. Its open factor is DESNZ 2026's industrial coal, about 0.418 kg CO2e/kg; the coking coal
-figure cited in `lci/open/coke.yaml` is 0.498. The coal supply is thus about **16 % too low**.
+**Coal (#1843, 2027-01-01).** The open build now uses DESNZ 2026 coking coal supply
+(0.49773658 kg CO2e/kg delivered, cited in lci/open/steel-feeds.yaml). The former industrial
+proxy gave 0.41815. At 213396/160000 kg charged per kg dry coke and the D-011 coke share,
+the change adds 0.089 kg CO2e/kg coke. ASSUMED the UK factor applies at the charge moisture
+and the other impact categories follow hard coal. The default background retains generic coal.
 
 **Users.** `iron-steel-1` and `soda-ash-1` take `feed:COKE` from here, kg for kg. Coke is dry with 88.4 wt%
 C here and dry with 88 wt% C in the steelworks. The lime kiln fires coke with 2 wt% moisture; since 2026-12-24
@@ -296,7 +298,7 @@ C here and dry with 88 wt% C in the steelworks. The lime kiln fires coke with 2 
 remaining difference in carbon (90.8 wt% dry in the lime kiln) is not corrected. The breeze feed of `iron-steel-1` stays on the shared
 entry, because breeze is not a separate product here.
 
-**Effect.** In the open-background build (IPCC AR6 GWP100) coke from this entry is 0.627 kg CO2e/kg
+**Effect at the original link date, before #1843.** In the open-background build (IPCC AR6 GWP100) coke from this entry is 0.627 kg CO2e/kg
 against 0.600 for the shared entry (+4 %). Crude steel moves by +0.4 % and soda ash by +0.1 %.
 
 **Loops.** No direct input of this plant takes coke from it, and in the default LCI build no path leads

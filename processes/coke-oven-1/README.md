@@ -52,7 +52,7 @@ Limits to read first:
 - HCN, phenols, organic sulfur and chlorine are not carried (L-2).
 - Coke and gas are stated dry (L-4).
 - Wash oil, alkali, Claus catalyst and refractories have no open figure and are gaps in the LCI (D-008).
-- The coal supply in the LCI is a hard-coal proxy, about 16 % too low for coking coal (D-013).
+- The open LCI uses UK coking coal supply as a proxy for the blend (D-013).
 
 A plant design kept as plain files in git, edited by people and by coding agents (Claude Code),
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).

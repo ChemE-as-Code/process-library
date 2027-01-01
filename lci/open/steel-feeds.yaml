@@ -214,6 +214,49 @@ activities:
   source: >-
     Pellets per kg: 1.02 kg of the iron-ore activity (ASSUMED), 0.424 MJ of natural-gas furnace heat and 0.02125 kWh of
     electricity (midpoints of EU Iron and Steel BREF 2013 ranges). Tier-0 screening.
+- id: coking-coal
+  name: "coking coal, supply chain well-to-tank, per kg (DESNZ 2026)"
+  reference_product: "coking coal"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: hard-coal
+    amount: 1.0
+    source: >-
+      ASSUMED same mining emissions of particles and NMVOC and same resource use per kg
+      as hard-coal. Adjust its climate factor below to the coking grade.
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.07958658
+    source: >-
+      DESNZ 2026 coking coal supply (as in coke.yaml) less the industrial coal supply
+      already counted above: 497.73658 / 1000 - 0.41815 kg CO2e/kg, carried as fossil CO2.
+  data_quality:
+    status: screening
+    sources:
+    - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, WTT- fuels, Solid fuels, Coking coal and Coal (industrial), tonnes, ids 11_102_1028_15_1 and 11_102_1025_15_1"
+      licence: OGL-UK-3.0
+      terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    reference_year: 2026
+    geography: "UK supply chain as a screening proxy for GLO"
+    notes: >-
+      Supply only, per kg as delivered. No correction for moisture. Conversion in the
+      battery and combustion of products belong to the oven and fuel users respectively.
+      Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+      carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
+      modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
+      process dust and gases not modelled. Acidification through the inputs only, as far as each carries it;
+      own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+      carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+      far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+      only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+      inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+      only where available. Freshwater ecotoxicity through the inputs only where available (rules in
+      lci/open/sources/category-factors.yaml).
+  source: "DESNZ 2026 coking coal well-to-tank per kg as delivered, with non-climate burdens of hard-coal (ASSUMED)."
 - id: hard-coal
   name: "hard coal, supply chain well-to-tank, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
   reference_product: "hard coal"
