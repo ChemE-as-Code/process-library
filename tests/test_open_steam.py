@@ -79,7 +79,7 @@ def test_coal_boiler_by_hand() -> None:
 
 def test_biomass_boiler_emits_no_biogenic_co2() -> None:
     boiler = _acts(ROOT / os_.OUT_BOILERS)[("steam-boiler-biomass", "GLO")]
-    carbon = {e["flow"]["uuid"] for e in boiler["emissions"] if "Carbon" in e["flow"]["name"] or e["flow"]["uuid"] in GWP}
+    carbon = {e["flow"]["uuid"] for e in boiler["emissions"] if "Carbon dioxide" in e["flow"]["name"] or e["flow"]["uuid"] in GWP}
     assert carbon == {os_.CH4["uuid"], os_.N2O["uuid"]}
 
 

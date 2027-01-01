@@ -5,11 +5,11 @@ residues, rice methane and fertiliser use; the fertiliser rates by crop and coun
 2022) and the committed factors (``lci/open/sources/crops-factors.yaml``) and writes one activity per
 crop and country, ``<crop>-<country>``, to ``lci/open/crops.yaml``.
 
-Model, per kg of crop at the farm gate (climate change, screening; the energy, water and particulate flows come from ``open_categories.py``, #1813): fertiliser rates per hectare
+Model, per kg of crop at the farm gate (climate change, screening; the other categories come from ``open_categories.py``, #1813 and #1818): fertiliser rates per hectare
 divided by the yield (mean of 2017 to 2019); nitrogen as urea and ammonium nitrate, P2O5 as triple
 superphosphate, K2O as potassium chloride; field diesel, drying heat and irrigation electricity; and the
 field emissions as separate rows: direct N2O of fertiliser and of crop residues, indirect N2O, CO2 of
-urea and lime, methane of paddy rice, and the exhaust of the field diesel. The whole burden goes to the
+urea and lime, methane of paddy rice, and the exhaust of the field diesel; nitrate and phosphate to surface water (#1818). The whole burden goes to the
 main crop, straw is burden-free. Land-use change is excluded (docs/system-model.md section 6, #1816).
 
     python3 scripts/open_crops.py --library .            # write lci/open/crops.yaml
@@ -56,7 +56,7 @@ HEADER = """\
 #
 # EXCLUDES LAND-USE CHANGE (docs/system-model.md section 6; #1816). Field emissions are rows of their own, apart from
 # the inputs. The whole burden goes to the main crop; straw and other residues are burden-free.
-# Energy, water and particulate matter (#1813): the notes of each activity say what is carried and what is not modelled.
+# The other impact categories (#1813, #1818): the notes of each activity say what is carried and what is not modelled.
 """
 
 
@@ -271,6 +271,9 @@ def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
     extra = open_categories.Plan()
     if n > 0:
         extra.add(categories, "emissions", "nh3", applied * fv * 17.031 / 14.007, f"Fertiliser ammonia: {applied:.5g} kg N per kg x {fv} volatilised ({field['frac_volatilised']['source']}), ASSUMED all as NH3, x 17.031/14.007.")
+    extra.add(categories, "emissions", "nitrate", (applied + residue) * fl * 62.004 / 14.007, f"Nitrate leached: ({applied:.5g} kg N of fertiliser + {residue:.5g} kg N of residues per kg) x {fl} leached ({field['frac_leached']['source']}), the N of the indirect N2O, x 62.004/14.007; ASSUMED all to surface water, none lost on the way: an upper value.", "ec-ef")
+    loss = categories["field_losses"]["p_to_water"]
+    extra.add(categories, "emissions", "phosphate", p2o5 / per_ha * 61.948 / 141.945 * loss["value"] * 94.971 / 30.974, f"Phosphorus run off and leached: {p2o5 / per_ha:.5g} kg P2O5 per kg x 61.948/141.945 kg P per kg x {loss['value']} ({loss['source']}), counted as phosphate, x 94.971/30.974.", loss["ref"])
     act = {
         "id": f"{crop['id']}-{code.lower()}",
         "name": f"{crop['label']}, {country}, at farm gate, excluding land-use change (open screening estimate)",

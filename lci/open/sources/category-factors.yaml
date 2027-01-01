@@ -1,5 +1,7 @@
 # Factors and rules of the impact categories beyond climate change in lci/open/*.yaml (#1813): energy
-# resources, water withdrawal and consumption, particulate matter and its precursors (SO2, NOx, NH3).
+# resources, water withdrawal and consumption, particulate matter and its precursors (SO2, NOx, NH3); and of the
+# further categories of #1818: CO and NMVOC (ozone formation), nitrate and phosphate to water, and the metals and
+# minerals taken from the ground.
 # Read by scripts/open_categories.py, which writes the flows into the hand-written files and serves the
 # generators (open_electricity.py, open_steam.py, open_gas.py, open_crops.py, open_input_output.py).
 #
@@ -13,6 +15,10 @@
 #   is not counted (a lower bound of the cumulative energy demand).
 # - Particulate size classes are exclusive (ADR 0055): below 2.5 um = PM2.5, 2.5 to 10 um = PM10 - PM2.5,
 #   above 10 um = TSP - PM10.
+# - Metals and minerals are counted as the element (or the salt) in the product of the mine, or in the primary metal
+#   where the source gives the whole chain as one figure. What is lost in mining, concentrating and refining is
+#   not counted: a lower bound of the extraction. Rock that stands as a proxy for other rock (limestone) has none.
+# - CO of biomass and biogas is the non-fossil flow (`co-bio`).
 schema: cheme-as-code/lci-open-category-factors/v1
 
 sources:
@@ -47,7 +53,7 @@ sources:
     terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
     url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
   emep-road:
-    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-6, 3-7 and 3-14 (Tier 1)"
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.3.b.i-iv Road transport (update 2026), Tables 3-5, 3-6, 3-7 and 3-14 (Tier 1)"
     licence: cited-facts
     terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
     url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
@@ -91,8 +97,13 @@ sources:
     licence: cited-facts
     terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
     url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  ec-ef:
+    citation: "European Commission (2021), Recommendation (EU) 2021/2279 on the use of the Environmental Footprint methods, OJ L 471, 30.12.2021, pp. 376 to 377, Table B.16 (phosphorus of fertiliser to water, 0.05 kg P per kg P applied; nitrogen leached, 30 % as IPCC 2006)"
+    licence: cited-facts
+    terms: "EU legal text; two modelling defaults are used as facts in our own form, no table is copied and no characterisation factor is taken from it."
+    url: "https://eur-lex.europa.eu/eli/reco/2021/2279/oj"
   own:
-    citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water and particulate flows)"
+    citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
     licence: own-work
     terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
 
@@ -122,6 +133,58 @@ flows:
   so2: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
   nox: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
   nh3: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
+  co: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+  co-bio: {uuid: 2cb2333c-1599-46cf-8435-3dffce627524, name: "Carbon monoxide, non-fossil", categories: [air], unit: kilogram}
+  nmvoc: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+  nitrate: {uuid: 7ce56135-2ca5-4fba-ad52-d62a34bfeb35, name: "Nitrate", categories: [water, surface water], unit: kilogram}
+  phosphate: {uuid: 1727b41d-377e-43cd-bc01-9eaba946eccb, name: "Phosphate", categories: [water, surface water], unit: kilogram}
+  # metals and minerals in the ground, per kg of the element (or of sodium chloride)
+  iron: {uuid: 8ce3ff02-7a1e-48e3-881e-3248b944f28a, name: "Iron", categories: [natural resource, in ground], unit: kilogram}
+  copper: {uuid: a9ac40a0-9bea-4c48-afa7-66aa6eb90624, name: "Copper", categories: [natural resource, in ground], unit: kilogram}
+  aluminium: {uuid: a45cd247-3532-4e27-bddc-b519fdb5e08f, name: "Aluminium", categories: [natural resource, in ground], unit: kilogram}
+  chromium: {uuid: e189e2d4-3d3f-4ada-b302-91611784311f, name: "Chromium", categories: [natural resource, in ground], unit: kilogram}
+  phosphorus: {uuid: 483ae3c5-4eb0-46e4-b811-a72ad391716b, name: "Phosphorus", categories: [natural resource, in ground], unit: kilogram}
+  potassium: {uuid: e373f7b4-42e9-4cc7-a73c-f87bec88008b, name: "Potassium", categories: [natural resource, in ground], unit: kilogram}
+  titanium: {uuid: 2f033407-6060-4e1e-868c-9f362d10fdb2, name: "Titanium", categories: [natural resource, in ground], unit: kilogram}
+  fluorine: {uuid: 3048af84-1d72-5e3f-a739-b2d7fa7d4773, name: "Fluorine", categories: [natural resource, in ground], unit: kilogram}
+  sodium-chloride: {uuid: 0b9159dd-305d-4add-802f-f7b780ed0289, name: "Sodium chloride", categories: [natural resource, in ground], unit: kilogram}
+  gold: {uuid: d080e6a4-42c6-484e-b5d7-d74693aec7d9, name: "Gold", categories: [natural resource, in ground], unit: kilogram}
+  molybdenum: {uuid: e5a3dff5-72dc-5287-893c-597dd4a19566, name: "Molybdenum", categories: [natural resource, in ground], unit: kilogram}
+  niobium: {uuid: 8de8befc-efa2-5d07-a58b-b29ea97a3f41, name: "Niobium", categories: [natural resource, in ground], unit: kilogram}
+  tantalum: {uuid: 775fdf03-b0bb-5c25-b14d-107231d5b2f0, name: "Tantalum", categories: [natural resource, in ground], unit: kilogram}
+  cadmium: {uuid: bf377e4f-3a95-4ce2-a9ba-66ee31f00f60, name: "Cadmium", categories: [natural resource, in ground], unit: kilogram}
+  ruthenium: {uuid: c7ef04b7-15e1-5cb9-a2c8-93d15d4e36a4, name: "Ruthenium", categories: [natural resource, in ground], unit: kilogram}
+  beryllium: {uuid: 68f7bc03-0665-55a1-bd99-96530eab30e2, name: "Beryllium", categories: [natural resource, in ground], unit: kilogram}
+  neodymium: {uuid: db0c855c-e9ef-58d9-97cc-960e646fc882, name: "Neodymium", categories: [natural resource, in ground], unit: kilogram}
+  dysprosium: {uuid: 9e28eac3-49f9-5a0d-a8d0-dc4e071ad9e6, name: "Dysprosium", categories: [natural resource, in ground], unit: kilogram}
+  indium: {uuid: 7aaf1a4e-f72f-5dc6-b999-de4e99948eb8, name: "Indium", categories: [natural resource, in ground], unit: kilogram}
+  gallium: {uuid: 0878c1c6-4c1d-4f90-a2de-a9383855d5c6, name: "Gallium", categories: [natural resource, in ground], unit: kilogram}
+  selenium: {uuid: 5f47f918-1c32-5870-b992-db91f843ff34, name: "Selenium", categories: [natural resource, in ground], unit: kilogram}
+  mercury: {uuid: 54b9cbd0-65df-4fd3-8a19-dd3b8eccc619, name: "Mercury", categories: [natural resource, in ground], unit: kilogram}
+  germanium: {uuid: d3e547dc-1a29-5ece-8dbb-bd9c0ad3cc46, name: "Germanium", categories: [natural resource, in ground], unit: kilogram}
+  tellurium: {uuid: 7b6da1f2-e191-5a77-ae06-af96201f5803, name: "Tellurium", categories: [natural resource, in ground], unit: kilogram}
+  hafnium: {uuid: 1836d8db-abda-5275-8445-4904f7a8f91d, name: "Hafnium", categories: [natural resource, in ground], unit: kilogram}
+  rhenium: {uuid: a2e6fb74-b047-5697-b5dd-e28cc68f29e6, name: "Rhenium", categories: [natural resource, in ground], unit: kilogram}
+  zirconium: {uuid: cd2932c5-a486-4bf1-99b8-815d8a7ce11a, name: "Zirconium", categories: [natural resource, in ground], unit: kilogram}
+  manganese: {uuid: c2586875-bb56-4b1e-84c5-5ff255a1108b, name: "Manganese", categories: [natural resource, in ground], unit: kilogram}
+  arsenic: {uuid: e16fd15c-0ebc-55ba-8d3b-9704f13663cb, name: "Arsenic", categories: [natural resource, in ground], unit: kilogram}
+  strontium: {uuid: 0f1b21d0-2780-4742-87f2-28fb21a44db5, name: "Strontium", categories: [natural resource, in ground], unit: kilogram}
+  palladium: {uuid: edc69c63-a776-4dbf-acbf-e0368914980a, name: "Palladium", categories: [natural resource, in ground], unit: kilogram}
+  iridium: {uuid: cdf6212a-1fed-5c8f-b204-04b6ae233893, name: "Iridium", categories: [natural resource, in ground], unit: kilogram}
+  silver: {uuid: 361a64cb-ab76-4a72-9ea1-c07d6a20c124, name: "Silver", categories: [natural resource, in ground], unit: kilogram}
+  nickel: {uuid: 974213ef-1ba0-40e5-bc7b-52ef099e9e09, name: "Nickel", categories: [natural resource, in ground], unit: kilogram}
+  lead: {uuid: fbcb9c7a-eea7-4694-ba6c-568e01d28883, name: "Lead", categories: [natural resource, in ground], unit: kilogram}
+  tin: {uuid: 53d5ef26-66d8-4536-afa2-2f6b114189ba, name: "Tin", categories: [natural resource, in ground], unit: kilogram}
+  antimony: {uuid: 47262180-8308-5d4c-9332-c77617e032ef, name: "Antimony", categories: [natural resource, in ground], unit: kilogram}
+  vanadium: {uuid: c9c4b80a-73dd-415a-92fb-f877595651c1, name: "Vanadium", categories: [natural resource, in ground], unit: kilogram}
+  cobalt: {uuid: d0779a5e-6969-4144-954e-ceb81fb83f15, name: "Cobalt", categories: [natural resource, in ground], unit: kilogram}
+  bismuth: {uuid: 0124b342-4bdd-5cbf-ba2a-dce8a259755c, name: "Bismuth", categories: [natural resource, in ground], unit: kilogram}
+  tungsten: {uuid: ebcc1f0c-6b19-501d-86a4-629df2a457b5, name: "Tungsten", categories: [natural resource, in ground], unit: kilogram}
+  boron: {uuid: b053aa52-bfac-5435-a0b1-4ca374b0e991, name: "Boron", categories: [natural resource, in ground], unit: kilogram}
+  lithium: {uuid: 7d2c1cdd-a64a-5936-a577-5b82db0c0d1b, name: "Lithium", categories: [natural resource, in ground], unit: kilogram}
+  platinum: {uuid: d13b2665-505d-49e2-8edd-dc966b0342af, name: "Platinum", categories: [natural resource, in ground], unit: kilogram}
+  rhodium: {uuid: 4803f22f-6950-489b-914d-fa953a8081f6, name: "Rhodium", categories: [natural resource, in ground], unit: kilogram}
+  zinc: {uuid: be73218b-18af-492e-96e6-addd309d1e32, name: "Zinc", categories: [natural resource, in ground], unit: kilogram}
 
 # The characterisation method of the energy resources (ADR 0074): scripts/lci_flows.py load_energy_method turns it
 # into a method of the open build, beside the files of lci/methods/ (whose format holds emissions to air per kg
@@ -156,38 +219,38 @@ cumulative_energy_demand:
 # cumulative figures of the source; the script writes the exclusive classes. A pollutant left out is not
 # estimated by the source (named in `missing`).
 sets:
-  power-coal: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-2, hard coal; SOx without abatement at 1 % sulfur, an upper value for a desulfurised plant", g: {nox: 209, so2: 820, tsp: 11.4, pm10: 7.7, pm25: 3.4}, missing: NH3}
-  power-gas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um", g: {nox: 89, so2: 0.281, tsp: 0.14, pm10: 0.14, pm25: 0.14}, missing: NH3}
-  power-oil: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-6, heavy fuel oil", g: {nox: 142, so2: 495, tsp: 35.4, pm10: 25.2, pm25: 19.3}, missing: NH3}
-  power-biomass: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-8, solid biomass; an upper value where the bioenergy is biogas or a plant with a fabric filter", g: {nox: 81, so2: 10.8, tsp: 172, pm10: 155, pm25: 133}, missing: NH3}
-  power-biogas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-9, biogas", g: {nox: 198, so2: 10.8, nh3: 0.23}, missing: "particles"}
-  industry-solid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement", g: {nox: 173, so2: 900, tsp: 124, pm10: 117, pm25: 108}, missing: NH3}
-  industry-gas: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um", g: {nox: 74, so2: 0.67, tsp: 0.78, pm10: 0.78, pm25: 0.78}, missing: NH3}
-  industry-liquid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-4, liquid fuels", g: {nox: 513, so2: 47, tsp: 20, pm10: 20, pm25: 20}, missing: NH3}
-  industry-biomass: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-5, biomass", g: {nox: 91, so2: 11, nh3: 1.2, tsp: 150, pm10: 143, pm25: 140}}
-  lorry-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 25.95, so2: 0.006, nh3: 0.02, tsp: 0.55, pm10: 0.55, pm25: 0.55}}
-  van-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 13.48, so2: 0.006, nh3: 0.01, tsp: 1.22, pm10: 1.22, pm25: 1.22}}
-  car-average: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14)", g: {nox: 7.875, so2: 0.008, nh3: 0.43, tsp: 0.40, pm10: 0.40, pm25: 0.40}}
-  motorcycle-petrol: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-6 and 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14)", g: {nox: 7.23, so2: 0.01, nh3: 0.05, tsp: 0.51, pm10: 0.51, pm25: 0.51}}
-  rail-diesel: {per: kg, ref: emep-rail, text: "EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 52.4, so2: 0.02, nh3: 0.007, tsp: 1.52, pm10: 1.44, pm25: 1.37}}
-  ship-residual-oil: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5)", g: {nox: 69.1, so2: 10.0, tsp: 5.2, pm10: 5.2, pm25: 5.2}, missing: NH3}
-  ship-diesel: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED)", g: {nox: 72.2, so2: 0.02, tsp: 1.07, pm10: 1.07, pm25: 1.07}, missing: NH3}
-  machine-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 32.629, so2: 0.02, nh3: 0.008, tsp: 2.104, pm10: 2.104, pm25: 2.104}}
-  farm-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, agriculture; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 34.457, so2: 0.02, nh3: 0.008, tsp: 1.913, pm10: 1.913, pm25: 1.913}}
-  forest-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 28.471, so2: 0.02, nh3: 0.008, tsp: 0.943, pm10: 0.943, pm25: 0.943}}
-  coal-mining: {per: product, ref: emep-coal, text: "EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling", g: {tsp: 0.089, pm10: 0.042, pm25: 0.005}}
-  coke-oven: {per: product, ref: emep-coke, text: "EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching)", g: {nox: 0.0009, so2: 0.0008, nh3: 0.0037, tsp: 0.347, pm10: 0.146, pm25: 0.061}}
+  power-coal: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-2, hard coal; SOx without abatement at 1 % sulfur, an upper value for a desulfurised plant", g: {nox: 209, so2: 820, tsp: 11.4, pm10: 7.7, pm25: 3.4, co: 8.7, nmvoc: 1.0}, missing: NH3}
+  power-gas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-4, natural gas; the particles are the table's upper bound (< 0.14), all below 2.5 um", g: {nox: 89, so2: 0.281, tsp: 0.14, pm10: 0.14, pm25: 0.14, co: 39, nmvoc: 2.6}, missing: NH3}
+  power-oil: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-6, heavy fuel oil", g: {nox: 142, so2: 495, tsp: 35.4, pm10: 25.2, pm25: 19.3, co: 15.1, nmvoc: 2.3}, missing: NH3}
+  power-biomass: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-8, solid biomass; an upper value where the bioenergy is biogas or a plant with a fabric filter", g: {nox: 81, so2: 10.8, tsp: 172, pm10: 155, pm25: 133, co-bio: 90, nmvoc: 7.31}, missing: NH3}
+  power-biogas: {per: GJ, ref: emep-1a1, text: "EMEP/EEA 2023, 1.A.1.a Table 3-9, biogas", g: {nox: 198, so2: 10.8, nh3: 0.23, co-bio: 156, nmvoc: 10}, missing: "particles"}
+  industry-solid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-2, solid fuels, without abatement", g: {nox: 173, so2: 900, tsp: 124, pm10: 117, pm25: 108, co: 931, nmvoc: 88.8}, missing: NH3}
+  industry-gas: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um", g: {nox: 74, so2: 0.67, tsp: 0.78, pm10: 0.78, pm25: 0.78, co: 29, nmvoc: 23}, missing: NH3}
+  industry-liquid: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-4, liquid fuels", g: {nox: 513, so2: 47, tsp: 20, pm10: 20, pm25: 20, co: 66, nmvoc: 25}, missing: NH3}
+  industry-biomass: {per: GJ, ref: emep-1a2, text: "EMEP/EEA 2023, 1.A.2 Table 3-5, biomass", g: {nox: 91, so2: 11, nh3: 1.2, tsp: 150, pm10: 143, pm25: 140, co-bio: 570, nmvoc: 300}}
+  lorry-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, heavy-duty vehicles, diesel, fleet average; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 25.95, so2: 0.006, nh3: 0.02, tsp: 0.55, pm10: 0.55, pm25: 0.55, co: 6.1, nmvoc: 0.9}}
+  van-diesel: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, light commercial vehicles, diesel; exhaust only, SO2 from 3 ppm sulfur (Table 3-14)", g: {nox: 13.48, so2: 0.006, nh3: 0.01, tsp: 1.22, pm10: 1.22, pm25: 1.22, co: 6.81, nmvoc: 1.23}}
+  car-average: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, the mean of petrol and diesel passenger cars (ASSUMED half of the fuel each); exhaust only, SO2 from 5 and 3 ppm sulfur (Table 3-14)", g: {nox: 7.875, so2: 0.008, nh3: 0.43, tsp: 0.40, pm10: 0.40, pm25: 0.40, co: 25.385, nmvoc: 4.13}}
+  motorcycle-petrol: {per: kg, ref: emep-road, text: "EMEP/EEA road transport (update 2026) Tables 3-5 to 3-7, motorcycles, petrol; exhaust only, SO2 from 5 ppm sulfur (Table 3-14)", g: {nox: 7.23, so2: 0.01, nh3: 0.05, tsp: 0.51, pm10: 0.51, pm25: 0.51, co: 244.88, nmvoc: 92.74}}
+  rail-diesel: {per: kg, ref: emep-rail, text: "EMEP/EEA 2023, 1.A.3.c Table 3-1; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 52.4, so2: 0.02, nh3: 0.007, tsp: 1.52, pm10: 1.44, pm25: 1.37, co: 10.7, nmvoc: 4.65}}
+  ship-residual-oil: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5)", g: {nox: 69.1, so2: 10.0, tsp: 5.2, pm10: 5.2, pm25: 5.2, co: 3.67, nmvoc: 1.67}, missing: NH3}
+  ship-diesel: {per: kg, ref: emep-ship, text: "EMEP/EEA 2023, 1.A.3.d Table 3-2, marine diesel and gas oil; SO2 from 10 ppm sulfur (ASSUMED, inland fuel); the PM10 figure counted as all below 2.5 um (ASSUMED)", g: {nox: 72.2, so2: 0.02, tsp: 1.07, pm10: 1.07, pm25: 1.07, co: 3.84, nmvoc: 1.75}, missing: NH3}
+  machine-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 32.629, so2: 0.02, nh3: 0.008, tsp: 2.104, pm10: 2.104, pm25: 2.104, co: 10.774, nmvoc: 3.377}}
+  farm-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, agriculture; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 34.457, so2: 0.02, nh3: 0.008, tsp: 1.913, pm10: 1.913, pm25: 1.913, co: 11.469, nmvoc: 3.542}}
+  forest-diesel: {per: kg, ref: emep-offroad, text: "EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, forestry; SO2 from 10 ppm sulfur (ASSUMED)", g: {nox: 28.471, so2: 0.02, nh3: 0.008, tsp: 0.943, pm10: 0.943, pm25: 0.943, co: 7.673, nmvoc: 1.997}}
+  coal-mining: {per: product, ref: emep-coal, text: "EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source", g: {tsp: 0.089, pm10: 0.042, pm25: 0.005, nmvoc: 0.8}}
+  coke-oven: {per: product, ref: emep-coke, text: "EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching)", g: {nox: 0.0009, so2: 0.0008, nh3: 0.0037, tsp: 0.347, pm10: 0.146, pm25: 0.061, co: 0.46, nmvoc: 0.0077}}
   quarry: {per: product, ref: emep-quarry, text: "EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral", g: {tsp: 0.102, pm10: 0.05, pm25: 0.005}}
   glass-flat: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-2 (p. 16), flat glass", g: {tsp: 0.13, pm10: 0.12, pm25: 0.10}}
   glass-container: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-3 (p. 17), container glass", g: {tsp: 0.28, pm10: 0.25, pm25: 0.22}}
   glass-fibre: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-4 (p. 18), continuous filament glass fibre", g: {tsp: 0.10, pm10: 0.09, pm25: 0.07}}
-  glass-wool: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool", g: {nh3: 1.4, tsp: 0.67, pm10: 0.59, pm25: 0.52}}
+  glass-wool: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-5 (p. 19), glass wool", g: {nh3: 1.4, tsp: 0.67, pm10: 0.59, pm25: 0.52, nmvoc: 0.5}}
   glass-other: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-1 (p. 14), glass, Tier 1", g: {tsp: 0.30, pm10: 0.27, pm25: 0.24}}
   water-glass: {per: product, ref: emep-glass, text: "EMEP/EEA 2023, 2.A.3 Table 3-7 (p. 20), water glass", g: {tsp: 0.20, pm10: 0.18, pm25: 0.16}}
-  sinter: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter", g: {tsp: 0.20, pm10: 0.10, pm25: 0.08}}
-  pellets: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets", g: {tsp: 0.05, pm10: 0.025, pm25: 0.02}}
+  sinter: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-2 (p. 27), sinter", g: {tsp: 0.20, pm10: 0.10, pm25: 0.08, nmvoc: 0.138}}
+  pellets: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets", g: {tsp: 0.05, pm10: 0.025, pm25: 0.02, nmvoc: 0.014}}
   pig-iron: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-8 (p. 33), pig iron", g: {tsp: 0.05, pm10: 0.04, pm25: 0.025}}
-  steel-eaf: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel", g: {nox: 0.13, so2: 0.06, tsp: 0.03, pm10: 0.024, pm25: 0.021}}
+  steel-eaf: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel", g: {nox: 0.13, so2: 0.06, tsp: 0.03, pm10: 0.024, pm25: 0.021, co: 1.7, nmvoc: 0.046}}
 
 # Electricity per kWh generated, by technology of electricity-factors.yaml. The fuel is 3.6 MJ / efficiency
 # (that file's efficiency unless given here). Water: gal per MWh, medians of NREL/TP-6A20-50900 for tower cooling
@@ -325,6 +388,72 @@ process:
   pig-iron: [pig-iron, 1.0, "1 kg of pig iron"]
   crude-steel-eaf: [steel-eaf, 1.0, "1 kg of steel"]
   crude-steel-dri-eaf: [steel-eaf, 1.0, "1 kg of steel"]
+
+# Metals and minerals taken from the ground per unit of the activity: [flow, kg, basis]. The uranium of nuclear power
+# and the fuels are energy resources (`fuels`, `technologies`).
+minerals:
+  iron-ore: [iron, 0.635, "Fe2O3 90.8 wt-%, 63.5 % Fe, the ASSUMED traded hematite of iron-steel-1 (DESIGN.md), its moisture not taken off"]
+  bauxite: [aluminium, 0.2605, "54.69 wt-% Al2O3 dry (Zainudeen et al. 2023, as alumina-1 DESIGN.md D-003) x 0.9 dry (ASSUMED there) x 53.963 / 101.961"]
+  chromite: [chromium, 0.28736, "ASSUMED 42 wt-% Cr2O3, as the ferrochrome activity, x 103.992 / 151.990"]
+  copper-concentrate: [copper, 1.11, "185 kg of ore at the activity's ASSUMED grade of 0.6 %, the copper lost to the tailings included"]
+  ilmenite-ore-mining: [titanium, 0.29973, "0.5001 kg TiO2 per kg (ASSUMED 95 wt-% FeTiO3, as the titanium slag activity) x 47.867 / 79.866; its iron not counted"]
+  calcium-fluoride-fluorspar-mining: [fluorine, 0.4745, "97.5 wt-% CaF2 (hydrogen-fluoride-1 DESIGN.md) x 37.997 / 78.075"]
+  phosphate-rock-p2o5-beneficiated: [phosphorus, 0.43642, "1 kg P2O5 x 61.948 / 141.945; the fluorine of the rock not counted"]
+  sylvinite-ore-mining: [potassium, 0.14317, "27.3 wt-% KCl (potassium-chloride-1, the Autazes ore) x 39.098 / 74.551; its sodium chloride, tipped or brined, not counted"]
+  sodium-chloride-rock-salt: [sodium-chloride, 1.0, "1 kg of salt, counted 1:1 as the activity does"]
+  sodium-chloride-brine-solution-mining: [sodium-chloride, 1.0, "1 kg of NaCl from the cavern"]
+  ferronickel: [nickel, 1.0, "per kg of nickel in the alloy; its iron not counted"]
+  cobalt-oxide: [cobalt, 0.7865, "58.933 / 74.932, the cobalt of CoO"]
+  molybdenum-trioxide: [molybdenum, 0.66655, "95.95 / 143.95, the molybdenum of MoO3"]
+  arsenic-trioxide: [arsenic, 0.75739, "2 x 74.922 / 197.841, the arsenic of As2O3"]
+  strontium-carbonate: [strontium, 0.59351, "87.62 / 147.63, the strontium of SrCO3"]
+  zircon-sand: [zirconium, 0.49766, "91.224 / 183.305, the zirconium of ZrSiO4"]
+  # primary metals given as one footprint (Nuss and Eckelman 2014)
+  gold: [gold, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  molybdenum: [molybdenum, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  niobium: [niobium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  tantalum: [tantalum, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  cadmium: [cadmium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  ruthenium: [ruthenium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  beryllium: [beryllium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  neodymium: [neodymium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  dysprosium: [dysprosium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  indium: [indium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  gallium: [gallium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  selenium: [selenium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  mercury: [mercury, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  germanium: [germanium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  tellurium: [tellurium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  hafnium: [hafnium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  rhenium: [rhenium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  zirconium: [zirconium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  titanium-sponge: [titanium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  manganese-metal-electrolytic: [manganese, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  palladium: [palladium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  iridium: [iridium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  silver: [silver, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  nickel: [nickel, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  copper: [copper, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  lead: [lead, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  tin: [tin, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  antimony: [antimony, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  vanadium: [vanadium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  chromium: [chromium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  manganese: [manganese, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  cobalt: [cobalt, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  titanium: [titanium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  bismuth: [bismuth, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  tungsten: [tungsten, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  boron: [boron, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  lithium: [lithium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  platinum: [platinum, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  rhodium: [rhodium, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+  zinc: [zinc, 1.0, "the metal itself, ASSUMED all from ore, high where the mix holds recycled metal"]
+
+# Nutrients lost from a field to surface water (scripts/open_crops.py): the nitrogen leached is the share the crop model
+# already uses for indirect N2O (crops-factors.yaml `frac_leached`).
+field_losses:
+  p_to_water: {value: 0.05, source: "0.05 kg P to water per kg P applied, Recommendation (EU) 2021/2279 Table B.16", ref: ec-ef}
 
 # An activity of another file that is one technology of `technologies`.
 technology_of: {electricity-wind-onshore: wind}

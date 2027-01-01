@@ -680,6 +680,8 @@ def own_project():
 AR6 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")
 AR6_20 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP20")
 PM = ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")
+#: the other TRACI 2.2 methods (#1818)
+TRACI = [("ChemE-as-Code", "TRACI 2.2", *last) for last in (("acidification air", "SO2-Eq"), ("ozone depletion air", "CFC-11-Eq"), ("photochemical ozone formation air", "O3-Eq"))]
 CED = {g: ("ChemE-as-Code", "CED 1.0", "cumulative energy demand", g) for g in ("fossil", "nuclear", "renewable", "total")}
 FEDEFL = "fedefl-1.4.0"
 #: biosphere3 UUIDs the fixture adds to its open activities: fossil methane, N2O (non-urban air or high
@@ -732,7 +734,7 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
     result = install(out / "lci", location="DE")
     assert result.ok, result.summary()
     assert result.flow_list == "open" and result.biosphere == FEDEFL and result.biosphere_by_name == 0
-    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM), *(" | ".join(m) for m in CED.values())}
+    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM), *(" | ".join(m) for m in TRACI), *(" | ".join(m) for m in CED.values())}
     assert [d for d in bd.databases if "biosphere" in d] == []
     # every elementary exchange of the database is a FEDEFL flow, by its UUID
     for node in bd.Database(db):
