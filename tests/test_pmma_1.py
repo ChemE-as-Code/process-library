@@ -192,6 +192,10 @@ def test_every_energy_stream_reaches_the_lci(streams):
     dataset = _load(link["path"], KIT)
     assert link["product"] in {e["key"] for e in dataset["exchanges"]}
     assert "methyl-methacrylate-1" in link["path"]
+    ma = mappings["feed:SC"]["dataset"]
+    assert ma["path"].startswith("processes/acrylate-esters-1/lca/datasets/")
+    assert ma["path"].endswith("-methyl.yaml")
+    assert ma["product"] in {e["key"] for e in _load(ma["path"], KIT)["exchanges"]}
 
 
 def test_benchmark_binding_and_publication():
