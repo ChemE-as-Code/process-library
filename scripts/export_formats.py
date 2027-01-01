@@ -297,7 +297,7 @@ class _Olca:
             if entry.get("atlas biosphere3 uuid"):  # the open variant (ADR 0060)
                 fid = entry["atlas flow uuid"]
                 note = (
-                    "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List); biosphere3 "
+                    (f"A flow of the library's own list ({entry['atlas flow list']}), NOT FEDEFL, which has none for it (ADR 0075)" if entry.get("atlas flow list") else "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List)") + "; biosphere3 "
                     f"{entry['atlas biosphere3 uuid']}" + (f", {entry['atlas biosphere3 factor']} biosphere3 units per unit" if entry.get("atlas biosphere3 factor") else "") + "."
                 )
             elif entry.get("atlas flow uuid"):

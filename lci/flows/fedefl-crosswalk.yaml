@@ -42,6 +42,7 @@ contexts:
   "natural resource::biotic": {context: "resource/biotic", match: exact}
   "natural resource::in ground": {context: "resource/ground", match: near, review: "crude oil and natural gas, which FEDEFL files under water and air, subterranean"}
   "natural resource::in air": {context: "resource/air", match: exact}
+  "natural resource::land": {context: "resource/ground/human-dominated/agricultural", match: near, review: "land occupation (m2*a) as FEDEFL's one flowable Land use in the context of the use; FEDEFL has no flow for land transformation (m2): lci/flows/library-flows.yaml, ADR 0075"}
   "natural resource::in water": {context: "resource/water", match: near, review: "the water body where the flow names it (Water, river: resource/water/fresh water body/river)"}
   "water::surface water": {context: "emission/water/fresh water body", match: near, review: "rivers and lakes; FEDEFL's openLCA mapping (v1.4.0) takes the ILCD 'surface water' as emission/water, unspecified, the library the fresh water body it is"}
 flows:
@@ -1214,3 +1215,22 @@ flows:
     fedefl: {uuid: 76bd7eb9-a592-319f-9234-9a469de5bd59, name: "Benzo[a]pyrene", context: "emission/air", unit: kg, cas: 50-32-8}
     match: exact
     by: curated name
+  # land occupation and the carbon of land-use change (#1816, ADR 0075)
+  c5aafa60-495c-461c-a1d4-b262a34c45b9:
+    biosphere3: {name: "Occupation, annual crop", categories: ["natural resource", "land"], unit: square meter-year}
+    fedefl: {uuid: 46b31bbe-1c77-3a50-a31d-5378c1e47dd6, name: "Land use", context: "resource/ground/human-dominated/agricultural", unit: m2*a}
+    match: near
+    by: curated name
+    review: "FEDEFL has one flowable, Land use, and states the use by its context: agricultural land, which does not tell an annual crop from a perennial one or from pasture"
+  e4e9febc-07c1-403d-8d3a-6707bb4d96e6:
+    biosphere3: {name: "Carbon dioxide, from soil or biomass stock", categories: ["air"], unit: kilogram}
+    fedefl: {uuid: b78f9b91-89ed-32f7-a95d-a49528f89083, name: "Carbon dioxide", context: "emission/air/troposphere/rural/ground-level", unit: kg, cas: 124-38-9}
+    match: near
+    by: curated name
+    review: "FEDEFL has no flowable for the CO2 of land-use change. Not Carbon dioxide, biogenic, which the method counts 0: a loss of carbon stock counts as fossil CO2. The rural, ground-level context (a field) keeps the soil carbon of land-use change apart from fossil CO2 in emission/air (ADR 0075)"
+  78eb1859-abd9-44c6-9ce3-f3b5b33d619c:
+    biosphere3: {name: "Carbon dioxide, from soil or biomass stock", categories: ["air", "non-urban air or from high stacks"], unit: kilogram}
+    fedefl: {uuid: c249c4f5-1a1e-33e1-94e8-8511f574684e, name: "Carbon dioxide", context: "emission/air/troposphere/rural/low", unit: kg, cas: 124-38-9}
+    match: near
+    by: curated name
+    review: "as the same flow to air, unspecified: FEDEFL has no flowable for the CO2 of land-use change, and a loss of carbon stock counts as fossil CO2. The rural, low release context (cleared vegetation) keeps the biomass carbon of land-use change apart from its soil carbon and from fossil CO2 (ADR 0075)"

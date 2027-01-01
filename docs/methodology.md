@@ -121,8 +121,10 @@ and deferred EF 3.1 rights and mapping work (#1790).
 of biogenic CO2 and separate non-fossil methane characterisation in the open
 method. A zero contribution cannot establish a carbon balance. Request uptake,
 release and carbon retained in product separately. Check occupation and land
-transformation independently of climate factors. Open crops normally exclude
-land-use change. Inspect the crop note and rerun its sensitivity. Complete
+transformation independently of climate factors. The open crops of
+`lci/open/crops.yaml` include direct land-use change over 20 years as rows
+marked `LUC` (ADR 0075): report that component separately. Open activities
+named "excluding land-use change" need the sensitivity of their note. Complete
 carbon and land reporting remain open for review (#1855, #1816).
 
 ## 9. Data quality and uncertainty
@@ -283,8 +285,8 @@ calculation. Study-level gaps remain visible for downstream users.
 | ISO 14067 † | 6.4 | Separate fossil releases | 8 | partly | waste-incineration-1 DESIGN.md separates fossil carbon. Missing linked fossil emissions total. | [#1855](https://github.com/ChemE-as-Code/process-library/issues/1855) |
 | ISO 14067 † | 6.4 | Separate biological removals | 8 | partly | system-model.md discusses biogenic CO2. Missing separate uptake inventory. | [#1855](https://github.com/ChemE-as-Code/process-library/issues/1855) |
 | ISO 14067 † | 6.4 | Reconcile stored product carbon | 8 | gap | — | [#1855](https://github.com/ChemE-as-Code/process-library/issues/1855) |
-| ISO 14067 † | 6.4 | Quantify land occupation effects | 8 | gap | — | [#1816](https://github.com/ChemE-as-Code/process-library/issues/1816) |
-| ISO 14067 † | 6.4 | Quantify conversion emissions | 8 | gap | — | [#1816](https://github.com/ChemE-as-Code/process-library/issues/1816) |
+| ISO 14067 † | 6.4 | Quantify land occupation effects | 8 | partly | ADR 0075 gives occupation and transformation of open crops. Missing forestry, mining and characterisation. | [#1816](https://github.com/ChemE-as-Code/process-library/issues/1816) |
+| ISO 14067 † | 6.4 | Quantify conversion emissions | 8 | partly | ADR 0075 gives direct land-use change of open crops. Missing wood, perennial crops and field data. | [#1816](https://github.com/ChemE-as-Code/process-library/issues/1816) |
 | ISO 14067 † | 6.4 | Account for timing of releases | 8 | gap | — | [#1855](https://github.com/ChemE-as-Code/process-library/issues/1855) |
 | ISO 14067 † | 6.5 | Establish climate factors and horizon | 7 | partly | ADR 0060 describes GWP100. Missing study factor audit. | [#1790](https://github.com/ChemE-as-Code/process-library/issues/1790) |
 | ISO 14067 † | 6.5.2 | Reconcile biogenic characterisation convention | 8 | partly | system-model.md describes zero weighting. Missing uptake and release reconciliation. | [#1855](https://github.com/ChemE-as-Code/process-library/issues/1855) |

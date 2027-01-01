@@ -206,8 +206,15 @@ the review checklist ([governance.md](governance.md)).
   by default (`install(location=...)`). A process whose design states a supply above 24 kV links
   to the high-voltage market instead, through an `exchanges` override in the process's `lca/mappings.yaml`
   (ASU-1: 33 kV, D-036; ADR 0022).
-- **Crops and land-use change:** open crop activities (lci/open/) exclude land-use change by default, say so in
-  their name and note, and give the land-use change sensitivity in the note (soybean oil: #1804).
+- **Crops and land-use change:** the open crop activities (`lci/open/crops.yaml`) include **direct land-use change over
+  20 years** from country statistics ([ADR 0075](adr/0075-open-crops-carry-direct-land-use-change-as-a-component-of-its-own.md)):
+  two emission rows marked `LUC`, biomass carbon and soil carbon, which stay apart from every other emission, so that a
+  result is stated with and without them. The name says that it is included; the note gives the component, the method, the
+  period and the sensitivity (statistical land-use change, the same carbon spread over all crops of the country). The CO2
+  of a lost carbon stock counts as fossil CO2 does; biogenic CO2 of the crop itself stays at 0 (ADR 0060). Indirect
+  land-use change is never in a result. Land occupation (m2 for a year) and transformation (m2, by the previous use) are resource flows; there is no characterisation
+  of land use until the methods are decided (#1790). An activity that takes its farm figure from a source without
+  land-use change says "excluding land-use change" in its name and gives the sensitivity in its note (soybean oil: #1804).
 - **Data freshness:** primary data at most 5 years old and secondary data at most 10 years old
   at the reference year. A dataset records a `valid_until` year (reference year + 5 by
   default); `datapackage.json` carries it (null for a dataset that states none).
