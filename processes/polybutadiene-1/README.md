@@ -11,6 +11,10 @@ YAML, decisions and progress as Markdown. Edited by people and by coding agents 
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
 A continuous plant for high-cis polybutadiene rubber (BR), 60 kt/a of bales (issue #809).
+The polymer plant ends at dried bales of high-cis-1,4 BR. Tyre manufacture is outside the
+boundary. The capacity is ASSUMED. [D-016](DESIGN.md#d-016-commercial-evidence-and-product-boundary-2026-12-31)
+compares the design with commercial grades and plant capacities.
+
 1,3-Butadiene from `butadiene-1` is polymerised in n-hexane (15 wt% monomer) with a neodymium
 Ziegler-Natta catalyst to 98 % conversion per pass; short-stop water and a phenolic antioxidant
 are mixed into the polymer solution, which is coagulated and steam-stripped (3 kg live steam per
