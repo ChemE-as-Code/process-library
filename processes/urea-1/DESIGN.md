@@ -277,6 +277,8 @@ per kWh or the steam in kg, the urea dust flow, biuret dropped or curated), remo
 Superseded by D-014.
 
 ## D-014 LCI dataset committed, its gaps listed (2026-11-01; supersedes D-013)
+
+See D-018 for the current Atlas links.
 Decision: `lca/dataset.yaml` is committed and in the Atlas LCI build; the `.gitignore` line is
 removed.
 Reason: D-013's reason no longer applies. Under ADR 0022 and ADR 0026 an unmapped exchange is a
@@ -446,3 +448,17 @@ The stage report remains incomplete, including plot plan and independent review.
 - O-8 H2 in the CO2 feed and the vent-gas hazard (D-004): the H2 (and CH4) content of the CO2,
   whether H2 is removed by catalytic combustion, and the safeguards against flammable H2/O2
   mixtures in the HP scrubber and LP absorber vents. For basic engineering and the HAZOP.
+
+## D-018 Atlas links for CO2 feed and urea dust (2027-01-01)
+
+This supersedes only the Atlas gap statements in D-014.
+
+The ammonia plant supplies by-product gas. The shared `carbon-dioxide` entry in
+`lci/mappings.yaml` uses liquid CO2 as a mass proxy (ASSUMED) in the default profile
+and ammonia-plant by-product gas in the open profile. The `atlas: false` override
+prevents a link to a capture plant. For emission:UREA from the scrubbed prilling
+exhaust, `lca/mappings.yaml` selects `dust.urea-prilling-wet-scrubber` for the
+particulate size split (ADR 0055).
+
+Core still reports the study's `missing:` backgrounds in `lca/gaps.csv`.
+The Atlas links leave the concept design and its unreviewed status unchanged.

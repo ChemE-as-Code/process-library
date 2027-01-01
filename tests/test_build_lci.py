@@ -1511,3 +1511,20 @@ def test_a_zero_output_to_a_supply_stays_a_gap(library: Path, tmp_path: Path) ->
     gap = next(g for g in report.gaps if g["key"] == "output:nitrogen")
     assert "whose mapping is a supply" in gap["reason"]
     assert "output:nitrogen" not in [z["key"] for z in report.declared_zeros]
+
+
+def test_methanol_and_urea_are_public_without_lci_gaps(tmp_path: Path) -> None:
+    library = tmp_path / "library"
+    processes = {"methanol-1", "urea-1"}
+    for process in processes:
+        source = KIT / "processes" / process
+        target = library / "processes" / process
+        target.mkdir(parents=True)
+        shutil.copy(source / "process.yaml", target)
+        shutil.copytree(source / "lca", target / "lca")
+    shutil.copytree(KIT / "chemicals", library / "chemicals")
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "0.1.0", commit="fixture", public=True)
+    assert report.errors == []
+    assert processes <= _json(out / "lci" / "index.json")["processes"].keys()
+    assert processes.isdisjoint(_json(out / "lci" / "gaps.json")["processes"])
