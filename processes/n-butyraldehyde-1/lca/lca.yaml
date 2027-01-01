@@ -9,7 +9,7 @@
 # LCI (scripts/build_lci.py) lca/mappings.yaml links the propylene to propylene-pdh-1, the
 # make-up water to deionised water, the synthesis gas (no library producer of a 1:1 H2/CO gas)
 # to the shared estimate proxy synthesis-gas-h2-co-1-1 (with the reforming heat as fired natural
-# gas, a lower bound, D-009) and
+# gas, a lower bound, D-009), the MP steam as heat and
 # the rhodium consumable to rhodium, and the shared lci/mappings.yaml links electricity, cooling
 # water and the decanted water's treatment through its proxies. The off-gas to the site's fuel
 # gas is a co-product allocated by energy (D-009), as in 2-ethylhexanol-1.
@@ -28,7 +28,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Propylene hydroformylation at 5 MPa and 393 K with an aqueous Rh/TPPTS catalyst phase (US 4 684 750 A), the dissolved propylene stripped by the synthesis gas (US 4 523 036 A), n/iso-butanal column of 100 theoretical plates with the reactor's heat in its reboiler; the n-butanal is the column's bottoms with the heavies; 120 kt/a of n-butanal in 8000 h; the oxo section of 2-ethylhexanol-1"
+technology: "Propylene hydroformylation at 5 MPa and 393 K with an aqueous Rh/TPPTS catalyst phase (US 4 684 750 A), the dissolved propylene stripped by the synthesis gas (US 4 523 036 A), n/iso-butanal column of 94 theoretical stages with the reactor's heat and MP steam in its reboiler; the n-butanal is the column's bottoms with the heavies; 120 kt/a of n-butanal in 8000 h; the oxo section of 2-ethylhexanol-1"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
@@ -67,12 +67,15 @@ flows:
     missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment (processes/demineralised-water-1), per kg"
     source: "flowsheet stream S4, the catalyst phase's water make-up, 0.011 kg/kg (D-004)"
   # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q19, the part of C-102's reboiler that R-101's heat does not cover, 0.148 kWh/kg before allocation (D-014)"
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-009; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 (K-101), P6 (P-101) and P3 (the propylene feed pump and the other pumps), 0.0050 kWh/kg (D-007)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-009; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q4, Q5, Q6, Q7, Q17 and Q18: C-102's condenser, the product coolers and R-101's trim cooler, 0.656 kWh/kg (D-007, D-008)"
+    source: "flowsheet energy streams Q4, Q5, Q6, Q7 and Q18: C-102's condenser, the product coolers and R-101's trim cooler (no duty in the design case, D-014), 0.695 kWh/kg (D-007, D-008)"
   # --- wastes to treatment and to the site's fuel
   - key: product:WW
     treatment: {kind: waste, route: "biological treatment of the water decanted from C-102's overhead (saturated with butanal)"}
@@ -101,7 +104,7 @@ operation:
   life_years: 20
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
 dataset:
-  version: 0.2.1   # 0.2.1: the synthesis gas proxy counts the reforming heat; 0.2.0: energy allocation with the off-gas as a co-product (D-009 amendments)
+  version: 0.3.0   # 0.3.0: C-102 designed for its true feed, MP steam in its reboiler (D-014); 0.2.1: the synthesis gas proxy counts the reforming heat; 0.2.0: energy allocation with the off-gas as a co-product (D-009 amendments)
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic site with propylene and synthesis gas supply, not chosen (GLO); one design case"}
