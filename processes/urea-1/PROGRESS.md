@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-01 | process.yaml, lca/, DESIGN.md D-018 | Document Atlas links for CO2 feed and urea dust. | #308 distinguishes these links from core study gaps. |
 | 2026-12-25 | scripts/energy_balance.py, DESIGN.md D-017 | Check utility stream membership, rates and per-kg exchanges against the regenerated LCI. | Refs #120. Distinguish the D-016 enthalpy residual from core carrier accounting. |
 | 2026-12-24 | DESIGN.md D-016, scripts, BFD/PFD, equipment, basis and LCA | Split desorber LP, add condensate work and book HP and residual heat to CW. Pinned core b20bbccdba024e847b2f903ddc02fb7f1d056707 reports closed mass (+1.51 kg/h) and C/H/N/O. Enthalpy residual −1.35 kW. | Refs #120. O-4 still needs cooling locations and minor loads. No gate sign-off. |
 | 2026-12-11 | DESIGN.md (source register ZEC, basis table, D-010 note, D-015), process.yaml (references, validation.notes), design-basis.yaml (MP steam, electric power notes) | electricity boundary stated: 96 kWh/t includes the electric CO2 compressor K-101 (82.3 kWh/t), 13.8 kWh/t without it (7.6 kWh/t without the prilling fan too); Zecca et al. 2025 (Energy & Fuels, CC BY 4.0) added as an open source for the 0.8 t/t MP steam and as the literature figure (20 kWh/t) that leaves the compressor drive out. No values changed | #120: literature comparisons mixed boundaries |
