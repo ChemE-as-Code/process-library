@@ -22,7 +22,7 @@ Assumptions: cis content is not modelled (L-1).
 
 ## D-002 Capacity and operating time (2026-12-13)
 Decision: 60 kt/a of BR bales in 8000 h/a, 7.5 t/h (ASSUMED).
-Reason: a typical single-line neodymium BR plant; not an owner requirement. A design
+Reason: a single-line study basis (commercial comparison in D-016); not an owner requirement. A design
 specification `rate` varies the butadiene feed S1 until S28 delivers 60 kt/a.
 
 ## D-003 Monomer feed and catalyst class (2026-12-13)
@@ -185,6 +185,27 @@ Verified in Aspen Plus (2026-12-24, batch engine of V14, `process/aspen/e201-pha
 | inlet first flashed three-phase at 348.15 K and 120 kPa(a), then three-phase | 396 kW + 7 600 kW | inlet vapour fraction 0.956 |
 
 So Aspen's recorded 6.81 MW is the two-phase result (reproduced to 1 kW), Aspen three-phase from the same inlet gives 8.00 MW against DWSIM's 8.05 MW (-0.7 %), and the condensation from the equilibrium inlet is 7.60 MW (`thermo` 7.68 to 7.71 MW), the 4.4 % of S13 that Aspen's three-phase flash finds condensed at its own state being worth 0.40 MW. The decision stands: 8.05 MW sizes E-201, 6 % above the equilibrium duty. The difference in the cross-check record (Q4 -15.4 %) stays listed as model choice: the plant's Aspen model is drafted by `cheme process aspen-input`, which writes no `NPHASE=3`. Open: the DWSIM worker's missing three-phase check in the vapour region (core#586). No flowsheet, equipment, README or LCA number changes.
+
+## D-016 Commercial evidence and product boundary (2026-12-31)
+
+Retain D-001 and D-002 as a concept for high-cis-1,4 polybutadiene. The polymer plant
+ends at dried bales (S28). Compounding, vulcanisation and tyre manufacture are outside
+the boundary. The 96 to 98 % cis range in D-001 is patent context. Conversion measures
+monomer consumption and cannot establish the fraction of cis linkages.
+
+Sources and site records are in [deployments/polybutadiene.yaml](../../deployments/polybutadiene.yaml).
+ARLANXEO’s 2026 butadiene and butyl rubber brochure (pp. 4, 7) identifies Buna CB 24
+as high-cis neodymium BR at Dormagen, Orange and Triunfo. Orange and Triunfo also make
+Buna CB 728 T, an Nd grade in the solution-polymerised plastics range. This supports
+the main conversion route at those sites only. Transferring that evidence to CB 24
+or inferring a solvent from the catalyst would go beyond the brochure.
+
+The ASSUMED 60 kt/a is smaller than the Jurong Island nameplate of 140,000 tonnes a year
+reported by European Rubber Journal (28 August 2015) at start-up. The report identifies
+Nd-BR but leaves the polymerisation medium unspecified. OPEN are the three ARLANXEO
+site capacities, comparable single-line rates, the CB 24 process medium and confirmation
+of n-hexane, the reactor cascade and the stripping and drying train at any recorded site.
+The commercial evidence supplies no stream or utility measurements to revise the balance.
 
 ## Limitations
 
