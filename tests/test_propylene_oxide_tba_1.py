@@ -285,3 +285,6 @@ def test_published_steam_carries_the_lower_bound_warning():
     assert "lower bound" in notes and "D-012" in notes
     assert "UNRAVEL node P1" in notes and "total steam" in notes
     assert "benchmarks/comparisons/unravel/comparison.md" in notes
+    uncertainty = steam["uncertainty"]
+    assert uncertainty["gsd2"] == 2.0
+    assert "ASSUMED" in uncertainty["source"] and "D-012" in uncertainty["source"]
