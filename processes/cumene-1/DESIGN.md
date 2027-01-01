@@ -403,6 +403,25 @@ With the three organic impurities at their limits (415 wt-ppm) that is about 600
 99.92 wt%. Meeting 99.95 wt% then needs less benzene and DIPB in the product (C-202 and C-203
 specifications, D-008), or less toluene in the benzene. The columns are not changed here (I-03).
 
+### D-021 Blind comparison with the DWSIM/FOSSEE entry 44 (2027-01-01)
+Decision: the comparison that #313 plans was made after the design was complete, on a private copy
+of the file kept outside the repository. Stored results were read; nothing was rerun. **No value
+or topology of this design changes**, and none of the file's values is recorded here.
+Agrees: a benzene excess with benzene recycle, and cumene taken overhead of the last column; the
+propylene feed carries a similar propane share (D-003).
+Deviates:
+- **The route differs.** The file reacts in the gas phase at high temperature and has no
+  transalkylator, so its DIPB leaves as a by-product. This design is the liquid-phase zeolite
+  route with transalkylation (D-001).
+- The file uses about 4 % more benzene and 3 % more propylene per t of cumene. Its propane purge is
+  a flash gas that carries benzene and propylene to fuel, and its DIPB is lost. This design
+  largely avoids both losses (D-005, D-006), and its consumption agrees with the licensor's figure (D-012).
+- The file's benzene excess is about half of this design's.
+Consequence: as the routes differ, the file is not a check of D-004, D-005 or I-05. The entry's
+reference `Cumene_iecr49p719` is Luyben (2010), Design and Control of the Cumene Process, Ind. Eng.
+Chem. Res. 49, 719-734, doi:10.1021/ie9011535. It has no open copy listed in OpenAlex and was not
+read.
+
 ## Open inputs
 
 | id | what | why it matters | status |

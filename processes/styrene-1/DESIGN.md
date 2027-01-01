@@ -41,7 +41,7 @@ aqueous solubilities from PubChem's HSDB records. The DWSIM/FOSSEE collection en
 stated reference (Luyben, Ind. Eng. Chem. Res., styrene process) were leads only: no DWSIM file
 was downloaded or opened, and the paper was not read in this run, so nothing of either is used
 (issue #313 rule: if a value cannot be traced to a source other than the DWSIM file, it does not
-go in). The private blind comparison with the DWSIM entry that #313 plans is open (I-08).
+go in). The private blind comparison with the DWSIM entry that #313 plans followed later (D-019).
 
 ## Decisions
 
@@ -355,6 +355,25 @@ ADR 0118 and 0119: the design models every column stage by stage. `cheme process
 
 **Aspen RADFRAC designs** (the whole plant loop; the recycle of the EB column is a neutral loop, so each column's distillate flow is the DWSIM solution's, not its bottoms flow). C-302: the seed meets both keys in Aspen: **81 stages, feed stage 26, reflux 11.55, distillate 217.46 kmol/h**; EB in the bottoms 2.5e-05 (limit 0.0015), styrene in the distillate 0.0168 (0.02); condenser 29 807 kW, reboiler 28 528 kW (shortcut 29 774 / 28 529, +0.1 % / 0.0 %). C-301: DWSIM's 24 stages do not hold in Aspen (toluene 0.0035, EB 0.044: Aspen's volatilities are lower: **property data**); **30 stages, feed stage 22, reflux 29.86**, distillate 14.11 kmol/h: toluene 0.0026, EB 0.0142; condenser 4 180 kW, reboiler 6 874 kW (DWSIM 4 183 / 6 901, -0.1 % / -0.4 %). Reflux 40 would give EB 1e-05 at 8 265 kW; the extra stages cost nothing in energy, so 30 stages at 29.86 are kept. C-304: DWSIM's design: distillate 3.68 kmol/h; benzene 0.0045, toluene 5.9e-04; condenser 177 kW, reboiler 183 kW (DWSIM 177 / 182, +0.4 % / +0.5 %); Aspen warns that the feed pressure is lower than the stage pressure (a small mismatch of the feed at 45 kPa(a)). The C-302 difference to the DWSIM shortcut is **model choice**. Sizing takes the more demanding value: C-301 and C-304 from DWSIM's duties, C-302 from Aspen's 29 807 / 28 528 kW. The rigorous design of C-302 needs an AspenTech licence to rerun; the DWSIM model alone reproduces its shortcut.
 
+### D-019 Blind comparison with the DWSIM/FOSSEE entry 231 (2027-01-01)
+Decision: the comparison that #313 plans was made after the design was complete, on a private copy
+of the file kept outside the repository. Stored results were read; nothing was rerun. **No value
+or topology of this design changes**, and none of the file's values is recorded here.
+Agrees: two adiabatic-type beds in series with reheat, overall EB conversion of the same order
+(the file's is a few points higher), toluene and benzene as the by-products.
+Deviates:
+- The file runs hotter and above atmospheric pressure, with about twice the steam per kg of EB.
+  This design runs its beds under vacuum (D-004).
+- The file uses rate laws; this design assumes selectivities (D-005). Its styrene selectivity is
+  about ten points lower. Its benzene make is several times the top of the BREF's range, which
+  this design's benzene stays inside, so the file gives no reason to change D-005.
+- The file's EB recycle is not closed: the recycle is a fixed feed that differs from what its
+  second column returns, and that column's EB still holds much styrene. One stored column stream
+  has a negative pressure. Its overall yield is therefore not a plant yield.
+Consequence: the file neither supports nor refutes the yields of D-005. I-02 stays open. The
+paper behind the entry (Luyben 2011, doi:10.1021/ie100023s) has no open copy listed in OpenAlex
+and was not read.
+
 ## Open inputs
 
 | id | what | why it matters |
@@ -366,7 +385,7 @@ ADR 0118 and 0119: the design models every column stage by stage. `cheme process
 | I-05 | a property method qualified for water-aromatics LLE and the EB/styrene VLE | C-302 duty differs by 29 % between the two models; LLE is specified (D-012) |
 | I-06 | two-stage off-gas compression, vacuum systems, fans: sized | electricity (D-010) |
 | I-07 | fugitive, vacuum-vent and storage emissions | need P&ID counts (D-013) |
-| I-08 | the private blind comparison against the DWSIM/FOSSEE entry 231 that #313 plans | lead check, recorded in our own words only |
+| I-08 | closed 2027-01-01: the private blind comparison against the DWSIM/FOSSEE entry 231 (D-019) | lead check, recorded in our own words only |
 | I-09 | materials of the hot section (E-101, E-102, H-101, R-101/102) | equipment list (D-011) |
 
 ## Source register
@@ -376,7 +395,7 @@ ADR 0118 and 0119: the design models every column stage by stage. `cheme process
 | SRC-1 | EU JRC (2017) LVOC BREF, EUR 28882 EN, doi:10.2760/77304, chapter 5 (pp. 238-287), read 2026-11-03 | conditions (D-004), conversion and selectivity (D-005), separations and inhibitor (D-008, D-011), SSH and its emissions (D-009, D-013), catalyst, cross-check ranges (D-014); facts in our own form |
 | SRC-2 | PubChem compound records (HSDB): water solubility of benzene (CID 241), toluene (1140), ethylbenzene (7500), styrene (7501), retrieved 2026-11-03 | decanter split (D-008) |
 | SRC-3 | `chemicals`/thermo (bundled with cheme): formation data, heat capacities, critical constants, vapour pressures, heats of vaporisation | materials.yaml, the script (D-006) |
-| lead | DWSIM/FOSSEE completed flowsheet 231 (styrene), CC BY-SA; its reference Luyben (Ind. Eng. Chem. Res.) | not opened, not used (D-001) |
+| lead | DWSIM/FOSSEE completed flowsheet 231 (styrene), CC BY-SA; its reference Luyben (Ind. Eng. Chem. Res.) | not used for the design (D-001); file opened on 2027-01-01 for the blind comparison only (D-019); paper not read |
 
 ## Method and dependency table
 

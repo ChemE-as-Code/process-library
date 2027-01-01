@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-01 | DESIGN.md D-021 | private blind comparison with the DWSIM/FOSSEE entry 44, deviations in our own words; no design value changed | the comparison step of #313 |
 | 2026-12-31 | DESIGN.md D-019, D-020, I-01 to I-03, I-10; lca/mappings.yaml, lca/lca.yaml, lca/ outputs (generated); process/design-basis.yaml, process.yaml, README.md | feeds linked in the Atlas LCI: benzene to btx-1, propylene to propylene-pdh-1; outlet limits for the impurities the model leaves out, ASSUMED from an open licensor data sheet; flowsheet and inventory amounts unchanged | feed sources and outlet specification asked for in #788 |
 | 2026-12-22 | lca/ (generated) | lca/dataset.yaml was stale after the rigorous-column and Aspen commits of 19 to 21 Dec (an input changed since it was written); rewritten with `cheme assess lca --write` on the pinned core | main's failing validate job |
 | 2026-11-11 | process/BFD.xml, process/PFD.xml (generated), lca/lca.yaml, lca/mappings.yaml, lca/ outputs (generated), README.md; acetone-1 lca/dataset.yaml and lca/manifest.json (generated) | origin/main merged (core v1.11.0, c21e6c7): BFD/PFD rebuilt with generator 7; supplier candidates main added since (btx-1 for benzene, propylene-pdh-1 for propylene) named in the gap notes and mappings, keys unchanged; LCA rewritten (input hashes and notes only, results unchanged); acetone-1's dataset rewritten for its process.yaml hash | bring PR #325 up to date with main |
