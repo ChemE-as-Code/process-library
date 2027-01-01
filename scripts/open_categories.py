@@ -321,7 +321,7 @@ def apply(act: dict, factors: dict, plan: Plan | None = None) -> dict:
             if emissions:
                 out["emissions"] = emissions
             if plan.resources:
-                out["resources"] = plan.resources
+                out["resources"] = [*(act.get("resources") or []), *plan.resources]
             value = quality
         out[key] = value
     return out

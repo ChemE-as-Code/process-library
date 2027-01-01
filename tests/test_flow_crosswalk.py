@@ -132,7 +132,7 @@ def _biosphere3() -> dict[str, tuple[str, tuple[str, ...], str]]:
 
 def test_the_biosphere3_side_is_the_flow_bw2io_ships() -> None:
     known = _biosphere3()
-    units = {"kg": "kilogram", "m3": "cubic meter", "MJ": "megajoule", "Sm3": "standard cubic meter"}
+    units = {"kg": "kilogram", "m3": "cubic meter", "MJ": "megajoule", "Sm3": "standard cubic meter", "m2*year": "square meter-year"}
     for uuid, entry in _crosswalk()["flows"].items():
         name, categories, unit = known[uuid]
         bio = entry["biosphere3"]
