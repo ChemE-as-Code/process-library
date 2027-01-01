@@ -230,7 +230,7 @@ CH4, Hg, PM10 and other dust (Table 3.4); cast house, charging and slag granulat
 NOx, CO, H2S (Tables 6.4 to 6.6); hot stoves NOx, SO2, dust (Table 6.9 concentrations on the dry
 flue gas); BOF plant dust, NOx, CO, SO2, HF (Tables 7.3, 7.4).
 
-Links (lca/mappings.yaml): oxygen and nitrogen to asu-1 (GOX, GAN), quicklime to lime-1, coke and
+Original links (lca/mappings.yaml, superseded below): oxygen and nitrogen to asu-1 (GOX, GAN), quicklime to lime-1, coke and
 breeze to the shared coke entry by mass (through its coke-kg proxy at 29.11 MJ/kg; the model's
 dry coke of 88 % C holds about 1 % less), limestone and natural gas to their shared entries.
 Gaps: ore, lump ore, pellets, injection coal, ferroalloys and argon (no shared or Atlas entry);
@@ -244,7 +244,7 @@ desulphurisation reagents and slag, refractories, water, compressed air and stea
 2026-12-23 (issue #970): `feed:COKE` now links the library's own producer coke-oven-1 (by-product
 ovens, concept, unreviewed), kg for kg: dry coke of 88 % C here, 88.4 % C there. The breeze stays on
 the shared coke entry. In the open-background build this raises the steel's GWP100 by 0.4 % (1.702 to
-1.709 kg CO2e/kg). README.md and lca/lca.yaml still name the shared entry for the coke: that was the earlier link.
+1.709 kg CO2e/kg). The standalone lca/lca.yaml describes the original link.
 
 ## D-013 Allocation (2026-12-03)
 
@@ -281,6 +281,54 @@ the works' power from its own gases, and takes an EU reducing agent rate (480 kg
 world average whose regions run at different rates (SRC-1 Figure 6.4); it is not a validation. The IPCC Tier 1 factor for BF and BOF without
 coke ovens and sinter, 1.46 t/t (world data of 2003, SRC-3), compares with the model's 1291 kg/t
 for the same parts (total less the sinter strand's 163 kg).
+
+### Open build reconciliation (#1843, 2027-01-01)
+
+Use the default DE site of `scripts/build_lci.py --background open`, AR6 GWP100 rows of
+`*-lcia-results.csv`, and the input amounts in `lca/dataset.yaml` divided by 500001 kg/h
+of cast steel. The standalone foreground gap list predates the shared links. Check the
+exported exchanges, including the chemical keys from process.yaml, before adding burdens.
+
+* **Coal supply correction.** The current baseline after #970 is 1.7083 kg CO2e/kg.
+  Only breeze uses the shared coke proxy. The BF takes 0.26273 kg dry coke/kg from
+  coke-oven-1. Its industrial coal proxy understated supply by 0.07959 kg CO2e/kg coal
+  (DESNZ 2026 coking grade less industrial, lci/open/steel-feeds.yaml). Multiply by
+  1.3337 kg charged/kg coke, the oven's 0.8416 energy share for coke, the BF coke rate
+  and 0.9195 for steel. This adds 0.0216, bringing steel to **1.7299** and the gap
+  against SRC-2 to **0.6001** (26 %). The 72 % link in lci/open/steel-routes.yaml
+  passes through 0.0155 to **crude-steel-world**, from 1.3898 to 1.4054. The two
+  arc furnace shares and the route mix are unchanged.
+* **Coking yield and energy.** The 1.3337 charged includes 8 % moisture (1.227 dry).
+  The oven burns 3.679 MJ of its own gas per kg coke and counts its stack, steam and
+  electricity. Exported gas takes 10.38 % of burdens and its remaining carbon leaves
+  for the gas user (coke-oven-1 D-007, D-009, D-011). Counting the whole coal charge
+  as oxidised here would duplicate coke carbon and include gas and tar sold elsewhere.
+  Coke supply rises from 0.627 to 0.716 per kg, contributing 0.188 per kg steel before
+  D-013. The separate 0.04031 kg breeze adds 0.024 (29.11 MJ/kg times 0.02062 per MJ,
+  lci/mappings.yaml and lci/open/coke.yaml, including coal supply and oven heat).
+* **Ore preparation.** Before allocation the on-site strand contributes 0.163 of the
+  1.454 direct CO2 above. Its fines and the BF lump together add 1.028 × 0.0196 = 0.020
+  upstream. Bought pellets add 0.293 × 0.0598 = 0.0175, including ore, 0.424 MJ heat
+  and 0.02125 kWh per kg pellet (steel-feeds.yaml). Neither a second sinter purchase
+  nor the illustrative IPCC factors above belong in this total. PCI supply adds
+  0.1441 × 0.41815 = 0.0603. The remaining roughly 0.117 includes lime, limestone,
+  gases, alloying and scrap preparation.
+* **Power.** D-013 leaves 91.95 % with steel. Assigning all burdens to steel without
+  credit for the 0.162 kWh/kg export gives 1.7299 / 0.9195 = 1.8814, up 0.1515.
+  Substitution would subtract 0.162 times the displaced kg CO2e/kWh from that total.
+  The BF and BOF gas combustion already appears in the stacks.
+* **Reductant sensitivity (ASSUMED).** The design uses 310 coke + 170 PCI per t HM
+  (SRC-1 Table 6.25). Combining Table 6.1's 359 coke with that same high injection
+  would mix cases. At 0.848 t HM/t steel, hold PCI, yield and power fixed and oxidise
+  each additional kg of 88 % C coke fully. Including coke supply, the unallocated
+  increment is 0.848 × (0.88 × 44/12 + 0.716) / 1000 per kg/t HM. Moving from 480
+  to the EU-15 mean 486 adds 0.020, or to the EU high 514 adds 0.114 (SRC-1 §6.2.2.4).
+  Even the latter plus assigning all power burdens to steel leaves 2.33 − 1.8814 −
+  0.114 = **0.335 OPEN**. These are sensitivities. No matched global reductant rate,
+  scrap charge or itemised scope bridge is available here to apportion the residual.
+  SRC-2 measures CO2 with selected upstream sources, whereas this screening inventory
+  includes other greenhouse gases and retains D-012 exclusions.
+
 
 ## D-015 Tier 1 against Tier 2, and the Tier 1 dataset (2026-12-03)
 
