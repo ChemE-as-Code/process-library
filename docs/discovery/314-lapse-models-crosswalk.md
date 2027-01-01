@@ -36,8 +36,9 @@ A linked simulation supplies no evidence of convergence or qualification.
 
 ## Record crosswalk
 
-Of **32 process records**, 6 are **covered** at product or operation level, 16 are **covered, other route**,
-1 is **planned** and 9 were **screened out**. There are **0 new candidates** for a roadmap entry.
+Of **32 process records**, 6 are **covered** at product or operation level, 17 are **covered, other route**,
+1 is **planned**, 1 is a **new candidate** and 7 were **screened out**. The candidate supports
+the gas-to-liquids lead already deferred under [#650](https://github.com/ChemE-as-Code/process-library/issues/650).
 The remaining **10 excluded** records fall outside the process set. Counts are by record, so the
 three ethanol exercises count separately.
 
@@ -58,7 +59,7 @@ publication. Full text remains **OPEN** for all leads, as does any unlisted publ
 | [2026.0604](https://psecommunity.org/LAPSE:2026.0604) | CC BY-NC-ND 4.0 (2027-01-01) | Methanol | Cement exhaust as carbon source | planned | `methanol` | `methanol-1` | Check hydrogen origin against the e-methanol variant (2026.0603) |
 | [2026.0037](https://psecommunity.org/LAPSE:2026.0037) | None specified (2027-01-01) | CO₂ | MEA air capture with biomass gasification and hydrogen production | covered, other route | `direct-air-capture` | `direct-air-capture-1` | [2026.0318](https://psecommunity.org/LAPSE:2026.0318) uses MEA. The library uses aqueous KOH with a calcium loop |
 | [2026.0034](https://psecommunity.org/LAPSE:2026.0034) | None specified (2027-01-01) | Process optimisation | Superstructure formulation | excluded | none | none | Method without a standalone product (2026.0472) |
-| [2026.0025](https://psecommunity.org/LAPSE:2026.0025) | None specified (2027-01-01) | Platform chemicals | Hydrothermal conversion of polystyrene | screened out | none | none | Recovery operation only, product slate needs checking (2026.0321) |
+| [2026.0025](https://psecommunity.org/LAPSE:2026.0025) | None specified (2027-01-01) | Styrene, toluene and methanol | Hydrothermal conversion of polystyrene | covered, other route | `styrene` | `styrene-1` | [2026.0321](https://psecommunity.org/LAPSE:2026.0321) describes the full process, including three distillation columns, ethylbenzene dehydrogenation, reforming and a methanol loop. Compare the dehydrogenation step with the library route. |
 | [2026.0022](https://psecommunity.org/LAPSE:2026.0022) | None specified (2027-01-01) | Heat | Methylcyclohexane and toluene cycle | screened out | none | none | Utility operation (2026.0312) |
 | [2026.0017](https://psecommunity.org/LAPSE:2026.0017) | None specified (2027-01-01) | Power planning | Stochastic optimisation | excluded | none | none | Planning method (ESCAPE36 abstract 130) |
 | [2025.0726](https://psecommunity.org/LAPSE:2025.0726) | None specified (2027-01-01) | Heat | Absorption heat upgrading | screened out | none | none | Compare staging only ([10.1016/j.cherd.2026.06.044](https://doi.org/10.1016/j.cherd.2026.06.044)) |
@@ -75,7 +76,7 @@ publication. Full text remains **OPEN** for all leads, as does any unlisted publ
 | [2025.0018](https://psecommunity.org/LAPSE:2025.0018) | CC BY-NC 4.0 (2027-01-01) | Ethanol | Batch rectification | covered | `bioethanol` | `bioethanol-1` | Teaching example, different operating mode (2025.0510) |
 | [2025.0017](https://psecommunity.org/LAPSE:2025.0017) | CC BY-NC 4.0 (2027-01-01) | Ethanol | Distillation of fermentation broth | covered | `bioethanol` | `bioethanol-1` | Recovery section only (2025.0510) |
 | [2025.0016](https://psecommunity.org/LAPSE:2025.0016) | CC BY-NC 4.0 (2027-01-01) | Ethanol | Glucose fermentation | covered | `bioethanol` | `bioethanol-1` | Starts downstream of milling (2025.0510) |
-| [2024.1677](https://psecommunity.org/LAPSE:2024.1677) | None specified (2027-01-01) | Ethylene | Waste plastic gasification and oxidative coupling | covered, other route | `ethylene` | `ethylene-1` | Abstract names *Chemical recycling of plastic waste via production of ethylene from gasification syngas* |
+| [2024.1677](https://psecommunity.org/LAPSE:2024.1677) | None specified (2027-01-01) | Ethylene | Waste plastic syngas to ethylene via oxidative coupling | covered, other route | `ethylene` | `ethylene-1` | The model starts at syngas and omits gasification. The abstract names *Chemical recycling of plastic waste via production of ethylene from gasification syngas* |
 | [2023.36832](https://psecommunity.org/LAPSE:2023.36832) | None specified (2027-01-01) | CO₂ | Heat pump coupled to capture | covered, other route | `carbon-capture` | `carbon-capture-1` | Heat supply operation (2024.1566) |
 | [2023.0004](https://psecommunity.org/LAPSE:2023.0004) | CC BY-NC-ND 4.0 (2027-01-01) | Steam and CO₂ | Boiler and amine examples | covered | `steam-generation` | `utility-steam-ng-boiler` | *Exergy Tables* (Deng et al., 2023). DGA differs from MEA in carbon-capture-1 |
 | [2023.0002](https://psecommunity.org/LAPSE:2023.0002) | None specified (2027-01-01) | Excluded | Life cycle model | excluded | none | none | Metadata only (2023.0003) |
@@ -92,7 +93,7 @@ publication. Full text remains **OPEN** for all leads, as does any unlisted publ
 | [2019.0423](https://psecommunity.org/LAPSE:2019.0423) | None specified (2027-01-01) | Separated fractions | Semicontinuous distillation | screened out | none | none | Cycle design only (2018.0738) |
 | [2018.0444](https://psecommunity.org/LAPSE:2018.0444) | None specified (2027-01-01) | Fuel cell | Internal flow modelling | excluded | none | none | Component scale. Publication OPEN |
 | [2018.0394](https://psecommunity.org/LAPSE:2018.0394) | CC BY 4.0 (2027-01-01) | Methanol and fuels | Biomass, gas and nuclear integration | covered, other route | `methanol` | `methanol-1` | Check overlap with 2018.0126 (2018.0393) |
-| [2018.0148](https://psecommunity.org/LAPSE:2018.0148) | CC BY 4.0 (2027-01-01) | Liquid fuels | Petcoke and gas conversion | screened out | none | none | Outside the hydrogen and CO₂ scope of e-fuels (2018.0439) |
+| [2018.0148](https://psecommunity.org/LAPSE:2018.0148) | CC BY 4.0 (2027-01-01) | Liquid fuels | Petcoke and gas conversion | new candidate | none | none | Compare the gas conversion section of [2018.0439](https://psecommunity.org/LAPSE:2018.0439) with the [gas-to-liquids lead](174-wikipedia-coverage-crosswalk.md#new-leads). [#650](https://github.com/ChemE-as-Code/process-library/issues/650) defers the choice between an `e-fuels` variant and a separate entry. |
 | [2018.0126](https://psecommunity.org/LAPSE:2018.0126) | CC BY-NC-ND 4.0 (2027-01-01) | Methanol and fuels | Integrated polygeneration | covered, other route | `methanol` | `methanol-1` | Check allocation across products (2018.0127, 2018.0133, 2019.0609) |
 
 ## Other publication licences
