@@ -10,6 +10,10 @@ A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineer
 YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
+BASF’s former Ludwigshafen complex documents the one-site DNT to TDA to TDI chain.
+Its phosgenation phase remains OPEN. Both recorded Covestro [plants](../../deployments/toluene-diisocyanate.yaml)
+use gas-phase phosgenation. The liquid-phase design follows the BREF (DESIGN.md D-015).
+
 A continuous plant for toluene diisocyanate (TDI, the 80:20 mixture of the 2,4- and 2,6-isomers)
 by the route the EU LVOC BREF (2017, Chapter 10) describes, for issue
 [#1161](https://github.com/ChemE-as-Code/process-library/issues/1161). Toluene (btx-1) is
