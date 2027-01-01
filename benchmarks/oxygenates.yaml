@@ -949,21 +949,6 @@ kpis:
     title: Methanol consumed per kg of MTBE
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of MTBE found (searched 2026-11-19: Murat et al. 2003 and Svandova et al. 2007 read, which model the column with its methanol feed but not the recovery; US 4 918 243 A and US 5 336 841 A read, which recover the excess methanol and give no consumption). The stoichiometric floor is 0.3635 kg/kg (32.042 / 88.148), a limit, not a range of real plants."
-  mtbe-tba-specific-methanol:
-    title: Methanol per kg of MTBE, from the isobutene of tert-butanol dehydration
-    unit: kg/kg
-    references:
-      - id: tan-2024-rotterdam-m6-methanol
-        range: [0.381, 0.381]
-        basis: unallocated
-        note: "Node M6 (MTBE and isobutene from tert-butanol) of the Rotterdam cluster model: 152.3 kt/a of methanol for 400.0 kt/a of the MTBE product stream, 0.381 kg/kg (our division). The isobutene product takes no methanol, so the figure needs no split. A single modelled value, recorded as a zero-width range. The stoichiometric floor is 0.3635 kg per kg of contained MTBE (32.042 / 88.148)."
-        conditions: {technology: "MTBE and isobutene from tert-butanol, Aspen Plus model of the authors", region: NL, year: 2024}
-        source:
-          citation: "Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
-          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
-          locator: "node M6: methanol feed and MTBE product stream, as restated in docs/discovery/1909-mtbe-from-tert-butanol.md"
-          kind: peer-reviewed
-          accessed: "2027-01-01"
   mtbe-tba-specific-steam:
     title: Steam heat per t of MTBE, etherification of isobutene and product distillation
     unit: GJ/t
@@ -1931,11 +1916,7 @@ datasets:
     dataset: mtbe-from-the-isobutene-of-tert-butanol-dehydration-and-methanol-150-kt-a
     conditions: {technology: "etherification of 99.997 wt% isobutene with methanol over acidic resin in two cooled beds (343 and 318 K), one column at 700 kPa(a) that recycles the unreacted isobutene and methanol; 150 kt/a", basis: "concept balance solved by core; conversions ASSUMED below the calculated equilibrium, column split checked by a 30-stage calculation (DESIGN.md D-004, D-005)", region: generic, year: 2027}
     kpis:
-      mtbe-tba-specific-methanol:
-        expression: feed:MEOF / product:MTBEP
-        per: product:MTBEP
-        reference: tan-2024-rotterdam-m6-methanol
-        out_of_range_reason: "0.363 kg/kg, 5 % below the single modelled value: the node loses about 5 % of its methanol, here only a 0.5 % purge of the recycle leaves. Per kg of contained MTBE it is 0.3643, just above the stoichiometric floor of 0.3635 (DESIGN.md D-009)."
+      mtbe-specific-methanol: {expression: feed:MEOF / product:MTBEP, per: product:MTBEP}
       mtbe-tba-specific-steam:
         expression: feed:LPS / product:MTBEP
         per: product:MTBEP

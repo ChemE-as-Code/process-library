@@ -1,8 +1,8 @@
 """mtbe-tba-1 (#1887, the MTBE half of #1909): the folder's stated numbers against its flowsheet.
 
 Fast and without core: the propagated streams are read as YAML, and what the documents state is
-checked against them. Also here: every process that cites the Rotterdam dataset has a NOTICE.md
-with its CC BY 4.0 attribution, an acceptance item of the tracker #1887.
+checked against them. (The library-wide notice rule for the Rotterdam dataset is in
+tests/test_notices.py.)
 """
 
 from __future__ import annotations
@@ -168,21 +168,6 @@ def test_the_open_end_of_the_chain_is_stated_as_long_as_it_is_open():
     upstream = (KIT / "processes/isobutene-tba-1/lca/mappings.yaml").read_text(encoding="utf-8")
     assert "processes/tert-butanol-1/" in upstream, "link moved: update D-008, I-01, README.md and process.yaml"
     assert "Do not quote the linked footprint for the PO/TBA chain yet" in _text("README.md")
-
-
-def test_every_process_citing_the_rotterdam_dataset_attributes_it():
-    """#1887: processes citing the dataset carry a NOTICE.md with the CC BY 4.0 attribution."""
-    citing = set()
-    for path in KIT.glob("processes/*/**/*"):
-        if path.suffix in {".md", ".yaml"} and path.name != "NOTICE.md" and "build" not in path.parts:
-            if ROTTERDAM in path.read_text(encoding="utf-8"):
-                citing.add(path.relative_to(KIT / "processes").parts[0])
-    assert {NAME, "isobutene-tba-1", "toluene-disproportionation-1"} <= citing
-    for name in sorted(citing):
-        notice = KIT / "processes" / name / "NOTICE.md"
-        assert notice.is_file(), name
-        text = notice.read_text(encoding="utf-8")
-        assert ROTTERDAM in text and "CC BY 4.0" in text, name
 
 
 def test_manifest_coverage_and_forms_name_the_process():

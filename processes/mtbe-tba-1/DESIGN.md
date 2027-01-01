@@ -129,7 +129,8 @@ pressure have no such check (I-02).
 
 The flowsheet's split (6 ppm(wt) methanol) is on the safe side of the calculation at reflux 2.
 
-Pressure: 700 kPa(a) is the lower end of SRC-1's range. The bottoms then boil at 404 K, 17 K below
+Pressure: 700 kPa(a) is the lower end of the range SRC-1's description gives (7 to 25 atm); its
+claims take 12 to 25 atm and prefer 12 to 20, so this is below the claimed range. The bottoms then boil at 404 K, 17 K below
 LP steam. A higher pressure would shrink the recycle but need MP steam.
 
 Assumptions: constant molar overflow (the molar heats of vaporization of isobutene, MTBE and
@@ -185,13 +186,17 @@ model) makes MTBE and isobutene from tert-butanol in one node. It is compared wi
 |---|---|---|---|
 | methanol, t | 0.363 | 0.363 | 0.381 (calculated: 152.3 over 400.0 kt/a) |
 | tert-butanol, t | – | 0.845 | 0.89 (calculated: 489.9 kt/a, times the 72 % of the product isobutene that leaves as MTBE, over 400.0) |
-| steam, GJ | 0.465 | 5.14 | 2.75 net, all of it charged to the MTBE |
+| steam, GJ | 0.465 | 5.14 | 1.90 net, all of it charged to the MTBE (calculated: 1070.6 TJ/a of LP, MP and HP steam in less 312.5 TJ/a of LLP steam exported, over 400.0 kt/a) |
 | electricity, kWh | 0.9 | 5.3 | 29, isobutene included |
 | MTBE purity, wt% | 99.66 | – | 99.6 |
 
-- **Steam, 1.9 times the node: the dehydration.** It is 91 % of the chain's steam and has no heat
-  integration (`isobutene-tba-1` DESIGN.md D-012); the node is integrated and exports low-pressure
-  steam. The etherification itself is small.
+- **Steam, about 2.7 times the node: the dehydration.** It is 91 % of the chain's steam and has no
+  heat integration (`isobutene-tba-1` DESIGN.md D-012); the node is integrated and exports
+  low-pressure steam. The etherification itself is small. (Corrected in review, 2027-01-01: the
+  node's steam was first restated from the brief as 2.75 GJ/t, which does not follow from the
+  node's steam balance; the figure above is calculated from the UNRAVEL workbook of the same node,
+  `benchmarks/comparisons/unravel/reference.json`, Fossil_M6_MTBE_400kt, Zenodo
+  10.5281/zenodo.14825922.)
 - **Steam, against conventional MTBE units.** The brief converts the refining BREF's 1 to 2 t of
   steam per tonne to 2.9 to 5.7 GJ/t, 6 to 12 times this entry. Those units work on C4 streams, so
   they also distil the inert C4 and recover methanol from wash water. This plant does neither. Its
@@ -201,11 +206,17 @@ model) makes MTBE and isobutene from tert-butanol in one node. It is compared wi
   leaves.
 - **Electricity, a fifth of the node.** Only process pumps are counted (I-05).
 
+The comparison is also run, per ADR 0080, as the pair `m6-mtbe-tba` of
+`benchmarks/comparisons/unravel/` (independence `shared-basis`: the brief this entry follows had
+read the node's values).
+
 ## D-010 Library registration (2027-01-01)
 
 Coverage entry `methyl-tert-butyl-ether`, variant `tert-butanol-isobutene`. Two KPIs in
-`benchmarks/oxygenates.yaml`: methanol against node M6, and steam against the refining BREF's range
-as the discovery brief restates it. No market of MTBE: no library process needs to choose between
+`benchmarks/oxygenates.yaml`: methanol per kg of MTBE (`mtbe-specific-methanol`, shared with
+`mtbe-1`; no open plant figure, the stoichiometric floor is 0.3635 kg/kg), and steam against the
+refining BREF's range as the discovery brief restates it. A single model value is not a registry
+reference (ADR 0080), so node M6 is compared in `benchmarks/comparisons/unravel/` instead. No market of MTBE: no library process needs to choose between
 this plant and `mtbe-1` (`isobutene-1` links `mtbe-1` directly, and feeding it from here would be a
 circle), and no open statistic of production by route was read.
 

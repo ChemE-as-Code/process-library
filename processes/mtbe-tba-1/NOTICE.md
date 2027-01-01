@@ -13,7 +13,9 @@ figure or file of it is copied into this folder.
   <https://creativecommons.org/licenses/by/4.0/>.
 - **What is used:** single values of node M6 (MTBE and isobutene from tert-butanol): its
   tert-butanol, methanol and MTBE flows, its MTBE purity, its net steam and its electricity. They
-  are quoted in `DESIGN.md` D-009, and one in `process.yaml`, as a comparison only. None enters
-  the balance, the flowsheet or the LCI.
+  are quoted in `DESIGN.md` D-009 as a comparison only. None enters the balance, the flowsheet or
+  the LCI.
 - **Changes:** the values are rounded and recalculated per tonne of MTBE, as restated in the
-  library's `docs/discovery/1909-mtbe-from-tert-butanol.md`, from which they are taken here.
+  library's `docs/discovery/1909-mtbe-from-tert-butanol.md`, from which they are taken here; the
+  net steam is calculated from the UNRAVEL workbook of the same node (attributed in
+  `benchmarks/comparisons/unravel/NOTICE.md`).

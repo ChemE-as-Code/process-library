@@ -26,8 +26,9 @@ What the numbers say, and how far to trust them:
 - The conversions (88 % and 54 %, 94.5 % together) are ASSUMED, a little below the calculated
   equilibrium. The column split is ASSUMED and agrees with a 30-stage calculation at reflux ratio 2.
   Both checks are in `scripts/limits_check.py`.
-- Together with the dehydration the chain takes 5.1 GJ of steam per t of MTBE, 1.9 times the
-  Rotterdam model. Nearly all of it is the dehydration, which has no heat integration.
+- Together with the dehydration the chain takes 5.1 GJ of steam per t of MTBE, about 2.7 times
+  the Rotterdam model's net steam. Nearly all of it is the dehydration, which has no heat
+  integration.
 - **Do not quote the linked footprint for the PO/TBA chain yet.** `isobutene-tba-1` still takes its
   tert-butanol from isobutene hydration, not from a PO/TBA plant (DESIGN.md D-008).
 
