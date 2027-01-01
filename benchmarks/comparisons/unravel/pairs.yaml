@@ -1,0 +1,283 @@
+# UNRAVEL datasheets set beside library datasets (ADR 0080). Committed with bands.yaml before
+# the first stored result.
+#
+# Each pair names one workbook of source.yaml and one LCI dataset of the library, and says
+#   independence: blind        the library design cites neither UNRAVEL nor the Rotterdam model
+#                 shared-basis it takes capacity, feed or conditions from the Rotterdam node,
+#                              none of the compared results
+#                 derived      it takes some compared results from the node (then reported, not
+#                              evidence)
+#   route:        same | differs (with the reason in `note`)
+#
+# A KPI is a pair of expressions in the registry's language (scripts/benchmarks.py):
+#   library:  over the dataset's exchanges (feed:, product:, emission:), per 1 h of operation
+#   external: over reference.json of the workbook: raw:, product:, waste: <stream> in kg/a;
+#             utility:<name> the net (input - output) duty in MJ/a; indicator:direct-co2 in kg/a.
+#             A stream or utility name is the workbook's, with every run of characters other
+#             than letters, digits, '_', '.', '-' replaced by '_'.
+# Both sides are converted to the KPI's unit by core. The bases (1 h, 1 a) cancel in a ratio.
+# External values are whole-stream totals, not the named component: a feed or product stream of
+# the datasheet may carry a few per cent of other components (P1's C4 feed is about 95 wt% one
+# butane, its TBA product about 97 wt% TBA with water), so a ratio of streams can differ from a
+# ratio of components by that much. The titles of such KPIs say "stream".
+# `derived: true` on a KPI marks it as taken from the node.
+#
+# Conventions: steam is counted as the heat it delivers (the library's kWh of steam, the
+# datasheets' TJ/a at the latent or stated heat of each level), net of steam raised; cooling is
+# the heat rejected to cooling water; electricity excludes refrigeration the datasheets list as
+# a utility of its own (Refrigerant-*), which the library's datasets carry as electric drives.
+schema: cheme-as-code/comparison-pairs/v1
+dataset: unravel
+pairs:
+  - id: p31-propylene-glycol
+    record: 14906587
+    workbook: Fossil_P31_PG_80kt.xlsx
+    process: propylene-glycol-1
+    dataset: propylene-glycol-by-non-catalytic-hydration-of-propylene-oxide-80-kt-a-mpg
+    independence: blind
+    route: same
+    note: Non-catalytic hydration of propylene oxide with excess water on both sides, 80 kt/a MPG on both.
+    kpis:
+      po-per-mpg: {title: Propylene oxide per kg of MPG, unit: kg/kg, library: feed:POF / product:MPGP, external: raw:FS-PO / product:PS-PG}
+      dpg-per-mpg: {title: Dipropylene glycol per kg of MPG, unit: kg/kg, library: product:DPGP / product:MPGP, external: product:PS-DPG / product:PS-PG}
+      water-per-mpg: {title: Fresh water per kg of MPG, unit: kg/kg, library: feed:DMW / product:MPGP, external: raw:FS-H2O / product:PS-PG}
+      net-steam: {title: Net steam heat per t of MPG, unit: GJ/t, library: feed:MPS / product:MPGP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PG}
+      electricity: {title: Electricity per t of MPG, unit: kWh/t, library: feed:POWER / product:MPGP, external: utility:Electricity / product:PS-PG}
+      cooling: {title: Heat to cooling water per t of MPG, unit: GJ/t, library: product:CW / product:MPGP, external: utility:Cooling_water / product:PS-PG}
+
+  - id: bp31-propylene-glycol-from-glycerol
+    record: 14910522
+    workbook: ACS_BP31L_Biomass_PG_80kt.xlsx
+    process: propylene-glycol-glycerol-1
+    dataset: propylene-glycol-from-refined-glycerol
+    independence: blind
+    route: same
+    note: >-
+      Glycerol hydrogenolysis to MPG with hydrogen on both sides; the library splits it into
+      dehydration to acetol and copper-catalysed hydrogenation, the datasheet's reactor steps
+      were not read. The large (80 kt/a) case of the record is used.
+    kpis:
+      glycerol-per-mpg: {title: Glycerol per kg of MPG, unit: kg/kg, library: feed:GLY / product:MPGP, external: raw:FS-GLY / product:PS-PG}
+      hydrogen-per-mpg: {title: Hydrogen per kg of MPG, unit: kg/kg, library: feed:HYD / product:MPGP, external: raw:FS-H2 / product:PS-PG}
+      net-steam: {title: Net steam heat per t of MPG, unit: GJ/t, library: feed:MPS / product:MPGP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PG}
+      electricity: {title: Electricity per t of MPG, unit: kWh/t, library: feed:POWER / product:MPGP, external: utility:Electricity / product:PS-PG}
+      cooling: {title: Heat to cooling water per t of MPG, unit: GJ/t, library: product:CW / product:MPGP, external: utility:Cooling_water / product:PS-PG}
+
+  - id: mo1-methanol-to-olefins
+    record: 14894523
+    workbook: ACS_MO1_Biomass MTO_314kt_Ethylene.xlsx
+    process: mto-olefins-1
+    dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
+    independence: blind
+    route: same
+    note: >-
+      Fluidised-bed MTO with catalyst regeneration on both sides. The record's three workbooks
+      (biomass, CO2 and plastic methanol) carry the same MTO balance (checked in compare.py);
+      the biomass one is used.
+    kpis:
+      methanol-per-light-olefins: {title: Methanol per kg of ethylene and propylene, unit: kg/kg, library: feed:MEOH / ( product:ETHYLENE + product:PROPYLENE ), external: raw:FS-METH / ( product:PS-C2E + product:PS-C3E )}
+      propylene-to-ethylene: {title: Propylene per kg of ethylene, unit: kg/kg, library: product:PROPYLENE / product:ETHYLENE, external: product:PS-C3E / product:PS-C2E}
+      net-steam: {title: Net steam heat per t of ethylene, unit: GJ/t, library: ( feed:MPS + feed:LPS - product:HPS ) / product:ETHYLENE, external: ( utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-C2E}
+      electricity: {title: Electricity per t of ethylene, unit: kWh/t, library: feed:POWER / product:ETHYLENE, external: utility:Electricity / product:PS-C2E}
+      direct-co2: {title: Direct CO2 per t of ethylene, unit: t/t, library: emission:CO2 / product:ETHYLENE, external: indicator:direct-co2 / product:PS-C2E}
+      cooling: {title: Heat to cooling water per t of ethylene, unit: GJ/t, library: product:CW / product:ETHYLENE, external: utility:Cooling_water / product:PS-C2E}
+
+  - id: bo1-water-electrolysis
+    record: 14893888
+    workbook: ACS_BO1_Water electrolysis_319kt_Hydrogen.xlsx
+    process: hydrogen-pem-electrolysis-1
+    dataset: hydrogen-by-pem-water-electrolysis-100-stacks-111.8-mw-dc-2071-kg-h-h2-at-3.0-mpa
+    independence: blind
+    route: same
+    note: >-
+      Water electrolysis. The library's is PEM at 3.0 MPa; the datasheet does not name the
+      electrolyser type in the sheets read (an RStoic cell at 80 C with anolyte and catholyte
+      loops) and compresses the oxygen. A compared difference may be the technology.
+    kpis:
+      electricity-per-h2: {title: Electricity per kg of hydrogen, unit: kWh/kg, library: feed:POWER / product:H2, external: utility:Electricity / product:Hydrogen}
+      water-per-h2: {title: Water per kg of hydrogen, unit: kg/kg, library: feed:DMW / product:H2, external: raw:Make-up_water / product:Hydrogen}
+      heat-rejected: {title: Heat rejected per kg of hydrogen, unit: kWh/kg, library: product:AMBIENT / product:H2, external: ( utility:Cooling_water + utility:Refrigerant ) / product:Hydrogen}
+
+  - id: po1-plastic-pyrolysis
+    record: 14894590
+    workbook: ACS_PO1_Plastic pyrolysis_1055kt_Naphtha.xlsx
+    process: plastic-pyrolysis-1
+    dataset: thermal-pyrolysis-of-sorted-mixed-polyolefin-waste-in-an-extruder-fed-rotary-kiln-to-raw-pyrolysis-oil-5-t-h
+    independence: blind
+    route: differs
+    note: >-
+      The datasheet is catalytic pyrolysis of clean PE and PP (50:50) at 420 C with a catalyst
+      regenerator, fractionated into diesel, naphtha and VGO, at 5000 kt/a; the library's is
+      thermal pyrolysis of sorted packaging waste (with water, PET, PVC and inerts) in a rotary
+      kiln to raw oil, at 40 kt/a. Reported, not read as agreement or disagreement.
+    kpis:
+      liquid-yield: {title: Liquid product per kg of plastic feed, unit: kg/kg, library: product:OIL / feed:MPO, external: ( product:PS-DIESL + product:PS-NAPHT + product:PS-VGO ) / ( raw:FS-PE + raw:FS-PP )}
+      direct-co2: {title: Direct CO2 per t of plastic feed, unit: t/t, library: emission:CO2 / feed:MPO, external: indicator:direct-co2 / ( raw:FS-PE + raw:FS-PP )}
+      electricity: {title: Electricity per t of plastic feed, unit: kWh/t, library: feed:POWER / feed:MPO, external: utility:Electricity / ( raw:FS-PE + raw:FS-PP )}
+
+  - id: m6-mtbe
+    record: 14825922
+    workbook: Fossil_M6_MTBE_400kt.xlsx
+    process: mtbe-1
+    dataset: methyl-tert-butyl-ether-by-catalytic-distillation-of-a-c4-raffinate-with-methanol-500-kt-a
+    independence: blind
+    route: differs
+    note: >-
+      The datasheet makes MTBE from tert-butanol and methanol and also isobutene (97 kt/a); the
+      library's from the isobutene of a C4 raffinate by catalytic distillation. Methanol per
+      MTBE is set by the stoichiometry on both; the utilities carry different units. The
+      tert-butanol route is paired as m6-mtbe-tba below.
+    kpis:
+      methanol-per-mtbe: {title: Methanol per kg of MTBE, unit: kg/kg, library: feed:MEOH / product:MTBEP, external: raw:FS-METH / product:PS-MTBE}
+      net-steam: {title: Net steam heat per t of MTBE, unit: GJ/t, library: ( feed:LPS + feed:MPS ) / product:MTBEP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-MTBE}
+      electricity: {title: Electricity per t of MTBE, unit: kWh/t, library: feed:POWER / product:MTBEP, external: utility:Electricity / product:PS-MTBE}
+
+  - id: m6-mtbe-tba
+    record: 14825922
+    workbook: Fossil_M6_MTBE_400kt.xlsx
+    process: mtbe-tba-1
+    dataset: mtbe-from-the-isobutene-of-tert-butanol-dehydration-and-methanol-150-kt-a
+    independence: shared-basis
+    route: same
+    note: >-
+      Added 2027-01-01 with mtbe-tba-1 (#3068), after that entry's own comparison with node M6
+      (its DESIGN.md D-009), so not frozen before a result. The entry's brief had read the node's
+      values; no node value enters its design. Only methanol is compared here: the node's steam
+      and electricity also cover the tert-butanol dehydration, which the library carries in a
+      second dataset (isobutene-tba-1); the chain is compared in mtbe-tba-1 DESIGN.md D-009.
+    kpis:
+      methanol-per-mtbe: {title: Methanol per kg of MTBE product stream (stream totals), unit: kg/kg, library: feed:MEOF / product:MTBEP, external: raw:FS-METH / product:PS-MTBE}
+
+  - id: o1-naphtha-steam-cracking
+    record: 14825234
+    workbook: Fossil_O1_Olefins_3000kt_Naphtha.xlsx
+    process: ethylene-naphtha-1
+    dataset: ethylene-and-propylene-by-naphtha-steam-cracking-3000-kt-a-naphtha
+    independence: shared-basis
+    route: same
+    note: >-
+      The library takes the naphtha rate and cuts, the steam ratio, the caustic dose and the
+      aromatics split from the Rotterdam node O1, not its yields (processes/ethylene-naphtha-1,
+      process.yaml and NOTICE.md). The datasheet's boundary adds an aromatics extraction with
+      pygas and reformate imports and a C4 unit; its machine drives are partly steam turbines
+      (HHP steam), the library's electric (D-015).
+    kpis:
+      ethylene-yield: {title: Ethylene per kg of naphtha, unit: kg/kg, library: product:ETHYLENE / feed:NAPHTHA, external: product:Ethylene / raw:Naphtha}
+      propylene-yield: {title: Propylene per kg of naphtha, unit: kg/kg, library: product:PROPYLENE / feed:NAPHTHA, external: product:Propylene / raw:Naphtha}
+      electricity: {title: Electricity per t of naphtha, unit: kWh/t, library: feed:POWER / feed:NAPHTHA, external: utility:Electricity / raw:Naphtha}
+      direct-co2: {title: Direct CO2 per t of naphtha, unit: t/t, library: emission:CO2 / feed:NAPHTHA, external: indicator:direct-co2 / raw:Naphtha}
+
+  - id: p1-propylene-oxide-tba
+    record: 14825844
+    workbook: Fossil_P1_PO_250kt_TBA_603kt.xlsx
+    process: propylene-oxide-tba-1
+    dataset: propylene-oxide-and-tert-butanol-by-the-tert-butyl-hydroperoxide-po-tba-route-250-kt-a-propylene-oxide
+    independence: shared-basis
+    route: same
+    note: >-
+      The library takes the scale, the catalyst loss and the octane make-up from the Rotterdam
+      node P1 and compares itself with it in DESIGN.md D-012; the compared feeds and utilities
+      are its own.
+    kpis:
+      propylene-per-po: {title: Propylene per kg of propylene oxide, unit: kg/kg, library: feed:PRF / product:POP, external: raw:FS-PROPY / product:PS-PO}
+      isobutane-per-po: {title: C4 feed stream per kg of propylene oxide (stream totals), unit: kg/kg, library: feed:ICF / product:POP, external: raw:FS-C4 / product:PS-PO}
+      oxygen-per-po: {title: Oxygen feed stream per kg of propylene oxide (stream totals), unit: kg/kg, library: feed:OXF / product:POP, external: raw:FS-O2-1 / product:PS-PO}
+      tba-per-po: {title: tert-Butanol product stream per kg of propylene oxide (stream totals), unit: kg/kg, library: product:TBP / product:POP, external: product:PS-TBA / product:PS-PO}
+      net-steam: {title: Net steam heat per t of propylene oxide, unit: GJ/t, library: feed:LPS / product:POP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PO}
+      electricity: {title: Electricity per t of propylene oxide, unit: kWh/t, library: feed:POWER / product:POP, external: utility:Electricity / product:PS-PO}
+
+  - id: p3-pgme
+    record: 14906547
+    workbook: Fossil_P3_PGME_90kt.xlsx
+    process: propylene-glycol-methyl-ether-1
+    dataset: propylene-glycol-methyl-ether-from-methanol-and-propylene-oxide-base-catalysed-90-kt-a-pgme
+    independence: derived
+    route: same
+    note: >-
+      The library follows node P3: its capacity and its product split are derived from the
+      node's outputs (DESIGN.md D-002 and D-004), so the feed ratios and the DPGME ratio are not evidence.
+      The utilities are its own. The library's methanol excludes the 70 wt% methanol of its
+      catalyst solution (feed:CAT).
+    kpis:
+      po-per-pgme: {title: Propylene oxide per kg of PGME, unit: kg/kg, library: feed:POF / product:PGMEP, external: raw:FS-PO / product:PS-PGME, derived: true}
+      methanol-per-pgme: {title: Fresh methanol per kg of PGME, unit: kg/kg, library: feed:MEF / product:PGMEP, external: raw:FS-MEOH / product:PS-PGME, derived: true}
+      dpgme-per-pgme: {title: DPGME per kg of PGME, unit: kg/kg, library: product:DPGMEP / product:PGMEP, external: product:PS-DPGME / product:PS-PGME, derived: true}
+      net-steam: {title: Net steam heat per t of PGME, unit: GJ/t, library: ( feed:LPS + feed:MPS ) / product:PGMEP, external: ( utility:Very_low_pressure_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PGME}
+      electricity: {title: Electricity per t of PGME, unit: kWh/t, library: feed:POWER / product:PGMEP, external: utility:Electricity / product:PS-PGME}
+
+# Records with no library dataset on the same route (ADR 0080: listed, not compared):
+#   P4 and CP4 polyether polyols (the library's polyester-polyols-1 is an adipate polyester),
+#   BP32 propylene oxide from propylene glycol, BM61 isobutene by fermentation (isobutene-1
+#   cracks MTBE), CO1 CO2 to olefins, BO1 biomass FT and MTO, U6 boilers on cluster residues,
+#   the PO1 electrolysis (the BO1 one is compared), the BP31 small case.
+unpaired: [14906619, 14910447, 14910579, 14826089, 14894342, 14825977]
+# Explanations of KPIs in the `large` band, added after the first stored result (ADR 0080). Each
+# says which of route, boundary, convention or error it is, and where the evidence is.
+explanations:
+  p31-propylene-glycol:
+    water-per-mpg: >-
+      Boundary of the water loop. The library recycles the evaporated water with a 0.5 % bleed
+      (processes/propylene-glycol-1/DESIGN.md D-005), so its fresh water is the make-up only;
+      the datasheet sends 0.55 kg of water per kg of MPG to treatment (waste stream WS-WWT,
+      44.3 kt/a) and takes fresh water for it.
+    net-steam: >-
+      Design, library side lower: a four-effect evaporator with a steam economy of 3.2 (D-005,
+      from the Food, Drink and Milk BREF's 3 to 6 units of water per unit of steam) and the
+      reactor effluent's sensible heat flashed in the first effect. The datasheet's evaporation
+      configuration was not read.
+    cooling: >-
+      Follows the steam: the heat to cooling water is mostly the last effect's and the columns'
+      condensing duty, which scales with the steam (see net-steam).
+  bp31-propylene-glycol-from-glycerol:
+    net-steam: >-
+      Heat recovery, in part. The datasheet exports 3.75 GJ/t of LP steam (net -300 TJ/a); where
+      it raises it was not read. The library raises no steam: it rejects the R102 effluent's heat
+      (Q6, about 200 kW or about 1.1 GJ/t) to cooling water
+      (processes/propylene-glycol-glycerol-1/DESIGN.md, energy section), which could close about
+      1.1 of the 1.78 GJ/t gap; the reaction heat alone (about 1.7 GJ/t, D-004) could not supply
+      3.75 GJ/t. The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP
+      steam). The rest is unexplained until the datasheet's energy breakdown is read; #3082 takes
+      up the heat recovery.
+    cooling: >-
+      Follows net-steam: the heat the datasheet recovers as LP steam goes to cooling water in
+      the library (Q5, Q6), in part.
+  mo1-methanol-to-olefins:
+    electricity: >-
+      Convention and scope. The library's 22.7 MW are 6.7 MW of product-gas compression (K-301),
+      1.2 MW of regenerator air blower (K-201) and 14.9 MW of refrigeration compression (K701),
+      all electric (processes/mto-olefins-1/DESIGN.md D-007, D-011). The datasheet's electricity
+      breakdown holds the methanol pump and the regeneration air compressor only; its
+      refrigeration is listed as 757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no
+      product-gas compressor appears in the breakdown read.
+    direct-co2: >-
+      Coke yield. The library burns 2.9 % of the methanol's carbon as coke (UOP's yield structure,
+      US 7 138 557 B2: coke 2.85 % of the methanol's CH2 equivalent; D-005 and D-007). If all of
+      the datasheet's 37.7 kt/a of CO2 (10.3 kt/a of carbon) comes from the coke burn, its coke is
+      about 1.2 % of the about 863 kt/a of carbon in its methanol; its coke yield itself was not
+      read.
+  bo1-water-electrolysis:
+    heat-rejected: >-
+      Convention, external side incomplete. The datasheet's listed utilities reject 4.3 kWh/kg
+      (gas coolers on cooling water and refrigeration), but 60.3 kWh/kg of electricity less the
+      hydrogen's higher heating value (141.9 MJ/kg, 39.4 kWh/kg) leaves about 21 kWh/kg of heat,
+      which no utility of the sheet carries. The library's 17.3 kWh/kg is the stack, rectifier
+      and gas-cooler heat to air (the dataset's product:AMBIENT).
+  o1-naphtha-steam-cracking:
+    electricity: >-
+      Convention: the library drives the cracked-gas and refrigeration compressors electrically
+      (129.8 MW, ASSUMED, processes/ethylene-naphtha-1/DESIGN.md D-015); the datasheet lists its
+      refrigeration as 3530 TJ/a of refrigerant duty, not as electricity, and raises HHP steam
+      for steam drives. D-015 already notes that the node's lower electricity fits turbine drives.
+    direct-co2: >-
+      Boundary: the datasheet's CO2 includes the firing of its aromatics extraction and C4 units,
+      which also treat 789 kt/a of imported pygas and reformate; the library's furnaces burn only
+      the cracker's own fuel gas. Recorded in benchmarks/olefins.yaml (sc-naphtha-direct-co2) as
+      the reason the node is not a reference for the cracker alone.
+  p1-propylene-oxide-tba:
+    net-steam: >-
+      Design, library side optimistic, already recorded in
+      processes/propylene-oxide-tba-1/DESIGN.md D-012: a lumped purification, no wash, no
+      peroxide decomposition and ideal thermodynamics at 1.3 times the minimum reflux. The
+      library's 2.97 GJ/t is the steam bought; with the steam raised on site it uses 6.96 GJ/t,
+      still a third of the datasheet's 22.85. D-012 calls it a lower estimate, not evidence of a
+      better plant.

@@ -346,9 +346,9 @@ Revisit: in basic engineering, with a qualified property package and a rigorous 
 Decision: the consumers DWSIM does not give are calculated by scripts/auxiliary_power.py from the
 simulated streams and carried in lca/lca.yaml as the consumable `auxiliary-power` (172 kW,
 1.376 GWh/a, 10.4 kWh per t of p- and o-xylene), linked to electricity in lca/mappings.yaml as
-feed:POWER is. With the simulated machines (876 kW, 52.9 kWh/t) the plant draws 1048 kW,
+feed:POWER is. With the simulated machines (877 kW, 53.0 kWh/t) the plant draws 1049 kW,
 63 kWh/t. The rest of the distance to the LVOC BREF's BB3 minimum (292 kWh/t, Table 4.3),
-3.79 MW or 30.3 GWh/a, is explained below, not added: the consumers left out are the cut-off
+3.78 MW or 30.3 GWh/a, is explained below, not added: the consumers left out are the cut-off
 other-power without an amount.
 Calculated (efficiencies and pressure rises ASSUMED, as D-010; the bed-circulation scaling
 ASSUMED):
@@ -383,11 +383,11 @@ is outside this boundary or already counted:
   (ASSUMED);
 - compressors on electric drives at some sites, steam turbines at others, change the split
   between the steam and electricity rows, not the total.
-Not quantified (the cut-off other-power, without an amount: the 3.79 MW is a distance to a
+Not quantified (the cut-off other-power, without an amount: the 3.78 MW is a distance to a
 benchmark, not a cut flow): the rotary valve, H-301's induced-draft fan, instrument air,
 lighting and buildings.
 Rejected:
-- adding the 3.79 MW as a consumer: it would put a number without a consumer behind it into
+- adding the 3.78 MW as a consumer: it would put a number without a consumer behind it into
   every downstream dataset (terephthalic-acid-1, phthalic-anhydride-1);
 - air-cooled condensers in the flowsheet, as btx-1 has since #1892: the energy streams are
   DWSIM's, and DWSIM cannot be rerun on this machine, so the flowsheet is not edited; left for
@@ -396,6 +396,11 @@ Rejected:
 Consequence: electricity per t of p- and o-xylene 52.9 -> 63.3 kWh (still below the BREF row,
 now with a stated reason); total energy about 2550 -> 2560 kWh/t, inside the BREF's
 1757 to 2854. Per kg p-xylene the electricity goes from 0.0368 to 0.0440 kWh.
+Update 2027-01-01 (core v1.18.0 pin): the DWSIM run was recorded again with unchanged inputs; the
+recycle gas compressor Q304 is 808.7 kW (was 807.6), the simulated machines 877 kW (53.0 kWh/t),
+the plant 1049 kW (63.4 kWh/t) and the gap to 292 kWh/t 3.78 MW. The core pin before (c84e4d2)
+gives the same values: the record of 2026-12-22 predates DWSIM worker changes that left its
+fingerprint unchanged.
 Revisit: with a sized adsorber (bed count, cycle, valve) and when the flowsheet is resimulated.
 
 ## D-017 The Aspen Plus cross-check (2026-12-19)
