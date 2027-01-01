@@ -1615,7 +1615,7 @@ class Linker:
             "location": proxy["location"],
             "database": self.db_name,
             "atlas location rule": "fixed",
-            **({"_estimate": pid} if proxy.get("basis") else {}),
+            **({"_estimate": pid} if proxy.get("basis") else {"atlas proxy": pid}),
         }
 
     def technosphere(self, tid: str, unit: str, where: str) -> dict:
@@ -4311,6 +4311,27 @@ def _review(value: Any) -> dict:
     return {"status": max(types, key=REVIEW_ORDER.index), "records": records} if types else {"status": "unreviewed"}
 
 
+def _screening_shares(built: Built) -> dict[tuple[str, str], dict]:
+    """ADR 0077: count each input key once across allocated co-products."""
+    screening = {a.row["code"] for a in built.open_activities if a.row["data_quality"]["status"] == "screening"}
+    inputs = {}
+    for activity in built.activities:
+        meta = activity.metadata
+        keys = inputs.setdefault((meta["atlas process"], meta["atlas dataset"]), {})
+        for exc in activity.exchanges:
+            if exc["type"] == "technosphere" and exc["amount"]:
+                keys[exc["atlas key"]] = bool(exc.get("atlas proxy")) or exc.get("atlas code") in screening
+    return {
+        dataset: {
+            "screening_share": sum(keys.values()) / len(keys) if keys else 0.0,
+            "screening_inputs": sum(keys.values()),
+            "relevant_inputs": len(keys),
+            "screening_definition": "direct-nonzero-technosphere-keys-v1",
+        }
+        for dataset, keys in inputs.items()
+    }
+
+
 def _dataset_entry(d: Dataset) -> dict:
     version, version_source = _dataset_version(d)
     allocation = {
@@ -4591,6 +4612,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     def activity_list(rows: list[dict]) -> list[dict]:
         return [{"code": r["code"], "name": r["name"], "reference_product": r["reference product"], "unit": r["unit"], "location": r["location"], **({"chemical": r["chemical"], "grade": r["grade"]} if "chemical" in r else {}), **({"state": r["state"]} if r.get("state") else {}), **({"carrier": r["carrier"]} if r.get("carrier") else {}), **({"superseded_by": r["superseded_by"]} if r.get("superseded_by") else {})} for r in rows]
 
+    screening_shares = _screening_shares(built)
     process_entries = []
     for process in processes:
         first = process.datasets[0]
@@ -4603,7 +4625,8 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
                 "factors_status": _factors_status(process.factors),
                 "functional_unit": _functional_unit(process.study),
                 "allocation": {"method": first.allocation.get("method", "mass"), "source": first.allocation_source, "rule": first.rule},
-                "datasets": [{**_dataset_entry(d), "property_checks": checks.get(d.path, []), "benchmarks": kpis.get(d.path, []), **({"cutoff": cutoffs[d.path]} if d.path in cutoffs else {})} for d in process.datasets],
+                "datasets": [{**_dataset_entry(d), **screening_shares[process.pid, d.data["id"]],
+                              "property_checks": checks.get(d.path, []), "benchmarks": kpis.get(d.path, []), **({"cutoff": cutoffs[d.path]} if d.path in cutoffs else {})} for d in process.datasets],
                 "activities": activity_list(by_process.get(process.pid, [])),
             }
         )

@@ -23,7 +23,10 @@ under CC BY 4.0: cite the Process Atlas paper and the database version (each fil
   variant. Its results are as good as the Atlas foreground plus your ecoinvent.
 - **You have no licence**, or want a complete, self-contained database or quick numbers: take the
   **open** variant. Its background is screening data (published statistics and simple models),
-  so treat its results as screening values, and read the `flags` of each result.
+  so label each result as screening and read its `flags`. Report the dataset's
+  [direct screening input share](background.md#6-data-quality-of-the-open-background)
+  (`screening_share` in `datapackage.json`) alongside the footprint. This counts inputs
+  and does not measure their contribution to the impact.
 
 ## Which file for which tool?
 
