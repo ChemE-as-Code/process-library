@@ -78,8 +78,8 @@ Enthalpies: IAPWS-95 through CoolProp 8.2.0.
 - Condensate pumping, flash steam recovery, distribution loss and the treatment of drained condensate are
   not counted.
 - Open follow-ups: some open activities link `heat-from-steam` directly in MJ with a delivered heat
-  times 3.6 (for example in `lci/open/fibres-textiles.yaml`), and so stay on the old lower bound; a
-  consumer of injected steam that is mapped to `steam-heat` (its mapping says so) belongs on `steam`.
+  times 3.6 (for example in `lci/open/fibres-textiles.yaml`), and so stay on the old lower bound; and
+  aluminium-sulfate-1 maps the steam it injects (`feed:LPS`) to `steam-heat`, against decision 6.
 - Reports written before this record (`reports/annual-2025/`, the results quoted in
   `docs/open-coverage.md`) keep the old basis.
 
