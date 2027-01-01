@@ -738,8 +738,9 @@ also has one over its **supply chain**, `supply_chain_quality` (ADR 0075,
   own rating (`weighted: false`);
 - `own_process`: the own-process rating, its `source` (the manifest, the exchanges' pedigrees, or a
   stated default) and its `share`;
-- `inputs`: the share of each direct input, by code, largest first (`credit: true` for a negative
-  contribution). In the default and substitution variants a code `open:*` is an activity of the open
+- `inputs`: the share of each direct input, by code, largest first. Exchanges
+  with one provider are added as absolute contributions, not netted; `credit_share` is the part of the
+  share that is negative contributions (absent when there is none). In the default and substitution variants a code `open:*` is an activity of the open
   variant;
 - `raised_to_own`: the indicators in which an estimate (proxy, input-output, `screening` open activity)
   would have rated better than itself and was held at its own rating;

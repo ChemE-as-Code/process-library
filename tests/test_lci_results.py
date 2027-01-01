@@ -173,8 +173,28 @@ def test_the_supply_chain_rating_of_a_hand_computed_chain() -> None:
     assert rated["dqr_pef"] == pytest.approx((11 + 6.5 + 9.5 + 14) / 4.5 / 4, abs=1e-4)
     assert rated["weighted"] and rated["basis"].startswith("IPCC AR6 GWP100, absolute contributions") and rated["weakest"] == "TeR"
     assert rated["own_process"]["share"] == pytest.approx(1 / 4.5, abs=1e-4) and rated["own_process"]["dqr"] == pytest.approx(5 / 3, abs=1e-4)
-    assert rated["inputs"] == [{"code": "feed", "share": 0.4444}, {"code": "proxy:x", "share": 0.2222}, {"code": "open:power", "share": 0.1111, "credit": True}]
+    assert rated["inputs"] == [{"code": "feed", "share": 0.4444}, {"code": "proxy:x", "share": 0.2222}, {"code": "open:power", "share": 0.1111, "credit_share": 0.1111}]
     assert rated["incomplete"] == ["mapping gap"] and found["feed"]["incomplete"] == []  # a gap has no weight: it is named
+
+
+def test_a_purchase_and_a_credit_of_one_provider_do_not_cancel_in_the_rating() -> None:
+    """plant <- 3 and -2 power (1 kg CO2 each), 1 feed (1 kg CO2) and 1 kg CO2 of its own. The result
+    nets the power: 1 + 1 + 1 = 3 kg. The rating does not: |1| + (|3| + |-2|) + |1| = 7, so
+    TeR = (1 x 2 + 5 x 4 + 1 x 1) / 7 = 23/7 (netted: 7/3). swap <- 1 and -1 power alone: a result of 0,
+    its rating the power's."""
+    power, feed = _activity("power", "E", [_co2(1.0)]), _activity("feed", "F", [_co2(1.0)])
+    plant = _activity("plant", "P", [_input("power", "E", 3.0), _input("feed", "F", 1.0), _input("power", "E", -2.0), _co2(1.0)])
+    swap = _activity("swap", "S", [_input("power", "E", 1.0), _input("power", "E", -1.0)])
+    nodes = lci_results.network([power, feed, plant, swap], DB)
+    assert nodes["plant"].inputs == {"power": 1.0, "feed": 1.0} and nodes["plant"].input_amounts == {"power": [3.0, -2.0], "feed": [1.0]}
+    result = lci_results.scores(nodes, METHOD_ROWS)
+    assert result.values["gwp100"]["plant"] == pytest.approx(3) and result.values["gwp100"]["swap"] == pytest.approx(0)
+    own = lci_results.own_ratings(nodes, {k: _rating(*[v] * 4) for k, v in {"power": 4, "feed": 1, "plant": 2, "swap": 1}.items()})
+    found = lci_results.supply_chain_quality(nodes, result, own)
+    assert found["plant"]["TeR"] == found["plant"]["dqr"] == pytest.approx(23 / 7, abs=1e-4)
+    assert found["plant"]["own_process"]["share"] == pytest.approx(1 / 7, abs=1e-4)
+    assert found["plant"]["inputs"] == [{"code": "power", "share": 0.7143, "credit_share": 0.2857}, {"code": "feed", "share": 0.1429}]
+    assert found["swap"]["weighted"] and found["swap"]["dqr"] == 4 and found["swap"]["inputs"] == [{"code": "power", "share": 1.0, "credit_share": 0.5}]
 
 
 def test_the_supply_chain_rating_is_cycle_safe() -> None:

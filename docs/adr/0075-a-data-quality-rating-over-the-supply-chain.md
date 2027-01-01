@@ -22,9 +22,11 @@ computed from the database alone (and may not be computed from ecoinvent here).
 ## Decision
 
 1. **Definition.** With `d` the IPCC AR6 GWP100 of an activity's own elementary exchanges and `c_i` the
-   amount times the GWP100 of its direct input `i`, each of TeR, GeR, TiR and P is
+   amount times the GWP100 of its technosphere exchange `i`, each of TeR, GeR, TiR and P is
    `Q = (|d| own + sum |c_i| Q_i) / (|d| + sum |c_i|)`. The TfS DQR is the mean of TeR, GeR and TiR, the
-   PEF-style DQR the mean of all four. Absolute values, so that a credit counts as a contribution.
+   PEF-style DQR the mean of all four. Absolute values, taken per exchange, so that a
+   credit counts as a contribution and never cancels a purchase from the same provider (`Node.input_amounts`);
+   the solve itself uses the net amounts.
 2. **Recursive:** `Q_i` is the input's own supply-chain rating, not its own-process rating: otherwise a
    market, which has no process of its own, would hide every plant behind it.
 3. **Cycle-safe:** the ratings are the fixed point of these equations, found by iteration. It is unique:
@@ -91,7 +93,8 @@ computed from the database alone (and may not be computed from ecoinvent here).
 ## Evidence
 
 - Issue #1854; #1791, #1827; ADR 0015, 0039, 0047, 0052, 0062, 0066.
-- `tests/test_lci_results.py`: a hand-computed chain with an estimate, a credit and a gap; a loop solved
+- `tests/test_lci_results.py`: a hand-computed chain with an estimate, a credit and a gap; a purchase and a
+  credit from one provider; a loop solved
   by hand; the defaults; every activity of the default, substitution and open fixture builds.
   `tests/test_build_lci.py::test_open_targets_leave_the_default_build_unchanged`.
 - Together for Sustainability, *The Product Carbon Footprint Guideline for the Chemical Industry*,

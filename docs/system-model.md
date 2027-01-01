@@ -240,7 +240,8 @@ Every activity has two data quality ratings ([ADR 0075](adr/0075-a-data-quality-
 - **own process:** how well the data of the process itself represent it (above);
 - **supply chain:** the ratings of everything behind its footprint, weighted as the TfS PCF Guideline (v3)
   does: each direct input's rating by the input's share of the GWP100, and the own-process rating by
-  the share of the process's direct emissions. Shares are of absolute values, so a credit counts too.
+  the share of the process's direct emissions. Shares are of absolute values per exchange,
+  so a credit counts too, also beside a purchase from the same supplier.
 
 An input enters with its own supply-chain rating, so the rating reaches back through the whole chain.
 Loops (a plant that uses a product made with its own) are solved together, not walked. An estimate

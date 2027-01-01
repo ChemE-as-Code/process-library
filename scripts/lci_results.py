@@ -92,8 +92,11 @@ class NetworkError(Exception):
 class Node:
     code: str
     activity: Any
-    #: provider code -> amount per unit of this activity's product
+    #: provider code -> net amount per unit of this activity's product (the technosphere matrix)
     inputs: dict[str, float] = field(default_factory=dict)
+    #: provider code -> the signed amount of each exchange with it, not netted: a purchase and a credit
+    #: of one provider are two contributions to a data quality rating (ADR 0075)
+    input_amounts: dict[str, list[float]] = field(default_factory=dict)
     #: elementary flow UUID (``atlas flow uuid``) -> amount per unit
     flows: dict[str, float] = field(default_factory=dict)
     #: background inputs linked by name (the default variant): the exchanges as the workbook has them
@@ -151,6 +154,7 @@ def network(activities: list, db_name: str) -> dict[str, Node]:
                     node.links.append(("background", None))
                 else:
                     node.inputs[target] = node.inputs.get(target, 0.0) + amount
+                    node.input_amounts.setdefault(target, []).append(amount)
                     node.links.append(("activity", target))
         nodes[code] = node
     return nodes
@@ -329,13 +333,14 @@ def own_ratings(nodes: dict[str, Node], ratings: dict[str, dict | None]) -> dict
 
 def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, Own], network_of: str = "own") -> dict[str, dict]:
     """ADR 0075: per activity its data quality rating over the supply chain. With ``d`` the GWP100 of
-    the activity's own elementary exchanges and ``c_i`` = amount x GWP100 of each direct input (both
-    of *result*), per indicator
+    the activity's own elementary exchanges and ``c_i`` = amount x GWP100 of each technosphere exchange
+    (both of *result*), per indicator
 
         Q = (|d| own + sum |c_i| Q_i) / (|d| + sum |c_i|)
 
     where ``Q_i`` is the input's own supply-chain rating; an estimate takes at least its own rating.
-    Absolute values, so a credit counts as what it is, a contribution.
+    Absolute values per exchange, so a credit counts as what it is, a contribution, also beside a
+    purchase from the same provider (the solve itself nets the two).
 
     Loops are safe: it is a fixed point, not a walk. Each row of weights sums to 1 and a set of
     activities that feed only each other without a burden of their own has GWP100 0 (the technosphere
@@ -349,23 +354,27 @@ def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, 
     values, direct = result.values["gwp100"], result.direct["gwp100"]
     base = np.array([own[c].scores for c in codes], dtype=float)
     floor = np.array([own[c].scores if own[c].estimate else (1.0,) * len(QUALITY_INDICATORS) for c in codes], dtype=float)
-    parts: dict[str, dict[str, float]] = {}
+    #: per activity and provider: the absolute share, and the part of it that is negative contributions
+    parts: dict[str, dict[str, tuple[float, float]]] = {}
     own_share = np.ones(len(codes))
     unweighted: set[str] = set()
     rows, cols, data = [], [], []
     for c, i in index.items():
-        found = {t: a * values[t] for t, a in nodes[c].inputs.items()}
-        total = abs(direct[c]) + sum(abs(v) for v in found.values())
+        found = {}
+        for t, amounts in nodes[c].input_amounts.items():
+            contributions = [a * values[t] for a in amounts]
+            found[t] = (sum(abs(v) for v in contributions), sum(-v for v in contributions if v < 0))
+        total = abs(direct[c]) + sum(gross for gross, _ in found.values())
         if total <= 1e-15:  # no GWP100 (or rounding of the solve): nothing to weight by
             parts[c] = {}
             unweighted.add(c)
             continue
-        parts[c] = {t: v / total for t, v in found.items() if v}
+        parts[c] = {t: (gross / total, credit / total) for t, (gross, credit) in found.items() if gross}
         own_share[i] = abs(direct[c]) / total
-        for t, share in parts[c].items():
+        for t, (share, _) in parts[c].items():
             rows.append(i)
             cols.append(index[t])
-            data.append(abs(share))
+            data.append(share)
     weights = csr_matrix((data, (rows, cols)), shape=(len(codes), len(codes)))
     constant = own_share[:, None] * base
     rating = np.ones_like(base)
@@ -388,8 +397,8 @@ def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, 
             "own_process": {**aggregate(own[c].scores), "source": own[c].source, "share": round(float(own_share[i]), 4)},
             # dimensionless shares, no impact value (ADR 0015); one that rounds to 0 is left out
             "inputs": [
-                {"code": t, "share": round(abs(share), 4), **({"credit": True} if share < 0 else {})}
-                for t, share in sorted(parts[c].items(), key=lambda p: (-round(abs(p[1]), 4), p[0])) if round(abs(share), 4) > 0
+                {"code": t, "share": round(share, 4), **({"credit_share": round(credit, 4)} if round(credit, 4) > 0 else {})}
+                for t, (share, credit) in sorted(parts[c].items(), key=lambda p: (-round(p[1][0], 4), p[0])) if round(share, 4) > 0
             ],
             # an estimate better on paper than itself: the indicators its own rating holds up
             "raised_to_own": [k for k, before, after in zip(QUALITY_INDICATORS, mean[i], rating[i], strict=True) if after - before > 1e-9],
