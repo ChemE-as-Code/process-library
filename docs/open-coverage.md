@@ -1383,15 +1383,27 @@ compares the statement with the flows.
 | acidification | SO2, NOx and NH3 to air, the flows of #1813 | EMEP/EEA guidebook 2023 | TRACI 2.2 (US EPA, public domain), SO2 equivalents: [`traci-2.2-acidification.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-acidification.yaml) |
 | photochemical ozone formation | NOx; new: NMVOC and CO (CO of biomass apart) of combustion, engines, coal mining, coke, glass wool, sinter, pellets and arc furnaces; the methane already there | EMEP/EEA guidebook 2023 | TRACI 2.2, O3 equivalents: [`traci-2.2-ozone-formation.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-formation.yaml) |
 | ozone depletion | **no flow**: no open activity counts a loss of an ozone-depleting substance | - | TRACI 2.2, CFC-11 equivalents: [`traci-2.2-ozone-depletion.yaml`](https://github.com/ChemE-as-Code/process-library/blob/main/lci/methods/traci-2.2-ozone-depletion.yaml); it acts on the methyl bromide of the process datasets and on what a study adds |
-| nitrogen and phosphorus to water | nitrate and phosphate from the fields of the crops; the wastewater plant of the library has its own effluent | nitrogen leached 30 %, the share the crops already use for N2O (IPCC); phosphorus 5 % of what is applied, Recommendation (EU) 2021/2279 | **inventory only** |
-| mineral resources | the metal or mineral in the product of 16 mines and ore compounds, and 40 primary metals | composition of the product, grades ASSUMED where the row says so | **inventory only** |
+| freshwater eutrophication (phosphorus to water) | phosphate from the fields of the crops; the wastewater plant of the library has its own effluent | 5 % of the phosphorus applied, Recommendation (EU) 2021/2279 | **inventory only**, decision open |
+| marine eutrophication (nitrogen to water) | nitrate from the fields of the crops; the wastewater plant has its own effluent | 30 % of the nitrogen leached, the share the crops already use for N2O (IPCC) | **inventory only**, decision open |
+| mineral resources | the metal or mineral in the product of 16 mines and ore compounds, and 40 primary metals | composition of the product, grades ASSUMED where the row says so | **inventory only**, decision open |
 | fossil resources | the fuels of #1813 | as there | cumulative energy demand 1.0.0, group `fossil` |
 | ionising radiation | nothing | - | not modelled |
 
-**Why nutrients and minerals have no method.** The method schema (`schemas/lci-method.schema.json`) accepts a factor only on the
-context `emission/air` and in kg. A factor on a flow to water or on a resource in the ground is refused, so a method file for
-eutrophication or for mineral resources cannot be written without changing the schema, which #1818 excludes. The flows
-are there: a method on them needs no new inventory, only that decision. ADR 0074 met the same limit for energy.
+**Why eutrophication and minerals have no method: an open decision.** The method schema (`schemas/lci-method.schema.json`) accepts a
+factor only on the context `emission/air` and in kg. A factor on a flow to water or on a resource in the ground is refused.
+#1818 asks for these categories and also excludes a change of the schema, so the two cannot both be met. **The maintainer has not
+decided this yet**; inventory only is the state of the library, not an accepted end state. The choices:
+
+1. **Widen the schema.** `factors[].flow.context` takes `emission/water/fresh water body` and `resource/ground` beside `emission/air`; the
+   unit stays kg. Tried on a copy on 2027-01-01 with placeholder factors: the loader and the method table of `scripts/lci_flows.py` carry
+   such factors unchanged. CLAUDE.md asks for an ADR with a schema change. Each method then needs its factors:
+   - *freshwater and marine eutrophication*: the site-generic spreadsheet of TRACI 2.2 has no eutrophication column. The EPA gives
+     separate, spatial factors (Henderson et al. 2021, [doi:10.1007/s11367-021-01956-4](https://doi.org/10.1007/s11367-021-01956-4)). Its page links a data.gov entry that
+     returned "not found" on 2027-01-01, so the factors and an average for flows without a place are **OPEN**.
+   - *mineral resources*: TRACI has no such category. A method whose terms allow publication is still to be chosen, **OPEN**.
+2. **Accept inventory only** for the three, and record it in the issue.
+
+The flows are there either way: a method needs no new inventory. ADR 0074 met the same limit for energy.
 
 **Not covered.**
 
@@ -1399,8 +1411,9 @@ are there: a method on them needs no new inventory, only that decision. ADR 0074
   smelters, chemicals), solvent and storage losses, and supply chains given as one CO2e figure.
 - Ozone depletion: losses of refrigerants, solvents and feedstock halocarbons. We have no sourced loss rate for the open activities, so none is
   invented. **A score of zero means not modelled, not none.** TRACI gives N2O no factor either, although it depletes ozone.
-- Nutrients: wastewater of industrial sites and mines, soil erosion, and nitrogen compounds deposited from the air. All nitrogen
-  leached is counted as nitrate that reaches surface water (ASSUMED, an upper value).
+- Freshwater eutrophication: wastewater of industrial sites and mines, and soil erosion.
+- Marine eutrophication: the same wastewater, and the NOx and NH3 deposited from the air, which the notes name under acidification only. All
+  nitrogen leached is counted as nitrate that reaches surface water (ASSUMED, an upper value).
 - Minerals: what is lost in mining and refining (the copper concentrate alone includes it), co-products and gangue, rock,
   sand and clay. Primary metals count 1 kg per kg, ASSUMED all from ore.
 - Ionising radiation: the flow list of the library holds no radionuclide, and its main source, the nuclear fuel chain, is one

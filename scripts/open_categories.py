@@ -10,7 +10,8 @@ Every activity of ``lci/open/*.yaml`` states these categories:
   steel processes the EMEP/EEA guidebook has a factor for;
 - **acidification** (SO2, NOx, NH3) and **photochemical ozone formation** (NOx, NMVOC, CO, methane): the same
   combustion and process factor sets;
-- **nitrogen and phosphorus to water**: field losses of the crops;
+- **freshwater eutrophication** (phosphorus to water) and **marine eutrophication** (nitrogen to water), each by itself:
+  field losses of the crops;
 - **mineral resources**: the metal or mineral in the product of a mine, or in a primary metal;
 - **ozone depletion** and **ionising radiation**: not modelled, and said so.
 
@@ -47,7 +48,7 @@ MINERAL = "Extraction: "
 CARRIED, INPUTS, NOT = "carried here", "through the inputs", "not modelled"
 CATEGORIES = (
     "Energy resources", "Water", "Particulate matter and precursors", "Acidification", "Photochemical ozone formation",
-    "Nitrogen and phosphorus to water", "Mineral resources", "Ozone depletion", "Ionising radiation",
+    "Freshwater eutrophication", "Marine eutrophication", "Mineral resources", "Ozone depletion", "Ionising radiation",
 )
 #: the flows that make an activity carry a category of #1818, by biosphere3 name, and how the statement names them
 ACIDIFYING = {"Sulfur dioxide": "SO2", "Nitrogen oxides": "NOx", "Ammonia": "NH3"}
@@ -55,7 +56,9 @@ OZONE_FORMING = {
     "Nitrogen oxides": "NOx", "NMVOC, non-methane volatile organic compounds": "NMVOC", "Carbon monoxide, fossil": "CO",
     "Carbon monoxide, non-fossil": "CO", "Methane, fossil": "methane", "Methane, non-fossil": "methane",
 }
-NUTRIENTS = {"Nitrate": "nitrate leached", "Phosphate": "phosphate run off"}
+#: the nutrient that limits growth decides the category: phosphorus in fresh water, nitrogen in the sea
+FRESHWATER = {"Phosphate": "phosphate run off"}
+MARINE = {"Nitrate": "nitrate leached"}
 POLLUTANTS = ("pm25", "pm10", "tsp", "so2", "nox", "nh3", "co", "co-bio", "nmvoc")
 
 
@@ -133,7 +136,8 @@ def further(plan: Plan, emissions: list[dict], inputs: list[dict], unknown: str)
 
     state("Acidification", ACIDIFYING, "own acid gases")
     state("Photochemical ozone formation", OZONE_FORMING, "own NMVOC, CO and NOx")
-    state("Nitrogen and phosphorus to water", NUTRIENTS, "own effluent or field losses")
+    state("Freshwater eutrophication", FRESHWATER, "own phosphorus to water")
+    state("Marine eutrophication", MARINE, "own nitrogen to water")
     minerals = [r["flow"]["name"].lower() for r in plan.resources if r["flow"]["categories"] == ["natural resource", "in ground"] and r["source"].startswith(MINERAL)]
     if minerals:
         plan.status["Mineral resources"] = f"{CARRIED}, {' and '.join(minerals)} taken from the ground, losses counted only where the row says so{rest}"

@@ -21,14 +21,15 @@ sys.path.insert(0, str(KIT / "scripts"))
 import lci_flows  # noqa: E402
 import open_categories as oc  # noqa: E402
 
-ENERGY, WATER, PM, ACID, SMOG, NUTRIENTS, MINERALS, ODP, RADIATION = oc.CATEGORIES
+ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION = oc.CATEGORIES
 KINDS = {
     ENERGY: {"coal-hard", "coal-brown", "gas", "oil", "uranium", "hydro", "wind", "solar", "geothermal", "biomass"},
     WATER: {"water-cooling", "water-any", "water-river", "water-well", "water-sea", "water-to-air", "water-to-river"},
     PM: {"pm25", "pm10", "tsp", "so2", "nox", "nh3"},
     ACID: {"so2", "nox", "nh3"},
     SMOG: {"nox", "nmvoc", "co", "co-bio", "ch4"},
-    NUTRIENTS: {"nitrate", "phosphate"},
+    FRESHWATER: {"phosphate"},
+    MARINE: {"nitrate"},
     MINERALS: {k for k, f in oc.load_factors(KIT)["flows"].items() if f["categories"] == ["natural resource", "in ground"] and "mj" not in f},
     ODP: set(),
     RADIATION: set(),
@@ -280,17 +281,47 @@ def test_coal_electricity_acidification_and_ozone_by_hand(activities, traci, cro
     assert smog == pytest.approx((24.7936 * 209 + 0.0556223 * 8.7 + 3.59536 * 1.0) * gj / 1000, rel=1e-5)
 
 
-def test_wheat_nutrients_by_hand(activities, factors) -> None:
-    """Nitrate is the leached nitrogen behind the indirect N2O of the same activity; phosphorus 5 % of what is applied."""
+@pytest.mark.parametrize(("flow", "carried", "other"), [("Phosphate", FRESHWATER, MARINE), ("Nitrate", MARINE, FRESHWATER)])
+@pytest.mark.parametrize("inputs", [[], [{"use": "diesel"}]])
+def test_each_eutrophication_category_follows_its_own_nutrient(flow, carried, other, inputs) -> None:
+    """Phosphorus alone never makes an activity carry marine eutrophication, nor nitrogen the freshwater one."""
+    plan = oc.Plan()
+    oc.further(plan, [{"flow": {"name": flow}}], inputs, "no such flow")
+    assert plan.status[carried].startswith(f"{oc.CARRIED}, {flow.lower()}")
+    assert plan.status[other].startswith(oc.INPUTS if inputs else oc.NOT)
+
+
+def test_every_crop_carries_freshwater_eutrophication(activities, factors) -> None:
+    _crops_carry(FRESHWATER, "phosphate", activities, factors)
+
+
+def test_every_crop_carries_marine_eutrophication(activities, factors) -> None:
+    _crops_carry(MARINE, "nitrate", activities, factors)
+
+
+def _crops_carry(category: str, flow: str, activities, factors) -> None:
+    """The crops of open_crops.py carry the nutrient in a positive amount and say so; no other activity does."""
+    crops = {(a["id"], a["location"]) for a in yaml.safe_load((KIT / "lci/open/crops.yaml").read_text(encoding="utf-8"))["activities"]}
+    assert crops and {k for k, a in activities.items() if _amounts(a, factors).get(flow, 0.0) > 0} == crops
+    assert {k for k, a in activities.items() if _statement(a)[category].startswith(oc.CARRIED)} == crops
+    assert all(f"{oc.CARRIED}, {flow}" in _statement(activities[k])[category] for k in crops)
+
+
+def test_wheat_marine_eutrophication_by_hand(activities, factors) -> None:
+    """Nitrate is the leached nitrogen behind the indirect N2O of the same activity."""
     act = activities[("wheat-grain-fr", "FR")]
-    found = _amounts(act, factors)
     n_applied = found_n = None
     for item in act["emissions"]:
         if item["source"].startswith("Nitrate leached"):
             n_applied, found_n = (float(x) for x in re.findall(r"([\d.]+) kg N of", item["source"]))
-    assert found["nitrate"] == pytest.approx((n_applied + found_n) * 0.3 * 62.004 / 14.007, rel=1e-3)
+    assert _amounts(act, factors)["nitrate"] == pytest.approx((n_applied + found_n) * 0.3 * 62.004 / 14.007, rel=1e-3)
+
+
+def test_wheat_freshwater_eutrophication_by_hand(activities, factors) -> None:
+    """Phosphorus is 5 % of what is applied, counted as phosphate."""
+    act = activities[("wheat-grain-fr", "FR")]
     tsp = next(i["amount"] for i in act["inputs"] if i.get("use") == "triple-superphosphate")
-    assert found["phosphate"] == pytest.approx(tsp * 0.53628 * 61.948 / 141.945 * 0.05 * 94.971 / 30.974, rel=1e-4)
+    assert _amounts(act, factors)["phosphate"] == pytest.approx(tsp * 0.53628 * 61.948 / 141.945 * 0.05 * 94.971 / 30.974, rel=1e-4)
 
 
 def test_every_mine_carries_its_mineral(activities, factors) -> None:
