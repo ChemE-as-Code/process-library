@@ -1613,7 +1613,7 @@ class Linker:
             "location": proxy["location"],
             "database": self.db_name,
             "atlas location rule": "fixed",
-            **({"_estimate": pid} if proxy.get("basis") else {}),
+            **({"_estimate": pid} if proxy.get("basis") else {"atlas proxy": pid}),
         }
 
     def technosphere(self, tid: str, unit: str, where: str) -> dict:
@@ -4318,7 +4318,7 @@ def _screening_shares(built: Built) -> dict[tuple[str, str], dict]:
         keys = inputs.setdefault((meta["atlas process"], meta["atlas dataset"]), {})
         for exc in activity.exchanges:
             if exc["type"] == "technosphere" and exc["amount"]:
-                keys[exc["atlas key"]] = exc.get("atlas code") in screening
+                keys[exc["atlas key"]] = bool(exc.get("atlas proxy")) or exc.get("atlas code") in screening
     return {
         dataset: {
             "screening_share": sum(keys.values()) / len(keys) if keys else 0.0,

@@ -110,9 +110,10 @@ to handle.
 Each `processes[].datasets[]` entry records `screening_definition`
 (`direct-nonzero-technosphere-keys-v1`) and `screening_share` =
 `screening_inputs` / `relevant_inputs` (zero if empty). Count nonzero direct technosphere
-keys once across co-products, including gaps, markets and proxies. Only direct links
-to open activities marked `screening` enter the numerator. The default variant therefore
-reports zero. See [ADR 0076](../docs/adr/0076-count-direct-screening-inputs.md).
+keys once across co-products, including gaps, markets and proxies. The numerator counts direct
+proxies (including unit conversions) and open activities marked `screening`. In the default
+variant only proxies enter the numerator. Both installers report `screening_shares` after
+site and provider selection. See [ADR 0076](../docs/adr/0076-count-direct-screening-inputs.md).
 
 `datapackage.json` also records the **system model** (`system_model`: id, label, methodology
 document and version, the exchanges excluded under cut-off with their decisions, allocation

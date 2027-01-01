@@ -437,8 +437,10 @@ background or tell how much of an impact comes from screening data.
 Under [ADR 0076](adr/0076-count-direct-screening-inputs.md), result-relevant inputs
 are distinct exported technosphere keys with a nonzero amount on any co-product,
 including treatments and credits. Count gaps, markets, proxies and Atlas links in
-the denominator. Only direct targets marked `screening` in the open background count
-in the numerator. Do not follow upstream links. An empty denominator gives zero.
+the denominator. Count all direct proxies (including unit conversions) and open activities
+marked `screening` in the numerator. In the default variant only direct proxies count
+in the numerator. Both installers use the selected providers. Do not follow upstream
+links. An empty denominator gives zero.
 
 ### Automatic plausibility checks
 

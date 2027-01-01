@@ -1008,6 +1008,26 @@ def _build_open(library: Path, out: Path) -> build_lci.Report:
 def test_screening_share_for_every_dataset(library: Path, tmp_path: Path, hydrogen: str) -> None:
     background = None if hydrogen == "default" else "open"
     _open_library(library, hydrogen=hydrogen != "gap")
+    # Convert nitrogen from kg to m3. Both variants use the proxy, and the
+    # open variant resolves its single input to a screening activity.
+    def convert_nitrogen(mappings):
+        tech = mappings["technosphere"]
+        tech["nitrogen"] = {"proxy": "nitrogen-screening", "source": "fixture"}
+        tech["nitrogen-volume"] = {
+            "activity": {"name": "nitrogen by volume", "reference_product": "nitrogen", "unit": "cubic meter", "location": "GLO"},
+            "open": {"activity": "nitrogen-volume", "source": "fixture"}, "source": "fixture",
+        }
+        mappings["proxies"]["nitrogen-screening"]["inputs"] = [
+            {"use": "nitrogen-volume", "amount": 0.8, "source": "fixture: m3 per kg"}
+        ]
+
+    def add_nitrogen(data):
+        steel = next(a for a in data["activities"] if a["id"] == "steel")
+        data["activities"].append({**steel, "id": "nitrogen-volume", "name": "nitrogen by volume",
+                                   "reference_product": "nitrogen", "unit": "cubic meter"})
+
+    _edit_yaml(library / "lci" / "mappings.yaml", convert_nitrogen)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", add_nitrogen)
     if hydrogen == "dataset":
         _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["hydrogen"].update(
             open={"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:H2"}, "source": "fixture"}))
@@ -1016,14 +1036,14 @@ def test_screening_share_for_every_dataset(library: Path, tmp_path: Path, hydrog
     package = _json(out / "lci" / "datapackage.json")
     # Ammonia takes electricity, hydrogen (market, dataset or gap) and a nitrogen proxy.
     # Electrolysis takes electricity, steel, wastewater treatment and sourced water.
-    expected = {"fixture-ammonia": (1, 3), "fixture-electrolysis": (3, 4)}
+    expected = {"fixture-ammonia": (2 if background else 1, 3), "fixture-electrolysis": (3 if background else 0, 4)}
     for process in package["processes"]:
         screening, total = expected.pop(process["id"])
         for dataset in process["datasets"]:
             assert dataset["screening_definition"] == "direct-nonzero-technosphere-keys-v1"
             assert dataset["relevant_inputs"] == total
-            assert dataset["screening_inputs"] == (screening if background else 0)
-            assert dataset["screening_share"] == (screening / total if background else 0.0)
+            assert dataset["screening_inputs"] == screening
+            assert dataset["screening_share"] == screening / total
     assert not expected
 
 

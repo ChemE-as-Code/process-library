@@ -300,7 +300,7 @@ class InstallReport:
     #: ``leave_out_gaps=True``: the mapping gaps left out of the database (process-library ADR 0065)
     gaps_left_out: list[str] = field(default_factory=list)
 
-    #: ADR 0076: fraction of direct nonzero technosphere keys targeting screening open activities
+    #: ADR 0076: fraction of direct nonzero technosphere keys targeting proxies or screening open activities
     screening_shares: dict[tuple[str, str], float] = field(default_factory=dict)
 
     @property
@@ -753,6 +753,23 @@ def _label(ds: dict) -> str:
     return f"{ds.get('name')} | {ds.get('reference product', '')}"
 
 
+def _screening_shares(data: list[dict], rows: dict) -> dict[tuple[str, str], float]:
+    """ADR 0076. Multifunctional exchanges already carry the selected input tuple."""
+    inputs = {}
+    for ds in data:
+        if ds.get("atlas dataset"):
+            keys = inputs.setdefault((ds["atlas process"], ds["atlas dataset"]), {})
+            for exc in ds["exchanges"]:
+                if exc["type"] == "technosphere" and exc["amount"]:
+                    code = exc["input"][1] if exc.get("input") else exc.get("atlas code")
+                    target = rows.get(code, {})
+                    keys[exc["atlas key"]] = (
+                        bool(target.get("atlas proxy") or exc.get("atlas proxy"))
+                        or (bool(target.get("atlas open")) and target.get("atlas data quality") == "screening")
+                    )
+    return {dataset: sum(keys.values()) / len(keys) if keys else 0.0 for dataset, keys in inputs.items()}
+
+
 def install(
     path_or_version: str | Path,
     background: str | None = DEFAULT_BACKGROUND,
@@ -859,18 +876,11 @@ def install(
                 plant = (mode == "plant" or keys) and exc.get("atlas plant activity")
                 prefix, kind, check = ("atlas plant ", "pinned", exc.get("atlas plant check")) if plant else ("atlas ", exc.get("atlas link") or "plant", exc.get("atlas check"))
                 exc.update({"name": exc[f"{prefix}activity"], "reference product": exc[f"{prefix}reference product"], "location": exc[f"{prefix}location"], "database": name})
+                exc.pop("atlas proxy", None)
                 provider = f"{exc['name']} | {exc['reference product']}"
                 report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, str(exc.get(f"{prefix}code") or ""), kind, check or "", requested, *region))
     # Count the selected providers after relocation, before dropping any gaps.
-    inputs = {}
-    for ds in importer.data:
-        if ds.get("atlas dataset"):
-            keys = inputs.setdefault((ds["atlas process"], ds["atlas dataset"]), {})
-            for exc in ds["exchanges"]:
-                if exc["type"] == "technosphere" and exc["amount"]:
-                    target = rows.get(exc.get("atlas code"), {})
-                    keys[exc["atlas key"]] = target.get("atlas data quality") == "screening" and bool(target.get("atlas open"))
-    report.screening_shares = {dataset: sum(keys.values()) / len(keys) if keys else 0.0 for dataset, keys in inputs.items()}
+    report.screening_shares = _screening_shares(importer.data, rows)
 
     for unused in sorted(pins - used):
         report.warnings.append(f"pin {unused!r} matched no input linked inside the Atlas")

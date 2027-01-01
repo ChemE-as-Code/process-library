@@ -477,6 +477,9 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
     # the background alternative: the blowdown goes through the unit proxy to the stub's treatment
     again = install(out / "lci", background="stub-utilities", prefer_atlas=False, overwrite=True)
     assert again.ok and again.atlas_links == [] and again.sign_flipped
+    tower_dataset = ("utility-cooling-tower", "cooling-tower-evaporative-25-35")
+    assert result.screening_shares[tower_dataset] == 0  # electricity and Atlas treatment
+    assert again.screening_shares[tower_dataset] == 1 / 2  # treatment via wastewater-kg
     background = (t["feed:POWER"] * 0.4 + t["product:BD"] * 0.001 * 0.5) / t["product:heat-rejected"]
     assert _score(tower_code, db) == pytest.approx(background, rel=1e-6)
 
@@ -488,9 +491,11 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
     _drop(mf_db)
     mf = install_multifunctional(out / "lci", background="stub-utilities")
     assert mf.ok and len(mf.atlas_links) >= 5, mf.summary()
+    assert mf.screening_shares == result.screening_shares
     assert _score(tower_code, mf_db) == pytest.approx(expected, rel=1e-6)
     mf = install_multifunctional(out / "lci", background="stub-utilities", prefer_atlas=False, overwrite=True)
     assert mf.ok and all(link.provider_code.startswith("proxy:") for link in mf.atlas_links), mf.summary()
+    assert mf.screening_shares == again.screening_shares
     assert _score(tower_code, mf_db) == pytest.approx(background, rel=1e-6)
 
 
@@ -613,7 +618,7 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     result = install(out / "lci", location="DE", flows="biosphere3")
     assert result.ok, result.summary()
     assert result.screening_shares == {
-        ("fixture-ammonia", "fixture-ammonia-hb"): 1 / 3,
+        ("fixture-ammonia", "fixture-ammonia-hb"): 2 / 3,
         ("fixture-electrolysis", "fixture-electrolysis"): 3 / 4,
     }
     assert result.background == "" and "no background" in result.summary() and result.warnings == []
@@ -774,6 +779,7 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
 
     unallocated = install_multifunctional(out / "lci", location="DE")
     assert unallocated.ok and unallocated.flow_list == "open", unallocated.summary()
+    assert unallocated.screening_shares == again.screening_shares
     assert _ar6("fixture-electrolysis:fixture-electrolysis:product:H2", f"{db}-multifunctional") == pytest.approx(h2, rel=1e-6)
 
 
