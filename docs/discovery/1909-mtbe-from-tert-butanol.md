@@ -156,9 +156,11 @@ blending, wastewater treatment, steam and power supply.
   [F]. Excess methanol therefore leaves with the ether and has to be washed out. `mtbe-1` washes
   it out of a C4 overhead, so its splits do not carry over.
 - **Upstream allocation.** With the PO/TBA route (#1520), tert-butanol is a co-product of propylene
-  oxide. The library has propylene oxide by hydrogen peroxide and with styrene, not by PO/TBA, so
-  the link today is `tert-butanol-1`, made from isobutene. MTBE from it goes in a circle: isobutene
-  to tert-butanol to isobutene. **This chain has a sensible footprint only once PO/TBA exists.**
+  oxide. `isobutene-tba-1` links today to `tert-butanol-1`, made from isobutene. MTBE from it goes
+  in a circle: isobutene to tert-butanol to isobutene. **This chain has a sensible footprint only
+  with PO/TBA tert-butanol.** Since 2027-01-01 the library has that route as a concept entry,
+  [propylene-oxide-tba-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/propylene-oxide-tba-1);
+  no consumer is linked to it yet.
 - **Peroxides.** Node P1's tert-butanol holds 0.2 wt% tert-butyl hydroperoxide [A]. [E] decomposes
   peroxides at 100–200 °C ahead of the resin. `tert-butanol-1` contains none, so the step appears
   only with a PO/TBA feed.
