@@ -188,6 +188,24 @@ def test_the_plant_evidence_agrees_with_the_deployment_file():
     assert (capacity["dfpcl-taloja-ipa"], capacity["ineos-herne-ipa"]) == (70200, 85000)
 
 
+def test_what_the_plant_notes_cite_is_among_the_sources():
+    """A note's licence, page or alternative capacity has its source in the same record."""
+    data = yaml.safe_load((KIT / "deployments" / "isopropanol.yaml").read_text(encoding="utf-8"))
+    plants = {p["id"]: p for p in data["plants"]}
+    assert not [i for i, p in plants.items() if "http" in p.get("note", "")]
+    supports = {i: {s["url"]: s["supports"] for s in p["sources"]} for i, p in plants.items()}
+    for plant, url, fact in (
+        ("dfpcl-taloja-ipa", "https://zcc.dicp.ac.cn/nengyuanhuagong2024.pdf", "operator"),
+        ("deepak-phenolics-dahej-ipa", "https://www.godeepak.com/business-phenolics-overview/", "capacity"),
+        ("haike-xinyuan-dongying-ipa", "https://www.cnfin.com/gs-lb/detail/20251113/4334418_1.html", "capacity"),
+        ("haike-xinyuan-dongying-ipa", "https://dmto.dicp.ac.cn/dnl12eng/2005-15.PDF", "capacity"),
+        ("jiangsu-xinhua-binhai-ipa", "https://www.skysevenchem.com/newslist.php?id=867", "capacity"),
+    ):
+        assert fact in supports[plant][url], (plant, url)
+    # the licensed 100,000 t/a is another plant than the recorded one
+    assert "capacity" not in supports["dfpcl-taloja-ipa"]["https://zcc.dicp.ac.cn/nengyuanhuagong2024.pdf"]
+
+
 def test_the_documented_resin_plants_ratios():
     """D-014's arithmetic on the acceptance report's annual figures: 37,460.2 t of propylene for
     50,000 t of isopropanol and 3,000 t of ether."""
