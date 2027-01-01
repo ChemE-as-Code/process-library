@@ -5,14 +5,36 @@
 #     CC BY; Mato Grosso, Brazil, farm gate, no land-use change), carried as fossil CO2 (climate change only);
 #   - beans per kg of oil: 5.2 kg (192.3 kg of oil per t of beans, JRC 2019 v1d Table 189; 11.39 lb of oil per 60 lb
 #     bushel, USDA AER 845);
-#   - crushing energy per kg of crude oil from FEDIOL data in JRC 2019 v1d (Section 6.10, Tables 188 and 189):
-#     0.54 MJ (0.15 kWh) electricity, 3.029 MJ steam, 3 g hexane, 0.31 MJ natural gas for pre-drying;
-#   - refining per kg of refined oil, JRC 2019 v1d Table 190: 1.0256 kg of crude oil, 0.085 MJ electricity, 0.215 MJ
-#     steam, 0.45 g H3PO4, 2.55 g NaOH;
+#   - crushing energy per kg of crude oil, R&D GREET 2024 (Argonne ANL/ESIA-24/21, Table 15; US plants in 2023, NOPA
+#     survey): 1,756 Btu per lb of oil = 4.0845 MJ/kg, of which electricity 13.5 %, natural gas 78.8 %, coal 4.5 %,
+#     landfill gas 0.5 %, diesel 0.001 % (hexane, 2.7 %, is the solvent, counted below);
+#   - refining energy per kg of refined oil, same report, Table 26: 314.8 Btu per lb = 0.73222 MJ/kg, of which
+#     electricity 12.6 %, natural gas 65.0 %, coal 21.7 %, landfill gas 0.3 %;
+#   - materials, JRC 2019 v1d Tables 189 and 190: 3 g hexane per kg of crude oil; per kg of refined oil 1.0256 kg of
+#     crude oil, 0.45 g H3PO4, 2.55 g NaOH;
 #   - allocation: MASS, 20.6 % of the farming and crushing burden to the oil, 79.4 % to the meal (USDA AER 845,
 #     Pradhan et al. 2009, pp. 12-13; hulls excluded), the library's physical default (docs/system-model.md section 2).
 #     Refining is not allocated (it handles the oil only).
 # Per kg of refined oil the allocation factor on farming and crushing is 1.0256 x 0.206 = 0.211274.
+#
+# Crushing and refining energy, JRC 2019 v1d (FEDIOL, until 2026) -> R&D GREET 2024, per kg of refined oil after
+# allocation, in kWh (heat as delivered):
+#                                  crushing               refining               total
+#     electricity             0.031691 -> 0.032360   0.023611 -> 0.025628   0.055302 -> 0.057988
+#     steam (market mix)      0.177763 -> 0          0.059722 -> 0          0.237485 -> 0
+#     heat, natural gas       0.018193 -> 0.165377   0        -> 0.115551   0.018193 -> 0.280928
+#     heat, coal boiler       0        -> 0.008953   0        -> 0.036634   0        -> 0.045587
+# Cradle to gate (open build, default site DE, AR6 GWP100): 0.440 -> 0.470 kg CO2e per kg of refined oil (+6.7 %).
+# Crushing itself falls (delivered heat 0.195956 -> 0.174330 kWh, 11 % less); the rise is the refining, whose heat is
+# 2.5 times the JRC figure and a fifth of whose energy is coal. The report does not say which refining steps its 26
+# plants run (deodorising could explain the difference), so the refining figure is read as an upper estimate for a
+# refined, bleached oil.
+# GREET gives fuel bought, the JRC steam used. Fuel becomes delivered heat with the efficiencies the library's own heat
+# entries divide by (gas 0.87, coal boiler 0.83), so the fuel burnt is GREET's. GREET does not split steam from direct
+# drying gas; all gas is heat-natural-gas. ASSUMED: net calorific values (GREET's usual basis; Tables 15 and 26 do not
+# say), the plant's drying is inside the crushing total, and landfill gas and diesel are counted as natural gas.
+# Not taken from GREET, to keep the basis of #1804: beans (4.39 lb per lb of oil in Table 15, 5.2 here), crude per refined
+# oil (1.04 in Table 26, 1.0256 here) and NaOH (1.2 g per lb = 2.65 g/kg in Table 26, 2.55 here).
 # Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
 # marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
@@ -24,17 +46,17 @@ activities:
   location: GLO
   inputs:
   - use: electricity
-    amount: 0.055302
-    source: 'Crushing 0.15 kWh per kg of crude oil (0.54 MJ, JRC 2019 v1d Tables 188-189, FEDIOL data) x 0.211274 (1.0256 kg crude per kg refined x 20.6 % mass allocation) = 0.031691, plus refining 0.085 MJ / 3.6 = 0.023611 kWh (JRC Table 190, not allocated). Grid electricity of the site.'
-  - use: steam-heat
-    amount: 0.237485
-    source: 'Crushing steam 3.029 MJ per kg of crude oil / 3.6 = 0.841389 kWh x 0.211274 = 0.177763, plus refining steam 0.215 MJ / 3.6 = 0.059722 kWh (JRC 2019 v1d Tables 189-190). Steam counted as heat delivered (kWh).'
+    amount: 0.057988
+    source: 'Crushing 1,756 Btu per lb of crude oil x 2.326 kJ/kg per Btu/lb = 4.084456 MJ per kg, x 13.5 % electricity / 3.6 = 0.153167 kWh (R&D GREET 2024, ANL/ESIA-24/21 Table 15) x 0.211274 (1.0256 kg crude per kg refined x 20.6 % mass allocation) = 0.032360, plus refining 314.8 Btu per lb of refined oil = 0.732225 MJ per kg x 12.6 % / 3.6 = 0.025628 kWh (Table 26, not allocated). Counted at the plant meter. Grid electricity of the site.'
   - use: heat-natural-gas
-    amount: 0.018193
-    source: 'Pre-drying gas 0.31 MJ per kg of crude oil (JRC 2019 v1d Table 188) / 3.6 = 0.086111 kWh x 0.211274 = 0.018193.'
+    amount: 0.280928
+    source: 'Crushing 4.084456 MJ per kg of crude oil x 79.301 % (natural gas 78.8 %, with landfill gas 0.5 % and diesel 0.001 % counted as natural gas, ASSUMED) / 3.6 = 0.899726 kWh of fuel (R&D GREET 2024, ANL/ESIA-24/21 Table 15) x 0.87 = 0.782762 kWh of heat x 0.211274 = 0.165377, plus refining 0.732225 MJ per kg of refined oil x 65.3 % (natural gas 65.0 %, landfill gas 0.3 %) / 3.6 = 0.132817 kWh of fuel (Table 26) x 0.87 = 0.115551. 0.87 is the efficiency heat-natural-gas-furnace divides by, so the gas burnt is GREET''s; fuel read on the net calorific value (ASSUMED). Steam and direct drying together.'
+  - use: steam-boiler-coal
+    amount: 0.045587
+    source: 'Crushing 4.084456 MJ per kg of crude oil x 4.5 % coal / 3.6 = 0.051056 kWh of fuel (R&D GREET 2024, ANL/ESIA-24/21 Table 15) x 0.83 = 0.042376 kWh of heat x 0.211274 = 0.008953, plus refining 0.732225 MJ per kg of refined oil x 21.7 % / 3.6 = 0.044137 kWh of fuel (Table 26) x 0.83 = 0.036634. 0.83 is the efficiency of the library''s coal boiler (steam-boilers.yaml), so the coal burnt is GREET''s.'
   - use: n-hexane
     amount: 0.000634
-    source: 'Solvent make-up 3 g per kg of crude oil (JRC 2019 v1d Table 189, FEDIOL data) x 0.211274 = 0.000634 kg. Hexane is a petroleum-derived solvent; its emissions to air are not counted separately.'
+    source: 'Solvent make-up 3 g per kg of crude oil (JRC 2019 v1d Table 189, FEDIOL data) x 0.211274 = 0.000634 kg. R&D GREET 2024 carries 2.7 % of 1,756 Btu per lb of oil as hexane (0.11 MJ per kg, about 2.5 g), from its 2023 version, as the survey asked for none. Hexane is a petroleum-derived solvent; its emissions to air are not counted separately.'
   - use: phosphoric-acid
     amount: 0.00045
     source: 'Degumming acid, 0.45 g H3PO4 per kg of refined oil (JRC 2019 v1d Table 190), counted as H3PO4 100 %.'
@@ -52,16 +74,20 @@ activities:
       licence: CC-BY-4.0
       terms: Open access under CC BY (checked on the PMC page); a single published figure used as a fact in our own form, with credit (lci/open/NOTICE.md).
       url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5426630/
-    - citation: 'Edwards R, O''Connell A, Padella M, et al. (2019), Definition of input data to assess GHG default emissions from biofuels in EU legislation, version 1d, EUR 28349 EN, JRC115952, doi:10.2760/69179, soybean pathway Section 6.10, Tables 178-190 (oil yield, crushing and refining inputs; FEDIOL 2013 data)'
+    - citation: 'Edwards R, O''Connell A, Padella M, et al. (2019), Definition of input data to assess GHG default emissions from biofuels in EU legislation, version 1d, EUR 28349 EN, JRC115952, doi:10.2760/69179, soybean pathway Section 6.10, Tables 178-190 (oil yield, hexane, crude oil per refined oil, refining chemicals; FEDIOL 2013 data)'
       licence: cited-facts
       terms: European Commission reuse policy (Decision 2011/833/EU), source acknowledged; single input figures used as facts in our own form, no table copied.
       url: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC115952/kj3a28349enn_online.pdf
+    - citation: 'Wang M, Cai H, Liu X, Kwon H, Gracida-Alvarez U, Kar S, Do TN, Ou L, Sykora T, Elgowainy A (2025), Life Cycle Analysis of Greenhouse Gas Emissions of Clean Fuels with the R&D GREET 2024 Model, Argonne National Laboratory, ANL/ESIA-24/21 (Table 15, crushing energy per lb of oil extracted; Table 26, refining energy per lb of refined oil; surveys of 52 and 26 US plants by NOPA for 2023, as Argonne reports them)'
+      licence: cited-facts
+      terms: A US Department of Energy laboratory report, free online; it states no reuse licence, so single figures only are used as facts in our own form, with credit, and no table is copied.
+      url: https://publications.anl.gov/anlpubs/2025/02/193611.pdf
     - citation: 'Pradhan A, Shrestha DS, McAloon A, Yee W, Haas M, Duffield JA, Shapouri H (2009), Energy Life-Cycle Assessment of Soybean Biodiesel, USDA Agricultural Economic Report No. 845, pp. 12-13 (oil yield 11.39 lb per bushel; mass allocation 20.6 % oil)'
       licence: cited-facts
       terms: A work of the US Government (public domain); single figures used as facts in our own form.
       url: https://www.ers.usda.gov/publications/pub-details?pubid=84390
     reference_year: 2014
-    geography: Farming Mato Grosso, Brazil; crushing and refining the EU industry average (FEDIOL); a screening mix, not one supply chain
+    geography: Farming Mato Grosso, Brazil; crushing and refining energy US plants in 2023 (NOPA survey, in GREET), their materials the EU industry average (FEDIOL); a screening mix, not one supply chain
     notes: >-
       EXCLUDES LAND-USE CHANGE: a lower bound, not the footprint of soybean oil. Land-use change depends on origin and on the accounting
       convention and is large: CARB 2009 (GTAP) puts the indirect land-use change of soy biodiesel at 62 g CO2e/MJ, about 2.2 kg CO2e per kg of oil, and
@@ -73,7 +99,16 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
-      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
+      process dust and gases not modelled. Acidification through the inputs only, as far as each carries it;
+      own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+      carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+      far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+      only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+      inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+      only where available. Freshwater ecotoxicity through the inputs only where available (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Refined, bleached soybean oil per kg, cradle to gate, excluding land-use change, mass allocation (20.6 % to the oil): farming as one cited
-    CO2e fact, crushing and refining inputs from JRC 2019 v1d on existing library entries. A lower bound: add +2 to +4 kg CO2e per kg for land-use change.
+    CO2e fact, crushing and refining energy from R&D GREET 2024 and their materials from JRC 2019 v1d on existing library entries. A lower bound: add +2 to +4 kg CO2e per kg for land-use change.

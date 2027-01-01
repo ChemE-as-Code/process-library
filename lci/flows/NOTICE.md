@@ -41,6 +41,11 @@ Recommendations for Use, EPA/600/R-19/131, US EPA.
 The biosphere3 side of each entry (name, categories, unit, UUID) is ecoinvent's elementary flow list as
 bw2io distributes it under the BSD-3-Clause licence, as the rest of `lci/mappings.yaml` already uses it.
 
+## The library's own flows
+
+`library-flows.yaml` holds flows FEDEFL has none for (land transformation). They are the library's own work under CC BY 4.0 and
+are **not** part of FEDEFL or endorsed by the US EPA; only the context names follow FEDEFL's.
+
 ## IPCC AR6 global warming potentials
 
 `lci/methods/ipcc-ar6-gwp.yaml` uses single numbers (GWP-20 and GWP-100 of the species the Atlas emits)
@@ -48,10 +53,10 @@ from IPCC (2021), Climate Change 2021: The Physical Science Basis, Working Group
 and its Supplementary Material, Table 7.SM.7. They are cited facts in our own form, each with its table and
 row; no table is copied.
 
-## TRACI 2.2, particulate matter
+## TRACI 2.2
 
-`lci/methods/traci-2.2-particulate.yaml` uses five factors of the US EPA's Tool for Reduction and Assessment of Chemicals and
-Other Environmental Impacts, version 2.2 (traci_2_2.xlsx, updated 2022-03-02), sheet Substances, column of particulate air. TRACI
+The files `lci/methods/traci-2.2-*.yaml` (particulate matter, acidification, ozone formation, ozone depletion) use single factors of the US EPA's Tool for Reduction and Assessment of Chemicals and
+Other Environmental Impacts, version 2.2 (traci_2_2.xlsx, updated 2022-03-02), sheet Substances, the air column of each category. TRACI
 is a work of the US Government; each factor is cited with its row.
 
 ## Not used: AWARE 2.0
@@ -66,3 +71,10 @@ The EF 3.1 reference package of the European Commission's JRC (elementary flows 
 factors) states no licence on its download page (Knowledge for Policy, "Reference package 3.1", read
 2026-12-13), and the package could not be retrieved without the site's interactive download. Its terms
 for redistribution under CC BY 4.0 are not verified, so it is not used (ADR 0060).
+
+### Trace flows (#1817)
+
+The air mappings use the bw2io 3.9 elementary exchange XML and US EPA FEDEFL 1.4.0
+ChemicalsFlowables and ChemicalsFlowablePrimaryContexts under the terms above.
+UUIDs follow flowlist.py and esupy.make_uuid (flowable, context and unit).
+The TRACI ozone decisions cite Substances column AC. No USEtox factors are included.

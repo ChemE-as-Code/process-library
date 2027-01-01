@@ -265,7 +265,11 @@ reactors: no runaway screening applies (D-003). No HAZOP at this stage.
 Decision: `feed:OIL` links to the open activity `soybean-oil-refined` (lci/open/soybean-oil.yaml, #1804),
 per kg of refined oil, cradle to gate, EXCLUDING land-use change (LUC). The farming is one cited fact
 (Cerri et al. 2017, 0.316 kg CO2e per kg of beans) times about 5.2 kg of beans per kg of oil; crushing and
-refining inputs are from JRC 2019 v1d (FEDIOL data). The meal is the crushing's co-product and the burden is
+refining energy is from Argonne's R&D GREET 2024 (ANL/ESIA-24/21, Tables 15 and 26: 1,756 Btu per lb of crude oil
+and 314.8 Btu per lb of refined oil, US plants in 2023), their hexane and chemicals from JRC 2019 v1d (FEDIOL data).
+Updated 2027-01-01: the energy was JRC's before; the background goes from 0.440 to 0.470 kg CO2e per kg of refined
+oil (+6.7 %), crushing lower and refining higher (lci/open/soybean-oil.yaml). The flowsheet and the foreground LCI
+do not change. The meal is the crushing's co-product and the burden is
 allocated by mass, 20.6 % to the oil (USDA AER 845, as SRC-2), the same physical rule as D-011. The result is a
 lower bound: LUC depends on origin and accounting convention, and adds roughly +2 to +4 kg CO2e per kg of oil
 (CARB 2009 GTAP about 2.2; Alcock et al. 2022 median 4.25 kg per kg refined oil with economic allocation), which

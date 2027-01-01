@@ -1,0 +1,17 @@
+# propylene-oxide-tba-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (DESIGN.md D-010).
+# Linked here: isobutane, oxygen and propylene to their Atlas producers; steam and chilled water to
+# shared entries; the oxygenates cut and the two vents to energy recovery, the catalyst residue to
+# incineration. Electricity and cooling water link through the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:ICF": {dataset: {path: processes/butane-isomerisation-1/lca/dataset.yaml, product: "product:IC4P"}, source: "the Atlas producer butane-isomerisation-1, 99.91 wt% isobutane, kg for kg; its 0.09 wt% n-butane counted as isobutane (D-010)"}
+  "feed:OXF": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, gaseous oxygen 99.7 mol% at 31 bar(a), the grade and pressure the balance takes (D-003)"}
+  "feed:PRF": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, polymer-grade propylene, kg for kg, as propylene-oxide-1 links it"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as the heat it delivers (kWh)"}
+  "product:CHW": {use: chilled-water, source: "heat taken into chilled water at 279 K (Q3, Q10, Q14)"}
+  "product:OXC": {use: energy-recovery, source: "acetone and methanol cut burnt as fuel on site with its heat recovered: cut-off at the point of energy recovery, no credit (ADR 0054; D-010)"}
+  "product:OVT": {use: energy-recovery, source: "oxidation vent with 11 wt% isobutane to the fuel system: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:PVT": {use: energy-recovery, source: "propylene-rich vent burnt as fuel gas on site: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:RES": {use: incineration-c60, source: "incineration of the catalyst residue; 64.5 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}

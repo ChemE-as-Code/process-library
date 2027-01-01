@@ -19,7 +19,7 @@ Files (``<out>/lci/``):
   reference-data UUIDs (``olca_schema.units``) as their identifiers and only the units the package
   uses (conversion factors to the group's reference unit: ``UNIT_GROUPS``), so the package imports
   into an empty openLCA database (into one with reference data, import without overwriting existing entities). The open variant also
-  carries the library's **impact methods** (IPCC AR6, TRACI 2.2 particulate matter, cumulative energy demand; ADR 0060, ADR 0074) as an
+  carries the library's **impact methods** (IPCC AR6, TRACI 2.2, cumulative energy demand; ADR 0060, ADR 0074) as an
   ``ImpactMethod`` with one ``ImpactCategory`` per indicator (GWP100, GWP20, ...), its factors keyed by
   the FEDEFL flows of the package (every flow the method names is in the package), so a product
   system calculates in openLCA with nothing else imported. The default variant carries no method:
@@ -297,7 +297,7 @@ class _Olca:
             if entry.get("atlas biosphere3 uuid"):  # the open variant (ADR 0060)
                 fid = entry["atlas flow uuid"]
                 note = (
-                    "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List); biosphere3 "
+                    (f"A flow of the library's own list ({entry['atlas flow list']}), NOT FEDEFL, which has none for it (ADR 0075)" if entry.get("atlas flow list") else "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List)") + "; biosphere3 "
                     f"{entry['atlas biosphere3 uuid']}" + (f", {entry['atlas biosphere3 factor']} biosphere3 units per unit" if entry.get("atlas biosphere3 factor") else "") + "."
                 )
             elif entry.get("atlas flow uuid"):

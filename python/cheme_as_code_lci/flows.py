@@ -4,7 +4,7 @@ Every Atlas workbook and multifunctional file has the table ``elementary flows``
 biosphere3 flows the library uses to the US EPA's open Federal LCA Commons Elementary Flow List (FEDEFL),
 with ``factor`` (FEDEFL units per biosphere3 unit). The open background variant (``-open``) exports its
 elementary exchanges under their FEDEFL identity and also carries the table ``method``: the IPCC AR6
-global warming potentials (GWP100, GWP20), the TRACI 2.2 particulate matter factors and the cumulative energy
+global warming potentials (GWP100, GWP20), the TRACI 2.2 factors and the cumulative energy
 demand (fossil, nuclear, renewable, total; ADR 0074) keyed by those flows.
 
 - ``flows="open"`` (the open variant's default): the FEDEFL flows are created in a biosphere database of
@@ -71,7 +71,8 @@ def ensure_open_flows(bd, name: str, rows: list[dict]) -> int:
     if name not in bd.databases:
         bd.Database(name).register(
             description="FEDEFL elementary flows of the ChemE-as-Code Atlas (US EPA Federal LCA Commons Elementary Flow List, MIT), "
-            "the subset the Atlas uses (process-library ADR 0060)",
+            "the subset the Atlas uses (process-library ADR 0060), and the library's own flows where FEDEFL has none "
+            "('atlas flow list' atlas-<version>, ADR 0075)",
             atlas_flow_list=name,
         )
     db = bd.Database(name)
@@ -87,6 +88,7 @@ def ensure_open_flows(bd, name: str, rows: list[dict]) -> int:
         node = db.new_node(
             code=code, name=row["name"], categories=categories, unit=row["unit"],
             type="natural resource" if categories[0] == "resource" else "emission",
+            **({"atlas flow list": row["list"]} if row.get("list") else {}),
             **({"CAS number": row["cas"]} if row.get("cas") else {}),
         )
         node.save()

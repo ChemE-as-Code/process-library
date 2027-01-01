@@ -180,6 +180,8 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
             "database": entry.get("database"),
         }
         if entry.get("atlas biosphere3 uuid"):
+            if entry.get("atlas flow list"):
+                out["flow"]["list"] = entry["atlas flow list"]  # the library's own flow, where FEDEFL has none (ADR 0075)
             # ADR 0060: the open variant names the FEDEFL flow; the biosphere3 flow it stands for, and its units per unit
             out["flow"]["biosphere3"] = {"uuid": entry["atlas biosphere3 uuid"], **({"factor": entry["atlas biosphere3 factor"]} if entry.get("atlas biosphere3 factor") else {})}
         if entry.get("atlas split"):

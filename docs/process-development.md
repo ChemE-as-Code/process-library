@@ -42,6 +42,10 @@ use only process names/types as suggestions, not the authors' datasets, expert d
 graphs, code, logs or simulation files.
 The [crosswalk of its 30 process names](discovery/115-text-to-flowsheet-crosswalk.md) compares them with
 the library and lists the candidates.
+The [LAPSE model crosswalk](discovery/314-lapse-models-crosswalk.md) maps simulation records to existing routes and identifies publications to check for design and inventory facts.
+[DWSIM/FOSSEE flowsheets #313](https://github.com/ChemE-as-Code/process-library/issues/313) (CC BY-SA)
+are leads only: names and references, never files, drawings or stream values.
+The [triage of its 275 entries](discovery/313-dwsim-fossee-triage.md) holds the pilot outcome and the candidates.
 [Future-process catalogue #174](https://github.com/ChemE-as-Code/process-library/issues/174) uses Wikipedia's
 chemical-process category and Ullmann's Encyclopedia for names only. The
 [Wikipedia and coverage crosswalk](discovery/174-wikipedia-coverage-crosswalk.md) sorts the names read so far, maps the

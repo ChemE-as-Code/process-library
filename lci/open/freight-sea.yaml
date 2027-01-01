@@ -42,6 +42,12 @@ activities:
       - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
         amount: 7.71225e-05
         source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+      - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+        amount: 4.09609e-06
+        source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
+      - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+        amount: 1.86389e-06
+        source: "Exhaust: EMEP/EEA 2023, 1.A.3.d Table 3-1, bunker fuel oil; SO2 = 20 g per kg and % of sulfur at the 0.5 % limit of 2020; the PM10 figure counted as all below 2.5 um (ASSUMED, the table gives no PM2.5); 0.0011161 kg of fuel (Fuel burnt: direct CO2 0.00349 kg / 77.4 kg CO2 per GJ (IPCC 2006 Table 1.4), residual fuel oil (ASSUMED for every ship) / 40.4 MJ per kg)."
       # <<< scripts/open_categories.py
     # >>> scripts/open_categories.py
     resources:
@@ -83,7 +89,14 @@ activities:
         Impact categories beyond climate change. Energy resources carried here, the fuel burnt; the energy of
         its supply chain not modelled. Water not modelled, no inputs, and the source gives greenhouse gases
         only. Particulate matter and precursors carried here, exhaust (NH3 not estimated by the source); the
-        supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
+        supply chain not modelled. Acidification carried here, SO2 and NOx. Photochemical ozone formation
+        carried here, NOx, NMVOC, CO and methane. Freshwater eutrophication not modelled, no inputs, and the
+        source gives greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source
+        gives greenhouse gases only. Mineral resources not modelled, no inputs, and the source gives
+        greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is
+        counted in the open activities. Ionising radiation not modelled, the open flow list of the library
+        holds no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity
+        not modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Sea freight per tonne-kilometre of the average bulk carrier, from DESNZ 2026 (OGL v3.0): the ship's
       direct CO2, CH4 and N2O plus the well-to-tank of its fuel. Excluded: ship construction and

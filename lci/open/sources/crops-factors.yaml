@@ -12,6 +12,17 @@ sources:
     terms: "FAO Statistical Database Terms of Use, read 2026-12-31: CC BY 4.0, attribution in the form given, no suggestion of an FAO endorsement. Changes: three-year mean, combined with other data."
     url: https://www.fao.org/faostat/en/#data/QCL
     file: Production_Crops_Livestock_E_All_Data_(Normalized).csv
+  faostat-rl:
+    citation: "FAO. 2026. FAOSTAT: Land Use. Accessed on 1 January 2027. https://www.fao.org/faostat/en/#data/RL Licence: CC-BY-4.0. (area of cropland, forest land and permanent meadows and pastures, and carbon stock in living biomass of forest land, 1997 to 1999 and 2017 to 2019)"
+    licence: CC-BY-4.0
+    terms: "FAO Statistical Database Terms of Use, read 2026-12-31: CC BY 4.0, attribution in the form given, no suggestion of an FAO endorsement. Changes: three-year means, differences and ratios computed from the values."
+    url: https://www.fao.org/faostat/en/#data/RL
+    file: Inputs_LandUse_E_All_Data_(Normalized).csv
+  ex-act-2016:
+    citation: "Bernoux M, et al. (2016), EX-ACT Technical Guidelines, Version 7, FAO, EASYPol Module 218 (IPCC 2006 Tier 1 defaults as FAO restates them: reference soil carbon stocks, Table NFOLUC-3; stock change factors of annual cropland and flooded rice, Table NFOLUC-4; biomass carbon of grassland and annual crops, Table DM-9)"
+    licence: cited-facts
+    terms: "FAO publication under copyright, not openly licensed (terms in lci/open/NOTICE.md); single default values are used as facts, each with its table cited; no table is copied. The IPCC site refuses automated access, so the guidelines themselves were not read."
+    url: https://www.fao.org/fileadmin/templates/ex_act/pdf/Technical_guidelines/EX-ACT_technicaldescription_EN_v7.pdf
   faostat-gce:
     citation: "FAO. 2026. FAOSTAT: Emissions from Crops. Accessed on 31 December 2026. https://www.fao.org/faostat/en/#data/GCE Licence: CC-BY-4.0. (nitrogen in crop residues, rice methane and synthetic fertiliser N2O, FAO Tier 1, 2018)"
     licence: CC-BY-4.0
@@ -137,6 +148,38 @@ locations:
   UA: {name: Ukraine, iso3: UKR, faostat: Ukraine}
   US: {name: United States, iso3: USA, faostat: United States of America}
   VN: {name: Viet Nam, iso3: VNM, faostat: Viet Nam}
+
+# Direct land-use change (#1816, ADR 0075): the growth of a crop over 20 years that the growth of the country's cropland
+# explains, the land it came from, and the carbon lost, spread evenly over the 20 years.
+land_use_change:
+  start_years: [1997, 1998, 1999]
+  period: 20
+  faostat_rows:
+    - [Cropland, Area]
+    - [Forest land, Area]
+    - [Permanent meadows and pastures, Area]
+    - [Forest land, Carbon stock in living biomass]
+  refs: [faostat-rl, ex-act-2016]
+  # IPCC 2006 Tier 1 throughout (the 2019 Refinement was not mixed in: its factors belong to its own reference stocks)
+  crop_t_c_per_ha: {value: 5.0, source: "biomass carbon of an annual crop one year after conversion (EX-ACT, Table DM-9)"}
+  f_lu_flooded_rice: {value: 1.1, source: "long-term flooded rice (EX-ACT, Table NFOLUC-4): soil gains carbon, counted as no loss"}
+  # grass_t_c_per_ha: above and below ground; f_lu: soil carbon after 20 years as an annual crop over the native stock
+  zones:
+    cool-temperate-moist: {grass_t_c_per_ha: 6.39, f_lu: 0.69}
+    warm-temperate-moist: {grass_t_c_per_ha: 6.35, f_lu: 0.69}
+    warm-temperate-dry: {grass_t_c_per_ha: 2.87, f_lu: 0.80}
+    tropical-moist: {grass_t_c_per_ha: 7.57, f_lu: 0.48}
+    tropical-wet: {grass_t_c_per_ha: 7.57, f_lu: 0.48}
+  # One climate and one soil class per country, ASSUMED by us for its arable frontier; soc_t_per_ha is the native
+  # reference stock of that class, 0 to 30 cm. Only the countries whose cropland grew need a row.
+  countries:
+    AR: {zone: warm-temperate-moist, soc_t_per_ha: 88, soil: "high-activity clay"}
+    AU: {zone: warm-temperate-dry, soc_t_per_ha: 38, soil: "high-activity clay"}
+    BR: {zone: tropical-moist, soc_t_per_ha: 47, soil: "low-activity clay"}
+    ID: {zone: tropical-wet, soc_t_per_ha: 60, soil: "low-activity clay"}
+    NL: {zone: cool-temperate-moist, soc_t_per_ha: 95, soil: "high-activity clay"}
+    TH: {zone: tropical-moist, soc_t_per_ha: 47, soil: "low-activity clay"}
+    VN: {zone: tropical-moist, soc_t_per_ha: 47, soil: "low-activity clay"}
 
 # Per crop: names in the sources, countries, and the energy and lime rows. `default` applies to every country
 # without its own entry. Diesel: gj_per_ha, l_per_ha, l_per_t or mj_per_kg; heat mj_per_kg; electricity kwh_per_kg.

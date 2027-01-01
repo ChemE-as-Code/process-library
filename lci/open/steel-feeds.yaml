@@ -45,6 +45,12 @@ activities:
   - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
     amount: 2.72e-08
     source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+    amount: 3.66316e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
+  - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+    amount: 1.14818e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.0034 kg of fuel (input diesel 0.0034)."
   - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
     amount: 5.0e-06
     source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
@@ -54,6 +60,12 @@ activities:
   - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
     amount: 5.2e-05
     source: "Process emissions: EMEP/EEA 2023, 2.A.5.a Table 3-1 (p. 5), quarrying and mining of minerals other than coal, per kg of mineral; 1 kg (1 kg of ore)."
+  # <<< scripts/open_categories.py
+  # >>> scripts/open_categories.py
+  resources:
+  - flow: {uuid: 8ce3ff02-7a1e-48e3-881e-3248b944f28a, name: "Iron", categories: [natural resource, in ground], unit: kilogram}
+    amount: 0.635
+    source: "Extraction: Fe2O3 90.8 wt-%, 63.5 % Fe, the ASSUMED traded hematite of iron-steel-1 (DESIGN.md), its moisture not taken off."
   # <<< scripts/open_categories.py
   data_quality:
     status: screening
@@ -66,6 +78,9 @@ activities:
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     # >>> scripts/open_categories.py
+    - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
+      licence: own-work
+      terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
     - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.4 Non-road mobile machinery, Table 3-1 (Tier 1, diesel)"
       licence: cited-facts
       terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
@@ -85,7 +100,15 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors carried here, diesel engines and process emissions; the rest
-      through the inputs, any other process dust or gas not modelled (rules in
+      through the inputs, any other process dust or gas not modelled. Acidification carried here, SO2, NOx and
+      NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC and CO; the
+      rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it;
+      own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each
+      carries it; own nitrogen to water not modelled. Mineral resources carried here, iron taken from the
+      ground, losses counted only where the row says so; the rest through the inputs. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+      only where available. Freshwater ecotoxicity through the inputs only where available (rules in
       lci/open/sources/category-factors.yaml).
   source: >-
     Iron ore per kg as received from an open pit: ASSUMED electricity 0.017 kWh and diesel 0.0034 kg
@@ -126,6 +149,30 @@ activities:
   - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
     amount: 2.5e-05
     source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+    amount: 1.4e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7, name: "Mercury II", categories: [air], unit: kilogram}
+    amount: 2.0e-07
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: 1c5a7322-9261-4d59-a692-adde6c12de92, name: "Cadmium II", categories: [air], unit: kilogram}
+    amount: 1.0e-07
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: 8e123669-94d3-41d8-9480-a79211fe7c43, name: "Lead II", categories: [air], unit: kilogram}
+    amount: 2.0e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0, name: "Arsenic ion", categories: [air], unit: kilogram}
+    amount: 1.8e-08
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: e142b577-e934-4085-9a07-3983d4d92afb, name: "Chromium III", categories: [air], unit: kilogram}
+    amount: 2.1e-06
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: a5506f4b-113f-4713-95c3-c819dde6e48b, name: "Nickel II", categories: [air], unit: kilogram}
+    amount: 1.1e-05
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
+  - flow: {uuid: 082903e4-45d8-4078-94cb-736b15279277, name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: [air], unit: kilogram}
+    amount: 1.0e-13
+    source: "Process emissions: EMEP/EEA 2023, 2.C.1 Table 3-3 (p. 28), pellets; 1 kg (1 kg of pellets)."
   # <<< scripts/open_categories.py
   data_quality:
     status: screening
@@ -153,7 +200,17 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors carried here, process emissions; the rest through the
-      inputs, any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
+      inputs, any other process dust or gas not modelled. Acidification through the inputs only, as far as
+      each carries it; own acid gases not modelled. Photochemical ozone formation carried here, NMVOC; the
+      rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it;
+      own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each
+      carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as
+      each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an
+      ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open
+      flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory
+      (ASSUMED 0.1 to 10 times estimate); the rest through the inputs. Freshwater ecotoxicity carried here,
+      coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Pellets per kg: 1.02 kg of the iron-ore activity (ASSUMED), 0.424 MJ of natural-gas furnace heat and 0.02125 kWh of
     electricity (midpoints of EU Iron and Steel BREF 2013 ranges). Tier-0 screening.
@@ -172,13 +229,16 @@ activities:
   # >>> scripts/open_categories.py
   - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
     amount: 5.0e-06
-    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
   - flow: {uuid: b967e1bf-f09b-4c89-8740-ace21db47bba, name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], unit: kilogram}
     amount: 3.7e-05
-    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
   - flow: {uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a, name: "Particulate Matter, > 10 um", categories: [air], unit: kilogram}
     amount: 4.7e-05
-    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; 1 kg (1 kg of coal)."
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
+  - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+    amount: 0.0008
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.a Table 3-2 (p. 8), coal mining and handling; the NMVOC of hard coal is high for lignite, says the source; 1 kg (1 kg of coal)."
   # <<< scripts/open_categories.py
   # >>> scripts/open_categories.py
   resources:
@@ -213,7 +273,14 @@ activities:
       Impact categories beyond climate change. Energy resources carried here, the net calorific value
       delivered; the energy used by the supply chain not modelled. Water not modelled, no inputs, and the
       source gives greenhouse gases only. Particulate matter and precursors carried here, process emissions;
-      the supply chain not modelled (rules in lci/open/sources/category-factors.yaml).
+      the supply chain not modelled. Acidification not modelled, no inputs, and the source gives greenhouse
+      gases only. Photochemical ozone formation carried here, NMVOC. Freshwater eutrophication not modelled,
+      no inputs, and the source gives greenhouse gases only. Marine eutrophication not modelled, no inputs,
+      and the source gives greenhouse gases only. Mineral resources not modelled, no inputs, and the source
+      gives greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is
+      counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds
+      no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not
+      modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Hard coal supply chain per kg: DESNZ 2026 well-to-tank of industrial coal, 418.14964 kg CO2e per
     tonne = 0.41815 kg CO2e per kg, carried as fossil CO2 (OGL v3.0). The combustion is the user's.
@@ -248,6 +315,12 @@ activities:
   - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
     amount: 4.0e-08
     source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+    amount: 5.387e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
+  - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+    amount: 1.6885e-05
+    source: "Diesel engines: EMEP/EEA 2023, non-road mobile machinery Table 3-1, diesel, industry and construction; SO2 from 10 ppm sulfur (ASSUMED); 0.005 kg of fuel (input diesel 0.005)."
   # <<< scripts/open_categories.py
   data_quality:
     status: screening
@@ -275,7 +348,15 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors carried here, diesel engines; the rest through the inputs,
-      any other process dust or gas not modelled (rules in lci/open/sources/category-factors.yaml).
+      any other process dust or gas not modelled. Acidification carried here, SO2, NOx and NH3; the rest
+      through the inputs. Photochemical ozone formation carried here, NOx, NMVOC and CO; the rest through the
+      inputs. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to
+      water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own
+      nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it;
+      any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting
+      substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the
+      library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater
+      ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Steel scrap per kg, cut-off: no burden of the scrap's earlier life; ASSUMED shredding electricity
     0.05 kWh and yard diesel 0.005 kg (with its CO2 0.015822 kg). Tier-0 screening.
@@ -309,7 +390,16 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
-      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
+      process dust and gases not modelled. Acidification through the inputs only, as far as each carries it;
+      own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+      carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+      far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+      only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+      inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+      only where available. Freshwater ecotoxicity through the inputs only where available (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Argon per kg: ASSUMED 1.0 kWh of electricity (about three times the library's air separation unit per
     kg of product, arithmetic in the input). Tier-0 screening.
@@ -344,8 +434,15 @@ activities:
       the order of 1 to 4 kg per kg alloy, recalled and not re-read). Climate change only.
       Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives
       greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only.
-      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only
-      (rules in lci/open/sources/category-factors.yaml).
+      Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only.
+      Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone
+      formation not modelled, no inputs, and the source gives greenhouse gases only. Freshwater eutrophication
+      not modelled, no inputs, and the source gives greenhouse gases only. Marine eutrophication not modelled,
+      no inputs, and the source gives greenhouse gases only. Mineral resources not modelled, no inputs, and
+      the source gives greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting
+      substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the
+      library holds no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater
+      ecotoxicity not modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Ferroalloys per kg: ASSUMED mix 0.70 Mn, 0.20 Cr, 0.10 Ti alloys times Nuss and Eckelman 2014 Table S38
     GWP of Mn (1.0), Cr (2.4) and Ti (8.1) = 1.99 kg CO2-eq, as one fossil CO2 flow. Probably low.
@@ -375,6 +472,15 @@ activities:
       Impact categories beyond climate change. Energy resources through the inputs only, as far as each
       carries it. Water through the inputs only, as far as each carries it; own process and cooling water not
       modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own
-      process dust and gases not modelled (rules in lci/open/sources/category-factors.yaml).
+      process dust and gases not modelled. Acidification through the inputs only, as far as each carries it;
+      own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+      carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+      far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+      only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+      inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+      only where available. Freshwater ecotoxicity through the inputs only where available (rules in
+      lci/open/sources/category-factors.yaml).
   source: >-
     Clay per kg as the library's crushed limestone quarry (ASSUMED proxy, 1.0 kg per kg). Tier-0 screening.

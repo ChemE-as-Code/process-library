@@ -73,6 +73,36 @@ activities:
   - flow: {uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014, name: "Ammonia", categories: [air], unit: kilogram}
     amount: 9.2833e-08
     source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
+    amount: 1.15414e-05
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
+    amount: 1.93193e-07
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7, name: "Mercury II", categories: [air], unit: kilogram}
+    amount: 3.0108e-10
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 1c5a7322-9261-4d59-a692-adde6c12de92, name: "Cadmium II", categories: [air], unit: kilogram}
+    amount: 1.7563e-10
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 8e123669-94d3-41d8-9480-a79211fe7c43, name: "Lead II", categories: [air], unit: kilogram}
+    amount: 9.5342e-09
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0, name: "Arsenic ion", categories: [air], unit: kilogram}
+    amount: 3.2617e-10
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: e142b577-e934-4085-9a07-3983d4d92afb, name: "Chromium III", categories: [air], unit: kilogram}
+    amount: 4.2653e-09
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: a5506f4b-113f-4713-95c3-c819dde6e48b, name: "Nickel II", categories: [air], unit: kilogram}
+    amount: 3.0108e-09
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76, name: "Benzo(a)pyrene", categories: [air], unit: kilogram}
+    amount: 4.0144e-09
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
+  - flow: {uuid: 082903e4-45d8-4078-94cb-736b15279277, name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: [air], unit: kilogram}
+    amount: 7.527e-14
+    source: "Process emissions: EMEP/EEA 2023, 1.B.1.b Table 3-1 (p. 10), coke ovens (charging, leaks, pushing, quenching); 0.02509 kg (coke's energy share 0.73500 / 29.294 MJ per kg of coke)."
   # <<< scripts/open_categories.py
   # >>> scripts/open_categories.py
   resources:
@@ -133,8 +163,17 @@ activities:
       Impact categories beyond climate change. Energy resources carried here, the net calorific value
       delivered; the rest through the inputs. Water through the inputs only, as far as each carries it; own
       process and cooling water not modelled. Particulate matter and precursors carried here, process
-      emissions; the rest through the inputs, any other process dust or gas not modelled (rules in
-      lci/open/sources/category-factors.yaml).
+      emissions; the rest through the inputs, any other process dust or gas not modelled. Acidification
+      carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here,
+      NOx, NMVOC and CO; the rest through the inputs. Freshwater eutrophication through the inputs only, as
+      far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+      only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+      inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+      modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation
+      not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here,
+      coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs. Freshwater
+      ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the
+      inputs (rules in lci/open/sources/category-factors.yaml).
   source: >-
     Metallurgical coke per MJ net calorific value from a by-product coke oven (Tier-0 estimate, the oven
     figures of the example plant of the EU BAT Reference Document for Iron and Steel Production 2013,

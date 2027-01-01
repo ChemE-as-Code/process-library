@@ -19,6 +19,7 @@ difference in the export (allocation, amounts, proxies, linking), not in the dat
 
 from __future__ import annotations
 
+import json
 import csv
 import os
 import shutil
@@ -684,6 +685,8 @@ def own_project():
 AR6 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")
 AR6_20 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP20")
 PM = ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")
+#: the other TRACI 2.2 methods (#1818)
+TRACI = [("ChemE-as-Code", "TRACI 2.2", *last) for last in (("acidification air", "SO2-Eq"), ("ozone depletion air", "CFC-11-Eq"), ("photochemical ozone formation air", "O3-Eq"))]
 CED = {g: ("ChemE-as-Code", "CED 1.0", "cumulative energy demand", g) for g in ("fossil", "nuclear", "renewable", "total")}
 FEDEFL = "fedefl-1.4.0"
 #: biosphere3 UUIDs the fixture adds to its open activities: fossil methane, N2O (non-urban air or high
@@ -736,7 +739,7 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
     result = install(out / "lci", location="DE")
     assert result.ok, result.summary()
     assert result.flow_list == "open" and result.biosphere == FEDEFL and result.biosphere_by_name == 0
-    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM), *(" | ".join(m) for m in CED.values())}
+    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20), " | ".join(PM), *(" | ".join(m) for m in TRACI), *(" | ".join(m) for m in CED.values())}
     assert [d for d in bd.databases if "biosphere" in d] == []
     # every elementary exchange of the database is a FEDEFL flow, by its UUID
     for node in bd.Database(db):
@@ -772,6 +775,54 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
     unallocated = install_multifunctional(out / "lci", location="DE")
     assert unallocated.ok and unallocated.flow_list == "open", unallocated.summary()
     assert _ar6("fixture-electrolysis:fixture-electrolysis:product:H2", f"{db}-multifunctional") == pytest.approx(h2, rel=1e-6)
+
+
+def test_land_transformation_goes_through_every_export_and_installs_as_a_flow_in_m2(tmp_path: Path, own_project) -> None:
+    """ADR 0075: FEDEFL has no transformation flow, so the open variant carries the library's own, in m2, labelled as
+    its own list in every file; with flows="biosphere3" it is biosphere3's transformation flow again."""
+    import zipfile
+
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library)
+    path = library / "lci" / "open" / "fixture.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    forest, crop = "0930b6b8-d9c6-4462-966f-ac7495b63bed", "c3f83a91-4888-41a4-add9-fd01678a1e5f"
+    steel = next(a for a in data["activities"] if a["id"] == "steel")
+    steel["resources"] = [*(steel.get("resources") or []), *(
+        {"flow": {"uuid": uuid, "name": name, "categories": ["natural resource", "land"], "unit": "square meter"}, "amount": 0.03, "source": "fixture: synthetic"}
+        for uuid, name in ((forest, "Transformation, from forest, unspecified"), (crop, "Transformation, to annual crop")))]
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxl", commit="fixture", background="open").errors == []
+    lci, db = out / "lci", "cheme-as-code-atlas-fxl-open"
+
+    package = json.loads((lci / "datapackage.json").read_text(encoding="utf-8"))
+    flows = {f["biosphere3"]["uuid"]: f for f in package["elementary_flows"]["flows"]}
+    own = flows[forest]["library"]
+    assert (own["name"], own["unit"], own["list"]) == ("Land transformation, from forest", "square meter", "atlas-1.0.0") and "fedefl" not in flows[forest]
+    assert package["elementary_flows"]["crosswalk"]["library_flows"]["licence"] == "CC-BY-4.0"
+    with zipfile.ZipFile(lci / f"{db}-olca-jsonld.zip") as archive:
+        flow = json.loads(archive.read(f"flows/{own['uuid']}.json"))
+    assert flow["flowType"] == "ELEMENTARY_FLOW" and "atlas-1.0.0" in flow["description"] and "NOT FEDEFL" in flow["description"]
+    with zipfile.ZipFile(lci / f"{db}-ecospold2.zip") as archive:
+        text = "".join(archive.read(n).decode("utf-8") for n in archive.namelist() if n.endswith(".spold"))
+    assert forest in text and "Library flow (atlas-1.0.0, not FEDEFL" in text
+
+    bd.projects.set_current("atlas-land-open")
+    assert install(lci, location="DE").ok
+    rows = {e.input["name"]: e for e in bd.get_node(database=db, code="open:steel").biosphere() if e.input["unit"] == "square meter"}
+    assert set(rows) == {"Land transformation, from forest", "Land transformation, to annual crop"}
+    node = rows["Land transformation, from forest"].input
+    assert (node["code"], node["type"], node["atlas flow list"], rows[node["name"]]["amount"]) == (own["uuid"], "natural resource", "atlas-1.0.0", 0.03)
+
+    bd.projects.set_current("atlas-land-biosphere3")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    assert install(lci, location="DE", flows="biosphere3").ok
+    assert {e.input["code"]: e["amount"] for e in bd.get_node(database=db, code="open:steel").biosphere() if e.input["unit"] == "square meter"} == {forest: 0.03, crop: 0.03}
 
 
 def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_path: Path, own_project) -> None:

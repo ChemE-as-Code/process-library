@@ -54,7 +54,9 @@ as the EcoSpold2 archive and the results table leave them out.
 
 The open build (`cheme-as-code-atlas-<version>-open`) needs no background database and no
 biosphere3: its elementary flows are the US EPA's FEDEFL 1.4.0 and it carries the factors of the
-IPCC AR6 GWP100 and GWP20, of particulate matter (TRACI 2.2) and of the cumulative energy demand.
+IPCC AR6 GWP100 and GWP20, of TRACI 2.2 (particulate matter, acidification, ozone formation, ozone
+depletion) and of the cumulative energy demand.
+Trace air emissions (#1817) are inventory only. No human toxicity or freshwater ecotoxicity method is installed.
 
 ```python
 import bw2calc as bc
@@ -62,7 +64,8 @@ import bw2calc as bc
 report = install("dist/lci", location="FR")    # background="open" may be given; flows="open"
 # -> biosphere database "fedefl-1.4.0" and the methods
 #    ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100") and ("...", "GWP20"), and the particulate matter method
-#    ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq"), and the cumulative energy demand in MJ
+#    ("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq"), its "acidification air", "SO2-Eq",
+#    "photochemical ozone formation air", "O3-Eq" and "ozone depletion air", "CFC-11-Eq", and the cumulative energy demand in MJ
 #    ("ChemE-as-Code", "CED 1.0", "cumulative energy demand", "fossil"), "nuclear", "renewable" and "total"
 lca = bc.LCA({act: 1}, ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100"))
 ```

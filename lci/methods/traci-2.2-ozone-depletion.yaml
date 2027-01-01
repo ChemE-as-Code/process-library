@@ -1,0 +1,126 @@
+# TRACI 2.2 ozone depletion, air (US EPA), keyed by the open flow list (FEDEFL 1.4.0) of the open background
+# profile (ADR 0060, #1818). Written by the library: each factor is a single number of the EPA's spreadsheet,
+# cited with its row, for methyl bromide and the common refrigerants, solvents and halons; no table is copied.
+# TRACI is a work of the US Government. The open build writes the method beside ipcc-ar6-gwp.yaml; the results
+# table of the build (ADR 0066) stays climate change only.
+schema: cheme-as-code/lci-method/v1
+id: traci-2-2-ozone-depletion
+title: TRACI 2.2 ozone depletion, air
+indicators:
+  cfc11eq:
+    name: [ChemE-as-Code, TRACI 2.2, ozone depletion air, CFC-11-Eq]
+    unit: kg CFC-11-Eq
+    description: Ozone depletion potential of emissions to air relative to CFC-11, TRACI 2.2.
+flow_list: {list: fedefl, version: 1.4.0, contexts: emission/air}
+source: >-
+  US EPA, Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI), version 2.2,
+  traci_2_2.xlsx (updated 2022-03-02, https://www.epa.gov/system/files/documents/2024-01/traci_2_2.xlsx, read
+  2027-01-01), sheet Substances, column "Ozone Depletion Air (kg CFC-11 eq / kg substance)".
+licence: public-domain
+convention: >-
+  Potentials relative to CFC-11 as TRACI gives them. A factor applies to every compartment below emission/air. Of them the
+  library names methyl bromide only, and no activity of the open background counts a loss of an ozone-depleting substance:
+  a score of zero means not modelled, not none (docs/open-coverage.md section 8). The other rows are there so that
+  a study can characterise its own releases.
+factors:
+  - flowable: Methyl bromide
+    cas: 74-83-9
+    flow: {uuid: 18281313-4dde-31e9-a1ac-c210254d7130, context: emission/air, unit: kg}
+    cfc11eq: 0.51
+    source: "TRACI 2.2, sheet Substances, row 165 (methyl bromide)."
+  - flowable: Chloromethane
+    cas: 74-87-3
+    flow: {uuid: 3e771661-38c3-332b-b4cb-8e2421b045ce, context: emission/air, unit: kg}
+    cfc11eq: 0.02
+    source: "TRACI 2.2, sheet Substances, row 169 (methyl chloride)."
+  - flowable: Carbon tetrachloride
+    cas: 56-23-5
+    flow: {uuid: f7467352-e7d9-3924-b763-f26bb26ce4cc, context: emission/air, unit: kg}
+    cfc11eq: 0.73
+    source: "TRACI 2.2, sheet Substances, row 42 (carbon tetrachloride)."
+  - flowable: "1,1,1-Trichloroethane"
+    cas: 71-55-6
+    flow: {uuid: 0c56aee4-7e22-3e85-8e83-34829f3e8304, context: emission/air, unit: kg}
+    cfc11eq: 0.12
+    source: "TRACI 2.2, sheet Substances, row 156 (1,1,1-trichloroethane)."
+  - flowable: CFC-11
+    cas: 75-69-4
+    flow: {uuid: b80498de-0f5e-3d3f-9cbf-396a4952e904, context: emission/air, unit: kg}
+    cfc11eq: 1
+    source: "TRACI 2.2, sheet Substances, row 212 (cfc-11)."
+  - flowable: CFC-12
+    cas: 75-71-8
+    flow: {uuid: d6f92419-d242-3d09-adfb-730988250f61, context: emission/air, unit: kg}
+    cfc11eq: 1
+    source: "TRACI 2.2, sheet Substances, row 213 (cfc-12)."
+  - flowable: CFC-113
+    cas: 76-13-1
+    flow: {uuid: 73a8e096-9a30-38da-9f1a-e47d7cd86630, context: emission/air, unit: kg}
+    cfc11eq: 1
+    source: "TRACI 2.2, sheet Substances, row 232 (cfc-113)."
+  - flowable: CFC-114
+    cas: 76-14-2
+    flow: {uuid: 0114f739-0964-3e45-9045-1221b33532df, context: emission/air, unit: kg}
+    cfc11eq: 1
+    source: "TRACI 2.2, sheet Substances, row 233 (cfc-114)."
+  - flowable: CFC-115
+    cas: 76-15-3
+    flow: {uuid: a8f7ba7b-e553-332a-b3d3-a71ab00db8e7, context: emission/air, unit: kg}
+    cfc11eq: 0.44
+    source: "TRACI 2.2, sheet Substances, row 234 (cfc-115)."
+  - flowable: HCFC-22
+    cas: 75-45-6
+    flow: {uuid: 76cf7898-8461-3265-a3a4-14dd2682779e, context: emission/air, unit: kg}
+    cfc11eq: 0.05
+    source: "TRACI 2.2, sheet Substances, row 200 (hcfc-22)."
+  - flowable: HCFC-123
+    cas: 306-83-2
+    flow: {uuid: c1b0f3c7-546f-3bfa-ba02-fc5e657c2ea3, context: emission/air, unit: kg}
+    cfc11eq: 0.02
+    source: "TRACI 2.2, sheet Substances, row 1338 (hcfc-123)."
+  - flowable: HCFC-124
+    cas: 2837-89-0
+    flow: {uuid: a94f791b-f806-37a6-95b5-f97fdcde3032, context: emission/air, unit: kg}
+    cfc11eq: 0.022
+    source: "TRACI 2.2, sheet Substances, row 2400 (hcfc-124)."
+  - flowable: HCFC-141b
+    cas: 1717-00-6
+    flow: {uuid: 6a970f38-b25b-39dd-983b-2ba99b3ae96f, context: emission/air, unit: kg}
+    cfc11eq: 0.12
+    source: "TRACI 2.2, sheet Substances, row 2171 (hcfc-141b)."
+  - flowable: HCFC-142b
+    cas: 75-68-3
+    flow: {uuid: a6be4597-f9c6-36b1-82fd-92100038cc04, context: emission/air, unit: kg}
+    cfc11eq: 0.07
+    source: "TRACI 2.2, sheet Substances, row 211 (hcfc-142b)."
+  - flowable: Halon 1211
+    cas: 353-59-3
+    flow: {uuid: 8b9acc49-219b-3983-bbf2-93fcdf23a838, context: emission/air, unit: kg}
+    cfc11eq: 7.1
+    source: "TRACI 2.2, sheet Substances, row 1360 (halon 1211)."
+  - flowable: Halon 1301
+    cas: 75-63-8
+    flow: {uuid: 9c1c4e0d-e68f-3cbf-9bcf-2c54f9b4cae7, context: emission/air, unit: kg}
+    cfc11eq: 16
+    source: "TRACI 2.2, sheet Substances, row 208 (halon 1301)."
+not_characterised:
+  "HFC-23": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "HFC-32": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "HFC-125": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "HFC-134a": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "Carbon tetrafluoride": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "Hexafluoroethane": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "Sulfur hexafluoride": no ozone depletion potential in TRACI 2.2 (contains no chlorine or bromine)
+  "Nitrous oxide": TRACI 2.2 gives it none, although it depletes stratospheric ozone; the indicator leaves this out, a lower bound
+  "Vinyl chloride": a very short-lived chlorinated species without a value in TRACI 2.2
+  "1,2-Dichloroethane": a very short-lived chlorinated species without a value in TRACI 2.2
+  "1,1,2-Trichloroethane": a very short-lived chlorinated species without a value in TRACI 2.2
+  "Methylene chloride": a very short-lived chlorinated species without a value in TRACI 2.2
+  "Chloroethane": a very short-lived chlorinated species without a value in TRACI 2.2
+  "Tetrachloroethylene": a very short-lived chlorinated species without a value in TRACI 2.2
+  "Phosgene": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)
+  "Chlorine": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)
+  "Bromine": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)
+  "Iodine": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)
+  "Hydrochloric acid": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)
+  "Phosphorus trichloride": no value in TRACI 2.2 (washed out or reacts before it reaches the stratosphere)

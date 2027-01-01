@@ -4511,7 +4511,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     flow_rows = lci_flows.flow_table(crosswalk, *methods)
     tables = {"elementary flows": lci_flows.sheet_rows(lci_flows.FLOW_COLUMNS, flow_rows, (
         "ADR 0060: the crosswalk of the library's elementary flows, biosphere3 to the US EPA Federal LCA Commons Elementary Flow List (FEDEFL "
-        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. "
+        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. Rows of the list atlas-* are the library's own flows, where FEDEFL has none (ADR 0075). "
         + ("This open variant exports the FEDEFL flows; install() creates them as its biosphere database." if background == "open" else
            "This database exports the biosphere3 flows; the open variant (-open) exports the FEDEFL ones.")
     ))}
