@@ -3,19 +3,22 @@
 `cheme process propagate --fill` solves the material balance of the oxo section from
 process/flowsheet.yaml (design specifications for the n-butanal rate, the reactor feed's CO and
 the crude's water; the conversion steps; the component separators; the two recycles), and
-`cheme process simulate --fill` solves the two columns and the three coolers in DWSIM, among
-them C-102's reboiler duty Q1. This script reads those streams and gives what core has no model
-for in the oxo section (DESIGN.md L-2), on the basis of processes/2-ethylhexanol-1's
-scripts/balance.py (the same enthalpy data, its SRC-6):
+`cheme process simulate --fill` solves the let-down valve of the column's feed, the column and
+the two product coolers in DWSIM. C-102's reboiler duty Q8 is its Aspen RADFRAC design's
+(D-014). This script reads those streams and gives what core has no model for in the oxo section
+(DESIGN.md L-2), on the basis of processes/2-ethylhexanol-1's scripts/balance.py (the same
+enthalpy data, its SRC-6):
 
 - the outlet temperatures of the adiabatic mixers M101 (S5) and M501 (S22), of the adiabatic
   separator V101 (S8 to S10, S12, and S13 after the pump), of the adiabatic stripper C101 (S3,
-  S14; the column feed S17 leaves C102V at S14's temperature) and of the compressor K101 (S11);
-- the duties and powers Q4, Q17, Q18, P1, P3 and P6: R-101's heat covers C-102's whole
-  reboiler (Q1, DWSIM's value, read from the flowsheet) and its surplus goes to cooling water
-  (Q18 from the hydroformylation step R101, Q17 from the heavies step R102); C-102's vent and
-  decanted water are cooled to 313 K in its overhead (Q4); electricity drives the compressor
-  (P1), the crude pump (P6) and the other pumps (P3).
+  S14; the dried crude S23 leaves C102V at S14's temperature, and DWSIM flashes it to the column
+  feed S17) and of the compressor K101 (S11);
+- the duties and powers Q1, Q4, Q17 to Q19, P1, P3 and P6: R-101's heat goes to C-102's reboiler
+  E-104 first (Q17 from the heavies step R102, Q1 from the hydroformylation step R101); what the
+  reboiler (Q8, read from the flowsheet) needs beyond it comes from MP steam (Q19), and what it
+  does not take would go to cooling water (Q18); C-102's vent and decanted water are cooled to
+  313 K in its overhead (Q4); electricity drives the compressor (P1), the crude pump (P6) and
+  the other pumps (P3).
 
 One enthalpy basis, kJ/kmol: each component from its standard formation enthalpy at
 298.15 K, liquid for the aldehydes, the heavies and water (`chemicals` 1.5.2: CRC, ATcT), ideal
@@ -29,8 +32,8 @@ gas less its heat of vaporization at 298.15 K; that heat is taken up where S1 jo
 M101.
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
-library's ADR 0027 when BALANCE_OUTPUT names a file). Run it after `cheme process simulate
---fill`: Q18 is R-101's heat less DWSIM's Q1.
+library's ADR 0027 when BALANCE_OUTPUT names a file). Run it after `cheme process propagate
+--fill`, and again when C-102's reboiler duty Q8 changes.
 """
 
 from __future__ import annotations
@@ -84,10 +87,11 @@ CLOSURE = (
     ("M101", ("S1", "S3", "S11", "S4"), ("S5",), (), ()),
     ("R101", ("S5",), ("S6",), (), ("Q1", "Q18")),
     ("R102", ("S6",), ("S7",), (), ("Q17",)),
+    ("E104", (), (), ("Q1", "Q17", "Q19"), ("Q8",)),
     ("V101", ("S7",), ("S8", "S12"), (), ()),
     ("X101", ("S8",), ("S9", "S10"), (), ()),
     ("C101", ("S13", "S2"), ("S3", "S14"), (), ()),
-    ("C102V", ("S14",), ("S15", "S16", "S17"), (), ("Q4",)),
+    ("C102V", ("S14",), ("S15", "S16", "S23"), (), ("Q4",)),
     ("M501", ("S9", "S15"), ("S22",), (), ()),
 )
 
@@ -198,21 +202,19 @@ def main() -> None:
     adiabatic(("S1", "S3", "S11", "S4"), ("S5",))
     q_r101 = h("S5") - h("S6")  # heat of the hydroformylation step (reactions, feed warmed)
     q17 = h("S6") - h("S7")  # heat of the heavies step
+    # R-101's heat goes first to C-102's reboiler; a reboiler larger than it takes the rest from
+    # MP steam (Q19), a smaller one leaves the surplus to the trim cooler (Q18), D-014
+    q8 = energy["Q8"]["state"]["design"]["duty"]["value"]
+    q_need = q8 - q17
     out["Q17"] = {"duty": round(q17, 1)}
-    q1 = energy["Q1"]["state"]["design"]["duty"]["value"] if energy["Q1"].get("state") else None
-    if q1 is None:
-        # the first pass, before DWSIM has run: the temperatures C-102's feed needs, no Q18
-        print("Q1 (C-102's reboiler) has no duty yet: run cheme process simulate --fill, then "
-              "this script again for Q18")
-    elif q_r101 < q1:
-        raise SystemExit("C-102's reboiler exceeds R-101's heat: add steam to it (D-007)")
-    else:
-        out["Q18"] = {"duty": round(q_r101 - q1, 1)}
+    out["Q1"] = {"duty": round(min(q_need, q_r101), 1)}
+    out["Q18"] = {"duty": round(max(q_r101 - q_need, 0.0), 1)}
+    out["Q19"] = {"duty": round(max(q_need - q_r101, 0.0), 1)}
 
     # --- C-102's vent and decanter: the vent and the water cooled to 313 K by the overhead
-    # condenser; the organic goes on to the column at the stripper's temperature
-    temps["S17"] = t_of("S14")
-    out["Q4"] = {"duty": round(h("S14") - h("S15") - h("S16") - h("S17"), 1)}
+    # condenser; the organic goes on to the let-down valve at the stripper's temperature
+    temps["S23"] = t_of("S14")
+    out["Q4"] = {"duty": round(h("S14") - h("S15") - h("S16") - h("S23"), 1)}
 
     # --- pumps: the propylene feed pump from the battery limit, and an allowance for the rest
     p_c3 = pump_kw(state(streams["S1"], "flow"), RHO_PROPYLENE,
@@ -225,12 +227,10 @@ def main() -> None:
     for sid, t in temps.items():
         out[sid] = {"temperature": round(t, 2)}
     print(f"R-101 heat {q_r101 + q17:.1f} kW (hydroformylation {q_r101:.1f}, heavies {q17:.1f});"
-          f" C-102 reboiler (DWSIM) {q1} kW; propylene pump {p_c3:.1f} kW")
+          f" C-102 reboiler {q8} kW; propylene pump {p_c3:.1f} kW")
     duties = {k: v["duty"] for k, v in out.items() if "duty" in v}
-    duties["Q1"] = q1
+    duties["Q8"] = q8
     for step, ins, outs, q_in, q_out in CLOSURE:
-        if q1 is None and step == "R101":
-            continue
         gap = (sum(h(s) for s in ins) + sum(duties[q] for q in q_in)
                - sum(h(s) for s in outs) - sum(duties[q] for q in q_out))
         print(f"closure {step}: {gap:.1f} kW")

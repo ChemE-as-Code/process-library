@@ -15,8 +15,8 @@ year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Propylene hydroformylation at 5 MPa and 393 K with an aqueous Rh/TPPTS catalyst phase (US
   4 684 750 A), the dissolved propylene stripped by the synthesis gas (US 4 523 036 A), n/iso-butanal
-  column of 100 theoretical plates with the reactor's heat in its reboiler; the n-butanal is the column's
-  bottoms with the heavies; 120 kt/a of n-butanal in 8000 h; the oxo section of 2-ethylhexanol-1
+  column of 94 theoretical stages with the reactor's heat and MP steam in its reboiler; the n-butanal
+  is the column's bottoms with the heavies; 120 kt/a of n-butanal in 8000 h; the oxo section of 2-ethylhexanol-1
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:tppts-make-up
@@ -44,7 +44,7 @@ cutoff:
     the flowsheet carries; the breathing of the aldehyde tanks (nitrogen-blanketed, vented to the fuel
     gas, ASSUMED) is not estimated (D-009).
 uuid: 53644cac-a50f-5597-b8cf-275c761da1d3
-version: 0.2.1
+version: 0.3.0
 geography:
   description: Generic site with propylene and synthesis gas supply, not chosen (GLO); one design case
 time:
@@ -173,6 +173,30 @@ exchanges:
   carrier:
     kind: electricity
     source: utility of POWER in process/flowsheet.yaml
+- key: feed:MPS
+  title: MP steam 1500 kPa(a)
+  type: input
+  amount: 2245.5
+  unit: kWh
+  link:
+    source: flowsheet energy stream Q19, the part of C-102's reboiler that R-101's heat does not cover,
+      0.148 kWh/kg before allocation (D-014)
+    missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
+      1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
+      condensing heat'
+  streams:
+  - Q19
+  source: flowsheet energy stream Q19, the part of C-102's reboiler that R-101's heat does not cover,
+    0.148 kWh/kg before allocation (D-014)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: steam
+    pressure: 15.0
+    level: MP
+    source: utility of MPS in process/flowsheet.yaml
 - key: product:NBAL
   title: n-Butanal to storage
   type: product
@@ -300,23 +324,22 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 9968.9696
+  amount: 10555.6796
   unit: kWh
   link:
-    source: 'flowsheet energy streams Q4, Q5, Q6, Q7, Q17 and Q18: C-102''s condenser, the product coolers
-      and R-101''s trim cooler, 0.656 kWh/kg (D-007, D-008)'
+    source: 'flowsheet energy streams Q4, Q5, Q6, Q7 and Q18: C-102''s condenser, the product coolers
+      and R-101''s trim cooler (no duty in the design case, D-014), 0.695 kWh/kg (D-007, D-008)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-009; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
   streams:
   - Q18
-  - Q17
   - Q4
   - Q5
   - Q6
   - Q7
-  source: 'flowsheet energy streams Q4, Q5, Q6, Q7, Q17 and Q18: C-102''s condenser, the product coolers
-    and R-101''s trim cooler, 0.656 kWh/kg (D-007, D-008)'
+  source: 'flowsheet energy streams Q4, Q5, Q6, Q7 and Q18: C-102''s condenser, the product coolers and
+    R-101''s trim cooler (no duty in the design case, D-014), 0.695 kWh/kg (D-007, D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -379,9 +402,9 @@ provenance:
     (120 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:bff504a3b70df3b30d008e2eadc68f0dd8a614f2480222914df7896f549665d5
-    lca/lca.yaml: sha256:19ff1cf80464cdb99f0b0aadd066c135f2ec516f0d97c0b45203f7036d3e8226
-    process.yaml: sha256:d075f43981550879d3f7bb06e1640996f9da27cf1508f3075f465e165afdbbff
-    process/flowsheet.yaml: sha256:f626f4d93381817086ac85eb2de1d508e67791bab6566d48f9e59dca625c66f4
+    equipment/equipment-list.yaml: sha256:0f12d66f2d7cfcabfb31577651984b59ab85d6c59d8224b1ca1426dbc585d45c
+    lca/lca.yaml: sha256:78e601ede398893a3daceb2e1cef649864b9c4815e460a123187160b7a053bb3
+    process.yaml: sha256:e5aa9dd2e5dacae43300320480029adc3f8245701e0b5154a299c2aecefaa2fa
+    process/flowsheet.yaml: sha256:10a77d3f03b74474f858497a8b385c2889b3b62bbe87d63695a934fe13467732
     process/materials.yaml: sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
-    process/simulation.yaml: sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20
+    process/simulation.yaml: sha256:a12d910e5188b5d0d513c8e4ce51af66c00f6cad04ca78cd0d7664a636d4e094
