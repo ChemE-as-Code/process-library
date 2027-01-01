@@ -1,0 +1,14 @@
+# mtbe-tba-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>).
+#
+# Linked here: the isobutene to isobutene-tba-1 and the methanol to methanol-1, kg for kg (both
+# datasets' products are the grades this plant takes, DESIGN.md D-003), the LP steam counted as
+# heat delivered (kWh) and the purge to incineration at its fossil carbon. Electricity and cooling
+# water are linked by the shared lci/mappings.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:IBF": {chemical: isobutene, dataset: {path: processes/isobutene-tba-1/lca/dataset.yaml, product: "product:IBP"}, source: "the Atlas producer isobutene-tba-1, high-purity isobutene (99.997 wt%) by dehydration of tert-butanol (Tier 2 concept flowsheet), per kg of its product against kg of the same product here (S1), D-003. That entry takes its tert-butanol from tert-butanol-1 today, not from the PO/TBA route (D-008, I-01)"}
+  "feed:MEOF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol (500 ppm water), the grade this feed takes (S2), D-003"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to C-101's reboiler (Q5), counted as the heat it delivers (kWh), D-007"}
+  "product:PUR": {use: incineration-c60, source: "incineration of the recycle purge; 63.8 wt% fossil carbon by the stream's composition (66 wt% MTBE, 21 wt% methanol, 13 wt% isobutene), the nearest level c60 (ADR 0054)"}

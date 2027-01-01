@@ -1,21 +1,21 @@
-key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
-feed:AIR,Ambient air to the gas turbine inlet filter,operation,input,material,149138,kg/h,2392.51,kg,assumed,free,S1
-feed:NG,Pipeline natural gas at the site's supply pressure (taken as methane),operation,input,material,2361.47,kg/h,37.8832,kg,assumed,"missing: linked in the Atlas build by lca/mappings.yaml (shared natural-gas entry, by mass as methane, atlas: false): pipeline natural gas, high pressure, at the plant (production, processing, transmission). Its combustion is in this dataset (STACK and the combustion estimate)",S2
-feed:DMW,Demineralised water make-up from the site header,operation,input,material,21080.3,kg/h,338.174,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry water): demineralised water, with prefer_atlas the Atlas market of water/demineralised (processes/demineralised-water-1), else the background's deionised water",S6
-product:steam,"Saturated steam, 1100 kPa(a), to the site MP header",operation,output,material,19727.7,kg/h,1000,kg,assumed,coproduct,S12
-product:ELEC,Net electricity to the site's medium-voltage grid (generator output less own use),operation,output,energy,9823.6,kWh/h,497.96,kWh,assumed,coproduct,Q6
-product:STACK,HRSG stack gas to atmosphere,operation,output,material,151500,kg/h,2430.39,kg,calculated,emission,S5
-product:VENT,Deaerator vent (steam and non-condensables) to atmosphere,operation,output,material,374.5,kg/h,6.00781,kg,assumed,emission,S8
-product:BD,Continuous blowdown to the site wastewater treatment,operation,output,material,978,kg/h,15.6893,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp",S14
-product:AMBIENT,"Turbine, gearbox, generator and HRSG casing losses to the surroundings",operation,output,energy,1690.67,kWh/h,27.1221,kWh,assumed,free,Q2 Q3
-emission:AR,AR to the environment,operation,output,emission,1991.95,kg/h,31.9553,kg,calculated,free,S5
-emission:CH4,CH4 to the environment,operation,output,emission,0.484447,kg/h,0.00777161,kg,estimated,"elementary:air, fossil",S5 emission_estimates.gt-combustion
-emission:CO2,CO2 to the environment,operation,output,emission,6477.96,kg/h,103.921,kg,calculated,"elementary:air, fossil",S5
-emission:H2O,H2O to the environment,operation,output,emission,5677.99,kg/h,91.0874,kg,assumed,"elementary:air, fossil, water-to-air",S5 S8
-emission:N2,N2 to the environment,operation,output,emission,112633,kg/h,1806.89,kg,calculated,free,S5
-emission:O2,O2 to the environment,operation,output,emission,25093.3,kg/h,402.552,kg,calculated,free,S5
-emission:NOx,NOx to the environment (estimated),operation,output,emission,3.11412,kg/h,0.0499573,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion
-emission:CO,CO to the environment (estimated),operation,output,emission,3.15933,kg/h,0.0506826,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion
-emission:NMVOC,NMVOC to the environment (estimated),operation,output,emission,0.36101,kg/h,0.00579139,kg,estimated,"missing: a lumped VOC has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry NMVOC (lci/mappings.yaml), to air",emission_estimates.gt-combustion
-emission:N2O,N2O to the environment (estimated),operation,output,emission,0.169039,kg/h,0.00271176,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion
-emission:PM2.5,PM2.5 to the environment (estimated),operation,output,emission,0.371755,kg/h,0.00596377,kg,estimated,"missing: particulate matter has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry PM2.5 (lci/mappings.yaml), to air",emission_estimates.gt-combustion
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams,allocation_share
+feed:AIR,Ambient air to the gas turbine inlet filter,operation,input,material,149138,kg/h,2392.51,kg,assumed,free,S1,0.316476
+feed:NG,Pipeline natural gas at the site's supply pressure (taken as methane),operation,input,material,2361.47,kg/h,37.8832,kg,assumed,"missing: linked in the Atlas build by lca/mappings.yaml (shared natural-gas entry, by mass as methane, atlas: false): pipeline natural gas, high pressure, at the plant (production, processing, transmission). Its combustion is in this dataset (STACK and the combustion estimate)",S2,0.316476
+feed:DMW,Demineralised water make-up from the site header,operation,input,material,21080.3,kg/h,338.174,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry water): demineralised water, with prefer_atlas the Atlas market of water/demineralised (processes/demineralised-water-1), else the background's deionised water",S6,0.316476
+product:steam,"Saturated steam, 1100 kPa(a), to the site MP header",operation,output,material,19727.7,kg/h,1000,kg,assumed,coproduct,S12,1
+product:ELEC,Net electricity to the site's medium-voltage grid (generator output less own use),operation,output,energy,9823.6,kWh/h,497.96,kWh,assumed,coproduct,Q6,1
+product:STACK,HRSG stack gas to atmosphere,operation,output,material,151500,kg/h,2430.39,kg,calculated,emission,S5,0.316476
+product:VENT,Deaerator vent (steam and non-condensables) to atmosphere,operation,output,material,374.5,kg/h,6.00781,kg,assumed,emission,S8,0.316476
+product:BD,Continuous blowdown to the site wastewater treatment,operation,output,material,978,kg/h,15.6893,kg,assumed,"missing: linked in the Atlas build by process.yaml (registry wastewater): the shared wastewater entry by mass, with prefer_atlas the library's utility-wwtp",S14,0.316476
+product:AMBIENT,"Turbine, gearbox, generator and HRSG casing losses to the surroundings",operation,output,energy,1690.67,kWh/h,27.1221,kWh,assumed,free,Q2 Q3,0.316476
+emission:AR,AR to the environment,operation,output,emission,1991.95,kg/h,31.9553,kg,calculated,free,S5,0.316476
+emission:CH4,CH4 to the environment,operation,output,emission,0.484447,kg/h,0.00777161,kg,estimated,"elementary:air, fossil",S5 emission_estimates.gt-combustion,0.316476
+emission:CO2,CO2 to the environment,operation,output,emission,6477.96,kg/h,103.921,kg,calculated,"elementary:air, fossil",S5,0.316476
+emission:H2O,H2O to the environment,operation,output,emission,5677.99,kg/h,91.0874,kg,assumed,"elementary:air, fossil, water-to-air",S5 S8,0.316476
+emission:N2,N2 to the environment,operation,output,emission,112633,kg/h,1806.89,kg,calculated,free,S5,0.316476
+emission:O2,O2 to the environment,operation,output,emission,25093.3,kg/h,402.552,kg,calculated,free,S5,0.316476
+emission:NOx,NOx to the environment (estimated),operation,output,emission,3.11412,kg/h,0.0499573,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion,0.316476
+emission:CO,CO to the environment (estimated),operation,output,emission,3.15933,kg/h,0.0506826,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion,0.316476
+emission:NMVOC,NMVOC to the environment (estimated),operation,output,emission,0.36101,kg/h,0.00579139,kg,estimated,"missing: a lumped VOC has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry NMVOC (lci/mappings.yaml), to air",emission_estimates.gt-combustion,0.316476
+emission:N2O,N2O to the environment (estimated),operation,output,emission,0.169039,kg/h,0.00271176,kg,estimated,"elementary:air, fossil",emission_estimates.gt-combustion,0.316476
+emission:PM2.5,PM2.5 to the environment (estimated),operation,output,emission,0.371755,kg/h,0.00596377,kg,estimated,"missing: particulate matter has no CAS number, so core cannot name its elementary flow: linked in the Atlas build by the shared biosphere entry PM2.5 (lci/mappings.yaml), to air",emission_estimates.gt-combustion,0.316476

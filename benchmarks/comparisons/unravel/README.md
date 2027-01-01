@@ -56,11 +56,15 @@ External values are whole-stream totals (see the header of `pairs.yaml`): a KPI 
 - The review of this PR corrected the wording of three explanations (BP31 steam, MTO
   electricity and coke) and the titles of three P1 KPIs (stream totals); no band or value
   changed.
+- A tenth pair, `m6-mtbe-tba` (mtbe-tba-1, one KPI: methanol per MTBE, agrees at −5 %), was
+  added with that entry (#3068), after the entry had compared itself with node M6. It is not
+  frozen before its result; it is counted because the route is the same and the value is the
+  library's own.
 
 ## Result (first run, 2027-01-01)
 
-The full table is `comparison.md`. Of 41 KPIs on nine pairs, 31 are counted (same route, not
-derived, an external value to compare with): **13 agree** within 10 %, **5 differ** by 10 to
+The full table is `comparison.md`. Of 42 KPIs on ten pairs, 32 are counted (same route, not
+derived, an external value to compare with): **14 agree** within 10 %, **5 differ** by 10 to
 30 %, **13 are large** (over 30 %). 11 of the 13 large ones are explained in `pairs.yaml`, one
 of them (BP31 steam) only in part; **2 are not yet**: the electricity of propylene-glycol-1 (20
 against 6 kWh/t) and of propylene-glycol-methyl-ether-1 (9 against 2 kWh/t), both small in

@@ -237,7 +237,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 124 | `salicylic-acid` | Salicylic acid | oxygenates | n/a, to be sourced | n/a | - | - | 2 | salicylic-acid-1 (T2) |
 | 125 | `sodium-chlorate` | Sodium chlorate | inorganic-chemicals | 1-10 (spasojevic-2018) | n/a | - | kraft-pulp | 2 | sodium-chlorate-1 (T2) |
 | 126 | `biodiesel` | Biodiesel (fatty acid methyl esters) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | biodiesel-1 (T2) |
-| 127 | `methyl-tert-butyl-ether` | Methyl tert-butyl ether (MTBE) | oxygenates | n/a, to be sourced | n/a | - | isobutene | 2 | mtbe-1 (T2) |
+| 127 | `methyl-tert-butyl-ether` | Methyl tert-butyl ether (MTBE) | oxygenates | n/a, to be sourced | n/a | c4-raffinate, tert-butanol-isobutene | isobutene | 2 | mtbe-1 (T2), mtbe-tba-1 (T2) |
 | 128 | `direct-air-capture` | Carbon dioxide by direct air capture (liquid solvent) | carbon-capture | n/a, to be sourced | high | - | e-fuels | 2 | direct-air-capture-1 (T2) |
 | 129 | `hydrogen-from-ammonia` | Hydrogen from ammonia (ammonia cracking) | hydrogen | n/a, to be sourced | n/a | - | - | 2 | ammonia-cracking-1 (T2) |
 | 130 | `potassium-chloride` | Potassium chloride (muriate of potash) | fertilizers | n/a, to be sourced | n/a | - | npk-fertilizers, potassium-tert-butoxide | 2 | potassium-chloride-1 (T2) |
@@ -316,7 +316,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low; PCDD/F, chlorine recovery | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
 | 204 | `dimethyl-ether` | Dimethyl ether by dehydration of methanol | oxygenates | n/a, to be sourced | n/a | - | - | 2 | dimethyl-ether-1 (T2) |
 | 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low; VOC emissions | - | - | 2 | acetone-ipa-1 (T2) |
-| 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
+| 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | methyl-tert-butyl-ether | 2 | isobutene-tba-1 (T2) |
 | 207 | `hydrotreated-pyrolysis-gasoline` | Hydrotreated pyrolysis gasoline (C6-C8 heart cut for aromatics extraction) | aromatics | n/a, to be sourced | low | - | btx | 2 | pygas-hydrotreating-1 (T2) |
 | 208 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
 | 209 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | <1 (unep-mop38-article7) | n/a | - | - | 2 | bromomethane-1 (T2) |

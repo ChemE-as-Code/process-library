@@ -1,0 +1,68 @@
+# Goal and scope of the mtbe-tba-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008): every exchange of the plant with
+# its amount per kg of MTBE product from the design case of process/flowsheet.yaml. This study links
+# no background, so every feed, utility and waste carries `missing:` with the activity it should
+# connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the
+# isobutene to isobutene-tba-1, the methanol to methanol-1, the steam as heat and the purge to
+# incineration; the shared lci/mappings.yaml links electricity and cooling water.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of MTBE made from the isobutene of tert-butanol
+  dehydration and methanol over acidic ion-exchange resin, at the concept stage: which raw
+  materials, utilities and wastes the etherification exchanges per kg of MTBE, as the last step of
+  the PO/TBA chain and as a second MTBE producer beside the C4 raffinate route.
+functional_unit: {product: MTBEP, amount: 1, unit: kg, source: "1 kg of MTBE product (99.66 wt% MTBE, the rest diisobutene and tert-butanol) as a liquid at the plant gate, stream S13 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:IBF
+    missing: "linked to processes/isobutene-tba-1 (lca/mappings.yaml): high-purity isobutene from tert-butanol, per kg of its product"
+    source: "flowsheet stream S1, 0.638 kg/kg (D-003); the stoichiometric minimum is 0.6365 kg per kg of contained MTBE"
+  - key: feed:MEOF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol Grade AA, per kg of its product"
+    source: "flowsheet stream S2, 0.363 kg/kg (D-003); the stoichiometric minimum is 0.3635 kg per kg of contained MTBE"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 and P2, the pumps only, 0.0009 kWh/kg (D-007; a lower bound, I-05)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q5, C-101's reboiler, 0.129 kWh/kg (D-007)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1 to Q3, Q6 and Q7: both reactors, the intercooler, C-101's condenser and the product cooler, 0.256 kWh/kg (D-007)"
+  # --- wastes
+  - key: product:PUR
+    treatment: {kind: waste, route: "incineration of the recycle purge (about 66 wt% MTBE, 21 wt% methanol, 13 wt% isobutene) as a non-halogenated liquid organic waste"}
+    missing: "linked to the shared incineration entry (lca/mappings.yaml), per kg; connect to: incineration of a liquid organic waste with about 64 wt% fossil carbon"
+    source: "flowsheet stream S9, 0.0014 kg/kg (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of isobutene, methanol and MTBE from flanges, seals and valves are not estimated at the concept stage (D-008)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Isobutene is taken from pressure storage and the methanol and MTBE tanks are blanketed (ASSUMED); their losses are not estimated (D-008)."}
+  - {id: column-vents, method: flare, reason: "The condenser's inert vent and the relief valves go to the site flare header (ASSUMED); no continuous vent is in the balance and the flare is not estimated (D-008)."}
+cutoff:
+  - {id: resin-replacement, title: "Acidic ion-exchange resin of R-101 and R-102", unit: kg, per_year: 5000, reason: "About 3.3 t of resin by the intrinsic rate law (scripts/limits_check.py), times a margin of 3 for diffusion limits and ageing (ASSUMED), about 10 t, replaced every two years (ASSUMED: no open source read here gives its life): 5 t/a, 0.03 g per kg of product, about 33 ppm of the input mass (0.625 of 18 777 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-008; margin and life ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals, as mtbe-1
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a tert-butanol dehydration plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1887, unreviewed"
