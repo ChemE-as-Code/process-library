@@ -307,6 +307,19 @@ jobs:
       - name: LCI database (open background, report only)
         shell: bash
         run: uv run --with "$CORE" scripts/build_lci.py --library . --out dist-open --version "ci-${GITHUB_SHA::7}" --background open 2> open.log || { cat open.log; exit 1; }
+      # ADR 0080: a stored comparison with an external model (benchmarks/comparisons/<dataset>/)
+      # that no longer matches what the library computes is a warning, never a failure (results
+      # never change a build's status). The stale rows go to the job summary (#3087).
+      - name: external comparisons current (warning)
+        shell: bash
+        run: |
+          for script in benchmarks/comparisons/*/compare.py; do
+            [ -f "$script" ] || continue
+            if ! out=$(uv run --with "$CORE" "$script" --check 2>&1); then
+              echo "::warning title=External comparison stale::$script --check failed: rerun $script and commit its result"
+              { echo "### \`$script --check\`"; echo '```'; echo "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
       # only what may be published leaves the runner: the public catalog (footprints withheld by
       # each LCA's publication policy) and the public foreground LCI (published processes only,
       # no characterisation factors); the preview builds stay in the job
