@@ -1,13 +1,19 @@
-"""Energy, water and particulate flows of the open background activities (#1813, ADR 0052).
+"""Flows of the impact categories beyond climate change of the open background activities (#1813, #1818, ADR 0052).
 
-Beyond climate change, every activity of ``lci/open/*.yaml`` states three categories:
+Every activity of ``lci/open/*.yaml`` states these categories:
 
 - **energy resources**: the fuel or renewable energy where it enters the open background (fuel supply,
   electricity, transport whose fuel is no input), net calorific value;
 - **water**: withdrawal (a resource flow) and consumption (evaporation, water to air) of electricity
   generation, and the withdrawal of the water-supply activities;
 - **particulate matter and its precursors** (SO2, NOx, NH3): combustion, and mining, coke, glass and
-  steel processes the EMEP/EEA guidebook has a factor for.
+  steel processes the EMEP/EEA guidebook has a factor for;
+- **acidification** (SO2, NOx, NH3) and **photochemical ozone formation** (NOx, NMVOC, CO, methane): the same
+  combustion and process factor sets;
+- **freshwater eutrophication** (phosphorus to water) and **marine eutrophication** (nitrogen to water), each by itself:
+  field losses of the crops;
+- **mineral resources**: the metal or mineral in the product of a mine, or in a primary metal;
+- **ozone depletion** and **ionising radiation**: not modelled, and said so.
 
 The factors and the rules per activity are ``lci/open/sources/category-factors.yaml``. An activity carries
 only its own direct flows; what its inputs carry comes through the links (no double counting). Its
@@ -37,10 +43,23 @@ FACTORS = Path("lci/open/sources/category-factors.yaml")
 OPEN = Path("lci/open")
 BEGIN, END = "# >>> scripts/open_categories.py", "# <<< scripts/open_categories.py"
 STATEMENT, LAST = "Impact categories beyond climate change.", "(rules in lci/open/sources/category-factors.yaml)."
+#: how the source of a mineral resource row begins
+MINERAL = "Extraction: "
 CARRIED, INPUTS, NOT = "carried here", "through the inputs", "not modelled"
-CATEGORIES = ("Energy resources", "Water", "Particulate matter and precursors")
-#: how the statement names a pollutant
-POLLUTANTS = {"pm": "particles", "so2": "SO2", "nox": "NOx", "nh3": "NH3"}
+CATEGORIES = (
+    "Energy resources", "Water", "Particulate matter and precursors", "Acidification", "Photochemical ozone formation",
+    "Freshwater eutrophication", "Marine eutrophication", "Mineral resources", "Ozone depletion", "Ionising radiation",
+)
+#: the flows that make an activity carry a category of #1818, by biosphere3 name, and how the statement names them
+ACIDIFYING = {"Sulfur dioxide": "SO2", "Nitrogen oxides": "NOx", "Ammonia": "NH3"}
+OZONE_FORMING = {
+    "Nitrogen oxides": "NOx", "NMVOC, non-methane volatile organic compounds": "NMVOC", "Carbon monoxide, fossil": "CO",
+    "Carbon monoxide, non-fossil": "CO", "Methane, fossil": "methane", "Methane, non-fossil": "methane",
+}
+#: the nutrient that limits growth decides the category: phosphorus in fresh water, nitrogen in the sea
+FRESHWATER = {"Phosphate": "phosphate run off"}
+MARINE = {"Nitrate": "nitrate leached"}
+POLLUTANTS = ("pm25", "pm10", "tsp", "so2", "nox", "nh3", "co", "co-bio", "nmvoc")
 
 
 def sig(value: float, digits: int = 6) -> float:
@@ -53,7 +72,7 @@ def load_factors(library: Path) -> dict:
 
 @dataclass
 class Plan:
-    """What the three categories add to one activity."""
+    """What the categories add to one activity."""
 
     resources: list[dict] = field(default_factory=list)
     emissions: list[dict] = field(default_factory=list)
@@ -79,7 +98,7 @@ def energy(plan: Plan, factors: dict, flow: str, mj: float, basis: str, *refs: s
 
 def size_classes(g: dict[str, float]) -> dict[str, float]:
     """The exclusive size classes (ADR 0055) and the gases, from cumulative TSP and PM10."""
-    out = {k: g[k] for k in ("so2", "nox", "nh3") if k in g}
+    out = {k: v for k, v in g.items() if k not in ("tsp", "pm10", "pm25")}
     if "pm25" in g:
         out |= {"pm25": g["pm25"], "pm10": g["pm10"] - g["pm25"], "tsp": g["tsp"] - g["pm10"]}
     return out
@@ -92,7 +111,7 @@ def particulates(plan: Plan, factors: dict, terms: list[tuple[str, float]], basi
         for pollutant, grams in size_classes(factors["sets"][name]["g"]).items():
             total[pollutant] = total.get(pollutant, 0.0) + grams * amount / 1000.0
     refs = [factors["sets"][name]["ref"] for name, _ in terms]
-    for pollutant in ("pm25", "pm10", "tsp", "so2", "nox", "nh3"):
+    for pollutant in POLLUTANTS:
         plan.add(factors, "emissions", pollutant, sig(total.get(pollutant, 0.0), 9), basis, *refs)
 
 
@@ -102,9 +121,35 @@ def set_text(factors: dict, name: str, amount: float, of: str) -> str:
     return f"{spec['text']}; {amount:.5g} {unit} ({of})"
 
 
-def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float], gross: float = 1.0) -> Plan:
+def further(plan: Plan, emissions: list[dict], inputs: list[dict], unknown: str) -> None:
+    """The status of the categories of #1818, from the flows the activity ends up with (its own *emissions*
+    and the plan's)."""
+    names = {e["flow"]["name"] for e in [*emissions, *plan.emissions]}
+    rest = "; the rest through the inputs" if inputs else ""
+
+    def state(category: str, flows: dict[str, str], own: str) -> None:
+        found = list(dict.fromkeys(says for name, says in flows.items() if name in names))
+        if found:
+            plan.status[category] = f"{CARRIED}, {' and '.join([', '.join(found[:-1]), found[-1]] if found[1:] else found)}{rest}"
+        else:
+            plan.status[category] = f"{INPUTS} only, as far as each carries it; {own} not modelled" if inputs else f"{NOT}, {unknown}"
+
+    state("Acidification", ACIDIFYING, "own acid gases")
+    state("Photochemical ozone formation", OZONE_FORMING, "own NMVOC, CO and NOx")
+    state("Freshwater eutrophication", FRESHWATER, "own phosphorus to water")
+    state("Marine eutrophication", MARINE, "own nitrogen to water")
+    minerals = [r["flow"]["name"].lower() for r in plan.resources if r["flow"]["categories"] == ["natural resource", "in ground"] and r["source"].startswith(MINERAL)]
+    if minerals:
+        plan.status["Mineral resources"] = f"{CARRIED}, {' and '.join(minerals)} taken from the ground, losses counted only where the row says so{rest}"
+    else:
+        plan.status["Mineral resources"] = f"{INPUTS} only, as far as each carries it; any ore or rock taken here not modelled" if inputs else f"{NOT}, {unknown}"
+    plan.status["Ozone depletion"] = f"{NOT}, no loss of an ozone-depleting substance is counted in the open activities"
+    plan.status["Ionising radiation"] = f"{NOT}, the open flow list of the library holds no radionuclide"
+
+
+def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float], gross: float = 1.0, emissions: list[dict] | None = None) -> Plan:
     """Per kWh delivered of a generation mix: *shares* by technology of electricity-factors.yaml and
-    *gross* = 1 / (1 - loss), the kWh generated per kWh delivered."""
+    *gross* = 1 / (1 - loss), the kWh generated per kWh delivered; *emissions*, the activity's own."""
     plan, rules = Plan(), factors["technologies"]
     found = {tid: share for tid, share in shares.items() if share > 0}
     where = "" if len(found) == 1 and gross == 1.0 else f", times the share and 1 / (1 - loss) {gross:.4f}"
@@ -139,15 +184,16 @@ def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float]
         "Particulate matter and precursors": (f"{CARRIED}, combustion at the plant" + ("" if len(burnt) == len(found) else ", none for the other technologies") + "; fuel supply and construction not modelled")
         if burnt else f"{NOT}, no combustion at the plant; construction and fuel supply left out",
     }
+    further(plan, emissions or [], [], "no such flow at the plant; construction and fuel supply left out")
     return plan
 
 
 def plan_for(act: dict, factors: dict, extra: Plan | None = None, diesel: str | None = None) -> Plan:
     """The rules of category-factors.yaml applied to one activity. *extra* holds flows a generator
-    computed itself (the ammonia of a crop's fertiliser), *diesel* the set of its machines."""
+    computed itself (a crop's ammonia, nitrate and phosphate), *diesel* the set of its machines."""
     oid, inputs = act["id"], act.get("inputs") or []
     if oid in factors["technology_of"]:
-        return electricity_plan(factors, {}, {factors["technology_of"][oid]: 1.0})
+        return electricity_plan(factors, {}, {factors["technology_of"][oid]: 1.0}, emissions=act.get("emissions"))
     plan = extra or Plan()
     says: dict[str, str] = {}
     unknown = "no inputs, and the source gives greenhouse gases only"
@@ -160,6 +206,10 @@ def plan_for(act: dict, factors: dict, extra: Plan | None = None, diesel: str | 
         flow, m3, basis = factors["water"][oid]
         plan.add(factors, "resources", flow, m3, f"Water withdrawal: {basis}.", "own")
         says["Water"] = f"{CARRIED}, the withdrawal; what is evaporated or returned is counted by the user"
+
+    if oid in factors["minerals"]:
+        flow, kg, basis = factors["minerals"][oid]
+        plan.add(factors, "resources", flow, kg, f"{MINERAL}{basis}.", "own")
 
     parts: list[str] = []
     lacking: list[str] = []
@@ -198,7 +248,7 @@ def plan_for(act: dict, factors: dict, extra: Plan | None = None, diesel: str | 
 
     says.setdefault("Energy resources", f"{INPUTS} only, as far as each carries it" if inputs else f"{NOT}, {unknown}")
     says.setdefault("Water", f"{INPUTS} only, as far as each carries it; own process and cooling water not modelled" if inputs else f"{NOT}, {unknown}")
-    if extra is not None and extra.emissions:
+    if extra is not None and any(e["source"].startswith("Fertiliser ammonia") for e in extra.emissions):
         parts.append("fertiliser ammonia")
     if parts:
         text = f"{CARRIED}, {' and '.join(dict.fromkeys(parts))}"
@@ -210,6 +260,7 @@ def plan_for(act: dict, factors: dict, extra: Plan | None = None, diesel: str | 
         says[CATEGORIES[2]] = f"{CARRIED}, the {' and '.join(own).lower()} of the process; the rest through the inputs, any other process dust or gas not modelled"
     says.setdefault(CATEGORIES[2], f"{INPUTS} only, as far as each carries it; own process dust and gases not modelled" if inputs else f"{NOT}, {unknown}")
     plan.status = says
+    further(plan, act.get("emissions") or [], inputs, unknown)
     return plan
 
 
@@ -369,7 +420,7 @@ def build(library: Path) -> dict[Path, str]:
         seen |= set(re.findall(r"^ *- id: \"?([^\s\"]+)", text, flags=re.MULTILINE))
         if not generated(text):
             out[OPEN / path.name] = rewrite(text, factors)
-    unknown = {oid for part in ("fuels", "water", "transport", "combustion", "process", "technology_of") for oid in factors[part]} - seen
+    unknown = {oid for part in ("fuels", "water", "transport", "combustion", "process", "minerals", "technology_of") for oid in factors[part]} - seen
     if unknown:
         raise SystemExit(f"{FACTORS}: rules for no open activity: {', '.join(sorted(unknown))}")
     return out
@@ -392,7 +443,7 @@ def main(argv: list[str] | None = None) -> int:
             target.write_text(text, encoding="utf-8", newline="\n")
             print(f"wrote {rel}")
     if not stale:
-        print("the energy, water and particulate flows are up to date")
+        print("the flows of the categories beyond climate change are up to date")
     return stale
 
 

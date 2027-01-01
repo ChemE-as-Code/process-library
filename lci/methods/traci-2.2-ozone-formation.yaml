@@ -1,0 +1,336 @@
+# TRACI 2.2 photochemical ozone formation, air (US EPA), keyed by the open flow list (FEDEFL 1.4.0) of the open background
+# profile (ADR 0060, #1818). Written by the library: each factor is a single number of the EPA's spreadsheet,
+# cited with its row, for the ozone precursors the Atlas emits; no table is copied.
+# TRACI is a work of the US Government. The open build writes the method beside ipcc-ar6-gwp.yaml; the results
+# table of the build (ADR 0066) stays climate change only.
+schema: cheme-as-code/lci-method/v1
+id: traci-2-2-ozone-formation
+title: TRACI 2.2 photochemical ozone formation, air
+indicators:
+  o3eq:
+    name: [ChemE-as-Code, TRACI 2.2, photochemical ozone formation air, O3-Eq]
+    unit: kg O3-Eq
+    description: Maximum incremental reactivity of emissions to air as ozone formed, TRACI 2.2 (US average).
+flow_list: {list: fedefl, version: 1.4.0, contexts: emission/air}
+source: >-
+  US EPA, Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI), version 2.2,
+  traci_2_2.xlsx (updated 2022-03-02, https://www.epa.gov/system/files/documents/2024-01/traci_2_2.xlsx, read
+  2027-01-01), sheet Substances, column "Photochemical Oxidation Formation Air (kg O3 eq / kg substance)".
+licence: public-domain
+convention: >-
+  US average reactivities (ozone formed per kg emitted, high-NOx conditions): a screening value for any other region,
+  and not comparable with the NMVOC equivalents of EF 3.1. A factor applies to every compartment below emission/air.
+  The lump of NMVOC without a species takes the value of TRACI's row VOCs; a named species takes its own.
+factors:
+  - flowable: "1,1,2-Trichloroethane"
+    cas: 79-00-5
+    flow: {uuid: 2e6af10c-ada7-3e44-9243-3fc7dd9f580d, context: emission/air, unit: kg}
+    o3eq: 0.0856169
+    source: "TRACI 2.2, sheet Substances, row 285 (1,1,2-trichloroethane)."
+  - flowable: "1,2-Dichloroethane"
+    cas: 107-06-2
+    flow: {uuid: c2d517e6-4c5d-3002-8a0d-54434c5a3bae, context: emission/air, unit: kg}
+    o3eq: 0.214646
+    source: "TRACI 2.2, sheet Substances, row 755 (1,2-dichloroethane)."
+  - flowable: "1,3-Butadiene"
+    cas: 106-99-0
+    flow: {uuid: 457411b2-4dac-3eb2-965d-97b60660afa2, context: emission/air, unit: kg}
+    o3eq: 12.6121
+    source: "TRACI 2.2, sheet Substances, row 750 (1,3-butadiene)."
+  - flowable: "1-Pentene"
+    cas: 109-67-1
+    flow: {uuid: f0540274-e177-35aa-aaca-2c33298ba3ff, context: emission/air, unit: kg}
+    o3eq: 7.20744
+    source: "TRACI 2.2, sheet Substances, row 849 (1-pentene)."
+  - flowable: "2,2,4-Trimethylpentane"
+    cas: 540-84-1
+    flow: {uuid: 3b981d82-2f3d-3ac0-89b5-5e38b91ef0f3, context: emission/air, unit: kg}
+    o3eq: 1.26088
+    source: "TRACI 2.2, sheet Substances, row 1539 (2,2,4-trimethyl pentane)."
+  - flowable: Acetaldehyde
+    cas: 75-07-0
+    flow: {uuid: 09dc3fe9-7e57-321f-9e04-34375bf2a0b7, context: emission/air, unit: kg}
+    o3eq: 6.53923
+    source: "TRACI 2.2, sheet Substances, row 181 (acetaldehyde)."
+  - flowable: Acetic acid
+    cas: 64-19-7
+    flow: {uuid: 7a4d317f-256d-3438-8a96-90ece2935d31, context: emission/air, unit: kg}
+    o3eq: 0.684872
+    source: "TRACI 2.2, sheet Substances, row 119 (acetic acid)."
+  - flowable: Acetone
+    cas: 67-64-1
+    flow: {uuid: da3e01c8-7dec-3bce-97d7-a2a787b9bd79, context: emission/air, unit: kg}
+    o3eq: 0.35591
+    source: "TRACI 2.2, sheet Substances, row 137 (acetone)."
+  - flowable: Acetylene
+    cas: 74-86-2
+    flow: {uuid: dfe12a39-85ce-3a73-b099-ff45df1dd3cb, context: emission/air, unit: kg}
+    o3eq: 0.954367
+    source: "TRACI 2.2, sheet Substances, row 168 (acetylene)."
+  - flowable: Acrolein
+    cas: 107-02-8
+    flow: {uuid: ba9cee15-a144-3c38-9a3b-36931d4e64e9, context: emission/air, unit: kg}
+    o3eq: 7.45069
+    source: "TRACI 2.2, sheet Substances, row 752 (acrolein)."
+  - flowable: Acrylic acid
+    cas: 79-10-7
+    flow: {uuid: 095a415d-124e-3060-93cc-94715d682795, context: emission/air, unit: kg}
+    o3eq: 11.3776
+    source: "TRACI 2.2, sheet Substances, row 290 (acrylic acid)."
+  - flowable: Acrylonitrile
+    cas: 107-13-1
+    flow: {uuid: f5bb2d1e-1a7a-3587-8922-d711ec7e6ea4, context: emission/air, unit: kg}
+    o3eq: 2.23633
+    source: "TRACI 2.2, sheet Substances, row 760 (acrylonitrile)."
+  - flowable: Benzene
+    cas: 71-43-2
+    flow: {uuid: 565c5d1a-1e0e-35f3-82a0-4845c43d3dcf, context: emission/air, unit: kg}
+    o3eq: 0.720728
+    source: "TRACI 2.2, sheet Substances, row 155 (benzene)."
+  - flowable: Butane
+    cas: 106-97-8
+    flow: {uuid: f6a30f66-1274-3c09-beb7-c5fd91d11659, context: emission/air, unit: kg}
+    o3eq: 1.15103
+    source: "TRACI 2.2, sheet Substances, row 748 (n-butane)."
+  - flowable: Carbon monoxide
+    cas: 630-08-0
+    flow: {uuid: 187c525c-3715-388c-b303-a0671524a615, context: emission/air, unit: kg}
+    o3eq: 0.0556223
+    source: "TRACI 2.2, sheet Substances, row 1814 (carbon monoxide)."
+  - flowable: "Carbon monoxide, biogenic"
+    cas: 630-08-0
+    flow: {uuid: bb45699a-9a04-3ee5-9d15-a7d2270f246f, context: emission/air, unit: kg}
+    o3eq: 0.0556223
+    source: "TRACI 2.2, sheet Substances, row 1814 (carbon monoxide); TRACI makes no difference between fossil and biogenic."
+  - flowable: Chlorine
+    cas: 7782-50-5
+    flow: {uuid: c4da1480-4f19-3d01-8f04-8432c38991b1, context: emission/air, unit: kg}
+    o3eq: 19.1182
+    source: "TRACI 2.2, sheet Substances, row 2685 (chlorine)."
+  - flowable: Chloroethane
+    cas: 75-00-3
+    flow: {uuid: a48770cd-a7a2-3e86-9e1b-083d68ba4351, context: emission/air, unit: kg}
+    o3eq: 0.287236
+    source: "TRACI 2.2, sheet Substances, row 176 (chloroethane)."
+  - flowable: Cumene
+    cas: 98-82-8
+    flow: {uuid: 8f6e0975-9a80-3709-8ee7-1e4c0a9c9e1c, context: emission/air, unit: kg}
+    o3eq: 2.51554
+    source: "TRACI 2.2, sheet Substances, row 572 (isopropylbenzene)."
+  - flowable: Cyclohexane
+    cas: 110-82-7
+    flow: {uuid: 12b39b80-c5cb-3410-9968-c6e41304f7d0, context: emission/air, unit: kg}
+    o3eq: 1.25013
+    source: "TRACI 2.2, sheet Substances, row 894 (cyclohexane)."
+  - flowable: Dimethyl ether
+    cas: 115-10-6
+    flow: {uuid: d286ff2d-47bd-3b2f-b599-2790e352c56d, context: emission/air, unit: kg}
+    o3eq: 0.806772
+    source: "TRACI 2.2, sheet Substances, row 988 (dimethylether)."
+  - flowable: Ethane
+    cas: 74-84-0
+    flow: {uuid: 423e3050-f49a-303a-88a8-1ac428418f9c, context: emission/air, unit: kg}
+    o3eq: 0.280646
+    source: "TRACI 2.2, sheet Substances, row 166 (ethane)."
+  - flowable: Ethanol
+    cas: 64-17-5
+    flow: {uuid: f9e94137-4a27-3973-a4d2-0d8bdafd2ade, context: emission/air, unit: kg}
+    o3eq: 1.52569
+    source: "TRACI 2.2, sheet Substances, row 117 (ethanol)."
+  - flowable: Ethanolamine
+    cas: 141-43-5
+    flow: {uuid: 2efb3ae8-da16-37af-b8aa-621b50787f67, context: emission/air, unit: kg}
+    o3eq: 6.80905
+    source: "TRACI 2.2, sheet Substances, row 1229 (ethanolamine)."
+  - flowable: Ethylbenzene
+    cas: 100-41-4
+    flow: {uuid: 7b2a26ef-86ec-39e1-82e6-016b31800e2b, context: emission/air, unit: kg}
+    o3eq: 3.03777
+    source: "TRACI 2.2, sheet Substances, row 618 (ethylbenzene)."
+  - flowable: Ethylene
+    cas: 74-85-1
+    flow: {uuid: 3378c02d-6828-36dc-a9fe-9948b59a8bd6, context: emission/air, unit: kg}
+    o3eq: 8.99503
+    source: "TRACI 2.2, sheet Substances, row 167 (ethene)."
+  - flowable: Ethylene oxide
+    cas: 75-21-8
+    flow: {uuid: d5670f7b-8a81-3d00-92b1-8c9e12e0ef69, context: emission/air, unit: kg}
+    o3eq: 0.0391695
+    source: "TRACI 2.2, sheet Substances, row 189 (ethylene oxide)."
+  - flowable: Formaldehyde
+    cas: 50-00-0
+    flow: {uuid: a257b8d3-62dd-37ad-b429-73d96c97165c, context: emission/air, unit: kg}
+    o3eq: 9.45585
+    source: "TRACI 2.2, sheet Substances, row 2 (formaldehyde)."
+  - flowable: HFC-134a
+    cas: 811-97-2
+    flow: {uuid: 4fd60c2c-8625-3b10-8618-e3eacc121bbb, context: emission/air, unit: kg}
+    o3eq: 0.000727282
+    source: "TRACI 2.2, sheet Substances, row 1929 (hfc-134a)."
+  - flowable: Heptane
+    cas: 142-82-5
+    flow: {uuid: 9a2c8196-dc6a-3ee0-868d-4278ac51a46f, context: emission/air, unit: kg}
+    o3eq: 1.07442
+    source: "TRACI 2.2, sheet Substances, row 1248 (n-heptane)."
+  - flowable: Hexane
+    cas: 110-54-3
+    flow: {uuid: 7955b6e2-3ae6-315c-94f1-028d7faada34, context: emission/air, unit: kg}
+    o3eq: 1.24386
+    source: "TRACI 2.2, sheet Substances, row 882 (n-hexane)."
+  - flowable: Methane
+    cas: 74-82-8
+    flow: {uuid: aab83476-ec6c-3742-af85-15d320b7ce80, context: emission/air, unit: kg}
+    o3eq: 0.0143795
+    source: "TRACI 2.2, sheet Substances, row 164 (methane)."
+  - flowable: "Methane, biogenic"
+    cas: 74-82-8
+    flow: {uuid: eeb36263-bf18-3ccb-b8ba-765c07a9e4bf, context: emission/air, unit: kg}
+    o3eq: 0.0143795
+    source: "TRACI 2.2, sheet Substances, row 164 (methane); TRACI makes no difference between fossil and biogenic."
+  - flowable: Methanol
+    cas: 67-56-1
+    flow: {uuid: ad362da4-86b8-3519-b904-d7f3be4328fe, context: emission/air, unit: kg}
+    o3eq: 0.672336
+    source: "TRACI 2.2, sheet Substances, row 135 (methanol)."
+  - flowable: Methyl acetate
+    cas: 79-20-9
+    flow: {uuid: 3711411e-bda8-3b2a-9317-b1ad17d2e12c, context: emission/air, unit: kg}
+    o3eq: 0.0720015
+    source: "TRACI 2.2, sheet Substances, row 294 (methyl acetate)."
+  - flowable: Methyl bromide
+    cas: 74-83-9
+    flow: {uuid: 18281313-4dde-31e9-a1ac-c210254d7130, context: emission/air, unit: kg}
+    o3eq: 0.0187156
+    source: "TRACI 2.2, sheet Substances, row 165 (methyl bromide)."
+  - flowable: Methyl ethyl ketone
+    cas: 78-93-3
+    flow: {uuid: 086497a9-ac6e-3e3f-9b16-d980cc0bb381, context: emission/air, unit: kg}
+    o3eq: 1.48133
+    source: "TRACI 2.2, sheet Substances, row 278 (methyl ethyl ketone)."
+  - flowable: Methyl formate
+    cas: 107-31-3
+    flow: {uuid: fde1a2b2-c1f9-37de-88da-153689a9f16b, context: emission/air, unit: kg}
+    o3eq: 0.0569995
+    source: "TRACI 2.2, sheet Substances, row 771 (methylformate)."
+  - flowable: Methylene chloride
+    cas: 75-09-2
+    flow: {uuid: f9fd0074-f765-3f38-a150-2ca0a82c37be, context: emission/air, unit: kg}
+    o3eq: 0.0414292
+    source: "TRACI 2.2, sheet Substances, row 183 (methylenechloride)."
+  - flowable: N-Methyl-2-pyrrolidone
+    cas: 872-50-4
+    flow: {uuid: 97579b43-89d0-3857-9911-d6dd6d28b024, context: emission/air, unit: kg}
+    o3eq: 2.41118
+    source: "TRACI 2.2, sheet Substances, row 1962 (n-methylpyrrolidone)."
+  - flowable: Nitric oxide
+    cas: 10102-43-9
+    flow: {uuid: e4683d80-6078-3dd4-b381-6489015df3db, context: emission/air, unit: kg}
+    o3eq: 24.7936
+    source: "TRACI 2.2, sheet Substances, row 2716 (nitric oxide)."
+  - flowable: Nitrogen oxides
+    cas: 11104-93-1
+    flow: {uuid: 4382ba18-dd21-3837-80b2-94283ef5490e, context: emission/air, unit: kg}
+    o3eq: 24.7936
+    source: "TRACI 2.2, sheet Substances, row 3946 (nitrogen oxides)."
+  - flowable: Pentane
+    cas: 109-66-0
+    flow: {uuid: 6c7402f5-173f-358a-8724-db60071b5091, context: emission/air, unit: kg}
+    o3eq: 1.31293
+    source: "TRACI 2.2, sheet Substances, row 848 (n-pentane)."
+  - flowable: Phenol
+    cas: 108-95-2
+    flow: {uuid: 45880be9-788f-387b-8b1b-c38615cc48e2, context: emission/air, unit: kg}
+    o3eq: 2.75649
+    source: "TRACI 2.2, sheet Substances, row 832 (phenol)."
+  - flowable: Propane
+    cas: 74-98-6
+    flow: {uuid: d7561431-fe1f-3854-862b-a3d2840d39e1, context: emission/air, unit: kg}
+    o3eq: 0.489459
+    source: "TRACI 2.2, sheet Substances, row 174 (propane)."
+  - flowable: Propionaldehyde
+    cas: 123-38-6
+    flow: {uuid: 592fa548-20aa-36e9-b703-68be0ff6f30a, context: emission/air, unit: kg}
+    o3eq: 7.08105
+    source: "TRACI 2.2, sheet Substances, row 1096 (propanal)."
+  - flowable: Propylene
+    cas: 115-07-1
+    flow: {uuid: 2014edbf-fd15-3674-8927-701264cb597f, context: emission/air, unit: kg}
+    o3eq: 11.6647
+    source: "TRACI 2.2, sheet Substances, row 986 (propylene)."
+  - flowable: Styrene
+    cas: 100-42-5
+    flow: {uuid: 69bc8b47-09b5-3a09-b7f4-3e4d2925ce5a, context: emission/air, unit: kg}
+    o3eq: 1.73293
+    source: "TRACI 2.2, sheet Substances, row 619 (styrene)."
+  - flowable: Tetrachloroethylene
+    cas: 127-18-4
+    flow: {uuid: 984f3962-1a35-3813-bbf1-e3887be06b6f, context: emission/air, unit: kg}
+    o3eq: 0.0308451
+    source: "TRACI 2.2, sheet Substances, row 1145 (perchloroethylene)."
+  - flowable: Toluene
+    cas: 108-88-3
+    flow: {uuid: 3f72fe9c-b003-38ee-b8d2-13a84f60506c, context: emission/air, unit: kg}
+    o3eq: 4.00472
+    source: "TRACI 2.2, sheet Substances, row 826 (toluene)."
+  - flowable: Vinyl chloride
+    cas: 75-01-4
+    flow: {uuid: b5c72fb3-6445-33b7-aec4-ba41e30b8d14, context: emission/air, unit: kg}
+    o3eq: 2.82744
+    source: "TRACI 2.2, sheet Substances, row 177 (vinyl chloride)."
+  - flowable: Volatile organic compounds
+    flow: {uuid: 6f861846-1c4c-3fc9-a198-56b2d9abd83b, context: emission/air, unit: kg}
+    o3eq: 3.59536
+    source: "TRACI 2.2, sheet Substances, row 3821 (vocs), the value of the unspecified lump."
+  - flowable: Xylene
+    cas: 1330-20-7
+    flow: {uuid: aef9d0ff-6482-3b1d-a53e-4d738bdcd9b1, context: emission/air, unit: kg}
+    o3eq: 7.76428
+    source: "TRACI 2.2, sheet Substances, row 2102 (xylenes)."
+  - flowable: o-Xylene
+    cas: 95-47-6
+    flow: {uuid: e99ddeb5-25be-3571-9b7a-2668d9531e8a, context: emission/air, unit: kg}
+    o3eq: 7.64013
+    source: "TRACI 2.2, sheet Substances, row 483 (o-xylene)."
+not_characterised:
+  "2,3,7,8-Tetrachlorodibenzo-p-dioxin": row 2179 of TRACI gives no value in the ozone formation column
+  "Acetonitrile": row 180 of TRACI gives no value in the ozone formation column
+  "Ammonia": row 2675 of TRACI gives no value in the ozone formation column
+  "Benzaldehyde": row 626 of TRACI gives no value in the ozone formation column
+  "Bromine": no row in TRACI under its CAS number
+  "Butene": no row in TRACI under its CAS number
+  "Carbon dioxide": row 1121 of TRACI gives no value in the ozone formation column
+  "Carbon dioxide, biogenic": row 1121 of TRACI gives no value in the ozone formation column
+  "Carbon tetrafluoride": row 215 of TRACI gives no value in the ozone formation column
+  "Cyanide": no row in TRACI under its CAS number
+  "Fluosilicic acid": no row in TRACI under its CAS number
+  "HFC-125": row 1365 of TRACI gives no value in the ozone formation column
+  "HFC-23": row 201 of TRACI gives no value in the ozone formation column
+  "HFC-32": row 184 of TRACI gives no value in the ozone formation column
+  "Hexafluoroethane": row 235 of TRACI gives no value in the ozone formation column
+  "Hydrochloric acid": row 2672 of TRACI gives no value in the ozone formation column
+  "Hydrofluoric acid": row 2674 of TRACI gives no value in the ozone formation column
+  "Hydrogen": no row in TRACI under its CAS number
+  "Hydrogen sulfide": row 2687 of TRACI gives no value in the ozone formation column
+  "Iodine": no row in TRACI under its CAS number
+  "Mercury(II)": no row in TRACI under its CAS number
+  "Nitric acid": row 2679 of TRACI gives no value in the ozone formation column
+  "Nitrogen": no row in TRACI under its CAS number
+  "Nitrous oxide": row 2710 of TRACI gives no value in the ozone formation column
+  "Particulate matter, > 10μm": a particle, not an ozone precursor
+  "Particulate matter, > 2.5μm and ≤ 10μm": a particle, not an ozone precursor
+  "Particulate matter, ≤ 2.5μm": a particle, not an ozone precursor
+  "Phosgene": no row in TRACI under its CAS number
+  "Phosphoric acid": row 2673 of TRACI gives no value in the ozone formation column
+  "Phosphorus trichloride": no row in TRACI under its CAS number
+  "Potassium chloride": no row in TRACI under its CAS number
+  "Potassium hydroxide": no row in TRACI under its CAS number
+  "Pyrene": row 1160 of TRACI gives no value in the ozone formation column
+  "Silane, tetrafluoro-": no row in TRACI under its CAS number
+  "Sodium chlorate": no row in TRACI under its CAS number
+  "Sodium hydroxide": no row in TRACI under its CAS number
+  "Sodium hypochlorite": no row in TRACI under its CAS number
+  "Sulfur dioxide": row 2663 of TRACI gives no value in the ozone formation column
+  "Sulfur hexafluoride": row 2360 of TRACI gives no value in the ozone formation column
+  "Sulfur trioxide": row 2664 of TRACI gives no value in the ozone formation column
+  "Sulfuric acid": row 2676 of TRACI gives no value in the ozone formation column
+  "Water": not an ozone precursor
