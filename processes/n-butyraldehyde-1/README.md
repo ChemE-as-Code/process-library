@@ -17,18 +17,19 @@ dataset (issue #1735, DESIGN.md D-001). Propylene, carbon monoxide and hydrogen 
 and 393 K over rhodium with the water-soluble ligand TPPTS in an aqueous catalyst phase,
 CH2=CHCH3 + CO + H2 -> CH3CH2CH2CHO (94 : 5 n- to isobutanal by mass). The crude is decanted
 from the catalyst phase, its dissolved propylene stripped back by the fresh synthesis gas, and a
-column of 100 theoretical plates, heated by the reactor's heat, takes off the isobutanal at
-99.9 wt%; its bottoms are the product, n-butanal at 98.7 wt%.
+column of 94 theoretical stages (the patent has 100), heated by the reactor's heat and a top-up of
+MP steam, takes off the isobutanal at 99.9 wt%; its bottoms are the product, n-butanal at 98.7 wt%.
 
 `cheme process propagate` solves the material balance (three design specifications set the
-propylene, synthesis gas and water feeds, with two tear streams); DWSIM solves the n/iso column
-and the product coolers (`process/simulation.yaml`); `scripts/balance.py` gives the oxo
-section's duties. Needs cheme-as-code 1.17.0.
+propylene, synthesis gas and water feeds, with two tear streams); DWSIM solves the let-down of
+the column's feed, the n/iso column and the product coolers (`process/simulation.yaml`); the column's
+duties are its Aspen RADFRAC design's (D-014); `scripts/balance.py` gives the oxo section's duties and
+the reboiler's steam. Needs cheme-as-code 1.17.0.
 
 Headline numbers and their caveats:
 - Per kg of n-butanal product (98.7 wt%): 0.622 kg propylene, 0.462 kg synthesis gas (H2/CO
   about 1:1), 0.011 kg make-up water; 0.051 kg isobutanal co-produced, 0.032 kg off-gas to the
-  fuel gas, 0.011 kg decanted water; no steam, 0.656 kWh to cooling water, 0.0050 kWh of
+  fuel gas, 0.011 kg decanted water; 0.148 kWh of MP steam, 0.695 kWh to cooling water, 0.0050 kWh of
   electricity (before allocation).
 - 99.3 % of the propylene fed goes to aldehydes, n/iso 18.8 : 1 by mole. The per-pass
   conversion (90 %), the gas composition and the purges are ASSUMED, as in 2-ethylhexanol-1
@@ -36,9 +37,11 @@ Headline numbers and their caveats:
   propylene and vent per kg lie below the one open LP oxo plant balance found (US 7 935 850 B2):
   an open review item of the per-pass conversion and the propylene recovery, shared with
   2-ethylhexanol-1 (D-009, #1764).
-- The n/iso column: DWSIM's shortcut gives a minimum reflux of 63.6; at 70 it needs 84 of the
-  patent's 100 theoretical plates, a 4.8 MW reboiler covered by the reactor's heat and a
-  6.6 MW condenser. The patent's column pressure is inconsistent with its temperatures; the
+- The n/iso column is a rigorous Aspen RADFRAC design: 94 stages, reflux 110, its feed let down
+  from the stripper as a two-phase stream, a 9.9 MW reboiler (7.7 MW from the reactor, 2.2 MW on
+  MP steam) and a 10.0 MW condenser (D-012, D-014). DWSIM's shortcut column at that reflux is
+  within 2.4 % of both duties; the plant's Aspen cross-check has not been run again on the new
+  feed state (OPEN, D-014). The patent's column pressure is inconsistent with its temperatures; the
   temperatures are kept (D-005). The product grade is the integrated feed grade; a merchant
   grade of 99.5 wt% with a rerun column is a named variant, not modelled (D-005).
 - DWSIM runs NRTL, recorded as an accepted substitution for the recommended UNIFAC, which the
@@ -84,7 +87,7 @@ Headline numbers and their caveats:
 cheme validate                  # after every change
 cheme check                     # engineering-step gates (--write only at sign-off)
 cheme process propagate --fill  # the feeds, the loops and the recycles
-cheme process simulate --fill   # the n/iso column and the coolers in DWSIM (Docker)
+cheme process simulate --fill   # the let-down, the n/iso column and the coolers in DWSIM (Docker)
 cheme run scripts/balance.py    # the oxo section's duties and powers (copy them into the flowsheet)
 cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
