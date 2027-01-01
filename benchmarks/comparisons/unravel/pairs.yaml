@@ -126,11 +126,27 @@ pairs:
       The datasheet makes MTBE from tert-butanol and methanol and also isobutene (97 kt/a); the
       library's from the isobutene of a C4 raffinate by catalytic distillation. Methanol per
       MTBE is set by the stoichiometry on both; the utilities carry different units. The
-      tert-butanol route is the open MTBE half of #1909.
+      tert-butanol route is paired as m6-mtbe-tba below.
     kpis:
       methanol-per-mtbe: {title: Methanol per kg of MTBE, unit: kg/kg, library: feed:MEOH / product:MTBEP, external: raw:FS-METH / product:PS-MTBE}
       net-steam: {title: Net steam heat per t of MTBE, unit: GJ/t, library: ( feed:LPS + feed:MPS ) / product:MTBEP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-MTBE}
       electricity: {title: Electricity per t of MTBE, unit: kWh/t, library: feed:POWER / product:MTBEP, external: utility:Electricity / product:PS-MTBE}
+
+  - id: m6-mtbe-tba
+    record: 14825922
+    workbook: Fossil_M6_MTBE_400kt.xlsx
+    process: mtbe-tba-1
+    dataset: mtbe-from-the-isobutene-of-tert-butanol-dehydration-and-methanol-150-kt-a
+    independence: shared-basis
+    route: same
+    note: >-
+      Added 2027-01-01 with mtbe-tba-1 (#3068), after that entry's own comparison with node M6
+      (its DESIGN.md D-009), so not frozen before a result. The entry's brief had read the node's
+      values; no node value enters its design. Only methanol is compared here: the node's steam
+      and electricity also cover the tert-butanol dehydration, which the library carries in a
+      second dataset (isobutene-tba-1); the chain is compared in mtbe-tba-1 DESIGN.md D-009.
+    kpis:
+      methanol-per-mtbe: {title: Methanol per kg of MTBE product stream (stream totals), unit: kg/kg, library: feed:MEOF / product:MTBEP, external: raw:FS-METH / product:PS-MTBE}
 
   - id: o1-naphtha-steam-cracking
     record: 14825234
