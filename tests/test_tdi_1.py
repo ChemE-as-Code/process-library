@@ -228,3 +228,13 @@ def test_publication_coverage_and_registry():
     slugs = {c["slug"] for c in registry["chemicals"]}
     named = {e["chemical"].split("/")[0] for part in ("inputs", "outputs", "utilities") for e in meta["chemistry"][part]}
     assert named <= slugs, named - slugs
+
+
+def test_deployment_matches_require_liquid_phase_evidence():
+    record = _load("../../deployments/toluene-diisocyanate.yaml")
+    assert record["processes"] == ["tdi-1"]
+    plants = {plant["id"]: plant for plant in record["plants"]}
+    assert plants["basf-ludwigshafen"]["status"] == "decommissioned"
+    for plant in plants.values():
+        if "tdi-1" in plant.get("same_route_as", []):
+            assert "liquid-phase phosgenation" in plant["route"].lower()

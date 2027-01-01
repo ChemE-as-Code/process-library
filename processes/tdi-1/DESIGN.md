@@ -27,7 +27,8 @@ Decision: TDI by the classical liquid-phase route of SRC-1 (10.2.2.1): mixed-aci
 toluene to dinitrotoluene (DNT, NIT), washing of the crude (WASH), hydrogenation to
 toluenediamine and its distillation (HYD), phosgenation in o-dichlorobenzene with phosgene,
 HCl and solvent recovery and TDI distillation (PHOS), and the polishing of the HCl co-product
-(HCLR). One process id, `tdi-1`, one site, five blocks.
+(HCLR). One process id, `tdi-1`, one site, five blocks. D-015 distinguishes the documented
+site boundary from the OPEN question of a named liquid-phase installation.
 
 Rejected: gas-phase phosgenation (no open conditions read to model it);
 the phosgene-free route (SRC-1 10.5.2, not at industrial scale); separate entries for DNT and TDA
@@ -163,6 +164,26 @@ The case authors the outlet temperature and pressure, so the cross-check tests f
 Classification (ADR 0113): Q6, Aspen 422.0 kW against the hand 389 kW (+8.5 %), DWSIM 420.4 kW (+0.4 % to Aspen): **property data**, liquid-water enthalpy in Peng-Robinson (both simulators), which is about 8 % above the steam-table value for 298 to 353 K (the hand estimate with the measured heat capacity agrees with the steam table, 230 kJ/kg). Not critical (a 0.4 MW heater); sizing takes Aspen's 422 kW, the more demanding, and the flowsheet keeps DWSIM's 420.4 kW.
 
 Open: none. The tracker is #1942.
+
+## D-015 Commercial precedents and site boundary (2026-12-31)
+
+Retain liquid-phase phosgenation. SRC-1 §10.2.2.1.3 describes industrial liquid-phase
+operation in solvent. The [plant records](../../deployments/toluene-diisocyanate.yaml)
+link Covestro’s gas-phase technology account to Dormagen and Shanghai. Those plants
+demonstrate a different reaction phase and cannot validate the solvent loading or
+duties of D-001.
+
+BASF’s Ludwigshafen commissioning announcement places DNT, TDA and TDI production
+together. This supports the one-site boundary at the intermediate level. The BASF
+Verbund factbook reports shutdown by the end of 2023. OPEN: the announcement does
+not specify the individual nitration and hydrogenation methods or phosgenation
+phase. None of these three records establishes the complete liquid-phase route
+at a named site.
+
+The ASSUMED 100 kt/a line in D-002 is one third of the reported Ludwigshafen and
+Dormagen capacities (each 300,000 metric tons per year) and below Shanghai’s expanded
+370,000 metric tons per year. Plant totals do not establish individual line sizes.
+Keep the phosgene supply basis, flowsheet and LCI unchanged.
 
 ## Limitations
 
