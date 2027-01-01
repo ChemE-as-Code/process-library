@@ -147,6 +147,23 @@ in `families`.
 
 Both additions are additive: no existing field changes.
 
+## Comparisons with external process models
+
+A range from the literature is one kind of check. An independent process model of the same route
+is another: it gives one value per quantity, not a range, and a difference between two models
+says that one of them, or the convention between them, needs a look. Such comparisons live in
+`benchmarks/comparisons/<dataset>/`, apart from this registry, and never change a build's status
+([ADR 0080](adr/0080-comparisons-with-external-process-model-datasets.md)). Each pair states
+whether the library design is blind to the external model, shares its basis or derives results
+from it, and whether the route is the same; agreement bands are frozen before the first result,
+and every large difference gets a stated reason.
+
+The first is the [UNRAVEL comparison](https://github.com/ChemE-as-Code/process-library/tree/main/benchmarks/comparisons/unravel):
+nine library datasets against open Aspen Plus datasheets of TU Delft's UNRAVEL project (CC BY
+4.0). Feeds and product splits agree within 10 % wherever the route is the same; utilities
+differ, mostly where the library is optimistic by design, leaves heat unrecovered, or drives
+compressors electrically.
+
 ## ASU-1
 
 | KPI | ASU-1 | reference | status |

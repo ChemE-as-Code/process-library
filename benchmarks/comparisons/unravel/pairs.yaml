@@ -191,4 +191,68 @@ pairs:
 #   cracks MTBE), CO1 CO2 to olefins, BO1 biomass FT and MTO, U6 boilers on cluster residues,
 #   the PO1 electrolysis (the BO1 one is compared), the BP31 small case.
 unpaired: [14906619, 14910447, 14910579, 14826089, 14894342, 14825977]
-explanations: {}
+# Explanations of KPIs in the `large` band, added after the first stored result (ADR 0080). Each
+# says which of route, boundary, convention or error it is, and where the evidence is.
+explanations:
+  p31-propylene-glycol:
+    water-per-mpg: >-
+      Boundary of the water loop. The library recycles the evaporated water with a 0.5 % bleed
+      (processes/propylene-glycol-1/DESIGN.md D-005), so its fresh water is the make-up only;
+      the datasheet sends 0.55 kg of water per kg of MPG to treatment (waste stream WS-WWT,
+      44.3 kt/a) and takes fresh water for it.
+    net-steam: >-
+      Design, library side lower: a four-effect evaporator with a steam economy of 3.2 (D-005,
+      from the Food, Drink and Milk BREF's 3 to 6 units of water per unit of steam) and the
+      reactor effluent's sensible heat flashed in the first effect. The datasheet's evaporation
+      configuration was not read; its steam is what fewer effects would need.
+    cooling: >-
+      Follows the steam: the heat to cooling water is mostly the last effect's and the columns'
+      condensing duty, which scales with the steam (see net-steam).
+  bp31-propylene-glycol-from-glycerol:
+    net-steam: >-
+      Heat recovery, library side without it. The datasheet raises 3.75 GJ/t of LP steam (net
+      -300 TJ/a) from the reaction heat; the library rejects the hydrogenation heat to cooling
+      water (processes/propylene-glycol-glycerol-1/DESIGN.md, R102 and Q6) and raises no steam.
+      The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP steam).
+    cooling: >-
+      The same cause as net-steam: the heat the datasheet recovers as LP steam goes to cooling
+      water in the library.
+  mo1-methanol-to-olefins:
+    electricity: >-
+      Convention and scope. The library's 22.7 MW are 7.9 MW of product-gas compression
+      (K-201, K-301) and 14.9 MW of refrigeration compression (K701), all electric
+      (processes/mto-olefins-1/DESIGN.md D-011). The datasheet's electricity breakdown holds the
+      methanol pump and the regeneration air compressor only; its refrigeration is listed as
+      757 TJ/a of refrigerant duty (Refrigerant-1 and -2), and no product-gas compressor appears
+      in the breakdown read.
+    direct-co2: >-
+      Coke yield. The library burns coke at 2.85 % of the methanol's CH2 equivalent (UOP's yield
+      structure, US 7 138 557 B2, D-005 and D-007). If all of the datasheet's 37.7 kt/a of CO2
+      comes from the coke burn, its coke is about 1.0 % of the 1007 kt/a CH2 equivalent of its
+      methanol; its coke yield itself was not read.
+  bo1-water-electrolysis:
+    heat-rejected: >-
+      Convention, external side incomplete. The datasheet's listed utilities reject 4.3 kWh/kg
+      (gas coolers on cooling water and refrigeration), but 60.3 kWh/kg of electricity less the
+      hydrogen's higher heating value (141.9 MJ/kg, 39.4 kWh/kg) leaves about 21 kWh/kg of heat,
+      which no utility of the sheet carries. The library's 17.3 kWh/kg is the stack, rectifier
+      and gas-cooler heat to air (the dataset's product:AMBIENT).
+  o1-naphtha-steam-cracking:
+    electricity: >-
+      Convention: the library drives the cracked-gas and refrigeration compressors electrically
+      (129.8 MW, ASSUMED, processes/ethylene-naphtha-1/DESIGN.md D-015); the datasheet lists its
+      refrigeration as 3530 TJ/a of refrigerant duty, not as electricity, and raises HHP steam
+      for steam drives. D-015 already notes that the node's lower electricity fits turbine drives.
+    direct-co2: >-
+      Boundary: the datasheet's CO2 includes the firing of its aromatics extraction and C4 units,
+      which also treat 789 kt/a of imported pygas and reformate; the library's furnaces burn only
+      the cracker's own fuel gas. Recorded in benchmarks/olefins.yaml (sc-naphtha-direct-co2) as
+      the reason the node is not a reference for the cracker alone.
+  p1-propylene-oxide-tba:
+    net-steam: >-
+      Design, library side optimistic, already recorded in
+      processes/propylene-oxide-tba-1/DESIGN.md D-012: a lumped purification, no wash, no
+      peroxide decomposition and ideal thermodynamics at 1.3 times the minimum reflux. The
+      library's 2.97 GJ/t is the steam bought; with the steam raised on site it uses 6.96 GJ/t,
+      still a third of the datasheet's 22.85. D-012 calls it a lower estimate, not evidence of a
+      better plant.

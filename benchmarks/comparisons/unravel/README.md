@@ -40,6 +40,41 @@ few values while pairing the records (the propylene glycol, MTO and electrolysis
 comparison is therefore blind for the library's designs, which never saw the datasheets, but not
 for whoever set the bands.
 
+## Result (first run, 2027-01-01)
+
+The full table is `comparison.md`. Of 41 KPIs on nine pairs, 32 are counted (same route, not
+derived): **13 agree** within 10 %, **5 differ** by 10 to 30 %, **13 are large** (over 30 %) and
+1 has no base (BP31 lists no electricity). 11 of the 13 large ones are explained in
+`pairs.yaml`; **2 are not yet**: the electricity of propylene-glycol-1 (20 against 6 kWh/t) and of
+propylene-glycol-methyl-ether-1 (9 against 2 kWh/t), both small in absolute terms.
+
+What it says about the library:
+
+- **Feeds and product splits agree** wherever the route is the same: propylene oxide per MPG
+  (+1 %), glycerol and hydrogen per MPG (+6 %, −3 %), methanol per light olefin (−9 %) and the
+  P/E ratio (+4 %) of MTO, propylene and tert-butanol per PO (0 %, −4 %), electricity and water
+  per kg of electrolytic hydrogen (−5 %, +5 %), the cracker's ethylene and propylene yields
+  (+10 %, +3 %). Two independent models reach the same stoichiometry and selectivity.
+- **Utilities are where they part**, and the causes are of four kinds:
+  - *the library is optimistic by design*: PO/TBA steam (a third of the datasheet's even with
+    the steam raised on site, already called a lower estimate in its D-012); propylene glycol's
+    steam and water (four-effect evaporation and a closed water loop, D-005);
+  - *the library leaves heat unrecovered*: the glycerol route raises no steam from its reaction
+    heat, so it buys less steam but rejects more heat to cooling water;
+  - *conventions*: the library drives compressors electrically (cracker D-015, MTO D-011)
+    where the datasheets list refrigeration as a duty of its own; the electrolysis datasheet's
+    utilities leave out the cell's waste heat;
+  - *assumptions*: MTO's direct CO2 follows from the coke yield (2.85 % in the library after
+    UOP's patent, about 1 % implied by the datasheet); the cracker's CO2 differs by boundary
+    (the datasheet includes its aromatics and C4 units).
+- **Follow-ups** for the processes, not done here: whether the PO/TBA and propylene glycol
+  steam should carry a margin or a second case; whether the glycerol route should raise LP
+  steam; the MTO coke yield against a second source; the two unexplained electricity values.
+
+Pairs whose route differs (plastic pyrolysis, MTBE) and the derived PGME ratios are reported in
+`comparison.md` and count neither way. The PGME ratios agree to within 3 %, as they must, since
+the library derived them from the same node.
+
 ## How to rerun
 
 The workbooks are not in git. Download the open records of `source.yaml` into an empty folder,
