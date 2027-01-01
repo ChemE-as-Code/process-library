@@ -1,0 +1,30 @@
+# Third-party data in this folder
+
+`reference.json` and the external values in `comparison.json` and `comparison.md` are derived
+from the following UNRAVEL process datasheets (TU Delft, Zenodo community
+[`vici_unravel`](https://zenodo.org/communities/vici_unravel)), each licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+| label | record | authors | DOI |
+|---|---|---|---|
+| BO1 | ACS-based BO1. Biomass FT+MTO production (water electrolysis workbook) | Manalal, J. T.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14893888](https://doi.org/10.5281/zenodo.14893888) |
+| BP31 | ACS-based BP31. PG (31kt) & (80kt) production | Stepchuk, I.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14910522](https://doi.org/10.5281/zenodo.14910522) |
+| M6 | Fossil-based M6. MTBE production (400kt/y) | Tan, M.; Stepchuk, I.; Manalal, J. T.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14825922](https://doi.org/10.5281/zenodo.14825922) |
+| MO1 | ACS-based MO1. MTO production (314kt/y Ethylene) | Manalal, J. T.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14894523](https://doi.org/10.5281/zenodo.14894523) |
+| O1 | Fossil-based O1. Olefin production (3000kt/y Naphtha) | Manalal, J. T.; Tan, M.; Stepchuk, I.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14825234](https://doi.org/10.5281/zenodo.14825234) |
+| P1 | Fossil-based P1. PO/TBA production (PO:250/TBA:603 kt) | Tan, M.; Stepchuk, I.; Manalal, J. T.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14825844](https://doi.org/10.5281/zenodo.14825844) |
+| P3 | Fossil-based P3. PGME (90kt) production | Consonni, F.; Stepchuk, I.; Tan, M.; Manalal, J. T.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14906547](https://doi.org/10.5281/zenodo.14906547) |
+| P31 | Fossil-based P31. PG (80kt) production | Stepchuk, I.; Manalal, J. T.; Tan, M.; Ibarra González, P.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14906587](https://doi.org/10.5281/zenodo.14906587) |
+| PO1 | ACS-based PO1. Plastic pyrolysis (1055kt/y Naphtha) | Manalal, J. T.; Pérez-Fortes, M.; Ramirez, A. | [10.5281/zenodo.14894590](https://doi.org/10.5281/zenodo.14894590) |
+
+`reference.json` also carries the balances of the other open records of `source.yaml`, with the
+same licence and the authors listed there.
+
+**Changes made.** Stream flows, net utility duties and the stated direct CO2 were read from the
+"Mass balances" and "Energy balances" sheets, converted from kt/a and TJ/a to kg/a and MJ/a, and
+recomputed per unit of product. No workbook, sheet text, flow diagram, Aspen diagram or
+equipment list is copied. The stream names are the datasheets' labels, kept so that each value
+can be found in its sheet.
+
+**Not endorsed.** The comparison is the ChemE-as-Code library's own. The authors of the
+datasheets have not reviewed it, and it does not imply their endorsement.
