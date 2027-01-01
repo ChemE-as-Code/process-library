@@ -257,7 +257,7 @@ def activity(model: Model, crop: dict, code: str, categories: dict) -> dict:
 
     notes = [
         "EXCLUDES LAND-USE CHANGE: a lower bound where the crop expands into forest or grassland; land use and land-use change are #1816.",
-        f"Not counted: {', '.join(absent)}; manure and other organic N, seed, pesticides, residue burning, soil carbon change, machinery, buildings, storage and transport from the farm.",
+        f"Not counted: {', '.join(absent)}; manure and other organic N, seed, pesticides (not modelled, #1815), residue burning, soil carbon change, machinery, buildings, storage and transport from the farm.",
         "The electricity, where there is any, is the grid of the site the database is installed for, not of the crop's country: install it for that country.",
         "Field emissions are Tier 1 factors without climate or soil, good to a factor of about 2 to 3; the rows marked FIELD show them apart from the inputs.",
     ]

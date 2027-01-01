@@ -21,7 +21,7 @@ sys.path.insert(0, str(KIT / "scripts"))
 import lci_flows  # noqa: E402
 import open_categories as oc  # noqa: E402
 
-ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION = oc.CATEGORIES
+ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION, HUMAN, ECO = oc.CATEGORIES
 KINDS = {
     ENERGY: {"coal-hard", "coal-brown", "gas", "oil", "uranium", "hydro", "wind", "solar", "geothermal", "biomass"},
     WATER: {"water-cooling", "water-any", "water-river", "water-well", "water-sea", "water-to-air", "water-to-river"},
@@ -33,6 +33,8 @@ KINDS = {
     MINERALS: {k for k, f in oc.load_factors(KIT)["flows"].items() if f["categories"] == ["natural resource", "in ground"] and "mj" not in f},
     ODP: set(),
     RADIATION: set(),
+    HUMAN: set(oc.TRACE),
+    ECO: set(oc.TRACE),
 }
 
 
@@ -127,6 +129,24 @@ def test_coal_electricity_by_hand(activities, factors) -> None:
     assert (found["so2"], found["nox"]) == pytest.approx((820 * fuel * 1e-6, 209 * fuel * 1e-6), rel=1e-5)
     # the CO2 of the activity over the 94.6 kg per GJ of the same fuel, less the 60 g upstream, is the same energy
     assert (act["emissions"][0]["amount"] - 0.060) / 0.0946 == pytest.approx(fuel, rel=1e-4)
+
+
+@pytest.mark.parametrize(
+    ("activity", "expected_kg"),
+    [
+        ("coke-oven-coke", 3e-12 * 0.025090),  # kg I-TEQ per MJ
+        ("iron-ore-sinter", 8e-12),
+        ("iron-ore-pellets", 1e-13),
+        ("pig-iron", 2e-15),
+        ("crude-steel-eaf", 3e-12),
+        ("crude-steel-dri-eaf", 3e-12),
+        ("lead", 4.5e-12),
+    ],
+)
+def test_process_dioxins_by_hand(activity, expected_kg, activities, factors) -> None:
+    """1 µg I-TEQ/Mg product gives 1e-9 kg / 1000 kg = 1e-12 kg/kg."""
+    found = _amounts(activities[(activity, "GLO")], factors)
+    assert found["teq"] == pytest.approx(expected_kg, rel=1e-6, abs=0)
 
 
 def test_french_grid_energy_by_hand(activities, factors) -> None:
@@ -454,3 +474,29 @@ def test_a_rule_for_no_activity_is_refused(tmp_path: Path) -> None:
     path.write_text(path.read_text(encoding="utf-8").replace("  hard-coal: [coal-hard,", "  no-such-coal: [coal-hard,"), encoding="utf-8")
     with pytest.raises(SystemExit, match="no-such-coal"):
         oc.build(tmp_path)
+
+
+def test_trace_mass_by_hand(activities, factors):
+    coal = _amounts(activities["electricity-coal", "GLO"], factors)
+    gj = 3.6 / 0.39 / 1000
+    assert coal["hg"] == pytest.approx(1.4e-6 * gj, rel=1e-5, abs=0)
+    assert coal["teq"] == pytest.approx(10e-12 * gj, rel=1e-5, abs=0)
+    assert _amounts(activities["lead", "GLO"], factors)["pb"] == pytest.approx(1.8e-3 / 1000)
+    assert _amounts(activities["msw-incineration", "GLO"], factors)["hg"] == pytest.approx(18.8e-6 / 1000)
+
+
+def test_steam_market_leaves_trace_emissions_to_boilers(activities, factors):
+    assert _amounts(activities["steam-boiler-coal", "GLO"], factors)["hg"] > 0
+    markets = [a for (oid, _), a in activities.items() if oid == "heat-from-steam"]
+    assert markets and all(set(oc.TRACE).isdisjoint(_amounts(a, factors)) for a in markets)
+
+
+def test_trace_flows_use_fedefl_air_identifiers(factors, crosswalk):
+    # FEDEFL 1.4.0 flowlist.py calls esupy.make_uuid(flowable, context, unit).
+    from uuid import NAMESPACE_OID, uuid3
+
+    assert {k for row in factors["trace_mg"].values() for k in row} == set(oc.TRACE)
+    for k in oc.TRACE:
+        entry = crosswalk["flows"][factors["flows"][k]["uuid"]]["fedefl"]
+        assert (entry["context"], entry["unit"]) == ("emission/air", "kg")
+        assert entry["uuid"] == str(uuid3(NAMESPACE_OID, entry["name"].lower() + "/emission/air/kg"))

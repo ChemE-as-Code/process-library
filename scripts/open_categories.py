@@ -13,6 +13,7 @@ Every activity of ``lci/open/*.yaml`` states these categories:
 - **freshwater eutrophication** (phosphorus to water) and **marine eutrophication** (nitrogen to water), each by itself:
   field losses of the crops;
 - **mineral resources**: the metal or mineral in the product of a mine, or in a primary metal;
+- **human toxicity** and **freshwater ecotoxicity**: trace emissions to air, inventory only (#1817);
 - **ozone depletion** and **ionising radiation**: not modelled, and said so.
 
 The factors and the rules per activity are ``lci/open/sources/category-factors.yaml``. An activity carries
@@ -49,6 +50,7 @@ CARRIED, INPUTS, NOT = "carried here", "through the inputs", "not modelled"
 CATEGORIES = (
     "Energy resources", "Water", "Particulate matter and precursors", "Acidification", "Photochemical ozone formation",
     "Freshwater eutrophication", "Marine eutrophication", "Mineral resources", "Ozone depletion", "Ionising radiation",
+    "Human toxicity", "Freshwater ecotoxicity",
 )
 #: the flows that make an activity carry a category of #1818, by biosphere3 name, and how the statement names them
 ACIDIFYING = {"Sulfur dioxide": "SO2", "Nitrogen oxides": "NOx", "Ammonia": "NH3"}
@@ -59,6 +61,7 @@ OZONE_FORMING = {
 #: the nutrient that limits growth decides the category: phosphorus in fresh water, nitrogen in the sea
 FRESHWATER = {"Phosphate": "phosphate run off"}
 MARINE = {"Nitrate": "nitrate leached"}
+TRACE = ("hg", "cd", "pb", "ars", "cr", "ni", "bap", "teq")
 POLLUTANTS = ("pm25", "pm10", "tsp", "so2", "nox", "nh3", "co", "co-bio", "nmvoc")
 
 
@@ -76,12 +79,14 @@ class Plan:
 
     resources: list[dict] = field(default_factory=list)
     emissions: list[dict] = field(default_factory=list)
+    has_traces: bool = False
     refs: list[str] = field(default_factory=list)
     status: dict[str, str] = field(default_factory=dict)
 
     def add(self, factors: dict, kind: str, flow: str, amount: float, source: str, *refs: str) -> None:
         if amount <= 0:
             return
+        self.has_traces |= flow in TRACE
         spec = factors["flows"][flow]
         item = {"flow": {k: spec[k] for k in ("uuid", "name", "categories", "unit")}, "amount": sig(amount), "source": source}
         item["flow"]["categories"] = list(spec["categories"])
@@ -113,6 +118,22 @@ def particulates(plan: Plan, factors: dict, terms: list[tuple[str, float]], basi
     refs = [factors["sets"][name]["ref"] for name, _ in terms]
     for pollutant in POLLUTANTS:
         plan.add(factors, "emissions", pollutant, sig(total.get(pollutant, 0.0), 9), basis, *refs)
+    traces(plan, factors, terms, basis)
+
+
+def traces(plan: Plan, factors: dict, terms: list[tuple[str, float]], basis: str) -> None:
+    """Combine the contributions of fuels in a mix before rounding to kg."""
+    total: dict[str, float] = {}
+    refs = []
+    for name, amount in terms:
+        key = factors["trace_proxy"].get(name, name)
+        if key != name:
+            basis += f" ASSUMED trace proxy {key} (EMEP/EEA 2023, 1.A.1.a)."
+            refs.append("emep-1a1")
+        for flow, mg in factors["trace_mg"].get(key, {}).items():
+            total[flow] = total.get(flow, 0.0) + mg * amount
+    for flow, mg in total.items():
+        plan.add(factors, "emissions", flow, mg * 1e-6, basis, *refs)
 
 
 def set_text(factors: dict, name: str, amount: float, of: str) -> str:
@@ -143,6 +164,11 @@ def further(plan: Plan, emissions: list[dict], inputs: list[dict], unknown: str)
         plan.status["Mineral resources"] = f"{CARRIED}, {' and '.join(minerals)} taken from the ground, losses counted only where the row says so{rest}"
     else:
         plan.status["Mineral resources"] = f"{INPUTS} only, as far as each carries it; any ore or rock taken here not modelled" if inputs else f"{NOT}, {unknown}"
+    for category in ("Human toxicity", "Freshwater ecotoxicity"):
+        if plan.has_traces:
+            plan.status[category] = f"{CARRIED}, coarse air inventory (ASSUMED 0.1 to 10 times estimate){rest}"
+        else:
+            plan.status[category] = f"{INPUTS} only where available" if inputs else f"{NOT}, no trace factor applied"
     plan.status["Ozone depletion"] = f"{NOT}, no loss of an ozone-depleting substance is counted in the open activities"
     plan.status["Ionising radiation"] = f"{NOT}, the open flow list of the library holds no radionuclide"
 
@@ -245,6 +271,12 @@ def plan_for(act: dict, factors: dict, extra: Plan | None = None, diesel: str | 
     if oid in factors["process"]:
         name, amount, basis = factors["process"][oid]
         emit(name, amount, basis, "Process emissions")
+
+    if oid in factors["trace_process"]:
+        key = factors["trace_process"][oid]
+        ref = f"emep-{key}"
+        traces(plan, factors, [(key, 1.0)], factors["sources"][ref]["citation"] + ", per kg.")
+        plan.refs.append(ref)
 
     says.setdefault("Energy resources", f"{INPUTS} only, as far as each carries it" if inputs else f"{NOT}, {unknown}")
     says.setdefault("Water", f"{INPUTS} only, as far as each carries it; own process and cooling water not modelled" if inputs else f"{NOT}, {unknown}")

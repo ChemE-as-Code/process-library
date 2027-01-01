@@ -599,6 +599,7 @@ refused); the default build does not change with anything below.
   an AR6 row are listed in `not_characterised` with the reason. Carried as the workbook's
   `method` sheet, the multifunctional file's `method` table and described (no factor) in
   `datapackage.json` `elementary_flows.method`. Characterisation factors, not results (ADR 0015).
+- **Toxicity (#1817)** carries trace air emissions only. Human toxicity and freshwater ecotoxicity methods remain OPEN pending redistribution rights.
 - **Method: TRACI 2.2 particulate matter** (`lci/methods/traci-2.2-particulate.yaml`, same schema, #1813): PM2.5
   equivalents of PM2.5, SO2, NOx, NH3 and CO (US EPA, public domain), carried beside the AR6 method and listed
   with it in `elementary_flows.methods`; it is not in the results table. Every further file of `lci/methods/` is
