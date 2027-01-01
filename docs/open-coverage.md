@@ -1179,7 +1179,7 @@ appended to `lci/mappings.yaml`: `triple-superphosphate`, a phosphate fertiliser
 | field diesel | Paris et al. 2022 (EU averages), Argonne 2025 (US wheat, Canadian canola), Pereira et al. 2025 (Brazil), Nguyen et al. 2019 (rice); elsewhere ASSUMED the same |
 | drying, irrigation | drying where a figure was read; pumping for rice, wheat in India and China and cane in India from blue water, 0.81 kWh per m3 in India, ASSUMED 0.4 elsewhere |
 
-**Land-use change is excluded** in every activity (#1816). The whole burden goes to the main crop and straw is burden-free;
+**Direct land-use change** is a component of its own since 2027-01-01 (#1816, next section); the results below are without it. The whole burden goes to the main crop and straw is burden-free;
 no allocation rule was added. Manure, seed, pesticides, residue burning, soil carbon and machinery are not counted, so the
 results are low by these. Electricity follows the site the database is installed for, not the crop's country.
 
@@ -1224,6 +1224,38 @@ One is more than a factor of 2 apart: soybeans of the US (2.2). The Argonne figu
 residues, 0.20 of its 0.29 kg; Tier 1 has no emission for fixation. Wheat of Germany is 1.9 times lower: manure, lime and soil nitrogen are
 not counted here. No open published value was read for potatoes and sugar beet. The ranking's figures (from memory, after Poore
 and Nemecek 2018, retail and with land-use change) are 1.4 to 8 times higher for wheat, rice, soybeans, barley and potatoes; they are no benchmark.
+
+### Land occupation and land-use change of the crops (2027-01-01, #1816)
+
+All 48 crop and country versions now carry land occupation and **direct land-use change over 20 years** (1998 to 2018, three-year means)
+as two rows marked `LUC`, biomass and soil carbon ([ADR 0075](adr/0075-open-crops-carry-direct-land-use-change-as-a-component-of-its-own.md)).
+The sources are FAOSTAT (cropland, forest, grassland, harvested area, forest biomass carbon) and the IPCC 2006 defaults as FAO
+restates them; climate and soil class are ASSUMED per country. The table gives every crop with a value or a sensitivity above 0, in kg
+CO2 per kg; add it to the results above.
+
+| crop | biomass | soil | direct land-use change | sensitivity: statistical |
+|---|---:|---:|---:|---:|
+| `soybeans-ar` | 0.56 | 0.95 | 1.52 | 1.12 |
+| `soybeans-br` | 0.96 | 0.26 | 1.22 | 0.85 |
+| `barley-grain-au` | 0 | 0.21 | 0.21 | 0.27 |
+| `sugar-cane-br` | 0.035 | 0.0092 | 0.044 | 0.038 |
+| `sugar-cane-th` | 0.0007 | 0.0066 | 0.0073 | 0.0040 |
+| `rice-paddy-th` | 0.0029 | 0 | 0.0029 | 0.095 |
+| `rice-paddy-vn` | 0.0023 | 0 | 0.0023 | 0.25 |
+| `potatoes-nl` | 0.0001 | 0.0012 | 0.0013 | 0.014 |
+| `wheat-grain-au` | 0 | 0 | 0 | 0.33 |
+| `rice-paddy-id` | 0 | 0 | 0 | 0.41 |
+
+The other 38 are 0 because the country's cropland did not grow; net statistics do not see conversion that is offset elsewhere in the
+country. Brazil's soybeans compare with about 0.69 in Pereira et al. 2025 (from maps, 2000 to 2019), 1.8 times lower; no open value was
+read for the others.
+
+Land transformation is in the inventory too, in m2 per kg: from forest, from grassland, from unspecified (the statistics show no
+previous use) and to annual crop, for example 0.0285 for `soybeans-br` and 0.0954 for `soybeans-ar`. FEDEFL has no such flow, so
+these four are flows of the library's own list (`lci/flows/library-flows.yaml`).
+
+**OPEN:** occupation of forestry and mining; wood
+products and perennial crops; maps instead of national statistics; characterisation of land use (#1790).
 
 ### Input-output backstop: products without a process dataset (2026-12-31, #1812)
 

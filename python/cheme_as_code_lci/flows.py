@@ -71,7 +71,8 @@ def ensure_open_flows(bd, name: str, rows: list[dict]) -> int:
     if name not in bd.databases:
         bd.Database(name).register(
             description="FEDEFL elementary flows of the ChemE-as-Code Atlas (US EPA Federal LCA Commons Elementary Flow List, MIT), "
-            "the subset the Atlas uses (process-library ADR 0060)",
+            "the subset the Atlas uses (process-library ADR 0060), and the library's own flows where FEDEFL has none "
+            "('atlas flow list' atlas-<version>, ADR 0075)",
             atlas_flow_list=name,
         )
     db = bd.Database(name)
@@ -87,6 +88,7 @@ def ensure_open_flows(bd, name: str, rows: list[dict]) -> int:
         node = db.new_node(
             code=code, name=row["name"], categories=categories, unit=row["unit"],
             type="natural resource" if categories[0] == "resource" else "emission",
+            **({"atlas flow list": row["list"]} if row.get("list") else {}),
             **({"CAS number": row["cas"]} if row.get("cas") else {}),
         )
         node.save()
