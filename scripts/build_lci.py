@@ -41,7 +41,7 @@ Output (``--out``; ``<out>/lci/`` is replaced):
   factor status, allocation, functional unit and activities; and ``activities``, per exported
   activity what its Atlas page shows (exchanges per reference unit with provenance, pedigree and
   link targets, header metadata, allocation, closure, citation, downloads; ``lci_activities.py``), and
-  its data quality rating over the supply chain, weighted by GWP100 shares (``lci_results.py``, ADR 0075);
+  its data quality rating over the supply chain, weighted by GWP100 shares (``lci_results.py``, ADR 0076);
 - ``lci/benchmarks.json``: every KPI result of the build with its allocated value and the counts
   by status (``benchmarks.report``, docs/benchmarks.md), the stored report of the comparison
 - ``lci/gaps.json``: the mapping gaps per process (below), always
@@ -4367,7 +4367,7 @@ def _content_sha256(data: dict) -> str:
 
 
 def quality_network(unlinked: tuple, products: reg.Registry, db_name: str, commit: str | None, version: str, model: str, public: bool, library: Path, open_site: set[str], hierarchy: rg.Hierarchy, crosswalk: dict) -> dict[str, lci_results.Node]:
-    """ADR 0075: the network that weights the data quality ratings of a build whose background is only
+    """ADR 0076: the network that weights the data quality ratings of a build whose background is only
     named: the same processes, markets and system model (*unlinked*, copies no build has linked yet)
     linked to the open background (ADR 0052), in memory. Nothing of it is exported but the ratings and
     the shares they are weighted by. An input without an open target is a gap there, as in the open
@@ -4487,7 +4487,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         db_name += f"-{background}"  # ADR 0052: a labelled variant, never mixed with the default database
     default = model == mappings["system_model"] and background is None
     excluded: list[dict] = []
-    # ADR 0075: taken before the build links (and penalises) them, for quality_network
+    # ADR 0076: taken before the build links (and penalises) them, for quality_network
     unlinked = None if background == "open" else copy.deepcopy((processes, profile(mappings, model), markets, open_activities))
     built = build_activities(processes, profile(mappings, model), products, db_name, commit, version, report, model, excluded, markets, public, library,
                              background, open_activities, open_site, hierarchy)
@@ -4514,7 +4514,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     flow_rows = lci_flows.flow_table(crosswalk, *methods)
     tables = {"elementary flows": lci_flows.sheet_rows(lci_flows.FLOW_COLUMNS, flow_rows, (
         "ADR 0060: the crosswalk of the library's elementary flows, biosphere3 to the US EPA Federal LCA Commons Elementary Flow List (FEDEFL "
-        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. "
+        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. Rows of the list atlas-* are the library's own flows, where FEDEFL has none (ADR 0075). "
         + ("This open variant exports the FEDEFL flows; install() creates them as its biosphere database." if background == "open" else
            "This database exports the biosphere3 flows; the open variant (-open) exports the FEDEFL ones.")
     ))}
@@ -4726,7 +4726,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         ]
         variant = model + ("-open" if background == "open" else "")  # also passed to lci_activities.entries above
         export_formats.write_zip(lci / ecospold2_name, export_ecospold2.build_ecospold2(nodes, activity_facts, db_name, version, variant, background == "open", crosswalk, citation, readme))
-        # ADR 0075: every activity's data quality rating over its supply chain, weighted by GWP100 shares
+        # ADR 0076: every activity's data quality rating over its supply chain, weighted by GWP100 shares
         weighing = nodes if unlinked is None else quality_network(unlinked, products, db_name, commit, version, model, public, library, open_site, hierarchy, crosswalk)
         ratings = {f"{p.pid}:{d.data['id']}:{e['key']}": d.data_quality for p in processes for d in p.datasets for e in d.data["exchanges"] if e["type"] == "product"}
         result = lci_results.scores(weighing, climate_rows, mappings["default_site_location"])

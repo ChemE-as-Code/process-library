@@ -1,4 +1,4 @@
-# 0075. Every activity carries a data quality rating over its supply chain
+# 0076. Every activity carries a data quality rating over its supply chain
 
 - **Status:** Proposed, 2027-01-01
 - **Deciders:** the maintainer (#1854 asks for the rating and a stated definition); drafted by an agent

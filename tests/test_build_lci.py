@@ -1257,7 +1257,7 @@ def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path:
     """Every kind of target (an open activity that follows the site and fixed ones, a proxy, an
     Atlas market or a dataset) and lci/open/ change no byte of the default build, nor of the
     public one, but the supply-chain data quality ratings, which the open background weights (ADR
-    0075). (The library's own default build was compared against its base the same way.)"""
+    0076). (The library's own default build was compared against its base the same way.)"""
     for public in (False, True):
         build_lci.build(library, tmp_path / f"before-{public}", "0.1.0", commit="fixture", public=public)
     _open_library(library)

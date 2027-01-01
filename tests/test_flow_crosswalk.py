@@ -103,7 +103,7 @@ def test_every_flow_the_library_can_emit_has_a_crosswalk_entry() -> None:
 
 def test_crosswalk_entries_are_decided_and_near_matches_say_why() -> None:
     crosswalk = _crosswalk()
-    counts = {"exact": 0, "near": 0}
+    counts = {"exact": 0, "near": 0, "none": 0}
     for uuid, entry in crosswalk["flows"].items():
         counts[entry["match"]] += 1
         fed = entry["fedefl"]
@@ -113,6 +113,41 @@ def test_crosswalk_entries_are_decided_and_near_matches_say_why() -> None:
         else:
             assert entry.get("factor"), f"{uuid}: {entry['biosphere3']['unit']} -> {fed['unit']} needs a factor"
     assert counts["exact"] > 0 and counts["near"] > 0
+
+
+def test_library_flows_are_labelled_as_their_own_list_and_keep_their_identifiers() -> None:
+    """ADR 0075: what FEDEFL has no flow for. Never under FEDEFL's name, in no output."""
+    from export_formats import atlas_uuid
+
+    crosswalk = _crosswalk()
+    raw = yaml.safe_load(CROSSWALK.read_text(encoding="utf-8"))["flows"]
+    own = {u: e for u, e in crosswalk["flows"].items() if e.get("list")}
+    assert len(own) == 4 and not set(own) & set(raw) and {e["match"] for e in own.values()} == {"none"}
+    rows = {r["biosphere3 uuid"]: r for r in lci_flows.flow_table(crosswalk, *_methods())}
+    for uuid, entry in own.items():
+        flow = entry["fedefl"]
+        assert flow["unit"] == "m2" and flow["uuid"] == atlas_uuid("flow", "elementary", flow["name"], "::".join(flow["context"].split("/")), "square meter")
+        assert rows[uuid]["list"] == entry["list"] == "atlas-1.0.0" and rows[uuid]["match"] == "none"
+        exchange = {"type": "biosphere", "name": entry["biosphere3"]["name"], "categories": "natural resource::land", "unit": "square meter", "amount": 0.03, "atlas flow uuid": uuid}
+        lci_flows.to_open([exchange], crosswalk, "here")
+        assert (exchange["atlas flow uuid"], exchange["unit"], exchange["amount"], exchange["atlas flow list"]) == (flow["uuid"], "square meter", 0.03, "atlas-1.0.0")
+        used = lci_flows.used_flows([exchange], crosswalk, True)[0]
+        assert used["library"]["list"] == "atlas-1.0.0" and "fedefl" not in used
+    assert {r["list"] for u, r in rows.items() if u not in own} == {"fedefl-1.4.0"}
+    assert lci_flows.crosswalk_meta(crosswalk)["library_flows"]["file"] == "lci/flows/library-flows.yaml"
+
+
+def test_a_library_flow_that_fedefl_covers_or_that_is_incomplete_is_refused(tmp_path: Path) -> None:
+    shutil.copy(CROSSWALK, tmp_path / CROSSWALK.name)
+    text = (CROSSWALK.parent / lci_flows.LIBRARY_FLOWS).read_text(encoding="utf-8")
+    schema = KIT / "schemas" / "lci-flow-crosswalk.schema.json"
+    for old, new, message in (
+        ("0930b6b8-d9c6-4462-966f-ac7495b63bed:", "c5aafa60-495c-461c-a1d4-b262a34c45b9:", "in the FEDEFL crosswalk"),
+        ("unit: m2}", "unit: m2*a}", "is not square meter"), ("licence: CC-BY-4.0\n", "", "no licence"), ("    review:", "    remark:", "and review"),
+    ):
+        assert old in text
+        (tmp_path / lci_flows.LIBRARY_FLOWS).write_text(text.replace(old, new), encoding="utf-8")
+        assert any(message in p for p in lci_flows.load_crosswalk(tmp_path / CROSSWALK.name, schema)[1]), message
 
 
 def _biosphere3() -> dict[str, tuple[str, tuple[str, ...], str]]:
@@ -132,7 +167,7 @@ def _biosphere3() -> dict[str, tuple[str, tuple[str, ...], str]]:
 
 def test_the_biosphere3_side_is_the_flow_bw2io_ships() -> None:
     known = _biosphere3()
-    units = {"kg": "kilogram", "m3": "cubic meter", "MJ": "megajoule", "Sm3": "standard cubic meter"}
+    units = {"kg": "kilogram", "m3": "cubic meter", "MJ": "megajoule", "Sm3": "standard cubic meter", "m2*year": "square meter-year", "m2": "square meter"}
     for uuid, entry in _crosswalk()["flows"].items():
         name, categories, unit = known[uuid]
         bio = entry["biosphere3"]

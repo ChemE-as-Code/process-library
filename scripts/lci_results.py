@@ -19,7 +19,7 @@ with the installed workbook:
   activity and indicator with the activity's data-quality status, reference year, main sources and
   ``flags``: what the result contains or leaves out anywhere in its supply chain (``RESULT_FLAGS``);
 - :func:`own_ratings` and :func:`supply_chain_quality`: every activity's data quality rating over its
-  supply chain (ADR 0075), each input's own supply-chain rating weighted by its absolute share of the
+  supply chain (ADR 0076), each input's own supply-chain rating weighted by its absolute share of the
   activity's GWP100, in every variant (``datapackage.json`` ``activities[].supply_chain_quality``; in
   the open variant also columns of the results table).
 
@@ -39,7 +39,7 @@ from typing import Any
 RESULT_COLUMNS = (
     "code", "activity", "reference product", "location", "unit", "indicator", "value", "value unit",
     "data-quality status", "reference year", "main sources", "flags",
-    # ADR 0075: appended, so that a reader of the earlier columns is unaffected
+    # ADR 0076: appended, so that a reader of the earlier columns is unaffected
     "own-process DQR", "supply-chain TeR", "supply-chain GeR", "supply-chain TiR", "supply-chain DQR", "supply-chain DQR (PEF-style)", "supply-chain DQR basis",
 )
 RESULTS_FORMAT = "Atlas LCIA results (CSV)"
@@ -54,10 +54,10 @@ RESULT_FLAGS = {
     "site inputs at": "inputs that follow the plant site (grid electricity, steam, ...) are taken at this location, the build's default site",
 }
 
-#: ADR 0075: the rated indicators, 1 (best) to 5, as core's ``lca.quality`` gives them: technological,
+#: ADR 0076: the rated indicators, 1 (best) to 5, as core's ``lca.quality`` gives them: technological,
 #: geographical and temporal representativeness, and precision (the pedigree's reliability)
 QUALITY_INDICATORS = ("TeR", "GeR", "TiR", "P")
-#: ADR 0075: the (TeR, P) of an activity that states no rating of its own, by what it is. ASSUMED
+#: ADR 0076: the (TeR, P) of an activity that states no rating of its own, by what it is. ASSUMED
 #: conventions of this library until #1791 settles the open background's scale, not values of a guideline.
 QUALITY_DEFAULTS = {
     "open background, sourced": (2, 3),
@@ -68,16 +68,16 @@ QUALITY_DEFAULTS = {
     "market": (3, 3),
     "dataset without a rating": (5, 5),
 }
-#: ADR 0075: the kinds whose supply-chain rating is never better than their own default: an estimate
+#: ADR 0076: the kinds whose supply-chain rating is never better than their own default: an estimate
 #: made only of well-rated inputs is still an estimate
 QUALITY_ESTIMATES = frozenset({"open background, screening", "input-output estimate", "estimate proxy", "screening proxy"})
-#: ADR 0075: the year an open activity's reference year is aged against; fixed, so that a rebuild of the
+#: ADR 0076: the year an open activity's reference year is aged against; fixed, so that a rebuild of the
 #: same data gives the same rating
 QUALITY_YEAR = 2026
-#: ADR 0075: TiR without a stated year: of a proxy (secondary data, as core scores it), of anything else (core: undeclared)
+#: ADR 0076: TiR without a stated year: of a proxy (secondary data, as core scores it), of anything else (core: undeclared)
 UNDATED_PROXY, UNDATED = 3, 5
 QUALITY_BASIS = "IPCC AR6 GWP100, absolute contributions"
-#: ADR 0075: what the weights were solved on, per variant
+#: ADR 0076: what the weights were solved on, per variant
 QUALITY_NETWORKS = {
     "own": "this database",
     "open": "the same foreground linked to the library's open background (ADR 0052), which stands in for the background this database only names",
@@ -95,7 +95,7 @@ class Node:
     #: provider code -> net amount per unit of this activity's product (the technosphere matrix)
     inputs: dict[str, float] = field(default_factory=dict)
     #: provider code -> the signed amount of each exchange with it, not netted: a purchase and a credit
-    #: of one provider are two contributions to a data quality rating (ADR 0075)
+    #: of one provider are two contributions to a data quality rating (ADR 0076)
     input_amounts: dict[str, list[float]] = field(default_factory=dict)
     #: elementary flow UUID (``atlas flow uuid``) -> amount per unit
     flows: dict[str, float] = field(default_factory=dict)
@@ -252,7 +252,7 @@ def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = N
     return Scores(codes, values, flags, {k: {c: float(found[i]) for c, i in index.items()} for k, found in direct_by.items()})
 
 
-# --- data quality over the supply chain (ADR 0075) -----------------------------------------------
+# --- data quality over the supply chain (ADR 0076) -----------------------------------------------
 
 
 def geographical_score(location: str) -> int:
@@ -327,12 +327,12 @@ def own_ratings(nodes: dict[str, Node], ratings: dict[str, dict | None]) -> dict
                 continue
             default, year = "dataset without a rating", UNDATED
         technological, reliability = QUALITY_DEFAULTS[default]
-        out[code] = Own((technological, place, year, reliability), f"default: {default} (ADR 0075)", default in QUALITY_ESTIMATES)
+        out[code] = Own((technological, place, year, reliability), f"default: {default} (ADR 0076)", default in QUALITY_ESTIMATES)
     return out
 
 
 def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, Own], network_of: str = "own") -> dict[str, dict]:
-    """ADR 0075: per activity its data quality rating over the supply chain. With ``d`` the GWP100 of
+    """ADR 0076: per activity its data quality rating over the supply chain. With ``d`` the GWP100 of
     the activity's own elementary exchanges and ``c_i`` = amount x GWP100 of each technosphere exchange
     (both of *result*), per indicator
 
@@ -385,7 +385,7 @@ def supply_chain_quality(nodes: dict[str, Node], result: Scores, own: dict[str, 
         if moved < 1e-12:
             break
     else:
-        raise NetworkError("the supply-chain data quality rating does not converge (ADR 0075)")
+        raise NetworkError("the supply-chain data quality rating does not converge (ADR 0076)")
     mean = constant + weights @ rating
     out: dict[str, dict] = {}
     for c, i in index.items():

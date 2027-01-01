@@ -129,7 +129,7 @@ def test_the_open_build_writes_the_results_and_lists_them(tmp_path: Path) -> Non
     assert not list((tmp_path / "default" / "lci").glob("*-lcia-results.csv"))
 
 
-# --- data quality over the supply chain (ADR 0075) -----------------------------------------------
+# --- data quality over the supply chain (ADR 0076) -----------------------------------------------
 
 
 def _co2(amount: float) -> dict:
