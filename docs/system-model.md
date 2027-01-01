@@ -233,6 +233,28 @@ the review checklist ([governance.md](governance.md)).
   are not recorded by core yet. The biogenic carbon rules are part of this
   methodology once core implements them; they will raise the methodology version.
 
+### Data quality over the supply chain
+
+Every activity has two data quality ratings ([ADR 0075](adr/0075-a-data-quality-rating-over-the-supply-chain.md)):
+
+- **own process:** how well the data of the process itself represent it (above);
+- **supply chain:** the ratings of everything behind its footprint, weighted as the TfS PCF Guideline (v3)
+  does: each direct input's rating by the input's share of the GWP100, and the own-process rating by
+  the share of the process's direct emissions. Shares are of absolute values, so a credit counts too.
+
+An input enters with its own supply-chain rating, so the rating reaches back through the whole chain.
+Loops (a plant that uses a product made with its own) are solved together, not walked. An estimate
+(a proxy, an input-output estimate, a `screening` open activity) never rates better than itself, however
+good its inputs are. What states no rating gets an ASSUMED default, listed in the ADR. A mapping gap has no
+known burden, so it has no weight; `incomplete` names it.
+
+Example: hydrogen from PEM electrolysis rates 1.67 by its own process and 3.66 over its supply chain,
+because 97 % of its GWP100 comes from a screening dataset for wind power.
+
+The weights come from the library's own solve. The default and substitution variants only name their
+background, so their weights and the ratings of background inputs are those of the open background linked
+in its place. They do not rate ecoinvent data.
+
 ## 7. How other chemical LCI databases document their methodology
 
 Two published chemical LCI databases show what users expect from the documentation of one.
@@ -267,7 +289,7 @@ Two published chemical LCI databases show what users expect from the documentati
 | mass and elemental balances per technology dataset | from the flowsheet for engineered processes; to be checked by the build (follow-up) |
 | layered model: plant, site, production and consumption mixes, simplified extension layer | markets (technology, production mix, consumption mix) in [markets.md](markets.md); the site layer is documented there and built with a second process; tiered generation planned |
 | biogenic carbon content always reported | planned |
-| several data-quality schemes and a primary data share | pedigree per exchange in the export; TfS DQR, PEF-style indicators and PDS per dataset in `datapackage.json` |
+| several data-quality schemes and a primary data share | pedigree per exchange in the export; TfS DQR, PEF-style indicators and PDS per dataset, and a contribution-weighted DQR per activity over its supply chain, in `datapackage.json` |
 | per-dataset documentation of included and excluded stages | activity comments, `datapackage.json` and the openLCA process descriptions today; ILCD export planned (#51; needs EF 3.1 UUIDs) |
 
 **Where results differ by method, not by data.** When an Atlas result is put beside a result from
@@ -284,7 +306,7 @@ licensed result, [background.md](background.md)).
 | electricity of a plant | medium voltage for every plant | medium voltage of the site's country by default, high voltage where the design states a supply above 24 kV (section 6) | small |
 | flows that are cut | the same mass rules; precious-metal catalysts never cut | the same mass rules, plus a never-cut list for high-impact flows such as N2O, SF6 and HFCs (section 4) | a cut flow with a high factor stays in the Atlas |
 | biogenic carbon | three climate methods: ISO 14067 (uptake -1, emission +1), the same with the TfS biogenic correction, and a PEF-style method (0/0, biogenic methane 27) | the open method counts biogenic CO2 as 0 and non-fossil methane as 27 ([background.md](background.md)) | compare with their PEF-style method; their ISO 14067 totals differ for bio-based products |
-| data quality rating | TfS DQR of the last process taken as the dataset's (stated as a simplification); no parameter uncertainty | pedigree and lognormal uncertainty per exchange; TfS DQR per dataset (section 6) | ratings are not comparable one to one |
+| data quality rating | TfS DQR of the last process taken as the dataset's (stated as a simplification); no parameter uncertainty | pedigree and lognormal uncertainty per exchange; TfS DQR per dataset, and one weighted by GWP100 over the supply chain (section 6) | compare their rating with the own-process one; still not one to one |
 
 ## References
 

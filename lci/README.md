@@ -97,7 +97,7 @@ to handle.
 |---|---|
 | `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet, an `elementary flows` sheet (the biosphere3-FEDEFL crosswalk, skipped by the importer; ADR 0060) and in the open variant a `method` sheet (IPCC AR6 GWP factors, skipped). Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas biosphere3 uuid` and `atlas biosphere3 factor` (open variant), `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields, the regional markets of an Atlas input's product (`atlas markets`, `atlas market fallback`) and a pin kept in every region (`atlas pin fixed`, ADR 0059) and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039); the `database` sheet holds the region hierarchy (`atlas regions`) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
-| | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
+| | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are), and `supply_chain_quality` (Data quality rating, below). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
 | `lci/cheme-as-code-atlas-<version>-olca-jsonld.zip` | the same database for **openLCA** (JSON-LD, olca-schema 2): one unallocated multi-output process per dataset with allocation factors (below); markets and proxies as single-output processes, the default provider of every exchange linked to them |
 | `lci/cheme-as-code-atlas-<version>-multifunctional.json` | the **unallocated multi-output** datasets for Brightway's `multifunctional` package, with allocation properties (below); `install_multifunctional()` |
@@ -725,6 +725,29 @@ pedigrees reproduce, recomputes TeR, DQR, DQR_PEF and the weakest indicator as c
 rating is kept, with `proxy_penalty.recomputed: false` (the exported pedigrees carry the
 penalty).
 
+That is the rating of the dataset's **own process**. Every entry of `datapackage.json` `activities`
+also has one over its **supply chain**, `supply_chain_quality` (ADR 0075,
+[system model](../docs/system-model.md), section 6; `scripts/lci_results.py`):
+
+- `TeR`, `GeR`, `TiR`, `P`, `dqr` (TfS), `dqr_pef` (PEF-style) and `weakest`: each direct input's own
+  supply-chain rating weighted by its absolute share of the activity's GWP100, and the own-process
+  rating by the share of its direct emissions;
+- `weighted` and `basis`: what it is weighted by. The open variant uses its own network. The default and
+  substitution variants use the same foreground linked to the open background, which stands in for the
+  background they only name: this is not a rating of ecoinvent data. An activity without GWP100 keeps its
+  own rating (`weighted: false`);
+- `own_process`: the own-process rating, its `source` (the manifest, the exchanges' pedigrees, or a
+  stated default) and its `share`;
+- `inputs`: the share of each direct input, by code, largest first (`credit: true` for a negative
+  contribution). In the default and substitution variants a code `open:*` is an activity of the open
+  variant;
+- `raised_to_own`: the indicators in which an estimate (proxy, input-output, `screening` open activity)
+  would have rated better than itself and was held at its own rating;
+- `incomplete`: `mapping gap` or `route cut off` when the chain holds one. Its burden is unknown, so it
+  has no weight.
+
+The defaults for what states no rating are ASSUMED and listed in ADR 0075.
+
 ## Caveats
 
 - ASU-1's characterisation factors (`lca/factors.yaml`, `example: true`) are placeholders: the
@@ -858,7 +881,9 @@ sparse solve of the linked technosphere (as installed without `location`: site i
 `flags` lists what the result contains or leaves out anywhere in its supply chain: `mapping gap`
 (an unlinked exchange, counted as nothing), `route cut off` (a market route without an Atlas
 process), `input-output estimate N%` (with its direct share of GWP100), `estimate proxy`, `ASSUMED
-parts`, `site inputs at DE`. UTF-8 with a byte-order mark (Excel opens it as is; Python:
+parts`, `site inputs at DE`. Then the data quality ratings (ADR 0075, Data quality rating above), the same
+in both rows of an activity: `own-process DQR`, `supply-chain TeR`, `supply-chain GeR`, `supply-chain TiR`,
+`supply-chain DQR`, `supply-chain DQR (PEF-style)` and `supply-chain DQR basis`. UTF-8 with a byte-order mark (Excel opens it as is; Python:
 `encoding="utf-8-sig"`). These are computed results of the library's own data, kept out of every
 `datapackage.json` entry (ADR 0015).
 

@@ -141,13 +141,17 @@ matrix), data-quality status, main sources, licence and citation.
   cradle-to-gate **IPCC AR6 GWP100 and GWP20** of every activity, computed by the build from the
   open database (site inputs at `DE`). Open it in Excel as is, or, in a locale with a decimal comma, via **Data > From Text/CSV** (file origin UTF-8, delimiter comma); a double-click would put each row in one cell there. Its columns: `code`, `activity`,
   `reference product`, `location`, `unit`, `indicator`, `value`, `value unit` (e.g. `kg CO2-Eq per
-  kilogram`), `data-quality status`, `reference year`, `main sources`, `flags`.
+  kilogram`), `data-quality status`, `reference year`, `main sources`, `flags`, and the data quality ratings below.
 - **The flags** say what a result contains or leaves out anywhere in its supply chain:
   `mapping gap` (an exchange without a mapping, counted as nothing: the value may be low), `route cut
   off` (a market route without an Atlas process, left out), `input-output estimate N%` (an
   economic estimate stands for a process; N is its share), `estimate proxy`, `ASSUMED parts`
   (assumed amounts), `site inputs at DE` (grid electricity and other site inputs taken in
   Germany). A result without flags has none of these anywhere in its supply chain.
+- **The data quality ratings** run from 1 (best) to 5. `own-process DQR` rates the process itself;
+  `supply-chain DQR` rates everything behind the result, each input weighted by its share of the
+  GWP100. A much worse supply-chain rating means that the result rests on weak background data
+  ([system model](system-model.md), section 6).
 - **The inventories:** the workbook (`.xlsx`) has one sheet per process, with every exchange per
   unit of product, its source, pedigree and uncertainty, and a `markets` and a `proxies` sheet.
   Read it as is; the `about` sheet explains it.

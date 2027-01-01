@@ -426,7 +426,10 @@ variant then exports each under its open identity.
 
 *Partly built (#1791).* Today every open background activity carries its sources and a
 `data_quality` status, and all 257 are `screening`. The share of screening data per foreground
-result is not computed yet.
+result is not computed yet. The data quality rating over the supply chain is: it weights every input,
+open background included, by its share of the GWP100
+([ADR 0075](adr/0075-a-data-quality-rating-over-the-supply-chain.md), with ASSUMED default scores for `screening`
+and `sourced`).
 
 Every open background dataset carries the same quality fields as a foreground dataset (pedigree
 per exchange, a data quality rating, source, year and geography), plus a **screening** or

@@ -45,6 +45,9 @@ single-output activity per 1 unit of its reference product. It carries
   estimate proxy's entry carries ``estimate`` (the chemical it stands for and its basis), is
   preliminary when a library product it names is, and public only when each of them is.
 
+``build_lci.build`` then adds ``supply_chain_quality`` to every entry: the data quality rating over the
+supply chain with the shares it is weighted by (ADR 0075, ``lci_results.supply_chain_quality``).
+
 Dataset-level facts the page also shows (review, data quality, data status, benchmarks,
 property checks, cut-off exclusions) stay where they are, in ``processes[].datasets[]``; an entry
 names its dataset by ``process`` and ``dataset.id``. No entry carries an impact value: the LCI has
