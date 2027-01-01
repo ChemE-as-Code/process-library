@@ -439,6 +439,21 @@ def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
 
 
 
+def test_soybean_oil_energy_follows_from_the_cited_greet_figures() -> None:
+    """Crushing and refining energy of soybean-oil-refined from the R&D GREET 2024 figures (ANL/ESIA-24/21 Tables 15
+    and 26, #1804): Btu per lb and carrier shares to kWh per kg of refined oil, mass allocation on the crushing only."""
+    act = _load_open()[("soybean-oil-refined", "GLO")]
+    amounts = {i["use"]: i["amount"] for i in act["inputs"]}
+    allocated = 1.0256 * 0.206  # kg crude per kg refined x mass share of the oil
+    crushing, refining = (btu_per_lb * 2.326 / 3600 for btu_per_lb in (1756, 314.8))  # kWh per kg
+    assert amounts["electricity"] == pytest.approx(crushing * 0.135 * allocated + refining * 0.126, abs=1e-6)
+    # fuel to delivered heat with the efficiency the linked heat entry divides by
+    assert amounts["heat-natural-gas"] == pytest.approx(0.87 * (crushing * 0.79301 * allocated + refining * 0.653), abs=1e-6)
+    assert amounts["steam-boiler-coal"] == pytest.approx(0.83 * (crushing * 0.045 * allocated + refining * 0.217), abs=1e-6)
+    assert amounts["n-hexane"] == pytest.approx(0.003 * allocated, abs=1e-6)
+    assert act["emissions"][0]["amount"] == pytest.approx(0.316 * 5.2 * allocated, abs=1e-5)
+
+
 # --- #1811 batch 3: organic chemicals, monomers, rubbers, resins, surfactants, fermentation products ------
 
 
