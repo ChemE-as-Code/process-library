@@ -140,8 +140,14 @@ form with no table copied, of: Cerri CEP et al. (2017), Assessing the greenhouse
 biodiesel production, PLoS One 12(5): e0176948, doi:10.1371/journal.pone.0176948 (CC BY; 316 g CO2e per kg of
 soybean, farm, Mato Grosso, land-use change excluded; credited to the authors); Edwards R et al. (2019), Definition of
 input data to assess GHG default emissions from biofuels in EU legislation, version 1d, JRC115952, EUR 28349 EN
-(reuse under Commission Decision 2011/833/EU with source acknowledged; oil yield, crushing and refining inputs of the
-soybean pathway, FEDIOL data, Tables 178-190); Pradhan A et al. (2009), Energy Life-Cycle Assessment of Soybean
+(reuse under Commission Decision 2011/833/EU with source acknowledged; oil yield, hexane, crude oil per refined oil
+and refining chemicals of the soybean pathway, FEDIOL data, Tables 178-190); Wang M et al. (2025), Life Cycle Analysis
+of Greenhouse Gas Emissions of Clean Fuels with the R&D GREET 2024 Model, Argonne National Laboratory, ANL/ESIA-24/21
+(crushing energy per lb of oil, Table 15, and refining energy per lb of refined oil, Table 26, with their energy
+carrier shares; fetched 2027-01-01 from https://publications.anl.gov/anlpubs/2025/02/193611.pdf under the library's
+own User-Agent; a report of a US Department of Energy laboratory, free online, which names no reuse licence, so it is
+used under the rule for single cited facts; the GREET model itself was not downloaded, and the NOPA survey behind the
+figures was not read: its address, given in the report, returned 404); Pradhan A et al. (2009), Energy Life-Cycle Assessment of Soybean
 Biodiesel, USDA Agricultural Economic Report 845 (US Government, public domain; oil yield and the 20.6 % mass
 allocation). The land-use change sensitivity in the activity's note cites CARB (2009), Detailed California-Modified
 GREET Pathway for Conversion of Midwest Soybeans to Biodiesel, and Alcock TD et al. (2022), Sci. Total Environ. 829:
