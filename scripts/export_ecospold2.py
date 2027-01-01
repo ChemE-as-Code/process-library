@@ -292,7 +292,7 @@ def _dataset(node: Node, nodes: dict[str, Node], fact: dict, variant: str, open_
                     raise EcoSpoldError(f"{where}: {entry.get('name')} has no biosphere3 flow in the crosswalk (ADR 0060)")
                 factor = float(entry.get("atlas biosphere3 factor") or 1.0)
                 name, categories, bw_unit, amount = cross["biosphere3"]["name"], list(cross["biosphere3"]["categories"]), cross["biosphere3"]["unit"], amount * factor
-                note = f"FEDEFL flow {entry.get('atlas flow uuid')} in the open variant (ADR 0060), back to its biosphere3 flow" + (f" (x {factor:g})" if factor != 1.0 else "") + "."
+                note = f"{'Library flow (' + str(entry['atlas flow list']) + ', not FEDEFL, ADR 0075)' if entry.get('atlas flow list') else 'FEDEFL flow'} {entry.get('atlas flow uuid')} in the open variant (ADR 0060), back to its biosphere3 flow" + (f" (x {factor:g})" if factor != 1.0 else "") + "."
             else:
                 name, categories, bw_unit, note = entry["name"], [c for c in str(entry.get("categories") or "").split("::") if c], entry["unit"], ""
                 uuid = target or (lci_flows.entry_of(entry, crosswalk)[0] if crosswalk.get("_by_name") else None) or ""

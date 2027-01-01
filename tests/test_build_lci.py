@@ -1004,6 +1004,49 @@ def _build_open(library: Path, out: Path) -> build_lci.Report:
     return build_lci.build(library, out, "0.1.0", commit="fixture", background="open")
 
 
+@pytest.mark.parametrize("hydrogen", ["default", "market", "dataset", "gap"])
+def test_screening_share_for_every_dataset(library: Path, tmp_path: Path, hydrogen: str) -> None:
+    background = None if hydrogen == "default" else "open"
+    _open_library(library, hydrogen=hydrogen != "gap")
+    # Convert nitrogen from kg to m3. Both variants use the proxy, and the
+    # open variant resolves its single input to a screening activity.
+    def convert_nitrogen(mappings):
+        tech = mappings["technosphere"]
+        tech["nitrogen"] = {"proxy": "nitrogen-screening", "source": "fixture"}
+        tech["nitrogen-volume"] = {
+            "activity": {"name": "nitrogen by volume", "reference_product": "nitrogen", "unit": "cubic meter", "location": "GLO"},
+            "open": {"activity": "nitrogen-volume", "source": "fixture"}, "source": "fixture",
+        }
+        mappings["proxies"]["nitrogen-screening"]["inputs"] = [
+            {"use": "nitrogen-volume", "amount": 0.8, "source": "fixture: m3 per kg"}
+        ]
+
+    def add_nitrogen(data):
+        steel = next(a for a in data["activities"] if a["id"] == "steel")
+        data["activities"].append({**steel, "id": "nitrogen-volume", "name": "nitrogen by volume",
+                                   "reference_product": "nitrogen", "unit": "cubic meter"})
+
+    _edit_yaml(library / "lci" / "mappings.yaml", convert_nitrogen)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", add_nitrogen)
+    if hydrogen == "dataset":
+        _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["hydrogen"].update(
+            open={"dataset": {"path": "processes/fixture-electrolysis/lca/dataset.yaml", "product": "product:H2"}, "source": "fixture"}))
+    out = tmp_path / "out"
+    assert not build_lci.build(library, out, "fixture", background=background).errors
+    package = _json(out / "lci" / "datapackage.json")
+    # Ammonia takes electricity, hydrogen (market, dataset or gap) and a nitrogen proxy.
+    # Electrolysis takes electricity, steel, wastewater treatment and sourced water.
+    expected = {"fixture-ammonia": (2 if background else 1, 3), "fixture-electrolysis": (3 if background else 0, 4)}
+    for process in package["processes"]:
+        screening, total = expected.pop(process["id"])
+        for dataset in process["datasets"]:
+            assert dataset["screening_definition"] == "direct-nonzero-technosphere-keys-v1"
+            assert dataset["relevant_inputs"] == total
+            assert dataset["screening_inputs"] == screening
+            assert dataset["screening_share"] == screening / total
+    assert not expected
+
+
 def test_open_variant_links_every_input_inside_its_own_database(library: Path, tmp_path: Path) -> None:
     _open_library(library)
     report = _build_open(library, tmp_path / "out")
@@ -1256,7 +1299,8 @@ def test_an_open_activity_is_told_apart_from_the_atlas_activities(library: Path,
 def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path: Path, hydrogen: str) -> None:
     """Every kind of target (an open activity that follows the site and fixed ones, a proxy, an
     Atlas market or a dataset) and lci/open/ change no byte of the default build, nor of the
-    public one. (The library's own default build was compared against its base the same way.)"""
+    public one, but the supply-chain data quality ratings, which the open background weights (ADR
+    0076). (The library's own default build was compared against its base the same way.)"""
     for public in (False, True):
         build_lci.build(library, tmp_path / f"before-{public}", "0.1.0", commit="fixture", public=public)
     _open_library(library)
@@ -1270,7 +1314,15 @@ def test_open_targets_leave_the_default_build_unchanged(library: Path, tmp_path:
         names = sorted(p.name for p in before.iterdir())
         assert names == sorted(p.name for p in after.iterdir())
         for name in names:
-            assert (before / name).read_bytes() == (after / name).read_bytes(), (public, name)
+            if name not in ("datapackage.json", "index.json"):
+                assert (before / name).read_bytes() == (after / name).read_bytes(), (public, name)
+        packages, indexes = [_json(d / "datapackage.json") for d in (before, after)], [_json(d / "index.json") for d in (before, after)]
+        for package in packages:
+            assert all(entry.pop("supply_chain_quality") for entry in package["activities"])
+        for index in indexes:
+            listed = next(f for f in index["files"] if f["name"] == "datapackage.json")
+            del listed["sha256"], listed["bytes"]
+        assert packages[0] == packages[1] and indexes[0] == indexes[1]
 
 
 def test_the_open_variant_is_built_with_the_cutoff_model_only(library: Path, tmp_path: Path) -> None:
@@ -1511,3 +1563,20 @@ def test_a_zero_output_to_a_supply_stays_a_gap(library: Path, tmp_path: Path) ->
     gap = next(g for g in report.gaps if g["key"] == "output:nitrogen")
     assert "whose mapping is a supply" in gap["reason"]
     assert "output:nitrogen" not in [z["key"] for z in report.declared_zeros]
+
+
+def test_methanol_and_urea_are_public_without_lci_gaps(tmp_path: Path) -> None:
+    library = tmp_path / "library"
+    processes = {"methanol-1", "urea-1"}
+    for process in processes:
+        source = KIT / "processes" / process
+        target = library / "processes" / process
+        target.mkdir(parents=True)
+        shutil.copy(source / "process.yaml", target)
+        shutil.copytree(source / "lca", target / "lca")
+    shutil.copytree(KIT / "chemicals", library / "chemicals")
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "0.1.0", commit="fixture", public=True)
+    assert report.errors == []
+    assert processes <= _json(out / "lci" / "index.json")["processes"].keys()
+    assert processes.isdisjoint(_json(out / "lci" / "gaps.json")["processes"])

@@ -40,7 +40,8 @@ Output (``--out``; ``<out>/lci/`` is replaced):
 - ``lci/datapackage.json``: version, library commit, per process its title, maturity, data and
   factor status, allocation, functional unit and activities; and ``activities``, per exported
   activity what its Atlas page shows (exchanges per reference unit with provenance, pedigree and
-  link targets, header metadata, allocation, closure, citation, downloads; ``lci_activities.py``).
+  link targets, header metadata, allocation, closure, citation, downloads; ``lci_activities.py``), and
+  its data quality rating over the supply chain, weighted by GWP100 shares (``lci_results.py``, ADR 0076);
 - ``lci/benchmarks.json``: every KPI result of the build with its allocated value and the counts
   by status (``benchmarks.report``, docs/benchmarks.md), the stored report of the comparison
 - ``lci/gaps.json``: the mapping gaps per process (below), always
@@ -166,6 +167,7 @@ characterisation factors, so placeholder factors stay a caveat, as in the previe
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import io
 import json
@@ -1613,7 +1615,7 @@ class Linker:
             "location": proxy["location"],
             "database": self.db_name,
             "atlas location rule": "fixed",
-            **({"_estimate": pid} if proxy.get("basis") else {}),
+            **({"_estimate": pid} if proxy.get("basis") else {"atlas proxy": pid}),
         }
 
     def technosphere(self, tid: str, unit: str, where: str) -> dict:
@@ -4309,6 +4311,27 @@ def _review(value: Any) -> dict:
     return {"status": max(types, key=REVIEW_ORDER.index), "records": records} if types else {"status": "unreviewed"}
 
 
+def _screening_shares(built: Built) -> dict[tuple[str, str], dict]:
+    """ADR 0077: count each input key once across allocated co-products."""
+    screening = {a.row["code"] for a in built.open_activities if a.row["data_quality"]["status"] == "screening"}
+    inputs = {}
+    for activity in built.activities:
+        meta = activity.metadata
+        keys = inputs.setdefault((meta["atlas process"], meta["atlas dataset"]), {})
+        for exc in activity.exchanges:
+            if exc["type"] == "technosphere" and exc["amount"]:
+                keys[exc["atlas key"]] = bool(exc.get("atlas proxy")) or exc.get("atlas code") in screening
+    return {
+        dataset: {
+            "screening_share": sum(keys.values()) / len(keys) if keys else 0.0,
+            "screening_inputs": sum(keys.values()),
+            "relevant_inputs": len(keys),
+            "screening_definition": "direct-nonzero-technosphere-keys-v1",
+        }
+        for dataset, keys in inputs.items()
+    }
+
+
 def _dataset_entry(d: Dataset) -> dict:
     version, version_source = _dataset_version(d)
     allocation = {
@@ -4362,6 +4385,26 @@ def _dataset_version(dataset: Dataset) -> tuple[str, str]:
 
 def _content_sha256(data: dict) -> str:
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
+
+
+def quality_network(unlinked: tuple, products: reg.Registry, db_name: str, commit: str | None, version: str, model: str, public: bool, library: Path, open_site: set[str], hierarchy: rg.Hierarchy, crosswalk: dict) -> dict[str, lci_results.Node]:
+    """ADR 0076: the network that weights the data quality ratings of a build whose background is only
+    named: the same processes, markets and system model (*unlinked*, copies no build has linked yet)
+    linked to the open background (ADR 0052), in memory. Nothing of it is exported but the ratings and
+    the shares they are weighted by. An input without an open target is a gap there, as in the open
+    variant, and the ratings that reach it say so. Faults of the open background are the open
+    variant's to fail on (a partial library without the processes lci/open names builds its default
+    variant): an activity they leave out links nothing, and a link to a missing one is a NetworkError."""
+    processes, mappings, markets, open_activities = unlinked
+    linked = build_activities(processes, mappings, products, db_name, commit, version, Report(), model, [], markets, public, library, "open", open_activities, open_site, hierarchy)
+    activities = [*linked.activities, *linked.proxies, *linked.markets, *linked.open_activities]
+    for activity in activities:
+        for exchange in activity.exchanges:
+            try:
+                lci_flows.to_open([exchange], crosswalk, activity.row["code"])
+            except lci_flows.FlowError:
+                pass  # not in the crosswalk, so the method has no factor for it either: no weight
+    return lci_results.network(activities, db_name)
 
 
 def build(library: Path, out: Path, version: str, commit: str | None = None, mappings_path: Path | None = None, public: bool = False, system_model: str | None = None, previous: Path | None = None, background: str | None = None) -> Report:
@@ -4465,6 +4508,8 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         db_name += f"-{background}"  # ADR 0052: a labelled variant, never mixed with the default database
     default = model == mappings["system_model"] and background is None
     excluded: list[dict] = []
+    # ADR 0076: taken before the build links (and penalises) them, for quality_network
+    unlinked = None if background == "open" else copy.deepcopy((processes, profile(mappings, model), markets, open_activities))
     built = build_activities(processes, profile(mappings, model), products, db_name, commit, version, report, model, excluded, markets, public, library,
                              background, open_activities, open_site, hierarchy)
     activities, proxies, by_process = built.activities, built.proxies, built.by_process
@@ -4490,11 +4535,12 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     flow_rows = lci_flows.flow_table(crosswalk, *methods)
     tables = {"elementary flows": lci_flows.sheet_rows(lci_flows.FLOW_COLUMNS, flow_rows, (
         "ADR 0060: the crosswalk of the library's elementary flows, biosphere3 to the US EPA Federal LCA Commons Elementary Flow List (FEDEFL "
-        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. "
+        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. Rows of the list atlas-* are the library's own flows, where FEDEFL has none (ADR 0075). "
         + ("This open variant exports the FEDEFL flows; install() creates them as its biosphere database." if background == "open" else
            "This database exports the biosphere3 flows; the open variant (-open) exports the FEDEFL ones.")
     ))}
     method_rows = [r for m in methods for r in lci_flows.method_table(crosswalk, m)] if background == "open" else []
+    climate_rows = [r for r in lci_flows.method_table(crosswalk, method) if r["indicator"] in method["indicators"]]
     if background == "open":
         tables["method"] = lci_flows.sheet_rows(lci_flows.METHOD_COLUMNS, method_rows, (
             f"ADR 0060, ADR 0074: {'; '.join(m['title'] for m in methods)}, keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
@@ -4566,6 +4612,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     def activity_list(rows: list[dict]) -> list[dict]:
         return [{"code": r["code"], "name": r["name"], "reference_product": r["reference product"], "unit": r["unit"], "location": r["location"], **({"chemical": r["chemical"], "grade": r["grade"]} if "chemical" in r else {}), **({"state": r["state"]} if r.get("state") else {}), **({"carrier": r["carrier"]} if r.get("carrier") else {}), **({"superseded_by": r["superseded_by"]} if r.get("superseded_by") else {})} for r in rows]
 
+    screening_shares = _screening_shares(built)
     process_entries = []
     for process in processes:
         first = process.datasets[0]
@@ -4578,7 +4625,8 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
                 "factors_status": _factors_status(process.factors),
                 "functional_unit": _functional_unit(process.study),
                 "allocation": {"method": first.allocation.get("method", "mass"), "source": first.allocation_source, "rule": first.rule},
-                "datasets": [{**_dataset_entry(d), "property_checks": checks.get(d.path, []), "benchmarks": kpis.get(d.path, []), **({"cutoff": cutoffs[d.path]} if d.path in cutoffs else {})} for d in process.datasets],
+                "datasets": [{**_dataset_entry(d), **screening_shares[process.pid, d.data["id"]],
+                              "property_checks": checks.get(d.path, []), "benchmarks": kpis.get(d.path, []), **({"cutoff": cutoffs[d.path]} if d.path in cutoffs else {})} for d in process.datasets],
                 "activities": activity_list(by_process.get(process.pid, [])),
             }
         )
@@ -4701,9 +4749,17 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         ]
         variant = model + ("-open" if background == "open" else "")  # also passed to lci_activities.entries above
         export_formats.write_zip(lci / ecospold2_name, export_ecospold2.build_ecospold2(nodes, activity_facts, db_name, version, variant, background == "open", crosswalk, citation, readme))
+        # ADR 0076: every activity's data quality rating over its supply chain, weighted by GWP100 shares
+        weighing = nodes if unlinked is None else quality_network(unlinked, products, db_name, commit, version, model, public, library, open_site, hierarchy, crosswalk)
+        ratings = {f"{p.pid}:{d.data['id']}:{e['key']}": d.data_quality for p in processes for d in p.datasets for e in d.data["exchanges"] if e["type"] == "product"}
+        result = lci_results.scores(weighing, climate_rows, mappings["default_site_location"])
+        quality = lci_results.supply_chain_quality(weighing, result, lci_results.own_ratings(weighing, ratings), "own" if unlinked is None else "open")
+        for code, own in lci_results.own_ratings({c: n for c, n in nodes.items() if c not in quality}, ratings).items():
+            quality[code] = lci_results.unrated_quality(own)
+        for entry in datapackage["activities"]:
+            entry["supply_chain_quality"] = quality[entry["code"]]
         if results_name:
-            result = lci_results.scores(nodes, [r for r in method_rows if r["indicator"] in method["indicators"]], mappings["default_site_location"])
-            lci_results.write_results(lci / results_name, lci_results.results_rows(result, nodes, activity_facts, method))
+            lci_results.write_results(lci / results_name, lci_results.results_rows(result, nodes, activity_facts, method, quality))
     except (lci_results.NetworkError, export_ecospold2.EcoSpoldError) as failure:
         report.errors.append(str(failure))
         return report

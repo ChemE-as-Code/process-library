@@ -65,7 +65,7 @@ def test_locations_and_flows(library: Path) -> None:
     for code in factors["locations"]:
         for vid in ("electricity-mv", "electricity-hv", "electricity-lv"):
             a = acts[(vid, code)]
-            assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == 2024
+            assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == oe.generation_year(factors, code)
             assert a["unit"] == "kilowatt hour" and a["emissions"] and a["data_quality"]["sources"]
             # the climate flows stay first; water and particulates (#1813) have their own test, test_open_categories.py
             assert a["emissions"][0]["flow"]["uuid"] == CO2 and a["resources"]
@@ -78,7 +78,7 @@ def test_shares_sum_to_one_per_country(library: Path) -> None:
     factors = oe.load_factors(library)
     rows = oe.read_extract(library / oe.EXTRACT)
     for code, loc in factors["locations"].items():
-        gen = oe.generation(rows, code, loc, factors["generation_year"])
+        gen = oe.generation(rows, code, loc, oe.generation_year(factors, code))
         total = sum(gen.get(s, 0.0) for s in oe.EMBER_SOURCES)
         assert total > 0
         assert abs(total - gen["Total generation"]) <= oe.TOTAL_TOLERANCE * gen["Total generation"], code
@@ -151,7 +151,7 @@ def test_technology_activities_by_hand(library: Path) -> None:
 
 
 def test_iceland_medium_voltage_by_hand(library: Path) -> None:
-    """Ember 2024 TWh weighted by AR5 medians, with EIA losses in billion kWh."""
-    generated = (13.46 * 0.024 + 5.57 * 0.038 + 0.01 * 0.048 + 0.01 * 0.011) / 19.05
+    """Ember 2025 TWh weighted by AR5 medians, with EIA losses in billion kWh."""
+    generated = (13.013 * 0.024 + 5.235 * 0.038 + 0.01 * 0.048 + 0.008 * 0.011) / 18.266
     delivered = generated * (18.584 + 0.572) / 18.584
     assert _co2eq(_activities(library)[("electricity-mv", "IS")]) == pytest.approx(delivered, rel=1e-5)

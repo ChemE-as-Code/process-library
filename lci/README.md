@@ -97,7 +97,7 @@ to handle.
 |---|---|
 | `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet, an `elementary flows` sheet (the biosphere3-FEDEFL crosswalk, skipped by the importer; ADR 0060) and in the open variant a `method` sheet (IPCC AR6 GWP factors, skipped). Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas biosphere3 uuid` and `atlas biosphere3 factor` (open variant), `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields, the regional markets of an Atlas input's product (`atlas markets`, `atlas market fallback`) and a pin kept in every region (`atlas pin fixed`, ADR 0059) and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039); the `database` sheet holds the region hierarchy (`atlas regions`) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
-| | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
+| | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are), and `supply_chain_quality` (Data quality rating, below). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
 | `lci/cheme-as-code-atlas-<version>-olca-jsonld.zip` | the same database for **openLCA** (JSON-LD, olca-schema 2): one unallocated multi-output process per dataset with allocation factors (below); markets and proxies as single-output processes, the default provider of every exchange linked to them |
 | `lci/cheme-as-code-atlas-<version>-multifunctional.json` | the **unallocated multi-output** datasets for Brightway's `multifunctional` package, with allocation properties (below); `install_multifunctional()` |
@@ -106,6 +106,14 @@ to handle.
 | `lci/gaps.json` | the mapping gaps (`cheme-as-code/lci-gaps/v1`): `preliminary`, the processes that have any, and per process each unlinked exchange with dataset, path, key, type, the link it lacks (`technosphere` or `biosphere`) and the reason; `count` 0 without gaps (Linking, below) |
 | `lci/index.json` | what the Atlas site reads: file names, sizes, sha256, `format` and `format_version` of every file, activities per process, exported markets, caveats, system model, `gaps` per process and `preliminary` |
 | `lci/changes.json`, `lci/CHANGES.md` | with `--previous`: the change report against the earlier build (below) |
+
+Each `processes[].datasets[]` entry records `screening_definition`
+(`direct-nonzero-technosphere-keys-v1`) and `screening_share` =
+`screening_inputs` / `relevant_inputs` (zero if empty). Count nonzero direct technosphere
+keys once across co-products, including gaps, markets and proxies. The numerator counts direct
+proxies (including unit conversions) and open activities marked `screening`. In the default
+variant only proxies enter the numerator. Both installers report `screening_shares` after
+site and provider selection. See [ADR 0077](../docs/adr/0077-count-direct-screening-inputs.md).
 
 `datapackage.json` also records the **system model** (`system_model`: id, label, methodology
 document and version, the exchanges excluded under cut-off with their decisions, allocation
@@ -439,10 +447,10 @@ refused); the default build does not change with anything below.
   product and unit; no two activities share name, reference product, location and unit. The files of `lci/open/` are listed below; the tests use a synthetic fixture.
 - **Open grid electricity** (`lci/open/electricity.yaml`, generated by `scripts/open_electricity.py`;
   `--check` fails when it is stale). All 80 locations (78 countries, `EU` and `GLO`) have
-  `electricity-lv`, `electricity-mv` and `electricity-hv` (2024, screening).
+  `electricity-lv`, `electricity-mv` and `electricity-hv` (2025, screening, with 2024 retained for QA, BW, DZ, VE, LA and BH).
   The corresponding mappings are `electricity-low-voltage`, `electricity` and `electricity-high-voltage`.
   The final fallback is `GLO`. Inputs: Ember's generation by source
-  (`lci/open/sources/ember-2024-generation.csv`, CC BY 4.0, extract of the columns used;
+  (`lci/open/sources/ember-generation.csv`, CC BY 4.0, extract of the columns used;
   `--extract` rebuilds it from the full file, pinned by sha256) and `lci/open/sources/electricity-factors.yaml`
   (every factor with its source: IPCC 2006 Table 2.2 combustion factors times the fuel input,
   AR5 Annex III upstream and life cycle medians, losses from Eurostat (EU members) and the US EIA international
@@ -469,7 +477,8 @@ refused); the default build does not change with anything below.
 - **Open crops per country** (`lci/open/crops.yaml`, generated by `scripts/open_crops.py`; `--check` fails when
   it is stale; #1815). Wheat, barley, paddy rice, soybeans, rapeseed, potatoes, sugar beet and sugar cane, 48 crop
   and country versions, each its own id (`wheat-grain-fr`), per kg at the farm gate, crop years around 2018, screening,
-  climate change only, **land-use change excluded**. Inputs: FAOSTAT yields, residue nitrogen, rice methane and
+  **direct land-use change over 20 years included** as two rows marked `LUC` (biomass and soil carbon, ADR 0075;
+  `lci/open/sources/crops-land-use-extract.csv`) and land occupation and transformation (m2) as resource flows. Inputs: FAOSTAT yields, residue nitrogen, rice methane and
   fertiliser products (CC BY 4.0) and fertiliser rates by crop (Ludemann et al. 2022, CC0), as the extract
   `lci/open/sources/crops-2018-extract.csv` (`--extract` rebuilds it from the raw files), and
   `lci/open/sources/crops-factors.yaml`, every factor with its source or ASSUMED. The field emissions are rows of
@@ -725,6 +734,30 @@ pedigrees reproduce, recomputes TeR, DQR, DQR_PEF and the weakest indicator as c
 rating is kept, with `proxy_penalty.recomputed: false` (the exported pedigrees carry the
 penalty).
 
+That is the rating of the dataset's **own process**. Every entry of `datapackage.json` `activities`
+also has one over its **supply chain**, `supply_chain_quality` (ADR 0076,
+[system model](../docs/system-model.md), section 6; `scripts/lci_results.py`):
+
+- `TeR`, `GeR`, `TiR`, `P`, `dqr` (TfS), `dqr_pef` (PEF-style) and `weakest`: each direct input's own
+  supply-chain rating weighted by its absolute share of the activity's GWP100, and the own-process
+  rating by the share of its direct emissions;
+- `weighted` and `basis`: what it is weighted by. The open variant uses its own network. The default and
+  substitution variants use the same foreground linked to the open background, which stands in for the
+  background they only name: this is not a rating of ecoinvent data. An activity without GWP100 keeps its
+  own rating (`weighted: false`);
+- `own_process`: the own-process rating, its `source` (the manifest, the exchanges' pedigrees, or a
+  stated default) and its `share`;
+- `inputs`: the share of each direct input, by code, largest first. Exchanges
+  with one provider are added as absolute contributions, not netted; `credit_share` is the part of the
+  share that is negative contributions (absent when there is none). In the default and substitution variants a code `open:*` is an activity of the open
+  variant;
+- `raised_to_own`: the indicators in which an estimate (proxy, input-output, `screening` open activity)
+  would have rated better than itself and was held at its own rating;
+- `incomplete`: `mapping gap` or `route cut off` when the chain holds one. Its burden is unknown, so it
+  has no weight.
+
+The defaults for what states no rating are ASSUMED and listed in ADR 0076.
+
 ## Caveats
 
 - ASU-1's characterisation factors (`lca/factors.yaml`, `example: true`) are placeholders: the
@@ -753,8 +786,14 @@ linking): there is no second source of truth. `index.json` lists each file with 
   `install(prefer_atlas=True)`. A background input is a product flow named by its reference
   product (ecoinvent 3.11 cut-off naming, unchecked), with the provider by name, reference
   product and location in the exchange's description: map these flows to your background with
-  openLCA's flow mapping. An input your background models as a waste treatment must be mapped to
+  the package's own **flow mapping** (next point). An input your background models as a waste treatment must be mapped to
   the waste flow as an output (the build cannot tell; the Brightway installer flips its sign);
+- `flow_mappings/<id>.json` (ADR 0079) is an olca-schema `FlowMap` for openLCA's flow mapping tool: one
+  entry per flow you must map (background products, mapping gaps, elementary flows with an Atlas
+  identifier), **without a target**, because the build does not know your background's identifiers. A
+  background flow's description lists the providers its exchanges name. A package with nothing to
+  map has no such file. Steps: [Using the LCI database](../docs/using-the-lci-database.md#openlca);
+- there are **no parameters**: the datasets state fixed amounts;
 - the package holds the **unit groups and flow properties** it uses (ADR 0064), written by the
   build with openLCA's reference-data UUIDs as identifiers (`olca_schema.units`), only the units the
   package uses and our own conversion factors (`export_formats.UNIT_GROUPS`): it imports into an
@@ -858,7 +897,9 @@ sparse solve of the linked technosphere (as installed without `location`: site i
 `flags` lists what the result contains or leaves out anywhere in its supply chain: `mapping gap`
 (an unlinked exchange, counted as nothing), `route cut off` (a market route without an Atlas
 process), `input-output estimate N%` (with its direct share of GWP100), `estimate proxy`, `ASSUMED
-parts`, `site inputs at DE`. UTF-8 with a byte-order mark (Excel opens it as is; Python:
+parts`, `site inputs at DE`. Then the data quality ratings (ADR 0076, Data quality rating above), the same
+in both rows of an activity: `own-process DQR`, `supply-chain TeR`, `supply-chain GeR`, `supply-chain TiR`,
+`supply-chain DQR`, `supply-chain DQR (PEF-style)` and `supply-chain DQR basis`. UTF-8 with a byte-order mark (Excel opens it as is; Python:
 `encoding="utf-8-sig"`). These are computed results of the library's own data, kept out of every
 `datapackage.json` entry (ADR 0015).
 
@@ -936,7 +977,8 @@ the multi-output datasets give the workbook's activities code for code (fixture 
 ASU-1); re-allocated by mass, ASU-1 conserves the unallocated total.
 
 `tests/test_export_formats.py` checks the **JSON-LD** structurally: every entity loads with
-olca-schema and writes back unchanged, every reference resolves inside the package (units among
+olca-schema and writes back unchanged, the processes, reference products and one full exchange list are
+those of the dataset files, the flow mapping names exactly the flows to map, every reference resolves inside the package (units among
 its own unit groups, which carry openLCA's reference identifiers), elementary flows keep their
 biosphere3 UUIDs, the open variant's AR6 method has the method file's factors on the package's
 flows, and openLCA's allocation of each multi-output process gives the workbook's amounts per unit

@@ -41,6 +41,11 @@ Recommendations for Use, EPA/600/R-19/131, US EPA.
 The biosphere3 side of each entry (name, categories, unit, UUID) is ecoinvent's elementary flow list as
 bw2io distributes it under the BSD-3-Clause licence, as the rest of `lci/mappings.yaml` already uses it.
 
+## The library's own flows
+
+`library-flows.yaml` holds flows FEDEFL has none for (land transformation). They are the library's own work under CC BY 4.0 and
+are **not** part of FEDEFL or endorsed by the US EPA; only the context names follow FEDEFL's.
+
 ## IPCC AR6 global warming potentials
 
 `lci/methods/ipcc-ar6-gwp.yaml` uses single numbers (GWP-20 and GWP-100 of the species the Atlas emits)

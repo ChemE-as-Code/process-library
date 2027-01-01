@@ -2,24 +2,26 @@
 # Every number carries its source. Single published factors are used, each with its table cited;
 # no table is copied. Values marked ASSUMED are modelling choices without a source.
 schema: cheme-as-code/lci-open-electricity-factors/v1
-generation_year: 2024
+generation_year: 2025
+# No 2025 totals in the pinned release.
+generation_exceptions: {QA: 2024, BW: 2024, DZ: 2024, VE: 2024, LA: 2024, BH: 2024}
 
 sources:
   ember:
-    citation: "Ember, Yearly Electricity Data (generation by source, 2024)"
+    citation: "Ember, Yearly Electricity Data (generation by source, 2024 and 2025)"
     licence: CC-BY-4.0
     terms: >-
       Ember publishes all its content under CC BY 4.0 (ember-energy.org/creative-commons); credit Ember in text, the Ember logo needs permission. Ember's fossil split for some countries (Canada, Mexico, China) uses third-party monthly ratios; its licence statement has no carve-out.
     url: "https://ember-energy.org/data/yearly-electricity-data/"
     file_url: "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv"
     attribution: "Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12"
-    verified_again: "2026-12-31"  # #1856, identical full file
+    verified_again: "2027-01-01"  # #1828, identical full file
     downloaded: "2026-12-12"
     last_modified: "2026-12-01"
     sha256: 130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81
     bytes: 16149413
     extract: >-
-      lci/open/sources/ember-2024-generation.csv holds the rows of Year 2024 for the locations below,
+      lci/open/sources/ember-generation.csv holds the selected year per location for the locations below,
       for the nine electricity sources plus Total generation and Net imports, and the columns Area,
       ISO 3 code, Year, Area type, Electricity source, Generation (TWh). Written by
       `scripts/open_electricity.py --extract <full csv>`, which checks the sha256 above. Ember's emission

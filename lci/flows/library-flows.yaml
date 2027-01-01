@@ -1,0 +1,31 @@
+# Elementary flows of the library's own, for what the open flow list FEDEFL 1.4.0 has no flow for (ADR 0075, #1816).
+#
+# FEDEFL counts land in m2 for a year only (flowable Land use, 36 contexts); it has no flow in m2, so none for the
+# transformation of land. These are NOT FEDEFL flows: every output names their list (`list: atlas-<version>`), and no
+# FEDEFL flow is stretched to stand for them. Keyed by the biosphere3 UUID as lci/flows/fedefl-crosswalk.yaml is;
+# scripts/lci_flows.py (load_crosswalk) reads both, checks this file and refuses a flow that stands in both. `uuid` is
+# uuid5 in the Atlas namespace (export_formats.atlas_uuid) of "flow", "elementary", name, the context with "::" and the
+# Brightway unit, so that it never changes and is recomputed by a test. The contexts are FEDEFL's.
+# When FEDEFL gets such a flow, its entry moves to the crosswalk. A change of a flow here changes `version`.
+list: atlas
+version: 1.0.0
+title: Elementary flows of the ChemE-as-Code Process Library, where FEDEFL has none
+source: "Own definition (ADR 0075); checked against the master list of fedelemflowlist v1.4.0, units kg, kBq, MJ and m2*a only, on 2027-01-01"
+licence: CC-BY-4.0
+flows:
+  0930b6b8-d9c6-4462-966f-ac7495b63bed:
+    biosphere3: {name: "Transformation, from forest, unspecified", categories: ["natural resource", "land"], unit: square meter}
+    flow: {uuid: 7aa323c3-4fac-5612-ac7e-798b8f1a847b, name: "Land transformation, from forest", context: "resource/ground/terrestrial/forest", unit: m2}
+    review: "no FEDEFL flow: the area taken from forest land, natural or planted"
+  c12ed8b5-8452-43ca-9986-a814e908e792:
+    biosphere3: {name: "Transformation, from grassland, natural, for livestock grazing", categories: ["natural resource", "land"], unit: square meter}
+    flow: {uuid: dd695e8f-52f0-52cf-937b-38095817febd, name: "Land transformation, from grassland", context: "resource/ground/terrestrial/grassland", unit: m2}
+    review: "no FEDEFL flow: the area taken from permanent meadows and pastures. FAOSTAT does not tell natural from sown grassland; the biosphere3 side takes natural grassland that is grazed (ASSUMED)"
+  29630a65-f38c-48a5-9744-c0121f586640:
+    biosphere3: {name: "Transformation, from unspecified", categories: ["natural resource", "land"], unit: square meter}
+    flow: {uuid: 4f8f76f9-30fb-59ff-9b62-030cb2e1c82c, name: "Land transformation, from unspecified", context: "resource/ground", unit: m2}
+    review: "no FEDEFL flow: the area whose previous use the statistics do not show"
+  c3f83a91-4888-41a4-add9-fd01678a1e5f:
+    biosphere3: {name: "Transformation, to annual crop", categories: ["natural resource", "land"], unit: square meter}
+    flow: {uuid: c6467da0-7ed6-58b4-a19d-6d0b28cd400d, name: "Land transformation, to annual crop", context: "resource/ground/human-dominated/agricultural", unit: m2}
+    review: "no FEDEFL flow: the area turned into land for an annual crop; the sum of the areas it was taken from"

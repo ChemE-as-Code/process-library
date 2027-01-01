@@ -45,6 +45,9 @@ single-output activity per 1 unit of its reference product. It carries
   estimate proxy's entry carries ``estimate`` (the chemical it stands for and its basis), is
   preliminary when a library product it names is, and public only when each of them is.
 
+``build_lci.build`` then adds ``supply_chain_quality`` to every entry: the data quality rating over the
+supply chain with the shares it is weighted by (ADR 0076, ``lci_results.supply_chain_quality``).
+
 Dataset-level facts the page also shows (review, data quality, data status, benchmarks,
 property checks, cut-off exclusions) stay where they are, in ``processes[].datasets[]``; an entry
 names its dataset by ``process`` and ``dataset.id``. No entry carries an impact value: the LCI has
@@ -180,6 +183,8 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
             "database": entry.get("database"),
         }
         if entry.get("atlas biosphere3 uuid"):
+            if entry.get("atlas flow list"):
+                out["flow"]["list"] = entry["atlas flow list"]  # the library's own flow, where FEDEFL has none (ADR 0075)
             # ADR 0060: the open variant names the FEDEFL flow; the biosphere3 flow it stands for, and its units per unit
             out["flow"]["biosphere3"] = {"uuid": entry["atlas biosphere3 uuid"], **({"factor": entry["atlas biosphere3 factor"]} if entry.get("atlas biosphere3 factor") else {})}
         if entry.get("atlas split"):

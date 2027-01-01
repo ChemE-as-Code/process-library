@@ -23,7 +23,10 @@ under CC BY 4.0: cite the Process Atlas paper and the database version (each fil
   variant. Its results are as good as the Atlas foreground plus your ecoinvent.
 - **You have no licence**, or want a complete, self-contained database or quick numbers: take the
   **open** variant. Its background is screening data (published statistics and simple models),
-  so treat its results as screening values, and read the `flags` of each result.
+  so label each result as screening and read its `flags`. Report the dataset's
+  [direct screening input share](background.md#6-data-quality-of-the-open-background)
+  (`screening_share` in `datapackage.json`) alongside the footprint. This counts inputs
+  and does not measure their contribution to the impact.
 
 ## Which file for which tool?
 
@@ -109,8 +112,25 @@ openLCA's reference data).
   the package's own FEDEFL flows. Create a product system from any Atlas process with that
   method: it calculates without anything else in the database.
 - **Default variant:** its background inputs are product flows without a provider. Import it
-  into the database that holds your ecoinvent, or link those inputs to your background yourself;
-  the elementary flows carry biosphere3 identifiers.
+  into the database that holds your ecoinvent (choose not to overwrite existing entities) and map
+  those inputs; the elementary flows carry biosphere3 identifiers.
+
+To map the default variant's inputs, use the flow mapping in the package
+([ADR 0079](adr/0079-the-openlca-package-carries-the-flows-to-map.md)):
+
+1. After the import, open the same zip in openLCA's flow mapping tool and select the mapping
+   "...: flows to map to your background". It lists every flow that needs a target.
+2. Set your database as both the source and the target system.
+3. For each entry, choose the target flow and its provider. The entry has the ecoinvent 3.11 name of
+   the product; the flow's description lists the providers (activity, product, location) to look
+   for. Choose them by hand: automatic matching in one database matches an Atlas flow to itself.
+4. Check the mappings, then apply them to the database, to the Atlas processes only.
+
+Three things the mapping cannot do for you: where a flow's description says that its exchanges name
+**several providers**, set the others in the process; where your background models a **waste
+treatment**, change the input to an output of the waste flow; and an entry in "unlinked (mapping
+gaps)" has no known background product, so an entry you leave out counts as nothing. We have not
+tested these steps in a running openLCA.
 
 The EcoSpold2 archive can also be imported into openLCA, but the JSON-LD package is the native
 and complete route.
@@ -141,13 +161,17 @@ matrix), data-quality status, main sources, licence and citation.
   cradle-to-gate **IPCC AR6 GWP100 and GWP20** of every activity, computed by the build from the
   open database (site inputs at `DE`). Open it in Excel as is, or, in a locale with a decimal comma, via **Data > From Text/CSV** (file origin UTF-8, delimiter comma); a double-click would put each row in one cell there. Its columns: `code`, `activity`,
   `reference product`, `location`, `unit`, `indicator`, `value`, `value unit` (e.g. `kg CO2-Eq per
-  kilogram`), `data-quality status`, `reference year`, `main sources`, `flags`.
+  kilogram`), `data-quality status`, `reference year`, `main sources`, `flags`, and the data quality ratings below.
 - **The flags** say what a result contains or leaves out anywhere in its supply chain:
   `mapping gap` (an exchange without a mapping, counted as nothing: the value may be low), `route cut
   off` (a market route without an Atlas process, left out), `input-output estimate N%` (an
   economic estimate stands for a process; N is its share), `estimate proxy`, `ASSUMED parts`
   (assumed amounts), `site inputs at DE` (grid electricity and other site inputs taken in
   Germany). A result without flags has none of these anywhere in its supply chain.
+- **The data quality ratings** run from 1 (best) to 5. `own-process DQR` rates the process itself;
+  `supply-chain DQR` rates everything behind the result, each input weighted by its share of the
+  GWP100. A much worse supply-chain rating means that the result rests on weak background data
+  ([system model](system-model.md), section 6).
 - **The inventories:** the workbook (`.xlsx`) has one sheet per process, with every exchange per
   unit of product, its source, pedigree and uncertainty, and a `markets` and a `proxies` sheet.
   Read it as is; the `about` sheet explains it.

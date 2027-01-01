@@ -383,6 +383,8 @@ flows are lower than the script's or within about 2 % of them (the loop's molar 
 not re-checked line by line.
 
 ## D-015 Preliminary gate-to-gate LCI, functional unit and exergy allocation (2026-11-01)
+
+See D-028 for the current Atlas links.
 Numbered D-015 because PR #286 takes D-013 and D-014 here. The exergy values and the dataset
 were regenerated on the simulated streams of D-014 when #286 merged main (the first values,
 on the script's streams: MEOH 94.81 %, MPS 3.72 %, FUELGAS 1.47 %; fuel gas 13481.9 kJ/kg).
@@ -970,3 +972,15 @@ ASSUMED (I-01, I-02). After the DWSIM run (D-014) the predictive checks pass exc
   parameters are fitted (D-025), both runs repeated with them and the sizing of D-024 revised
   (D-026, process-library#1935). The H2 difference that remains is I-17. No measured H2
   solubility in methanol-water was found.
+
+## D-028 Atlas links for make-up synthesis gas (2027-01-01)
+
+This supersedes only the Atlas gap statements in D-015.
+
+The `feed:SYNGAS` override in `lca/mappings.yaml` selects `synthesis-gas-methanol`
+in `lci/mappings.yaml`. This screening estimate assumes oxygen-blown reforming of
+natural gas with steam to supply the S1 mixture. It gives no credit for the purge
+used as reformer fuel. The component slugs do not represent the whole feed.
+
+Core still reports the study's `missing:` backgrounds in `lca/gaps.csv`.
+The Atlas links leave the concept design and its unreviewed status unchanged.

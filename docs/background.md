@@ -1,11 +1,10 @@
 # Background data and the open background profile
 
-> **Status: built at screening level, 2026-12-13.** The open background profile exists as a
+> **Status: built at screening level, 2027-01-01.** The open background profile exists as a
 > build variant ([ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md)): every
 > background entry of the library has an open target, and the open variant has no exchange
-> without one. All 257 open background activities are marked `screening`. Still to come: the
-> strict completeness check (#1789; a report exists, section 4), the share of
-> screening data per result (#1791), steam per region (#1750) and the comparison with ecoinvent
+> without one. All 985 open background activities are marked `screening`. Still to come: the
+> strict completeness check (#1789; a report exists, section 4), steam per region (#1750) and the comparison with ecoinvent
 > (section 8). The open variant names its elementary flows from the US EPA's FEDEFL and carries
 > an IPCC AR6 GWP method (#1790, section 5). Sections marked *today* describe the build on `main`; sections marked *planned*
 > describe work still open. The page was first written on 2026-12-12 for the tracker #1755.
@@ -196,7 +195,7 @@ distribution losses up to the voltage level (open national statistics).
 - **Coverage.** The largest chemical-producing countries first, then regions and `GLO`; a
   country without data falls back to its region, and the install report says so
   ([Regionalisation](regionalisation.md), section 4).
-- **Today** (`scripts/open_electricity.py`, generated `lci/open/electricity.yaml`): Ember 2024
+- **Today** (`scripts/open_electricity.py`, generated `lci/open/electricity.yaml`): Ember 2025 (2024 for QA, BW, DZ, VE, LA and BH)
   generation shares for 78 countries, the EU and `GLO`, climate change only; combustion factors
   from the IPCC 2006 guidelines and upstream and non-fossil life-cycle medians from AR5 WGIII
   Annex III as cited single facts; losses from Eurostat (EU) and the US EIA (all others); net
@@ -219,7 +218,7 @@ selected Austrian grid providers for 872 medium, 44 high and 2 low voltage links
 None fell back to the EU. The run omitted the same 81 preliminary mapping gaps
 reported by the default build.
 
-The comparison uses kg CO₂e/kWh throughout. MV is delivered electricity and the last
+The historical 2024 comparison uses kg CO₂e/kWh throughout. MV is delivered electricity and the last
 column removes losses. The percentage compares MV with [Ember Yearly Electricity
 Data](https://ember-energy.org/data/yearly-electricity-data/) (CC BY 4.0, accessed
 2026-12-31), 2024 total generation intensity converted from g/kWh. Both are life-cycle
@@ -388,7 +387,8 @@ variant then exports each under its open identity.
   UUID, flowable, context and unit and a unit factor where they differ (water m3 to kg, hydrogen
   kg to MJ, fuels kg or m3 to MJ of net calorific value). FEDEFL publishes no ecoinvent mapping, so the crosswalk is the library's own: by
   curated name, same name or CAS number, and a compartment rule. A test fails on a flow the build
-  can emit without an entry.
+  can emit without an entry. What FEDEFL has no flow for (land transformation, m2) has a flow of the library's own in
+  `lci/flows/library-flows.yaml`, labelled `atlas-<version>` in every output ([ADR 0075](adr/0075-open-crops-carry-direct-land-use-change-as-a-component-of-its-own.md)).
 - **Both builds carry the crosswalk** (workbook sheet `elementary flows`, the multifunctional
   file, `datapackage.json` `elementary_flows`); the default build keeps biosphere3 on every
   exchange. The open variant exports FEDEFL names, contexts, units and UUIDs, with the biosphere3
@@ -424,16 +424,27 @@ variant then exports each under its open identity.
 
 ## 6. Data quality of the open background
 
-*Partly built (#1791).* Today every open background activity carries its sources and a
-`data_quality` status, and all 257 are `screening`. The share of screening data per foreground
-result is not computed yet.
+All 985 open activities carry sources, reference year, geography and a `screening` mark
+in `data_quality`. Screening covers estimates, single factors and proxies. Reserve
+`sourced` for activities built from cited data specific to that activity.
 
-Every open background dataset carries the same quality fields as a foreground dataset (pedigree
-per exchange, a data quality rating, source, year and geography), plus a **screening** or
-**sourced** mark. The install report and `datapackage.json` state, per foreground dataset, the
-share of its result-relevant inputs that come from screening targets. A footprint computed with
-the open profile is therefore never presented as of the same quality as one with a reviewed
-background without that statement.
+The supply chain data quality rating weights each input, including open background
+activities, by its share of GWP100. It uses ASSUMED default scores for `screening`
+and `sourced` activities ([ADR 0076](adr/0076-a-data-quality-rating-over-the-supply-chain.md)).
+
+**Report open footprints as screening results** with the foreground dataset's
+`screening_share` from `datapackage.json` or the install report's
+`screening_shares[(process_id, dataset_id)]` after site selection.
+This fraction counts direct inputs, so it cannot establish equivalence to a reviewed
+background or tell how much of an impact comes from screening data.
+
+Under [ADR 0077](adr/0077-count-direct-screening-inputs.md), result-relevant inputs
+are distinct exported technosphere keys with a nonzero amount on any co-product,
+including treatments and credits. Count gaps, markets, proxies and Atlas links in
+the denominator. Count all direct proxies (including unit conversions) and open activities
+marked `screening` in the numerator. In the default variant only direct proxies count
+in the numerator. Both installers use the selected providers. Do not follow upstream
+links. An empty denominator gives zero.
 
 ### Automatic plausibility checks
 
@@ -516,7 +527,7 @@ mapping check the same way).
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | energy, water and particulate matter | #1813 | done at screening level (2026-12-31): every open activity carries the flows or names what it does not model; TRACI 2.2 for particulate matter, cumulative energy demand 1.0 for energy, water inventory only ([open-coverage.md](open-coverage.md), section 8) |
 | acidification, ozone, eutrophication, minerals | #1818 | done at screening level (2027-01-01): TRACI 2.2 for acidification, ozone formation and ozone depletion; freshwater eutrophication, marine eutrophication and minerals inventory only, accepted by the maintainer, with their methods open under #1791; no open activity counts an ozone-depleting loss; ionising radiation not modelled ([open-coverage.md](open-coverage.md), section 8) |
-| data-quality marks | #1791 | open: marks are in; screening share per result to follow |
+| data-quality marks | #1791 | activity marks and direct screening shares built (section 6). Per-exchange pedigree for open activities remains open |
 | input-output backstop | #1812 | open: the machinery (ADR 0062, USEEIO only) and, on 2026-12-31, 18 estimates with their sector crosswalk and prices ([open-coverage.md](open-coverage.md), section 8). The share of each GWP100 carried by estimates is in the flags of the results table of the open build; a share for other indicators and for a study computed with the installed database is still open |
 
 ## References
