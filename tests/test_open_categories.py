@@ -21,7 +21,7 @@ sys.path.insert(0, str(KIT / "scripts"))
 import lci_flows  # noqa: E402
 import open_categories as oc  # noqa: E402
 
-ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION = oc.CATEGORIES
+ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION, HUMAN, ECO = oc.CATEGORIES
 KINDS = {
     ENERGY: {"coal-hard", "coal-brown", "gas", "oil", "uranium", "hydro", "wind", "solar", "geothermal", "biomass"},
     WATER: {"water-cooling", "water-any", "water-river", "water-well", "water-sea", "water-to-air", "water-to-river"},
@@ -33,6 +33,8 @@ KINDS = {
     MINERALS: {k for k, f in oc.load_factors(KIT)["flows"].items() if f["categories"] == ["natural resource", "in ground"] and "mj" not in f},
     ODP: set(),
     RADIATION: set(),
+    HUMAN: set(oc.TRACE),
+    ECO: set(oc.TRACE),
 }
 
 
@@ -454,3 +456,29 @@ def test_a_rule_for_no_activity_is_refused(tmp_path: Path) -> None:
     path.write_text(path.read_text(encoding="utf-8").replace("  hard-coal: [coal-hard,", "  no-such-coal: [coal-hard,"), encoding="utf-8")
     with pytest.raises(SystemExit, match="no-such-coal"):
         oc.build(tmp_path)
+
+
+def test_trace_mass_by_hand(activities, factors):
+    coal = _amounts(activities["electricity-coal", "GLO"], factors)
+    gj = 3.6 / 0.39 / 1000
+    assert coal["hg"] == pytest.approx(1.4e-6 * gj, rel=1e-5, abs=0)
+    assert coal["teq"] == pytest.approx(10e-12 * gj, rel=1e-5, abs=0)
+    assert _amounts(activities["lead", "GLO"], factors)["pb"] == pytest.approx(1.8e-3 / 1000)
+    assert _amounts(activities["msw-incineration", "GLO"], factors)["hg"] == pytest.approx(18.8e-6 / 1000)
+
+
+def test_steam_market_leaves_trace_emissions_to_boilers(activities, factors):
+    assert _amounts(activities["steam-boiler-coal", "GLO"], factors)["hg"] > 0
+    markets = [a for (oid, _), a in activities.items() if oid == "heat-from-steam"]
+    assert markets and all(set(oc.TRACE).isdisjoint(_amounts(a, factors)) for a in markets)
+
+
+def test_trace_flows_use_fedefl_air_identifiers(factors, crosswalk):
+    # FEDEFL 1.4.0 flowlist.py calls esupy.make_uuid(flowable, context, unit).
+    from uuid import NAMESPACE_OID, uuid3
+
+    assert {k for row in factors["trace_mg"].values() for k in row} == set(oc.TRACE)
+    for k in oc.TRACE:
+        entry = crosswalk["flows"][factors["flows"][k]["uuid"]]["fedefl"]
+        assert (entry["context"], entry["unit"]) == ("emission/air", "kg")
+        assert entry["uuid"] == str(uuid3(NAMESPACE_OID, entry["name"].lower() + "/emission/air/kg"))

@@ -22,6 +22,16 @@
 schema: cheme-as-code/lci-open-category-factors/v1
 
 sources:
+  emep-msw:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, 5.C.1.a Municipal waste incineration, Table 3-1 p. 8"
+    licence: cited-facts
+    terms: "European Environment Agency, individual emission factors."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+  emep-lead:
+    citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, 2.C.5 Lead production, Table 3-1 p. 12"
+    licence: cited-facts
+    terms: "European Environment Agency, individual emission factors."
+    url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
   ipcc-2006:
     citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)"
     licence: cited-facts
@@ -110,6 +120,14 @@ sources:
 # biosphere3 flows. `mj` is the net energy per unit of a resource flow: the same number as `factor` of its entry
 # in lci/flows/fedefl-crosswalk.yaml, so that the open build's MJ are the net calorific value again.
 flows:
+  teq: {uuid: 082903e4-45d8-4078-94cb-736b15279277, name: "Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin", categories: [air], unit: kilogram}
+  bap: {uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76, name: "Benzo(a)pyrene", categories: [air], unit: kilogram}
+  ni: {uuid: a5506f4b-113f-4713-95c3-c819dde6e48b, name: "Nickel II", categories: [air], unit: kilogram}
+  cr: {uuid: e142b577-e934-4085-9a07-3983d4d92afb, name: "Chromium III", categories: [air], unit: kilogram}
+  ars: {uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0, name: "Arsenic ion", categories: [air], unit: kilogram}
+  pb: {uuid: 8e123669-94d3-41d8-9480-a79211fe7c43, name: "Lead II", categories: [air], unit: kilogram}
+  cd: {uuid: 1c5a7322-9261-4d59-a692-adde6c12de92, name: "Cadmium II", categories: [air], unit: kilogram}
+  hg: {uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7, name: "Mercury II", categories: [air], unit: kilogram}
   coal-hard: {uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750, name: "Coal, hard, unspecified", categories: [natural resource, in ground], unit: kilogram, mj: 25.8, source: "IPCC 2006 Table 1.2, other bituminous coal", ref: ipcc-2006}
   coal-brown: {uuid: 024c9722-1e88-412b-8c4b-10c532be8dca, name: "Coal, brown", categories: [natural resource, in ground], unit: kilogram, mj: 11.9, source: "IPCC 2006 Table 1.2, lignite", ref: ipcc-2006}
   gas: {uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba, name: "Gas, natural", categories: [natural resource, in ground], unit: standard cubic meter, mj: 36.116, source: "the cubic metre of DESNZ 2026, as heat-natural-gas-furnace", ref: own}
@@ -457,3 +475,31 @@ field_losses:
 
 # An activity of another file that is one technology of `technologies`.
 technology_of: {electricity-wind-onshore: wind}
+
+# Trace mass in mg per GJ burnt or mg per kg product (= g/Mg).
+# Each set uses its own EMEP/EEA 2023 table cited above, pollutant row.
+# PCDD/F as TCDD equivalents. Gas Pb, Cd, Cr and Ni use reported upper bounds.
+trace_mg:
+  power-coal: {hg: 1.4, cd: 0.9, pb: 7.3, ars: 7.1, cr: 4.5, ni: 4.9, bap: 0.0007, teq: 0.000010}
+  power-gas: {hg: 0.05, ars: 0.12, pb: 0.0015, cd: 0.00025, cr: 0.00076, ni: 0.00051}
+  power-oil: {hg: 0.341, cd: 1.2, pb: 4.56, ars: 3.98, cr: 2.55, ni: 255, teq: 0.0000025}
+  power-biomass: {hg: 1.51, cd: 1.76, pb: 20.6, ars: 9.46, cr: 9.03, ni: 14.2, bap: 1.12, teq: 0.00005}
+  coke-oven: {hg: 0.012, cd: 0.007, pb: 0.38, ars: 0.013, cr: 0.17, ni: 0.12, bap: 0.16, teq: 0.003}
+  sinter: {hg: 0.049, cd: 0.004, pb: 3.5, ars: 0.018, cr: 0.016, ni: 0.09, teq: 0.008}
+  pellets: {hg: 0.2, cd: 0.1, pb: 20, ars: 0.018, cr: 2.1, ni: 11, teq: 0.0001}
+  pig-iron: {hg: 0.0001, pb: 0.0006, cr: 0.0003, teq: 0.000002}
+  steel-eaf: {hg: 0.05, cd: 0.2, pb: 2.6, ars: 0.015, cr: 0.1, ni: 0.7, teq: 0.003}
+  lead: {hg: 0.1, cd: 0.1, pb: 1.8, ars: 0.1, teq: 0.0045}
+  # 5.C.1.a reports metals in mg/Mg and BaP in micrograms/Mg.
+  msw: {hg: 0.0188, cd: 0.0046, pb: 0.058, ars: 0.0062, cr: 0.0164, ni: 0.0216, bap: 0.0000084}
+
+trace_process:
+  lead: lead
+  msw-incineration: msw
+
+# ASSUMED same trace factors per GJ as power boilers.
+trace_proxy:
+  industry-solid: power-coal
+  industry-gas: power-gas
+  industry-liquid: power-oil
+  industry-biomass: power-biomass

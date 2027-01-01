@@ -56,6 +56,7 @@ The open build (`cheme-as-code-atlas-<version>-open`) needs no background databa
 biosphere3: its elementary flows are the US EPA's FEDEFL 1.4.0 and it carries the factors of the
 IPCC AR6 GWP100 and GWP20, of TRACI 2.2 (particulate matter, acidification, ozone formation, ozone
 depletion) and of the cumulative energy demand.
+Trace air emissions (#1817) are inventory only. No human toxicity or freshwater ecotoxicity method is installed.
 
 ```python
 import bw2calc as bc

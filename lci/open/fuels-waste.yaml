@@ -70,8 +70,9 @@ activities:
         greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
         gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
         Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
-        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
-        (rules in lci/open/sources/category-factors.yaml).
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide.
+        Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not modelled, no trace
+        factor applied (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Production and delivery of natural gas to the user per cubic meter, from DESNZ 2026 (OGL v3.0):
       extraction, processing, transport and distribution up to the burner, as DESNZ counts it (the UK
@@ -128,6 +129,24 @@ activities:
       - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
         amount: 2.64368e-05
         source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+      - flow: {uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7, name: "Mercury II", categories: [air], unit: kilogram}
+        amount: 5.74714e-11
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+      - flow: {uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0, name: "Arsenic ion", categories: [air], unit: kilogram}
+        amount: 1.37931e-10
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+      - flow: {uuid: 8e123669-94d3-41d8-9480-a79211fe7c43, name: "Lead II", categories: [air], unit: kilogram}
+        amount: 1.72414e-12
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+      - flow: {uuid: 1c5a7322-9261-4d59-a692-adde6c12de92, name: "Cadmium II", categories: [air], unit: kilogram}
+        amount: 2.87357e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+      - flow: {uuid: e142b577-e934-4085-9a07-3983d4d92afb, name: "Chromium III", categories: [air], unit: kilogram}
+        amount: 8.73565e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+      - flow: {uuid: a5506f4b-113f-4713-95c3-c819dde6e48b, name: "Nickel II", categories: [air], unit: kilogram}
+        amount: 5.86208e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       # <<< scripts/open_categories.py
     data_quality:
       status: screening
@@ -142,6 +161,10 @@ activities:
           url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
         # >>> scripts/open_categories.py
         - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
+          licence: cited-facts
+          terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
+          url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
+        - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)"
           licence: cited-facts
           terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
           url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
@@ -165,8 +188,10 @@ activities:
         the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources
         through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone
         depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities.
-        Ionising radiation not modelled, the open flow list of the library holds no radionuclide (rules in
-        lci/open/sources/category-factors.yaml).
+        Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human
+        toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the
+        inputs. Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate);
+        the rest through the inputs (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Heat delivered to the process by an industrial natural-gas furnace per MJ: the gas input at the
       assumed efficiency (natural-gas-m3, with its supply chain) and the direct CO2, CH4 and N2O of its
@@ -223,8 +248,9 @@ activities:
         greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse
         gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only.
         Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open
-        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide
-        (rules in lci/open/sources/category-factors.yaml).
+        activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide.
+        Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not modelled, no trace
+        factor applied (rules in lci/open/sources/category-factors.yaml).
     source: >-
       Production burden of lubricating oil per kg, proxied by the DESNZ 2026 (OGL v3.0) well-to-tank
       of lubricants. A fuel-supply figure used as a proxy, status screening: do not use it as a
@@ -267,7 +293,8 @@ activities:
         eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources
         not modelled, no inputs, and the source gives greenhouse gases only. Ozone depletion not modelled, no
         loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not
-        modelled, the open flow list of the library holds no radionuclide (rules in
+        modelled, the open flow list of the library holds no radionuclide. Human toxicity not modelled, no
+        trace factor applied. Freshwater ecotoxicity not modelled, no trace factor applied (rules in
         lci/open/sources/category-factors.yaml).
     source: >-
       Landfill of inert waste per kg, from the DESNZ 2026 (OGL v3.0) disposal factor of construction

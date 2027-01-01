@@ -404,6 +404,7 @@ variant then exports each under its open identity.
   `("ChemE-as-Code", "TRACI 2.2", "human health particulate air", "PM2.5-eq")`. The published results table stays climate change only
   ([ADR 0066](adr/0066-publish-computed-gwp-results-of-the-open-variant.md)). Water is inventory only; the reasons are in
   [open-coverage.md](open-coverage.md), section 8.
+- **Toxicity (#1817)** has a screening air inventory only. Human toxicity and freshwater ecotoxicity methods remain OPEN pending redistribution rights (see [open coverage](open-coverage.md)).
 - **Three more of TRACI 2.2** (#1818), carried and installed in the same way: `("ChemE-as-Code", "TRACI 2.2", "acidification air", "SO2-Eq")`,
   `(..., "photochemical ozone formation air", "O3-Eq")` and `(..., "ozone depletion air", "CFC-11-Eq")`. Nutrients to water and
   minerals from the ground are inventory only: the method schema holds factors on emissions to air in kg,
