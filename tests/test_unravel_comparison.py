@@ -66,6 +66,15 @@ def test_pairs_name_open_workbooks_and_every_open_record_is_accounted_for():
         assert set(kpis) <= set(kpi_ids), pid
 
 
+def test_fossee_candidates_name_library_processes_once_each():
+    data = yaml.safe_load((ROOT / "benchmarks" / "comparisons" / "fossee-dwsim" / "candidates.yaml").read_text(encoding="utf-8"))
+    numbers = [c["fossee"] for c in data["candidates"]]
+    assert len(numbers) == len(set(numbers))
+    assert all(1 <= n <= data["listed"] for n in numbers)
+    missing = sorted({c["process"] for c in data["candidates"] if not (ROOT / "processes" / c["process"]).is_dir()})
+    assert missing == []
+
+
 def test_extract_and_compare_spell_keys_alike():
     pytest.importorskip("openpyxl")
     extract, compare = module("extract"), module("compare")
