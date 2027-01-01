@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pyyaml==6.0.3", "jsonschema"]
+# ///
 """Recompute the FOSSEE feed intensities from the cited ratios and plant exchanges."""
 
 import argparse

@@ -63,8 +63,10 @@ For each pair divide the named fresh feed by the named product stream on a mass
 basis. Use the specified component in mixed feeds for Nos. 63 and 182. Library
 expressions use the unallocated plant column in `processes/<id>/lca/inventory.csv`.
 Each external ratio is rounded to six decimal places and cited directly. No stream
-tables are needed. Run `python3 compare.py` here with PyYAML and jsonschema installed
-to regenerate the results or add `--check` to test freshness.
+tables are needed. From the repository root, set `CORE` to the value in
+`.github/workflows/validate.yml` and run
+`uv run --with "$CORE" benchmarks/comparisons/fossee-dwsim/compare.py [--check]`.
+Omit `--check` to regenerate the results or include it to test freshness.
 
 ## Result and audit trail
 
