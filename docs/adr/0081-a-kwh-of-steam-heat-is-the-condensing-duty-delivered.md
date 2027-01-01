@@ -1,4 +1,4 @@
-# 0080. A kWh of steam heat is the condensing duty delivered to the consumer
+# 0081. A kWh of steam heat is the condensing duty delivered to the consumer
 
 - **Status:** Proposed, 2027-01-01
 - **Deciders:** the owner decided the basis (#1795, option 1: the condensing duty, with the condensate

@@ -287,7 +287,7 @@ technosphere:
   steam-heat:
     proxy: steam-heat-kwh
     source: >-
-      Steam counted as the heat it delivers (kWh): the condensing duty at the consumer (ADR 0080), as hda-1,
+      Steam counted as the heat it delivers (kWh): the condensing duty at the consumer (ADR 0081), as hda-1,
       nitric-acid-1, chlor-alkali-1 and soda-ash-1 count their reboiler, heater and calciner steam; the slug
       `steam` is counted by mass (kg). An `exchanges:` override names this entry; the unit proxy below
       converts kWh to kg of steam and to the background's MJ of heat from steam, condensate return included. The background does not distinguish pressure levels.
@@ -4482,11 +4482,11 @@ proxies:
     unit: kilowatt hour
     location: GLO
     inputs:
-      - {use: heat-from-steam, amount: 4.440327, source: "1 kWh of condensing duty = 3600 kJ / 1999.621 kJ/kg (latent heat at 11 bar(a), saturated) = 1.800341 kg of steam, times 2.466396 MJ per kg that the boiler adds: h of saturated vapour 2780.648 kJ/kg minus the feed water's 314.252 kJ/kg, which is 80 % condensate returned at 90 degC (377.063 kJ/kg) and 20 % make-up at 15 degC (63.077 kJ/kg) (IAPWS-95 via CoolProp 8.2.0). ASSUMED return share and temperature (ADR 0080): U.S. DOE Steam Tip Sheet 8 (DOE/GO-102012-3410) gives 130 to 225 degF for most returned condensate and, for one paper mill, make-up of 14 to 20 % of the steam after it returned more. Bounds: 3.6 MJ with all condensate returned at saturation (184 degC), 4.892555 MJ with all of it drained"}
+      - {use: heat-from-steam, amount: 4.440327, source: "1 kWh of condensing duty = 3600 kJ / 1999.621 kJ/kg (latent heat at 11 bar(a), saturated) = 1.800341 kg of steam, times 2.466396 MJ per kg that the boiler adds: h of saturated vapour 2780.648 kJ/kg minus the feed water's 314.252 kJ/kg, which is 80 % condensate returned at 90 degC (377.063 kJ/kg) and 20 % make-up at 15 degC (63.077 kJ/kg) (IAPWS-95 via CoolProp 8.2.0). ASSUMED return share and temperature (ADR 0081): U.S. DOE Steam Tip Sheet 8 (DOE/GO-102012-3410) gives 130 to 225 degF for most returned condensate and, for one paper mill, make-up of 14 to 20 % of the steam after it returned more. Bounds: 3.6 MJ with all condensate returned at saturation (184 degC), 4.892555 MJ with all of it drained"}
     source: >-
       Converts steam counted as the condensing duty delivered to the consumer (kWh) to the heat the boiler
       adds to that steam (MJ of the background's heat from steam, on the basis of the steam-mp proxy), with
-      the condensate return stated in the input (ADR 0080, #1795).
+      the condensate return stated in the input (ADR 0081, #1795).
   heat-natural-gas-kwh:
     name: "heat from natural gas, industrial furnace, per kWh (Atlas unit proxy)"
     reference_product: "heat from natural gas, by energy"

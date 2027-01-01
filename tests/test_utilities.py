@@ -571,7 +571,7 @@ def test_an_explicit_link_outside_the_range_is_an_error(tmp_path: Path) -> None:
 
 
 def test_a_kwh_of_steam_heat_is_condensing_duty_with_the_stated_condensate_return() -> None:
-    """ADR 0080 (#1795): kg of steam per kWh from the latent heat at 11 bar(a), and the boiler's heat
+    """ADR 0081 (#1795): kg of steam per kWh from the latent heat at 11 bar(a), and the boiler's heat
     per kg from the feed water that the ASSUMED condensate return leaves. IAPWS-95 enthalpies, kJ/kg."""
     vapour, liquid, returned, makeup = 2780.648, 781.028, 377.063, 63.077  # 11 bar(a) sat., 90 degC, 15 degC
     share = 0.80
