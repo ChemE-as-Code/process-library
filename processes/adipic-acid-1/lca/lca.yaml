@@ -16,7 +16,7 @@ kind: lca
 goal: >-
   Preliminary gate-to-gate life cycle inventory of adipic acid made by nitric acid oxidation of
   cyclohexanone over copper and vanadium, with NOx recovery, catalytic N2O decomposition of the
-  tail gas at the IPCC default destruction and availability, crystallisation, recrystallisation
+  tail gas with availability by case, crystallisation, recrystallisation
   and drying, at the concept stage: which raw materials, utilities, wastes and emissions the plant
   exchanges per kg of adipic acid, as the foreground for a cradle-to-gate study with the library's
   cyclohexanone (cyclohexanone-1) and nitric acid (nitric-acid-1), and as the adipic acid of
@@ -28,7 +28,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Oxidation of cyclohexanone with nitric acid over Cu/V at 313-343 K and 0.3-0.4 MPa(a) in a circulating mother liquor (40 mol HNO3 per mol ketone, 60 wt% acid on acid and water), 94 % to adipic acid; NOx bleached with air and absorbed to nitric acid; the tail gas (39 mol% N2O) through catalytic N2O decomposition (92.5 % destruction, 89 % availability); water removed by vacuum distillation; crystallisation by cooling, mother liquor recycled with a purge from which the nitric acid is recovered; recrystallisation from water and drying; 100 kt/a in 8000 h"
+technology: "Oxidation of cyclohexanone with nitric acid over Cu/V at 313-343 K and 0.3-0.4 MPa(a) in a circulating mother liquor (40 mol HNO3 per mol ketone, 60 wt% acid on acid and water), 94 % to adipic acid; NOx bleached with air and absorbed to nitric acid; the tail gas (39 mol% N2O) through catalytic N2O decomposition (92.5 % destruction, 97 % availability ASSUMED for redundant trains in design, 89 % in ipcc-tier-1); water removed by vacuum distillation; crystallisation by cooling, mother liquor recycled with a purge from which the nitric acid is recovered; recrystallisation from water and drying; 100 kt/a in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
@@ -68,7 +68,7 @@ flows:
   # --- emissions: the treated tail gas and the dryer vent, counted by their components
   - {key: product:STACK, emission: true, source: "treated tail gas to the stack, stream S17 (D-008)"}
   - {key: product:DRV, emission: true, source: "dryer vent, stream S35 (D-010)"}
-  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O after catalytic decomposition: 92.5 % destroyed in the 89 % of the year the unit runs (IPCC 2006 defaults, D-008)"}
+  - {key: emission:N2O, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "N2O after catalytic decomposition: 92.5 % destruction while online (IPCC 2006), 97 % availability ASSUMED in design or 89 % IPCC Tier 1 default in ipcc-tier-1 (D-008)"}
   - {key: "emission:NO", elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "NOx the absorber does not recover (5 % of the NO, ASSUMED, D-007), counted as NO; no DeNOx modelled"}
   - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "fossil CO2 of the over-oxidation to glutaric and succinic acid (D-004)"}
   - {key: emission:HNO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "nitric acid evaporated in the dryer with the cake's water (D-010); none in the tail gas (D-007)"}
@@ -107,7 +107,7 @@ dataset:
   version: 0.2.0
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
-  geography: {description: "Generic site beside the cyclohexanone and nitric acid plants, not chosen (GLO); one design case"}
+  geography: {description: "Generic site beside the cyclohexanone and nitric acid plants, not chosen (GLO)"}
   system_model: cutoff
   technology_level: current
   review: {type: none}
