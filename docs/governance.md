@@ -61,7 +61,7 @@ The build report covers exchange changes. For the open variant, run
 `release_metadata.py --compare previous/lci current/lci` with the release options in
 [the LCI guide](lci.md). The resulting `GWP100.csv` compares GWP100 per functional unit
 across builds and reports percentage changes for comparable products with a nonzero
-baseline. See [ADR 0075](adr/0075-annual-open-data-releases.md) for the review process.
+baseline. See [ADR 0076](adr/0076-annual-open-data-releases.md) for the review process.
 
 **Open item** — `release.yml` does not yet run the open build with `--previous` or
 the metadata comparison with `--compare`. Run both manually for the release review.
