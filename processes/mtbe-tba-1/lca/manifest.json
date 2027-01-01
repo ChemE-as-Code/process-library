@@ -1,0 +1,177 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg MTBEP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:20a77213db97dc871cd34ae64874435314a9ca1aac6c733b5cff16782ff8b8de",
+    "process/materials.yaml": "sha256:1033421b33a653517e9881140fd127e48653692b319733821d0267771b79dfe2",
+    "process/flowsheet.yaml": "sha256:d54b626454f889d00b8eb647e71d3e36530a2b89e9cbd818aa00cd730694b06c",
+    "lca/lca.yaml": "sha256:dad1869f929fbe7d88173d492e7b5b8f31cba74d95f77d8f83a99c786d8ae55d",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:76713d271294b453cc63e7f5beff36ddc405a899e3a593e43352e62a57630df0",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.18"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:IBF": "gap",
+      "feed:MEOF": "gap",
+      "feed:LPS": "gap",
+      "feed:POWER": "gap",
+      "product:MTBEP": "none",
+      "product:PUR": "gap",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.5,
+    "C": 4.0,
+    "dqr_pef": 2.625,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "mtbe-from-the-isobutene-of-tert-butanol-dehydration-and-methanol-150-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 18777.12,
+      "out": 18777.078,
+      "residual": 0.042,
+      "relative": 2e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 12799.23727,
+        "out": 12799.27746,
+        "residual": -0.040193932,
+        "relative": -3e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 2576.85843,
+        "out": 2576.855224,
+        "residual": 0.003206626,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 3401.024305,
+        "out": 3400.945317,
+        "residual": 0.078987305,
+        "relative": 2.3e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 12799.23727,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 12781.99112,
+        "outputs": 17.28633825
+      },
+      "declared_outputs": {},
+      "in": 12799.23727,
+      "out": 12799.27746,
+      "residual": -0.040193932,
+      "relative": -3e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 2424.1,
+        "electricity": 16.9,
+        "heat rejected": 4794.568
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:resin-replacement": {
+        "direction": "input",
+        "amount": 0.625,
+        "unit": "kg"
+      },
+      "emission-excluded:column-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -158,16 +158,24 @@ column and the coolers come from DWSIM (D-008).
 
 | stream | duty, kW | what |
 |---|---|---|
-| Q1 | 4829.8 | C-102's reboiler (DWSIM), covered by R-101's heat through its cooling register (SRC-2), so no steam |
-| Q18, Q17 | 2814.9, 30.8 | the rest of R-101's heat (7675.5 kW: hydroformylation 7644.7, heavies 30.8) to the trim cooler on cooling water |
+| Q1 | 4802.0 | C-102's reboiler (DWSIM), covered by R-101's heat through its cooling register (SRC-2), so no steam |
+| Q18, Q17 | 2842.7, 30.8 | the rest of R-101's heat (7675.5 kW: hydroformylation 7644.7, heavies 30.8) to the trim cooler on cooling water |
 | Q5 | 6564.8 | C-102's condenser (DWSIM) |
 | Q4 | 12.4 | C-102's vent and decanted water cooled to 313 K in its overhead |
-| Q6, Q7 | 35.0, 511.0 | the isobutanal and n-butanal coolers (DWSIM) |
+| Q6, Q7 | 11.9, 506.4 | the isobutanal and n-butanal coolers (DWSIM) |
 | P1 | 17.8 | K-101 (isentropic 0.75, drive 0.95, ASSUMED) |
 | P6 | 2.4 | the crude pump P-101, 4950 to 5100 kPa(a) (efficiency 0.60, ASSUMED) |
 | P3 | 55.9 | the propylene feed pump from 1800 kPa(a) at the battery limit (ASSUMED) to 5200 kPa(a), 30.9 kW, and 25 kW for the reflux, product and effluent pumps (ASSUMED allowance) |
 
 Per kg of n-butanal product: no steam, 0.656 kWh to cooling water, 0.0050 kWh of electricity.
+
+Update 2027-01-01 (core v1.18.0 pin): the DWSIM run was recorded again with unchanged inputs. Q1
+4829.8 became 4802.0 kW, Q6 35.0 became 11.9 kW and Q7 511.0 became 506.4 kW, and
+scripts/balance.py's Q18 (R-101's heat less Q1) 2814.9 became 2842.7 kW; cooling water stays
+0.656 kWh/kg. The core pin before (c84e4d2) gives the same values: the record of
+2026-12-12 predates DWSIM worker changes that left its fingerprint unchanged. Q6 is now 2 % below
+Aspen's 12.2 kW (the -65 % of D-010's cross-check is gone) and Q7 1.4 % above Aspen's 499.3 kW.
+
 R-101's heat at 393 K exceeds C-102's reboiler need at 366 K: the surplus goes to cooling water
 (raising low-pressure steam from it is an option of the next stage, as in 2-ethylhexanol-1).
 The water's boil-up and condensation in C-102 (about 0.1 MW, L-5) is not in DWSIM's column: it

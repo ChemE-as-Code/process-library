@@ -4,12 +4,15 @@
 [Rotterdam tracker #1887](https://github.com/ChemE-as-Code/process-library/issues/1887) ·
 [PO/TBA route #1520](https://github.com/ChemE-as-Code/process-library/issues/1520) · priority P1
 
-**Proposed brief, unreviewed, awaiting human acceptance.** #1909 asks for isobutene *and* MTBE
+**Accepted 2027-01-01, with the entry `mtbe-tba-1` at the proposed process ID and 150 kt/a**
+(PR #3068), by the overnight agent session to which the owner delegated such decisions that
+night, after an independent review of the entry; the owner may revert it. The entry stays
+`concept`, `unreviewed`. #1909 asks for isobutene *and* MTBE
 from tert-butanol. The isobutene half is the entry
 [isobutene-tba-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/isobutene-tba-1);
 this brief covers the MTBE half, which that entry leaves open. It proposes two steps: isobutene
-from `isobutene-tba-1`, then etherification with methanol in a plant of its own. No process ID,
-capacity or plant design is approved.
+from `isobutene-tba-1`, then etherification with methanol in a plant of its own, now the unreviewed
+concept entry `mtbe-tba-1`. No capacity or plant design is approved.
 
 Letters in brackets refer to the source register at the end.
 
@@ -69,7 +72,7 @@ close: 661.4 kt/a in and out.
 | tert-Butanol to the two products | 94.5 mol% | Calculated |
 | Methanol to MTBE | 94.8 mol% | Calculated, with the 0.7 kt/a in the tert-butanol |
 | MTBE lost in the stack gas | 7.5 kt/a | Calculated from [A] |
-| Steam, gross and net of the low-pressure export | 3.95 and 3.13 GJ per t of isobutene equivalent | Calculated |
+| Steam in, and net of the low-pressure export | 3.06 and 2.16 GJ per t of isobutene equivalent (1070.6 TJ/a of LP, MP and HP steam in, 312.5 TJ/a of LLP steam out) | Calculated from the UNRAVEL workbook of the node (Zenodo 10.5281/zenodo.14825922); corrected 2027-01-01 from 3.95 and 3.13, which the workbook does not reproduce |
 | Electricity | 42.2 TJ/a, 11.7 GWh/a | [A] |
 
 The site report [B] lists the same capacities, 400 kt/a of MTBE and ETBE together and 100 kt/a of
@@ -123,7 +126,7 @@ and 370 kg/t. The wash-water loop, product impurities and vents are left out.
 | Dehydration | 4.7 | 7.32 GJ/t isobutene of `isobutene-tba-1` × 0.646; no heat integration |
 | Etherification | 2.9–5.7 | [B], converted from the 1–2 t of steam per tonne in [C, p. 190] |
 | Sum | 7.6–10.4 | Calculated |
-| Node M6, net, all of it charged to the MTBE | 2.75 | Calculated from [A] |
+| Node M6, net, all of it charged to the MTBE | 1.90 | Calculated from the node's UNRAVEL workbook (758 TJ/a net over 400.0 kt/a); corrected 2027-01-01 from 2.75 |
 
 - The sum is an upper estimate. The BREF range is for units on C4 streams with inert C4 to
   distil, which this feed does not have. `isobutene-tba-1` has no heat integration, and node M6
@@ -167,10 +170,18 @@ blending, wastewater treatment, steam and power supply.
 
 ## Gaps and next deliverable
 
-After review, and after the PO/TBA route, the next bounded deliverable is a **Tier 2 concept entry
-for the etherification of `isobutene-tba-1`'s isobutene**, compared with node M6's yields.
+The next bounded deliverable was a **Tier 2 concept entry for the etherification of
+`isobutene-tba-1`'s isobutene**, compared with node M6's yields. Since 2027-01-01 the library has
+it, unreviewed:
+[mtbe-tba-1](https://github.com/ChemE-as-Code/process-library/tree/main/processes/mtbe-tba-1).
+It was made for the tracker #1887 before this brief was accepted. It differs from the brief in
+two points:
 
-Still open:
+- a recycle replaces the 99 % conversion, which is above the equilibrium it calculates for one pass;
+- a column at 7 bar returns the methanol to the reactor, with no wash.
+
+Still open (the entry has calculated answers, not sourced ones, for the column splits, the duties
+and the azeotrope):
 
 - how the Botlek ethers are supplied with isobutene, and which dehydration the site runs;
 - column splits and duties for a feed without inert C4;
