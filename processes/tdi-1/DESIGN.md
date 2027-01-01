@@ -173,9 +173,10 @@ link Covestro’s gas-phase technology account to Dormagen and Shanghai. Those p
 demonstrate a different reaction phase and cannot validate the solvent loading or
 duties of D-001.
 
-BASF’s Ludwigshafen commissioning announcement places DNT, TDA and TDI production
-together. This supports the one-site boundary at the intermediate level. The BASF
-Verbund factbook reports shutdown by the end of 2023. OPEN: the announcement does
+The 2015 chemeurope.com article describes DNT, TDA and TDI units at BASF’s
+Ludwigshafen complex, supporting the one-site boundary for these intermediates.
+BASF Report 2023 confirms that the TDI and precursor plants had shut down
+by the end of 2023. OPEN: the article does
 not specify the individual nitration and hydrogenation methods or phosgenation
 phase. None of these three records establishes the complete liquid-phase route
 at a named site.

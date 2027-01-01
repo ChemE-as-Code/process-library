@@ -11,7 +11,7 @@ YAML, decisions and progress as Markdown. Edited by people and by coding agents 
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
 BASF’s former Ludwigshafen complex documents the one-site DNT to TDA to TDI chain.
-Its phosgenation phase remains OPEN. Both Covestro [plants](../../deployments/toluene-diisocyanate.yaml)
+Its phosgenation phase remains OPEN. Both recorded Covestro [plants](../../deployments/toluene-diisocyanate.yaml)
 use gas-phase phosgenation. The liquid-phase design follows the BREF (DESIGN.md D-015).
 
 A continuous plant for toluene diisocyanate (TDI, the 80:20 mixture of the 2,4- and 2,6-isomers)
