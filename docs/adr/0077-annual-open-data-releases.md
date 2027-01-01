@@ -1,4 +1,4 @@
-# 0076. Review the open data annually and compare release results
+# 0077. Review the open data annually and compare release results
 
 - **Status:** Proposed, 2027-01-01
 - **Deciders:** Maintainer, proposed for #1828

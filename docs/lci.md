@@ -9,7 +9,7 @@
 ## Annual open data review
 
 Once a year, after publication of the annual statistics, prepare a screening
-release. Follow [governance](governance.md) and [ADR 0076](adr/0076-annual-open-data-releases.md).
+release. Follow [governance](governance.md) and [ADR 0077](adr/0077-annual-open-data-releases.md).
 Use MAJOR.MINOR.PATCH and take the largest change across datasets. Raise MAJOR
 for changes to functional unit, boundary, system model or allocation method,
 removed or renamed codes, or methodology changes designed to alter existing
