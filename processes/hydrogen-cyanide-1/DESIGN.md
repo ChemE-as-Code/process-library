@@ -335,4 +335,14 @@ Containment, HCN gas detection, the flare and the HAZOP are basic-engineering wo
 6. Boiler NOx and CO factors, fugitive and storage emissions (D-009, D-012).
 7. A production mix with acrylonitrile-1's by-product HCN once an allocation that gives it a
    burden is sourced (D-001).
-8. Next stage: P&IDs, HAZOP (HCN toxicity and polymerisation, flammable converter feed), storage.
+8. **C-202's reflux ratio of 1 is unverified** (D-011: an ASSUMED value of `scripts/hcn_balance.py`,
+   never checked against a minimum). The library's minimum-reflux screen (#1885) flags it at a
+   ratio of 0.19 to its ideal-solution minimum, as it does the same column in sodium-cyanide-1.
+   That estimate is weak here in both directions: the feed is the absorber's cold lean-water
+   liquor, and the screen treats a subcooled feed as saturated, which **overstates** the minimum;
+   but HCN/water is an electrolyte-adjacent aqueous system that no qualified package of core
+   covers (D-011), so Raoult is a poor basis for it either way. **No independent check has been
+   made, and none is planned:** an agent asked to check it declined the work, and the refusal was
+   accepted rather than passed to another (#3138, closed not planned). Until a person decides
+   otherwise, treat the reboiler and condenser duties of C-202 as resting on an unverified reflux.
+9. Next stage: P&IDs, HAZOP (HCN toxicity and polymerisation, flammable converter feed), storage.
