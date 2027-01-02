@@ -110,6 +110,7 @@ TOOLING_SCRIPTS = (
     "open_categories",
     "open_coverage_report",
     "open_crops",
+    "open_egrid",
     "open_electricity",
     "open_gas",
     "open_input_output",
