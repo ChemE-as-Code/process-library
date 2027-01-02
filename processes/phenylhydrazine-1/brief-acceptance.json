@@ -1,0 +1,66 @@
+{
+  "brief": {
+    "process": "phenylhydrazine-1",
+    "issue": 1582,
+    "author": "claude"
+  },
+  "sha256": "1b2d9791a529db51c146ca89df69c2ad5afd15adc68185ac4353abd957841ef1",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 3 kt/a phenylhydrazine hydrochloride (100 % basis) over 8000 h/a, 375 kg/h. ASSUMED, set against the 3000 to 4000 t/a German production of 1990 to 1992 in S11."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 lists liquid aniline, 40 wt% sodium nitrite, 30 wt% hydrochloric acid, 39 wt% sodium bisulfite with 33 wt% caustic, and solid sodium chloride, each with its molar ratio to aniline."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 (Product) and D-001 specify dried hydrochloride crystals of at least 98 wt%. The purity is ASSUMED."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 to D-005 select continuous diazotisation, batch sodium bisulfite/sulfite reduction, acid hydrolysis and salting out. Free-base and hydrogenation routes stay variants."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4 (Boundary) runs from nitrite dissolution to packing, vent scrubbing and mother liquor neutralisation. Feed making, brine work-up, product recovery from the liquor and wastewater treatment are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 marks capacity, operation, geography, purity and pH control as ASSUMED. Section 5 states the sulfur cases L, R and F and what each assumes."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares three routes by steps, sulfite per mol aniline, yield and salt per tonne of product. Routes A and C share the tonne of hydrochloride as basis; route B is per tonne of free base."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a BFD with a balanced component balance of route A on S1 Example 1, including mother liquor and sulfur dioxide, without energy figures."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Recomputed from the quoted S1 charges: 86.7 % yield, the annual feed demands, and sulfate, sulfur dioxide, caustic and brine of cases L, R and F. All agree with sections 1, 5, 6 and 7 and with process.yaml. Supplier rates match the library entries. The 87 % yield comes from a batch diazotisation at 3 to 5 \u00b0C, while D-003 selects a continuous one (85 % in S1 Example 5); the brief states this and calls the temperature provisional."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1582, DESIGN.md added in b2df4d4c1. Confirmed in the fetched texts: S11 (production and use figures, aquatic toxicity, plant monitoring limit), S12, S15 (onsets, 24 h limit, enthalpy ranges, cited aniline-salt value), S17, S18 exposure limits and S19 listing. S16 supports the vessel, the temperature band and the 80 % and 17 % accumulation, but not how section 8 describes the runaway. Not seen: patents S1 to S10 and S20 (host refused automated access) and S13 and S14 (publisher refused). These carry the recipe, the design yield, the route comparison and the plant effluent check. Ullmann's is declared unread and supplies no value."
+    },
+    "open": [
+      "Read S1 (DE 1 237 130 B) and confirm Example 1's charges and 87 % yield and Example 5's continuous diazotisation. The whole design basis rests on them and the text could not be fetched.",
+      "Confirm patents S2 to S10 and S20 and papers S13 and S14, which were unreachable. They supply the route comparison, pH window, dissolved product and plant effluent.",
+      "Section 8 gives 43 \u00b0C, 56 \u00b0C, 301 \u00b0C and 16.6 bar as the course of the plant batch in S16. The paper reports these from adiabatic calorimeter tests; the last logged plant temperature was 60 \u00b0C.",
+      "Section 8 attributes the S16 runaway to accumulated nitrosating agent alone. The paper concludes that accumulation could not explain it and that about 34 kW of extra heat input was needed.",
+      "Section 8 gives an oral LD50 of 80 to 250 mg/kg in four species. S18 lists that range for five species; S11 gives 80 to 188 mg/kg for four. Correct the count or the range.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Thermal screening of the plant's own diazonium liquor, relief or dump basis, materials, energy use and vent treatment.",
+      "Solubility of the product in the mother liquor, which narrows the sulfur and caustic range, and an outlet for the mixed brine.",
+      "3 - Develop BFD. Show the diazotisation tube, reduction, hydrolysis, salting out, drying, sulfur dioxide absorber and liquor neutralisation, with one stated assumption for dissolved product so sulfur closes. Blocked by confirmation of the S1 recipe."
+    ]
+  }
+}

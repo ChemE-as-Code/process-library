@@ -1,0 +1,63 @@
+{
+  "brief": {
+    "process": "acid-gas-removal-1",
+    "issue": 1482,
+    "author": "claude"
+  },
+  "sha256": "38fc3ef1e1cb8656d8cb5b525d2be7972d337cdaa4f7507ce92ad364aaadaf18",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-003 fixes the throughput at 56 081 kg/h (3381.5 kmol/h) of raw gas, stream S17 of syngas-residue-pox-1. process.yaml adds 8000 h/a."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-003 tabulates the raw synthesis gas at 313.15 K and 6000 kPa with its full composition. Trace HCN, NH3 and carbonyls are declared open."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-004 sets clean gas at 5850 kPa and 313 K with at most 0.1 ppmv sulfur and 0.1 mol% CO2. D-005 sets a 40 mol% H2S fraction and a 98.5 mol% CO2 stream. All targets are ASSUMED."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 selects a selective cold methanol wash (Rectisol type)."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-006 includes the wash, flashes, regeneration, methanol/water column, refrigeration and solvent storage. Gas production, COS hydrolysis, shift, Claus unit, CO2 compression, gas ratio trim and utilities supply are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-003 to D-005 label the targets and states ASSUMED. D-007 lists the balance assumptions, including no loss of H2 or CO."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-002 compares solvents for the same gas by partial pressure, reachable total sulfur and suitability of the acid gas for a Claus unit. D-007 compares joint removal (11 mol% H2S) with selective removal (40 mol%) on the same feed."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "D-009 names a balanced block flow diagram for the unshifted gas, preceded by a check of the property model against measured solubilities."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "S17, S14 and S22 match the committed flowsheet. Recomputed: clean gas, H2S-rich and CO2 flows, 99.998 % sulfur removal, 11 mol% H2S without selectivity, the ratio fall from 8.0 to 1.5, partial pressures, 11 t/d of sulfur, hydrogen trim and methanol losses. All agree with D-002 to D-007 and process.yaml. Consumer pressure and inert level match n-butyraldehyde-1."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1482, DESIGN.md added in 9d7ce4b15. Confirmed in the fetched texts: S1 on the cited pages (solvent principle, 54 psi yardstick, sulfur reach, Claus feed limits, cost ranking), S2 and S3 worked examples, S4 background and example, S5 prewash and S7 propylene limit. S8 vapour pressures reproduced with the stated package version. S9 matches. The 0.1 ppmv limit is stated in S1 for methanol and Fischer-Tropsch catalysts only; the brief says so and assumes it for oxo gas. Not seen: S6 (server returned an error). It carries the 20 mol% Claus minimum for air firing, the 223 K solvent, the refrigeration levels, the energy figure and the property model. P1 and P2 are declared unread and supply nothing."
+    },
+    "open": [
+      "The clean gas sulfur limit of 0.1 ppmv is ASSUMED, not cited, for the rhodium oxo consumer; S1 gives it for methanol and Fischer-Tropsch catalysts. Cite a limit for this use, or have a person accept the assumption (listed in the brief's own open decisions).",
+      "S6 (doi 10.3303/CET1335035) could not be opened. Confirm the 20 mol% H2S minimum, the 223 K lean solvent, the 213 and 238 K refrigeration levels, the 925 kJ/kg figure and the scope of its property fit.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Source the sulfur and CO2 limits of the rhodium oxo catalyst; the clean gas targets are assumed, not cited for this use.",
+      "Solvent circulation, refrigeration, steam, power, trace components, methanol losses and the vent permit limit (O-1 to O-8).",
+      "3 - Develop BFD. Show the selective absorber, flash gas recycle, CO2 release, H2S enrichment, hot regeneration and methanol/water column closing on stream S17. Circulation and H2 and CO losses need a checked solubility model; people still have to accept the feed and targets."
+    ]
+  }
+}
