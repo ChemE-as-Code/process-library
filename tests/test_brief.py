@@ -82,14 +82,34 @@ def test_open(case, gap):
     assert message == brief.NO and gap in detail
 
 
+def filled_template():
+    template = (ROOT / "templates/process/DESIGN.md").read_text()
+    assert brief.inspect_design(template)[1] == list(brief.ITEMS)
+    template = template.replace("null", "42").replace(": unchecked", ": present")
+    return re.sub(r"<!-- .*? -->", "Synthetic statement", template)
+
+
+def test_stale_template_reports_current_gaps(case, monkeypatch, capsys):
+    folder, manifest, data = case
+    path = folder / "DESIGN.md"
+    path.write_text(filled_template())
+    brief.evaluate(folder, manifest, data)
+    assert brief.label(folder, manifest) != brief.NO
+    edited = path.read_text().replace("## Route", "## Other").replace("feeds: present", "feeds: unchecked")
+    path.write_text(edited)
+    assert brief.label(folder, manifest) == brief.NO
+    monkeypatch.setattr(sys, "argv", ["brief.py", "check", str(folder)])
+    assert brief.main() == 1
+    output = capsys.readouterr().out
+    assert "brief changed or record invalid" in output
+    assert "missing sections route" in output
+    assert "feeds unchecked" in output
+
+
 def test_template(case):
     folder, manifest, data = case
     path = folder / "DESIGN.md"
-    template = (ROOT / "templates/process/DESIGN.md").read_text()
-    path.write_text(template)
-    assert brief.inspect_design(template)[1] == list(brief.ITEMS)
-    template = template.replace("null", "42").replace(": unchecked", ": present")
-    template = re.sub(r"<!-- .*? -->", "Synthetic statement", template)
+    template = filled_template()
     path.write_text(template.replace("## Route", "## Other"))
     assert "missing sections route" in brief.evaluate(folder, manifest, data)[1]
     path.write_text(template)

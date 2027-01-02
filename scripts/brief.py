@@ -69,13 +69,17 @@ def evaluate(folder, manifest, findings=None):
     require(isinstance(manifest, dict) and manifest.get("id"), "invalid manifest")
     config = manifest.get("brief")
     record = folder / RECORD
-    if findings is None and not record.exists():
-        details = [kind, "no record"]
+
+    def unverified(reason):
+        details = [kind, reason]
         if meta:
             details.extend(f"{k} {v}" for k, v in meta["items"].items() if v != "present")
         if missing:
             details.append("missing sections " + ", ".join(missing))
         return NO, ", ".join(details)
+
+    if findings is None and not record.exists():
+        return unverified("no record")
     require(isinstance(config, dict), "declare brief in process.yaml")
     author, issue = config.get("author"), config.get("issue")
     require(
@@ -87,10 +91,8 @@ def evaluate(folder, manifest, findings=None):
     identity = {"process": manifest["id"], "issue": issue, "author": author}
     if findings is None:
         data = json.loads(record.read_text())
-        require(
-            isinstance(data, dict) and data.get("sha256") == hashlib.sha256(raw).hexdigest(),
-            "brief changed or record invalid",
-        )
+        if not isinstance(data, dict) or data.get("sha256") != hashlib.sha256(raw).hexdigest():
+            return unverified("brief changed or record invalid")
         require(data.get("brief") == identity, "brief identity changed")
         data = data.get("findings")
     else:

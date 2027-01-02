@@ -1,4 +1,4 @@
-# 0081. Record design brief acceptance as a planning gate
+# 0082. Record design brief acceptance as a planning gate
 
 - **Status:** Accepted, 2027-01-01
 - **Deciders:** Artur Schweidtmann (#3106)
