@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1144
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,76 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1144-polylactic-acid.md
+    issue: 1144
+    author: claude
+  sha256: e06c301859a676a41ab84a79849ebaa68deb12221636e18139b3e96589c0046c
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of pellets. Routes and industrial evidence sets the model at 75
+          kt/a over 8,000 h/a, 9.4 t/h, the size of Rayong.
+      feeds:
+        state: present
+        evidence: Plant balance takes 1,286.7 kg of lactic acid (as 100%) in a solution of 88.1 wt%, with
+          tin octoate for cracking and polymerisation and 1.0 kg of deactivator.
+      product_grade_state:
+        state: present
+        evidence: Product table sets amorphous film grade pellets with 96% L-units, melt flow index 8,
+          at most 0.3 wt% lactide and at most 400 ppm water.
+      route:
+        state: present
+        evidence: Route condenses lactic acid to oligomer, cracks it to lactide, distils, polymerises
+          in the melt at 95% conversion, strips and recycles lactide. Direct and solvent polycondensation
+          are rejected.
+      boundary:
+        state: present
+        evidence: Ten steps are inside, from acid concentration to finishing and the vacuum system. Fermentation,
+          catalyst production, steam raising, wastewater treatment and compounding are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include the 3% acid loss and its split, 10% of stripped lactide to residue,
+          Mn of 100,000 and combining data from three rigs.
+      comparison:
+        state: present
+        evidence: Feeds and library links sets 1.287 kg of lactic acid per kg beside 1.325 kg in the library's
+          screening activity. Capacity is compared with five named plants.
+      target:
+        state: present
+        evidence: 'Priority says the conversions are good enough for a concept model, with open points
+          1 to 3 to close before results are published. Thin: no diagram or stream table is named.'
+    consistency:
+      confirmed: true
+      evidence: Ran the calculation in the brief. It returns 1,462.3 kg in and out, 2,066 kg of oligomer,
+        1,653 kg of crude lactide, 50 kg stripped, 0.12 GJ/t of polymerisation heat and all four sensitivity
+        cases. All agree. Plant capacities match the deployment file, and the acid composition matches
+        lactic-acid-1. The 11.8% meso-lactide of one pilot run against the 8% this grade holds is stated
+        as an open point.
+    sources:
+      confirmed: false
+      evidence: '[1] supports lactide from purified acid, its polymerisation, removal and recycle at Rayong,
+        without oligomer or condition details. [5] supports the grade values, [8] the route ranking, [10]
+        the two-phase 160 kt/a plant and licence scope, [11] the grade list and dust warning, [13] 17.8
+        ± 1.4 kJ/mol, [14] about 30 MJ/kg and [15] the small polymerisation step. The library links hold.
+        Not read: [2], [3], [4], [6], [7], [9] and [12], all patents (rate limit). They carry every conversion,
+        temperature, pressure and column split in the balance.'
+    open:
+    - 'Seven patents were not reachable (rate limit): [2] the process chain, 95% conversion and 40 ppm
+      tin; [3] 80% cracking, catalyst dose and the loss range; [4] the column split and 11.8% meso-lactide;
+      [6] stripping conditions, deactivator and molar mass; [7] 4 to 8% meso-lactide, acid metals and
+      the ester route; [9] equilibrium lactide; [12] lactide recycle and melting point. Needed: a reading
+      of the cited examples, with [2] to [4] first because the balance uses them.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Site steam, heat-transfer oil and electricity, and the heat of cracking and evaporating lactide.
+    - Overall yield and the meso-lactide share at a running plant, which decides whether a meso-lactide
+      outlet is needed.
+    - Limits for polymer-grade lactic acid, the deactivator substance and the residue treatment inputs.
 ---
 # Polylactic acid (PLA) by ring-opening polymerisation of lactide
 

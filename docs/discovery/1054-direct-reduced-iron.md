@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1054
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,88 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1054-direct-reduced-iron.md
+    issue: 1054
+    author: codex
+  sha256: 271b58f23abed396fcfa2a663eb8c52a440e6ed91f8acb5b65d976b964f25d74
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and boundary sets the basis at 1 t of dry cold direct reduced iron at discharge.
+          The 0.4 million tons/year Qatar module is evidence of scale only.
+      feeds:
+        state: present
+        evidence: Product and boundary and Iron balance give 1,380 kg of dry oxide pellets at 67.51 wt%
+          Fe, 10.5 GJ of natural gas and 110 kWh of electricity per tonne, with make-up water and combustion
+          air.
+      product_grade_state:
+        state: present
+        evidence: Product and boundary gives dry cold DRI for arc furnace charging with 92 wt% total Fe,
+          94% metallisation and 2 wt% carbon, all ASSUMED.
+      route:
+        state: present
+        evidence: Route selection chooses the natural gas shaft furnace with external reforming and cold
+          discharge over the coal kiln, fluidised bed and hydrogen shaft.
+      boundary:
+        state: present
+        evidence: The limits table holds reduction, cooling, gas heating, reforming, compression and top-gas
+          scrubbing inside. Mining, pelletising, upstream gas supply, briquetting, transport and melting
+          are outside, with no CO2 capture.
+      assumptions:
+        state: present
+        evidence: Iron balance, Dry solids check and Energy and carbon mark the assays, 11.6 kg/t Fe loss
+          as closing term, oxide forms, carbon-free pellets and methane at 50 MJ/kg as ASSUMED or state
+          them as premises.
+      comparison:
+        state: present
+        evidence: Energy and carbon per tonne compares the library case of 10.5 GJ/t and 110 kWh/t with
+          the IEA Clean Coal Centre report at 109 to 135 kWh/t without oxygen and with NEDO at 9.8 to
+          10.5 GJ/t and 95 to 125 kWh/t.
+      target:
+        state: present
+        evidence: 'Before building the process asks to close full solids, gas, water and heat balances
+          for one cold-discharge plant. Thin: the other entries are data gaps.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 920 kg product Fe with 864.8 kg metallic, 11.6 kg
+        Fe loss, solids and oxygen closing at 1,400 kg, 210 kg methane, 137.5 kg carbon to stack and 504
+        kg CO2/t, and 134 kWh and 281 m³ per tonne from the quoted model inputs. The 94% metallisation,
+        10.5 GJ/t, 110 kWh/t and gas convention match lci/open/steel-routes.yaml, and rank 11 matches
+        coverage.yaml.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] Qatar module 1 at 0.4 million tons/year of cold DRI. [3] 9.6 GJ/t, below
+        99 kWh/t, Table 11 electricity rows and the 2 Mt/year Finmet plant. [4] over 5,000 t from the
+        pilot. [6] total Fe 90 to 94%, C 1.0 to 2.5%, 2.35 to 2.50 Gcal/t and 95 to 125 kWh/t. [8] and
+        [9] in the local files. Unreachable: [2] excluded by a robots rule, [5] and [7] HTTP 404, [10]
+        HTTP 403 at the publisher and only a download placeholder from PMC. No figure mismatched, but
+        [6] also lists 9.6 GJ/t of gas for Midrex itself, while the 2.35 to 2.50 Gcal/t is its column
+        for DR technology other than Energiron.'
+    open:
+    - 'Source [5] (Midrex NG brochure, HTTP 404) could not be read. It carries the scope-defining gas
+      circuit: top gas split between fuel and reformer, and CO2 reuse that justifies leaving out a separate
+      CO2 separator. Needed: a reachable copy or another source for this flowsheet.'
+    - 'Source [10] (Azimi and van der Spek, HTTP 403 and an empty PMC response) could not be read. It
+      carries 146.34 kWh, 306.55 m³ and 1,090.8 kg, the basis of the 134 kWh/t scenario. Needed: a read
+      copy of Table 4 or removal of the scenario.'
+    - 'Source [7] (Direct From Midrex 2021, HTTP 404) could not be read. It carries the 67% Fe pellet
+      example used to place the 67.51% feed assay. Needed: a reachable copy or another source for a DR-grade
+      pellet assay.'
+    - 'Source [2] (Tata Sponge Iron annual report, excluded by a robots rule) could not be read. It carries
+      the 1,248 t/day over three kilns for the rejected coal route. Needed: a permitted source or removal
+      of the figure.'
+    deferred:
+    - Library links does not mention dri-eaf-steel-1, which already models the same reformer and shaft
+      at 9.5 GJ/t and 110 kWh/t and covers the dri-gas-eaf variant. Settle reuse or a separate unit before
+      modelling so the shaft is counted once.
+    - The iron-ore-pellets-1 product is about 65.5 wt% Fe against the 67.51 wt% assumed here, so the feed
+      link needs an assay check as the brief itself asks.
+    - Shaft conditions, recycle split, reformer duty, water balance and measured fines losses belong to
+      the later balance.
 ---
 # Direct reduced iron from a natural gas shaft furnace
 

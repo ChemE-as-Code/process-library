@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1095
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1095-molybdenum-compounds.md
+    issue: 1095
+    author: claude
+  sha256: ecff2fd795e94565637598092e568d080451bb472a54ad70862875a93fdb7488
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product decision sets 1 t of dry, packed ammonium dimolybdate at the plant gate. Plant
+          ratings are evidence only and no annual capacity is proposed.
+      feeds:
+        state: present
+        evidence: Boundary and operations assumes a dry concentrate with 91.3% MoS₂, 0.035% Cu and 0.205%
+          K. Screening balance needs 1,050 kg of it, plus 100 kg of bound ammonia before make-up.
+      product_grade_state:
+        state: present
+        evidence: Product decision defines dry (NH₄)₂Mo₂O₇ at 56.45% Mo with Cu at most 0.0015% and Na
+          + K at most 0.0100%. No sulfur limit was found.
+      route:
+        state: present
+        evidence: Boundary and operations sets multiple-hearth roasting with an acid plant, then second
+          roast, water leach, ammonia dissolution, chelating resin and evaporative crystallisation.
+      boundary:
+        state: present
+        evidence: Boundary runs from de-oiled concentrate to packed salt and sulfuric acid, with technical
+          oxide as gate A. Mining, flotation, rhenium recovery and ferromolybdenum are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: pure product, feed assay, 99.2% and 99.0% recoveries for sections A and B,
+          sulfur only as MoS₂, and the oxide and weak acid sulfur shares.'
+      comparison:
+        state: present
+        evidence: Sulfur compares base and permit stress cases (3.5 against 9.9 kg SO₂ per tonne) and
+          acid with lime scrubbing. What the laboratory data show tests Mo accounting in two patent examples.
+      target:
+        state: present
+        evidence: Recommendation names a block flow diagram of sections A and B with gate A as a separate
+          stream.
+    consistency:
+      confirmed: true
+      evidence: Recomputed Mo through each step (1,050.2 kg concentrate), the 946.7 kg oxide, both sulfur
+        cases, 1,155 kg acid, permit ratios, laboratory Mo accounts, ammonia, water, oxygen, lime and
+        impurity removal. All agree apart from a last-digit rounding in the stress-case SO₂ (9.95 kg,
+        printed 9.9). sulfuric-acid-1 does reject smelter gas.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the text: [A] the atomic weights; [D] 56.45% Mo, the copper and alkali limits
+        and both production sites; [H] the 99.2% combined leach and roaster recovery, 0.79 and 0.015%
+        copper, and the cyclone, precipitator and lime scrubber design; [M] 58 kt/a of acid at Rotterdam;
+        [R] the rise from 5,452 to 9,072 t/a and the plant description; [T] 57% Mo minimum and 0.10% sulfur
+        maximum. Not read: [P1], [P2] and [P3] (host rate limit), [F] (robots rule), [I] (HTTP 403). The
+        feed assay, laboratory tests, chemical section and Iowa ratings are therefore unverified. No mismatch
+        found.'
+    open:
+    - 'Sources that could not be read: [P1] the concentrate assay (91.3% MoS2), roasting range and both
+      laboratory tests, [P2] the whole oxide-to-dimolybdate sequence and [P3] the evaporation range (all
+      host rate limit); [I] the Iowa roaster, acid plant and SO2 ratings that set the tail gas cases (HTTP
+      403); [F] the 2025 facility list (robots rule). Needed: readable copies, first of [P1] and [P2],
+      which carry the feed and the route.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured recoveries, resin losses, purge and ammonia make-up refine the balance after the BFD.
+    - Steam, power, roaster gas strength and acid plant emissions belong to the energy balance and sizing.
+    - Burden sharing between acid, technical oxide and rhenium is an LCI choice under the system model.
 ---
 # Molybdenum compounds — ammonium dimolybdate from molybdenite concentrate
 

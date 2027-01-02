@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1135
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1135-paints-coatings.md
+    issue: 1135
+    author: claude
+  sha256: 7ef8fbb3de2751b7d5e0de2cf852594480ab3fa2374d9ef0479fbc1b07bdf878
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary sets 1,000 kg of filled paint as the functional unit and 10 t batches (ASSUMED);
+          a 13,000 t/a dedicated unit, the size of one Genlis unit, would need 1,300 batches a year.
+      feeds:
+        state: present
+        evidence: 'Batch recipe per tonne of paint: 234.3 kg TiO2, 128.0 extender, 355.3 acrylic emulsion,
+          225.1 water, and smaller amounts of thickeners, coalescent, dispersants and others; 1,020.4
+          kg charged with 2% loss.'
+      product_grade_state:
+        state: present
+        evidence: 'Grade table: white acrylic wall paint, 55 wt% nonvolatile, 1.376 kg/L, 39% pigment
+          volume concentration, 98 KU, in 10 L cans. Gloss and scrub resistance are OPEN; interior use
+          is ASSUMED.'
+      route:
+        state: present
+        evidence: Route choice selects waterborne emulsion paint made by disc dispersion and let-down;
+          solventborne alkyd is a variant and powder coating is out of scope.
+      boundary:
+        state: present
+        evidence: 'Boundary table: weighing, dispersion, let-down, adjustment, filtration, filling and
+          same-white washing inside; binder, pigment, additive and can making, tinting, colour changes
+          and use outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: batch and can size, 2% total loss, component densities, power number 0.4,
+          20 m/s rim speed, step times, and one 1973 plant''s wash water for a white-after-white wash.'
+      comparison:
+        state: present
+        evidence: 'Site electricity is compared across audited plants: 63 kWh/t proposed against 79, 168
+          and 37, with a fifth at 5.8 set aside and an older census average of 330 kWh/m³.'
+      target:
+        state: present
+        evidence: 'Next bounded deliverable: a Tier 0/1 process.yaml and DESIGN.md for the white wall
+          paint, the artists'' white as a named variant and points 1, 3 and 4 as sensitivities.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed density, batch volume, cans per tonne, nonvolatile and pigment volume shares,
+        VOC of 20.4 and 48.7 g/L, disperser geometry, 75 kW and 4.8 kWh/t, temperature rise, the audit
+        intensities, wash-water and paint-loss rows, permit arithmetic and the 1,088.1 kg balance. The
+        volume check gives 99.6 US gal with one average thickener density against 99.8 printed; that difference
+        is small. The items agree with each other and with the #854 and #742 briefs.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [7] output, power and gas of all five audit records; [8] process steps, the
+        three 1973 plant tables and the remarks on water saving and spoilage; [10] batch sizes; [12] the
+        VOC formula and the 50 and 100 g/L limits; [13] both emission factors; [15] the census energy
+        figure. Not read: [1], the recipe and grade, [11] batch timing and [14] disperser geometry (HTTP
+        429); [2] to [6] and [16], the French plants and the Montataire water audit, whose host showed
+        only a notice that it is closed from 31 December 2026 to 4 January 2027; [9], the EU VOC limits
+        (robots.txt excludes the page).'
+    open:
+    - 'Sources still to be read: [1] carries the whole recipe and most of the grade, [11] the batch timing
+      and [14] the tank ratios and rim speeds (all HTTP 429, host rate limit); [2] to [6] and [16] the
+      named plants, their tonnages and the water audit (host closed for the holidays until 4 January 2027);
+      [9] the EU VOC limits (robots.txt excludes the page). Needed: a reading of each cited passage, [1]
+      first, and the French files once their host has reopened.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A measured power number or metered batch for the disperser, and the real paint loss; the brief holds
+      back only the sized plant for these.
+    - Identity of extender, coalescent and biocides, and the gloss that sets the VOC limit.
+    - Can mass, filling speed, cycle time, tank vapours and dust after the filter.
 ---
 # Paints and coatings: white waterborne acrylic wall paint
 

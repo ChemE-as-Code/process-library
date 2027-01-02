@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1133
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1133-material-recovery-facility.md
+    issue: 1133
+    author: codex
+  sha256: 81d8f0e875dc96ae080cb1bc11a2467d4b3e0f9408f428e6544838bbb483bfe8
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference line and gate boundary uses 47.5 t/h and 175,000 t/a (about 3,684 h/a); Functional
+          unit and allocation sets 1 t as received and accepted at the gate.
+      feeds:
+        state: present
+        evidence: Sorting balance lists 676 kg fibre, 174 kg glass, 21 kg PET, 16 kg steel, 11 kg HDPE,
+          9 kg aluminium, 6 kg film and 87 kg other material per tonne, a Seattle household mix used as
+          proxy. Operating inputs adds 6.2 kWh, 0.7 L diesel and 0.6 kg wire.
+      product_grade_state:
+        state: present
+        evidence: 'Sorting balance names seven dispatched fractions: baled fibre, PET, HDPE, steel, aluminium
+          and film, and loose glass, at an assumed 100% purity. Commercial grades and assays are OPEN.'
+      route:
+        state: present
+        evidence: 'Reference line gives five dry steps: bag opening and manual removal, screening with
+          glass clean-up, ballistic separation, magnet and eddy current, then near-infrared PET and HDPE
+          sorting with a final manual check.'
+      boundary:
+        state: present
+        evidence: Gate boundary and Functional unit run from weighing accepted loads to dispatch. Collection,
+          downstream reprocessing, and haulage and disposal of residue are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: equipment order, transfer of the Seattle mix and of modelled capture
+          rates to an English line, ideal purity, landfill for residue, dry separation and the low-end
+          electricity case.'
+      comparison:
+        state: present
+        evidence: Operating inputs compares the 6.2 kWh/t model default with 13.8 kWh/t for single-stream
+          processing and 23.8 kWh/t measured at one facility.
+      target:
+        state: absent
+        evidence: No next output is named. The text lists OPEN data (yields, grades, prices, compressor
+          and dust extraction power, water) but no diagram, balance, record or model to produce next.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 3,684 h/a, the 99.26% fibre capture from 178 kg at 100% and 498 kg at 99%,
+        every output row, 15.51 kg missed targets, 102.51 kg residue and closure at 1,000 kg. All agree.
+        The allocation proposal matches the system model's order and its price ratio of 5. Equipment,
+        products, boundary and balance use the same fractions.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [C] autumn 2024 opening and 175,000 t/a capacity; [S] 47.5 t/h average, up
+        to 250,000 t/a, size-then-shape-then-material separation with optical sorters, and household feed
+        of paper, plastics, glass and metals. Unread: [P], the Pressley study, excluded by robots.txt.
+        It carries the feed composition, every capture rate, the 10% residue and all energy, diesel and
+        wire figures. The operator''s page also cites robotic arms and purity up to 99%, which neither
+        contradict nor verify the assumed 100%.'
+    open:
+    - 'Sources not confirmed. [P] (Pressley et al., robots.txt excludes it) could not be read and carries
+      the whole sorting balance (Table 1 feed, Table 5 capture) and the operating inputs of 6.2, 13.8
+      and 23.8 kWh/t, 0.7 L diesel and 0.6 kg wire. Needed: a reading of its Tables 1, 3, 5 and 6 and
+      sections 2 and 3, or another source for these figures.'
+    deferred:
+    - Measured cross-contamination, moisture and grade assays replace the ideal-purity assumption in a
+      later balance.
+    - Gate prices and the choice between mass and economic shares can wait for the inventory.
+    - Compressor, dust extraction and misting demand belong to equipment sizing.
 ---
 # Material recovery facility for mixed household recyclables
 

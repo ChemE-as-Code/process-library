@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1043
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,81 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1043-indium-compounds.md
+    issue: 1043
+    author: claude
+  sha256: 95a279801834b562279973a487459e535a308d02bc9a36d6aac6e57a1405f061
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and functional unit sets 1 kg of ITO in bonded, packed rotary segments, holding
+          0.744 kg of indium and 0.079 kg of tin. No plant rate is proposed.
+      feeds:
+        state: present
+        evidence: Reference case gives 0.781 kg of fresh indium at 99.99% and 0.103 kg of SnO₂ powder
+          per kg of ITO. Reagents and salt adds nitric acid and ammonia.
+      product_grade_state:
+        state: present
+        evidence: Selected grade specifies a rotary target of 90:10 In₂O₃ to SnO₂ by mass, 99.99% purity,
+          at least 7.13 g/cm³ and up to 4,000 mm long on a backing tube.
+      route:
+        state: present
+        evidence: Routes marks nitric acid dissolution with ammonia precipitation as reference, then spray
+          drying, cold isostatic pressing and oxygen sintering, with scrap dissolved for recovery. Two
+          of these choices are reopened later in the brief.
+      boundary:
+        state: present
+        evidence: Boundary runs from indium dissolution to bonded targets, including own scrap recovery
+          and effluent treatment. Metal refining, sputtering and spent-target reclaim are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: 5% sintered rejects, 98% swarf collection, 0.5% powder dust, 1% indium loss
+          in the oxide step and a pure indium solder.'
+      comparison:
+        state: present
+        evidence: Fresh indium with and without scrap return compares 0.781 with 1.231 kg per kg for rotary,
+          and planar cases on the same basis.
+      target:
+        state: absent
+        evidence: Checked the whole brief. Before building the process lists nine data needs and choices,
+          but names no next output. The word target here means the sputtering product.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the oxide fractions, grinding yields (64.6 and 84.6%), recovery yields, all
+        eight feed cases, solder masses, acid, ammonia and 2.59 kg of nitrate, and the electrolysis check.
+        All agree. The 99.99% feed matches the #793 brief. The process table attributes nitric acid dissolution
+        of scrap to a patent that the reagent section says uses electrolysis, which the brief covers with
+        an assumption.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 1,500 t ITO consumption and the four plant capacities; [2] 90:10, 99.99%,
+        7.13 g/cm3, 4,000 mm; [3] 4N5 and 7-13 m2/g; [4] 2 to 4 inch wafers; [5] 4N to 5N; [6] the trimethylindium
+        expansion; [9] the US plant steps, return of scrap as metal, dustiest tasks and lung disease;
+        [18] 0.1 mg/m3 and 7.31. Unreachable: patents [7], [10]-[15], [20] and [21] (HTTP 429, rate limit)
+        and [16] (connection timeout); [8] and [19] (robots.txt). For [17] only the project page was read,
+        without the atomic masses.'
+    open:
+    - The oxide route must be settled. The nitrate route is the reference, but Before building the process
+      still requires a choice between it and the electrolytic route, pending cell voltage and nitrate
+      purge.
+    - The scrap return route must be settled. Dissolution to oxides is used for the balance, but the same
+      section leaves the choice against return as indium metal open.
+    - 'Sources not read: [14] and [15] (pressing, sintering, grinding dimensions, solder gap), [16] (scrap
+      recovery yields), [11] (precipitation and calcination), which define the reference balance; [7],
+      [10], [12], [13], [20] and [21] (densities, oxide routes, wash water, feed purity, acid-free reuse);
+      all patents, HTTP 429 except [16], a connection timeout; [8] and [19] (robots.txt: Korean plant,
+      exposure limits, planar target use); [17] atomic masses not shown on the page read. Needed: a reader
+      who checks [14], [15], [16] and [11] at the cited passages first, then the rest.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered electricity for calcination and sintering is needed before an inventory.
+    - Plant yields by step, single-impurity limits, and solder and tube reuse can refine the assumed case.
+    - Nitrate liquor outlet and the exposure and emission review belong to later design.
 ---
 # Indium compounds: indium tin oxide sputtering targets
 

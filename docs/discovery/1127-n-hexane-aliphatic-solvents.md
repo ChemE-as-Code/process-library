@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1127
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1127-n-hexane-aliphatic-solvents.md
+    issue: 1127
+    author: claude
+  sha256: 6d9279032033fd591211e0e6dfeb6ff47095753d1f0782d062582af3068e6552
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product decision sets 1 t of extraction-grade hexane at the plant gate before storage.
+          Plants of 5,000 to 28,000 t/a are cited as evidence of scale.
+      feeds:
+        state: present
+        evidence: Screening balance uses 2,071 kg raffinate per tonne with 23.4 wt% n-hexane and 7.2 wt%
+          benzene, plus 10.8 kg hydrogen reacted.
+      product_grade_state:
+        state: present
+        evidence: Product decision defines a C6 isomer mixture boiling at 64-70 °C with at most 5 mg/kg
+          sulfur and 0.05 vol% benzene; the calculated product holds 45.4 wt% n-hexane.
+      route:
+        state: present
+        evidence: Route decision selects raffinate fractionation followed by benzene hydrogenation over
+          straight-run feed, sulfolane extraction and an isomerisation side product.
+      boundary:
+        state: present
+        evidence: Boundary and operations holds two columns, guard beds, trickle-bed hydrogenation, separator,
+          stripper and rundown inside. Distillation, hydrotreating, reforming, aromatics extraction and
+          hydrogen production are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: 20 minimum stages, the 30% and 95% overhead splits, benzene following n-hexane,
+          full conversion, reflux ratios and pump efficiency. A sensitivity table varies the main three.'
+      comparison:
+        state: present
+        evidence: Screening balance sets the product beside a commercial grade (45.4 against 46 wt% n-hexane,
+          21.9 against 20 wt% naphthenes). Energy compares 0.71-1.17 with 1.50-2.07 kWh/kg from a patent
+          design case.
+      target:
+        state: present
+        evidence: Recommendation and missing evidence calls for a block flow diagram of the selected route.
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: feed 2,071 kg and the three cuts, the Fenske splits
+        of both columns, 10.8 kg hydrogen, 150.5 kg cyclohexane, bubble and dew points of 68.1 and 69.3
+        °C, the 26.7 Nm³/m³ hydrogen check, 367 MJ/t and about 170 K adiabatic rise, 2.07, 1.50, 0.39
+        and 0.28 kWh/kg, and the 705-1,172 kWh/t estimate. Library values match: 0.56 wt% C6 paraffins
+        in the reformate non-aromatics, the open LCI inputs and the four solvent make-ups.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [C] production only at Chennai, 25 thousand t/a; [I] 28,000 t/a since 2001,
+        20,000 t/a since 2012, straight-run or hydrotreater side stream, 2-3 wt% benzene; [J] 64-70 °C,
+        5 mg/kg sulfur, 0.05% benzene; [K] 5,000 t/a; [S] 46% n-hexane, 20% naphthenes, 333 kJ/kg, 2.2
+        kJ/(kg K). [T] was used for the recalculation. Unreachable: patents [B], [G], [H] and [X], HTTP
+        429; [E], excluded by robots.txt; [P], not fetched because its address contains a space. No mismatch
+        found.'
+    open:
+    - 'Sources not read: [H] (HTTP 429), which carries the raffinate analysis, reactor conditions and
+      the matched run; [B] (HTTP 429), the column duties; [G] (HTTP 429), the cut points and the azeotrope
+      argument for fractionating first; [X] (HTTP 429), the high-purity variant; [E] (excluded by robots.txt),
+      the EU boiling range; [P] (address not fetched), one sales specification. Needed: a check of these
+      passages, [H] first.'
+    - 'The technology leaflet [I] is marked proprietary and the brief asks for its use to be confirmed.
+      It carries two plant capacities, start years and the usual benzene content. Needed: a person''s
+      decision to keep these facts or replace the source.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A feed assay from a named plant, and straight-run naphtha from refinery-distillation-1 as later
+      library feed.
+    - Reactor heat removal at 14 wt% benzene, catalyst life and the vapour-liquid equilibrium of benzene
+      in the C6 mixture.
+    - Cut prices for allocation, and the basis of the steam figure in the open LCI activity.
 ---
 # n-Hexane and aliphatic solvents — extraction-grade hexane from aromatics-extraction raffinate
 
