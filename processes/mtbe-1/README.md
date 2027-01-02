@@ -30,7 +30,7 @@ Headline numbers and their caveats:
   isobutene converted (the source's model).
 - Per kg of product: 0.634 kg isobutene (taken out of 1.781 kg of raffinate-1, whose 1.147 kg of
   inert C4 return as raffinate-2 but for 0.009 kg that leaves in the MTBE), 0.360 kg methanol,
-  0.0040 kg make-up water; 0.631 kWh MP steam, 0.259 kWh LP steam, 0.948 kWh to cooling water,
+  0.0040 kg make-up water; 0.631 kWh MP steam, 0.252 kWh LP steam, 0.941 kWh to cooling water,
   0.0038 kWh electricity (the pumps, a lower bound).
 - The MP steam and cooling water are upper estimates: the source's reflux ratio 7 is about 5
   times the separation's minimum (1.3); at 1.3 times that minimum the MP steam would be about

@@ -54,7 +54,7 @@ HVAP_TOP202 = {"MEOH": 34790.0, "H2O": 41934.0, "B1": 16793.0, "IB": 16656.0}
 RHO = {"C4": 568.8, "C4HOT": 517.9, "MEOH": 772.2, "H2O": 992.2, "MTBE": 720.4}
 
 # design choices (DESIGN.md D-007, D-008), ASSUMED
-C202_REFLUX = 3.6  # reflux ratio of the methanol column
+C202_REFLUX = 2.5  # reflux ratio of the methanol column
 C202_TOP_KPA = 136.0  # C-202's top pressure, kPa(a)
 C202_TOP_T = 345.3  # C-202's top vapour, K: methanol's boiling point at 136 kPa(a) (SRC-6)
 C101_REFLUX = 7.0  # Murat et al. (2003) Table 1: reflux ratio 7 (given)

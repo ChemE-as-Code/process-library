@@ -62,7 +62,7 @@ def check(pressure):
         y = top
         for j in range(1, 301):
             x, h, _ = stage(y)
-            if (fixed and j == 21) or (not fixed and x <= xb):
+            if (fixed and j == 26) or (not fixed and x <= xb):
                 return j, feed_stage, x
             # Eliminate vapor flow between component and enthalpy balances.
             # V-L = D-F, where F switches from 0 to 1 at the feed.
@@ -76,7 +76,7 @@ def check(pressure):
                     return 1.0
                 return brentq(residual, 0, 1)
 
-            if feed_stage is None and x < z and below(1) <= below(0):
+            if feed_stage is None and below(1) <= below(0):
                 feed_stage = j
             new = below(int(feed_stage is not None and j >= feed_stage))
             if new >= y-1e-11:
@@ -92,12 +92,27 @@ def check(pressure):
             hi = mid
         else:
             lo = mid
+    # At the limiting feed pinch both sections meet the equilibrium curve.
+    # Subtract their balances to locate it independently of tray placement.
+    def feed_residual(x):
+        y, h, v, _ = equilibrium(x, pressure)
+        return (x-z)*(v-h) - (y-x)*(h-hf)
+
+    pinch = brentq(feed_residual, z, xd)
+    y, h, v, _ = equilibrium(pinch, pressure)
+    hd = liquid(xd, td)
+    qc_per_d = (xd-pinch)*(v-h)/(y-pinch) + h-hd
+    pinch_r = qc_per_d / (float(stage(xd)[2])-hd) - 1
+    print("feed pinch x", pinch, "limiting reflux", pinch_r)
+    assert pinch > z and abs(hi-pinch_r) < 1e-4
+
     r = balance.C202_REFLUX
     assert walk(1.5) is None and 1.1 < r/hi < 1.3
-    assert walk(r)[:2] == (21, 12)
+    expected = {136000: (25, 13), 148000: (26, 13), 160000: (26, 14)}
+    assert walk(r)[:2] == expected[pressure]
 
     def closure(top):
-        result = walk(r, 12, top)
+        result = walk(r, 13, top)
         if result is None:  # pinch before reaching the required bottoms
             return 1.
         return (1-d)*result[2] + d*top - z

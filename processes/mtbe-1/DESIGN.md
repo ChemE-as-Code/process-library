@@ -127,7 +127,7 @@ condenser subcools it: the reflux drum runs at the condensate's bubble point at 
 reflux leave at that temperature. Q8 includes the subcooling. A vent from the drum for
 non-condensables to fuel gas is a next-stage detail. The bottoms water (about
 120 ppm(wt) methanol) is cooled and 2 % of it purged (ASSUMED) to keep non-volatile impurities
-out of the loop; make-up demineralised water closes it. Reflux ratio 3.6 (D-014). The heat
+out of the loop; make-up demineralised water closes it. Reflux ratio 2.5 (D-014). The heat
 recovery of SRC-3 (the column pressurised so that its overhead reboils another column) is not
 taken: an open improvement.
 
@@ -152,11 +152,11 @@ MP steam: the bottoms boil at 423.8 K, above LP steam's 421 K. Every other duty 
 | Q4 | 49700.0 | C-101's condenser, SRC-1 Table 2 |
 | Q5 | 4686.8 | E-101: MTBE from 423.8 to 313.15 K |
 | Q6 | 1809.3 | E-102: distillate from 348.8 to 313.15 K |
-| Q7 | 2846.4 | C-202's reboiler, from its balance with the condenser |
-| Q8 | 1896.9 | C-202's condenser, reflux 3.6 (D-014), the condensate subcooled to its bubble point (D-007) |
+| Q7 | 2392.8 | C-202's reboiler, from its balance with the condenser |
+| Q8 | 1443.3 | C-202's condenser, reflux 2.5 (D-014), the condensate subcooled to its bubble point (D-007) |
 | Q9 | 925.7 | E-201: wash water from 386.45 to 313.15 K |
 | P1 | 232.3 | pumps of C-101 (raffinate and methanol feeds, reflux, bottoms), efficiency 0.65 (ASSUMED) |
-| P2 | 5.8 | pumps of the methanol recovery |
+| P2 | 5.6 | pumps of the methanol recovery |
 
 The enthalpy basis: liquids from 298.15 K with thermo's liquid heat capacity integrated over
 each stream's own temperature range, vaporisation at the temperature named, no heats of mixing
@@ -164,7 +164,7 @@ each stream's own temperature range, vaporisation at the temperature named, no h
 critical temperatures of 1-butene and isobutene (419 and 418 K), where the pure liquid's heat
 capacity diverges, and overstate the duties of streams that stay at 298-350 K. The vaporiser
 E-104 is the largest steam user after C-101: the source feeds the C4 as vapour, which lowers
-the column's reboiler. Per kg of product: 0.631 kWh MP steam, 0.259 kWh LP steam, 0.948 kWh to
+the column's reboiler. Per kg of product: 0.631 kWh MP steam, 0.252 kWh LP steam, 0.941 kWh to
 cooling water, 0.0038 kWh of electricity. No heat integration: the bottoms (Q5, 4.7 MW at
 424-313 K) could preheat the raffinate, and C-202 could run on the condensing duty of a
 pressurised column (SRC-3); both open.
@@ -355,7 +355,7 @@ lca/lca.yaml states feed:MPS and product:CW as upper estimates and gives the low
 their notes, and the LP steam's note explains the vaporiser. The LCI's numbers do not change.
 Electricity: P1 and P2 hold every pump of the stream table, C-101's reflux included (at ratio 7,
 so it too is an upper estimate of its part); nothing calculable is missing. 3.8 kWh/t is stated
-as a lower bound of a plant's power; the cooling water's pumps and fans (about 9.5 kWh/t at the
+as a lower bound of a plant's power; the cooling water's pumps and fans (about 9.4 kWh/t at the
 Atlas proxy) sit in the product:CW service.
 Reason: the issue asked to compute the minimum reflux and decide; changing the reflux without a
 model of the reaction would trade a sourced conversion for an unsourced one.
@@ -418,19 +418,32 @@ vapour methanol fraction. Bisect reflux for passage to the target bottoms within
 300 stages, treating stalled stepping as a pinch. Repeating at constant top and bottom
 pressures brackets the pressure sensitivity.
 
-The ideal screen misses the subcooling and the change in volatility with composition.
-Even with that feed credit, 1.5 pinches. The hand estimate of 2.5 at constant alpha 7
-also understates the required reflux. The stage minimum is about 2.99 (2.96 at 136 and
-3.00 at 160 kPa). Choose 3.6 (ASSUMED margin, 1.21 times the mean-pressure minimum)
-and 21 equilibrium stages including the partial reboiler, excluding the total condenser,
-with S15 on stage 12 from the top. Solving again for overhead composition at fixed
-D/F to close the reboiler gives 99.933 % recovery and 99.919 wt% purity on the binary
-basis. Both exceed 99.9 % at both pressure limits too. Keep the specified methanol recovery in
+At the limiting pinch both operating lines meet the equilibrium curve. Subtracting
+the two section balances gives (x-z)(H-h) = (y-x)(h-hfeed) for the equilibrium
+pair x, y and its liquid and vapour enthalpies h, H. At 148 kPa this gives
+x = 0.10243, above z because the feed is subcooled. Waiting until x falls below
+z creates a false rectifying pinch. The reflux from the rectifying balance at
+this crossing agrees with the stage minimum within 0.0001 at all three pressures.
+
+Reflux 1.5 pinches. The constant-alpha (7) hand estimate of 2.5 overstates the
+minimum because it gives no credit for feed subcooling. Choose reflux 2.5 for
+operation (ASSUMED margin of 1.22 times the 148 kPa minimum). The free search
+at this reflux counts the partial reboiler and excludes the total condenser.
+For the fixed D/F closure, use 26 equilibrium stages with S15 on stage 13 from
+the top at every pressure and solve for overhead composition on the binary basis.
+
+| Pressure kPa(a) | Minimum reflux | Free stages / feed | Fixed recovery % | Fixed purity wt% |
+|---|---|---|---|---|
+| 136 | 2.054 | 25 / 13 | 99.929 | 99.916 |
+| 148 | 2.043 | 26 / 13 | 99.918 | 99.910 |
+| 160 | 2.033 | 26 / 14 | 99.907 | 99.904 |
+
+Keep the specified methanol recovery in
 the flowsheet. Reduce water recovery overhead from 0.000123 to 0.0001229 so the
 unrounded binary purity clears 99.9 wt%. This changes S16. The recorded DWSIM
 exchanger comparison in D-011 predates that adjustment and is now stale. DWSIM
-was unavailable to repeat it. The extra circulation adds 866 kW each to Q7 and
-Q8 and 0.3 kW to P2.
+was unavailable to repeat it. The extra circulation adds 412.4 kW each to Q7 and
+Q8 and 0.1 kW to P2.
 
 ## Method and dependency table
 
