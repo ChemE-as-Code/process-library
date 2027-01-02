@@ -44,7 +44,9 @@ def test_it_is_a_brief_and_says_so() -> None:
     assert not (PROC / "plant.yaml").exists()
     assert not (PROC / "process").exists()
     assert not (PROC / "lca").exists()
-    assert sorted(p.name for p in PROC.iterdir()) == ["DESIGN.md", "README.md", "process.yaml", "scripts"]
+    assert sorted(p.name for p in PROC.iterdir()) == [
+        "DESIGN.md", "README.md", "brief-acceptance.json", "process.yaml", "scripts",
+    ]
     assert MANIFEST["maturity"] == "concept"
     assert MANIFEST["validation"]["status"] == "unreviewed"
     assert "no flowsheet" in MANIFEST["validation"]["notes"] or "without a flowsheet" in MANIFEST["validation"]["notes"]
