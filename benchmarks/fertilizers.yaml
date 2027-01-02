@@ -36,6 +36,15 @@
 #   dataset) are bound to the one plant figure of BREF Table 9.3 (AMI Linz), which the dataset
 #   does not use, so they are independent of it; both are explained.
 #
+# ammonium-nitrate-granulated-1 (the Tier 2 dataset generated from its flowsheet, #3133):
+# - Ammonia and nitric acid: a formula and transcription check, as for ammonium-nitrate-1.
+# - Electricity: inside EFMA's range, but half of it is ASSUMED allowances for the solids drives, so
+#   the range checks their order of magnitude only.
+# - Dust and ammonia: the scrubber shares are set to EFMA's concentration levels in the same section
+#   (30 and 50 mg/Nm3); only the air flow, from the loop's heat balance, is independent.
+# - The plant imports no steam, so it has no steam exchange to bind; 0 is the low end of EFMA's
+#   0 to 50 kg/t.
+#
 # npk-fertilizers-1:
 # What is and is not independent of npk-fertilizers-1's dataset (the Tier 2 flowsheet, #617):
 # - Electricity, steam and natural gas are bound to the BREF's two nitrophosphate figures (AMI
@@ -587,6 +596,32 @@ datasets:
       an-ammonia-to-air:
         expression: emission:NH3 / product:PRILL
         per: product:PRILL
+        reference: efma-2000-an-ammonia-total
+  - process: ammonium-nitrate-granulated-1
+    dataset: granulated-ammonium-nitrate-fertiliser-grade-by-pressure-neutralisation-and-rotary-drum-granulation-500-kt-a
+    conditions: {technology: "single-stage pressure neutraliser (400 kPa(a), 453 K, 76 % solution), two-stage vacuum evaporator to 95 %, rotary drum granulator on 1.75 kg of dry recycle per kg, drying on the cooler's air, fluidised-bed cooler, clay coating, cyclones and acidified scrubber, condensate neutralisation and reverse osmosis; 500 kt/a", feed: 60 wt% nitric acid, product: "fertiliser-grade AN granules, 98.5 wt% NH4NO3, 34.5 % N", basis: "concept balance solved by core; recycle ratio of a licensor's paper, dust factors of US EPA, emission levels of EFMA (DESIGN.md D-003 to D-008)", region: EU, year: 2026}
+    kpis:
+      an-specific-ammonia:
+        expression: feed:NHF / ( product:GRAN * 0.9849 )
+        per: product:GRAN
+        reference: bref-lvic-aaf-an-ammonia-new-plants
+        out_of_range_reason: "The dataset's 0.2130 t per t of NH4NO3 is stoichiometry plus the ammonia to air (162 g/t) and equals the reference to its rounding in whole kg per t; the reference is recorded as a zero-width range."
+      an-specific-nitric-acid:
+        expression: feed:HNF * 0.6 / ( product:GRAN * 0.9849 )
+        per: product:GRAN
+        reference: bref-lvic-aaf-an-nitric-acid-new-plants
+        out_of_range_reason: "The dataset's 0.7874 t per t of NH4NO3 is stoichiometry plus the acid that neutralises the free ammonia and the dust to air. The reference's 0.789 implies about 0.2 % more acid, losses to air and water the flowsheet does not have (DESIGN.md D-006, D-007)."
+      an-specific-electricity:
+        expression: feed:POWER / product:GRAN
+        per: product:GRAN
+        reference: efma-2000-an-electricity-new-solid
+      an-dust-to-air:
+        expression: ( emission:AN + emission:MGS ) / product:GRAN
+        per: product:GRAN
+        reference: efma-2000-an-dust-total
+      an-ammonia-to-air:
+        expression: emission:NH3 / product:GRAN
+        per: product:GRAN
         reference: efma-2000-an-ammonia-total
   - process: ammonium-nitrate-1
     dataset: calcium-ammonium-nitrate-granulation

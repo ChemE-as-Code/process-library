@@ -1,0 +1,19 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams,allocation_share
+feed:NHF,Liquid ammonia (refrigerated),operation,input,material,13109,kg/h,0.209745,kg,assumed,"missing: linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate",S01,1
+feed:HNF,Nitric acid 60 wt%,operation,input,material,80780.8,kg/h,1.2925,kg,assumed,"missing: linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate",S05,1
+feed:AIR,Ambient air to the product cooler,operation,input,material,261285,kg/h,4.18057,kg,assumed,free,S23,1
+feed:MGF,Magnesium sulfate monohydrate (granulation aid and stabiliser),operation,input,material,718.617,kg/h,0.0114979,kg,assumed,"missing: no library producer and no shared entry yet; connect to: magnesium sulfate monohydrate (kieserite) at the plant gate, per kg of monohydrate",S41,1
+feed:CLF,Coating clay,operation,input,material,125,kg/h,0.00200001,kg,assumed,"missing: linked in the Atlas LCI to the shared clay entry (lca/mappings.yaml); connect to: kaolin or diatomaceous earth, ground, per kg",S55,1
+feed:POWER,Electric power,operation,input,energy,2240.3,kWh/h,0.0358449,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country",P1 P2 P3,1
+product:GRAN,Ammonium nitrate granules to storage,operation,output,material,62499.8,kg/h,1,kg,calculated,coproduct,S25,1
+product:WW,Process condensate (RO permeate) to biological treatment,operation,output,material,23279.3,kg/h,0.37247,kg,calculated,"missing: linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with its nitrogen load (nitrification and denitrification), per kg (processes/utility-wwtp)",S35,1
+product:EXH,"Granulation off-gas after cyclones and scrubber, to the stack",operation,output,material,270240,kg/h,4.32385,kg,calculated,emission,S27,1
+product:CW,Cooling water return,operation,output,energy,12817.2,kWh/h,0.205075,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed",Q05 Q06 Q09 Q12 Q13,1
+emission:AN,AN to the environment,operation,output,emission,6.02821,kg/h,9.64517e-05,kg,calculated,"missing: elementary flow: particulate matter (ammonium nitrate granulation dust) to air, high stack; no CAS-based identity in the packaged crosswalk; split by size in lca/mappings.yaml",S27,1
+emission:CLY,CLY to the environment,operation,output,emission,0,kg/h,0,kg,calculated,missing: elementary flow: particulate matter (coating clay) to air; split by size in lca/mappings.yaml,S27,1
+emission:H2O,H2O to the environment,operation,output,emission,8937.75,kg/h,0.143004,kg,calculated,free,S27,1
+emission:HNO3,HNO3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27,1
+emission:MGS,MGS to the environment,operation,output,emission,0.0611961,kg/h,9.7914e-07,kg,calculated,"missing: elementary flow: particulate matter (the magnesium sulfate in the granulation dust) to air, high stack; split by size in lca/mappings.yaml",S27,1
+emission:N2,N2 to the environment,operation,output,emission,200427,kg/h,3.20684,kg,calculated,free,S27,1
+emission:NH3,NH3 to the environment,operation,output,emission,10.1459,kg/h,0.000162335,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S27,1
+emission:O2,O2 to the environment,operation,output,emission,60858.9,kg/h,0.973745,kg,calculated,free,S27,1
