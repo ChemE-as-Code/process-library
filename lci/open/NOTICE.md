@@ -356,3 +356,9 @@ form (`sources/category-factors.yaml` names the table of each). No table is copi
 European Environment Agency, [EMEP/EEA air pollutant emission inventory guidebook 2023](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023),
 chapters 1.A.1, 1.B.1.b, 2.C.1, 2.C.5 and 5.C.1.a. Individual cited facts in our
 screening model, converted to mg/GJ or mg/kg in category-factors.yaml.
+
+For the incremental electricity services in `utilities.yaml`, the US Energy Information Administration
+reports [transmission and distribution losses](https://www.eia.gov/tools/faqs/faq.php?id=105&t=3)
+and [battery round-trip efficiency](https://www.eia.gov/todayinenergy/detail.php?id=46756).
+These are US government figures in the [public domain](https://www.eia.gov/about/copyrights_reuse.php).
+The conversion to extra energy per delivered kWh is ours.

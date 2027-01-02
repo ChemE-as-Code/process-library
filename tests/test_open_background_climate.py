@@ -591,3 +591,23 @@ def test_freight_1822_by_hand(gwp) -> None:
         "tank-wagon-chemicals": 0.14 * 110 / (3.6 * 85) * hv,
     }.items():
         assert _score(f"freight-{mode}", "GLO") == pytest.approx(expected, rel=1e-5)
+
+
+def test_batch_3169_grid_losses_and_water_services(gwp) -> None:
+    mv = _score("electricity-mv", SITE)
+    assert _score("electricity-transmission-loss-service", "GLO") == pytest.approx(_score("electricity-hv", SITE) / 19)
+    assert _score("electricity-battery-storage", "GLO") == pytest.approx(mv * 18 / 82)
+    assert _score("electricity-ev-charging", "GLO") == pytest.approx(_score("electricity-lv", SITE))
+    tap = _score("water-tap", "GLO")
+    for product, head, feed in (
+        ("water-steam-condensate-return", 30, 0),
+        ("water-industrial-process-treated", 10, tap),
+        ("water-cooling-makeup", 15, tap),
+        ("water-irrigation-drip", 20, 0),
+        ("water-reclaimed-reuse", 40, 0),
+    ):
+        assert _score(product, "GLO") == pytest.approx(feed + mv * head * 9.80665 / 2160), product
+    assert _score("water-supply-network-loss", "GLO") == pytest.approx(tap)
+    assert _score("water-ice", "GLO") == pytest.approx(tap + mv * 417600 / 7200)
+    assert _score("heat-industrial-waste", "GLO") == pytest.approx(mv / (83.6 * 21.6))
+    assert _score("coal-briquettes", "GLO") == pytest.approx(_score("hard-coal", "GLO") + mv / 36)
