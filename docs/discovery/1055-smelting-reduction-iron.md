@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1055
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Hot metal by smelting reduction (COREX)
 
 **Unreviewed discovery brief for [#1055](https://github.com/ChemE-as-Code/process-library/issues/1055) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Proposed only. No process ID is reserved and no maturity is claimed. Letters in brackets point to the [source register](#source-register). *Calculated* marks our own arithmetic, ASSUMED an estimate and **OPEN** a missing value.

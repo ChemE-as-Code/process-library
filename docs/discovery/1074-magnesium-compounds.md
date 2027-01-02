@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1074
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Magnesium compounds from brine and dolime
 
 **Proposed, unreviewed** · [Issue #1074](https://github.com/ChemE-as-Code/process-library/issues/1074) · [Coverage #174](https://github.com/ChemE-as-Code/process-library/issues/174)

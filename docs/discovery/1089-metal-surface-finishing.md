@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1089
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Metal surface finishing — sulfuric acid anodised aluminium profiles, 20 µm
 
 Discovery brief for [#1089](https://github.com/ChemE-as-Code/process-library/issues/1089), under
