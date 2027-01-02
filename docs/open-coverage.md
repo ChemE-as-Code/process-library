@@ -51,25 +51,25 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **576 have an open activity**,
-**188 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **579 have an open activity**,
+**185 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
-| building-materials | 53 | 0 | 34 | 19 |
+| building-materials | 53 | 0 | 35 | 18 |
 | cement-lime | 27 | 2 | 24 | 1 |
 | chemicals-inorganic | 108 | 35 | 68 | 5 |
 | chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
 | electricity | 23 | 1 | 17 | 5 |
 | fertilisers | 23 | 2 | 16 | 5 |
-| fibres-textiles | 13 | 0 | 7 | 6 |
+| fibres-textiles | 13 | 0 | 8 | 5 |
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 13 | 5 |
 | industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
-| paper-pulp | 24 | 2 | 16 | 6 |
+| paper-pulp | 24 | 2 | 17 | 5 |
 | plastics | 64 | 12 | 47 | 5 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
@@ -1565,6 +1565,34 @@ of components. We could not verify permission to republish those factors under C
 through TRACI or directly. EF 3.1 redistribution is also unresolved (see [background](background.md)).
 An explicit grant or independently redistributable factors are needed before method installation
 and non-zero toxicity score tests.
+
+### Batch 9 follow-up (#3173, 2027-01-02)
+
+Of 14 remaining candidates, three have new screening activities and eleven remain
+uncovered. No existing product matched. The open build at the German site gives
+the following climate results per kg under IPCC AR6 GWP100, subject to the wool
+qualification below. All three source articles carry CC BY 4.0.
+
+| Product | kg CO₂e/kg | Basis and limits |
+|---|---:|---|
+| Heat-treated timber | 0.120 | [Ding et al. (2025)](https://www.mdpi.com/1999-4907/16/4/607), treatment of kiln-dried pine. One cubic metre yields 430 kg. Wood-fired heat uses the library biomass boiler. Chemical preservation is outside this scenario. |
+| Aseptic liquid packaging board | 1.90 | [Robertson (2021)](https://www.mdpi.com/2313-4321/6/1/20), 75% board and 5% foil. Folding boxboard, rolled sheet and LDPE for the balance are ASSUMED proxies. Coating and converting energy are excluded. |
+| Greasy wool | 12.81 | [Peri et al. (2020)](https://www.mdpi.com/2071-1050/12/8/3077), Table 5. ASSUMED equal weights for five Patagonian area means. The farm model assigns 33% to wool. The CO₂e proxy retains the original 100-year methane and nitrous oxide factors even in the 20-year results. |
+
+Only timber differs by more than twofold from the unverified ranking estimate
+(0.4 kg CO₂e/kg, about 3.3 times the result). No independent, boundary-matched
+open benchmark was verified. The timber calculation uses the mill treatment data
+alone and excludes the paper’s database-based results.
+
+**Remaining gaps.** Cotton lint needs field emissions and gin allocation. Jute and
+flax need retting inventories linked to usable fibre yields. Bovine leather needs
+hide allocation and tannery yield. Bamboo laminate lacks a matched strip and resin
+balance. Synthetic carpet lacks verified pile and backing quantities. Access to
+[the carpet study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8272014/) returned a
+captcha and remains OPEN. Access to [the boron treatment study](https://www.mdpi.com/1999-4907/15/3/466)
+also remains OPEN. Unbleached kraft and semi-chemical pulp need grade-specific
+utility and recovery balances. Black liquor, kraft lignin and tall oil pitch need
+export, recovery and allocation data before assigning any mill burdens.
 
 ### Batch 2 follow-up, waste treatment (#3170, 2027-01-02)
 

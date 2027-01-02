@@ -398,6 +398,21 @@ def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp)
 # --- #1811 batch 9: wood, paper, pulp and fibres ----------------------------------------------------------------
 
 
+def test_batch_1811_9_wool_treatment_and_laminate(gwp) -> None:
+    """One cubic metre yields 430 kg. Check laminate masses separately as LDPE is an Atlas input."""
+    assert _score("wool-greasy", "GLO") == pytest.approx((8.15 + 12.15 + 13.28 + 14.15 + 16.33) / 5)
+    timber = 465 * _score("sawnwood", "GLO") + 25.1 * _score("electricity-mv", SITE)
+    timber += 600 / 3.6 * _score("steam-boiler-biomass", "GLO") + 5 * _score("water-tap", "GLO")
+    assert _score("timber-treated", "GLO") == pytest.approx(timber / 430, rel=1e-5)
+    carton = _load_open()["paperboard-cartonboard-liquid-packaging", "GLO"]
+    masses = {row.get("use") or row["dataset"]["path"]: row["amount"] for row in carton["inputs"]}
+    assert masses == {
+        "paperboard-folding-boxboard": 0.75,
+        "processes/ldpe-1/lca/dataset.yaml": 0.20,
+        "aluminium-semis-rolled": 0.05,
+    }
+
+
 def test_batch_1811_9_wood_and_paper_by_hand(gwp) -> None:
     """Open-only chains of batch 9 against hand sums of their stated inputs (the Atlas-linked inputs, kraft pulp,
     PET, urea and formalin, are not in this harness and are compared in the PR from the installed open build).
