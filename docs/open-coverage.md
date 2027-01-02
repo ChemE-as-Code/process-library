@@ -51,15 +51,15 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **569 have an open activity**,
-**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **573 have an open activity**,
+**191 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
 | building-materials | 53 | 0 | 34 | 19 |
 | cement-lime | 27 | 2 | 24 | 1 |
-| chemicals-inorganic | 108 | 35 | 68 | 5 |
+| chemicals-inorganic | 108 | 35 | 69 | 4 |
 | chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
 | electricity | 23 | 1 | 17 | 5 |
@@ -67,7 +67,7 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | fibres-textiles | 13 | 0 | 7 | 6 |
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 13 | 5 |
-| industrial-gases | 23 | 10 | 9 | 4 |
+| industrial-gases | 23 | 10 | 12 | 1 |
 | metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 2 | 16 | 6 |
 | plastics | 64 | 12 | 47 | 5 |
@@ -369,6 +369,25 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
+
+### Batch 4 follow-up (#3171, 2027-01-02)
+
+Four new screening activities, no existing links. With German medium-voltage electricity,
+the Brightway AR6 GWP100 check gives **7.41 kg CO₂e/kg ozone** at the upper end of
+[Ustabaev et al.'s generator range](https://www.mdpi.com/2077-0375/16/10/331).
+Xenon, krypton and neon each carry **0.113 kg CO₂e/kg** for shared air separation.
+The Tier-0 calculation spreads the design power of `asu-1` by mass over its four
+saleable gases. This omits potentially dominant trace recovery and purification loads.
+No comparable open benchmark was verified for those partial inventories.
+
+Ten products remain open. Manure needs wet-basis field emission data, both pesticide
+classes need representative synthesis mixes, compost needs a product yield and digestate
+needs an allocation including storage. [USGS rare earth](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf)
+and [helium](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-helium.pdf) production
+statistics give scale alone. The mixed oxide inventory in Processes 10, 1354 was
+inaccessible. Grade A helium needs recovery and purification burdens. Uranium
+hexafluoride, sodium borohydride and heavy water lack verified feed or energy
+inventories for their respective routes. Ranking estimates remain separate from the inventories.
 
 ### Freight services (#1822, 2026-12-31)
 

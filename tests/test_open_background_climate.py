@@ -583,3 +583,10 @@ def test_freight_1822_by_hand(gwp) -> None:
         "tank-wagon-chemicals": 0.14 * 110 / (3.6 * 85) * hv,
     }.items():
         assert _score(f"freight-{mode}", "GLO") == pytest.approx(expected, rel=1e-5)
+
+
+def test_batch_1811_4_trace_gases_and_ozone_by_hand(gwp) -> None:
+    grid = _score("electricity-mv", SITE)
+    for gas in ("xenon", "krypton", "neon"):
+        assert _score(gas, "GLO") == pytest.approx(grid * 10465.049 / 34310)
+    assert _score("ozone", "GLO") == pytest.approx(grid * 20)
