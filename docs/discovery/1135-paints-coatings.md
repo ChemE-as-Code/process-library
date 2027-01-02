@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1135
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Paints and coatings: white waterborne acrylic wall paint
 
 **Unreviewed discovery brief for [#1135](https://github.com/ChemE-as-Code/process-library/issues/1135) (Paints and coatings formulation, P3) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Candidate ID: **not committed**. Calculation maturity and review are **not assessed**.

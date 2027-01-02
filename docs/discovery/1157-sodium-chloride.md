@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1157
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Sodium chloride: undried vacuum salt for chlor-alkali
 
 **Unreviewed discovery brief** for

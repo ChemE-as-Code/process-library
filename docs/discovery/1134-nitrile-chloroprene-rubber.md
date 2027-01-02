@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1134
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Nitrile rubber (NBR) and chloroprene rubber (CR)
 
 Sourcing brief for [#1134](https://github.com/ChemE-as-Code/process-library/issues/1134), under [#306](https://github.com/ChemE-as-Code/process-library/issues/306) and [#174](https://github.com/ChemE-as-Code/process-library/issues/174). P3 candidate. Calculation maturity and review are **not assessed**. No process ID is reserved and no design is approved.

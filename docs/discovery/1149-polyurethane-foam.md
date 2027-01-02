@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1149
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Polyurethane foam (flexible and rigid)
 
 [Issue #1149](https://github.com/ChemE-as-Code/process-library/issues/1149) · P3 · **Unreviewed. Calculation maturity is not assessed.** No ID reserved.

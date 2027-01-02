@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 115
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: absent
+  feeds: absent
+  product_grade_state: absent
+  route: absent
+  boundary: absent
+  assumptions: present
+  comparison: absent
+  target: present
+---
 # Text-to-flowsheet: crosswalk of process names
 
 [Issue #115](https://github.com/ChemE-as-Code/process-library/issues/115) ·

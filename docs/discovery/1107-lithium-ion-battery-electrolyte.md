@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1107
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Lithium-ion battery electrolyte: LiPF6 from PCl5, HF and LiF, blended with carbonate solvents
 
 **Unreviewed discovery brief for [#1107](https://github.com/ChemE-as-Code/process-library/issues/1107) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174), priority P3.** No process ID is reserved. Calculation maturity and review are **not assessed**.
