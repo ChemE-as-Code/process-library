@@ -435,6 +435,14 @@ def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
     # landfill of mixed MSW: 0.58 t CO2e per short ton, AR4 methane carries all but 0.02 t of it
     k = 1000 / 907.185
     assert _score("msw-landfill", "GLO") == pytest.approx(0.02 * k + (0.58 - 0.02) * k / 25 * 27.0, rel=1e-5)
+    # WARM 6-18 without recovery, adding back stored carbon before converting methane.
+    assert _score("msw-landfill-no-recovery", "GLO") == pytest.approx((0.02 + (1.27 + 0.21 - 0.02) * 27 / 25) * k, rel=1e-5)
+    assert _score("weee-recycling-sorting", "GLO") == pytest.approx(0.02 * k, rel=1e-5)
+    assert _score("metal-scrap-recycling-sorting", "GLO") == pytest.approx(0.23 * k, rel=1e-5)
+    # Unallocated hourly rates per 5 t of bales. The standalone fixture omits Atlas and proxy inputs.
+    assert SKIPPED["waste-polyolefin-pyrolysis:GLO"] == ["dataset", "sodium-hydroxide", "water", "cooling-water"]
+    stack = 1243.91 + 0.020663 * CH4_GWP + 0.0020663 * N2O_GWP
+    assert _score("waste-polyolefin-pyrolysis", "GLO") == pytest.approx((stack + 1720.2 * _score("electricity-mv", SITE)) / 5000)
     assert _score("msw-incineration", "GLO") == pytest.approx(0.43 * k, rel=1e-5)
     assert _score("methane-venting", "GLO") == pytest.approx(CH4_GWP, rel=1e-5)
 

@@ -193,6 +193,10 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
   (https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table). Eurostat's reuse policy allows
   reuse with the source stated and changes noted. Changes: fuel shares computed from the values; the
   values are committed in `lci/open/sources/steam-eurostat-2024.csv`.
+- US EIA, [2022 Manufacturing Energy Consumption Survey](https://www.eia.gov/consumption/manufacturing/data/2022/),
+  Tables 3.2 and 3.5, public domain US government work. We grouped regional chemical industry
+  fuels and calculated heat shares for install locations `US-NORTHEAST`, `US-MIDWEST`, `US-SOUTH`
+  and `US-WEST`. The national `US` market retains its 2018 basis.
 - US EIA, Manufacturing Energy Consumption Survey 2018, Tables 3.2 and 3.5 (chemicals, NAICS 325), and US EIA,
   International Energy Outlook 2023, Reference case, Tables F1 and F4 to F21 (industrial sector delivered
   energy, 2022): works of the US Government, public domain, attribution requested. Changes: shares.
@@ -264,6 +268,13 @@ a work of the US Government (public domain), and two single figures (electric an
 Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
 June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
 are used under the Open Government Licence v3.0 as in the other open files.
+
+For #3170, `waste-screening.yaml` converts the Hub’s Table 9 recycling factors for mixed metals and
+electronics to a kilogram basis. The landfill scenario uses US EPA, [WARM v16 Management Practices](https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf),
+Exhibits 6-17 and 6-18, and [Background](https://www.epa.gov/system/files/documents/2023-12/warm-background_v16_dec.pdf)
+(December 2023). We remove the storage credit and recover methane mass from the scenario total.
+EPA-produced data are public domain under the [agency’s data terms](https://pasteur.epa.gov/license/sciencehub-license.html),
+checked 2027-01-02. No third-party tables are reproduced.
 
 ## EU Polymers BREF and the US DOE bandwidth study for plastics
 
