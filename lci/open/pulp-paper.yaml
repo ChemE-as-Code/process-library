@@ -486,3 +486,31 @@ activities:
       steam-boilers.yaml); land use and land-use change are excluded (#1816). Starch glue, inks, printing, dies and packaging
       not counted; all converting energy ASSUMED. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
   source: Converted board from open containerboard.
+- id: paperboard-cartonboard-liquid-packaging
+  name: laminated board for aseptic drinks cartons, per kg (open screening)
+  reference_product: liquid packaging board, laminated
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: paperboard-folding-boxboard
+    amount: 0.75
+    source: Robertson, typical board fraction 75 %. ASSUMED folding boxboard for the multilayer fibre core.
+  - dataset: {path: processes/ldpe-1/lca/dataset.yaml, product: 'product:PE'}
+    amount: 0.2
+    source: ASSUMED LDPE for all sealant and tie layers, residual 1 - 0.75 - 0.05 kg.
+  - use: aluminium-semis-rolled
+    amount: 0.05
+    source: Robertson, foil fraction 5 %. ASSUMED rolled sheet up to the final foil rolling step.
+  source: >-
+    Material balance for aseptic laminate before forming. Excludes foil thinning, extrusion coating,
+    lamination energy, printing, scrap, closures and filling.
+  data_quality:
+    status: screening
+    reference_year: 2021
+    geography: Global aseptic carton construction
+    sources:
+    - citation: Gordon L. Robertson (2021), Recycling of Aseptic Beverage Cartons, Recycling 6, 20, introduction.
+      licence: CC-BY-4.0
+      terms: Article copyright notice, https://creativecommons.org/licenses/by/4.0/
+      url: https://www.mdpi.com/2313-4321/6/1/20
+    notes: Publication year as proxy. The barrier layer limits this scenario to foil-bearing cartons. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).

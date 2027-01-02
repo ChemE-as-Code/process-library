@@ -345,3 +345,19 @@ form (`sources/category-factors.yaml` names the table of each). No table is copi
 European Environment Agency, [EMEP/EEA air pollutant emission inventory guidebook 2023](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023),
 chapters 1.A.1, 1.B.1.b, 2.C.1, 2.C.5 and 5.C.1.a. Individual cited facts in our
 screening model, converted to mg/GJ or mg/kg in category-factors.yaml.
+
+### Heat-treated timber, aseptic carton board and wool (#3173)
+
+These articles carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in their
+copyright notices, checked 2027-01-02. The library converts the following facts into
+per-kg inventories, using library suppliers for timber and board.
+
+- Tao Ding, Ruotong Luan, He Lyu, Liping Cai, Jiaxuan Zhao and Meiling Chen (2025),
+  [Comparative Life Cycle Assessment of Heat-Treated Radiata Pine Lumber](https://www.mdpi.com/1999-4907/16/4/607),
+  Forests 16, 607. Treatment inputs and mass loss only, excluding background inventories
+  and impact results.
+- Gordon L. Robertson (2021), [Recycling of Aseptic Beverage Cartons: A Review](https://www.mdpi.com/2313-4321/6/1/20),
+  Recycling 6, 20. Typical board and foil shares, with the balance modelled as LDPE.
+- Pablo L. Peri, Yamina M. Rosas, Brenton Ladd, Ricardo Díaz-Delgado and Guillermo Martínez Pastur
+  (2020), [Carbon Footprint of Lamb and Wool Production at Farm Gate and the Regional Scale in Southern Patagonia](https://www.mdpi.com/2071-1050/12/8/3077),
+  Sustainability 12, 3077. Equal weighting of regional farm means for greasy wool.
