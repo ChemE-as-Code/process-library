@@ -257,6 +257,17 @@ screening amount is about 0.020 kg CO2-eq per kg sales gas (allocated), about tw
 of the inventory: the direct GHG figure must not be read as complete. Replace by component
 counts and the EPA leak protocol factors once P&IDs exist.
 
+## D-018 Family: natural-gas-processing (2027-01-02)
+Decision: `process.yaml` `families: [natural-gas-processing]`, NACE Rev. 2 06.20 and ISIC Rev.4
+0620 (ADR 0084). 06.20 names the draining and separation of liquid hydrocarbon fractions and gas
+desulphurisation, which is what the plant does (CO2 removal, dehydration, NGL recovery).
+Rejected: the earlier family `fuels` (19.20, 20.14), which made the Atlas count the plant as a
+refinery and a chemical plant (ChemE-as-Code/website#187); 19.20, which NACE keeps for LPG
+recovered in refining. Open: `lca/lca.yaml` classifies the dataset as ISIC 0910 (support
+activities for petroleum and natural gas extraction, a service on a fee or contract basis) with
+no reason recorded; it is left unchanged here, and 0620 is the class of the activity unless the
+plant is defined as a contract operation.
+
 ## 5. Results of this stage
 
 Balances (`cheme process streams`, `cheme validate`: 0 errors, 0 warnings): all 6 blocks and 19
@@ -313,5 +324,5 @@ mole sieve sizing and isotherms; whether a propane chiller is needed; driver cho
 Missing in the shared registry (for the consolidated PR; no edit made here): `natural-gas`
 (raw/unprocessed and pipeline-quality grades), `natural-gas-liquids` (or `ethane`, `propane`),
 `methyldiethanolamine`, `triethylene-glycol`, a zeolite molecular sieve, demineralised water,
-an LP grade of `steam` (450 kPa(a)), produced water; no taxonomy family for natural gas
-processing (`fuels` used). The Atlas mapping candidates are listed in `lca/mappings.yaml`.
+an LP grade of `steam` (450 kPa(a)), produced water. The taxonomy family for natural gas
+processing now exists (D-018). The Atlas mapping candidates are listed in `lca/mappings.yaml`.
