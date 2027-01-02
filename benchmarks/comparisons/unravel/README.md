@@ -61,6 +61,13 @@ External values are whole-stream totals (see the header of `pairs.yaml`): a KPI 
   frozen before its result; it is counted because the route is the same and the value is the
   library's own.
 
+## Heat recovery update (#3082)
+
+The current comparison includes R102 heat recovery. BP31 steam and cooling now differ
+by +12% and +18%. This moves two KPIs from large to differs, giving 14 agreements,
+7 differences and 11 large differences. The first-run discussion below records the
+original design.
+
 ## Result (first run, 2027-01-01)
 
 The full table is `comparison.md`. Of 42 KPIs on ten pairs, 32 are counted (same route, not
