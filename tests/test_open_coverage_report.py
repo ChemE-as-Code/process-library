@@ -30,6 +30,8 @@ def test_every_candidate_has_a_known_status_and_covered_rows_name_what_covers_th
         assert r["status"] in ("atlas-product", "open-activity", "uncovered"), r["id"]
         if r["status"] != "uncovered":
             assert r.get("covered_by"), r["id"]
+        elif r.get("batch") == 2:
+            assert (r.get("note") or "").strip(), r["id"]
 
 
 def _outputs() -> dict[str, list[str]]:

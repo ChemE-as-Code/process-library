@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1202
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # On-site ozone generation
 
 [Issue #1202](https://github.com/ChemE-as-Code/process-library/issues/1202) ·

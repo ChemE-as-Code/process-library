@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1192
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Diazo compounds and diazo reactions — Fast Red TR salt
 
 Issue #1192 · P3 · trackers #174 and #306. **Deployment unverified.** Laboratory supplier Sigma-Aldrich lists the isolated product [1]. The manufacturing sequence below combines class-level evidence [2–5] with a proposed material balance. The supplier's production method and industrial throughput are OPEN.
