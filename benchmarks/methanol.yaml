@@ -1,0 +1,36 @@
+schema: cheme-as-code/benchmarks/v1
+family: methanol
+kpis:
+  coal-methanol-feed:
+    title: Delivered coal per kg of methanol
+    unit: kg/kg
+    references:
+      - id: netl-wet-coal
+        range: [1.72, 1.72]
+        basis: unallocated
+        conditions: {technology: "Coal gasification to crude methanol, wet feed", year: 2015}
+        source: {citation: "NETL, Coal to Methanol, version 1", url: "https://www.osti.gov/servlets/purl/1509352", locator: "p. 4, Table 1, wet_coal", kind: government, accessed: "2027-01-01"}
+  coal-methanol-co2:
+    title: Direct fossil carbon dioxide per kg of methanol
+    unit: kg/kg
+    references:
+      - id: netl-coal-co2
+        range: [1.70, 1.70]
+        basis: unallocated
+        conditions: {technology: "Coal gasification to crude methanol, no capture", year: 2015}
+        source: {citation: "NETL, Coal to Methanol, version 1", url: "https://www.osti.gov/servlets/purl/1509352", locator: "p. 5, Table 2, air release", kind: government, accessed: "2027-01-01"}
+datasets:
+  - process: methanol-coal-1
+    dataset: methanol-from-coal-gasification
+    conditions: {technology: "Slurry gasification of bituminous coal and distillation", basis: "AA target, no capture, ideal separations"}
+    kpis:
+      coal-methanol-feed:
+        expression: feed:COAL / product:AA
+        per: product:AA
+        reference: netl-wet-coal
+        out_of_range_reason: "Below the NETL point. Higher as-received carbon content and ideal recovery reduce feed demand (D-005)."
+      coal-methanol-co2:
+        expression: emission:CO2 / product:AA
+        per: product:AA
+        reference: netl-coal-co2
+        out_of_range_reason: "Below the NETL point. The assumed gas yield and ideal recovery retain more carbon in product. Grid power replaces integrated generation (D-005)."

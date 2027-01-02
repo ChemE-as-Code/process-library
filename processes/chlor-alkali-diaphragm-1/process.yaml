@@ -1,0 +1,86 @@
+schema: cheme-as-code/process/v1
+id: chlor-alkali-diaphragm-1
+title: Chlor-alkali by non-asbestos diaphragm cells (100 kt/a Cl2)
+summary: Once-through brine electrolysis with triple-effect evaporation, salt recovery, liquid chlorine and hydrogen
+  export.
+families:
+- chlor-alkali
+- electrolysis
+keywords:
+- diaphragm
+- chlorine
+- caustic soda
+- hydrogen
+facets:
+  feedstock_basis:
+  - mineral
+  - water
+  - electricity
+  product_classes:
+  - chemicals
+  - industrial-gases
+  unit_operations:
+  - electrolysis
+  - precipitation
+  - filtration
+  - absorption
+  - compression
+  - evaporation
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Concept balance with specified energy intensities. No plant validation.
+chemistry:
+  inputs:
+  - chemical: water
+    role: feedstock
+    inventory_key: feed:WATER
+  - chemical: sodium-chloride
+    inventory_key: feed:SALT
+    role: feedstock
+  - chemical: sodium-carbonate
+    inventory_key: feed:NA2CO3
+    role: feedstock
+  - chemical: sulfuric-acid
+    inventory_key: feed:H2SO4
+    role: feedstock
+  outputs:
+  - chemical: chlorine
+    role: main-product
+    inventory_key: product:CL2
+  - chemical: sodium-hydroxide
+    role: co-product
+    inventory_key: product:NAOH
+  - chemical: hydrogen
+    role: co-product
+    inventory_key: product:H2
+  utilities:
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+  - chemical: steam
+    role: utility
+    inventory_key: feed:MPS
+basis:
+  capacity: 100 kt/a liquid chlorine, ASSUMED
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+- title: Euro Chlor 2022 Eco-profile, Allocation Rules
+  url: https://eurochlor.org/app/uploads/2022/02/2022-Euro-Chlor-Eco-profile.pdf
+- title: European Commission JRC (2014) Best Available Techniques (BAT) Reference Document for the Production of
+    Chlor-alkali (Brinkmann, Giner Santonja, Schorcht, Roudier, Delgado Sancho)
+  doi: 10.2791/13138
+- title: Cox, J.D., Wagman, D.D., Medvedev, V.A. (1989) CODATA Key Values for Thermodynamics. Hemisphere, New York
+lca:
+  source: auto
+maintainers:
+- name: Artur Schweidtmann
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/chlor-alkali-diaphragm-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
