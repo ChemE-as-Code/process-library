@@ -18,7 +18,8 @@ ammonium nitrate, CAN, from BREF values) and no flowsheet. The upgrade models AN
 and replaces the solid AN dataset (DESIGN.md D-001). The CAN dataset stays in this folder,
 hand-written at Tier 1 (`lca/datasets/calcium-ammonium-nitrate-granulation.yaml`): CAN made from
 its own AN solution and ground limestone, about 27 % N. A Tier 2 CAN design (granulation, or the
-AN of this flowsheet mixed with a filler) is an open input.
+AN of this flowsheet mixed with a filler) is an open input. Granulated AN is
+[`ammonium-nitrate-granulated-1`](../ammonium-nitrate-granulated-1/).
 
 ## The process
 

@@ -52,7 +52,8 @@ Product grade, decided against the alternatives:
   are cut off (D-010).
 - **Granulated AN** at Tier 2: granulation needs recycle loops, a drier and screens (SRC-1
   9.2.5.2) that core cannot model as solids; it treats far less air (the BREF's environmental
-  advantage). Not modelled now.
+  advantage). Not modelled here; since January 2027 it is its own entry,
+  `ammonium-nitrate-granulated-1` (#3133), with the screens as a splitter.
 - **CAN** (calcium ammonium nitrate) is a different product and **stays at Tier 1**: the
   hand-written dataset `lca/datasets/calcium-ammonium-nitrate-granulation.yaml` of the
   manifest-only entry (about 27 % N, limestone filler, LVIC-AAF BREF chapter 9 values) is kept
@@ -337,7 +338,7 @@ at concept level (no HAZOP, no SIL; skill `process-safety` not run beyond the sc
 ## Open inputs
 
 - A Tier 2 CAN (granulation) design, from this flowsheet's AN or npk-fertilizers-1's AN solution
-  and calcium carbonate, to replace the Tier 1 CAN dataset; granulated AN (D-001).
+  and calcium carbonate, to replace the Tier 1 CAN dataset (D-001).
 - The electricity of product handling (cut off) and the prill tower fans' pressure drop (D-007).
 - Boiling and crystallisation points of AN solutions for the evaporators' pressures and
   temperatures; the split between E-201's two stages (D-005, L-2).

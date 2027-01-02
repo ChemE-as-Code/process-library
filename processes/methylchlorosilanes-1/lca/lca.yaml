@@ -25,7 +25,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Direct process: ground metallurgical silicon (2.07 t/h) with about 2 % copper in a fluidised bed at 573 K and 400 kPa(a) fluidised by methyl chloride (US 4 500 724 A), 95 % of the silicon and half of the methyl chloride converted per pass, the bed cooled by coils raising MP steam; the methyl chloride recovered in a column at 800 kPa(a) with a brine-cooled vent condenser and recycled, the crude distilled into a heavies residue, a light silanes cut, a MeSiCl3 cut and Me2SiCl2 (US 2 563 557), the close-boiling split at a relative volatility of 1.17 (EP 1 957 504 B1); 60 kt/a Me2SiCl2 in 8000 h"
+technology: "Direct process: ground metallurgical silicon (2.07 t/h) with about 2 % copper in a fluidised bed at 573 K and 400 kPa(a) fluidised by methyl chloride (US 4 500 724 A), 95 % of the silicon and half of the methyl chloride converted per pass, the bed cooled by coils raising MP steam; the methyl chloride recovered in a column at 800 kPa(a) with a brine-cooled vent condenser and recycled, the crude distilled into a heavies residue, a light silanes cut, a MeSiCl3 cut and Me2SiCl2 (US 2 563 557), the close-boiling split on 180 equilibrium stages at a reflux of 144.5; 60 kt/a Me2SiCl2 in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
@@ -61,10 +61,10 @@ flows:
     source: "flowsheet energy streams Q1 (E-101), Q4 (C-302) and Q6 (C-401), 0.529 kWh/kg (D-009)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam 450 kPa(a) from the site steam system, per kWh of heat"
-    source: "flowsheet energy streams Q8 (C-402) and Q10 (C-403), 0.492 kWh/kg (D-009)"
+    source: "flowsheet energy streams Q8 (C-402) and Q10 (C-403), 0.831 kWh/kg (D-009, D-013)"
   - key: product:CW
     missing: "not mapped yet (D-012): connect to heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh"
-    source: "flowsheet energy streams Q3, Q5, Q7, Q9 and Q11, 1.072 kWh/kg (D-009)"
+    source: "flowsheet energy streams Q3, Q5, Q7, Q9 and Q11, 1.412 kWh/kg (D-009, D-013)"
   - key: product:BRINE
     missing: "not mapped yet (D-012); connect to: refrigeration at 243 K (brine) from an electric vapour-compression unit (e.g. processes/utility-chiller), per kWh of heat removed: compressor electricity at its COP, condenser cooling water, refrigerant losses"
     source: "flowsheet energy stream Q12, C-302's vent condenser E-304, 0.033 kWh/kg (D-007, D-009)"
@@ -91,7 +91,7 @@ emission_exclusions:
   - {id: dust, method: non-routine, reason: "The silicon dust past the filter of CY-202 and the hoppers' vents is not estimated (D-006)."}
   - {id: wastewater, method: effluent, reason: "No aqueous effluent in normal operation: the plant is kept dry (chlorosilanes hydrolyse to HCl); the vent scrubber's effluent belongs to the site's thermal oxidiser (D-007)."}
 dataset:
-  version: 0.1.0
+  version: 0.2.0  # 0.1.0 -> 0.2.0: LP steam and cooling water of C-402 and C-403 (D-013, #3130)
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic chemical site with a methyl chloride supply and a steam system, not chosen (GLO); one design case"}

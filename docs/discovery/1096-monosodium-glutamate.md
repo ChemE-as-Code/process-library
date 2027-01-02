@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1096
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Monosodium glutamate (crystalline E 621 monohydrate from a carbohydrate ferment)
 
 **Unreviewed discovery brief for [#1096](https://github.com/ChemE-as-Code/process-library/issues/1096) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Priority P2. No process ID is reserved. Calculation maturity: **not assessed**. Review status: unreviewed.

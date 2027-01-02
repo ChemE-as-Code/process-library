@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1080
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Melamine from urea and the separate guanamine feeds
 
 [Issue #1080](https://github.com/ChemE-as-Code/process-library/issues/1080) · [Coverage #174](https://github.com/ChemE-as-Code/process-library/issues/174) · P2 · **Unreviewed. Calculation maturity is not assessed.** Discovery only, no process ID reserved.

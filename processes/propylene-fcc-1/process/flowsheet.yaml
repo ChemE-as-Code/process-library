@@ -1,0 +1,433 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Polymer-grade propylene from FCC LPG
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Amine and caustic polishing, depropanisation and heat-pumped C3 splitting of the entire olefinic
+    LPG cut from fcc-1 yield 66.17 kt/a of 99.6 mol% propylene, propane and a mixed C4 cut for alkylation.
+  default: true
+  capacity: 8271 kg/h propylene product
+  provenance: assumed
+  source: D-001, full fcc-1 LPG output
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: LPG
+  title: Olefinic FCC LPG
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: LPS
+  title: LP steam 450 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 450
+      provenance: assumed
+      source: design basis, D-003
+    supply_temperature:
+      value: 421.05
+      provenance: assumed
+      source: saturation at 450 kPa(a) (thermo 0.6.1, IAPWS), D-003
+  ports:
+  - id: c101
+    direction: out
+    kind: energy
+- id: POWER
+  title: Electric power
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: feed
+    direction: out
+    kind: energy
+products:
+- id: PG
+  title: Polymer-grade propylene
+  category: product
+  ports:
+  - id: in
+    direction: in
+- id: PA
+  title: Propane to LPG pool
+  category: by_product
+  ports:
+  - id: in
+    direction: in
+- id: C4
+  title: C4 to alkylation
+  category: by_product
+  ports:
+  - id: in
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: design basis, D-003
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: design basis, D-003
+  ports:
+  - id: dep
+    direction: in
+    kind: energy
+  - id: split
+    direction: in
+    kind: energy
+blocks:
+- id: TREAT
+  title: Amine wash and caustic polishing
+  ports:
+  - id: in
+    direction: in
+  - id: out
+    direction: out
+  class: Separating
+- id: DEP
+  title: Depropaniser
+  ports:
+  - id: in
+    direction: in
+  - id: top
+    direction: out
+  - id: bottom
+    direction: out
+  - id: heat
+    direction: in
+    kind: energy
+  - id: cool
+    direction: out
+    kind: energy
+  class: Distilling
+- id: SPL
+  title: Heat-pumped C3 splitter
+  ports:
+  - id: in
+    direction: in
+  - id: top
+    direction: out
+  - id: bottom
+    direction: out
+  - id: power
+    direction: in
+    kind: energy
+  - id: cool
+    direction: out
+    kind: energy
+  class: Distilling
+steps:
+- id: A101
+  title: Amine wash and caustic polishing
+  block: TREAT
+  ports:
+  - id: in
+    direction: in
+    delegates: in
+  - id: out
+    direction: out
+    delegates: out
+  class: Separating
+- id: C101
+  title: Depropaniser
+  block: DEP
+  ports:
+  - id: in
+    direction: in
+    delegates: in
+  - id: top
+    direction: out
+    delegates: top
+  - id: bottom
+    direction: out
+    delegates: bottom
+  - id: heat
+    direction: in
+    kind: energy
+    delegates: heat
+  - id: cool
+    direction: out
+    kind: energy
+    delegates: cool
+  class: Distilling
+- id: C102
+  title: Heat-pumped C3 splitter
+  block: SPL
+  ports:
+  - id: in
+    direction: in
+    delegates: in
+  - id: top
+    direction: out
+    delegates: top
+  - id: bottom
+    direction: out
+    delegates: bottom
+  - id: power
+    direction: in
+    kind: energy
+    delegates: power
+  - id: cool
+    direction: out
+    kind: energy
+    delegates: cool
+  class: Distilling
+streams:
+- id: S1
+  title: Raw LPG
+  from: LPG.out
+  to: A101.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 36463.8
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.2800301680181008
+          C3H8: 0.11453106871864123
+          IC4: 0.21086612651967593
+          NC4: 0.07686544611926768
+          C4H8: 0.3177071906243144
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: S2
+  title: Treated LPG
+  from: A101.out
+  to: C101.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 36463.8
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.2800301680181008
+          C3H8: 0.11453106871864123
+          IC4: 0.21086612651967593
+          NC4: 0.07686544611926768
+          C4H8: 0.3177071906243144
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: S3
+  title: C3 concentrate
+  from: C101.top
+  to: C102.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 11946.165269831326
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.7097254923826735
+          C3H8: 0.2902745076173266
+          IC4: 0.0
+          NC4: 0.0
+          C4H8: 0.0
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: S4
+  title: Mixed C4
+  from: C101.bottom
+  to: C4.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 24517.634730168676
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.0
+          C3H8: 0.0
+          IC4: 0.3482864648162389
+          NC4: 0.12695825041820935
+          C4H8: 0.5247552847655517
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 313.15
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: S5
+  title: Propylene
+  from: C102.top
+  to: PG.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 8271.441178460276
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.9959999999999999
+          C3H8: 0.004
+          IC4: 0.0
+          NC4: 0.0
+          C4H8: 0.0
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 310.15
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: S6
+  title: Propane
+  from: C102.bottom
+  to: PA.in
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 3674.7240913710493
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        values:
+          C3H6: 0.03571091515839516
+          C3H8: 0.9642890848416048
+          IC4: 0.0
+          NC4: 0.0
+          C4H8: 0.0
+        basis: mole_fraction
+      phase:
+        value: liquid
+        provenance: assumed
+        source: D-003 battery limits
+      temperature:
+        value: 303.9
+        provenance: assumed
+        source: D-003 battery limits
+      pressure:
+        value: 1100
+        provenance: assumed
+        source: D-003 battery limits
+  template: mix
+- id: Q1
+  title: Reboiler
+  from: LPS.c101
+  to: C101.heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 4355.421065022143
+  kind: energy
+- id: Q2
+  title: Condenser
+  from: C101.cool
+  to: CW.dep
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 4355.421065022143
+  kind: energy
+- id: P1
+  title: Vapour recompression
+  from: POWER.feed
+  to: C102.power
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 1679.0821435276137
+  kind: energy
+- id: Q3
+  title: Trim cooling
+  from: C102.cool
+  to: CW.split
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 splits and D-003 duties'
+        value: 1679.0821435276137
+  kind: energy

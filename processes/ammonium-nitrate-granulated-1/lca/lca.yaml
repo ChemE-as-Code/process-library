@@ -1,0 +1,93 @@
+# Goal and scope of the ammonium-nitrate-granulated-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results);
+# never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of granules from the design case of process/flowsheet.yaml. This study
+# links no background, so every feed, utility and waste carries `missing:` with the activity it
+# should connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links
+# the ammonia to ammonia-1, the nitric acid to nitric-acid-1 and the clay to its shared entry; the
+# shared lci/mappings.yaml links electricity, cooling water and the effluent. The cleaned off-gas
+# is an emission, counted by its components; air and water vapour are free.
+#
+# The granules are the one product: no co-product, so no allocation (D-001).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of fertiliser-grade ammonium nitrate granules made
+  by pressure neutralisation of 60 wt% nitric acid with gaseous ammonia, evaporation to a 95 wt%
+  solution and rotary drum granulation on dry recycle, at the concept stage: which raw materials,
+  utilities, wastes and emissions the plant exchanges per kg of granules, as the foreground for a
+  cradle-to-gate study with the library's ammonia (ammonia-1) and nitric acid (nitric-acid-1), and
+  on the same basis as the prills of ammonium-nitrate-1.
+functional_unit: {product: GRAN, amount: 1, unit: kg, source: "1 kg of coated ammonium nitrate granules (98.5 wt% NH4NO3, 1.0 wt% magnesium sulfate, 0.2 wt% clay, 0.3 wt% water; 34.5 % N) at the plant gate to storage, stream S25 (D-001, D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Single-stage pressure neutraliser at 400 kPa(a) and 453 K on gaseous ammonia and 60 wt% nitric acid, 76 wt% solution; two-stage vacuum evaporator on the neutraliser loop and the process steam to 95 wt% (both as ammonium-nitrate-1); rotary drum granulator at 388 K on 1.75 kg of screened dry recycle per kg of product, magnesium sulfate monohydrate as granulation aid and stabiliser; drying drum on the warm air of a fluidised-bed product cooler; screens, oversize crusher, clay coating; cyclones and a wet scrubber acidified with nitric acid, its liquor to the evaporator; condensates neutralised and cleaned by reverse osmosis; 500 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:NHF
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
+    source: "flowsheet stream S01, 0.2097 kg/kg (0.2130 kg per kg NH4NO3 in the granules, D-003)"
+  - key: feed:HNF
+    missing: "linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate"
+    source: "flowsheet stream S05, 1.292 kg/kg of 60 wt% acid (0.775 kg HNO3), the neutraliser's and the two neutralisations of free ammonia (D-003, D-006, D-007)"
+  - key: feed:MGF
+    missing: "no library producer and no shared entry yet; connect to: magnesium sulfate monohydrate (kieserite) at the plant gate, per kg of monohydrate"
+    source: "flowsheet stream S41, 0.0115 kg/kg of MgSO4.H2O (1.0 wt% MgSO4 in the granules, ASSUMED, D-001)"
+  - key: feed:CLF
+    missing: "linked in the Atlas LCI to the shared clay entry (lca/mappings.yaml); connect to: kaolin or diatomaceous earth, ground, per kg"
+    source: "flowsheet stream S55, 0.0020 kg/kg of coating clay (ASSUMED amount, D-001)"
+  - {key: feed:AIR, free: true, source: "ambient air through the cooler, the drying drum and the scrubber, stream S23: a resource taken from nature without burden; its nitrogen and oxygen leave unchanged in S27"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (fans), P2 (pumps, the neutraliser loop, reverse osmosis, vacuum pumps) and P3 (drums, elevators, screens, crushers, ASSUMED allowances), 0.0358 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q05 (process steam surplus), Q06 (vacuum condenser), Q09 (condensate cooler), Q12 and Q13 (the two neutralisations of free ammonia), 0.205 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the RO permeate (about 11 mg/kg ammonium nitrate, 1.6 g N per t of granules), BAT of LVIC-AAF BREF section 9.5; reuse as boiler feed water or nitric acid absorber water is an option (D-006)"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy), D-010; connect to: treatment of industrial waste water with its nitrogen load (nitrification and denitrification), per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S35, 0.372 kg/kg (D-006)"
+  # --- emissions: the cleaned off-gas, counted by its components
+  - {key: product:EXH, emission: true, source: "off-gas of the cooler and the drying drum after the cyclones and the acidified scrubber, stream S27 (D-007)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "free ammonia of the solution the scrubber does not take up: 162 g per t, 50 mg/Nm3 dry (EFMA BAT Booklet No. 6 section 8.1.1, emission points other than prill towers and granulators on molten ammonium nitrate, D-007)"}
+  - {key: emission:AN, missing: "elementary flow: particulate matter (ammonium nitrate granulation dust) to air, high stack; no CAS-based identity in the packaged crosswalk; split by size in lca/mappings.yaml", source: "ammonium nitrate dust after cyclones and scrubber: 96 g per t; with the magnesium sulfate 97 g per t, 30 mg/Nm3 dry (EFMA BAT Booklet No. 6 section 8.1.1, D-007)"}
+  - {key: emission:MGS, missing: "elementary flow: particulate matter (the magnesium sulfate in the granulation dust) to air, high stack; split by size in lca/mappings.yaml", source: "magnesium sulfate in the same dust, 1 g per t (D-007)"}
+  - {key: emission:CLY, missing: "elementary flow: particulate matter (coating clay) to air; split by size in lca/mappings.yaml", source: "0 in the design case: the clay is added after the cooler, outside the scrubbed section; coating dust is an emission exclusion below"}
+  - {key: emission:HNO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case: the scrubber's acid is dosed to its liquor and stays there (D-007); listed because propagate carries every component of the template"}
+  - {key: emission:N2, free: true, source: "nitrogen of the cooling air, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the cooling air, returned unchanged"}
+  - {key: emission:H2O, free: true, source: "water vapour: the solution's water dried off and the permeate evaporated in the scrubber, 143 kg per t (D-008)"}
+emission_exclusions:
+  - {id: n2o-decomposition, method: non-routine, reason: "Nitrous oxide from the thermal decomposition of ammonium nitrate in the neutraliser at 453 K and the 423 K solution is not quantified by any open source read here; not estimated, not claimed zero (D-010)."}
+  - {id: neutraliser-vent, method: non-routine, reason: "A continuous process vent, listed here because the schema has no process-vent method: the inerts that come with the ammonia gas, vented from the neutraliser system with traces of ammonia, are not in the flowsheet: ammonia-1's product is taken as pure (D-003, D-010)."}
+  - {id: vacuum-vents, method: non-routine, reason: "Continuous vents, listed here because the schema has no process-vent method: the vacuum pumps' vents of E-201 (non-condensables with traces of ammonia) are not estimated; the vapour's ammonia is ASSUMED to stay in the condensate (D-006, D-010)."}
+  - {id: coating-and-handling-dust, method: non-routine, reason: "Dust of the coating drum, the screens, the conveyors and loading is not in the flowsheet. US EPA's AP-42 section 8.3 background report Table 2.3-1 gives 0.02 kg/Mg controlled for coating; the screens and elevators would be vented to the same scrubber (D-007, D-010)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia from flanges, seals and valves and ammonium nitrate losses to drain are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Ammonia lost from the vents of hot solution tanks is not estimated: the plant has no solution tank in this flowsheet (D-010)."}
+cutoff:
+  - {id: loading-and-storage, title: "Conveying to storage, storage conditioning and loading of the granules", unit: kWh, reason: "Outside the flowsheet, which ends at the coating drum; no open figure, so no amount is given (D-008, D-010)"}
+  - {id: coating-oil, title: "Oil, wax or amine that binds the coating clay", unit: kg, reason: "Manufacturer-specific, no open amount; the clay is counted without a binder (D-001, D-010)"}
+  - {id: ro-membranes, title: "Reverse osmosis membrane elements of C-202", unit: kg, reason: "Area and life not sized at the concept stage; cut off without an amount (D-006, D-010)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside an ammonia and a nitric acid plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #3133, unreviewed"

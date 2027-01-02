@@ -1,0 +1,538 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Hydrogen from coal gasification
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+- id: design
+  description: ASSUMED 100000 Nm3/h product
+  default: true
+feeds:
+- id: COAL
+  title: Delivered dry coal
+  ports:
+  - id: p1
+    direction: out
+  category: raw_material
+- id: GOX
+  title: ASU oxygen
+  ports:
+  - id: p2
+    direction: out
+  category: raw_material
+- id: WATER
+  title: Slurry and quench water
+  ports:
+  - id: p3
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Site electricity
+  ports:
+  - id: p14
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: SLAG
+  title: Slag
+  ports:
+  - id: p4
+    direction: in
+  category: solid_waste
+- id: SOUR
+  title: Sour water
+  ports:
+  - id: p7
+    direction: in
+  category: wastewater
+- id: VENT
+  title: Fossil CO2
+  ports:
+  - id: p8
+    direction: in
+  category: emission
+- id: ACID
+  title: Acid gas to external Claus
+  ports:
+  - id: p9
+    direction: in
+  category: off_gas
+- id: H2
+  title: PSA hydrogen
+  category: product
+  ports:
+  - id: p11
+    direction: in
+- id: TAIL
+  title: Tail gas for external firing
+  category: off_gas
+  ports:
+  - id: p12
+    direction: in
+blocks:
+- id: GAS
+  title: Slurry gasification and quench
+  ports:
+  - id: p1
+    direction: in
+  - id: p2
+    direction: in
+  - id: p3
+    direction: in
+  - id: p4
+    direction: out
+  - id: p5
+    direction: out
+  class: ReactingChemicals
+- id: WGS
+  title: Full sour shift
+  ports:
+  - id: p5
+    direction: in
+  - id: p6
+    direction: out
+  class: ReactingChemicals
+- id: AGR
+  title: Condensation and cold methanol scrubbing
+  ports:
+  - id: p6
+    direction: in
+  - id: p7
+    direction: out
+  - id: p8
+    direction: out
+  - id: p9
+    direction: out
+  - id: p10
+    direction: out
+  class: SeparatingByPhysicalProcess
+- id: PSA
+  title: Reheat, compression and PSA
+  ports:
+  - id: p10
+    direction: in
+  - id: p11
+    direction: out
+  - id: p12
+    direction: out
+  - id: p14
+    direction: in
+    kind: energy
+  class: SeparatingByPhysicalProcess
+steps:
+- id: GAS1
+  title: Slurry gasification and quench
+  ports:
+  - id: p1
+    direction: in
+    delegates: p1
+  - id: p2
+    direction: in
+    delegates: p2
+  - id: p3
+    direction: in
+    delegates: p3
+  - id: p4
+    direction: out
+    delegates: p4
+  - id: p5
+    direction: out
+    delegates: p5
+  class: ReactingChemicals
+  block: GAS
+  reactions:
+  - POX
+- id: WGS1
+  title: Full sour shift
+  ports:
+  - id: p5
+    direction: in
+    delegates: p5
+  - id: p6
+    direction: out
+    delegates: p6
+  class: ReactingChemicals
+  block: WGS
+  reactions:
+  - SHIFT
+- id: AGR1
+  title: Condensation and cold methanol scrubbing
+  ports:
+  - id: p6
+    direction: in
+    delegates: p6
+  - id: p7
+    direction: out
+    delegates: p7
+  - id: p8
+    direction: out
+    delegates: p8
+  - id: p9
+    direction: out
+    delegates: p9
+  - id: p10
+    direction: out
+    delegates: p10
+  class: SeparatingByPhysicalProcess
+  block: AGR
+- id: PSA1
+  title: Reheat, compression and PSA
+  ports:
+  - id: p10
+    direction: in
+    delegates: p10
+  - id: p11
+    direction: out
+    delegates: p11
+  - id: p12
+    direction: out
+    delegates: p12
+  - id: p14
+    direction: in
+    kind: energy
+    delegates: p14
+  class: SeparatingByPhysicalProcess
+  block: PSA
+streams:
+- id: S1
+  title: Delivered dry coal to Slurry gasification and quench
+  from: COAL.p1
+  to: GAS1.p1
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 101
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 55712.94726510216
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          FUEL: 0.2857142857142857
+          ASH: 0.7142857142857143
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S2
+  title: ASU oxygen to Slurry gasification and quench
+  from: GOX.p2
+  to: GAS1.p2
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 3100
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 42679.49414732674
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          O2: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S3
+  title: Slurry and quench water to Slurry gasification and quench
+  from: WATER.p3
+  to: GAS1.p3
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 101
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 72933.31278340645
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2O: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S4
+  title: Slurry gasification and quench to Slag
+  from: GAS1.p4
+  to: SLAG.p4
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 350
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 101
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 5064.81338773656
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          ASH: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S5
+  title: Slurry gasification and quench to Full sour shift
+  from: GAS1.p5
+  to: WGS1.p5
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 530
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 2800
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 166260.9408080988
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          CO: 0.3448275862068966
+          CO2: 0.038314176245210725
+          H2: 0.22988505747126436
+          H2O: 0.3793103448275862
+          N2: 0.0038314176245210726
+          H2S: 0.0038314176245210726
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S6
+  title: Full sour shift to Condensation and cold methanol scrubbing
+  from: WGS1.p6
+  to: AGR1.p6
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 520
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 2700
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 166260.9408080988
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          CO2: 0.3831417624521073
+          H2: 0.5747126436781609
+          H2O: 0.034482758620689655
+          N2: 0.0038314176245210726
+          H2S: 0.0038314176245210726
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S7
+  title: Condensation and cold methanol scrubbing to Sour water
+  from: AGR1.p7
+  to: SOUR.p7
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 310
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 101
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 5469.9984587554845
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2O: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S8
+  title: Condensation and cold methanol scrubbing to Fossil CO2
+  from: AGR1.p8
+  to: VENT.p8
+  template: vent
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 101
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 148567.85937360575
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          CO2: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S9
+  title: Condensation and cold methanol scrubbing to Acid gas to external Claus
+  from: AGR1.p9
+  to: ACID.p9
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 150
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 1148.0243678869535
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2S: 1.0
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S10
+  title: Condensation and cold methanol scrubbing to Reheat, compression and PSA
+  from: AGR1.p10
+  to: PSA1.p10
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 240
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 2500
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 11075.05860785061
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2: 0.9933774834437086
+          N2: 0.006622516556291391
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S11
+  title: PSA hydrogen
+  from: PSA1.p11
+  to: H2.p11
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 2850
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 9038.99348621397
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2: 0.9989999999999999
+          N2: 0.0009999999999999998
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S12
+  title: Tail gas for external firing
+  from: PSA1.p12
+  to: TAIL.p12
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      pressure:
+        value: 130
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
+      flow:
+        value: 2036.0651216366389
+        basis: mass
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+      composition:
+        values:
+          H2: 0.9540028648734681
+          N2: 0.04599713512653191
+        basis: mole_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED batch D-2'
+- id: S14
+  title: Site electricity including PSA feed compression
+  from: POWER.p14
+  to: PSA1.p14
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 10000
+        provenance: assumed
+        source: ASSUMED DESIGN D-3
