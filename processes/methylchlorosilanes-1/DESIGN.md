@@ -38,6 +38,10 @@ package method and the underlying work it comes from, which was not read here (l
 | SRC-8 | NIST Chemistry WebBook, SRD 69, dichlorodimethylsilane (C75785), condensed-phase and phase-change data | liquid S 270.4 J/(mol K) and Cp 171.5 J/(mol K) at 298.15 K (Samorukov and Kostryukov 1971); heat of vaporisation 31.5 kJ/mol at 316 K (Jenkins and Chambers 1954); boiling points 342.5 to 345 K; no formation enthalpy listed | read | D-005 (the missing value), cross-check of SRC-7 |
 | SRC-9 | PubChem CIDs 5461123 (silicon), 6398 (Me2SiCl2), 6399 (MeSiCl3), 6397 (Me3SiCl), 6376 (MeHSiCl2), 78276 (the disilane), 6324, 6325 | identity (formula, InChIKey, CAS, ChEBI cross-references); the hazard classifications are SRC-11 | read (PUG REST) | materials, registry |
 | SRC-11 | PubChem PUG View, GHS Classification of CID 6376 (dichloromethylsilane, MeHSiCl2) and CID 6327 (methyl chloride), https://pubchem.ncbi.nlm.nih.gov/compound/6376 and /6327 | the aggregated GHS hazard statements (from ECHA C&L notifications, NITE-CMC and, for methyl chloride, Regulation (EC) No 1272/2008): MeHSiCl2 H225, H260, H261, H301, H314, H318, H330, H331, H335; methyl chloride H220, H280, H332, H336, H341, H351, H373 (with H340, H360, H361, H370, H372 in some notifications) | read (PUG View JSON, 2026-11-20); facts only | D-011 |
+| SRC-12 | US 4 411 740 A (Dow Corning, 1983), separation of chlorosilanes by extractive distillation, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4411740 | background: 200 or more stages for a satisfactory commercial separation, Me2SiCl2 sometimes needed below about 500 ppm MeSiCl3; the Example's run 1 without solvent: a 100-stage bubble-cap column at a condenser pressure of 1 atm and a reflux of 80, 7.23 wt% MeSiCl3 fed at 27 C on stage 50, overhead at 67.8 +- 0.1 C, bottoms with 9500 ppm MeSiCl3 and 97.38 % Me2SiCl2 (distillate rate not stated) | read (USPTO, 2027-01-02); patent, facts only | D-013 |
+| SRC-13 | US 8 062 483 B2 (Dow Corning, 2011), the US family member of SRC-3, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8062483 | Examples 1 and 2: SRC-3's relative volatilities (1.20 at 50/50, 1.17 at 10/90 without an aid) were measured by headspace analysis of vials equilibrated at room temperature; Fig. 1 (read off): about 1.17 near pure Me2SiCl2 to about 1.14 at 26 mol% MeSiCl3, temperature not stated | read (USPTO, 2027-01-02); patent, facts only | D-008, D-013 |
+| SRC-14 | NIST Chemistry WebBook, SRD 69, phase-change data of C75785 (Me2SiCl2), C75796 (MeSiCl3) and C75774 (Me3SiCl), https://webbook.nist.gov/cgi/cbook.cgi?ID=C75785&Mask=4 | Antoine vapour-pressure fits: Me2SiCl2 300.9 to 345.3 K and MeSiCl3 286.9 to 337.5 K (Jenkins and Chambers 1954), Me3SiCl 274.3 to 326.03 K (Capkova and Fried 1964); the fits `thermo` uses by default for the three (SRC-7) | read (2027-01-02); facts only | D-013 |
+| SRC-15 | Qiu, Z. et al. (2005) J. Zhejiang Univ. Sci. 6B(6), 559, doi 10.1631/jzus.2005.B0559: isobaric vapour-liquid equilibrium of MeHSiCl2, MeSiCl3 and Me2SiCl2 | measured boiling points at 101.325 kPa: MeHSiCl2 314.41, MeSiCl3 339.50, Me2SiCl2 343.46 K; boiling temperatures of the mixtures measured, the vapour compositions calculated from them, not analysed | read (publisher's PDF, 2027-01-02); facts only | D-013 |
 | SRC-10 | processes/chloromethane-1, maleic-anhydride-1, tert-butyldimethylsilyl-chloride-1 (this library) | the methyl chloride product; the balance-script pattern and the steam export at share 0; the consumer of Me2SiCl2 | library, internal | D-003, D-012 |
 
 Searched and not found openly (2026-11-19): a formation enthalpy of Me2SiCl2 or a heat of
@@ -67,9 +71,9 @@ Rejected:
   to a cooler, more selective one): SRC-6 gives laboratory selectivities only; recorded as an
   improvement.
 - extractive distillation of MeSiCl3/Me2SiCl2 with benzonitrile (SRC-3): raises the relative
-  volatility from 1.17 to about 1.30 and roughly doubles the distillate at the same reboiler
-  duty, but adds an aid to recover, and core has no model of it (L-4); kept as the main open
-  improvement of C-403's 3.1 MW reboilers.
+  volatility from 1.17 to about 1.30 (at room temperature, SRC-13) and roughly doubles the
+  distillate at the same reboiler duty, but adds an aid to recover, and core has no model of it
+  (L-4); kept as the main open improvement of C-403's 4.8 MW reboilers (D-013).
 - the hydrolysis of Me2SiCl2 to siloxanes with the HCl returned to methyl chloride (the issue's
   optional step): a separate product (silicones) and a separate entry; the HCl loop with
   chloromethane-1 and hydrogen-chloride-1 is a follow-up.
@@ -138,7 +142,7 @@ Decision: cyclones return the fines to the bed (SRC-1 recycles fines of 2 to 50 
 state the 5 % of the silicon that does not convert and all the copper leave as spent contact
 mass and filter dust (CY202, a component separator: every solid to SPENT, 105 kg/h, ASSUMED),
 cooled under nitrogen to treatment (D-012). The cooling from the bed's 573 K to 313 K is about
-6 kW (scripts/balance.py, the solids' heat capacities of SRC-7), 0.08 % of the cooling water: a
+6 kW (scripts/balance.py, the solids' heat capacities of SRC-7), 0.06 % of the cooling water: a
 water-jacketed hopper, ASSUMED, left out of the flowsheet's duties and recorded here. The crude
 gas carries no solids in the model; a hot scrubber with condensed crude takes the last dust
 before E-301 (not modelled).
@@ -174,7 +178,7 @@ Rejected: venting from the cooling-water drum (the loss above); a higher column 
 pressure and its power up); SRC-2's 722 kPa(a) on colder cooling water (a site choice not made
 here).
 
-## D-008 Distillation train (2026-11-19)
+## D-008 Distillation train (2026-11-19; the reflux and stages of C-402 and C-403 replaced by D-013, 2027-01-02)
 Decision: three columns after SRC-2's columns 2 to 4, at 200 kPa(a) at their tops (ASSUMED, so
 that the condensers run on cooling water), component separators with ASSUMED splits for SRC-2's
 cuts. Their temperatures are bubble and dew points by Raoult's law (scripts/balance.py, SRC-7):
@@ -183,7 +187,7 @@ cuts. Their temperatures are bubble and dew points by Raoult's law (scripts/bala
   reflux 0.5.
 - C402 (lights): everything boiling below MeSiCl3 overhead with 2 % of the MeSiCl3 and 0.2 % of
   the Me2SiCl2 (SRC-2: about 7 % MeSiCl3 in its column 3 overhead), 2 % of the Me3SiCl to the
-  bottoms; reflux 15. The lights cut (462 kg/h: 57 wt% Me3SiCl, 29 % MeHSiCl2, 8 % methyl
+  bottoms; reflux 38.8 on 80 stages (D-013; until then 15, ASSUMED). The lights cut (462 kg/h: 57 wt% Me3SiCl, 29 % MeHSiCl2, 8 % methyl
   chloride) is a co-product; its own separation (Me3SiCl forms an azeotrope with SiCl4, not
   modelled) is outside the boundary. With its methyl chloride it condenses from a dew point of
   344.9 K to a bubble point of 314.7 K at 200 kPa(a), 11.6 K above the cooling-water return, so
@@ -191,14 +195,12 @@ cuts. Their temperatures are bubble and dew points by Raoult's law (scripts/bala
   165 kPa) for storage.
 - C403 (MeSiCl3/Me2SiCl2): an overhead of 89 wt% MeSiCl3 (SRC-2: about 90 %) and a bottoms of
   99.51 wt% Me2SiCl2 (SRC-2: 99.5 %), by splits ASSUMED for these purities (MeSiCl3 94 % and
-  Me2SiCl2 0.86 % overhead). Relative volatility 1.17, SRC-3's value for a 10/90 mixture (the
-  feed is 6.6 mol% MeSiCl3). scripts/balance.py: Underwood's minimum reflux 78.0 (saturated
-  liquid feed), reflux 93.6 at 1.2 times it, Fenske's minimum 47.8 stages and 93 theoretical
-  stages (Gilliland after Eduljee), boil-up 419 kmol/h. SRC-3 states 200 or more stages for a
-  commercial split: a tighter MeSiCl3 specification or real-tray efficiencies would explain the
-  difference (open input). Two shells in series, ASSUMED.
-Rejected: stage models of the columns (no property package of core covers the chlorosilanes,
-L-4); a benzonitrile extractive column (D-001).
+  Me2SiCl2 0.86 % overhead). Reflux 144.5 on 180 stages, overhead vapour 645 kmol/h (D-013).
+  Until then the design took SRC-3's relative volatility of 1.17 for a 10/90 mixture: Underwood's
+  minimum reflux 78.0, reflux 93.6, 93 theoretical stages. That value holds at room temperature
+  (SRC-13), not at the column's 363 to 367 K. Two shells in series, ASSUMED.
+Rejected: a benzonitrile extractive column (D-001); stage models from a property package (none
+of core's covers the chlorosilanes, L-4; D-013 uses an ideal liquid instead).
 
 ## D-009 Utilities and heat: every energy flow (2026-11-19, revised 2026-11-20)
 Decision: scripts/balance.py gives each duty and power:
@@ -211,8 +213,8 @@ Decision: scripts/balance.py gives each duty and power:
   its feeds (V-302's liquid at 313 K, K-303's gas at 376.8 K) to its outlets.
 - C-401 (Q6, Q7): condenser and residue cooler 798.7 kW; reboiler 543.2 kW of MP steam (the
   residue boils at 444.5 K at 200 kPa(a), too hot for LP steam).
-- C-402 (Q8, Q9): 601.5 kW of LP steam, 593.2 kW to cooling water.
-- C-403 (Q10, Q11): 3088.4 kW of LP steam, 3255.9 kW to cooling water.
+- C-402 (Q8, Q9): 1481.8 kW of LP steam, 1473.5 kW to cooling water (D-013).
+- C-403 (Q10, Q11): 4751.1 kW of LP steam, 4918.7 kW to cooling water (D-013).
 - The condensers take each overhead from its dew to its bubble point (Raoult) at its reflux.
 - P1: silicon milling, conveying and lock hoppers at 50 kWh/t of silicon (an allowance,
   ASSUMED; no open figure read) and the feed pump, 106.2 kW; P2: K-303 (92.3 kW shaft at an
@@ -223,7 +225,7 @@ Decision: scripts/balance.py gives each duty and power:
 - Not in the flowsheet: the spent contact mass's cooling, about 6 kW (D-006); the brine plant's
   own electricity and heat rejection, which belong to the brine utility (D-012).
 Per kg of Me2SiCl2: electricity 0.028 kWh, MP steam raised 0.618 kWh and drawn 0.529 kWh, LP
-steam 0.492 kWh, cooling water 1.072 kWh, brine 0.033 kWh. C-403 takes 40 % of the steam drawn.
+steam 0.831 kWh, cooling water 1.412 kWh, brine 0.033 kWh. C-403 takes 47 % of the steam drawn.
 The plant could run E-101 and the MP reboilers on its own steam; the flowsheet keeps the export
 and the draw apart so that each terminal has one level and direction, as maleic-anhydride-1
 does.
@@ -237,7 +239,8 @@ R-201's coils (D-005).
 Decision: only what the balance gives (equipment/equipment-list.yaml): R-201's inlet gas, about
 0.94 m3/s at 573 K and 400 kPa(a), gives about 2 m of diameter at an ASSUMED superficial velocity
 of 0.3 m/s (no open source on it read); the bed inventory and height are not sized (no
-productivity per unit of contact mass in absolute units read, L-3). C-403's stages from D-008.
+productivity per unit of contact mass in absolute units read, L-3). C-402's and C-403's stages
+from D-013.
 
 ## D-011 Hazards (2026-11-19)
 Screening notes for a later HAZOP (no study yet):
@@ -296,6 +299,79 @@ build links 1.0073 kg of silicon metal per kg of Si. The grade fits: SRC-1 asks 
 98 % Si. The milling to 100 to 150 um stays this plant's electricity allowance (D-009); the
 silicon's Fe, Al and Ca (0.73 wt%) are still not in this balance (D-001).
 
+## D-013 C-402 and C-403 stage by stage: both refluxes were below the minimum (2027-01-02, process-library#3130)
+The library's minimum-reflux screen (#1885) flagged both columns: C-402's reflux of 15 against a
+screened minimum of 31.5, C-403's 93.6 against 129.6. Both defects are real.
+
+Decision: C-402 at reflux 38.8 on 80 stages, the feed on stage 26; C-403 at reflux 144.5 on 180
+stages, the feed on stage 70. Both are 1.2 times the minimum found here (ASSUMED factor, as D-008
+had). Stages are equilibrium stages with the total condenser (stage 1) and the reboiler counted.
+The pressure stays 200 kPa(a), and so do the splits of D-008.
+
+Method: `cheme run scripts/silane_columns.py`, a check script (library ADR 0069). It solves the
+component, equilibrium and energy balances of every stage together by Newton's method, with the
+feeds and cuts of the flowsheet and the enthalpies of scripts/balance.py. The liquid and the gas
+are ideal (K = Psat/P): no property package of core covers the chlorosilanes (L-4), and no
+activity-coefficient parameters were made up. The specification is the cut's flow with, for C-402,
+2 % of the Me3SiCl in the bottoms and, for C-403, the product's 0.49 wt% MeSiCl3. The minimum is
+the reflux that 300 (C-402) or 600 stages (C-403) need with the best feed stage.
+
+Feed state: both feeds are liquids at their bubble point at the column's own 200 kPa(a) (S14 the
+condensed overhead of C-401, S16 the bottoms of C-402), so q = 1.00. The screen's known defect, a
+subcooled feed, does not apply. For C-403 it erred the other way: S16's stated 366.5 K is the
+rounded value of 366.45 K, and the screen read it as a saturated vapour (q = 0). That is why its
+129.6 is above the 118 that Underwood gives with q = 1. The 200 kPa(a) it took from a product
+stream is the pressure D-008 states.
+
+Relative volatility of MeSiCl3 to Me2SiCl2: 1.116 at 363 K and 1.112 at 366.5 K, the ratio of the
+vapour pressures of SRC-14. SRC-3's 1.17 was measured on vials at room temperature (SRC-13). The
+same vapour pressures give 1.18 at 298 K, so the two agree: the pair is close to ideal, and the
+volatility falls with temperature. D-008 had used a room-temperature value about 65 K too low for
+the column. The difference is large because the minimum reflux goes with 1/(alpha - 1).
+
+| | C-402 | C-403 |
+|---|---|---|
+| former reflux | 15 | 93.6 |
+| what it reaches, on 300 or 600 stages | 49 % of the Me3SiCl overhead instead of 98 % | bottoms of 98.0 wt% Me2SiCl2 instead of 99.5 % |
+| Underwood's minimum, volatilities from the top's to the bottom's temperature | 30.9 to 35.8 | 113.8 to 118.0 |
+| stage-by-stage minimum | 32.3 | 120.4 |
+| reflux needed on fewer stages | 42.9 (60), 39.2 (70), 37.1 (80), 35.8 (90) | 147.9 (140), 138.2 (160), 132.6 (180), 129.1 (200) |
+| design | 38.8 on 80 stages | 144.5 on 180 stages |
+| what it reaches | 98.7 % of the Me3SiCl overhead | 99.7 wt% Me2SiCl2; the cut 91 wt% MeSiCl3 |
+| overhead vapour | 179 kmol/h | 645 kmol/h |
+
+The stages are chosen so that the design still meets the specification when one input is less
+favourable. The vapour-pressure fits are extrapolated by 20 to 40 K at 200 kPa(a), which is the
+main uncertainty. On the design's stages C-402 needs a reflux of 34.8 with the
+Landolt-Boernstein Antoine fits (also extrapolated), 36.3 with the Ambrose-Walton
+corresponding-states correlation and 37.4 with a pressure drop of 0.25 kPa per stage (ASSUMED).
+C-403 needs 144.5, 110.3 and 138.8. The first equals the design's reflux, so C-403 has no margin
+left in that case.
+
+Check against a measured column: SRC-12's 100-stage column without solvent (reflux 80, 1 atm) left
+0.97 wt% MeSiCl3 in the Me2SiCl2. The model gives 0.68 wt% at a stage efficiency of 100 %, 0.87 at
+90 % and 1.18 at 80 %. The distillate rate is not stated and was set to give the measured overhead
+temperature, so this supports the volatility but does not prove it. SRC-15's boiling points, 4.0 K
+apart at 1 atm, fit the vapour pressures too. SRC-3's and SRC-12's 200 or more stages are for a
+product sometimes below 500 ppm MeSiCl3; this design's 0.5 wt% needs fewer.
+
+Effect: C-402's reboiler goes from 601.5 to 1481.8 kW and its condenser from 593.2 to 1473.5 kW;
+C-403's from 3088.4 to 4751.1 kW and from 3255.9 to 4918.7 kW. The LP steam goes from 0.492 to
+0.831 kWh and the cooling water from 1.072 to 1.412 kWh per kg of Me2SiCl2. No material flow
+changes.
+
+What the component separators still simplify: in the model C-402's cut takes 2.7 % of the MeSiCl3
+and 0.12 % of the Me2SiCl2, where D-008 has 2 % and 0.2 %. That is about 4 kg/h of MeSiCl3 more
+and 6 kg/h of Me2SiCl2 less, and it brings the cut closer to SRC-2's 7 % MeSiCl3 (3.7 against the
+flowsheet's 2.8 wt%). The splits stay, as the shift is below 1 % of the MeSiCl3 and hardly changes
+C-403's feed.
+
+Rejected: keeping SRC-3's 1.17; fewer stages at a higher reflux (140 stages need 147.9 for C-403).
+Open improvement: C-403 at 1 atm. The same 180 stages would need a reflux of 104.8 instead of
+132.6, and its overhead at about 340 K would still condense on cooling water. It changes D-008's
+pressure basis and the column's diameter, so it is a decision of its own. A wider set of
+vapour-pressure data, to 370 K, would settle the margin.
+
 ## Method and dependency table
 
 | step | status | basis |
@@ -309,7 +385,7 @@ silicon's Fe, Al and Ca (0.73 wt%) are still not in this balance (D-001).
 | reactor heat Q2 (solids, Me2SiCl2's formation enthalpy ASSUMED) | script | D-005 |
 | V-302 flash, C-302's vent and E-304 (Raoult) | script | D-007 |
 | Q1, Q3 to Q12, P1 to P3, bubble, dew and mixing temperatures | script | D-007 to D-009 |
-| C-403 minimum reflux and stages (Underwood, Fenske, Gilliland) | script | D-008 |
+| C-402 and C-403 minimum reflux, design reflux and stages (stage by stage, ideal liquid) | check script scripts/silane_columns.py | D-013 |
 | R-201 diameter | by hand from the gas flow | D-010 |
 | LCI inventory | done, most backgrounds unmapped | D-012 |
 
@@ -337,7 +413,8 @@ silicon's Fe, Al and Ca (0.73 wt%) are still not in this balance (D-001).
   mass purge, and no rate law with adsorption terms (SRC-1's Voorhoeve form); the conversion,
   the distribution and the lumped by-product chemistry are inputs (D-004, D-010).
 - L-4: no property package or column model for chlorosilanes: the four columns are fixed splits,
-  and their duties and C-403's stages are the script's shortcut methods; the V-302 flash and the
+  their duties are the balance script's, and the reflux and stages of C-402 and C-403 come from
+  our own stage model with an ideal liquid (D-013); the V-302 flash and the
   vent's methyl chloride are the script's Raoult calculations, and the C302 vent split is set to
   match them by hand; an extractive variant (SRC-3) cannot be modelled (D-001, D-007, D-008).
 - L-5: a stream's `phase` takes vapor, liquid or two-phase only: the silicon, copper and spent
@@ -356,8 +433,8 @@ A formation enthalpy of Me2SiCl2 (or a measured heat of the direct reaction); a 
 chloride conversion per pass, superficial velocity, bed inventory and productivity; the real
 by-product gas (methane, hydrogen, carbon); the copper, zinc and tin make-up and the contact-mass
 purge rate; Me2HSiCl and SiCl4; the hydrocarbons' solubility in the methyl chloride (C302's ASSUMED 5 % of the ethane in the
-distillate) and the real vent gas; the stage count and specification of C-403 against SRC-3's 200
-stages, and the benzonitrile extractive alternative; heat integration (the reactor's steam for
+distillate) and the real vent gas; vapour pressures of MeSiCl3 and Me2SiCl2 measured up to 370 K,
+C-403 at 1 atm (D-013), and the benzonitrile extractive alternative; heat integration (the reactor's steam for
 E-101 and the reboilers, C-403's condenser); the treatment of the residue (cleavage to
 monosilanes) and the spent contact mass (copper recovery); the hydrolysis and HCl loop to
 chloromethane-1; the receiving site of the steam; a TEA.

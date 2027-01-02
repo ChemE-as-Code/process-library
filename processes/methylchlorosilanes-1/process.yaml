@@ -30,13 +30,13 @@ description: |
   chloride in the vent to 15 mol%; the vent goes to the site's thermal oxidiser. The methyl
   chloride returns to the feed. Three
   columns follow US 2 563 557: the heavies, the lights (Me3SiCl, MeHSiCl2) and the close-boiling
-  MeSiCl3/Me2SiCl2 split (66.1 and 70.1 C, relative volatility 1.17 after EP 1 957 504 B1). That
-  split needs 93 theoretical stages at a reflux of 94 for 99.5 wt% Me2SiCl2 and an 89 wt%
-  MeSiCl3 cut, and its reboilers take 40 % of the plant's steam.
+  MeSiCl3/Me2SiCl2 split (66.1 and 70.1 C, relative volatility about 1.11 at the column's 363 to
+  367 K). That split is designed with 180 equilibrium stages at a reflux of 144.5 for 99.5 wt%
+  Me2SiCl2 and an 89 wt% MeSiCl3 cut, and its reboilers take 47 % of the plant's steam.
 
   Per kg of Me2SiCl2: 0.276 kg of silicon (0.218 stoichiometric), 0.963 kg of methyl chloride,
-  0.28 g of copper, 0.028 kWh of electricity, 0.53 kWh of MP and 0.49 kWh of LP steam drawn,
-  0.62 kWh of MP steam raised, 1.07 kWh to cooling water and 0.033 kWh to brine. Co-products:
+  0.28 g of copper, 0.028 kWh of electricity, 0.53 kWh of MP and 0.83 kWh of LP steam drawn,
+  0.62 kWh of MP steam raised, 1.41 kWh to cooling water and 0.033 kWh to brine. Co-products:
   0.087 kg of the MeSiCl3 cut and 0.062 kg of the light silanes cut. Wastes: 0.055 kg of
   residue, 14 g of spent contact mass and 21 g of vent gas. Hazards: methyl chloride, a flammable gas (7.6 to 19 vol%
   in air) handled under pressure; the chlorosilanes, flammable liquids (Me2SiCl2: flash point
@@ -74,8 +74,9 @@ validation:
     distribution and gives every duty and power: the reactor's energy balance with the silicon
     and copper as solids (core counts every inlet of a conversion step as an ideal gas), the
     vaporiser, the condenser, the compressor and each column closed from its feed to its outlets;
-    the superfractionator's minimum reflux and stages by Underwood, Fenske and Gilliland at
-    EP 1 957 504 B1's relative volatility. Conditions and selectivity metrics from US 4 500 724
+    the reflux and stages of the lights column and the superfractionator come from a stage-by-stage
+    model with an ideal liquid (scripts/silane_columns.py, D-013), its vapour pressures
+    extrapolated by 20 to 40 K. Conditions and selectivity metrics from US 4 500 724
     A; the methyl chloride column's pressure and the product cuts from US 2 563 557; conversions,
     the crude distribution, the lumped by-product chemistry, the splits, reflux ratios and
     Me2SiCl2's formation enthalpy ASSUMED. Preliminary gate-to-gate LCI, mass allocation between
@@ -96,8 +97,8 @@ chemistry:
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.028 kWh/kg: silicon handling, the recycle-gas compressor K-303, pumps"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPSI", note: "0.529 kWh/kg of MP steam 1500 kPa(a): the methyl chloride vaporiser and the reboilers of C-302 and C-401"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.492 kWh/kg of LP steam 450 kPa(a): the reboilers of C-402 and C-403"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.072 kWh/kg removed: the crude cooler-condenser and the column condensers"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.831 kWh/kg of LP steam 450 kPa(a): the reboilers of C-402 and C-403"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.412 kWh/kg removed: the crude cooler-condenser and the column condensers"}
     - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.033 kWh/kg removed by brine at 243/248 K: C-302's vent condenser E-304 (the registry has chilled water, not brine: the closest entry)"}
 basis:
   capacity: "60 000 t/a dimethyldichlorosilane in 8000 h (7500 kg/h), ASSUMED (DESIGN.md D-002)"
@@ -107,6 +108,8 @@ references:
   - {title: "US 4 500 724 A (General Electric, filed 1983-07-28, granted 1985): alkylhalosilanes from silicon and methyl chloride (copper with zinc and tin promoters, fluid bed at 250 to 350 C, silicon of at least 98 % and mean 100 to 150 um, T/D ratio and residue, Example 3 continuous fluid bed)", url: "https://patents.google.com/patent/US4500724A/en"}
   - {title: "US 2 563 557 A (1951): Rectification of methylchlorosilanes (four columns, column 1 at about 90 psig on cooling water, example crude composition, 99.5 % Me2SiCl2 and a 90 % MeSiCl3 cut)", url: "https://patents.google.com/patent/US2563557"}
   - {title: "EP 1 957 504 B1 (Dow Corning): separating close-boiling chlorosilanes with a distillation aid (MeSiCl3 66.1 C and Me2SiCl2 70.1 C, 200 or more stages conventionally, relative volatilities without and with distillation aids)", url: "https://patents.google.com/patent/EP1957504B1/en"}
+  - {title: "US 8 062 483 B2 (Dow Corning), the US family member of EP 1 957 504 B1 (its relative volatilities were measured at room temperature)", url: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8062483"}
+  - {title: "US 4 411 740 A (Dow Corning): Separation of chlorosilanes by extractive distillation (a measured 100-stage column without solvent at a reflux of 80)", url: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4411740"}
   - {title: "US 2017/0305939 A1: Method for the direct synthesis of methyl chlorosilanes in fluidized-bed reactors (two reactors, 200 to 450 C, 1 to 5 bar, catalyst and promoter ranges, laboratory selectivities)", url: "https://patents.google.com/patent/US20170305939A1/en"}
   - {title: "Wikipedia, Direct process (conditions, silicon and methyl chloride conversions, typical product distribution, boiling points, world production)", url: "https://en.wikipedia.org/wiki/Direct_process"}
   - {title: "Wikipedia, Dimethyldichlorosilane (properties, GHS hazard statements, hydrolysis, product distribution)", url: "https://en.wikipedia.org/wiki/Dimethyldichlorosilane"}

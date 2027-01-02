@@ -175,14 +175,44 @@ def test_energy_totals_as_stated(streams, materials):
     cw = sum(_duty(streams, k) for k in ("Q3", "Q5", "Q7", "Q9", "Q11")) / prod
     power = sum(_duty(streams, k) for k in ("P1", "P2", "P3")) / prod
     assert mps_in == pytest.approx(0.529, abs=0.001)
-    assert lps == pytest.approx(0.492, abs=0.001)
-    assert cw == pytest.approx(1.072, abs=0.001)
+    assert lps == pytest.approx(0.831, abs=0.001)
+    assert cw == pytest.approx(1.412, abs=0.001)
     assert power == pytest.approx(0.028, abs=0.001)
     assert _duty(streams, "Q12") / prod == pytest.approx(0.033, abs=0.001)
     assert _duty(streams, "Q2") / prod == pytest.approx(0.618, abs=0.001)
     share = _duty(streams, "Q10") / (_duty(streams, "Q10") + _duty(streams, "Q8") + mps_in * prod)
-    assert share == pytest.approx(0.40, abs=0.005)
-    assert "40 %" in _text("README.md") and "40 %" in _text("DESIGN.md")
+    assert share == pytest.approx(0.47, abs=0.005)
+    assert "take 47 % of" in _text("README.md") and "C-403 takes 47 % of" in _text("DESIGN.md")
+
+
+def test_the_column_refluxes_are_the_stage_by_stage_design(streams, materials):
+    """D-013: C-402 and C-403 run at 1.2 times the minimum reflux of scripts/silane_columns.py
+    (32.3 and 120.4); the former 15 and 93.6 were below it. The vapour-pressure ratio of
+    MeSiCl3 to Me2SiCl2 at the column's temperature, not SRC-3's room-temperature 1.17, sets it."""
+    import ast
+
+    tree = ast.parse((PROCESS / "scripts" / "balance.py").read_text(encoding="utf-8"))
+    const = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+             if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("REFLUX", "STAGES")}
+    for col, minimum in (("C402", 32.3), ("C403", 120.4)):
+        assert 1.1 <= const["REFLUX"][col] / minimum <= 1.3
+    assert const["STAGES"] == {"C402": (80, 26), "C403": (180, 70)}
+
+    def psat(a: float, b: float, c: float, t: float) -> float:  # bar, SRC-14's Antoine fits
+        return 10 ** (a - b / (t + c))
+
+    def alpha(t: float) -> float:
+        return psat(3.99703, 1167.0, -47.0, t) / psat(4.26844, 1328.0, -32.0, t)
+
+    assert alpha(298.15) == pytest.approx(1.18, abs=0.005)  # SRC-3's 1.17 to 1.20, measured there
+    assert alpha(366.5) == pytest.approx(1.112, abs=0.001)
+    # Underwood's binary minimum for a saturated-liquid feed at the column's volatility
+    x = [n["MTCS"] / (n["MTCS"] + n["DMDCS"]) for n in (_kmol(streams, materials, s) for s in ("S16", "S17"))]
+    a = alpha(366.5)
+    r_min = (x[1] / x[0] - a * (1 - x[1]) / (1 - x[0])) / (a - 1)
+    assert 93.6 < r_min < const["REFLUX"]["C403"] / 1.1
+    script = (PROCESS / "scripts" / "silane_columns.py").read_text(encoding="utf-8")
+    assert script.startswith("# check-script: DESIGN.md D-013")
 
 
 def test_c302_vent_and_cooling_water_approach(sheet, streams, materials):

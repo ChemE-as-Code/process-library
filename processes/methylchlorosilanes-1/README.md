@@ -23,8 +23,8 @@ is recovered in a column at 800 kPa(a), a little above the 90 psig at which US 2
 condenses it on cooling water, and recycled. A brine-cooled vent condenser keeps the methyl
 chloride the column vents with the hydrocarbons to 15 mol%. Three
 columns then split the crude into a residue, a light silanes cut, a MeSiCl3 cut and the
-product. The last split separates two silanes that boil 4 K apart (relative volatility 1.17,
-EP 1 957 504 B1).
+product. The last split separates two silanes that boil 4 K apart (relative volatility about 1.11
+at the column's temperature).
 
 cheme-as-code solves the whole mass balance: the reactor as a conversion step, the cyclones and
 the columns as component separators with a specified split, the silicon solved for 60 000 t/a
@@ -42,10 +42,11 @@ Headline numbers and their caveats:
 - The bed releases about 239 kJ per mol of silicon (4.6 MW), taken by cooling coils that raise
   0.62 kWh of MP steam per kg. It rests on an ASSUMED formation enthalpy of Me2SiCl2; no open
   value was found (D-005).
-- The MeSiCl3/Me2SiCl2 split needs 93 theoretical stages at a reflux of 94 for 99.5 wt%
-  Me2SiCl2. EP 1 957 504 B1 states 200 or more for a commercial split. Its reboilers take 40 %
-  of the 1.02 kWh of steam drawn per kg (D-008, D-009).
-- 0.028 kWh of electricity, 1.07 kWh of heat to cooling water and 0.033 kWh to brine per kg
+- The MeSiCl3/Me2SiCl2 split is designed with 180 equilibrium stages at a reflux of 144.5 for
+  99.5 wt% Me2SiCl2, from a stage-by-stage model with an ideal liquid. EP 1 957 504 B1 states 200
+  or more stages for a commercial split. Its reboilers take 47 % of the 1.36 kWh of steam drawn
+  per kg. The vapour pressures behind it are extrapolated by 20 to 30 K (D-009, D-013).
+- 0.028 kWh of electricity, 1.41 kWh of heat to cooling water and 0.033 kWh to brine per kg
   (D-009).
 - Wastes per kg: 55 g of high-boiling residue, 14 g of spent contact mass (silicon with about
   2 wt% copper) and 21 g of vent gas to the site's thermal oxidiser (D-006 to D-008).
@@ -71,7 +72,7 @@ Headline numbers and their caveats:
 | `reviews/` | review records |
 | `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | generator scripts and `balance.py`: the reaction shares, the reactor's heat and every other duty, power and temperature core's models do not give (D-004, D-005, D-009) |
+| `scripts/` | generator scripts and `balance.py`: the reaction shares, the reactor's heat and every other duty, power and temperature core's models do not give (D-004, D-005, D-009); `silane_columns.py`: C-402 and C-403 stage by stage (D-013) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
