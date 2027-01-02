@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "sodium-hypophosphite-1",
+    "issue": 1458,
+    "author": "claude"
+  },
+  "sha256": "571548310bc8a383a331d9b6acfbba085e290e3ee2ac1bf94039b897de6e39dc",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-002 sets an ASSUMED sizing basis of 5 kt/a contained monohydrate over 8000 h/a. It states that no production figure was found, and the next step uses this capacity."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-001, D-003 and D-006 name molten white phosphorus, 50 wt% caustic soda, slurried hydrated lime, soda ash, sodium bicarbonate and water. All but the bicarbonate are quantified."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-003 selects a purified aqueous solution at 47.9 wt% monohydrate. The crystalline salt is excluded and impurity limits are not set."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects batch disproportionation in caustic soda with hydrated lime at 95-100 C and atmospheric pressure."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-003 runs from reagents at the battery limit to the solution, filter cake, burnt off-gas and evaporated water. Crystallisation and the phosphorus furnace are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-002 to D-006 mark capacity, product concentration, reconciled phosphorus split, excess-lime fate and complete off-gas burning as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-001 compares five alternatives with the selected route, mainly by the share of charged phosphorus that ends as hypophosphite, phosphite or phosphine."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Next bounded step names a balanced concept PFD of blocks B-2 to B-6 at the D-002 capacity."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "DESIGN.md, README and process.yaml agree on route, boundary, product, capacity and 8000 h/a. The check script reproduces D-006: 3999.1 g in and out per kg monohydrate, and 5 kt/a corresponds to 10.4 kt/a of solution. O-8 says a yield above 70 % changes the phosphorus feed by about 15 %, while 61.9 to 70 % gives about 12 %. This does not affect the scope."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: the NIOSH phosphine page (spontaneous ignition, lower explosive limit 1.79 %, IDLH 50 ppm, REL 0.3 ppm). Confirmed in the library: the solution mixture in chemicals.yaml and the 76.8 kg/h feed at 36.8/76.8 in polyacrylic-acid-1. Not confirmed: all eight patents that carry the recipe, phosphorus split, yields, workup and rejected routes, because the patent host answered an earlier request with a rate-limit challenge and fetching stopped. US 5,216,099 A was not reached either; the brief cites it through the registry. The Ullmann article is a declared unread pointer with no value used."
+    },
+    "open": [
+      "Read US 4,552,737 A to confirm the recipe 1/2.43/1.43/40, the 61.9/18.79/19.25 % split, the workup and the dilution warning. The selected route and balance rest on it.",
+      "Read US 4,521,391 A and US 4,379,132 A for the dilution series, the reaction set and the role of lime.",
+      "Read US 5,225,052 A, US 2,976,117 A, US 2,938,770 A, US 4,258,022 A and US 3,371,994 A for the rejected routes, the polymer hazard and purification.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Registry entries for phosphine and calcium phosphite, dissolved calcium and bicarbonate use, utilities, cake outlet and the phosphorus and phosphine safety screen.",
+      "Recheck the O-8 estimate of the phosphorus saving.",
+      "3 - Develop BFD. Show phosphorus melting, batch reaction, off-gas burner and scrubber, the two filtrations and evaporation, with cake and phosphine as explicit streams. The unconfirmed recipe and split block it, and the phosphine fate (O-4) needs a decision."
+    ]
+  }
+}
