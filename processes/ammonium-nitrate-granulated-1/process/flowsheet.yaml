@@ -274,7 +274,7 @@ steps:
       outlets:
         vap: {H2O: 0.86456, NH3: 0.80}
       provenance: assumed
-      source: "D-005: the water share for 95 wt% ammonium nitrate, inside the 94 to 96.5 wt% of high recycle granulation (IFA 2002, Uhde, section 2.2.1) and what pressure neutralisation reaches without further heat (LVIC-AAF BREF section 9.4.3); 80 % of the free ammonia to the vapour, ASSUMED; entered by hand (L-1)"
+      source: "D-005: the water share for 95 wt% ammonium nitrate, inside the 94 to 96.5 wt% of high recycle granulation (IFA 2002, Uhde, section 2.2.1), ASSUMED for a drum because US EPA's AP-42 section 8.3 background report section 2.2 gives drums a 99.0 to 99.8 % melt (D-001), and what pressure neutralisation reaches without further heat (LVIC-AAF BREF section 9.4.3); 80 % of the free ammonia to the vapour, ASSUMED; entered by hand (L-1)"
     ports:
       - {id: in, direction: in}
       - {id: vap, direction: out}
@@ -378,7 +378,7 @@ steps:
       outlets:
         gas: {N2: 1.0, O2: 1.0, NH3: 1.0, H2O: 0.8590, AN: 0.0530, MGS: 0.0530}
       provenance: assumed
-      source: "D-007: the water share for 0.3 wt% in the granules (ASSUMED; US 5,154,752 A reports 0.2 to 0.25 wt% in granulated 33.5 % N ammonium nitrate); all free ammonia to the gas, ASSUMED; the dust share for 154 kg per t of product, the 146 of the drum granulator and the 8.1 of its cooler in US EPA AP-42 section 8.3 background report Table 2.3-1, uncontrolled; entered by hand (L-1)"
+      source: "D-007: the water share for 0.3 wt% in the granules (ASSUMED; US 5,154,752 A reports 0.2 to 0.25 wt% in granulated 33.5 % N ammonium nitrate); all free ammonia to the gas, ASSUMED; the dust share for 154 kg per t of product, the 146 of the drum granulator and the 8.1 of its cooler in US EPA AP-42 section 8.3 background report Table 2.3-1, uncontrolled, for drums on 99.0 to 99.8 % melt, their transfer to 95 % solution ASSUMED; entered by hand (L-1)"
     ports:
       - {id: in, direction: in}
       - {id: air, direction: in}
@@ -393,7 +393,7 @@ steps:
       outlets:
         dust: {AN: 0.95, MGS: 0.95}
       provenance: assumed
-      source: "D-007: 95 % of the dust returned dry (IFA 2002, Uhde, section 4: over 95 % in the cyclones of its granulation plant)"
+      source: "D-007: 95 % of the dust returned dry (IFA 2002, Uhde, section 4: over 95 % in the cyclones of its pugmill plant, mainly for calcium ammonium nitrate; the transfer to an ammonium nitrate drum ASSUMED)"
     ports:
       - {id: in, direction: in}
       - {id: gas, direction: out, delegates: gas}
@@ -494,7 +494,7 @@ streams:
         pressure: {value: 700, provenance: assumed, source: "D-003: pumped from storage, ASSUMED"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-003: taken as pure ammonia"}
-        flow: {value: 13109.0, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 HNO3 (mole) 1.0005)', fingerprint: a7d567c38cac84da}
+        flow: {value: 13109.0, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 HNO3 (mole) 1.0005)', fingerprint: 919c72a2e2d9549e}
   - id: S02
     title: Ammonia gas to the splitter
     from: E101.out
@@ -542,7 +542,7 @@ streams:
         pressure: {value: 700, provenance: assumed, source: "D-003: pumped, ASSUMED"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {HNO3: 0.60, H2O: 0.40}, provenance: assumed, source: "D-003: nitric-acid-1's 60 wt% product"}
-        flow: {value: 80780.8, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 500000)', fingerprint: a7d567c38cac84da}
+        flow: {value: 80780.8, provenance: calculated, source: 'cheme process propagate: spec rate (S25 t/a 500000)', fingerprint: 919c72a2e2d9549e}
   - id: S06
     title: Nitric acid to the preheater
     from: SP102.neu
@@ -671,7 +671,7 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 423.15, provenance: assumed, source: "D-005: 150 degC, ASSUMED; below the 160 degC IFA 2006 (Uhde) gives as the melt limit of its 95 to 96 % high recycle process"}
+        temperature: {value: 423.15, provenance: assumed, source: "D-005: 150 degC, ASSUMED; below the 160 degC IFA 2006 (Uhde) gives for the 95 to 96 % melt of its pugmill for calcium ammonium nitrate, a guide whose transfer to a drum is ASSUMED"}
         pressure: {value: 30, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         flow: {value: 65296.5, provenance: calculated, source: 'cheme process propagate: separator E201 from S15', fingerprint: 8de0acdec709367f}
@@ -711,7 +711,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {MGS: 0.5, H2O: 0.5}, provenance: assumed, source: "D-001: MgSO4.H2O, taken as pure; dosed as dry solid (IFA 2002, Uhde, section 4.1)"}
-        flow: {value: 718.617, provenance: calculated, source: 'cheme process propagate: spec stabiliser (S25 MGS mass fraction 0.01)', fingerprint: a7d567c38cac84da}
+        flow: {value: 718.617, provenance: calculated, source: 'cheme process propagate: spec stabiliser (S25 MGS mass fraction 0.01)', fingerprint: 919c72a2e2d9549e}
   - id: S42
     title: Moist granules to the drying drum
     from: G401.out
@@ -719,10 +719,10 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 388.15, provenance: assumed, source: "D-007: 115 degC, inside the 100 to 125 degC of US 5,154,752 A and below the 120 degC of IFA 2006 (Uhde), ASSUMED; scripts/balance.py prints the band the mixing heat balance allows"}
+        temperature: {value: 388.15, provenance: assumed, source: "D-007: 115 degC, inside the 100 to 125 degC of US 5,154,752 A and below the 120 degC of Uhde's pugmill for calcium ammonium nitrate (IFA 2006), ASSUMED for a drum; scripts/balance.py prints the band the mixing heat balance allows"}
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
-        flow: {value: 184546.0, provenance: calculated, source: 'cheme process propagate: recycle G401 from S22 S41 S50 S51 (tear, broyden)', fingerprint: 19a691bcda7274d4}
-        composition: {basis: mole_fraction, values: {NH3: 0.000624308, HNO3: 7.24719e-05, AN: 0.910078, H2O: 0.0830799, N2: 0.0, O2: 0.0, MGS: 0.006145, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle G401 from S22 S41 S50 S51 (tear, broyden)', fingerprint: 19a691bcda7274d4}
+        flow: {value: 184546.0, provenance: calculated, source: 'cheme process propagate: recycle G401 from S22 S41 S50 S51 (tear, broyden)', fingerprint: a4b32b0e932af38f}
+        composition: {basis: mole_fraction, values: {NH3: 0.000624308, HNO3: 7.24719e-05, AN: 0.910078, H2O: 0.0830799, N2: 0.0, O2: 0.0, MGS: 0.006145, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle G401 from S22 S41 S50 S51 (tear, broyden)', fingerprint: a4b32b0e932af38f}
   - id: S44
     title: Dried granules to the screens
     from: DR401.out
@@ -800,7 +800,7 @@ streams:
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-007: dry air as nitrogen and oxygen"}
-        flow: {value: 261285.0, provenance: calculated, source: 'cheme process propagate: spec air (S23 N2 per S22 AN (mass) 3.231)', fingerprint: a7d567c38cac84da}
+        flow: {value: 261285.0, provenance: calculated, source: 'cheme process propagate: spec air (S23 N2 per S22 AN (mass) 3.231)', fingerprint: 919c72a2e2d9549e}
   - id: S43
     title: Conditioned air to the product cooler
     from: H401.out
@@ -823,8 +823,8 @@ streams:
         temperature: {value: 329.78, provenance: assumed, source: "scripts/balance.py: the cooler's heat balance (D-008)"}
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007: air with dust"}
-        flow: {value: 261790.0, provenance: calculated, source: 'cheme process propagate: recycle CL401 from S43 S45 (tear, broyden)', fingerprint: 19a691bcda7274d4}
-        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 0.0, AN: 0.000688633, H2O: 0.0, N2: 0.789452, O2: 0.209854, MGS: 4.64976e-06, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle CL401 from S43 S45 (tear, broyden)', fingerprint: 19a691bcda7274d4}
+        flow: {value: 261790.0, provenance: calculated, source: 'cheme process propagate: recycle CL401 from S43 S45 (tear, broyden)', fingerprint: a4b32b0e932af38f}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 0.0, AN: 0.000688633, H2O: 0.0, N2: 0.789452, O2: 0.209854, MGS: 4.64976e-06, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle CL401 from S43 S45 (tear, broyden)', fingerprint: a4b32b0e932af38f}
   - id: S46
     title: Cooled granules to the coating drum
     from: CL401.out
@@ -846,7 +846,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design ambient"}
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {CLY: 1.0}, provenance: assumed, source: "D-001: taken as pure kaolinite, ASSUMED"}
-        flow: {value: 125.0, provenance: calculated, source: 'cheme process propagate: spec coating (S25 CLY mass fraction 0.002)', fingerprint: a7d567c38cac84da}
+        flow: {value: 125.0, provenance: calculated, source: 'cheme process propagate: spec coating (S25 CLY mass fraction 0.002)', fingerprint: 919c72a2e2d9549e}
   - id: S25
     title: Ammonium nitrate granules to storage
     from: CO401.out
@@ -965,8 +965,8 @@ streams:
         temperature: {value: 367.96, provenance: assumed, source: "scripts/balance.py: as S30 (D-008)"}
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 33679.0, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: 19a691bcda7274d4}
-        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 1.00703e-05, AN: 0.000226068, H2O: 0.999764, N2: 0.0, O2: 0.0, MGS: 0.0, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: 19a691bcda7274d4}
+        flow: {value: 33679.0, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: a4b32b0e932af38f}
+        composition: {basis: mole_fraction, values: {NH3: 0.0, HNO3: 1.00703e-05, AN: 0.000226068, H2O: 0.999764, N2: 0.0, O2: 0.0, MGS: 0.0, CLY: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle R201 from S08 S30 (tear, broyden)', fingerprint: a4b32b0e932af38f}
   - id: S36
     title: Cooled condensate to reverse osmosis
     from: E206.out

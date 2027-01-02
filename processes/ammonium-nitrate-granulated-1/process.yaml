@@ -17,9 +17,10 @@ description: |
   imported steam. The drum runs on 1.75 kg of screened dry recycle per kg of product (the middle of
   the 1.5 to 2 a licensor gives for high recycle processes), with 1.0 wt% magnesium sulfate as
   granulation aid and stabiliser. The granules dry on the warm air of the fluidised-bed product
-  cooler; the heat of the solution and of crystallisation suffices. Oversize is crushed and returned
-  with the fines; on-size granules are cooled and coated with clay. Cyclones return 95 % of the
-  dust (154 kg per t before them, US EPA's drum granulator and cooler factors), and a scrubber
+  cooler; on this entry's heat balance the heat of the solution and of crystallisation suffices.
+  Oversize is crushed and returned with the fines; on-size granules are cooled and coated with clay.
+  Cyclones return 95 % of the dust (ASSUMED; 154 kg per t before them, US EPA's factors for
+  melt-fed drum granulators and their coolers, a transfer also ASSUMED), and a scrubber
   acidified with nitric acid brings the off-gas to EFMA's levels for new plants (30 mg/Nm3 dust,
   50 mg/Nm3 ammonia). Its liquor returns to the evaporator.
 
@@ -29,7 +30,8 @@ description: |
   HNO3), 0.0115 kg magnesium sulfate monohydrate, 0.002 kg clay, 0.0358 kWh electricity, no steam,
   0.205 kWh to cooling water; 0.372 kg of clean condensate to treatment; 97 mg of dust and 162 mg
   of ammonia to air. The recycle ratio is a literature range, not plant data, and the drives of the
-  solids handling are ASSUMED. See DESIGN.md for every assumption and D-009 for the hazards.
+  solids handling are ASSUMED. So is the drum's feed: a licensor's paper gives 94 to 96.5 % solution
+  for drums, US EPA a 99.0 to 99.8 % melt (D-001). See DESIGN.md for every assumption and D-009 for the hazards.
 families: [fertilizers]
 keywords: [ammonium nitrate, AN, NH4NO3, nitrogen fertiliser, fertiliser grade, granules, granulation, rotary drum granulator, recycle ratio, magnesium sulfate, drying drum, screening, fluidised bed cooler, coating, scrubber, pressure neutraliser, nitric acid, ammonia, oxidiser, design specification, recycle]
 facets:
@@ -48,12 +50,14 @@ validation:
     design specifications with three tears. The water shares of the separator, the evaporator and
     the dryer, the scrubber's shares and the air ratio are set by hand from scripts/balance.py
     (DESIGN.md L-1). The screens are a splitter, not a particle size balance (L-4). Recycle ratio,
-    oversize share, dust factors and emission levels are the sources'; capacity, the amounts of
-    magnesium sulfate and clay, granule moisture, temperatures of the dryer and cooler, pressure
-    drops and the drives are ASSUMED. No plant data of an ammonium nitrate drum granulation loop
-    were found in the open (OPEN inputs). Preliminary gate-to-gate LCI: ammonia linked to ammonia-1,
-    nitric acid to nitric-acid-1; magnesium sulfate is a gap. Not reviewed. Needs cheme-as-code
-    1.18.0.
+    oversize share and emission levels are the sources'. The sources conflict on the strength of a
+    drum's feed (D-001). The drum's feed strength, the transfer of US EPA's dust factor from
+    melt-fed drums and of cyclone return and temperature guides from Uhde's pugmill for CAN (D-005,
+    D-007), autothermal drying (D-008), capacity, the amounts of magnesium sulfate and clay,
+    granule moisture, temperatures of the dryer and cooler, pressure drops and the drives are
+    ASSUMED. No plant data of an ammonium nitrate drum granulation loop were found
+    in the open (OPEN inputs). Preliminary gate-to-gate LCI: ammonia linked to ammonia-1, nitric
+    acid to nitric-acid-1; magnesium sulfate is a gap. Not reviewed. Needs cheme-as-code 1.18.0.
 chemistry:
   inputs:
     - {chemical: ammonia, role: feedstock, inventory_key: "feed:NHF", note: "Refrigerated liquid ammonia (ammonia-1), 0.210 kg/kg, vaporised on the evaporator's waste heat; 0.05 % excess at the neutraliser and 0.4 kg/t dosed into the solution"}
