@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1046
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,69 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1046-inorganic-polymers.md
+    issue: 1046
+    author: claude
+  sha256: 09fb6dcffc5c73249d23d786ea6f33a024ec14c4e7443ba2a59d6f5adca36311
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The opening text uses 1 t of solution with 34.8% dissolved silicate. Routes assumes
+          33,112 t/a of glass, about 95,000 t/a of solution, over 8,760 h/a.
+      feeds:
+        state: present
+        evidence: Whole plant table gives 269 kg dry sand, 139.2 kg soda ash, 552 kg softened water and
+          100 kg steam per tonne of solution.
+      product_grade_state:
+        state: present
+        evidence: 'Product sets the liquid German 37/40 grade: 26.7% SiO2, 8.1% Na2O and a weight ratio
+          of 3.30 at about 1,350 kg/m³.'
+      route:
+        state: present
+        evidence: Routes selects a tank furnace at 1,300 to 1,400 °C followed by pressure dissolving at
+          6 bar.
+      boundary:
+        state: present
+        evidence: Boundary covers raw material storage to solution storage, with off-gas filter and heat
+          recovery. Quarrying, soda ash making, powder drying and users are out.
+      assumptions:
+        state: present
+        evidence: 'Assumptions are labelled in place: the US audit tonnage is solid glass, steam stays
+          in the product, and recovered furnace heat all goes to dissolving.'
+      comparison:
+        state: present
+        evidence: Energy compares seven furnace fuel figures per tonne of glass, including 6.05 GJ in
+          the BREF record against a benchmark of up to 5.
+      target:
+        state: present
+        evidence: Before building the process ends with a block flow diagram carrying SiO2, Na2O, water
+          and heat balances.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the furnace and solution balances (residuals 4.9 and 1.7 kg), weight ratio,
+        fuel of 2.30 GJ, CO2 of 187 kg, feed demand and the audit conversions; all agree. Quartz-sand-1
+        and soda-ash-1 match the purities quoted. The clash with #1158 is listed as open.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Label [1], section 7.8, carries the grade,
+        furnace record and steam use, and [9] the capacity and electricity; start with [1]. The Ullmann
+        chapter, the Fawer inventory article and the market listing were not read.
+    open:
+    - 'The brief asks for agreement that #1158 owns the single process and that #1046 closes into it.
+      Needed: a maintainer''s decision, so that no second scope starts here.'
+    - 'The #1158 brief now states that it governs the process and uses a different basis: PQ grade N at
+      37.6% solids and ratio 3.22, with 150 t/d of glass, against 34.8%, 3.30 and 91 t/d here. Needed:
+      one agreed grade and capacity.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Furnace fuel identity and the heat balance of off-gas recovery.
+    - Dissolving cycle, cake losses and the split of electricity.
+    - Feed assays and dust composition to close both oxides.
 ---
 # Inorganic polymers: sodium silicate solution by the furnace route
 

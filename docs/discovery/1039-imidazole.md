@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1039
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,68 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1039-imidazole.md
+    issue: 1039
+    author: codex
+  sha256: 4637242ab7e9c84dde552511762670077dbba26917d87c44b614e3943c4ca9c8
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Introduction: an assumed functional unit of one tonne of contained imidazole in bulk
+          flakes at the plant gate. No annual capacity is given.'
+      feeds:
+        state: present
+        evidence: 'Calculated balance: 3,090 kg of 40% glyoxal, 1,728 kg of 37% formaldehyde and 5,721
+          kg of 19% ammonia solution per tonne contained.'
+      product_grade_state:
+        state: present
+        evidence: 'Introduction: unsubstituted imidazole flakes of nominal 99% grade, GC purity at least
+          98.5% and water at most 0.2%.'
+      route:
+        state: present
+        evidence: 'Route evidence and selection: aqueous condensation of glyoxal, formaldehyde and ammonia
+          with 69% isolated yield. Imidazoline oxidation is the rejected alternative.'
+      boundary:
+        state: present
+        evidence: 'Battery limits: mixing, reaction at 60 °C for 3 h, atmospheric stripping, vacuum distillation
+          at 165 °C and 26 mbar, and flaking. Feed production, external waste treatment and packaging
+          are outside.'
+      assumptions:
+        state: present
+        evidence: Calculated balance and Battery limits label as assumed the rounded atomic masses, binary
+          feeds, negligible finishing losses and the condensing, cooling and flaking sequence.
+      comparison:
+        state: absent
+        evidence: Checked and not found. Two routes are described, but the alternative has only a 1 g
+          charge with no yield, and no benchmark is set beside the 69% yield or the feed demand.
+      target:
+        state: present
+        evidence: 'Open points and next deliverable: one reconciled separation balance for a documented
+          batch, matching the crude charge to overhead, bottoms and tested flakes.'
+    consistency:
+      confirmed: true
+      evidence: 'The items that are stated agree. Recomputed: 14.706 and 21.313 kmol, the three solution
+        masses, 10,539.26 kg of feed, 7,576.77 kg of carrier water, the 1,168.37 kg unresolved pool, closure
+        of total and elements, and 9,159.26 kg for the other outlets. The feed strengths differ from the
+        library''s formalin (50 wt%) and ammonia (25 wt%), which the brief already asks to verify before
+        connecting.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source [2] (US 4,719,309, Example 1) carries
+        the charge, conditions, yield and residue and [1] the grade limits, so start there. The brief
+        declares that [3] was seen only in indexed excerpts and that the Ullmann chapter and a drug synthesis
+        review were not read.
+    open: []
+    deferred:
+    - Evidence that product of this workup meets the purchased-flake specification, including colour and
+      assay.
+    - Ammonia, water, tar and by-product split between overhead and bottoms, needed for wastewater and
+      steam.
+    - Production scale of the route and an energy balance of the strip and the vacuum cut.
 ---
 # Imidazole flakes from aqueous glyoxal
 

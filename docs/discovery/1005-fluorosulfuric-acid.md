@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1005
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,87 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1005-fluorosulfuric-acid.md
+    issue: 1005
+    author: codex
+  sha256: fcbd975aeea4a3fae401f1804b35a96d20b6e5824b8315f2a991111e31463e64
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1 t net at filling as 20 x 50 kg drums, tare excluded; national CDR
+          volumes (1-5 million lb in 2020, 0 lb reported for 2021-2023) are given as context, not as a
+          plant capacity.
+      feeds:
+        state: present
+        evidence: Purchased anhydrous HF and separate liquid SO3, normalised from the patent example to
+          198.90 kg HF and 801.10 kg SO3 per tonne of draw, plus cooling service, electricity, scrubber
+          liquid and empty drums.
+      product_grade_state:
+        state: present
+        evidence: A 99 wt% HSO3F liquid in 50 kg drums, read as a mass basis (ASSUMED); at 99 % a tonne
+          holds 990 kg HSO3F and 10 kg unspecified material, with free HF left OPEN.
+      route:
+        state: present
+        evidence: Two rows are screened and the first, HF plus SO3 into circulating product acid, is selected
+          for merchant production; the oleum-derived SO3 route is rejected because it would bring sulfuric
+          acid across the boundary without assay evidence.
+      boundary:
+        state: present
+        evidence: 'In/Out/Outside list: purchased HF and SO3 in, filled drums, treated vent and scrubber
+          blowdown out, feed manufacture (hydrogen-fluoride-1, oleum-1, sulfuric-acid-1), wastewater treatment,
+          distribution and use outside; captive alkylation and spent-acid regeneration are excluded with
+          a reason.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: the listed 99 % read as mass percent, 1.0 kJ/(kg K) for the circulating acid
+          in the cooling estimate, and assay, filling and vent collection as downstream steps not described
+          by the patent.'
+      comparison:
+        state: present
+        evidence: The 99 % listing is set against Kaiser's technical grade of at least 98.0 % HSO3F with
+          H2SO4 at most 2.0 % and SO3 at most 0.2 %, and the patent's 0.35 and 0.90 wt% excess SO3 are
+          compared with that 0.2 % (2 kg/t) limit.
+      target:
+        state: absent
+        evidence: Header agrees. The closing paragraph and the five open points only list what must be
+          confirmed (Claymont route, assay basis, finishing losses, heat capacity, local rules); no next
+          work output such as a diagram, balance or run record is named.
+    consistency:
+      confirmed: false
+      evidence: 'The arithmetic reproduces: 72/362 and 290/362 give 198.90 and 801.10 kg/t summing to
+        1,000.00; stoichiometric SO3 is (72/362)x1,000x80.06/20.006 = 795.94 kg/t, so the 5.17 kg/t (0.65
+        %) excess and the 994.83 kg/t ideal acid are right, as are the 1.67 kg/t gap against the patent''s
+        0.35 wt% and the cooler load (13,972/362 = 38.60 t/t, x1.0x15 K = 579 MJ/t). The mismatch is between
+        items: the capacity/basis is one tonne net at filling, while every feed figure is per tonne of
+        patent draw at 19 C, and the brief itself concludes the example cannot establish a tonne of conforming
+        filled product because its 3.5-9.0 kg/t residual SO3 exceeds the 2 kg/t implied by the stated
+        grade, with finishing yield and vent losses OPEN. Feeds per functional unit therefore do not follow
+        from the route as written.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run, so no claimed source was opened or verified.
+        The scope-defining numbers come from [3] (US 3,957,959, example feed rates, circulation and the
+        19/34 C cooling duty), [2] (the Hefei TNJ commercial listing for 99 % in 50 kg drums), [4] (Kaiser,
+        the technical-grade limits) and [10] (EPA CDR national volumes and the single reporting site).
+        The brief records that the Claymont site volume is confidential business information, that neither
+        CDR filing shows the plant uses the patent route, and that the supplier listing establishes no
+        location, method or throughput.
+    open:
+    - The feed figures are stated per tonne of patent draw while the functional unit is a tonne of filled
+      99 % product; either the functional unit is restated as the draw or the finishing step (yield, vent
+      and assay losses) has to be quantified before a balance can be started.
+    - The selected route's only quantitative basis leaves 3.5-9.0 kg/t of excess SO3 against the 2 kg/t
+      implied by the assumed grade; a reconciliation, or an explicit decision that the grade is not the
+      patent's product, is needed.
+    deferred:
+    - Reaction enthalpy, measured cooling duty, electricity and scrubber consumption are later sizing
+      and utility work.
+    - Site selection, local permit limits, vent and effluent data and transport qualification of the 50
+      kg drum belong to later phases.
 ---
 # Fluorosulfuric acid · merchant grade
 

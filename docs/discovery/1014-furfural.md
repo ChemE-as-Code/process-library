@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1014
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1014-furfural.md
+    issue: 1014
+    author: claude
+  sha256: dd52912e1106e50f12fa56dee0ee049d441ea7494a72aac1a1d75b23dd1811a3
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and basis takes 1,000 kg of product and an assumed 20,000 t/a over 5,426 h/a,
+          or 3.7 t/h, near the Sezela output of 19,500 t/a.
+      feeds:
+        state: present
+        evidence: Mass balance gives 19.3 t of wet bagasse at 50% water with 23.75% pentosan (dry), 32.8
+          t of reactor steam and 4.5 t of stripping steam per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product and basis sets at least 99.0% furfural, at most 0.2 wt% water and 20 meq/L acidity,
+          held in the storage tank.
+      route:
+        state: present
+        evidence: Routes table takes the continuous Rosenlew type column with live steam and no added
+          acid as reference, with batch routes as variants.
+      boundary:
+        state: present
+        evidence: Boundary runs from bagasse screening to product tanks and effluent clarification, with
+          a table of crossing streams. Mill boilers, diacetyl and furfuryl alcohol are out.
+      assumptions:
+        state: present
+        evidence: Yield basis assumes 59.5% of the theoretical limit by reinterpreting a printed figure.
+          Residue moisture, full acetyl release and humin formation are also labelled assumed.
+      comparison:
+        state: present
+        evidence: Checks compares the case with Sezela and an older bagasse case, for example 37.2 against
+          35 t of steam per tonne and 1.1 against 1.5% acetic acid in effluent.
+      target:
+        state: present
+        evidence: Open points ends with a block flow diagram and balanced stream table for reactor, waste
+          heat boilers, drier and azeotrope column, closing heat and mass.
+    consistency:
+      confirmed: true
+      evidence: Recomputed pentosan, bagasse, acid, residue, the 56,513 kg totals, operating hours, the
+        fuel account (net -129.5 GJ), the drying cases and six sensitivity rows; all agree. Stripping
+        steam is listed as an input although the waste heat boilers lie inside; this reads as their make-up
+        water, so the scope is unaffected.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Label [6] carries the yield and distillation
+        basis, [16] the steam ratio, [13] the feed composition, [2] and [3] the Sezela plant, and [14]
+        the returned steam; start with [6]. The brief did not read Zeitsch's monograph or the Ullmann
+        chapter, and read [16] only in part.
+    open:
+    - 'The selected yield (59.5% of the limit) is a reinterpretation of a source that literally gives
+      82%, which moves bagasse from 19.3 to 14.0 t/t. The brief makes its next deliverable conditional
+      on points 1 to 4 (returned steam, yield and residue data, yield basis, acid use) being settled or
+      accepted as ASSUMED by a reviewer. Needed: that decision.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Drier duty, low-pressure steam credit and power from an operating plant.
+    - 'One furfural grade shared with #1603 (at most 0.1 wt% water) and #1013.'
+    - Effluent treatment, vent emissions and exposure limits.
 ---
 # Furfural from sugarcane bagasse at a sugar mill
 

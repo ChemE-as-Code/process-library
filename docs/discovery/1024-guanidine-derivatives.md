@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1024
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,66 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1024-guanidine-derivatives.md
+    issue: 1024
+    author: claude
+  sha256: 9f5ee30b197a0b432145b22a8eee8644cd4ec5241604a1db0a857cf6a994341b
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Proposed basis takes 1 t of bagged product and 2,500 t/a over 7,200 h/a, or 347 kg/h.
+      feeds:
+        state: present
+        evidence: Proposed basis specifies dicyandiamide and ammonium chloride, both 99.5%. The reference
+          case uses 546.3 and 696.6 kg per tonne, plus acid, caustic and water.
+      product_grade_state:
+        state: present
+        evidence: Proposed basis sets dry technical guanidine hydrochloride at 98.0 wt% with 0.5 wt% water,
+          in bags.
+      route:
+        state: present
+        evidence: Routes selects the atmospheric melt of dicyandiamide with ammonium chloride at 170 to
+          200 °C, followed by dissolving, filtration and crystallisation.
+      boundary:
+        state: present
+        evidence: Proposed basis runs from feed mixing to bagging and includes the liquor loop and scrubbers,
+          ending at scrubbed air and spent liquor. Feed making, purge treatment and high-purity grades
+          are out.
+      assumptions:
+        state: present
+        evidence: Reference case table assumes the 94.1% liquid ammonia yield holds in the melt, by-product
+          solids are melamine and salts in the liquor are limited to 10 wt%.
+      comparison:
+        state: present
+        evidence: 'Mass balance sets the reference case against the 2,500 t/a plant report: 546 against
+          442 kg dicyandiamide and 697 against 564 kg ammonium chloride per tonne.'
+      target:
+        state: absent
+        evidence: The missing-data section groups nine gaps under Tier 1 and Tier 2, without saying which
+          output comes next. The process sketch is already in the brief.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 2.004 molar feed ratio, 986 kg design output, 94.1% melt and 79.3% overall
+        yields, purge and cake, recycle cases and nitrogen split. Totals agree at 1,413 kg within rounding.
+        The sensitivity rows were not rerun.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Labels [1] (plant design, capacity and
+        feeds) and [2] (yield) carry the scope-defining numbers, with [3] for the grade; start with [1].
+        The brief notes that the mass balance in [1] is withheld, and that DE 752750, CN 1247536 C and
+        the Ullmann chapter were not read.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured melt yield and insolubles, and plant practice for the mother liquor purge (291 kg/t here).
+    - The design report's batch table supports about 1,330 t/a against the stated 2,500; settle batch
+      count at kettle sizing.
+    - Heat of reaction, kettle electricity and treatability of guanidine nitrogen.
 ---
 # Guanidine and derivatives: technical guanidine hydrochloride from dicyandiamide
 

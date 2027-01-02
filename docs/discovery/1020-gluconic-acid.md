@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1020
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,89 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1020-gluconic-acid.md
+    issue: 1020
+    author: claude
+  sha256: 0bdbaba43443222de223039aad17d65228ef5334292558b833f4c86ba597ba20
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and grade sets 1 t of 50 wt% solution at the gate, counted as 500 kg of acid
+          equivalent. No plant capacity: the brief says a reference capacity is OPEN and lists it as open
+          question 11.'
+      feeds:
+        state: present
+        evidence: The illustrative overall balance fixes 736.15 kg of 71% DS, DX 95.5 glucose syrup, 1,172.55
+          kg make-up water, 203.91 kg of 50 wt% caustic, 125.00 kg sulfuric acid, 80.42 kg oxygen and
+          the four mineral nutrients per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product and grade takes the E 574 specification (assay at least 49.0% as gluconic acid,
+          reducing matter at most 2.0%, ignition residue at most 1.0%, chloride 350 mg/kg) and splits
+          the tonne into 444.94 kg acid, 50.00 kg lactone and 505.06 kg water.
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects submerged A. niger oxidation with caustic pH control
+          to sodium gluconate, then mycelium removal, decolourisation, evaporation, an assumed sugar cut
+          and cation exchange to the free acid; electrodialysis and the enzymatic and catalytic routes
+          are not selected.
+      boundary:
+        state: present
+        evidence: Plant boundary tabulates in, utilities, out, inside and excluded; starch hydrolysis,
+          caustic and acid manufacture, effluent treatment and the gluconate and lactone finishing lines
+          are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked throughout: molar yield 0.92 as the mid-point of 0.90-0.94, full neutralisation,
+          the cell formula CH1.8O0.5N0.2, 50 wt% delivered caustic, 5 wt% lactone, a perfect sugar separation,
+          and the steam per kg evaporated.'
+      comparison:
+        state: present
+        evidence: Overlap with the library sets this brief's 1.00 kg acid per kg glucose against the Tier-0
+          estimate's assumed 0.90 kg/kg, an 11% difference, and the ion-exchange account against 640 and
+          1,850 kWh/t for the two membrane cells.
+      target:
+        state: present
+        evidence: '''Next bounded deliverable'' names a reference-case data sheet for the fermentation
+          section (working volume, batch schedule, air rate, oxygen transfer, cooling duty for a 200 m3
+          vessel) as the input to a process.yaml draft, with the recovery train held until Tier 1 items
+          2-4 are answered.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the whole chain: 500/196.155 = 2.5490 kmol, 459.22 kg glucose at full yield
+        and 499.15 kg at 0.92; the lactone split (50 kg lactone = 55.06 kg acid equivalent, 5.06 kg water
+        released, 505.06 kg product water); the nitrogen-limited biomass (17.4 mol N in 1,663.8 L, 11.38%
+        N in the assumed cell, 2.14 kg dry cells, 1.29 g/L, 2.74 kg glucose); respiration 37.19 kg glucose
+        giving 54.51 kg CO2 and 22.31 kg water; NaOH 101.95, H2SO4 125.00, Na2SO4 181.03 kg; both balance
+        tables closing at 807.27 and 2,319.39 kg; the by-difference water line 1,056.83 re-derived the
+        other way; the 26 wt% broth; resin capacity 1.927 eq/L, 1,321 L of resin-passes and 77.6% first-cut
+        recovery; the 10 M caustic carrier water 237.03 kg and the 30.1 wt% cross-check; the three evaporator
+        rows at 2,420.8 kJ/kg of steam; oxygen uptake 51.1 and 100.7 mmol/(L h) against 560.8 supplied
+        at 1 vvm, so 9.1 and 18.0% utilisation; the 1,250 MJ/t and 13.9 kW/m3 heat estimates; and the
+        reducing-matter factors 0.526 and 0.357 kg/kg giving 1.24 and 0.84 wt%. Every figure agrees and
+        the brief itself says each closure is by construction.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. The scope-defining numbers come from source
+        1 (200 m3 vessel, 20 h batch, 20 g/L/h, 0.90-0.94 mol/mol, medium recipe) and source 4 (the industrial
+        flowsheet order with the cation-exchange branch), with the grade from source 7 (E 574) and the
+        resin figures from source 3's column example. The brief records Ramachandran 2006, the TU Delft
+        design report and the Ullmann gluconic acid chapter as set aside with no values taken, and says
+        the Joback and IAPWS-95 underlying papers were not read.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A reference plant capacity and operating hours are missing, so no kWh/t or kg/t here can yet be
+      checked against a plant.
+    - Whether any producer actually removes the unconverted syrup sugars, and with what rejection, is
+      a later sourcing question; the brief shows the reducing-matter limit does not force the step.
+    - Measured aqueous heat of reaction, fermenter cooling duty, sterilisation and off-gas load belong
+      to the equipment phase.
 ---
 # Gluconic acid: 50 wt% D-gluconic acid solution from glucose
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1048
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,62 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1048-insulation.md
+    issue: 1048
+    author: codex
+  sha256: 5ab0f6db59e151635110bd722f84cf2b19974e19804d5728f6ec2d3535f891f0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1 t of packaged, cured board at the factory gate, net of packaging, equal
+          to 166.7 m². No plant rate is fixed.
+      feeds:
+        state: present
+        evidence: Factory boundary lists basalt as screening feed, coke, aqueous binder, oil and gas.
+          The balance needs 970 kg fresh rock, 30 kg binder solids and 5 kg oil.
+      product_grade_state:
+        state: present
+        evidence: Product is unfaced stone-wool board to ROCKWOOL RW3, 100 mm thick, 60 kg/m³ and 0.034
+          W/(m·K).
+      route:
+        state: present
+        evidence: The route text selects a coke-fired cupola with rotary fibre formation and rejects glass
+          wool, foams and aerogel.
+      boundary:
+        state: present
+        evidence: Factory boundary runs from melting to wrapped board with off-cut recovery and gas treatment.
+          Quarrying, binder manufacture and use are outside.
+      assumptions:
+        state: present
+        evidence: Screening balance assumes 3% binder, 0.5% oil, 20 kg separated shot with 15 kg returned,
+          and no other mineral loss.
+      comparison:
+        state: present
+        evidence: 'Product and evidence of scale names ROCKWOOL RW3 at 100 mm, 60 kg/m3 and 0.034 W/(m
+          K) as commercial benchmark. Thin: it compares grade only. No yield or energy comparison is made.'
+      target:
+        state: absent
+        evidence: No next work output is named. The text ends with the emissions screen and lists values
+          that are OPEN.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 166.7 m², 985 kg gross charge, 970 kg fresh rock, 1,040 kg cut feed, zero residual,
+        164 to 197 kg coke and 0.92 to 0.95 kg NOx per tonne. All agree with the stated recycle splits.
+        Route, boundary and product describe the same factory.
+    sources:
+      confirmed: false
+      evidence: The external sources were not followed in this run. Start with [S] for the RW3 grade,
+        [B] for the Bridgend cupola and its capacity, and [E] for the coke ratio and NOx factor. The brief
+        declares no source unread.
+    open: []
+    deferred:
+    - Commercial recipe, rock assay, measured shot and trim rates.
+    - Gas use per tonne, which needs the output of Line 3.
+    - Measured stack emissions and bonding value of returned trim.
 ---
 # Insulation — unfaced stone-wool board
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1021
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,87 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1021-glyoxal.md
+    issue: 1021
+    author: claude
+  sha256: c9e22c03e1f64287fe8f9af87d43911ba57d523cc89441621a9cd2a3099ccbe0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of 40% solution at the gate (400 kg contained glyoxal) and an
+          ASSUMED reference capacity of 60,000 t/a of solution, 7.5 t/h over 8,000 h, half the Hongyuan
+          plant.
+      feeds:
+        state: present
+        evidence: Feed specifies 99.9% ethylene glycol from ethylene-glycol-1, filtered air, triethyl
+          phosphite at 5-10 ppm phosphorus on glycol and demineralised water; the balance fixes 580 kg
+          glycol, 396.5 kg oxygen and 286 kg make-up water per tonne.
+      product_grade_state:
+        state: present
+        evidence: 'Product gives the sales specification: 39.5-40.5 wt% glyoxal, formaldehyde at most
+          0.01%, glycol at most 1.5%, acid number at most 1.50 mg KOH/g, pH 2.00-3.50, colour at most
+          20 APHA.'
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects gas-phase oxidation over promoted silver, with
+          copper kept as the main variant and the acetaldehyde/nitric acid route rejected for nitrous
+          oxide.
+      boundary:
+        state: present
+        evidence: Boundary and process chain lists in and out streams and the eight steps from vaporisation
+          to gas recycle, with the off-gas burner inside and glycol production, silver refining, wastewater
+          treatment and packing outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: the 60,000 t/a capacity, exact 40% strength and pure glycol in the yield, the
+          by-product split borrowed from a copper-silver run, the 5 kg of glycol left in the product,
+          a single adiabatic pass, purge burning, dry air and no hydrogen in the reference case.'
+      comparison:
+        state: present
+        evidence: The plant yield of 73.8% from the producer's own accounts is set against the 85.5% its
+          patent claims and against five other cases (60%, 64.25%, 77.22%, 80.1%), and the measured gas
+          analysis is closed to 99.2% of carbon.
+      target:
+        state: present
+        evidence: The closing section names a concept-level process folder with vaporiser, silver bed,
+          quench, absorber, stripper, acid removal, recycle and burner, with glycol fixed at 580 kg/t
+          and steam and heat recovery to be calculated, power to be compared with 260 kWh/t.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the stoichiometric minimum 427.8 kg glycol/t and the 73.8% yield, with 72.8-74.7%
+        over the strength range, and the 1.069 t/t that rules out a contained-glyoxal reading of 0.58
+        t/t; the whole carbon table (18.689 kmol C fed, 13.785 in glyoxal, 3.978 by difference, 73.8/21.3/1.7/1.6/0.9/0.8%);
+        the scaled by-products 8.9 kg formaldehyde, 9.3 kg glycolaldehyde and 6.0 kg acid from the acid
+        number; the overall table at 2,571.6 kg both ways, including 1,305.9 kg nitrogen from 396.5 kg
+        oxygen and the product split 400 + 585.7 + 9.3 + 5.0; the three water tables (362.7 kg formed,
+        64.5 kg saturated purge water at 7.38/110 kPa over 49.8 kmol of dry gas, 5.3 kg from burning the
+        formaldehyde, 69.8 kg in the stack); the 188.1 kg CO2, which only closes once the burnt formaldehyde
+        is counted; all six sensitivity rows of glycol and CO2; the 4.3 GJ heat release and the 0.63 GJ
+        evaporation; and the fan table, whose Nm3 figures reproduce at 22.414 L/mol (the 5,360 Nm3 row
+        corresponds to 25.6 rather than the printed 26 mol/mol). Everything agrees.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run. The scope-defining numbers are the Chinese
+        filings: source 1 for capacity, output and the 0.58 t/t glycol use, source 2 for the composite-silver
+        route and step order, source 5 for the bed, electricity and claimed yield, with source 3 for the
+        product specification, source 6 for the measured silver gas analysis and source 10 for the by-product
+        split. The brief records the Ullmann glyoxal chapter as a pointer only, the Menet market study
+        behind source 4 as not read, and the Russian patent behind the recycle yields as read only through
+        BASF''s report of it.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Steam use, heat recovery and support fuel per tonne are OPEN and are the main question for the energy
+      model.
+    - Measured by-products, hydrogen and purge composition of a silver plant with promoter and recycle
+      need plant data.
+    - Vapour-liquid data for hydrating, oligomerising glyoxal are needed before the absorber and stripper
+      can be modelled.
 ---
 # Glyoxal (40% aqueous solution) by silver-catalysed oxidation of ethylene glycol
 

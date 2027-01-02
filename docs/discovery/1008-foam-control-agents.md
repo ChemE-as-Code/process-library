@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1008
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,67 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1008-foam-control-agents.md
+    issue: 1008
+    author: claude
+  sha256: 4d69c01300c79a015bdd038b77b1e92ae0e7fdac2817926ae3cafa2836a01062
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product: 1,000 kg of emulsion in drums at the plant gate. Library interfaces adds an
+          assumed first capacity of 5,000 t/a.'
+      feeds:
+        state: present
+        evidence: 'Recipe and Material balance: per tonne 92.4 kg silicone fluid, 7.5 kg silica, 0.1 kg
+          oleic acid, 20 kg of two emulsifiers, 8 kg CMC, 2 kg sorbic acid and 870 kg water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product: water-based emulsion with 10% antifoam compound, 13.0% dry matter by recipe
+          and 1,050 to 1,300 cP as tested. Fluid viscosity is 350 cSt.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: emulsion compounding, with silica made hydrophobic in
+          the silicone fluid at 150 °C as the first section. Silazane treatment and oil blending are variants.'
+      boundary:
+        state: present
+        evidence: 'Boundary and process chain: nine steps from making the compound to filtering and drumming.
+          Feed manufacture, dosing at the user and fate after use are outside.'
+      assumptions:
+        state: present
+        evidence: Recipe and Energy label as assumed the match between the compounds of two patents, zero
+          losses, oleic acid grams read as parts, and 1.5 kJ/(kg K) for the compound.
+      comparison:
+        state: present
+        evidence: 'Variants in numbers: reference recipe against an older recipe and a 31.5% compound,
+          per tonne, with 0.20, 0.97 and 0.44 kg of emulsifier per kg of compound.'
+      target:
+        state: absent
+        evidence: Not found. Open points lists data gaps, and the closing priority paragraph says only
+          that a concept model is possible. No next output such as a diagram, balance or run record is
+          named.
+    consistency:
+      confirmed: true
+      evidence: 'The items that are stated agree. Recomputed: compound shares, recipe total of 100 parts,
+        1,000 kg in and out, the 2% loss case, the 160.5 MJ heating sum, both cooling duties, 1.5 kWh
+        of homogeniser work and 462 t/a of fluid at 5,000 t/a. The 4 and 10 kg/t dry-matter differences
+        are disclosed and concern the patent''s measurements.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source 1 (US 4,039,469) carries the emulsion
+        recipe and conditions and source 2 (US 4,145,308) the compound recipe, so start with these two.
+        The brief declares the Ullmann chapter unread, the licensed silicone antifoam dataset unused and
+        trade-page capacities uncheckable.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Choice between precipitated and fumed silica, which fixes the background data for 7.5 kg/t.
+    - Mill, mixer and stirrer power, cleaning water and losses per batch.
+    - Review of cyclic siloxane content, food-use rules and hot silicone hazards.
 ---
 # Foam control agents: silicone antifoam emulsion
 

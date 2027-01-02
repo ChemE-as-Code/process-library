@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1002
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,86 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1002-fluorine.md
+    issue: 1002
+    author: claude
+  sha256: b681c4dde3433849f315ff0038da995f1295c7acd763431381144368ad160852
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Recommendation fixes a 100 t/a on-site plant and the Product table sets the functional
+          unit at 1,000 kg of contained F2 at the plant outlet; the brief notes the application itself
+          also states 415 kg/day (151 t/a) and a 150 t/a footprint and keeps the nominal 100 t/a.
+      feeds:
+        state: present
+        evidence: Balance per tonne of fluorine gives 1,092.7 kg HF in (1,053.1 kg by reaction plus 39.6
+          kg carried to the hydrogen scrubber) and 14.8 MWh DC (15.5 MWh grid); salt, anode and sodium
+          fluoride make-up are named and marked OPEN, and nitrogen could reach 17.7 t/t if it alone diluted
+          the hydrogen to 4 vol%.
+      product_grade_state:
+        state: present
+        evidence: 'Product table: undiluted F2 gas, at least 99.0 vol% F2 and at most 0.2 vol% HF (the
+          supplier''s technical grade, transfer to the on-site plant ASSUMED), delivered at about 1.5
+          barg by double-walled pipe.'
+      route:
+        state: present
+        evidence: Routes table selects medium-temperature cells on KF.2HF salt with on-site supply as
+          the reference; central production, captive uranium/fluorochemical cells and a near-room-temperature
+          ammonium fluoride salt are each named and rejected with a reason.
+      boundary:
+        state: present
+        evidence: 'Process and boundary table gives In/Inside/Out/Outside: HF evaporation, cells, compression,
+          HF removal and hydrogen scrubbing inside; HF manufacture, air separation, cylinder filling and
+          all F2 uses outside.'
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED throughout: 10 V and 95 % current efficiency for the reference electricity,
+          96 % rectifier, 7 vol% HF in both gases with the hydrogen side lost and the F2 side returned,
+          no F2 loss, HF treated as single molecules.'
+      comparison:
+        state: present
+        evidence: Links table compares the brief's 14.8 MWh DC / 15.5 MWh grid per tonne with the library's
+          own sulfur-hexafluoride-from-sulfur-and-fluorine estimate of 14 kWh/kg (9.5 V, 95 %) and attributes
+          the difference to voltage and rectifier; the electricity table also ranges 11.2 to 18.8 MWh/t
+          over sourced cell data.
+      target:
+        state: present
+        evidence: Priority recommendation states the mass balance and cell electricity are ready for a
+          concept-stage model, to be built before the processes that consume F2, with points 1 to 3 settled
+          before an inventory is published. This names the next output only as a concept-stage model and
+          inventory, not a specific diagram or stream table.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 1 t F2 = 26.318 kmol, 2x20.006 = 1,053.1 kg HF; H2 53.1 kg; 7 vol% carry-over
+        39.6 kg; in and out both 1,092.7 kg. 2x96485/3600/37.997 = 1.4107 MWh per tonne per volt, so 10
+        V at 95 % = 14.85 and /0.96 = 15.5 MWh. Splitting 2 HF at 272.7 kJ/mol HF = 2.83 V = 3.99 MWh/t,
+        leaving 10.9 MWh (39 GJ, 124 kW at 100 t/a). Six 26-anode cells at 5,382 A and 95 % = 21.7 kg/h
+        = 190 t/a, so the nominal 100 t/a is about half load as stated. 1,000/2.7 = 371 cylinders, 15,000
+        t U to UF6 needs 2,394 t F2, 12 MAh at 91.7 % = 7.8 t F2, KF.2HF = 40.8 wt% HF, 39.6 kg HF needs
+        73 kg Ca(OH)2 for 77 kg CaF2, 24 volumes of nitrogen = 17.7 t/t, isothermal compression 27 kWh
+        and cooling 78 MJ all reproduce. The eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
+        The scope-defining numbers sit in [1] (the Solvay application: reference plant, six cells, 100
+        t/a, operating steps), [2] (the product brochure: purity, supply form, 2 t HF tanks), [11] (26-anode
+        cell at 5,382 A) and [13] (the 1955 K-25 voltages and current efficiencies); molar masses and
+        heat data come from [12]. The brief states the Ullmann and Kirk-Othmer chapters named in the issue
+        were not read and the issue thread''s Ullmann summary was used only as a pointer.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered plant electricity, cell voltage and efficiency over anode life, and the refrigeration duty
+      including HF condensation belong to a later inventory phase.
+    - Nitrogen consumption, salt and anode make-up and the fate of the scrubber liquor are quantified
+      only as bounds here and need plant data before an LCI.
+    - Hazard and emission assessment is explicitly not attempted; the regulatory table is a screen, and
+      a safety review belongs to a later phase.
 ---
 # Fluorine: on-site electrolysis of hydrogen fluoride
 

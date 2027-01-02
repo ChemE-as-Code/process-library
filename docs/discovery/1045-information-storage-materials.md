@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1045
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1045-information-storage-materials.md
+    issue: 1045
+    author: claude
+  sha256: d626f67692d27330feb0eb1e0de9634d5a460647561c9d6395bbfb60278b1b0f
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 reels of 960 m x 12.65 mm tape (12,144 m2, about 100 kg), with
+          a reference coating line of about 2.6 million reels or 265 t a year calculated from 0.66 m x
+          2.5 m/s x 6,000 h.
+      feeds:
+        state: present
+        evidence: 'Balance table per 1,000 reels: PEN film 91.75 kg, barium ferrite 2.08, iron oxide 11.25,
+          carbon black 2.66, resins and hardener 3.35, other solids 1.30 and solvent make-up 9.93 kg of
+          MEK and cyclohexanone.'
+      product_grade_state:
+        state: present
+        evidence: Slit tape on hubs in LTO-7/LTO-8 dimensions, 5.6 um sold (5.57 um in the layer stack
+          of magnetic, underlayer, PEN and back coat); the magnetic, electrical and surface specification
+          is marked OPEN.
+      route:
+        state: present
+        evidence: Routes table selects particulate tape by solvent coating (dispersion, coating, field
+          alignment, drying) over sputtered tape, hard disk and pressed or recordable optical discs, on
+          dispersion, coating and solvent recovery being the engineering problem and the better data.
+      boundary:
+        state: present
+        evidence: 'In: PEN film, powders, binders, lubricants, solvents, steam, power and conditioned
+          air; out: slit tape, trim, discarded mix, dirty cleaning solvent, vapour and recovery water;
+          PEN and powder manufacture, cartridge assembly, servo writing and the boiler house are outside.'
+      assumptions:
+        state: present
+        evidence: 'Balance assumptions: 90% web yield, 5% of each mix discarded, 93% solvent recovery
+          taken from the US new-source rule and applied to the mix room too, zero distillation loss and
+          no mass change in curing; layer densities assume no pores.'
+      comparison:
+        state: present
+        evidence: The 8.25 g/m2 stack and the three mixes are checked against EPA's tape-coating ranges
+          (15-50% solids, 2.8-4.0 g/cm3), and the 0.5-1.4 kWh per reel against a published 4.58 kg CO2e
+          per LTO cartridge, about 9 kWh at an assumed 0.5 kg/kWh.
+      target:
+        state: present
+        evidence: '''Next deliverable: a block flow diagram with a component balance'' on film, powders,
+          resins, MEK and cyclohexanone, with points 1 to 4 settled before a balanced PFD.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed 12.144 m2 per reel, 13,493 m2 of coated web, film 91.75 kg, solids 20.64 kg,
+        mix solvent 85.26 kg, the 4.26/5.67/9.93 kg solvent split and every row and column of the 122.33
+        = 100.23 + 11.14 + 5.30 + 5.67 table, plus the layer masses from thickness x density (0.195, 0.30,
+        0.956, 6.80 g/m2) and their solvent loads from the recipe ratios. All eight sensitivity rows reproduce,
+        as do the EPA scalings (1,069 t of mix, 674 t of solvent, 18.9 g/m2, coating 454 kWh, mix room
+        37, carbon beds 16 and 307 kg of steam, ovens 382 kg and 3,240 kg from the small line) and the
+        three audit kWh-per-piece figures.
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers are source 2 (US 9,704,525: the three mix recipes, layer thicknesses and
+        process steps), source 1 (the LTO cartridge dimensions) and source 9 (the 1985 EPA model line,
+        which carries the capacity basis and every utility); source 13 supplies the property ranges and
+        source 14 the 93% recovery rule. The brief itself marks source 9 as over 40 years old and the
+        Ullmann articles named in the issue as unread.'
+    open:
+    - 'The number of coater passes is not chosen: the selected patent coats and dries three times, while
+      the reference capacity of 2.6 million reels a year assumes one pass and the brief notes three passes
+      would give a third of it, with coating electricity and oven steam differing threefold. A line configuration
+      is needed before the capacity basis is single-valued.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Web yield, trim and reject rate and the mix-discard share of a real tape plant, which the brief
+      puts before a balanced PFD.
+    - Mill power, clean-room air, calendering, curing, slitting and testing electricity, and an oven air
+      and heat balance in place of the EPA steam figure (LCI work).
+    - Recipe and layer thickness of a tape on sale, and measured layer density or pore share.
 ---
 # Information storage materials: coated magnetic data tape
 

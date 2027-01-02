@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1007
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,69 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1007-foams.md
+    issue: 1007
+    author: claude
+  sha256: eeb5b1fcaea537c5149bf70f196039df200d54f913611efe3029fc112a5bd864
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Production options proposes 8,000 t/a of accepted foam (assumed). Product and outlet
+          gives a functional unit of 1,000 kg, about 44 m³.
+      feeds:
+        state: present
+        evidence: Recipe lists polyether triol of 3,500 g/mol at 716 kg, TDI 80/20 at 381 kg, water at
+          30 kg and additives at 10 kg per tonne of accepted foam.
+      product_grade_state:
+        state: present
+        evidence: Product and outlet specifies cured conventional TDI polyether blocks with skins removed,
+          22.5 kg/m³, without flame retardant. Hardness of 2.5-4 kPa is a class range, not measured for
+          this recipe.
+      route:
+        state: present
+        evidence: Production options selects continuous horizontal slabstock, water blown, at 110 kg/min.
+          Vertical, box and moulding options are set aside.
+      boundary:
+        state: present
+        evidence: Boundary and process chain runs from polyol and TDI storage to trimmed blocks and baled
+          scrap. Feed production, cutting to shape, lamination and rebonding are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: 6% trim, 20 °C raw materials, all water converted to CO₂, excess isocyanate
+          reacting without gas, and the capacity.'
+      comparison:
+        state: present
+        evidence: Checks against independent data compares gas loss (7.9 against 8%, 7.5 against 8.5%),
+          TDI use (53 against about 50 pphp) and water (30 against 26 kg/t) with patent and European figures.
+      target:
+        state: present
+        evidence: Open points ends with a block flow diagram as the next output, after a person accepts
+          the foam, recipe and capacity.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the index of 110.8, CO₂ of 10.26 pphp, the 1,137.3 kg balance, the trim, index
+        and moist-air cases, 1,380 h/a, the 163.2 °C peak, the 1.5 mg/m³ stack value and the 3% share
+        of tdi-1 (100 kt/a). All agree. The dichloromethane case closes, but its recipe is not printed.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Start with [1], the machine-run patent
+        carrying recipe, density and throughput, then [3] for plant size, [5] for trim and [7] for the
+        temperature rule. The brief says [10]'s underlying 1994 study was not read, the Official Journal
+        copy of [14] did not load and a Maryland permit application refused access.
+    open:
+    - A person must accept the foam type, recipe and 8,000 t/a capacity, which the brief makes a condition
+      of the block flow diagram.
+    - 'A maintainer must decide whether #1007 or #1149 owns the polyurethane foam process entry.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A polyether polyol entry or dataset is needed for the linked inventory, not for the flowsheet.
+    - Heat of reaction, block cooling curve, extraction air and abatement belong to design and HAZOP.
+    - Start-up, grade-change and reject losses, and measured hardness, can refine the balance later.
 ---
 # Foams: flexible polyurethane slabstock
 

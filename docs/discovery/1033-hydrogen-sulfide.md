@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1033
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1033-hydrogen-sulfide.md
+    issue: 1033
+    author: claude
+  sha256: 4910790aca48d704b23c657d49502a2267e131d644e6801e724f0208e66c077a
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table sets 48 t/d, or 16 kt/a over an assumed 8,000 h/a, with a functional unit
+          of 1,000 kg of contained H₂S.
+      feeds:
+        state: present
+        evidence: Balance gives 59.4 kg of hydrogen at 99.9 mol% and 950 kg of molten sulfur per tonne,
+          including an assumed 1% purge.
+      product_grade_state:
+        state: present
+        evidence: Product table sets gas of at least 99.5 vol% H₂S, at most 0.1% CO₂ and 0.4% hydrogen,
+          at 7 bar and 40 °C by pipe.
+      route:
+        state: present
+        evidence: Routes selects hydrogen with molten sulfur at 10 bar and 430 °C, then a catalyst step.
+          Purified acid gas is the main variant.
+      boundary:
+        state: present
+        evidence: Process and boundary covers sulfur pumping, reactor, condenser, polysulfane removal,
+          cooling, traps and relief treatment. Feed production, liquefaction, tank cars and use are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: operating hours, CO₂ limit, delivery conditions, 1% sulfur purge, reactor
+          pressure and temperature, and 90% heat recovery.'
+      comparison:
+        state: present
+        evidence: Balance checks the case against a BASF plant example (480 kg/h stated, 476.7 possible)
+          and Unitel's brochure (about 697 against 671 Nm³ hydrogen per tonne). Acid gas is compared on
+          purity.
+      target:
+        state: present
+        evidence: Next deliverable names a block flow diagram with solved mass and heat balances at 48
+          t/d, including the sulfur loop, plus an acid-gas case to the same grade.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 1,010.57 kg balance, 99.6% conversion, both external checks, heat release
+        of 643 and 742 MJ/t, 254 kg steam, 61 kWh/t compression, CO₂ penalties and the acid-gas example.
+        All agree. Feed purity and pressure match hydrogen-1, acid-gas compositions match sulfur-recovery-1
+        and acid-gas-removal-1, and 112 t/d follows from the methanethiol-1 rate.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Start with [1] and [7], the patents carrying
+        purity, conversion and conditions, and [3], the brochure behind the 48 t/d size. The brief says
+        the Ullmann chapter and the IAPWS-95 paper were not read, and [8] was reached only through an
+        archive.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Sulfur purge, its reuse and the sulfur circulation at 10 bar are to be settled within the named
+      balance. The reference case has assumed or excluded values for them.
+    - User confirmation of the assumed purity and CO₂ limits should precede design freeze. The brief asks
+      for it before the deliverable.
+    - Scale-up of the catalytic step from 11.5 t/d, reactor material, relief and gas inventory belong
+      to sizing and HAZOP.
 ---
 # Hydrogen sulfide: concentrated gas from hydrogen and sulfur
 

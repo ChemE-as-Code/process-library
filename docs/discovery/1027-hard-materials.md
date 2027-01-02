@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1027
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,73 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1027-hard-materials.md
+    issue: 1027
+    author: claude
+  sha256: 823cf8abc1f57bcb6c2f06e4034145f035b42d1efa55155d9b9240202ea7d9e3
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product: 1,000 kg of ready-to-press powder, wax included, at the plant gate. Capacity
+          is an assumed 800 t/a, 100 kg/h over 8,000 h.'
+      feeds:
+        state: present
+        evidence: 'Material balance: per tonne 1,218 kg of ammonium paratungstate, 98.5 kg cobalt, 54.6
+          kg carbon black, 27.4 kg of hydrogen consumed, 3.0 kg VC, 19.7 kg paraffin and 17.3 kg heptane
+          make-up.'
+      product_grade_state:
+        state: present
+        evidence: 'Product: spray-dried powder with 10 wt% Co, 0.3 wt% VC and the balance WC, plus 2 kg
+          of paraffin per 100 kg. The WC has 6.11% carbon and 1.25 µm particles.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: paratungstate to blue oxide, hydrogen reduction to tungsten,
+          then carburising with carbon black. Direct carbon reduction is the main alternative.'
+      boundary:
+        state: present
+        evidence: 'Boundary: calcination to spray drying with the scrubber, hydrogen loop and solvent
+          recovery. Feed production and everything from pressing onward are outside, with screened WC
+          as an internal handover.'
+      assumptions:
+        state: present
+        evidence: Material balance and Hydrogen label as assumed 0.5% screening and 0.5% dust losses,
+          a fourfold hydrogen feed with 5% purge, 95% heptane recovery and electric furnaces.
+      comparison:
+        state: present
+        evidence: 'Checks against plant data: 286 kg of reduction water per tonne of tungsten against
+          267 L/t at EPA plant 9011, and ammonia of 16.9 against a 16.27 lb/h permit limit at Henderson.'
+      target:
+        state: present
+        evidence: 'Open points, next step: a block flow diagram carrying the balance as its stream table,
+          with the hydrogen loop drawn.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: the yield chain from 980.39 to 1,218.12 kg, sums of
+        1,438.62 in and 1,439.28 out, 97.1% and 97.2% batch tungsten recovery, 297 and 342 Nm3 hydrogen,
+        K of 0.356 at 900 °C and the λ limits, heat lines, heptane loss and sensitivities. The 1,323 kg
+        handover follows from 959.79 kg of WC, which brief 1609 states together with its 6% Co ethanol
+        grade.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source 1 (US 3,850,614) carries the matched
+        batch, grade and temperatures, and sources 3, 5 and 7 the plant route and checks, so start with
+        1. The brief declares that its BAT document is superseded and the 2017 edition could not be downloaded,
+        that two open articles refused access, and that the Ullmann chapter is known only through issue
+        notes.
+    open:
+    - 'Three scope choices are put to the reviewer: paratungstate or purchased blue oxide as feed, the
+      10% Co heptane grade or the 6% Co ethanol grade of #1609, and one process for powder and parts or
+      two meeting at screened WC. Needed: a person''s answer, or confirmation of the reference case.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Nitrogen, dissociated ammonia and carburising gas flows.
+    - Metered electricity per step, furnace time and boat load.
+    - Solvent recovery of a real spray-drying plant and fate of the unrecovered 2.8% tungsten.
 ---
 # Hard materials: ready-to-press tungsten carbide-cobalt powder from ammonium paratungstate
 

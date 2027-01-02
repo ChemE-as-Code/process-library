@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1018
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1018-germanium-compounds.md
+    issue: 1018
+    author: claude
+  sha256: 82f839fce19ca2ac12b8c3bd60c9965b01f2e5f58c8c99d311d7b534294dd831
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The opening text uses 1 kg Ge in GeO2 (1.4406 kg oxide) as functional unit. Product
+          adds an assumed 20 t/a of contained germanium.
+      feeds:
+        state: present
+        evidence: Feed assay takes a dried precipitate with 45% GeO2, so 3.45 kg per kg Ge. The reagent
+          table adds 9.9 kg of bought hydrogen chloride, 0.95 kg chlorine and 19.3 L pure water.
+      product_grade_state:
+        state: present
+        evidence: Product sets dried, packed GeO2 powder of at least 99.999% purity. Single impurity limits
+          and particle size are open.
+      route:
+        state: present
+        evidence: Refining options selects hydrochloric acid distillation, vapour scrubbing with 6.1 N
+          acid and chlorine, then hydrolysis in pure water.
+      boundary:
+        state: present
+        evidence: 'Boundary starts at dried concentrate delivered from #790 and ends at packed GeO2. Hydrogen
+          reduction and off-site waste treatment are out.'
+      assumptions:
+        state: present
+        evidence: Germanium balance labels dissolving at 99%, scrubbing at 99% and drying at 99.5% as
+          assumed. The reagent table assumes 20 L of still liquor per kg Ge.
+      comparison:
+        state: present
+        evidence: 'Check against plant wastewater sets the balance beside EPA plant streams: about 0.2%
+          germanium loss in still liquor against 2.4% here, and 63 against 20 L/kg.'
+      target:
+        state: present
+        evidence: Open points names a block flow diagram and stream list from concentrate to packed GeO2,
+          tracking Ge, Cl, As, Sb and water at two liquor volumes.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the 92.9% chain yield, every step loss, five sensitivity yields, the EPA loss
+        products, acid, chlorine and GeCl4 flows and the chain yield with #790; all agree. The 1.0628
+        kg at the #790 gate matches that brief.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Labels [5] (feed grade), [7] (distillation
+        yield), [10] (column flows), [4] (plant water) and [11] (acid limits) carry the scope-defining
+        numbers; start with [5] and [7]. The Ullmann and Kirk-Othmer articles were not opened, and several
+        sources were read only in part.
+    open:
+    - 'The brief forbids opening a process folder until the concentrate has a full analysis (point 1)
+      and still liquor strength, volume and acid recovery (point 3) have a source or measurement. Needed:
+      those data, or a recorded decision to proceed on assumptions.'
+    - 'The gate with #790 is not agreed. That brief still includes distillation and hydrolysis, ends at
+      GeO2 and says to settle the gate first. Needed: one boundary adopted in both briefs.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Steam, electricity and refrigeration per kg Ge.
+    - Germanium recovery from hydrolysis filtrate and spent column acid.
+    - Single impurity limits, and GeCl4 as a second product.
 ---
 # Germanium compounds: high-purity germanium dioxide from concentrate
 

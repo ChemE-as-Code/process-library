@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1003
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1003-fluorine-compounds.md
+    issue: 1003
+    author: claude
+  sha256: 36a2195e835be8cd66aa79e1ac5fdf2d16050663e21d8d8a15bb5f41beb4bd7e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and functional unit: 1 t of Na2SiF6 contained in damp crystals at the packing
+          station. Recommendation sets the first scale at hydrogen-fluoride-1, about 670 t/a in Library
+          links.'
+      feeds:
+        state: present
+        evidence: 'Material balance: per tonne, 4.12 t of by-product acid (20% H2SiF6, 1.5% HF), 2.83
+          m3 of brine at 315 kg/m3 NaCl and 1 t of industrial water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product and functional unit: damp centrifuged crystals, 98.5% on dry basis with 12%
+          water and 0.5% acid as HCl. The dried grade is an option with its own limits.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: route A, acid from an HF plant precipitated with brine,
+          is the reference. B to E are listed, with D (soda ash) as the alternative to compare later.'
+      boundary:
+        state: present
+        evidence: 'Boundary: metering to packing and liquor settling are inside. Acid production, salt
+          mining and downstream fluorides are outside. Lime treatment is marked as to be added, and the
+          Recommendation takes it into the first version.'
+      assumptions:
+        state: present
+        evidence: 'Material balance and Library links: densities of 1,200 and 1,050 kg/m3 and 330 operating
+          days are labelled as assumed. Silica-free feed is discussed under Process outline.'
+      comparison:
+        state: present
+        evidence: 'Checks against the plant''s daily record: 93.0% yield from the consumption table against
+          93.2% from the Quhua daily figures, and wash water of 1 against 0.43 t/t.'
+      target:
+        state: present
+        evidence: 'Recommendation: a concept entry for route A at the hydrogen-fluoride-1 scale with lime
+          treatment in its first version, routes B and D screened afterwards. Borderline, as no single
+          deliverable such as a stream table is named.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 93.0% yield, NaCl excess of 1.05 on H2SiF6 plus HF,
+        8,516 kg in against 7,453 kg out, 104 kg of fluorine in the liquor, 598 kg of lime, the daily-record
+        checks and 345 MJ of drying heat. The 1,063 kg residual is real and disclosed. In the library,
+        0.1196 kg/kg of acid and 2,304.8 kg/h HF give 669 t/a, the 14.4 kg/h of silica is in D-008, and
+        phosphoric-acid-1 gives 18,900 t/a.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source [1], the Chinese patent CN 1286217
+        A, carries the consumption table, daily record, grades and utilities, so start there. The brief
+        declares the standard ZBG 12017-89, the encyclopedia chapters and the inventory databases unread.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - 'Sourced balance for effluent treatment: lime excess, sludge, residual fluoride and salt discharge.
+      The brief keeps the entry at concept level until this exists.'
+    - 'Silica in the acid of hydrogen-fluoride-1, about 170 kg per tonne of product: choose separation
+      or added HF when the feed is connected.'
+    - Cause of the 1,063 kg/t water residual and of the 7% fluorosilicate loss.
 ---
 # Fluorine compounds: sodium fluorosilicate from by-product fluorosilicic acid
 

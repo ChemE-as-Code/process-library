@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1000
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1000-floor-coverings.md
+    issue: 1000
+    author: codex
+  sha256: 24e6917257047d567bc8ed9ced0c1293e1340fff4f5fd897c7ac55d9fbd3b2c8
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and gate sets one functional unit as 1 m2 of inspected sheet in a packed roll,
+          3.00 kg/m2, equal to 333 1/3 m2 per tonne. Site nameplate stays OPEN.
+      feeds:
+        state: present
+        evidence: Product and gate lists purchased oils, rosin, wood flour, mineral filler, pigments,
+          jute and lacquer; Recipe and reconciliation gives the fresh charges per m2, e.g. linseed oil
+          0.4767 + 0.0980 kg/m2.
+      product_grade_state:
+        state: present
+        evidence: Product and gate selects Forbo Marmoleum Sheet 2.5 mm, counted as finished, trimmed,
+          inspected covering in a packed roll at dispatch, packaging tare excluded.
+      route:
+        state: present
+        evidence: Industrial evidence and selection picks calendered linoleum on jute and defers both
+          PVC sheet routes, so one sequence (oil oxidation, compounding, calendering, 14-day curing, finishing)
+          is chosen.
+      boundary:
+        state: present
+        evidence: Product and gate splits In, Inside, Out and Outside; PVC manufacture (pvc-1), weaving,
+          coating manufacture, laying and end of life are outside, internal returns are metered separately.
+      assumptions:
+        state: present
+        evidence: 'Marked: the retained-mass recipe from the declaration, cooling and packing arrangements,
+          the 14-day tower residence with a four-week sensitivity, and the assumption that the internal
+          return comes from the declared 0.364 kg/m2 of waste.'
+      comparison:
+        state: present
+        evidence: Recipe and reconciliation sets the assumed retained recipe against the declaration's
+          own fresh charges (binder 0.9158 against 0.90 kg/m2, flour plus limestone 1.3741 against 1.41)
+          and the curing time against the 2-4 weeks of the factory visit.
+      target:
+        state: absent
+        evidence: Read the whole file. Open points lists four data tasks (grade, waste return, submetering,
+          permit) and no section names a next output such as a BFD, a stream table or a campaign record.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 3,000 g/m2 = 3.00 kg/m2 and 1,000/3 = 333 1/3 m2/t; every recipe row (0.03p
+        kg/m2) and its zero residual; the fresh charge sums 0.9158 and 1.3741; Table 5 adding to 0.6112
+        against the declared 0.610; layers 2.110+0.610+0.240+0.035 = 2.995; product plus waste 3.364 and
+        the 10.82% waste share; the -0.369 kg/m2 (-123 kg/t) residual on both the listed and the gate
+        balance including the 0.0172 kg/m2 remainder; packaging 0.0799 kg/m2; and the utilities 7.33/3.6
+        = 2.04 kWh/m2 = 679 kWh/t and 13.55 MJ/m2 = 4,517 MJ/t. All agree. The input-output residual of
+        -0.369 kg/m2, about 12% of the product, does not close, but the brief states it as such and assigns
+        it to Open points rather than hiding it, so the eight items do not contradict each other.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. The scope-defining numbers sit in the
+        producer's declaration, source A (product mass, layer recipes, fresh charges, waste, utilities
+        on pp. 5-7 and PDF pp. 32-33); source B carries the output range and curing time and source D
+        the PVC plant capacities. The brief records the Ullmann floor-coverings chapter as a discovery
+        pointer only, not read.
+    open: []
+    deferred:
+    - Allocating the declared electricity and gas between oxidiser, curing rooms and finishing needs submetered
+      plant data.
+    - Stack VOC, plasticiser and effluent limits wait on the site permit and a dust assessment.
+    - Explaining the -0.369 kg/m2 residual needs a campaign trial over the tower residence time, which
+      is plant work, not brief work.
 ---
 # Floor coverings — 2.5 mm linoleum sheet
 

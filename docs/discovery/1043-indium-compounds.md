@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1043
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1043-indium-compounds.md
+    issue: 1043
+    author: claude
+  sha256: 95a279801834b562279973a487459e535a308d02bc9a36d6aac6e57a1405f061
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and functional unit sets 1 kg of ITO in bonded, packed rotary segments, holding
+          0.744 kg of indium and 0.079 kg of tin. No plant rate is proposed.
+      feeds:
+        state: present
+        evidence: Reference case gives 0.781 kg of fresh indium at 99.99% and 0.103 kg of SnO₂ powder
+          per kg of ITO. Reagents and salt adds nitric acid and ammonia.
+      product_grade_state:
+        state: present
+        evidence: Selected grade specifies a rotary target of 90:10 In₂O₃ to SnO₂ by mass, 99.99% purity,
+          at least 7.13 g/cm³ and up to 4,000 mm long on a backing tube.
+      route:
+        state: present
+        evidence: Routes marks nitric acid dissolution with ammonia precipitation as reference, then spray
+          drying, cold isostatic pressing and oxygen sintering, with scrap dissolved for recovery. Two
+          of these choices are reopened later in the brief.
+      boundary:
+        state: present
+        evidence: Boundary runs from indium dissolution to bonded targets, including own scrap recovery
+          and effluent treatment. Metal refining, sputtering and spent-target reclaim are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: 5% sintered rejects, 98% swarf collection, 0.5% powder dust, 1% indium loss
+          in the oxide step and a pure indium solder.'
+      comparison:
+        state: present
+        evidence: Fresh indium with and without scrap return compares 0.781 with 1.231 kg per kg for rotary,
+          and planar cases on the same basis.
+      target:
+        state: absent
+        evidence: Checked the whole brief. Before building the process lists nine data needs and choices,
+          but names no next output. The word target here means the sputtering product.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the oxide fractions, grinding yields (64.6 and 84.6%), recovery yields, all
+        eight feed cases, solder masses, acid, ammonia and 2.59 kg of nitrate, and the electrolysis check.
+        All agree. The 99.99% feed matches the #793 brief. The process table attributes nitric acid dissolution
+        of scrap to a patent that the reagent section says uses electrolysis, which the brief covers with
+        an assumption.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Start with [14] and [15] for forming and
+        grinding, [11] for the oxide step, [16] for scrap recovery and [2] for the grade. The brief says
+        the Ullmann and Kirk-Othmer articles are pointers only and [12] was read in machine translation.
+    open:
+    - The oxide route must be settled. The nitrate route is the reference, but Before building the process
+      still requires a choice between it and the electrolytic route, pending cell voltage and nitrate
+      purge.
+    - The scrap return route must be settled. Dissolution to oxides is used for the balance, but the same
+      section leaves the choice against return as indium metal open.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered electricity for calcination and sintering is needed before an inventory.
+    - Plant yields by step, single-impurity limits, and solder and tube reuse can refine the assumed case.
+    - Nitrate liquor outlet and the exposure and emission review belong to later design.
 ---
 # Indium compounds: indium tin oxide sputtering targets
 

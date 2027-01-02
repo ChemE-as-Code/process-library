@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1010
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,81 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1010-foundry-technology.md
+    issue: 1010
+    author: claude
+  sha256: 349945c28fdbbbf571782ecda3d9f2d75b30d301a2e6e5ba287ae43fe3f4d141
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table gives 1,000 kg of good castings as the functional unit and an ASSUMED
+          25,000 t/a capacity at the size of US plant DC2; the next deliverable repeats that rate.
+      feeds:
+        state: present
+        evidence: Boundary and Metal balance name alloy ingot 1,049.9 kg/t of the stated EN AC-46000 analysis,
+          plus natural gas, electricity, release agent 8.26 L and water 935 L per tonne.
+      product_grade_state:
+        state: present
+        evidence: 'Product: trimmed, uninspected-for-machining castings in EN AC-46000 with a measured
+          melt analysis (8.227 Si, 2.825 Cu, 0.799 Fe, 0.895 Zn), as cast and trimmed before machining,
+          heat treatment or coating.'
+      route:
+        state: present
+        evidence: Routes table selects cold-chamber high-pressure die casting (59% of European aluminium
+          castings, plants at 24,983 and 6,713 t/a) over low-pressure, gravity, sand and lost foam, because
+          it has metal cores only and the best open yield and energy data.
+      boundary:
+        state: present
+        evidence: 'Boundary table: start at ingot, gas, power, release agent and water; inside melting
+          to remelting of returns and fume extraction; end at good castings after trimming and inspection;
+          ingot making, die making and dross recovery outside.'
+      assumptions:
+        state: present
+        evidence: Inputs table marks the 3% metal loss as ASSUMED to refer to the furnace charge, dross
+          at 37.5% metal with the rest as oxide, all returns remelted on site, and 720 kWh/t of melting
+          gas as the middle of 540-900.
+      comparison:
+        state: present
+        evidence: Checks table sets the case's 62.0% good castings per liquid metal against the European
+          median of 60.8% and DC1's 63.2%, and the 67% shot yield against 45-55% for structural parts.
+      target:
+        state: present
+        evidence: '''Next bounded deliverable'': a block flow diagram and stream table for 25,000 t/a
+          from cold ingot for one named casting, with the return loop solved and dross, spills and oxidation
+          as separate streams.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the whole loop: 1,081.1 trimmed, 1,613.6 shot, 1,663.5 charged, 613.6 returns,
+        1,049.9 fresh ingot; dross 40.3 kg at 37.5% gives 15.1 metal, 25.2 oxide, 13.3 burnt Al and 11.9
+        O, and 49.9 - 15.1 - 13.3 = 21.5 by difference, closing both sides at 1,061.8 kg. Also 62.0%,
+        1.66 kg melted per kg sold, 1.7% loss in furnace dross, melting 720 x 1,635 = 1,177 kWh, holding
+        28 x 36.2 kW over 24,983 t = 355, machines 525 x 1.081 = 568, 937 kWh/t molten, CO2 232 kg, dilution
+        1:113, water 0.58 m3/t liquid, 13% spray to waste water, the Btu/lb factor 0.646, facility 2''s
+        1,991 vs 2,133 kWh/t, the #841 feed 1,502 kg and all four sensitivity rows at a constant 57% furnace
+        share. The element gap of 1.1 kg Si and 0.4 kg Cu is named in the brief and follows from burning
+        pure aluminium.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers come from source 4 (Brevick: 67% casting yield, 7.5% rejects, 3% metal
+        loss, holding furnace power, plant totals), source 3 (EU BREF: route shares, shaft furnace 540-900
+        kWh/t, dross metal content, release agent and water) and source 1 (the melt analysis). The brief
+        itself declares the Ullmann chapter licensed and not opened, the USLCI entry not opened, the issue''s
+        trade-directory entry not opened, and source 7''s underlying Liu et al. energy data not read.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A weighed split of the 3% metal loss into furnace dross, holding dross and spills, and one named
+      casting with shot weight, cycle time and machine size (open points 1 and 2, which the brief itself
+      puts before the diagram).
+    - Metered energy for an ingot-fed foundry including compressed air, extraction and die heating, and
+      release-agent composition with its carbon fate (LCI work).
+    - Die steel, fluxes, degassing gas and lining per tonne, which need a die mass and shot weight.
 ---
 # Foundry technology: aluminium die castings from alloy ingot
 

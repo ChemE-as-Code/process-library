@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1026
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1026-hair-preparations.md
+    issue: 1026
+    author: claude
+  sha256: 0bafed6b36ebd6b07b233b78097696140ba018c1042558af003feb5d86d970e1
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Boundary: 1,000 kg of net shampoo in 3,333 bottles at the factory gate. Annual capacity
+          is left open, which the functional unit makes acceptable.'
+      feeds:
+        state: present
+        evidence: 'Balance per tonne of net shampoo: 209.4 kg of purchased ingredients, led by 102.6 kg
+          of 70% laureth sulfate paste, and 816.2 kg of purified water, plus 140 kg of bottles.'
+      product_grade_state:
+        state: present
+        evidence: 'Answer and Boundary: clear sulfate-based rinse-off consumer shampoo for the EU, without
+          silicone or fragrance, 300 g per polyethylene bottle. Target pH 5.0 and 5 to 15 Pa·s.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: cold batch blending with 70% paste metered through a
+          high-shear mixer, shown on a 100 kg tank. Hot blending and bought dilute solution are variants.'
+      boundary:
+        state: present
+        evidence: 'Boundary: water treatment, weighing, blending, release, filling and cleaning are inside.
+          Ingredient and bottle making, distribution, use and wastewater treatment are outside.'
+      assumptions:
+        state: present
+        evidence: Ingredients as delivered and Balance label as assumed that recipe percentages mean active
+          matter, the solution strengths, 2.5% product loss to drain and 75% water recovery.
+      comparison:
+        state: present
+        evidence: Energy sets about 3 kWh/t of blending beside 2,463 kWh/t for a whole Swiss site, and
+          the wastewater check sets 6.4 g/L oxygen demand beside 9.4 to 13.6 g/L at a Polish plant.
+      target:
+        state: present
+        evidence: 'The stated next deliverable is a permit or environmental statement of a shampoo plant
+          with annual tonnes, electricity, heat, water and wastewater load. Thin: a record to obtain,
+          not work to produce.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items do not contradict each other on basis, recipe or boundary. Recomputed:
+        recipe total of 100.00%, 1,025.6 kg batch, 209.4 and 816.2 kg charges, 2,226.2 kg on both sides,
+        928.5 kg cleaning water, 68, 242 and 160 MJ heat cases, 6.06 kg oxygen demand from the brief''s
+        0.2364 factor, and the unit conversions of the Swiss figures. The open laureth sulfate entry is
+        per kg of active matter, as stated.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source 1 (JRC report, table 42) carries
+        the recipe and bottle, source 2 the 2.5% loss and site energy, source 6 the cold route and source
+        10 the cleaning-water ratio, so start there. The brief declares the Ullmann chapter (16) unread
+        and later amendments to the cosmetics regulation (13) unchecked.
+    open:
+    - 'The brief''s own recommendation is to hold the process entry until a plant figure for energy and
+      cleaning water is found. Needed: that figure, or a person''s decision to start with the assumed
+      values.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Proof of the cold paste route at tonne scale, where only a 100 kg pilot is shown.
+    - Cleaning water per batch, changeovers and the location of the product loss.
+    - Datasets for cocamidopropyl betaine and coco glucoside, and a preservative challenge test.
 ---
 # Hair preparations: rinse-off shampoo in a 300 g bottle
 

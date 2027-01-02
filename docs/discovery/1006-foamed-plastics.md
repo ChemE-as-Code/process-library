@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1006
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1006-foamed-plastics.md
+    issue: 1006
+    author: claude
+  sha256: 622b91ce45dfce140b9027f66e755b235f987c08c48c9662731ee9d615feeb5d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and boundary gives 1 t of unpackaged board at the gate at 49 kg/m3 (20.4 m3);
+          the reference line rate is the patent example's 855 kg/h, and Mass balance works per tonne.
+      feeds:
+        state: present
+        evidence: 'Formulation lists parts per 100 of virgin polystyrene with kg/t: two polystyrene grades
+          882.35 and 98.04, flame retardant 12.75, talc 2.94, pyrophosphate 0.98, colorant 2.94, plus
+          49.01 CO2 and 3.69 isobutane.'
+      product_grade_state:
+        state: present
+        evidence: Extruded board, 49 kg/m3 at 75 mm, unpackaged at the plant gate, gas in the cells reported
+          separately; strength, conductivity and fire class are marked OPEN.
+      route:
+        state: present
+        evidence: Routes table selects continuous extrusion blown with 93/7 CO2/isobutane at 4.3 wt% on
+          polymer, against four other blowing-agent cases, on the grounds of the highest documented rate.
+      boundary:
+        state: present
+        evidence: Inside runs melting and mixing, gas injection, melt cooling, slot die, expansion, skin
+          removal, trim regranulation and storage; resin and gas manufacture, packaging, conversion and
+          post-dispatch gas release are outside.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED list in Formulation: recycled foam is 25 parts on 100 of virgin resin and is
+          the line''s own trim at steady state, the 4.3% charge applies to all 125 parts, and the replacement
+          flame retardant takes HBCD''s mass.'
+      comparison:
+        state: present
+        evidence: Product and boundary compares the example with Sundolitt XPS 700, sold at 46-51 kg/m3
+          for 60-80 mm, against the selected 49 kg/m3 and 75 mm.
+      target:
+        state: absent
+        evidence: The closing section 'Before building the process' lists five things to find (retardant
+          dose, retained gas, line electricity, resin stand-in, trim rate). No next output such as a diagram,
+          stream table or model is named anywhere.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 1000/102 = 9.804 kg/t conversion and every formulation row, the 5.375-part
+        charge and its 93/7 split (49.01 and 3.69 kg/t), the 1,052.70 kg/t closure, the gas check 4.00/44.01
+        + 0.30/58.12 = 0.096 mol, the throughput 0.687 x 0.091 x 4.6 x 60 x 49 = 845 kg/h against 820
+        kg/h of solids (3%), the trim shares 16/91 and 25/127, the 28% width case, net output 659 kg/h,
+        the isobutane split 0.26/0.68/2.75 and both audit conversions (24 and 42 kWh/m3). All agree; the
+        HBCD figure prints 12,700 mg/kg where 12.75 kg/t gives 12,750, which is rounding only.
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers sit in source 1 (US 9,228,070, Example 1: recipe, 4.3 wt% charge, 855 kg/h,
+        49 kg/m3, 75 mm) and source 2 (ETA-17/0912) for the density comparison. The brief itself records
+        source 7''s trial result as not found, rejects source 6''s 0.007% blowing-agent figure as a probable
+        unit error, and reads the source 12 output units as assumed board feet.'
+    open:
+    - The recipe's flame retardant may not be used in the EU above 75 mg/kg and the brief carries HBCD
+      at about 12,750 mg/kg only to close the balance; a permitted retardant with a sourced dose is needed
+      before the feed list is buildable.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured gas retention at dispatch, for CO2 and isobutane separately, and the emission split behind
+      it (LCI work).
+    - Line electricity and external heat metered against saleable output, which the brief leaves OPEN
+      with only two screening audits.
+    - Freedom to operate on the selected patent, flammable-gas safety and site permits, all explicitly
+      not assessed.
 ---
 # Foamed plastics: extruded polystyrene (XPS) insulation board
 

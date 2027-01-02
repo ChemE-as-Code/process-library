@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1015
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,87 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1015-fur-processing.md
+    issue: 1015
+    author: claude
+  sha256: 29c4ac741a0ae2984f85817314064abd0b6f19b55034cc9deb5c0df9a8c36591
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 kg of wet-salted sheepskin as received (222 skins at an ASSUMED
+          4.5 kg), with an ASSUMED first-model scale of 150,000 skins/a = 675 t/a of feed and about 265
+          t/a of product.
+      feeds:
+        state: present
+        evidence: 'Screening balance gives per tonne of feed: 714.3 kg common salt, 24.8 kg Cr2O3 as basic
+          chromium sulfate, 238.3 kg other chemicals (aluminium sulfate 63.5, syntan 39.7, formic acid
+          29.1, detergent 22.2, sulfuric acid 10.1, EDTA 3.2), 20 kg oil and 78.5 m3 of water.'
+      product_grade_state:
+        state: present
+        evidence: Product is tanned, oiled, dried and combed sheepskin with the wool on, undyed, at 14
+          % moisture, about 390 kg per tonne of feed (1.76 kg and 0.70 m2 per skin); dyeing is explicitly
+          excluded.
+      route:
+        state: present
+        evidence: Routes table selects chromium(III) tanning (prevalent for US shearling, with a 140-skin
+          batch recipe); alum, aluminium-titanium, zeolite and aldehyde routes are each given a shrink
+          temperature or use and rejected or kept as alternatives.
+      boundary:
+        state: present
+        evidence: 'Product and boundary table: soaking through mechanical finishing inside; sheep farming,
+          slaughter, curing, effluent treatment, dyeing and garment making outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: the feed composition (420 kg water, 130 salt, 130 protein, 200 wool, 44.1
+          fat, 26.4 suint, 49.5 dirt), the transfer of the US mixed-feed water and chromium loads to purely
+          wet-salted feed, 4.5 kg per skin, 15 C cold water and the retanning bath.'
+      comparison:
+        state: present
+        evidence: 'The ''Compared with related briefs'' table sets this brief against leather tanning
+          #755 and wool scouring #820 on water per tonne of feed (78.5 against 18.3 and 4.6 m3), chromium
+          charge (24.8 against 22 kg Cr2O3) and chromium lost in the liquor (44 % against 25 %).'
+      target:
+        state: present
+        evidence: 'Open points close with a next bounded deliverable: a batch recipe model per skin carrying
+          salt, chromium, grease and water accounts, with the process folder held until a plant record
+          replaces the assumed feed composition.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the whole screening balance: every solids row closes on its by-difference
+        outlet and the table sums to 1,577.3 kg in and out; the water table closes at 78,920 kg; 1 t of
+        feed = 222 skins = 156 m2 and 1.76 kg product per skin; the five baths total 195 l/skin = 43.3
+        m3/t, leaving the stated 35.2 m3/t unexplained; 429 g of 26 % chrome sulfate = 111 g Cr2O3 per
+        skin = 24.8 kg/t and 10.8 kg Cr2O3 in the effluent is 44 % (39 % corrected); chloride from 837.3
+        kg salt = 508 kg/t and 10.7 g/l at 78 m3; the 0.644 dried-to-wet ratio gives 1.11 t per tonne
+        of mix, i.e. the stated 10 % correction; heat sums to 6.33 GJ/t (2.93+0.60+0.75+2.06); 12 mg/l
+        over 78.5 m3 = 0.94 kg Cr, so 87 % must be removed. Two disclosed disagreements remain with the
+        sources, not between the items: the brief''s own COD check is 16 % (corrected 24 %) above the
+        published load, and its 508 kg/t chloride is 2.5 times the EU figure, which it attributes to single-use
+        baths and keeps as the reference. The eight items agree with each other.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
+        The scope-defining numbers rest on [1] (the 1982 EPA development document: 78.5 m3 and 7.4 kg
+        Cr per tonne of the 80/20 mixed feed at tannery 500, and the effluent loads) and [4] (US 5,300,121:
+        the bath volumes, salt strengths and chromium charge of a 140-skin batch); [2] (the EU tanning
+        BREF) supplies the comparison ranges and drying energy and [8] the 150,000 skins/a scale. The
+        brief records that the 1946 Canadian statistics page linked in the issue returned no PDF and was
+        not read, that the Ullmann ''Furs'' chapter is a pointer only, and that the water figures in [3]
+        come from an earlier work that was not read.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Reuse of the pickle and tanning baths, which swings the salt load from 837 to about 334 kg/t, is
+      left to a plant record; the reference case fixes single use, so the scope is defined without it.
+    - Electricity for drums, spinning, fans and finishing machines has no sourced figure and belongs to
+      a later inventory.
+    - Hazards (formaldehyde on ironing, hydrogen sulfide on mixing liquors, dust ignition) and effluent-treatment
+      sludge are explicitly deferred.
 ---
 # Fur processing: dressed sheepskin with the wool on
 

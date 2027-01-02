@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1019
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,68 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1019-glass-manufacture.md
+    issue: 1019
+    author: claude
+  sha256: bd88243f96500eef46246094abe06f65097b4270c63d0347458f56041a6435c5
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table assumes one furnace melting 300 t/d, about 100,000 t/a saleable over 365
+          days. The functional unit is 1,000 kg of saleable containers before packaging.
+      feeds:
+        state: present
+        evidence: Raw materials and oxides gives 654 kg of dry minerals (sand 370, soda ash 111, limestone
+          90, dolomite 37, feldspar 42, sulfate 3.6) plus 451 kg of purchased cullet.
+      product_grade_state:
+        state: present
+        evidence: Product defines annealed, coated and inspected colourless bottles and jars with a full
+          soda-lime oxide analysis (72.45% SiO₂, 12.77% Na₂O, 11.17% CaO). A buyer's specification is
+          still open.
+      route:
+        state: present
+        evidence: Which furnace selects a gas-fired, end-fired regenerative furnace at 50% cullet with
+          individual-section forming. Oxy-fuel and hybrid melting are variants.
+      boundary:
+        state: present
+        evidence: Boundary table runs from delivered raw materials and furnace-ready cullet to accepted
+          containers, including reject return and flue-gas cleaning. Mining, cullet sorting, moulds and
+          packaging are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: 50% cullet, cullet with product composition, pure minerals, no soda or dust
+          loss, 8% electric boost and a generic European site.'
+      comparison:
+        state: present
+        evidence: Checks compares sand, carbonates, cullet, CO₂ and energy with sector data, for example
+          5.9 GJ/t sold against a mean of 6.9. Existing screening data compares line by line with glass-container.
+      target:
+        state: present
+        evidence: Open points names a block flow diagram and stream table for one 300 t/d furnace, with
+          cullet loop, combustion and regenerator balances at 33 and 50% cullet.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the oxide solution (653.85 kg raw materials, 103.2 kg carbonate CO₂), cullet
+        split, 99,600 t/a, 4.95 and 0.97 GJ, 280 kg fuel CO₂, 53% efficiency and all six sensitivity cases.
+        All agree within rounding, and the glass-container figures match lci/open/glass.yaml.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Start with [1], the EU glass reference
+        document carrying yield, furnace size, cullet share and melting energy, then [2] for glass composition
+        and [5] for energy by step. The brief says the Ullmann, Kirk-Othmer and British Glass items were
+        not opened and the EU benchmark regulations could not be.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Real flint batch assays, measured hot and cold reject split and recent metered energy. The brief
+      wants these first, but its assumed values already define the case.
+    - Combustion air, flue gas and regenerator heat balance are part of the named deliverable.
+    - NOx and SOx control for a new plant, coatings, compressed air and water come with later design.
 ---
 # Glass manufacture: colourless soda-lime bottles and jars
 

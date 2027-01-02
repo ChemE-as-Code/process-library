@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1038
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1038-ice-cream.md
+    issue: 1038
+    author: claude
+  sha256: 8aa8537bf68e801383baad526d3a7a6fe2ed8a47ce133580ff1af041c7867202
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and functional unit: 1 t at -18 °C at the cold-store gate, equal to 1.727 m3.
+          Reference size is an assumed 5,000 L/h, or 11,600 t/a at 4,000 h.'
+      feeds:
+        state: present
+        evidence: 'Mass balance: per tonne 297.9 kg of cream, 93.4 kg skim milk powder, 165 kg sugar,
+          5.2 kg stabiliser and emulsifier and 469.6 kg of water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product and functional unit: hardened vanilla dairy ice cream with 10.5% milk fat,
+          37.5% total solids and 90% overrun (0.579 kg/L), meeting the US standard of identity.'
+      route:
+        state: present
+        evidence: 'Variants and demonstrated scale: continuous freezing, tub filling and tunnel hardening.
+          Extruded and moulded sticks are later variants.'
+      boundary:
+        state: present
+        evidence: 'Plant boundary: ingredient intake to the buffer cold store, with cleaning and refrigeration.
+          Farming, dairy feeds, packaging manufacture, distribution and wastewater treatment are outside.'
+      assumptions:
+        state: present
+        evidence: Mix composition, 3% loss, 55% of water frozen at -6 °C, 75% heat recovery and the -45
+          °C evaporation level are labelled as assumed where they are introduced.
+      comparison:
+        state: present
+        evidence: 'Comparison with plants: a calculated 42 kWh/t for the product cooling duty beside a
+          median of 495 kWh/t for 20 audited US plants. The difference in scope is stated.'
+      target:
+        state: present
+        evidence: 'Open points, next deliverable: an energy and mass balance for one line at 5,000 L/h
+          that adds the missing loads and is checked against 261 to 362 kWh/m3.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: the cream and powder equations, 1,030.93 kg on both
+        sides, density, 104% overrun limit, freezing-point results at -6 and -18 °C, the 311.2 MJ/t duty,
+        42.3 kWh/t, pasteurisation heat, unit conversions of the audit values and the 8.9 kg/t BOD load.
+        The COP values of utility-ice-water (4.41) and utility-brine-minus-30 (1.954, 59% of Carnot) fit
+        the factors used.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Sources 1 (composition and process ranges),
+        2 (ingredient compositions), 5 (audited plant energy) and 7 (line size) carry the scope-defining
+        numbers, so start there. The brief declares that 1 was read from an incomplete copy with one limit
+        inferred, that the Ullmann chapter, a published footprint study and a government case study were
+        not opened, and that Choi and Okos was not read.
+    open:
+    - 'The brief says it should not become a process folder until refrigeration power per step and the
+      drive, fan, defrost and cold-store loads have a source or an agreed assumption. Needed: that source,
+      or a person''s agreement to assumed loads.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured freezing curve for this recipe and the tunnel residence time.
+    - Tub format, packaging mass, cleaning water and chemicals.
+    - A refined sugar producer and a cold utility near -45 °C, both missing in the library.
 ---
 # Ice cream: hardened vanilla dairy ice cream in tubs
 

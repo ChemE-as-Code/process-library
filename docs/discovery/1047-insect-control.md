@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1047
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,98 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1047-insect-control.md
+    issue: 1047
+    author: claude
+  sha256: b89535b1c72028414e51195faf6c19affc896cd6017775f3ce72f2912282c597
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product section sets 1 t of technical cypermethrin at the plant gate, at the declared
+          minimum 930 g/kg, as the functional unit; the modelled site figure is the 3,600 t/a proposed
+          at Dahej-III, which the brief marks as an application figure, not output.
+      feeds:
+        state: present
+        evidence: 'The plant case lists per tonne: DV acid chloride 590, 3-phenoxybenzaldehyde 504, sodium
+          cyanide 140, phase-transfer catalyst 6, water 3,700, n-hexane 1,770, 50% hydrogen peroxide 42
+          and sodium bicarbonate 20 kg, with the second plant''s independent bill beside it.'
+      product_grade_state:
+        state: present
+        evidence: Technical material (TC), a yellow to brown viscous liquid drummed off the stripper,
+          at not less than 930 g/kg with cis between 40 and 60% and capped water, hexane, permethrin and
+          m-phenoxyphenylacetonitrile; the EU entry's 920 g/kg and 5 g/kg hexane are set beside it.
+      route:
+        state: present
+        evidence: Choice and the variants table select the one-pot cyanide esterification of the aldehyde
+          with DV acid chloride in n-hexane over a phase-transfer catalyst (variant A), against a THF/water
+          one pot, the two-step cyanohydrin route and the permethrin and alpha-cypermethrin variants.
+      boundary:
+        state: present
+        evidence: 'Proposed boundary table: inside is cyanohydrin formation and esterification in one
+          pot, phase separation, cyanide detoxification, alkali and water washes, vacuum hexane stripping
+          and recovery, and drumming; feed manufacture, isomer enrichment, formulation, effluent treatment
+          and utilities are outside.'
+      assumptions:
+        state: present
+        evidence: Stated ASSUMED items include reading the two specification impurities as the des-cyano
+          ester and a cyanohydrin-derived nitrile, the allocation of the charge-minus-product gap to unreacted
+          excess in both the plant and patent cases, the 10 wt% quench strength, and reading the Indian
+          production row as technical grade.
+      comparison:
+        state: present
+        evidence: 'Candidate table ranks reported Indian FY 2024-25 production: cypermethrin 10,800 t
+          against permethrin 1,700, deltamethrin 800, alphamethrin 200 and imidacloprid nil; the recipe
+          is also compared plant to plant at 1.020 against 1.019 eq acid chloride and 1.124 against 1.092
+          eq cyanide per mol of aldehyde.'
+      target:
+        state: absent
+        evidence: '''Before building the process'' is eight things to settle or source (hexane limit,
+          assay, conditions, the 46 kg/t, effluent analysis, energy, the cyanide question) and ends by
+          saying not to start a process folder on this brief alone. No diagram, stream table, run record
+          or model is named as the next output.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed both cases from the filing''s own charges: extents 2.4021 and 2.2340 kmol,
+        consumptions 476.2/117.7/546.5 and 442.8/109.5/508.3 kg, salt 140.4 and 130.5, the three excesses
+        and their sums 93.6 and 173.5 kg/t; the aldehyde-basis ratios 1.020 and 1.124 at the first plant
+        and 1.019 and 1.092 at the second; the peroxide arithmetic (21 kg = 0.6174 kmol, 15.5 kg needed
+        in case P, 21.2 in case T, break-even at 932 g/kg); chlorine closing at 275.8 kg on both readings;
+        the patent case (factor 1,714.9, 587.2 + 564.7 = 1,151.9 against 1,152.0, HCl 87.6 kg, predicted
+        1,106.9 against the weighed 1,082.3, a 24.6 kg/t or 2.2% gap, and 127.3 kg of Na2CO3 against a
+        64.3 kg quench); hexane 204 and 100 kg/t make-up at 88.5% and 96.7% recovery; effluent 4.0 t;
+        and the deltamethrin figures that the brief calls impossible (6.9 eq of acid at 209.07 g/mol and
+        16 times the 316 kg of bound bromine). The equation closes on every element. The one non-closure,
+        the patent''s 2.2% residue gap, is stated as unexplained rather than hidden, and the brief does
+        not build the reference balance on it.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers sit in source 2 (the Dhanuka filing: the 6,772 kg/t balance and the 3,600
+        t/a proposed capacity), source 3 (the Heranba filing: the second 6,580 kg/t balance and the only
+        plant conditions) and source 1 (WHO 332/TC: 930 g/kg, the isomer band and the impurity clauses),
+        with source 18 for the EU purity and hexane limits. The brief itself records that EUR-Lex returned
+        empty responses so source 18 was read from the Publications Office file, that the encyclopedia
+        article behind the issue was not read, that the renewal report behind the purity footnote was
+        not read, and that TABLE I of source 5 carries no printed line numbers so its temperatures and
+        times are unusable.'
+    open:
+    - 'The brief withholds the product choice from the gate itself: its closing item says not to start
+      a process folder on this brief alone because a person has to accept the selection of technical cypermethrin
+      out of the class first. That acceptance is needed before phase-2 scope can begin.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A batch assay for the tonne each filing outputs, which moves the reaction extent by 7% and with
+      it every reagent excess and the peroxide duty; until then a model carries the assay as an explicit
+      parameter.
+    - An effluent analysis for the 4.0 t/t of aqueous waste and a composition for the 46 kg/t residue,
+      needed to size detoxification and the evaporator and to write any water-emission row (LCI work).
+    - Steam, power and cooling for the stripping duty, and the reactor headspace cyanide question, which
+      the brief correctly routes to a HAZOP with its own evidence.
 ---
 # Insect control: technical cypermethrin from 3-phenoxybenzaldehyde, sodium cyanide and DV acid chloride
 

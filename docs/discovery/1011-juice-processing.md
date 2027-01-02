@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1011
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,66 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1011-juice-processing.md
+    issue: 1011
+    author: claude
+  sha256: ca13d9b739c50c54e1e238aad29d89433cfa3983388de427a4812e6e885a8818
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Introduction: 1 t of concentrate at the plant gate. Route evidence adds a calculated
+          22.6 t/h for one 100,000 kg/h evaporator.'
+      feeds:
+        state: present
+        evidence: 'Mass balance: 9,848.5 kg of oranges and 8.9 kg of lime per tonne of concentrate, with
+          55% juice yield at 12 °Brix.'
+      product_grade_state:
+        state: present
+        evidence: 'Introduction: unsweetened bulk frozen concentrated orange juice at 65 °Brix, held at
+          about -10 °C, under the US name for concentrate for manufacturing.'
+      route:
+        state: present
+        evidence: Route evidence selects multi-effect evaporation followed by chilling. Not-from-concentrate
+          juice is a later variant, and freeze concentration or membranes miss the 65 °Brix grade.
+      boundary:
+        state: present
+        evidence: 'Boundary: washing, extraction, finishing, evaporation, cold storage, peel-oil recovery
+          and the feed mill are inside. Growing, haulage, drums, retail packing and dilution are outside.'
+      assumptions:
+        state: present
+        evidence: Mass balance and Evaporator steam label lime at 0.2% of residue, zero juice-solids loss,
+          85% boiler efficiency and short tons as assumed.
+      comparison:
+        state: present
+        evidence: Mass balance compares 9.85 t of fruit per tonne with 10.57 t from the USDA forecast
+          at 65 °Brix. Evaporator steam compares seven effects (1.66 GJ/t) with five (2.28 GJ/t).
+      target:
+        state: absent
+        evidence: Not found. The brief closes with a list of six data gaps and names no next output to
+          be produced from this scope.
+    consistency:
+      confirmed: true
+      evidence: 'The items that are stated agree. Recomputed: 101.54 kg of concentrate and 448.46 kg of
+        evaporation per tonne of fruit, the residue split, 9,857.3 kg on both sides, 79% residue moisture,
+        the USDA cross-check, steam of 736 and 1,008 kg/t with their heat, and the 41% allocation share.
+        The feed-mill water is a closing term, as the brief says.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Sources 1 (Tetra Pak, grade, plant size,
+        steam), 3 (juice at 12 °Brix) and 8 (55% juice yield, pellets, oil) carry the scope-defining numbers,
+        so start there. The brief declares the Ullmann entry and the Agribalyse listing not consulted
+        and did not check whether the Lake Wales permit was finally issued.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered season balance with juice-solids losses at a named concentrate plant.
+    - Peel-dryer fuel, chilling and cold-storage electricity, and wastewater load.
+    - Dated plant-gate prices for an economic allocation between concentrate, pellets and oil.
 ---
 # Frozen concentrated orange juice, 65 °Brix
 

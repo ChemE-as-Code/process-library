@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1036
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,69 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1036-hydroquinone.md
+    issue: 1036
+    author: claude
+  sha256: 9a1a7568d36d0f9c5577a6fee08989e0815e32aca27fbfdcfd44f72918949d91
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Capacity assumes 2,500 t/a, or 0.31 t/h over 8,000 h/a, near the output reported for
+          Bayport.
+      feeds:
+        state: present
+        evidence: Boundary lists p-DIPB, air or oxygen, hydrogen peroxide, acid, ammonia and caustic.
+          The reference case needs 2,236.5 kg DIPB per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product is dry technical-grade crystals with 99.0% assay and a colour number of about
+          35.
+      route:
+        state: present
+        evidence: Routes selects DIPB oxidation and acid cleavage with acetone. The phenol route is kept
+          as second case.
+      boundary:
+        state: present
+        evidence: Boundary runs from oxidation to dried crystals and vent treatment. Alkylation of benzene
+          to DIPB, tar incineration and packing are outside.
+      assumptions:
+        state: present
+        evidence: Assumptions include a molar reading of the 70% oxidation yield, 99.0% assay, 8,000 h/a
+          and theoretical acetone.
+      comparison:
+        state: present
+        evidence: Comparison with the library proxy gives 1.077 against 0.709 kg benzene per kg product,
+          a ratio of 1.52.
+      target:
+        state: present
+        evidence: Next deliverable is a block flow diagram and steady-state balance for 2,500 t/a that
+          reproduces the patent recovery table.
+    consistency:
+      confirmed: false
+      evidence: Boundary and target disagree. The boundary buys p-DIPB and leaves alkylation outside,
+        but the next balance starts from cumene, propylene and benzene. Library links also gives 0.00076
+        kg per kg acrylic acid where acrylic-acid-1 states 0.91 g/kg. Recomputed balance (2,981.8 in,
+        2,136.0 out, 845.8 residual), 65% yield, sensitivity rows and proxy ratios agree.
+    sources:
+      confirmed: false
+      evidence: The external sources were not followed in this run. Start with [4] for the 70% oxidation
+        yield, [5] Table 1 for cleavage and recovery, and [1] for Bayport output. The brief could not
+        open Goodyear's filing and website and uses the Ullmann articles only as pointers.
+    open:
+    - Decide whether alkylation from cumene, propylene and benzene is inside the boundary, then align
+      feeds, balance and target.
+    - The brief requires a modern para oxidation yield, heat and power data and the alkylation selectivity
+      (open points 1, 2 and 5) before an ID is proposed. Supply them, or decide to start with stated assumptions.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Review the phenol route as reference if Bayport closes by the end of 2027.
+    - Solvent make-up, acetone recovery and allocation for the inventory.
+    - Peroxide hazard study and purchaser specification.
 ---
 # Hydroquinone (technical grade) from *p*-diisopropylbenzene, with acetone
 
