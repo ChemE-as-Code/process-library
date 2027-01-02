@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1073
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1073-luminescent-materials.md
+    issue: 1073
+    author: codex
+  sha256: dfa0f4e5630656637c6a848cb8c65f41645084c696b9494de5e865a48d6ca98d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and evidence of scale sets one tonne of dry, classified powder at the plant
+          gate as the basis. No annual capacity is given.
+      feeds:
+        state: present
+        evidence: Screening balance gives 567 kg Y₂O₃, 17.7 kg CeO₂, 436 kg Al₂O₃ and 31 kg BaF₂, with
+          hydrogen, nitrogen, water and dilute HCl per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product section defines uncoated YAG:Ce with an assumed 2 mol% Ce on rare-earth sites
+          and a D50 of 15 µm. Customer acceptance is open.
+      route:
+        state: present
+        evidence: Preparation table and text select flux-assisted solid-state firing at 1,500 °C for 2
+          h in diluted hydrogen over wet co-precipitation. Industrial deployment is open.
+      boundary:
+        state: present
+        evidence: Boundary and operations runs from purified oxides to classified, dried and tested powder.
+          Mining, oxide separation and LED encapsulation are excluded.
+      assumptions:
+        state: present
+        evidence: 'Labelled: dopant level, omitted coating, complete conversion, 20 kg fines and 100 kg
+          recycle, gas rates, wash water and furnace load.'
+      comparison:
+        state: present
+        evidence: Product section compares the patent sample with a named commercial powder on D50 (13-15
+          against 15 ± 1 µm) and emission peak (555 against 548 nm).
+      target:
+        state: absent
+        evidence: Checked the whole brief. It closes on keeping P3 until a producer confirms several data,
+          which is a list of gaps and not a next output.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the garnet molar mass (597.24), oxide feeds, hydrogen use, steam, Y and Ce
+        balances, the 6,326.47 kg closure, 345 kWh/t ideal heat and 104,000 kWh/t for the laboratory furnace.
+        All agree within rounding. The 99.0 wt% grade matches alumina-1, and the brief states that it
+        uses pure oxides instead.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [S] (LMY-4652H-B at D50 15 ± 1 µm and a 548 nm peak, 450-470 nm excitation);
+        [A] (Y 88.906, Ce 140.12, Al 26.982, O 15.999, H 1.0080, Cl 35.45, so the garnet mass used here
+        follows); [F] (3 kW, 1,600 °C continuous, 5 °C/min recommended); [H] (hydrogen fluoride inhalation
+        and skin effects). [W] is excluded by robots rules, which matches the brief treating it as an
+        abstract, and the market listing it declares as no evidence of scale was refused.'
+    open:
+    - 'The patent [P] could not be read: the host returned a rate limit. It carries every process-defining
+      figure of this brief - the 13-15 µm size range, the 1,500 °C firing for 2 h in diluted hydrogen,
+      the flux-to-oxide ratio behind the 31 kg of barium fluoride, the 0.1 mol/L pickle, the 7 and 22
+      µm classification cuts and the 555 nm emission. Needed: a person opens it and confirms the charge,
+      the firing and the washing and classification steps, since the balance and the route rest on them.'
+    deferred:
+    - Yield by size cut, batch size and milling, settling and drying times belong to equipment design.
+    - Metered furnace power, gas use, cooling and dryer duty are needed before an inventory.
+    - Optical-grade impurity limits, and fluoride and barium effluent analysis, follow in specification
+      and HAZOP work.
 ---
 # Luminescent materials — yellow YAG:Ce powder for white LEDs
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1025
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,101 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1025-hafnium.md
+    issue: 1025
+    author: claude
+  sha256: 1dddc9ef3dec80370454dc5a39141c93847cf0a2a4f2600435fe9e50762f3a0a
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Functional unit is 1 kg of magnesium-reduced hafnium sponge at the plant gate, counting
+          all its metal as hafnium, as #792 does; world output is put at about 71 t for 2016 with current
+          production OPEN, and Jarrie''s permit limits (40 t/a electrolytic Hf, 2,200 t/a Zr) are given
+          as upper bounds, not output.'
+      feeds:
+        state: present
+        evidence: 'Screening inventory per kg of hafnium metal gives both columns: 155 kg zircon sand,
+          232 kg chlorine, 38.7 kg carbon, 0.53 kg magnesium and the 1951 reagent figures on the MIBK
+          route, against 59.9 kg zirconia, 68.3 kg chlorine and 9.6 kg carbon on the Jarrie stoichiometric
+          floor; electricity, steam and gas are OPEN on both.'
+      product_grade_state:
+        state: present
+        evidence: 'Reference sponge is medium grade: Hf+Zr at least 99.5 %, Zr below 1.5 %, hafnium alone
+          about 98.0 % by difference, oxygen 1,000 ppm nominal, with guaranteed limits OPEN and the 4.5
+          % reactor-use figure explicitly separated as historical.'
+      route:
+        state: present
+        evidence: 'Choice is stated: MIBK-thiocyanate extraction with magnesium reduction, as in #792,
+          because it has open column flows and an open reduction run; extractive distillation in KCl-AlCl3
+          at Jarrie is named the alternative to develop if operating data appear.'
+      boundary:
+        state: present
+        evidence: No In/Inside/Out section; the boundary is locatable from the functional unit (sponge
+          at the plant gate), the inventory's out-lines (mixed tetrachlorides, SiCl4, CO/CO2, MgCl2, effluent)
+          and the statements that the zirconia fed at Jarrie is made upstream and that the whole joint
+          chlorination and separation sit inside before allocation.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: 2.25 % Hf in Hf+Zr as the midpoint of the sourced 2-2.5 % band, which fixes
+          43.4 kg of zirconium per kg of hafnium and the whole Jarrie floor; 100 % recovery and no excess
+          on that floor are stated as a floor, not an estimate.'
+      comparison:
+        state: present
+        evidence: The two inventory columns are put side by side per kg of hafnium with an explicit warning
+          that they do not compare the routes, and the 35 t French output estimate is checked against
+          the 40 t/a Jarrie permit (88 %); the patent's stated feed compositions are recomputed from the
+          products and agree within 4 %.
+      target:
+        state: present
+        evidence: 'A next output is named but handed to another issue and to a person: close #1025 in
+          favour of #792 and draw one plant for zirconium and hafnium under #1270, with the open background
+          record used meanwhile. Nothing is to be produced under #1025 itself.'
+    consistency:
+      confirmed: true
+      evidence: 'Re-ran the published script''s arithmetic: at 2.25 % Hf, 0.9775/0.0225 = 43.4 kg Zr per
+        kg Hf, and 3 MO2 + 5 C + 6 Cl2 -> 3 MCl4 + 4 CO + CO2 gives 59.9 kg oxides, 68.3 kg chlorine and
+        9.6 kg carbon in against 112.8 kg tetrachlorides, 18.0 kg CO and 7.1 kg CO2 out, both totalling
+        137.8 kg; the 2.0 and 2.5 % ends give 67.4/77.0 and 53.9/61.4 kg as printed. 4x96485/3600/178.49
+        = 601 Ah/kg and 0.60 kWh/kg per volt, chlorine from electrolysis 0.79 kg/kg. Recomputing patent
+        example 2 from the two product streams gives a 2.19 % hafnium feed and 99.9 % of the hafnium to
+        the rich stream, matching the table. 35/40 = 88 %. The eight items agree: the recommendation not
+        to open a process, the shared functional unit with #792 and the refusal to choose an allocation
+        are consistent with each other.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] imports, prices and exporters; [3] about 71 t world, 35 t France, 3 %
+        China, 61 % and 11 % uses, from a cited company presentation; [5] industrial methods and about
+        90 stages; [6] the 50:1 ratio and MIBK–thiocyanate at Albany; [7], [8], [12] and [13] grades;
+        [9] extraction as the only US method and distillation in France; [10] below 100 ppm Hf; [11] 320
+        kg/a. [4] supports the 4.5 % limit and examples 4 and 5, but differs on one rate in example 2.
+        Not read: [2] (host not reachable), behind the whole Jarrie column. For [14] only the catalogue
+        page was read, not page 101. The MIBK column matches the #792 figures checked there.'
+    open:
+    - 'The brief recommends against a separate hafnium process and leaves the decision to a person (''close
+      #1025 in favour of #792, and draw one plant for zirconium and hafnium under #1270''). Until that
+      decision is taken, the phase-2 scope belongs to #792/#1270 and not to this brief; a person''s ruling
+      on closure, or an explicit scope for #1025 itself, is needed.'
+    - 'Allocation between zirconium, hafnium, SiCl4 and MgCl2 is deliberately not chosen here, and the
+      brief requires whatever is chosen to be the same for #792 and #1270 or the joint burden is double-counted
+      or lost; that common basis has to be agreed before either entry is built.'
+    - '[2], the Jarrie notice, could not be read (host not reachable) and carries the site permits, the
+      2–2.5 % Hf in the tetrachloride, the zirconia feed and the chlorination stoichiometry, so the Jarrie
+      inventory column is unverified; page 101 of [14] (only the catalogue page obtained) carries the
+      older sponge analysis. Needed: a person reads both.'
+    - '[4], example 2: the brief''s script uses 6.6 kg/h of zirconium stream; the patent text gives 6.5
+      kg/h. The feed recomputed from the products becomes 2.22 % instead of 2.19 %, still close to the
+      stated 2.2 %. Needed: correct the input and the table value, or confirm the rate on the page scan.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Cell voltage and current efficiency for HfCl4 electrolysis, solvent make-up and column yield at
+      Jarrie belong to a later modelling phase.
+    - Radium, uranium and thorium in chlorinator residues, and the separation used today at Ogden, Glazov
+      and in China, are later sourcing work.
 ---
 # Hafnium and hafnium compounds: product, route and scale
 

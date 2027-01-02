@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1091
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,98 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1091-methine-polymethine-dyes.md
+    issue: 1091
+    author: claude
+  sha256: b68f0c2d4d36747543534273467b21185e2fc65d6858d825f2f4966430f7241d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and functional unit sets 1 t of the acetate liquid at the plant gate, holding
+          400 kg of dye acetate, and the whole balance is carried on it. Plant capacity and batch size
+          are OPEN.
+      feeds:
+        state: present
+        evidence: The Feeds table gives 140.2 kg p-anisidine, 197.1 kg Fischer's base, 79.8 kg sodium
+          nitrite, 307.6 kg acetic acid in three charges, 175.5 kg dimethyl sulfate, 6.8 kg magnesium
+          oxide, 51.3 kg caustic and 1,406 kg of water per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product and functional unit fixes C.I. Basic Yellow 28 as the acetate salt, CAS 58798-47-3,
+          sold as an acidic aqueous liquid of about 40% dye, 15% acetic acid and 45% water; trade strengths,
+          density and tolerances are OPEN.
+      route:
+        state: present
+        evidence: Route selection takes route A, one-pot coupling then methylation in 1,2-dichloropropane
+          and conversion to the acetate, as the reference, with four alternatives kept as variants or
+          rejected.
+      boundary:
+        state: present
+        evidence: Boundary and sequence puts coupling, phase separations, methylation, destruction of
+          leftover dimethyl sulfate, anion change, solvent recovery, dilution, vent treatment and the
+          three liquors inside; making the three feeds, final effluent treatment, packing and dyeing outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: the 95% coupling yield carried to Example 24, the 97% recovery afterwards,
+          the brand composition used in place of the example''s glycol and emulsifier finish, equal solvent
+          volume, the hydrochloric acid charge, and the booking of the losses between product and liquors.'
+      comparison:
+        state: present
+        evidence: The calculated coupling pH of 4.8 is set against the 4.9 the patent reports for the
+          same charges, the magnesium oxide and caustic charges against what the stoichiometry needs,
+          and a second patent's methylation batch against 99.6% or 82.2% of theory depending on the salt.
+      target:
+        state: absent
+        evidence: Read the whole file. 'Open questions' lists seven things to find (a plant recipe, measured
+          recovery, a substitute solvent, analyses of the liquid and the liquors, supply, losses and energy)
+          and keeps P3; no next output such as a BFD or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the molar masses 381.47, 433.52, 357.88 and 307.39 from the formulae; 400
+        kg of acetate = 1.0486 kmol and 454.6 kg as the methyl sulfate; every batch charge in moles; the
+        coupling yield 291.6/307.39 = 0.9486 mol, 95.0% on the limiting Fischer''s base; the scale factor
+        400/351.0 = 1.1395 and every feed row from it; the dilution acetic acid as 62.97 kg bound plus
+        150 free less 170.9 charged; the dilution water as 441.6 in the product less 18.9 formed in the
+        anion change; the feed total 2,407.5 kg; all three liquors line by line, including 94.8 kg sodium
+        acetate and 67.3 kg acetic acid in liquor 1, the magnesium split between 38.3 kg methyl sulfate
+        and 1.4 kg chloride, 9.9 kg methanol from the excess dimethyl sulfate, 14.1 kg of lost dye and
+        140.6 kg sodium methyl sulfate, and the outlet total 2,407.6 with the stated 0.1 kg of rounding;
+        the 983 kg of process water all reporting to the liquors; the 151 kg of methyl sulfate ion; the
+        pH 4.8; the 0.205 kmol of unaccounted caustic as 9.3 kg; all three recovery sensitivity rows;
+        and the 660 kg solvent circulation and 52 kWh/t of evaporation. All agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed by reading: 8 (density 1.158, latent heat 122 Btu/lb), 9 (powder, and liquid
+        in 1,000 kg tanks), 11 (anisidine 0.5 mg/m³; dimethyl sulfate 1 ppm and 5 mg/m³, both with skin
+        notation), 13 (likely carcinogenic; draft finding of unreasonable risk under 11 conditions of
+        use) and 15 (diazo coupling with Fischer''s base, then dimethyl sulfate; methyl sulfate salt,
+        433.52 g/mol). Unreachable: 1, 2 and 3 (host rate limit), 4, 5, 10 and 12 (browser check) and
+        14 (robots rule). For 6 and 7 only the catalogue pages opened, not the cited pages. Recipe, yield
+        and sold composition are therefore unverified.'
+    open:
+    - 'The solvent of the only recipe that ends in the acetate liquid is 1,2-dichloropropane, which the
+      brief itself calls a gate: EPA''s 2026 draft evaluation finds unreasonable risk to workers under
+      eleven conditions of use, and the documented alternative, chlorobenzene, has no worked example for
+      the acetate step, which the brief marks OPEN. Needed: a solvent that passes a substitution review
+      and still allows the caustic wash and phase separation, or an acetate-step example in chlorobenzene.'
+    - 'Sources not reached: 1 (US 4,376,728, rate limit; carries all charges, the coupling yield and the
+      acetate step), 2 (US 4,765,797, rate limit; carries the 40% dye, 15% acid, 45% water product), 3
+      (US 4,281,112, rate limit; carries the methylation check), 4, 5, 10 and 12 (PubChem, browser check;
+      identities and hazard classes), 6 and 7 (trade statistics, catalogue page only; US makers) and 14
+      (40 CFR 261, robots rule; waste codes). Needed: read 1 and 2 first, since they define the route,
+      the balance and the product.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured dye recovery from coupling to finished liquid, and an analysis of a sold liquid including
+      residual dimethyl sulfate, belong to later qualification.
+    - Reaction calorimetry, diazonium stability and nitrous gas release are hazard work for a later phase.
+    - Solvent loss, its split between vent, liquors and product, and metered plant energy are later inventory
+      items.
 ---
 # Methine and polymethine dyes: C.I. Basic Yellow 28 acetate liquid
 

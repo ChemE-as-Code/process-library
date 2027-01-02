@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1081
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,77 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1081-organic-vapor-membranes.md
+    issue: 1081
+    author: codex
+  sha256: 1b98cd0bea05cfc9727feb84663e9d23ba0395597f5c2d1b62248f3644aa99e1
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Service and battery limits counts 1 t of recovered liquid C3 and fixes the unit at 6,000
+          lb/h of wet bin gas, calculated to yield 501 kg/h of liquid.
+      feeds:
+        state: present
+        evidence: External component balance gives the bin gas as 14.0% propylene, 0.3% propane, 84.4%
+          nitrogen, 1.0% hydrogen and 0.3% water by volume, at an assumed 298 K and 1.1 bar absolute.
+      product_grade_state:
+        state: present
+        evidence: Service and battery limits defines liquid C3 to the splitter at a calculated 97.8 wt%
+          propylene on a hydrocarbon basis, with no polymer-grade credit.
+      route:
+        state: present
+        evidence: Compression to about 200 psia, molecular-sieve drying, condensation at about -25 °C
+          and two membrane steps with first-permeate recycle are selected. Condensation alone and PSA
+          are discussed as alternatives.
+      boundary:
+        state: present
+        evidence: Service and battery limits includes compression, drying, refrigeration, membranes and
+          liquid pumping. The bin, polymerisation, splitter and flare combustion are outside.
+      assumptions:
+        state: present
+        evidence: Marked assumptions include ideal gas, equal C3 recoveries, gas-free liquid, pure nitrogen
+          return, 14 and 1.1 bar absolute membrane pressures, constant selectivity 29.2, 0.70 compression
+          efficiency and refrigeration COP 2.
+      comparison:
+        state: present
+        evidence: Electrical screen compares 389 kW at 45% recycle with the 630 kW reported in [A, Table
+          IV]. External component balance sets 501 kg/h of liquid against the vendor's 454 kg/h.
+      target:
+        state: present
+        evidence: Open points and recommended next step calls for a simultaneous plant survey and then
+          closed C3 and nitrogen balances against the vendor totals, before permeance tests and area selection.
+    consistency:
+      confirmed: true
+      evidence: Recomputed inlet, liquid, return and flare flows, 97.8 wt%, 18.2 mol% saturated overhead,
+        the backward cross-flow integration (41.25 kmol/h recycle, 45.0%, 50.4 mol% C3), 389 and 339 kW,
+        777 and 677 kWh/t and the 8.5 mol% polypropylene-1 vent. All agree, as do D-007 and D-008 there.
+        The mismatch between percentage recoveries and vendor pounds per hour is disclosed.
+    sources:
+      confirmed: false
+      evidence: 'A pp. 8-9 confirms three operating units, the flowsheet and all Table IV figures. B confirms
+        1,000 lb/h and the 10 to 1 bar case, but its Table 1 (p. 14) lists 5,000 lb/h for the same assay,
+        recoveries and product rates, which the brief omits. C, E and F support their claims. D is unreachable:
+        robots rules exclude both the article and the HERO abstract, so 34.4 GPU and selectivity 29.2
+        are unconfirmed.'
+    open:
+    - 'Source D (PU-PVDF abstract) was not readable because robots rules exclude the journal page and
+      the HERO record. It carries the 34.4 GPU permeance and the selectivity of 29.2 that sets the 45%
+      recycle and 389 kW estimate. Needed: the abstract read by a person, or an openly readable selectivity
+      source, or the value relabelled ASSUMED.'
+    - 'Sources A and B conflict on the feed rate behind the basis. A Table IV gives 6,000 lb/h; B Table
+      1 gives 5,000 lb/h with the same assay, recoveries and product rates. By calculation 5,000 lb/h
+      gives 920 lb/h C3 and 1,988 lb/h nitrogen, close to the reported 1,000 and 2,000, while 6,000 gives
+      1,105 and 2,386. Needed: choose the feed rate with reasons and restate the basis and power comparison.'
+    deferred:
+    - Module area, mixed-gas permeance at the real overhead composition, fouling and module life need
+      test data.
+    - Metering scope of the 630 kW, dryer regeneration load and refrigeration performance belong to utility
+      design.
+    - Flare permit limits, oxygen trips and relief routing follow in site hazard review.
 ---
 # Organic vapor recovery by membranes from polypropylene purge gas
 

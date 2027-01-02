@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1117
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,77 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1117-drinking-water-treatment.md
+    issue: 1117
+    author: codex
+  sha256: 45803a7ae26d7a3b9abd90a3b3fbec8b870299862ce9ace004451cee45b53d87
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and service sets 1,000 m³ of drinking water delivered to the network at the
+          works outlet. No plant capacity is chosen, which a functional unit permits.
+      feeds:
+        state: present
+        evidence: 'Screening inventory: 1,042 m³ of lake water and 20.84 kg of alum hydrate (ASSUMED 20
+          mg/L) per 1,000 m³. Hypochlorite, lime or CO2, carbon make-up and electricity are named and
+          left OPEN.'
+      product_grade_state:
+        state: present
+        evidence: Potable water with EU Directive 2020/2184 as design target, at the works outlet; the
+          brief notes that compliance is normally judged at the consumer's tap.
+      route:
+        state: present
+        evidence: Routes table selects alum coagulation, flocculation, settling, rapid sand, granular
+          activated carbon and hypochlorite contact; groundwater treatment and membranes are set aside
+          with reasons.
+      boundary:
+        state: present
+        evidence: Boundary includes abstraction, intake lift, treatment to contact storage, filter washing
+          and sludge collection; catchment, distribution pumping, carbon regeneration and sludge disposal
+          are excluded.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: 40 m³ wash water, 2 m³ water with sludge, 20 mg/L alum, 10 NTU at 1
+          mg/L solids per NTU, complete capture and no recycle.'
+      comparison:
+        state: present
+        evidence: 'Thin. The routes table sets named works side by side by rating in million US gallons
+          per day: Croton 290, Andover 9, Columbia Heights 78. None is compared with a dose or energy
+          figure of this service.'
+      target:
+        state: absent
+        evidence: Header agrees. The closing section only says which plant data, jar tests and verifications
+          are needed before P3 is raised; no diagram, balance, run record or model is named as the next
+          output.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 1,000 + 40 + 2 = 1,042 m³; 20 mg/L gives 20.84 kg alum hydrate; 156/594 kg
+        hydroxide per kg gives 5.47 kg, plus 10.42 kg suspended solids, 15.9 kg in all. The stated route,
+        boundary and flows use the same lake water case, and the library processes named exist in the
+        roles described, with sodium-hypochlorite-1 a design brief only. The items present agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 3 (Lake Ontario water; coagulant, rapid and gentle mixing, filters with sand
+        and anthracite or activated carbon), 4 (9 million gallons per day, aeration, iron and manganese
+        filtration, chlorination), 5 (78 million gallons per day in warm weather, existing filter plant
+        as pretreatment). Unreachable: 1 (empty response from EUR-Lex), 2 (robots rule), 6 (only a viewer
+        title page was returned). Source 1 defines the product quality, 2 is the main scale evidence for
+        conventional treatment and 6 supports the solids balance method.'
+    open:
+    - 'Unreachable sources: Directive (EU) 2020/2184 [1] (empty response) carries the quality target and
+      point of compliance; the New York Water FY 2026 engineer report [2] (robots rule) the 290 million
+      gallons per day rating and treatment steps at Croton; the US EPA simultaneous compliance guidance
+      [6] (only a viewer title page was returned) the solids accounting. Needed: a reading of Articles
+      5 and 6 with Annex I, the Croton paragraph in chapter 5 and section 6.4.1.'
+    deferred:
+    - Jar tests, disinfectant demand, carbon replacement rate and metered electricity, to be taken from
+      one works over the same period.
+    - Pathogen control, disinfection by-products and water quality between outlet and tap.
+    - Split of solids between sludge and wash water, and their treatment or disposal.
 ---
 # Drinking water treatment from surface water
 

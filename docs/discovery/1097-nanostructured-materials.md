@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1097
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1097-nanostructured-materials.md
+    issue: 1097
+    author: claude
+  sha256: 904ac352ef95f8b80a1413451fd8039ca99ff764b5ddf5773dbba55d6ddb297d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The recommendation uses 1 t of dry-basis silica, bagged. The screening balance relates
+          this to 13,000 t/a and a 161 kg/h burner at 8,864 h/a.
+      feeds:
+        state: present
+        evidence: Screening balance gives 2,844 kg silicon tetrachloride, 94.2 kg burner hydrogen, air
+          components and 82.4 kg caustic soda per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product sets hydrophilic fumed silica powder at 150 m²/g BET, above 99.8% SiO2 and below
+          0.025% HCl, compacted and bagged.
+      route:
+        state: present
+        evidence: Plants and feed selects silicon tetrachloride burnt in a hydrogen and air flame, with
+          methyltrichlorosilane kept as a variant.
+      boundary:
+        state: present
+        evidence: Boundary runs from silane evaporation to bagging and includes HCl recovery and the caustic
+          scrubber. Chlorosilane, hydrogen and caustic making are out.
+      assumptions:
+        state: present
+        evidence: Screening balance assumes 8% of chlorine passes through Cl2, dry burner air and exact
+          caustic use. Moisture and acid loop water are left out.
+      comparison:
+        state: present
+        evidence: The check table compares 2,844 kg silane and 1,047 m³ hydrogen per tonne with 2,500
+          to 2,900 kg and about 1,000 m³ in the EU reference document.
+      target:
+        state: present
+        evidence: Weakest numbers names a heat and water balance of cooler, absorber and stripper with
+          these gas flows.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 2.844 t silane, 99.4% of theoretical silica, all table lines, totals of 12,491.0
+        and 12,485.0 kg, the 5.9 kg residual and 13.5 GJ flame heat; all agree.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1], in the ministry copy: six EU plants with 72 kt/a, purity, 2,500-2,900
+        kg silane, about 1,000 Nm3 hydrogen, 15-18 GJ/t, 6-10% of chlorine as Cl2, 99% conversion with
+        10 kg hydrogen and 50 kg nitrogen, 97% HCl recovery, emission limits; [3] 13,000 t/a from tetrachlorosilane;
+        [4] V15 data; [5] products and HCl by-product; [6] 5,000 to 15,000 t/a; [7] 1,200 and 2,900 t/a;
+        [8] 0.5-50 nm; [10] the closure denial. Unread: [2] and [11] (HTTP 429, host rate limit; scans
+        excluded by robots.txt) and [9] (empty response). [12]''s values are unchecked. [2] example 6
+        is the basis of the whole balance, so that stays unverified.'
+    open:
+    - 'Sources not read: [2] US 9,139,444 (HTTP 429, host rate limit; scan excluded by robots.txt) carries
+      the burner feed of 1,405 m3/h, the 161 kg/h output and the 150 m2/g product behind the whole balance;
+      [11] US 5,855,860 (same reasons) the deacidification conditions; [9] the EU nanomaterial definition
+      (empty response) the classification; [12] the atomic weights and formation enthalpies. Needed: a
+      person''s reading, first examples 4 and 6 of [2].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - 'The brief leaves ownership against #1236 to a maintainer. The #1236 brief now takes precipitated
+      silica and leaves fumed silica here, so no rival scope remains; confirm this when the text is next
+      edited.'
+    - Silica loss, and the split of 15 to 18 GJ/t into fuel, steam and power.
+    - Absorber water make-up and purge, and an HCl credit or allocation.
 ---
 # Nanostructured materials: fumed silica, 150 m²/g
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1035
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1035-hydrogen-liquefaction.md
+    issue: 1035
+    author: claude
+  sha256: c9a3603ea480978aa4cbe4dea0b0b0c9c6470fbb62f1a05ffe531e7edcc456f6
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and feed: 1,000 kg of liquid hydrogen in the plant tank. Capacity is 1,000
+          kg/h, or 24 t/d, with an assumed 8,000 h/a.'
+      feeds:
+        state: present
+        evidence: 'Product and feed plus Balances: 1,005 kg/t of hydrogen at 31 bar and 305 K, normal
+          ortho-para ratio and at least 99.999%, with about 0.23 kg/kg of nitrogen make-up.'
+      product_grade_state:
+        state: present
+        evidence: 'Product and feed: saturated liquid at 1.38 bar and 21.4 K, 97.5% para, at least 99.995
+          vol% by the US propellant specification.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: hydrogen Claude cycle with closed nitrogen precooling.
+          Helium Brayton and mixed-refrigerant designs are variants.'
+      boundary:
+        state: present
+        evidence: 'Process and boundary: 80 K purification, both cycles, converters, tank and boil-off
+          return are inside. Hydrogen production, compression to 31 bar, trailer loading and transport
+          are outside.'
+      assumptions:
+        state: present
+        evidence: Electricity and Balances label as assumed 95% motor efficiency, auxiliaries scaled from
+          IDEALHY, 99.5% hydrogen mass efficiency, a 305 K reference temperature and the seal type.
+      comparison:
+        state: present
+        evidence: 'Electricity: 9.44 kWh/kg of compressor power beside Leuna at 11.9 or 10.3 and IDEALHY
+          at 6.40. Exergy efficiency puts the cases at 29%, 23% and 42%.'
+      target:
+        state: present
+        evidence: 'Next deliverable: a concept entry that rebuilds Example 1 of the patent and compares
+          flows, temperatures and power with its Table 1.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 10.28 kWh/kg, 9,938 kJ/kg of ideal work from the stated
+        enthalpy and entropy sums, the efficiencies, IDEALHY conversions, isothermal nitrogen compressor
+        powers, 1,005 and 1,016.5 kg feeds, 21 kg/t boil-off, 38.5 GJ/t and 15.8 t of water. The CoolProp
+        state values were not rerun. In the library, 2,070.5 kg/h and 57.31 kWh/kg of hydrogen-pem-electrolysis-1
+        and the 12,510 and 470 kg/h nitrogen streams of asu-1 match.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 305 K and 31 bar feed, product state at 21.4 K and 1.38 bar, 3,256 + 6,184
+        = 9,440 kW, 30 t/d largest plants, 70% boil-off; [7] 90 and 30 t/d plants, cycles to 60 and 30
+        t/d; [10] 10.3 kWh/kg at Leuna without feed compression, 12.5-15 for Praxair, regional capacities
+        adding to 348 t/d; [11] 10-20 and 2.88 kWh/kg; [14] UN 1966; [16] 10,000 lb; [17] insulation and
+        asphalt rules. [2] is only a listing page, so the purity limits are unread. Unreachable: [3],
+        [5], [6], [15] (robots.txt), [4] (HTTP 429), [8] (HTTP 403), [9], [13] (host or its robots.txt
+        not reachable). [12]''s page names the package only; its calculated properties are unchecked.
+        Library figures match the repository.'
+    open:
+    - 'Sources not read: [2] propellant specification (only its listing page) carries the 99.995 vol%
+      purity grade; [3] IDEALHY D3.16 and [5] D1.1 (robots.txt) the auxiliaries, adsorber loss, Leuna
+      at 11.9 kWh/kg and the IDEALHY comparison; [4] the TU Munich dissertation (HTTP 429) the feed purity,
+      motor efficiency and nitrogen seal loss; [6] (robots.txt) cycle use by plant size; [8] (HTTP 403)
+      the plant list and boil-off rate; [9] and [13] (host not reachable) the Ogishima plant and the 99.5%
+      mass efficiency; [15] (robots.txt) the EU thresholds. Needed: a person''s reading, first [2], [3],
+      [4], [5] and [13].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Whether the 3,256 kW of the nitrogen cycle is net of the expanders, to be tested in the first model.
+    - Metered electricity and hydrogen losses of an operating plant, which the brief wants settled before
+      an inventory is published.
+    - Catalyst and adsorbent amounts, tank size, relief and flare loads.
 ---
 # Hydrogen liquefaction: nitrogen-precooled hydrogen Claude cycle
 

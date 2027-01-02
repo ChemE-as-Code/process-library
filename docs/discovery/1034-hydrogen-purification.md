@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1034
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1034-hydrogen-purification.md
+    issue: 1034
+    author: codex
+  sha256: a7ce4189edcefc1cc3396e69210a545be637a630537a063377c9e335b7f85775
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Balance uses 1,000 kg of contained hydrogen delivered over complete cycles. Process
+          and boundary adds a reference feed rate of 0.971 MMSCFD.
+      feeds:
+        state: present
+        evidence: Process and boundary and the balance give a refinery gas at 300 psig and 101 °F with
+          89.2% hydrogen, C1 to C4+ hydrocarbons and 50 ppm CO.
+      product_grade_state:
+        state: present
+        evidence: Product assumes gaseous hydrogen of at least 99.97 mol% with CO below 2 ppm, methane
+          and ethane at most 120 ppm each and heavier hydrocarbons at most 50 ppm, delivered at 290 psig.
+      route:
+        state: present
+        evidence: Routes chooses rapid-cycle PSA over conventional PSA, membranes, cryogenic and electrochemical
+          separation, for low CO together with pressurised tail gas.
+      boundary:
+        state: present
+        evidence: Process and boundary covers the adsorption cycle from feed gas to product and a 40 psig
+          reject to the fuel header. Feed preparation, compression, downstream firing, polishing and liquefaction
+          are outside.
+      assumptions:
+        state: present
+        evidence: Product and the balance mark as assumed the acceptance limits, molar ppm for CO, zero
+          heavy slip, alkane proxies through butane and delivery to a compatible fuel header.
+      comparison:
+        state: present
+        evidence: Links to the library sets Table 4's 88% recovery from 89.2% hydrogen gas beside the
+          unsourced 0.88 in hydrogen-1 from 74.0% hydrogen gas. The balance also tests it against the
+          patent's 83.6%.
+      target:
+        state: present
+        evidence: Open points and next deliverable names a shared split specification with component closure
+          and impurity tests for refinery gas and a shifted reformate case.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: feed normalisation, 496.13 and 631.32 kmol, every component row, totals of
+        3516.047, 1002.303 and 2513.744 kg, 99.98% product hydrogen, the 87.65% flow check, 1,146 m³/h
+        and the pressure conversions. The calculated product meets the assumed limits. The cited lines
+        in hydrogen-1, ammonia-cracking-1, hda-1 and hydrogen-methanol-reforming-1 hold.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: P (Example 1 simulated, Example 4 not stated, Table 4 compositions, flows,
+        pressures, 88% recovery and the conflicting 83.6% and 99% text), L (over 1,000 PSA plants, single
+        trains above 400,000 Nm³/h), H, D, and R locally. Unreachable: A, excluded by robots rule, so
+        the figure of 90 refineries using polymer membranes in 2013 was not checked. It concerns an alternative
+        that is not selected.'
+    open:
+    - 'Source A (Air Products PRISM page) could not be read because of a robots rule. It carries the claim
+      of use in 90 refineries. Needed: a person''s reading of p. 1, another source for the figure, or
+      its removal.'
+    deferred:
+    - Whether Table 4 was measured or simulated, and the cycle model, adsorbent loading and media life,
+      need an operating run.
+    - Heavy-end assay and dew point, customer trace limits and fuel header acceptance belong to host integration.
 ---
 # Hydrogen purification by rapid-cycle PSA
 

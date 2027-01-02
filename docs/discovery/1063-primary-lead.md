@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1063
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1063-primary-lead.md
+    issue: 1063
+    author: codex
+  sha256: 5cb67413b0d6789fb2484733d029bf4a01d9bd6343b3c6bfeb7361639a4f667e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The opening section sets the functional unit at one tonne of cast primary lead pigs
+          at the refinery gate. Annual capacity is deliberately not chosen because Trail totals include
+          secondary feeds.
+      feeds:
+        state: present
+        evidence: Screening balance gives 1,850 kg of dry galena concentrate at 54.6% Pb and 20% S, ASSUMED.
+          Gate and stream accounting adds flux, carbon, coke and oxygen with quantities left OPEN.
+      product_grade_state:
+        state: present
+        evidence: The opening section gives cast pigs at 99.99 wt% Pb, the grade marketed by Teck, without
+          alloying.
+      route:
+        state: present
+        evidence: The opening section and Commercial evidence select direct flash smelting of the KIVCET
+          type, then drossing, oxygen softening and electrorefining. Sinter and blast furnace, lance and
+          Imperial Smelting routes are comparisons.
+      boundary:
+        state: present
+        evidence: Gate and stream accounting runs from receipt of dewatered concentrate to cast pigs,
+          with the acid plant, slimes and silver and gold recovery inside. Mining, flotation, slag fuming,
+          external residue processing and acid use are outside.
+      assumptions:
+        state: present
+        evidence: Screening balance marks as ASSUMED the joint feed assay, the 1,850 kg charge, concentrate
+          as sole source of Pb and S, and 95% sulfur capture to acid.
+      comparison:
+        state: present
+        evidence: Commercial evidence sets Trail output of 81,400 and 56,400 t/year against capacities
+          of 120,000 t/year at Herculaneum and 50,000 and 35,000 t/year at Chanderiya. This compares scale
+          only. No reference is given for the required 98.99% lead recovery.
+      target:
+        state: present
+        evidence: Next deliverable names a dated smelter campaign worksheet reconciling feed assays, feed
+          shares, utilities, control measurements and payable products.
+    consistency:
+      confirmed: true
+      evidence: 'Product, feed, route, boundary and balance agree. Recomputed: 1,010.1 kg Pb in, 999.9
+        kg out, 10.2 kg residual and 98.99% recovery, 370 kg S in, 351.5 kg to acid, 18.5 kg residual
+        and 1,076.47 kg pure acid, and 469.9 kg other constituents. The allocation steps follow docs/system-model.md,
+        and the 3 to 6% Bi dross agrees with the bismuth brief.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: E1 US sinter and blast furnace route and carbon sources. U capacity of about
+        120,000 t/year and closure in 2013. H 50,000 and 35,000 t Pb and 105,000 t Zn per year. T1 99.99%
+        lead and indium from the zinc circuit. T2 81,400 and 56,400 t. T3 mixed feeds, electrorefining
+        and the boiler completed in 2024. T4 furnace, softening, electrorefining and bismuth in slimes.
+        Unreachable: E2, whose EPA archive address returned only a viewer title without the document.
+        Small mismatch: T4 describes copper leaving drossing as matte, where the brief says copper dross.'
+    open:
+    - 'Source E2 (EPA industry profile, viewer page without text) could not be read. It carries the 45
+      to 60 wt% Pb and 10 to 30 wt% S ranges that bound the assumed concentrate. Needed: a readable copy
+      of table 8, p. 18, or another source for the concentrate assay.'
+    deferred:
+    - Coke, fuel, oxygen, flux, electricity, water and electrolyte use per tonne, and gross mass and energy
+      closure, belong to the detailed balance.
+    - Prices for allocation between lead, acid and precious metals, and measured CO2, SO2 and lead releases,
+      belong to the inventory phase.
+    - Minor metal splits for silver, bismuth, antimony, thallium, germanium and indium await plant assays.
 ---
 # Primary lead from sulfide concentrate (#1063)
 

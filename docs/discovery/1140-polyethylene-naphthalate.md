@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1140
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1140-polyethylene-naphthalate.md
+    issue: 1140
+    author: codex
+  sha256: b63a3f35362febf65ce590c558a731bb7665d34a6e3b584bac70e736fb28758e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and functional unit sets 1,000 kg of dry chip at the plant gate. No plant capacity
+          is chosen, which a functional unit permits.
+      feeds:
+        state: present
+        evidence: 'Mass balance per tonne: 1,007.5 kg of dimethyl naphthalenedicarboxylate, 537.6 kg gross
+          and 256.0 kg fresh ethylene glycol, plus 0.40 kg manganese acetate, 0.25 kg phosphoric acid
+          and 0.20 kg germanium dioxide.'
+      product_grade_state:
+        state: present
+        evidence: Dry, amorphous polyethylene 2,6-naphthalate chip for film with intrinsic viscosity 0.50-0.675
+          dL/g on the PEN scale.
+      route:
+        state: present
+        evidence: Routes and industrial evidence selects ester interchange of the dimethyl ester with
+          glycol, then melt polycondensation under vacuum; direct esterification of the acid is set aside
+          for lack of a film recipe.
+      boundary:
+        state: present
+        evidence: Process boundary buys ester, glycol and additives and ends at pelletised, surface-dried
+          chip; film making, crystallisation and solid-state polycondensation are excluded, as is monomer
+          supply.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: amorphous quench, full retention of additives on a dry chip basis,
+          complete glycol recovery and the split into prepolymer and finishing stages.'
+      comparison:
+        state: absent
+        evidence: Header agrees. pet-1 is named as closest analogue and the acid route is mentioned, but
+          no quantity for this process is set against a reference; energy is OPEN.
+      target:
+        state: present
+        evidence: 'Thin. Open points puts first a site-specific batch record with viscosity method and
+          cycle profile, matched overhead assays, recycle flow and metered utilities: a record to obtain.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed from 999.150 / 242.230 kmol of repeat units: 1,007.47 kg ester, 256.02 kg
+        net and 537.64 kg gross glycol, 281.62 kg returned and 264.33 kg methanol, which equals net feed
+        less chip. A charge of 2.1 mol/mol is 110% over net use and 5% over two moles, as stated. pet-1
+        does use terephthalic acid and solid-state polycondensation. The items present agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 2 (Teonex sold as PEN resin), 3 (277,000 t/a of film capacity, eight sites,
+        PET and PEN), 4 (Decatur site making the ester). Unreachable: 1 (HTTP 429) and 5 (robots rule).
+        Source 1 is the only one that supports the selected route, the 2.1 molar glycol charge, the catalyst
+        doses and the viscosity target; source 5 carries the 27,000 ton figure for the historical Amoco
+        plant.'
+    open:
+    - 'Unreachable sources: US20040247916A1 [1] (HTTP 429) carries the route, glycol charge, catalyst
+      sequence and doses, and the viscosity target; the USGS soda ash chapter for 1997 [5] (robots rule)
+      the 27,000 tons per year design capacity of the Amoco plant. Needed: a reading of Example 3 in paragraph
+      [0108] and of PDF page 5, or another source for the recipe.'
+    deferred:
+    - Reactor temperatures, pressures, vacuum levels and residence times, and heat and electricity use.
+    - Glycol recovery, side products and chain ends, to reconcile the ideal balance with a plant yield.
+    - Supply process for the naphthalene diester, which has no library producer.
 ---
 # Polyethylene naphthalate (PEN) for film
 
