@@ -11,7 +11,7 @@
 #   steam);
 # - the polymer-free recovery section (REC) and the feed section (M101, E101, P101) are
 #   simulated in DWSIM (`cheme process simulate --fill`, process/simulation.yaml, D-012):
-#   temperatures, pressures, duties and the shortcut column's split; the polymer-bearing steps
+#   temperatures, pressures, duties and the rigorous column's split (D-014); the polymer-bearing steps
 #   (reactor, stabiliser mixer, coagulation and stripping, dewatering, drying, baling, waste water
 #   header) are a lump outside DWSIM: their stream values are propagated and their duties are
 #   ASSUMED with the arithmetic in the source (D-008, D-010).
@@ -301,7 +301,7 @@ steps:
       outlets:
         top: {BD: 0.96445, HEX: 0.000603, H2O: 0.0}
       provenance: assumed
-      source: "D-009: the split of the shortcut column's key specifications (0.02 mol% butadiene in the bottoms, 10 mol% hexane in the distillate) at the feed of this flowsheet, 96.4 % of the butadiene and 0.06 % of the hexane to the distillate; DWSIM's shortcut column (Fenske-Underwood-Gilliland, process/simulation.yaml) calculates the temperatures, the duties and the stage count"
+      source: "D-009: the split of the shortcut column's key specifications (0.02 mol% butadiene in the bottoms, 10 mol% hexane in the distillate) at the feed of this flowsheet, 96.4 % of the butadiene and 0.06 % of the hexane to the distillate; DWSIM checks the split and calculates temperatures and duties with the 24-stage rigorous column (D-014, D-017)"
     links: [{target: equipment, ref: C-301}]
     ports:
       - {id: feed, direction: in}
@@ -344,7 +344,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-003: ambient storage temperature"}
         pressure: {value: 500, provenance: assumed, source: "D-003: above the vapour pressure at 303 K (about 3 bar), liquid"}
         composition: {basis: mass_fraction, values: {BD: 1.0, HEX: 0.0, H2O: 0.0}, provenance: assumed, source: "D-003: butadiene-1's product (99.89 wt%, 100 mg/kg TBC) taken as pure; the impurities and the inhibitor are neglected"}
-        flow: {value: 7469.95, provenance: calculated, source: 'cheme process propagate: spec rate (S28 t/a 60000)', fingerprint: ccc53a31de9e85ba}
+        flow: {value: 7469.95, provenance: calculated, source: 'cheme process propagate: spec rate (S28 t/a 60000)', fingerprint: 490682a0da54536c}
   - id: S2
     title: n-Hexane make-up
     from: HXF.out
@@ -355,7 +355,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-003"}
         pressure: {value: 500, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {BD: 0.0, HEX: 1.0, H2O: 0.0}, provenance: assumed, source: "D-003: solvent-grade n-hexane taken as pure"}
-        flow: {value: 30.2304, provenance: calculated, source: 'cheme process propagate: spec monomer-concentration (S7 BD mass fraction 0.15)', fingerprint: ccc53a31de9e85ba}
+        flow: {value: 30.2304, provenance: calculated, source: 'cheme process propagate: spec monomer-concentration (S7 BD mass fraction 0.15)', fingerprint: 490682a0da54536c}
   - id: S3
     title: Butadiene-rich recycle (monomer column distillate)
     from: C301.top
@@ -396,8 +396,8 @@ streams:
     template: solvent
     state:
       design:
-        composition: {basis: mole_fraction, values: {BD: 0.21945, HEX: 0.78055, H2O: 1.86539e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 65742456a6ea76eb}
-        flow: {value: 50815.4, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 65742456a6ea76eb}
+        composition: {basis: mole_fraction, values: {BD: 0.21945, HEX: 0.78055, H2O: 1.86539e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 71ea55e9ccd8dec4}
+        flow: {value: 50815.4, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 71ea55e9ccd8dec4}
         pressure: {value: 700.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 48d8f32d1e6f4686, origin: simulated}
         temperature: {value: 311.788, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 48d8f32d1e6f4686, origin: simulated}
   - id: S8
@@ -421,7 +421,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         composition: {basis: mass_fraction, values: {AO: 1.0}, provenance: assumed, source: "D-006: dosed as a hexane dispersion in practice; carried as the pure antioxidant"}
-        flow: {value: 22.4995, provenance: calculated, source: 'cheme process propagate: spec rate (0.003012 x S1)', fingerprint: ccc53a31de9e85ba}
+        flow: {value: 22.4995, provenance: calculated, source: 'cheme process propagate: spec rate (0.003012 x S1)', fingerprint: 490682a0da54536c}
   - id: S10
     title: Short-stop water
     from: SSW.out
@@ -432,7 +432,7 @@ streams:
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
-        flow: {value: 149.997, provenance: calculated, source: 'cheme process propagate: spec rate (0.02008 x S1)', fingerprint: ccc53a31de9e85ba}
+        flow: {value: 149.997, provenance: calculated, source: 'cheme process propagate: spec rate (0.02008 x S1)', fingerprint: 490682a0da54536c}
   - id: S11
     title: Stabilised polymer solution
     from: M201.out
@@ -454,7 +454,7 @@ streams:
         temperature: {value: 421.0, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95"}
         pressure: {value: 450, provenance: assumed, source: "D-007"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
-        flow: {value: 22409.8, provenance: calculated, source: 'cheme process propagate: spec rate (3 x S1)', fingerprint: ccc53a31de9e85ba}
+        flow: {value: 22409.8, provenance: calculated, source: 'cheme process propagate: spec rate (3 x S1)', fingerprint: 490682a0da54536c}
   - id: S13
     title: Stripper overhead vapour (hexane, butadiene, steam)
     from: X201.top
