@@ -1,0 +1,491 @@
+# Standalone utility scenarios (#3169). Generate category statements with scripts/open_categories.py.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: electricity-transmission-loss-service
+    name: "grid losses per kWh delivered, screening"
+    reference_product: "grid losses per kWh delivered"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - use: electricity-high-voltage
+        amount: 0.052631579
+        source: "EIA loss fraction of sent power, 0.05 / (1 - 0.05) kWh lost per delivered kWh."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+        - citation: "US Energy Information Administration, FAQ 105, US transmission and distribution losses, 2018–2024"
+          licence: public-domain
+          terms: "US government work, public domain per https://www.eia.gov/about/copyrights_reuse.php"
+          url: "https://www.eia.gov/tools/faqs/faq.php?id=105&t=3"
+      reference_year: 2024
+      geography: "US operating proxy applied to the installation grid"
+      notes: >-
+        Increment only. Excludes grid construction. Adding this to delivered low voltage power would double count losses.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of grid losses per kWh delivered. Increment only. Excludes grid construction. Adding this to delivered low voltage power would double count losses.
+
+  - id: water-steam-condensate-return
+    name: "return of clean steam condensate, screening"
+    reference_product: "return of clean steam condensate"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.136203472
+        source: "As water-surface-pumped in water.yaml, 1000 x 9.80665 x 30 / (0.60 x 3600000) kWh/m3. ASSUMED 60% efficiency and 30 m head for return line friction and receiver pressure."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Existing condensate enters free of burden. No credit for retained heat or avoided feedwater.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of return of clean steam condensate. Existing condensate enters free of burden. No credit for retained heat or avoided feedwater.
+
+  - id: electricity-ev-charging
+    name: "AC electricity at a vehicle socket, screening"
+    reference_product: "AC electricity at a vehicle socket"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - use: electricity-low-voltage
+        amount: 1.0
+        source: "ASSUMED direct AC pass-through, negligible cable loss and standby load."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Meter to socket, before onboard conversion. Excludes vehicle and charging equipment.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of AC electricity at a vehicle socket. Meter to socket, before onboard conversion. Excludes vehicle and charging equipment.
+
+  - id: water-industrial-process-treated
+    name: "filtered industrial process water, screening"
+    reference_product: "filtered industrial process water"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: water-tap
+        amount: 1.0
+        source: "ASSUMED one m3 of potable supply per m3 processed, negligible reject."
+      - use: electricity
+        amount: 0.045401157
+        source: "As water-surface-pumped in water.yaml, 1000 x 9.80665 x 10 / (0.60 x 3600000) kWh/m3. ASSUMED 60% efficiency and 10 m head for filter pressure drop."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Potable feed through a cartridge filter. Excludes cartridge replacement and backwash.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of filtered industrial process water. Potable feed through a cartridge filter. Excludes cartridge replacement and backwash.
+
+  - id: water-cooling-makeup
+    name: "cooling tower makeup water, screening"
+    reference_product: "cooling tower makeup water"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: water-tap
+        amount: 1.0
+        source: "ASSUMED one m3 of potable supply per m3 processed, negligible reject."
+      - use: electricity
+        amount: 0.068101736
+        source: "As water-surface-pumped in water.yaml, 1000 x 9.80665 x 15 / (0.60 x 3600000) kWh/m3. ASSUMED 60% efficiency and 15 m head for lift to tower basin."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Potable makeup at the basin inlet. Tower circulation, evaporation and blowdown belong to the cooling service.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of cooling tower makeup water. Potable makeup at the basin inlet. Tower circulation, evaporation and blowdown belong to the cooling service.
+
+  - id: water-bottled-pet
+    name: "drinking water in single-use PET bottles, screening"
+    reference_product: "drinking water in single-use PET bottles"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: water-tap
+        amount: 1.0
+        source: "ASSUMED one m3 of potable supply per m3 processed, negligible reject."
+      - use: pet-bottle-grade-atlas
+        amount: 20.0
+        source: "ASSUMED 1000 one-litre bottles per m3 with a 0.020 kg PET body each."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Resin and water at filling. Excludes preform moulding, blowing, closures, labels and delivery.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of drinking water in single-use PET bottles. Resin and water at filling. Excludes preform moulding, blowing, closures, labels and delivery.
+
+  - id: water-supply-network-loss
+    name: "treated water lost from distribution pipes, screening"
+    reference_product: "treated water lost from distribution pipes"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: water-tap
+        amount: 1.0
+        source: "One m3 of distributed tap water supplied for every m3 lost."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Per m3 leaked, independent of network leakage rate. No repair or sewer treatment.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of treated water lost from distribution pipes. Per m3 leaked, independent of network leakage rate. No repair or sewer treatment.
+
+  - id: coal-briquettes
+    name: "binderless hard coal briquettes, screening"
+    reference_product: "binderless hard coal briquettes"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - use: hard-coal
+        amount: 1.0
+        source: "ASSUMED dry feed with all fines recycled, one kg per kg."
+      - use: electricity
+        amount: 0.027777778
+        source: "ASSUMED mean compaction pressure 50 MPa over 0.001 m3/kg volume reduction, 50% drive efficiency. Work = 50e6 x 0.001 / 0.5 / 3.6e6 kWh/kg."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Dry fines compacted at ambient temperature. No thermal drying, additives or combustion.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of binderless hard coal briquettes. Dry fines compacted at ambient temperature. No thermal drying, additives or combustion.
+
+  - id: heat-industrial-waste
+    name: "recovered industrial heat in a hot water loop, screening"
+    reference_product: "recovered industrial heat in a hot water loop"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.000553783
+        source: "ASSUMED 20 K drop and 4.18 kJ/kg/K heat capacity require 1000/(20 x 4.18) kg/MJ. At 1000 kg/m3, 100 kPa loop drop and 60% efficiency, multiply by 100000/(1000 x 0.60 x 3600000) kWh/kg."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Surplus heat enters free of burden. Counts circulation only, excluding exchanger construction and avoided boiler credits.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of recovered industrial heat in a hot water loop. Surplus heat enters free of burden. Counts circulation only, excluding exchanger construction and avoided boiler credits.
+
+  - id: electricity-battery-storage
+    name: "grid battery losses per kWh discharged, screening"
+    reference_product: "grid battery losses per kWh discharged"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.219512195
+        source: "EIA round-trip efficiency. Extra charging energy = 1/0.82 - 1 kWh per kWh returned."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+        - citation: "US Energy Information Administration, Today in Energy, utility-scale battery round-trip efficiency, US fleet 2019"
+          licence: public-domain
+          terms: "US government work, public domain per https://www.eia.gov/about/copyrights_reuse.php"
+          url: "https://www.eia.gov/todayinenergy/detail.php?id=46756"
+      reference_year: 2019
+      geography: "US operating proxy applied to the installation grid"
+      notes: >-
+        Partial storage service. Excludes the kWh passed through and battery manufacture pending a pack inventory with lifetime throughput.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of grid battery losses per kWh discharged. Partial storage service. Excludes the kWh passed through and battery manufacture pending a pack inventory with lifetime throughput.
+
+  - id: water-irrigation-drip
+    name: "drip irrigation from surface water, screening"
+    reference_product: "drip irrigation from surface water"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.090802315
+        source: "As water-surface-pumped in water.yaml, 1000 x 9.80665 x 20 / (0.60 x 3600000) kWh/m3. ASSUMED 60% efficiency and 20 m head for 10 m lift plus 10 m emitter pressure."
+    # >>> scripts/open_categories.py
+    resources:
+    - flow: {uuid: 8c75e7ab-8ab8-41e4-b394-c166ff5b050d, name: "Water, river", categories: [natural resource, in water], unit: cubic meter}
+      amount: 1.0
+      source: "Water withdrawal: ASSUMED one m3 withdrawn per m3 applied without conveyance loss."
+    # <<< scripts/open_categories.py
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+        # >>> scripts/open_categories.py
+        - citation: "Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)"
+          licence: own-work
+          terms: "Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+        # <<< scripts/open_categories.py
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        River intake to emitter. No field evaporation, fertiliser injection or pipe manufacture.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water carried here, the withdrawal; what is evaporated or returned is counted by the user.
+        Particulate matter and precursors through the inputs only, as far as each carries it; own process dust
+        and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid
+        gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it;
+        own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each
+        carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as
+        far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only,
+        as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no
+        loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not
+        modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs
+        only where available. Freshwater ecotoxicity through the inputs only where available (rules in
+        lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of drip irrigation from surface water. River intake to emitter. No field evaporation, fertiliser injection or pipe manufacture.
+
+  - id: water-reclaimed-reuse
+    name: "reuse of filtered secondary effluent, screening"
+    reference_product: "reuse of filtered secondary effluent"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.18160463
+        source: "As water-surface-pumped in water.yaml, 1000 x 9.80665 x 40 / (0.60 x 3600000) kWh/m3. ASSUMED 60% efficiency and 40 m head for filter and distribution main."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Non-potable reuse. Secondary treatment belongs to the wastewater producer. Counts filtration and pumping only, no disinfection.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of reuse of filtered secondary effluent. Non-potable reuse. Secondary treatment belongs to the wastewater producer. Counts filtration and pumping only, no disinfection.
+
+  - id: water-ice
+    name: "ice per cubic metre of liquid feed, screening"
+    reference_product: "ice per cubic metre of liquid feed"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: water-tap
+        amount: 1.0
+        source: "ASSUMED one m3 of potable supply per m3 processed, negligible reject."
+      - use: electricity
+        amount: 58.0
+        source: "ASSUMED 1000 kg at 20 C, heat capacity 4.18 kJ/kg/K, latent heat 334 kJ/kg and COP 2. Electricity = 1000 x (20 x 4.18 + 334) / (3600 x 2) kWh."
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library Tier-0 balance from the input quantities and operating assumptions stated here"
+          licence: own-work
+          terms: "Library calculation published under CC BY 4.0."
+      reference_year: 2027
+      geography: "Generic plant with site electricity where applicable"
+      notes: >-
+        Water equivalent at freezing point. Excludes subcooling, storage and refrigerant leaks.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+    source: >-
+      Tier-0 screening of ice per cubic metre of liquid feed. Water equivalent at freezing point. Excludes subcooling, storage and refrigerant leaks.

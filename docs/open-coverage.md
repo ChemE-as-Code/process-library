@@ -51,8 +51,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **569 have an open activity**,
-**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **582 have an open activity**,
+**182 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -62,20 +62,20 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | chemicals-inorganic | 108 | 35 | 68 | 5 |
 | chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
-| electricity | 23 | 1 | 17 | 5 |
+| electricity | 23 | 1 | 20 | 2 |
 | fertilisers | 23 | 2 | 16 | 5 |
 | fibres-textiles | 13 | 0 | 7 | 6 |
-| fuels | 41 | 15 | 19 | 7 |
+| fuels | 41 | 15 | 20 | 6 |
 | glass | 18 | 0 | 13 | 5 |
 | industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 2 | 16 | 6 |
 | plastics | 64 | 12 | 47 | 5 |
-| steam-heat | 23 | 6 | 14 | 3 |
+| steam-heat | 23 | 6 | 15 | 2 |
 | steel | 26 | 4 | 22 | 0 |
 | transport | 35 | 0 | 35 | 0 |
 | waste-treatment | 48 | 0 | 28 | 20 |
-| water | 20 | 3 | 8 | 9 |
+| water | 20 | 3 | 16 | 1 |
 <!-- coverage:counts:end -->
 
 The two covered columns are not the same quality: an Atlas product is a gate-to-gate process dataset of a
@@ -97,7 +97,6 @@ the batches.
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
 | 59 | `poultry-chicken-meat` | crops-food | 100 Mt/a | 6.1 | 610 | 8 |
 | 61 | `waste-municipal-landfill-no-recovery` | waste-treatment | 400 Mt/a | 1.5 | 600 | 2 |
-| 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
 | 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
 | 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
@@ -118,6 +117,7 @@ the batches.
 | 127 | `processed-meat-sausage` | crops-food | 25 Mt/a | 8 | 200 | 8 |
 | 135 | `coffee-green` | crops-food | 11 Mt/a | 17 | 187 | 8 |
 | 152 | `beer` | crops-food | 190 Mt/a | 0.8 | 152 | 8 |
+| 157 | `soybean-meal` | crops-food | 250 Mt/a | 0.6 | 150 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -369,6 +369,51 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
+
+### Energy carriers, utilities and water (#3169, 2027-01-02)
+
+Thirteen new screening scenarios in `utilities.yaml` cover eight water services, three
+electricity services, coal briquettes and recovered heat. No existing product links changed.
+The grid and storage scenarios count the extra electricity per kWh delivered. The battery
+scenario leaves pack production OPEN. Do not add grid losses to a grid mix that includes them.
+The AC socket supplies electricity before conversion in the vehicle.
+
+The US EIA figures in [FAQ 105](https://www.eia.gov/tools/faqs/faq.php?id=105&t=3)
+and [Today in Energy](https://www.eia.gov/todayinenergy/detail.php?id=46756)
+give loss fractions on input. Converting to an output basis gives 0.0526 and 0.220 extra
+kWh respectively. These inputs are US proxies. There is no independent like-for-like
+climate benchmark here, so the factor-of-two comparison remains OPEN.
+
+All ranking figures remain ASSUMED. They did not enter the inventories. The original source
+keys identify the ranking context. Ember's generation total does not isolate grid deliveries,
+uranium production does not measure finished fuel, and combustion factors do not measure
+peat extraction. Sector withdrawals, energy totals and technology averages cannot establish
+the individual water, heat and generation scenarios.
+
+Eleven rows remain OPEN. Tight oil and upgraded bitumen need route-specific extraction
+and processing data. The two steelworks gases and incinerator power need allocation and
+export yields. Peat needs drainage emissions and nuclear fuel needs a fabrication chain.
+Solar heat and run-of-river power need construction burdens per lifetime output.
+Geothermal heat needs well and gas data. Semiconductor water needs polishing and
+recirculation loads.
+
+The open build gives these IPCC AR6 GWP100 results with Germany as the electricity site.
+
+| Screening product | Unit | kg CO₂e per unit |
+|---|---|---:|
+| grid losses per kWh delivered | kilowatt hour | 0.01878 |
+| return of clean steam condensate | cubic meter | 0.05047 |
+| AC electricity at a vehicle socket | kilowatt hour | 0.3705 |
+| filtered industrial process water | cubic meter | 0.2081 |
+| cooling tower makeup water | cubic meter | 0.2165 |
+| drinking water in single-use PET bottles | cubic meter | 37.24 |
+| treated water lost from distribution pipes | cubic meter | 0.1913 |
+| binderless hard coal briquettes | kilogram | 0.4284 |
+| recovered industrial heat in a hot water loop | megajoule | 0.0002052 |
+| grid battery losses per kWh discharged | kilowatt hour | 0.08134 |
+| drip irrigation from surface water | cubic meter | 0.03364 |
+| reuse of filtered secondary effluent | cubic meter | 0.06729 |
+| ice per cubic metre of liquid feed | cubic meter | 21.68 |
 
 ### Freight services (#1822, 2026-12-31)
 
