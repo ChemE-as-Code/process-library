@@ -1017,7 +1017,16 @@ After a public open build (`build_lci.py --public --background open`), regenerat
 uv run scripts/open_contributions.py --build dist-open --json lci/open/coverage/contributions.json --markdown contributions.md
 ```
 
-The library test rebuilds and checks the JSON. Omit both output paths to print Markdown.
+Omit both output paths to print Markdown. The ranking uses unrounded values, then
+stores activity impacts to six significant figures, the total to three decimal
+places and cumulative shares to 0.01 percentage points.
+
+The library test requires the same top 30 activity codes in the same order and
+allows each cumulative share to differ by up to **0.5 percentage points** (for
+example, 38.77% to 39.27%). Small process changes can shift every share through
+the library-wide denominator. Refresh the snapshot when the top 30 change order
+or membership, or when any of their cumulative shares exceeds this tolerance.
+
 The report demands one functional unit of each Atlas dataset output, including allocated
 co-products. It follows all linked inputs and credits through the workbook, counting
 each open activity's own GWP100 at its net required amount. Locations rank separately.

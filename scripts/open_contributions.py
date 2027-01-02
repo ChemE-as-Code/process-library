@@ -64,9 +64,9 @@ def rank(nodes, method):
     for code in sorted(reached, key=lambda c: (-impacts[c], c)):
         value = impacts[code]
         cumulative += value
-        rows.append(dict(code=code, gwp100_kg_co2e=round(value, 10), processes=len(reached[code]),
-                         cumulative_share=round(cumulative / total, 10)))
-    return dict(total_gwp100_kg_co2e=round(total, 10), activities=rows)
+        rows.append(dict(code=code, gwp100_kg_co2e=float(f"{value:.6g}"), processes=len(reached[code]),
+                         cumulative_share=round(cumulative / total, 4)))
+    return dict(total_gwp100_kg_co2e=round(total, 3), activities=rows)
 
 
 def markdown(report):

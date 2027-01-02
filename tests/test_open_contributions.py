@@ -45,4 +45,17 @@ def test_public_ranking_is_current(tmp_path):
         total = sum(float(r["value"]) for r in csv.DictReader(stream)
                     if r["indicator"] == "IPCC AR6 GWP100" and r["code"] in codes)
     assert report["total_gwp100_kg_co2e"] == pytest.approx(total)
-    assert output.read_bytes() == (ROOT / "lci/open/coverage/contributions.json").read_bytes()
+
+    snapshot = json.loads((ROOT / "lci/open/coverage/contributions.json").read_text())
+    regenerate = (
+        "Refresh the ranking with:\n"
+        "uv run scripts/build_lci.py --library . --out dist-open --public --background open && "
+        "uv run scripts/open_contributions.py --build dist-open --json lci/open/coverage/contributions.json"
+    )
+    committed = snapshot["activities"][:30]
+    rebuilt = report["activities"][:30]
+    assert [row["code"] for row in committed] == [row["code"] for row in rebuilt], regenerate
+    for old, new in zip(committed, rebuilt):
+        assert old["cumulative_share"] == pytest.approx(new["cumulative_share"], abs=0.005), (
+            f"{new['code']}: {regenerate}"
+        )
