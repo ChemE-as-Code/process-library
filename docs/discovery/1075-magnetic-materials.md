@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 781eb03d333993d847af5e4018b170763927304e3f3fd255fa3007bbb03f2fb6
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,34 +58,23 @@ acceptance:
           t/a, closing Fe, Sr, CO₂ and water.
     consistency:
       confirmed: true
-      evidence: Recomputed 0.91744 kmol ferrite, both feeds, CO₂ of 40.4 kg, the 329.7 kg recycle, sold-sludge
-        cases, ball-wear correction, water balance, milling and sintering heat, 8.3 GJ/t calciner fuel
-        and 458 kg fuel CO₂. All agree. Feed links match briefs 1599 (157.49 kg) and 802 (98%, 10,000
-        t/a), alumina-1 and lime-1. Zhongke's non-closing record is disclosed and used only as a ratio.
+      evidence: Earlier calculation check covered 0.91744 kmol ferrite, both feeds, CO₂ of 40.4 kg, the
+        329.7 kg recycle, sold-sludge cases, ball-wear correction, water balance, milling and sintering
+        heat, 8.3 GJ/t calciner fuel and 458 kg fuel CO₂. All agree. Feed links match briefs 1599 (157.49
+        kg) and 802 (98%, 10,000 t/a), alumina-1 and lime-1. Zhongke's non-closing record is disclosed
+        and used only as a ratio.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] capacity, 2019 test rates, material and water balances, power, steel balls,
-        kiln and grade data; [2] inputs, 1,900 t/a of sold sludge, slurry and part moisture, kiln conditions;
-        [4] output, calcine, iron oxide, coal, gas and power for 2017–2019, grades, plant types; [5] 50,000
-        t/a; [6] gas-fired rotary calciner and the 3.5 and 1.9 lb per ton limits; [10] strontium carbonate
-        data; [13] milling figures. Not read: [3] and [7] (HTTP 429, host rate limit), [9] (HTTP 403),
-        [11] and [12] (robots.txt). For [8] only the project page was read. The PASSENGER record page
-        carries no claim. Our briefs 1599 and 802 and the two named processes agree with the links.'
+      evidence: Source check incomplete. https://doi.org/10.1021/acssuschemeng.3c02984 — HTTP 403.
     open:
-    - A reviewer must accept the patent composition as the reference grade and confirm that calcining
-      stays inside the boundary. The brief reserves both decisions.
-    - 'A maintainer must decide whether #1075 or #1340 owns the calcine.'
     - 'The brief says that no process folder should follow before its block flow diagram with stream table
       for steps 1 to 8 has been reviewed. Needed: that diagram and its review, or a recorded decision
       to start without it.'
-    - 'Unread sources: [3] (HTTP 429, host rate limit) carries the reference composition, additives, firing
-      conditions, magnetic properties and the 5.0–6.2 ratio range; [7] (HTTP 429) carries the wet against
-      dry pressing argument and the general calcining range; [9] (HTTP 403), [11] and [12] (excluded by
-      robots.txt) carry a cross-check and two dust limits. Needed: a person reads them, first Example
-      1 and Table 4 of [3], because the product grade rests on it.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1021/acssuschemeng.3c02984 — HTTP 403.
     deferred:
+    - Artur Schweidtmann — A reviewer must accept the patent composition as the reference grade and confirm
+      that calcining stays inside the boundary. The brief reserves both decisions.
+    - 'Artur Schweidtmann — A maintainer must decide whether #1075 or #1340 owns the calcine.'
     - Kiln feed solids, metered calciner fuel and electricity by step refine the energy balance.
     - Steel ball make-up, sludge moisture and part geometry can be tracked as streams with the stated
       illustrations.

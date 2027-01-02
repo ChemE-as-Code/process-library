@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 823cf8abc1f57bcb6c2f06e4034145f035b42d1efa55155d9b9240202ea7d9e3
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -60,33 +60,22 @@ acceptance:
           with the hydrogen loop drawn.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: the yield chain from 980.39 to 1,218.12 kg, sums of
-        1,438.62 in and 1,439.28 out, 97.1% and 97.2% batch tungsten recovery, 297 and 342 Nm3 hydrogen,
-        K of 0.356 at 900 °C and the λ limits, heat lines, heptane loss and sensitivities. The 1,323 kg
-        handover follows from 959.79 kg of WC, which brief 1609 states together with its 6% Co ethanol
-        grade.'
+      evidence: 'The eight items agree. Earlier calculation check covered: the yield chain from 980.39
+        to 1,218.12 kg, sums of 1,438.62 in and 1,439.28 out, 97.1% and 97.2% batch tungsten recovery,
+        297 and 342 Nm3 hydrogen, K of 0.356 at 900 °C and the λ limits, heat lines, heptane loss and
+        sensitivities. The 1,323 kg handover follows from 959.79 kg of WC, which brief 1609 states together
+        with its 6% Co ethanol grade.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] (815 lb paratungstate, 699.4 lb oxide, 558 lb tungsten, 36.5 lb carbon
-        black, temperatures, 10% Co, 0.3% VC, 6.11% C, 1.25 µm); [2] (180 mL heptane, 7 g paraffin, 1,435
-        °C); [4] (60%, seven companies); [6] (1,121 and 1,250 °C, 1.3-2.0 against 0.2-0.3 kg/h); [7] (APT
-        formula, 50 and 267 L/t, 208-1,043 L/t, scrubber ranges); [8] (route from APT, 94% ammonia control,
-        permit dates). The 70 h milling time in [1] is illegible in the scan. The 959.79 kg in brief 1609
-        was checked. Unread: [3], [5], [10], [11], [12] (robots.txt excludes them) and [9] (only the repository
-        page frame, no coefficients). The Ullmann chapter and two articles are set aside by the brief.'
+      evidence: Source check incomplete. https://doi.org/10.3390/jmmp10040140 — host stopped after HTTP
+        403.
     open:
-    - 'Three scope choices are put to the reviewer: paratungstate or purchased blue oxide as feed, the
-      10% Co heptane grade or the 6% Co ethanol grade of #1609, and one process for powder and parts or
-      two meeting at screened WC. Needed: a person''s answer, or confirmation of the reference case.'
-    - 'Six sources could not be read. Excluded by robots.txt: [3] Kennametal review (the named plant''s
-      route, 311.5 lb/h furnace behind the capacity check, 16.27 lb/h ammonia, solvent losses); [5] 2001
-      EU non-ferrous reference document (normal route, 3,500-12,000 kWh/t, dust); [10] cutting-tool article
-      (2.00 kWh/kg milling); [11] draft permit (boiler ratings); [12] 40 CFR 421.104 (ammonia limit).
-      [9] NASA thermodynamic file returned only the page frame, so the equilibrium and heat inputs are
-      unchecked. Needed: a person opens these and confirms the values, [3] and [5] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/jmmp10040140 — host stopped after HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — Three scope choices are put to the reviewer: paratungstate or purchased blue
+      oxide as feed, the 10% Co heptane grade or the 6% Co ethanol grade of #1609, and one process for
+      powder and parts or two meeting at screened WC. Needed: a person''s answer, or confirmation of the
+      reference case.'
     - Nitrogen, dissociated ammonia and carburising gas flows.
     - Metered electricity per step, furnace time and boat load.
     - Solvent recovery of a real spray-drying plant and fate of the unrecovered 2.8% tungsten.

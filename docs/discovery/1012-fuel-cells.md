@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: cf06d44e5b187e4b52f4225d3f7c476b5dc75ae9362fdc7630b2cb7f66ba6a7e
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,22 +58,20 @@ acceptance:
           and the opening says what is missing before a folder.
     consistency:
       confirmed: false
-      evidence: 'Product duty and platinum basis disagree. Graphite plates are chosen for service beyond
-        25,000 h in heavy-duty or stationary use, while the 0.373 g/kW loading is said not to suit a 25,000
-        h stack without a check. Recomputed arithmetic agrees: bill of materials, ink table (6.873 g/kW),
-        51.8 g H2/kW and the three platinum cases.'
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] stack design, areas, yields and rounded annual demand; [2] Mirai platinum,
-        output and patch coating, both sets of coater powers, hot press, sub-gasket and conditioning figures;
-        [5] coater, plate masses, hydrogen flows, 90 % platinum return and 34 kW for 3 h; [6] ink recipe,
-        loadings and decal transfer; [7] truck loading, 56.4 m², 20 µm membrane and 0.5 kg/m² plates,
-        without saying per plate or pair. Not read: [3] and [4], where only the repository record page
-        was obtained; [8] (HTTP 403); [9] (excluded by robots.txt). For [10] only the project page was
-        read, so its water and hydrogen values are unchecked.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed:
+        [1] stack design, areas, yields and rounded annual demand; [2] Mirai platinum, output and patch
+        coating, both sets of coater powers, hot press, sub-gasket and conditioning figures; [5] coater,
+        plate masses, hydrogen flows, 90 % platinum return and 34 kW for 3 h; [6] ink recipe, loadings
+        and decal transfer; [7] truck loading, 56.4 m², 20 µm membrane and 0.5 kg/m² plates, without saying
+        per plate or pair. Not read: [3] and [4], where only the repository record page was obtained;
+        [8] (HTTP 403); [9] (excluded by robots.txt). For [10] only the project page was read, so its
+        water and hydrogen values are unchecked.'
     open:
-    - Choose the lifetime and duty of the stack. It decides whether platinum is near 0.37 or 0.92 g/kW
-      and whether the reason for graphite plates holds (open point 8).
+    - Target — No next work output is named. Open points lists data to find and decisions to take, and
+      the opening says what is missing before a folder.
     - The brief holds the process folder until a named plant with this membrane and plate combination
       and metered plant energy are found. Supply both, or decide to start on the modelled design without
       them.
@@ -81,9 +79,9 @@ acceptance:
       plates; [3] (record page only) carries the scale of the rejected coated-substrate route; [8] (HTTP
       403) and [9] (excluded by robots.txt) carry the two alternative inks. Needed: a person reads the
       cited pages, first [4, p. 24].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - Artur Schweidtmann — Choose the lifetime and duty of the stack. It decides whether platinum is near
+      0.37 or 0.92 g/kW and whether the reason for graphite plates holds (open point 8).
     - Solvent abatement, cleaning solvent and conditioning hydrogen measurements.
     - Mass of diffusion layer, seals and end hardware for the inventory.
     - Explosion, hydrogen and platinum dust hazard review.

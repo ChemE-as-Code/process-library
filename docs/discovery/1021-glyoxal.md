@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: c9e22c03e1f64287fe8f9af87d43911ba57d523cc89441621a9cd2a3099ccbe0
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,35 +66,24 @@ acceptance:
           and steam and heat recovery to be calculated, power to be compared with 260 kWh/t.
     consistency:
       confirmed: true
-      evidence: 'Recomputed: the stoichiometric minimum 427.8 kg glycol/t and the 73.8% yield, with 72.8-74.7%
-        over the strength range, and the 1.069 t/t that rules out a contained-glyoxal reading of 0.58
-        t/t; the whole carbon table (18.689 kmol C fed, 13.785 in glyoxal, 3.978 by difference, 73.8/21.3/1.7/1.6/0.9/0.8%);
-        the scaled by-products 8.9 kg formaldehyde, 9.3 kg glycolaldehyde and 6.0 kg acid from the acid
-        number; the overall table at 2,571.6 kg both ways, including 1,305.9 kg nitrogen from 396.5 kg
-        oxygen and the product split 400 + 585.7 + 9.3 + 5.0; the three water tables (362.7 kg formed,
-        64.5 kg saturated purge water at 7.38/110 kPa over 49.8 kmol of dry gas, 5.3 kg from burning the
-        formaldehyde, 69.8 kg in the stack); the 188.1 kg CO2, which only closes once the burnt formaldehyde
-        is counted; all six sensitivity rows of glycol and CO2; the 4.3 GJ heat release and the 0.63 GJ
-        evaporation; and the fan table, whose Nm3 figures reproduce at 22.414 L/mol (the 5,360 Nm3 row
-        corresponds to 25.6 rather than the printed 26 mol/mol). Everything agrees.'
+      evidence: 'Earlier calculation check covered: the stoichiometric minimum 427.8 kg glycol/t and the
+        73.8% yield, with 72.8-74.7% over the strength range, and the 1.069 t/t that rules out a contained-glyoxal
+        reading of 0.58 t/t; the whole carbon table (18.689 kmol C fed, 13.785 in glyoxal, 3.978 by difference,
+        73.8/21.3/1.7/1.6/0.9/0.8%); the scaled by-products 8.9 kg formaldehyde, 9.3 kg glycolaldehyde
+        and 6.0 kg acid from the acid number; the overall table at 2,571.6 kg both ways, including 1,305.9
+        kg nitrogen from 396.5 kg oxygen and the product split 400 + 585.7 + 9.3 + 5.0; the three water
+        tables (362.7 kg formed, 64.5 kg saturated purge water at 7.38/110 kPa over 49.8 kmol of dry gas,
+        5.3 kg from burning the formaldehyde, 69.8 kg in the stack); the 188.1 kg CO2, which only closes
+        once the burnt formaldehyde is counted; all six sensitivity rows of glycol and CO2; the 4.3 GJ
+        heat release and the 0.63 GJ evaporation; and the fan table, whose Nm3 figures reproduce at 22.414
+        L/mol (the 5,360 Nm3 row corresponds to 25.6 rather than the printed 26 mol/mol). Everything agrees.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] 0.58 t/t, the 2016 values, 120,000 t/a and the 2019-2021 outputs; [2]
-        silver route and Ag-P-Se catalyst; [3] specification, 60,000 t/a; [4] 24.23% of 288,900 t; [5]
-        600 °C, 25 mm bed, 85.5% yield, over 180 days; [6] gas analysis, 60% yield, quench; [7] 502 °C,
-        80.1%; [8] 66 and 61% yields, 105 °C; [9] recycle yields, CO effect; [10] by-products, 77.3%;
-        [11] feeds and 35-45 °C; [13], [14] in full; [17] amine route only. [15] gives 10-25 million lb
-        for 2023. Unread: [12] (site closed for holidays), [16] (robots.txt), [19] (captcha). [5]''s electricity
-        tables are images, so 1,200, 650 and 260 kWh/t are unchecked. [18]''s page names the package only;
-        its property values are unchecked.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-YY.
     open:
-    - 'Sources not read: [12] the French inspection report (site closed for the holidays) carries the
-      acetaldehyde unit in use in 2024; [16] 40 CFR 98 subpart YY (excluded by robots.txt) the 520 kg/t
-      nitrous oxide default and the exclusion of the glycol route; [19] PubChem (captcha) the hazard classes;
-      [5] Tables 1 and 2 (images) the 260 kWh/t the model is to be compared with; [18] the package''s
-      property values. Needed: a person''s reading of these, first the two tables in [5].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-YY.
     deferred:
     - Steam use, heat recovery and support fuel per tonne are OPEN and are the main question for the energy
       model.

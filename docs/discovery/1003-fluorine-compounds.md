@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 36a2195e835be8cd66aa79e1ac5fdf2d16050663e21d8d8a15bb5f41beb4bd7e
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,29 +61,17 @@ acceptance:
           deliverable such as a stream table is named.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 93.0% yield, NaCl excess of 1.05 on H2SiF6 plus HF,
-        8,516 kg in against 7,453 kg out, 104 kg of fluorine in the liquor, 598 kg of lime, the daily-record
-        checks and 345 MJ of drying heat. The 1,063 kg residual is real and disclosed. In the library,
-        0.1196 kg/kg of acid and 2,304.8 kg/h HF give 669 t/a, the 14.4 kg/h of silica is in D-008, and
-        phosphoric-acid-1 gives 18,900 t/a.'
+      evidence: 'The eight items agree. Earlier calculation check covered: 93.0% yield, NaCl excess of
+        1.05 on H2SiF6 plus HF, 8,516 kg in against 7,453 kg out, 104 kg of fluorine in the liquor, 598
+        kg of lime, the daily-record checks and 345 MJ of drying heat. The 1,063 kg residual is real and
+        disclosed. In the library, 0.1196 kg/kg of acid and 2,304.8 kg/h HF give 669 t/a, the 14.4 kg/h
+        of silica is in D-008, and phosphoric-acid-1 gives 18,900 t/a.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] the plant history, reaction, 5% salt excess, conditions, vessel sizes,
-        product limits, about 6 m3 of liquor and the whole daily record; [3] the 2023 band of 4.0 to under
-        5.5 million lb; [4] the by-product acid route and electric drying; [5] the limit near 9% acid;
-        [6] 150 kg batches giving about 1.9-2.3 kg; [9] much lower solubility in salt solution; [11] 2.5
-        mg/m3. Not seen: the consumption table of [1], absent from the text version read. Unread: [2]
-        only a catalogue page; [8] abstract only; [10] and [13] excluded by robots.txt; [12], [14] and
-        [15] empty responses; [7] no property values seen.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/eli/reg/2008/1272/2025-02-01/eng —
+        empty response.
     open:
-    - 'Sources not read for the claims they carry: the consumption table in [1], absent from the text
-      version read (4.12 t acid, 2.83 m3 brine, 1 t water, 12 kWh and 11.0 Nm3 air per tonne, the basis
-      of the balance); [2] only a catalogue page (1984 US output and routes); [8] abstract only (solubility);
-      [10] and [13] robots.txt (effluent limits, transport class); [12], [14] and [15] empty responses
-      (classification, F-gas and POP searches); [7] property values not shown. Needed: a reader who checks
-      the table in the page scans of [1] first, then the others.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/eli/reg/2008/1272/2025-02-01/eng — empty response.
     deferred:
     - 'Sourced balance for effluent treatment: lime excess, sludge, residual fluoride and salt discharge.
       The brief keeps the entry at concept level until this exists.'

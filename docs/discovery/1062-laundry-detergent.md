@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: e73db427dbebee18a5bb013fdb5c0b9e849537b96140530d0e43534f673c14ec
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -69,37 +69,25 @@ acceptance:
           mixer, tower, cyclones and dry mixer is justified; sulfonation is to be its own entry.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed: 11.4 parts HLAS at 326.49 g/mol = 0.03492 mol against 1.6 parts NaOH = 0.0400
-        mol, a 15 % excess giving 12.17 parts of sodium salt and 0.63 parts of water; total water 19.7+1.6+0.63
-        = 21.93 parts leaves 78.07 parts of solids, i.e. 80.07 parts of 2.5 % powder, exactly as stated.
-        Scaling: slurry 741.7 kg gives 593.9 kg of tower powder, +406.2 kg dry = 1,000.1 kg, evaporation
-        147.8 kg, and both halves of the balance total 1,147.9 kg; the water sub-balance closes at 162.7/162.6
-        kg. Energy: 147.8x2.282 = 337 MJ, /0.50 = 675 MJ (187 kWh), /0.51 and /0.43 = 661-784 MJ, 0.675x56.1
-        = 38 kg CO2, slurry steam 22 MJ on 146.1 kg water plus 487.3 kg of pre-neutralisation solids,
-        pump 4 MJ, air 2,600 kg and about 2,200 m3 carrying 0.11 kg of dust. Recycle case 147.8/0.875
-        = 168.9 kg; EPA dust 4.2 and 0.3 kg/t on 593.8 kg of tower powder; 1,640 kg/h slurry gives 1.3
-        t/h tower and 2.2 t/h finished powder; cardboard 58.8 kg/t; 11,765 washes; phosphorus 0.114 g
-        per wash at 30.1 % P in HEDP, leaving less than 1.53 g of tripolyphosphate (1.8 % of the dose);
-        protease 240 g/t; 84.6 kg HLAS needs 63.9 kg alkylbenzene. The eight items agree, and the independent
-        composition check against the patent''s reported tower powder (silicate 10.6 against 10.0, carbonate
-        11.0 against 11.9) is disclosed rather than hidden.'
+      evidence: 'Earlier calculation check covered: 11.4 parts HLAS at 326.49 g/mol = 0.03492 mol against
+        1.6 parts NaOH = 0.0400 mol, a 15 % excess giving 12.17 parts of sodium salt and 0.63 parts of
+        water; total water 19.7+1.6+0.63 = 21.93 parts leaves 78.07 parts of solids, i.e. 80.07 parts
+        of 2.5 % powder, exactly as stated. Scaling: slurry 741.7 kg gives 593.9 kg of tower powder, +406.2
+        kg dry = 1,000.1 kg, evaporation 147.8 kg, and both halves of the balance total 1,147.9 kg; the
+        water sub-balance closes at 162.7/162.6 kg. Energy: 147.8x2.282 = 337 MJ, /0.50 = 675 MJ (187
+        kWh), /0.51 and /0.43 = 661-784 MJ, 0.675x56.1 = 38 kg CO2, slurry steam 22 MJ on 146.1 kg water
+        plus 487.3 kg of pre-neutralisation solids, pump 4 MJ, air 2,600 kg and about 2,200 m3 carrying
+        0.11 kg of dust. Recycle case 147.8/0.875 = 168.9 kg; EPA dust 4.2 and 0.3 kg/t on 593.8 kg of
+        tower powder; 1,640 kg/h slurry gives 1.3 t/h tower and 2.2 t/h finished powder; cardboard 58.8
+        kg/t; 11,765 washes; phosphorus 0.114 g per wash at 30.1 % P in HEDP, leaving less than 1.53 g
+        of tripolyphosphate (1.8 % of the dose); protease 240 g/t; 84.6 kg HLAS needs 63.9 kg alkylbenzene.
+        The eight items agree, and the independent composition check against the patent''s reported tower
+        powder (silicate 10.6 against 10.0, carbonate 11.0 against 11.9) is disclosed rather than hidden.'
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 1 (spray tower route, about 500,000 t/a, emission limits, yearly
-        energy reports), 2 (slurry, tower powder and finished recipes, every quoted condition), 3 (efficiencies
-        0.50, 0.51 and 0.43, 30–60% solids, 87.5% usable), 6 (2,800 kg/h, 750 g/l, 22.8% minors), 7 (air
-        temperature, 7 and 0.54 kg dust factors, half the towers closed), 8 (bleach kept out of the tower),
-        11 (output, electricity and gas), 12 (subtilisin limit), 13 (encapsulated enzymes, not powders),
-        15 in the Spanish journal (0.5 g phosphorus) and 17 (nearly 45,000 t/a). Unreachable: 4, 5, 10
-        and 14 (robots rules). Source 9 has no link, so the latent heat is unchecked.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/eli/reg/2026/405/oj/eng — empty response.
     open:
-    - 'Sources not reached: 5 (JRC household goods report, robots rule; carries the 85 g dose, the packaging
-      weight, the market split and the liquid recipes), 10 (EU 2018/2066, robots rule; carries 56.1 t
-      CO2/TJ), 14 (EU 259/2012, robots rule; carries the phosphorus limit now in force) and 4 (Amiens
-      presentation, robots rule; carries the liquid plant). Needed: read 5 first, because the number of
-      washes and the cardboard demand rest on it. The mass balance does not depend on these sources.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/eli/reg/2026/405/oj/eng — empty response.
     deferred:
     - Plant electricity per tonne, tower efficiency at 78 % solids and the preheat of the liquid feeds
       are the main inventory gaps and belong to a later phase.

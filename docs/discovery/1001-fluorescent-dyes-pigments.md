@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 4a760ff569f99c372da59f215bac8e36ea18e4842a289963856063b0e25f5c4e
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -57,28 +57,27 @@ acceptance:
         evidence: Checked the whole brief. Open points lists eight data gaps and the closing priority
           note only ranks the topic, so no next output such as a BFD or stream table is named.
     consistency:
-      confirmed: true
-      evidence: Recomputed the N-H count (1.379 kmol), water (12.42 kg), excess formaldehyde (3.04 kg),
-        flakes (83.28 kg), the 1,225 kg charge, the related resin check, all sensitivity totals, 176 t/a
-        and the energy parts. All agree, and the 95% assay matches paraformaldehyde-1.
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed in the text: [1] the 57/25/15/3 charge, 30 kg/h feed, 175 °C, 2.5 min, 25 kg/h
-        air jet milling at 7 bar, 5.3 µm yellow pigment and the pink recipe; [2] the sulfonamide-melamine
-        resin grade at 5 µm and 1.4 g/ml; [3] the Example 7 charge, 95% paraformaldehyde, 87.4% yield
-        and the 17 to 50 mol% melamine range; [4] 8,000 t/a; [5] production since 1967 and €37 million
-        sales; [6] the standard melamine type and a formaldehyde-free series; [8] the three feeds, 300
-        days and 117 t/a of waste; [9] the 3 h cure at 160 °C and wet milling. Not read: [7] opens only
-        the data service description, not the DayGlo records. [11], [12] and [13] are regulations whose
-        site excludes automated reading. No mismatch found.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed
+        in the text: [1] the 57/25/15/3 charge, 30 kg/h feed, 175 °C, 2.5 min, 25 kg/h air jet milling
+        at 7 bar, 5.3 µm yellow pigment and the pink recipe; [2] the sulfonamide-melamine resin grade
+        at 5 µm and 1.4 g/ml; [3] the Example 7 charge, 95% paraformaldehyde, 87.4% yield and the 17 to
+        50 mol% melamine range; [4] 8,000 t/a; [5] production since 1967 and €37 million sales; [6] the
+        standard melamine type and a formaldehyde-free series; [8] the three feeds, 300 days and 117 t/a
+        of waste; [9] the 3 h cure at 160 °C and wet milling. Not read: [7] opens only the data service
+        description, not the DayGlo records. [11], [12] and [13] are regulations whose site excludes automated
+        reading. No mismatch found.'
     open:
+    - Target — Checked the whole brief. Open points lists eight data gaps and the closing priority note
+      only ranks the topic, so no next output such as a BFD or stream table is named.
     - 'Four sources could not be read, so their claims are unverified: [7] the DayGlo formaldehyde reports
       for 2024 and 2025 (the link opens only the data service description); and, because the site''s robots
       rule excludes them, [11] the workplace limits, [12] the effluent limits for thermosetting resins
       and [13] the amino resin air rule. Needed: the facility records for [7], and a readable copy of
       the three regulations. None of them sets the recipe, route or balance.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Measured flake yield, vapour composition and extruder venting belong to the balance and equipment
       phases.

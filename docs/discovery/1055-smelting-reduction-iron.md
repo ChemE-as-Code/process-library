@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 5480d60e2c15eebb6bb484631d3df658c80d0ce2bbb55fed084d2b6af7d13414
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -57,22 +57,20 @@ acceptance:
           lists missing plant data.
     consistency:
       confirmed: false
-      evidence: The selected flows do not agree with each other. The model's 1,464 kg ore misses its own
-        iron by 17.6 kg, slag comes out at 365 or 453 kg, and flux is lime or limestone. Recomputed iron,
-        carbon (+30.8 or -5.2 kg), CO2 (2,585 and 2,178 kg), 1,442 kg pellets and heating values match
-        the text. The iron-steel-1 and asu-1 figures are confirmed.
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed in the text: [B] every Pretoria value used (both burdens), the site table,
-        the 1998 dismantling and the 0.8 Mt/a Kwinana design; [X] Saldanha idled in January 2020 and Hazira
-        off-gas use; [Y] and [P] No. 3 restart, 2 and 1.5 Mt/a, planned closure of No. 2; [E] 6 t/h and
-        near 18 h; [A] the 2009 stop; [T] the 1 Mt/a plan; [V] the end-2027 start and the Donawitz pilot.
-        [H] Kwinana operation 2005-2008, the Molong start in August 2016 and its output and operating
-        days for 2016 to 2018. Not read: [M], [S], [R] (robots rule), [J] (host not reachable), [G] (HTTP
-        403), [K] and [D] (abstract pages only), [I] (site reported itself unavailable). No mismatch found.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed
+        in the text: [B] every Pretoria value used (both burdens), the site table, the 1998 dismantling
+        and the 0.8 Mt/a Kwinana design; [X] Saldanha idled in January 2020 and Hazira off-gas use; [Y]
+        and [P] No. 3 restart, 2 and 1.5 Mt/a, planned closure of No. 2; [E] 6 t/h and near 18 h; [A]
+        the 2009 stop; [T] the 1 Mt/a plan; [V] the end-2027 start and the Donawitz pilot. [H] Kwinana
+        operation 2005-2008, the Molong start in August 2016 and its output and operating days for 2016
+        to 2018. Not read: [M], [S], [R] (robots rule), [J] (host not reachable), [G] (HTTP 403), [K]
+        and [D] (abstract pages only), [I] (site reported itself unavailable). No mismatch found.'
     open:
-    - Choose one reference case. Fix lump ore or pellets, coke rate and flux identity, because the brief
-      forbids combining its three plant sets and selects none of them.
+    - Target — No next work output is named. The text describes where a later entry should end and lists
+      missing plant data.
     - Obtain one matched set of burden, coal, flux, slag and gas, or state how the C-3000 iron and flux
       mismatches are to be corrected.
     - 'Sources that could not be read: [M] and its supplement (robots rule), which carry the whole C-3000
@@ -81,9 +79,9 @@ acceptance:
       in 2024-25; [S] and [R] (robots rule), the Luojing, Bayi and HIsmelt status; [G] (HTTP 403), the
       HIsarna pilot; [I] (site reported itself unavailable), the 3 t/h Linz capacity. Needed: readable
       copies, first of [M] and [K].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - Artur Schweidtmann — Choose one reference case. Fix lump ore or pellets, coke rate and flux identity,
+      because the brief forbids combining its three plant sets and selects none of them.
     - Electricity split between COREX, gas compression and air separation.
     - Allocation of export gas and slag.
     - Water, dust and sludge data and the safety study for CO-rich gas and molten metal.

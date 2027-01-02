@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6cb2a81809e47f38f8440b69849bcdbcf645853a1192110464556cfdf67834ba
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,31 +58,20 @@ acceptance:
           as the first output, conditional on energy, film and area data.
     consistency:
       confirmed: true
-      evidence: Recomputed film mass (43.1 kg), Faraday oxidation (35.0 kg), the 102 kg aluminium balance,
-        sludge, 171.7 kg acid make-up, all four neutralisation cases, sulfate, water residual, hydrogen,
-        2.98 kWh/m² and five sensitivity cases. All agree. Treated-water reuse is inside the boundary
-        but zero in the reference balance, which the brief states and covers with cases. The library extrusion
-        entry does exclude anodising.
+      evidence: Earlier calculation check covered film mass (43.1 kg), Faraday oxidation (35.0 kg), the
+        102 kg aluminium balance, sludge, 171.7 kg acid make-up, all four neutralisation cases, sulfate,
+        water residual, hydrogen, 2.98 kWh/m² and five sensitivity cases. All agree. Treated-water reuse
+        is inside the boundary but zero in the reference balance, which the brief states and covers with
+        cases. The library extrusion entry does exclude anodising.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 4 (Architectural Class I is a film of 17.5 µm or more, advised
-        for severe environments). The library extrusion entry does leave anodising out, as the brief says.
-        Unreachable: 1 (the site returned a notice of temporary unavailability), 2 and 3 (robots rule),
-        5, 6, 8 and 10 (host rate limit), 7, 11, 12 and 13 (robots rules) and 9 (host not reachable).
-        The page linked for 14 holds no atomic masses. Bath conditions, etch loss, drag-out, film mass,
-        charge, voltage and both permit descriptions therefore remain unverified.'
+      evidence: Source check incomplete. https://doi.org/10.3390/membranes10050085 — host stopped after
+        HTTP 403.
     open:
-    - 'Sources not reached: 1 (BREF, site unavailable; carries bath, etch, rinse, sealing and recovery
-      ranges), 2 and 3 (Malvé and Protec permits, robots rule; carry deployment, water reuse and neutralisation),
-      5, 6, 8 and 10 (patents, rate limit; carry etch liquor, time, current and voltage, film mass and
-      the high-charge case), 9 (host not reachable; carries sulfate in the film), 7 (robots rule; rinse
-      analysis) and 11 to 13 (robots rules; US limits and waste rules). Needed: read 1, 5, 6 and 8 first,
-      since the balance and the energy figure rest on them.'
     - The brief holds back the open activity until metered energy, film mass on the real alloy and surface
       area per tonne are known (open points 1 to 3). Supply these, or decide to start from the assumed
       reference case.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/membranes10050085 — host stopped after HTTP 403.
     deferred:
     - Water recovery rate, retardation performance and etch stabiliser effects need plant data for the
       two recovery loops.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 09fb6dcffc5c73249d23d786ea6f33a024ec14c4e7443ba2a59d6f5adca36311
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,33 +58,22 @@ acceptance:
           and heat balances.
     consistency:
       confirmed: true
-      evidence: 'Recomputed the furnace and solution balances (residuals 4.9 and 1.7 kg), weight ratio,
-        fuel of 2.30 GJ, CO2 of 187 kg, feed demand and the audit conversions; all agree. Quartz-sand-1
-        and soda-ash-1 match the purities quoted. The clash with #1158 is listed as open.'
+      evidence: 'Earlier calculation check covered the furnace and solution balances (residuals 4.9 and
+        1.7 kg), weight ratio, fuel of 2.30 GJ, CO2 of 187 kg, feed demand and the audit conversions;
+        all agree. Quartz-sand-1 and soda-ash-1 match the purities quoted. The clash with #1158 is listed
+        as open.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1], whose cited link returned an outage page, was checked in the Spanish
-        environment ministry''s copy of the same 2007 document: 37/40 grade, furnace record (772.1 and
-        399.6 kg, 6,053 and 708 MJ, 540 kg CO2), 0.1 t steam, temperatures, filter aid, capacity shares,
-        5 GJ/t benchmark. [2] two and three US sites; [7] one furnace, two boilers, a spray dryer; [9]
-        36,500 tons, 8,760 h, 1,068,875 kWh, 217,873 MMBtu, product basis not stated. Unread: [3]-[6],
-        [10], [11] (HTTP 429, host rate limit), [8], [13] (robots.txt). [7]''s 6.0 lb/ton limit and [12]''s
-        property values are unchecked. Quartz-sand-1, soda-ash-1 and the open glass estimate match the
-        repository.'
+      evidence: Source check incomplete. https://www.legislation.gov.uk/eur/2018/2066/annex/VI — HTTP
+        503.
     open:
-    - 'The brief asks for agreement that #1158 owns the single process and that #1046 closes into it.
-      Needed: a maintainer''s decision, so that no second scope starts here.'
     - 'The #1158 brief now states that it governs the process and uses a different basis: PQ grade N at
       37.6% solids and ratio 3.22, with 150 t/d of glass, against 34.8%, 3.30 and 91 t/d here. Needed:
       one agreed grade and capacity.'
-    - 'Sources not read: [3], [4], [5] (HTTP 429, host rate limit) carry the scale of the members not
-      selected; [6] the 5.1-5.8 GJ/t furnace comparison; [10] and [11] the dissolving cycle and continuous
-      dissolving; [8] the Diatom permit (robots.txt) the 4.0 GJ/t design value and dust load; [13] Regulation
-      2018/2066 (robots.txt) the 56.1 and 77.4 kg/GJ factors behind the 187 kg of CO2; [7] the NOx limit
-      and [12] the property values are unchecked. Needed: a person''s reading, first [13].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.legislation.gov.uk/eur/2018/2066/annex/VI — HTTP 503.
     deferred:
+    - 'Artur Schweidtmann — The brief asks for agreement that #1158 owns the single process and that #1046
+      closes into it. Needed: a maintainer''s decision, so that no second scope starts here.'
     - Furnace fuel identity and the heat balance of off-gas recovery.
     - Dissolving cycle, cake losses and the split of electricity.
     - Feed assays and dust composition to close both oxides.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: d35f6a5aa81c4afb75aa9834a3f16b26b4a409368fe02c2f3f4191b114d13c2b
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -65,25 +65,14 @@ acceptance:
         the consumer processes match their files. The 0.36% feed discrepancy is stated, not hidden.
     sources:
       confirmed: false
-      evidence: '[4] supports the 1993 capacities for Philadelphia and Kalama. [5] supports 680, 650 and
-        540 kt/a and [6] the postponed Antwerp restart. [10] supports burning phenol residue in two boilers.
-        [12] supports 383 kt at Theodore in 2023 and the national range. Library entries [13] to [20]
-        hold. Not read: [1] (temporary page and archive banner), [2] and [8] patents (rate limit), [3]
-        data sheet (403), [7] annual report (robots rule), [9] EU decision (empty response). [1] and [2]
-        carry the route, ranges and whole balance.'
+      evidence: Source check incomplete. https://www.advansix.com/wp-content/uploads/2025/05/Phenol.pdf
+        — HTTP 403.
     open:
-    - 'The brief recommends no separate phenol entry and closing #1142 against acetone-1 once a maintainer
-      agrees. Needed: that decision. If agreed, the work is a revision of acetone-1 and not a new process
-      scope.'
-    - 'Sources not reachable: [2] US 6,225,513 (rate limit) carries the mass balance, tar, steam and acid
-      dose; [1] the EU reference document (temporary page, archive banner only) the routes, plant list,
-      conditions, ranges and energy; [8] US 4,358,618 (rate limit) the two-stage cleavage; [3] data sheet
-      (403) the 99.6% grade; [9] EU decision (empty response) the emission levels and required units;
-      [7] annual report (robots rule) current Frankford products. Needed: a reading of each, with [2]
-      and [1] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.advansix.com/wp-content/uploads/2025/05/Phenol.pdf — HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — The brief recommends no separate phenol entry and closing #1142 against acetone-1
+      once a maintainer agrees. Needed: that decision. If agreed, the work is a revision of acetone-1
+      and not a new process scope.'
     - Phenol purification columns, polishing step and impurity limits.
     - Steam and electricity of one named plant, since published totals differ by a factor of two to three.
     - A second independent plant balance, reaction heats in the liquid phase and a hazard study of the

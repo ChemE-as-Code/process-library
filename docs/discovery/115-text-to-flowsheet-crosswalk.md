@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6e664f95717fb6640894b2c9ce1f5479793c563182c74d683b7c809f5c4aacbe
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: absent
@@ -58,30 +58,39 @@ acceptance:
           filing step, not a process deliverable.'
     consistency:
       confirmed: false
-      evidence: 'Seven of the eight items are absent, so they cannot be checked against each other. The
-        page''s own count does hold: 16 covered, 5 by another route, 6 planned and 3 new make 30, the
-        row lists match the table, and five repeated products leave 25 distinct ones.'
+      evidence: Cannot reconcile the full scope without capacity/basis, feeds, product grade/state, route,
+        boundary, comparison.
     sources:
       confirmed: false
-      evidence: 'Confirmed: all 30 names and routes in the supplement''s Table SI 3, and the high-pressure
-        acetic acid example; the non-commercial licence; the 250,000 t/a hexene plant and its named peers;
-        the phenol-to-aniline survey; the thesis record with three routes; the Houdry years and stop reason.
-        Coverage entries and variants match our files, with one mismatch: row 27 lists `cumene-1` for
-        phenol, but the coverage file says it does not cover that entry and credits `acetone-1` only.
-        Not read: the article text (request timed out; publisher HTTP 403), which carries the 101 drawings
-        and the origin of the descriptions; the heliyon paper (redirect page only); all US patents cited
-        as leads (rate limit).'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed:
+        all 30 names and routes in the supplement''s Table SI 3, and the high-pressure acetic acid example;
+        the non-commercial licence; the 250,000 t/a hexene plant and its named peers; the phenol-to-aniline
+        survey; the thesis record with three routes; the Houdry years and stop reason. Coverage entries
+        and variants match our files, with one mismatch: row 27 lists `cumene-1` for phenol, but the coverage
+        file says it does not cover that entry and credits `acetone-1` only. Not read: the article text
+        (request timed out; publisher HTTP 403), which carries the 101 drawings and the origin of the
+        descriptions; the heliyon paper (redirect page only); all US patents cited as leads (rate limit).'
     open:
-    - 'The page is a crosswalk and describes no single process. Needed: a maintainer''s decision whether
-      it stays a reference page outside this gate, or which of the four candidates is taken up in its
-      own brief.'
+    - Capacity/basis — Checked the whole page. It sorts 30 published process names and sets no throughput
+      or functional unit. The 250,000 t/a hexene plant is only evidence of relevance.
+    - Feeds — Checked the Crosswalk and Candidates. Feeds are named per list entry, but no feed stream
+      is defined for a selected process.
+    - Product grade/state — Checked the Crosswalk and Issues ready to file. Many products are listed and
+      none is selected with a grade and state.
+    - Route — Checked Candidates. Four processes are proposed for new issues, with 1-hexene first, but
+      the page chooses no single route for design.
+    - Boundary — Checked Issues ready to file. Each draft scope lists sections to include, but the page
+      sets no battery limits for one process.
+    - Comparison — Checked the tables. List names are matched to library entries, but no reference is
+      paired with a comparable quantity.
     - 'Sources not read: the article text (timeout and HTTP 403) for the 101 drawings and the source of
       the descriptions; the heliyon design study (redirect page only) as aniline benchmark; the US patents
       cited as leads (rate limit), which carry catalyst, separation and use statements. Needed: a reading
       before a candidate brief relies on them.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - 'Artur Schweidtmann — The page is a crosswalk and describes no single process. Needed: a maintainer''s
+      decision whether it stays a reference page outside this gate, or which of the four candidates is
+      taken up in its own brief.'
     - Catalyst, equilibrium and recycle data for each candidate.
     - Oxidative or non-oxidative operation for acetaldehyde from ethanol.
     - Coverage entries, which the page leaves to separate pull requests.

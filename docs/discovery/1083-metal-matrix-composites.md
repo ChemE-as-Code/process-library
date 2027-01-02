@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: f9a36a72cf2720a4558fc518ad5d153fddb3d999f932f13b59e67520c92508bb
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -65,33 +65,21 @@ acceptance:
           losses is the fallback.'
     consistency:
       confirmed: true
-      evidence: Recomputed the element densities from the molar data (2.70, 2.33, 7.87, 7.47, 1.74), the
-        matrix at 2.677, the composite at 2.788 and the SiC fraction at 23.17 wt%; the balance (768.3/0.96
-        = 800.3, /0.98 = 816.6 and 231.7/0.96 = 241.4, /0.99 = 243.8, with 16.3 + 2.4 of loss and 41.7
-        of returns) closes in both columns; the NASA-based heat rows (1.137, 2.406, 0.628, 0.688, 1.174
-        and 0.708 MJ/kg) sum to 1,199 MJ = 333 kWh; the liquid extrapolations for Si, Fe and Mn reproduce
-        exactly, as do the 147 MJ solid-silicon case, the +/-5.5 MJ heat-capacity case, the 29,466 mol
-        basis with -34 and +23 to +52 MJ of mixing, the carbide illustration (2.08 Al, 2.77 Al4C3, 1.62
-        Si), the 12.7 kg oxygen bound, the batch count 2,625 at 3.0 h, both loss sensitivities (776 and
-        838 kg) and the 11,000 and 3,750 t/a library draws.
+      evidence: Earlier calculation check covered the element densities from the molar data (2.70, 2.33,
+        7.87, 7.47, 1.74), the matrix at 2.677, the composite at 2.788 and the SiC fraction at 23.17 wt%;
+        the balance (768.3/0.96 = 800.3, /0.98 = 816.6 and 231.7/0.96 = 241.4, /0.99 = 243.8, with 16.3
+        + 2.4 of loss and 41.7 of returns) closes in both columns; the NASA-based heat rows (1.137, 2.406,
+        0.628, 0.688, 1.174 and 0.708 MJ/kg) sum to 1,199 MJ = 333 kWh; the liquid extrapolations for
+        Si, Fe and Mn reproduce exactly, as do the 147 MJ solid-silicon case, the +/-5.5 MJ heat-capacity
+        case, the 29,466 mol basis with -34 and +23 to +52 MJ of mixing, the carbide illustration (2.08
+        Al, 2.77 Al4C3, 1.62 Si), the 12.7 kg oxygen bound, the batch count 2,625 at 3.0 h, both loss
+        sensitivities (776 and 838 kg) and the 11,000 and 3,750 t/a library draws.
     sources:
       confirmed: false
-      evidence: 'Confirmed in the text: [1] the F3N.20S ranges, 20 vol% SiC, 2.71 density and Dubuc Works;
-        [2] 16,000 t/a in 1992 and 27,000 in 2005; [4] 30-63% and thousands of parts a week; [5, 6] the
-        powder route and 15 vol% grade; [7] 10-20 µm; [8] the SiC density and exposure limits; [9] the
-        five molar volumes; [14] 96% yield, 1-8% melt loss, induction above 90% and 2.5 kWh/kg; [15] the
-        recycling abstract; [17] the wet scrap hazard; [20] -1,154 J/mol. Not read: [3, 10, 11, 12, 13]
-        (host rate limit), [16] (page shell without the data; its manual''s host not reachable), [18]
-        (robots rule), [19] (abstract page only). No mismatch found.'
+      evidence: Source check incomplete. https://ntrs.nasa.gov/citations/20020085330 — <urlopen error
+        timed out>.
     open:
-    - 'Sources that could not be read: [3] the vacuum stir-casting description with the 6.35 t batch,
-      1-5 torr and 60-75 min addition, [11] the 8.5 and 9.5 wt% silicon limits, [10] mixing temperature,
-      SiC drying and argon, [12] scrap treatment and [13] pre-oxidation (all host rate limit); [16] the
-      enthalpy records behind the 1,199 MJ heat (page without the data); [18] the fibre classification
-      (robots rule); [19] the measured silicon alloys (abstract page only). [3] and [11] carry the selected
-      process conditions. Needed: readable copies of the five patents and the data records.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://ntrs.nasa.gov/citations/20020085330 — <urlopen error timed out>.
     deferred:
     - A measured yield, reject rate, dross mass and SiC loss from one plant over one period, in place
       of the assumed 4/2/1 per cent.

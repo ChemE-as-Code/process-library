@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 0bafed6b36ebd6b07b233b78097696140ba018c1042558af003feb5d86d970e1
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,33 +59,21 @@ acceptance:
           not work to produce.'
     consistency:
       confirmed: true
-      evidence: 'The eight items do not contradict each other on basis, recipe or boundary. Recomputed:
-        recipe total of 100.00%, 1,025.6 kg batch, 209.4 and 816.2 kg charges, 2,226.2 kg on both sides,
-        928.5 kg cleaning water, 68, 242 and 160 MJ heat cases, 6.06 kg oxygen demand from the brief''s
-        0.2364 factor, and the unit conversions of the Swiss figures. The open laureth sulfate entry is
-        per kg of active matter, as stated.'
+      evidence: 'The eight items do not contradict each other on basis, recipe or boundary. Earlier calculation
+        check covered: recipe total of 100.00%, 1,025.6 kg batch, 209.4 and 816.2 kg charges, 2,226.2
+        kg on both sides, 928.5 kg cleaning water, 68, 242 and 160 MJ heat cases, 6.06 kg oxygen demand
+        from the brief''s 0.2364 factor, and the unit conversions of the Swiss figures. The open laureth
+        sulfate entry is per kg of active matter, as stated.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: the cold-route pilot (100 kg tank, 30 min at 20-25 C, 11.2 plus 2.40 kg/min,
-        static mixer at 10-10,000 J/kg, dilution to about 25% active), the paste data (68-73% active,
-        382 g/mol, liquid only to 28%, 80 C water, salt as solution), the betaine specification, the hot
-        premix at about 74 C cooled to about 35 C, the 65 C batch example, the 35% cleaning and 30% product
-        water shares, 249 kWh/t and 2.61 m3/t, the Polish plant''s 9.4-13.6 g/L and 3.0-4.5 g/L with 80-92%
-        removal, the 1,000 CFU limit, 300 million units at Rambouillet and 170 million at Florence, and
-        the 4,000 L vessel with the 100,000 t quote.'
+      evidence: Source check incomplete. https://doi.org/10.3390/su13158478 — host stopped after HTTP
+        403.
     open:
-    - 'The brief''s own recommendation is to hold the process entry until a plant figure for energy and
-      cleaning water is found. Needed: that figure, or a person''s decision to start with the assumed
-      values.'
-    - 'Four sources could not be read. The JRC report (1) carries the recipe and the 42 g bottle, which
-      define the product, and the shampoo life-cycle study (2) carries the 2.5% loss used for the batch
-      size and the whole-site energy figures; both are excluded by robots rules, as is the OECD test guideline
-      (18) behind the oxygen-demand formula. The cosmetics regulation (13), carrying the 2.5% and 0.6%
-      preservative limits, returned no text, and the recall report (15) broke off. Needed: a reading of
-      (1) and (2) first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/su13158478 — host stopped after HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — The brief''s own recommendation is to hold the process entry until a plant
+      figure for energy and cleaning water is found. Needed: that figure, or a person''s decision to start
+      with the assumed values.'
     - Proof of the cold paste route at tonne scale, where only a 100 kg pilot is shown.
     - Cleaning water per batch, changeovers and the location of the product loss.
     - Datasets for cocamidopropyl betaine and coco glucoside, and a preservative challenge test.

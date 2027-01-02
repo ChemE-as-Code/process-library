@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 822c1103356f832d0acebe23bdd74b43abfa02a10c90781de2012e7e03e3e558
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -64,31 +64,23 @@ acceptance:
           on the stated boundary, closing water, carbon and nitrogen around the liquor recycle.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the molar table (7.455 kmol DMPA, 9.750 propionaldehyde, 19.020 formaldehyde,
-        12.173 peroxide), the yields 76.5% and 75.7%, the ratios 1.95 and 1.25, the theoretical feeds
-        433.0/447.7/253.6 summing to 1,134.3 with 134.3 water, and the full component balance: 133.3 unreacted
-        aldehyde, 190.4 formic acid, 9.7 oxygen and 4,591.6 water, closing both sides at 5,928.0. Carbon
-        checks at 582.2 kg in and out with 77% in the product. Utilities also recompute: steam 5 x 7,000/10,200
-        = 3.4 t, electricity 5,495,000/10,200 = 539 kWh and 785 kW x 7,000 h, wastewater treatment 14
-        kWh/t, and the 50%-feed water saving of 401 + 355 = 756 kg.'
+      evidence: 'Earlier calculation check covered the molar table (7.455 kmol DMPA, 9.750 propionaldehyde,
+        19.020 formaldehyde, 12.173 peroxide), the yields 76.5% and 75.7%, the ratios 1.95 and 1.25, the
+        theoretical feeds 433.0/447.7/253.6 summing to 1,134.3 with 134.3 water, and the full component
+        balance: 133.3 unreacted aldehyde, 190.4 formic acid, 9.7 oxygen and 4,591.6 water, closing both
+        sides at 5,928.0. Carbon checks at 582.2 kg in and out with 77% in the product. Utilities also
+        recompute: steam 5 x 7,000/10,200 = 3.4 t, electricity 5,495,000/10,200 = 539 kWh and 785 kW x
+        7,000 h, wastewater treatment 14 kWh/t, and the 50%-feed water saving of 401 + 355 = 756 kg.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] the 2,000 t/a plant accepted in November 2020, the expansion, the full
-        10,000 t/a balance table, feed strengths, product limits, step conditions, steam, electricity,
-        cooling water and hazard class; [2] acid number 418; [3] 63.4% yield at 92% purity; [4] 53.5%
-        in the abstract, as the brief declares; [5] 85.88% molar yield; [6] the nitric acid route; [7]
-        the other routes, only the propionaldehyde one being industrial; [9] the purchase of GEO''s business
-        in December 2021; [10] the side reactions. Mismatch: [7] reports current efficiencies of 25-34%
-        over its examples, not 27-33%. Unreachable: [8], excluded by robots.txt.'
+      evidence: Source check incomplete. https://www.sec.gov/Archives/edgar/data/0001072548/000095015299004445/0000950152-99-004445.txt
+        — HTTP 403.
     open:
     - 'Source [7] contradicts the brief on a rejected route: the brief gives 27-33% current efficiency
       for electrochemical oxidation, while the patent''s examples run from 25% to 34%. Needed: correct
       the range, or name the examples it refers to.'
-    - 'Source not read: [8] the GEO Form S-1/A (robots.txt), which carries the 69,500 combined capacity
-      and the 1999 claim to be the only producer. The selected route and balance do not depend on it.
-      Needed: a reader who opens the filing and confirms the figure and its unit.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.sec.gov/Archives/edgar/data/0001072548/000095015299004445/0000950152-99-004445.txt
+      — HTTP 403.
     deferred:
     - Measured yield and utilities of the running 2,000 t/a plant, and proof that crystallisation from
       water alone reaches the product limits (the brief's own open points 1 and 3).

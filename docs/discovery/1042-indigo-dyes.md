@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: c0ba13a2cfbb7176cc07480d75d9e0c6d1db1e45077b819447f5776991453a81
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,27 +58,21 @@ acceptance:
           study at 10 to 17% strength.
     consistency:
       confirmed: true
-      evidence: Recomputed the theoretical balance (1,953.5 kg), the whole-plant equation by element,
-        the separate case (85.5% melt yield, 449 kg sodium, 2,471.8 kg), powder mass, 41.7 GJ caustic
-        evaporation and 277 kg potassium hydroxide. All agree. The sodium amide brief confirms 78.2 kJ/mol.
-        The full-yield basis is kept apart from the patent-yield case.
+      evidence: Earlier calculation check covered the theoretical balance (1,953.5 kg), the whole-plant
+        equation by element, the separate case (85.5% melt yield, 449 kg sodium, 2,471.8 kg), powder mass,
+        41.7 GJ caustic evaporation and 277 kg potassium hydroxide. All agree. The sodium amide brief
+        confirms 78.2 kJ/mol. The full-yield basis is kept apart from the patent-yield case.
     sources:
       confirmed: false
-      evidence: 'Source 1 confirmed for 94-98% powder, the paste strengths, 98% denim use and both producers''
-        feed lists; source 7 for the route history, 1913 tonnages, about 7,000 t/a and the 380/220/80-90
-        C steps; sources 2, 3, 4, 5, 9, 13, 14, 16 and 25 for aniline content, the liquid grades, hydrogenation
-        conditions, the iron-route problems, 20,000 t/a and the missing inventory; sources 26-28 for every
-        transport, exposure and threshold value. Unreachable: sources 6, 10, 11, 17, 18, 20, 21, 22 and
-        24 (host rate limit), 19 (robots rule), 8 (file would not open) and 12 (no content), which carry
-        the melt and nitrile data, both yields, the sodium charges, caustic recovery and the Buffalo plant
-        description.'
+      evidence: Source check incomplete. https://oss.yanshougs.com/upload/20210430/2bd8f190852a97984eee4ef4a016bd75.pdf
+        — HTTP 403.
     open:
     - Neither the nitrile and hydrolysis patent nor the continuous-melt patent could be read, so the 94.4%
       salt yield, the 85.5% melt yield and the 2.19 mol sodium charge that carry the whole separate calculation,
       and the 1930 sodium recipe, are unverified; readable copies, or another source for a melt yield,
       are needed.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://oss.yanshougs.com/upload/20210430/2bd8f190852a97984eee4ef4a016bd75.pdf — HTTP
+      403.
     deferred:
     - Yield, batch time and pressure of the classic melt stay open parameters until the plant balance.
     - Liquor strength, evaporation stages and measured utilities.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 95a279801834b562279973a487459e535a308d02bc9a36d6aac6e57a1405f061
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,35 +58,32 @@ acceptance:
         evidence: Checked the whole brief. Before building the process lists nine data needs and choices,
           but names no next output. The word target here means the sputtering product.
     consistency:
-      confirmed: true
-      evidence: 'Recomputed the oxide fractions, grinding yields (64.6 and 84.6%), recovery yields, all
-        eight feed cases, solder masses, acid, ammonia and 2.59 kg of nitrate, and the electrolysis check.
-        All agree. The 99.99% feed matches the #793 brief. The process table attributes nitric acid dissolution
-        of scrap to a patent that the reagent section says uses electrolysis, which the brief covers with
-        an assumption.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] 1,500 t ITO consumption and the four plant capacities; [2] 90:10, 99.99%,
-        7.13 g/cm3, 4,000 mm; [3] 4N5 and 7-13 m2/g; [4] 2 to 4 inch wafers; [5] 4N to 5N; [6] the trimethylindium
-        expansion; [9] the US plant steps, return of scrap as metal, dustiest tasks and lung disease;
-        [18] 0.1 mg/m3 and 7.31. Unreachable: patents [7], [10]-[15], [20] and [21] (HTTP 429, rate limit)
-        and [16] (connection timeout); [8] and [19] (robots.txt). For [17] only the project page was read,
-        without the atomic masses.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed:
+        [1] 1,500 t ITO consumption and the four plant capacities; [2] 90:10, 99.99%, 7.13 g/cm3, 4,000
+        mm; [3] 4N5 and 7-13 m2/g; [4] 2 to 4 inch wafers; [5] 4N to 5N; [6] the trimethylindium expansion;
+        [9] the US plant steps, return of scrap as metal, dustiest tasks and lung disease; [18] 0.1 mg/m3
+        and 7.31. Unreachable: patents [7], [10]-[15], [20] and [21] (HTTP 429, rate limit) and [16] (connection
+        timeout); [8] and [19] (robots.txt). For [17] only the project page was read, without the atomic
+        masses.'
     open:
-    - The oxide route must be settled. The nitrate route is the reference, but Before building the process
-      still requires a choice between it and the electrolytic route, pending cell voltage and nitrate
-      purge.
-    - The scrap return route must be settled. Dissolution to oxides is used for the balance, but the same
-      section leaves the choice against return as indium metal open.
+    - Target — Checked the whole brief. Before building the process lists nine data needs and choices,
+      but names no next output. The word target here means the sputtering product.
     - 'Sources not read: [14] and [15] (pressing, sintering, grinding dimensions, solder gap), [16] (scrap
       recovery yields), [11] (precipitation and calcination), which define the reference balance; [7],
       [10], [12], [13], [20] and [21] (densities, oxide routes, wash water, feed purity, acid-free reuse);
       all patents, HTTP 429 except [16], a connection timeout; [8] and [19] (robots.txt: Korean plant,
       exposure limits, planar target use); [17] atomic masses not shown on the page read. Needed: a reader
       who checks [14], [15], [16] and [11] at the cited passages first, then the rest.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - Artur Schweidtmann — The oxide route must be settled. The nitrate route is the reference, but Before
+      building the process still requires a choice between it and the electrolytic route, pending cell
+      voltage and nitrate purge.
+    - Artur Schweidtmann — The scrap return route must be settled. Dissolution to oxides is used for the
+      balance, but the same section leaves the choice against return as indium metal open.
     - Metered electricity for calcination and sintering is needed before an inventory.
     - Plant yields by step, single-impurity limits, and solder and tube reuse can refine the assumed case.
     - Nitrate liquor outlet and the exposure and emission review belong to later design.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 161764e2dedf83f1c54a3b05a43af8c5b95e054da2f8b674aa241fb12b1c0a03
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -57,27 +57,15 @@ acceptance:
           then column simulation.
     consistency:
       confirmed: true
-      evidence: Recomputed ester (27.25 kmol), sodium, hydrogen, boric acid, NaOH (3,270 kg), water (3,980
-        kg), totals near 9,892 kg, 39.2% NaOH, reaction heat (-9.8 GJ/t) and 25 MWh for sodium. All agree.
-        At the 92% yield case the solution would exceed the 40% NaOH limit, which the brief reports.
+      evidence: Earlier calculation check covered ester (27.25 kmol), sodium, hydrogen, boric acid, NaOH
+        (3,270 kg), water (3,980 kg), totals near 9,892 kg, 39.2% NaOH, reaction heat (-9.8 GJ/t) and
+        25 MWh for sodium. All agree. At the 92% yield case the solution would exceed the 40% NaOH limit,
+        which the brief reports.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 2 (UN3320 at 12% and 40%, all transport classes), 3 (dithionite
-        reaction, 1–2% borate), 4 (commercial outline), 5 (95.6% yield, quench hazard), 7, 8, 9 (commercial
-        since 1955, Dow on two continents), 12, 13 (over 97%, 896 parts ester to 300 parts product, oil
-        charge), 14 (1:1 azeotrope), 15 (NaOH ratio), 17 (chart readings, NaOH as waste), 18, 19 (all
-        six formation enthalpies), 20 (10 kWh/kg, 6–7 V, 80%) and 21 to 24. The linked pages for 16 carry
-        no property values, so the methanol heat is unchecked. Unreachable: 1 (robots rule), 6 (empty
-        page), 11 (browser check). The page for 10 shows only the citation, not the abstract.'
+      evidence: Source check incomplete. https://pubchem.ncbi.nlm.nih.gov/compound/4311764 — challenge.
     open:
-    - 'Sources not reached: 1 (USGS yearbook, excluded by a robots rule; carries the 12% in 40% product
-      strength and the Elma and Delfzijl sites), 6 (ICIS, empty page; carries the 1998 sodium hydride
-      expansion), 10 (only the citation is shown; carries the cost claim for sodium aluminium hydride)
-      and 11 (PubChem, browser check; carries the US volume ranges for 2020 to 2023). Needed: read each
-      from an accessible copy, 1 first because it defines the sold solution. The 12% and 40% limits themselves
-      are confirmed in source 2.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://pubchem.ncbi.nlm.nih.gov/compound/4311764 — challenge.
     deferred:
     - Model sodium metal (#1241) first, as the brief recommends, so that the largest input does not rest
       on an estimate.

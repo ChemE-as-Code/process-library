@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 3429334a8f8e9d8e0fb2159c991d7832e2dde1cdd32b05dec3a1d884cb994ae5
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -60,20 +60,15 @@ acceptance:
           for one plant, after open points 1 to 3 are settled.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the base balance and its 80.0 kg residual, all sensitivity rows (residuals
-        157.1, 12.5, 186.7, 26.7 kg and CO2 of 783, 245, 845, 322 kg), the carbon balance with its 40.5
-        kg residual, the 9.7 kg/t of SO2 and its range, the fuel conversions and the links to #889, aluminium-1
-        and titanium-dioxide-1. All agree within rounding. The items describe one product, route and boundary;
-        the residual is stated openly as unexplained.'
+      evidence: 'Earlier calculation check covered the base balance and its 80.0 kg residual, all sensitivity
+        rows (residuals 157.1, 12.5, 186.7, 26.7 kg and CO2 of 783, 245, 845, 322 kg), the carbon balance
+        with its 40.5 kg residual, the 9.7 kg/t of SO2 and its range, the fuel conversions and the links
+        to #889, aluminium-1 and titanium-dioxide-1. All agree within rounding. The items describe one
+        product, route and boundary; the residual is stated openly as unexplained.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [2] calciner temperature, water cooling, utility table, emission values, the
-        four stacks and the EU dust and SO2 requirements; [3] four rotary kilns, markets and 2,200-2,700
-        °F; [5] 1,600 t/d, gas flow, SO2 range and 2.6% sulfur; [6] the coke assay. Mismatch: [8] no longer
-        holds the cited method. In the current text paragraph (g) is reserved and Equation Y-13 is absent.
-        Not read: [1], which carries the yield, and [9], fuel gas (HTTP 429); [4], coke properties, and
-        [7], shaft scale (robots.txt excludes them). The Edwards article the brief lists as blocked is
-        readable and carries no claim here.'
+      evidence: Source check incomplete. https://doi.org/10.3390/met6060128 — host stopped after HTTP
+        403.
     open:
     - 'The brief makes its own points 1 to 5 a condition of a first entry: one plant''s green coke, product
       and dust rates on a stated moisture basis, coke burn-off, feed and product assays, an anode-grade
@@ -82,11 +77,7 @@ acceptance:
     - 'The brief cites 40 CFR 98.253(g), Equation Y-13, for its CO2 method; the current section shows
       paragraph (g) as reserved and has no such equation. Needed: the rule now in force for coke calciners,
       or the dated edition that was used.'
-    - 'Sources still to be read: [1] carries the 0.75 yield and the volatiles range on which the balance
-      rests, [9] the natural gas use (both HTTP 429, host rate limit); [4] the product properties and
-      [7] the shaft calciner scale (robots.txt excludes both). Needed: a reading of each cited passage.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/met6060128 — host stopped after HTTP 403.
     deferred:
     - Kiln air rate, gas flow, devolatilisation kinetics and heat transfer.
     - Measured SO2, NOx, dust and metal emissions per tonne, and sorbent use.

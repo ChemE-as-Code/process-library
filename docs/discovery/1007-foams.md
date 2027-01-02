@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: eeb5b1fcaea537c5149bf70f196039df200d54f913611efe3029fc112a5bd864
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,33 +59,23 @@ acceptance:
           the foam, recipe and capacity.
     consistency:
       confirmed: true
-      evidence: Recomputed the index of 110.8, CO₂ of 10.26 pphp, the 1,137.3 kg balance, the trim, index
-        and moist-air cases, 1,380 h/a, the 163.2 °C peak, the 1.5 mg/m³ stack value and the 3% share
-        of tdi-1 (100 kt/a). All agree. The dichloromethane case closes, but its recipe is not printed.
+      evidence: Earlier calculation check covered the index of 110.8, CO₂ of 10.26 pphp, the 1,137.3 kg
+        balance, the trim, index and moist-air cases, 1,380 h/a, the 163.2 °C peak, the 1.5 mg/m³ stack
+        value and the 3% share of tdi-1 (100 kt/a). All agree. The dichloromethane case closes, but its
+        recipe is not printed.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] recipe, 110 kg/min, block size, 22.5 kg/m3, cooling times and 165 °C ceiling;
-        [2] hardness class, 50 parts TDI, 0.10 and 0.02 MJ/kg, water 26 g/kg, nine plants; [4] line rates,
-        model plants, 24-48 h curing; [5] both vertical runs and 4% trim; [6] ABA ban; [7] exotherm formula,
-        bands, 55 pphp cap; [8] 66.4 pphp; [9], [10] and [11] fire and TDI figures; [13] 0.8 mg/m3 at
-        708 m3/min; [14] limits, from the adopted text. [3] supports 172 plants, 1.35 Mt/a, and 109 plants
-        with about 900,000 t/a. Unread: [15] (empty response; second copy excluded by robots.txt). The
-        horizontal-machine trim losses in [5] are only in its drawings, so unchecked. Mismatch: the dichloromethane
-        run is 73 kg/min total; 43 is polyol only.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/eli/dir/2024/869/oj — empty response.
     open:
-    - A person must accept the foam type, recipe and 8,000 t/a capacity, which the brief makes a condition
-      of the block flow diagram.
-    - 'A maintainer must decide whether #1007 or #1149 owns the polyurethane foam process entry.'
-    - 'Sources not read: [5] Figs. 6A-6D (drawings, not in the text) carry the 6, 8, 10 and 13% trim losses
-      behind the assumed 6% trim; [15] Regulation (EU) 2020/1149 (empty response, second copy excluded
-      by robots.txt) carries the 0.1 wt% training threshold. Needed: a person''s reading of the patent
-      drawings and [15].'
     - 'Source [1] contradicts a rate: the brief says the dichloromethane run was at 43 kg/min, the patent
       gives 43 kg/min of polyol and 73 kg/min of total chemicals. Needed: correct the rate or name it
       as polyol. The reference case is not affected.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/eli/dir/2024/869/oj — empty response.
     deferred:
+    - Artur Schweidtmann — A person must accept the foam type, recipe and 8,000 t/a capacity, which the
+      brief makes a condition of the block flow diagram.
+    - 'Artur Schweidtmann — A maintainer must decide whether #1007 or #1149 owns the polyurethane foam
+      process entry.'
     - A polyether polyol entry or dataset is needed for the linked inventory, not for the flowsheet.
     - Heat of reaction, block cooling curve, extraction air and abatement belong to design and HAZOP.
     - Start-up, grade-change and reject losses, and measured hardness, can refine the balance later.

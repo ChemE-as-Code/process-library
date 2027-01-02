@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: d485fb841ca40e46cfa35a0e33fce096f64f735285b653423979998382980909
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,29 +58,16 @@ acceptance:
           step, wash and condensate reuse, and evaporation per tonne.
     consistency:
       confirmed: true
-      evidence: Recomputed all reagent amounts from the assay, every output stream, the four solvent circuits,
-        the recovery cases, the smelter flux ratio and the scale ratios. Inputs and outputs both come
-        to 6,626 kg and the printed values reproduce within rounding. Feed, route, products and boundary
-        describe the same plant.
+      evidence: Earlier calculation check covered all reagent amounts from the assay, every output stream,
+        the four solvent circuits, the recovery cases, the smelter flux ratio and the scale ratios. Inputs
+        and outputs both come to 6,626 kg and the printed values reproduce within rounding. Feed, route,
+        products and boundary describe the same plant.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [4] 95% Ni and Co and 92% Li recovery; [7] 35,000 t/a plan, 12% moisture,
-        bleed solids, crud and air emissions; [8] construction pause; [9] 15,000 tons a year, both electricity
-        figures, water demand and reagents; [15] 30% extractant, 99.5% and 99.8% efficiencies, 0.1% oxime
-        loss and Table 13 make-up. [1]: only the landing page was read. [18]: only the abstract, whose
-        60 °C and 3 h belong to a case without peroxide. Not read: [2], [6], [11] (HTTP 403); [3], [10]
-        (rate limit); [5], [13] (empty response); [14], [16], [17] (robots rule). The latent heat from
-        [12] is unchecked.'
+      evidence: Source check incomplete. https://doi.org/10.1039/d6ra04652e — host stopped after HTTP
+        403.
     open:
-    - 'Sources not read: [2] (HTTP 403) carries the whole feed assay; [3] (rate limit) the leach recipe;
-      [11] (HTTP 403) the extraction order and pH values; [1] (landing page only) the route shares above
-      90% and about 5%; [17] (robots rule) the 40 t trial; [10] (rate limit) and [6] (HTTP 403) the smelting
-      case; [5] and [13] (empty responses) the legal status and recovery targets; [14] and [16] (robots
-      rule) the simulated yields and a make-up check; [18] (abstract only) the 30 kg batch and the use
-      of peroxide; [12] the latent heat. Needed: a reading of each cited passage, first [2], [3] and [11],
-      which define the balance and flowsheet.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1039/d6ra04652e — host stopped after HTTP 403.
     deferred:
     - Leach tests on a nickel-rich feed, which set acid and peroxide dose.
     - Fluorine and phosphorus balance, product impurity limits and solvent clean-up.

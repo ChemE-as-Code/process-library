@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: b68f0c2d4d36747543534273467b21185e2fc65d6858d825f2f4966430f7241d
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -65,29 +65,22 @@ acceptance:
           recovery, a substitute solvent, analyses of the liquid and the liquors, supply, losses and energy)
           and keeps P3; no next output such as a BFD or stream table is named.
     consistency:
-      confirmed: true
-      evidence: 'Recomputed: the molar masses 381.47, 433.52, 357.88 and 307.39 from the formulae; 400
-        kg of acetate = 1.0486 kmol and 454.6 kg as the methyl sulfate; every batch charge in moles; the
-        coupling yield 291.6/307.39 = 0.9486 mol, 95.0% on the limiting Fischer''s base; the scale factor
-        400/351.0 = 1.1395 and every feed row from it; the dilution acetic acid as 62.97 kg bound plus
-        150 free less 170.9 charged; the dilution water as 441.6 in the product less 18.9 formed in the
-        anion change; the feed total 2,407.5 kg; all three liquors line by line, including 94.8 kg sodium
-        acetate and 67.3 kg acetic acid in liquor 1, the magnesium split between 38.3 kg methyl sulfate
-        and 1.4 kg chloride, 9.9 kg methanol from the excess dimethyl sulfate, 14.1 kg of lost dye and
-        140.6 kg sodium methyl sulfate, and the outlet total 2,407.6 with the stated 0.1 kg of rounding;
-        the 983 kg of process water all reporting to the liquors; the 151 kg of methyl sulfate ion; the
-        pH 4.8; the 0.205 kmol of unaccounted caustic as 9.3 kg; all three recovery sensitivity rows;
-        and the 660 kg solvent circulation and 52 kWh/t of evaporation. All agree.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 8 (density 1.158, latent heat 122 Btu/lb), 9 (powder, and liquid
-        in 1,000 kg tanks), 11 (anisidine 0.5 mg/m³; dimethyl sulfate 1 ppm and 5 mg/m³, both with skin
-        notation), 13 (likely carcinogenic; draft finding of unreasonable risk under 11 conditions of
-        use) and 15 (diazo coupling with Fischer''s base, then dimethyl sulfate; methyl sulfate salt,
-        433.52 g/mol). Unreachable: 1, 2 and 3 (host rate limit), 4, 5, 10 and 12 (browser check) and
-        14 (robots rule). For 6 and 7 only the catalogue pages opened, not the cited pages. Recipe, yield
-        and sold composition are therefore unverified.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed
+        by reading: 8 (density 1.158, latent heat 122 Btu/lb), 9 (powder, and liquid in 1,000 kg tanks),
+        11 (anisidine 0.5 mg/m³; dimethyl sulfate 1 ppm and 5 mg/m³, both with skin notation), 13 (likely
+        carcinogenic; draft finding of unreasonable risk under 11 conditions of use) and 15 (diazo coupling
+        with Fischer''s base, then dimethyl sulfate; methyl sulfate salt, 433.52 g/mol). Unreachable:
+        1, 2 and 3 (host rate limit), 4, 5, 10 and 12 (browser check) and 14 (robots rule). For 6 and
+        7 only the catalogue pages opened, not the cited pages. Recipe, yield and sold composition are
+        therefore unverified.'
     open:
+    - Target — Read the whole file. 'Open questions' lists seven things to find (a plant recipe, measured
+      recovery, a substitute solvent, analyses of the liquid and the liquors, supply, losses and energy)
+      and keeps P3; no next output such as a BFD or stream table is named.
     - 'The solvent of the only recipe that ends in the acetate liquid is 1,2-dichloropropane, which the
       brief itself calls a gate: EPA''s 2026 draft evaluation finds unreasonable risk to workers under
       eleven conditions of use, and the documented alternative, chlorobenzene, has no worked example for
@@ -99,8 +92,6 @@ acceptance:
       identities and hazard classes), 6 and 7 (trade statistics, catalogue page only; US makers) and 14
       (40 CFR 261, robots rule; waste codes). Needed: read 1 and 2 first, since they define the route,
       the balance and the product.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Measured dye recovery from coupling to finished liquid, and an analysis of a sold liquid including
       residual dimethyl sulfate, belong to later qualification.

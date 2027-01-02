@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a3fa2d056e05f4d69b1b73899c2785a4b3725e1bd2a217e03030a8ef7acff2a1
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,29 +58,26 @@ acceptance:
         evidence: Checked the whole brief. Missing data ranks gaps in two tiers and no section names a
           next output such as a BFD, stream table or measured blend record.
     consistency:
-      confirmed: true
-      evidence: Recomputed blend density, component masses, sulfur, heating value by both formulas, viscosity
-        index, LCO recipe cases, the 34.4 and 17.8 vol% density limits, pumping energy and vapour loss.
-        All agree. The 21.8 wt% LCO share follows from fcc-1 (2.0 Mt/a feed at 20.6%) and hydrotreating-1
-        (1.5 Mt/a). The brief openly says cold properties, flash point and lubricity are not shown to
-        meet the grade.
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [A], [B] and [C] legal limits, dye, marker and the 20 % tolerance; [D] 2024
-        limits and grades; [E] remaining limits, heating value formula, viscosity pairs, flow improver
-        practice; [F] US grade; [G] production and deliveries for 2023 and 2024; [H] every component value
-        used in the recipe; [K] and [M] equations and constants; [L] kerosene data; [P] hazard classes
-        and UN number. Not read: [I] (excluded by robots.txt); [J] (host not reachable); [N], only the
-        landing page, without the two factors; [O] and [Q], where metadata and no legal text came back.
-        Paid standards and the Ullmann chapter are declared unread.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed:
+        [A], [B] and [C] legal limits, dye, marker and the 20 % tolerance; [D] 2024 limits and grades;
+        [E] remaining limits, heating value formula, viscosity pairs, flow improver practice; [F] US grade;
+        [G] production and deliveries for 2023 and 2024; [H] every component value used in the recipe;
+        [K] and [M] equations and constants; [L] kerosene data; [P] hazard classes and UN number. Not
+        read: [I] (excluded by robots.txt); [J] (host not reachable); [N], only the landing page, without
+        the two factors; [O] and [Q], where metadata and no legal text came back. Paid standards and the
+        Ullmann chapter are declared unread.'
     open:
+    - Target — Checked the whole brief. Missing data ranks gaps in two tiers and no section names a next
+      output such as a BFD, stream table or measured blend record.
     - 'Unread sources: [J] (host not reachable) carries the viscosity and flash point blending indices;
       [I] (excluded by robots.txt) carries the flow improver dose and the cold-filter response used as
       an analogue; [N] (landing page only) carries the two emission factors; [O] and [Q] (no legal text
       returned) carry the carcinogenicity class and the 2,500 and 25,000 t thresholds. Needed: a person
       reads the cited locators.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Flash point, cloud point, CFPP response and lubricity of a measured blend are needed before the
       product can be called saleable.

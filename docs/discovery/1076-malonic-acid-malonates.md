@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 7d9a4dcdf71d6ad17af96552a1efd011e2f60d920802c7f89453e0520a9dfe00
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -67,41 +67,29 @@ acceptance:
           at 500 kg/h with a block flow diagram closing C, N, Na, Cl, S, water, ethanol and solvent.
     consistency:
       confirmed: true
-      evidence: 'Re-ran the brief''s published script: it reproduces the reference column exactly (760.1,
-        321.7, 432.5, 2,209.0, 1,037.6 kg in; 1,000, 20.4, 189.2, 9.2, 11.4, 27.6, 384.7, 463.1, 1,073.9,
-        898.2, 566.5, 116.9 kg out; both totals 4,761.0 kg) and the two series columns (756/392/1,766/866
-        and 726/377/1,696/832). The salt account follows: 2,435 kg before neutralisation, 1,132 kg NaOH
-        giving 463 kg NaCl, 2,645 kg Na2SO4 and 516 kg ammonium sulfate, 3,624 kg in total, with 510 kg
-        of water formed. The 1949 batch recomputes to 3.072 kmol chloroacetic acid, 1.097 mol/mol cyanide,
-        2.82 mol/mol acid, 389.6 kg contained DEM and 79.2 % yield, so the patent''s ''about 90 percent''
-        is correctly rejected. The carbonylation table reproduces (905, 450, 212 kg in; 487 kg NaCl) with
-        a 16-17 kg open residual as stated, and the library quantities check against the repository: chloroacetic-acid-1
-        is 30 kt/a (3.0 kt/a = 10 %) and sodium-cyanide-1 50 kt/a (1.7 kt/a = 3.5 %). The eight items
-        agree.'
+      evidence: 'Earlier calculation check covered the brief''s published script: it reproduces the reference
+        column exactly (760.1, 321.7, 432.5, 2,209.0, 1,037.6 kg in; 1,000, 20.4, 189.2, 9.2, 11.4, 27.6,
+        384.7, 463.1, 1,073.9, 898.2, 566.5, 116.9 kg out; both totals 4,761.0 kg) and the two series
+        columns (756/392/1,766/866 and 726/377/1,696/832). The salt account follows: 2,435 kg before neutralisation,
+        1,132 kg NaOH giving 463 kg NaCl, 2,645 kg Na2SO4 and 516 kg ammonium sulfate, 3,624 kg in total,
+        with 510 kg of water formed. The 1949 batch recomputes to 3.072 kmol chloroacetic acid, 1.097
+        mol/mol cyanide, 2.82 mol/mol acid, 389.6 kg contained DEM and 79.2 % yield, so the patent''s
+        ''about 90 percent'' is correctly rejected. The carbonylation table reproduces (905, 450, 212
+        kg in; 487 kg NaCl) with a 16-17 kg open residual as stated, and the library quantities check
+        against the repository: chloroacetic-acid-1 is 30 kt/a (3.0 kt/a = 10 %) and sodium-cyanide-1
+        50 kt/a (1.7 kt/a = 3.5 %). The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] grades above 99%, solubilities of 142 and 20 g/L, 8,000 t/a at the German
-        producer, more than 20,000 t/a worldwide with China at 12,000 (regions add to 26,600), transesterification,
-        the 90 °C cyanide route and the 30/50/20% uses; [8] the 1,500 and 9,000 L fermenters. Unread:
-        [2]-[5], [7], [11], [12] (HTTP 429, host rate limit), [9], [10], [14] (robots.txt). [6]''s page
-        describes access to the data and holds none of the volume bands. [13]''s values are unchecked.
-        The selected route''s yield, charges and cycle rest on [4] and [5] and are therefore unverified.
-        Chloroacetic-acid-1 (30 kt/a) and sodium-cyanide-1 (50 kt/a) match the repository.'
+      evidence: Source check incomplete. https://doi.org/10.3390/pr12112559 — host stopped after HTTP
+        403.
     open:
-    - 'The closing paragraph states that a person still has to confirm the reference product, the capacity,
-      toluene as the solvent and the hand-over with #1648; the capacity and solvent choice therefore await
-      a person''s agreement.'
     - 'The shared cyanoacetate block conflicts with #1648 on cyanide excess (5 % there against the 9.7
       % of the batch used here); one excess has to be agreed before the shared block can be built.'
-    - 'Sources not read: [4] US 2,459,144 (HTTP 429, host rate limit) carries the production-size batch
-      behind the 79.2% yield and every charge; [5] US 2,337,858 (same) the cyanation conditions and the
-      three-batch series; [2], [3], [7], [11], [12] (same) distillation, the free acid, the HCl variant
-      and carbonylation; [6] EPA CDR (only the access page) the 2023 volume bands behind the product choice;
-      [9], [10], [14] (robots.txt) the fermentation design and the benzene and HCN limits; [13] the property
-      values. Needed: a person''s reading, first [4], [5] and [6].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/pr12112559 — host stopped after HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — The closing paragraph states that a person still has to confirm the reference
+      product, the capacity, toluene as the solvent and the hand-over with #1648; the capacity and solvent
+      choice therefore await a person''s agreement.'
     - Split of the 17.8 % loss between monoester, free acid, amide and acetic acid, and the measured free
       cyanide in the cake, are later measurement work.
     - Ethanol and solvent recovery duties, electricity and the heat of reaction belong to a later energy

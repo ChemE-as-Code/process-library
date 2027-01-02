@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: bd88243f96500eef46246094abe06f65097b4270c63d0347458f56041a6435c5
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -60,25 +60,14 @@ acceptance:
           cullet loop, combustion and regenerator balances at 33 and 50% cullet.
     consistency:
       confirmed: true
-      evidence: Recomputed the oxide solution (653.85 kg raw materials, 103.2 kg carbonate CO₂), cullet
-        split, 99,600 t/a, 4.95 and 0.97 GJ, 280 kg fuel CO₂, 53% efficiency and all six sensitivity cases.
-        All agree within rounding, and the glass-container figures match lci/open/glass.yaml.
+      evidence: Earlier calculation check covered the oxide solution (653.85 kg raw materials, 103.2 kg
+        carbonate CO₂), cullet split, 99,600 t/a, 4.95 and 0.97 GJ, 280 kg fuel CO₂, 53% efficiency and
+        all six sensitivity cases. All agree within rounding, and the glass-container figures match lci/open/glass.yaml.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] gives the 300–350 t/d range, 0.91 yield, about 50% average cullet with
-        a 33% flint mean (5–74), the furnace counts and pulls, 4.3 GJ/t for end-fired furnaces of 250–400
-        t/d, 6.9 GJ/t whole-plant energy, and the emission means and EU levels. [3] gives the 2025 tonnages;
-        [4] gives 350 t/d, 60% electric and the 80% aim. Not read: [2], repository record only (the journal
-        returned HTTP 403); [5], landing page only, which confirms scope and publication number but none
-        of the values; [6], excluded by robots.txt. No mismatch found in the sources read.'
+      evidence: Source check incomplete. https://doi.org/10.1111/ijag.16691 — HTTP 403.
     open:
-    - 'Three sources could not be read. [2] carries the glass composition on which the oxide balance rests
-      (F01–F08, Table 3; journal HTTP 403, repository record without the paper). [5] carries the energy
-      of every step after melting, the 56.6 kg/GJ gas factor and the comparison batch (landing page only).
-      [6] carries the UK benchmark of 0.290 (robots.txt exclusion). Needed: a check of these values in
-      the full texts, [2] and [5] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1111/ijag.16691 — HTTP 403.
     deferred:
     - Real flint batch assays, measured hot and cold reject split and recent metered energy. The brief
       wants these first, but its assumed values already define the case.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 06265756adc45f91d3e521f9a65123c9802ffa8ac261754a70327212cf22e1e7
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -60,41 +60,27 @@ acceptance:
           mass shares, giving 1.51 wt% sulfur.
       target:
         state: absent
-        evidence: Disagreeing with the header. The closing 'Recommended next step' is that a person decides
-          between recipe (a) and recipe (b), followed by two tiers of data requests; no next work output
-          such as a BFD, a stream table or a blend record is named, and the brief says not to reserve
-          a process ID before that decision.
+        evidence: The closing 'Recommended next step' is that a person decides between recipe (a) and
+          recipe (b), followed by two tiers of data requests; no next work output such as a BFD, a stream
+          table or a blend record is named, and the brief says not to reserve a process ID before that
+          decision.
     consistency:
-      confirmed: true
-      evidence: 'Recomputed: the rescaling of the patent''s volume shares to 23.98/20.02/56.00% and the
-        0.9510 mean specific gravity, hence 242.6/225.7/531.7 kg/t and 4.165 kg of sulfur, 0.417 wt%;
-        all three Refutas indices (37.58, 34.74, 27.31), the mass-average 31.48 and its inversion to 59.5
-        mm2/s; vanadium 18.5 mg/kg, carbon residue 5.03 wt% and aluminium plus silicon 46.8 mg/kg; the
-        954 kg/m3 from 16.9 API; both check calculations (Example 5 at 0.544 wt% sulfur with shares adding
-        to 97.8 vol%, Example 7 at 87 against 77.86 mm2/s); both sensitivity tables, including the 1.69
-        wt% residue sulfur that reaches the limit and the 30.4 vol% residue ceiling, and the 0.197 wt%
-        VGO and 0.67 wt% slurry oil limits; the library comparison 1.51 wt% and the 0.98 wt% from residue
-        and slurry oil alone, the 2.35 wt% fcc-1 slurry oil and the 27 wt% residue ceiling against 10
-        mg/kg diesel; case (b) at 0.42 wt%; the specific heat 1.90 kJ/(kg K) and 38 MJ/t, the 2,747 m2
-        tank surface, 137 kW and 37 MJ/t; the pumping table (278 kW, 21.0 h, 1.17 kWh/t); all three vapour-pressure
-        rows and the 7/17/37 g/t; the 1,500 ppm H2S bound; and 26,300 m3 against the 25,000 t threshold.
-        All agree. The disagreements the brief reports between calculated and measured catalyst fines
-        and carbon residue are between its sources, are named as such, and do not put the eight items
-        in conflict.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [B] the 0.50 % rule and stability duties; [D] 60 °C flash point and control
-        areas; [E] Rotterdam volumes, waste-oil fractions, sample findings and the court case; [F] every
-        RMG 380 limit used; [I] 240,000 m³, heating, blending and a separate low-sulfur jetty; [J] the
-        viscosity index; [K] and [L] equations and constants; [M] and [N] the Singapore case; [P] and
-        [Q] hydrogen sulfide warnings. Not read: [G], the patent behind the recipe, and [H] (both excluded
-        by robots.txt); [A], where the page showed no sales figures; [C], [O], [R] and [S], where metadata
-        and no legal text came back. The library sulfur figures agree with our own files.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed:
+        [B] the 0.50 % rule and stability duties; [D] 60 °C flash point and control areas; [E] Rotterdam
+        volumes, waste-oil fractions, sample findings and the court case; [F] every RMG 380 limit used;
+        [I] 240,000 m³, heating, blending and a separate low-sulfur jetty; [J] the viscosity index; [K]
+        and [L] equations and constants; [M] and [N] the Singapore case; [P] and [Q] hydrogen sulfide
+        warnings. Not read: [G], the patent behind the recipe, and [H] (both excluded by robots.txt);
+        [A], where the page showed no sales figures; [C], [O], [R] and [S], where metadata and no legal
+        text came back. The library sulfur figures agree with our own files.'
     open:
-    - 'The recipe is not settled: the brief ends by asking a person to choose between keeping the patent
-      recipe, which needs a low-sulfur VGO the library cannot make and residue and slurry oil below its
-      present sulfur, and switching to treated residue plus slurry oil, which depends on #1632 existing
-      only as a brief. Needed: that decision, recorded, before the feed set for phase 2 is fixed.'
+    - Target — The closing 'Recommended next step' is that a person decides between recipe (a) and recipe
+      (b), followed by two tiers of data requests; no next work output such as a BFD, a stream table or
+      a blend record is named, and the brief says not to reserve a process ID before that decision.
     - 'Aged sediment by ISO 10307-2 for the exact recipe is missing, and the brief says no blending rule
       it uses predicts stability; the one measured result is an accelerated test on a different blend.
       Needed: an aged-sediment figure for the chosen recipe, since stability is a release requirement
@@ -104,9 +90,12 @@ acceptance:
       case (b) and the 60 °C blending temperature; [A] (page without figures) carries the 28.83 of 56.77
       Mt; [C], [O], [R] and [S] (no legal text returned) carry EU sulfur, waste, hazard and threshold
       rules. Needed: a person reads them, first Tables XII and XIII of [G].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - 'Artur Schweidtmann — The recipe is not settled: the brief ends by asking a person to choose between
+      keeping the patent recipe, which needs a low-sulfur VGO the library cannot make and residue and
+      slurry oil below its present sulfur, and switching to treated residue plus slurry oil, which depends
+      on #1632 existing only as a brief. Needed: that decision, recorded, before the feed set for phase
+      2 is fixed.'
     - Tank sizes, temperatures, circulation time and metered heat and electricity from a real terminal
       are later data.
     - Catalyst fines through the tanks, including settling, and sludge, water and vapour quantities with

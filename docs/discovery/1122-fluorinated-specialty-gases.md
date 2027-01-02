@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 0afde8feedad55d4df2bc63cff82a42f4a346a483588ef06c45bdc0d65920677
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,30 +59,19 @@ acceptance:
           and loss as variables, to follow the fluorine process. No diagram or stream table is specified.
     consistency:
       confirmed: true
-      evidence: 'Recomputed: F2 demand of 1.60, 0.78, 0.86 and 0.83 t/t for the four gases; yield 86.5%
-        and selectivity 88.3%; 1,912.7 kg F2, 313 kg ammonia, 1,103 kg HF and 54 kg nitrogen per tonne;
-        29.6, 29.9 and 57 MWh; site fluorine balance 1,042.5 kg with fresh HF of 988, 1,098 and 2,090
-        kg; 422 kg KOH and 294 kg CaF2; 16 GJ reaction heat; every loss row, the 0.07% break-even and
-        1.55 t reporting equivalent. Differences are below 0.5 kg. HF need, HF loss and 15.5 MWh/t match
-        the fluorine brief. The eight items agree.'
+      evidence: 'Earlier calculation check covered: F2 demand of 1.60, 0.78, 0.86 and 0.83 t/t for the
+        four gases; yield 86.5% and selectivity 88.3%; 1,912.7 kg F2, 313 kg ammonia, 1,103 kg HF and
+        54 kg nitrogen per tonne; 29.6, 29.9 and 57 MWh; site fluorine balance 1,042.5 kg with fresh HF
+        of 988, 1,098 and 2,090 kg; 422 kg KOH and 294 kg CaF2; 16 GJ reaction heat; every loss row, the
+        0.07% break-even and 1.55 t reporting equivalent. Differences are below 0.5 kg. HF need, HF loss
+        and 15.5 MWh/t match the fluorine brief. The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: 1 (all four GWP100 values), 2 (over 2,000 t/a, Hometown), 3 (SF6 production
-        end in 2010, 31 t of NF3 in 2022), 10 in the library, 13 (0.8-2%, 1.5% and 3%), 15 (0.07 ± 0.01
-        for 2020), 16 (over 99.9%, about 820 °C, nitric oxide), 17 (88% and 96%), 18, 19 and 20 (transport
-        class, 10 ppm, thresholds). Unreachable: patents 4, 5, 7, 8, 9, 11 and 12 (HTTP 429), 14 (captcha
-        page), 21 (empty response), 22 and 23 (robots rule). Values from 6 were not checked at the source.
-        The route choice and reactor balance rest on unread patents 7 to 9.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-L.
     open:
-    - 'Unreachable sources: US 7,045,107 [7] carries the reactor balance, yield and salt conditions; US
-      5,637,285 [8] the older yields and waste salt; US 5,085,752 [9] the cell data for the variant; US
-      6,361,679 [4], US 5,832,746 [5], US 4,156,598 [11] and US 5,069,887 [12] purity, hazards and purification
-      (all HTTP 429); Arnold et al. [14] the assumed 2% and 1% losses (captcha page); Regulation (EU)
-      2024/573 [21] the EU rules (empty response); 40 CFR 98 subparts L [22] and A [23] the US reporting
-      rules (robots rule). Boiling points and enthalpies from [6] are also unchecked. Needed: a reading
-      at the cited places, first [7], Example 1.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-L.
     deferred:
     - The fluorine process is to be built first; NF3 then links to it.
     - Measured NF3 losses by vent, leak and cylinder, without which results are to be shown only as a

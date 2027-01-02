@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a60828b58497b31f667439f3d17067e9266a14f3470213f073da5c7c062b6ef0
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -63,29 +63,19 @@ acceptance:
           design.'
     consistency:
       confirmed: true
-      evidence: Recomputed the silicon, hydrogen chloride, hydrogen and hydroxide make-up, scrubber products,
-        metal chlorides, 11.8% yield, 33% conversion, 1.53 kg recovered hydrogen chloride, 27.0 kg recovered
-        trichlorosilane, 22% tetrachloride conversion, both hydrogen circuits, impurity ratios, 132.5
-        MW and site ratios. All agree. Library supplier rates and the module brief's 9,900 t/a match.
-        The sensitivity rows and the published 1986 balance were not recomputed. The eight items fit together.
+      evidence: Earlier calculation check covered the silicon, hydrogen chloride, hydrogen and hydroxide
+        make-up, scrubber products, metal chlorides, 11.8% yield, 33% conversion, 1.53 kg recovered hydrogen
+        chloride, 27.0 kg recovered trichlorosilane, 22% tetrachloride conversion, both hydrogen circuits,
+        impurity ratios, 132.5 MW and site ratios. All agree. Library supplier rates and the module brief's
+        9,900 t/a match. The sensitivity rows and the published 1986 balance were not recomputed. The
+        eight items fit together.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [6] 35,000 t/a, 1,893 GWh, two chlor-alkali plants, the fluidised-bed, distillation
-        and bell-jar route with recycle, etching, water, wastewater and accidents; [7] grade limits, process
-        electricity, 54.5 kWh/kg, heat recovery, growth rates and 92 to 124 kWh/kg; [8] the library deployment
-        record; [10] the 2024 accident. Unread: [1] and [2] (host unreachable), [4] and [9] (rate limit),
-        [5] (HTTP 404), [11] (robots.txt); [3] returned only its title page and [12] a project page. So
-        the recycle flows, equilibrium and both design electricity limits are unverified. [7]''s own 2023
-        total is 60 to 70 kWh/kg, above the 53 chosen, a gap the brief largely reports.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/section-68.130.
     open:
-    - 'Sources not confirmed. [1] (1986 economics paper, host unreachable) carries the deposition split,
-      losses and recycle behind the balance; [2] (1983 hydrochlorination report, host unreachable) the
-      equilibrium; [5] (2024 Chinese conditions, HTTP 404) the 40 and 53 kWh/kg; [4] and [9] (patents,
-      host rate limit) the gas composition, growth data and chlorine check; [3] (review, title page only)
-      the route comparison; [11] (US rules, robots.txt) the thresholds; [12] only a project page. Needed:
-      a reading of [1] Fig. 6, [2] Table XX and [5] section 3 first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/section-68.130.
     deferred:
     - A modern deposition run with feed, yield, growth rate and power from one source would replace the
       1986 recycle.

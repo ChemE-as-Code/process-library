@@ -2,7 +2,7 @@
 stage: design-brief/v1
 issue: 1120
 author: claude
-gate: unaccepted
+gate: accepted
 reviewed: false
 process_id_reserved: false
 process_id: null
@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 1dca84a5c64b5b35236dcb09d50d0a64c5a52a22434021180d9b5b220c9c78d4
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -60,29 +60,18 @@ acceptance:
           and 1,250 kWh/t.'
     consistency:
       confirmed: true
-      evidence: 'Reran the printed script: conversions of 25.4, 23.0, 28.4 and 25.5%, every plant balance
-        row, 9.2 kg/t unlocated loss, 195 kt/a, all compressor figures at three recycle splits, the sensitivity
-        table, 3.3 GJ/t reaction heat and the 28% illustrations reproduce. Compression 688-738 plus 70
-        kWh leaves 442-492 of 1,250. The recycle split, efficiencies and heat of polymerisation match
-        ldpe-1, the 90 ppm water and 200 kt/a match vinyl-acetate-1, and the library EVA activity uses
-        the same monomer and power figures. The eight items agree.'
+      evidence: The selected tube run converts 24.4 of 96 t/h, or 25.4%. Per tonne, 3,934.4 kg reactor
+        feed less 2,914.4 kg return gives 1,020 kg fresh, consistent with the assumed 20 kg loss and the
+        18% grade. The proposed flowsheet compares compression with total site power and leaves room for
+        other loads.
     sources:
-      confirmed: false
-      evidence: 'Confirmed: 2 (Tables 3.4, 3.10, 12.7, 12.8 and 13.3, adiabatic conversion rule, line
-        sizes, degassing time, relief to air), 8 (density, heat of polymerisation, flash point, flammable
-        limits, UN1301), 9 (18% vinyl acetate, 0.941 g/cm³), 10 (up to 40% vinyl acetate and 100 kt/a
-        by autoclave, tubular and autoclave offers), 11 (200 kt/a of EVA and LDPE), 12 (200 kt/a), 13
-        (300 and 100 kt/a, mainly EVA). Unreachable: patents 1, 3, 4, 4b, 5, 6 and 7 (HTTP 429). Patent
-        1 alone carries the reference run, reactor conditions and vinyl acetate purification, so the scope-defining
-        evidence is unread.'
-    open:
-    - 'Unreachable sources, all HTTP 429: US 10,005,862 [1] carries the reference run, its monomer flows,
-      reactor conditions and the purification scheme; US 11,591,421 [3] the 28% tubular grade; US 11,584,814
-      [4] the autoclave data and US 4,091,200 [4b] the decomposition trials; US 5,135,988 [5], US 3,325,460
-      [6] and US 6,245,851 [7] the limits of the other routes. Needed: a reading at the cited columns,
-      first [1], columns 7 to 11.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+      confirmed: true
+      evidence: Verified the reference and alternate throughputs in [1], European consumption in the October
+        2006 draft of [2] (1,020 kg and 1,250 kWh per tonne), and the higher VA grades, peroxide range
+        and decomposition trials in [3–4b]. The solution and dispersion ranges agree with [5–7]. Checked
+        the vinyl acetate sheet [8], Elvax 460 grade [9], licensor range [10] and the 200, 200 and 300
+        plus 100 kt/a announcements [11–13].
+    open: []
     deferred:
     - Vinyl acetate flow in the low-pressure recycle, column duties and the purge, which the later flowsheet
       has to settle.

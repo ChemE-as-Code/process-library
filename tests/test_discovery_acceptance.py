@@ -77,6 +77,21 @@ def test_hold(case, gap):
     assert {"open": "Capacity needs", "absent": "target absent"}.get(gap, f"{gap} unconfirmed") in detail
 
 
+def test_independent_reassessment_replaces_only_the_record_and_gate(case):
+    path, data = case
+    brief.evaluate_standalone(path, data | {"agent": "Carol", "open": ["Source missing"]})
+    held = header(path)
+    assert held["gate"] == "unaccepted"
+    brief.evaluate_standalone(path, data)
+    current, body = brief.split_standalone(path.read_bytes())
+    assert body == BODY
+    assert current == held | {
+        "gate": "accepted",
+        "acceptance": held["acceptance"] | {"findings": data},
+    }
+    assert brief.evaluate_standalone(path)[0] != brief.NO
+
+
 def test_body_edit_invalidates_and_header_edit_does_not(case):
     path, data = case
     brief.evaluate_standalone(path, data)

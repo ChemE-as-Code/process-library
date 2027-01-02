@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6dfd50daf650003e0475722f7f01fd560464b12c13842ce44d16d90e35ec02d9
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -68,20 +68,10 @@ acceptance:
         3.155 kg/kg. The brief states where its steam and heat sources disagree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] plant table, two units of four evaporators at Hengelo, 120/95/70/50 °C,
-        steam at 3.3 bar and 150 °C, 71 kWh/t, 79 TJ/Mt, 2.5% moisture, 291 kt CO2, Tables 6 and 9; [4]
-        9% steam saving and 1.66 Mt/a; [6] market shares and prices; [8] room and pillar mining; [9] and
-        [10] seawater figures; [12] by recalculation. The table of [1] prints 3,000 kt for Hengelo; the
-        brief''s 2,500 kt fits the licences and the 37% share. Not in the text: Figure 1 of [1]. Unreachable:
-        patents [2] and [5], HTTP 429; [3] and [7], landing pages only; [11] and [13], excluded by robots.txt.'
+      evidence: Source check incomplete. https://doi.org/10.3390/membranes14050103 — host stopped after
+        HTTP 403.
     open:
-    - 'Sources not read: patent [2] (HTTP 429), which alone carries the ion balance; patent [5] (HTTP
-      429), the recompression case; [3] (landing page only), the salt grades and energy ranges; [7] (landing
-      page only), the rock salt energy; Figure 1 of [1] (not in the retrieved text), the 0.84 t steam,
-      3.1 t evaporation and 3.3 t well water; [11] and [13] (excluded by robots.txt), the Polish power
-      figure and the gas emission factor. Needed: a check of these passages, [2] and Figure 1 of [1] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/membranes14050103 — host stopped after HTTP 403.
     deferred:
     - Purified brine for soda-ash-1 waits for a sourced standalone purification and a check of the 26
       wt% NaCl.

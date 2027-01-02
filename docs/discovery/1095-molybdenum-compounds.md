@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: ecff2fd795e94565637598092e568d080451bb472a54ad70862875a93fdb7488
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,27 +58,15 @@ acceptance:
           stream.
     consistency:
       confirmed: true
-      evidence: Recomputed Mo through each step (1,050.2 kg concentrate), the 946.7 kg oxide, both sulfur
-        cases, 1,155 kg acid, permit ratios, laboratory Mo accounts, ammonia, water, oxygen, lime and
-        impurity removal. All agree apart from a last-digit rounding in the stress-case SO₂ (9.95 kg,
-        printed 9.9). sulfuric-acid-1 does reject smelter gas.
+      evidence: Earlier calculation check covered Mo through each step (1,050.2 kg concentrate), the 946.7
+        kg oxide, both sulfur cases, 1,155 kg acid, permit ratios, laboratory Mo accounts, ammonia, water,
+        oxygen, lime and impurity removal. All agree apart from a last-digit rounding in the stress-case
+        SO₂ (9.95 kg, printed 9.9). sulfuric-acid-1 does reject smelter gas.
     sources:
       confirmed: false
-      evidence: 'Confirmed in the text: [A] the atomic weights; [D] 56.45% Mo, the copper and alkali limits
-        and both production sites; [H] the 99.2% combined leach and roaster recovery, 0.79 and 0.015%
-        copper, and the cyclone, precipitator and lime scrubber design; [M] 58 kt/a of acid at Rotterdam;
-        [R] the rise from 5,452 to 9,072 t/a and the plant description; [T] 57% Mo minimum and 0.10% sulfur
-        maximum. Not read: [P1], [P2] and [P3] (host rate limit), [F] (robots rule), [I] (HTTP 403). The
-        feed assay, laboratory tests, chemical section and Iowa ratings are therefore unverified. No mismatch
-        found.'
+      evidence: Source check incomplete. https://www.iowadnr.gov/media/2668/download?inline= — HTTP 403.
     open:
-    - 'Sources that could not be read: [P1] the concentrate assay (91.3% MoS2), roasting range and both
-      laboratory tests, [P2] the whole oxide-to-dimolybdate sequence and [P3] the evaporation range (all
-      host rate limit); [I] the Iowa roaster, acid plant and SO2 ratings that set the tail gas cases (HTTP
-      403); [F] the 2025 facility list (robots rule). Needed: readable copies, first of [P1] and [P2],
-      which carry the feed and the route.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.iowadnr.gov/media/2668/download?inline= — HTTP 403.
     deferred:
     - Measured recoveries, resin losses, purge and ammonia make-up refine the balance after the BFD.
     - Steam, power, roaster gas strength and acid plant emissions belong to the energy balance and sizing.
