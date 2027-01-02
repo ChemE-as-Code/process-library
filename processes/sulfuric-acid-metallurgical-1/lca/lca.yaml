@@ -1,0 +1,30 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary foreground inventory of acid recovery from waste smelter gas with background supply and residue treatment open.
+functional_unit: {product: ACID, amount: 1, unit: kg, source: "98 wt% solution at plant gate, D-001"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Copper smelter gas cleaning and double contact with trim heating
+rights: CC-BY-4.0
+flows:
+  - {key: feed:GAS, free: true, source: "Waste gas cut-off at recovery, library system model section 3, D-001"}
+  - {key: feed:PW, missing: "Site process water supply", source: "D-002 wash and dilution"}
+  - {key: feed:POWER, missing: "Site electricity mix", source: "D-004 drives and resistance heaters"}
+  - {key: product:LIQUOR, missing: "Contaminated weak acid neutralisation", source: "D-002 wash bleed"}
+  - {key: product:SLUDGE, missing: "Smelter sludge treatment", source: "D-002 captured dust"}
+  - {key: product:STACK, emission: true, source: "Final absorber vent D-003"}
+  - {key: emission:N2, free: true, source: "Inert carrier returned to air"}
+  - {key: emission:O2, free: true, source: "Excess oxygen returned to air"}
+  - {key: emission:SO2, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "Unconverted SO2 D-003"}
+  - {key: emission:SO3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "Mist as SO3 D-003"}
+operation: {hours_per_year: 8000, life_years: 25, source: "ASSUMED D-001"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC to be added
+  modelling: {principle: attributional}
+  geography: {description: "Generic site, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
