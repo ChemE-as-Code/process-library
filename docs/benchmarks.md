@@ -272,3 +272,15 @@ adds rounded subtotals (243.30 + 68.30), giving USD 311.60.
 The [intervention log](https://github.com/ChemE-as-Code/process-library/blob/main/processes/ammonia-1/runs/interventions.md)
 records owner decisions and orchestration. The ledger lacks per-session permission
 denial counts and numeric exit codes. Costs after S11 are outside this snapshot.
+
+## Checking binding coverage
+
+`tests/benchmark_bindings.txt` records one line per binding with the process id,
+dataset id and sorted KPI names. Moving a binding between families should leave
+this file unchanged. The test also checks that the dataset exists in that process
+and that the process declares the binding's family.
+
+After an intentional change to coverage, run
+`uv run --with pytest --with pyyaml python tests/test_benchmark_bindings.py`
+from the repository root. Review the diff for unexpected losses and commit it
+with the registry change.
