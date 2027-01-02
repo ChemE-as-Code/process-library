@@ -1,0 +1,20 @@
+# Agreement bands of the FOSSEE comparison (ADR 0080). Frozen before the first stored
+# result: a change is a new file with a reason, never an edit of this one.
+#
+# The relative difference of a KPI is (library - external) / |external|. A band applies
+# when its absolute value is at most `max`; the last band has no max. The widest band needs
+# an explanation in pairs.yaml. An external value of zero has no relative difference and is
+# reported as `external-zero`.
+#
+# Why these bands: two independent steady-state models of one route, on different property
+# methods and sometimes a different capacity, agree on stoichiometric feed ratios to a few
+# per cent, and on utilities only to tens of per cent (heat integration, drive choice and
+# boundary differ). 10 % separates agreement from a difference worth a look; 30 % from a
+# difference that needs a stated reason.
+schema: cheme-as-code/comparison-bands/v1
+frozen: "2027-01-01"
+bands:
+  - {id: agrees, max: 0.10}
+  - {id: differs, max: 0.30}
+  - {id: large}
+explain: [large]
