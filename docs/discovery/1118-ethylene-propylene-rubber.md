@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1118
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1118-ethylene-propylene-rubber.md
+    issue: 1118
+    author: claude
+  sha256: b3994f3e88a472a6068dccd1f909eefb00d56a74cda88996607171ca53c16b64
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of EPDM in dried bales; Routes and industrial evidence adds an
+          ASSUMED 50 kt/a over 8,000 h/a, 6.25 t/h.
+      feeds:
+        state: present
+        evidence: 'Plant balance per tonne of bales: 491.7 kg ethylene, 469.7 kg propylene with 1.9 kg
+          propane, 49.5 kg ENB, 11.3 kg solvent make-up, 1 kg stabiliser and 0.2 kg hydrogen; catalyst
+          and activator are listed separately.'
+      product_grade_state:
+        state: present
+        evidence: 'Product table: amorphous, oil-free EPDM of 49.1/46.1/4.8 wt% ethylene, propylene and
+          ENB, Mooney 73.9, with 0.2 wt% residual solvent ASSUMED, as dried bales.'
+      route:
+        state: present
+        evidence: Routes table selects solution polymerisation with a single-site catalyst at 90 and 131
+          °C in two reactors and water-free solvent removal; vanadium solution is a variant, liquid propylene
+          suspension the alternative, gas phase rejected.
+      boundary:
+        state: present
+        evidence: Boundary numbers seven inside steps from feed purification to vent collection, with
+          lists of what enters, leaves and stays outside.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: 98% return of unreacted monomers, 0.2% solvent loss, propane content
+          of the propylene, the ppm reading of catalyst strengths, octane standing in for the solvent,
+          and a devolatilising extruder.'
+      comparison:
+        state: present
+        evidence: Production-scale run table sets the reference run against the 6.6 t/h run B (15.7 against
+          10.1 wt% polymer, conversions), and monomer use of 1,011 kg/t is compared with 1,030 kg/t from
+          Versalis and 1,015-1,043 kg/t for linear polyethylene.
+      target:
+        state: present
+        evidence: Thin. Priority calls the reactor balance good enough for a concept model with ENB as
+          purchased feed; no diagram or stream table is specified.
+    consistency:
+      confirmed: true
+      evidence: 'Reran the printed script with its two packages: reactor table, polymer share 15.7 wt%,
+        727 kg/m³ density match in both runs, catalyst efficiencies 0.21 and 0.38, Al/Hf 31, all four
+        plant cases, 2.7 GJ reaction heat, 1.4 GJ evaporation and 2.6 t steam reproduce. Plant table closes
+        at 1,025.4 kg. 2,087 Mg/a at 62% gives about 3,370. The propylene-pdh-1 purity and capacity, the
+        EPDM screening activity and the 0.549 steam ratio in the finishing brief match the library. The
+        eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 2 (60, 100 and 48 kt/a steps at Ferrara, 1,030 kg monomer, power, steam and
+        cooling water), 6 (110 kt/a gas phase, closure for 2009, carbon black blend), 7 (200 and 100 kt/a),
+        8 (160 kt/a), 9 (solution process, metallocene product), 10 (purification beds, external cooling,
+        Table 3.13), 17 (28 kt/a), 19 (five sources, 2,087 Mg/a, 62%). Latent heat of 15 recomputed at
+        0.301 MJ/kg. Unreachable: patents 1, 3, 4, 5, 11, 13, 14 and 16 (HTTP 429), 18 (robots rule).
+        The ENB boiling point from 12 is unchecked. The selected route and reactor balance rest on unread
+        patent 1.'
+    open:
+    - 'Unreachable sources: US 9,422,383 [1] carries the selected route, both reactor runs, the product
+      composition and catalyst use; US 6,686,419 [3] the commercial grades and second pilot table; US
+      6,384,162 [4] and US 5,527,951 [5] the vanadium variant; US 6,545,088 [11] the water-free solvent
+      removal; US 11,866,530 [13], US 10,487,247 [14] and US 3,804,912 [16] the aluminium ratio, heats
+      of polymerisation and ENB step (all HTTP 429); 40 CFR 63.494 [18] the residual pollutant limit (robots
+      rule). The ENB boiling point from [12] is also unchecked. Needed: a reading at the cited columns,
+      first [1], Tables 3a, 3b and 4.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - 'If the solution polyethylene route of #1514 is to be built, the brief wants it done first so that
+      EPDM can reuse its solvent loop.'
+    - Real monomer return, solvent loss, electricity and steam, to be closed before any emission or energy
+      result is published.
+    - ENB supply process, poison limits, solvent column layout and the hazard study.
 ---
 # Ethylene-propylene-diene rubber (EPDM) by solution polymerisation
 

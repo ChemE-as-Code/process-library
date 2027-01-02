@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1076
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,99 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1076-malonic-acid-malonates.md
+    issue: 1076
+    author: claude
+  sha256: 7d9a4dcdf71d6ad17af96552a1efd011e2f60d920802c7f89453e0520a9dfe00
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference capacity is 4,000 t/a of diethyl malonate (ASSUMED), read as 500 kg/h over
+          8,000 h, with the balance stated per 1,000 kg of DEM and the warning that at the 1949 batch
+          size this needs about 10,500 batches a year, a scale-up no source supports.
+      feeds:
+        state: present
+        evidence: Reference column gives 760 kg chloroacetic acid, 322 kg caustic soda for step 1, 432
+          kg sodium cyanide, 2,209 kg sulfuric acid and 1,038 kg ethanol per tonne of DEM, plus toluene
+          make-up and the 1,132 kg of caustic for neutralising the acid liquor.
+      product_grade_state:
+        state: present
+        evidence: Reference product is distilled diethyl malonate, CAS 105-53-3, typically above 99 %
+          with ethanol about 0.1 %, reached by adding a vacuum distillation step because the stripped
+          ester of the 1949 batch held only 94.5 %; the impurity profile of the cyanide route is OPEN.
+      route:
+        state: present
+        evidence: Six routes are tabulated with their demonstrated scale and the cyanoacetate route with
+          one-step hydrolysis and esterification is selected for DEM; carbonylation is kept for DMM, the
+          HCl variant is named the first variant to compare, and fermentation is a watch item.
+      boundary:
+        state: present
+        evidence: 'In/Out/Inside/Outside paragraph plus the hand-over with #1648: the stream is split
+          at the sodium cyanoacetate solution before acidification, neutralisation of the acid liquor,
+          vent scrubbing and cyanide destruction are inside, and feed manufacture, final salt disposal
+          and biological treatment are outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: 97 % cyanation with 1.5 % glycolate and 1.5 % unreacted chloroacetate from
+          #1648, all the 17.8 % residue as monoester, 98 % recovery in distillation, toluene in place
+          of benzene, caustic soda for neutralisation, and 0.792 DEM yield taken from one 1949 batch.'
+      comparison:
+        state: present
+        evidence: 'The alternatives are quantified against the reference: DMM by carbonylation makes 487
+          kg of neutral salt per tonne against about 3.6 t/t after neutralisation here, and the HCl variant
+          reports 91.4 % on cyanoacetic acid against the reference 79.2 % contained yield, with the patent''s
+          own 90.5 % claim recomputed as 80.3 %.'
+      target:
+        state: present
+        evidence: Recommendation and next step give the build order, item 2 being a diethyl malonate block
+          at 500 kg/h with a block flow diagram closing C, N, Na, Cl, S, water, ethanol and solvent.
+    consistency:
+      confirmed: true
+      evidence: 'Re-ran the brief''s published script: it reproduces the reference column exactly (760.1,
+        321.7, 432.5, 2,209.0, 1,037.6 kg in; 1,000, 20.4, 189.2, 9.2, 11.4, 27.6, 384.7, 463.1, 1,073.9,
+        898.2, 566.5, 116.9 kg out; both totals 4,761.0 kg) and the two series columns (756/392/1,766/866
+        and 726/377/1,696/832). The salt account follows: 2,435 kg before neutralisation, 1,132 kg NaOH
+        giving 463 kg NaCl, 2,645 kg Na2SO4 and 516 kg ammonium sulfate, 3,624 kg in total, with 510 kg
+        of water formed. The 1949 batch recomputes to 3.072 kmol chloroacetic acid, 1.097 mol/mol cyanide,
+        2.82 mol/mol acid, 389.6 kg contained DEM and 79.2 % yield, so the patent''s ''about 90 percent''
+        is correctly rejected. The carbonylation table reproduces (905, 450, 212 kg in; 487 kg NaCl) with
+        a 16-17 kg open residual as stated, and the library quantities check against the repository: chloroacetic-acid-1
+        is 30 kt/a (3.0 kt/a = 10 %) and sodium-cyanide-1 50 kt/a (1.7 kt/a = 3.5 %). The eight items
+        agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] grades above 99%, solubilities of 142 and 20 g/L, 8,000 t/a at the German
+        producer, more than 20,000 t/a worldwide with China at 12,000 (regions add to 26,600), transesterification,
+        the 90 °C cyanide route and the 30/50/20% uses; [8] the 1,500 and 9,000 L fermenters. Unread:
+        [2]-[5], [7], [11], [12] (HTTP 429, host rate limit), [9], [10], [14] (robots.txt). [6]''s page
+        describes access to the data and holds none of the volume bands. [13]''s values are unchecked.
+        The selected route''s yield, charges and cycle rest on [4] and [5] and are therefore unverified.
+        Chloroacetic-acid-1 (30 kt/a) and sodium-cyanide-1 (50 kt/a) match the repository.'
+    open:
+    - 'The closing paragraph states that a person still has to confirm the reference product, the capacity,
+      toluene as the solvent and the hand-over with #1648; the capacity and solvent choice therefore await
+      a person''s agreement.'
+    - 'The shared cyanoacetate block conflicts with #1648 on cyanide excess (5 % there against the 9.7
+      % of the batch used here); one excess has to be agreed before the shared block can be built.'
+    - 'Sources not read: [4] US 2,459,144 (HTTP 429, host rate limit) carries the production-size batch
+      behind the 79.2% yield and every charge; [5] US 2,337,858 (same) the cyanation conditions and the
+      three-batch series; [2], [3], [7], [11], [12] (same) distillation, the free acid, the HCl variant
+      and carbonylation; [6] EPA CDR (only the access page) the 2023 volume bands behind the product choice;
+      [9], [10], [14] (robots.txt) the fermentation design and the benzene and HCN limits; [13] the property
+      values. Needed: a person''s reading, first [4], [5] and [6].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Split of the 17.8 % loss between monoester, free acid, amide and acetic acid, and the measured free
+      cyanide in the cake, are later measurement work.
+    - Ethanol and solvent recovery duties, electricity and the heat of reaction belong to a later energy
+      balance and relief design.
+    - Materials of construction, HCN scrubbing and cyanide destruction dosing are deferred to a later
+      safety and effluent design.
 ---
 # Malonic acid and malonates: diethyl malonate from chloroacetic acid and sodium cyanide
 

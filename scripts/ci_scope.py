@@ -94,6 +94,7 @@ TOOLING_SCRIPTS = (
     "check_mappings",
     "check_open_background",
     "check_open_plausibility",
+    "open_contributions",
     "coverage_report",
     "deployments",
     "discovery",

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1094
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1094-microencapsulation.md
+    issue: 1094
+    author: claude
+  sha256: a80fcbb88cffd0d1d78d88d4c9e8d77417821ff483fe76c2704a41222cb58e1b
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product: 1 t of finished powder at the packing hopper. Evidence of commercial scale
+          proposes an assumed 250 kg/h, or 1,500 t/a at 6,000 h.'
+      feeds:
+        state: present
+        evidence: 'Balance per tonne: 181.4 kg of orange oil, 806 kg of dry carrier (gum arabic, maltodextrin,
+          syrup solids, glycerol, juice solids) and 1,108.7 kg of added water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product: matrix-type powder with 16.0 wt% orange oil and 4.5 wt% water, 0.66 g/cm3
+          bulk density and 0.04% surface oil. Particle size stays open.'
+      route:
+        state: present
+        evidence: Route choice selects spray drying of a homogenised emulsion. Fluidised-bed granulation
+          is kept as a variant, and extrusion, coacervation and interfacial polymerisation are rejected.
+      boundary:
+        state: present
+        evidence: 'Boundary and steps: carrier dissolution to packing, with exhaust and equipment cleaning.
+          Oil, juice concentrate, carriers, packaging material and use are outside.'
+      assumptions:
+        state: present
+        evidence: Balance per tonne and Drying heat label as assumed 90% oil retention, 2% powder loss,
+          20 °C air, heat capacities and the boiler case.
+      comparison:
+        state: present
+        evidence: Drying heat checks the method on the Pollena-Aroma dryer, 10.1 kW available against
+          10.7 kW needed. Balance compares the assumed 90% retention with 87.9 to 93.1% measured there.
+      target:
+        state: present
+        evidence: 'Open points, closing paragraph: a spray-dryer model with its oil balance as the first
+          piece of work. Borderline, because it is worded as conditional on a model being built.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 45.9% feed solids from the patent batch, the carrier
+        split, 2,151.6 kg of feed, 1,118.2 kg of evaporation, 18.1 kg of oil vapour, 2,156.6 kg on both
+        sides, 5.97 and 7.26 GJ/t, 37.7 t of air, all sensitivity rows and the 247 kg/h batch rate. The
+        steam-table enthalpies were taken as stated.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [2] product 66.167SD, gum arabic as the only declared carrier, loss on drying
+        2.76-6.76% and the microbial limits; [9] about 65% more capacity, 433 products in 2019 and up
+        to four changes a day; [10] the IAPWS-95 function exists, though the enthalpies used are not printed
+        there. [8] was available as an abstract only, which confirms industrial orange aroma drying but
+        not the dryer size, feed rate or retention. Unreachable: patents [1] and [4]-[7] (HTTP 429, rate
+        limit; the scan of [1] is excluded by robots.txt) and [3] (robots.txt).'
+    open:
+    - 'Open point 6 leaves to a maintainer whether this is built as one process or first as a reusable
+      spray-drying step shared with #715 and #728. Needed: that decision.'
+    - 'Sources not read: [1] US 5,124,162 (HTTP 429; scan excluded by robots.txt), which carries the recipe,
+      batch masses, product targets and dryer temperatures, so the whole balance rests on it; [8] abstract
+      only (limonene retention behind the assumed 90%, dryer size and feed); [3] (robots.txt) and [4]-[7]
+      (HTTP 429), the route comparison; [10] enthalpy values not shown. Needed: a reader who checks columns
+      10-12 of [1] first, then Table 1 and page 398 of [8], then the rest.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured oil retention and powder yield over a production run.
+    - Dryer fan power, exhaust treatment and cleaning load.
+    - Dust explosion and self-heating study of the dryer and filter.
 ---
 # Microencapsulation: spray-dried orange oil in a gum arabic matrix
 

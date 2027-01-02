@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1044
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,68 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1044-indole.md
+    issue: 1044
+    author: codex
+  sha256: 92b1c4111ac9471e7fa2407fc3b7ff3f28d04d6e447fea2342831660e2590a9b
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1 t of contained indole at the plant gate, equal to 1,007 kg of the 99.3
+          wt% cut. No annual rate is given.
+      feeds:
+        state: present
+        evidence: Boundary takes aniline from aniline-1, aqueous glycol and hydrogen. The charge table
+          gives 14,590 kg gross aniline, 988 kg glycol and 7,482 m³ hydrogen per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product selects a 99.3 wt% indole distillate with no detectable aniline. Food and odour
+          limits are open.
+      route:
+        state: present
+        evidence: Routes recommends gas-phase aniline and ethylene glycol over silver on silica, at 350
+          °C and 800 kPa.
+      boundary:
+        state: present
+        evidence: Boundary runs from vaporisation through reaction, decanting and aniline recovery to
+          rectified product. Feed making, packaging and later synthesis are out.
+      assumptions:
+        state: present
+        evidence: Reactor and material balance assumes the organic phase flow equals the aniline charge
+          (234 g/h) and all its indole reaches the bottoms. Energy assumes 0.45 MJ/kg latent heat.
+      comparison:
+        state: absent
+        evidence: Routes lists two other laboratory routes by titre and cut purity, but sets no reference
+          and no quantity on a common basis against the selected case.
+      target:
+        state: present
+        evidence: 'Thin: only a record to obtain. Wastes and open points asks for a continuous run record
+          with phase flows, vent analysis, aniline assays and catalyst activity.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the finishing balance (76.2% recovery, 1,966 kg bottoms, 313 kg indole lost),
+        the 62,350 h charge scaling and 12.4 GJ/t fuel; all agree. The implied molar yield on glycol is
+        about 70%, so the assumed organic flow is physically possible.
+    sources:
+      confirmed: false
+      evidence: 'No external source could be read. [1], the patent behind the selected route, all charges,
+        assays, reflux ratios and the 99.3 wt% cut, returned HTTP 429 (host rate limit), as did [3], the
+        coal-tar example with 4.81 % feed and the 95.4 % cut. [2], the microbial titres of 0.2 and 5.7
+        g/L, returned only a cookie notice. Nothing in the brief that rests on these sources is confirmed.
+        Checked in our own files: the named aniline process exists.'
+    open:
+    - 'No cited source could be read: [1] (HTTP 429, host rate limit) carries the route, the operating
+      conditions, every charge and the finishing balance; [3] (HTTP 429) carries the coal-tar comparison;
+      [2] (cookie notice only) carries the microbial titres. Needed: a person reads Examples 1 and 4 of
+      [1] against the balance, then [2] and [3].'
+    deferred:
+    - Actual organic phase flow, single-pass conversion, selectivity and catalyst life.
+    - Aniline recycle purge, net aniline demand and impurity build-up.
+    - Odour or food qualification and buyer limits.
 ---
 # Indole from aniline and ethylene glycol
 

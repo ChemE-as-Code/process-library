@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1154
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,76 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1154-refractory-bricks.md
+    issue: 1154
+    author: codex
+  sha256: 0834e8a041ad6be05cb58710b44bb6324df8f60bd1f6b1b9f812f2a104f36d12
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference product sets 1 t of accepted, cooled fireclay brick at final inspection before
+          packaging. The example tunnel kiln runs at 4 t/h; no annual capacity is stated.
+      feeds:
+        state: present
+        evidence: Factory boundary and material screen gives 740 kg chamotte, 300 kg dry plastic clay,
+          50 kg water and 40 kg internal returns per tonne; Utilities gives 3.360 GJ gas and 123.8 kWh
+          electricity.
+      product_grade_state:
+        state: present
+        evidence: Reference product targets a hot-blast-stove fireclay brick of nominally 42% alumina
+          and 2.00 to 2.20 g/cm³, like Firebird RN-42. The recipe is not yet tied to that grade.
+      route:
+        state: present
+        evidence: Reference product and route selection picks hydraulically pressed, dried, tunnel-fired
+          fireclay from chamotte and plastic clay; magnesia, high-alumina and magnesia-carbon bricks are
+          described as alternatives.
+      boundary:
+        state: present
+        evidence: Factory boundary runs from receipt of purchased chamotte and clay to inspected brick,
+          with clean fired rejects returned. Chamotte calcination, freight, installation, service and
+          lining recovery are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: the recipe, 10% clay ignition loss, carbonate-free feed, 50 kg rejects,
+          the gas and heating-value basis of 3,200 kJ/kg, the 500 kJ/kg dryer share and the 123.8 kWh
+          site electricity.'
+      comparison:
+        state: present
+        evidence: Comparison sets 1,040 kg dry solids and 3.360 GJ gas against 1,200 kg clay and 5.1244
+          GJ in the library's refractory-bricks activity, a gas difference of 1.7644 GJ.
+      target:
+        state: absent
+        evidence: No next output is named. The brief ends with assays, press and kiln records, metered
+          energy and stack data to obtain before building an entry, which is a list of gaps.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 1,130 kg press feed, 1,050 kg gross fired output, zero external residual,
+        0.525 and 2.835 GJ, 188.5 kg fuel CO₂, 146 to 214 kWh/t, the four stack-emission ranges and the
+        1.7644 GJ difference. All agree. Library values match. The brief itself notes that 123.8 kWh/t
+        lies below the magnesia step energies; this is an uncertainty, not a contradiction.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [B] the fireclay tunnel kiln (4 t/h, 1,260 °C, 3,200 kJ/kg, 10,000 to 15,000
+        m³/h), the fireclay dryer (500 kJ/kg, 2.1 t/h), firing ranges and alternatives, non-basic kiln
+        concentrations, magnesia step energies and the periclase-chromite flows; [F] RN-42 at 42% alumina
+        and 2.00 to 2.20 g/cm³; [L] in the library, 1.2 kg clay, 5.1244 MJ gas, 0.123778 kWh and 0.06
+        t·km per kg. Unread: [I], the IPCC combustion chapter, excluded by robots.txt. The library''s
+        own heat record quotes the same 56,100 kg/TJ, but that is not a reading of [I].'
+    open:
+    - 'The brief says to obtain a matched line and grade before building an entry: feed assays and recipe,
+      press and kiln schedule, metered fuel and electricity, and dust and stack data. Needed: those records,
+      or a person''s decision to start from the assumed recipe.'
+    - 'Sources not confirmed for one value only. [I] (IPCC 2006 Volume 2, Table 2.3, robots.txt excludes
+      it) carries the 56,100 kg CO₂/TJ behind 188.5 kg fuel CO₂ per tonne. Needed: a reading of that table,
+      or a readable source for the factor.'
+    deferred:
+    - Oxide closure against 42% alumina follows once clay and chamotte assays exist.
+    - Kiln and dryer heat recovery, press sizing and electricity by step belong to design.
+    - Stack factors on a matched flow and oxygen basis, and handling dust, belong to the inventory.
 ---
 # Refractory bricks
 

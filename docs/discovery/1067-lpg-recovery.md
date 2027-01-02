@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1067
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,66 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1067-lpg-recovery.md
+    issue: 1067
+    author: codex
+  sha256: d2ac545c01b4e637cd38257fe5ba983ad079fc986d4b7b85dcb3135b168a729e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Route decision sets 1 kg of bulk liquid fuel propane at the depropaniser product line.
+          The balance uses a 1,000 L feed batch.
+      feeds:
+        state: present
+        evidence: Screening material balance assumes a Y-grade blend of 407 L C2, 310 L C3, 162 L C4 and
+          121 L C5+, sweet and dry.
+      product_grade_state:
+        state: present
+        evidence: Product is pressurised liquid propane for US HD-5 service with at least 90 liquid vol%
+          propane. Other limits are OPEN.
+      route:
+        state: present
+        evidence: Route decision selects fractionation of mixed NGL over refinery recovery and adsorption.
+      boundary:
+        state: present
+        evidence: Battery limits hold deethaniser, depropaniser and debutaniser with reboilers, condensers
+          and refrigeration. Treating, butane splitting and storage are outside.
+      assumptions:
+        state: present
+        evidence: The blend, component densities, sharp splits and lossless operation are all ASSUMED.
+      comparison:
+        state: absent
+        evidence: Agrees with the header. The 90 vol% limit is a product requirement met by construction.
+          No reference is given for recovery, feed demand or energy.
+      target:
+        state: present
+        evidence: Allocation and next work names a sourced train balance with measured feed, finite recoveries
+          and a specification check.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the blend from the four EIA volumes (total 2,577,038), all component masses,
+        472.92 kg closure and 3.051 kg feed per kg propane. All agree. The library confirms that natural-gas-processing-1
+        sells an ethane-propane NGL and that refinery-distillation-1 sells stabiliser LPG, as the interfaces
+        state.
+    sources:
+      confirmed: true
+      evidence: 'Confirmed every source with a quantitative or scope-defining claim: [G] (2024 volumes
+        for ethane, propane, both butanes, natural gasoline and the 2,577,038 total); [A] (99,800 thousand
+        barrels of refinery propane in 2024); [B] (ninth Mont Belvieu fractionator, May 2018); [E] (HD-5,
+        at least 90% propane by volume); [F] (Y-grade as ethane, propane, butane and natural gasolines,
+        with free-water and hydrogen sulfide tests); [C] (ethane-propane NGL from natural-gas-processing-1,
+        fractionation outside its boundary under D-001, and stabiliser LPG from refinery-distillation-1).
+        [D], the adsorption abstract, is excluded by robots.txt and unread; the brief takes no value from
+        it and leaves that route''s scale open.'
+    open: []
+    deferred:
+    - Measured inlet assay with contaminants, and heavier cuts in the upstream library NGL stream.
+    - Column pressures, reflux, refrigeration and utilities.
+    - Exergy data for the proposed allocation.
 ---
 # LPG recovery from mixed natural gas liquids
 

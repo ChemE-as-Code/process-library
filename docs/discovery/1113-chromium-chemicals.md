@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1113
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,81 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1113-chromium-chemicals.md
+    issue: 1113
+    author: claude
+  sha256: d89b029bb393a945862cd345d1327fe16772a40eea6e6764189132718c4622c8
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product, feed and boundary sets 1,000 kg of sodium dichromate dihydrate. Evidence of
+          operation proposes 50,000 t/a over 8,000 h, or 6.25 t/h.
+      feeds:
+        state: present
+        evidence: The feed table gives a chemical-grade South African chromite with 48.80% Cr2O3 and its
+          other oxides. Result adds 747 kg soda ash and 329 kg sulfuric acid per tonne.
+      product_grade_state:
+        state: present
+        evidence: Dry dihydrate crystals at the plant gate, counted as pure, with up to 0.5% sodium sulfate
+          noted. The sales specification is open.
+      route:
+        state: present
+        evidence: Route decision selects a lime-free double soda roast with sulfuric acid acidification.
+          Roasting with lime is rejected; carbon dioxide and electrolysis are variants.
+      boundary:
+        state: present
+        evidence: Inside runs from ore drying to crystal drying and reduction of Cr(VI) in the residue.
+          Mining, soda ash, acid, tanning salts, chromium metal and landfill are outside.
+      assumptions:
+        state: present
+        evidence: Assumptions lists 85% chromium recovery, sodium and chromate left in the residue and
+          no dust loss. Roast air adds 10 GJ of methane and 8.5% oxygen in the gas.
+      comparison:
+        state: present
+        evidence: Checks against outside data sets the 85% recovery against 79-88% implied by the patent
+          charges and against residue per tonne at Corpus Christi and Castle Hayne.
+      target:
+        state: present
+        evidence: Thin. Open points says the balance is ready for a first process model, and asks for
+          one plant year with matching tonnages. No diagram or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: Recomputed ore, soda, oxygen, acid, sulfate, residue and its parts, the second-roast charge
+        (14.3% soda), liquor, the three air cases, all sensitivity rows, both variants and the implied
+        plant recoveries. All reproduce within rounding and the balance closes at 2,566.2 kg. The eight
+        items describe one process.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [4] both 1997 capacities, limestone in the Castle Hayne feed, pH 4.0, evaporation
+        to 85%, sulfate capacity, residue analyses and treatment reagents; [5] ore grade and both 2023
+        sites; [6] one US company; [11] sulfur and flour reduction. Mismatch: [4] does not show two soda
+        ash roasts in series at Corpus Christi. Not read: [1], [2], [8], [10], [12], [17] (rate limit);
+        [3] (redirect page without content); [7], [14], [15], [16] (robots rule); [13] (empty response);
+        [18] (host not reachable). Atomic masses [9] were used but not checked against the package. The
+        0.397 kg Cr proxy was found in our mappings file.'
+    open:
+    - 'The brief says Corpus Christi roasts ore with soda ash twice in series and calls it the closest
+      match to the proposed roast. The EPA document [4, pp. 5-6] describes a hearth with soda ash, then
+      a kiln that treats filtered impurities with sodium hydroxide and additional ore. Needed: a corrected
+      description, and a statement of what plant evidence remains for the lime-free double roast with
+      soda ash.'
+    - 'Sources not read: [1] (rate limit) carries both roast charges, temperatures, times and leach conditions;
+      [3] (redirect page only) the whole ore analysis; [2] (rate limit) liquor purification and sulfate
+      removal; [10] (rate limit) the 74-90% recovery range; [8] (rate limit) the case against lime; [17]
+      (rate limit) the oxygen range; [12] (rate limit) bicarbonate calcining; [18] (host not reachable)
+      the methane heating value; [7] (robots rule) the conflicting roast claim; [13] (empty response),
+      [14], [15], [16] (robots rule) the legal limits. Needed: a reading of the cited passages, first
+      [1] and [3].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered kiln fuel, steam and electricity per tonne.
+    - Mother-liquor purge, sulfate purity and reducing-agent doses.
+    - Exposure, dust and residue stability assessment.
 ---
 # Chromium chemicals: sodium dichromate from chromite by lime-free soda roasting
 

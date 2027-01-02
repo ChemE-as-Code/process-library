@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1137
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1137-polybutylene-terephthalate.md
+    issue: 1137
+    author: claude
+  sha256: 5672b9414e1a222e0937c4e349d98a98c8e0582aeb3c07649956fef31838a4e6
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 66.7 kt/a (200 t/d at an assumed 8,000 h/a, 8.33 t/h) and a functional
+          unit of 1,000 kg of unfilled pellets at the gate.
+      feeds:
+        state: present
+        evidence: Reference case lists 758.2 kg terephthalic acid and 473.4 kg fresh butanediol per tonne,
+          761 kg recycled butanediol and 0.82 kg tetrabutyl titanate at 115 ppm titanium.
+      product_grade_state:
+        state: present
+        evidence: Product specifies unfilled base resin pellets at 0.78 to 0.82 dL/g intrinsic viscosity
+          and at most 40 mmol/kg carboxyl end groups, melting at 223 °C; additives and residual tetrahydrofuran
+          are OPEN.
+      route:
+        state: present
+        evidence: Routes selects continuous direct esterification of terephthalic acid, then melt polycondensation;
+          the dimethyl terephthalate route is a variant. Process steps gives seven stages.
+      boundary:
+        state: present
+        evidence: 'Boundary lists inside, entering, leaving and outside: paste mixing to pellet drying,
+          butanediol recycle and tetrahydrofuran purification inside; feed manufacture, compounding, solid-state
+          polymerisation and off-site waste treatment outside.'
+      assumptions:
+        state: present
+        evidence: 'Marked in place: 8,000 h/a, pellet drying and tetrahydrofuran recovery details, 200
+          °C recycle temperature and dust hazard. The residual is closed on butanediol by construction.'
+      comparison:
+        state: present
+        evidence: Comparison with the screening dataset sets 0.758 against 0.762 kg acid, 0.473 against
+          0.458 kg butanediol and 1.31 against 1.5 MJ heat per kg, and quotes pet-1 at 1,284 MJ/t and
+          194 kWh/t.
+      target:
+        state: present
+        evidence: Next tier names a concept flowsheet derived from pet-1, starting from the Davy McKee
+          recipe with tetrahydrofuran as an input, and calculating the butanediol column and tetrahydrofuran
+          section.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the worked example (998.0 in, 990.7 out), 1.151 fresh, 0.1315 tetrahydrofuran
+        and 1.85 recycle mol/mol, all reference-case rows with the 8.0 kg residual, the four sensitivity
+        rows, stoichiometry, titanate mass, the 20 wt% crude stream, 4.1% mass share, heat sum and annual
+        link demands. All agree; the heat-property values were taken as printed. The library screening,
+        pet-1 and supplier figures match. One wrinkle: the reference flows come from a 1.16 dL/g product
+        while the grade is 0.80 dL/g, which the brief states.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: (7) saleable tetrahydrofuran from terephthalic acid plants; (8) 223 °C and
+        130 cm³/g; (9) 60 kt/a; (10) 80 kt/a, December 2003; (11) 63 kt/a, 1 July 2018; (12) flash point,
+        flammable range and peroxides; (13) flash point and freezing point. Unread: patents (1), (2),
+        (2b), (3), (4) and (5) (host rate limit) and thesis (6) (robots.txt). They carry the whole balance,
+        grade, conditions, capacity anchor and tetrahydrofuran range. (7) also says the dimethyl terephthalate
+        route is hardly used now, which bears on the route split the brief leaves OPEN.'
+    open:
+    - 'Sources not confirmed. Patents (1) US 4,680,376, (2) US 6,812,321, (2b) US 6,657,040, (3) US 7,550,552,
+      (4) US 10,899,875 and (5) US 4,499,261 hit the host''s rate limit and thesis (6) is excluded by
+      robots.txt. (1) and (2) carry the reference flows and acid use, (4) the product grade, (2b) and
+      (3) the tetrahydrofuran range, (5) the alternative route and (6) the 200 t/d plant behind the capacity.
+      Needed: a reading of (1) Example 33, the (2) examples, (4) Table 1 and (6) p. 9 first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Finisher residence time for 0.80 dL/g and polymerisation kinetics belong to the reactor model.
+    - Plant heat, electricity, emissions and wastewater load are needed for the inventory, not for the
+      flowsheet.
+    - Prices for the co-product rule and feed limits for p-toluic acid and butanediol impurities can follow.
 ---
 # Polybutylene terephthalate (PBT)
 
