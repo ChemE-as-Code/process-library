@@ -41,6 +41,14 @@ schema: cheme-as-code/benchmarks/v1
 family: olefins
 
 kpis:
+  fcc-pg-yield:
+    title: Polymer-grade stream per mass of FCC LPG
+    unit: kg/kg
+    no_open_reference: Jechura slide 16 stops at the FCC yields and gives no recovery unit product yield.
+  fcc-pg-electricity:
+    title: Heat pump electricity per tonne of polymer-grade product
+    unit: kWh/t
+    no_open_reference: No matching open FCC recovery compressor measurement found. PDH plant totals include reaction and gas compression.
   dimer-ethylene:
     title: Fresh ethylene per kg of comonomer
     unit: kg/kg
@@ -430,3 +438,9 @@ datasets:
     kpis:
       dimer-ethylene: {expression: feed:ETHYLENE / product:C4}
       dimer-power: {expression: feed:POWER / product:C4}
+  - process: propylene-fcc-1
+    dataset: polymer-grade-propylene-from-fcc-lpg
+    conditions: {technology: "FCC LPG polishing, depropanisation and heat-pumped C3 splitting", basis: "Unallocated product at 99.6 mol%, ASSUMED recovery and duties"}
+    kpis:
+      fcc-pg-yield: {expression: product:PG / feed:LPG}
+      fcc-pg-electricity: {expression: feed:POWER / product:PG, per: product:PG}
