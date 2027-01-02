@@ -164,7 +164,7 @@ emission exclusion (D-010).
   effect ASSUMED); each is heated by the vapour of the one before, condensing at 438.1, 410.0 and
   384.5 K, so the temperature differences are 33, 27, 24 and 29 K. The last effect's vapour
   condenses on cooling water at 349 K (SRC-6).
-- **Steam economy 3.2 kg of water per kg of steam**, from SRC-6: a single stage takes 1.2 to
+- **Steam economy 3.2 kg of water per kg of steam (ASSUMED)**. In SRC-6 a single stage takes 1.2 to
   1.4 t of steam per t of water (1/1.25 = 0.8 per effect), four effects 4 x 0.8 = 3.2, at the low
   end of SRC-6's "three to six units of water" per unit of steam. The economy is a mass ratio,
   so the steam is 35.3 / 3.2 = 11.0 t/h, its heat the MP steam's condensing heat at 1500 kPa(a)
@@ -181,6 +181,25 @@ emission exclusion (D-010).
 - **Bleed: 0.5 % of the recycle water** (0.019 kg per kg of MPG, with 0.13 wt% MPG) to biological
   treatment, ASSUMED as in ethylene-glycol-1, to purge the light by-products that would build up
   (SRC-1 [0028] names such a bleed).
+
+**Decision (2027-01-01, #3081).** Keep four effects. The temperature differences above
+allow vapour reuse, and [US 11,325,877 B2](https://patents.google.com/patent/US11325877B2/en)
+shows four effects in ethylene glycol service (Fig. 1, claim 4 allows two to six).
+The search found no open glycol steam economy on the same basis. The patent and SRC-1
+[0027–0028] describe the train without matching water removal to live steam input.
+SRC-7 §7.3.4 gives no usable consumption range, and SRC-4 uses flashes. The analogous
+`ethylene-glycol-1` D-008 also assumes 3.2. The glycol-specific economy remains OPEN.
+
+For the sensitivity only, hold the first effect temperature, feed and downstream duties
+fixed. With N effects, divide 35,295 kg/h by 0.8 N, multiply by 1,946.4 kJ/kg and divide
+by 3,600 to get gross kW. Subtract 2,904.6 kW of flash heat once, add 9,350.5 kW for
+E-101 and the four reboilers (D-008), then multiply by 0.0036 and divide by 10 t/h MPG.
+
+| Effects | Economy (kg water/kg steam) | Plant steam (GJ/t MPG) |
+|---|---:|---:|
+| 4 (design) | 3.2 | 4.47 |
+| 3 | 2.4 | 5.18 |
+| 2 | 1.6 | 6.61 |
 
 ## D-006 Glycol purification (2026-12-03)
 
@@ -232,6 +251,17 @@ products' enthalpies) to 0.000 %.
 | Q14 | 2.9 | E-303: TPG to 313 K |
 | P1 | 76.0 | pumps (V dP / 0.65): the reactor feed to 3.3 MPa(a), the condensate, refluxes, products, residue and bleed |
 | P2 | 125.0 | vacuum systems: 25 kW each for EV-201's last effect, C-201, C-301, C-302 and C-303, ASSUMED (no source read) |
+
+**Drive review (#3081).** Retain 201 kW. The equipment list gives the combined P1
+load at P-101. From `scripts/balance.py`, P-101 itself takes 68.70 kW (48.34 t/h,
+3,000 kPa rise, efficiency 0.65). The other P1 terms, in kW, are condensate S8
+4.808, bleed S13 0.017, MPG S16 1.255, DPG S19 0.126, TPG S22 0.007, residue S21
+0.0004 and refluxes for C-201, C-301, C-302 and C-303 respectively 0.086, 0.897,
+0.090 and 0.005. Reflux is the returned fraction only. The unrounded sum is
+75.992 kW. VAC301 collects all five P2 allowances once. There is no separate
+C-301 drive to add. The vacuum loads remain ASSUMED pending air leakage and
+noncondensable gas rates for sizing. At 10 t/h MPG the pumps account for 7.6 kWh/t
+and vacuum for 12.5 kWh/t.
 
 Per kg of MPG: **1.241 kWh of MP steam (4.47 GJ/t)**: feed heater 0.246, evaporator 0.306,
 drying column 0.243, MPG column 0.421, DPG and TPG columns 0.025 kWh. **Water removal and feed

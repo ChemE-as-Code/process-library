@@ -502,3 +502,16 @@ def test_ammonia_run_accounting():
         cost = sum(Decimal(row["cost_usd"]) for row in rows)
         totals = [str(sum(int(row[field]) for row in rows)) for field in fields]
         assert "| " + " | ".join([label, str(end), f"{cost:.2f}", *totals]) + " |" in report
+
+
+def test_coal_ammonia_direct_emissions_and_power():
+    registry, problems = bm.load(KIT / "benchmarks", SCHEMA, FAMILIES)
+    assert problems == []
+    path = KIT / "processes" / "ammonia-coal-1" / "lca" / "dataset.yaml"
+    results, warnings = bm.evaluate(registry, "ammonia-coal-1", yaml.safe_load(path.read_text(encoding="utf-8")))
+    assert warnings == []
+    assert {r["kpi"]: r["value"] for r in results} == pytest.approx({
+        "coal-direct-co2": 4400 / 1700,
+        "coal-power": 0.6 * 3.6,
+    })
+    assert all(r["status"] == "explained" for r in results)

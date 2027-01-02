@@ -1,0 +1,990 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Methanol from coal gasification
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: 225 t/h AA target, vented CO2
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.001
+feeds:
+- id: COAL
+  title: Delivered coal
+  ports:
+  - id: pS1
+    direction: out
+  category: raw_material
+- id: WATER
+  title: Mill water
+  ports:
+  - id: pS2
+    direction: out
+  category: raw_material
+- id: OXY
+  title: Purchased oxygen
+  ports:
+  - id: pS4
+    direction: out
+  category: raw_material
+- id: QUENCH
+  title: Quench makeup
+  ports:
+  - id: pS5
+    direction: out
+  category: raw_material
+- id: AIR
+  title: Combustion air
+  ports:
+  - id: pS18
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Imported electricity
+  ports:
+  - id: pE1
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+products:
+- id: SLAG
+  title: Slag to landfill
+  ports:
+  - id: pS6
+    direction: in
+  category: solid_waste
+- id: VENT
+  title: Separated fossil CO2
+  ports:
+  - id: pS9
+    direction: in
+  category: emission
+- id: ACID
+  title: Acid gas to Claus
+  ports:
+  - id: pS10
+    direction: in
+  category: off_gas
+- id: SOUR
+  title: Sour condensate
+  ports:
+  - id: pS11
+    direction: in
+  category: wastewater
+- id: STACK
+  title: Purge combustion exhaust
+  ports:
+  - id: pS19
+    direction: in
+  category: emission
+- id: AA
+  title: AA methanol
+  ports:
+  - id: pS21
+    direction: in
+  category: product
+- id: WW
+  title: Refining bottoms
+  ports:
+  - id: pS22
+    direction: in
+  category: wastewater
+blocks:
+- id: BMill
+  title: Wet mill and slurry pump
+  ports:
+  - id: pS1
+    direction: in
+  - id: pS2
+    direction: in
+  - id: pS3
+    direction: out
+  class: Mixing
+- id: BGas
+  title: Entrained gasifier and water quench
+  ports:
+  - id: pS3
+    direction: in
+  - id: pS4
+    direction: in
+  - id: pS5
+    direction: in
+  - id: pS6
+    direction: out
+  - id: pS7
+    direction: out
+  class: ReactingChemicals
+- id: BShift
+  title: Partial sour shift
+  ports:
+  - id: pS7
+    direction: in
+  - id: pS8
+    direction: out
+  class: ReactingChemicals
+- id: BWash
+  title: Condensation and cold methanol wash
+  ports:
+  - id: pS8
+    direction: in
+  - id: pS9
+    direction: out
+  - id: pS10
+    direction: out
+  - id: pS11
+    direction: out
+  - id: pS12
+    direction: out
+  class: Absorbing
+- id: BMix
+  title: Makeup and recycle compression
+  ports:
+  - id: pS12
+    direction: in
+  - id: pS13
+    direction: out
+  - id: pS16
+    direction: in
+  - id: pE1
+    direction: in
+    kind: energy
+  class: Compressing
+- id: BReactor
+  title: Boiling-water converter
+  ports:
+  - id: pS13
+    direction: in
+  - id: pS14
+    direction: out
+  class: ReactingChemicals
+- id: BFlash
+  title: Cooler and high pressure separator
+  ports:
+  - id: pS14
+    direction: in
+  - id: pS15
+    direction: out
+  - id: pS20
+    direction: out
+  class: SeparatingByFlash
+- id: BSplit
+  title: Purge split
+  ports:
+  - id: pS15
+    direction: in
+  - id: pS16
+    direction: out
+  - id: pS17
+    direction: out
+  class: SplittingMaterial
+- id: BBurn
+  title: Purge oxidiser
+  ports:
+  - id: pS17
+    direction: in
+  - id: pS18
+    direction: in
+  - id: pS19
+    direction: out
+  class: ReactingChemicals
+- id: BColumn
+  title: Topping and refining
+  ports:
+  - id: pS20
+    direction: in
+  - id: pS21
+    direction: out
+  - id: pS22
+    direction: out
+  class: Distilling
+steps:
+- id: Mill
+  title: Wet mill and slurry pump
+  ports:
+  - id: pS1
+    direction: in
+    delegates: pS1
+  - id: pS2
+    direction: in
+    delegates: pS2
+  - id: pS3
+    direction: out
+    delegates: pS3
+  block: BMill
+  class: Mixing
+- id: Gas
+  title: Entrained gasifier and water quench
+  ports:
+  - id: pS3
+    direction: in
+    delegates: pS3
+  - id: pS4
+    direction: in
+    delegates: pS4
+  - id: pS5
+    direction: in
+    delegates: pS5
+  - id: pS6
+    direction: out
+    delegates: pS6
+  - id: pS7
+    direction: out
+    delegates: pS7
+  block: BGas
+  class: ReactingChemicals
+  reactions:
+  - GASIFY
+- id: Shift
+  title: Partial sour shift
+  ports:
+  - id: pS7
+    direction: in
+    delegates: pS7
+  - id: pS8
+    direction: out
+    delegates: pS8
+  block: BShift
+  class: ReactingChemicals
+  reactions:
+  - WGS
+- id: Wash
+  title: Condensation and cold methanol wash
+  ports:
+  - id: pS8
+    direction: in
+    delegates: pS8
+  - id: pS9
+    direction: out
+    delegates: pS9
+  - id: pS10
+    direction: out
+    delegates: pS10
+  - id: pS11
+    direction: out
+    delegates: pS11
+  - id: pS12
+    direction: out
+    delegates: pS12
+  block: BWash
+  class: Absorbing
+- id: Mix
+  title: Makeup and recycle compression
+  ports:
+  - id: pS12
+    direction: in
+    delegates: pS12
+  - id: pS13
+    direction: out
+    delegates: pS13
+  - id: pS16
+    direction: in
+    delegates: pS16
+  - id: pE1
+    direction: in
+    kind: energy
+    delegates: pE1
+  block: BMix
+  class: Compressing
+- id: Reactor
+  title: Boiling-water converter
+  ports:
+  - id: pS13
+    direction: in
+    delegates: pS13
+  - id: pS14
+    direction: out
+    delegates: pS14
+  block: BReactor
+  class: ReactingChemicals
+  reactions:
+  - SYN
+- id: Flash
+  title: Cooler and high pressure separator
+  ports:
+  - id: pS14
+    direction: in
+    delegates: pS14
+  - id: pS15
+    direction: out
+    delegates: pS15
+  - id: pS20
+    direction: out
+    delegates: pS20
+  block: BFlash
+  class: SeparatingByFlash
+- id: Split
+  title: Purge split
+  ports:
+  - id: pS15
+    direction: in
+    delegates: pS15
+  - id: pS16
+    direction: out
+    delegates: pS16
+  - id: pS17
+    direction: out
+    delegates: pS17
+  block: BSplit
+  class: SplittingMaterial
+- id: Burn
+  title: Purge oxidiser
+  ports:
+  - id: pS17
+    direction: in
+    delegates: pS17
+  - id: pS18
+    direction: in
+    delegates: pS18
+  - id: pS19
+    direction: out
+    delegates: pS19
+  block: BBurn
+  class: ReactingChemicals
+  reactions:
+  - OX
+- id: Column
+  title: Topping and refining
+  ports:
+  - id: pS20
+    direction: in
+    delegates: pS20
+  - id: pS21
+    direction: out
+    delegates: pS21
+  - id: pS22
+    direction: out
+    delegates: pS22
+  block: BColumn
+  class: Distilling
+streams:
+- id: S1
+  title: Delivered coal
+  from: COAL.pS1
+  to: Mill.pS1
+  template: TS1
+  state:
+    design:
+      flow:
+        value: 258976.57855314892
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          FUEL: 0.8361325437474928
+          ASH: 0.08362834235689313
+          H2O: 0.080239113895614
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S2
+  title: Slurry water
+  from: WATER.pS2
+  to: Mill.pS2
+  template: TS2
+  state:
+    design:
+      flow:
+        value: 116887.78790337681
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S3
+  title: Coal slurry
+  from: Mill.pS3
+  to: Gas.pS3
+  template: TS3
+  state:
+    design:
+      flow:
+        value: 375864.36645652575
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          FUEL: 0.5761087368778618
+          ASH: 0.0576212695495427
+          H2O: 0.3662699935725955
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 305
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3100
+        provenance: assumed
+        source: D-004
+- id: S4
+  title: Oxygen
+  from: OXY.pS4
+  to: Gas.pS4
+  template: TS4
+  state:
+    design:
+      flow:
+        value: 182239.40515573308
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          O2: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3100
+        provenance: assumed
+        source: D-004
+- id: S5
+  title: Quench water
+  from: QUENCH.pS5
+  to: Gas.pS5
+  template: TS5
+  state:
+    design:
+      flow:
+        value: 174032.9286561388
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3100
+        provenance: assumed
+        source: D-004
+- id: S6
+  title: Granulated slag
+  from: Gas.pS6
+  to: SLAG.pS6
+  template: TS6
+  state:
+    design:
+      flow:
+        value: 21657.781973659567
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          ASH: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 330
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S7
+  title: Wet raw gas
+  from: Gas.pS7
+  to: Shift.pS7
+  template: TS7
+  state:
+    design:
+      flow:
+        value: 710478.918294738
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.5115955779016849
+          H2: 0.024547820660473566
+          CO2: 0.08931258593310029
+          H2S: 0.006915439292545446
+          N2: 0.005685207076574954
+          H2O: 0.36194336913562086
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 500
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3050
+        provenance: assumed
+        source: D-004
+- id: S8
+  title: Shifted gas
+  from: Shift.pS8
+  to: Wash.pS8
+  template: TS8
+  state:
+    design:
+      flow:
+        value: 710478.918294738
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.2842197655009361
+          H2: 0.04091303443412261
+          N2: 0.005685207076574954
+          CO2: 0.44656292966550143
+          H2S: 0.006915439292545446
+          H2O: 0.21570362403031948
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 550
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3020
+        provenance: assumed
+        source: D-004
+- id: S9
+  title: CO2 vent
+  from: Wash.pS9
+  to: VENT.pS9
+  template: TS9
+  state:
+    design:
+      flow:
+        value: 317273.5472192746
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO2: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S10
+  title: Sulfur feed
+  from: Wash.pS10
+  to: ACID.pS10
+  template: TS10
+  state:
+    design:
+      flow:
+        value: 4913.273828100617
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          H2S: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 150
+        provenance: assumed
+        source: D-004
+- id: S11
+  title: Sour water
+  from: Wash.pS11
+  to: SOUR.pS11
+  template: TS11
+  state:
+    design:
+      flow:
+        value: 152993.12683353096
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S12
+  title: Clean gas
+  from: Wash.pS12
+  to: Mix.pS12
+  template: TS12
+  state:
+    design:
+      flow:
+        value: 235298.97041383182
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.8581939444781301
+          H2: 0.12353580807339594
+          N2: 0.017166329996865647
+          H2O: 0.0011039174516082482
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 303
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 3000
+        provenance: assumed
+        source: D-004
+- id: S13
+  title: Converter feed
+  from: Mix.pS13
+  to: Reactor.pS13
+  template: TS13
+  state:
+    design:
+      flow:
+        value: 476240.2449909492
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.6883331213270597
+          H2: 0.09908458212033935
+          N2: 0.21203687721327097
+          H2O: 0.000545419339329918
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 478
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 5200
+        provenance: assumed
+        source: D-004
+- id: S14
+  title: Converter effluent
+  from: Reactor.pS14
+  to: Flash.pS14
+  template: TS14
+  state:
+    design:
+      flow:
+        value: 476240.2449909492
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.27533324853082386
+          H2: 0.03963383284813574
+          N2: 0.21203687721327097
+          MEOH: 0.4724506220684395
+          H2O: 0.000545419339329918
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 519
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 5070
+        provenance: assumed
+        source: D-004
+- id: S15
+  title: Separator gas
+  from: Flash.pS15
+  to: Split.pS15
+  template: TS15
+  state:
+    design:
+      flow:
+        value: 250980.49435116397
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.5224500576168595
+          H2: 0.0752059490293173
+          N2: 0.40234399335382326
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-004
+- id: S16
+  title: Recycle
+  from: Split.pS16
+  to: Mix.pS16
+  template: TS16
+  state:
+    design:
+      flow:
+        value: 240941.2745771174
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.5224500576168595
+          H2: 0.0752059490293173
+          N2: 0.4023439933538232
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-004
+- id: S17
+  title: Purge
+  from: Split.pS17
+  to: Burn.pS17
+  template: TS17
+  state:
+    design:
+      flow:
+        value: 10039.219774046549
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO: 0.5224500576168588
+          H2: 0.0752059490293172
+          N2: 0.402343993353824
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 110
+        provenance: assumed
+        source: D-004
+- id: S18
+  title: Air
+  from: AIR.pS18
+  to: Burn.pS18
+  template: TS18
+  state:
+    design:
+      flow:
+        value: 38588.60245927212
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          O2: 0.2329092179584231
+          N2: 0.7670907820415768
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S19
+  title: Stack gas
+  from: Burn.pS19
+  to: STACK.pS19
+  template: TS19
+  state:
+    design:
+      flow:
+        value: 48627.82223331867
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          CO2: 0.16946823809638592
+          H2O: 0.138742998446063
+          N2: 0.691788763457551
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 450
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S20
+  title: Crude methanol
+  from: Flash.pS20
+  to: Column.pS20
+  template: TS20
+  state:
+    design:
+      flow:
+        value: 225259.75063978528
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          MEOH: 0.9988468839237923
+          H2O: 0.001153116076207734
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 310
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-004
+- id: S21
+  title: AA methanol
+  from: Column.pS21
+  to: AA.pS21
+  template: TS21
+  state:
+    design:
+      flow:
+        value: 225000.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          MEOH: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 298
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: S22
+  title: Bottoms
+  from: Column.pS22
+  to: WW.pS22
+  template: TS22
+  state:
+    design:
+      flow:
+        value: 259.7506397852818
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+        basis: mass
+      composition:
+        values:
+          H2O: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003'
+      temperature:
+        value: 373
+        provenance: assumed
+        source: D-004
+      pressure:
+        value: 101
+        provenance: assumed
+        source: D-004
+- id: E1
+  title: Site drives and refrigeration
+  from: POWER.pE1
+  to: Mix.pE1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 45000
+        provenance: assumed
+        source: D-004
+layout:
+  bfd: {}
+  pfd: {}
