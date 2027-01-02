@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1126
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1126-helium-recovery.md
+    issue: 1126
+    author: codex
+  sha256: 4c3b857022e35c70ccde860abf9c2494c9cbc896f15787542c12ebc8d741bbe7
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and operations sets 1,000 kg contained helium at storage inlet. The Darwin nameplate
+          of 860 L/h is evidence of scale; no design capacity is set.
+      feeds:
+        state: present
+        evidence: Feed alternatives selects the nitrogen-rich off-gas of Darwin LNG at about 3 mol% He.
+          Screening balance assumes 96% N2 and 1% CH4 and needs 9,252 kmol per functional unit.
+      product_grade_state:
+        state: present
+        evidence: Product and operations gives saturated liquid helium at 99.999 mol%, with 1 atm absolute
+          proposed as reference state; the actual transfer pressure is OPEN.
+      route:
+        state: present
+        evidence: 'Product and operations follows the Darwin sequence: cold nitrogen condensation to 25%
+          He, catalytic hydrogen oxidation and drying, a second cold stage to 99%, adsorption and modified
+          Brayton liquefaction.'
+      boundary:
+        state: present
+        evidence: Product and operations includes pipeline, metering, compression and the nitrogen cold
+          box. Extraction, LNG production, downstream storage losses, filling and distribution are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: feed N2 and CH4, 90% helium recovery, cryogenic adsorption, routing of rejects
+          to site fuel, and 298 K for the minimum work.'
+      comparison:
+        state: absent
+        evidence: Read the whole file. Odolanów appears only as an alternative feed with an OPEN percentage
+          basis and a yearly output; no reference value is set beside the recovery, balance or work of
+          this case.
+      target:
+        state: absent
+        evidence: 'Evidence needed lists plant records to gather and balances to validate in two tiers,
+          without choosing one as the next output. Close call: the second tier mentions closing recycle,
+          exchanger and expander balances.'
+    consistency:
+      confirmed: true
+      evidence: 'The items present agree. Recomputed: 249.813 kmol product helium, 9,252.32 kmol feed,
+        all three table rows, reject helium fraction 0.00308325 and 728.44 kWh minimum work. The nameplate
+        of 860 L/h is about 2.6 t/d at a liquid density near 0.125 kg/L, in line with the 2.5 t/d the
+        plant report also gives. lng-terminal-1 D-004 removes helium in the trains and natural-gas-processing-1
+        reports no helium, as stated.'
+    sources:
+      confirmed: true
+      evidence: 'Every source with a claim was read. Confirmed: the Darwin plant report gives about 3
+        mol% He, 860 L/h at 99.999%, 25% and 99% enrichment at liquid nitrogen temperature, catalytic
+        oxidation with air, drying, adsorption, a modified Brayton cycle, commissioning and the first
+        shipment. ORLEN gives 0.3 to 0.4% He in the original gas and recovery with nitrogen removal at
+        Odolanów. The Wrocław slides give 446 t/year on PDF p. 67. Nippon Helium gives 4.25 K and 4.003
+        kg/kmol. Brown EHS covers cryogenic contact, brittle piping, high pressure and asphyxiation. The
+        two library designs match. No mismatch found.'
+    open: []
+    deferred:
+    - Overall recovery and electricity of a running plant; the 90% recovery is ASSUMED.
+    - 'Methane in the feed needs an assay: the plant report mentions a methane limit for safety at the
+      first nitrogen stage, and the 1% here is ASSUMED.'
+    - Helium solubility, freeze-out, adsorber cycle and the allocation with the LNG host.
 ---
 # Helium recovery and purification · discovery brief for #1126
 

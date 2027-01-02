@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1122
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1122-fluorinated-specialty-gases.md
+    issue: 1122
+    author: claude
+  sha256: 0afde8feedad55d4df2bc63cff82a42f4a346a483588ef06c45bdc0d65920677
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and gate sets 1,000 kg of NF3 in filled cylinders; Recommendation and the fluorine
+          note give an ASSUMED 500 t/a.
+      feeds:
+        state: present
+        evidence: 'Balance per tonne of NF3: 1,912.7 kg F2 and 312.8 kg ammonia to the reactor, 1,098
+          kg fresh HF for the whole site with 90% HF return ASSUMED, and about 30 MWh for the F2. Potassium
+          hydroxide and liquid nitrogen are named.'
+      product_grade_state:
+        state: present
+        evidence: 'Product table: NF3, CAS 7783-54-2, at least 99.99 vol% (ASSUMED), in cylinders. The
+          CF4 limit and the cylinder fill are OPEN.'
+      route:
+        state: present
+        evidence: Route decision selects direct fluorination of ammonia in molten ammonium fluoride-HF
+          salt in a packed column; electrolysis of the salt is the main variant.
+      boundary:
+        state: present
+        evidence: The table under Product and gate lists in, inside (F2 cells to cylinder filling and
+          vent destruction), out, and excluded HF and ammonia making, transport and use.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: 97% NF3 recovery in purification, 90% HF return, purity, 500 t/a, condensation
+          for HF recovery, 96% rectifier and 0.4 kg CO2/kWh.'
+      comparison:
+        state: present
+        evidence: Route decision compares both routes on grid electricity, 29.6 against 29.9 MWh/t; the
+          gas table compares NF3, SF6, CF4 and C2F6 by F2 demand and GWP.
+      target:
+        state: present
+        evidence: Thin. Recommendation names a linked NF3 process model at 500 t/a with yield, HF recovery
+          and loss as variables, to follow the fluorine process. No diagram or stream table is specified.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: F2 demand of 1.60, 0.78, 0.86 and 0.83 t/t for the four gases; yield 86.5%
+        and selectivity 88.3%; 1,912.7 kg F2, 313 kg ammonia, 1,103 kg HF and 54 kg nitrogen per tonne;
+        29.6, 29.9 and 57 MWh; site fluorine balance 1,042.5 kg with fresh HF of 988, 1,098 and 2,090
+        kg; 422 kg KOH and 294 kg CaF2; 16 GJ reaction heat; every loss row, the 0.07% break-even and
+        1.55 t reporting equivalent. Differences are below 0.5 kg. HF need, HF loss and 15.5 MWh/t match
+        the fluorine brief. The eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 1 (all four GWP100 values), 2 (over 2,000 t/a, Hometown), 3 (SF6 production
+        end in 2010, 31 t of NF3 in 2022), 10 in the library, 13 (0.8-2%, 1.5% and 3%), 15 (0.07 ± 0.01
+        for 2020), 16 (over 99.9%, about 820 °C, nitric oxide), 17 (88% and 96%), 18, 19 and 20 (transport
+        class, 10 ppm, thresholds). Unreachable: patents 4, 5, 7, 8, 9, 11 and 12 (HTTP 429), 14 (captcha
+        page), 21 (empty response), 22 and 23 (robots rule). Values from 6 were not checked at the source.
+        The route choice and reactor balance rest on unread patents 7 to 9.'
+    open:
+    - 'Unreachable sources: US 7,045,107 [7] carries the reactor balance, yield and salt conditions; US
+      5,637,285 [8] the older yields and waste salt; US 5,085,752 [9] the cell data for the variant; US
+      6,361,679 [4], US 5,832,746 [5], US 4,156,598 [11] and US 5,069,887 [12] purity, hazards and purification
+      (all HTTP 429); Arnold et al. [14] the assumed 2% and 1% losses (captcha page); Regulation (EU)
+      2024/573 [21] the EU rules (empty response); 40 CFR 98 subparts L [22] and A [23] the US reporting
+      rules (robots rule). Boiling points and enthalpies from [6] are also unchecked. Needed: a reading
+      at the cited places, first [7], Example 1.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - The fluorine process is to be built first; NF3 then links to it.
+    - Measured NF3 losses by vent, leak and cylinder, without which results are to be shown only as a
+      range.
+    - HF recovery method, purification utilities, waste salt, vent destruction at a production plant and
+      the safety review.
 ---
 # Fluorinated specialty gases: nitrogen trifluoride by direct fluorination
 

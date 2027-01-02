@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1136
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -13,7 +14,81 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: absent
+  target: present
+acceptance:
+  brief:
+    document: 1136-paper-paperboard.md
+    issue: 1136
+    author: claude
+  sha256: a55a4b6f2d785f00eee42d505e1142ac7bd3cd1fbba243f80faece50bb2fec70
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table sets 1,000 kg of paper at 4.5% moisture in slit reels. Evidence of commercial
+          scale proposes 25 t/h saleable, 200,000 t/a at 8,000 h/a, from 30 t/h at the reel.
+      feeds:
+        state: present
+        evidence: Fibre and filler balance needs 765 kg of air-dry bleached kraft pulp (65% birch, 35%
+          pine), 442 kg of carbonate slurry at 52% solids, 70 kg of starch and 5 kg of other additives.
+      product_grade_state:
+        state: present
+        evidence: Uncoated woodfree printing paper of 80 g/m² with 21.5% precipitated calcium carbonate
+          and 4.5% moisture. Brightness, opacity and stiffness are OPEN.
+      route:
+        state: present
+        evidence: Route choice selects an uncoated woodfree machine separate from the pulp mill. Ten steps
+          run from bale pulping through press, two dryers and film press to the slitter.
+      boundary:
+        state: present
+        evidence: Boundary and steps keeps broke, water loops, starch cooking and effluent treatment inside.
+          Pulping of wood, filler and starch making, steam, sheet cutting and packaging are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include 15% broke, 15% solids off the wire, 12% size solution, 5 kg/t
+          of other additives, sludge half fibre and half filler, and steam at 4 bar(a).
+      comparison:
+        state: present
+        evidence: Independent checks set 765 kg of pulp beside 798 and 775 kg/t at Munkedals. Whole mill
+          sets 1,280 kWh of heat and 600 kWh of power beside the European reference mill and Munkedals
+          2024.
+      target:
+        state: present
+        evidence: 'The opening recommends modelling one machine that makes uncoated office paper from
+          bought kraft pulp. Thin: no diagram or stream table is named, and the closing section lists
+          data gaps.'
+    consistency:
+      confirmed: true
+      evidence: Ran the calculation in the brief. It returns the balance (993.3 kg dry solids fed), 1,581
+        kg evaporated, 1,379 kWh of boiler heat, 5,100 kg of fresh water, 25.1 t/h saleable, the patent
+        check at 206.8 kg of filler and all sensitivity rows. Pulp need is 46% of kraft-pulp-1's 41.7
+        t/h. All agree. Broke at 15% and the 32% of the patent run are kept apart openly.
+    sources:
+      confirmed: false
+      evidence: '[2] in its Swedish edition supports capacity, output, pulp, filler, starch, waste, water
+        and effluent figures. [3] supports the energy table, mill example, step ranges, broke, rejects,
+        effluent range and the woodfree definition. [8] documents the property functions. The screening
+        activity in the library matches the comparison table. Not read: [1] and [7], US patents (rate
+        limit); [4] product profile (404); [6] product profile (only the archive banner came back); [5]
+        and [9] French inspections (site closed over the holidays).'
+    open:
+    - '[1] US 7,198,696 was not reachable (rate limit). It carries the reference sheet (80 g/m², 21.5%
+      filler, 4.5% moisture), the 65/35 furnish, surface size, headbox solids, 30 t/h machine rate and
+      white water filler. Product and size rest on it. Needed: a reading of columns 14 and 15.'
+    - 'Other unreachable sources: [7] US 4,643,801 (rate limit) carries the 0.9% wet-end starch dose and
+      retention; [6] Munken Print profile (archive banner only) the mill''s steam, power and dry waste;
+      [4] Munken Design profile (404) a composition check; [5] and [9] inspections (site closed) the Clairefontaine
+      capacity and tank failure. Needed: a reading of these values, with [7] first because it enters the
+      balance.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Whether the 320 kg/t of filler at Munkedals is dry or slurry, which decides the strength of the
+      main check.
+    - First-pass retention, save-all performance, broke rate and starch loss on one named machine.
+    - Inventories for hardwood kraft pulp and precipitated carbonate, and heat for starch cooking and
+      hall heating.
 ---
 # Paper and paperboard: uncoated woodfree printing paper, 80 g/m²
 

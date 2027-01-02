@@ -122,3 +122,4 @@ with an ADR in the same pull request.
 | [0082](0082-design-brief-acceptance.md) | Record design brief acceptance as a phase-2 planning gate | **Accepted**, 2027-01-01 |
 | [0083](0083-discovery-brief-measurement.md) | Measure discovery briefs independently of process folders | **Proposed**, 2027-01-02 |
 | [0084](0084-a-family-names-only-classes-its-members-are-in.md) | A product or sector family of `taxonomy/families.yaml` names only NACE/ISIC classes every member is in, from the NACE Rev. 2 and ISIC Rev.4 explanatory notes; new families `pulp` (17.11, group `pulp-and-paper`), `coal-preparation` (05.10), `natural-gas-processing` (06.20), `lng-terminals` (52.10, 52.22) and `biodiesel` (20.59); `fuels` removed | **Proposed**, 2027-01-02 |
+| [0085](0085-standalone-brief-acceptance.md) | Keep a discovery brief's phase-2 acceptance record in its front matter | **Proposed**, 2027-01-02 |

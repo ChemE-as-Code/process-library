@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1109
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1109-bio-sng.md
+    issue: 1109
+    author: claude
+  sha256: 56b296acf3dc0ff9c5b42d81270a066b1ae0576579f58c3ba8f8d9a0326f427f
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product, feed and gate sets 1,000 Nm³ SNG (35.1 GJ LHV) as functional unit. The data
+          belong to a 20 MW SNG plant at 80% load; no design capacity is chosen.
+      feeds:
+        state: present
+        evidence: Product, feed and gate takes stem-wood chips at 10% moisture, CH1.44O0.66 and 0.5% ash.
+          The balance needs 3.48 t dry wood, and Utilities and consumables lists 1,219 kWh, RME, olivine
+          and carbon.
+      product_grade_state:
+        state: present
+        evidence: Product, feed and gate gives dry SNG with 97.5% CH4, 1.8% H2, 0.5% CO2 and 0.2% N2 at
+          10 bar(a), inside the GoBiGas grid limits.
+      route:
+        state: present
+        evidence: Route decision selects an atmospheric dual fluidised bed steam gasifier with fixed-bed
+          methanation, against fluidised-bed and VESTA methanation, pressurised oxygen-blown, waste-fed
+          and air-blown options.
+      boundary:
+        state: present
+        evidence: Product, feed and gate runs from dried wood to SNG at the plant fence. Forestry, chipping,
+          drying, grid injection and CO2 use are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in the tables: product composition, outlet pressure, ash, the reading of 80%
+          load as 16 MW SNG, ethane for other C2 and C3, and zero losses. Sensitivity varies load, moisture
+          and ash.'
+      comparison:
+        state: present
+        evidence: Efficiency compares the calculated 55.6% (LHV, daf) with 50-63% reported for GoBiGas
+          on pellets and 30.4% carbon retention with about 30%. Utilities compares per GJ with a 6.1 MW
+          design study.
+      target:
+        state: present
+        evidence: 'Evidence still needed asks for a steam and heat balance with shift steam, amine reboilers
+          and the methanation heat. Thin: there is no section for the next output.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: wood HHV 19.57 and LHV 18.25 MJ/kg with the named
+        package equation, gas yield near 56.9 kmol/t, 3.476 t dry wood, 0.281 kmol CH4 per kmol gas, 21%
+        burnt, 55.6% efficiency, 30.4% carbon to product, mass totals of 7,444.8 kg, the C, H and O rows,
+        5.98 GJ of methanation heat and the consumables per 1,000 Nm³. The chip feed against pellet data
+        is stated as an extrapolation. The sensitivity rows were not rerun.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] Tables 2 and 3, 32 MW and 20 MW, 150 t/d, 8% moisture, 16 bar and the
+        5 to 10 point penalty; [2] grid limits, 65% goal, 70% potential and 10% pellet moisture; [3] 12,000
+        h, 67 GWh, 1,850 and 1,750 h, 50-63%, the 48/22/30% carbon split and 0.04% methane slip; [4] 61.8%,
+        about 65%, plant sizes; [5] status of Swindon, Gaya, Güssing, Bio2G and Salamandre; [6] closure
+        in 2018 and 65 GWh. [1] and [2] were read as repository copies, since the publisher links gave
+        HTTP 403. Not confirmed: [3] Table 3.8 and [4] Table 5, whose cells are missing from the retrieved
+        text. No mismatch found.'
+    open:
+    - 'Two tables could not be read in the retrieved text: [3] Table 3.8, which carries the average of
+      97.1% CH4 and 2.3% H2 with single samples up to 3.6%, and [4] Table 5, which carries the per-GJ
+      consumptions used as comparison. Needed: a check of both tables on the original pages.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Methanation on dried chips is unproven at scale; the chip case needs run data or a pellet reference
+      case before design.
+    - Dryer, natural gas use, CO2 outlet, site pressure and Wobbe limits need decisions at design basis.
+    - Reactor temperatures, recycle, CO2 wash duty, excess air and the split of electricity belong to
+      the model.
 ---
 # Bio-SNG from wood by dual fluidised bed gasification and methanation
 

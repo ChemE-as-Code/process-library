@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1143
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1143-phenolic-resins.md
+    issue: 1143
+    author: claude
+  sha256: 7e9f1d61667b0848523eb21f35b0138235676bfa7fc11e897270e4e7a6c46731
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Routes section sets 15 kt/a over 8,000 h/a (ASSUMED), from two reactors of 33.4 m³ making
+          14.9 t per batch in a 16 h cycle; the functional unit is 1,000 kg of flakes.
+      feeds:
+        state: present
+        evidence: 'Mass balance per tonne: 1,047.6 kg of phenol charged, 909.5 kg fresh with recovery,
+          249.5 kg of formaldehyde as 40% formalin and 10.5 kg of oxalic acid. Feeds are mapped to library
+          producers.'
+      product_grade_state:
+        state: present
+        evidence: Solid novolac flakes at the gate without hardener, formaldehyde to phenol 0.746, 0.4
+          wt% free phenol, molecular weight 3,600. Softening point, free formaldehyde and water are OPEN.
+      route:
+        state: present
+        evidence: Routes table selects batch novolac with oxalic acid at 100 °C, atmospheric dewatering
+          to 130 °C and vacuum phenol stripping to 180 °C; resol and resorcinol resins are variants.
+      boundary:
+        state: present
+        evidence: Boundary has seven inside steps from charging to flaking, phenol recovery and collection
+          of vents and wastewater; feed making, steam, treatment units and moulding compounds are outside.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: 98% of formaldehyde bound as bridges, anhydrous oxalic acid fully broken down,
+          formalin without methanol, dry flakes, 95% phenol recovery, reactor fill and cycle time.'
+      comparison:
+        state: present
+        evidence: 'Against the library''s moulding-compound estimate: 907 kg phenol and 232 kg formaldehyde
+          per tonne of novolac there, 909 and 250 kg here, the match depending on the assumed 95% phenol
+          recovery.'
+      target:
+        state: present
+        evidence: 'Priority calls the recipe good enough for a concept model and gives a runnable balance
+          script. Thin: no diagram or stream table is named, and the open points are data requests.'
+    consistency:
+      confirmed: true
+      evidence: 'Ran the printed script and compared every case: 1,681.9 kg in and out, 145.4 kg phenol
+        distilled, 523.1 kg water, 909.5 kg fresh phenol, 1,621 MJ needed and 716 MJ released, all sensitivity
+        rows and the 1% yield case. Also recomputed the four conversions of 95.2-99.7%, the 0.746 and
+        0.889 ratios, 8.4 wt% phenol solubility, batch size and capacity, feed demand at 15 kt/a and oxygen
+        demand. Library capacities and both screening entries match. All agree within rounding.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [2] kettle 5 with sulfuric or oxalic acid, flaker, crusher, grinder, incinerated
+        wastewater and oxidiser; [3] reactors of 8,836 and 8,835 US gallons, flakers, hexamine station,
+        phenol distillate decanter and extraction column with butyl acetate equipment; [12] latent heats,
+        recalculated with the packages; [13] the 1997 explosion and six further incidents; [14] seven
+        deaths and 37 injured. Not read: patents [1], [4] to [8], [10] and [18] (HTTP 429); [9], where
+        the page describes the data but shows no solubility value; [11], abstract page only; [15] to [17]
+        (robots.txt excludes them).'
+    open:
+    - 'Sources still to be read: [1] carries the recipe, resin yield, product properties and conditions;
+      [4] to [8] and [10] the grade range, hardener and variants; [18] the leftover formaldehyde behind
+      the 98% (all HTTP 429, host rate limit); [9] the 1.72 mol% phenol solubility (landing page without
+      values); [11] reaction heat and heat capacity (abstract page only); [15] to [17] US exposure and
+      vent limits (robots.txt excludes the pages). Needed: a reading of each cited passage, [1] first
+      because the balance rests on it.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A plant batch record with distillate mass and phenol content, metered steam and power, and the real
+      phenol recovery, before energy or emission results are published.
+    - Softening point, free phenol and water agreed with one user of the resin.
+    - Reaction heat at this ratio, relief design, dust explosion and the hazard study.
 ---
 # Phenolic resins: solid novolac with oxalic acid
 

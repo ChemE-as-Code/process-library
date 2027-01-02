@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1079
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1079-meat-processing.md
+    issue: 1079
+    author: codex
+  sha256: 45f5efc2cfd64e151f94c519fb8d12965fb198d1fe0fb274080dea64142bdfe0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The introduction assumes one batch yielding 1 t of chilled ham before slicing as basis
+          and functional unit. Batch frequency and annual capacity are open.
+      feeds:
+        state: present
+        evidence: Boundary and route takes chilled, boneless, skinless, pretrimmed pork thighs. S2 batch
+          balance gives 1242.24 kg raw pork and 160.29 kg retained brine with an itemised recipe, including
+          9.67 kg olive powder.
+      product_grade_state:
+        state: present
+        evidence: 'Cooked whole-muscle ham, chilled to 4 °C and packed as 70 g slices under 80% N2 and
+          20% CO2. What a tonne contains gives the S2 assay: 64.42% moisture, 25.14% protein, 10.45% fat,
+          1.82% NaCl.'
+      route:
+        state: present
+        evidence: Boundary and route gives injection, 70 min intermittent tumbling, overnight hold, moulding,
+          steam cooking from 40 to 73 °C to a 69 °C core, blast chilling, slicing and gas-flushed sealing.
+      boundary:
+        state: present
+        evidence: Boundary and route starts at trimmed chilled thighs and ends at chilled dispatch. Farming,
+          slaughter, deboning, skinning, primary trimming, by-product recovery and distribution are outside.
+      assumptions:
+        state: present
+        evidence: S2 batch balance marks as ASSUMED the raw-meat basis of ingredient percentages, full
+          retention of additions through moulding and dry ingredients. The plus sign in the yield formula
+          is a stated interpretation.
+      comparison:
+        state: present
+        evidence: S2 batch balance sets the trial's 80.5% yield against about 98% cited for high-quality
+          commercial ham. EU screening compares a calculated 31.00 mg nitrite ion/kg with a limit of 80
+          mg/kg.
+      target:
+        state: present
+        evidence: Open points and next step asks for a named line's production record, then a reconciled
+          composition and quantified losses on that same lot before a process entry is proposed.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 1242.24 kg pork, 1402.52 kg moulded, 402.52 kg loss, 12.9% injection, 9.67
+        kg powder, 127.3 kg brine water, 0.434 kg salt difference, 31.00 mg/kg nitrite ion and 14,286
+        packs. All agree. The 18.3 kg composition excess is disclosed. The basis lies upstream of slicing
+        while dispatch is sliced packs; the brief links them by pack count and leaves trim open.
+    sources:
+      confirmed: false
+      evidence: No scope-defining source could be read. A is excluded by robots rules at the DOI and at
+        the supplement page, so the route, assays, 80.5% yield, 28.7% loss, recipe and microbiology are
+        unconfirmed. B, C, D and the EUR-Lex notice returned HTTP 202 with no text. Only the CC BY 4.0
+        licence page and the FAO manual's rights statement on PDF page 3 were confirmed. Arithmetic on
+        A's figures is internally consistent, which is not confirmation.
+    open:
+    - 'Source A (article and supplementary Tables S1-S2) was not readable because robots rules exclude
+      both pages. It carries the whole recipe, route conditions, slice composition, yield, cooking loss
+      and day-30 counts. Needed: a person reads it, or supplies an openly retrievable copy, and confirms
+      each figure.'
+    - 'Source B (EU 2023/2108) returned HTTP 202 with no text. It carries the 80 mg/kg added and 45 mg/kg
+      residual nitrite ion limits and the 9 October 2025 date. Needed: the legal text read and the category
+      08.3.2 values confirmed.'
+    - 'Sources C and D (EC 852/2004, EC 2073/2005 and amendment EU 2024/2895) returned HTTP 202 with no
+      text. They carry the heat-treatment, hygiene and Listeria criteria. Needed: the cited articles and
+      annex items read and confirmed.'
+    - 'The balance and product composition rest on reduced-nitrite S2, yet EU screening and controls says
+      to validate the storage period before selecting S2, which the brief reports at the spoilage level
+      on day 30. Needed: a decision to adopt S2 as reference recipe with a stated storage limit, or another
+      recipe.'
+    deferred:
+    - Validated lethality, cooling and shelf-life studies for the actual mould, load and pack belong to
+      food-safety review.
+    - Heating, refrigeration, cleaning water, effluent load, bag and tray masses and slicing rejects follow
+      from plant records.
 ---
 # Meat processing from chilled pork to sliced cooked ham
 
