@@ -20,6 +20,7 @@ sys.path.insert(0, str(KIT / "scripts"))
 
 import lci_flows  # noqa: E402
 import open_categories as oc  # noqa: E402
+import open_cooling_water as cooling  # noqa: E402
 
 ENERGY, WATER, PM, ACID, SMOG, FRESHWATER, MARINE, MINERALS, ODP, RADIATION, HUMAN, ECO = oc.CATEGORIES
 KINDS = {
@@ -116,14 +117,38 @@ def test_every_fuel_that_enters_the_background_carries_its_energy(activities, fa
 # --- spot checks by hand: energy against the stated fuel and electricity amounts ---------------------
 
 
+def test_cooling_water_is_the_median_of_the_committed_plants(factors) -> None:
+    """The water of each technology is the median of the EIA extract, or zero with the reason stated (#3162)."""
+    found = cooling.medians(cooling.read(KIT))
+    for tid, rule in factors["technologies"].items():
+        assert tuple(rule["water"]) == (found[tid][:2] if tid in found else (0, 0)), tid
+    for ref in ("eia-water", "eia-923"):
+        assert factors["sources"][ref]["licence"] == "public-domain"
+
+
+def test_cooling_water_extract_keeps_tower_plants_only() -> None:
+    """Once-through, mixed, heat-and-power and unreported rows stay out; solar takes its generation from EIA-923."""
+    def row(code, net, taken=10.0, lost=4.0, kind="(RI) Recirculate: Induced Draft", second="", chp="N", tech="Conventional Steam Coal"):
+        return {"Generator Primary Technology": tech, "Plant Code": code, "Combined Heat and Power Generator?": chp,
+                "860 Cooling Type 1": kind, "860 Cooling Type 2": second, "Net Generation from Steam Turbines (MWh)": net,
+                "Water Withdrawal Volume (Million Gallons)": taken, "Water Consumption Volume (Million Gallons)": lost}
+
+    solar = "Solar Thermal with Energy Storage"
+    rows = [row(1, 100), row(1, 300), row(2, 100, kind="(ON) Once through No Cool Pond"), row(3, 100, kind="(RC) Recirculate: Cooling Pond"),
+            row(4, 100, second="ON"), row(5, 100, chp="Y"), row(6, 100, lost=" "), row(7, 0), row(8, " ", tech=solar), row(8, " ", tech=solar)]
+    made = cooling.extract(rows, [{"Plant Id": 8, "Reported Fuel Type Code": "SUN", "Net Generation (Megawatthours)": 50}])
+    assert [tuple(r.values()) for r in made] == [("Conventional Steam Coal", 1, 400, 20.0, 8.0), (solar, 8, 50, 20.0, 8.0)]
+    assert cooling.medians(made) == {"coal": (50000, 20000, 1), "solar-csp": (400000, 160000, 1)}
+
+
 def test_coal_electricity_by_hand(activities, factors) -> None:
-    """1 kWh at 39 %: 9.2308 MJ of coal; 1005 gal per MWh withdrawn, 687 evaporated; EMEP Table 3-2 per GJ."""
+    """1 kWh at 39 %: 9.2308 MJ of coal; 630 gal per MWh withdrawn, 520 evaporated; EMEP Table 3-2 per GJ."""
     act = activities[("electricity-coal", "GLO")]
     fuel = 3.6 / 0.39
     assert _mj(act, factors) == {"coal-hard": pytest.approx(fuel, rel=1e-5)}
     found = _amounts(act, factors)
-    assert found["water-cooling"] == pytest.approx(1005 * 3.785411784e-6, rel=1e-5)
-    assert found["water-to-air"] == pytest.approx(687 * 3.785411784e-6, rel=1e-5)
+    assert found["water-cooling"] == pytest.approx(630 * 3.785411784e-6, rel=1e-5)
+    assert found["water-to-air"] == pytest.approx(520 * 3.785411784e-6, rel=1e-5)
     assert found["water-cooling"] == pytest.approx(found["water-to-air"] + found["water-to-river"], rel=1e-5)
     assert (found["pm25"], found["pm10"], found["tsp"]) == pytest.approx(tuple(g * fuel * 1e-6 for g in (3.4, 7.7 - 3.4, 11.4 - 7.7)), rel=1e-5)
     assert (found["so2"], found["nox"]) == pytest.approx((820 * fuel * 1e-6, 209 * fuel * 1e-6), rel=1e-5)

@@ -354,7 +354,10 @@ The flows that `scripts/open_categories.py` adds to the files of `lci/open/` use
 form (`sources/category-factors.yaml` names the table of each). No table is copied:
 
 - European Environment Agency, EMEP/EEA air pollutant emission inventory guidebook 2023 (default emission factors).
-- Macknick J. et al. (2011), NREL/TP-6A20-50900, https://www.osti.gov/servlets/purl/1009674 (median water factors).
+- US Energy Information Administration, [Thermoelectric cooling water data](https://www.eia.gov/electricity/data/water/) 2024 and
+  [form EIA-923](https://www.eia.gov/electricity/data/eia923/) 2024 (final release). US government publications, in the
+  [public domain](https://www.eia.gov/about/copyrights_reuse.php) (read 2027-01-02). Changes: volumes and net generation are
+  summed per plant (`sources/cooling-water-2024.csv`), and the medians of the plants with cooling towers are used.
 - United Nations Statistics Division, 2016 Energy Balances (efficiencies of the primary energy convention).
 - IPCC 2006 Guidelines, Volume 2, Chapter 1, Tables 1.2 and 1.4 (net calorific values, CO2 per GJ).
 - US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore and of biomass; `lci/flows/NOTICE.md`).

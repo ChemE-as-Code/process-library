@@ -459,6 +459,7 @@ refused); the default build does not change with anything below.
   balance instead (`scripts/open_electricity_balance.py`, `lci/open/sources/electricity-balance-2024.csv`,
   Eurostat, CC BY 4.0; `electricity-mv` and `-lv` are `sourced`, #3162).
 - **Energy, water, air pollutants, nutrients and minerals** (#1813, #1818): `scripts/open_categories.py` with `lci/open/sources/category-factors.yaml`.
+  The cooling water of power plants is the median of US plants (EIA, public domain): `scripts/open_cooling_water.py`, `lci/open/sources/cooling-water-2024.csv`.
   It adds energy resources, water withdrawal and evaporation, PM, SO2, NOx, NH3, NMVOC and CO,
   nitrate and phosphate to water, and the metals and minerals of the mines to every activity, in the hand-written files between marker comments (`--check` fails when one is stale; run it after changing an input or
   adding an activity) and inside the other generators (rerun them after changing a factor). The notes of each activity end

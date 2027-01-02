@@ -47,11 +47,16 @@ sources:
     licence: MIT
     terms: "MIT licence, notice in lci/flows/NOTICE.md; one unit factor is used."
     url: "https://github.com/USEPA/fedelemflowlist"
-  nrel-water:
-    citation: "Macknick J., Newmark R., Heath G., Hallett K.C. (2011), A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies, NREL/TP-6A20-50900, Tables 1 to 3 (medians)"
-    licence: cited-facts
-    terms: "Report of the US National Renewable Energy Laboratory (contract DE-AC36-08GO28308); single medians are used, each with its table cited; no table is copied."
-    url: "https://www.osti.gov/servlets/purl/1009674"
+  eia-water:
+    citation: "US Energy Information Administration, Thermoelectric cooling water data, 2024 summary of boilers, generators and cooling systems (forms EIA-860 and EIA-923)"
+    licence: public-domain
+    terms: "US government publication, in the public domain (EIA, Copyrights and reuse, https://www.eia.gov/about/copyrights_reuse.php, read 2027-01-02). Changes: volumes and net generation summed per plant in cooling-water-2024.csv, medians of the plants by scripts/open_cooling_water.py."
+    url: "https://www.eia.gov/electricity/data/water/"
+  eia-923:
+    citation: "US Energy Information Administration, form EIA-923 detailed data 2024, final release, net generation of solar thermal plants"
+    licence: public-domain
+    terms: "US government publication, in the public domain (EIA, Copyrights and reuse, https://www.eia.gov/about/copyrights_reuse.php, read 2027-01-02)."
+    url: "https://www.eia.gov/electricity/data/eia923/"
   emep-1a1:
     citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)"
     licence: cited-facts
@@ -271,24 +276,26 @@ sets:
   steel-eaf: {per: product, ref: emep-steel, text: "EMEP/EEA 2023, 2.C.1 Table 3-15 (p. 40), electric arc furnace steel", g: {nox: 0.13, so2: 0.06, tsp: 0.03, pm10: 0.024, pm25: 0.021, co: 1.7, nmvoc: 0.046}}
 
 # Electricity per kWh generated, by technology of electricity-factors.yaml. The fuel is 3.6 MJ / efficiency
-# (that file's efficiency unless given here). Water: gal per MWh, medians of NREL/TP-6A20-50900 for tower cooling
-# (ASSUMED for every plant: once-through plants withdraw far more and evaporate less, dry-cooled plants less).
+# (that file's efficiency unless given here). Water: gal per MWh withdrawn and consumed, medians of the US plants with
+# recirculating cooling towers in 2024 (EIA, sources/cooling-water-2024.csv, scripts/open_cooling_water.py); tower cooling
+# ASSUMED for every plant: once-through plants withdraw far more and evaporate less, dry-cooled plants less.
+# `water_missing` names a use of water without a value under an open licence: it counts as zero and the notes say so.
 water_m3_per_kwh_of_gal_per_mwh: 3.785411784e-6
 technologies:
-  coal: {resource: coal-hard, set: power-coal, water: [1005, 687], water_text: "Tables 1 and 3, coal, generic, tower"}
-  gas: {resource: gas, set: power-gas, water: [253, 198], water_text: "natural gas combined cycle, tower"}
+  coal: {resource: coal-hard, set: power-coal, water: [630, 520], water_text: "98 conventional steam coal plants"}
+  gas: {resource: gas, set: power-gas, water: [248, 206], water_text: "219 natural gas combined cycle plants"}
   gas-open-cycle: {resource: gas, set: power-gas, water: [0, 0], water_text: "ASSUMED no cooling water in an open-cycle turbine"}
-  oil: {resource: oil, set: power-oil, water: [1203, 826], water_text: "natural gas steam plant, tower, ASSUMED for oil"}
-  nuclear: {resource: uranium, efficiency: 0.33, efficiency_text: "33 %, UN energy balances", ref: un-balances, water: [1101, 672], water_text: "nuclear, tower"}
-  hydro: {resource: hydro, efficiency: 1, water: [0, 0], water_text: "reservoir evaporation left out, because the median of the report (4,491 gal per MWh, 0.017 m3 per kWh) charges the whole reservoir to the electricity"}
+  oil: {resource: oil, set: power-oil, water: [1005, 716], water_text: "43 natural gas steam plants, ASSUMED for oil (the three oil plants that report made 0.1 TWh)"}
+  nuclear: {resource: uranium, efficiency: 0.33, efficiency_text: "33 %, UN energy balances", ref: un-balances, water: [1290, 645], water_text: "19 nuclear plants"}
+  hydro: {resource: hydro, efficiency: 1, water: [0, 0], water_text: "reservoir evaporation left out, because a reservoir serves more than the electricity and no allocation is sourced"}
   wind: {resource: wind, efficiency: 1, water: [0, 0], water_text: "wind turbines use none"}
   wind-offshore: {resource: wind, efficiency: 1, water: [0, 0], water_text: "wind turbines use none"}
-  solar: {resource: solar, efficiency: 1, water: [26, 26], water_text: "photovoltaic, cleaning water, withdrawal taken as the consumption"}
+  solar: {resource: solar, efficiency: 1, water: [0, 0], water_missing: "panel washing", water_text: "no value for panel washing under an open licence"}
   solar-pv-rooftop: {resource: solar, efficiency: 1, water: [0, 0], water_text: "panels ASSUMED not washed"}
-  solar-csp: {resource: solar, efficiency: 0.33, efficiency_text: "33 %, UN energy balances, solar thermal", ref: un-balances, water: [865, 865], water_text: "concentrated solar trough, tower, withdrawal taken as the consumption"}
-  bioenergy: {resource: biomass, efficiency: 0.30, efficiency_text: "ASSUMED 30 % net, a dedicated solid biomass steam plant", ref: own, set: power-biomass, water: [878, 553], water_text: "biopower steam plant, tower"}
-  biogas-engine: {resource: biomass, set: power-biogas, water: [35, 35], water_text: "biopower biogas, dry cooling, withdrawal taken as the consumption"}
-  other-renewables: {resource: geothermal, efficiency: 0.10, efficiency_text: "10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember's class, counted alike", ref: un-balances, water: [10, 10], water_text: "geothermal flash, freshwater, withdrawal taken as the consumption"}
+  solar-csp: {resource: solar, efficiency: 0.33, efficiency_text: "33 %, UN energy balances, solar thermal", ref: un-balances, water: [864, 864], water_ref: eia-923, water_text: "two parabolic trough plants, which report the withdrawal as consumed"}
+  bioenergy: {resource: biomass, efficiency: 0.30, efficiency_text: "ASSUMED 30 % net, a dedicated solid biomass steam plant", ref: own, set: power-biomass, water: [631, 551], water_text: "two wood-fired steam plants"}
+  biogas-engine: {resource: biomass, set: power-biogas, water: [0, 0], water_missing: "biogas engines", water_text: "no value for biogas engines under an open licence"}
+  other-renewables: {resource: geothermal, efficiency: 0.10, efficiency_text: "10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember's class, counted alike", ref: un-balances, water: [0, 0], water_missing: "geothermal plants", water_text: "no value for geothermal plants under an open licence"}
 
 # Engines of transport activities whose fuel is no input: the fuel is the direct CO2 of the row (stated in its
 # CO2 source) over the IPCC 2006 Table 1.4 CO2 factor, and its mass that energy over the net calorific value.

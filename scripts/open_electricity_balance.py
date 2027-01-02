@@ -211,15 +211,16 @@ def plan(activity: dict, factors: dict, spec: dict, gj: dict[str, float], genera
         take, lose = factors["technologies"][tid]["water"]
         withdrawn += kwh * take
         evaporated += kwh * lose
-        rows.append(f"{tid} {take:g}/{lose:g} x {kwh:.4f} kWh")
-    basis = f"NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: {'; '.join(rows)}"
-    result.add(factors, "resources", "water-cooling", withdrawn * gal, f"Water withdrawal. {basis}.", "nrel-water")
-    result.add(factors, "emissions", "water-to-air", evaporated * gal, f"Water consumption (evaporation). {basis}.", "nrel-water")
-    result.add(factors, "emissions", "water-to-river", (withdrawn - evaporated) * gal, f"Water returned, withdrawal less consumption. {basis}.", "nrel-water")
+        if take > 0:
+            rows.append(f"{tid} {take:g}/{lose:g} x {kwh:.4f} kWh")
+    basis = f"{open_categories.WATER_BASIS}: {'; '.join(rows)}"
+    result.add(factors, "resources", "water-cooling", withdrawn * gal, f"Water withdrawal. {basis}.", "eia-water")
+    result.add(factors, "emissions", "water-to-air", evaporated * gal, f"Water consumption (evaporation). {basis}.", "eia-water")
+    result.add(factors, "emissions", "water-to-river", (withdrawn - evaporated) * gal, f"Water returned, withdrawal less consumption. {basis}.", "eia-water")
     carried, inputs = open_categories.CARRIED, open_categories.INPUTS
     result.status = {
         "Energy resources": f"{carried}, biogas; the rest {inputs}; waste and recovered gases carry none",
-        "Water": f"{carried}, plant operation with tower cooling (ASSUMED); the rest {inputs}; reservoir evaporation not modelled",
+        "Water": f"{carried}, plant operation with tower cooling (ASSUMED){open_categories.missing_water(factors['technologies'], spec['water'].values())}; the rest {inputs}; reservoir evaporation not modelled",
         "Particulate matter and precursors": f"{carried}, combustion at the plant, that of waste not estimated; the rest {inputs}",
     }
     open_categories.further(result, activity["emissions"], activity["inputs"], "")

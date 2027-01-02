@@ -569,7 +569,6 @@ mapping check the same way).
 - US EPA (2022). *Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI)*, version 2.2.
 - European Environment Agency (2023). *EMEP/EEA air pollutant emission inventory guidebook 2023*.
 - European Commission (2021). Recommendation (EU) 2021/2279 on the use of the Environmental Footprint methods. OJ L 471.
-- Macknick, J., Newmark, R., Heath, G., Hallett, K. C. (2011). *A Review of Operational Water Consumption and Withdrawal
-  Factors for Electricity Generating Technologies*. NREL/TP-6A20-50900.
+- US Energy Information Administration. *Thermoelectric cooling water data*, 2024, and form EIA-923, 2024. Public domain.
 - US EPA, Federal LCA Commons Elementary Flow List (FEDEFL).
 - European Commission, JRC, Environmental Footprint reference package 3.1.

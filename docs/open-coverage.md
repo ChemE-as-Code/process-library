@@ -1347,7 +1347,7 @@ comes through its inputs. The notes of each activity end with a statement per ca
 | category | what is carried | sources | method |
 |---|---|---|---|
 | energy resources | fuel at its supply, the energy behind electricity, fuel of ships, aircraft and cars; net calorific value | IPCC 2006 Tables 1.2 and 1.4; UN energy balances (nuclear and solar thermal 33 %, geothermal 10 %, hydro, wind and photovoltaic at the electricity) | cumulative energy demand 1.0.0, the library's own: `cumulative_energy_demand` in `category-factors.yaml` ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md)) |
-| water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | Macknick et al. 2011 (NREL/TP-6A20-50900), medians, tower cooling ASSUMED | **inventory only** |
+| water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | US EIA, thermoelectric cooling water data 2024 (public domain), medians of the plants with cooling towers, tower cooling ASSUMED; panel washing, biogas engines and geothermal plants not modelled | **inventory only** |
 | particulate matter | PM in three size classes ([ADR 0055](adr/0055-emissions-without-a-flow-of-their-own-count-as-nmvoc-products-or-size-classes.md)), SO2, NOx and NH3 of combustion, engines, mining, coke, glass, sinter, pig iron and arc furnaces; NH3 of fertiliser | EMEP/EEA guidebook 2023, Tier 1 (steel and glass Tier 2) | TRACI 2.2 (US EPA, public domain): `lci/methods/traci-2.2-particulate.yaml` |
 
 **Cumulative energy demand.** The open variant carries and installs it as
