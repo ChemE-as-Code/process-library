@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1049
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1049-inulin-extraction.md
+    issue: 1049
+    author: codex
+  sha256: 9a12c53d9044bc6c383b501191d7ec05ac3b97ef76cabd562c481e1d3ee096aa
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Grade and route choice sets 1 t of as-sold bulk native inulin powder at the dryer collection
+          outlet.
+      feeds:
+        state: present
+        evidence: Screening balance gives 6,000 kg washed chicory roots (73.34% water, 16.48% inulin)
+          and 5,400 kg diffusion water per tonne. Lime and carbon dioxide doses are described but left
+          out of the balance.
+      product_grade_state:
+        state: present
+        evidence: 'Grade and route choice takes a commercial native powder: at least 90% inulin and at
+          most 10% free sugars on dry matter, 97 ± 2% dry matter, chains mainly of 2 to 60 units.'
+      route:
+        state: present
+        evidence: Grade and route choice selects chicory with slicing, 70 °C countercurrent diffusion,
+          preliming, simultaneous liming and carbonation, second carbonation, ion exchange, carbon, evaporation
+          and spray drying.
+      boundary:
+        state: present
+        evidence: Functional unit paragraph starts at drained, washed roots at the slicer and ends at
+          powder recovery. Farming, washing, seasonal storage, packaging and distribution are excluded.
+      assumptions:
+        state: present
+        evidence: Screening balance and Utilities label as assumed 6,000 kg of roots, the water and solids
+          in sludge and polishing losses, 900 kg product inulin, steam economy of 3 and 50% dryer efficiency.
+      comparison:
+        state: present
+        evidence: 'Route steps compare the chosen purification with conventional liming in [E] Example
+          2: sludge loss of 1.07 kg sugars per 100 kg cossettes against 0.33 to 0.42 kg inulin in Example
+          1.'
+      target:
+        state: present
+        evidence: 'Utilities and residuals closes by naming one plant campaign with metered utilities,
+          product assays and a full reagent and effluent balance. Only just a target: it is a run record,
+          but a plant must supply it.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: all rows of the balance, 11,400 kg total with 9,800.4 kg water and 988.8
+        kg inulin on each side, 91.0% recovery, 10.93% inulin in raw juice, 92.8% product purity, 2,425
+        kg concentrate at 40% solids, 1,844.8 kg steam, 6,555 MJ dryer heat and 64.2 kg sludge sugars.
+        The product row meets the stated grade and moisture.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [E] Example 1 and comparative Example 2, including both tables, lime doses,
+        pH, temperatures and losses. [D] supports 70 °C diffusion, ion exchange, carbon and the 40 and
+        50% solids limits. [B] supports industrial root processing at Pemuco. Not confirmed: [A], whose
+        data sheet is an image on PDF p. 68 with no text in the extract, [C] (HTTP 403) and [F] (robots
+        rule, general dust hazard only).'
+    open:
+    - 'Source A (BENEO sheet in a thesis annex) is an image without extractable text. It carries the product
+      grade: 90% inulin, 10% free sugars, 97 ± 2% dry matter, chain lengths 2 to 60. Needed: a visual
+      reading of PDF p. 68 or a readable specification.'
+    - 'Source C (Cosucra report) refused access with HTTP 403. It carries the marketed chicory ingredients
+      used to support the feed choice. Needed: a reading of p. 6, or reliance on B alone.'
+    deferred:
+    - Reagent, filter aid and regeneration balance with carbonation residence times and carbon dioxide
+      demand.
+    - Heat integration, evaporator and dryer sizing, and electricity use.
+    - Dust explosibility tests and co-product allocation once outlets are confirmed.
 ---
 # Inulin extraction from chicory root
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1105
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1105-aluminium-fluoride-cryolite.md
+    issue: 1105
+    author: claude
+  sha256: ba58777b1dfd390b5c339a81d9e53379468c85f00a581f7c4b0df79f59ed8491
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Recommendation takes 25,000-30,000 t/a (ASSUMED) so that one library HF plant can feed
+          it; the balance is per tonne of commercial product and rests on 58,970 t made in 2006.
+      feeds:
+        state: present
+        evidence: 'Material balance: 997.8 kg of aluminium hydroxide and 672.0 kg of HF per tonne of product,
+          with 1.17 GJ of dryer fuel, 131 kWh and 3.40 m³ of process, cooling and service water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product section: 1 t of high-density aluminium fluoride at 91% AlF3 at the packing
+          station, bulk density 1.4-1.5 g/cm³, ignition loss 0.5%; the low-density wet grade is set beside
+          it.'
+      route:
+        state: present
+        evidence: Routes table makes route A, HF gas straight from the kiln onto aluminium hydroxide in
+          a fluidised bed, the reference; condensed HF, the fluorosilicic acid route and cryolite are
+          alternatives.
+      boundary:
+        state: present
+        evidence: Boundary table puts drying, fluorination, cooling, dust and acid recovery, scrubbing
+          and effluent fluoride removal inside; HF, sulfuric acid and hydroxide making are linked upstream,
+          the smelter outside.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: the 7.86% product remainder is alumina, hydroxide tonnage excludes
+          free moisture, effluent runs 8,760 h/a, alumina is corundum in the heat estimate, and the 25,000-30,000
+          t/a size.'
+      comparison:
+        state: present
+        evidence: The library estimate gives 0.929 kg hydroxide, 0.715 kg HF, 2.0 MJ and 0.2 kWh per kg
+          AlF3 against 1.097, 0.738, 1.29 and 0.144 from the 2006 plant record; the EU reference document's
+          plant is a second comparison.
+      target:
+        state: present
+        evidence: 'Recommendation: build the AlF3 unit as its own linked process, starting from the 2006
+          balance and showing dryer fuel as a range; the wet route is compared second.'
+    consistency:
+      confirmed: false
+      evidence: 'The arithmetic holds: recomputed feeds, 1,669.8 in and 1,645.7 kg out, residuals of 1.9%
+        aluminium and 0.8% fluorine, 96.8% HF uptake, all energy and CO2 rows, 217 and 92.5 kJ/mol, lime
+        and sludge, the wet-route theory figures, cryolite closures (1.1% aluminium, 26% excess fluorine)
+        and the library links. The mismatch is in scope: route A with raw kiln gas is the reference, but
+        the recommended unit is linked to hydrogen-fluoride-1, which the brief itself says makes condensed
+        HF and so gives route B. The balance, yield and energy are then those of a different route.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] to [3] feeds, output, capacities, fuel, power, product analyses, effluent
+        loads and the misprinted chart; [4] two-bed yield of about 95%, 430-620 °C and the 400 °C start;
+        [5] cryolite market; [6] over 100,000 t/a and the 2022 changes; [7] route shares, 94-98% yield,
+        consumption, emission and wet-route figures; [8] to [12] capacities, announced cut, product data
+        and the 1973 founding; [13] enthalpies, recalculated with the package, whose cited link fails
+        (HTTP 404); [15] gibbsite. Not read: [14], the CO2 factor, whose page returned empty, and [16],
+        the US effluent limits, excluded by robots.txt.'
+    open:
+    - 'Route and HF supply disagree: the reference is raw kiln gas, while the recommended unit takes condensed
+      HF from hydrogen-fluoride-1, which the brief calls route B. Needed: choose one, either an integrated
+      kiln for route A or route B with HF evaporation and a stated yield adjustment to the 2006 balance.'
+    - 'Two sources could not be read: [14] carries the 77.4 kg CO2/GJ factor behind every fuel CO2 figure
+      (the page returned no content), and [16] the US limits of 0.63 and 1.3 kg F per tonne (robots.txt
+      excludes the page). Needed: a reading of both passages.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Amount and destination of the recovered weak acid once cryolite is left out, which the brief requires
+      before promotion beyond concept.
+    - Operating record of the two-bed reactor, dryer fuel with heat recovery, and lime, caustic and sludge
+      for this unit alone.
+    - A library producer for the aluminium hydroxide feed, and the HF hazard study.
 ---
 # Aluminium fluoride by the dry fluorspar route, with synthetic cryolite as a variant
 

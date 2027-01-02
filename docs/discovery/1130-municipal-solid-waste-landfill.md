@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1130
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,87 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1130-municipal-solid-waste-landfill.md
+    issue: 1130
+    author: claude
+  sha256: 38c404249c64154c05b7fd5b65feb717e44462b14153cc464a9e3fd7089c02c0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Decision sets the functional unit at disposal of 1 t of wet mixed municipal waste with
+          emissions counted for 100 years; no plant capacity is fixed, and Evidence of scale gives Twin
+          Creeks at 1,399,386 t in 2024 for orientation.
+      feeds:
+        state: present
+        evidence: 'Reference waste takes the waste-incineration-1 composition: 27.5% water, 725 kg dry
+          matter, 273.91 kg carbon of which 160.23 kg is biogenic, and 6.16 kg nitrogen per tonne. Diesel
+          is 1.6 L/t; electricity is OPEN.'
+      product_grade_state:
+        state: present
+        evidence: 'The product is a service, 1 t of waste disposed. Methane split and Leachate state what
+          leaves it: 35.30 kg methane flared, 16.31 kg emitted and 0.329 m³ leachate with 3,300 mg/L COD
+          and 1,675 mg/L ammonia nitrogen.'
+      route:
+        state: present
+        evidence: Decision selects an engineered, lined landfill with gas collection, flare and leachate
+          treatment; gas engine, pipeline gas and no collection are variants and inert-waste landfill
+          is out of scope.
+      boundary:
+        state: present
+        evidence: Boundary and operations puts weighing, placement, cover, wells, flare, leachate treatment,
+          final cover and aftercare inside; waste transport, liner and pipe manufacture, construction
+          and later mining outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: degradable carbon equal to biogenic carbon, age bands of 2, 10 and
+          40 years with their collection rates, aftercare ending at 40 years, fossil carbon inert and
+          constant leachate strength.'
+      comparison:
+        state: present
+        evidence: Library fit sets the 16.31 kg methane per tonne against 24.7 kg in the existing msw-landfill
+          activity (51% higher) and lists waste-incineration-1 on the same waste; Methane generation compares
+          64 kg methane potential with 72 kg at Twin Creeks.
+      target:
+        state: present
+        evidence: 'Thin. Recommendation proceeds to a concept-stage folder with the flare base case, and
+          Decision names what that folder must add: a decay model, leachate and a carbon balance. No diagram
+          or stream table is named.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the waste carbon split, 80.12 kg decaying carbon, 53.41 kg methane potential,
+        all four age bands, 66.3% lifetime collection, the low, base and high methane splits, five sensitivity
+        rows, 440 kg CO₂e, 0.329 and 0.151 m³ leachate per tonne, 113 mm/a, 2.4 m³/t, 1.6 L diesel and
+        172 kWh (95 to 222). All agree. The waste composition matches waste-incineration-1 and the 24.7
+        kg methane matches the library activity. The eight items fit together.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [E] 217 Mt; [H] tonnage, leachate, 155 wells, 43, 49 and 50% collection, 0.75
+        t/m³; [I], in the hosted copy, every decay default and the waste-component table; [P] 75% within
+        50 to 95% and 30 to 40% engine efficiency; [S] the new default classes; [T1] tonnage and airspace;
+        [T3] 99.7% burnout, 1 t/m³, 19.15 t/day and 2,681 kg/kL; [T4] volumes, area shares and alkalinity;
+        [T5] the 2024 samples. [T1] also repeats the 75 and 90% collection, the three infiltration rates
+        and the cover thickness credited to [T2]. Unread: [T2], whose PDF could not be extracted, and
+        [F], excluded by robots.txt. For [C] only the package page was seen, not the formation enthalpies.'
+    open:
+    - 'Sources not confirmed. [T2] (conceptual design report, PDF could not be extracted) alone carries
+      the site check of 108 m³ methane per tonne at k = 0.045 and 60% methane, and the finding that the
+      water model overestimated leachate. [F] (40 CFR 98 Subpart HH, robots.txt) carries the US defaults
+      that back the IPCC values. [C] (chemicals package) was seen only as a project page, so the enthalpies
+      behind 50.03 MJ/kg are unchecked. The IPCC originals are also excluded by robots.txt and were checked
+      only in a third-party copy. Needed: a reading of [T2] p. 14 and 16 and [F] Tables HH-1 and HH-4,
+      and a lookup of the enthalpies.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Lifetime gas collection, long-term cap infiltration and ageing leachate can stay as ranges in the
+      first model.
+    - Leachate treatment design, site electricity and metered diesel belong to sizing and inventory work.
+    - Whether a new process replaces the msw-landfill activity, and how an engine variant is allocated,
+      can be decided before publication.
 ---
 # Municipal solid waste landfill with gas collection and leachate treatment
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1016
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,87 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1016-gallium-compounds.md
+    issue: 1016
+    author: claude
+  sha256: 7e9c899b0cd66af5770b9058bae7526b2cae8cb35ac12c3159f24a4ef0ef5680
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and functional unit sets 1 kg of polished, cleaned and packed wafers at the
+          gate, with the per-wafer equivalent 63.4 g, so 15.8 wafers. Annual output of a named VGF plant
+          is OPEN.
+      feeds:
+        state: present
+        evidence: Boundary lists purchased gallium, arsenic, boron oxide, crucibles, quartz, gases, saw
+          and polishing supplies, acids, water and power; the balance fixes 0.858 kg of 6N gallium and
+          0.922 kg of arsenic per kg of wafers.
+      product_grade_state:
+        state: present
+        evidence: 'Product choice gives the 150 mm semi-insulating VGF wafer: 675 +/- 25 um thick, resistivity
+          1.0-8.0e8 ohm cm, carbon 2-12e15 per cm3, etch pit density at most 10,000 per cm2.'
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects vertical gradient freeze growth with direct high-pressure
+          synthesis under boron oxide, with Bridgman, LEC and horizontal boat rejected or kept as variants.
+      boundary:
+        state: present
+        evidence: Boundary puts synthesis, growth, shaping, slicing, etching, polishing, cleaning, scrap
+          return and effluent treatment inside; gallium and arsenic refining, epitaxy, device making and
+          contract sludge recovery outside.
+      assumptions:
+        state: present
+        evidence: Basis marks the 40% wafer yield, the 48% solid return, re-entry of returned solids after
+          etching, equal molar gallium and arsenic loss, and the plain-cylinder geometry with a 175 um
+          saw loss.
+      comparison:
+        state: present
+        evidence: The recycled share of the charge, 29%, is set against the producer's stated 30-70% recycled
+          metal, and the geometry check (50.1% wafers) against the 40% reported yield, giving the inferred
+          one-in-five reject rate.
+      target:
+        state: absent
+        evidence: Read the whole file. 'Before building the process' is six data requests (electricity,
+          step yields, loss splits, impurity limits, 6N arsenic source, crucible and acid use); no next
+          output such as a BFD or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the 48.20/51.80 wt% split from 69.723 and 74.922; the whole reference column
+        (charge 2.500, return 0.720, fresh 1.780, losses 0.780 kg and their Ga and As shares), the 56%
+        yield on fresh gallium and 54 g per wafer; the wafer mass 63.4 g from 5.315 g/cm3; the 187 mm
+        fill height and the 62-187 h freezing time at 1-3 mm/h; the whole geometry table (grinding 2.40,
+        ends 3.76, saw 2.60, etch and polish 1.22, wafers 10.03 kg, shares 12.0/18.8/13.0/6.1/50.1%) including
+        the 2.03 kg of rejects and the 48% ends-plus-rejects share; the synthesis check 14.5 kg Ga needing
+        15.58 kg As against 15.5 charged; the boron oxide range 0.06-0.14 kg/kg; all six sensitivity rows;
+        the 0.5 kWh/kg melting floor; and the 24 kg implied by the 25 cm crystal the brief rejects. All
+        agree, and the brief says itself that the zero residual follows from taking the loss stream by
+        difference.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 60% waste, almost half returned, arsine and lime; [2] the wafer specification;
+        [3] 2.4 million wafers, trichloride plants, 98% at 7N-8N; [4] density and specific heat; [5] 20
+        kg charge, 159.9 mm crucible, 6N feed, 965 g boron oxide, 70 µm polish, 20 mm tail cut; [6] 200
+        mm scale; [7] 14.5 and 15.5 kg synthesis charge, 300 g boron oxide, 25 cm crystal, 50% yield;
+        [8] synthesis conditions, 12 µm etch; [9] growth and cooling rates; [10] saw loss; [11] 30-70%
+        recycled; [12] 95% recovery; [13] arsenic in slurries; [14] 2,000 L/day; [16] and [17] the exposure
+        and arsine statements. Unreachable: [15], excluded by robots.txt. No mismatch found.'
+    open:
+    - 'Source not read: [15] Commission Regulation (EU) 2015/1221 (robots.txt), which carries the EU hazard
+      classes of gallium arsenide. No balance or scope figure depends on it. Needed: a reader who confirms
+      the classes in entry 031-001-00-4.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Electricity per wafer or per furnace run is OPEN and the brief rightly says it must be measured
+      before an LCA.
+    - 'Impurity limits for semi-insulating grade, and testing the #789 6N gallium against them, belong
+      to feed qualification.'
+    - Splitting gallium and arsenic between sludge, wastewater and exhaust, and the contract recovery
+      rate, is later inventory work.
 ---
 # Gallium compounds: gallium arsenide wafers
 

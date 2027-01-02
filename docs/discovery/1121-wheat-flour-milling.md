@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1121
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,81 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1121-wheat-flour-milling.md
+    issue: 1121
+    author: claude
+  sha256: a093bdbc1db003f34090e3a0acda985c94b901d7bcf286c39c2308d955e9a93c
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit in Product, functional unit and capacity is 1,000 kg of bread flour
+          at 14.3% moisture in bulk. Capacity is 530 t of wheat per day, giving 405 t of flour, scaled
+          from a Kansas mill.
+      feeds:
+        state: present
+        evidence: Balance table takes 1,307.7 kg of hard bread wheat at 12.0% moisture and 61.7 kg of
+          tempering water per tonne. Energy adds 87.7 kWh of electricity and an optional fuel sensitivity.
+      product_grade_state:
+        state: present
+        evidence: Product table sets unfortified white bread flour, 14.3% moisture, 0.55% ash on dry matter,
+          in bulk. Protein is OPEN and tied to the wheat blend.
+      route:
+        state: present
+        evidence: 'Six steps in Boundary and process outline: cleaning, tempering to 16.0% moisture with
+          8 to 24 h rest, corrugated break rolls, purification, smooth reduction rolls, blending and loadout.'
+      boundary:
+        state: present
+        evidence: Boundary table runs from delivered wheat to bulk loadout. Farming, baking, fortification
+          premix, treatment agents and bags are outside.
+      assumptions:
+        state: present
+        evidence: Basis table marks as ASSUMED the 1.0% screenings, germ moisture and zero dust loss.
+          Flour as the reported mill output, the wheat class and the price proxy for low-grade flour are
+          also ASSUMED.
+      comparison:
+        state: present
+        evidence: Yield table sets this balance at 78.5% extraction beside 77.39% for the USA and 78.5%
+          for the UK. Electricity is compared across UK, Kansas, Texas and Cuban mills (52 to 111 kWh/t
+          flour).
+      target:
+        state: present
+        evidence: 'Recommendation names a block model with five blocks (cleaning, tempering, milling with
+          sifting, purification with aspiration, blending with loadout), shared with #902.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the balance (wheat 1,307.7 kg, water 61.7 kg, vapour 26.2 kg, extraction 78.5%),
+        all six sensitivity rows, 417 and 998 t of flour per 24 h, 85.4 and 80.8 kWh/t, 87.7 kWh per functional
+        unit, the 1.5 MW mean load, the heat conversions and both allocation shares. All agree. Product,
+        moistures and capacity match across the sections.
+    sources:
+      confirmed: false
+      evidence: 'Read and supporting: [1] yields, ash and moistures, [4], [5] and [16] output and energy,
+        [6] steps and dust factors, [7] rest time, [8] roll numbers, [9] tempering range, [10], [11] and
+        [14] UK figures, [15] energy split, [19] prices, and the CC BY 4.0 licence of the assessment database.
+        [20] carries no value. Only the abstract page of [3] was read, and it shows CC BY 4.0 where the
+        brief lists a non-commercial licence. Not read: [2], [17] and [18] (robots rule), [12] (rate limit),
+        [13] (robots rule). The library now holds wheat-grain activities for nine countries, so wheat
+        is no longer uncovered as the overlap table says.'
+    open:
+    - 'Sources not reachable or not read in full: [3] (only the abstract page) carries the 12.0% wheat
+      moisture, the Cuban capacity and electricity; [12] (rate limit) the 0.45% germ yield; [13] (robots
+      rule) the screenings range and the sector allocation; [2] (robots rule) the 15% moisture limit;
+      [17] and [18] (robots rule) the dust rules and exposure limit. Needed: a reading of each cited passage,
+      with [3] and [12] first because they enter the balance.'
+    - 'The overlap table calls wheat supply an uncovered background gap, and the recommendation holds
+      work at concept level partly for that reason. The library now has open wheat-grain activities for
+      nine countries. Needed: an updated statement of which one supplies this mill.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A matched mill record of wheat, water, products, moistures and metered energy, which the brief wants
+      before going beyond concept level.
+    - Flour and wheat protein, and the ash balance across products.
+    - Passage splits, recycles, motor loads and aspiration air for the roll and sifter stages.
 ---
 # Wheat flour milling: bulk white bread flour
 

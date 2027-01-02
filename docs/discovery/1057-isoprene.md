@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1057
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,92 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1057-isoprene.md
+    issue: 1057
+    author: claude
+  sha256: bca6d3bb7180b73139af9436454f8db4c20f727c11b3f520943c648e9721b6e2
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary table gives an ASSUMED 30 kt/a over 8,000 h/a, 3.75 t/h, at the size of Kuraray's
+          first Kashima polyisoprene line; the balance is drawn per tonne of isoprene in the reactor vapour.
+      feeds:
+        state: present
+        evidence: 'Mass balance per tonne: 1,107.6 kg of isobutene consumed and 627.6 kg of formaldehyde
+          fed (as 100%), entering as 50% formalin and with 3% phosphoric acid, inhibitor, steam and nitrogen
+          named at the fence.'
+      product_grade_state:
+        state: present
+        evidence: 'Product table: 1 t of inhibited liquid polymer-grade isoprene at the gate, at least
+          99.5 wt%, carbonyls at most 10 ppm, acetylenes 25 ppm, cyclopentadiene 1 ppm, water 200 ppm,
+          with 30-200 ppm tert-butylcatechol; the brief notes the specification comes from the C5 route.'
+      route:
+        state: present
+        evidence: Routes table selects one-stage reaction of isobutene with formaldehyde in hot dilute
+          phosphoric acid (Kuraray Kashima from 1987, Nizhnekamsk from 2006) over the two-stage dioxane
+          route, C5 extraction and isopentane dehydrogenation.
+      boundary:
+        state: present
+        evidence: Inside runs from formalin and isobutene feed through the acid reactor, stepwise condensation
+          with steam raising, isobutene column, purification, recovery of tert-butanol and formaldehyde,
+          tar removal and storage; feed manufacture, water treatment, the boiler and polymerisation are
+          outside.
+      assumptions:
+        state: present
+        evidence: 'Stated assumptions: isobutene and tert-butanol returned completely, unreacted formaldehyde
+          counted as lost, by-products burned without a credit, and the 30 kt/a capacity and north-west
+          European site both ASSUMED.'
+      comparison:
+        state: present
+        evidence: '''Yield at larger scale'' sets the reference 70.2% on formaldehyde fed against 67.5,
+          70.3 and 69.1% in 120 L and 400 L runs and 71.0-71.9% in a later patent, and the library''s
+          screening entry''s assumed 80% against the 66-72% actually reached.'
+      target:
+        state: present
+        evidence: '''Next deliverable'': a block flow diagram with a stream table for 3.75 t/h, using
+          Example 1 for the reactor and Example 53 for heat recovery, with 67.5-71.9% formaldehyde yield
+          as the sensitivity.'
+    consistency:
+      confirmed: true
+      evidence: 'Ran the brief''s own arithmetic independently: k = 0.038633, 511 mmol of isobutene consumed
+        giving 1,107.6 kg/t, 627.6 kg of formaldehyde, 439 mmol of water as 305.5 kg, 11.3 kg of formaldehyde
+        left, the five named by-products (70.5, 37.1, 20.4, 17.7, 8.8) from the printed selectivities,
+        263.8 kg by difference and both columns at 1,735.2 kg/t; stoichiometric minima 823.7/440.8/264.5;
+        recycles 7.4, 1.1 and 4.1 t/t; wastewater 0.93 t; the tert-butanol shortcut 1,463 kg with 356
+        kg more water; yields 70.2/67.5/70.3/69.1/65.9% and their kg/t; Example 51''s 331 kg of isoprene
+        giving 317 and 25 kg/t with 161 kg/t unnamed against 264 by difference; the heat rows 15.0, 9.4
+        and 5.6 GJ/t and 7.6 against 4.3 t of steam; feed draws of 33.2 and 37.7 kt/a, 12.6 kt/a of fuel;
+        and the C5 lump of 120 kt/a at 25.5 wt% giving 12-18 kt/a. Everything reproduces; the 78 kg/t
+        unexplained organics are named as OPEN by the brief itself.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: the producer''s 2006 patent supports the by-product organic layer going to
+        fuel and the 71.0-71.9% yields of its table; the company pages support isoprene from isobutene
+        since 1972 and the one-stage plant starting early in 1987; the Japanese company history supports
+        the 30 kt/a rubber line of December 1972; the Russian sources support one-stage synthesis fully
+        adopted in 2006, the 120 kt/a design and the titanium column, and 333 kt/a in 2018; the buyer''s
+        page supports the specification (99.5 wt% minimum, 10 ppm carbonyls, 25 ppm acetylenes, 1 ppm
+        cyclopentadiene). Unchecked: the main patent and the reported tonnage, neither reachable.'
+    open:
+    - 'The patent that the brief says carries the mass and heat balances on its own could not be retrieved
+      (the host returned a rate-limit response), so Example 1''s molar data, the Examples 49 to 53 yields,
+      the steam figures and the corrosion rates are unchecked; the C5 composition patent behind the 12.0%
+      isoprene failed the same way. The reporting database (8) was reached only as its download page,
+      so the one public tonnage for the extraction route is unchecked, and the hazard classification (16)
+      returned no text. Needed: the main patent first, then the tonnage record.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Purification losses, the carbonyl limit this route must meet and whether distillation alone reaches
+      it, which the brief puts before a simulation rather than before the diagram.
+    - The composition of the 264 kg/t of other organics and how much reaches the wastewater, together
+      with acid losses in the tar.
+    - Kinetics, phase-equilibrium data for the aqueous formaldehyde system, and whole-plant steam, power
+      and cooling with heat integration (later phases).
 ---
 # Isoprene from isobutene and formaldehyde
 

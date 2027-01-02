@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1053
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1053-iron-compounds.md
+    issue: 1053
+    author: codex
+  sha256: 71cf81ccf54ee71d346845bd1a52a10fc2b7a711dfaa2bdac1429c87b0e71fc1
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Grade and boundary sets the functional unit at 1 t of damp copperas crystals in bulk
+          at the plant gate. The 165 t/day rating of the Travancore plant is context, not a design rate.
+      feeds:
+        state: present
+        evidence: Grade and boundary, purchased row, names acidic titanium sulfate liquor with dissolved
+          ferrous sulfate from the host plant, wash and cooling water, and power. The liquor assay is
+          unknown and the balance carries R, V and W as symbols.
+      product_grade_state:
+        state: present
+        evidence: Grade and boundary gives light green damp FeSO4·7H2O, moisture below 10% and assay above
+          90%, read provisionally as heptahydrate. The balance uses 8.5% moisture.
+      route:
+        state: present
+        evidence: Why this product selects vacuum crystallisation of copperas from sulfate-route titanium
+          dioxide liquor over roasting, Laux oxide, ferric sulfate, ferric chloride and carbonyl iron.
+      boundary:
+        state: present
+        evidence: The boundary table holds vacuum cooling, thickening, centrifuging, water wash and bulk
+          loadout inside. Digestion, clarification, hydrolysis, liquor treatment, drying, bagging and
+          transport are outside.
+      assumptions:
+        state: present
+        evidence: Mass balance per tonne marks as ASSUMED an ideal wash, full condensation and return
+          of all titanium, acid and unrecovered salt to the host. It also takes wash water of at least
+          85 kg/t.
+      comparison:
+        state: present
+        evidence: Energy, water and wastes sets the library activity's 0.0972 kWh/kg of gas heat against
+          LVIC-S Table 7.18 at 0.1 to 0.6 GJ/t. The library value is the midpoint of that same table,
+          so this is a traceability check and not an independent benchmark.
+      target:
+        state: present
+        evidence: 'Before building the process, step 3, asks to close the vacuum and condenser balance
+          from measured temperatures, evaporation and utility meters. Thin: steps 1 and 2 are data requests.'
+    consistency:
+      confirmed: true
+      evidence: 'Product, route, boundary and balance agree. Recomputed: 54.64% anhydrous equivalent in
+        the pure hydrate, 915 kg crystals with 415 kg bound water and 500 kg FeSO4, zero overall residual
+        for any R, V and W, and 0.35 GJ/t = 97.2 kWh/t. The copperas activity, the 278.006 hydrate mass
+        and the 20 kt/year in ferric-chloride-1 D-001 match the local files.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 165 t/day, bulk sale, moisture and assay limits. [2] process steps, liquor
+        returns, Table 7.18 energy and water, Table 7.26 total of 332,000 t/year, Table 7.33 at 12,000
+        t/year. [3] expansion of over 5,000 t/year and the Laux process. [5] checked in the local files.
+        Unreachable: [4] BASF page, HTTP 404, which alone carries carbonyl iron powder production since
+        1924. No figure mismatched. The site menu of [1] still lists copperas under upcoming products
+        although the page text reports a commissioned plant.'
+    open:
+    - 'Source [4] (BASF, HTTP 404) could not be read. It is the only support for commercial carbonyl iron
+      powder production at Ludwigshafen since 1924, a rejected route. Needed: a reachable source for the
+      date, or removal of the claim.'
+    deferred:
+    - Host liquor assay, hydrate solubility and the iron removal limit before hydrolysis are needed for
+      sizing and for replacing R, V and W.
+    - Crystalliser cooling duty, electricity and the energy split with the host titanium dioxide plant
+      belong to the utility balance.
 ---
 # Iron compounds: bulk copperas
 

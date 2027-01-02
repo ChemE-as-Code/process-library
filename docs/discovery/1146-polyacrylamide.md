@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1146
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1146-polyacrylamide.md
+    issue: 1146
+    author: codex
+  sha256: 98dbe2262e475d9f2f6036e0e1c53f3621d91db658be93b1aa079a6f161fe441
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and evidence uses 120,000 t/y of packed powder from two 60,000 t/y lines; the
+          balance is per 1,000 kg. It notes that the same permit file also lists 100,000 t/y.
+      feeds:
+        state: present
+        evidence: Balance gives 443.82 kg acrylonitrile, 234.45 kg acrylic acid, 130.25 kg sodium hydroxide,
+          2,035.77 kg water, 2.52 kg initiators and 3.78 kg lubricant per tonne of powder.
+      product_grade_state:
+        state: present
+        evidence: Product and evidence selects soluble, linear anionic acrylamide and sodium acrylate
+          powder with 10% moisture, 0.1 to 1.5 mm particles and about 28 mol% charge; molar mass, viscosity
+          and residual monomer are OPEN.
+      route:
+        state: present
+        evidence: Battery limits selects enzymatic hydration of acrylonitrile to 50% acrylamide, then
+          batch gel copolymerisation, granulation, gas drying and milling; copper hydration, a belt line
+          and inverse emulsion are variants.
+      boundary:
+        state: present
+        evidence: Battery limits runs from receipt of acrylonitrile and catalyst to packed powder, with
+          vent and dust collection inside; feed and catalyst manufacture, utilities, final waste treatment
+          and dilution are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: the masked permit feeds read as acrylonitrile and acrylic acid, full
+          conversion, 30% gel solids, no evaporation before drying, continuous full gas draw and a Dutch
+          gas heating value.'
+      comparison:
+        state: present
+        evidence: Balance compares the stoichiometric 443.82 kg nitrile with 445.57 kg from the permit
+          feed; Utility basis compares 11.45 GJ/t with about 8.3 GJ/t from a later review opinion.
+      target:
+        state: present
+        evidence: 'Recommendation names one reconciled operating campaign to deliver with #925, covering
+          solution transfer, product assay, wash and waste flows, metered dryer fuel and heat removal.'
+    consistency:
+      confirmed: false
+      evidence: 'Recomputed 1.189 t solution per tonne, 71.34% allocation, 8.364 kmol hydration, the 28
+        mol% and 3.61 meq/g charge, neutralisation, 1,290.59 kg dilution and 2,035.77 kg total water,
+        the +6.89 and +0.119 kg/t residuals, 666 MJ/t and 11.45 and 8.3 GJ/t; all reproduce. Mismatch:
+        capacity, product, boundary and balance describe packed powder, but Recommendation gives the powder
+        model to #925 and uses #1146 for a separate process supplying 50% acrylamide solution. The basis
+        and product would then change.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: (1) lines, 200,000 t/y monomer capacity, hydration at 12 to 25 °C in four
+        stages and two finishers, 79.6 kJ/mol, gel and powder data, all annual feeds, the 100,000 t/y
+        entry, gas rates and residues; (2) both hydration methods and 53 million kg; (5) the general solvent
+        and heat-removal point on p. 29; (7) 31.65 MJ/Nm³ on p. 40. Unread: (3) (robots.txt) and (4) (pages
+        without extractable text). For (6) only the package page was seen, not the weights. The 3,600
+        Nm³/h review opinion, cited through #925, was not followed.'
+    open:
+    - 'Ownership and process boundary are explicitly left to maintainers: whether #925 owns the powder
+      model and #1146 becomes an acrylamide solution process. Needed: that decision, and then capacity,
+      product and balance restated for the chosen #1146 scope.'
+    - 'The brief asks for evidence of commissioning and a grade-specific residual monomer test before
+      a process entry is proposed. Needed: both, or a person''s decision to start without them.'
+    - 'The permit file supports two outputs, 120,000 t/y as line capacity and 100,000 t/y in its product
+      list, and the brief divides annual feeds by 120,000. Needed: which output the feeds belong to, since
+      every per-tonne value scales with it.'
+    - 'Sources not confirmed. (3) (EP 3153582, robots.txt) supports the nitrile identity by a hydration
+      assay; (4) (US 10647823, no extractable text) the cationic belt variant; the review opinion behind
+      3,600 Nm³/h is cited only through #925 and was not followed; the weights in (6) were not seen. Needed:
+      a reading of (3) paragraph 102 and of the opinion, p. 9.'
+    deferred:
+    - Gel chilling, refrigeration and dryer design follow once the process boundary is set.
+    - Molar mass, solution viscosity and a drinking-water specification are grade work.
+    - The open mass residuals, catalyst balance and wash water need operating data.
 ---
 # Polyacrylamide from acrylonitrile
 

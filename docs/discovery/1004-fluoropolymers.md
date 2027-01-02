@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1004
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1004-fluoropolymers.md
+    issue: 1004
+    author: codex
+  sha256: 7a891f61f781114fdb8cfc359fe363fc770a25de4a67af023e13b419d0fbcebf
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Route evidence sets 1 t of dry PTFE in packed resin as the functional unit. Batch balance
+          scales a 10.18 kg batch by 98.232; annual rate and vessel count stay open.
+      feeds:
+        state: present
+        evidence: Boundary buys TFE from tetrafluoroethylene-1, water, initiator, dispersants, acid and
+          nitrogen. The batch table gives the charges, led by 1,115.91 kg TFE per tonne.
+      product_grade_state:
+        state: present
+        evidence: Route evidence targets virgin granular moulding powder, unsintered, with specific gravity
+          2.16 and 38 µm mean size. Melt flow is open.
+      route:
+        state: present
+        evidence: Route evidence selects aqueous suspension polymerisation over emulsion.
+      boundary:
+        state: present
+        evidence: Boundary runs from purchased TFE to packed powder, including TFE recovery, washing,
+          drying and milling. Monomer making, sintering and skiving are out.
+      assumptions:
+        state: present
+        evidence: Batch balance assumes full TFE conversion, deposits that are all dry PTFE and no other
+          loss. The finishing sequence and carrier density are also assumed.
+      comparison:
+        state: present
+        evidence: Route evidence names Chemours 7AX as the benchmark, with specific gravity and particle
+          size as measurable quantities. The suspension and emulsion routes themselves get no split figures.
+      target:
+        state: absent
+        evidence: Open points lists four data requests (line capacity, dry solids, utilities, permit).
+          No next output such as a diagram or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the 98.232 scale factor, all charges per tonne, 89.6% recovery, the 108% wet
+        ratio and the 17.0471 kg unallocated mass; all agree. The fine powder feed of brief #986 matches
+        the exclusion made here.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] gives 16,200 t PTFE capacity, sales of 10,257 and 12,478 t for FY2017
+        and FY2018, Dahej set up in 2007, and suspension, fine powder and dispersion products at that
+        plant. [4] gives granular 7A X with specific gravity 2.16 and 38 µm mean size, for skived sheet.
+        Unread: [3], the patent behind the whole batch balance (robots.txt excludes the page), and [2]
+        and [5], the PFOA limit (the EU server returned an empty response). The review, Ullmann and inventory
+        pointers supply no values.'
+    open:
+    - 'The batch recipe doses APFO, a PFOA salt, and the brief states that the EU trace exception cannot
+      justify deliberate dosing. Needed: a permitted dispersant system for the granular grade, which the
+      brief itself calls a prerequisite for design.'
+    - 'Unreachable sources: [3] US 4,189,551 (excluded by robots.txt) carries every charge, the 65 °C
+      and 1.722 MPa conditions, the wet resin mass and the deposits; [2] and [5] (EU server returned no
+      text) carry the 0.025 mg/kg PFOA limit. Needed: a person reads Example 1 and Annex I, point 1 against
+      the brief.'
+    deferred:
+    - Measured TFE conversion, dry solids, recovery purge and milling yield.
+    - Dryer, steam, cooling and power duties, then vessel count and annual schedule.
+    - Site limits for TFE vents and fluorinated effluent.
 ---
 # Granular PTFE moulding resin by aqueous suspension
 

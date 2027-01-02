@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1142
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1142-phenol.md
+    issue: 1142
+    author: claude
+  sha256: d35f6a5aa81c4afb75aa9834a3f16b26b4a409368fe02c2f3f4191b114d13c2b
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of phenol counted as 100%. Reference capacity is 200 kt/a over
+          8,000 h/a, 25 t/h, taken from acetone-1.
+      feeds:
+        state: present
+        evidence: Boundary lists cumene, air, hydrogen, sulfuric acid, caustic soda and water. The balance
+          takes 1,326.7 kg of cumene and 359.1 kg of reacted oxygen per tonne, before acid and caustic.
+      product_grade_state:
+        state: present
+        evidence: Product table sets molten phenol of at least 99.6 wt%, at most 0.03 wt% water and at
+          most 20 APHA, at 60 °C and 300 kPa(a). Carbonyl limits are OPEN.
+      route:
+        state: present
+        evidence: Routes selects cumene oxidation, vacuum concentration, two-stage acid cleavage, distillation
+          and hydrogenation of alpha-methylstyrene back to cumene.
+      boundary:
+        state: present
+        evidence: Boundary runs from cumene to molten phenol and acetone, with phenol recovery from wastewater
+          inside. Cumene production, storage, steam raising and tar burning are outside.
+      assumptions:
+        state: present
+        evidence: Assumptions behind the calculated streams marks reacted cumene, oxygen, water, methanol
+          and hydrogen as ASSUMED, each with what it leaves out.
+      comparison:
+        state: present
+        evidence: Cumene use of 1,321 to 1,327 kg/t is set beside 1,329 in acetone-1, 1,318 stated in
+          the patent and 1,310 to 1,380 in the European reference document.
+      target:
+        state: present
+        evidence: 'Next step names a sourced inventory for acetone-1: yields as a range, two cleavage
+          stages, an acid check, a thermal oxidiser and phenol recovery. It changes an existing process,
+          not a new one.'
+    consistency:
+      confirmed: true
+      evidence: Ran the calculation in the brief. It returns both feed bases (1,326.7 and 1,321.3 kg cumene/t,
+        residuals +2.9 and -3.9), the other three examples, spent air of 1,242 Nm³/t, 11 to 17 kg/h of
+        acid and 149 kt/a of library demand. All agree. Flows and decisions quoted from acetone-1 and
+        the consumer processes match their files. The 0.36% feed discrepancy is stated, not hidden.
+    sources:
+      confirmed: false
+      evidence: '[4] supports the 1993 capacities for Philadelphia and Kalama. [5] supports 680, 650 and
+        540 kt/a and [6] the postponed Antwerp restart. [10] supports burning phenol residue in two boilers.
+        [12] supports 383 kt at Theodore in 2023 and the national range. Library entries [13] to [20]
+        hold. Not read: [1] (temporary page and archive banner), [2] and [8] patents (rate limit), [3]
+        data sheet (403), [7] annual report (robots rule), [9] EU decision (empty response). [1] and [2]
+        carry the route, ranges and whole balance.'
+    open:
+    - 'The brief recommends no separate phenol entry and closing #1142 against acetone-1 once a maintainer
+      agrees. Needed: that decision. If agreed, the work is a revision of acetone-1 and not a new process
+      scope.'
+    - 'Sources not reachable: [2] US 6,225,513 (rate limit) carries the mass balance, tar, steam and acid
+      dose; [1] the EU reference document (temporary page, archive banner only) the routes, plant list,
+      conditions, ranges and energy; [8] US 4,358,618 (rate limit) the two-stage cleavage; [3] data sheet
+      (403) the 99.6% grade; [9] EU decision (empty response) the emission levels and required units;
+      [7] annual report (robots rule) current Frankford products. Needed: a reading of each, with [2]
+      and [1] first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Phenol purification columns, polishing step and impurity limits.
+    - Steam and electricity of one named plant, since published totals differ by a factor of two to three.
+    - A second independent plant balance, reaction heats in the liquid phase and a hazard study of the
+      hydroperoxide.
 ---
 # Phenol from cumene, with acetone as co-product
 

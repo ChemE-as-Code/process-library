@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1052
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1052-ionic-liquids.md
+    issue: 1052
+    author: codex
+  sha256: 6cc278dc46bf821ce1358c96f31fa04681ab8b1e399803865c7425b1cb3cc659
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Material balance sets 1,000 kg of dry salt equivalent at the outlet. Laboratory productivity
+          of 238 g/day is given as evidence only.
+      feeds:
+        state: present
+        evidence: Material balance lists 217.55 kg 1-methylimidazole and 893.56 kg purchased N-butyl bistriflimide
+          per tonne, both neat and equimolar.
+      product_grade_state:
+        state: present
+        evidence: Product assumes liquid BMIM TFSI at 99.9% purity or better, at most 20 ppm water and
+          at most 10 ppm total halides. The buyer's electronic-grade specification is open.
+      route:
+        state: present
+        evidence: The opening decision and Boundary select solvent-free direct quaternisation in flow
+          at 120 °C with 7.5 min residence, then vacuum drying at 90 °C.
+      boundary:
+        state: present
+        evidence: Boundary and process chain runs from receipt of both dry reagents to bulk liquid release.
+          Making the alkylating agent lies upstream.
+      assumptions:
+        state: present
+        evidence: Boundary and Material balance label as assumed the grade limits, purchase of the alkylating
+          agent, pure feeds, 90% laboratory yield kept through finishing and no recycle.
+      comparison:
+        state: present
+        evidence: Routes and Product set the flow product's 150 ppm chloride beside 160 ppm after eight
+          washes in aqueous metathesis [2], both against a 10 ppm limit.
+      target:
+        state: present
+        evidence: 'Open points asks for a feed-to-condensate balance with matched lot assays before and
+          after polishing. Thin: it sits in a list of data requests.'
+    consistency:
+      confirmed: false
+      evidence: 'Recomputed without error: 2.650 kmol of each feed, 217.55 and 893.56 kg, 111.11 kg unrecovered,
+        and the 17.8, 15 and 16-fold exceedances. Mismatch: the chosen chain cannot make the stated product.
+        Its reported salt carries 356 ppm water and 150 ppm chloride against 20 and 10 ppm, the brief
+        says the drying step failed and filtration cannot remove halides, and no polishing step is in
+        the scope.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in [2], main article: 7 mmol feeds, 120 °C, 7.5 min, 90% yield, 238 g/day,
+        90 °C and 0.3 mbar, water below 400 ppm, purity above 99.9%, and metathesis at 160 ppm with the
+        280 against 320 mL discrepancy. [1] supports identity and hazards, [4] company capacity. Unreachable:
+        the supporting information of [2] (robots rule), which carries 356 ppm water, 150 ppm chloride
+        and the product formula, and [3] (read timed out), which carries the H311 and H314 hazards.'
+    open:
+    - 'Product grade and route disagree. Needed: a selected halide and water polishing step inside the
+      boundary, or a product grade the chosen route can reach.'
+    - 'The supporting information of source 2 is excluded by a robots rule. It carries the 356 ppm water
+      and 150 ppm chloride results that define the finishing gap. Needed: a reading of Table S1 and its
+      notes.'
+    deferred:
+    - Calorimetry, reactor scale-up, vacuum duty and condenser load.
+    - Supply inventory and commercial availability of N-butyl bistriflimide.
+    - Source 3 (1-methylimidazole hazards) timed out and needs rereading before hazard review.
 ---
 # Ionic liquids — electronic-grade BMIM TFSI
 

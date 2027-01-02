@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1114
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,83 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1114-copper-sulfate.md
+    issue: 1114
+    author: claude
+  sha256: f9f04ffd6d9e4d0e51c25d6ec43137679d773d888d3110165f68ec7b36aa66d4
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and gate sets 1,000 kg of contained CuSO4·5H2O at the dryer outlet; Recommendation
+          takes an ASSUMED 4,400 t/a, the output of one patent tower at 8,000 h/a.
+      feeds:
+        state: present
+        evidence: 'Overall balance per tonne: 264.7 kg of 99% copper scrap, 407.3 kg of 98.5% acid, 71.9
+          kg of oxygen in air, 100 kg wash water and 428.6 kg other water. The feed table gives specifications.'
+      product_grade_state:
+        state: present
+        evidence: Dried pentahydrate crystals, CAS 7758-99-8, with a commercial assay of 99.0% (25.2%
+          Cu). Trace metal limits are OPEN.
+      route:
+        state: present
+        evidence: Route decision selects air oxidation of copper in hot dilute sulfuric acid in a packed
+          tower, then cooling crystallisation; the refinery liquor is a variant, and copper oxide and
+          ammonia leaching are rejected.
+      boundary:
+        state: present
+        evidence: Boundary table lists what goes in, the process from dissolution to exhaust scrubbing,
+          what goes out and the linked acid plant; bagging, solution sales, the monohydrate and the anhydrous
+          salt are out of scope.
+      assumptions:
+        state: present
+        evidence: Basis table marks as ASSUMED the 1% liquor purge, saturated exhaust at 85 °C, 20 kg
+          free water, 100 kg wash water and 1.38 kg/L liquor density; the 8 h batch time is also ASSUMED.
+      comparison:
+        state: present
+        evidence: Energy compares EPA plant 299 (1,350 L of condensate, about 2.8 GJ/t) with the library's
+          screening activity at 1.15 GJ/t; the crystalliser method is tested against a patent liquor,
+          77 against 80 g/L Cu.
+      target:
+        state: present
+        evidence: Thin. Recommendation asks for route A to be built as its own process model at 4,400
+          t/a with oxygen use, exhaust water and crystalliser temperature as variables, then a spent electrolyte
+          case.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 4.0050 kmol product, 264.7 kg scrap, 97.1% copper yield, 401.2 kg acid (407.3
+        at 98.5%), 64.7 and 71.9 kg oxygen, 186 kg tower vapour and 1.4 t at seven times theoretical air.
+        The hot liquor table, 71% cut, 13.3 t/d tower output, 7.9 m³ bed, 21 and 10 m³ liquor, 1.29 GJ/t
+        reaction heat, 322 kg CuO and the spent electrolyte case also reproduce. The library activity
+        (0.5 kWh heat, 0.1 kWh power per kg CuSO4) and the copper-sx-ew-1 electrolyte match. The brief
+        itself says its crystalliser cut needs a tower feed the patent did not test; this does not alter
+        the overall balance. The eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 2 (99.0%, 25.2% copper), 7 (17,500 t estimated for 2022), 8 (6,000 t/a in
+        Gujarat), 10 (Table 2 interpolated at 8.6 wt% acid and 20 °C gives the 12.5 wt% CuSO4 used; solubility
+        lower than in fresh water), 11 (-2,279.7 kJ/mol). Unreachable: 1 and 4 (only a viewer title page
+        was returned), patents 3, 5, 6 and 9 (HTTP 429), 13 (robots rule). The formation enthalpies taken
+        from 12 were not checked at the source. Plant evidence for the route, the tower conditions and
+        output, the slimes loss and the steam comparison all sit in the unread documents.'
+    open:
+    - 'Unreachable sources: the 1975 EPA development document [1] carries the two plants, slimes loss,
+      waste and steam figures, and the 1984 EPA document [4] the plant count and sizes (only a viewer
+      title page was returned); US 2,533,245 [3] carries the tower conditions and the output behind the
+      4,400 t/a basis; US 5,310,533 [5], US 4,251,489 [6] and US 2,153,908 [9] the older practice, batch
+      time and oxide route (HTTP 429); 40 CFR 415 subpart AJ [13] the effluent limits (robots rule). The
+      enthalpies from the chemicals package [12] are also unchecked. Needed: a reading at the cited pages
+      and columns, first [1] and [3].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured steam and electricity for a clean-scrap plant, and a sourced purge; the brief holds the
+      entry at concept stage until both exist.
+    - Solubility in plain acidified water up to 85 °C, hot liquor density and a measured residence time.
+    - Hazard review, scrap analysis, trace metal limits and the amount of sulfide sludge.
 ---
 # Copper sulfate pentahydrate from copper scrap, sulfuric acid and air
 

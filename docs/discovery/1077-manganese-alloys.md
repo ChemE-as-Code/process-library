@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1077
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,73 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1077-manganese-alloys.md
+    issue: 1077
+    author: codex
+  sha256: dacd810bcaa75994c4ce16a85873b1bb1bfbb0fc827cfa8ca72ca226476f1d47
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Products and deployment uses 1 t of tapped alloy. Boundary and inventory takes the simulated
+          stand-alone 40 MW furnace at 20.2 t/h as capacity basis, with annual utilisation open.
+      feeds:
+        state: present
+        evidence: Boundary and inventory lists per tonne 990.1 kg each of Comilog and Nchwaning ore, 376.2
+          kg coke, 113.9 kg moisture and no added flux. Electrode use is open with a 12 kg sensitivity.
+      product_grade_state:
+        state: present
+        evidence: Products and deployment specifies tapped high-carbon ferromanganese with 79.4% Mn, 7.0%
+          C, 13.1% Fe, 0.2% Si and a calculated upper estimate of 0.099% P.
+      route:
+        state: present
+        evidence: The opening selects high-carbon ferromanganese from a closed submerged-arc furnace with
+          Mn-rich slag practice. Silicomanganese and the blast furnace are kept as separate cases.
+      boundary:
+        state: present
+        evidence: Boundary and inventory starts at furnace-ready ore and ends at tapped alloy and slag
+          at the furnace gate, with gas cleaning and combustion inside. Mining, sintering, pretreatment,
+          refining, casting and sizing are outside.
+      assumptions:
+        state: present
+        evidence: Marked assumptions include unsintered ore, zero added flux, full 40 MW draw, all ore
+          P to metal, blank assays as zero and no solid carbon loss. The source model's full operating
+          time and zero losses are stated.
+      comparison:
+        state: present
+        evidence: Library implications compares recovery, ore, coke, power and CO2 with two library records
+          (78% and 82.4% Mn recovery, 2,600 and 1,803 kWh/t). Direct CO2 of 1,007 kg/t is set against
+          the 1.3 t/t default in [C].
+      target:
+        state: present
+        evidence: Open points and next step calls for a matched campaign log, then a reconciled carbon
+          account and closed balances for both furnaces before either inventory changes.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the specific flows, Mn, Fe, Si and C residuals (+0.58, -0.32, +1.78, -12.23
+        kg/t), 82.4% recovery, 36.4 MW implied draw, 1,007, 1,051 and 1,052 kg CO2/t and the 23% gap to
+        the default. All agree. The carbon surplus and the gap between 1,803 and 1,980 kWh/t are disclosed
+        and explained. Library record values in [D] and the iron-steel-1 alloy feed match the repository.
+    sources:
+      confirmed: false
+      evidence: '[A] confirms the charge, alloy, slag, gas, ore assays, 1,803 kWh/t, 357 kg and 0.99 t
+        CO2/t. [B] confirms two 42 MW furnaces at Sauda, three of 30 MW at Kvinesdal and the slag transfer.
+        [C] confirms 1.3 t/t, [D] the library rows, [F] hot blast, [G] and [H] the hazards, [I] 30 and
+        60-120 kg dust/t. [E] was unreachable (expired TLS certificate), so the silicomanganese grade
+        range and P value are unconfirmed.'
+    open:
+    - '[E] could not be read (expired TLS certificate at the supplier''s site). It carries the grade 6517
+      Mn and Si limits and the 0.1 wt% P used for the silicomanganese comparison product. Needed: a readable
+      copy, or another open grade specification or standard that gives these limits. The selected ferromanganese
+      case does not depend on it.'
+    deferred:
+    - Metered electricity, electrode use, dust and sludge assays and P partition need plant data in the
+      balance phase.
+    - The silicomanganese furnace balance and overall duplex recovery are a separate later case.
+    - Ladle-yield and grade-mix changes to the iron-steel-1 alloy feed follow once an inventory is reviewed.
 ---
 # Manganese alloys
 
