@@ -1,15 +1,15 @@
 {
  "schema": "cheme-as-code/comparison-result/v1",
  "dataset": "unravel",
- "library_commit": "b99504588245c2a9b96e98e20cef520878104859",
+ "library_commit": "a69e596ea244b844b9fbde699fc0cd0c350d264f",
  "bands_frozen": "2027-01-01",
  "summary": {
   "kpis": 42,
   "counted": 32,
   "bands": {
    "agrees": 14,
-   "differs": 5,
-   "large": 13
+   "differs": 7,
+   "large": 11
   },
   "unexplained": 1
  },
@@ -168,13 +168,13 @@
    "kpi": "net-steam",
    "title": "Net steam heat per t of MPG",
    "unit": "GJ/t",
-   "library": 6.486,
+   "library": 5.261,
    "external": 4.707,
-   "difference": 0.378,
-   "band": "large",
+   "difference": 0.1178,
+   "band": "differs",
    "counted": true,
-   "needs_explanation": true,
-   "explanation": "Heat recovery, in part. The datasheet exports 3.75 GJ/t of LP steam (net -300 TJ/a); where it raises it was not read. The library raises no steam: it rejects the R102 effluent's heat (Q6, about 200 kW or about 1.1 GJ/t) to cooling water (processes/propylene-glycol-glycerol-1/DESIGN.md, energy section), which could close about 1.1 of the 1.78 GJ/t gap; the reaction heat alone (about 1.7 GJ/t, D-004) could not supply 3.75 GJ/t. The steam bought is lower in the library (6.49 against 8.46 GJ/t of LLP and MP steam). The rest is unexplained until the datasheet's energy breakdown is read; #3082 takes up the heat recovery."
+   "needs_explanation": false,
+   "explanation": "D-005 (#3082) preheats hydrogen and uses 231 kW of R102 heat as LP steam at C203. This offsets 1.22 GJ/t of the 6.49 GJ/t gross demand. BP31 buys more steam but exports 3.75 GJ/t. The source of that export and the remaining difference are unresolved."
   },
   {
    "pair": "bp31-propylene-glycol-from-glycerol",
@@ -204,13 +204,13 @@
    "kpi": "cooling",
    "title": "Heat to cooling water per t of MPG",
    "unit": "GJ/t",
-   "library": 8.514,
+   "library": 7.288,
    "external": 6.171,
-   "difference": 0.3797,
-   "band": "large",
+   "difference": 0.181,
+   "band": "differs",
    "counted": true,
-   "needs_explanation": true,
-   "explanation": "Follows net-steam: the heat the datasheet recovers as LP steam goes to cooling water in the library (Q5, Q6), in part."
+   "needs_explanation": false,
+   "explanation": "D-005 reduces cooling by the same duty saved on imported steam. Most remaining cooling is a lumped header without a temperature profile for further recovery."
   },
   {
    "pair": "mo1-methanol-to-olefins",

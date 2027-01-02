@@ -1,0 +1,85 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen gas-phase PP inputs per kg of isotactic homopolymer pellets at the plant gate.
+functional_unit:
+  product: PELLETS
+  amount: 1
+  unit: kg
+  source: Dry pellets S10, DESIGN.md D-002
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Polymer-grade propylene and hydrogen feed a Ziegler-Natta fluidised bed. A compressor returns cooled
+  monomer gas. Nitrogen strips the powder before extrusion and pelletising.
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:C3F
+  missing: 'linked to processes/propylene-pdh-1 (lca/mappings.yaml): polymer-grade propylene by propane dehydrogenation,
+    kg for kg'
+  source: Flowsheet design case, D-002 to D-004
+- key: feed:H2F
+  missing: 'linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% at 2850 kPa(a), kg for kg'
+  source: Flowsheet design case, D-002 to D-004
+- key: feed:NIT
+  missing: 'linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen to the battery limit, per kg'
+  source: Flowsheet design case, D-002 to D-004
+- key: feed:POWER
+  missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to:
+    electricity, medium voltage, grid mix of the (undecided) site country'
+  source: Flowsheet design case, D-002 to D-004
+- key: feed:LPS
+  missing: 'linked as heat from steam (lca/mappings.yaml); connect to: LP steam, 450 kPa(a), from a natural-gas-fired
+    site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat'
+  source: Flowsheet design case, D-002 to D-004
+- key: product:CW
+  missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy);
+    connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower),
+    per kWh removed'
+  source: Flowsheet design case, D-002 to D-004
+- key: product:VENT
+  treatment:
+    kind: waste
+    route: Mixed nitrogen and hydrocarbons to flare
+  missing: Site flare treatment per kg mixed gas
+  source: Flowsheet design case, D-002 to D-004
+consumables:
+- id: catalyst-system
+  title: Ziegler-Natta catalyst (TiCl4 on MgCl2 with an internal donor), triethylaluminium (TEAL) and the external
+    silane donor
+  unit: kg
+  per_year: 68400
+  source: ASSUMED formulation allowance per D-002 at 300000 t/a
+  missing: Atlas screening proxy for catalyst-system
+- id: additives
+  title: Stabilisers and processing additives (antioxidants, acid scavenger), solid and liquid, compounded in the
+    extruder
+  unit: kg
+  per_year: 900000
+  source: ASSUMED formulation allowance per D-002 at 300000 t/a
+  missing: Atlas screening proxy for additives
+emission_exclusions:
+- id: fugitives
+  method: equipment-leaks
+  reason: No equipment counts at concept stage
+- id: flare
+  method: flare
+  reason: Treatment booked separately on product:VENT
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: ASSUMED D-002 and conventional 25-year screening horizon without capital burdens
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2013'
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic site
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: 'ChemE-as-Code, issue #3092, unreviewed'

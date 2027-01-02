@@ -41,14 +41,16 @@ def test_element_closure_and_hydrogen_loop():
     assert mass("S3", "H") > mass("S2", "H")
     product = quantity("S12", None)
     assert mass("S12", "PG") / product >= 0.999
-    assert mass("S1", "G") / product > 1.210
-    assert mass("S2", "H") / product > 0.0265
+    assert states["S1"]["flow"]["value"] / product == pytest.approx(1.36115, abs=1e-5)
+    assert mass("S2", "H") / product == pytest.approx(0.0326777, abs=1e-7)
 
 
-def test_finishing_limits():
+def test_finishing_and_utility_limits():
     import runpy
 
     case = runpy.run_path(str(ROOT / "scripts/balance.py"))
+    assert case["hot_min"] == pytest.approx(971.09, abs=0.005)
+    assert case["cold_min"] == pytest.approx(1353.20, abs=0.005)
     assert math.ceil(case["nmin"]) == 33
     assert 3.42 < case["rmin"] < case["reflux"]
 
@@ -67,7 +69,19 @@ def test_energy_closure():
         exports += state["flow"]["value"] * cp * (state["temperature"]["value"] - 298) / 3600
     steam = sum(duty[k] for k in ("Q1", "Q2", "Q3", "Q4"))
     assert steam + duty["P1"] + release - exports == pytest.approx(
-        duty["Q5"] + duty["Q6"], abs=0.5
+        duty["Q5"], abs=0.05
     )
-    assert 195 <= duty["Q6"] <= 205
+    assert duty["Q6"] == duty["Q7"] == pytest.approx(230.903, abs=0.001)
+    assert duty["Q4"] + duty["Q7"] == pytest.approx(6 * 8.92 * 55000 / 3600)
+    assert steam == pytest.approx(991.76, abs=0.01)
+    assert states["S12"]["flow"]["value"] == pytest.approx(678.63, abs=0.01)
+    assert states["S5"]["composition"]["values"] == states["S15"]["composition"]["values"]
+    temp = {k: v["temperature"]["value"] for k, v in states.items() if "temperature" in v}
+    assert temp["S5"] - temp["S14"] >= 10
+    assert temp["S15"] - max(temp["S2"], temp["S3"]) >= 10
+    assert temp["S5"] - 432 >= 20
+    cold = sum(mass_h2["flow"]["value"] * 14.4 * (temp["S14"] - temp[k])
+               for k, mass_h2 in states.items() if k in ("S2", "S3"))
+    cp = 2.7 + 11.7 * states["S5"]["composition"]["values"]["H"]
+    assert cold == pytest.approx(states["S5"]["flow"]["value"] * cp * (temp["S5"] - temp["S15"]))
     assert states["S10"]["temperature"]["value"] == 450
