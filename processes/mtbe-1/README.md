@@ -30,7 +30,7 @@ Headline numbers and their caveats:
   isobutene converted (the source's model).
 - Per kg of product: 0.634 kg isobutene (taken out of 1.781 kg of raffinate-1, whose 1.147 kg of
   inert C4 return as raffinate-2 but for 0.009 kg that leaves in the MTBE), 0.360 kg methanol,
-  0.0040 kg make-up water; 0.631 kWh MP steam, 0.245 kWh LP steam, 0.934 kWh to cooling water,
+  0.0040 kg make-up water; 0.631 kWh MP steam, 0.252 kWh LP steam, 0.941 kWh to cooling water,
   0.0038 kWh electricity (the pumps, a lower bound).
 - The MP steam and cooling water are upper estimates: the source's reflux ratio 7 is about 5
   times the separation's minimum (1.3); at 1.3 times that minimum the MP steam would be about
@@ -53,11 +53,12 @@ Headline numbers and their caveats:
 | `pid/` | P&ID sheets (DEXPI 2.0.1 XML); none yet |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components (with their ideal-gas data), blocks, steps, streams, design specifications, tears and the reaction: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
-| `process/simulation.yaml`, `process/simulation-run.json` | DWSIM (Peng-Robinson) for the feed heaters and product coolers as a cross-check of the duties; the columns, wash and reactive zone are not simulated (D-011) |
+| `process/simulation.yaml`, `process/simulation-run.json` | DWSIM (Peng-Robinson) for the feed heaters and product coolers as a historical cross-check of the duties before the S16 adjustment (D-014); the columns, wash and reactive zone are not simulated (D-011) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
 | `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
+| `scripts/c202_column.py` | independent C-202 stage and minimum reflux check (D-014) |
 | `scripts/balance.py` | the duties and powers core does not calculate (D-008) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
