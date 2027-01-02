@@ -1,0 +1,22 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening exchanges per kg refrigerated ammonia from coal, with external services unresolved.
+functional_unit: {product: NH3, amount: 1, unit: kg}
+boundary: gate-to-gate
+system_model: cutoff
+year: 2027
+location: GLO
+technology: Oxygen-blown slurry gasification and Haber-Bosch synthesis
+rights: CC-BY-4.0
+case: design
+flows:
+  - {key: feed:COAL, missing: Delivered dry bituminous coal, source: D-2}
+  - {key: feed:GOX, missing: Pressurised oxygen from asu-1 GOXP, source: D-3}
+  - {key: feed:LIN, missing: Liquid nitrogen from asu-1 LIN, source: D-3}
+  - {key: feed:WATER, missing: Treated process water, source: D-2}
+  - {key: feed:POWER, missing: Industrial grid electricity, source: D-3}
+  - {key: product:VENT, emission: true, source: D-1 fossil carbon vent}
+  - {key: product:ACID, missing: External Claus treatment, source: D-1}
+  - {key: product:SOUR, missing: Sour water treatment, source: D-1}
+  - {key: product:SLAG, missing: Slag disposal, source: D-1}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "D-1 all coal carbon vents via S8"}
