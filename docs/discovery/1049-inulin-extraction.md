@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: unchecked
+  target: present
 ---
 # Inulin extraction from chicory root
 

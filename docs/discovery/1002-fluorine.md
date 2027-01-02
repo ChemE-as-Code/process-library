@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Fluorine: on-site electrolysis of hydrogen fluoride

@@ -12,8 +12,8 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
-  target: unchecked
+  comparison: present
+  target: absent
 ---
 # Foamed plastics: extruded polystyrene (XPS) insulation board
 

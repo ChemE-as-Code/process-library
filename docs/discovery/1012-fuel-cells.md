@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: unchecked
+  target: absent
 ---
 # PEM fuel-cell stack, 150 kW, from bought-in components
 

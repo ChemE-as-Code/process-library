@@ -12,8 +12,8 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
-  target: unchecked
+  comparison: absent
+  target: present
 ---
 # Indole from aniline and ethylene glycol
 

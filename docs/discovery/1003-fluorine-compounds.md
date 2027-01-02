@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Fluorine compounds: sodium fluorosilicate from by-product fluorosilicic acid

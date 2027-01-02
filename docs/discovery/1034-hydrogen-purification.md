@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Hydrogen purification by rapid-cycle PSA

@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: unchecked
+  target: absent
 ---
 # Insect control: technical cypermethrin from 3-phenoxybenzaldehyde, sodium cyanide and DV acid chloride
 

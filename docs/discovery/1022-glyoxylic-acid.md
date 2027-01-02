@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: unchecked
+  target: absent
 ---
 # Glyoxylic acid (50% aqueous solution) by nitric acid oxidation of glyoxal
 

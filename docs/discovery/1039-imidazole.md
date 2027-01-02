@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: absent
   target: present
 ---
 # Imidazole flakes from aqueous glyoxal

@@ -12,8 +12,8 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
-  target: present
+  comparison: present
+  target: absent
 ---
 # Guanidine and derivatives: technical guanidine hydrochloride from dicyandiamide
 

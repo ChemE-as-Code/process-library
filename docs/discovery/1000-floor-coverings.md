@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: present
+  target: absent
 ---
 # Floor coverings — 2.5 mm linoleum sheet
 

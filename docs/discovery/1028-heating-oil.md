@@ -12,8 +12,8 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
-  target: unchecked
+  comparison: present
+  target: absent
 ---
 # Heating oil: low-sulfur extra-light grade by refinery blending
 

@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: absent
   target: present
 ---
 # Holography on silver PET transfer film

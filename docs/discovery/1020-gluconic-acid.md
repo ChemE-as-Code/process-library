@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Gluconic acid: 50 wt% D-gluconic acid solution from glucose

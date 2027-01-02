@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Indigo dyes: synthetic indigo powder by the sodium amide melt

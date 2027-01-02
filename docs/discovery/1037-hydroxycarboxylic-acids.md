@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: unchecked
+  comparison: present
   target: present
 ---
 # Hydroxycarboxylic acids: dimethylolpropionic acid (DMPA) from propionaldehyde
