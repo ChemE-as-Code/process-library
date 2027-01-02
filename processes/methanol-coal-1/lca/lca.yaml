@@ -1,0 +1,35 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of AA methanol from delivered bituminous coal with vented acid gas CO2
+functional_unit: {product: AA, amount: 1, unit: kg}
+boundary: gate-to-gate
+case: design
+location: GLO
+year: 2026
+technology: Slurry gasification, partial shift, cold methanol wash, synthesis and distillation
+rights: "CC-BY-4.0, original concept design"
+flows:
+  - {key: product:VENT, emission: true, source: "S9 acid gas removal vent"}
+  - {key: product:STACK, emission: true, source: "S19 purge burner exhaust"}
+  - {key: feed:COAL, missing: "Shared hard coal background", source: "S1, D-002"}
+  - {key: feed:OXY, missing: "Purchased oxygen from asu-1", source: "S4, D-002"}
+  - {key: feed:WATER, missing: "Process water background", source: "S2, D-002"}
+  - {key: feed:QUENCH, missing: "Process water background", source: "S5, D-002"}
+  - {key: feed:POWER, missing: "Shared electricity background", source: "E1, D-004"}
+  - {key: feed:AIR, free: true, source: "S18, ambient air to purge burner"}
+  - {key: product:SLAG, treatment: {kind: waste, route: inert landfill}, missing: "Landfill proxy", source: "S6, D-002"}
+  - {key: product:ACID, treatment: {kind: recyclable, route: external Claus sulfur recovery}, missing: "Cut-off at sulfur recovery", source: "S10, D-005"}
+  - {key: product:SOUR, treatment: {kind: waste, route: external sour water treatment}, missing: "Wastewater proxy", source: "S11, D-002"}
+  - {key: product:WW, treatment: {kind: waste, route: biological treatment}, missing: "Wastewater proxy", source: "S22, D-003"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "S9 wash vent and S19 oxidised purge"}
+  - {key: emission:H2O, free: true, source: "Water vapour from hydrogen combustion"}
+  - {key: emission:N2, free: true, source: "Inert nitrogen released to atmosphere"}
+dataset:
+  version: 0.1.0
+  geography: {description: Generic industrial site, site: GLO}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: '2011'}
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
