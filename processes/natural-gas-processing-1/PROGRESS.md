@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-02 | process.yaml, DESIGN.md D-018, section 7; lca/dataset.yaml and lca/manifest.json (input hash only) | families fuels -> natural-gas-processing (NACE 06.20; ADR 0084); the dataset's ISIC 0910 recorded as open | ChemE-as-Code/website#187: the Atlas counted the gas plant as a refinery and a chemical plant |
 | 2026-10-28 | process/flowsheet.yaml (S1, S8, S33), BFD, PFD, DESIGN.md D-015 | feed flows and compositions `given` with their basis (sourced composition, design specifications, ASSUMED parts named) | review R-02; `cheme maturity` now reaches calculation maturity "sourced", supporting the concept claim |
 | 2026-10-28 | DESIGN.md D-016, section 5; process.yaml | cold-box refrigeration order-of-magnitude check; electricity caveat (chiller up to about 1.5 MW, up to +40 %) | review R-01 |
 | 2026-10-28 | lca/lca.yaml (cutoff, location), lca/* (generated), DESIGN.md D-014, D-017; process.yaml | fugitive methane screening amount (519 t/a, ASSUMED) in `cutoff:`; location US | review R-03, R-05 |

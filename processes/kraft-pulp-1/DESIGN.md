@@ -285,6 +285,18 @@ Rejected: keeping a gap (needs a new override field or registry slug, a shared c
 own ADR); `use: water` with `atlas: false` (it would refuse the library's own demineralised
 water for no stated reason).
 
+## D-015 Family: pulp, not bio-based-chemicals (2027-01-02)
+
+`process.yaml` `families: [pulp]`, the library family of NACE Rev. 2 17.11 (manufacture of
+bleached, semi-bleached or unbleached pulp by chemical processes; ISIC Rev.4 1701), added for
+this and mechanical-pulp-1 (ADR 0084, ChemE-as-Code/website#187). Until now the process stood
+in `bio-based-chemicals` (20.14) as a placeholder, so the Atlas counted it as a chemical plant.
+It does not keep that family for tall oil and turpentine: the primary product decides the
+class, and this design recovers neither (D-001: extractives are burnt with the black liquor,
+their recovery is outside the boundary); its only co-product is exported electricity. A design
+that adds soap skimming and turpentine recovery would be the one to reconsider it. It does not
+take 17.12 (paper and paperboard): the mill dries market pulp and has no paper machine.
+
 ## 3. Reaction and model evidence
 
 | step | model basis | evidence | status |
@@ -323,8 +335,7 @@ Missing in shared files (for the consolidated PR; not edited here):
   kraft pulp (air-dry), sodium hydroxide (50 % solution), chlorine dioxide (water), hydrogen
   peroxide (50 %), sodium sulfate (saltcake), calcium oxide (quicklime), natural gas,
   pulp mill effluent.
-- `taxonomy/families.yaml`: a pulp-and-paper family (ISIC 1701, NACE 17.11); process.yaml uses
-  bio-based-chemicals meanwhile.
+- `taxonomy/families.yaml`: done, the family `pulp` (ISIC 1701, NACE 17.11, D-015).
 - `lci/mappings.yaml`: entries for softwood chips, NaOH 50 %, oxygen, ClO2 water, H2O2 50 %,
   sodium sulfate, quicklime, process (non-deionised) water, pulp effluent treatment.
 
