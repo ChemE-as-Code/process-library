@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1112
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Lithium-ion cathode active material: NMC811 from metal sulfates and lithium hydroxide
 
 **Unreviewed discovery brief for [#1112](https://github.com/ChemE-as-Code/process-library/issues/1112) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174), priority P3.** No process ID is reserved. Calculation maturity and review are **not assessed**.

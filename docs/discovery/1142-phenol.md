@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1142
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Phenol from cumene, with acetone as co-product
 
 **Unreviewed discovery brief** for
