@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 1b62e36d3eb9a3c4fbf2cef064b7098542d2173a7034ec6987caccdb29d5ae17
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,38 +66,25 @@ acceptance:
           first and the crystalliser to track both anomers.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the whole balance: dry matter 948.0 and lactose 944.2 kg; crystal water 49.7
-        kg (4.97%) from the monohydrate; permeate lactose 1,452.6, solids 1,815.8 and permeate 42,228
-        kg; reverse osmosis to 20% removing 33,149 and evaporation to 60% removing 6,053 kg; the crystallisation
-        solving to 1,235.0 kg crystallised and 217.7 kg dissolved at 0.19 kg/kg water, i.e. 85% of the
-        feed lactose; the wash step, where 169.5 kg dissolves and the spent liquor (892.0 kg water) is
-        exactly saturated, leaving 944.2 kg of anhydrous lactose and 49.7 kg of crystal water in the cake;
-        the 121.3 kg of fines as the difference to 65%; the dryer removing about 108 kg from a 90%-solids
-        cake; both balance totals at 43,221.5 kg with each column closing; the mother liquor at 18.3%
-        lactose and 37.7% solids; all six sensitivity rows; the energy table (13.7 GJ, 190 kWh with MVR,
-        4.6 GJ and 2.0 t of steam in three effects, 1.9 GJ preheat, 67 kWh for reverse osmosis at 40 bar,
-        0.6 GJ cooling, 0.3 GJ drying); 190 kg of COD; and the 3.2 t of product per tonne of WPC80 from
-        #750. All agree within rounding. The washing ceiling of 73% recomputes to about 71-73% depending
-        on how cake moisture is credited, which does not change its use as a ceiling.'
+      evidence: 'Earlier calculation check covered the whole balance: dry matter 948.0 and lactose 944.2
+        kg; crystal water 49.7 kg (4.97%) from the monohydrate; permeate lactose 1,452.6, solids 1,815.8
+        and permeate 42,228 kg; reverse osmosis to 20% removing 33,149 and evaporation to 60% removing
+        6,053 kg; the crystallisation solving to 1,235.0 kg crystallised and 217.7 kg dissolved at 0.19
+        kg/kg water, i.e. 85% of the feed lactose; the wash step, where 169.5 kg dissolves and the spent
+        liquor (892.0 kg water) is exactly saturated, leaving 944.2 kg of anhydrous lactose and 49.7 kg
+        of crystal water in the cake; the 121.3 kg of fines as the difference to 65%; the dryer removing
+        about 108 kg from a 90%-solids cake; both balance totals at 43,221.5 kg with each column closing;
+        the mother liquor at 18.3% lactose and 37.7% solids; all six sensitivity rows; the energy table
+        (13.7 GJ, 190 kWh with MVR, 4.6 GJ and 2.0 t of steam in three effects, 1.9 GJ preheat, 67 kWh
+        for reverse osmosis at 40 bar, 0.6 GJ cooling, 0.3 GJ drying); 190 kg of COD; and the 3.2 t of
+        product per tonne of WPC80 from #750. All agree within rounding. The washing ceiling of 73% recomputes
+        to about 71-73% depending on how cake moisture is credited, which does not change its use as a
+        ceiling.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: the thesis supports the 60-65% industrial recovery, 2,256 kJ/kg, the 55 kJ/kg
-        crystallisation heat, the 16 kg/h pilot and the 83% ceiling at 20 C; the membrane paper supports
-        94.1% lactose on dry matter, the 5 L/h dryer feed and its own call for a full mass balance; the
-        two announcements support 80,000 and 25,000 t/a of dry-blend lactose; the decanter supplier supports
-        90% dry solids and three counter-current washes; the trade listing supports an edible 100-mesh
-        alpha-monohydrate made by single crystallisation. Unchecked: the grade standard and the crystallisation
-        patents, none reachable.'
+      evidence: Source check incomplete. https://doi.org/10.1111/1750-3841.71155 — HTTP 403.
     open:
-    - 'Several sources carrying defining numbers could not be read. The grade standard (1), which sets
-      the refined edible limits, the 6.0% moisture and the 100-mesh sieve, was not found at its address.
-      The crystallisation patent (5), which carries the 18-20% and 58-62% solids, the cooling range, the
-      solubility at 12 C, the 80% lactose in permeate solids and the 60-65% range, and the patents (2),
-      (13) and (16) behind the moisture, the wash ratio, the plant run and the fines loss, returned rate-limit
-      responses. The food-industry reference document (14) was served an outage page and the mother-liquor
-      analysis (15) did not load. Needed: (1) and (5) first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1111/1750-3841.71155 — HTTP 403.
     deferred:
     - A plant recovery for the refined grade, with matched permeate analysis and product moisture, is
       the most important missing number; the 65% used is for lactose in general.

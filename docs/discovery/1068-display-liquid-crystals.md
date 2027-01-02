@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 7329aac15f0bc9bcedee90ef4ace911af20a17738a58cc96dd94cef852b6c754
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -80,10 +80,7 @@ acceptance:
         kilogram as the feed it came from.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: the regulatory annex supports the 2021 PFAS definition covering, with noted
-        exceptions, any chemical with at least one saturated and fully fluorinated aliphatic carbon, and
-        the review supports liquid crystal monomers being described as persistent, bioaccumulative and
-        toxic pollutants. Unchecked: every source that carries a number, none of which could be retrieved.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/eli/reg/2024/590/oj — empty response.
     open:
     - 'The selected route charges 2.223 kg of halon-1202 per kilogram of product, a substance whose production,
       sale and use the ozone-depleting substances regulation prohibits outside the feedstock exemption,
@@ -91,15 +88,7 @@ acceptance:
       are known (1.015 kg/kg is ''charge not accounted for''). Needed: evidence that the charge is entirely
       converted with insignificant emissions, or a worked example of route C for this compound with its
       fluoride source stated.'
-    - 'The sources that carry the quantities could not be read. The two patents the brief says the balance
-      rests on alone (the weighed charges and isolated masses of the four synthesis steps and the phase
-      transitions; the purification, 99.92% purity and the resistivity results), and the three further
-      patents behind the alternative routes and the cyanobiphenyl remark, all returned rate-limit responses.
-      The ozone regulation carrying the prohibition and the feedstock exemption, the compound record carrying
-      the identity and CAS number, the dust study behind the 12.0 ng/g median, and the hazard classifications
-      returned no text. Needed: the two main patents first, then the regulation.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/eli/reg/2024/590/oj — empty response.
     deferred:
     - Electricity, heating and cooling per kilogram are OPEN, and no energy data exist in either patent.
     - Persistence, PFAS status and the hazards of the phosphorus waste need a study before any design.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: bca6d3bb7180b73139af9436454f8db4c20f727c11b3f520943c648e9721b6e2
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -78,22 +78,11 @@ acceptance:
         unexplained organics are named as OPEN by the brief itself.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: the producer''s 2006 patent supports the by-product organic layer going to
-        fuel and the 71.0-71.9% yields of its table; the company pages support isoprene from isobutene
-        since 1972 and the one-stage plant starting early in 1987; the Japanese company history supports
-        the 30 kt/a rubber line of December 1972; the Russian sources support one-stage synthesis fully
-        adopted in 2006, the 120 kt/a design and the titanium column, and 333 kt/a in 2018; the buyer''s
-        page supports the specification (99.5 wt% minimum, 10 ppm carbonyls, 25 ppm acetylenes, 1 ppm
-        cyclopentadiene). Unchecked: the main patent and the reported tonnage, neither reachable.'
+      evidence: Source check incomplete. https://pubchem.ncbi.nlm.nih.gov/compound/6557#section=GHS-Classification
+        — host stopped after challenge.
     open:
-    - 'The patent that the brief says carries the mass and heat balances on its own could not be retrieved
-      (the host returned a rate-limit response), so Example 1''s molar data, the Examples 49 to 53 yields,
-      the steam figures and the corrosion rates are unchecked; the C5 composition patent behind the 12.0%
-      isoprene failed the same way. The reporting database (8) was reached only as its download page,
-      so the one public tonnage for the extraction route is unchecked, and the hazard classification (16)
-      returned no text. Needed: the main patent first, then the tonnage record.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://pubchem.ncbi.nlm.nih.gov/compound/6557#section=GHS-Classification — host stopped
+      after challenge.
     deferred:
     - Purification losses, the carbonyl limit this route must meet and whether distillation alone reaches
       it, which the brief puts before a simulation rather than before the diagram.

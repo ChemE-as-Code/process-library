@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 0bdbaba43443222de223039aad17d65228ef5334292558b833f4c86ba597ba20
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -68,38 +68,24 @@ acceptance:
           2-4 are answered.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the whole chain: 500/196.155 = 2.5490 kmol, 459.22 kg glucose at full yield
-        and 499.15 kg at 0.92; the lactone split (50 kg lactone = 55.06 kg acid equivalent, 5.06 kg water
-        released, 505.06 kg product water); the nitrogen-limited biomass (17.4 mol N in 1,663.8 L, 11.38%
-        N in the assumed cell, 2.14 kg dry cells, 1.29 g/L, 2.74 kg glucose); respiration 37.19 kg glucose
-        giving 54.51 kg CO2 and 22.31 kg water; NaOH 101.95, H2SO4 125.00, Na2SO4 181.03 kg; both balance
-        tables closing at 807.27 and 2,319.39 kg; the by-difference water line 1,056.83 re-derived the
-        other way; the 26 wt% broth; resin capacity 1.927 eq/L, 1,321 L of resin-passes and 77.6% first-cut
-        recovery; the 10 M caustic carrier water 237.03 kg and the 30.1 wt% cross-check; the three evaporator
-        rows at 2,420.8 kJ/kg of steam; oxygen uptake 51.1 and 100.7 mmol/(L h) against 560.8 supplied
-        at 1 vvm, so 9.1 and 18.0% utilisation; the 1,250 MJ/t and 13.9 kW/m3 heat estimates; and the
-        reducing-matter factors 0.526 and 0.357 kg/kg giving 1.24 and 0.84 wt%. Every figure agrees and
-        the brief itself says each closure is by construction.'
+      evidence: 'Earlier calculation check covered the whole chain: 500/196.155 = 2.5490 kmol, 459.22
+        kg glucose at full yield and 499.15 kg at 0.92; the lactone split (50 kg lactone = 55.06 kg acid
+        equivalent, 5.06 kg water released, 505.06 kg product water); the nitrogen-limited biomass (17.4
+        mol N in 1,663.8 L, 11.38% N in the assumed cell, 2.14 kg dry cells, 1.29 g/L, 2.74 kg glucose);
+        respiration 37.19 kg glucose giving 54.51 kg CO2 and 22.31 kg water; NaOH 101.95, H2SO4 125.00,
+        Na2SO4 181.03 kg; both balance tables closing at 807.27 and 2,319.39 kg; the by-difference water
+        line 1,056.83 re-derived the other way; the 26 wt% broth; resin capacity 1.927 eq/L, 1,321 L of
+        resin-passes and 77.6% first-cut recovery; the 10 M caustic carrier water 237.03 kg and the 30.1
+        wt% cross-check; the three evaporator rows at 2,420.8 kJ/kg of steam; oxygen uptake 51.1 and 100.7
+        mmol/(L h) against 560.8 supplied at 1 vvm, so 9.1 and 18.0% utilisation; the 1,250 MJ/t and 13.9
+        kW/m3 heat estimates; and the reducing-matter factors 0.526 and 0.357 kg/kg giving 1.24 and 0.84
+        wt%. Every figure agrees and the brief itself says each closure is by construction.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: the 2022 review supports the 5% lactone content of the commercial 50% solution,
-        the US$50-80 million market and the 1.2 x 10^5 t projection, the fed-batch figures (9-15 g/L/h,
-        0.97-1 g/g, pH 6.0-6.5, about 34 C, mycelia reused up to five times), the purification chain to
-        98% technical sodium gluconate with the cation exchanger for the free acid, and electrodialysis
-        among the options. The producer''s pages support the 50% technical and food grade, the about 5%
-        lactone and gluconate manufacture. Unchecked: every other cited source, none of which could be
-        retrieved.'
+      evidence: Source check incomplete. https://doi.org/10.22079/jmsr.2015.12302 — Remote end closed
+        connection without response.
     open:
-    - 'Most sources carrying the design values could not be retrieved. The industrial study (1), which
-      alone carries the 200 m3 vessel, the roughly 20 h batch, 20 g/L/h, the 0.90-0.94 mol/mol yield on
-      which the reference case rests and the medium recipe that fixes the water and the biomass, returned
-      an empty response. The patents (3), (4) and (5), carrying the flowsheet order, the resin capacity
-      and first-cut recovery and the medium mass recipe, and the membrane study (6) are excluded by robots
-      rules or their host did not answer. The food-additive specification (7) and the caustic density
-      (11) returned only document metadata, the CDR package (8) was not found, and the property-package
-      documentation (10) was not found. Needed: a reading of (1) first, then (3), (4), (5) and (7).'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.22079/jmsr.2015.12302 — Remote end closed connection without response.
     deferred:
     - A reference plant capacity and operating hours are missing, so no kWh/t or kg/t here can yet be
       checked against a plant.

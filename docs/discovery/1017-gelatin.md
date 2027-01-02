@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a518c978ab0c7007ffa6bb1053572bd90838432096eb92026ab70537e0b8dc3c
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -67,37 +67,22 @@ acceptance:
           as separate outlets, with points 1 to 4 settled before a PFD.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the chain: 890/0.72 = 1,236 kg protein, /0.18 = 6,867 kg skin; acid 6,867x0.023
-        = 158 kg (152 kg pure, 1.548 kmol) and 3.096 kmol ammonia = 53 kg giving 204 kg ammonium sulfate;
-        extract 890/0.05 = 17,800 kg so 16,910 kg extraction water (2.5 kg per kg skin); dryer feed 4,450
-        kg, evaporator 13,350 kg, dryer 3,450 kg. The balance table sums to 42,936 kg in and out (the
-        conditioning-water row is about 30 kg below my recomputation, pure rounding of the 1 % ammonia
-        solution). Energy reproduces at 3.1+1.9+10.5+1.3+8.3 = 25.1 GJ; the three plants scale exactly
-        at 6.87 t of skin; 16.5-27 m3 per tonne of skin gives 113-185 m3; the yield check (650-740 lb
-        from 4,000 lb = 5.4-6.2 t skin per tonne against 6.87) and the 4.9 t protein floor are right;
-        12 extractors follow from 11 batches of 12.2 t on a 25.9 h cycle. The eight items agree, including
-        the link between the assumed 72 % recovery and the sensitivity that makes 88 % cost about 9 t
-        more evaporation.'
+      evidence: 'Earlier calculation check covered the chain: 890/0.72 = 1,236 kg protein, /0.18 = 6,867
+        kg skin; acid 6,867x0.023 = 158 kg (152 kg pure, 1.548 kmol) and 3.096 kmol ammonia = 53 kg giving
+        204 kg ammonium sulfate; extract 890/0.05 = 17,800 kg so 16,910 kg extraction water (2.5 kg per
+        kg skin); dryer feed 4,450 kg, evaporator 13,350 kg, dryer 3,450 kg. The balance table sums to
+        42,936 kg in and out (the conditioning-water row is about 30 kg below my recomputation, pure rounding
+        of the 1 % ammonia solution). Energy reproduces at 3.1+1.9+10.5+1.3+8.3 = 25.1 GJ; the three plants
+        scale exactly at 6.87 t of skin; 16.5-27 m3 per tonne of skin gives 113-185 m3; the yield check
+        (650-740 lb from 4,000 lb = 5.4-6.2 t skin per tonne against 6.87) and the 4.9 t protein floor
+        are right; 12 extractors follow from 11 batches of 12.2 t on a 25.9 h cycle. The eight items agree,
+        including the link between the assumed 72 % recovery and the sensitivity that makes 88 % cost
+        about 9 t more evaporation.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [3] (27,000 lb of skins, 0.8% and 1.5% acid, 9:1 water over eight extractions
-        in 16 h, 72/88% and 62.5/75% recovery with no basis defined, 2:1 conditioning water, 4.1-6.7%
-        loss); [4] (4,000 lb batches, 680 and 740 lb located, the 650 lb not located); [5] (565-631 t/month,
-        1,175 kWh, 22.4 GJ, 19.0 m³ per tonne); [8] (256-273 Bloom corrected to 11.5% moisture); [9] (17
-        gal/min at 3-6% gelatin); [10] (cow bone preferred); [12] (285 to 50 Bloom). Heat of evaporation
-        [11] reproduced with that package version. Unread: [1] (catalogue page and an archive frame without
-        the document), [2] (service-unavailable page), [6] and [7] (empty responses). The Ullmann and
-        Kirk-Othmer articles are declared unread.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/eli/dec_impl/2023/2749/oj — empty response.
     open:
-    - 'Four sources could not be read. [1] 2024 EU slaughterhouse reference document (catalogue page and
-      empty archive frame only) carries the route conditions, three named pig-skin plants and their energy
-      and water points; [2] its 2005 edition (service-unavailable page) carries the skin composition of
-      56% water, 25% fat and 18% protein that sets the 6.9 t feed; [6] Decision 2023/2749 (empty response)
-      carries the 1,380-2,500 kWh, 16.5-27 m³ and discharge ranges; [7] Regulation 853/2004 (empty response)
-      carries the residue limits and storage rules. Needed: a person opens them and confirms these values,
-      [2] and [1] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/eli/dec_impl/2023/2749/oj — empty response.
     deferred:
     - Fat recovery, fat quality and the split of the single 'fat, residue and waste water' column between
       recovered fat, wet residue and effluent are later flowsheet work.

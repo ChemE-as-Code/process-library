@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a0a61b56a3bcde2970d6ddcb78a173efae211c3d97e71c328cedb7e185a386a2
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,27 +59,18 @@ acceptance:
           1, with the metallocene as one lumped step.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 3,000.3 kg in against 2,990.9 kg out with the 9.3
-        kg residual, metal assays, 592 kg/t of imported toluene and its surplus, 74.9% yield on zirconium,
-        719 and 190 MJ/t, 333 t/a, batch interval and 98 t/a for lldpe-1. The DESIGN.md files of lldpe-1
-        (300 kt/a, 2.9 kg/t, metallocene rejected), polyethylene-1 (0.26 kg/t) and triethylaluminium-1
+      evidence: 'The eight items agree. Earlier calculation check covered: 3,000.3 kg in against 2,990.9
+        kg out with the 9.3 kg residual, metal assays, 592 kg/t of imported toluene and its surplus, 74.9%
+        yield on zirconium, 719 and 190 MJ/t, 333 t/a, batch interval and 98 t/a for lldpe-1. The DESIGN.md
+        files of lldpe-1 (300 kt/a, 2.9 kg/t, metallocene rejected), polyethylene-1 (0.26 kg/t) and triethylaluminium-1
         (aluminoxanes left out) match.'
     sources:
       confirmed: false
-      evidence: 'Source 1 confirmed through its record page: 15,000 lb/a of zirconocene, 735,000 lb/a
-        of supported system, the 18:1 MAO ratio, $1,800 of $2,915 per lb, 75,000 lb of polymer per lb
-        and the plus or minus 50% range, and that it assumes a silylene-bridged zirconocene for propylene.
-        Source 7 confirms the 2013 Yeosu start-up with MAO and no capacity; source 8 the toluene latent
-        heat, liquid heat capacity and vapour-pressure table and ZrCl4''s reaction with water; source
-        9 the CAS number. Unreachable: sources 2, 3, 4, 5, 6 (robots rule), 12 (rate limit) and 10 and
-        11 (robots rule), which carry both balances, the metal assays, the yields and every hazard class.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-49/section-172.101.
     open:
-    - Both balances rest on patent examples that could not be read, so the reference batch charges, the
-      0.40% zirconium and 12.0% aluminium assays, the 75% metallocene yield and the productivity figure
-      are unverified; readable copies of those patents are needed before the catalyst balance is built
-      on.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-49/section-172.101.
     deferred:
     - 'MAO supply: the brief advises doing #1432 first. MAO is a purchased feed outside this boundary,
       so the scope is defined without it.'

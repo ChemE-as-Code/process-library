@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 8f8d147a7915a490942e2b99413b024d30ebeaad74b7e864941f75c242433e5e
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,32 +59,22 @@ acceptance:
           support a concept-level model. Thin: no diagram or stream table is named.'
     consistency:
       confirmed: true
-      evidence: Recomputed the wood balance (+40 kg, 1.9%) and its sensitivity rows, liquor solids (932
-        to 1,139 kg), sulfur balance (30.4 kg unexplained), sulfate load, cooking charge (182 kg sulfur,
-        115 kg MgO), heat (10.99 GJ, 3,052 kWh), electricity (831, 902 and 928 kWh) and the thermomechanical
-        balance (-13 kg). All agree. The sulfur gap is large but openly reported. Kraft yield, heat, power
-        and export match that folder.
+      evidence: Earlier calculation check covered the wood balance (+40 kg, 1.9%) and its sensitivity
+        rows, liquor solids (932 to 1,139 kg), sulfur balance (30.4 kg unexplained), sulfate load, cooking
+        charge (182 kg sulfur, 115 kg MgO), heat (10.99 GJ, 3,052 kWh), electricity (831, 902 and 928
+        kWh) and the thermomechanical balance (-13 kg). All agree. The sulfur gap is large but openly
+        reported. Kraft yield, heat, power and export match that folder.
     sources:
       confirmed: false
-      evidence: '[1] was read at the cited pages and supports the route table, Paskov output and effluent,
-        wood, chemical and energy figures and the thermomechanical data. [3] supports about 90% and 94%
-        magnesium recycling. [4] supports the 17.7% sulfur dioxide charge and the 12.1 to 20.7% span,
-        but its pine density table is not legible in the copy read. [5] supports better than 95% recovery
-        and the magnesium recovery factor. Mismatch: [1] gives two chlorine dioxide maxima for Paskov,
-        not one. Not read: [2] FAOSTAT and [6] US limits (robots rules). In the library, kraft data match,
-        but mechanical-pulp-1 now exists and the wood pulp market uses it, so mechanical pulp is no longer
-        a gap there.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-430/subpart-E.
     open:
     - 'Paskov bleaching: the brief says up to 4.2 kg/t of chlorine dioxide, while Table 4.2 of [1] gives
       4.2 kg/t (as active chlorine) for its near chlorine-free mode and 8.5 kg/t for its conventional
       mode. Needed: a corrected figure, and confirmation that a fully chlorine-free sequence still represents
       this market pulp.'
-    - 'Sources not reachable or not legible: [2] FAOSTAT (robots rule) carries the 269,000 t check on
-      Paskov, its move to dissolving pulp and the world and EU tonnages; [6] 40 CFR 430 subpart E (robots
-      rule) the US limits; [4] the 458 to 460 kg/m³ pine density. Needed: a reading of these values, with
-      [2] first because it supports the deployment claim.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-430/subpart-E.
     deferred:
     - Sulfur leaving in effluent, sludge and ash, to be measured at a magnesium mill.
     - Cooking acid composition, digester schedule, bleaching dose per stage and pulp quality limits.

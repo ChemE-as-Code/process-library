@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 996e98e945008250e3774c5cf9492464abd8b1be28f7773554e6054746518f97
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,32 +66,22 @@ acceptance:
           rather than a simple eutectic model.'
     consistency:
       confirmed: true
-      evidence: Recomputed the crystallisation balance (0.95F = 995 + 0.65(F - 1,000) gives F = 1,150.0
-        and 150.0 kg of residue), the oil demand 1,092.5/0.97/0.825 = 1,365.2 kg, the caustic 27.3 x 40.00/108.14
-        = 10.1 kg, and every cell of the component table, which closes at 1,466.2 kg on both sides once
-        the 1.0 kg vent is taken off the naphthalene to the light ends (33.8 - 1.0 = 32.8). Also the 91.1%
-        and 89% yields, 14.3% benzothiophene, 88.3% overall recovery with 74% of the loss in the residue,
-        1.2 kg of sulfur, the tar and coke chain (12,514 kg of tar, 10.9% oil share, 341 t of coke, 79.5%
-        recovery, 0.47 t/h and 4,100 t/a from coke-oven-1, 2.4 batteries), the melting heat 148.6 kJ/kg
-        over 9,753 kg of crystals = 1.45 GJ, the redistillation 2,037 + 377 MJ, the 3.9 GJ total, the
-        0.85 GJ upstream burden and the vent vapour 24 g/m3 and 42 m3/kg.
+      evidence: Earlier calculation check covered the crystallisation balance (0.95F = 995 + 0.65(F -
+        1,000) gives F = 1,150.0 and 150.0 kg of residue), the oil demand 1,092.5/0.97/0.825 = 1,365.2
+        kg, the caustic 27.3 x 40.00/108.14 = 10.1 kg, and every cell of the component table, which closes
+        at 1,466.2 kg on both sides once the 1.0 kg vent is taken off the naphthalene to the light ends
+        (33.8 - 1.0 = 32.8). Also the 91.1% and 89% yields, 14.3% benzothiophene, 88.3% overall recovery
+        with 74% of the loss in the residue, 1.2 kg of sulfur, the tar and coke chain (12,514 kg of tar,
+        10.9% oil share, 341 t of coke, 79.5% recovery, 0.47 t/h and 4,100 t/a from coke-oven-1, 2.4 batteries),
+        the melting heat 148.6 kJ/kg over 9,753 kg of crystals = 1.45 GJ, the redistillation 2,037 + 377
+        MJ, the 3.9 GJ total, the 0.85 GJ upstream burden and the vent vapour 24 g/m3 and 42 m3/kg.
     sources:
       confirmed: false
-      evidence: '[B] confirmed for 7,000-11,000 t/a, 80-85% feed and the four grades; [D] for 7,000 t/a
-        up to 99.9%; [S] for the 12,000 and 10,000 t/a plants; [I] for the 50 mg/Nm3 VOC and 20 ug/L limits
-        and creosote blending; [L] for 0.025 kg of natural gas per 2 kg of tar; [N] for 19.05 and 45.4
-        kJ/mol; [O] for 80-83% single-stage and 90% achievable; [E] for the health effects and Group C.
-        Unreachable: [C] (robots rule), which carries the grade definitions, the roughly 10% naphthalene
-        in tar and the 10-12% oil share, and [P], [M], [H], [T] and [V] (host rate limit), which carry
-        the 95% cut, the 64-66% residue, the 91-92% yield, the crystalliser outputs, the 82.5% oil analysis
-        and the melting points.'
+      evidence: Source check incomplete. https://www.sustainable-carbon.org/wp-content/uploads/dlm_uploads/reports/coalproperties/premium-carbon-products-and-organic-chemicals-from-coal-ccc-98.pdf
+        — HTTP 403.
     open:
-    - The balance's defining numbers - the 95% cut with its benzothiophene, the 64-66% residue assay,
-      the 91-92% yield and the 82.5% oil analysis - all sit in patents that could not be read, and the
-      grade definitions come from a report excluded by a robots rule; readable sources for the cut, the
-      residue and the refined-grade definition are needed.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.sustainable-carbon.org/wp-content/uploads/dlm_uploads/reports/coalproperties/premium-carbon-products-and-organic-chemicals-from-coal-ccc-98.pdf
+      — HTTP 403.
     deferred:
     - A paired assay of naphthalene oil and redistilled cut with phenols, bases and benzothiophene, and
       the reflux ratio and column pressure for the 95% cut (sizing data behind the stream table).

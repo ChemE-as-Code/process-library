@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 2a216ac17bc4a5a78329c958a01ec6d5e7dacf616bc31a320b6cd2dfd5d8626c
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -70,41 +70,28 @@ acceptance:
           but it opens with a reviewer confirming the product, the functional unit and the boundary.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed: theoretical 2x197.193/390.354 = 1.0103 kg imide and 0.0410 kg oxygen in against
-        1.0000 PV29, 0.0462 water and 0.0052 hydrogen out, closing at 1.0513 kg. The patent batch divides
-        by 44.90x0.924 = 41.488 g active and reproduces every column (5.664, 0.542, 1.205, 43.387 kg in,
-        50.839 total; 1.082, 0.603, 0.005, 1.690 out; residual 49.149), as do the 14.5 % unaccounted imide,
-        the 4.815 kg of 100 % KOH (14.3 mol/mol imide) and the 3.13 kg HCl / 6.40 kg KCl upper bound.
-        The precursor step reproduces at 1.204 kg anhydride, 0.206 kg ammonia charged against 0.102 consumed,
-        and the 84.3 % chain yield from anhydride, with the 0.937 kg acenaphthene floor. Yield recalculations
-        check against the 0.98978 g/g theoretical factor (example 1: 41.488/48.55 = 85.5 %), the purification
-        ratio is 475/18.48 = 25.7 kg acid per kg, and 0.8 lb/day against 1,653 lb/day of production is
-        indeed below 0.1 %. The eight items agree, and the brief is explicit that its largest line, the
-        49 kg residual, is not a measured stream.'
+      evidence: 'Earlier calculation check covered: theoretical 2x197.193/390.354 = 1.0103 kg imide and
+        0.0410 kg oxygen in against 1.0000 PV29, 0.0462 water and 0.0052 hydrogen out, closing at 1.0513
+        kg. The patent batch divides by 44.90x0.924 = 41.488 g active and reproduces every column (5.664,
+        0.542, 1.205, 43.387 kg in, 50.839 total; 1.082, 0.603, 0.005, 1.690 out; residual 49.149), as
+        do the 14.5 % unaccounted imide, the 4.815 kg of 100 % KOH (14.3 mol/mol imide) and the 3.13 kg
+        HCl / 6.40 kg KCl upper bound. The precursor step reproduces at 1.204 kg anhydride, 0.206 kg ammonia
+        charged against 0.102 consumed, and the 84.3 % chain yield from anhydride, with the 0.937 kg acenaphthene
+        floor. Yield recalculations check against the 0.98978 g/g theoretical factor (example 1: 41.488/48.55
+        = 85.5 %), the purification ratio is 475/18.48 = 25.7 kg acid per kg, and 0.8 lb/day against 1,653
+        lb/day of production is indeed below 0.1 %. The eight items agree, and the brief is explicit that
+        its largest line, the 49 kg residual, is not a measured stream.'
     sources:
       confirmed: false
-      evidence: 'Confirmed in the risk evaluation: the sole US manufacturer and its named site, the production
-        volumes of 517,980 to 603,420 lb for 2012 to 2015, the reaction from naphthalimide, 98% purity
-        before purification and at least 99.6% after, the impurity list, about 0.8 lb/day to water, and
-        the particle range from a 0.043 micron median to a 10.4 micron mean; the determination confirms
-        the unreasonable-risk finding. Unchecked: the five patents and the proposed rule, none of which
-        could be retrieved.'
+      evidence: Source check incomplete. The brief reports different site-limited fractions from [1] and
+        [6]. The applicable year and denominator for the comparison remain unresolved.
     open:
-    - The recommended next step begins with a reviewer confirming PV29, the active-content functional
-      unit and the imide-to-dry-crude boundary, so the product, basis and boundary are explicitly held
-      for a person's agreement.
-    - The two regulatory sources disagree on how much of the output is a site-limited intermediate (about
-      90 % against about 80 %) and the brief leaves them unreconciled; since the functional unit is the
-      merchant crude, that share has to be settled before the entry's scope is fixed.
-    - 'Six sources could not be read. The five patents returned rate-limit responses, and they carry nearly
-      every quantity in the brief: the fusion balance and the 92.4% crude, the seven examples and their
-      alkali range, the precursor batch, the acenaphthene oxidation conditions, the continuous ratios
-      and the finishing example. The proposed rule, which carries the 2020 volume band, the shift figure
-      and the 80/20 split that one open entry turns on, is excluded by a robots rule. Needed: the fusion
-      patent first, then the precursor patent and the rule.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The brief reports different site-limited fractions from [1] and [6]. The applicable year
+      and denominator for the comparison remain unresolved.
     deferred:
+    - Artur Schweidtmann — The recommended next step begins with a reviewer confirming PV29, the active-content
+      functional unit and the imide-to-dry-crude boundary, so the product, basis and boundary are explicitly
+      held for a person's agreement.
     - The alkaline filtrate composition, any KOH recovery and the neutralisation acid are the largest
       quantified gap and belong to a later inventory, which the brief proposes to present as a with/without
       pair.

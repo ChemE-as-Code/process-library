@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 72f976556714b68c31a3a01b03f0c76d161acb7e489616e01abfbf578fb14342
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -73,22 +73,11 @@ acceptance:
         kWh/t illustration and 2,333 kJ/kg for water. Library figures agree with the entries named.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [5] captive SAN and 136 kt/a at Ottawa; [7] facility counts, though the table
-        says batch suspension, not mass-suspension, and also lists one batch latex facility; [8] the graft,
-        coagulate, dry and blend route, about 20% mass SAN conversion and vent treatment; [10] 600,000
-        t/a at Ningbo; [11] all four audit records; [12] the latent heat, recalculated with the package.
-        Not read: patents [1], [2], [3], [4] and [6] (HTTP 429); [9], where only the docket index page
-        loaded, which confirms party, place and date but no paragraph; [13], an archive redirect page
-        without the chapter; [14] to [17], excluded by robots.txt.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-JJJ.
     open:
-    - 'Sources still to be read: [1] carries the whole recipe, conversions and product properties; [2]
-      the SAN reactor and loop; [3] cake moisture; [4] slurry strength; [6] the solids basis and the flow
-      comparison (all HTTP 429, host rate limit); [9] the Ottawa process paragraphs (only the docket index
-      loaded); [13] the VOC factors (archive redirect page only); [14] to [17] the US air, water and exposure
-      limits (robots.txt excludes the pages). Needed: a reading of each cited passage, [1] and [2] first
-      because the balance rests on them.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-JJJ.
     deferred:
     - Metered electricity, steam and water of an emulsion ABS plant, and the wash-water and salt load
       of coagulation.

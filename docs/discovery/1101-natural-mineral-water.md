@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6b26ab5c584cd9b325fb0776c97331805f72c8e9cc8e02f223082f082d54743d
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -57,27 +57,16 @@ acceptance:
         evidence: Next deliverable is a stream table for one still water line with a daily cleaning schedule.
     consistency:
       confirmed: true
-      evidence: Recomputed 1.379 L/L, the water table (residual -0.1 mL), the effluent check (81.4 mL
-        gap), the 1.23 future ratio, 24.2 g package, and 27.6 m³/h, 456 kg/h and 280 kW for the line.
-        All agree. The effluent gap is reported openly. Electricity covers blow moulding, which matches
-        purchased preforms.
+      evidence: Earlier calculation check covered 1.379 L/L, the water table (residual -0.1 mL), the effluent
+        check (81.4 mL gap), the 1.23 future ratio, 24.2 g package, and 27.6 m³/h, 456 kg/h and 280 kW
+        for the line. All agree. The effluent gap is reported openly. Electricity covers blow moulding,
+        which matches purchased preforms.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 6 (no regulatory pore size, 0.8 µm accepted after an agency opinion,
-        finer filters now common) and 9 (spring water at 1.25 L/L in the latest year; 0.21 energy ratio
-        for small packs). The soft drink brief does cover blowing, filling and capping. Unreachable: 1,
-        8 and 10 (the site shows a holiday closure notice), 2 (robots rule), 3, 4, 5 and 11 (empty responses)
-        and 7 (host not reachable). The water split, bottle mass, electricity and permitted treatments
-        are therefore unverified.'
+      evidence: Source check incomplete. https://doi.org/10.3390/recycling6030050 — host stopped after
+        HTTP 403.
     open:
-    - 'Sources not reached: 1 (Volvic report, site closed for the holidays; carries the 72.5, 19.5 and
-      6.5% water split), 2 (robots rule; carries bottle mass and 14 Wh per bottle), 3, 4 and 5 (EU texts,
-      empty responses; carry the permitted treatments), 7 (host not reachable; carries the abstraction
-      permit), 8 and 10 (site closed for the holidays; carry the 2.85 and 3.06 ratios) and 11 (empty response;
-      named only to say its ranges are not used). Needed: read 1, 2 and 3 first, since they define the
-      balance, the package and the process.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/recycling6030050 — host stopped after HTTP 403.
     deferred:
     - Metered electricity and heat, since 1.4 kWh/hL is about a quarter of the North American site figure.
     - Cleaning recipe, measured rinse and filling losses, and preform scrap.

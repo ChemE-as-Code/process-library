@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6c1510600c9e6889662b95e76a3b0708987cf23f2eb417790b6f43eabda294fb
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,31 +61,21 @@ acceptance:
           the off-gas train, closing phosphorus, fluorine and chlorine separately.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed stoichiometric feeds, phosphorus and lithium yields for all three columns,
-        the 92.1 kg PF5 gap, the fluorine table (2,740.1 in, residual 0.07 kg; 62.5 kg excess before correction),
-        chlorine and phosphorus balances, acid strength, the electrolyte composition, salt-related feeds,
-        2.85 GJ/t heat release, the energy conversions, the lithium shortfall in the model and the demand
-        of the cell plant in #864. All agree within rounding, and the eight items describe the same plant.'
+      evidence: 'Earlier calculation check covered stoichiometric feeds, phosphorus and lithium yields
+        for all three columns, the 92.1 kg PF5 gap, the fluorine table (2,740.1 in, residual 0.07 kg;
+        62.5 kg excess before correction), chlorine and phosphorus balances, acid strength, the electrolyte
+        composition, salt-related feeds, 2.85 GJ/t heat release, the energy conversions, the lithium shortfall
+        in the model and the demand of the cell plant in #864. All agree within rounding, and the eight
+        items describe the same plant.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [2] composition, 20 ppm water and density 1.289; [5] 110,000 t/a solid equivalent
-        in 2025 and both yield claims; [6] heats of reaction, 5 t/d of lithium chloride, daily power and
-        cooling duty, the coefficient of 3 and the separate recycling cost model; [7] 5,000 t/a existing
-        in January 2024. Not read: [1], which carries the whole salt balance, conditions, energy and capacity,
-        and [8] (robots.txt excludes both); [3] (host or its robots.txt not reachable); [4] and the two
-        set-aside patents (HTTP 429); [9] solvent densities (robots.txt excludes it); [10] and [11] (browser-check
-        page only).'
+      evidence: Source check incomplete. https://doi.org/10.1021/acs.iecr.8b03752 — host stopped after
+        HTTP 403.
     open:
     - 'The brief says a process folder should wait for its points 1 to 3. Needed: the fate of unreacted
       PF5 with a measured phosphorus yield, the quality and use of the recovered HF (1.9 t/t), and metered
       electricity with refrigeration, HF distillation and dry air shown separately.'
-    - 'Sources still to be read: [1] carries the salt balance, operating conditions, energy figures and
-      design size, and [8] a named capacity (robots.txt excludes both); [3] the 50 ppm HF limit (host
-      or its robots.txt not reachable); [4] the laboratory yield (HTTP 429, host rate limit); [9] the
-      solvent densities (robots.txt excludes the page); [10] and [11] hazard classes and flash point (a
-      browser check blocked the pages). Needed: a reading of each cited passage, [1] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1021/acs.iecr.8b03752 — host stopped after HTTP 403.
     deferred:
     - Heat of solution, solvent drying and dry-room duty for the blending step.
     - Allocation between salt, hydrochloric acid and recovered HF, and the market for acid with 2% HF.

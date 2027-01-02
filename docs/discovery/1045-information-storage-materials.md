@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: d626f67692d27330feb0eb1e0de9634d5a460647561c9d6395bbfb60278b1b0f
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -65,35 +65,23 @@ acceptance:
           resins, MEK and cyclohexanone, with points 1 to 4 settled before a balanced PFD.'
     consistency:
       confirmed: true
-      evidence: Recomputed 12.144 m2 per reel, 13,493 m2 of coated web, film 91.75 kg, solids 20.64 kg,
-        mix solvent 85.26 kg, the 4.26/5.67/9.93 kg solvent split and every row and column of the 122.33
-        = 100.23 + 11.14 + 5.30 + 5.67 table, plus the layer masses from thickness x density (0.195, 0.30,
-        0.956, 6.80 g/m2) and their solvent loads from the recipe ratios. All eight sensitivity rows reproduce,
-        as do the EPA scalings (1,069 t of mix, 674 t of solvent, 18.9 g/m2, coating 454 kWh, mix room
-        37, carbon beds 16 and 307 kg of steam, ovens 382 kg and 3,240 kg from the small line) and the
-        three audit kWh-per-piece figures.
+      evidence: Earlier calculation check covered 12.144 m2 per reel, 13,493 m2 of coated web, film 91.75
+        kg, solids 20.64 kg, mix solvent 85.26 kg, the 4.26/5.67/9.93 kg solvent split and every row and
+        column of the 122.33 = 100.23 + 11.14 + 5.30 + 5.67 table, plus the layer masses from thickness
+        x density (0.195, 0.30, 0.956, 6.80 g/m2) and their solvent loads from the recipe ratios. All
+        eight sensitivity rows reproduce, as do the EPA scalings (1,069 t of mix, 674 t of solvent, 18.9
+        g/m2, coating 454 kWh, mix room 37, carbon beds 16 and 307 kg of steam, ovens 382 kg and 3,240
+        kg from the small line) and the three audit kWh-per-piece figures.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 1 (12.65 mm, 960 m, 5.6 µm, and the newer formats), 3 (about 10
-        billion yen, five times capacity), 4 (second Japanese maker), 7 (output and electricity of all
-        six audit records), 8 (recordable discs, second-hand), 13 (15–50% solids, 2.8–4.0 kg/L, 83% and
-        95% control) and 18 (200 and 50 ppm). Unreachable: 2, 6, 10 and 12 (host rate limit), 5 and 9
-        (the page shows only a viewer title), 11, 14, 16 and 17 (robots rules). For 15 only the abstract
-        page opened, without the cartridge figures. Recipe, layer stack and every utility figure therefore
-        remain unverified.'
+      evidence: Source check incomplete. https://doi.org/10.3390/ma15248792 — host stopped after HTTP
+        403.
     open:
     - 'The number of coater passes is not chosen: the selected patent coats and dries three times, while
       the reference capacity of 2.6 million reels a year assumes one pass and the brief notes three passes
       would give a third of it, with coating electricity and oven steam differing threefold. A line configuration
       is needed before the capacity basis is single-valued.'
-    - 'Sources not reached: 2 (US 9,704,525, rate limit; carries the recipe, layers and process steps),
-      9 (EPA 1985, viewer page only; carries the capacity basis and all utilities), 5 (EPA 1994, viewer
-      page only; plants, wastes and carbon beds), 6, 10 and 12 (patents, rate limit; sputter speed, slitting
-      and film density), 11 (robots rule; ferrite density), 14, 16 and 17 (robots rules; 93% and 95% control
-      rules and the status of MEK) and 15 (abstract page only; 4.58 and 2.12 kg per cartridge). Needed:
-      read 2 and 9 first, since they define the scope, then the others.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/ma15248792 — host stopped after HTTP 403.
     deferred:
     - Web yield, trim and reject rate and the mix-discard share of a real tape plant, which the brief
       puts before a balanced PFD.

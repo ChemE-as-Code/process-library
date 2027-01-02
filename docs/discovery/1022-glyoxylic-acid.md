@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 523a9e4838c3fffd0c04bdeaf1371a1a70fe6a6db75443d2204d46f763999e4a
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,29 +66,21 @@ acceptance:
           N2O, which version plants run, the off-gas patent, specifications, steam and power, solubility,
           whether to add the maleic route); no next output such as a BFD or stream table is named.
     consistency:
-      confirmed: true
-      evidence: 'Recomputed the whole balance: 1,052.6 kg acid made = 14.22 kmol, 18.23 kmol glyoxal =
-        1,058 kg, 3.27 kmol to oxalic and 0.28 to CO2, 43.2 kmol of electrons, 2.27 kmol N2O taking 18.2,
-        8.35 kmol NO, 812 kg nitric acid reacted, 473 recovered and 340 fresh; the reference table closing
-        at 3,415.6 kg with carbon 437.9 and nitrogen 75.6 kg, including the 398.2 kg of oxalic dihydrate
-        once the 10 kg left in the product is taken out; the 96.4% dry purity and the 74% overall yield;
-        the oxygen variant (12.5 kg nitric acid, 4 kg N2O, 339.9 kg oxygen from the same electron count);
-        all eight sensitivity rows, including the 70% selectivity row which only reproduces if read as
-        selectivity at 97.5% conversion (1,209 kg glyoxal); the 20-30% and 61% N2O shares of the raw off-gas;
-        the plant nitric acid table for all three years (0.496 t/t theoretical, 58-62% and 85-90% strength
-        needed); the ozone route''s 704 kg maleic anhydride and 345 kg ozone; the 7.1 kWh/kg cell energy;
-        the 95% electrodialysis recovery; and 27.3 against 1.1 t CO2e/t at GWP 273. All agree; the 95.2%
-        dry purity at 94.7% conversion comes out at 94.9-95.2% depending on whether the residual mineral
-        acids are counted, which does not change the conclusion.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed in the prospectus: 40,000 t/a of 50% solution designed for 2020 and 2021 (37,708
-        in 2019), output 41,630 t in 2019 and 27,194 t in 2021, the 37.26% share, global output rising
-        to 111,700 t by 2019, the nitroimidazole outputs and the nitric acid purchases of 18,667, 14,465
-        and 12,390 t. The Japanese inventory gives the measured 99 kg N2O per tonne produced, used to
-        2011 only. The reseller limits (0.5% glyoxal, 1% oxalate) and the preparation hazard are confirmed.
-        The step order is on a flow diagram that carries no readable text, so it is unchecked.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed
+        in the prospectus: 40,000 t/a of 50% solution designed for 2020 and 2021 (37,708 in 2019), output
+        41,630 t in 2019 and 27,194 t in 2021, the 37.26% share, global output rising to 111,700 t by
+        2019, the nitroimidazole outputs and the nitric acid purchases of 18,667, 14,465 and 12,390 t.
+        The Japanese inventory gives the measured 99 kg N2O per tonne produced, used to 2011 only. The
+        reseller limits (0.5% glyoxal, 1% oxalate) and the preparation hazard are confirmed. The step
+        order is on a flow diagram that carries no readable text, so it is unchecked.'
     open:
+    - Target — Read the whole file. 'Before building the process' is seven data requests (measured N2O,
+      which version plants run, the off-gas patent, specifications, steam and power, solubility, whether
+      to add the maleic route); no next output such as a BFD or stream table is named.
     - 'Sources that could not be retrieved carry the reaction numbers and the product definition. The
       five US patents (5), (6), (8), (11) and (13), which carry the 97.5% conversion and 78% yield of
       the reference case, the hydrochloric acid effect and the under-0.1% residual nitric acid, the electrodialysis
@@ -96,8 +88,6 @@ acceptance:
       regulations (4), carrying the product definition of at least 95% purity, the producers, their routes
       and the WeylChem capacity, returned no text, and the US reporting rule (3) with the 100 kg default
       factor is excluded by robots rules. Needed: a reading of (5) and (6) first, then (4).'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Whether the 99 and 100 kg/t N2O factors are per tonne of solution or of acid is unresolved and changes
       fresh nitric acid by about 1.7 times; it needs a measurement with the basis stated.

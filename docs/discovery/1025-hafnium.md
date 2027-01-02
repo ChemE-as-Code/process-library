@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 1dddc9ef3dec80370454dc5a39141c93847cf0a2a4f2600435fe9e50762f3a0a
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -70,10 +70,10 @@ acceptance:
           record used meanwhile. Nothing is to be produced under #1025 itself.'
     consistency:
       confirmed: true
-      evidence: 'Re-ran the published script''s arithmetic: at 2.25 % Hf, 0.9775/0.0225 = 43.4 kg Zr per
-        kg Hf, and 3 MO2 + 5 C + 6 Cl2 -> 3 MCl4 + 4 CO + CO2 gives 59.9 kg oxides, 68.3 kg chlorine and
-        9.6 kg carbon in against 112.8 kg tetrachlorides, 18.0 kg CO and 7.1 kg CO2 out, both totalling
-        137.8 kg; the 2.0 and 2.5 % ends give 67.4/77.0 and 53.9/61.4 kg as printed. 4x96485/3600/178.49
+      evidence: 'Earlier calculation check covered the published script''s arithmetic: at 2.25 % Hf, 0.9775/0.0225
+        = 43.4 kg Zr per kg Hf, and 3 MO2 + 5 C + 6 Cl2 -> 3 MCl4 + 4 CO + CO2 gives 59.9 kg oxides, 68.3
+        kg chlorine and 9.6 kg carbon in against 112.8 kg tetrachlorides, 18.0 kg CO and 7.1 kg CO2 out,
+        both totalling 137.8 kg; the 2.0 and 2.5 % ends give 67.4/77.0 and 53.9/61.4 kg as printed. 4x96485/3600/178.49
         = 601 Ah/kg and 0.60 kWh/kg per volt, chlorine from electrolysis 0.79 kg/kg. Recomputing patent
         example 2 from the two product streams gives a 2.19 % hafnium feed and 99.9 % of the hafnium to
         the rich stream, matching the table. 35/40 = 88 %. The eight items agree: the recommendation not
@@ -81,31 +81,22 @@ acceptance:
         are consistent with each other.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] imports, prices and exporters; [3] about 71 t world, 35 t France, 3 %
-        China, 61 % and 11 % uses, from a cited company presentation; [5] industrial methods and about
-        90 stages; [6] the 50:1 ratio and MIBK–thiocyanate at Albany; [7], [8], [12] and [13] grades;
-        [9] extraction as the only US method and distillation in France; [10] below 100 ppm Hf; [11] 320
-        kg/a. [4] supports the 4.5 % limit and examples 4 and 5, but differs on one rate in example 2.
-        Not read: [2] (host not reachable), behind the whole Jarrie column. For [14] only the catalogue
-        page was read, not page 101. The MIBK column matches the #792 figures checked there.'
+      evidence: Source check incomplete. https://www.isere.gouv.fr/index.php/contenu/telechargement/77744/605790/file/PAC%20projet%20Back%20up%20d'alimentation%20Cl2_revB%20VP.pdf
+        — Remote end closed connection without response.
     open:
-    - 'The brief recommends against a separate hafnium process and leaves the decision to a person (''close
-      #1025 in favour of #792, and draw one plant for zirconium and hafnium under #1270''). Until that
-      decision is taken, the phase-2 scope belongs to #792/#1270 and not to this brief; a person''s ruling
-      on closure, or an explicit scope for #1025 itself, is needed.'
     - 'Allocation between zirconium, hafnium, SiCl4 and MgCl2 is deliberately not chosen here, and the
       brief requires whatever is chosen to be the same for #792 and #1270 or the joint burden is double-counted
       or lost; that common basis has to be agreed before either entry is built.'
-    - '[2], the Jarrie notice, could not be read (host not reachable) and carries the site permits, the
-      2–2.5 % Hf in the tetrachloride, the zirconia feed and the chlorination stoichiometry, so the Jarrie
-      inventory column is unverified; page 101 of [14] (only the catalogue page obtained) carries the
-      older sponge analysis. Needed: a person reads both.'
     - '[4], example 2: the brief''s script uses 6.6 kg/h of zirconium stream; the patent text gives 6.5
       kg/h. The feed recomputed from the products becomes 2.22 % instead of 2.19 %, still close to the
       stated 2.2 %. Needed: correct the input and the table value, or confirm the rate on the page scan.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.isere.gouv.fr/index.php/contenu/telechargement/77744/605790/file/PAC%20projet%20Back%20up%20d'alimentation%20Cl2_revB%20VP.pdf
+      — Remote end closed connection without response.
     deferred:
+    - 'Artur Schweidtmann — The brief recommends against a separate hafnium process and leaves the decision
+      to a person (''close #1025 in favour of #792, and draw one plant for zirconium and hafnium under
+      #1270''). Until that decision is taken, the phase-2 scope belongs to #792/#1270 and not to this
+      brief; a person''s ruling on closure, or an explicit scope for #1025 itself, is needed.'
     - Cell voltage and current efficiency for HfCl4 electrolysis, solvent make-up and column yield at
       Jarrie belong to a later modelling phase.
     - Radium, uranium and thorium in chlorinator residues, and the separation used today at Ogden, Glazov

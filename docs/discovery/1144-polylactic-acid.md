@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: e06c301859a676a41ab84a79849ebaa68deb12221636e18139b3e96589c0046c
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,20 +66,10 @@ acceptance:
         as an open point.
     sources:
       confirmed: false
-      evidence: '[1] supports lactide from purified acid, its polymerisation, removal and recycle at Rayong,
-        without oligomer or condition details. [5] supports the grade values, [8] the route ranking, [10]
-        the two-phase 160 kt/a plant and licence scope, [11] the grade list and dust warning, [13] 17.8
-        ± 1.4 kJ/mol, [14] about 30 MJ/kg and [15] the small polymerisation step. The library links hold.
-        Not read: [2], [3], [4], [6], [7], [9] and [12], all patents (rate limit). They carry every conversion,
-        temperature, pressure and column split in the balance.'
+      evidence: Source check incomplete. https://patents.google.com/patent/US9637587B2/en — <urlopen error
+        timed out>.
     open:
-    - 'Seven patents were not reachable (rate limit): [2] the process chain, 95% conversion and 40 ppm
-      tin; [3] 80% cracking, catalyst dose and the loss range; [4] the column split and 11.8% meso-lactide;
-      [6] stripping conditions, deactivator and molar mass; [7] 4 to 8% meso-lactide, acid metals and
-      the ester route; [9] equilibrium lactide; [12] lactide recycle and melting point. Needed: a reading
-      of the cited examples, with [2] to [4] first because the balance uses them.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://patents.google.com/patent/US9637587B2/en — <urlopen error timed out>.
     deferred:
     - Site steam, heat-transfer oil and electricity, and the heat of cracking and evaporating lactide.
     - Overall yield and the meso-lactide share at a running plant, which decides whether a meso-lactide

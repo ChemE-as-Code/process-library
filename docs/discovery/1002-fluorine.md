@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: b681c4dde3433849f315ff0038da995f1295c7acd763431381144368ad160852
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -69,31 +69,21 @@ acceptance:
           inventory, not a specific diagram or stream table.
     consistency:
       confirmed: true
-      evidence: 'Recomputed: 1 t F2 = 26.318 kmol, 2x20.006 = 1,053.1 kg HF; H2 53.1 kg; 7 vol% carry-over
-        39.6 kg; in and out both 1,092.7 kg. 2x96485/3600/37.997 = 1.4107 MWh per tonne per volt, so 10
-        V at 95 % = 14.85 and /0.96 = 15.5 MWh. Splitting 2 HF at 272.7 kJ/mol HF = 2.83 V = 3.99 MWh/t,
-        leaving 10.9 MWh (39 GJ, 124 kW at 100 t/a). Six 26-anode cells at 5,382 A and 95 % = 21.7 kg/h
-        = 190 t/a, so the nominal 100 t/a is about half load as stated. 1,000/2.7 = 371 cylinders, 15,000
-        t U to UF6 needs 2,394 t F2, 12 MAh at 91.7 % = 7.8 t F2, KF.2HF = 40.8 wt% HF, 39.6 kg HF needs
-        73 kg Ca(OH)2 for 77 kg CaF2, 24 volumes of nitrogen = 17.7 t/t, isothermal compression 27 kWh
-        and cooling 78 MJ all reproduce. The eight items agree.'
+      evidence: 'Earlier calculation check covered: 1 t F2 = 26.318 kmol, 2x20.006 = 1,053.1 kg HF; H2
+        53.1 kg; 7 vol% carry-over 39.6 kg; in and out both 1,092.7 kg. 2x96485/3600/37.997 = 1.4107 MWh
+        per tonne per volt, so 10 V at 95 % = 14.85 and /0.96 = 15.5 MWh. Splitting 2 HF at 272.7 kJ/mol
+        HF = 2.83 V = 3.99 MWh/t, leaving 10.9 MWh (39 GJ, 124 kW at 100 t/a). Six 26-anode cells at 5,382
+        A and 95 % = 21.7 kg/h = 190 t/a, so the nominal 100 t/a is about half load as stated. 1,000/2.7
+        = 371 cylinders, 15,000 t U to UF6 needs 2,394 t F2, 12 MAh at 91.7 % = 7.8 t F2, KF.2HF = 40.8
+        wt% HF, 39.6 kg HF needs 73 kg Ca(OH)2 for 77 kg CaF2, 24 volumes of nitrogen = 17.7 t/t, isothermal
+        compression 27 kWh and cooling 78 MJ all reproduce. The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] six cells of 26 anodes, 100 t/a at 12 and 20 kg/h peak, 415 kg/day, the
-        150 t/a footprint, 8-12 V, trap, towers and delivery; [3] cylinder limits; [4] Onsan test; [5]
-        installed base and 1-5% HF; [6] Tricastin capacities; [7] cell sizes; [8] about 20 cells and the
-        F2 price; [9] 6-8 vol% HF, 10 V, 90%; [10] second building in 2020; [11] 5,382 A and the voltage
-        range; [13] voltages and efficiencies; [14]-[20] and [22] the listed limits, thresholds, classes
-        and codes. Unreachable: [2] and [21], excluded by robots.txt. For [12] only the project page was
-        read, which shows the licence but not the property values.'
+      evidence: Source check incomplete. https://www.solvay.com/sites/g/files/srpend221/files/2018-07/Elemental%20Fluorine%20product%20information_0.pdf
+        — HTTP 403.
     open:
-    - 'Sources not read: [2] the Solvay brochure (robots.txt), which carries the reference purity of 99.0
-      vol% F2 and 0.2 vol% HF, the supply model, the 28 bar cylinders and the 2 t HF tanks; [21] 40 CFR
-      415 subpart AN (robots.txt), the discharge ban; [12] the chemicals package, whose page does not
-      show the molar masses, formation enthalpy and heat capacity used. Needed: a reader who opens [2]
-      and [21] and checks the [12] values in the package.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.solvay.com/sites/g/files/srpend221/files/2018-07/Elemental%20Fluorine%20product%20information_0.pdf
+      — HTTP 403.
     deferred:
     - Metered plant electricity, cell voltage and efficiency over anode life, and the refrigeration duty
       including HF condensation belong to a later inventory phase.

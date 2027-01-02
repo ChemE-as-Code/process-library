@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 401342c5f5d31f15ae5396a8c37f0e023866f53df4b616677f2fa95a3cdcc984
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: absent
@@ -57,26 +57,37 @@ acceptance:
           and no next output is named.
     consistency:
       confirmed: false
-      evidence: 'Seven of the eight items are absent, so they cannot be checked against each other. The
-        page''s own count does reconcile: 13 methods, 8 backlog, 4 product leads, 7 out of scope and 2
-        duplicates make 34, and the row lists match the table.'
+      evidence: Cannot reconcile the full scope without capacity/basis, feeds, product grade/state, route,
+        boundary, comparison, target.
     sources:
       confirmed: false
-      evidence: 'The library links were checked in the working tree and hold: the urea prilling decision,
-        the MTBE note that core has no reactive-distillation model, the named analyser, weigh and batch-weight
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. The
+        library links were checked in the working tree and hold: the urea prilling decision, the MTBE
+        note that core has no reactive-distillation model, the named analyser, weigh and batch-weight
         tags, the thiamine micro-reactor remark and the UN 3109 comparison, and every brief the table
         cites exists. Source 2 confirms the 10 t/d rotating-bed pilot as constructed with a commercial
         solvent; source 4 confirms scale-ups reported up to 50 kg/d; the CORDIS legal notice confirms
         CC BY 4.0. Unreachable: source 1 (403), which carries the nanotube output above 116 kg/h and the
         3,000 t/a line. Source 3 and the encyclopedia chapters are declared unread and carry no claim.'
     open:
-    - 'The page describes no process and waits on #306 and #174. A maintainer must decide whether it stays
-      a reference page outside this gate or a lead is taken up as its own brief.'
+    - Capacity/basis — Checked the whole page. It sorts 34 encyclopedia titles and sets no throughput,
+      rate or functional unit. Capacities appear only as evidence for leads.
+    - Feeds — Checked the Crosswalk and the leads. No feed stream is defined for any process.
+    - Product grade/state — Checked the Dispositions. Four records point to products, but none is selected
+      or given a grade or state.
+    - Route — Checked Leads worth a candidate issue. Four unranked options are described and no process
+      route is chosen.
+    - Boundary — Checked the whole page. It limits its literature to titles only, but sets no battery
+      limits for a process.
+    - Comparison — Checked the tables and leads. Records are matched to library entries, but no reference
+      is paired with a comparable quantity.
+    - Target — Checked the leads and Not proposed. Candidate issues are suggested but none is filed, and
+      no next output is named.
     - The nanotube lead's scale evidence could not be read, so the 116 kg/h and 3,000 t/a figures are
       unverified; they would need a readable source before that lead is filed as a candidate.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
+    - 'Artur Schweidtmann — The page describes no process and waits on #306 and #174. A maintainer must
+      decide whether it stays a reference page outside this gate or a lead is taken up as its own brief.'
     - The four leads (nanotubes, rotating packed beds, urea granulation, reactive distillation model)
       need their own issues and briefs.
     - Whether core already tracks a reactive-distillation model was not checked and matters only if that

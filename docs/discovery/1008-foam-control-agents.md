@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 4d69c01300c79a015bdd038b77b1e92ae0e7fdac2817926ae3cafa2836a01062
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,28 +58,26 @@ acceptance:
           that a concept model is possible. No next output such as a diagram, balance or run record is
           named.
     consistency:
-      confirmed: true
-      evidence: 'The items that are stated agree. Recomputed: compound shares, recipe total of 100 parts,
-        1,000 kg in and out, the 2% loss case, the 160.5 MJ heating sum, both cooling duties, 1.5 kWh
-        of homogeniser work and 462 t/a of fluid at 5,000 t/a. The 4 and 10 kg/t dry-matter differences
-        are disclosed and concern the patent''s measurements.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Confirmed by reading: 1 (every Example 2 charge, temperatures, mill gap, laboratory and
-        pilot tests, 10–70% market range), 2 (compound charges, 150 °C, 8,000 psi, the 31.5% recipe, both
-        silica foam tests), 3 (195 parts of water under a 30% label), 4 (ammonia release), 5 (oil defoamer
-        charges), 6 (20,000 and 5,000 t/a acceptances, the emulsion flow chart) and 7 (Waterford products).
-        The page linked for 8 holds no water enthalpy, so that value is unchecked. Library entries for
-        silicone fluid, CMC and silica, and the lubricant and methionine defoamer figures, match. Unreachable:
-        9 and 11 (robots rules exclude the page) and 10 (empty response).'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Confirmed
+        by reading: 1 (every Example 2 charge, temperatures, mill gap, laboratory and pilot tests, 10–70%
+        market range), 2 (compound charges, 150 °C, 8,000 psi, the 31.5% recipe, both silica foam tests),
+        3 (195 parts of water under a 30% label), 4 (ammonia release), 5 (oil defoamer charges), 6 (20,000
+        and 5,000 t/a acceptances, the emulsion flow chart) and 7 (Waterford products). The page linked
+        for 8 holds no water enthalpy, so that value is unchecked. Library entries for silicone fluid,
+        CMC and silica, and the lubricant and methionine defoamer figures, match. Unreachable: 9 and 11
+        (robots rules exclude the page) and 10 (empty response).'
     open:
+    - Target — Not found. Open points lists data gaps, and the closing priority paragraph says only that
+      a concept model is possible. No next output such as a diagram, balance or run record is named.
     - 'Sources not reached: 9 (21 CFR 173.340, excluded by the site''s robots rule; carries the 300–1,050
       cSt and 10 ppm food limits), 10 (EU 2024/1328, empty response; carries the 0.1% D4, D5 and D6 limit
       and its date) and 11 (29 CFR 1910.1000, excluded by the robots rule; carries the silica dust limit).
       Needed: read the three rules from an accessible official copy and confirm these limits. The recipe
       and balance do not depend on them.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Choice between precipitated and fumed silica, which fixes the background data for 7.5 kg/t.
     - Mill, mixer and stirrer power, cleaning water and losses per batch.
