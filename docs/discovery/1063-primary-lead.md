@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1063
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: present
+---
 # Primary lead from sulfide concentrate (#1063)
 
 **P3 discovery recommendation.** Study direct flash smelting followed by electrorefining.

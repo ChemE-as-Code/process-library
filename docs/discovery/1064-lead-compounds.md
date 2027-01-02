@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1064
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Lead compounds — battery grey oxide
 
 [Issue #1064](https://github.com/ChemE-as-Code/process-library/issues/1064) · Discovery only · Retain P3

@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1065
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: present
+---
 # Synthetic leather for upholstery
 
 Keep [#1065](https://github.com/ChemE-as-Code/process-library/issues/1065) at **P3**. Commercial coating is well evidenced. The missing link is a converter balance tied to a specified roll.
