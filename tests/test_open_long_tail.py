@@ -24,8 +24,8 @@ def test_long_tail_batch():
     text = (tail.OPEN / "chemicals-long-tail.yaml").read_text()
     assert text == tail.build()
     batch = yaml.safe_load(text)["activities"]
-    assert 30 <= len(batch) < len(rows)
-    assert [a["id"] for a in batch] == [r[0] for r in rows[: len(batch)]]
+    assert len(batch) == 30
+    assert [a["id"] for a in batch] == [r[0] for r in rows if len(r) == 8]
     assert all(a["data_quality"]["status"] == "screening" for a in batch)
 
 

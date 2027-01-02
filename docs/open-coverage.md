@@ -1569,14 +1569,22 @@ and non-zero toxicity score tests.
 ## 9. Chemical long tail (#3168, part of #3152)
 
 The [long-tail worksheet](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/coverage/long-tail.yaml)
-ranks 35 specialty chemicals separately from the volume-weighted climate list. It is a curated
-queue for this batch. The climate ranking and its coverage totals stay unchanged.
+ranks 77 specialty chemicals separately from the volume-weighted climate list. The first 44 have
+Atlas consumers and the other 33 come from the literature review. The climate ranking and its coverage totals stay unchanged.
 
 1. At revision `8f6b1efc1`, read each `processes/*/process.yaml` once. Count each distinct
    `chemical` in that file's `chemistry.inputs` once, across all roles, using exact registry
-   slugs. Exclude climate candidates, main products and co-products, and existing open supplies
-   for the same product. For example, methyl acetate already leaves polyvinyl-alcohol-1.
-   Potassium acetate on a dry basis is distinct from the existing 5% solution proxy.
+   slugs. Exclude climate candidate IDs, main products and co-products, including the
+   oxygen, nitrogen and syngas grades already supplied by Atlas. Exclude open activity IDs
+   and reference products (lowercase with spaces changed to hyphens). Also match quartz
+   to silicon dioxide, natural gypsum to gypsum, diammonium phosphate to diammonium
+   hydrogen phosphate, R134a to its numbered chemical slug and cobalt chloride hexahydrate
+   to the cobalt chloride input that specifies this hydrate.
+   Generic or estimate proxies alone do not remove a chemical such as hydroquinone.
+   Keep distinct supply forms, including dry potassium acetate versus the 5% solution.
+   Omit wastes and scrap, raw resources and agricultural feeds (including air, ores
+   and castor oil), and bulk blends or unspecified formulations such as C4 raffinate
+   and wash additives. Retain named specialty additives and single-solute solutions.
 2. Select families from the open references keyed in the worksheet. The CHEM21 guide motivates
    ester solvents, FDA ingredient descriptions motivate preservative and buffer salts, and
    the NIOSH entry motivates solid fluorides. Include related acids' esters and salts by
@@ -1584,16 +1592,21 @@ queue for this batch. The climate ranking and its coverage totals stay unchanged
    [cobalt nitrate on alumina](https://pmc.ncbi.nlm.nih.gov/articles/PMC7701272/).
    Family references establish a use case and need not mention every analogue. No licensed
    product list or inventory was consulted.
-3. Sort by decreasing process count. Two processes use potassium acetate and one uses
-   magnesium nitrate. Among zero-count ties put examples from the literature and catalyst
-   components first, then related compounds with a balance from available feeds, then
-   follow-ups needing route or feed review. Order within these groups is editorial.
-   The last five rows have no reaction yet. Counts are a snapshot, not a live build input.
+3. Sort by decreasing process count, breaking positive ties by slug. Nine inputs occur
+   in two processes each and 35 occur in one each. Among zero-count ties put literature
+   examples and catalyst components first, then related compounds with a balance from
+   available feeds, then follow-ups needing route or feed review.
+
+Run `python3 scripts/check_long_tail.py` in a checkout containing the snapshot commit
+to print every input, count and exclusion reason or ranked status. The script lists
+the exact discretionary exclusions and checks the worksheet against that Git revision.
+Counts stay fixed between reviews.
 
 ### Batch 1
 
-Run `python3 scripts/open_long_tail.py` to regenerate the first 30 activities or add
-`--check` to verify them. Each reaction row gives one mole of product and two
+Run `python3 scripts/open_long_tail.py` to regenerate the 30 activities marked by
+reaction fields or add `--check` to verify them. The 47 three-field rows are follow-ups.
+Each reaction row gives one mole of product and two
 formula/coefficient pairs for feeds. The generator balances remaining H and O as water
 and converts molar ratios to mass per kg using
 [CIAAW atomic weights](https://www.ciaaw.org/abridged-atomic-weights.htm).
