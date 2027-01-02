@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1018
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Germanium compounds: high-purity germanium dioxide from concentrate
 
 **Unreviewed discovery brief for [#1018](https://github.com/ChemE-as-Code/process-library/issues/1018) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Priority P3. No process ID is reserved. Maturity is **not assessed**.

@@ -80,7 +80,7 @@ treatment. Outside: making the feeds and utilities, product storage, transport a
 | Salt-out temperature | -9 °C | S5, typical value |
 | pH | 7 to 7.5 | S2 9.1.1 |
 | Free ammonia | at most 500 ppm | S5, typical value |
-| Corrosion inhibitor | 1.4 kg/t [S1], or 140 to 250 ppm [S5] | Conflict, see open items |
+| Corrosion inhibitor | Use 1.4 kg/t [S1] for the screening balance | Keeps the complete S1 recipe on one basis. Treat the S5 typical range separately pending identification of the additive (open item 4). |
 | Product state | Liquid to storage, 40 °C, 100 kPa(a) | ASSUMED |
 | Ammonia | Liquid, pure, 20 °C, 2200 kPa(a) | ASSUMED, as `urea-1` |
 | CO2 | 98.5 mol%, 40 °C, 160 kPa(a), with passivation air | ASSUMED, as `urea-1` |
@@ -202,7 +202,8 @@ What this says about the design:
 
 ## Next deliverable
 
-After a person accepts this brief: a **balanced PFD at concept level** of the selected route, with
+After phase-2 acceptance, draw a BFD showing the off-gas transfer to the neutraliser.
+Use it to develop a **balanced PFD at concept level** of the selected route, with
 stoichiometric conversions and specified splits. A preliminary inventory follows from it. No step
 to P&ID or 3D is implied.
 

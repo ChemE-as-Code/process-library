@@ -41,8 +41,12 @@ def test_stored_result_covers_every_kpi_of_pairs():
     import json
 
     stored = json.loads((FOLDER / "comparison.json").read_text(encoding="utf-8"))
-    pairs = load("pairs.yaml")["pairs"]
+    protocol = load("pairs.yaml")
+    pairs = protocol["pairs"]
     assert {(r["pair"], r["kpi"]) for r in stored["rows"]} == {(p["id"], k) for p in pairs for k in p["kpis"]}
+    for row in stored["rows"]:
+        expected = protocol.get("explanations", {}).get(row["pair"], {}).get(row["kpi"])
+        assert row["explanation"] == (" ".join((expected or "").split()) or None), (row["pair"], row["kpi"])
 
 
 def test_bands_are_ascending_with_an_open_last_band():
