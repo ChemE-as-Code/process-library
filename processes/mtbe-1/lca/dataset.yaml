@@ -137,7 +137,7 @@ exchanges:
 - key: feed:DMW
   title: Demineralised make-up water of the wash loop
   type: input
-  amount: 246.453
+  amount: 246.451
   unit: kg
   link:
     source: flowsheet stream S21, the wash loop's make-up, 0.0040 kg/kg (D-006, D-007)
@@ -159,11 +159,11 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 15272.8
+  amount: 16138.8
   unit: kWh
   link:
     source: flowsheet energy streams Q1 (raffinate vaporiser), Q2 (methanol heater) and Q7 (C-202's reboiler),
-      0.245 kWh/kg (D-008)
+      0.259 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
@@ -178,7 +178,7 @@ exchanges:
   - Q2
   - Q7
   source: flowsheet energy streams Q1 (raffinate vaporiser), Q2 (methanol heater) and Q7 (C-202's reboiler),
-    0.245 kWh/kg (D-008)
+    0.259 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -225,7 +225,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 237.8
+  amount: 238.1
   unit: kWh
   link:
     source: flowsheet energy streams P1 and P2, the pumps, 0.0038 kWh/kg (D-008)
@@ -233,7 +233,7 @@ exchanges:
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
     notes: 'A lower bound of the plant''s power: every pump of the stream table (P1 includes C-101''s
       reflux at the source''s ratio 7), 3.8 kWh per t of product. Not counted: instrument air, lighting,
-      buildings, tracing, tank farm and flare; the cooling water''s pumps and fans (about 9.3 kWh/t at
+      buildings, tracing, tank farm and flare; the cooling water''s pumps and fans (about 9.5 kWh/t at
       the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in the product:CW service (D-012).'
   streams:
   - P1
@@ -268,8 +268,8 @@ exchanges:
   composition:
     fractions:
       B1: 0.008958389
-      MTBE: 0.99102022
-      H2O: 2.1391e-05
+      MTBE: 0.991020237
+      H2O: 2.1374e-05
     formulas:
       B1: C4H8
       MTBE: C5H12O
@@ -335,17 +335,17 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 58152.7
+  amount: 59018.7
   unit: kWh
   link:
     source: 'flowsheet energy streams Q4, Q5, Q6, Q8 and Q9: C-101''s condenser (49.7 MW, SRC-1), the
-      coolers and C-202''s condenser, 0.934 kWh/kg (D-008)'
+      coolers and C-202''s condenser, 0.948 kWh/kg (D-008)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
     notes: 'An upper estimate, with the MP steam (D-012): C-101''s condenser follows the reflux ratio
       7; at 1.3 times the minimum reflux it would be about 16.8 MW (0.97 GJ/t) against 49.7 MW (2.87 GJ/t),
-      and this flow about 0.40 kWh/kg against 0.934.'
+      and this flow about 0.42 kWh/kg against 0.948.'
   streams:
   - Q4
   - Q5
@@ -353,7 +353,7 @@ exchanges:
   - Q8
   - Q9
   source: 'flowsheet energy streams Q4, Q5, Q6, Q8 and Q9: C-101''s condenser (49.7 MW, SRC-1), the coolers
-    and C-202''s condenser, 0.934 kWh/kg (D-008)'
+    and C-202''s condenser, 0.948 kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -368,9 +368,9 @@ provenance:
   plant: Methyl tert-butyl ether by catalytic distillation of a C4 raffinate with methanol (500 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:8d74fda480b6e77afe17e3604dddee58d9e8785df90ef68ab03ab7ab470d8f7b
-    lca/lca.yaml: sha256:9076dda8c1b59ac2d97274199f69755ea45278a358db1897b5e0af3ecaf748be
-    process.yaml: sha256:eb8e7bc2551d11fb12f046427c05feb3d70633010de7680f0263e83090ec17d0
-    process/flowsheet.yaml: sha256:cb632565d6609801f90ff73b2c650caa514f680497458636e354f3639beb0fe9
+    equipment/equipment-list.yaml: sha256:a231e00d0611f249554b628abfa82f9efff584794739498dfcb4feb597a139f4
+    lca/lca.yaml: sha256:501179c8cfe6824b5a3eda16256068fd4afd5ea9a36a3d0ed144e3c7f660402f
+    process.yaml: sha256:78cb6e8baa78d8cd5e2564e3b22b29e0048df82443c2e7e8ecb64ee72ba57465
+    process/flowsheet.yaml: sha256:71cb64d42ab2f885003a07b09640dbe4b6717b2ab4b5b3b8fa1d903daf28e830
     process/materials.yaml: sha256:631b12745694d339752edfd8b7aa656229cfa13eac5fddf57735da7edd73b822
     process/simulation.yaml: sha256:4fa6db9392eb67bdd8cd5b8a6f16cc87b490f2d2ab730b690173d5c4d6cfa24c
