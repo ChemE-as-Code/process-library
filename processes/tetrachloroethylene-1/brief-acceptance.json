@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "tetrachloroethylene-1",
+    "issue": 1544,
+    "author": "claude"
+  },
+  "sha256": "77a1db2517814cc694e0cc0aacbb902110da67a16ec83d4d1ae6aa0ed8eaac87",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 5 gives 40 kt/a PCE over 8,000 h/a, 5,000 kg/h, marked ASSUMED."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 5 gives liquid EDC at 99.7 mol%, dry HCl gas of at least 99.9 mol% and dried compressed air, with molar feed ratios."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 5 gives liquid PCE of at least 99.9 wt% and liquid TCE of at least 99.5 wt%, both at 25 \u00b0C."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects single-stage fluidised-bed oxychlorination of EDC run PCE-rich. D-002 and D-003 choose HCl gas and air."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "The boundary paragraph of section 5 runs from the EDC vaporiser to vent abatement and product storage, and lists what is outside or excluded."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 5 marks capacity, hours, site, feed states, full EDC conversion and product grades as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares routes A to E by HCl consumed or made per kg of product. D-001 gives the reason for each rejection."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a BFD with a balance of the basis run including organics and acid recycle, in HCl and chlorine variants."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The hand check closes at 1.674 kg/kg, and the hourly rates, 26 % excess oxygen, 20 wt% acid, chlorine use and the chlorinolysis table recompute. Feed shares match ethylene-dichloride-1, mdi-1 and tdi-1, and the Tier 0 figures match the library file. process.yaml names the same feeds, route and products and states no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: S3 supports the oxychlorination and chlorination conditions, the 85-90 wt% crude, the separation sequence, the 1988 producers, the 54,000 t/a TCE plant and leaks as the main PCE source. S11 recomputes to -422, -270 and -1083 kJ/mol. Not confirmed: patents S1, S2 and S4-S8, rate limited at the host; the three S9 rules, excluded by robots; S10, whose site was down. The public page of issue #1545, used in section 1, was not reopened. Ullmann, ATSDR and NIOSH are declared unread."
+    },
+    "open": [
+      "S1, S2 and S4-S8 were not seen. Google Patents answered with a rate limit (HTTP 429), so no patent text was seen. S1 alone carries the reactor basis: temperature, pressure, catalyst, feed ratios, conversion and selectivities. Confirm S1 first, then the route comparison values of S2 and S4-S8.",
+      "The S9 rules could not be read because the site excludes automated reading. They carry the US use limits, the 83.6 % HFC-134a share, the 8.5 year period and the TCE volume.",
+      "S10 could not be read because the site was temporarily down. It carries the EU sunset date of 21 April 2016 and the carcinogen category. Try again when the service returns.",
+      "Section 9 asks a person to accept or reject D-001 to D-004, the capacity and the product grades. The phase-2 procedure keeps the gate open while a capacity awaits that agreement.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Catalyst life, kinetics, vapour-liquid data, monochlorobenzene in the HCl gas, flammability, utilities and emissions belong to later phases.",
+      "3 - Develop BFD. Show the fluidised bed, condensation, acid recovery, drying, the product columns, organics recycle and vent abatement. The S1 run must be confirmed first, and a person must choose HCl or chlorine for the base case."
+    ]
+  }
+}

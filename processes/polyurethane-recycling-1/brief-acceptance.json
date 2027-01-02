@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "polyurethane-recycling-1",
+    "issue": 1518,
+    "author": "claude"
+  },
+  "sha256": "bac0d851a9ab2b096d411631aafc5605dcbd061a9ec4393d929a20127075fbb3",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 5000 t/a of clean scrap over 8000 h/a, ASSUMED, as 1000 batches of 5 t. The basis is scrap input, not polyol output."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 specifies clean water-blown MDI flexible foam pieces at ambient with assumed contaminant limits, diethylene glycol at 1.06 kg/kg scrap and tetrabutyl titanate."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "As found: absent. Section 4 gave hydroxyl number 33, at most 0.4 wt% glycol and an assumed 0.1 wt% MDA target but no physical state. An added row states the filtered liquid polyol. Viscosity, acid number and water stay open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects split-phase glycolysis with diethylene glycol and explains why it is not claimed to be the established route."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4, Boundary, runs gate to gate from unloading clean scrap to filtered polyol and glycol recovery. Sorting, residue treatment and wastewater treatment are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Sections 4 and 8 mark capacity, batch schedule, site, scrap limits, MDA target and property method as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares four routes by reagent mass per foam mass. Section 5 compares S1 with other sources per t of scrap."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a BFD with the section 5 balance for reaction and phase split, leaving wash and glycol recovery as open blocks."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Recomputed: 1000 batches of 5 t every 8 h give 5000 t/a in 8000 h. The S1 table closes to 0.04 % and its per-tonne figures, 69.4 % polyol, 253 kg/t amine potential, 154 kg/t glycol reacted and the 49 % bound follow from the inputs printed in the brief. Section 6 keeps residue incineration inside the product system while section 4 puts it outside the plant. These are read as two different boundaries, in line with docs/system-model.md section 3. README and process.yaml agree on route, feeds and product and state no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1518, DESIGN.md added in 7d47d0b5f. S18 cards 1111 and 0582 support the cancer and skin-absorption statements, and card 1111 the genetic and liver hazards and the EU limit of 0.08 mg/m3. Library folders support the glycol co-product rate and its column pressure, the 5000 t/a sizes, polyol hydroxyl number 55 and TDA distillation at 2 kPa. S1 to S17 and S19 could not be opened: the patent host answered HTTP 429, the ACS and MDPI hosts HTTP 403. This includes S1, the basis of the recipe and mass balance. Derived numbers were recomputed from the brief's own inputs only. The entries the brief marks as not read were not confirmed either."
+    },
+    "open": [
+      "S1 (US 5 691 389) could not be opened. Confirm the recipe, conditions, phase masses, wash figures, hydroxyl number and residual glycol.",
+      "S2 to S4, S6 to S9, S11, S12 and S19 (patents, HTTP 429) could not be opened. Confirm the route table, amine figures and wash comparison.",
+      "S5, S10 and S13 to S17 (journal hosts, HTTP 403) could not be opened. Confirm the route data, hydrolysis figures, 270 t/a design size and commercial status.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Select the washing agent once one source gives both purity and polyol loss.",
+      "Obtain phase compositions, MDA content, liquid-liquid data, residue treatment and product limits from a foam producer.",
+      "3 - Develop BFD. Show reaction and phase split with the S1 balance, and washing, stripping and glycol recovery as open blocks with the amine-rich residue leaving. Confirming S1 comes first, and the missing wash loss prevents a closed polyol yield."
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "brief": {
+    "process": "dodecanedioic-acid-1",
+    "issue": 1573,
+    "author": "claude"
+  },
+  "sha256": "f3849c1b68a200027ada9330e07239b62355d348be538b0eaa2287ddeaa0b374",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 10 kt/a over 8000 h/a, 1.25 t/h, ASSUMED. process.yaml repeats it."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 specifies molten 80/20 wt% cyclododecanol/cyclododecanone at 90-95 \u00b0C and 300 kPa(a), and liquid 60 wt% nitric acid with dissolved copper and vanadium."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 specifies dry crystals of at least 99 wt% at ambient conditions. Colour, ash, iron and water limits are declared unknown."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects nitric acid oxidation and D-003 the two-stage slurry variant."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-002 starts at the molten alcohol/ketone feed. Section 4, Battery limits, ends at the packing hopper and places N2O abatement outside. D-002 asks a person to confirm the starting point."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 marks scale, site, pressures, 95 % NOx recovery and the transfer of the 92 % yield as ASSUMED. D-004 does so for the N2O planning value."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares three routes with oxidant and feed per t of product. Section 5 sets the basis beside S1, S4 and adipic-acid-1."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a BFD with a component balance from feed to product for both nitrogen cases."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Recomputed: 868 kg/t feed, 856.5 kg/t nitric acid, both reactor cases at 1724.5 kg/t, net acid 535.6 and 42.8 kg/t, and 226 kg/h N2O at 1.25 t/h. Hours, capacity, feed shares and N2O range agree with process.yaml. Abatement is required by D-004 but lies outside the battery limits, which the brief states openly."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1573, DESIGN.md added in 0a59a6505. S15 supports the 100 million lb/a demand, the largest-volume route, lauric acid fermentation and a first plant planned for 2017. S16 file pages 5 and 26 support C12 off-gas in the N2O calculation heading and as boiler fuel, without an amount. S17 gives 402.5 K. adipic-acid-1 supports 60 t/t liquor, 40 mol/mol acid, 229 kg/t N2O, the 82.3 % removal from its availability case, 95 % NO recovery and the 150 \u00b0C threshold. nitric-acid-1 and butadiene-1 support their rates. S1 to S13 could not be opened (patent host, HTTP 429), nor S14 (challenge pages at the publisher and PMC). S1 is the basis of yield, by-products and acid use. The Ullmann pointer carries no value."
+    },
+    "open": [
+      "S1 (DE 2101942 A1) could not be opened. Confirm the 92 % yield, by-products, 2.88 mol/mol acid consumption, catalyst, temperatures, solubility and crude quality against the German original.",
+      "S2 to S13 (patents, HTTP 429) could not be opened. Confirm the feed temperature, finishing, purge work-up, second yield point and route comparison.",
+      "S14 returned challenge pages at both addresses. Confirm the biooxidation titre, yield and batch time.",
+      "D-002 asks a person to confirm the start at the alcohol/ketone feed, because the issue lists both options.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Measure N2O or net nitric acid use, and find the purge rate, reactor duty and polymer-grade limits.",
+      "Find a library supplier of the alcohol/ketone feed (#938).",
+      "3 - Develop BFD. Show oxidation, hold, bleaching, NOx absorption, crystallisation, acid recycle with purge and finishing, balanced for the high-N2O and no-N2O cases. Confirmation of S1 and of the starting point blocks it, and the purge rate remains an open split."
+    ]
+  }
+}

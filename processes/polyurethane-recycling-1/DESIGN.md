@@ -136,6 +136,7 @@ an agent until one source gives purity **and** loss.
 | Catalyst | Tetrabutyl titanate, 0.73 g/kg scrap | S1 |
 | Reaction | Foam into DEG at 180 °C, then 200 °C, 15 min distillation, 2.5 h, 15 min distillation, nitrogen blanket, ambient pressure | S1 |
 | Phase split | Cooling to 105 °C in 45 min, draining in 45 min | S1 |
+| Product state | Liquid polyol, washed, stripped and filtered | The upper liquid phase of S1 after the steps inside the boundary. Delivery temperature open |
 | Product OHN | 33 mg KOH/g | S1, final product. The virgin triol has 28*; 0.4 wt% DEG explains 4 of the difference* |
 | Product DEG | At most 0.4 wt% | S1; 0.01-0.1 wt% after a wiped-film evaporator (S1 Example 2) |
 | Product MDA | Below 0.1 wt% | Target ASSUMED, taken from the limit S4 aims at for its rigid-foam product. **S1 reports no amine content** |
