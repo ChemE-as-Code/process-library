@@ -21,7 +21,7 @@ import yaml
 KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "lime-1"
 CONSUMERS = ("alumina-1", "bioethanol-1", "hydrogen-fluoride-1", "iron-steel-1", "kraft-pulp-1",
-             "lactic-acid-1", "titanium-dioxide-1", "waste-incineration-1")
+             "lactic-acid-1", "titanium-dioxide-1", "titanium-dioxide-sulfate-1", "waste-incineration-1")
 
 
 def _load(rel: str, root: Path = PROCESS) -> dict:
