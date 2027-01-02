@@ -155,3 +155,23 @@ def test_iceland_medium_voltage_by_hand(library: Path) -> None:
     generated = (13.013 * 0.024 + 5.235 * 0.038 + 0.01 * 0.048 + 0.008 * 0.011) / 18.266
     delivered = generated * (18.584 + 0.572) / 18.584
     assert _co2eq(_activities(library)[("electricity-mv", "IS")]) == pytest.approx(delivered, rel=1e-5)
+
+
+def test_egrid_delivered_rates_and_fuel_supply():
+    import open_egrid
+    from cheme_as_code_lci.install import InstallReport, _site_version
+
+    text = open_egrid.build()
+    assert text == open_egrid.OUTPUT.read_text(encoding="utf-8")
+    rows = yaml.safe_load(text)["activities"]
+    by_code = {f"open:{a['id']}:{a['location']}": a for a in rows}
+    assert len(by_code) == 27 * 3
+    report = InstallReport("atlas", "", "", "", "US-ERCT", False, False)
+    for voltage, loss in (("mv", .042), ("hv", .014), ("lv", .042)):
+        exchange = {"atlas code": f"open:electricity-{voltage}:US", "atlas open fallback": "GLO"}
+        _site_version(exchange, "US-ERCT", set(by_code), report)
+        activity = by_code[exchange["atlas code"]]
+        assert activity["location"] == "US-ERCT"
+        assert {i["use"] for i in activity["inputs"]} == {"hard-coal", "natural-gas-m3", "fuel-oil"}
+        expected = (733.862 + .043 * 29.8 + .006 * 273) * .00045359237 / (1 - loss)
+        assert _co2eq(activity) == pytest.approx(expected, rel=1e-5)
