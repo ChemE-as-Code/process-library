@@ -5,6 +5,8 @@
 # ghg-conversion-factors-2026-flat-format-revised.xlsx (sheet "Factors by Category") and the 2026
 # methodology paper. Numbers are used as facts in our own form; no table is copied.
 #
+# heat-natural-gas-furnace is built from EU regulations and 40 CFR 98 instead (#3162); each row says so.
+#
 # Every figure is climate change only. The well-to-tank and waste factors are single CO2e figures
 # that DESNZ does not split by gas: they are carried as fossil CO2 (screening). The per-gas columns
 # of the combustion rows are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology
@@ -80,85 +82,86 @@ activities:
       emitted by the consumer (see heat-natural-gas-furnace). Infrastructure is not counted.
 
   - id: heat-natural-gas-furnace
-    name: "heat, natural gas fired industrial furnace, per MJ heat delivered (DESNZ 2026, efficiency ASSUMED)"
+    name: "heat, natural gas fired industrial furnace, per MJ heat delivered (open)"
     reference_product: "heat, industrial furnace, natural gas"
     unit: megajoule
     location: GLO
     inputs:
       - use: natural-gas-m3
-        amount: 0.031826
+        amount: 0.0329623
         source: >-
-          Natural gas of 1 MJ of heat at a furnace efficiency of 0.87 on the net calorific value
-          (ASSUMED, see data_quality notes): 1 / 0.87 = 1.14943 MJ net CV, divided by the calorific value
-          of DESNZ's cubic metre, 36.116 MJ net per m3 (2.02231 kg CO2 per m3 / 0.20158 kg CO2 per kWh
-          net CV = 10.0323 kWh per m3, times 3.6) = 0.031826 m3 per MJ heat.
+          Natural gas of 1 MJ of heat at an efficiency of 84 % on the net calorific value (Delegated Regulation
+          (EU) 2015/2402, Annex II, natural gas, direct heat of 250 degC or more, units built from 2016)
+          = 1.190476 MJ, divided by 36.116 MJ net per m3, the cubic metre the supply activity is defined for.
     emissions:
       - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
-        amount: 0.064361
+        amount: 0.0667857
         source: >-
-          DESNZ 2026 Fuels, Gaseous fuels, Natural gas, kg CO2e of CO2 per unit: 2.02231 per m3 (id
-          1_100_1004_1_2), i.e. 0.20158 per kWh net CV (id 1_100_1004_7_2), times 0.031826 m3 per MJ heat
-          = 0.064361 kg CO2 per MJ heat (the same from 0.20158 / 3.6 / 0.87).
+          Natural gas, 56.1 t CO2 per TJ net (Implementing Regulation (EU) 2018/2066, Annex VI, Table 1), times
+          1.190476 MJ per MJ heat.
       - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
-        amount: 3.5e-06
+        amount: 1.25373e-06
         source: >-
-          DESNZ 2026, same fuel, kg CO2e of CH4 per m3 0.00307 (id 1_100_1004_1_3) divided by the AR5 GWP
-          of CH4 (28) = 1.096e-04 kg CH4 per m3, times 0.031826 = 3.49e-06 kg per MJ heat. Two
-          significant digits (the published figure has three, rounded to 5 decimals); the UK average
-          covers small users, so a large industrial furnace emits less (IPCC Tier 1 industrial
-          default 1 g/GJ = 1.1e-06 kg per MJ heat at this efficiency), and it adds 1e-04 kg CO2e, 0.1 % of the total.
+          Natural gas, 1.0e-03 kg CH4 per mmBtu gross (40 CFR 98, Table C-2) / 1.055056 GJ per mmBtu / 0.90 net
+          to gross (ASSUMED) = 1.05313 g per GJ net, times 1.190476 MJ per MJ heat.
       - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
-        amount: 1.1e-07
+        amount: 1.25373e-07
         source: >-
-          DESNZ 2026, same fuel, kg CO2e of N2O per m3 0.00095 (id 1_100_1004_1_4) divided by the AR5 GWP
-          of N2O (265) = 3.58e-06 kg N2O per m3, times 0.031826 = 1.14e-07 kg per MJ heat. Two significant
-          digits; 3e-05 kg CO2e, 0.04 % of the total.
+          Natural gas, 1.0e-04 kg N2O per mmBtu gross (40 CFR 98, Table C-2), converted as the methane.
       # >>> scripts/open_categories.py
       - flow: {uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498, name: "Particulate Matter, < 2.5 um", categories: [air], unit: kilogram}
-        amount: 8.96554e-07
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+        amount: 9.28564e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net)."
       - flow: {uuid: fd7aa71c-508c-480d-81a6-8052aad92646, name: "Sulfur dioxide", categories: [air], unit: kilogram}
-        amount: 7.70117e-07
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+        amount: 7.97613e-07
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net)."
       - flow: {uuid: c1b91234-6f24-417b-8309-46111d09c457, name: "Nitrogen oxides", categories: [air], unit: kilogram}
-        amount: 8.50577e-05
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+        amount: 8.80945e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net)."
       - flow: {uuid: ba2f3f82-c93a-47a5-822a-37ec97495275, name: "Carbon monoxide, fossil", categories: [air], unit: kilogram}
-        amount: 3.33334e-05
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+        amount: 3.45235e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net)."
       - flow: {uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108, name: "NMVOC, non-methane volatile organic compounds", categories: [air], unit: kilogram}
-        amount: 2.64368e-05
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net)."
+        amount: 2.73807e-05
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net)."
       - flow: {uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7, name: "Mercury II", categories: [air], unit: kilogram}
-        amount: 5.74714e-11
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 5.95233e-11
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       - flow: {uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0, name: "Arsenic ion", categories: [air], unit: kilogram}
-        amount: 1.37931e-10
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 1.42856e-10
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       - flow: {uuid: 8e123669-94d3-41d8-9480-a79211fe7c43, name: "Lead II", categories: [air], unit: kilogram}
-        amount: 1.72414e-12
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 1.7857e-12
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       - flow: {uuid: 1c5a7322-9261-4d59-a692-adde6c12de92, name: "Cadmium II", categories: [air], unit: kilogram}
-        amount: 2.87357e-13
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 2.97617e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       - flow: {uuid: e142b577-e934-4085-9a07-3983d4d92afb, name: "Chromium III", categories: [air], unit: kilogram}
-        amount: 8.73565e-13
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 9.04754e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       - flow: {uuid: a5506f4b-113f-4713-95c3-c819dde6e48b, name: "Nickel II", categories: [air], unit: kilogram}
-        amount: 5.86208e-13
-        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011494 GJ of fuel (input natural-gas-m3 0.031826 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
+        amount: 6.07138e-13
+        source: "Combustion: EMEP/EEA 2023, 1.A.2 Table 3-3, natural gas; all particles below 2.5 um; 0.0011905 GJ of fuel (input natural-gas-m3 0.0329623 x 36.116 MJ net). ASSUMED trace proxy power-gas (EMEP/EEA 2023, 1.A.1.a)."
       # <<< scripts/open_categories.py
     data_quality:
-      status: screening
+      status: sourced
       sources:
-        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, Fuels, Gaseous fuels, Natural gas, cubic metres and kWh (Net CV), ids 1_100_1004_1_2 to 1_100_1004_1_4 and 1_100_1004_7_2"
-          licence: OGL-UK-3.0
-          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
-          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
-        - citation: "DESNZ and DEFRA, 2026 Government greenhouse gas conversion factors for company reporting: Methodology paper (CH4 and N2O GWPs, paragraph 1.9)"
-          licence: OGL-UK-3.0
-          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
-          url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+        - citation: "Commission Delegated Regulation (EU) 2015/2402, consolidated text of 2024-01-01, Annex II (harmonised efficiency reference values for separate production of heat, natural gas, direct use, net calorific value)"
+          licence: CC-BY-4.0
+          terms: "EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. One value is used, in our own form."
+          url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02015R2402-20240101"
+        - citation: "Commission Implementing Regulation (EU) 2018/2066, consolidated text of 2024-07-01, Annex VI, Table 1 (natural gas, CO2 emission factor)"
+          licence: CC-BY-4.0
+          terms: "EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. One value is used, in our own form."
+          url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20240701"
+        - citation: "US EPA, 40 CFR Part 98, Subpart C, Table C-2 (natural gas, CH4 and N2O), edition of 2023-07-01"
+          licence: public-domain
+          terms: "US government work (a federal regulation, govinfo.gov)."
+          url: "https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98.xml"
+        - citation: "US Department of Energy (2015), Quadrennial Technology Review 2015, Technology Assessment 6.I Process Heating (chemicals, 23 % of the process heating energy lost), a cross-check only"
+          licence: public-domain
+          terms: "Government information at DOE websites is in the public domain (energy.gov/web-policies, read 2027-01-02)."
+          url: "https://www.energy.gov/sites/prod/files/2016/06/f32/QTR2015-6I-Process-Heating.pdf"
         # >>> scripts/open_categories.py
         - citation: "EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.2 Manufacturing industries and construction (combustion), Tables 3-2 to 3-5 (Tier 1)"
           licence: cited-facts
@@ -169,15 +172,15 @@ activities:
           terms: "European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied."
           url: "https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023"
         # <<< scripts/open_categories.py
-      reference_year: 2026
-      geography: "Great Britain: the UK average natural gas and its combustion factors; a screening proxy elsewhere (GLO)"
+      reference_year: 2024
+      geography: "European Union: the reference efficiency and the natural gas factor of its regulations, used for every site (GLO)"
       notes: >-
-        The furnace efficiency 0.87 on the net calorific value is ASSUMED: it is the library's own
-        boiler value (processes/utility-steam-ng-boiler, from Commission Delegated Regulation (EU)
-        2015/2402 Annex II, whose process-heat row was not read), applied to a fired process furnace
-        with heat recovery; a furnace without recovery is lower and the gas input higher in
-        proportion. Direct emissions are CO2, CH4, N2O, NOx, SO2 and particulates: no CO or NMVOC. Climate change
-        only for the gas supply (carried CO2e as fossil CO2, see natural-gas-supply).
+        The efficiency is the EU's reference for a new unit that gives its heat directly at 250 degC or more, not a
+        measured fleet average. The US chemical industry loses 23 % of its process heating energy (DOE, all fuels and
+        steam); read on the gross basis (ASSUMED) that is 77 % gross or 86 % net, close to it. A furnace without heat
+        recovery is lower and needs gas in proportion. Electricity of fans and the furnace itself are not counted. The
+        gas supply activity is screening. The EMEP/EEA guidebook is published under CC BY (EEA legal notice, read
+        2027-01-02).
         Impact categories beyond climate change. Energy resources through the inputs only, as far as each
         carries it. Water through the inputs only, as far as each carries it; own process and cooling water
         not modelled. Particulate matter and precursors carried here, combustion (NH3 not estimated by the
@@ -193,9 +196,9 @@ activities:
         inputs. Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate);
         the rest through the inputs (rules in lci/open/sources/category-factors.yaml).
     source: >-
-      Heat delivered to the process by an industrial natural-gas furnace per MJ: the gas input at the
-      assumed efficiency (natural-gas-m3, with its supply chain) and the direct CO2, CH4 and N2O of its
-      combustion from DESNZ 2026 (OGL v3.0). Furnace and burner infrastructure are not counted.
+      Heat delivered to the process by an industrial natural-gas furnace per MJ: the gas input at the EU
+      reference efficiency of direct heat (natural-gas-m3, with its supply chain) and the direct CO2, CH4 and
+      N2O of its combustion (Regulation (EU) 2018/2066, 40 CFR 98). Furnace and burner infrastructure are not counted.
 
   - id: lube-oil
     name: "lubricating oil, production, screening proxy from the well-to-tank of lubricants (DESNZ 2026, CO2e carried as fossil CO2)"

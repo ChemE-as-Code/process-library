@@ -124,6 +124,25 @@ uses values of:
   The IPCC's reuse terms could not be read automatically (#1758). `electricity-renewable.yaml` uses
   one of these values, the onshore wind life cycle median of Table A.III.2, on the same terms.
 
+## German electricity and gas furnace heat (#3162)
+
+`electricity.yaml` (Germany; `scripts/open_electricity_balance.py`) and `heat-natural-gas-furnace` of
+`fuels-waste.yaml` use values of:
+
+- Eurostat, Complete energy balances (nrg_bal_c) and Electricity and derived heat production by type of
+  fuel (nrg_bal_peh), Germany, 2024, CC BY 4.0
+  (https://ec.europa.eu/eurostat/help/copyright-notice, read 2027-01-02), accessed 2027-01-02. Changes:
+  an extract (`sources/electricity-balance-2024.csv`); fuel allocated between electricity and heat by
+  exergy and divided by the net supply. Eurostat is not responsible for these results.
+- Single values of consolidated EU legal texts, © European Union, CC BY 4.0
+  (https://eur-lex.europa.eu/content/legal-notice/legal-notice.html, read 2027-01-02): Implementing
+  Regulation (EU) 2018/2066, Annex VI, Table 1 (CO2 factors and net calorific values); Directive (EU)
+  2018/2001, Annex VI (Carnot efficiency of heat, biogas from maize); Delegated Regulation (EU)
+  2015/2402, Annex II (efficiency of direct heat from natural gas). Changes: converted to the
+  activities' units.
+- US EPA, 40 CFR Part 98, Table C-2 (CH4 and N2O factors), and US Department of Energy, Quadrennial
+  Technology Review 2015, 6.I Process Heating (one figure, a cross-check): public domain.
+
 ## Poore and Nemecek 2018
 
 The sucrose activity of `chemicals-feeds-w7.yaml` uses one figure (global mean of cane sugar, 3.2 kg CO2-eq per
@@ -346,7 +365,10 @@ The flows that `scripts/open_categories.py` adds to the files of `lci/open/` use
 form (`sources/category-factors.yaml` names the table of each). No table is copied:
 
 - European Environment Agency, EMEP/EEA air pollutant emission inventory guidebook 2023 (default emission factors).
-- Macknick J. et al. (2011), NREL/TP-6A20-50900, https://www.osti.gov/servlets/purl/1009674 (median water factors).
+- US Energy Information Administration, [Thermoelectric cooling water data](https://www.eia.gov/electricity/data/water/) 2024 and
+  [form EIA-923](https://www.eia.gov/electricity/data/eia923/) 2024 (final release). US government publications, in the
+  [public domain](https://www.eia.gov/about/copyrights_reuse.php) (read 2027-01-02). Changes: volumes and net generation are
+  summed per plant (`sources/cooling-water-2024.csv`), and the medians of the plants with cooling towers are used.
 - United Nations Statistics Division, 2016 Energy Balances (efficiencies of the primary energy convention).
 - IPCC 2006 Guidelines, Volume 2, Chapter 1, Tables 1.2 and 1.4 (net calorific values, CO2 per GJ).
 - US EPA, Federal LCA Commons Elementary Flow List v1.4.0, MIT License (energy per kg of uranium ore and of biomass; `lci/flows/NOTICE.md`).

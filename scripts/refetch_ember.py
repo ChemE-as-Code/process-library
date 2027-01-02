@@ -19,7 +19,8 @@ def main():
         parser.error("review generation_year and location exceptions in electricity-factors.yaml first")
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        for path in (grid.FACTORS, grid.open_categories.FACTORS):
+        extracts = {Path(b["extract"]) for b in factors.get("balances", {}).values()}
+        for path in (grid.FACTORS, grid.open_categories.FACTORS, *extracts):
             (stage / path).parent.mkdir(parents=True, exist_ok=True)
             (stage / path).write_bytes((root / path).read_bytes())
         raw = stage / "generation.csv"

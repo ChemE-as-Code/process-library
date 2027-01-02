@@ -79,6 +79,34 @@ sources:
     sha256: 0785dd8fa0aec64ca79e4942951a443a618e14e94f2dcbfe9cc841d08137b83f
     additions_1856: "2026-12-31, same series and rounding, INTL.txt SHA256 b9ee7b2e7164e7a253da62226cfb8a6924d1c4341973b608b8ccae35ef929a51"
     sha256_note: "sha256 of the unzipped INTL.txt; the 2024 values are copied to losses.eia_bkwh below, rounded to 0.001 billion kWh, no table is committed"
+  eurostat-balance:
+    citation: "Eurostat, Complete energy balances (nrg_bal_c) and Electricity and derived heat production by type of fuel (nrg_bal_peh), Germany, 2024, GWh (net calorific basis)"
+    licence: CC-BY-4.0
+    terms: >-
+      Eurostat's copyright notice (ec.europa.eu/eurostat/help/copyright-notice, read 2027-01-02): CC BY 4.0, reuse of statistical data is authorised for any purpose with the source acknowledged and changes stated. Changes: fuel inputs are allocated between electricity and heat and divided by the net supply here.
+    url: "https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table"
+    accessed: "2027-01-02"
+    updated: "2026-12-17"
+    query: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/<table>?format=JSON&lang=EN&geo=DE&time=2024&unit=GWH"
+    sha256: {nrg_bal_c: 6a8d710ba4e55454ca742de217fc3bea7f7fa708c8ea2efccdbe9fd270e62e7f, nrg_bal_peh: c300233748bc1cadc18f46eac01823ee177896a4a70dafb3afffb1112916a7d5}
+  eu-mrr:
+    citation: "Commission Implementing Regulation (EU) 2018/2066, consolidated text of 2024-07-01, Annex VI, Table 1 (CO2 emission factors and net calorific values of fuels)"
+    licence: CC-BY-4.0
+    terms: >-
+      EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single factors are used, in our own form.
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20240701"
+  eu-red:
+    citation: "Directive (EU) 2018/2001, consolidated text of 2024-07-16, Annex VI, part B (Carnot efficiency 0.3546 of heat at 150 degC) and part C (disaggregated typical values, biogas for electricity, maize whole plant, case 1, closed digestate)"
+    licence: CC-BY-4.0
+    terms: >-
+      EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single values are used, in our own form.
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018L2001-20240716"
+  us-cfr-98:
+    citation: "US EPA, 40 CFR Part 98, Subpart C, Table C-2 (default CH4 and N2O emission factors by fuel, gross calorific basis) and its note (coal in the energy industry, 1 g CH4 per mmBtu), edition of 2023-07-01"
+    licence: public-domain
+    terms: >-
+      US government work (a federal regulation, govinfo.gov). Single factors are used.
+    url: "https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98.xml"
 
 # Original locations: the 30 countries of #1758 and 8 more of the 35 largest producers by Ember 2024 generation
 # (#1811 batch 1: Viet Nam, South Africa, Egypt, Norway, Argentina, Pakistan, the Philippines,
@@ -361,3 +389,62 @@ losses:
 # Imports: ignored in phase 1. The net import share (Ember Net imports / (generation + net imports))
 # is recorded per activity; above 10 % in 2024: Italy, Thailand, Belgium.
 imports: "ignored in phase 1 (net imports above 10 % of demand only for Italy 16 %, Thailand 13 %, Belgium 12 % in 2024; a first-order correction is phase 2)"
+
+# Locations modelled from the national energy balance instead of Ember's shares and life cycle medians
+# (scripts/open_electricity_balance.py, #3162): the fuel the power plants burned, per kWh delivered.
+balances:
+  DE:
+    name: Germany
+    year: 2024
+    extract: lci/open/sources/electricity-balance-2024.csv
+    # Fuel burned in heat and power plants is shared by exergy, the library's rule for exported heat (ADR 0056).
+    heat_exergy: {value: 0.3546, ref: eu-red, source: "Directive (EU) 2018/2001 Annex VI, the Carnot efficiency of heat at 150 degC, which it also allows for building heat below 150 degC; upper bound for district heat"}
+    gross_to_net: {solid: 0.95, liquid: 0.95, gas: 0.90, source: "ASSUMED ratio of net to gross calorific value, to put the CH4 and N2O factors of 40 CFR 98 (gross) on the net basis of the balance"}
+    # Table C-2, g per mmBtu (gross): [CH4, N2O]
+    trace_gases:
+      coal: [1.0, 1.6]
+      natural-gas: [1.0, 0.1]
+      petroleum: [3.0, 0.6]
+      fuel-gas: [3.0, 0.6]
+      blast-furnace-gas: [0.022, 0.1]
+      coke-oven-gas: [0.48, 0.1]
+      other-solid: [32.0, 4.2]
+      wood: [7.2, 3.6]
+    # Eurostat fuel -> CO2 in kg per GJ net (Regulation (EU) 2018/2066 Annex VI Table 1), gases of Table C-2,
+    # calorific basis, the supply it takes (a group of `supply`) and the EMEP/EEA set of category-factors.yaml.
+    fuels:
+      C0110: {name: anthracite, co2: 98.3, gases: coal, phase: solid, supply: hard coal, set: power-coal}
+      C0121: {name: coking coal, co2: 94.6, gases: coal, phase: solid, supply: hard coal, set: power-coal}
+      C0129: {name: other bituminous coal, co2: 94.6, gases: coal, phase: solid, supply: hard coal, set: power-coal}
+      C0311: {name: coke oven coke, co2: 107.0, gases: coal, phase: solid, supply: hard coal, set: power-coal}
+      C0220: {name: lignite, co2: 101.0, gases: coal, phase: solid, supply: lignite, set: power-coal}
+      C0330: {name: brown coal briquettes, co2: 101.0, gases: coal, phase: solid, supply: lignite, set: power-coal, note: "ASSUMED the factor of lignite; the table has no briquettes"}
+      C0350: {name: coke oven gas, co2: 44.4, gases: coke-oven-gas, phase: gas, set: power-gas}
+      C0371: {name: blast furnace gas, co2: 260.0, gases: blast-furnace-gas, phase: gas, set: power-gas}
+      C0379: {name: other recovered gases, co2: 182.0, gases: blast-furnace-gas, phase: gas, set: power-gas, note: "ASSUMED oxygen steel furnace gas"}
+      G3000: {name: natural gas, co2: 56.1, gases: natural-gas, phase: gas, supply: natural gas, set: power-gas}
+      O4610: {name: refinery gas, co2: 57.6, gases: fuel-gas, phase: gas, supply: oil products, set: power-gas}
+      O4630: {name: liquefied petroleum gases, co2: 63.1, gases: petroleum, phase: gas, supply: oil products, set: power-gas}
+      O4671XR5220B: {name: gas oil, co2: 74.1, gases: petroleum, phase: liquid, supply: oil products, set: power-oil}
+      O4680: {name: fuel oil, co2: 77.4, gases: petroleum, phase: liquid, supply: oil products, set: power-oil}
+      O4694: {name: petroleum coke, co2: 97.5, gases: petroleum, phase: solid, supply: oil products, set: power-oil}
+      O4699: {name: other oil products, co2: 73.3, gases: petroleum, phase: liquid, supply: oil products, set: power-oil}
+      W6100: {name: industrial waste, co2: 143.0, gases: other-solid, phase: solid}
+      W6220: {name: non-renewable municipal waste, co2: 91.7, gases: other-solid, phase: solid}
+      W6210: {name: renewable municipal waste, biogenic: true, gases: other-solid, phase: solid}
+      R5110-5150_W6000RI: {name: solid biofuels, biogenic: true, gases: wood, phase: solid, supply: solid biofuels, set: power-biomass}
+      # Cultivation 15.2 and non-CO2 emissions in use 8.9 g CO2e per MJ of biogas; processing with closed digestate and transport are 0
+      R5300: {name: biogas, biogenic: true, chain_co2e: 24.1, set: power-biogas, note: "ASSUMED all from maize silage with closed digestate storage; its CH4 and N2O are in the 8.9 g of the directive"}
+    supply:
+      hard coal: {use: hard-coal, mj: 25.8, unit: kg, source: "25.8 MJ per kg, Regulation (EU) 2018/2066 Annex VI, other bituminous coal"}
+      lignite: {use: lignite, mj: 11.9, unit: kg, source: "11.9 MJ per kg, Regulation (EU) 2018/2066 Annex VI, lignite"}
+      natural gas: {use: natural-gas-m3, mj: 36.116, unit: m3, source: "36.116 MJ per m3, the cubic metre the supply activity is defined for"}
+      oil products: {use: fuel-oil, mj: 40.4, unit: kg, source: "40.4 MJ per kg, Regulation (EU) 2018/2066 Annex VI, residual fuel oil; ASSUMED supply of fuel oil for every oil product"}
+      solid biofuels: {use: wood-chips, mj: 15.6, unit: kg, source: "15.6 MJ per kg, Regulation (EU) 2018/2066 Annex VI, wood; ASSUMED all wood chips"}
+    # Generation without fuel, taken from the technology's own activity
+    generation:
+      RA300: {name: wind, use: electricity-wind-onshore, note: "offshore counted as onshore"}
+      RA420: {name: photovoltaic, use: electricity-solar-pv, note: "rooftop counted as utility scale"}
+      RA100: {name: hydro without pumped storage, use: electricity-hydropower}
+    # water rule of category-factors.yaml per EMEP/EEA set
+    water: {power-coal: coal, power-gas: gas, power-oil: oil, power-biomass: bioenergy, power-biogas: biogas-engine}

@@ -1347,7 +1347,7 @@ comes through its inputs. The notes of each activity end with a statement per ca
 | category | what is carried | sources | method |
 |---|---|---|---|
 | energy resources | fuel at its supply, the energy behind electricity, fuel of ships, aircraft and cars; net calorific value | IPCC 2006 Tables 1.2 and 1.4; UN energy balances (nuclear and solar thermal 33 %, geothermal 10 %, hydro, wind and photovoltaic at the electricity) | cumulative energy demand 1.0.0, the library's own: `cumulative_energy_demand` in `category-factors.yaml` ([ADR 0074](adr/0074-the-cumulative-energy-demand-is-defined-with-the-energy-factors.md)) |
-| water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | Macknick et al. 2011 (NREL/TP-6A20-50900), medians, tower cooling ASSUMED | **inventory only** |
+| water | withdrawal, evaporation and return of power plants; withdrawal of the water-supply activities | US EIA, thermoelectric cooling water data 2024 (public domain), medians of the plants with cooling towers, tower cooling ASSUMED; panel washing, biogas engines and geothermal plants not modelled | **inventory only** |
 | particulate matter | PM in three size classes ([ADR 0055](adr/0055-emissions-without-a-flow-of-their-own-count-as-nmvoc-products-or-size-classes.md)), SO2, NOx and NH3 of combustion, engines, mining, coke, glass, sinter, pig iron and arc furnaces; NH3 of fertiliser | EMEP/EEA guidebook 2023, Tier 1 (steel and glass Tier 2) | TRACI 2.2 (US EPA, public domain): `lci/methods/traci-2.2-particulate.yaml` |
 
 **Cumulative energy demand.** The open variant carries and installs it as
@@ -1393,7 +1393,7 @@ Spot checks by hand (each is a test):
 |---|---|---:|---:|
 | `electricity-coal`, 1 kWh | efficiency 0.39 | 3.6 / 0.39 = 9.231 MJ | 0.35778 kg x 25.8 = 9.231 MJ |
 | `electricity-mv` FR, 1 kWh | nuclear share and grid loss of its notes | share x 3.6 / 0.33 / (1 - loss) | uranium, 8.07 MJ |
-| `heat-natural-gas-furnace`, 1 MJ | 0.031826 m3 of gas; 0.064361 kg CO2 | 1.149 MJ; over 56.1 g per MJ: 1.147 MJ | through `natural-gas-supply`, 1.149 MJ |
+| `heat-natural-gas-furnace`, 1 MJ | 0.0329623 m3 of gas; 0.0667857 kg CO2 | 1.190 MJ; over 56.1 g per MJ: 1.190 MJ | through `natural-gas-supply`, 1.190 MJ |
 | `container-ship-freight`, 1 t km | direct CO2 0.01592 kg | over 77.4 g per MJ: 0.2057 MJ | 0.0048626 kg x 42.3 = 0.2057 MJ |
 
 Results of the open build for the default site (DE), per unit, over the whole chain:

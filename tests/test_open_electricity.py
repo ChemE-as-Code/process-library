@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import open_electricity as oe  # noqa: E402
+import open_electricity_balance as oeb  # noqa: E402
 
 CO2 = oe.CO2["uuid"]
 CH4 = oe.CH4["uuid"]
@@ -25,7 +26,8 @@ GWP = {CO2: 1.0, CH4: 29.8, N2O: 273.0}
 def library(tmp_path_factory: pytest.TempPathFactory) -> Path:
     lib = tmp_path_factory.mktemp("lib")
     (lib / "lci/open/sources").mkdir(parents=True)
-    for name in (oe.FACTORS, oe.EXTRACT, oe.OUTPUT, oe.open_categories.FACTORS):
+    balances = [Path(b["extract"]) for b in oe.load_factors(ROOT)["balances"].values()]
+    for name in (oe.FACTORS, oe.EXTRACT, oe.OUTPUT, oe.open_categories.FACTORS, *balances):
         shutil.copy(ROOT / name, lib / name)
     return lib
 
@@ -65,7 +67,9 @@ def test_locations_and_flows(library: Path) -> None:
     for code in factors["locations"]:
         for vid in ("electricity-mv", "electricity-hv", "electricity-lv"):
             a = acts[(vid, code)]
-            assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == oe.generation_year(factors, code)
+            national = factors["balances"].get(code)  # a national energy balance instead of Ember's shares (#3162)
+            assert a["data_quality"]["status"] == ("sourced" if national and vid != "electricity-hv" else "screening")
+            assert a["data_quality"]["reference_year"] == (national["year"] if national else oe.generation_year(factors, code))
             assert a["unit"] == "kilowatt hour" and a["emissions"] and a["data_quality"]["sources"]
             # the climate flows stay first; water and particulates (#1813) have their own test, test_open_categories.py
             assert a["emissions"][0]["flow"]["uuid"] == CO2 and a["resources"]
@@ -175,3 +179,50 @@ def test_egrid_delivered_rates_and_fuel_supply():
         assert {i["use"] for i in activity["inputs"]} == {"hard-coal", "natural-gas-m3", "fuel-oil"}
         expected = (733.862 + .043 * 29.8 + .006 * 273) * .00045359237 / (1 - loss)
         assert _co2eq(activity) == pytest.approx(expected, rel=1e-5)
+
+
+def _germany() -> dict[tuple[str, str], float]:
+    with (ROOT / "lci/open/sources/electricity-balance-2024.csv").open(encoding="utf-8", newline="") as handle:
+        return {(r["nrg_bal"], r["siec"]): float(r["gwh"]) for r in csv.DictReader(handle) if r["geo"] == "DE"}
+
+
+def test_german_balance_closes_by_hand() -> None:
+    """Eurostat 2024, GWh: what the grid takes in is what is used and lost."""
+    flows = oeb.supply(_germany())
+    assert flows["net"] == pytest.approx(504584.026 - 26924.026 - 8842 - 259)
+    assert flows["taken_in"] == pytest.approx(468559 + 81658 - 55389)
+    assert flows["loss"] == pytest.approx(26093 / 494828)
+    with pytest.raises(SystemExit, match="does not close"):
+        oeb.supply({**_germany(), ("IMP", "E7000"): 0.0})
+
+
+def test_german_medium_voltage_by_hand(library: Path) -> None:
+    """Lignite, gas and the stack CO2, from literal GWh: public power, public CHP (heat at 0.3546), autoproducers."""
+    act = _activities(library)[("electricity-mv", "DE")]
+    amounts = {i["use"]: i["amount"] for i in act["inputs"]}
+    delivered = 468559e6 * (1 - 26093 / 494828)  # kWh
+    gas = 40538 + 109859 * 41607 / (41607 + 0.3546 * 38106) + 4695 + 38420
+    assert amounts["natural-gas-m3"] == pytest.approx(gas * 3.6e6 / 36.116 / delivered, rel=1e-4)
+    lignite = 194234 + 6775 * 1568 / (1568 + 0.3546 * 4193) + 3787 + 1021
+    briquettes = 529 + 657 * 99 / (99 + 0.3546 * 383) + 131 + 98
+    assert amounts["lignite"] == pytest.approx((lignite + briquettes) * 3.6e6 / 11.9 / delivered, rel=1e-3)
+    assert amounts["electricity-wind-onshore"] == pytest.approx(139813e6 / delivered, rel=1e-4)
+    stack = float(act["emissions"][0]["source"].split("Stack CO2, ")[1].split(" kg")[0])
+    largest = (gas * 56.1 + (lignite + briquettes) * 101.0) * 3600 / delivered  # kg; coal, waste and gases are the rest
+    assert 0.6 * stack < largest < 0.75 * stack
+    biogas = 0.0241 * 3.6 * (13706 + 33581 * 18183 / (18183 + 0.3546 * 3685) + 2655 + 11859) * 1e6 / delivered
+    assert act["emissions"][0]["amount"] == pytest.approx(stack + biogas, rel=1e-4)
+
+
+def test_fuel_without_an_output_is_refused() -> None:
+    with pytest.raises(SystemExit, match="without an output"):
+        oeb.fuel_for_electricity({("TI_EHG_MAPE_E", "C0220"): 1.0}, "C0220", 0.3546)
+
+
+def test_balance_extract_reads_the_statistics_answer(tmp_path: Path) -> None:
+    answer = {"id": ["nrg_bal", "siec"], "size": [2, 2], "value": {"1": 5.0, "2": 7.0}, "dimension": {
+        "nrg_bal": {"category": {"index": {"DL": 0, "IMP": 1}}}, "siec": {"category": {"index": {"TOTAL": 0, "E7000": 1}}}}}
+    assert oeb.decode(answer) == {("DL", "E7000"): 5.0, ("IMP", "TOTAL"): 7.0}
+    (tmp_path / "x.json").write_text("{}")
+    with pytest.raises(SystemExit, match="sha256"):
+        oeb.write_extract(ROOT, "DE", {"nrg_bal_c": tmp_path / "x.json"})

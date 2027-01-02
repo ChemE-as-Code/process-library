@@ -3,7 +3,7 @@
 > **Status: built at screening level, 2027-01-01.** The open background profile exists as a
 > build variant ([ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md)): every
 > background entry of the library has an open target, and the open variant has no exchange
-> without one. All 985 open background activities are marked `screening`. Still to come: the
+> without one. The open background activities are marked `screening`, except the three `sourced` ones of section 6. Still to come: the
 > strict completeness check (#1789; a report exists, section 4), steam per region (#1750) and the comparison with ecoinvent
 > (section 8). The open variant names its elementary flows from the US EPA's FEDEFL and carries
 > an IPCC AR6 GWP method (#1790, section 5). Sections marked *today* describe the build on `main`; sections marked *planned*
@@ -86,7 +86,7 @@ dependency.
 | | `concrete` | market for concrete, normal strength | RoW | C25/30 from cement and aggregate | #1757 |
 | electricity | `electricity-low-voltage`, `electricity`, `electricity-high-voltage` | market for electricity, low / medium / high voltage | site | grid mix of the site's country, 78 countries, EU and GLO. Others take their region's, else GLO (ADR 0059) | #1758 |
 | fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
-| | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
+| | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (EU reference efficiency 84 %, factors of Regulation (EU) 2018/2066 and 40 CFR 98), `sourced` | #1759, #3162 |
 | | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country or US census region: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 53 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
 | water and waste | `water` | market for water, deionised | RoW | Atlas market of demineralised water | #1760 |
@@ -202,6 +202,14 @@ distribution losses up to the voltage level (open national statistics).
   imports ignored, their share stated per country. A country without a version takes the version of
   its first region up the hierarchy of `lci/regions.yaml` that has one (an EU member state the EU
   mix), else `GLO` (ADR 0059).
+- **Germany** (`scripts/open_electricity_balance.py`, #3162) takes the fuel its power plants burned in
+  2024 from the national energy balance (Eurostat, CC BY 4.0) instead of Ember's shares and a
+  standard efficiency. The fuel of combined heat and power is shared by exergy. CO2 comes from
+  Regulation (EU) 2018/2066, CH4 and N2O from 40 CFR 98. The supply of each fuel, and wind,
+  photovoltaic and hydro power, are inputs. Each kWh carries the power plants' own use, pumping and
+  the grid loss. Another country needs an entry under `balances` of
+  `lci/open/sources/electricity-factors.yaml` and its extract. Germany differs in method from the
+  other 79 locations, so a comparison between them mixes method with geography.
 
 #### Electricity expansion (Refs #1856)
 
@@ -426,9 +434,16 @@ variant then exports each under its open identity.
 
 ## 6. Data quality of the open background
 
-All 985 open activities carry sources, reference year, geography and a `screening` mark
-in `data_quality`. Screening covers estimates, single factors and proxies. Reserve
+Every open activity carries sources, reference year, geography and a status
+in `data_quality`. `screening` covers estimates, single factors and proxies. Reserve
 `sourced` for activities built from cited data specific to that activity.
+
+Three activities are `sourced` (#3162): `electricity-mv` and `electricity-lv` of Germany, and
+`heat-natural-gas-furnace`. German medium voltage and the furnace led the ranking of
+[open GWP100 contributions](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/coverage/contributions.json)
+with half of its total before they were rebuilt. `electricity-hv` of Germany has the same data but stays `screening`,
+because the share of the loss at transmission is ASSUMED. The mark is about the activity's own
+data: the supply chains these activities buy are still `screening`.
 
 The supply chain data quality rating weights each input, including open background
 activities, by its share of GWP100. It uses ASSUMED default scores for `screening`
@@ -554,7 +569,6 @@ mapping check the same way).
 - US EPA (2022). *Tool for Reduction and Assessment of Chemicals and Other Environmental Impacts (TRACI)*, version 2.2.
 - European Environment Agency (2023). *EMEP/EEA air pollutant emission inventory guidebook 2023*.
 - European Commission (2021). Recommendation (EU) 2021/2279 on the use of the Environmental Footprint methods. OJ L 471.
-- Macknick, J., Newmark, R., Heath, G., Hallett, K. C. (2011). *A Review of Operational Water Consumption and Withdrawal
-  Factors for Electricity Generating Technologies*. NREL/TP-6A20-50900.
+- US Energy Information Administration. *Thermoelectric cooling water data*, 2024, and form EIA-923, 2024. Public domain.
 - US EPA, Federal LCA Commons Elementary Flow List (FEDEFL).
 - European Commission, JRC, Environmental Footprint reference package 3.1.

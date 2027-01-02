@@ -35,6 +35,7 @@ import argparse
 import re
 import sys
 import textwrap
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -61,6 +62,8 @@ OZONE_FORMING = {
 #: the nutrient that limits growth decides the category: phosphorus in fresh water, nitrogen in the sea
 FRESHWATER = {"Phosphate": "phosphate run off"}
 MARINE = {"Nitrate": "nitrate leached"}
+#: what the water factors of category-factors.yaml are (scripts/open_cooling_water.py)
+WATER_BASIS = "US EIA 2024, medians of plants with cooling towers, gal per MWh withdrawn/consumed, tower cooling ASSUMED"
 TRACE = ("hg", "cd", "pb", "ars", "cr", "ni", "bap", "teq")
 POLLUTANTS = ("pm25", "pm10", "tsp", "so2", "nox", "nh3", "co", "co-bio", "nmvoc")
 
@@ -173,6 +176,12 @@ def further(plan: Plan, emissions: list[dict], inputs: list[dict], unknown: str)
     plan.status["Ionising radiation"] = f"{NOT}, the open flow list of the library holds no radionuclide"
 
 
+def missing_water(rules: dict, technologies: Iterable[str]) -> str:
+    """The uses of water of a mix that count as zero for want of a source, for the statement of the category."""
+    names = [rules[tid]["water_missing"] for tid in technologies if "water_missing" in rules[tid]]
+    return f"; water of {' and '.join(names)} not modelled" if names else ""
+
+
 def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float], gross: float = 1.0, emissions: list[dict] | None = None) -> Plan:
     """Per kWh delivered of a generation mix: *shares* by technology of electricity-factors.yaml and
     *gross* = 1 / (1 - loss), the kWh generated per kWh delivered; *emissions*, the activity's own."""
@@ -193,10 +202,12 @@ def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float]
             burnt.append((rule["set"], fuel / 1000.0 * share * gross))
     gal = factors["water_m3_per_kwh_of_gal_per_mwh"]
     basis = "; ".join(f"{tid} {rules[tid]['water'][0]:g}/{rules[tid]['water'][1]:g}" for tid in found if rules[tid]["water"][0] > 0)
-    basis = f"NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: {basis}{where}"
-    plan.add(factors, "resources", "water-cooling", withdrawn * gal, f"Water withdrawal. {basis}.", "nrel-water")
-    plan.add(factors, "emissions", "water-to-air", evaporated * gal, f"Water consumption (evaporation). {basis}.", "nrel-water")
-    plan.add(factors, "emissions", "water-to-river", sig((withdrawn - evaporated) * gal, 9), f"Water returned, withdrawal less consumption. {basis}.", "nrel-water")
+    basis = f"{WATER_BASIS}: {basis}{where}"
+    water_refs = ["eia-water", *(rules[tid]["water_ref"] for tid in found if "water_ref" in rules[tid])]
+    missing = missing_water(rules, found)
+    plan.add(factors, "resources", "water-cooling", withdrawn * gal, f"Water withdrawal. {basis}.", *water_refs)
+    plan.add(factors, "emissions", "water-to-air", evaporated * gal, f"Water consumption (evaporation). {basis}.", *water_refs)
+    plan.add(factors, "emissions", "water-to-river", sig((withdrawn - evaporated) * gal, 9), f"Water returned, withdrawal less consumption. {basis}.", *water_refs)
     if burnt:
         alone = len(burnt) == 1
         texts = "; ".join(f"{factors['sets'][name]['text']}, {gj:.5g} GJ" if alone else f"{name} {gj:.5g} GJ" for name, gj in burnt)
@@ -205,7 +216,7 @@ def electricity_plan(factors: dict, technologies: dict, shares: dict[str, float]
         particulates(plan, factors, burnt, f"Combustion at the plant: {texts}{where}.")
     plan.status = {
         "Energy resources": f"{CARRIED}, the energy generated from; that of building plants and supplying fuel not modelled",
-        "Water": (f"{CARRIED}, plant operation with tower cooling (ASSUMED)" if withdrawn > 0 else f"{NOT}, {rules[next(iter(found))]['water_text']}")
+        "Water": (f"{CARRIED}, plant operation with tower cooling (ASSUMED){missing}" if withdrawn > 0 else f"{NOT}, {rules[next(iter(found))]['water_text']}")
         + ("; reservoir evaporation not modelled" if "hydro" in found and len(found) > 1 else ""),
         "Particulate matter and precursors": (f"{CARRIED}, combustion at the plant" + ("" if len(burnt) == len(found) else ", none for the other technologies") + "; fuel supply and construction not modelled")
         if burnt else f"{NOT}, no combustion at the plant; construction and fuel supply left out",
