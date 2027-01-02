@@ -52,7 +52,7 @@ DH_R1 = 4 * H_PCL3_L - H_P4_L          # P4(l) + 6 Cl2(g) -> 4 PCl3(l), kJ/kmol 
 DH_R2 = H_POCL3_L - H_PCL3_L           # PCl3(l) + 1/2 O2(g) -> POCl3(l), kJ/kmol PCl3
 
 # columns and pumps
-R_C301, R_C302 = 3.0, 0.5              # reflux ratios, D-008 (ASSUMED)
+R_C301, R_C302 = 76.07885621, 0.5     # reflux ratios, D-018 and D-008 (ASSUMED)
 CP_LIQ = 0.9                           # kJ/(kg K), PCl3/POCl3 liquids, ASSUMED (D-008)
 T_R201_OUT, T_C302_TOP, T_PRODUCT = 323.15, 378.9, 308.15
 DT_R201_LOOP = 20.0                    # K across the R-201 circulation cooler E-201, D-005
@@ -153,12 +153,12 @@ def run(p4_kmol):
     vap308 = vent_vapour(liq, sum(gas.values()), 308.15, P_VENT)
     q_v201 = sum((vap308[k] - vap[k]) * hvap(n, T_VENT) for k, n in (("PCL3", "PCl3"), ("POCL3", "POCl3"))) / 3600.0
 
-    # columns (constant molar overflow, saturated reflux)
-    hv_d1 = X_DIST_PCL3 * hvap("PCl3", 349.15) + (1 - X_DIST_PCL3) * hvap("POCl3", 365.0)
+    # D-018, scripts/c301_column.py: condenser drop and liquid enthalpies
+    # relative to the feed, kJ/kmol. Total condenser and overall balance.
     d1 = sum(s13.values())
     m6 = sum(kg(s6).values())
-    q_c301_cond = (R_C301 + 1) * d1 * hv_d1 / 3600.0
-    q_c301_reb = q_c301_cond + m6 * CP_LIQ * (T_C302_TOP - T_R201_OUT) / 3600.0
+    q_c301_cond = (R_C301 + 1) * d1 * 32489.824 / 3600.0
+    q_c301_reb = q_c301_cond + (d1 * 5623.355 + sum(s8.values()) * 8624.732) / 3600.0
     d2 = sum(s9.values())
     q_c302_cond = (R_C302 + 1) * d2 * hvap("POCl3", T_C302_TOP) / 3600.0
     q_c302_reb = q_c302_cond
