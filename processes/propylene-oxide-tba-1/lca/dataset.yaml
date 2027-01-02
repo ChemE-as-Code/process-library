@@ -170,8 +170,15 @@ exchanges:
       allocation (D-011)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam 450 kPa(a) from a natural-gas-fired
       site boiler, per kWh of condensing heat'
-    notes: The 1.108 kWh per kg of steam that R-101 raises is used inside the plant (Q1, Q2, Q11) and
-      is not an exchange (D-009).
+    notes: Bought steam is a lower bound (D-012). The design lumps purification into one step, omits washing
+      and peroxide decomposition, and assumes ideal thermodynamics at 1.3 times minimum reflux. UNRAVEL
+      node P1, an independent Aspen model of the same route, needs about three times the design's total
+      steam including steam raised on site (benchmarks/comparisons/unravel/comparison.md). The 1.108 kWh
+      per kg of steam that R-101 raises is used inside the plant (Q1, Q2, Q11) and is not an exchange
+      (D-009).
+  uncertainty:
+    gsd2: 2.0
+    source: ASSUMED factor of two for omitted operations and simplified purification (D-012).
   streams:
   - Q4
   - Q5
@@ -475,7 +482,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:9e2a6f026b091b28e0d6e7ea3c62f9dc4aeaa6c2ef117193b9b48fca5dee3042
-    lca/lca.yaml: sha256:da1115fabe894493a9a064fb7adec0b427f035fef0c8c9aa063b2d70b90ee014
+    lca/lca.yaml: sha256:cab5d130632fd11f3b608bff0361b84b0ecd7199f90c155b423769efae76c0ec
     process.yaml: sha256:060a53fac9f4cc57e907b749f479afe1c26c76a74ad0635ec29fd2f8742878f7
     process/flowsheet.yaml: sha256:fe76948a57cd30ddc567e4e31975f9aa4fc5663f5de92b1e0e8ef7ed0be2d3ce
     process/materials.yaml: sha256:852ca3131144259b5958aa3b259f9a5c5bf300bc765cf77e3ea5e0a4c3ef2f96
