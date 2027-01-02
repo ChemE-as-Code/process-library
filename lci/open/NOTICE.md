@@ -246,6 +246,13 @@ Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Tr
 June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
 are used under the Open Government Licence v3.0 as in the other open files.
 
+For #3170, `waste-screening.yaml` converts the Hub’s Table 9 recycling factors for mixed metals and
+electronics to a kilogram basis. The landfill scenario uses US EPA, [WARM v16 Management Practices](https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf),
+Exhibits 6-17 and 6-18, and [Background](https://www.epa.gov/system/files/documents/2023-12/warm-background_v16_dec.pdf)
+(December 2023). We remove the storage credit and recover methane mass from the scenario total.
+EPA-produced data are public domain under the [agency’s data terms](https://pasteur.epa.gov/license/sciencehub-license.html),
+checked 2027-01-02. No third-party tables are reproduced.
+
 ## EU Polymers BREF and the US DOE bandwidth study for plastics
 
 `polymers.yaml` and `plastics-conversion.yaml` (#1811 batch 7) use single figures and their midpoints from the Joint
