@@ -382,7 +382,7 @@ streams:
     state:
       design:
         pressure: {value: 300.0, provenance: assumed, source: "reflux pump P-301 (D-010)"}
-        temperature: {value: 355.0, provenance: assumed, source: "D-008: about the bubble point of the 50/50 mol PCl3/POCl3 distillate at 120 kPa(a)"}
+        temperature: {value: 366.14, provenance: assumed, source: "D-018:  the bubble point of the 50/50 mol PCl3/POCl3 distillate at 120 kPa(a)"}
         phase: {value: liquid, provenance: assumed, source: "liquid"}
         flow: {value: 36.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 99.5 % of the PCl3, distillate 50 mol% PCl3 (D-008)"}
         composition: {basis: mole_fraction, values: {PCL3: 0.5, POCL3: 0.5}, provenance: assumed, source: "D-008"}
@@ -394,7 +394,7 @@ streams:
     state:
       design:
         pressure: {value: 125.0, provenance: assumed, source: "D-010"}
-        temperature: {value: 381.0, provenance: assumed, source: "D-008: bubble point of POCl3 at 125 kPa(a), about"}
+        temperature: {value: 385.65, provenance: assumed, source: "D-018: bottoms bubble point at 125 kPa(a)"}
         phase: {value: liquid, provenance: assumed, source: "liquid"}
         flow: {value: 4020.1, basis: mass, provenance: assumed, source: "scripts/balance.py (D-008)"}
         composition: {basis: mole_fraction, values: {PCL3: 2.37385e-05, POCL3: 0.9999762615}, provenance: assumed, source: "scripts/balance.py (D-008)"}
@@ -500,13 +500,13 @@ streams:
   - {id: Q2, title: PCl3 vent condenser E-102 duty, kind: energy, from: V101.q, to: CHW.v101, state: {design: {duty: {value: 0.049, provenance: assumed, source: "scripts/balance.py: vapour condensed from 308 to 283 K saturation (D-007)"}}}}
   - {id: Q3, title: POCl3 reactor heat to cooling water (circulation cooler E-201), kind: energy, from: R201.q, to: CW.r201, state: {design: {duty: {value: 1932.94, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S6 S10 S7', fingerprint: 222e5c1d70dad84f}}}}
   - {id: Q4, title: POCl3 vent condenser E-202 duty, kind: energy, from: V201.q, to: CHW.v201, state: {design: {duty: {value: 0.384, provenance: assumed, source: "scripts/balance.py: POCl3 heat of vaporisation from the vapour pressure (D-007, D-008)"}}}}
-  - {id: Q5, title: Light-ends column reboiler, kind: energy, from: LPS.c301, to: C301.steam, state: {design: {duty: {value: 65.4, provenance: assumed, source: "scripts/balance.py: reflux ratio 3 and feed heating 323-379 K (D-008)"}}}}
-  - {id: Q6, title: Light-ends column condenser, kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 8.9, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
+  - {id: Q5, title: Light-ends column reboiler, kind: energy, from: LPS.c301, to: C301.steam, state: {design: {duty: {value: 235.5, provenance: assumed, source: "scripts/balance.py: overall enthalpy balance (D-018)"}}}}
+  - {id: Q6, title: Light-ends column condenser, kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 172.3, provenance: assumed, source: "scripts/balance.py (D-018)"}}}}
   - {id: Q7, title: Product column reboiler, kind: energy, from: LPS.c302, to: C302.steam, state: {design: {duty: {value: 376.4, provenance: assumed, source: "scripts/balance.py: reflux ratio 0.5, POCl3 heat of vaporisation from the vapour pressure (D-008)"}}}}
   - {id: Q8, title: Product column condenser, kind: energy, from: C302.cw, to: CW.c302, state: {design: {duty: {value: 376.4, provenance: assumed, source: "scripts/balance.py (D-008)"}}}}
   - {id: Q9, title: Product cooler duty, kind: energy, from: E303.q, to: CW.e303, state: {design: {duty: {value: 70.75, provenance: assumed, source: "scripts/balance.py: 379 to 308 K, cp 0.9 kJ/(kg K) ASSUMED (D-008)"}}}}
   - {id: Q10, title: PCl3 reactor agitator and transfer pump power, kind: energy, from: POWER.r101, to: R101.power, state: {design: {duty: {value: 11.34, provenance: assumed, source: "scripts/balance.py: 11 kW agitator allowance and P-101 (D-010)"}}}}
   - {id: Q11, title: Oxidation loop circulation and transfer pump power, kind: energy, from: POWER.r201, to: R201.power, state: {design: {duty: {value: 36.6, provenance: assumed, source: "scripts/balance.py: P-201 382 t/h at 300 kPa and P-202, wire-to-water 0.55 (D-005, D-010)"}}}}
-  - {id: Q12, title: Distillation pump power, kind: energy, from: POWER.frac, to: C302.power, state: {design: {duty: {value: 0.58, provenance: assumed, source: "scripts/balance.py: P-301, P-302, P-303 (D-010)"}}}}
+  - {id: Q12, title: Distillation pump power, kind: energy, from: POWER.frac, to: C302.power, state: {design: {duty: {value: 0.833, provenance: assumed, source: "scripts/balance.py: P-301, P-302, P-303 (D-010)"}}}}
   - {id: Q13, title: Scrubber circulation pump power, kind: energy, from: POWER.t401, to: T401.power, state: {design: {duty: {value: 3.03, provenance: assumed, source: "scripts/balance.py: 20 m3/h at 300 kPa, wire-to-water 0.55 (D-010)"}}}}
 layout: {bfd: {}, pfd: {}}

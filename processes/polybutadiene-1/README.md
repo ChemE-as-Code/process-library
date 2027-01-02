@@ -28,7 +28,7 @@ How it is solved:
   and component separators (`recovery:`, ASSUMED shares, each with its source).
 - `cheme process simulate` runs DWSIM 9.0.5 with Peng-Robinson on the polymer-free recovery
   section (feed pump, overhead condenser, decanter and sieve dryer as specified splits, column
-  feed pump and preheater, shortcut monomer column, solvent cooler). Peng-Robinson is not
+  feed pump and preheater, rigorous monomer column, solvent cooler). Peng-Robinson is not
   qualified for this system and does not predict water-hexane LLE (DESIGN.md D-012). The polymer
   (carried per C4H6 unit) cannot enter DWSIM; the reactor, stabiliser mixer, stripper,
   dewatering, dryer, baler and the waste water header are propagated, their duties ASSUMED.
