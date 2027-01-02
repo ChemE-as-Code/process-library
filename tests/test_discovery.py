@@ -45,8 +45,8 @@ def test_report():
     paths = sorted((d.ROOT / "docs/discovery").glob("*.md"))
     rows = d.measure(paths)
     assert d.REPORT.read_text() == d.table(rows)
-    assert all(row["carrier"] == "header" for row in rows[:150])
-    assert not any(row[key] == "unchecked" for row in rows[:150] for key in d.ITEMS)
+    assert all(row["carrier"] == "header" for row in rows[:200])
+    assert not any(row[key] == "unchecked" for row in rows[:200] for key in d.ITEMS)
 
 
 def test_reservation_and_duplicate(tmp_path):

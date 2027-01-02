@@ -174,6 +174,10 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
   (https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table). Eurostat's reuse policy allows
   reuse with the source stated and changes noted. Changes: fuel shares computed from the values; the
   values are committed in `lci/open/sources/steam-eurostat-2024.csv`.
+- US EIA, [2022 Manufacturing Energy Consumption Survey](https://www.eia.gov/consumption/manufacturing/data/2022/),
+  Tables 3.2 and 3.5, public domain US government work. We grouped regional chemical industry
+  fuels and calculated heat shares for install locations `US-NORTHEAST`, `US-MIDWEST`, `US-SOUTH`
+  and `US-WEST`. The national `US` market retains its 2018 basis.
 - US EIA, Manufacturing Energy Consumption Survey 2018, Tables 3.2 and 3.5 (chemicals, NAICS 325), and US EIA,
   International Energy Outlook 2023, Reference case, Tables F1 and F4 to F21 (industrial sector delivered
   energy, 2022): works of the US Government, public domain, attribution requested. Changes: shares.
