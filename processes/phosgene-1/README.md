@@ -27,6 +27,20 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 | `scripts/` | generator scripts: the source of generated sheets (`generator:` in `plant.yaml`), provenance for the others |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
+## Model limitations
+
+See [DESIGN.md](DESIGN.md), D-014 through D-016, for the model comparison and decisions.
+
+- **OPEN — V-101 and E-103 duties.** Aspen's EOS-LIT databank has no Peng-Robinson
+  interaction parameters for any phosgene pair in the model. We accept **ASSUMED**
+  `kij = 0` for all such pairs without fitting or copying coefficients (ADR 0037).
+  The equation of state cannot tell us whether either duty is too high or too low.
+  The hand balance governs E-103 at **481.95 kW**, above Aspen's 447.3 kW.
+- **OPEN — S7 purity margin.** Both models meet the > 99.9 wt% COCl2 specification.
+  The hand balance treats CO as insoluble (**ASSUMED**) and shows a comfortable margin.
+  Aspen predicts **843 ppmwt dissolved CO** and **99.904 wt% COCl2** in liquid S7,
+  leaving essentially no margin.
+
 ## How this repository works
 
 - **This repository holds your plant**: drawings, lists, decisions. It does not hold the tools.

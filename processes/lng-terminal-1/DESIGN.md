@@ -3570,6 +3570,13 @@ change, 8 stay, and none departs from the word list:
 Only the boundary word changes: the descriptions, the sheets and the routes stay. `layout/plant-model.yaml`
 records the line list's new fingerprint (`cheme layout build`, one line).
 
+**D-043 Family: lng-terminals.** (2027-01-02) `process.yaml` `families: [lng-terminals]`, NACE Rev. 2
+52.10 (operation of storage tanks) and 52.22 (operation of harbour and pier terminal facilities), ISIC
+Rev.4 5210 and 5222 (ADR 0084). The earlier family `fuels` (19.20, 20.14) made the Atlas count the
+terminal as a refinery and a chemical plant (ChemE-as-Code/website#187). The terminal stores and loads
+LNG; the liquefaction trains are outside the boundary (D-001), so 52.21 (liquefaction for transport off
+the gas field) does not apply to it.
+
 ## 3. Results (concept)
 
 `cheme run scripts/terminal_sizing.py` prints the sizing summary. Headline numbers:

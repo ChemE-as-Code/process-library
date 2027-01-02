@@ -190,9 +190,9 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 77 | `hydroxylamine` | Hydroxylamine (as hydroxylammonium sulfate) | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydroxylamine-1 (T2) |
 | 78 | `iodine` | Iodine from brine | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | iodine-1 (T2) |
 | 79 | `isobutene` | Isobutene (MTBE cracking) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-1 (T2) |
-| 80 | `kraft-pulp` | Bleached kraft pulp with chemical recovery | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | kraft-pulp-1 (T2) |
+| 80 | `kraft-pulp` | Bleached kraft pulp with chemical recovery | pulp | n/a, to be sourced | n/a | - | - | 2 | kraft-pulp-1 (T2) |
 | 81 | `methylamines` | Methylamines (MMA, DMA, TMA) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | methylamines-1 (T2) |
-| 82 | `natural-gas-processing` | Natural gas processing (acid gas removal, dehydration, NGL recovery) | fuels | n/a, to be sourced | n/a | - | - | 2 | natural-gas-processing-1 (T2) |
+| 82 | `natural-gas-processing` | Natural gas processing (acid gas removal, dehydration, NGL recovery) | natural-gas-processing | n/a, to be sourced | n/a | - | - | 2 | natural-gas-processing-1 (T2) |
 | 83 | `phosgene` | Phosgene | chlorinated-organics | n/a, to be sourced | n/a | - | polycarbonate | 2 | phosgene-1 (T2) |
 | 84 | `phosphorus-oxychloride` | Phosphorus oxychloride | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | phosphorus-oxychloride-1 (T2) |
 | 85 | `potassium-permanganate` | Potassium permanganate | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | potassium-permanganate-1 (T2) |
@@ -222,7 +222,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 109 | `tert-butanol` | tert-Butanol | oxygenates | n/a, to be sourced | n/a | isobutene-hydration, po-tba | potassium-tert-butoxide, isobutene-tba | 2 | tert-butanol-1 (T2), propylene-oxide-tba-1 (T2) |
 | 110 | `phthalimide` | Phthalimide | nitrogen-organics | n/a, to be sourced | n/a | tube-reactor, countercurrent-column, urea | - | 2 | phthalimide-1 (T2) |
 | 111 | `potassium-tert-butoxide` | Potassium tert-butoxide | oxygenates | n/a, to be sourced | n/a | - | - | 2 | potassium-tert-butoxide-1 (T2) |
-| 112 | `lng-export-terminal` | LNG export terminal (storage, ship loading, boil-off gas) | fuels | n/a, to be sourced | n/a | - | - | 2 | lng-terminal-1 (T2) |
+| 112 | `lng-export-terminal` | LNG export terminal (storage, ship loading, boil-off gas) | lng-terminals | n/a, to be sourced | n/a | - | - | 2 | lng-terminal-1 (T2) |
 | 113 | `oxalyl-chloride` | Oxalyl chloride | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | oxalyl-chloride-1 (T2) |
 | 114 | `methanesulfonyl-chloride` | Methanesulfonyl chloride | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | methanesulfonyl-chloride-1 (T2) |
 | 115 | `tert-butyldimethylsilyl-chloride` | tert-Butyldimethylsilyl chloride (TBSCl) | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | tert-butyldimethylsilyl-chloride-1 (T2) |
@@ -236,7 +236,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 123 | `4-aminophenol` | 4-Aminophenol (p-aminophenol, the paracetamol intermediate) | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | 4-aminophenol-1 (T2) |
 | 124 | `salicylic-acid` | Salicylic acid | oxygenates | n/a, to be sourced | n/a | - | - | 2 | salicylic-acid-1 (T2) |
 | 125 | `sodium-chlorate` | Sodium chlorate | inorganic-chemicals | 1-10 (spasojevic-2018) | n/a | - | kraft-pulp | 2 | sodium-chlorate-1 (T2) |
-| 126 | `biodiesel` | Biodiesel (fatty acid methyl esters) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | biodiesel-1 (T2) |
+| 126 | `biodiesel` | Biodiesel (fatty acid methyl esters) | biodiesel | n/a, to be sourced | n/a | - | - | 2 | biodiesel-1 (T2) |
 | 127 | `methyl-tert-butyl-ether` | Methyl tert-butyl ether (MTBE) | oxygenates | n/a, to be sourced | n/a | c4-raffinate, tert-butanol-isobutene | isobutene | 2 | mtbe-1 (T2), mtbe-tba-1 (T2) |
 | 128 | `direct-air-capture` | Carbon dioxide by direct air capture (liquid solvent) | carbon-capture | n/a, to be sourced | high | - | e-fuels | 2 | direct-air-capture-1 (T2) |
 | 129 | `hydrogen-from-ammonia` | Hydrogen from ammonia (ammonia cracking) | hydrogen | n/a, to be sourced | n/a | - | - | 2 | ammonia-cracking-1 (T2) |
@@ -378,7 +378,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `iron-ore-pellets` | Fired iron-ore pellets | iron-steel | n/a, to be sourced | n/a | - | iron-steel | 2 | - |
 | - | `linear-paraffins` | Linear paraffins from kerosene | refining | n/a, to be sourced | low | molecular-sieve | linear-alkylbenzene | 2 | linear-paraffins-1 (T2) |
 | - | `malononitrile` | Malononitrile (propanedinitrile) | nitrogen-organics | n/a, to be sourced | n/a; toxic nitriles | acetonitrile-cyanogen-chloride | - | 2 | - |
-| - | `mechanical-pulp` | Thermomechanical market pulp | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | mechanical-pulp-1 (T2) |
+| - | `mechanical-pulp` | Thermomechanical market pulp | pulp | n/a, to be sourced | n/a | - | - | 2 | mechanical-pulp-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
 | - | `methanol-to-gasoline` | Methanol to gasoline | synthetic-fuels | n/a, to be sourced | n/a | fixed-bed, fluidised-bed | - | 0 | - |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |

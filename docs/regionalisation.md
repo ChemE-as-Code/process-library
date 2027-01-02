@@ -16,7 +16,7 @@ follow the region, while the foreground of a process stays one design.
 
 | driver | example | today | planned |
 |---|---|---|---|
-| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (78 countries, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
+| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (78 countries, 27 US eGRID subregions, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
 | natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
 | steam and heat | coal-fired versus gas-fired industrial steam | open variant: **follows the site** (country and US regional fuel mixes, 53 locations, `GLO`, ADR 0058); default build: fixed to `RER` | default build per country (not planned, section 3) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
@@ -36,13 +36,27 @@ used and the install report says so. The background must hold an activity of tha
 country; otherwise the exchange does not link and `install()` refuses to write the database
 (nothing is dropped silently, [LCI export](lci.md)).
 
-What follows the site today: grid electricity (medium and high voltage) and natural gas at high
+What follows the site today: grid electricity (low, medium and high voltage) and natural gas at high
 pressure, each falling back up the region hierarchy where the background has no activity of the
 site's country (section 4), and every input that another Atlas process makes: with a location,
 `install` links it to the market of that location along the hierarchy (section 7). What does
 not: steam and heat (`heat-from-steam` and the furnace heat entry have fixed locations) and
 transport. Without a location the Atlas inputs keep the markets the build chose for each
 dataset's own location.
+
+In the open variant, pass `location="US-ERCT"` for the ERCOT grid or replace ERCT with
+another [EPA eGRID](https://www.epa.gov/egrid/download-data) subregion acronym. For example,
+the Freeport, Texas deployment of `epichlorohydrin-1` can use US-ERCT (ASSUMED grid
+supply based on eGRID2023 rev2, PLNT23, Freeport Energy Center, ORISPL 56152).
+The installer uses US for site inputs with a US version and no subregional version.
+Passing `location="US"` selects the national grid. There is no lookup by town.
+
+The subregional grids use 2023 output rates, national gross loss and explicit fossil fuel
+suppliers. The national grid uses Ember generation and life cycle proxies. A comparison
+therefore includes differences in year and modelling as well as geography.
+In the open cut-off build for #3163, relinking site inputs throughout the chain while
+holding Atlas market links fixed gave 3.758 kg CO₂e per kg epichlorohydrin for US-ERCT
+and 3.695 for US (GWP100, screening).
 
 A regional result today is therefore "this design, at a plant in country X, with country X's
 grid and gas, the markets of X (or of its regions) for its Atlas inputs, every plant of the

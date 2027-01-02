@@ -8,6 +8,12 @@
 # activity they would be as a stand-alone supplier (steam: 3530); inside a site, the host
 # activity's class applies (ISIC Rev.4, treatment of ancillary activities).
 #
+# A product or sector family's classes apply to every member, so it names only classes its
+# members' activities are in: a process that fits none takes a family of its own rather than a
+# near one (ADR 0084). Classes are read in the explanatory notes of NACE Rev. 2 (Eurostat 2008,
+# KS-RA-07-015, https://ec.europa.eu/eurostat/documents/3859598/5902521/KS-RA-07-015-EN.PDF) and
+# ISIC Rev.4 (UN 2008, ST/ESA/STAT/SER.M/4/Rev.4).
+#
 # `group` gathers families for the Atlas filter and the coverage roadmap (docs/coverage.md).
 schema: cheme-as-code/families/v1
 
@@ -21,6 +27,7 @@ groups:
   - {slug: bio-based, title: Bio-based chemicals and fuels}
   - {slug: recycling-and-capture, title: Recycling and carbon capture}
   - {slug: materials, title: "Cement, lime and metals"}
+  - {slug: pulp-and-paper, title: Pulp and paper}
   - {slug: utilities, title: Utilities and environmental services}
 
 families:
@@ -55,11 +62,14 @@ families:
   - {slug: polyolefins, title: Polyolefins, group: polymers, isic: ["2013"], nace: ["20.16"]}
   # --- fuels and refining ----------------------------------------------------------------------
   - {slug: refining, title: Petroleum refining, group: fuels-and-refining, isic: ["1920"], nace: ["19.20"]}
-  - {slug: fuels, title: Fuels, group: fuels-and-refining, isic: ["1920", "2011"], nace: ["19.20", "20.14"]}
+  - {slug: coal-preparation, title: Coal preparation, group: fuels-and-refining, isic: ["0510"], nace: ["05.10"], note: "cleaning, sizing and grading of hard coal to a marketable product (NACE Rev. 2 05.10); lignite is 05.20, briquettes 19.20, coke ovens 19.10"}
+  - {slug: natural-gas-processing, title: Natural gas processing, group: fuels-and-refining, isic: ["0620"], nace: ["06.20"], note: "field gas treating: separation of liquid hydrocarbon fractions and desulphurisation (NACE Rev. 2 06.20); LPG recovery in a refinery is 19.20"}
+  - {slug: lng-terminals, title: LNG storage and marine terminals, group: fuels-and-refining, isic: ["5210", "5222"], nace: ["52.10", "52.22"], note: "storage tanks (NACE Rev. 2 52.10) and harbour and pier terminal facilities (52.22); liquefaction or regasification for transport is 09.10 at the gas field and 52.21 off it, and is not in this family"}
   - {slug: synthetic-fuels, title: Synthetic fuels (e-fuels), group: fuels-and-refining, isic: ["1920", "2011"], nace: ["19.20", "20.14"], note: "Fischer-Tropsch and methanol-to-fuels from H2 and CO2"}
   # --- bio-based -------------------------------------------------------------------------------
   - {slug: bioethanol, title: Bioethanol, group: bio-based, isic: ["2011"], nace: ["20.14"], note: fermentation ethanol for fuel and chemicals}
   - {slug: bio-based-chemicals, title: Bio-based chemicals, group: bio-based, isic: ["2011"], nace: ["20.14"]}
+  - {slug: biodiesel, title: Biodiesel (FAME), group: bio-based, isic: ["2029"], nace: ["20.59"], note: "fatty acid methyl esters from oils and fats: other chemical products n.e.c. (NACE Rev. 2 20.59, which names chemically modified oils and fats; ISIC Rev.4 2029); not a refinery product (19.20) and not a chemically defined basic chemical (20.14)"}
   - {slug: biogas, title: Biogas and biomethane, group: bio-based, isic: ["3520"], nace: ["35.21"]}
   - {slug: biopharmaceuticals, title: Biopharmaceuticals, group: bio-based, isic: ["2100"], nace: ["21.10"], note: "therapeutic proteins and antibodies by mammalian or microbial cell culture and their purification"}
   # --- recycling and capture -------------------------------------------------------------------
@@ -69,6 +79,8 @@ families:
   - {slug: cement-lime, title: Cement and lime, group: materials, isic: ["2394"], nace: ["23.51", "23.52"]}
   - {slug: iron-steel, title: Iron and steel, group: materials, isic: ["2410"], nace: ["24.10"]}
   - {slug: aluminium, title: Aluminium, group: materials, isic: ["2420"], nace: ["24.42"]}
+  # --- pulp and paper --------------------------------------------------------------------------
+  - {slug: pulp, title: Pulp, group: pulp-and-paper, isic: ["1701"], nace: ["17.11"], note: "bleached, semi-bleached or unbleached pulp by mechanical, chemical or semi-chemical processes, and de-inked pulp from waste paper (NACE Rev. 2 17.11); paper and paperboard (17.12) is not in this family: an integrated mill adds a paper family when one exists"}
   # --- utilities and environmental services ----------------------------------------------------
   - {slug: power-generation, title: Power generation, group: utilities, isic: ["3510"], nace: ["35.11"]}
   - {slug: steam-and-heat, title: Steam and heat, group: utilities, isic: ["3530"], nace: ["35.30"]}
