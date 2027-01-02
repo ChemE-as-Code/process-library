@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1207
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Phthalocyanine pigments (copper phthalocyanine blue, C.I. Pigment Blue 15:3)
 
 [Issue #1207](https://github.com/ChemE-as-Code/process-library/issues/1207) ·

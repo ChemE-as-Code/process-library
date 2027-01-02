@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1162
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Tetracycline hydrochloride
 
 [Issue #1162](https://github.com/ChemE-as-Code/process-library/issues/1162) · P3 · Unreviewed discovery brief · [Coverage tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)

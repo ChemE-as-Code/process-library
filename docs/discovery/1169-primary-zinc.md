@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1169
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Primary zinc by roast-leach-electrowin
 
 **Unreviewed discovery brief for [#1169](https://github.com/ChemE-as-Code/process-library/issues/1169) under trackers #306 and #174.** Priority P3. No process ID is reserved. Maturity and review are **not assessed**.

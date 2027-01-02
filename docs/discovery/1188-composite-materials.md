@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1188
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Composite materials: compression-moulded glass-fibre polyester part (SMC)
 
 **Unreviewed discovery brief for [#1188](https://github.com/ChemE-as-Code/process-library/issues/1188) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved. Calculation maturity and review: **not assessed**.
