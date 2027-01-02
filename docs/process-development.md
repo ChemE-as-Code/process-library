@@ -162,3 +162,59 @@ Nine issues were recreated on 2026-11-01. Run records (`processes/*/runs/`) and 
 | #278 | #308 | LCI datasets for methanol-1 and urea-1 |
 | #279 | #309 | LCI gaps before public release |
 | #280 | #310 | LCI quality gaps |
+
+## Design brief acceptance
+
+An independent agent may accept a design brief for phase 2 under [ADR 0082](adr/0082-design-brief-acceptance.md).
+This means the scope is clear enough to start work. It makes no claim about design quality,
+numerical correctness or human review. Review status remains people-only.
+
+1. Copy `templates/process/` for a new process. In `process.yaml`, set
+   `brief: {issue: 42, author: agent-a}` using the actual parent issue number and stable
+   author identity. In `DESIGN.md`, set the same issue number, leave the gate unaccepted
+   and fill the eight sections. Keep the header and headings as supplied. Older free-form
+   DESIGN.md files can use the same record without adding a header.
+2. A different agent checks each statement against the other seven and follows every claimed
+   source. In the template header and the findings use `unchecked` for unexamined,
+   `absent` for checked and missing, or `present` for a statement located. Give a locator
+   and finding for each checked item. Record inconsistencies, unsupported claims and anything
+   that could not be confirmed within phase 2 in `open`. A missing route, a capacity awaiting
+   a person's agreement or a blocking licence keeps the gate open. Later sizing, material
+   selection or HAZOP goes in `deferred` when outside this scope and does not block the gate.
+3. Set `consistency.confirmed` only when the eight items agree, and `sources.confirmed`
+   only when all claimed sources support their statements (explain if none are claimed).
+   Both must be true for acceptance. Prepare a findings JSON file. This illustrative partial check leaves the gate unaccepted.
+
+```json
+{
+  "agent": "agent-b",
+  "consistency": {"confirmed": false, "evidence": "Cannot compare throughput until the feeds are known."},
+  "sources": {"confirmed": false, "evidence": "Only checked capacity, explicitly assumed."},
+  "open": ["Capacity awaits agreement", "Feed composition missing"],
+  "deferred": ["HAZOP during detailed design"],
+  "items": {
+    "capacity_basis": {"state": "present", "evidence": "Capacity/basis gives annual output and operating hours."},
+    "feeds": {"state": "absent", "evidence": "Feeds section empty."},
+    "product_grade_state": {"state": "unchecked", "evidence": ""},
+    "route": {"state": "unchecked", "evidence": ""},
+    "boundary": {"state": "unchecked", "evidence": ""},
+    "assumptions": {"state": "unchecked", "evidence": ""},
+    "comparison": {"state": "unchecked", "evidence": ""},
+    "target": {"state": "unchecked", "evidence": ""}
+  }
+}
+```
+
+From the library root with the pinned core, substitute the actual process folder.
+
+```sh
+cheme run scripts/brief.py write processes/<id> findings.json
+cheme run scripts/brief.py check processes/<id>
+```
+
+`write` records even incomplete findings in `brief-acceptance.json` alongside the brief identity
+and SHA-256 of DESIGN.md. Commit the record and any updated header. Only `check` returning
+zero establishes a current pass. It reads without writing. Any brief edit invalidates the
+record even when the header still shows the last decision. Reset the header gate to
+`unaccepted` and affected items to `unchecked` when revising. Recheck before writing again.
+The public catalog shows the effective gate and names the accepting agent on a pass.

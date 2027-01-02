@@ -1,6 +1,12 @@
-"""Design flows in kg/h and duties in kW. See DESIGN.md D1–D3."""
+"""Design flows in kg/h and duties in kW. See DESIGN.md D1–D3.
+
+Prints the component flows by stream title. With BALANCE_OUTPUT set, it also writes the
+values the flowsheet cites (balance-output/1, library ADR 0027): total flow, mass fractions,
+the ASSUMED temperatures and pressures of D1-D3, and the duties, by stream id.
+"""
 import json
 import os
+from pathlib import Path
 
 chlorine = 12500
 extent = chlorine / 70.906
@@ -70,40 +76,41 @@ def design_state(name, value):
     }
 
 
+def balance_output():
+    design = {
+        "S1": "Fresh salt",
+        "S2": "Makeup",
+        "S3": "Soda ash",
+        "S4": "Cake",
+        "S5": "Sulfate bleed",
+        "S6": "Brine",
+        "S7": "Cell liquor",
+        "S8": "Recovered crystals",
+        "S9": "Condensate",
+        "S10": "Caustic",
+        "S11": "Wet chlorine",
+        "S12": "Cooler return",
+        "S13": "Dry gas",
+        "S14": "Drying acid",
+        "S15": "Spent acid",
+        "S16": "Liquid chlorine",
+        "S17": "Noncondensables",
+        "S18": "Wet hydrogen",
+        "S19": "Hydrogen return",
+        "S20": "Hydrogen",
+        "S21": "Rectifier AC",
+        "S22": "Auxiliary power",
+        "S23": "Refrigeration",
+        "S24": "Steam heat",
+        "S25": "Hydrogen blower",
+    }
+    return {sid: design_state(name, flows[name]) for sid, name in design.items()}
+
+
 if __name__ == "__main__":
     print(json.dumps(flows, indent=2))
-    if output := os.environ.get("BALANCE_OUTPUT"):
-        design = {
-            "S1": "Fresh salt",
-            "S2": "Makeup",
-            "S3": "Soda ash",
-            "S4": "Cake",
-            "S5": "Sulfate bleed",
-            "S6": "Brine",
-            "S7": "Cell liquor",
-            "S8": "Recovered crystals",
-            "S9": "Condensate",
-            "S10": "Caustic",
-            "S11": "Wet chlorine",
-            "S12": "Cooler return",
-            "S13": "Dry gas",
-            "S14": "Drying acid",
-            "S15": "Spent acid",
-            "S16": "Liquid chlorine",
-            "S17": "Noncondensables",
-            "S18": "Wet hydrogen",
-            "S19": "Hydrogen return",
-            "S20": "Hydrogen",
-            "S21": "Rectifier AC",
-            "S22": "Auxiliary power",
-            "S23": "Refrigeration",
-            "S24": "Steam heat",
-            "S25": "Hydrogen blower",
-        }
-        states = {sid: design_state(name, flows[name]) for sid, name in design.items()}
-        with open(output, "w", encoding="utf-8") as file:
-            json.dump({
-                "contract": "balance-output/1",
-                "script": "scripts/balance.py",
-                "cases": {"design": states},
-            }, file)
+    target = os.environ.get("BALANCE_OUTPUT")
+    if target:
+        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
+               "cases": {"design": balance_output()}}
+        Path(target).write_text(json.dumps(doc, indent=1), encoding="utf-8")

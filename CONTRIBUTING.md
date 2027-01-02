@@ -31,6 +31,9 @@ process's URL in the Atlas.
 
 ### 2. Fill in `process.yaml`
 
+For a new design brief, fill in the eight sections of the copied `DESIGN.md` and declare
+`brief` in the manifest. Follow the [phase-2 procedure](docs/process-development.md#design-brief-acceptance).
+
 Keep the template's `publication: {status: public, license: CC-BY-4.0}`: a new entry is public
 ([Publishing a process](#publishing-a-process)), so write its `README.md` and `DESIGN.md` for the
 public.

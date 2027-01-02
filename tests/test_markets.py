@@ -231,10 +231,10 @@ def test_link_dataset_pins_the_plant_and_is_checked(tmp_path: Path) -> None:
 def test_nitric_acid_1_takes_its_ammonia_from_the_ammonia_market(tmp_path: Path) -> None:
     """markets/ammonia.yaml: nitric-acid-1's feed:NH3 (registry slug ammonia, no pin, no site
     location) links to the world market market:ammonia:GLO (GLO comes before RER in the
-    fallback, ADR 0047), supplied by ammonia-1, with ammonia-1's plant beside it for pinning; the
+    fallback, ADR 0047), supplied by both ammonia routes, with ammonia-1's plant beside it for pinning; the
     European market keeps its road tanker leg."""
     library = tmp_path / "library"
-    for pid in ("ammonia-1", "nitric-acid-1"):
+    for pid in ("ammonia-1", "ammonia-coal-1", "nitric-acid-1"):
         (library / "processes" / pid).mkdir(parents=True)
         shutil.copy(KIT / "processes" / pid / "process.yaml", library / "processes" / pid)
         shutil.copytree(KIT / "processes" / pid / "lca", library / "processes" / pid / "lca")
@@ -250,6 +250,8 @@ def test_nitric_acid_1_takes_its_ammonia_from_the_ammonia_market(tmp_path: Path)
     assert (nh3["provider"], nh3["kind"], nh3["compatible"]) == (market, "market", True)
     assert nh3["plant"].startswith("ammonia-1:") and nh3["plant"].endswith(":product:NH3")
     assert links[(market, "supplier:ammonia-1")]["provider"] == nh3["plant"]
+    for region in ("GLO", "CN"):
+        assert links[(f"market:ammonia:{region}", "supplier:ammonia-coal-1")]["provider"].startswith("ammonia-coal-1:")
     activity = _activities(tmp_path / "out")["market:ammonia:RER"]
     assert (activity["name"], activity["meta"]["location"]) == ("market for ammonia", "RER")
     lorry = _exchange(activity, "distribution:road-tanker")  # 100 km ASSUMED, no losses counted
