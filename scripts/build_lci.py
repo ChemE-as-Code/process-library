@@ -3328,7 +3328,7 @@ def _open_input_target(linker: Linker, item: dict, where: str) -> dict:
 
 def _at_own_location(linker: Linker, target: dict, location: str) -> None:
     """Point a site input of an open activity's version at *location* to that location's version
-    (ADR 0085): the grid of US-ERCT burns the gas of US-ERCT, not of the default site. Up the
+    (ADR 0086): the grid of US-ERCT burns the gas of US-ERCT, not of the default site. Up the
     hierarchy, then the entry's fallback, as the installer's ``_site_version`` does; an install
     with a location still moves every site input there (ADR 0059)."""
     fallback = target.get("atlas open fallback")
@@ -3384,7 +3384,7 @@ def open_background_activities(linker: Linker, version: str, commit: str | None)
     """The open background activities an exported exchange reaches (ADR 0052), every location of
     one that follows the site, as activities of the database: code ``open:<id>``, or
     ``open:<id>:<location>``; inputs resolved under the open profile, the site inputs of a version at
-    its own location (ADR 0085); emissions and resources by
+    its own location (ADR 0086); emissions and resources by
     their biosphere3 UUID (an entry of ``biosphere:`` keyed by it corrects name and categories);
     the data-quality block in the metadata."""
     built: list[Activity] = []

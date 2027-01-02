@@ -58,7 +58,7 @@ In the open cut-off build for #3163, relinking site inputs throughout the chain 
 holding Atlas market links fixed gave 3.758 kg CO₂e per kg epichlorohydrin for US-ERCT
 and 3.695 for US (GWP100, screening). Both used the national gas supply; US-ERCT now has its own.
 
-**Natural gas in US regions** (#3164, [ADR 0085](adr/0085-us-regional-gas-and-site-inputs-at-a-version-s-own-location.md)).
+**Natural gas in US regions** (#3164, [ADR 0086](adr/0086-us-regional-gas-and-site-inputs-at-a-version-s-own-location.md)).
 `lci/open/natural-gas-us.yaml` has gas for 22 eGRID subregions, at the same location codes as the
 grids, so `location="US-ERCT"` takes both and the US-ERCT grid burns US-ERCT gas, as built too. It
 also has EIA's five storage regions of the lower 48 states: `US-EIA-EAST`, `US-EIA-MIDWEST`,

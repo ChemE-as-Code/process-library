@@ -1258,7 +1258,7 @@ def test_a_fixed_entry_follows_the_site_when_its_open_target_says_so(library: Pa
 
 
 def test_an_open_version_takes_its_site_inputs_at_its_own_location(library: Path, tmp_path: Path) -> None:
-    """ADR 0085: a located version links the site inputs of its own location, up the hierarchy, not the default site's."""
+    """ADR 0086: a located version links the site inputs of its own location, up the hierarchy, not the default site's."""
     _open_library(library)
 
     def edit_mappings(m: dict) -> None:

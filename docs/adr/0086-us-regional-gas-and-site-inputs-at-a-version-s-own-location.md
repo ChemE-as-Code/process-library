@@ -1,4 +1,4 @@
-# 0085. Give US gas supply the location codes of the eGRID grids, and link a located open activity's site inputs at its own location
+# 0086. Give US gas supply the location codes of the eGRID grids, and link a located open activity's site inputs at its own location
 
 - **Status:** Proposed, 2027-01-02
 - **Deciders:** the owner, on the pull request

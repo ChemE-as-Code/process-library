@@ -1,4 +1,4 @@
-"""scripts/open_gas_us.py: open natural gas supply of US regions (#3164, ADR 0085)."""
+"""scripts/open_gas_us.py: open natural gas supply of US regions (#3164, ADR 0086)."""
 
 from __future__ import annotations
 
