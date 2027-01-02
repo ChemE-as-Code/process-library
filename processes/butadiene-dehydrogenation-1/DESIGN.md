@@ -34,9 +34,14 @@ the ethane analogue. No new coverage, market share or child issue claimed.
 
 ## Material basis and evidence
 
-ASSUMED generic site, per tonne of contained diene in inhibited liquid at
-the gate. Capacity, uptime, geography, delivery pressure, purity, inhibitor
-dose and limits on water, oxygen, acetylenes and peroxides remain open.
+ASSUMED generic site, 12.5 t/h of contained diene over 8,000 h/y (100 kt/y).
+This is the scale of [butadiene-1 D-002](../butadiene-1/DESIGN.md), so that both
+routes load the same extraction and finishing train. It implies neither demand
+nor a chosen plant size. ASSUMED product is inhibited liquid of at least
+99.6 wt%, the specification limit butadiene-1 works to. Normalise to one tonne
+of contained diene at the gate. Commercial capacity, geography, delivery
+pressure, inhibitor dose and limits on water, oxygen, acetylenes and peroxides
+remain open.
 ASSUMED imported refinery C4 cut, vaporized for reaction. Supplier and
 delivery state open. Match A's test gas by volume (ASSUMED ideal gas):
 69.4% n-butane, 9.0% cis-2-butene, 20.0% trans-2-butene and 1.6% 1-butene.

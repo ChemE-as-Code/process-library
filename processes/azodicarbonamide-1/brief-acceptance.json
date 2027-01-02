@@ -1,0 +1,66 @@
+{
+  "brief": {
+    "process": "azodicarbonamide-1",
+    "issue": 1526,
+    "author": "claude"
+  },
+  "sha256": "c0d990e38e5dd848722ab9617a9c97f57f06885f6e97e257e4365b033276d0e4",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Basis sets 5000 t/a over 7200 h/a, 694 kg/h on average, ASSUMED for scaling."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Basis gives 64 wt% hydrazine as ambient hydrate solution, solid urea at about 98.9 wt% and dry chlorine gas at 400 kPa(a)."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Basis specifies unmodified milled powder at an ASSUMED 98 wt% or better, residual intermediate below 0.05 wt% and 95 % below 10 \u00b5m. Moisture, ash, pH and gas yield are declared unknown."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 and D-002 select condensation of purchased hydrazine hydrate with urea, then oxidation with diluted chlorine without a halide catalyst."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Process outline and boundary includes condensation to packing, scrubbing and segregated pretreatment. Feed production, utilities and central biological treatment are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Basis marks capacity, site, urea grade and purity as ASSUMED. Each yield is identified as a single patent example."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-001 compares chlorine, chlorate and peroxide in oxidant and co-product per kg of product. D-002 gives the salt load of the integrated hydrazine route on the same basis."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Next step recommends a block flow diagram with a balanced inventory, with chlorine excess, acid recycle and the peroxide route as cases."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Capacity, hours, feeds, route and product agree between DESIGN.md and process.yaml, and README agrees on route. Recomputed: 694 kg/h, 0.951 overall yield, 0.454 kg hydrate, 1.143 kg urea and 0.636 kg chlorine per kg product, and the effluent figures. The shares of hydrazine-1 and chlor-alkali-1 output are also right."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: A (Example 1 charge, 98.5 % yield and chlorine use, 96.1-99.7 % range, dilution rule, temperature window, drying, grain size); J (manufacture, particle size, solubility, UK supply, asthma, class 4.1); K (both safety cards); the library feed grades and capacities. A links nitrogen chlorides to high chlorine concentration but does not mention ammonium, so that part rests on C. Not reached: B to I, because the patent host returned a rate-limit challenge and fetching stopped; L, connection failed. The two Ullmann chapters and the ECHA documents are declared unread with no value used."
+    },
+    "open": [
+      "Read US 4,088,643 A (B) for the condensation window, the 96.5 % yield, the urea ratio and the peroxide-iodine case. The feed balance rests on it.",
+      "Read US 3,225,026 A (C) for chlorine efficiency, side reactions and the ammonium link to nitrogen trichloride.",
+      "Read D, E, F, G, H and I (US 3,227,706 A, CS 244312 B1, EP 1 900 725 A2, CN 103193685 A, EP 0 516 853 A1, US 7,566,403 B2) for the alternatives, bromide practice, milling energy, integrated hydrazine route and hydrazine destruction.",
+      "Confirm the decomposition onset and heat in the abstract of Kim et al. (L). The server could not be reached.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1526, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Reaction heats, ammonium limit of the washed cake, acid recycle fraction, wash volumes and finishing losses.",
+      "Moisture, ash, pH, gas yield and median size to be agreed with a user.",
+      "3 - Develop BFD. Show condensation with ammonia take-off, washing of the intermediate, chlorination with scrubber, product washing, drying and milling, with nitrogen- and chlorine-bearing liquors kept apart. The unconfirmed condensation yield blocks a sourced balance."
+    ]
+  }
+}

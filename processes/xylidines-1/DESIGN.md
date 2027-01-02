@@ -45,6 +45,9 @@ pressure. Screen alumina and hydrogen-transfer catalysts separately (ASSUMED
 options). This avoids the nitro split, attractive for poorly represented
 2,6 and 3,5 isomers, but requires pure xylenol, ammonia recovery and
 compression. The net substitution is C8H10O + NH3 → C8H11N + H2O.
+Compare it with the nitration route per tonne of contained 2,4-xylidine at the
+grade below. Track fresh aromatic feed, rejected isomers, hydrogen or ammonia
+and water leaving the gate, excluding manufacture of the purchased feeds.
 
 ## Overlap and supply
 

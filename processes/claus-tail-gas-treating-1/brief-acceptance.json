@@ -1,0 +1,65 @@
+{
+  "brief": {
+    "process": "claus-tail-gas-treating-1",
+    "issue": 1532,
+    "author": "claude"
+  },
+  "sha256": "fc7d687e7515349c7054b88bd7d510e88376800b5801fe6a57847ceb34088a29",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-005 and D-006 fix 10 401 kg/h of tail gas (406.8 kmol/h) with 255.0 kg/h of sulfur. process.yaml adds 8000 h/a."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-005 gives the tail gas at 433 K and 129 kPa(a) with composition, including the added COS, CS2 and sulfur vapour. D-003 adds imported hydrogen; 25 wt% MDEA is the solvent."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-001 and D-005 define saturated acid gas at 313 K and 170 kPa(a), 82.5 mol% H2S. D-004 sets at least 99.9 % overall recovery and off-gas with at most 250 ppmv reduced sulfur and 100 ppmv H2S."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 and D-003 select hydrogenation with imported hydrogen, water quench, selective MDEA absorption and recycle to the furnace."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-001 tabulates what enters, leaves and lies outside. The Claus section, incinerator, sour water stripper and utility generation are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-005 marks conversions, residual hydrogen, quench pressure, slip and return state as ASSUMED, with a COS and CS2 sensitivity in D-006."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-006 compares with selective oxidation in sulfur-recovery-1: 1.06 against 30.4 kg SO2 per tonne of sulfur, and 99.95 against 98.5 % recovery. D-002 compares three routes by overall recovery."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Next step names a balanced BFD/PFD concept flowsheet on stream S15 at Tier 2, with the recycle closed."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The balance script reruns and closes, and reproduces the flows, recoveries, hydrogen import, off-gas sulfur, sensitivity and reboiler bounds printed in D-003 to D-008. Stream S15, the 30.4 kg SO2 and the steam exports match sulfur-recovery-1. process.yaml agrees on feed, product and capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1532, DESIGN.md added in ab9116cb9. Confirmed in the fetched texts: S1 tables 4.82, 4.83, 4.87 to 4.89 and 4.92, S2, S3 (250 ppmv SO2, dry, 0 % O2, above 20.32 Mg/d), S9 web summary, S10 (0.81 lb/gal) and S11. Limits: S2 BAT 54 states 99.5 to above 99.9 % for new and at least 98.5 % for existing units and defines recovery as the brief does. S9 states 250 ppmv total sulfur for a standard unit. The 100 ppmv H2S value is ASSUMED. Not seen: S4 (publisher refused) and patents S5 to S8 (host refused automated access). Ullmann's is declared unread and supplies nothing."
+    },
+    "open": [
+      "S4 (doi 10.3390/separations13100282) could not be opened. It carries the solvent strength, absorber and regenerator conditions, CO2 pickup, measured H2S slip and the high reboiler bound.",
+      "Patent S5 (US 11,136,511 B2) could not be opened. It carries the 600 and 610 ppmv COS and CS2 feed, the 230 \u00b0C inlet, the space velocity and the hydrolysis finding that decides the 250 ppmv target.",
+      "Patents S6 to S8 could not be opened. They carry the low-sulfur variant, the 1 wt% rich loading range and the 98.5 to 99 % recovery used to reject direct oxidation.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1532, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "COS and CS2 conversion at the low inlet temperature, solvent circulation, reboiler duty, pressure profile and sour water treatment.",
+      "Put both sides of the SO2 comparison on the same trace species: this brief counts sulfur vapour, COS and CS2, which the 30.4 kg of sulfur-recovery-1 leaves out.",
+      "3 - Develop BFD. Show heater, hydrogenation reactor, quench, absorber and regenerator with the acid gas recycle closed on the Claus furnace and sulfur balanced. COS and CS2 conversion and the reboiler duty must be settled first."
+    ]
+  }
+}

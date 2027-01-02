@@ -1,0 +1,62 @@
+{
+  "brief": {
+    "process": "ethylene-dibromide-1",
+    "issue": 1587,
+    "author": "codex"
+  },
+  "sha256": "fe4b83728181ede20431e4f0222cb1266e6690a8a8538b6badb436f873ed00e7",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "D2 normalises to one tonne and states that no annual capacity or hourly rate is selected."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D2 assumes pure gaseous ethylene and liquid bromine for stoichiometry only."
+      },
+      "product_grade_state": {
+        "state": "absent",
+        "evidence": "D1 gives purified liquid, but D2 leaves assay, water, colour and residual bromine limits open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D1 selects uncatalysed liquid-phase addition."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D1 and D4 run from purchased ethylene and bromine to closed product storage. Downstream conversion is excluded."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D2 and D4 mark pure feeds and the finishing sequence ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D3 compares a jacketed contactor with an external cooling loop against a heat release of about 707 MJ/t."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "D5 names a block flow diagram with recycle, heat sinks and loss paths."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Feed masses (149.33 and 850.67 kg) and the heat release recompute. The manifest carries no conflicting basis."
+    },
+    "sources": {
+      "confirmed": true,
+      "evidence": "EPA Appendix E \u00a7E.1.1 supports uncatalysed liquid-phase addition with internal coils. US3095459A Example 1 supports the soda wash and vacuum distillation, for a tetrabromoethane extract. NIST supports 187.861 g/mol and 52.47 kJ/mol, ATcT entry 106-93-4*500 supports \u221280.3 kJ/mol and ICSC 0045 the cancer hazard. Ullmann is an unread pointer."
+    },
+    "open": [
+      "A person must set annual capacity and operating hours. The brief leaves them open and no supplier or consumer rate in the library gives a basis for an assumption. Bromine-1 makes 3,750 kg/h, which bounds one supplier but is not a demand for this product.",
+      "Product grade missing. State assay, water and residual bromine limits.",
+      "Author kind unconfirmed. `codex` is inferred: the commit that added the brief has no Claude trailer. The `agent:` label of issue #1587, which decides brief.author, could not be read in this run. If it reads `agent:codex`, remove this entry. If it reads `agent:claude`, correct brief.author and hold for review by another agent kind."
+    ],
+    "deferred": [
+      "Defer calorimetry, gas uptake, corrosion and vent treatment.",
+      "3 - Develop BFD. Show the cooling loop, washing, drying and every bromine outlet. Capacity and grade block it."
+    ]
+  }
+}

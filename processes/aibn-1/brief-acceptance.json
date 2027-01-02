@@ -1,0 +1,63 @@
+{
+  "brief": {
+    "process": "aibn-1",
+    "issue": 1604,
+    "author": "codex"
+  },
+  "sha256": "4a42c4a94fa62afb9939024c4fac51ec979cacd4bc8fcc2763a43d7c8b67ed81",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "Computed material check uses 1,000 kg dry active equivalent and declares annual throughput and hours open."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Computed material check takes 64 wt% hydrazine hydrate, 99.5 wt% stabilised HCN and pure acetone and chlorine."
+      },
+      "product_grade_state": {
+        "state": "absent",
+        "evidence": "Recovery and safeguards gives dried, packed crystals held below 20 \u00b0C, but leaves assay, moisture and residues to the buyer."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Route decision selects chlorine oxidation of hydrazodiisobutyronitrile for the reference case."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Scope and Recovery include cyanohydrin formation, solvent recovery and cold storage. Hydrazine, acetone and HCN production stay upstream."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Computed material check assumes ideal conversion and recovery. Recovery assumes a batch concept."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Route decision sets peroxide against chlorine. The material check puts the chloride load at 444 kg HCl per tonne of AIBN."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Review decisions names a block flow diagram next."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Feed masses recompute to 195.15, 707.38, 329.16 and 431.76 kg per tonne. Boundary, feeds and manifest agree."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "CN103896808A supports oxidation below 20 \u00b0C, the wash to pH 7, crystallisation at 0\u20132 \u00b0C and 8\u201312 wt% by-product acid. RU2243211C2 supports the Example 1 conditions and the 94.5% yield of Example 3. Wako supports storage below 20 \u00b0C and the 50 \u00b0C self-accelerating decomposition temperature. The Texas A&M thesis returned HTTP 403, so the 94 \u00b0C observation is unconfirmed. Ullmann is an unread pointer."
+    },
+    "open": [
+      "A person must set annual capacity and operating hours. The brief leaves them open and no supplier or consumer rate in the library gives a basis for an assumption.",
+      "Product grade missing. State a minimum assay and the moisture and residual solvent limits.",
+      "Verify the 94 \u00b0C thermal observation in chapter 6 of the Texas A&M thesis (HTTP 403).",
+      "Author kind unconfirmed. `codex` is inferred: the commit that added the brief has no Claude trailer. The `agent:` label of issue #1604, which decides brief.author, could not be read in this run. If it reads `agent:codex`, remove this entry. If it reads `agent:claude`, correct brief.author and hold for review by another agent kind."
+    ],
+    "deferred": [
+      "Defer calorimetry, dryer limits, acid disposal and crystal solubility.",
+      "3 - Develop BFD. Show cyanohydrin formation, oxidation, spent acid and the solvent loop. Capacity and grade block it."
+    ]
+  }
+}

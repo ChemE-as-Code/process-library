@@ -1,0 +1,63 @@
+{
+  "brief": {
+    "process": "vinylidene-chloride-1",
+    "issue": 1543,
+    "author": "claude"
+  },
+  "sha256": "0e65ab145343edf79c54e545c64cebd21c9c440b517f51ff242424da8830a70c",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 gives 20 kt/a VDC over 8,000 h/a, 2.5 t/h, marked ASSUMED as a round number."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 gives liquid EDC at 99.7 mol%, dry chlorine gas with 0.81 wt% oxygen, polymer-grade ethylene and 50 wt% caustic soda diluted to 10 wt%."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 gives liquid VDC of at least 99.8 wt% at 300 kPa(a) and 278 K under nitrogen, with about 200 ppm MEHQ and dichloroacetylene below 50 ppm."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects ethylene-assisted liquid-phase chlorination of EDC, then dehydrochlorination with dilute caustic soda."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "The boundary paragraph of section 4 covers both reactions through inhibition and vent collection, and excludes feeds, HCl use, brine treatment and polymerisation."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 marks capacity, site, product purity and product state as ASSUMED and lists water, acidity, peroxide and oxygen limits as unknown."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares step 1 and step 2 routes by conversion and selectivity, and the combinations by chlorine atoms per molecule of VDC."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a BFD with a balanced component material balance of the D-001 route, without energy figures."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Both theoretical balances close at 2.1648 kg/kg, and the ethylene share, brine strength, supplier shares and the derived S2, S3 and S7 figures recompute from the values the brief quotes. The ethylene-dichloride-1, vcm-1, chlor-alkali-1 and chlorinated-residue-incineration-1 figures match those entries. process.yaml names the same feeds, route and co-product and states no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: S1 supports the process outline, excess caustic, 85-90 % yield, impurities, inhibitor level, Table 1 properties, Table 2 emission factors and the reversed last split the brief reports. S11, as an abstract, gives 97.5 mol%, 10 wt% NaOH, ratio 1.1 and 13 wt% NaCl. S16 supports the hazards and limits. S17 gives 2 and -148 \u00b1 4 kJ/mol. Not confirmed: patents S2-S10 and S12-S15, rate limited at the host, and S18, excluded by the site's robots rule. Ullmann, the BREF and the health agency documents are declared unread."
+    },
+    "open": [
+      "S2-S10 and S12-S15 were not seen. Google Patents answered with a rate limit (HTTP 429), so no patent text was seen. They carry the chlorination example and yield (S2), the caustic example (S7), the dichloroacetylene limit (S9), the rejected gas-phase routes (S12-S14) and the claim that the alkaline route is the commercial one (S15). Confirm these before acceptance.",
+      "S18 could not be opened because the site's robots rule excludes automated reading. It supports only where vapour-liquid data exist.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1543, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "The spread in the caustic step yield, vapour-liquid data, outlets for HCl and brine, utilities and the polymer user's limits belong to later phases.",
+      "3 - Develop BFD. Show chlorination with EDC recycle, HCl gas cleaning, dehydrochlorination with trichloroethane recycle, brine stripping, drying and inhibited distillation. The S2 and S7 examples that set the splits must be confirmed first."
+    ]
+  }
+}

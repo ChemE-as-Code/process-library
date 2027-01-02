@@ -1,0 +1,66 @@
+{
+  "brief": {
+    "process": "1-naphthol-1",
+    "issue": 1497,
+    "author": "claude"
+  },
+  "sha256": "a208dd7b4ea04239fe429bdf421e965fce7a9e8fd12b4e9134905fe243318673",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 5 sets 5 kt/a 1-naphthol over 8000 h/a, 625 kg/h, ASSUMED. process.yaml carries no basis block, so nothing contradicts it."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 5 gives refined molten naphthalene with at most 30 ppm sulfur, hydrogen, and air as oxidant."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 5 specifies crystalline 1-naphthol of at least 99 wt%, melting at 95-96 \u00b0C, with limits for 2-naphthol, 1-naphthylamine and two dihydroxynaphthalenes."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 to D-004 select naphthalene through tetralin, tetralone and tetralol to 1-naphthol, with a choice at each step."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 5 draws a gate-to-gate boundary that includes naphthalene melting, hydrogenation, oxidation, dehydrogenation and crystallisation and excludes feed production."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "ASSUMED marks the capacity, gross oxygen demand, mother-liquor recycle and property methods (sections 2, 5, 6, 7, 9)."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 4 compares oxidation catalysts by conversion and tetralone/tetralol ratio. Section 7 compares cases A and B per tonne of 1-naphthol."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a BFD with a closed component material balance as next deliverable."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "5 kt/a over 8000 h gives 625 kg/h. The naphthalene, tetralin, hydrogen and oxygen demands per tonne in cases A and B, the annual rates and the shares of hydrogen-1 and asu-1 reproduce from the stated conversions and efficiencies."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1497 (agent:claude), DESIGN.md added in 7c89f55c9. Confirmed: S1 Example 1 (208 \u00b0C, 4.5 bar, 20 wt%, 95 and 97.1 %, at most 30 ppm S), S3 Example 4, S5, S6, S7, S8 (4:1 ratio, pre-treatment, catalyst lives), S9 Example 1, S10, S11, S12 (purity and impurity limits), S13, S14 and S15. S10 is partly garbled OCR. Not supported as written: S2 runaway, S4 selectivity ranges, S1 owner. S16 was only reachable as the WebBook start page; S17 gave a captcha page for PubChem and a front page for ChEBI, so their values were not seen."
+    },
+    "open": [
+      "Sections 3 and 8 say an undiluted naphthalene feed ran away in S2. Its Comparison Examples 1 and 2 used 20 wt% naphthalene in commercial tetralin: Example 1 rose from 280 \u00b0C to 350 \u00b0C or more, and the broken catalyst is from Example 2 at 270 \u00b0C inlet. Dilution is therefore not shown to prevent the runaway, which affects the safety argument in section 8.",
+      "Section 4 gives S4 Example 1 as 76-81 % tetralone, 2.7-7.2 % tetralol and 4.3-9.7 % hydroperoxide. The nine chromium runs of its Table 1 span 74.4-81.3, 2.7-9.7 and 4.3-13.7 %; the brief's ranges fit runs 1 to 5 only.",
+      "Section 3 and process.yaml name Ruhrchemie as owner of S1 (EP 0 087 597 B1). The patent record names EC Erd\u00f6lchemie GmbH.",
+      "S16 links only the NIST WebBook start page. The boiling and melting points and formation enthalpies used in section 9 were not seen; cite the compound pages.",
+      "S17 identities (PubChem, ChEBI) were not seen: captcha and front page.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1497, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Mother-liquor recycle and purge, tetralone/tetralol ratio after hydroperoxide decomposition, catalyst choice for higher sulfur, residue fate and reaction heats.",
+      "3 - Develop BFD. Show the tetralin, tetralone and mother-liquor recycles with their purges and close the component balance for the selected case. The assumed mother-liquor recycle of D-004 governs the naphthalene demand."
+    ]
+  }
+}

@@ -79,6 +79,10 @@ for continuous product recovery remain insufficient to prefer it. Cyanoacetamide
 dehydration (V) would add phosphorus-bearing waste with the phosphoryl chloride
 variant and is excluded from this boundary.
 
+Compare L with A per tonne of contained malononitrile at the solid grade below.
+Track fresh nitrile and ClCN or oxygen, acid or water leaving the gate and
+solvent recycle. Exclude manufacture of the purchased feeds on both sides.
+
 **ASSUMED** generic European integrated site, 1,000 t/a contained product over
 8,000 h/a (125 kg/h), technical solid at least 99 wt% by assay. Use a captive
 gas transfer from the proposed #937 site upstream of trimerisation to avoid

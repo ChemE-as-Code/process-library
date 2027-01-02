@@ -1,0 +1,65 @@
+{
+  "brief": {
+    "process": "nox-n2o-abatement-1",
+    "issue": 1554,
+    "author": "claude"
+  },
+  "sha256": "a91fb0912ec3a3fe6d8372b03684210aaffd68eb6eba5b489250c43a10ab1d52",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 5 fixes 6009 kmol/h (134 700 Nm3/h) of tail gas from 1000 t/d HNO3 over 8000 h/a."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 5 gives tail gas at 703 K and 1070 kPa(a) with 1103 ppmv N2O, 500 ppmv NOx and its main components, and ammonia vapour at 51.2 kg/h."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 5 requires treated gas with at most 100 ppmv and 0.6 kg/t N2O, 50 ppmv NOx and below 5 ppmv ammonia. Section 6 gives about 712 K and 1040 kPa(a) at the reactor outlet."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Sections 3.2 and 4.1 select tertiary treatment in one vessel, two iron-zeolite beds with ammonia injected between them."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 5 starts after the last tail-gas heater and ends before the expander. Absorber, heaters, expander, stack, ammonia storage and burner measures are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 5 marks N2O removal, ammonia dose, pressure drop and inlet NOx as ASSUMED. Section 4.5 marks the 200 \u00b0C ammonia permissive."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3.2 compares eight variants by NOx and N2O effect. Section 4.2 compares 35.8 kg methane with 1.23 kg ammonia per tonne HNO3, and section 6.2 the N2O left against nitric-acid-1's 2.5 kg/t."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a balanced PFD-level flowsheet of the two beds and ammonia injection on stream S27 at Tier 2."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Recomputed: tail-gas flow, N2O and NOx loads, methane and ammonia demand, avoided N2O, the 91.43 % minimum removal, deposition temperatures, catalyst volumes and the 9.3 K rise. All agree with sections 4 to 6 and process.yaml. Streams S27 to S29 match nitric-acid-1. The host counts all NOx as NO, the brief half as NO2, and it says so."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1554, DESIGN.md added in c4d988194. Confirmed in the fetched texts: S1 on the cited pages, S2 tables 1 and 6 and SCR note, S4 secondary range, S5 and S6 Table 3 and stability test. Limits: S1 Table 3.14 states 0.12 to 0.6 kg/t and 20 to 100 ppmv N2O for new plants, Table 3.15 states 5 to 75 ppmv NOx and below 5 ppmv ammonia, as the brief says. These are BAT levels from a 2006 reference document, not a permit. S3 refused access; its 7 and 2.5 kg/t are confirmed through S2. S13 stream data match, but two statements on neighbouring entries are out of date. Not seen: patents S7 to S12 (host refused automated access). Ullmann's is declared unread and supplies nothing."
+    },
+    "open": [
+      "Patents S7 to S12 could not be opened. They carry the ammonium nitrate temperature correlation, the NOx promotion test that fixes the bed order, both space velocities and the iron-zeolite SCR performance.",
+      "Section 1 says catalyst type, volume and life are open in nitric-acid-1. Its D-029 (2026-12-31) now estimates them, with a 6-year life. Update section 1 and open point 1.",
+      "Section 1 gives adipic-acid-1 89 % availability and 40.5 kg N2O/t. Its D-008 (2027-01-01) now uses 97 % and 23.5 kg/t for the design and keeps the older pair as a sensitivity.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1554, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Check whether newer EU emission levels or the August 2007 edition change the limits before any permit basis; nitric-acid-1 links a copy of that edition.",
+      "Catalyst kinetics and ageing at 1 MPa with NOx, real NO2 share, start-up emissions, ammonia mixing and the margin against ammonium nitrate.",
+      "3 - Develop BFD. Show bed 1, ammonia injection, bed 2 and the bypass between heater and expander, balanced on stream S27 with N2O, NOx and slip at the set limits. Blocked by confirmation of the patent values for bed order and space velocity."
+    ]
+  }
+}

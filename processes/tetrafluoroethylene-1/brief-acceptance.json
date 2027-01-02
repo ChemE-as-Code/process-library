@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "tetrafluoroethylene-1",
+    "issue": 1594,
+    "author": "claude"
+  },
+  "sha256": "2dcaab72f3d52a8edf9aefb81b32d910d789bbca72a44cb577fff674ce00b9c3",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 gives 10 kt/a TFE over 8,000 h/a, 1.25 t/h, marked ASSUMED. process.yaml gives the same."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 gives liquefied HCFC-22 at 99.9 % and oxygen-free steam superheated to 900-1000 \u00b0C, with the feed ratio and preheat."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 gives TFE above 99 %, liquefied, refrigerated and inhibited. Pressure, temperature, inhibitor dose and single impurity limits are declared open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects HCFC-22 pyrolysis in superheated steam and names undiluted pyrolysis as the alternative."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4 and D-003 run from feed vaporising to inhibitor dosing and vent destruction. HCFC-22 manufacture, acid upgrading, on-purpose HFP and polymerisation are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 and D-004 mark capacity, pressure, 70 % conversion, 95 % selectivity, by-product split, purge and losses as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares routes A, B and C by conversion, selectivity and heat supply. Section 5 gives feed and co-product per kg of product."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 11 names a BFD with the balance of section 5, after open points 1, 3 and 8 of section 10."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The stoichiometry, the planning table with 1.8471 kg/kg on each side, steam at 4.13 kg/kg, acid at 15.7 wt%, the heats of reaction and the CO2-equivalent figures recompute. Capacity, hours, route and demands agree with process.yaml. The HF share matches hydrogen-fluoride-1."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: S11 gives 0.0031 kg/kg and feedstock use almost wholly for TFE and HFP. S12 gives 1-3 wt% HFC-23 from HCFC-22 manufacture, about 1 kg/t from pyrolysis, and cites the named permit. S13 gives 1960, 14 600 and 10 200. S15 supports the quoted properties and hazards. Not confirmed: patents S1-S10 and S16-S18, rate limited at the host, and S14, whose link opens only the WebBook start page. Ullmann and the open process study are declared unread and carry no value."
+    },
+    "open": [
+      "S1-S10 and S16-S18 were not seen. Google Patents answered with a rate limit (HTTP 429), so no patent text was seen. They carry the reactor conditions and conversions (S1, S2), route B (S3, S4), the separation train and product purity (S5), acid strength (S6) and the decomposition and oxygen limits (S16, S17). Confirm these before acceptance.",
+      "S14 links the WebBook start page, not the six species pages, so the formation enthalpies behind the heats of reaction were not confirmed at the source.",
+      "Section 10 point 1 asks a person to accept or change the route, capacity, site and ASSUMED performance. The phase-2 procedure keeps the gate open while a capacity awaits that agreement.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1594, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "HCFC-22 supply, the acid outlet, inhibitor and storage state, utilities, vapour-liquid data and measured fluorocarbon losses belong to later phases.",
+      "3 - Develop BFD. Show steam superheating, pyrolysis, quench, acid recovery, drying, the three distillation duties, recycle, purge and vent destruction. The HFP outlet and the TFE decomposition limits at column pressure must be settled first."
+    ]
+  }
+}

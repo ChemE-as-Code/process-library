@@ -1,0 +1,69 @@
+{
+  "brief": {
+    "process": "4-hydroxybenzoic-acid-1",
+    "issue": 1597,
+    "author": "claude"
+  },
+  "sha256": "e24738d16bd50d0ca948c0de474be6399ee6ba2591aab11d10ad3a4901c6322a",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-001 and process.yaml give 10 kt/a over 8000 h/a (1250 kg/h), ASSUMED for sizing arithmetic. The commercial capacity stays open for a person."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-003 names phenol, 50 wt% caustic potash, carbon dioxide and 33 wt% hydrochloric acid. Phenol and carbon dioxide purity are not stated."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-001 specifies dried crystals at an ASSUMED 99.5 wt% screening grade. The impurities that matter are named without limits."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 selects batch carboxylation of dry potassium phenolate in a gas loop without solvent."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 1 and D-003 set a gate-to-gate boundary from neutralisation to dried crystals with phenol recovery. Potassium regeneration, esters and feed production are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-001, D-005 and D-007 mark capacity, grade, acid excess, phenol recovery and liquor losses as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-005 compares the granular bed with the stirred autoclave per tonne of isolated acid. D-002 compares the rejected routes by yield and, for isomerisation, by feed per tonne."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 5, item 5 names a block flow diagram with the phenol loop, gas loop and potassium purge."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "DESIGN.md, README and process.yaml agree on route, boundary, grade, capacity and hours. The check script reproduces the per-tonne tables, 2190.9 kg in and out, and about 20 m3 of reactor volume. The headline window of 200 to 230 \u00b0C is wider than the 197-203 \u00b0C of the selected reference charge, so the design temperature still has to be fixed. D-004 attributes the liquor losses to a different example than the script does; this is listed as a source mismatch."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: S2 (800 kg charge, 208 kg phenol, 494 kg acid, staging, times, free of salicylic acid); S3 (6325, 1575 and 3650, given there as parts by weight, and the conversion and yield); S4 reactor outlet, suspension yields and flash drying; S5 liquor analysis, 99.5 % purity and pH 3.0; S6 acid excess and cooling profile; S7 and S8 yields; S9 decolourisation; S10 properties, hazards and 10,000 t/a in 1995; S1 about 50 % yield, 230-450 \u00b0C window and by-products. S13 library values agree. Not supported as cited: the seven points in open. Not reached: S11 (site outage), S12 (PubChem browser check, ChEBI page without records). Ullmann is a declared unread pointer."
+    },
+    "open": [
+      "Correct D-004: the 22.2 and 11.1 kg/t losses come from Comparative Example 1 of US 4,814,495, not Example 1, which gives about 25 kg/t acid in the liquor and 38 kg/t total salicylic acid.",
+      "Correct the attributions: US 5,124,477 is listed under Suzuki et al., Kawasaki Steel, not Nakamura, Mitsubishi Gas Chemical / Mitsui. US 4,814,495 is listed under Idemitsu Petrochemical, not Shin-Etsu.",
+      "Correct two citations: S6 does not mention liquid-crystalline polyesters (section 1), and S3 and S6 do not address the para/ortho split against temperature (Result).",
+      "Correct D-006: calcination with 98 % and 71 % recovery is in Examples 1 and 2 of S5. Example 3 uses hydrogen chloride salting-out at 87 %.",
+      "Correct the use of S4 Example 5: 6.57 kg is the phenol in the reactor outlet, of which 4.65 kg is recovered through toluene, and overall recovery is 98.6 %.",
+      "Confirm the ester limits in Regulation (EU) No 231/2012 (S11). The site was out of service.",
+      "Confirm the potassium chloride and potassium sulfate solubilities and the identifiers from S12. PubChem returned a browser check. The brine and sulfate-route statements use these solubilities.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1597, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Design temperature, solubility curve, drying duty, kinetics, heat of reaction, colour and impurity limits.",
+      "Choice between brine purge and potassium regeneration, and the related-issue overlap check.",
+      "3 - Develop BFD. Show neutralisation, drying, carboxylation with the phenol-condensing gas loop, acidification, crystallisation, phenol recovery and the potassium chloride purge. The source corrections and a person's choice of grade and potassium outlet come first."
+    ]
+  }
+}

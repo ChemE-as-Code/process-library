@@ -1,0 +1,67 @@
+{
+  "brief": {
+    "process": "hard-coal-preparation-1",
+    "issue": 1569,
+    "author": "claude"
+  },
+  "sha256": "f6eafd25286ef3cd28ed8a082e59c8b96397ed0fdef2619be448727f26fef68d",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 272 t/h dry raw coal over 6667 h/a, giving 191 t/h or 1.27 Mt/a dry washed coal. The dry reading of the source tonnage is ASSUMED."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 gives raw coal of 27.8 wt% ash (dry), 6 wt% moisture (ASSUMED) and 150 mm top size. Magnetite, reagents and make-up water are in sections 3, 5 and 6."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Sections 1 and 4 specify washed steam coal, a moist solid at 10.8 wt% ash (dry) and 8.5 wt% moisture. For coal, ash and moisture take the place of a purity; sulfur, heating value, volatile matter and size are declared open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Sections 1 and 3 select dense-medium separation above 0.6 mm, flotation below and mechanical dewatering only."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 2 runs from raw coal reception to blended coal and refuse delivery. Mining, mine methane, product transport and long-term heap behaviour are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "ASSUMED marks the dry basis, moistures and partition-curve form (introduction, sections 3 to 5). Section 4 calls the coal a stand-in."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares separators by probable error, then ideal cut, dense-medium cyclone and jig by yield per dry raw coal at the same 10.8 % ash."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a block flow diagram with a balance by three size classes for one real coal."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "300 short tons per hour and 2 million short tons per year give 272 t/h and 6667 h. Yield, refuse ash, ash balance, water make-up and reagent figures reproduce. Recomputed yields at 10.8 % ash are 71.1, 70.9 and 68.3 %, against 71.1, 70.9 and 68.0 % in section 3, within the freedom of the assumed density limits. process.yaml agrees on rate, hours, ash, moisture and water."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1569, DESIGN.md added in f815184a4. Confirmed: S1 capacity, recovery, Tables 2 to 5 and the magnetite recycle in Figure 1; S2 Tables 10, 16 and 58; S3 Table 2-7 and section 2.6; S5 in full, including the dryer factors. Library activity hard-coal (0.418 kg CO2e/kg) confirmed. Not seen: S4 (403), S6 (403) and S7 (403 challenge). S8 gave only its catalogue page, which confirms title and report number. S9 gave a 403 challenge. The Ullmann pointer carries no value."
+    },
+    "open": [
+      "S4 (NETL unit process) returned 403. The waste figures of 0.436, 0.364 and 0.0718 t per tonne, which set the coarse and fine refuse split in section 5, and 1.04 kWh per tonne were not seen.",
+      "S6 (NITI Aayog report) returned 403. The separation sharpness ranges, the three-product case, the 1.5 m3 per tonne guideline and the 3.0 to 4.0 kWh per tonne were not seen.",
+      "S7 (magnetite recovery paper) returned a challenge page. The 1.20 kg per tonne loss target and the gypsum scaling account were not seen.",
+      "S8 (extractive waste BREF) was reached only as a catalogue page. The 40 to 50 % solids figure and the self-heating and methane passages were not seen.",
+      "S9 (IPCC volume 2, chapter 4) returned a challenge page. The post-mining factor of 2.5 m3 per tonne, its range and the gas density were not seen.",
+      "Section 9 asks a person to accept the boundary, the grade and the stand-in coal.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1569, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Washability of a real coal, product sulfur, heating value and size, electricity from an equipment list, refuse moisture, tailings route and washery methane.",
+      "3 - Develop BFD. Show the coarse, small and fine coal circuits with the magnetite loop, water return and refuse streams, balanced by size class. First settle the coarse/small cut: section 3 puts it at 6 mm, the size classes of section 9 at 12 mm. Washability by size for one real coal is the missing input."
+    ]
+  }
+}

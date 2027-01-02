@@ -1,0 +1,63 @@
+{
+  "brief": {
+    "process": "benzonitrile-1",
+    "issue": 1591,
+    "author": "codex"
+  },
+  "sha256": "f8d690ad294c06c5229555a2578cc576a640a8d830c542cce6237553aeb412a1",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "Reference basis counts per kg of pure equivalent and declares capacity and annual hours open."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Reference basis takes liquid toluene, anhydrous liquid ammonia and ambient air."
+      },
+      "product_grade_state": {
+        "state": "absent",
+        "evidence": "Reference basis gives a distilled liquid, but assay, water, colour and toluene limits await a purchaser."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Decision selects vapour-phase toluene ammoxidation with air, provisionally in a fixed bed."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Proposed gate includes quench, distillation, ammonia loop, off-gas oxidation and cyanide-bearing water treatment."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Reference basis assumes dry air at 21 mol% oxygen. Proposed gate marks all treatment choices ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Decision compares the benzoic acid route on a common toluene basis. Example 7 supplies the yield benchmark."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Proposed gate asks for a BFD with gas and aqueous purges and the ammonia loop."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Productivity recomputes to 133 g/(L h) against the reported 132. The ideal feed ratios and the oxygen check also close."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "A supports the recommended ratio, Examples 1 and 6 and Example 7 (1:5:25, 480 \u00b0C, 100% conversion, 55.0 mol% yield, 132 g/(L h)). B Example 1, all four NIST molecular weights, ChEBI 27991, E and F support their statements. The Fisher Scientific page in D returned HTTP 403, so the PubChem identifier taken from it is unconfirmed. Ullmann is an unread pointer."
+    },
+    "open": [
+      "A person must set annual capacity and operating hours. The brief leaves them open and no supplier or consumer rate in the library gives a basis for an assumption.",
+      "Product grade missing. State assay, water and residual toluene limits.",
+      "Verify the identifier taken from the Fisher Scientific product page in D (HTTP 403).",
+      "Author kind unconfirmed. `codex` is inferred: the commit that added the brief has no Claude trailer. The `agent:` label of issue #1591, which decides brief.author, could not be read in this run. If it reads `agent:codex`, remove this entry. If it reads `agent:claude`, correct brief.author and hold for review by another agent kind."
+    ],
+    "deferred": [
+      "Defer bed geometry, side-product analysis, flammability envelope and materials.",
+      "3 - Develop BFD. Show the quench, ammonia return, light ends and both cyanide-bearing purges. Capacity and grade block it."
+    ]
+  }
+}

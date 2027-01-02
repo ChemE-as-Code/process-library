@@ -1,0 +1,65 @@
+{
+  "brief": {
+    "process": "potassium-hydroxide-1",
+    "issue": 1575,
+    "author": "claude"
+  },
+  "sha256": "a2f7f81f9ff08145fd50f5092b23cd8bf8bf6dc9a667def3dcb6fb4e8a5c13e8",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 50 kt/a KOH (as 100 %) over 8000 h/a, 6.25 t/h, ASSUMED as about twice the demand of the library's own consumers."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Sections 4 and D-004 feed solid potassium chloride from potassium-chloride-1 (99.07 wt% KCl, 0.83 wt% NaCl) or a purer grade, dissolved in return brine with water. Which of the two is left open."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-002 and section 4 select a 50 wt% KOH solution with limits of 50 mg/kg KCl, 1500 mg/kg Na, 2 mg/kg Fe and 0.3 mg/kg Ni. Chlorine leaves as dry gas at 400 kPa(a), hydrogen wet at 140 kPa(a)."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects membrane cells with brine recirculation and evaporation from 32 to 50 wt%. Mercury and diaphragm cells are kept for comparison only."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4 runs gate to gate from salt dissolving to product cooling and gas compression. Salt making, utilities, chlorine liquefaction, emergency absorption, effluent treatment and solid KOH are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Sections 4 and 6 label capacity, site, voltage, current efficiency, steam economy and brine limits for KCl as ASSUMED. Section 9 lists the missing data."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares the three cell types by electricity per tonne of chlorine, outlet strength and chloride in 50 wt% KOH. Section 6 compares KCl cells per tonne of KOH."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a BFD with a balanced component material balance adapted from chlor-alkali-1, tracking K, Na, Br and sulfate."
+      }
+    },
+    "consistency": {
+      "confirmed": false,
+      "evidence": "Capacity, product, route, boundary and hours agree between DESIGN.md, README.md and process.yaml. Recomputed without deviation: 1.3287 t KCl, 0.6319 t Cl2 and 477.7 kAh per t KOH, 1485 kWh DC, 1.125 t water evaporated, 3.1 MA and the consumer total of about 24.6 kt/a. Feed and product do not yet agree: with the named library salt the solution would hold about 2200 mg/kg Na against the limit of 1500 mg/kg. D-004 states this itself and leaves purge or purer salt undecided."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "S1 (cited PDF, cited sections checked) supports the values checked in 1.2-1.4.4, 2.5.3.4, 2.6.11.5, 2.9, Tables 2.4, 2.6, 3.9 and 3.11, 3.3.1, 3.3.4.3.6, 3.3.4.4, p. 136 and BAT 1. S11 supports 270 and 217 kt for 2015, S12 p. 158 the 2020 conversion, S13 all four limits (the sheet states expiry on 20 April 2024), S14 the three hazard cards. Library figures of chlor-alkali-1, potassium-chloride-1 and the consumers match. Not seen: S2 and S3 (legislation site down, 503) and patents S4-S10 (429). The BAT 1 content attributed to S2 is in S1. Ullmann's, Kirk-Othmer and two manuals are declared unread and carry no value."
+    },
+    "open": [
+      "Salt decision of D-004: a person must choose the library salt with a sodium purge or a purer salt, because the named feed misses the sodium limit of the product.",
+      "Patents S4-S10 could not be opened (429). They carry the brine strengths, the 90 \u00b0C and 32 wt% cell point, all KCl cell voltages and efficiencies of section 6 and the diaphragm data. Check them from the patents.",
+      "S2 and S3 could not be opened (503). S3 alone carries the mercury dates of 11 December 2017 and 1 January 2028.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1575, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Industrial KCl cell data, water transport, K/Na selectivity, KOH solution properties and the evaporator duty.",
+      "Allocation rule for KOH, chlorine and hydrogen, together with chlor-alkali-1 and the Tier-0 estimate. Bromine limit of the chlorine consumer.",
+      "3 - Develop BFD. It must show the brine loop with the sodium, bromide and sulfate outlets, the cells, evaporation and both gas trains. The salt decision blocks it. S1 3.4.3.3.2 notes that KCl plants generally avoid a brine purge because of the salt cost."
+    ]
+  }
+}

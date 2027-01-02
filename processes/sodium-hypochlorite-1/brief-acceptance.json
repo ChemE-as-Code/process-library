@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "sodium-hypochlorite-1",
+    "issue": 1568,
+    "author": "claude"
+  },
+  "sha256": "be08a2f1041ba1f540d7c02622ee271d7e5aed3af7f877cfa8c662ba34cc03e5",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 5000 t/a chlorine absorbed over 8000 h/a, 625 kg/h, giving 4.81 t/h or 38.5 kt/a of solution. ASSUMED as 5 % of chlor-alkali-1."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 feeds dry chlorine gas (99.19 wt% Cl2, 0.81 wt% O2, 400 kPa(a), 40 \u00b0C), 50 wt% caustic soda and demineralised water."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 specifies a solution of 13.0 wt% available chlorine (13.65 wt% NaOCl) with 0.5 wt% NaOH at 30 \u00b0C or below. The trace limits for drinking-water use are declared open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects absorption of chlorine in circulating, cooled dilute caustic. D-003 adds a tail absorber in series."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4 includes chlorine let-down, caustic dilution, both absorbers, fan, filter, storage and loading. Feed production, emergency absorption, packaging and transport are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 marks capacity, continuous operation, residual alkali, product temperature, site and the use of the BAT emission level for this unit as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares the selected route with electrochlorination and calcium hypochlorite, with feeds per kg of available chlorine for the first two. No balance was made for the third."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a BFD and a balanced PFD of route A with a stated chlorate make, both coolers, the tail absorber and the vent."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "DESIGN.md, README.md and process.yaml agree on feeds, strength, alkali and route. Recomputed without deviation: 2.02708 kg in and out per kg NaOCl, the 1000 g solution balance, 17.4 wt% absorption caustic, 1458 kg/h caustic, 2724 kg/h water, 100.1 kJ/mol and 245 kW for absorption, about 102 kW for dilution and the chlorate allowance. Stream S42 and the 14 104 kg/h NaOH match chlor-alkali-1."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "S1 was read in another public copy of the same 2014 document, as its cited PDF link returned an outage page. It supports 2.6.12, the two-column layout, the 55 \u00b0C and 22 wt% salt limits, chlorine dioxide treatment, bleach destruction and the 0.2-1.0 mg/m\u00b3 of BAT 8. S4 supports the Glendale facts, alarm levels, 8 % and 21 % caustic and 1920 lb. S5 supports date, acid mixing and over 140 people. S7 supports 0.8 %, 4.11 lb salt and 3.5 kWh per lb. S10 was checked on the scanned pages, S11 supports density and hazards. Not seen: S2 (403) and patents S3, S6, S8, S9 (429). Ullmann's is a declared pointer without a value."
+    },
+    "open": [
+      "S2, the EU risk assessment report, could not be opened (403). It carries the 12-14 wt% strength, residual alkali, chlorate and salt ranges, catalysts, the 35 \u00b0C and storage statements, the activation energy and the 288 kt/a of 1995.",
+      "Patents S3, S6, S8 and S9 could not be opened (429). S3 carries the 20-30 \u00b0C operation and the column limits, S6 the pH range, S8 and S9 the calcium hypochlorite column.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1568, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Trace composition of both feeds, product standard, design chlorate make, storage time and loss.",
+      "Column sizing, loop temperature against chilled water, vent air flow, electricity, materials and the hazard study of over-chlorination and acid contact.",
+      "3 - Develop BFD. It must show caustic dilution and cooling, the main loop, the tail absorber on fresh caustic, the vent and the off-specification route. The brief gives enough for R1. The chlorate make must be stated as an assumption."
+    ]
+  }
+}

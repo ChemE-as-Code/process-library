@@ -1,0 +1,68 @@
+{
+  "brief": {
+    "process": "azelaic-acid-1",
+    "issue": 1571,
+    "author": "claude"
+  },
+  "sha256": "0b2c643557f2f45edfc98a1e71d795d7d3ec42211527fb9571d0e8c0ccf79666",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 5 kt/a azelaic acid flakes over 8000 h/a, 0.625 t/h, ASSUMED and named a normalisation basis. process.yaml agrees."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 gives liquid commercial oleic acid at iodine value about 90 and titre 5.5 \u00b0C, and dry oxygen of at least 99 % (99.5 % recommended). The oleic acid content is listed as unknown (O-02)."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 specifies flakes with at least 90 wt% C9 diacid, and distilled pelargonic acid as co-product. Colour, water and ash limits are open (O-04)."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects ozonolysis with oxygen cleavage; D-004 selects water extraction followed by two-column finishing with anhydride splitting."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Section 4 draws a gate-to-gate boundary from the oleic acid day tank to bagging, with ozone generation and the oxygen loop inside (D-002) and oleic acid, oxygen and power generation outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "ASSUMED marks capacity, site, design yield, the finishing feed (D-004), the transfer of vendor ozone energy (section 6) and the liquid heat capacity (section 8)."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares six routes with the stoichiometric oxidant demand per tonne of azelaic acid as common basis; section 8 derives the figures."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 11 names a BFD with a component material balance of route A on the S1 example, without energy figures."
+      }
+    },
+    "consistency": {
+      "confirmed": false,
+      "evidence": "Rates, hours, oxygen share, yields, oxidant ratios and ozone energy of section 8 reproduce, and the linked library rates agree. The basis does not close over the selected finishing: the demand of 9.6 kt/a oleic acid (sections 1, 6, 8) divides the product by the 520 lb of water-extracted acid of S1, while D-004 assumes that this acid is only about 80 wt% azelaic acid and concentrates it further. Section 8 then attaches the 79.0 % recovery of the run without anhydride splitting to the run with it."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1571 (agent:claude), DESIGN.md added in 130d603af. Read as machine text and confirmed: S1 (1000 lb example, oxygen loop, conditions, both stills, extraction), S2 (grade, monoacid limit, purification sequence), S3 (feed composition, pressures, temperatures, 85.0 and 94.4 % overhead), S4 (temperature ceiling, 17 wt% uptake, two to ten reactors, fine bubbles), S6 (both heats, 10 to 50 \u00b0C, explosion warning), S7 (about 2 % ozone, hot spots), S8 (route and products), S9 (conditions and yields), S15 (16.5 and below 8.0 Wh/g, 0.7 L/g). Not supported as written: three statements on S3 and one on S5, see open. S10 to S14 could not be read: publisher refusals, and for S14 only a redirect page."
+    },
+    "open": [
+      "Sections 8 and 10 report 79.0 % azelaic acid recovery for the improved S3 test. The 40.7 kg/h at 91.88 wt% belong to comparison Example 1, without anhydride splitting. The improved Example 2 draws 51.0 kg/h at 91.20 wt% from 60.0 kg/h at 78.90 wt%, about 98 %, which is also the yield S3 states.",
+      "D-004 says the crystallisation mother liquor held about 40 wt% of the azelaic acid. In S3 azelaic acid makes up about 40 wt% of the non-volatile part of that liquor (39.0 wt% in Table 6), at a loss of 9.0 % of the feed mass and a 93 % azelaic acid yield. The stated reason for rejecting crystallisation needs rewording.",
+      "D-004 feeds S1's water-extracted acid to S3's columns and keeps the octane extraction optional. S3 keeps the hydrocarbon extraction of the monoacids upstream and defines its 79.0 wt% feed as the acid after it. Either include that step or state the assumption that it can be left out.",
+      "Oleic acid, ozone, oxygen and co-product rates per tonne of product leave out the finishing step. If the 520 lb of S1 are about 79 wt% azelaic acid as D-004 assumes, the 51.0/60.0 mass yield of S3 raises oleic acid from 9.6 to about 11.3 kt/a. Fix the purity of the S1 product and restate the basis.",
+      "Sections 2 and 5 cite S5 for carbonyl compounds stopping polyester chains. S5 states discoloration and interference with later reactions only; chain stopping is what S2 says of monobasic acids.",
+      "S10 (doi:10.3390/catal8100464), S11 (doi:10.3390/polym13234091), S12 (doi:10.3390/molecules25081882) and S13 (doi:10.1021/acssuschemeng.9b04723) refused access and S14 (doi:10.1016/j.chemphyslip.2013.08.002) returned a redirect page. Unconfirmed: industrial operators and the peroxide plant, yields of routes B, D, E and F, the 2017 market value, and the ozonide decomposition at 150-155 \u00b0C with 243 kJ/mol.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1571, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "S2 Example I gives a typical commercial oleic acid (73.5 % oleic, about 10 % saturated, 9 % polyunsaturated) that can serve O-02 and O-03.",
+      "Ozone energy at 1.5 to 2 wt% from oxygen, calorimetry of the oleic acid ozonide, ignition assessment of the oxygen loop, prices for the allocation and the heat source of the finishing columns.",
+      "3 - Develop BFD. Show the oxygen loop with its bleed, the pelargonic acid recycle, both stills, extraction and finishing with every cut. Blocked by the purity of the S1 product, the finishing recovery and the octane extraction decision."
+    ]
+  }
+}

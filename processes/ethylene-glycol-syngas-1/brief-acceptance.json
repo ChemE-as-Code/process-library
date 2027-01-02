@@ -1,0 +1,66 @@
+{
+  "brief": {
+    "process": "ethylene-glycol-syngas-1",
+    "issue": 1564,
+    "author": "claude"
+  },
+  "sha256": "4c49270c2669bb1a0f4599bc9619b5816fe7f9e778aaefbd79ece3a7fe877f58",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "Basis gives 1 t of contained glycol, but annual capacity and operating hours are both declared open. 220 kt/a and 37.5 t/h are named only as sizes of other authors' simulations."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Basis specifies gaseous carbon monoxide of at least 99 mol%, 99.9 mol% hydrogen, gaseous oxygen of at least 99.5 mol% and Grade AA methanol make-up. Delivery state of CO, poison limits and nitrogen make-up form stay open."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Basis specifies liquid ethylene glycol of at least 99.9 wt% against the polyester-grade sheet [G]. A 1,2-butanediol limit is open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Decision for review, item 1, selects methyl nitrite coupling to dimethyl oxalate and gas-phase hydrogenation over chromium-free copper."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Boundary includes coupling through purification, methanol recovery and NOx abatement. Gasification, shift, acid-gas removal and CO/H2 separation are excluded."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Basis marks the functional unit, product target and feed grades as ASSUMED. The nitrogen-driven purge estimate is also marked."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Boundary names ethylene-glycol-1 on a cradle-to-gate basis with the same functional unit. Simulated consumptions compares stoichiometry with [E] and [F] per t of glycol."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Next bounded deliverable names a BFD with a hand balance per t of glycol for the coupling and regeneration loop."
+      }
+    },
+    "consistency": {
+      "confirmed": false,
+      "evidence": "No contradiction found, but throughput cannot be compared while capacity and hours are open. Recomputed: the stoichiometric table closes at 1.290 t/t, and the CO and MN conversions per pass follow from the gas flows and contents printed in the brief. process.yaml states the same open capacity and per-tonne basis, and its feeds, product and route agree with DESIGN.md."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1564, DESIGN.md added in 981f4f995. [E] supports 1.010, 0.139 and 0.296 t/t for CO, hydrogen and oxygen, the gross methanol and NO feeds, NRTL-RK and about 29 t/t low-pressure steam. [G] supports every limit quoted. The [K] abstract supports deactivation at 0.002 % ammonia. [L] supports the methyl nitrite hazards. Library folders support the hydrogen, oxygen, methanol, glycol and synthesis-gas figures. [A] to [D], [H] to [J] and [M] could not be opened (patent host, HTTP 429), nor [F] (HTTP 403). [A] and [B] carry the loop and hydrogenation evidence. The two Ullmann pointers carry no value."
+    },
+    "open": [
+      "Capacity basis is absent. A person must choose an annual capacity and operating hours. The brief also leaves geography and the CO source to that decision.",
+      "[A] to [C] (US 4 467 109, US 4 614 728, US 5 649 322) could not be opened. Confirm the coupling example, loop limits, hydrogenation examples and nitric acid loss.",
+      "[D], [H] to [J] and [M] (patents, HTTP 429) could not be opened. Confirm the industrial-route statement, variants, hydrogen limit in CO and purge recovery.",
+      "[F] (HTTP 403) could not be opened. Confirm the plant count, CO composition used for the feed basis, consumptions and nitric acid by-product.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1564, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Choose the nitrogen make-up form and the fate of dimethyl carbonate.",
+      "Settle methyl nitrite safety limits, catalyst life, poison limits and the 1,2-butanediol limit in later design.",
+      "3 - Develop BFD. Show coupling, nitrite regeneration, CO recycle, purge and make-ups with C, H, O and N closed per t of glycol, using [A] Example 1 as the check case. The open capacity, hours and CO source, and the unconfirmed [A], block it."
+    ]
+  }
+}

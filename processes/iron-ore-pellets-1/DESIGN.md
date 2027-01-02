@@ -1,7 +1,10 @@
 # Iron-ore pellets · design decisions for #1614
 
 Unreviewed concept, per tonne of dry screened product at a generic EU plant.
-Annual capacity, availability and site are open. No plant or inventory is defined.
+ASSUMED screening rate 146.5 t/h over 8,000 h/y (1.17 Mt/y), the pellet demand in the
+[iron-steel-1 inventory](../iron-steel-1/lca/inventory.csv) (`feed:PEL`) on that plant's
+calendar. It sizes one supply link and implies no commercial plant size. Commercial
+capacity, availability and site are open. No plant or inventory is defined.
 
 ## D-001 · Product and battery limits
 

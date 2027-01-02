@@ -1,0 +1,66 @@
+{
+  "brief": {
+    "process": "formamide-1",
+    "issue": 1593,
+    "author": "claude"
+  },
+  "sha256": "0799b40cc7693fb6d089774b299ad81cc89986901bc923424bae876a0d981154",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "Section 4 sets 4500 kg/h over 8000 h/a, 36 kt/a, ASSUMED from the scale of S1's example."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 4 specifies dry 99 mol% carbon monoxide at 303 K and 200 kPa(a), refrigerated liquid ammonia of at least 99.5 wt% and Grade AA methanol make-up. The make-up amount is open."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 4 specifies liquid of at least 99.5 wt% at about 40 \u00b0C with supplier-based impurity limits."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects methyl formate aminolysis without catalyst. Section 3, column A, selects the loop reactor."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-002 includes the methyl formate section. Section 4, Proposed boundary, lists units inside and outside. Section 9 puts the choice to the reviewer."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "Section 4 marks scale, hours, carbon monoxide state, product state and conversion at 55 \u00b0C as ASSUMED. Section 2 does so for the corrected S1 heat load."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares the loop reactor, reaction column and direct synthesis on conditions, yield and the same net molar consumption of carbon monoxide and ammonia."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 9 names a BFD and balanced PFD of route A at the section 4 basis."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Recomputed: 4.5 t/h for 8000 h gives 36 kt/a. The 99 % and 92 % yields give 6.06 t/h ester, 1.72 t/h ammonia and 3.07 t/h carbon monoxide. Both stoichiometric tables close, and 61.2 kJ/mol gives about 1.7 MW. README agrees on capacity, product and boundary. process.yaml agrees on feeds, product and boundary and states no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1593, DESIGN.md added in f0d004d86. S8 supports the Antoine coefficients behind the pressure table, 64.0 kJ/mol, 107.6 J/(mol K) and -251 kJ/mol. S9 was queried again and returns the five formation enthalpies. S10 supports decomposition, corrosion, health and fire data. S11 supports 75-99.5 % grades, the 1977 volume, 29.7 mmHg at 129.4 \u00b0C and the sludge tests. S12 supports all impurity limits and S13 the 99.5 % assay. S15 supports the feed state, 30 % conversion, 92 % CO yield, 96 wt% ester and the 100 ppm water limit. S1 to S7 could not be opened (patent host, HTTP 429), nor S14 (HTTP 403). S1 is the basis of the reactor and scale. The Ullmann pointer carries no value."
+    },
+    "open": [
+      "S1 (US 4 134 915) could not be opened. Confirm the 4.5 t/h example, reactor size, conditions, 99 % yield and the printed heat load that the brief corrects by assumption.",
+      "S2 to S7 (patents, HTTP 429) could not be opened. Confirm the ammonia ratio, conversion, work-up conditions, temperature limits and variant data. The author read S3 and S4 in machine translation only.",
+      "S14 (HTTP 403) could not be opened. Confirm the hydrolysis rate constant at 120 \u00b0C.",
+      "Section 9 asks the reviewer to decide boundary D-002: methyl formate section inside, or merchant methyl formate with a methanol credit.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1593, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Find vapour-liquid equilibrium, rate data, purge rates and methanol make-up.",
+      "Decide the product column and the 99.5 or 99.7 wt% grade, and find a carbon monoxide supplier.",
+      "3 - Develop BFD. Show the carbonylation section taken from formic-acid-1, the aminolysis loop, both methanol loops, ammonia and ester recycle, purges and vents. Confirmation of S1 and of the boundary blocks it, and purge splits remain open."
+    ]
+  }
+}

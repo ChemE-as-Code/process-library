@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "2-ethylhexanoic-acid-1",
+    "issue": 1580,
+    "author": "claude"
+  },
+  "sha256": "a9ef5667b8bc98703edb2c3d26715ba4d21b6da9bec55ff092b4fc64caa23688",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-004 sets 30 kt/a, 3.75 t/h, over 8000 h/a. The rate is that of the plant in S3, Example 1, ASSUMED as design capacity."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-004 gives liquid n-butanal at 98.7 wt% with impurities, 99.9 mol% hydrogen, oxygen gas at 99.5 mol% or better and aqueous potassium hydroxide of open strength."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-004 specifies liquid acid at ambient temperature, at least 99.5 wt% and at most 10 APHA, ASSUMED as a sales specification."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 selects aldol condensation, selective palladium hydrogenation and oxidation with oxygen beside a potassium salt."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-003 starts at purchased n-butanal and ends at rectified acid in the day tank, with a table of inputs, outputs and excluded units."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-004 and D-006 mark capacity, hours, site, feed state, oxygen choice and product specification as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-002 compares the selected route with alkali fusion of 2-ethylhexanol in feeds and by-products per kg of acid."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "D-010 recommends a BFD with an inventory-grade mass balance on route (a), then a balanced PFD."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Capacity, hours, feeds, route, boundary and product agree across DESIGN.md, README and process.yaml. The check script reproduces the stoichiometry, 1.1249 kg/kg in and out, the 93.3 % illustrative yield and the reaction heats. D-001 says coverage.yaml has no entry; one now exists without a tier, so that sentence describes the state before this folder was added."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: S1 (feed ratio, 40 \u00b0C, 3 bar, 96 % and 86 %); S2 Example 1 and general ranges; S3 (3.75 t/h, three reactors, 92.4 wt%, 281 ppm, stripping, column conditions, 99.99 wt%); S4 Comparative Example 1 and S6 Example 1, both read partly through machine translation; S5 Table 2 entry 19; S7 Examples 2 and 3; S8 Example 4; S9 delegated regulation (Repr. 1B, H360D, application from 23 November 2023); S11 library values; S12 enthalpies and vapour pressures, recomputed with the stated package versions. Not confirmed: S10, because PubChem returned a browser check, and the notes A, X and 12 in S9, because the consolidated CLP address returned only a landing page. Ullmann is a declared unread pointer."
+    },
+    "open": [
+      "Confirm the 2-ethylhexanal flash point, autoignition temperature and flammable limits (S10). The D-008 conclusion that the temperature window reaches the lower limit uses them.",
+      "Confirm notes A, X and 12 for entry 607-230-00-6 in the consolidated CLP Regulation (S9). The amending act confirms the classification but shows no notes for this entry.",
+      "Author kind unconfirmed. `claude` is inferred from the Claude trailer of the commit that added the brief. The `agent:` label of issue #1580, which decides brief.author, could not be read in this run. If it reads `agent:claude`, remove this entry and keep the next one. If it reads `agent:codex`, correct brief.author and remove both.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Oxidation by-product split, heavy purge and potassium balance, hydrogen excess and vent route.",
+      "Flammable limits in oxygen, calorimetry, vapour-liquid data and a producer's product specification.",
+      "3 - Develop BFD. Show aldol, two hydrogenation loops, three-stage oxidation, oxygen stripping, two vacuum columns and the potassium-salt recycle with its purge. A by-product split, sourced or a stated ASSUMED range, is needed for the balance."
+    ]
+  }
+}
