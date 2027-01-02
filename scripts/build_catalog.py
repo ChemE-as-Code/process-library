@@ -114,6 +114,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 import benchmarks as bm
+import brief
 import deployments as dp
 import reactions as rx
 import registry as reg
@@ -937,6 +938,7 @@ def build(
         if viewer:
             viewer["stale"] = _behind(library, viewer["commit"], source_commit)
 
+        planning = brief.label(folder, manifest)
         detail = {
             "id": pid,
             "title": manifest["title"],
@@ -947,6 +949,7 @@ def build(
             "facets": facets,
             "maturity": manifest["maturity"],
             "validation": manifest["validation"],
+            **({"brief": planning} if planning else {}),
             "chemistry": flows,
             "basis": manifest.get("basis"),
             "authors": manifest.get("authors", []),
@@ -1023,6 +1026,7 @@ def build(
                 "facets": facets,
                 "maturity": manifest["maturity"],
                 "validation": manifest["validation"]["status"],
+                **({"brief": planning} if planning else {}),
                 "inputs": sorted({f["chemical"] for f in flows["inputs"]}),
                 "outputs": sorted({f["chemical"] for f in flows["outputs"] if f["role"] not in ("emission", "waste")}),
                 "utilities": sorted({f["chemical"] for f in flows["utilities"]}),

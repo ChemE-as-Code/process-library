@@ -305,6 +305,36 @@ kpis:
 # since the dataset carries neither. The loop pressure, conversion and NOx have no exchange: their
 # blind values and the comparison with these ranges are in processes/ammonia-1/runs/benchmark-kpis.md
 # and process-library#304.
+  coal-direct-co2:
+    title: Direct fossil CO2 per tonne ammonia
+    unit: t/t
+    references:
+      - id: iea-coal-direct-co2
+        range: [3.2, 3.2]
+        basis: unallocated
+        conditions: {technology: Coal gasification BAT, product: ammonia, year: 2021}
+        source:
+          citation: IEA (2021) Ammonia Technology Roadmap
+          url: https://www.fertilizer.org/wp-content/uploads/2023/03/2021_IEA_Ammonia-Technology-Roadmap.pdf
+          locator: Chapter 1, PDF p. 35, BAT energy comparison, coal gasification row
+          kind: iea
+          accessed: "2027-01-01"
+
+  coal-power:
+    title: Electricity per tonne ammonia
+    unit: GJ/t
+    references:
+      - id: iea-coal-power
+        range: [3.7, 3.7]
+        basis: unallocated
+        conditions: {technology: Coal gasification BAT, product: ammonia, year: 2021}
+        source:
+          citation: IEA (2021) Ammonia Technology Roadmap
+          url: https://www.fertilizer.org/wp-content/uploads/2023/03/2021_IEA_Ammonia-Technology-Roadmap.pdf
+          locator: Chapter 1, PDF p. 35, BAT energy comparison, coal gasification row
+          kind: iea
+          accessed: "2027-01-01"
+
 datasets:
   - process: ammonia-1
     dataset: ammonia-from-natural-gas-1500-t-d-steam-reforming-air-fed-secondary-reformer-haber-bosch-loop
@@ -415,3 +445,18 @@ datasets:
         out_of_range_reason: "0.250 kg/kg: the plant makes the 25 wt% technical grade, which boils at 37 degC at atmospheric pressure and can be kept in a low-pressure tank, while ATSDR's 28 to 30 wt% is the most common commercial (nearly saturated) formulation, which boils near 28 to 31 degC (DESIGN.md D-002, D-005). A different grade, not a modelling error; the patent range stays listed as a reference but is not bound, because the design takes its grade from it."
       aqua-ammonia-cooling-duty: {expression: product:CW / product:AQ, per: product:AQ}
       aqua-ammonia-specific-electricity: {expression: feed:POWER / product:AQ, per: product:AQ}
+
+  - process: ammonia-coal-1
+    dataset: liquid-ammonia-from-coal-gasification
+    conditions: {technology: Slurry gasification with external ASU, product: liquid ammonia, capacity: 1000 t/d}
+    kpis:
+      coal-direct-co2:
+        expression: product:VENT / product:NH3
+        per: product:NH3
+        reference: iea-coal-direct-co2
+        out_of_range_reason: Below BAT at 2.59 because ideal hydrogen recovery minimises feed and no additional coal is fired for utilities.
+      coal-power:
+        expression: feed:POWER / product:NH3
+        per: product:NH3
+        reference: iea-coal-power
+        out_of_range_reason: Below BAT at 2.16 because the site buys both ASU gases and uses an assumed aggregate drive load.
