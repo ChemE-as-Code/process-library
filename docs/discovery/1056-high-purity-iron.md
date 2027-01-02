@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1056
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,65 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1056-high-purity-iron.md
+    issue: 1056
+    author: codex
+  sha256: 509dc21afb7490e23e7fc60d116ef777dfb2403c5691807accd1772640c7a165
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets one dry tonne of electrolytic iron flake at the plant gate. Site capacity
+          is OPEN.
+      feeds:
+        state: present
+        evidence: Plant boundary names raw metallic iron as soluble anodes, with iron-ammonium sulfate
+          makeup and pH reagents. 1,019.9 kg fresh Fe is needed. Anode grade and bath composition are
+          OPEN.
+      product_grade_state:
+        state: present
+        evidence: Product is MAIRON SHG-1 dry flake, at least 99.95% pure, with oxygen at most 150 ppm
+          and carbon at most 30 ppm.
+      route:
+        state: present
+        evidence: Route evidence selects electrorefining of raw iron over carbonyl decomposition and arc
+          reduction.
+      boundary:
+        state: present
+        evidence: Plant boundary runs from anode preparation to packed flake. Ironmaking, powder milling,
+          external waste treatment and alloy melting are outside.
+      assumptions:
+        state: present
+        evidence: Screening assumes 98% iron recovery, 1.2 V cell voltage, 90% current efficiency and
+          ferrous chemistry.
+      comparison:
+        state: present
+        evidence: Calculated DC electricity of 1,279 kWh/t is set against 1,000 to 1,600 kWh/t in [F],
+          with a warning that this does not validate the inputs.
+      target:
+        state: absent
+        evidence: No next work output is named. Recommendation only lists data to obtain before the priority
+          is raised.
+    consistency:
+      confirmed: true
+      evidence: Recomputed fresh iron (1,019.898 kg), iron loss (20.398 kg), 17,897.75 mol and 1,279 kWh/t.
+        All agree. The magnet brief confirms electrolytic iron as a feed and excludes crude steel. Product,
+        route and boundary describe the same flake plant.
+    sources:
+      confirmed: false
+      evidence: The external sources were not followed in this run. Start with [A] for the grade and impurity
+        limits, [B] for the Fujioka route, and [F], a teaching page, for the electrolyte and energy range.
+        The brief declares no source unread.
+    open:
+    - Set an anode iron grade with its impurities, measured or ASSUMED. The purification duty and the
+      bleed cannot be defined without it.
+    deferred:
+    - Cell design, bath composition, current density and measured recovery.
+    - Need for a hydrogen anneal after drying.
+    - Rectifier, heating and finishing energy, and bleed treatment.
 ---
 # High-purity iron
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1058
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1058-ketones.md
+    issue: 1058
+    author: codex
+  sha256: 387f06e58f05e4f0253f3c02ceb5fab5a0c1a1719212265c63c988686b2454bb
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: '''Mass balance per 1,000 kg of product'' states the rate basis and the balance is carried
+          per tonne of distilled 3-pentanone. No capacity, no operating hours and no named installation:
+          commercial scale is OPEN in the route table.'
+      feeds:
+        state: present
+        evidence: 'Process and boundary starts at purchased propionic acid, water and nitrogen with the
+          tested rates: 44 g/h acid, 6 g/h water, 3 L/h nitrogen over 100 mL of catalyst; the balance
+          scales them to 1,737.46 kg acid and 236.93 kg water per tonne.'
+      product_grade_state:
+        state: present
+        evidence: Product selects 3-pentanone, CAS 96-22-0, as a distilled liquid above 98.0% by gas chromatography,
+          with buyer acceptance and water limits OPEN and the brief noting the assay is not a mass fraction.
+      route:
+        state: present
+        evidence: Routes and demonstrated scale chooses propionic acid ketonisation over anatase with
+          2 wt% potassium oxide at 360 C, rejecting the pentene/acetate/dehydrogenation sequence because
+          it needs pentanol isomer separation.
+      boundary:
+        state: present
+        evidence: Process and boundary runs from purchased acid to the tested liquid product tank, the
+          vent treatment inlet, aqueous effluent and still residues; upstream acid manufacture, packaging
+          and customer solvent reuse are excluded.
+      assumptions:
+        state: present
+        evidence: 'Marked: the finishing steps themselves, selectivity counted on acid equivalents, pure
+          feeds and product, complete ketone recovery, nitrogen passing through unchanged, and the rounded
+          atomic masses as a calculation convention.'
+      comparison:
+        state: absent
+        evidence: Checked the whole file. The route table sets two feeds side by side but the second has
+          OPEN throughput and no comparable quantity, and no calculated value is put against a named reference
+          process, plant or dataset.
+      target:
+        state: absent
+        evidence: Read the whole file. Open points asks for a named installation, layer and vent analyses
+          and a measured isolated recovery; no next output such as a BFD, stream table or run record is
+          named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 2 C3H6O2 -> C5H10O + CO2 + H2O balances C, H and O; the acid requirement
+        1,000 x 2 x 74.079 / (86.134 x 0.99) = 1,737.46 kg; the water feed 6/44 x 1,737.46 = 236.93; 1,000/86.134
+        = 11.610 kmol of product giving 510.94 kg CO2 and 209.15 kg of reaction water, so 446.08 kg of
+        water out; the 17.37 kg side-product lump as 1% of the acid; and both totals at 1,974.39 kg with
+        a zero residual. The acid actually reacted, 1,720.09 kg, matches the product, CO2 and water to
+        within rounding, so the 1% lump is consistent with the stated conversion and selectivity. The
+        eight items agree: the feed rates, the reaction and the product grade all come from the same bench
+        test, and the brief says plainly that the limiting case assumes complete recovery while isolated
+        yield is OPEN.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. The scope-defining numbers are all from
+        source 2, patent example 2 (44 g/h acid with 6 g/h water and 3 L/h nitrogen, anatase with 2 wt%
+        K2O at 360 C, 100% conversion and 99% selectivity); source 1 supplies the product assay and flammability
+        and source 3 only the rejected route's apparatus. The brief claims no unread source of its own,
+        but notes that the coverage index and issue cross-references it searched for overlap are incomplete.
+    open: []
+    deferred:
+    - A named installation with sustained throughput and catalyst life is still missing; the case rests
+      on one bench test.
+    - Analyses of both liquid layers and the vent, and a measured isolated recovery at the buyer's water
+      limit, decide whether aqueous recovery is worthwhile.
+    - Reactor, reboiler and condenser duties and the catalyst replacement rate belong to later sizing
+      work.
 ---
 # Ketones: 3-pentanone from propionic acid
 

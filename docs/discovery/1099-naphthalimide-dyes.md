@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1099
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,100 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1099-naphthalimide-dyes.md
+    issue: 1099
+    author: claude
+  sha256: 2a216ac17bc4a5a78329c958a01ec6d5e7dacf616bc31a320b6cd2dfd5d8626c
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1 kg of active PV29 (100 % basis) contained in washed and dried crude
+          powder at the factory gate, with a reference flow of 1.082 kg of 92.4 % powder; site volumes
+          are given as 603,420 lb (273.7 t) for 2015.
+      feeds:
+        state: present
+        evidence: 'Per kg of active PV29: 5.664 kg of 85 % KOH flake, 0.542 kg sodium acetate, 1.205 kg
+          of 98.1 % naphthalimide, 43.387 kg dilution water and 0.041 kg oxygen, plus 1.204 kg naphthalic
+          anhydride and 0.206 kg ammonia in the precursor step and 12.0-14.4 kg of wash water.'
+      product_grade_state:
+        state: present
+        evidence: Washed and dried crude at 91.0-95.0 % PV29 (92.4 % in the reference example), set against
+          the 98 % and 99.6 % US material with its itemised impurities and the 80-90 % commercial powders
+          whose remainder is OPEN; the crude is explicitly not a finished pigment.
+      route:
+        state: present
+        evidence: 'PV29 is chosen over three other naphthalimide colorants with reasons, and the route
+          is given as four steps with conditions: acenaphthene oxidation, aqueous ammonia imidation, KOH/sodium
+          acetate fusion at 300 C for 6 h, then dilution, air oxidation, acid wash and drying; the continuous
+          screw-reactor variant is named.'
+      boundary:
+        state: present
+        evidence: 'Boundary table with in/out per step: anhydride-to-imide, fusion, oxidation, filtration
+          and washing inside and the alkaline liquor to the treatment inlet inside; coal-tar distillation,
+          acenaphthene oxidation, alkali recovery, sulfuric-acid purification, finishing and compounding
+          outside, each with a reason.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: the leuco dianion as its dipotassium salt, 1 g/mL for the dilution and wash
+          water, the first acid charge in the purification assay as 100 %, and the flake strength of the
+          continuous examples; the hydrogen written in step 3 is flagged as unverified and material to
+          the vent design.'
+      comparison:
+        state: present
+        evidence: Recalculated yields on contained imide are tabulated against the patents' stated yields
+          (85.5 against 85.5 %, 92.1 against 94.1 %, 99.1 against 90 %, and 4-8 points high across examples
+          2-11 of [5]), and the KOH ranges of the two patent families are compared at 3.4-4.8 against
+          about 2.3-4.8 kg per kg active.
+      target:
+        state: present
+        evidence: 'Recommended next step names the output: source the alkaline liquor first and, failing
+          that, present the inventory with and without alkali recovery instead of one central value -
+          but it opens with a reviewer confirming the product, the functional unit and the boundary.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: theoretical 2x197.193/390.354 = 1.0103 kg imide and 0.0410 kg oxygen in against
+        1.0000 PV29, 0.0462 water and 0.0052 hydrogen out, closing at 1.0513 kg. The patent batch divides
+        by 44.90x0.924 = 41.488 g active and reproduces every column (5.664, 0.542, 1.205, 43.387 kg in,
+        50.839 total; 1.082, 0.603, 0.005, 1.690 out; residual 49.149), as do the 14.5 % unaccounted imide,
+        the 4.815 kg of 100 % KOH (14.3 mol/mol imide) and the 3.13 kg HCl / 6.40 kg KCl upper bound.
+        The precursor step reproduces at 1.204 kg anhydride, 0.206 kg ammonia charged against 0.102 consumed,
+        and the 84.3 % chain yield from anhydride, with the 0.937 kg acenaphthene floor. Yield recalculations
+        check against the 0.98978 g/g theoretical factor (example 1: 41.488/48.55 = 85.5 %), the purification
+        ratio is 475/18.48 = 25.7 kg acid per kg, and 0.8 lb/day against 1,653 lb/day of production is
+        indeed below 0.1 %. The eight items agree, and the brief is explicit that its largest line, the
+        49 kg residual, is not a measured stream.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
+        The scope-defining numbers are in [1] (the EPA risk evaluation: the producer and site, the 2012-2015
+        volumes, the reaction and the assay and impurity figures) and [2] (US4588814A Example 1, which
+        carries the entire fusion balance and the 92.4 % crude), with [3] supplying the precursor batch,
+        [5] the continuous alkali ratios and [6] the 2020 volume band and the shift, site-use and proposed-rule
+        figures. The brief records that the Ullmann chapters named in the issue were not opened, that
+        the third-party reaction figure inside [1] is not covered by its public-domain status and is not
+        used, that the machine-read dashes in [4] are its own reading, and that EPA does not know the
+        plant''s unit operations.'
+    open:
+    - The recommended next step begins with a reviewer confirming PV29, the active-content functional
+      unit and the imide-to-dry-crude boundary, so the product, basis and boundary are explicitly held
+      for a person's agreement.
+    - The two EPA sources disagree on how much of the output is a site-limited intermediate (about 90
+      % against about 80 %) and the brief leaves them unreconciled; since the functional unit is the merchant
+      crude, that share has to be settled before the entry's scope is fixed.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - The alkaline filtrate composition, any KOH recovery and the neutralisation acid are the largest
+      quantified gap and belong to a later inventory, which the brief proposes to present as a with/without
+      pair.
+    - Melt drying, heating to 300 C, reaction heats, air blowing and cake drying have no sourced duty
+      and are later energy work.
+    - Batch or continuous operation, batch size and cycle at the named site, and the finishing step that
+      reaches commercial strength, are deferred.
 ---
 # Naphthalimide dyes and pigments — C.I. Pigment Violet 29
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1055
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,68 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1055-smelting-reduction-iron.md
+    issue: 1055
+    author: claude
+  sha256: 5480d60e2c15eebb6bb484631d3df658c80d0ce2bbb55fed084d2b6af7d13414
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1 t of liquid hot metal at the plant gate. No plant rate is chosen for
+          the case.
+      feeds:
+        state: present
+        evidence: 'Flows per tonne gives three sets: 1,464 kg lump ore and 890 kg coal (C-3000 model),
+          1,000 kg coal (Pretoria) and 1,481 kg burden with 250 kg coke (Toranagallu).'
+      product_grade_state:
+        state: present
+        evidence: Product is liquid hot metal with 4.5% C, 0.3% Si, 0.05% S and 0.15% P. Tapping temperature
+          is OPEN.
+      route:
+        state: present
+        evidence: Routes selects COREX over FINEX, HIsmelt, HIsarna and Hy4Smelt.
+      boundary:
+        state: present
+        evidence: Process and boundary includes shaft, gasifier, tapping, scrubbing and dust return. Pelletising,
+          coke making, air separation and gas use are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include no methane in the Pretoria gas, 0.2% iron loss to slag, 66% Fe
+          pellets and 95% Fe metal at Toranagallu.
+      comparison:
+        state: present
+        evidence: Flows per tonne sets plants side by side, such as 500, 566 and 489 Nm³ oxygen. Fit with
+          the library compares metal demand with iron-steel-1.
+      target:
+        state: absent
+        evidence: No next work output is named. The text describes where a later entry should end and
+          lists missing plant data.
+    consistency:
+      confirmed: false
+      evidence: The selected flows do not agree with each other. The model's 1,464 kg ore misses its own
+        iron by 17.6 kg, slag comes out at 365 or 453 kg, and flux is lime or limestone. Recomputed iron,
+        carbon (+30.8 or -5.2 kg), CO2 (2,585 and 2,178 kg), 1,442 kg pellets and heating values match
+        the text. The iron-steel-1 and asu-1 figures are confirmed.
+    sources:
+      confirmed: false
+      evidence: The external sources were not followed in this run. Start with [B] Table 10.3 for Pretoria,
+        [M] with its supplement for the C-3000 streams, and [K] for Toranagallu. Only the abstract was
+        read for [E], [M] prints several inconsistent values, and the Ullmann chapters were not opened.
+    open:
+    - Choose one reference case. Fix lump ore or pellets, coke rate and flux identity, because the brief
+      forbids combining its three plant sets and selects none of them.
+    - Obtain one matched set of burden, coal, flux, slag and gas, or state how the C-3000 iron and flux
+      mismatches are to be corrected.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Electricity split between COREX, gas compression and air separation.
+    - Allocation of export gas and slag.
+    - Water, dust and sludge data and the safety study for CO-rich gas and molten metal.
 ---
 # Hot metal by smelting reduction (COREX)
 

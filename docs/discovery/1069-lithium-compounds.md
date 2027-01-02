@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1069
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,67 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1069-lithium-compounds.md
+    issue: 1069
+    author: claude
+  sha256: 58dd945739359ae493b846115d8525feab12f100f2f624eb54a7f9ff4556db88
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Choice of product sets 1 t of dry LiOH·H2O at the plant gate. Design capacity is left
+          open (point 9), but the unit basis is complete.
+      feeds:
+        state: present
+        evidence: The plant record gives 1,023.7 kg lithium carbonate, 1,568 kg lime, 6.45 m³ water and
+          87.1 kg sulfuric acid per tonne.
+      product_grade_state:
+        state: present
+        evidence: Choice of product selects solid battery-grade monohydrate with at least 56.5 wt% LiOH.
+          Sodium, calcium and magnetic particle limits are open.
+      route:
+        state: present
+        evidence: Selection takes causticising of lithium carbonate with lime, followed by evaporation,
+          crystallisation and drying.
+      boundary:
+        state: present
+        evidence: Process boundary runs from solid carbonate and lime to dry monohydrate, washed mud and
+          a liquor purge. Brine, ore, carbonate and lime production are out.
+      assumptions:
+        state: present
+        evidence: Mass balance assumes pure CaO lime, 95% carbonate conversion, mud at 30 wt% water and
+          a purge at 10 wt% LiOH.
+      comparison:
+        state: present
+        evidence: 'Cross-check sets the Chilean plant record beside a published inventory: 1.40 against
+          1.39 MWh, 30.3 against 24.0 GJ and 1,024 against 1,050 kg carbonate per tonne.'
+      target:
+        state: absent
+        evidence: Open points lists ten gaps, and the priority section says four must close before a flowsheet
+          is called balanced. No next output is assigned.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the stoichiometry, plant ratios, mud, purge and water lines, 19.4 t evaporation,
+        43.7 GJ duty, cell power and fuel CO2; all agree. The 96.9% hydrate and 0.28981 lithium factor
+        match hydrated-lime-1 and the open inventory entry.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Label [N] carries production, yield, reagents
+        and energy, [S] the steps and [W] the assay; start with [N]. The Ullmann and Kirk-Othmer chapters,
+        the Nordic Expert Group report and the original water property papers were not read.
+    open:
+    - 'The brief does not show that the selected single crystallisation reaches its battery grade: recrystallisation
+      is an open question (point 6) and the grade of the Chilean product is not stated. Needed: evidence
+      for the grade, or a decision to add a purification step or take a technical grade.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Form and purity of the plant's lime, and the cause of its 1.5 to 2 times excess.
+    - Lithium split between mud and purge, and the outlet for 3.9 m³ of water.
+    - Design capacity, reactor conditions and evaporator effects.
 ---
 # Lithium hydroxide monohydrate from lithium carbonate and lime
 

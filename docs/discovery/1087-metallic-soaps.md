@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1087
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,90 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1087-metallic-soaps.md
+    issue: 1087
+    author: claude
+  sha256: fdd552934e45d37f7b48cd2d8591a1e8e061ffb3b8d82c8abc376a05c6976c93
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The balance is carried per 1,000 kg as sold and per 1,000 kg of dry solids, and 'Priority
+          and next step' adds an ASSUMED 10,000 t/a sized on the Seremban announcement, needing about
+          9,030 t/a of stearic acid and 1,305 t/a of lime.
+      feeds:
+        state: present
+        evidence: Product and feeds specifies triple-pressed tallow stearic acid (2% C14, 45% C16, 52%
+          C18, acid value 206-210 mg KOH/g) and hydrated lime at most 22 um with at most 1.36 wt% carbonate;
+          the balance fixes 902.8 kg acid, 130.5 kg lime, 37.6 kg water and 1.5 kg surfactant per tonne
+          as sold.
+      product_grade_state:
+        state: present
+        evidence: Product and feeds fixes milled calcium stearate powder for polyolefins at 3.0 wt% total
+          water including crystal water, 0.5 wt% free fatty acid and 9.5 wt% ash as CaO, each against
+          a supplier's limits.
+      route:
+        state: present
+        evidence: Route choice selects direct reaction with little water and vacuum drying over precipitation,
+          excess-water and fusion routes, with precipitation kept as the quality reference and fallback
+          if grit cannot be controlled.
+      boundary:
+        state: present
+        evidence: Boundary and overlap lists in and out streams and puts acid melting, lime slurrying,
+          reaction, vacuum drying, milling, classification with oversize recycle, dust collection and
+          packing inside; fat splitting, lime burning, utilities, effluent treatment and blending outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: 3.0% moisture and 0.5% free acid, 2.0% lime excess, lime purity from hydrated-lime-1,
+          process water and surfactant from patent Example 4, 0.5% solid waste, full oversize recycle,
+          and the end states of the drying-heat calculation.'
+      comparison:
+        state: present
+        evidence: The precipitation route is costed on the same basis for comparison (134 kg NaOH, 190
+          kg CaCl2, 196 kg NaCl, 7,940 kg slurry water, 406 kg evaporated and about 1,016 MJ/t against
+          169 MJ/t), and the calculated 9.5% ash is set against Example 4's reported 9.33%.
+      target:
+        state: present
+        evidence: '''Priority and next step'' names a block flow diagram and component inventory at 10,000
+          t/a, with the moisture definition to be agreed and one supplier''s lime size analysis obtained
+          first.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the mean acid molar mass 269.7 both ways, from 56,106/208 and from the chain
+        composition; the monohydrate water fraction 3.02%; the whole balance from the page, 1,005.0 kg
+        made, 5.03 free acid, 961.1 kg of soap from 1.6642 kmol, 902.8 kg acid, 126.5 kg pure and 130.5
+        kg as-fed lime, 60.0 kg of reaction water, both columns closing at 1,072.4 and 1,105.6 kg with
+        zero residual; the separate items (dry solids 970.0, water leaving 97.6); the 99.4% acid conversion;
+        14.0 kg of pure lime per 100 kg of acid inside the patent''s 13-17; the 9.5% ash as CaO; Example
+        4''s 2.1% lime excess; the drying heat 169 MJ/t and 47 kWh/t from the IAPWS enthalpies and 1,016
+        MJ/t for the precipitated cake; the moisture sensitivity to 87.5 and 57.4 kg/t; the 1.9% lime
+        shift over the acid-value range; and the whole precipitation comparison including the 10.7% slurry
+        and the 436 kg cake water. All agree. One small inconsistency of presentation: the lime is dosed
+        on the total acid fed rather than on the acid that reacts, so the nominal 2.0% excess is fractionally
+        larger in the table; the brief''s own instruction to dose on each lot''s measured acid value covers
+        it and nothing in the result moves.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. The scope-defining numbers are source
+        N, the patent, whose Examples 1-6 and Comparison Example A supply the recipe ratios, the lime
+        specification, the free acid and ash results and the 13-17 lime range, with source S and A for
+        the product and feed specifications, source B for the route survey and the AV process, source
+        L for the 10,000 t/a plant size behind the assumed capacity and source P for the precipitation
+        comparison. The brief says the Ullmann article linked in the issue was not read, and records source
+        B as reached only through an archived copy after the original link failed.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - No plant capacity, batch time, yield or energy use was found for calcium stearate on any route;
+      the next step's inventory is sized on an announcement.
+    - Who can supply lime at 22 um and at what milling energy is a supplier question, and hydrated-lime-1
+      has no particle size.
+    - Reaction heat and rheology, which size the mixer drive, jacket and vent, and a dust-explosion hazard
+      study on this grade, belong to later phases.
 ---
 # Metallic soaps: calcium stearate powder
 

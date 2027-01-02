@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1101
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,64 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1101-natural-mineral-water.md
+    issue: 1101
+    author: claude
+  sha256: 6b26ab5c584cd9b325fb0776c97331805f72c8e9cc8e02f223082f082d54743d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1 L of water in one 1 L bottle at the labeller exit. Evidence of
+          scale assumes one line at 20,000 bottles/h.
+      feeds:
+        state: present
+        evidence: Route and boundary takes groundwater from a protected borehole, 1.379 L per litre, with
+          purchased PET preforms, HDPE caps and labels. Source analysis is deferred.
+      product_grade_state:
+        state: present
+        evidence: Product is still natural mineral water under Directive 2009/54/EC in a 22.8 g PET bottle
+          with a 1.0 g cap.
+      route:
+        state: present
+        evidence: Route is abstraction, particle filtration without disinfection, buffer storage and a
+          blow, fill, cap and label line.
+      boundary:
+        state: present
+        evidence: Boundary includes cleaning in place, compressed air and effluent collection. Preform
+          making, secondary packing and wastewater treatment are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include a filter of 0.8 µm or coarser, backwash, rinse and filling losses,
+          three cooling tower cycles and pumping lift.
+      comparison:
+        state: present
+        evidence: Range between plants sets 1.38 L/L beside 1.25 for North American bottlers and 2.85
+          for Saint-Amand.
+      target:
+        state: present
+        evidence: Next deliverable is a stream table for one still water line with a daily cleaning schedule.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 1.379 L/L, the water table (residual -0.1 mL), the effluent check (81.4 mL
+        gap), the 1.23 future ratio, 24.2 g package, and 27.6 m³/h, 456 kg/h and 280 kW for the line.
+        All agree. The effluent gap is reported openly. Electricity covers blow moulding, which matches
+        purchased preforms.
+    sources:
+      confirmed: false
+      evidence: The external sources were not followed in this run. Start with [1] for the Volvic water
+        split, [2] for bottle mass and 14 Wh per bottle, and [3] for the permitted treatment. The brief
+        declares Ullmann unread and could not open the French food safety agency's page.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered electricity and heat, since 1.4 kWh/hL is about a quarter of the North American site figure.
+    - Cleaning recipe, measured rinse and filling losses, and preform scrap.
+    - Raw water analysis, filter design and the cut-off allowed by the site permit.
 ---
 # Natural mineral water: still, bottled at source in PET
 

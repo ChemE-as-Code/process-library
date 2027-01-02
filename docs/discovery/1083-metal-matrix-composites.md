@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1083
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,84 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1083-metal-matrix-composites.md
+    issue: 1083
+    author: claude
+  sha256: f9a36a72cf2720a4558fc518ad5d153fddb3d999f932f13b59e67520c92508bb
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and boundary gives 1 t of accepted composite foundry ingot at the plant gate
+          as the functional unit and 16,000 t/a over ASSUMED 8,000 h/a, or 2.0 t/h, from the 1992 Dubuc
+          Works capacity.
+      feeds:
+        state: present
+        evidence: 'Balance table per tonne: fresh feed of 784.6 kg of alloy metal and 234.2 kg of SiC,
+          broken down into 688.5 Al, 78.5 Si, 7.8 Fe, 5.1 Mn and 4.7 Mg, plus argon of about 1 kg.'
+      product_grade_state:
+        state: present
+        evidence: Foundry ingot of an alloy with 10.0 Si, 1.0 Fe, 0.65 Mn, 0.60 Mg and balance Al carrying
+          20 vol% (23.17 wt%) SiC particles, taken from the midpoints of a commercial grade's ranges;
+          particle size 10-20 um is ASSUMED and the grade's real size is OPEN.
+      route:
+        state: present
+        evidence: Routes table selects stir casting under vacuum in an induction-heated vessel over pressure
+          infiltration of a preform and powder metallurgy, because it is the only one with a sourced plant
+          capacity, batch size and batch time.
+      boundary:
+        state: present
+        evidence: 'Inside: drying the SiC, melting and alloying, gas treatment, adding and mixing SiC,
+          ingot casting, inspection and return of rejected ingot; metal and SiC manufacture, SiC grinding
+          and sizing, and all customer-side remelting and shaping are outside.'
+      assumptions:
+        state: present
+        evidence: 'The balance is closed by ASSUMED losses: 4% rejects all returned, 2% metal loss and
+          1% SiC loss in the vessel, lost metal of matrix composition, volumes adding without voids, a
+          718 C melt and beta SiC standing for the alpha form.'
+      comparison:
+        state: present
+        evidence: The calculated composite density of 2.788 g/cm3 is set against the 2.71 the die-casting
+          standard lists for the same grade, a 2.8% gap, and the 333 kWh theoretical melting heat against
+          370 kWh at 90% induction efficiency and about 2.5 kWh/kg for ordinary secondary ingot casting.
+      target:
+        state: present
+        evidence: 'Recommended next step names one producer batch record with weights in and out, dross,
+          rejects, cycle time and electricity. Thin: a record to obtain. A concept model on the assumed
+          losses is the fallback.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the element densities from the molar data (2.70, 2.33, 7.87, 7.47, 1.74), the
+        matrix at 2.677, the composite at 2.788 and the SiC fraction at 23.17 wt%; the balance (768.3/0.96
+        = 800.3, /0.98 = 816.6 and 231.7/0.96 = 241.4, /0.99 = 243.8, with 16.3 + 2.4 of loss and 41.7
+        of returns) closes in both columns; the NASA-based heat rows (1.137, 2.406, 0.628, 0.688, 1.174
+        and 0.708 MJ/kg) sum to 1,199 MJ = 333 kWh; the liquid extrapolations for Si, Fe and Mn reproduce
+        exactly, as do the 147 MJ solid-silicon case, the +/-5.5 MJ heat-capacity case, the 29,466 mol
+        basis with -34 and +23 to +52 MJ of mixing, the carbide illustration (2.08 Al, 2.77 Al4C3, 1.62
+        Si), the 12.7 kg oxygen bound, the batch count 2,625 at 3.0 h, both loss sensitivities (776 and
+        838 kg) and the 11,000 and 3,750 t/a library draws.
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers are source 1 (the die-casting standard: the F3N.20S composition, 20 vol%
+        SiC and the 2.71 density), source 2 (the 16,000 t/a Dubuc capacity) and source 3 (the vacuum stir-casting
+        description with the 6.35 t batch and its 60-75 min addition), with source 16 behind every enthalpy
+        and source 14 behind the assumed losses. The brief itself records the Ullmann and Kirk-Othmer
+        chapters and the ScienceDirect review as not read, source 7''s energy table as unreadable and
+        unused, and source 15 as read in abstract only.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A measured yield, reject rate, dross mass and SiC loss from one plant over one period, in place
+      of the assumed 4/2/1 per cent.
+    - Metered electricity for melting, stirring, vacuum and holding, the full batch cycle and vessel count,
+      and argon per batch with a treatment that avoids SF6 (LCI and sizing work).
+    - SiC particle size, purity and fibre content with the milling and sizing step that supplies them,
+      which the brief says should be defined before a model.
 ---
 # Metal matrix composites: stir-cast aluminium with silicon carbide particles
 

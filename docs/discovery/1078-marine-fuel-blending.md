@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1078
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -13,7 +14,98 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: present
+  target: absent
+acceptance:
+  brief:
+    document: 1078-marine-fuel-blending.md
+    issue: 1078
+    author: claude
+  sha256: 06265756adc45f91d3e521f9a65123c9802ffa8ac261754a70327212cf22e1e7
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and functional unit sets 1 t of released VLSFO loaded into a bunker barge and
+          an ASSUMED batch of 5,000 t (about 5,260 m3, some twelve average Rotterdam deliveries). The
+          reference site's blending capacity and yearly output are OPEN.
+      feeds:
+        state: present
+        evidence: Components tabulates the four streams with specific gravity, viscosity, sulfur, vanadium,
+          carbon residue, catalyst fines, flash and pour point, and Recipe converts the 23.98/20.02/56.00
+          vol% of vacuum residue, FCC slurry oil and low-sulfur VGO into 242.6, 225.7 and 531.7 kg/t.
+      product_grade_state:
+        state: present
+        evidence: Limits sets residual marine fuel at at most 0.50 wt% sulfur sold as ISO 8217 RMG 380,
+          with the eleven second-hand category limits listed and the standard itself recorded as not read.
+      route:
+        state: present
+        evidence: The head and Boundary choose terminal batch blending in a heated tank with laboratory
+          release, with in-line blending named as the variant and no source showing which mode dominates.
+      boundary:
+        state: present
+        evidence: Boundary and functional unit starts at components arriving at the jetty and ends at
+          barge loading; refinery units, delivery to the ship, on-board treatment and combustion are outside,
+          and the tank heel is treated as an internal loop.
+      assumptions:
+        state: present
+        evidence: 'Marked: 50 C for the component viscosities, the 5,000 t batch, tank blending, volume-average
+          density with no volume change, four pump movements, three tank fillings for the vapour estimate,
+          and every input of the heat-loss and pumping calculations.'
+      comparison:
+        state: present
+        evidence: Comparison with the limits puts the calculated blend against the patent's certified
+          analysis and the category limits (sulfur 0.417 against 0.401 and a 0.50 limit, viscosity 59.5
+          against 62.51, fines 47 against 11.4 mg/kg), and the library streams are compared at the same
+          mass shares, giving 1.51 wt% sulfur.
+      target:
+        state: absent
+        evidence: Disagreeing with the header. The closing 'Recommended next step' is that a person decides
+          between recipe (a) and recipe (b), followed by two tiers of data requests; no next work output
+          such as a BFD, a stream table or a blend record is named, and the brief says not to reserve
+          a process ID before that decision.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the rescaling of the patent''s volume shares to 23.98/20.02/56.00% and the
+        0.9510 mean specific gravity, hence 242.6/225.7/531.7 kg/t and 4.165 kg of sulfur, 0.417 wt%;
+        all three Refutas indices (37.58, 34.74, 27.31), the mass-average 31.48 and its inversion to 59.5
+        mm2/s; vanadium 18.5 mg/kg, carbon residue 5.03 wt% and aluminium plus silicon 46.8 mg/kg; the
+        954 kg/m3 from 16.9 API; both check calculations (Example 5 at 0.544 wt% sulfur with shares adding
+        to 97.8 vol%, Example 7 at 87 against 77.86 mm2/s); both sensitivity tables, including the 1.69
+        wt% residue sulfur that reaches the limit and the 30.4 vol% residue ceiling, and the 0.197 wt%
+        VGO and 0.67 wt% slurry oil limits; the library comparison 1.51 wt% and the 0.98 wt% from residue
+        and slurry oil alone, the 2.35 wt% fcc-1 slurry oil and the 27 wt% residue ceiling against 10
+        mg/kg diesel; case (b) at 0.42 wt%; the specific heat 1.90 kJ/(kg K) and 38 MJ/t, the 2,747 m2
+        tank surface, 137 kW and 37 MJ/t; the pumping table (278 kW, 21.0 h, 1.17 kWh/t); all three vapour-pressure
+        rows and the 7/17/37 g/t; the 1,500 ppm H2S bound; and 26,300 m3 against the 25,000 t threshold.
+        All agree. The disagreements the brief reports between calculated and measured catalyst fines
+        and carbon residue are between its sources, are named as such, and do not put the eight items
+        in conflict.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run. The scope-defining numbers are source
+        G, the patent, whose Example 6 supplies the recipe, the component analyses and the certified blend
+        analysis (Tables X-XVI, cols. 29-32), with the limits from F (an excerpt of the paid standard)
+        and B and C for the legal sulfur cap, and H for the openly licensed component and sediment data
+        behind case (b). The brief records as not read: any edition of ISO 8217 and ISO 10307-2, the MARPOL
+        and SOLAS texts, the Dutch judgment and the Ullmann chapters named in the issue.'
+    open:
+    - 'The recipe is not settled: the brief ends by asking a person to choose between keeping the patent
+      recipe, which needs a low-sulfur VGO the library cannot make and residue and slurry oil below its
+      present sulfur, and switching to treated residue plus slurry oil, which depends on #1632 existing
+      only as a brief. Needed: that decision, recorded, before the feed set for phase 2 is fixed.'
+    - 'Aged sediment by ISO 10307-2 for the exact recipe is missing, and the brief says no blending rule
+      it uses predicts stability; the one measured result is an accelerated test on a different blend.
+      Needed: an aged-sediment figure for the chosen recipe, since stability is a release requirement
+      that the calculated properties cannot stand in for.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Tank sizes, temperatures, circulation time and metered heat and electricity from a real terminal
+      are later data.
+    - Catalyst fines through the tanks, including settling, and sludge, water and vapour quantities with
+      H2S belong to a Tier 2 entry.
+    - Allocating refinery burdens to residue and slurry oil is LCI work on the upstream entries.
 ---
 # Marine fuel: very low sulfur fuel oil by terminal blending
 

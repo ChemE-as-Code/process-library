@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1088
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1088-metallocene-catalysts.md
+    issue: 1088
+    author: claude
+  sha256: a0a61b56a3bcde2970d6ddcb78a173efae211c3d97e71c328cedb7e185a386a2
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and Boundary: 1,000 kg of dry catalyst powder. Capacity is an assumed 333 t/a
+          over 7,884 h/a, as 672 batches of 496 kg.'
+      feeds:
+        state: present
+        evidence: 'Balance 1: per tonne 731.9 kg silica, 253.9 kg MAO as 30% toluene solution, 18.7 kg
+          metallocene and 4.8 kg modifier. Balance 2 adds ligand, sodium hydride and zirconium tetrachloride.'
+      product_grade_state:
+        state: present
+        evidence: 'Product: free-flowing supported powder under nitrogen with 0.40% Zr and 12.0% Al, based
+          on bis(1-butyl-3-methylcyclopentadienyl)zirconium dichloride, for polyethylene.'
+      route:
+        state: present
+        evidence: 'Routes: sodium hydride salt formation and reaction with ZrCl4 for the complex, then
+          MAO and complex premixed in toluene and added to dry silica.'
+      boundary:
+        state: present
+        evidence: 'Boundary: salt formation to packing under nitrogen, including silica dehydration and
+          toluene recovery. Ligand, MAO, ZrCl4 and silica production, off-site waste treatment and polymerisation
+          are outside.'
+      assumptions:
+        state: present
+        evidence: Labels as assumed the capacity, 90% operating time, 22 kPa drying pressure, full conversion
+          of the sodium salt, zero residual toluene and the 90 to 99% toluene recovery cases.
+      comparison:
+        state: present
+        evidence: 'Checks: charges against assays, 3.94 against 4.0 kg/t Zr and 118 against 120 kg/t Al.
+          Making the metallocene compares 75% yield by the chosen route with 45% by butyllithium.'
+      target:
+        state: present
+        evidence: 'Priority recommendation: a concept entry for the supported catalyst started from Balance
+          1, with the metallocene as one lumped step.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 3,000.3 kg in against 2,990.9 kg out with the 9.3
+        kg residual, metal assays, 592 kg/t of imported toluene and its surplus, 74.9% yield on zirconium,
+        719 and 190 MJ/t, 333 t/a, batch interval and 98 t/a for lldpe-1. The DESIGN.md files of lldpe-1
+        (300 kt/a, 2.9 kg/t, metallocene rejected), polyethylene-1 (0.26 kg/t) and triethylaluminium-1
+        (aluminoxanes left out) match.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Source 2 (US 6,140,432, Example 21) carries
+        the batch and assays, 4 (US 6,046,346) the metallocene step and 1 (Brockmeier) the plant size,
+        so start with 2. The brief declares the Ullmann and Kirk-Othmer articles unread and that source
+        12 was read only in machine translation.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - 'MAO supply: the brief advises doing #1432 first. MAO is a purchased feed outside this boundary,
+      so the scope is defined without it.'
+    - Toluene recovery, purity and an outlet for the surplus from the MAO solution.
+    - Nitrogen and power per batch, real batch time, and metallocene yield and solvent use above laboratory
+      scale.
 ---
 # Supported metallocene catalyst for polyethylene
 

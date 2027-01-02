@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1100
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1100-naphthoquinones.md
+    issue: 1100
+    author: claude
+  sha256: 2d2324c7c818a531e90278e104e8c2e9f0ab293c1c5647f36ef6a7bcb857f077
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and boundary: 1 t of distilled solid at the plant gate before packing. Capacity,
+          hours and site are left open, which the functional unit makes acceptable.'
+      feeds:
+        state: present
+        evidence: 'Material balance and Circulating streams: 2,629.9 kg of naphthalene, 85 t of air and
+          30 kg of sodium hydroxide per tonne, with 3.6 t of xylene circulating.'
+      product_grade_state:
+        state: present
+        evidence: 'Product and boundary: 1,4-naphthoquinone as distilled solid of 99.8% by iodometry.
+          A dried extract of 96.7% is a second grade, and phthalic acid is the co-product.'
+      route:
+        state: present
+        evidence: 'Routes and demonstrated scale: fixed-bed air oxidation of naphthalene over vanadium
+          catalyst at high conversion, then water wash, xylene extraction and distillation.'
+      boundary:
+        state: present
+        evidence: 'Product and boundary: naphthalene evaporation to distillation, phthalic acid crystallisation
+          and vent treatment. Feed supply, acid dehydration, packing, final wastewater treatment and anthraquinone
+          are outside.'
+      assumptions:
+        state: present
+        evidence: Labels as assumed the still recovery carried over to 96.7% crude, unexplained naphthalene
+          burning to CO2, dry air, and blower rise and efficiency.
+      comparison:
+        state: present
+        evidence: 'Checks: NQ to phthalic anhydride of 0.556, 0.551 and 0.450 mol/mol in three patents.
+          Sensitivity compares naphthalene demand of 2,445 to 2,854 kg/t across operating points.'
+      target:
+        state: present
+        evidence: 'Next deliverable: a block flow diagram and steady-state mass balance reproducing the
+          reactor test and the washing-run gas, then a heat balance of reactor and wash.'
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 96.08% still recovery, 1,038.7 and 1,074.1 kg of NQ,
+        2,630 kg of naphthalene, 1,808 kg of phthalic anhydride, the 136.8 kg residual and its maleic
+        share, the reactor table, air and oxygen use, water in the washed gas, the three gas ratios and
+        all sensitivity rows. The disagreement of the third gas is disclosed. The 40 kt/a and crude dehydration
+        step of phthalic-anhydride-1 match.'
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Sources [1] to [4], four Kawasaki Kasei
+        patents, carry the reactor yields, gas, extraction recovery and still recovery, so start with
+        [1] and [3]. The brief declares the Ullmann chapter not accessed and the water property paper
+        behind [16] unread.
+    open:
+    - 'The brief asks that the unexplained naphthalene, the gas composition, the reactor and wash heat
+      balance and the naphthalene source be settled before a process ID is proposed. Needed: those results,
+      or a person''s decision to open the process with them as stated assumptions.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Plant capacity and present operating data of the Japanese producer.
+    - Explosive limits of the 0.70 vol% naphthalene feed gas and the nitric acid step, for the hazard
+      study.
+    - Sulfate and maleate purge, xylene loss and allocation between the quinone and the larger co-product.
 ---
 # Naphthoquinones: 1,4-naphthoquinone from naphthalene
 

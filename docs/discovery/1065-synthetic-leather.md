@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1065
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,63 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1065-synthetic-leather.md
+    issue: 1065
+    author: codex
+  sha256: 18d5a9af21d454eb01f9ca97e863f1daa9d011fa2f71fe627e3a1a80bb2ebe96
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and gate sets 1 m² of inspected, trimmed roll at a nominal 655 g. No annual
+          capacity is claimed.
+      feeds:
+        state: present
+        evidence: Product and gate buys polyester cloth, paste-grade PVC, DINP, additives, adhesive and
+          release paper. Screening balance gives 126.9 g fabric, 320 g PVC and 180 g DINP.
+      product_grade_state:
+        state: present
+        evidence: Product and gate describes a wound upholstery roll of 81% PVC compound and 19% polyester.
+          Fire class M2 is a qualitative aim, not demonstrated.
+      route:
+        state: present
+        evidence: Route evidence selects PVC plastisol transfer coating on release paper over three polyurethane
+          routes.
+      boundary:
+        state: present
+        evidence: Product and gate starts at converter receiving and ends at the finished roll, including
+          oven exhaust treatment. Textile making, off-site waste treatment, furniture assembly and use
+          are out.
+      assumptions:
+        state: present
+        evidence: Screening balance assumes 2% trim, no rejects, 1 g of foaming gas, no process solvent
+          and a 64/36 split of PVC and plasticiser.
+      comparison:
+        state: absent
+        evidence: Route evidence lists linear capacities, but the brief says usable width is missing,
+          so they are not comparable. The Gemini roll mass and composition are inputs to the balance,
+          not a check on it.
+      target:
+        state: present
+        evidence: Supply and next decision calls for a converter trial sheet reconciling layer weights,
+          width, rejects, trim, exhaust and utilities for one run.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 124.45 and 530.55 g split, the 542.161 g gross compound, 669.1 g on both
+        sides, 56.25 phr and 33.3% DINP; all agree. Pvc-1 makes suspension resin, as the brief warns.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Label [G] carries the roll mass and composition
+        and [V] the coating sequence; start with [G]. The PVC and additive recipe has no source and is
+        assumed. The brief declares no source unread.
+    open: []
+    deferred:
+    - Flame retardant choice and loading with a fire test of the composite.
+    - Measured layer masses, paste viscosity, bond strength and plasticiser loss.
+    - Oven heat, electricity, paper reuse and exhaust data.
 ---
 # Synthetic leather for upholstery
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1060
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,61 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1060-lamps.md
+    issue: 1060
+    author: codex
+  sha256: ef8a9c5ecf8f5ff11da10ca055d4a8c688d69a8db75ebb0259be08f268d8cfdc
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit sets 1,000 tested, unpackaged lamps, 178 kg per lot or about 5,618 lamps
+          per tonne.
+      feeds:
+        state: present
+        evidence: Assembly boundary receives populated LED boards, drivers, bases, heat sinks, optics
+          and joining materials. The component table gives masses for 112.75 of 178 g per lamp.
+      product_grade_state:
+        state: present
+        evidence: Product names one dimmable 120 V A19 lamp with a screw base, 12.5 W and 800 lm, delivered
+          tested and unpackaged.
+      route:
+        state: present
+        evidence: Product selects assembly from packaged blue LEDs with a separate phosphor-bearing optic.
+          The assembly boundary lists four steps.
+      boundary:
+        state: present
+        evidence: Assembly boundary runs from receipt to release of tested lamps. Die, driver, metal and
+          optic making, packaging, distribution and use are out.
+      assumptions:
+        state: present
+        evidence: Assumed items are the match between the DOE sample and the order number, the assembly
+          sequence, the supplier split and retention of each listed mass.
+      comparison:
+        state: absent
+        evidence: No lamp, line or study is set against the selected case. The producer's 1,749 million
+          deliveries cover its whole portfolio and are context only.
+      target:
+        state: absent
+        evidence: The brief ends with electricity and sources. It advises weighing parts before sizing
+          feeds, but names no next output.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 112.7532 g listed mass, 65.2468 g residual, 5,618 lamps per tonne and 1,389
+        kWh per lot; all agree. Product, feeds and boundary describe the same lamp.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Label [D] carries the lamp mass and component
+        inventory and [P] the product rating; start with [D], table 5-9. The brief declares no source
+        unread.
+    open: []
+    deferred:
+    - Weigh populated boards, drivers, bases and housings to resolve the 65.2 g per lamp that is unallocated.
+    - Metered line electricity, test limits, reject rate and adhesive emissions.
+    - Phosphor and optic formulation.
 ---
 # Lamps — assembly of a remote-phosphor LED retrofit
 

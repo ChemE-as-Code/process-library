@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1072
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,85 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1072-grease-production.md
+    issue: 1072
+    author: codex
+  sha256: 2241f3689d3482791436d1cf0ff4fae9e735a210604d4c5e3e869a03baad1161
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and sequence sets an ASSUMED functional unit of 1,000 kg of accepted bulk grease
+          at the deaerated holding tank discharge, and states that the tonne is a normalisation basis
+          independent of vessel size.
+      feeds:
+        state: present
+        evidence: 'Inlet table per tonne: mineral oil 885, 12-hydroxystearic acid 98.06, lithium hydroxide
+          monohydrate 13.70, process water 50 and additive blend 20 kg, with the acid and hydrate calculated
+          from 100 kg of soap.'
+      product_grade_state:
+        state: present
+        evidence: Multipurpose NLGI grade 2 grease thickened with lithium 12-hydroxystearate in ISO VG
+          220 mineral oil, with a measurable target of 265-295 tenths of a millimetre worked penetration,
+          as accepted bulk grease before filling.
+      route:
+        state: present
+        evidence: The route table selects the atmospheric open kettle over a pressurised contactor, continuous
+          saponification and purchased dry soap, because that source connects identified feeds to a timed
+          thermal cycle and a measured consistency.
+      boundary:
+        state: present
+        evidence: Start at receipt of oil, acid, hydrate, water and purchased additive blend; include
+          reaction, finishing and transfer; filling, packaging materials and upstream feed manufacture
+          are outside.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED items: the functional unit itself, the screening charge of 100 soap / 20 additives
+          / 885 oil / 50 water with 5 kg transfer residue, rounded atomic masses, complete conversion
+          with full drying and no oil volatilisation, the ramp and hold windows, and a lumped 10 kW mill.'
+      comparison:
+        state: present
+        evidence: Verila Lithium HD 2 is named as the benchmark for the same soap and oil combination
+          and supplies the 265-295 penetration band the product is set against; the selected route's own
+          demonstration is compared at 351.
+      target:
+        state: absent
+        evidence: The brief closes by keeping P3 pending a named industrial run with grade tests, a reproducible
+          formulation and measured cycle, yield and utility data. That is data to obtain; no diagram,
+          stream table, run record or model is named as the next output.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the stoichiometry: acid 300.483 and soap 306.415 g/mol, 23.947/300.483 = 0.0797
+        kg dry LiOH and 0.1396 kg monohydrate per kg of acid, 98.06 kg of acid for 100 kg of soap, 13.70
+        kg of hydrate as 7.82 dry plus 5.88 hydrate water, and 5.88 kg of reaction water. The balance
+        closes at 1,066.76 kg in and 1,000 + 5 + 61.76 out, and the solids 885 + 100 + 20 = 1,005 match
+        product plus residue. Duties reproduce: (1,005 x 2 x 138 + 61.76 x (4.2 x 75 + 2,260))/1,000 =
+        436 MJ, 1,005 x 2 x 123/1,000 = 247 MJ, and 10 kWh of milling. The items agree with one another
+        on this basis.'
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers come from [A] (the Verila product sheet: the grade and the 265-295 penetration
+        band) and [B] (US3015624A Example I: the selected open-kettle charge, thermal cycle and the 351
+        penetration), with [D] supplying the continuous feed rate and [C] the contactor description. The
+        brief itself records [B]''s fractional hours as only partly legible and pending scan verification,
+        and takes no credit from the ABB brochure linked in the issue.'
+    open:
+    - 'The selected route''s only demonstration does not reach the selected product grade: the open-kettle
+      run gives worked penetration 351 against the 265-295 target, and the screening charge is a different,
+      ASSUMED composition that the brief says does not predict penetration. A demonstrated charge and
+      cycle that reach the target consistency are needed before the product and route statements hold
+      together.'
+    deferred:
+    - Acid value, alkali assay, residual moisture and free alkalinity of the real feeds, and the supplier
+      additive package's temperature limits.
+    - Measured reaction and drying endpoints, addition, milling and deaeration durations, and mill load,
+      which the brief leaves OPEN as operating data.
+    - Reaction heat, vessel cycling, agitation and vacuum power, plus cleaning inputs, wastewater loads
+      and air emissions (LCI work).
 ---
 # Grease production with lithium 12-hydroxystearate
 

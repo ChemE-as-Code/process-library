@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1086
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,64 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1086-metallic-glasses.md
+    issue: 1086
+    author: claude
+  sha256: b2daa6cb1304d739d793a3b8e91f47f0d37e41077eda3f31aa176648a7ea2169
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Material balance uses 1,000 kg of packed ribbon. One strand is calculated at 3.45 t/h;
+          annual casting hours are open.
+      feeds:
+        state: present
+        evidence: Material balance gives 813.2 kg iron (99.8% Fe), 156.8 kg ferroboron (17% B) and 57.5
+          kg silicon metal per tonne, plus quicklime and glass.
+      product_grade_state:
+        state: present
+        evidence: Decision sets as-cast Fe-Si-B ribbon at 92.1/5.4/2.5 wt%, 25 µm thick and 213 mm wide,
+          slit, wound and packed.
+      route:
+        state: present
+        evidence: Decision selects induction melting and planar flow casting onto a water-cooled copper
+          wheel. Bulk die casting is set aside.
+      boundary:
+        state: present
+        evidence: Boundary runs from weighing to packed coil with reject remelting. Alloy feed making,
+          annealing, core cutting and transformer assembly are out.
+      assumptions:
+        state: present
+        evidence: Material balance assumes 99% iron recovery, 95% good ribbon and 10 kg tundish residue.
+          Silicon and boron recoveries are inferred by joining two patents.
+      comparison:
+        state: present
+        evidence: Check against the producer sets 1,027 kg of purchased metal per tonne beside 1,022 kg
+          from Yunlu's three-year records, and ideal melting of 415 kWh beside 1,409 kWh used.
+      target:
+        state: present
+        evidence: Recommendation names a block flow diagram with this balance and one undivided electricity
+          input of 1,409 kWh/t.
+    consistency:
+      confirmed: true
+      evidence: Recomputed feeds, slag and oxygen, the strand rate, producer ratios, electricity, melt
+        heat and wheel cooling; all agree. The lower silicon in the producer's feeds is disclosed and
+        does not alter the chosen alloy. Library grades for steel, silicon and ferroboron match.
+    sources:
+      confirmed: false
+      evidence: External sources were not followed in this run. Labels [1a] (purchases and electricity),
+        [2] (alloy), [3] (feed assays) and [1b] (casting) carry the scope-defining numbers; start with
+        [1a] and [2]. Ullmann and the references behind the NASA data were not read.
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Electricity by step, and a campaign with weighed slag, residue and rejects.
+    - The producer's actual alloy range, to explain its lower silicon feed.
+    - Supply of low-impurity iron and ferroboron of 17 to 19% B, which no library process makes yet.
 ---
 # Metallic glasses: iron-based amorphous ribbon
 

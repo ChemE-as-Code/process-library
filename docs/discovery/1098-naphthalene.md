@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1098
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,85 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1098-naphthalene.md
+    issue: 1098
+    author: claude
+  sha256: 996e98e945008250e3774c5cf9492464abd8b1be28f7773554e6054746518f97
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and functional unit gives one tonne of refined naphthalene, 99.5 wt%, molten
+          at the plant gate, with an ASSUMED planning basis of 10,000 t/a drawn from the plant capacities
+          in the scale table.
+      feeds:
+        state: present
+        evidence: 'Screening balance per tonne: 1,365.2 kg of naphthalene oil at 82.5% naphthalene and
+          2.1% benzothiophene, plus 101.0 kg of 10 wt% caustic carrying 10.1 kg of NaOH.'
+      product_grade_state:
+        state: present
+        evidence: Refined grade set at 99.5% naphthalene, molten, with an ASSUMED solidification point
+          of at least 79.8 C read against the patent's 79.8 C at 99.2% and 80.1 C at 99.6%; colour, water
+          and sulfur limits are OPEN and the product carries about 1,200 ppm of sulfur.
+      route:
+        state: present
+        evidence: Route and boundary select caustic washing, redistillation to a 95% cut and staged static
+          melt crystallisation over acid washing and hydrotreating, because it needs no solvent, acid
+          or hydrogen and is the only route with yield, residue assay and output for one unit.
+      boundary:
+        state: present
+        evidence: Start at naphthalene oil from the tar distillation plant, end at molten refined naphthalene,
+          separated oils for creosote blending, spent caustic and treated vent gas; coke ovens, primary
+          tar distillation, phenol recovery, creosote blending, flaking and derivative plants are outside.
+      assumptions:
+        state: present
+        evidence: Screening balance marks as ASSUMED the 2.0% phenols counted as cresol, 97% naphthalene
+          recovery in the cut, 0.5% product impurity all as benzothiophene, 1.0 kg of naphthalene to vents
+          and the 10 wt% caustic strength with no excess.
+      comparison:
+        state: present
+        evidence: 'Two independent checks: the balance''s 91.1% crystallisation yield against the 91-92%
+          the patent reports (and about 89% against a reported 86-87% for the older operation), and 14.3%
+          benzothiophene in the residue against the patent''s 11-14% in the liquid to the last concentration
+          step.'
+      target:
+        state: present
+        evidence: '''Next deliverable'': a stream table for the seven crystallisation steps with compositions
+          from the patent, tested against a solid-liquid equilibrium for naphthalene and benzothiophene
+          rather than a simple eutectic model.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the crystallisation balance (0.95F = 995 + 0.65(F - 1,000) gives F = 1,150.0
+        and 150.0 kg of residue), the oil demand 1,092.5/0.97/0.825 = 1,365.2 kg, the caustic 27.3 x 40.00/108.14
+        = 10.1 kg, and every cell of the component table, which closes at 1,466.2 kg on both sides once
+        the 1.0 kg vent is taken off the naphthalene to the light ends (33.8 - 1.0 = 32.8). Also the 91.1%
+        and 89% yields, 14.3% benzothiophene, 88.3% overall recovery with 74% of the loss in the residue,
+        1.2 kg of sulfur, the tar and coke chain (12,514 kg of tar, 10.9% oil share, 341 t of coke, 79.5%
+        recovery, 0.47 t/h and 4,100 t/a from coke-oven-1, 2.4 batteries), the melting heat 148.6 kJ/kg
+        over 9,753 kg of crystals = 1.45 GJ, the redistillation 2,037 + 377 MJ, the 3.9 GJ total, the
+        0.85 GJ upstream burden and the vent vapour 24 g/m3 and 42 m3/kg.
+    sources:
+      confirmed: false
+      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
+        scope-defining numbers sit in [P] (CN 101311150 B: the 95% cut with 2.1-2.5% benzothiophene, the
+        64-66% residue assay, the 91-92% yield and the crystalliser outputs), [M] (the 82.5% oil analysis
+        and the melting points behind the product grade) and [C] (the grade definitions and the tar shares),
+        with [N] supplying the phase-change heats. The brief itself records [O] as read in abstract only,
+        [M]''s table decimals as garbled online and read by sense, the Ullmann and Kirk-Othmer articles
+        as not read, and Indian tar distillers'' project filings as unopenable.'
+    open:
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A paired assay of naphthalene oil and redistilled cut with phenols, bases and benzothiophene, and
+      the reflux ratio and column pressure for the 95% cut (sizing data behind the stream table).
+    - Metered steam, power and cooling per tonne from a crystallisation plant, which the brief marks OPEN
+      with only calculated heats (LCI work).
+    - Buyers' sulfur limits, which decide whether hydrotreating has to be added, and prices if the separated
+      oils are to be treated as co-products.
 ---
 # Naphthalene: refined grade from coal-tar naphthalene oil
 
