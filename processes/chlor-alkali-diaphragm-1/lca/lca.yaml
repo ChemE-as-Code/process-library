@@ -1,0 +1,76 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Preliminary foreground inventory per kg liquid chlorine for route comparison.
+functional_unit:
+  product: CL2
+  amount: 1
+  unit: kg
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Chlor-alkali by non-asbestos diaphragm cells (100 kt/a Cl2)
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+case: design
+allocation:
+  method: shares
+  coproducts:
+  - CL2
+  - NAOH
+  - H2
+  shares:
+    CL2: 0.4635
+    NAOH: 0.5229
+    H2: 0.0136
+  source: D3, contained mass excluding water and impurities
+  deviation: 'D3: no prices available, single share vector approximates Euro Chlor by applying contained mass also
+    to salt.'
+flows:
+- key: feed:SALT
+  missing: Background supply or treatment required for Salt with calcium sulfate
+  source: DESIGN.md D3
+- key: feed:WATER
+  missing: Background supply or treatment required for Make-up process water
+  source: DESIGN.md D3
+- key: feed:NA2CO3
+  missing: Background supply or treatment required for Soda ash
+  source: DESIGN.md D3
+- key: feed:H2SO4
+  missing: Background supply or treatment required for Sulfuric acid 98 wt-%
+  source: DESIGN.md D3
+- key: feed:POWER
+  missing: Background supply or treatment required for Electric power (AC, grid)
+  source: DESIGN.md D3
+- key: feed:MPS
+  missing: Background supply or treatment required for MP steam 1000 kPa(a)
+  source: DESIGN.md D3
+- key: product:SPENT
+  missing: Background supply or treatment required for Spent drying acid
+  source: DESIGN.md D3
+- key: product:SLUDGE
+  missing: Background supply or treatment required for Filter cake and sulfate solids
+  source: DESIGN.md D3
+- key: product:VENT
+  emission: true
+  source: Oxygen vent D2
+- key: emission:O2
+  free: true
+  source: Oxygen to atmosphere, D2
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: D1, ASSUMED life
+emission_exclusions: []
+dataset:
+  version: 0.1.0
+  geography:
+    description: One concept design for an undecided site; technology data from EU plants (BREF 2014); no site-specific
+      supply
+    site: generic industrial site with salt by rail or ship
+  system_model: cutoff
+  technology_level: current
+  classification:
+    isic: '2011'
+  modelling:
+    principle: attributional
+  review: unreviewed
+  data_generator: chlor-alkali-diaphragm-1 concept design
