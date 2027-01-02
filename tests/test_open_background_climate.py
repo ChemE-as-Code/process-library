@@ -591,3 +591,9 @@ def test_freight_1822_by_hand(gwp) -> None:
         "tank-wagon-chemicals": 0.14 * 110 / (3.6 * 85) * hv,
     }.items():
         assert _score(f"freight-{mode}", "GLO") == pytest.approx(expected, rel=1e-5)
+
+
+def test_long_tail_3168_nickel_oxide(gwp) -> None:
+    """Ni + half O2, ambient air and one kWh of site electricity per kg NiO."""
+    expected = 58.693 / 74.692 * _score("nickel", "GLO") + _score("electricity-mv", SITE)
+    assert _score("nickel-oxide", "GLO") == pytest.approx(expected, rel=1e-5)
