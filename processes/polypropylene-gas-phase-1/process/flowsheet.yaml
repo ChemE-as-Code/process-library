@@ -1,0 +1,607 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Isotactic polypropylene by gas-phase polymerisation in a fluidised bed (300 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Continuous homopolymer production
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: C3F
+  title: Propylene, polymer grade, from propylene-pdh-1 (fresh)
+  category: raw_material
+  ports:
+  - id: s1
+    direction: out
+- id: H2F
+  title: Hydrogen from hydrogen-1 (chain transfer agent)
+  category: raw_material
+  ports:
+  - id: s2
+    direction: out
+- id: NIT
+  title: Nitrogen sweep
+  category: raw_material
+  ports:
+  - id: s7
+    direction: out
+- id: POWER
+  title: Electric power
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+  - id: p2
+    direction: out
+    kind: energy
+- id: LPS
+  title: LP steam 450 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: LP
+    pressure:
+      value: 450
+      provenance: assumed
+      source: ASSUMED D-003
+    supply_temperature:
+      value: 421.05
+      provenance: assumed
+      source: ASSUMED D-003
+  ports:
+  - id: q4
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+products:
+- id: PELLETS
+  title: Polypropylene homopolymer pellets to the blending silos
+  category: product
+  ports:
+  - id: s10
+    direction: in
+- id: VENT
+  title: Mixed gas to flare
+  category: off_gas
+  ports:
+  - id: s8
+    direction: in
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature:
+      value: 298.15
+      provenance: assumed
+      source: ASSUMED D-003
+    return_temperature:
+      value: 308.15
+      provenance: assumed
+      source: ASSUMED D-003
+    min_approach:
+      value: 5
+      provenance: assumed
+      source: ASSUMED D-003
+  ports:
+  - id: q1
+    direction: in
+    kind: energy
+  - id: q3
+    direction: in
+    kind: energy
+blocks:
+- id: BED
+  title: Feed vaporisation, polymerisation and monomer recovery
+  ports:
+  - id: q4
+    direction: in
+    kind: energy
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s6
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+  - id: q1
+    direction: out
+    kind: energy
+  class: ReactingChemicals
+- id: FIN
+  title: Degassing and pelletising
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: in
+  - id: s8
+    direction: out
+  - id: s10
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+  - id: p2
+    direction: in
+    kind: energy
+  - id: q3
+    direction: out
+    kind: energy
+  class: Pelletizing
+steps:
+- id: E102
+  title: Propylene feed vaporiser
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  - id: s11
+    direction: out
+  class: Evaporating
+  block: BED
+- id: R101
+  title: Fluidised bed and powder discharge
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: out
+  - id: s5
+    direction: in
+  - id: s6
+    direction: out
+    delegates: s6
+  class: ReactingChemicals
+  block: BED
+  reactions:
+  - POLY
+  - CT
+- id: K101
+  title: Recycle compressor
+  ports:
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  class: Compressing
+  block: BED
+- id: E101
+  title: Cycle gas cooler
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: q1
+    direction: out
+    kind: energy
+    delegates: q1
+  class: Cooling
+  block: BED
+- id: V201
+  title: Nitrogen purge bin
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: s9
+    direction: out
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  class: Separating
+  block: FIN
+- id: X201
+  title: Extruder and pelletiser
+  ports:
+  - id: s9
+    direction: in
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: p2
+    direction: in
+    kind: energy
+    delegates: p2
+  - id: q3
+    direction: out
+    kind: energy
+    delegates: q3
+  class: Extruding
+  block: FIN
+streams:
+- id: S1
+  title: Liquid propylene
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 38264.05279269378
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.999
+          PRPN: 0.001
+      temperature:
+        value: 313
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1800
+        provenance: assumed
+        source: ASSUMED D-003
+  from: C3F.s1
+  to: E102.s1
+  template: mix
+- id: S11
+  title: Propylene vapour
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 38264.05279269378
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.999
+          PRPN: 0.001
+      temperature:
+        value: 318
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: ASSUMED D-003
+  from: E102.s11
+  to: R101.s1
+  template: mix
+- id: S2
+  title: Hydrogen
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1.2282631600984326
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          H2: 1.0
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1600
+        provenance: assumed
+        source: ASSUMED D-003
+  from: H2F.s2
+  to: R101.s2
+  template: mix
+- id: S3
+  title: Recovered bed gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1499999.9999999998
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.94996
+          PRPN: 0.05000000000000001
+          H2: 4.000000000000001e-05
+      temperature:
+        value: 348
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1500
+        provenance: assumed
+        source: ASSUMED D-003
+  from: R101.s3
+  to: K101.s3
+  template: mix
+- id: S4
+  title: Compressed gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1499999.9999999998
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.94996
+          PRPN: 0.05000000000000001
+          H2: 4.000000000000001e-05
+      temperature:
+        value: 350
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1570
+        provenance: assumed
+        source: ASSUMED D-003
+  from: K101.s4
+  to: E101.s4
+  template: mix
+- id: S5
+  title: Cold recycle
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1499999.9999999998
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.94996
+          PRPN: 0.05000000000000001
+          H2: 4.000000000000001e-05
+      temperature:
+        value: 318
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1550
+        provenance: assumed
+        source: ASSUMED D-003
+  from: E101.s5
+  to: R101.s5
+  template: mix
+- id: S6
+  title: Powder with entrained gas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 38265.28105585388
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PP: 0.9799693433153424
+          HEND: 3.129865728977989e-05
+          PROP: 0.018998590151678298
+          PRPN: 0.0009999679013683893
+          H2: 7.999743210947114e-07
+      temperature:
+        value: 338
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 130
+        provenance: assumed
+        source: ASSUMED D-003
+  from: R101.s6
+  to: V201.s6
+  template: mix
+- id: S7
+  title: Sweep nitrogen
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 750.0
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          N2: 1.0
+      temperature:
+        value: 298
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 200
+        provenance: assumed
+        source: ASSUMED D-003
+  from: NIT.s7
+  to: V201.s7
+  template: mix
+- id: S8
+  title: Flare header
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1515.2810558538756
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          N2: 0.4949576826705378
+          PROP: 0.4797699997702959
+          PRPN: 0.02525211586647311
+          H2: 2.020169269317849e-05
+      temperature:
+        value: 338
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: ASSUMED D-003
+  from: V201.s8
+  to: VENT.s8
+  template: mix
+- id: S9
+  title: Stripped powder
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 37500.0
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PP: 0.9999680626155236
+          HEND: 3.1937384476380735e-05
+      temperature:
+        value: 338
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 115
+        provenance: assumed
+        source: ASSUMED D-003
+  from: V201.s9
+  to: X201.s9
+  template: mix
+- id: S10
+  title: Homopolymer pellets
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 37500.0
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PP: 0.9999680626155236
+          HEND: 3.1937384476380735e-05
+      temperature:
+        value: 308
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 101.325
+        provenance: assumed
+        source: ASSUMED D-003
+  from: X201.s10
+  to: PELLETS.s10
+  template: mix
+- id: P1
+  title: Gas circulation
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1781.7281604645025
+  from: POWER.p1
+  to: K101.p1
+  kind: energy
+- id: Q1
+  title: Recycle cooling
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 26780.92972585259
+  from: E101.q1
+  to: CW.q1
+  kind: energy
+- id: Q2
+  title: Bin jacket heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 1500.0
+  from: LPS.q2
+  to: V201.q2
+  kind: energy
+- id: P2
+  title: Finishing drives
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 7125.0
+  from: POWER.p2
+  to: X201.p2
+  kind: energy
+- id: Q3
+  title: Pellet cooling
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 6000.0
+  from: X201.q3
+  to: CW.q3
+  kind: energy
+- id: Q4
+  title: Feed vaporisation heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 4251.56142141042
+  from: LPS.q4
+  to: E102.q4
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}
