@@ -276,3 +276,15 @@ def test_manifest_coverage_and_forms_name_the_process():
     assert f"[`{NAME}`](processes/{NAME}/)" in (KIT / "REFERENCE.md").read_text(encoding="utf-8")
     for n in ("1-action-item", "2-engineering-hold", "3-technical-query", "4-design-change"):
         assert f'"{NAME}"' in (KIT / ".github" / "ISSUE_TEMPLATE" / f"{n}.yml").read_text(encoding="utf-8")
+
+
+def test_published_steam_carries_the_lower_bound_warning():
+    exchanges = _load("lca/dataset.yaml")["exchanges"]
+    steam = next(e for e in exchanges if e["key"] == "feed:LPS")
+    notes = steam["link"]["notes"]
+    assert "lower bound" in notes and "D-012" in notes
+    assert "UNRAVEL node P1" in notes and "total steam" in notes
+    assert "benchmarks/comparisons/unravel/comparison.md" in notes
+    uncertainty = steam["uncertainty"]
+    assert uncertainty["gsd2"] == 2.0
+    assert "ASSUMED" in uncertainty["source"] and "D-012" in uncertainty["source"]

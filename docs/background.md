@@ -298,8 +298,10 @@ factors across countries. Compare Ember with the last column to isolate the effe
 - **Steam** follows the site in the open profile (ADR 0058, #1750): the steam market of the site's
   country weights the library's gas boiler (utility-steam-ng-boiler) and open coal, fuel oil and wood
   boilers by the fuel mix of industrial heat ([Regionalisation](regionalisation.md), section 3). The
-  licensed profile keeps its European market. Steam heat counted in kWh is converted on the condensing duty with full
-  condensate return, a lower bound (#1795).
+  licensed profile keeps its European market. Steam heat counted in
+  kWh is the condensing duty at the consumer: 1.80 kg of 11 bar(a) steam per kWh, with an ASSUMED 80 % of
+  the condensate returned at 90 °C, so 4.44 MJ of heat from steam
+  ([ADR 0081](adr/0081-a-kwh-of-steam-heat-is-the-condensing-duty-delivered.md), #1795).
 - **Coke** (soda-ash-1's lime kiln fuel) is a Tier-0 by-product coke oven from the EU iron and
   steel BREF (`lci/open/coke.yaml`); a coke-oven process (#970) can replace it.
 

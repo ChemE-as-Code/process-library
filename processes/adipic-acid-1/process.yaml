@@ -20,7 +20,7 @@ description: |
   electron balance of the ketone), the by-products with NO. The NOx are stripped with air in a
   bleacher and absorbed back to nitric acid (95 % of the NO); the absorber's tail gas, about
   39 mol% N2O, goes to a catalytic N2O decomposition reactor that destroys 92.5 % of what it
-  receives and runs 89 % of the year (the IPCC 2006 defaults), its heat raising steam for the
+  receives and runs 97 % of the year (redundancy ASSUMED), its heat raising steam for the
   water column. The bleached liquor loses its water overhead in a vacuum column, is cooled to
   crystallise adipic acid, and the mother liquor (31 wt% HNO3, 20 % water, 27 % glutaric, 12 %
   succinic, 10 % adipic acid, as US 5,210,297 reports) returns to the reactors; a purge leaves
@@ -32,8 +32,8 @@ description: |
   and the purge for 26.5 wt% glutaric acid in the mother liquor; the reactor feed and the
   recrystallisation liquor are tear streams. The reactors' duties are written by core from the
   formation enthalpies; every other duty comes from scripts/balance.py. Per kg of adipic acid:
-  0.724 kg cyclohexanone, 1.123 kg of 60 wt% nitric acid (0.674 kg HNO3), 1.59 kWh LP steam,
-  0.038 kWh electricity; 229 g N2O generated, 40.5 g emitted. See DESIGN.md for every
+  0.724 kg cyclohexanone, 1.123 kg of 60 wt% nitric acid (0.674 kg HNO3), 1.58 kWh LP steam,
+  0.038 kWh electricity; 229 g N2O generated, 23.5 g emitted. See DESIGN.md for every
   assumption.
 families: [oxygenates]
 keywords: [adipic acid, hexanedioic acid, nitric acid oxidation, cyclohexanone, KA oil, copper vanadium catalyst, N2O, nitrous oxide, N2O abatement, catalytic N2O decomposition, NOx absorption, bleaching, crystallisation, recrystallisation, mother liquor purge, dibasic acids, glutaric acid, succinic acid, nylon 6.6, design specification, recycle]
@@ -80,13 +80,13 @@ chemistry:
   outputs:
     - {chemical: adipic-acid, role: main-product, inventory_key: "product:PROD", note: "Adipic acid, dried crystals, 99.87 wt% (0.09 wt% glutaric, 0.04 wt% succinic acid); the feed of polyamide-66-1"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Water column condensate, 1.28 kg/kg with 0.7 wt% nitric acid, to neutralisation and biological treatment"}
-    - {chemical: nitrogen, role: emission, inventory_key: "product:STACK", note: "Treated tail gas, 0.47 kg/kg (N2 with 16 mol% O2): 40.5 g N2O (registry nitrous-oxide), 3.1 g NO, 26 g CO2 per kg adipic acid; 229 g N2O generated, 82.3 % removed in the yearly average"}
+    - {chemical: nitrogen, role: emission, inventory_key: "product:STACK", note: "Treated tail gas, 0.47 kg/kg (N2 with 17.5 mol% O2): 23.5 g N2O (registry nitrous-oxide), 3.1 g NO, 26 g CO2 per kg adipic acid; 229 g N2O generated, 89.7 % removed in the yearly average"}
     # The dibasic acid melt carries no inventory_key: its slugs (glutaric and succinic acid have
     # none yet) would not name a treatment; it stays a gap (D-011). The dryer vent is water vapour
     # with 1 g/kg nitric acid, counted by its components.
     - {chemical: adipic-acid, role: waste, note: "product:DBA: dibasic acid melt, 71.5 g/kg (52 % glutaric, 26 % succinic, 17 % adipic, 5 % nitric acid by moles) to catalyst recovery and sale (US 5,210,297) or incineration"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.59 kWh/kg of LP steam 450 kPa(a): the water column's reboiler (after the 0.08 kWh/kg from the N2O decomposition), the purge evaporator, the dissolver and the dryer"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.58 kWh/kg of LP steam 450 kPa(a): the water column's reboiler (after the 0.09 kWh/kg from the N2O decomposition), the purge evaporator, the dissolver and the dryer"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.038 kWh/kg: air compressor, liquor pumps, centrifuges and dryer (ASSUMED)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.13 kWh/kg removed: the reactors, the absorber, the condensers and the crystallisers"}
 basis:

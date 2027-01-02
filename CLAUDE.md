@@ -1,5 +1,14 @@
 Engineering work happens in a process folder: start Claude Code in `processes/<id>/` (e.g. `processes/asu-1/`), where that project's `CLAUDE.md`, `AGENTS.md` and `.claude/` skills apply (the skills are not in git: a person runs `cheme skills update` once in the folder after cloning). At this root: the library tooling (`scripts/`, `schemas/`, `chemicals/`, `lci/`, `tests/`); see README.md, REFERENCE.md and CONTRIBUTING.md.
 
+Run `cheme` from the core commit CI pins in `.github/workflows/validate.yml`, not a `cheme` already on the PATH: files it writes (`lca/`, the BFD/PFD, `pac/`, simulation records) from another core are "not current" in CI. From the repository root:
+
+```sh
+PIN=$(grep -om1 'core.git@[0-9a-f]\{40\}' .github/workflows/validate.yml | cut -d@ -f2)
+uvx --python 3.12 --from "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@$PIN" cheme <command>
+```
+
+When main moves the pin while a branch is open, merge main and write the generated files of every process the branch touches again with the new pin (`cheme assess lca --write`, and whatever `cheme validate` then reports outdated).
+
 A new page under `docs/` goes into the `nav:` of `mkdocs.yml` in the same PR; the docs build runs `mkdocs --strict`, which fails on a page the nav does not list. Discovery briefs go under `Discovery briefs`.
 
 A change to the library structure, a schema, the LCI pipeline or the publication rules comes with an Architecture Decision Record (`docs/adr/`, see its README) in the same PR; a process's engineering decisions stay in its `DESIGN.md`.

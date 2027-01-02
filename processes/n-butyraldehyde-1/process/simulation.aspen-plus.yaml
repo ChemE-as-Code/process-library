@@ -9,13 +9,22 @@
 # header. It is a drafted model, not reviewed by an engineer: a cross-check, not the plant's
 # simulator (ADR 0110). The section below is the drafted mapping: the feeds are written, every
 # value the design case does not author is read back.
+#
+# The feed (DESIGN.md D-014): the model's stream S17 is the column's feed ahead of the let-down,
+# so it takes the temperature and pressure of the flowsheet's S23 (the liquid at the stripper's
+# pressure); RADFRAC lets it down adiabatically to the feed stage, which is the step VLV102, left
+# out here. Q8 is the whole reboiler duty (Q1 is R-101's share of it). NOT RUN SINCE: the mapping
+# was changed on 2027-01-01 on a machine without Aspen Plus, so the record
+# (process/simulation-run.aspen-plus.json, .md) is still that of the vapour feed of 2026-12-20
+# and is reported as stale until the cross-check is recorded again (OPEN, D-014).
 # not written (calculated in case design, the input file's value): S17.flow, S17.composition
 schema: cheme/simulation/v1
 kind: simulation
 simulator: aspen-plus
 # The steps dwsim leaves out (process/simulation.yaml): their outlets are this model's
 # boundary feeds, and the cross-check keeps their values (ADR 0112).
-exclude: [M101, R101, R102, V101, P101, C101, X101, K101, C102V, M501]
+# VLV102 as well: RADFRAC lets the feed down itself (see above).
+exclude: [M101, R101, R102, V101, P101, C101, X101, K101, C102V, VLV102, M501]
 aspen:
   release: V14
   timeout_s: 1800                       # the licence checkout alone took over 10 min on some runs
@@ -37,12 +46,12 @@ aspen:
   - path: \Data\Streams\S17\Input\TEMP\MIXED
     unit: K
     from:
-      stream: S17
+      stream: S23
       quantity: temperature
   - path: \Data\Streams\S17\Input\PRES\MIXED
     unit: N/sqm
     from:
-      stream: S17
+      stream: S23
       quantity: pressure
   outputs:
   - path: \Data\Streams\{stream}\Output\RES_TEMP
@@ -84,7 +93,7 @@ aspen:
   - path: \Data\Blocks\C102\Output\REB_DUTY
     unit: Watt
     to:
-      stream: Q1
+      stream: Q8
       quantity: duty
   - path: \Data\Blocks\C102\Output\COND_DUTY
     unit: Watt

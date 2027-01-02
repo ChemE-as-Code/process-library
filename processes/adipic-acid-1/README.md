@@ -24,8 +24,8 @@ section 3.2.2.3; AP-42 6.2):
 2. **NOx recovery (C-101, C-102).** Air strips the dissolved gases; 95 % of the NO is absorbed
    back to nitric acid.
 3. **N2O abatement (R-301).** The tail gas, about 39 mol% N2O, passes a catalytic N2O
-   decomposition reactor (2 N2O -> 2 N2 + O2) at the IPCC 2006 defaults: 92.5 % destroyed, the
-   unit available 89 % of the year. Its heat raises steam for the water column.
+   decomposition reactor (2 N2O -> 2 N2 + O2) with 92.5 % destruction (IPCC 2006) and 97 %
+   availability (ASSUMED). Its heat raises steam for the water column.
 4. **Water removal and crystallisation (C-201, K-201).** A vacuum column boils off the water,
    the liquor is cooled to crystallise adipic acid, and the mother liquor returns to the
    reactors. A purge keeps the by-product acids at the level BASF's US 5,210,297 reports; its
@@ -40,9 +40,9 @@ The make-up nitric acid is `nitric-acid-1`'s 60 wt% acid.
 |---|---|
 | cyclohexanone | 724 kg (92.7 mol% overall yield) |
 | nitric acid | 1124 kg of 60 wt% acid (674 kg HNO3) |
-| LP steam | 1586 kWh (heat delivered) |
+| LP steam | 1579 kWh (heat delivered) |
 | electricity | 38 kWh |
-| N2O generated / emitted | 229 kg / 40.5 kg |
+| N2O generated / emitted | 229 kg / 23.5 kg |
 | NO (as NO) / CO2 to air | 3.1 kg / 26 kg |
 | dibasic acid melt | 71.5 kg |
 | effluent | 1277 kg (0.7 wt% nitric acid) |
@@ -52,9 +52,10 @@ The make-up nitric acid is `nitric-acid-1`'s 60 wt% acid.
 - **The N2O generation is a stoichiometric estimate.** The main reaction is written with N2O as
   its only nitrogen product, 0.75 mol per mol of adipic acid, the ketone's electron balance. The
   IPCC default of 300 kg/t is for KA, whose alcohol takes more nitric acid (D-005).
-- **The abatement uses the IPCC 2006 defaults.** That gives 82 % removal over the year. Modern EU
-  plants do better. Thermal destruction at its IPCC defaults would emit about 10 kg/t (D-008).
-  The downtime is modelled as an 11 % bypass in the one steady case (L-4, core#406).
+- **Abatement availability is uncertain.** The default LCA case `design` assumes redundant
+  catalytic trains with 97 % availability. The `ipcc-tier-1` sensitivity uses the IPCC 2006
+  catalytic default of 89 % and emits 40.5 kg N2O/t. Both represent downtime as bypass
+  (D-008, L-4).
 - **The crystallisation and water removal are set by hand** to reproduce the mother liquor of
   US 5,210,297 (L-1). No property package covers these liquors, so the column, crystalliser and
   dryer duties come from `scripts/balance.py` (L-2, L-3).
