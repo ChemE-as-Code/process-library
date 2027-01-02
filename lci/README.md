@@ -502,12 +502,15 @@ refused); the default build does not change with anything below.
   - `lorry.yaml`: road diesel well-to-tank and the average HGV per tonne-kilometre (DESNZ 2026,
     OGL v3.0; attribution in `lci/open/NOTICE.md`);
   - `transport.yaml` and `lorry.yaml` share the site-dependent road freight id. With
-    `install(location="US")`, use `lorry` for combination truck, `freight-rail` for diesel rail,
-    `freight-inland-barge` for inland barge and `freight-pipeline-gas` for gas recompression.
-    Each falls back to GLO. US screening intensities divide EPA national fuel totals by
-    BTS/FHWA FAF 5.4 work for 2022. These are broad mode proxies, particularly for trucks
-    and barges. Direct emissions cover CO2 only. The inputs link to global diesel supply
-    or site-specific natural gas supply. SmartWay carrier data are excluded because their
+    `install(location="US")`, use `lorry` for the average across all medium and heavy trucks
+    as a proxy for combination trucks, `freight-rail` for diesel rail, `freight-inland-barge`
+    for inland barge and `freight-pipeline-gas` for gas recompression. Each falls back to GLO.
+    US rail uses EPA Hub 2025 Table 8 for 2022 freight. The other modes divide EPA fuel
+    totals by BTS/FHWA FAF 5.4 work for 2022. Truck and barge use Hub CH4 and N2O per
+    kg CO2 scaled to their distillate estimates. All three diesel modes use global diesel
+    supply and European EMEP/EEA proxies for other exhaust flows (no NH3 for marine diesel).
+    Pipeline uses site-specific gas supply and direct CO2 only.
+    SmartWay carrier data are excluded because their
     public-domain status was unconfirmed.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; the country
     versions are in `natural-gas-country.yaml`), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
