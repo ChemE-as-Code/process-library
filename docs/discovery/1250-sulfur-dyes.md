@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1250
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: dyes and pigments
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Sulfur dyes: C.I. Sulphur Black 1 as a pre-reduced liquid
 
 [Issue #1250](https://github.com/ChemE-as-Code/process-library/issues/1250) ·

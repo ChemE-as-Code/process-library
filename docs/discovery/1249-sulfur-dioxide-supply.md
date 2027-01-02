@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1249
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: industrial-gases
+family_note: merchant liquid SO2 from sulfur burning
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Sulfur dioxide supply: merchant liquid from sulfur burning
 
 **Unreviewed discovery brief for [#1249](https://github.com/ChemE-as-Code/process-library/issues/1249) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved. Calculation maturity: **not assessed**.

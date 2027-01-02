@@ -6,6 +6,8 @@ gate: unaccepted
 reviewed: false
 process_id_reserved: false
 process_id: null
+family: nitrogen-organics
+family_note: ''
 items:
   capacity_basis: present
   feeds: present

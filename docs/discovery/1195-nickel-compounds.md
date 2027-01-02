@@ -5,6 +5,8 @@ gate: unaccepted
 reviewed: false
 process_id_reserved: false
 process_id: null
+family: inorganic-chemicals
+family_note: ''
 items:
   capacity_basis: present
   feeds: present

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1221
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: paints and inks
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Printing inks — black mineral-oil news ink
 
 **Unreviewed discovery brief** for [#1221](https://github.com/ChemE-as-Code/process-library/issues/1221), tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174), parent [#306](https://github.com/ChemE-as-Code/process-library/issues/306). Library priority **P3**. No process ID reserved. Calculation maturity not assessed. Discovery priority pending qualification. Deployment of this route is unverified.

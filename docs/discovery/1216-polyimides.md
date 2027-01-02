@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1216
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: web converting and coating
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Polyimides (PMDA–ODA film by thermal imidisation)
 
 [Issue #1216](https://github.com/ChemE-as-Code/process-library/issues/1216) ·

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1224
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: oxygenates
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Propionic acid and propionates
 
 [Issue #1224](https://github.com/ChemE-as-Code/process-library/issues/1224) ·

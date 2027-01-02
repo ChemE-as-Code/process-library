@@ -6,6 +6,8 @@ gate: unaccepted
 reviewed: false
 process_id_reserved: false
 process_id: null
+family: out-of-taxonomy
+family_note: electronic materials
 items:
   capacity_basis: present
   feeds: present

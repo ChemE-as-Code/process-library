@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1253
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: coal tar processing
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Coal tar distillation and pitch
 
 **Unreviewed discovery brief** · [#1253](https://github.com/ChemE-as-Code/process-library/issues/1253) · [Coverage #174](https://github.com/ChemE-as-Code/process-library/issues/174) · [Parent #306](https://github.com/ChemE-as-Code/process-library/issues/306) · P3.

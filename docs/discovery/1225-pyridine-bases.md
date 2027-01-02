@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1225
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: nitrogen-organics
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Pyridine from acetaldehyde, formaldehyde and ammonia, with a picoline co-product
 
 [Issue #1225](https://github.com/ChemE-as-Code/process-library/issues/1225) · P3 ·

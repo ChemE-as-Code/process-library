@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1241
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+family: inorganic-chemicals
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Sodium metal by molten salt electrolysis
 
 [Issue #1241](https://github.com/ChemE-as-Code/process-library/issues/1241) · P3 · Unreviewed discovery brief. Qualification pending.

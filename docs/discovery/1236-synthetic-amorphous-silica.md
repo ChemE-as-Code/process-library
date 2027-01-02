@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1236
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: inorganic-chemicals
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Synthetic amorphous silica: precipitated silica, 125 m²/g
 
 **Unreviewed discovery brief for [#1236](https://github.com/ChemE-as-Code/process-library/issues/1236) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved. Calculation maturity: **not assessed**.

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1243
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: food processing
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Distilled spirits: Scotch malt spirit from pot stills
 
 [Issue #1243](https://github.com/ChemE-as-Code/process-library/issues/1243) ·

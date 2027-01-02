@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1242
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+family: waste-treatment
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Soil remediation by washing metals from sandy soil
 
 **P3 discovery · #1242 · trackers #174 and #306.** Select ex-situ washing

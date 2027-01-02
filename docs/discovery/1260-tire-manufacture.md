@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1260
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: rubber processing
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Tire manufacture: passenger-car radial tires from compounding to cured product
 
 **Unreviewed discovery brief for [#1260](https://github.com/ChemE-as-Code/process-library/issues/1260) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved. Calculation maturity and review: **not assessed**.

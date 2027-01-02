@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1212
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: plastics processing
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Polymer blends and composites: polypropylene compound with 40% short glass fibre
 
 **Unreviewed discovery brief for [#1212](https://github.com/ChemE-as-Code/process-library/issues/1212) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved. Calculation maturity and review: **not assessed**.
