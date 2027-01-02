@@ -132,7 +132,7 @@ scrubber is 0.27 kg/h PCl3 and 2.0 kg/h POCl3.
 
 ## D-008 Distillation (2026-10-28)
 Decision: C-301 light-ends column takes 99.5 % of the PCl3 overhead in a 50 mol% distillate
-(36 kg/h) recycled to R-201, reflux ratio 3; C-302 takes the POCl3 overhead (product) and purges
+(36 kg/h) recycled to R-201, reflux ratio 3 (superseded by D-018); C-302 takes the POCl3 overhead (product) and purges
 0.5 % of its feed as residue to hazardous-waste incineration, reflux ratio 0.5. LP steam at
 400 kPa(a) (417 K) on both reboilers, 38 K above the POCl3 boiling point. All splits and reflux
 ratios ASSUMED; constant molar overflow; liquid cp 0.9 kJ/(kg K) ASSUMED (the thermo liquid heat
@@ -149,7 +149,7 @@ Reason: PCl3 (349 K) and POCl3 (379 K) are 30 K apart, an easy separation (SRC-2
 chlorides by fractional distillation). Taking the product overhead leaves non-volatiles
 (metal chlorides, polyphosphoryl chlorides of SRC-2) in a small residue; their amount is not
 known, so the 0.5 % purge is a placeholder carried by POCl3.
-Not calculated: stage numbers and column sizes (no VLE package).
+Originally not calculated (see D-018 for C-301): stage numbers and column sizes (no VLE package).
 
 ## D-009 Vent scrubbing (2026-10-28)
 Decision: the two vents (25 kg/h together: O2, Ar, Cl2 and chloride vapour) pass a packed
@@ -181,7 +181,7 @@ inventory kept to the pipeline. Fugitive emissions and storage are not counted (
 Decision: lca/lca.yaml, functional unit 1 kg distilled POCl3 at the gate (stream S14),
 attributional, cut-off, design case. Every foreground exchange from the balanced flowsheet:
 P4 0.2031 kg, Cl2 feed 0.7036 kg, O2 feed 0.1046 kg, NaOH 50 wt% 3.87 g, process water 6.88 g,
-electricity 12.9 Wh, LP steam 90.7 Wh (0.327 MJ), cooling water 1.208 kWh rejected (since D-016), chilled
+electricity 13.0 Wh, LP steam 153 Wh (0.551 MJ), cooling water 1.249 kWh rejected (D-018), chilled
 water 0.09 Wh; residue 5.03 g (incineration), spent liquor 11.5 g (wastewater), scrubbed vent
 5.52 g with Cl2 3.5e-8 kg, PCl3 7.7e-9 kg, POCl3 5.0e-8 kg as elementary emissions to air
 (O2, Ar, H2O free). Every background is left unmapped (`missing:` with the activity it should
@@ -304,6 +304,50 @@ PCl3 recycle S11 and the product purity in D-002 depend on it.
 Assumptions: all estimates ASSUMED; the liquid heat capacity is the entry's own placeholder, the
 vapour pressure of PCl3 is thermo's (a single value per temperature, facts only, library ADR 0037),
 and the pinch uses constant molar overflow.
+
+## D-018 C-301 stage balances and utilities (2027-01-02)
+
+Decision for #3098 and #1885. Reflux 3 fails. Adopt 76.08 mol reflux/mol
+distillate, about 1.22 times minimum, with 55 equilibrium stages including
+the partial reboiler. Feed on contact 10 counting from the top, excluding
+the total condenser. This supersedes D-008 and implements D-017.
+
+D-010 gives a range. Adopt the D-008 condenser basis of 120 kPa(a) and
+S12 at 125 kPa(a), linear pressure rise ASSUMED. S11 and S8 at 300 kPa(a)
+are pump discharges. The 50 mol% condensate bubbles at 366.14 K, correcting
+the old 355 K estimate. Bottoms leave at 385.65 K. Neglect pump heating and
+throttle S8 isenthalpically to 120.83 kPa(a). At 323.15 K it remains liquid,
+61.08 K below its bubble point. Sensible deficit divided by feed-weighted
+latent heat gives q minus one of 0.245. The solver uses enthalpy directly.
+
+D-002 allows 4 kg/h PCl3. With about 17.1 kg/h entering and all residual
+PCl3 going to product in C-302, roughly 77% recovery suffices at this feed.
+Keep the ASSUMED 99.5% and equimolar recycle as a conservative operating
+target (21 ppm by mass in product), preserving the oxidation loop balance
+and margin for unmodelled impurities. A lower recovery also reduces D at
+fixed distillate purity and cannot justify the old reflux ratio.
+
+No qualified DWSIM case (D-006). Run `cheme run scripts/c301_column.py`.
+Use SRC-6 vapour pressures and ideal gas with Raoult liquid (ASSUMED for
+similar small, non-hydrogen-bonding chlorides near atmospheric pressure).
+Use D-008 liquid cp and constant component latent heats evaluated at the
+condensate temperature for PCl3 and bottoms temperature for POCl3.
+Measured binary VLE, efficiency and hydraulic sizing remain OPEN.
+
+At each cut solve total, light-key and energy balances from the condenser
+down, using dew equilibrium and binary summation on every contact. Vary
+reflux to match 23.74 mol ppm in the kettle liquid. Equating the two
+sections' compositions at a feed pinch gives minimum reflux 62.10 to
+62.36 across the pressure range. Unlike the D-017 estimate, vapour flow
+varies with enthalpy. At 60 contacts the same split requires 74.11.
+Choose 55 to stay near 1.2 times minimum with fewer contacts.
+
+The condenser removes 32.490 MJ/kmol of overhead vapour (172.3 kW).
+Adding net sensible heat gives 235.5 kW LP steam. P-301 draws 0.26 kW.
+C-302 retains D-008's saturated-feed approximation, neglecting the small
+sensible credit from S12. The flowsheet retains specified splits and
+concept maturity.
+
 
 ## Calculation maturity (2026-10-28)
 `cheme maturity`: calculation maturity none; the claim `concept` (the lowest level of the
