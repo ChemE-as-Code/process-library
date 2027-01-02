@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1258
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: polymers
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Thermoplastic elastomers: linear SBS by anionic solution polymerisation
 
 **Unreviewed discovery brief** for

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1237
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: polymers
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Silicone polymers from cyclic siloxane to 100 cSt fluid
 
 **Unreviewed discovery brief for [#1237](https://github.com/ChemE-as-Code/process-library/issues/1237)** under [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306). Library priority P3. Discovery priority pending qualification. No process ID reserved. Calculation maturity and validation remain unassessed.

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1252
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+family: sulfur-organics
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Surfactant manufacture — sodium LAS slurry
 
 **P3 discovery · unreviewed · calculation maturity not assessed.**

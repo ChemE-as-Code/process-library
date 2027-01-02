@@ -30,6 +30,7 @@ def test_batch(tmp_path):
 
 
 @pytest.mark.parametrize("change", [
+    {"family": "materials"}, {"family": "out-of-taxonomy"}, {"family_note": "food"},
     {"issue": 43}, {"stage": "brief"}, {"gate": "accepted"}, {"reviewed": True},
     {"process_id_reserved": True}, {"process_id": "test-1"}, {"items": {}},
     {"items": dict.fromkeys(d.ITEMS, "missing")},
@@ -45,8 +46,10 @@ def test_report():
     paths = sorted((d.ROOT / "docs/discovery").glob("*.md"))
     rows = d.measure(paths)
     assert d.REPORT.read_text() == d.table(rows)
-    assert all(row["carrier"] == "header" for row in rows[:200])
-    assert not any(row[key] == "unchecked" for row in rows[:200] for key in d.ITEMS)
+    assert all(row["carrier"] == "header" for row in rows[:250])
+    assert all(row["family"] for row in rows[:250])
+    assert all(not row["family"] and not row["family_note"] for row in rows[250:])
+    assert not any(row[key] == "unchecked" for row in rows[:250] for key in d.ITEMS)
 
 
 def test_reservation_and_duplicate(tmp_path):

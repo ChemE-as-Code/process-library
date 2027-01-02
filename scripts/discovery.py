@@ -14,6 +14,9 @@ from brief import ITEMS, NO, STAGE, HeaderLoader, evaluate_standalone, require
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/discovery.csv"
+FAMILIES = {entry["slug"] for entry in yaml.safe_load(
+    (ROOT / "taxonomy/families.yaml").read_text(encoding="utf-8")
+)["families"]}
 STATES = ("present", "absent", "unchecked")
 BATCH_SIZE = 50
 # Last file of the last finished acceptance batch (ADR 0085): every brief up to it has a record.
@@ -46,6 +49,8 @@ def initial(path):
         "reviewed": False,
         "process_id_reserved": None,
         "process_id": None,
+        "family": "",
+        "family_note": "",
         "items": dict.fromkeys(ITEMS, "unchecked"),
     }
 
@@ -73,6 +78,13 @@ def inspect(path):
                 "expected reserved process ID")
     else:
         require(pid is None, "unexpected process ID")
+    family, note = meta["family"], meta["family_note"]
+    require(isinstance(note, str), "invalid family note")
+    if family == "out-of-taxonomy":
+        require(note.strip(), "missing sector")
+    else:
+        require(isinstance(family, str) and (family in FAMILIES or family == note == ""),
+                "invalid family")
     items = meta["items"]
     require(isinstance(items, dict) and items.keys() == ITEMS.keys(), "invalid checklist")
     for key, state in items.items():
@@ -115,7 +127,7 @@ def unrecorded(paths):
 
 RESERVATION = {None: "unknown", False: "no", True: "yes"}
 COLUMNS = ["filename", "batch", "issue", "carrier", "reserved", "process_id",
-           *ITEMS, "deprecated_headings"]
+           "family", "family_note", *ITEMS, "deprecated_headings"]
 
 
 def measure(paths, batch=None):
@@ -136,6 +148,8 @@ def measure(paths, batch=None):
                 "carrier": "header" if meta else "pending",
                 "reserved": RESERVATION[record["process_id_reserved"]],
                 "process_id": record["process_id"],
+                "family": record["family"],
+                "family_note": record["family_note"],
                 **record["items"],
                 "deprecated_headings": " | ".join(aliases(body)),
             })

@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1259
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+family: out-of-taxonomy
+family_note: nonferrous metallurgy
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Thermal refining of crude tin
 
 Discovery brief for #1259. **Unreviewed. Maturity is not assessed.**

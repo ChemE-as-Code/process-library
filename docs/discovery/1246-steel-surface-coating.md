@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1246
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: metal finishing
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Steel surface coating: hot-dip galvanising and coil coating per m² of strip
 
 **Unreviewed discovery brief for [#1246](https://github.com/ChemE-as-Code/process-library/issues/1246) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306).** Priority P3. No process ID is reserved and calculation maturity is not assessed.

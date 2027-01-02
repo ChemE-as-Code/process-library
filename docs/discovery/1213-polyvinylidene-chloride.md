@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1213
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: polymers
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Polyvinylidene chloride · dry methyl acrylate copolymer for film extrusion
 
 [Issue #1213](https://github.com/ChemE-as-Code/process-library/issues/1213) ·

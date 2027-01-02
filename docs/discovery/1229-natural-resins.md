@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1229
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: bio-based-chemicals
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Natural resins · gum rosin from pine oleoresin
 
 [Issue #1229](https://github.com/ChemE-as-Code/process-library/issues/1229) · tracker #174 · parent #306 · P3 · unreviewed.

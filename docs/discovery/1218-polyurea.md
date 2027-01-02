@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1218
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: out-of-taxonomy
+family_note: industrial formulation
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Polyurea (two-component spray system, sold in drums)
 
 [Issue #1218](https://github.com/ChemE-as-Code/process-library/issues/1218) · P3 · trackers

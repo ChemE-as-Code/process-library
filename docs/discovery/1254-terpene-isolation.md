@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1254
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: bio-based-chemicals
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Terpene isolation from gum turpentine
 
 [Issue #1254](https://github.com/ChemE-as-Code/process-library/issues/1254) ·

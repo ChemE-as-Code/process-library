@@ -1,3 +1,22 @@
+---
+stage: design-brief/v1
+issue: 1222
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+family: oxygenates
+family_note: ''
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Propanal for merchant sale by ethylene hydroformylation
 
 [Issue #1222](https://github.com/ChemE-as-Code/process-library/issues/1222) · P3 · Unreviewed discovery brief. Qualification pending. No process ID reserved.
