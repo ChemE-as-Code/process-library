@@ -65,3 +65,10 @@ def test_a_process_whose_output_is_only_a_cut_does_not_cover_the_product():
             assert not made or any(c not in cuts for c in made), f"{r['id']}: {cover} makes only {made}"
     toluene = next(r for r in rows if r["id"] == "toluene")
     assert "processes/p-xylene-1" not in toluene["covered_by"] and "rich-cut" in toluene["note"]
+
+
+def test_reviewed_batches_explain_remaining_gaps():
+    rows = yaml.safe_load((ROOT / "lci/open/coverage/candidates.yaml").read_text(encoding="utf-8"))["candidates"]
+    for row in rows:
+        if row.get("batch") in (3, 5, 7) and row["status"] == "uncovered":
+            assert (row.get("note") or "").strip(), row["id"]
