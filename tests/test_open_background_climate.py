@@ -583,3 +583,11 @@ def test_freight_1822_by_hand(gwp) -> None:
         "tank-wagon-chemicals": 0.14 * 110 / (3.6 * 85) * hv,
     }.items():
         assert _score(f"freight-{mode}", "GLO") == pytest.approx(expected, rel=1e-5)
+
+
+def test_batch_1811_6_vial_forming_by_hand(gwp) -> None:
+    """One kg of tubing, handling at 20 kW / 100 kg/h and furnace reheating."""
+    tubing = _score("glass-pharma-tubing", "GLO")
+    handling = 20 / 100 * _score("electricity-mv", SITE)
+    forming = 600 / 1000 / 0.30 * _score("heat-natural-gas-furnace", "GLO")
+    assert _score("glass-vial-pharma", "GLO") == pytest.approx(tubing + handling + forming, rel=1e-9)

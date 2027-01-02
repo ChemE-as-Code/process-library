@@ -1,0 +1,421 @@
+# Batch 6 (#3172). Per kg, equipment kW divided by throughput in kg/h gives kWh/kg.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: steel-structural-fabricated
+  name: fabricated hot-dip galvanised steelwork (open Tier-0)
+  reference_product: fabricated hot-dip galvanised steelwork
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: steel-sections
+    amount: 0.98
+    source: ASSUMED balance after coating
+  - use: zinc
+    amount: 0.02
+    source: ASSUMED 0.04 m² exposed per kg times 0.5 kg zinc per m²
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED 100 kW cutting and welding line at 1000 kg/h
+  - use: heat-natural-gas-furnace
+    amount: 0.5
+    source: ASSUMED steel heat capacity 0.5 kJ/kg/K times 400 K divided by 40% efficiency, rounded to MJ/kg
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes pickling and bath
+    dross.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: aluminium-window-frame
+  name: extruded aluminium window frame (open Tier-0)
+  reference_product: extruded aluminium window frame
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: aluminium
+    amount: 1
+    source: ASSUMED all-metal frame from primary aluminium
+  - use: electricity
+    amount: 0.4
+    source: ASSUMED 400 kW press and saws at 1000 kg/h
+  - use: heat-natural-gas-furnace
+    amount: 1
+    source: ASSUMED 1 kJ/kg/K times 450 K at 45% heating efficiency
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes glazing, finishes
+    and hardware.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: copper-pipe
+  name: drawn copper plumbing tube (open Tier-0)
+  reference_product: drawn copper plumbing tube
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: copper
+    amount: 1
+    source: ASSUMED pure cathode to seamless tube
+  - use: electricity
+    amount: 0.3
+    source: ASSUMED 300 kW extrusion and drawing at 1 tonne/h
+  - use: heat-natural-gas-furnace
+    amount: 2
+    source: ASSUMED melting and annealing at 0.4 kJ/kg/K times 1500 K cumulative rise plus 200 kJ/kg fusion, 40%
+      efficiency
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes lubricant and fittings.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: pvc-pipe
+  name: rigid PVC pipe (open Tier-0)
+  reference_product: rigid PVC pipe
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyvinyl-chloride-atlas
+    amount: 1
+    source: ASSUMED unfilled neat resin with trim returned to the hopper
+  - use: electricity
+    amount: 0.3
+    source: ASSUMED 100 kW screw drive plus 50 kW heaters and cooling at 500 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes stabilisers, pigments,
+    reinforcement and jointing.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: pe-pipe
+  name: HDPE pressure pipe (open Tier-0)
+  reference_product: HDPE pressure pipe
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyethylene-hdpe-atlas
+    amount: 1
+    source: ASSUMED unfilled neat resin with trim returned to the hopper
+  - use: electricity
+    amount: 0.25
+    source: ASSUMED 100 kW screw drive plus 50 kW heaters and cooling at 600 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes stabilisers, pigments,
+    reinforcement and jointing.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: pvc-window-profile
+  name: rigid PVC window extrusion (open Tier-0)
+  reference_product: rigid PVC window extrusion
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyvinyl-chloride-atlas
+    amount: 1
+    source: ASSUMED unfilled neat resin with trim returned to the hopper
+  - use: electricity
+    amount: 0.5
+    source: ASSUMED 100 kW screw drive plus 50 kW heaters and cooling at 300 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes stabilisers, pigments,
+    reinforcement and jointing.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: cement-board-fibre
+  name: air-cured fibre cement sheet (open Tier-0)
+  reference_product: air-cured fibre cement sheet
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: cement-cem-i
+    amount: 0.8
+    source: ASSUMED binder balance after fibre and bound water
+  - use: kraft-pulp-bleached
+    amount: 0.1
+    source: ASSUMED cellulose reinforcement, 10% by finished mass
+  - use: water
+    amount: 0.1
+    source: ASSUMED 10% retained moisture and hydration water, white water recirculated
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 100 kW mixing and pressing at 500 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. No autoclave, mineral filler
+    or surface treatment.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: cement-fibre-pipe
+  name: air-cured cellulose cement pipe (open Tier-0)
+  reference_product: air-cured cellulose cement pipe
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: cement-cem-i
+    amount: 0.75
+    source: ASSUMED binder balance after fibre and bound water
+  - use: kraft-pulp-bleached
+    amount: 0.15
+    source: ASSUMED cellulose reinforcement, 15% by finished mass
+  - use: water
+    amount: 0.1
+    source: ASSUMED 10% retained moisture and hydration water, white water recirculated
+  - use: electricity
+    amount: 0.25
+    source: ASSUMED 100 kW mixing and pressing at 400 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. No autoclave, mineral filler
+    or surface treatment.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: glass-flat-laminated
+  name: laminated safety glass with EVA film (open Tier-0)
+  reference_product: laminated safety glass with EVA film
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glass-flat-float
+    amount: 0.96
+    source: ASSUMED two panes each 12 kg/m² divided by 25 kg/m²
+  - use: eva-resin-feed
+    amount: 0.04
+    source: ASSUMED film extrusion omitted, 1 kg interlayer per 25 kg laminate
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED vacuum oven at 50 kW and 500 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes edge finishing.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: glass-vial-pharma
+  name: formed borosilicate vial (open Tier-0)
+  reference_product: formed borosilicate vial
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: pharma-tube-feed
+    amount: 1
+    source: ASSUMED one kg tubing converted with no net reject loss
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 20 kW handling and inspection at 100 kg/h
+  - use: heat-natural-gas-furnace
+    amount: 2
+    source: ASSUMED equivalent full mass reheated through 600 K at 1 kJ/kg/K with 30% efficiency
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes sterile filling and
+    closure.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: insulation-wood-fibre
+  name: wet formed wood fibre insulation (open Tier-0)
+  reference_product: wet formed wood fibre insulation
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: pulp-mechanical
+    amount: 1
+    source: ASSUMED mechanically refined fibre, self-bonded board
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 100 kW forming press at 500 kg/h
+  - use: heat-from-steam
+    amount: 5
+    source: ASSUMED press cake retains 1.5 kg excess water per kg board, 2.5 MJ/kg evaporation at 75% dryer efficiency
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes hydrophobes and finishing.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: insulation-xps
+  name: extruded polystyrene insulation core (open Tier-0)
+  reference_product: extruded polystyrene insulation core
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polystyrene-gp-atlas
+    amount: 0.96
+    source: ASSUMED resin balance after expansion
+  - use: isopentane
+    amount: 0.04
+    source: ASSUMED 4% physical blowing agent retained at gate
+  - use: electricity
+    amount: 0.6
+    source: ASSUMED 180 kW foam extrusion train at 300 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes flame retardant and
+    subsequent blowing agent losses.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: adhesive-epoxy
+  name: two-part epoxy adhesive kit (open Tier-0)
+  reference_product: two-part epoxy adhesive kit
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: epoxy-resin-liquid
+    amount: 0.9
+    source: ASSUMED nine mass parts liquid resin per part hardener
+  - use: ethyleneamines-atlas
+    amount: 0.1
+    source: ASSUMED one mass part amine per ten parts kit
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 10 kW metering and filling at 200 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes packaging and cure
+    at use.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: varnish-coating-powder
+  name: epoxy coating powder (open Tier-0)
+  reference_product: epoxy coating powder
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: epoxy-resin-liquid
+    amount: 0.8
+    source: ASSUMED liquid DGEBA upstream proxy for solid epoxy binder
+  - use: limestone
+    amount: 0.2
+    source: ASSUMED ground carbonate extender at 20%
+  - use: electricity
+    amount: 0.4
+    source: ASSUMED 80 kW compounding and grinding at 200 kg/h
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes binder advancement,
+    cure additives and application.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
+- id: rebar-epoxy-coated
+  name: fusion bonded epoxy reinforcing bar (open Tier-0)
+  reference_product: fusion bonded epoxy reinforcing bar
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: bare-rebar-feed
+    amount: 0.99
+    source: ASSUMED balance after powder deposition
+  - use: epoxy-powder-feed
+    amount: 0.01
+    source: ASSUMED 0.03 m² bar surface per kg times one third kg coating per m²
+  - use: electricity
+    amount: 0.1
+    source: ASSUMED induction heating through 250 K at 0.5 kJ/kg/K and 50% efficiency gives 0.069 kWh/kg plus 0.031
+      for blasting and conveying
+  source: ASSUMED net recipe per kg at the factory gate with internal trim recovery. Excludes powder losses.
+  data_quality:
+    status: screening
+    reference_year: 2027
+    geography: Global engineering scenario without regional production weights.
+    sources:
+    - citation: ChemE-as-Code process-library, batch 6 engineering balances (#3172), docs/open-coverage.md section
+        7
+      licence: own-work
+      terms: Original calculations and open supply links under CC BY 4.0, see repository README.
+    notes: ASSUMED equipment loads at steady throughput. Upstream suppliers carry fuel and material emissions and
+      resources. No separate plant water, fugitive releases or waste treatment quantified. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).
