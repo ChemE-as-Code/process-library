@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "sodium-percarbonate-1",
+    "issue": 1619,
+    "author": "claude"
+  },
+  "sha256": "63f12fe48ce96b67629ca1309165e01d238b02c311c70c5a8ff69a882e0a6f57",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-003 sets 50 kt/a of coated product in 8000 h/a, 6.25 t/h, ASSUMED."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-003 and D-005 feed soda ash (counted as pure), 50 wt% hydrogen peroxide, sodium chloride, stabiliser, a 20 wt% sodium sulfate solution and wash water."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-003 specifies solid coated granules with 13.8 wt% active oxygen, 5 wt% sodium sulfate coating, 0.5 wt% moisture in the core, 900-1200 kg/m\u00b3 and 650-850 \u00b5m."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 selects cooled crystallisation with sodium chloride as salting-out agent, then centrifuge, fluidised-bed dryer and coater."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-003 includes dissolving through coating, screening, dust recovery and liquor recycle. Feed production, effluent treatment, packaging and blending are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-003 and D-005 label capacity, coating, core composition, 5 % peroxide decomposition, cake moisture and wash water as ASSUMED. Section 4 calls the 5 % optimistic."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-002 compares four routes with energy and sodium to water per tonne where found. Section 4 compares peroxide strengths per tonne of coated product, section 1 the Tier 0 estimate per kg."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 8 names a BFD and a balanced PFD with specified splits, after the choice of batch or continuous crystalliser."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "DESIGN.md, README.md and process.yaml agree on feeds, product, route and amounts. An independent recalculation reproduces the 1660.5 kg balance, the four purge cases (purge 570, 353, 113 and 430 kg/t), 13.8 wt% active oxygen, 15.9 kt/a peroxide and 1.30 GJ/t of drying and coating heat. hydrogen-peroxide-1 supplies 50 kt/a (100 %) as 50 wt% solution, so the one-third share holds."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "S11 supports composition, 900-1200 kg/m\u00b3 and the wet, spray and dry routes. S12 supports the 50 and 110 \u00b0C figures, 600 m\u00b3 per tonne, class 5.1, metals and steel grades. S14 values match hydrogen-peroxide-1 and were also seen in the 1982 NBS tables, p. 2-38. Only the WebBook start page was fetched. The Tier 0 activity records the same raw material ranges of S1 Table 7.85, which is no reading of S1. Not seen: S1 (the service returned an outage page), patents S2-S10 (429) and S13 (403). The 2025 paper and Ullmann's are declared unread and carry no value."
+    },
+    "open": [
+      "S1, the LVIC-S BREF, could not be opened (outage page). It carries the energy ranges, sodium to water, consumption ranges, cake moisture, dust and the EU capacity behind the plant size.",
+      "Patents S2-S10 could not be opened (429). S2 carries the mother liquor composition and crystalliser conditions of the balance, S6 the coating, the others the route comparison and storage limits.",
+      "S13 could not be opened (403). It carries the decomposition enthalpy used for the crystalliser cooling duty.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Peroxide loss from plant or pilot data, limit for sodium salts to water, 50 or 70 wt% peroxide, and a coating specification.",
+      "Solubility and growth data for the quaternary system, dryer and coater safety, peroxide destruction in the purge.",
+      "3 - Develop BFD. It must show liquor recycle, purge, cake wash, dryer and coater with separate water outlets, using the specified splits of D-005. The choice of batch or continuous crystalliser comes first. S2 still has to be checked as the basis of the liquor."
+    ]
+  }
+}
