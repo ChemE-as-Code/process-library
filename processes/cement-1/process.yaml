@@ -1,0 +1,40 @@
+# Manifest-only design brief (issue #1566): no flowsheet, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: cement-1
+brief: {issue: 1566, author: codex}   # inferred: the commit that added DESIGN.md names no agent
+title: Portland cement (CEM I) by finish grinding of clinker (design brief)
+summary: >-
+  Design brief. Cooled clinker, gypsum and a minor limestone addition are interground in a
+  closed-circuit ball mill to dry bulk cement. Recipe per tonne only: the capacity is open. No
+  flowsheet and no inventory.
+families: [cement-lime]
+keywords: [Portland cement, CEM I, finish grinding, ball mill, clinker, gypsum, design brief]
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cement-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. Capacity, schedule and product fineness are open.
+lca:
+  source: none   # design brief: no inventory exists yet
+# No `basis`: DESIGN.md D-002 works per 1 t of dry cement and leaves capacity and schedule open.
+# The mass shares are the ASSUMED recipe of DESIGN.md D-002.
+chemistry:
+  inputs:
+    - {chemical: cement-clinker, role: feedstock, note: "Cooled grey clinker of cement-clinker-1, 93 % (ASSUMED)"}
+    - {chemical: gypsum, role: feedstock, note: "Crushed natural gypsum as set regulator, 5 % (ASSUMED)"}
+    - {chemical: limestone, role: feedstock, note: "Fine crushed limestone as minor constituent, 2 % (ASSUMED)"}
+  outputs:
+    - {chemical: cement, role: main-product, note: "product:CEM: dry bulk cement, target CEM I 42.5 N (ASSUMED). No dataset exists yet."}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Mill, separator, fans and conveying; voltage and demand open"}
+    - {chemical: air, role: utility, note: "Mill ventilation and separator air"}
+references:
+  - {title: "Verma, Improving a plant's operational cost structure, International Cement Review, July 2024", url: "https://holtecnet.com/holtecdocs/TechnicalPapers/p_2024_3.pdf", note: "Table 1 read; mill-system comparison only"}
+  - {title: "Gypsum dehydration potential and mean residence time of a stirred media mill, ZKG International 2/2022", url: "https://www.zkg.de/en/artikel/zkg_Gypsum_dehydration_potential_and_mean_residence_time_of_a_stirred_media-3749114.html", note: "sections 1-2 read; mechanism only"}
+  - {title: "ECRA, Future Grinding Technologies", url: "https://www.ecra-online.org/research/future-grinding-technologies", note: "concepts only"}
+  - {title: "Commission Implementing Decision 2013/163/EU", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013D0163", note: "BAT 29 on collected dust read"}
+  - {title: "HSE, Construction hazardous substances: Cement", url: "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cement.htm", note: "hazard identification only"}

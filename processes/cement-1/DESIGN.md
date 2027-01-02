@@ -10,9 +10,9 @@ Strength class and normal early strength are targets pending tests and standards
 
 [Issue #1566](https://github.com/ChemE-as-Code/process-library/issues/1566) is a proposal
 under #306 and #174. Human acceptance, calculation maturity and independent review remain open.
-The folder name reserves no stable ID. A later registration PR could propose mixture slug
-`cement`, family `cement-lime`, coverage id and chemical `cement` (common hydraulic cements),
-variant `cem-i-ball-mill`, upstream `cement-clinker`, with tier and ranking pending evidence.
+The folder is registered as a brief only (#3158): mixture slug `cement`, family `cement-lime`,
+coverage id and chemical `cement` (common hydraulic cements), variant `cem-i-ball-mill`, upstream
+`cement-clinker`. It covers nothing, and its tier and ranking are pending evidence.
 
 ## D-002 Feed basis and gate
 

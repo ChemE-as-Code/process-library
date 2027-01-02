@@ -1,0 +1,50 @@
+# Manifest-only design brief (issue #1534): no flowsheet, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: fatty-alcohol-ethoxylates-1
+brief: {issue: 1534, author: claude}
+title: Fatty alcohol ethoxylate (C12-14, 7 EO) by semi-batch ethoxylation (design brief)
+summary: >-
+  Design brief. A linear C12-14 fatty alcohol takes up 7 mol of ethylene oxide per mol in a
+  KOH-catalysed semi-batch reactor, then stripping and neutralisation with acetic acid. Proposed
+  basis 20 000 t/a on one dedicated train. No flowsheet and no inventory.
+families: [oxygenates]
+keywords: [fatty alcohol ethoxylate, nonionic surfactant, ethoxylation, ethylene oxide, semi-batch, detergent, design brief]
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/fatty-alcohol-ethoxylates-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. The grade, capacity and limits await acceptance by a person.
+lca:
+  source: none   # design brief: no inventory exists yet
+# Amounts are ideal stoichiometry per kg of adduct (DESIGN.md D-007), not a plant balance.
+chemistry:
+  inputs:
+    - {chemical: fatty-alcohols-c12-c14, role: feedstock, note: "Hydroxyl value 289 mg KOH/g, 0.386 kg/kg; no library producer"}
+    - {chemical: ethylene-oxide, role: feedstock, note: "Chilled liquid, 0.614 kg/kg, from ethylene-oxide-1"}
+    - {chemical: potassium-hydroxide, role: reactant, note: "Catalyst, 0.10 wt% of the product (ASSUMED)"}
+    - {chemical: acetic-acid, role: reactant, note: "Neutralises the catalyst; the potassium acetate stays in the product"}
+  outputs:
+    - {chemical: fatty-alcohol-ethoxylates, role: main-product, note: "product:AE7: C12-14 alcohol with 7 EO on average, undiluted liquid. No dataset exists yet."}
+    - {chemical: wastewater, role: waste, note: "Drying condensate and vent scrubber liquor; amounts open"}
+  utilities:
+    - {chemical: nitrogen, role: utility, note: "Inerting and stripping; demand open"}
+    - {chemical: electricity, role: utility}
+    - {chemical: steam, role: utility, note: "Heating, drying and stripping; demand open"}
+    - {chemical: cooling-water, role: utility, note: "Removes the heat of reaction"}
+basis:
+  capacity: "20 000 t/a of C12-14 alcohol ethoxylate with 7 EO (proposed, DESIGN.md D-005)"
+  operating_hours_per_year: 8000   # ASSUMED, DESIGN.md D-005
+  location: generic European site (ASSUMED)
+references:   # the full source register with what was read is in DESIGN.md
+  - {title: "US 4 967 017 A (Henkel, 1990) alcohol ethoxylates of reduced residual ethylene oxide", url: "https://patents.google.com/patent/US4967017A/en"}
+  - {title: "CN 104666283 B, dodecanol ethoxylate of low impurity content", url: "https://patents.google.com/patent/CN104666283B/en"}
+  - {title: "US 2008/0132729 A1 (Bayer MaterialScience) continuous ethoxylation", url: "https://patents.google.com/patent/US20080132729A1/en"}
+  - {title: "Di Serio et al. (2021) Front. Chem. Eng. 3:644719", doi: 10.3389/fceng.2021.644719}
+  - {title: "Neyraval et al. (2022) Explosion of 14th January 2020 at IQOXE, Chem. Eng. Trans. 90, 649-654", doi: 10.3303/CET2290109}
+  - {title: "Rogers and Hermann (2003) Upgrading an alkoxylation facility, IChemE Symp. Ser. 149", url: "https://www.icheme.org/media/10058/xvii-paper-43.pdf"}
+  - {title: "HERA (2009) Alcohol Ethoxylates, version 2.0", url: "https://www.heraproject.com/files/34-F-09%20HERA%20AE%20Report%20Version%202%20-%203%20Sept%2009.pdf"}
+  - {title: "IFC (2003) Ecogreen, summary of proposed investment 11696", url: "https://disclosures.ifc.org/project-detail/ERS/11696/ecogreen", note: "capacity basis only"}
