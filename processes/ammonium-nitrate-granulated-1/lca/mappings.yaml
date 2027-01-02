@@ -1,0 +1,20 @@
+# ammonium-nitrate-granulated-1's own exchange overrides for the Atlas LCI build (build_lci.py,
+# ADR 0022). Schema: schemas/lci-process-mappings.schema.json. Electricity, cooling water and the
+# effluent are linked by the shared lci/mappings.yaml. The magnesium sulfate stays a gap: the
+# shared vocabulary has no entry for it (DESIGN.md D-010).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NHF": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia (240 K), kg for kg; vaporised here on the evaporator's waste heat (D-003)"}
+  "feed:HNF": {dataset: {path: processes/nitric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer nitric-acid-1, weak nitric acid 60 wt% counted by mass of solution, the strength this plant takes (D-003)"}
+  "feed:CLF": {use: clay, source: "the coating clay as the shared clay entry, kg for kg: clay as dug, without the grinding and drying of a coating kaolin (a proxy, 2 kg/t, D-010)"}
+  # ADR 0055: the dataset states no particle size; the dust takes AP-42's size split for an
+  # ammonium nitrate rotary drum granulator carried through a wet scrubber.
+  "emission:AN":
+    biosphere: "dust.can-drum-granulator-wet-scrubber"
+    source: "ammonium nitrate dust of the granulation after cyclones and scrubber, S27 (D-007); the entry rests on AP-42's rotary drum granulator size distribution, VERY UNCERTAIN after control (see the entry)."
+  "emission:MGS":
+    biosphere: "dust.can-drum-granulator-wet-scrubber"
+    source: "the magnesium sulfate in the same granulation dust, S27 (D-007)."
+  "emission:CLY":
+    biosphere: "dust.can-drum-granulator-wet-scrubber"
+    source: "coating clay in S27: 0 in the design case, the clay is added after the scrubbed section (D-007)."
