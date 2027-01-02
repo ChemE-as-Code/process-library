@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1029
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1029-high-performance-fibres.md
+    issue: 1029
+    author: claude
+  sha256: fd0885fef91ee674800a88fcdb8f1aa276655c1f73383045ed5e5bbc8be39359
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of yarn on bobbins at 4.5% water. A 10,000 t/a plant is used only
+          as an illustration.
+      feeds:
+        state: present
+        evidence: Boundary and feed takes dry PPTA powder (inherent viscosity 5.6, 0.20% NMP), oleum with
+          30% free SO3, caustic, peroxide and finish. Whole process quantifies them.
+      product_grade_state:
+        state: present
+        evidence: Product is untwisted para-aramid filament yarn, 1,667 dtex, 1,000 filaments, 2,050 mN/tex,
+          94.5% polymer and 1.0% finish.
+      route:
+        state: present
+        evidence: Dry-jet wet spinning from sulfuric acid with three evaporation steps and oleum make-up
+          is the reference. Gel-spun polyethylene is second.
+      boundary:
+        state: present
+        evidence: Boundary starts at purchased polymer and ends at bobbins with acid recovery inside.
+          Polymerisation, pulp and biological sulfate treatment are outside.
+      assumptions:
+        state: present
+        evidence: Inputs we chose lists 30 kg waste yarn, 12% wash acid, 96% recycled acid and the upper
+          estimate of 58.6 kg acid neutralised.
+      comparison:
+        state: present
+        evidence: Energy sets a calculated 6.6 kg steam per kg yarn beside 6.8 from the 2019 Emmen site
+          use at permitted capacity.
+      target:
+        state: present
+        evidence: Next deliverable is a process folder for spinning and acid recovery with a rigorous
+          evaporation model.
+    consistency:
+      confirmed: true
+      evidence: Recomputed polymer (976.95 kg), dope acid (4,058.9), oleum (1,510.2), surplus acid (1,618.3),
+        totals of 15,479.7 kg, sulfur (527.0 kg each way), caustic (47.8 kg), evaporation (33.3 t of acid)
+        and steam (6.6 kg/kg). All agree. The library confirms 98.5% acid from sulfuric-acid-1 and an
+        oleum entry at 32% free SO3.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 40,000 and 4,200 t/a, oleum limits, acid strengths, 2019 energy including
+        the steam figure as printed, sulfate and ethanol limits, NMP content; [2] 19.4% dope in 100.1%
+        acid, spinning conditions and the Example XI yarn row; [3] yarn classes and moisture; [4] the
+        acid recovery stages, oleum and surplus; [5] decalin ratio and recycle; [7] 258 t of sulfate in
+        2019; [11] 20% dope and 0.8% caustic; [12] steam at 160 °C; [14] 8.7 kg CO2e; and the capacities
+        in [6], [8]-[10], [13], [16]-[21] and [23]-[27]. [22] supports commercial production. Patents
+        [2], [4], [5], [11] and [12] were read from page images at the cited passages. Unreachable: [15],
+        excluded by robots.txt.'
+    open:
+    - 'Source not read: [15] Directive 2009/161/EU (robots.txt), which carries the workplace limits for
+      sulfuric acid mist, NMP and hydrogen sulfide. No balance or scope figure depends on it. Needed:
+      a reader who confirms the three limits in the annex.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - The brief puts the PPTA polymer entry first. Its specification is defined well enough here for a
+      purchased feed, so the upstream dataset can follow in its own work.
+    - Fate and credit of the 1.6 t of surplus acid must be decided before any footprint.
+    - Metered yarn output, electricity by step, finish recipe and hazard review.
 ---
 # High-performance fibres: para-aramid filament yarn from sulfuric acid
 

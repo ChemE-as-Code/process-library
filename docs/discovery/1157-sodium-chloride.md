@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1157
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,78 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1157-sodium-chloride.md
+    issue: 1157
+    author: claude
+  sha256: 6dfd50daf650003e0475722f7f01fd560464b12c13842ce44d16d90e35ec02d9
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 kg of salt counted dry, or 1,025.6 kg as delivered. The reference
+          size is one train of 1.25 Mt/a, 156 t/h over 8,000 h/a, with split and hours ASSUMED.
+      feeds:
+        state: present
+        evidence: Mass balance takes 4,035.6 kg raw brine with 5.45 kg lime, 2.31 kg soda ash and 2.85
+          kg carbon dioxide per tonne. Energy adds 0.84 t steam and 71 kWh.
+      product_grade_state:
+        state: present
+        evidence: The property table gives undried industrial salt for membrane cells at 99.9 wt% NaCl
+          dry basis and 2.5 wt% moisture after the centrifuge, loaded in bulk.
+      route:
+        state: present
+        evidence: Route choice selects solution-mined vacuum salt in four effects. Vapour recompression
+          is the main variant; rock and solar salt are comparators.
+      boundary:
+        state: present
+        evidence: Boundary holds solution mining, purification, evaporation, centrifuging and mother liquor
+          return inside. Steam raising, well drilling, drying, reagents, purge treatment and cavern closure
+          are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: equal split of 2.5 Mt/a, 8,000 h/a, densities at 20 °C, equal effects, absolute
+          steam pressure and 90% boiler efficiency.'
+      comparison:
+        state: present
+        evidence: Checks sets 2.86 t evaporation beside 3.1 t in the Dutch study and 2.75-2.77 t in a
+          second patent, and the brine analysis beside the study's. Carbon dioxide is 114 against 116
+          kg/t for Hengelo.
+      target:
+        state: present
+        evidence: Next step and priority names a block balance of the vacuum-salt loop with explicit mother-liquor
+          recycle, in four-effect and recompression cases.
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Running the printed script reproduces the brine, purge, reagent,
+        sludge and 2,859 kg evaporation figures, the ion residuals, the purified brine and standalone
+        columns, 3.49 t well water, 1.83 GJ steam heat, 114 kg CO2, 207-227 kWh/t for recompression, the
+        rock salt and seawater figures and the train flows. Users match their entries: chlor-alkali-1
+        1.71, soda-ash-1 5.78, sodium-chlorate-1 0.550, copper-i-chloride-1 2.55 and potassium-chloride-1
+        3.155 kg/kg. The brief states where its steam and heat sources disagree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] plant table, two units of four evaporators at Hengelo, 120/95/70/50 °C,
+        steam at 3.3 bar and 150 °C, 71 kWh/t, 79 TJ/Mt, 2.5% moisture, 291 kt CO2, Tables 6 and 9; [4]
+        9% steam saving and 1.66 Mt/a; [6] market shares and prices; [8] room and pillar mining; [9] and
+        [10] seawater figures; [12] by recalculation. The table of [1] prints 3,000 kt for Hengelo; the
+        brief''s 2,500 kt fits the licences and the 37% share. Not in the text: Figure 1 of [1]. Unreachable:
+        patents [2] and [5], HTTP 429; [3] and [7], landing pages only; [11] and [13], excluded by robots.txt.'
+    open:
+    - 'Sources not read: patent [2] (HTTP 429), which alone carries the ion balance; patent [5] (HTTP
+      429), the recompression case; [3] (landing page only), the salt grades and energy ranges; [7] (landing
+      page only), the rock salt energy; Figure 1 of [1] (not in the retrieved text), the 0.84 t steam,
+      3.1 t evaporation and 3.3 t well water; [11] and [13] (excluded by robots.txt), the Polish power
+      figure and the gas emission factor. Needed: a check of these passages, [2] and Figure 1 of [1] first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Purified brine for soda-ash-1 waits for a sourced standalone purification and a check of the 26
+      wt% NaCl.
+    - Measured brine, purge and sludge data, and the purification scheme and output of Hengelo today.
+    - Crystal growth, boiling-point rise, wash water, purge outlet and the hazard study.
 ---
 # Sodium chloride: undried vacuum salt for chlor-alkali
 

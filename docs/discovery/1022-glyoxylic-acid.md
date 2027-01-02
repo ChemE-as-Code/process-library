@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1022
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,96 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1022-glyoxylic-acid.md
+    issue: 1022
+    author: claude
+  sha256: 523a9e4838c3fffd0c04bdeaf1371a1a70fe6a6db75443d2204d46f763999e4a
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of acid on a 100% basis delivered as 2,000 kg of 50% solution,
+          and Capacity adds an ASSUMED 25,000 t/a of solution, 12,500 t/a of acid at 1.56 t/h over 8,000
+          h.
+      feeds:
+        state: present
+        evidence: Boundary and the reference table fix purchased 40% glyoxal (2,645 kg), 60% nitric acid
+          (567 kg), oxygen 180.3 kg for NO recovery and 24 kg of hydrochloric acid make-up per tonne of
+          acid.
+      product_grade_state:
+        state: present
+        evidence: Product gives 50 wt% solution, at least 95% pure on a dry basis, nitric acid below 0.1%
+          of the solution, with reseller limits of 1% oxalic and 0.5% glyoxal noted and producer limits
+          OPEN.
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects nitric acid oxidation of purchased glyoxal with
+          hydrochloric acid present, keeps oxygen as the main variant and the maleic anhydride/ozone route
+          as a second reference, and rejects electrolysis.
+      boundary:
+        state: present
+        evidence: 'Boundary and process chain lists inside (oxidation, concentration, two oxalic acid
+          separations, finishing, off-gas absorption, HCl recovery), purchased streams and what stays
+          outside, with glyoxal production left to #1021.'
+      assumptions:
+        state: present
+        evidence: 'Marked: 97.5% conversion and 78% yield carried over from the oxygen patent, 92% of
+          lost glyoxal to oxalic acid, 95% recovery after the reactor, the 100% basis for the 100 kg N2O
+          factor, all other reduced nitrogen as NO, 90% NO recovery and the residual acids in the product.'
+      comparison:
+        state: present
+        evidence: The electron count ties N2O to nitric acid and is tested against patent Example 2 (3.305
+          against 3.30 kmol of electrons), against the plant's own nitric acid purchases (0.32-0.36 t/t
+          at 60% strength against the 0.340 t/t the reference needs) and against oxalic-acid-1's 6.7 kg
+          N2O/t.
+      target:
+        state: absent
+        evidence: Read the whole file. 'Before building the process' is seven data requests (measured
+          N2O, which version plants run, the off-gas patent, specifications, steam and power, solubility,
+          whether to add the maleic route); no next output such as a BFD or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the whole balance: 1,052.6 kg acid made = 14.22 kmol, 18.23 kmol glyoxal =
+        1,058 kg, 3.27 kmol to oxalic and 0.28 to CO2, 43.2 kmol of electrons, 2.27 kmol N2O taking 18.2,
+        8.35 kmol NO, 812 kg nitric acid reacted, 473 recovered and 340 fresh; the reference table closing
+        at 3,415.6 kg with carbon 437.9 and nitrogen 75.6 kg, including the 398.2 kg of oxalic dihydrate
+        once the 10 kg left in the product is taken out; the 96.4% dry purity and the 74% overall yield;
+        the oxygen variant (12.5 kg nitric acid, 4 kg N2O, 339.9 kg oxygen from the same electron count);
+        all eight sensitivity rows, including the 70% selectivity row which only reproduces if read as
+        selectivity at 97.5% conversion (1,209 kg glyoxal); the 20-30% and 61% N2O shares of the raw off-gas;
+        the plant nitric acid table for all three years (0.496 t/t theoretical, 58-62% and 85-90% strength
+        needed); the ozone route''s 704 kg maleic anhydride and 345 kg ozone; the 7.1 kWh/kg cell energy;
+        the 95% electrodialysis recovery; and 27.3 against 1.1 t CO2e/t at GWP 273. All agree; the 95.2%
+        dry purity at 94.7% conversion comes out at 94.9-95.2% depending on whether the residual mineral
+        acids are counted, which does not change the conclusion.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the prospectus: 40,000 t/a of 50% solution designed for 2020 and 2021 (37,708
+        in 2019), output 41,630 t in 2019 and 27,194 t in 2021, the 37.26% share, global output rising
+        to 111,700 t by 2019, the nitroimidazole outputs and the nitric acid purchases of 18,667, 14,465
+        and 12,390 t. The Japanese inventory gives the measured 99 kg N2O per tonne produced, used to
+        2011 only. The reseller limits (0.5% glyoxal, 1% oxalate) and the preparation hazard are confirmed.
+        The step order is on a flow diagram that carries no readable text, so it is unchecked.'
+    open:
+    - 'Sources that could not be retrieved carry the reaction numbers and the product definition. The
+      five US patents (5), (6), (8), (11) and (13), which carry the 97.5% conversion and 78% yield of
+      the reference case, the hydrochloric acid effect and the under-0.1% residual nitric acid, the electrodialysis
+      recovery, the electrochemical cell and the ozone yields, returned empty documents. The EU implementing
+      regulations (4), carrying the product definition of at least 95% purity, the producers, their routes
+      and the WeylChem capacity, returned no text, and the US reporting rule (3) with the 100 kg default
+      factor is excluded by robots rules. Needed: a reading of (5) and (6) first, then (4).'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Whether the 99 and 100 kg/t N2O factors are per tonne of solution or of acid is unresolved and changes
+      fresh nitric acid by about 1.7 times; it needs a measurement with the basis stated.
+    - Which version large plants run, nitric acid or oxygen with a trace of nitric acid, needs evidence
+      before an inventory is fixed.
+    - Steam, power, refrigeration and the oxalic acid solubility that sets the crystallisation temperatures
+      are later design data.
 ---
 # Glyoxylic acid (50% aqueous solution) by nitric acid oxidation of glyoxal
 

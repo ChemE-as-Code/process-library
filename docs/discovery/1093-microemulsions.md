@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1093
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,91 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1093-microemulsions.md
+    issue: 1093
+    author: claude
+  sha256: cd1678c717999b46612630780430a1e1632704562eff5b2b775960474e75797f
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1 t of concentrate as sold, filled at the plant gate with packaging
+          excluded; the batch is 5.04 t (a 6,300 L tank at 80 % and 1.0 t/m3, both ASSUMED) occupying
+          the line 7.2 h at the sourced 0.7 t/h.
+      feeds:
+        state: present
+        evidence: 'Recipe per tonne: 109.0 kg technical cypermethrin, 153.4 kg tristyrylphenol ethoxylate,
+          82.6 kg of its triethanolamine phosphate salt, 118.0 kg isobutanol and 537.0 kg water, with
+          fresh water raised to 549.1 kg in the loss balance.'
+      product_grade_state:
+        state: present
+        evidence: Aqueous microemulsion concentrate (code ME), nominal 100 g/kg cypermethrin (101.4 g/kg
+          calculated at the 930 g/kg technical minimum), transparent with no sediment, clear through a
+          -5 to +45 C cycle; the FAO/WHO storage tests are OPEN.
+      route:
+        state: present
+        evidence: Two routes are screened and the ready-made aqueous ME in a stirred tank is selected;
+          the water-free concentrate that forms a microemulsion in the spray tank is rejected as a different
+          product. There is no reaction and no high-shear step.
+      boundary:
+        state: present
+        evidence: 'Batch boundary: receipt and warming of drums, blending, checks, filtration, filling,
+          rinsing and rinse return inside; manufacture of cypermethrin, surfactants, isobutanol and containers,
+          transport, dilution and spraying outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: ''cypermethrin'' read as technical grade at 930 g/kg, isobutanol read as 2-methylpropan-1-ol
+          where the patent equates it with butan-2-ol, 80 % fill, 1.0 t/m3, the hold-up figures, the equal
+          EC/ME split of the rinse water and 12 kg/t treated as evaporated.'
+      comparison:
+        state: present
+        evidence: The Dongyang plant's ME recipe is recomputed to 200 kg actives, 180 kg solvent, 190
+          kg surfactant and 430 kg water per tonne and set against this recipe as the same order of magnitude;
+          Example 3 with cyclohexanol is compared at 94 g/kg (87 g/kg on technical grade) and 165 kg/t
+          of co-surfactant against Example 1.
+      target:
+        state: absent
+        evidence: Header agrees. The brief closes with 'Keep P3. The blending step is simple and well
+          bounded. The value of a process depends on point 5' and six open points; no next work output
+          (diagram, balance, batch record) is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the recipe sums to 100.00 g and x10 gives 1,000.0 kg/t; 109.0 x 0.930 = 101.4
+        g/kg active, and 109/0.93 = 117.2 kg if the patent meant pure active. Batch 6,300 L x 0.8 = 5.04
+        t, 7.2 h at 0.7 t/h. Hold-up: wetted wall plus base at h = d = 2.0 m and 80 % full is 13.2 m2,
+        x 0.1 mm = 1.3 L; 20 m of 50 mm bore = 39.3 L; filter 10 L; total 50.6 kg = 1.00 % of the charge,
+        and an undrained filter would be 9.9 %. Filter waste 0.65 t/a over 5,000 t/a = 0.13 kg/t; flush
+        60 kg/t used, 48 returned, 12 evaporated. The balance closes at 1,012.1 kg both ways, and the
+        internal charge of 1,010.3 kg, the 10.1 kg heel and its 1.0 kg of cypermethrin in 48 kg of returned
+        rinse all reproduce. Energy: 200,000 kWh over 5,000 t = 40 kWh/t; warming 109 kg by 30 K at 1.5
+        kJ/(kg K) = 1.4 kWh. The eight items agree; the isobutanol / sec-butanol ambiguity is disclosed
+        and leaves the mass unchanged.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the text: [2] the 930 g/kg minimum and viscous liquid; [3] the microemulsion
+        definition and both storage tests; [5] the 2.0% product, 2.08% active and the November 2013 letter;
+        [6] 1,000 and 4,000 t/a, the 3,000 and 6,300 L tanks, 0.5 m3 filters, 0.7 t/h, the recipe inputs,
+        430 t/a of water with 240 returned, 300 t/a of wash water, the 0.6 and 0.05 t/a wastes, 0.1% off-spec
+        and 200,000 kWh/a. Not read: [1], [7] and [8] (host rate limit), [4] (robots rule), [9] and [10]
+        (browser check). The recipe rests only on [1], so it is unverified. No mismatch found.'
+    open:
+    - 'Sources that could not be read: [1] the patent that carries the whole recipe, its temperature cycle
+      and the co-surfactant naming, [7] the mixing order, times and density and [8] the water-free variant
+      (all host rate limit); [4] the 2008 approval of a 5% product (robots rule); [9] and [10] the 28
+      and 68 °C flash points (browser check). Needed: readable copies, first of [1], since no other source
+      supports the feeds.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured heel, filter hold-up, rinse volume and electricity for one ME campaign, and how often rinse
+      water can be reused, are later measurement work.
+    - Flash point, density, viscosity and the clear temperature range of the recipe at plant scale belong
+      to a later release plan.
+    - Supply data for cypermethrin and both tristyrylphenol surfactants, which the brief says carry most
+      of the footprint, are deferred to the inventory phase.
 ---
 # Microemulsions: cypermethrin 100 g/kg insecticide concentrate
 

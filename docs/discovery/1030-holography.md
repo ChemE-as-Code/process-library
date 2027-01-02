@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1030
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,68 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1030-holography.md
+    issue: 1030
+    author: codex
+  sha256: 6e0fba44d6548b8c36f34f4e196a7fcc151f9931440a658088573f3c12136b0c
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Balance uses 1,000 m² of accepted film, equal to 17.908 kg, with a stated factor to
+          convert flows to one tonne. No throughput is claimed.
+      feeds:
+        state: present
+        evidence: Balance lists 17.64 kg of PET carrier, 4.2 kg of wet lacquer at 25% solids and 0.142
+          kg of aluminium wire. The solvent is not identified.
+      product_grade_state:
+        state: present
+        evidence: Product selects embossed, metallised cold-transfer film on 12 µm PET with silver appearance,
+          in 610 mm × 6,000 m reels without adhesive.
+      route:
+        state: present
+        evidence: 'Routes selects coating and embossing a purchased web: solvent lacquer, warm shim embossing,
+          then vacuum aluminium. The exact combination is declared unverified.'
+      boundary:
+        state: present
+        evidence: Process and boundary runs from purchased treated film, lacquer and wire to slit reels.
+          Film and resin making, mastering, shims, adhesive and lamination are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: densities, 4 g/m² wet coat, 40 nm metal, 80% wire use, 90% solvent recovery,
+          5% total area loss and no dye coat.'
+      comparison:
+        state: absent
+        evidence: Checked the whole brief. The commercial reel supplies the format and the 20,600 t/a
+          site capacity is said not to represent this grade. No calculated result is set against a named
+          reference on a common quantity.
+      target:
+        state: present
+        evidence: Open points asks for a matched reel specification and run record with coat weight, metal
+          thickness, release force and solvent recovery. This is a data record to obtain rather than a
+          flowsheet output.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 17.908 kg stack, 13.04 µm thickness, 1,050 m² inputs, trim and reject masses,
+        solvent split and the 21.98175 kg closure. All agree with the product gauge and boundary.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the converter''s presentation: PET among the holography raw materials, the
+        sequence of coating, UV embossing, metallising, lacquer coating and slitting, and 20,600 t/a of
+        Indian holography capacity as of June 2024. The patent confirms the alternative of coating a uniaxially
+        oriented film, stretching it again and metallising afterwards, with no continuous output stated.
+        Unchecked: the supplier sheet, which alone carries the product definition, could not be read.'
+    open:
+    - 'The supplier technical sheet could not be read (excluded by a robots rule). It carries the whole
+      product definition the brief adopts: the cold-transfer grade, the 12 micron carrier gauge that sets
+      the 16.8 g/m2 in the balance, and the reel format. Needed: that sheet, or another public specification
+      of the same grade.'
+    deferred:
+    - Solvent identity, recovery and fugitive split come with the dryer and recovery design.
+    - Vacuum, dryer and chilled drum utilities, and cleaning wastes, need converter readings.
 ---
 # Holography on silver PET transfer film
 

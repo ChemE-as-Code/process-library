@@ -1,7 +1,8 @@
 ---
 stage: design-brief/v1
 issue: 1074
-gate: unaccepted
+author: codex
+gate: accepted
 reviewed: false
 process_id_reserved: null
 process_id: null
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1074-magnesium-compounds.md
+    issue: 1074
+    author: codex
+  sha256: c838c3f60161f876b9d5b572e476f86926336dd8a61e89fb07ade18e6482f1c0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Route evidence and selection sets one tonne of dry run-of-kiln briquettes at the plant
+          gate as functional unit. Annual output is left open; Veendam's 155 kt/y (2002) is context only.
+      feeds:
+        state: present
+        evidence: 'Plant boundary and operations lists raw MgCl2 brine, solid dolime, water, flocculant,
+          regeneration HCl, gas, air and power. Calculated material check assumes 30 wt% MgCl2 and equimolar
+          dolime: 3918.75 kg brine and 1198 kg dolime per tonne.'
+      product_grade_state:
+        state: present
+        evidence: 'Route evidence and selection targets dead-burned magnesia briquettes of the Nedmag99
+          grade: MgO above 98 wt%, boron below 0.02 wt%, CaO/SiO2 above 3.'
+      route:
+        state: present
+        evidence: Veendam-type brine plus dolime is selected over magnesite and seawater. Plant boundary
+          steps 1-3 run boron removal, desulphation, precipitation, multiple-hearth calcining to 1100
+          °C and shaft-kiln sintering to 2200 °C.
+      boundary:
+        state: present
+        evidence: Plant boundary and operations starts at raw brine and dolime and ends at cooled briquettes,
+          exhaust and split liquors. Solution mining, dolomite burning, chloride flaking, CaCl2 concentration,
+          classification and bricks are outside.
+      assumptions:
+        state: present
+        evidence: Calculated material check marks as ASSUMED steady state, complete recovery, equimolar
+          dolime, 30 wt% brine, a 99 wt% MgO product with inert balance, and rounded atomic masses.
+      comparison:
+        state: present
+        evidence: Calculated material check sets its 1198 kg dolime against the 1.2 t/t reported in [A].
+          Utilities names 11.5 GJ/t, 570 kg CO2/t and about 20 m3 wastewater/t as benchmarks.
+      target:
+        state: present
+        evidence: 'Library implications and priority closes with the next work: after paired feed assays,
+          reconcile site energy and coproduct allocation across the magnesia, hydroxide and chloride sales.
+          This is brief, but it is more than a list of gaps.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed extent 12.375 kmol, the 5116.75 kg overall balance, 594 kg Mg, 1373.625 kg
+        CaCl2, filter moisture 1231.35 kg, the 1676.85/1066.27 kg water split and 1089 kg carbonate CO2.
+        All agree. The reported 1.2 t brine per tonne cannot be a 30 wt% solution (360 kg MgCl2 against
+        1175.6 kg needed); the brief says so and does not use it.
+    sources:
+      confirmed: true
+      evidence: '[A] pp. 423-433 and 491 read: capacities of 250, 90, 150 and 155 kt/y, the process steps,
+        54 wt% cake, both temperatures, 1.2 t dolime, 1.2 t brine, 11.5 GJ, 570 kg CO2 and about 20 m3
+        are supported. [B] supports the three grade limits and briquette form. The four named library
+        activities exist. The lime-1 web link is excluded by robots rules, but the folder is present locally
+        and carries no figure here.'
+    open: []
+    deferred:
+    - Basis of the reported 1.2 t brine per tonne, real brine and dolime assays, precipitation conditions,
+      wash ratio and Mg losses belong to the later balance.
+    - Fuel and power split, furnace duties, effluent sizing and allocation to CaCl2 and other magnesium
+      sales follow in utilities and inventory work.
 ---
 # Magnesium compounds from brine and dolime
 

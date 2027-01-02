@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1149
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1149-polyurethane-foam.md
+    issue: 1149
+    author: codex
+  sha256: 2216caec4f3a4381fd248922f3f0451315e328df4abf7ff884db8893487bc446
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Rigid product and gate sets 1 t of accepted foam core, equal to 37.84 m³ at 26.43 kg/m³,
+          with a factor for 1 m³. No plant capacity is stated.
+      feeds:
+        state: present
+        evidence: Laboratory recipe lists, per tonne of core, 240.67 kg of two polyols, 689.67 kg polymeric
+          MDI, 60.41 kg pentanes, 0.96 kg water, 40.91 kg DEHMP and the surfactant and catalysts, 1,061.03
+          kg in all.
+      product_grade_state:
+        state: present
+        evidence: Rigid product and gate specifies cured polyisocyanurate wall board core, 25.4 mm thick
+          at 26.43 kg/m³, with reinforced aluminium foil on both faces. Facer mass is counted separately
+          and is OPEN.
+      route:
+        state: present
+        evidence: 'Rigid product and gate selects continuous pentane-blown board lamination; rigid blocks
+          and spray foam are set aside, and flexible slabstock is left to the #1007 brief as a separate
+          entry.'
+      boundary:
+        state: present
+        evidence: The gate runs from receipt of ingredients through metering, mixing, lamination, trimming
+          and crosscutting to accepted board before wrapping, with off-gas treatment inside. Feed manufacture,
+          installation and later gas diffusion are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked as scenarios: all water reacts, all CO₂ escapes, 10% of pentane is lost before
+          trimming, 5% trim, no other loss, and transfer of a small laboratory core to a faced board.'
+      comparison:
+        state: present
+        evidence: 'Comparison and data needed sets the recipe against the library''s rigid-foam screening
+          activity: 240.67 against 411.80 kg polyol, 689.67 against 535.34 kg MDI and 60.41 against 61.77
+          kg blowing agent per tonne.'
+      target:
+        state: absent
+        evidence: No next output is named. The brief ends with a list of data to obtain before building
+          an entry (grade assays, trial measurements, metered energy, emissions), which is a list of gaps.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the density, 37.84 m³/t, the 440.86-part recipe sum, the factor 2.406718, every
+        feed row, 52.63 kg trim, 2.353 kg CO₂, 6.041 kg pentane loss, retained pentane, zero residual
+        and the per-m³ flows. All agree. The screening figures match the library record. Product, recipe,
+        route and gate all describe the same foam core.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 1,860,000, 96,000 and 570,000 t of rigid panels, slabstock and spray foam
+        in 2017; [2] 36 facilities in the United States and Canada, the laminated route, heated laminator,
+        trimming and crosscutting, reinforced foil facers and optional oxidation; [4] in the library,
+        all recipe, energy and CO₂ values quoted. Unread: [3], the patent behind the core recipe, density,
+        thickness, index and DEHMP (host rate limit); [5] and [6], the EU regulations, returned no text.
+        [2] lists TCPP as the industry flame retardant, so the DEHMP recipe is not that of the surveyed
+        plants; the brief leaves its commercial use open.'
+    open:
+    - 'The brief says to obtain its OPEN data before building an entry: matched polyol and MDI grades,
+      a continuous board trial, separate line electricity and heat, and pentane and isocyanate emissions.
+      Needed: those records, or a person''s decision to start from the laboratory recipe.'
+    - 'Sources not confirmed. [3] (US20200095390A1, host rate limit) carries the whole recipe, the isocyanate
+      index of 325, density and thickness, which define product and feeds. [5] (EU 2024/573) and [6] (REACH
+      consolidation) returned empty responses and carry the use screen. Needed: a reading of [3] paragraphs
+      0018 and 0049 to 0052 first, then of the cited provisions.'
+    deferred:
+    - Which issue owns the flexible slabstock entry does not affect the rigid board scope.
+    - Facer mass, trim recovery and composite density can be added once a board is chosen.
+    - Substance registration, supplier checks and residual cell gas belong to procurement and emission
+      work.
 ---
 # Polyurethane foam (flexible and rigid)
 

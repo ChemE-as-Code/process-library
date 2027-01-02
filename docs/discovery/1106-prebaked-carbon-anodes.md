@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1106
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,83 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1106-prebaked-carbon-anodes.md
+    issue: 1106
+    author: claude
+  sha256: 3429334a8f8e9d8e0fb2159c991d7832e2dde1cdd32b05dec3a1d884cb994ae5
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and grade sets a functional unit of 1 t of calcined coke; the mass balance adds
+          the rate of one kiln, 225-300 short t/d. No design capacity is chosen.
+      feeds:
+        state: present
+        evidence: 'Screening balance: 1,333.3 kg of wet green coke per tonne with 8% water and 11% volatiles,
+          plus about 42 m³ of natural gas and 13.2 kWh.'
+      product_grade_state:
+        state: present
+        evidence: 'Calcined petroleum coke, cooled, at the calciner silo, described by smelter averages:
+          real density 2.07-2.08 g/cm³, 1.05-2.83% sulfur, 0.05-0.19% ash. A specification with limits
+          is OPEN.'
+      route:
+        state: present
+        evidence: 'Route table selects the rotary kiln over the rotary hearth and the shaft calciner,
+          because it has a matched feed and product rate; the anode plant itself is left to #889.'
+      boundary:
+        state: present
+        evidence: 'Boundary table: coke receipt, kiln, cooler, dust collection, afterburner, boiler and
+          flue gas cleaning are in; delayed coking, paste, baking, rodding and smelting are out.'
+      assumptions:
+        state: present
+        evidence: 'Four ASSUMED choices are listed: paired feed and product rates giving 0.75 yield, 11%
+          volatiles, 8% water and no volatiles left in the product; 96% carbon in the product is a further
+          one.'
+      comparison:
+        state: present
+        evidence: 'The 0.75 yield on wet feed, 0.82 dry, is set against the 0.85 in the library''s prebaked-anode
+          estimate, and coke demand against the 770.7 kg per tonne of anode of #889.'
+      target:
+        state: present
+        evidence: 'Named next deliverable: a block flow diagram with a carbon, sulfur and ash balance
+          for one plant, after open points 1 to 3 are settled.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the base balance and its 80.0 kg residual, all sensitivity rows (residuals
+        157.1, 12.5, 186.7, 26.7 kg and CO2 of 783, 245, 845, 322 kg), the carbon balance with its 40.5
+        kg residual, the 9.7 kg/t of SO2 and its range, the fuel conversions and the links to #889, aluminium-1
+        and titanium-dioxide-1. All agree within rounding. The items describe one product, route and boundary;
+        the residual is stated openly as unexplained.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [2] calciner temperature, water cooling, utility table, emission values, the
+        four stacks and the EU dust and SO2 requirements; [3] four rotary kilns, markets and 2,200-2,700
+        °F; [5] 1,600 t/d, gas flow, SO2 range and 2.6% sulfur; [6] the coke assay. Mismatch: [8] no longer
+        holds the cited method. In the current text paragraph (g) is reserved and Equation Y-13 is absent.
+        Not read: [1], which carries the yield, and [9], fuel gas (HTTP 429); [4], coke properties, and
+        [7], shaft scale (robots.txt excludes them). The Edwards article the brief lists as blocked is
+        readable and carries no claim here.'
+    open:
+    - 'The brief makes its own points 1 to 5 a condition of a first entry: one plant''s green coke, product
+      and dust rates on a stated moisture basis, coke burn-off, feed and product assays, an anode-grade
+      specification and the steam credit. Needed: one plant record covering points 1 to 3, and a decision
+      on the last two.'
+    - 'The brief cites 40 CFR 98.253(g), Equation Y-13, for its CO2 method; the current section shows
+      paragraph (g) as reserved and has no such equation. Needed: the rule now in force for coke calciners,
+      or the dated edition that was used.'
+    - 'Sources still to be read: [1] carries the 0.75 yield and the volatiles range on which the balance
+      rests, [9] the natural gas use (both HTTP 429, host rate limit); [4] the product properties and
+      [7] the shaft calciner scale (robots.txt excludes both). Needed: a reading of each cited passage.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Kiln air rate, gas flow, devolatilisation kinetics and heat transfer.
+    - Measured SO2, NOx, dust and metal emissions per tonne, and sorbent use.
+    - 'The #889 brief already quotes a study with 1,033.2 kg of green coke for 728.8 kg of product, a
+      yield of 0.71 wet; the sensitivity range covers it, and it is a second yield to weigh.'
 ---
 # Prebaked carbon anodes: calcined petroleum coke
 

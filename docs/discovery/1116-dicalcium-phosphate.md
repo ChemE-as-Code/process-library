@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1116
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1116-dicalcium-phosphate.md
+    issue: 1116
+    author: claude
+  sha256: 11464eddb1b9fa33326913560cc3fdf9225879a0c11649830686d72bcbf77f74
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The recommendation sets 1,000 kg of dried product, crystal water included. Named plants
+          assumes 75,000 t/a over 8,000 h, or 9.4 t/h.
+      feeds:
+        state: present
+        evidence: Material balance uses 671 kg of 85% purified phosphoric acid, 617 kg of limestone at
+          97.3% CaCO3 and 280 kg of dilution water per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product gives granular feed grade with 18.0% P, 24.0% Ca and 1.8% moisture, as an assumed
+          mix of 75% dihydrate and 20% anhydrous salt, and a fluorine limit.
+      route:
+        state: present
+        evidence: Routes selects purified acid with limestone in a granulator, then drying and sieving.
+          Lime, slurry precipitation, hydrochloric acid, bone and defluorination routes are set aside.
+      boundary:
+        state: present
+        evidence: Boundary and process chain runs from acid dilution to sieved product and gas cleaning.
+          Mining, acid making and purification, limestone grinding, fuel supply and bagging are outside.
+      assumptions:
+        state: present
+        evidence: Inputs to the calculation states a 3% limestone excess, complete acid reaction, inert
+          stone minerals, 2 kg of waste dust and neglected acid impurities. The hydrate split is a fit.
+      comparison:
+        state: present
+        evidence: Checks against the sources sets P2O5, Ca and water use per tonne against the European
+          ranges. Limestone is also compared with quicklime on heat and carbon dioxide.
+      target:
+        state: present
+        evidence: Open points and next deliverable names a block flow diagram with phosphorus, calcium,
+          water, fluorine and heat balances and the recycle loop as a stream.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the full balance (1,568.0 kg each way), the hydrate split of 751 and 197 kg,
+        all sensitivity rows, the fluorine cases, recycle moisture and, from the quoted heats of formation,
+        182 kWh of net heat. All agree within rounding. The purified-acid fluorine, merchant-acid and
+        limestone figures match our process records.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1], in the copy read, capacities, Tables 6.14, 6.15 and 6.17 and the defluorination
+        statement; [7] the Polish inputs and the Klucze lime reaction; [9] 77,000 t at New Wales, 29,900
+        t at Pocatello and the national range; [10] feed plant and limestone silo; [11] product names;
+        [12] and [13] the planned line and its withdrawal. No mismatch found in these. Unchecked: heats
+        of formation in [15] and [16] (scanned tables without usable text) and atomic masses [14]. Not
+        read: [3], [5], [8] (rate limit); [2], [4], [6] (empty responses).'
+    open:
+    - 'Sources not read or not legible: [3] (rate limit) carries the granulator, bed temperature, acid
+      strength, recycle, dryer and feed-ratio conditions that define the selected process; [4] and [2]
+      (empty responses) the fluorine limit and the legal product definition; [5] (rate limit) the loss
+      of crystal water; [8] (rate limit) the slurry variant; [6] (empty response) the food-grade limits;
+      [15] and [16] (scans without usable text) the heats of formation behind the 182 kWh. Needed: a reading
+      of the cited passages, first [3] and [4].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured hydrate phases and the real calcium ratio, which the brief wants settled ahead of its block
+      flow diagram.
+    - Dryer heat balance with exhaust flow and fuel.
+    - Fluorine split and a cheaper defluorinated acid supply.
 ---
 # Dicalcium phosphate: feed grade from purified phosphoric acid and limestone
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1112
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,82 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1112-cathode-active-materials.md
+    issue: 1112
+    author: claude
+  sha256: 648aad8238d6e0d8ad3f43b5c01b918e8cb1eb4ab5727a53e3d2618d38d7d444
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference product sets 1,000 kg of dry, uncoated NMC811 powder. Design capacity proposes
+          10,000 t/a at 8,000 h/a, both ASSUMED.
+      feeds:
+        state: present
+        evidence: Plant inlet and outlet lists 1,619 kg metal sulfates as solution, 856 kg NaOH, 453 kg
+          LiOH·H2O, 6.3 kg ammonia make-up, 3,841 kg wash water and 83 kg oxygen taken up.
+      product_grade_state:
+        state: present
+        evidence: Reference product fixes LiNi0.8Mn0.1Co0.1O2 with 48.27 wt% Ni and 7.13 wt% Li, packed
+          dry at the plant gate. Limits for residual lithium, sulfate, sodium and magnetic particles are
+          OPEN.
+      route:
+        state: present
+        evidence: Route and evidence of operation selects hydroxide co-precipitation at 55 °C and pH 12,
+          then firing with lithium hydroxide at 815 °C for 8 h in oxygen, over carbonate, solid-state,
+          sol-gel and plasma routes.
+      boundary:
+        state: present
+        evidence: Boundary and operations runs from sulfate solution to packed powder with nine steps
+          inside, including ammonia stripping and sodium sulfate crystallisation. Making the sulfates
+          and lithium hydroxide, electrode coating and cells are outside.
+      assumptions:
+        state: present
+        evidence: Choices behind the table marks 1% precursor and 1% product losses, 2% NaOH excess and
+          the wash water use as ASSUMED; the continuous tank is named as a combination of published runs.
+      comparison:
+        state: present
+        evidence: Checks against sources and Energy compare 1.49 kg/kg sodium sulfate with 1.64 in the
+          Argonne model, a 27.6% firing loss on both sides, and Argonne totals of 4.04 and 17.0 kWh/kg.
+      target:
+        state: present
+        evidence: Recommendation and open points names a water and sodium sulfate sheet for the 10,000
+          t/a case, with evaporator choice and power, heat and fresh water per tonne.
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: molar masses and composition, 10.279, 10.383 and 10.488
+        kmol metal, every inlet and outlet line to 14,182.3 kg, the 0.71 and 1.80 mol/mol feed ratios,
+        1.46 and 1.49 kg/kg sodium sulfate, the energy split to 17.0 kWh/kg, kiln heat of 1.34 and 1.37
+        kWh/kg, 6,930 kWh/t evaporation, 86 m³ tank volume and the yearly flows. Library fit says no entry
+        makes nickel sulfate, but the nickel compounds brief (#1195) now covers it and names this chain
+        as consumer; the balance is unaffected.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [2] Tables 1, 4, 6 and 10 (1,020 GWh, 98.3 kt, 90.4 kt), the 27.6% loss and
+        the unbalanced firing reaction; [3] about 4 kWh/kg, 12,500 gal/d and 10 wt% cake water; [6] project
+        purpose; [7] 2,500 t/a; [8] kiln change and grades; [9] two lines with ammonia return, electric
+        dryers and sodium sulfate dryers; [10] reliance on Chinese plants. The cells of [3] Table 8 (4.04)
+        are missing from the text. Unreachable: patents [1], [5] and [11], HTTP 429; [12], excluded by
+        robots.txt. The publisher page of [2] gave only a redirect; the manuscript was read.'
+    open:
+    - 'The brief asks that a process folder wait for metered energy by step, the sodium sulfate evaporator,
+      purity and outlet, and the kiln oxygen flow, purity and recycle. Needed: these three inputs, or
+      a decision to start with the model values marked as such.'
+    - 'Sources not read: patent [1] (HTTP 429), which carries the matched feeds, precipitation, firing
+      and product analysis; patents [5] and [11] (HTTP 429), which carry the industrial precursor evidence,
+      the NMC622 firing and the continuous seed run; [12] (excluded by robots.txt), which carries the
+      workplace limits; and the cells of [3] Table 8, which carry 4.04 kWh/kg. Needed: a check of these
+      passages on the originals.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Buyer specification, residual lithium limits and the coated, single-crystal and NCA variants.
+    - Wash ratio, dissolved metals, lithium loss and saggar life need plant or pilot data.
+    - 'Allocation waits for the status of the sodium sulfate; the nickel sulfate link should point to
+      the #1195 brief.'
 ---
 # Lithium-ion cathode active material: NMC811 from metal sulfates and lithium hydroxide
 

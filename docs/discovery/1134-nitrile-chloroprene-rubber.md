@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1134
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,82 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1134-nitrile-chloroprene-rubber.md
+    issue: 1134
+    author: claude
+  sha256: e86ed43535f34b23322c6e127b6b1081e1215938e67cfe0573680a46d5388a34
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and basis sets 1 t of dry copolymer, delivered as 1,045 kg of bales, at 40,000
+          t/y and 8,000 h/y, or 5 t/h.
+      feeds:
+        state: present
+        evidence: Recipe and the mass balance give 662.6 kg butadiene and 343.1 kg acrylonitrile fresh
+          per tonne, with emulsifiers, redox chemicals, modifier, 20.1 kg magnesium chloride, water and
+          732.5 kg live steam.
+      product_grade_state:
+        state: present
+        evidence: Product definition fixes NBR with 34.1 wt% bound acrylonitrile and Mooney viscosity
+          36, baled at 0.7 wt% water; residual monomer limits are OPEN.
+      route:
+        state: present
+        evidence: Decision selects cold redox emulsion copolymerisation to 79% conversion, then flash,
+          steam stripping, magnesium chloride coagulation, washing, pressing, drying and baling. Chloroprene
+          rubber is a variant for its own entry.
+      boundary:
+        state: present
+        evidence: Boundary and basis lists inputs, inside steps from emulsion make-up to baling and vent
+          collection, and outputs. Monomers, final wastewater treatment, hydrogenation and compounding
+          are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: continuous operation at the batch conversion, 0.3% fines, 1% monomer loss,
+          3.0 t/t wash water, overhead at latex temperature and boiler efficiency. Weakest numbers ranks
+          the critical ones.'
+      comparison:
+        state: present
+        evidence: Check against the plant compares 634 and 328 kg/t monomers with 605 and 322 at Ningbo
+          Shunze, and 3.9 GJ and 307 kWh with 5.2-6.4 GJ and 640-790 kWh.
+      target:
+        state: present
+        evidence: Next deliverable is one block flow diagram from monomer storage to bales with the latex
+          outlet marked, using the balance as stream table.
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Recomputed: 1,003.0 kg polymer, 1,269.6 kg charge, unreacted 164.3
+        and 102.3 kg, 565 kg water carried over, the 624.7 MJ stripper balance, in and out at 7,431.2
+        kg, 28.0% latex solids, 3.88 and 4.31 GJ/t, 117 kWh refrigeration, about 101 °C adiabatic rise,
+        the EDTA dose and the chloroprene feeds. The hand-over values match the HNBR brief, and the supplier
+        capacities match butadiene-1 and acrylonitrile-1. The dryer water gap, 0.11 against 0.9-1.1 t/t,
+        is stated as OPEN.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [E] 604.97 and 322.35 kg/t monomers, the chemicals table, 11.5 t/h steam,
+        3,984 kW, 40,500 t in 2020, 133 m³/d dryer evaporation and steam at 230 °C and 1.0 MPa; [F] 5-12
+        h, 75-90% conversion, 43-54 °C, capacities, emission factors and the chloroprene steps; [K] the
+        emulsion SBR energy range, 10-40 m³ reactors, 10% crumb water and emission levels; [L] and [M]
+        40,000 t/y, and [M] the earlier 30,000; [O] 17.3 and [P] 17.4 kcal/mol. Unreachable: patents [A],
+        [B], [C], [D], [G], [H] and [N], HTTP 429; [J], excluded by robots.txt. No mismatch found.'
+    open:
+    - 'The next deliverable is held until the grade, the 40,000 t/y and the latex outlet are confirmed.
+      Needed: a person''s confirmation of these three choices.'
+    - 'Sources not read: patent [A] (HTTP 429), which carries the recipe, 79% conversion, 34.1% bound
+      acrylonitrile and viscosity; [B], [C] and [D] (HTTP 429), which carry the coagulant dose, acrylonitrile
+      recovery and crumb and bale water; [G] and [H] (HTTP 429), the chloroprene recipes; [N] (HTTP 429),
+      the solvent route; [J] (excluded by robots.txt), the reactor trains and reactivity ratios. Needed:
+      a check of these passages, [A] first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Crumb water at the dryer inlet, wash ratio, coagulant dose and serum return need operator data.
+    - Residual acrylonitrile, emissions, popcorn polymer and runaway safeguards belong to design and the
+      hazard study.
+    - Chloroprene monomer and its rubber wait for a separate issue.
 ---
 # Nitrile rubber (NBR) and chloroprene rubber (CR)
 
