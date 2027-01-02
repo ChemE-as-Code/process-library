@@ -134,6 +134,14 @@ against HCN polymerisation (SO2, H3PO4 or H2SO4 in practice) is not quantified (
 Duties: reboiler = interchanger loss + HCN boil-up at reflux ratio 1 (enthalpy of vaporisation
 of HCN 25.2 kJ/mol, ASSUMED near the NIST value); heat of absorption of HCN taken equal to its
 condensation.
+Open (2027-01-02): **the reflux ratio of 1 is unverified against any minimum.** The library's
+minimum-reflux screen (#1885) flags C-202 here, and the same column in hydrogen-cyanide-1, at a
+ratio of 0.19 to its ideal-solution minimum; the screen is a weak estimate for this column in
+both directions (it treats the absorber's cold liquor feed as saturated, which overstates the
+minimum, while no qualified package of core covers this aqueous system, D-011). No independent
+check has been made and none is planned: an agent asked to check it declined, and the refusal was
+accepted rather than passed to another (#3138, closed not planned). The reboiler and condenser
+duties of C-202 therefore rest on an unverified reflux; see hydrogen-cyanide-1 D-013's open items.
 
 ## D-008 Neutralisation, crystallisation and drying (2026-10-28)
 Decision: liquid HCN reacts completely with 50 wt% caustic in R-401 at 343 K (NaOH for the HCN
