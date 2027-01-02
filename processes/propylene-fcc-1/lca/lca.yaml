@@ -1,0 +1,75 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Estimate preliminary inventory per kg of polymer-grade propylene recovered at an FCC refinery.
+technology: Amine and caustic polishing of FCC LPG, depropanisation and heat-pumped C3 splitting at 98.5% propylene recovery.
+
+functional_unit:
+  product: PG
+  amount: 1
+  unit: kg
+  source: S5 at 99.6 mol% propylene, D-002
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:LPG
+  missing: FCC LPG from fcc-1 product:LPG, linked in mappings.yaml
+  source: DESIGN.md D-001 to D-004, S1
+- key: feed:POWER
+  missing: Site grid electricity
+  source: DESIGN.md D-001 to D-004, P1
+- key: feed:LPS
+  missing: LP steam as heat from site boiler
+  source: DESIGN.md D-001 to D-004, Q1
+- key: product:CW
+  missing: Recirculating tower cooling service
+  source: DESIGN.md D-001 to D-004, Q2 and Q3
+emission_exclusions:
+- id: fugitive-losses
+  method: equipment-leaks
+  reason: Hydrocarbon leaks remain OPEN pending equipment and seal counts.
+cutoff:
+- id: polishing
+  title: Amine and caustic makeup
+  unit: kg
+  per_year: 0
+  reason: No sulfur species in FCC S23, so make-up is OPEN. Spent caustic at most 1 kg/t of LPG (REF BREF section 3.20).
+  source: D-002 and D-005
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED
+dataset:
+  version: 0.1.0
+  classification:
+    isic: '2011'
+    cpc: '34110'  # Acyclic hydrocarbons, as propylene-pdh-1
+  modelling:
+    principle: attributional
+  geography:
+    description: Generic FCC refinery
+  system_model: cutoff
+  technology_level: current
+  review:
+    type: none
+  data_generator: ChemE-as-Code issue 3132, unreviewed
+allocation:
+  method: energy
+  coproducts:
+  - PG
+  - PA
+  - C4
+  source: D-004 refinery LHV allocation
+  properties:
+    PG:
+      energy: 45780
+      source: D-004, ASSUMED proxy from propylene-pdh-1 D-011
+    PA:
+      energy: 47300
+      source: D-004, ASSUMED proxy from fcc-1 D-010 LPG
+    C4:
+      energy: 47300
+      source: D-004, ASSUMED proxy from fcc-1 D-010 LPG

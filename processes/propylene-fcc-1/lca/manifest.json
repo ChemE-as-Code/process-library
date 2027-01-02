@@ -1,0 +1,159 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PG",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "energy",
+  "inputs": {
+    "process.yaml": "sha256:37d1f791644c405e45d36502449b3ff20cc20595812cb3f63e8c3fb9a389b08b",
+    "process/materials.yaml": "sha256:885dbf4af103d70f071c2e3a33194a1cabbee7b31728cb1fe6b580e36f3107ae",
+    "process/flowsheet.yaml": "sha256:d2e30aa053bbede38156aa719fbffd907104fc6ffd39e581232df8dd5593debf",
+    "lca/lca.yaml": "sha256:17c15ba4b6806521f61e68c2655a9c83647158d044434aafb87e8f2cd47b7255",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:70dd8a550d35a848bd6db707b0a78bffe461a80efdbcec5d42075279aa09501e",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.18"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 4,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:LPG": "gap",
+      "feed:LPS": "gap",
+      "feed:POWER": "gap",
+      "product:PG": "none",
+      "product:PA": "none",
+      "product:C4": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 4
+  },
+  "balance": {
+    "dataset": "polymer-grade-propylene-from-fcc-lpg",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 36463.8,
+      "out": 36463.8,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 30730.34921,
+        "out": 30730.34921,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 5733.450791,
+        "out": 5733.45079,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 30730.34921,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 30730.34921
+      },
+      "declared_outputs": {},
+      "in": 30730.34921,
+      "out": 30730.34921,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 4355.421065,
+        "electricity": 1679.082144,
+        "heat rejected": 6034.503209
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:polishing": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

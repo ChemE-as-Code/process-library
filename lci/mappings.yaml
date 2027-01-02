@@ -2655,7 +2655,7 @@ technosphere:
       source: >-
         The open profile (ADR 0052): propylene-pdh-1's polymer-grade propylene (GLO, per kg), pinned as the
         plant the other propylene consumers link. The entry is GLO and markets/propylene.yaml exports a
-        market for CN only (RER and US are planned), so `atlas: propylene` resolved to the first of three
+        market for CN and the US only (CN only when this was decided; RER is planned), so `atlas: propylene` resolved to the first of three
         producing plants by code, ethylene-1's ethane-cracker propylene, without anyone choosing it; ethane
         crackers make little propylene and are not a representative supply. Polymer and chemical grades taken
         as one by mass (the registry has no grades for propylene; the 0.4 to 5 mol% propane of the consumers'
@@ -5749,6 +5749,15 @@ allocation:
       is the physical relationship (hierarchy step 2). LHVs as each dataset gives them: the Tier 2
       dataset's from the formation enthalpies of its flowsheet compositions (lca/lca.yaml), the
       superseded Tier 1 dataset's IPCC 2006 defaults with the registry's for hydrogen.
+  propylene-fcc-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      Polymer-grade propylene, the propane-rich cut and the C4 cut are separated from one fuel-range
+      cut whose own burden fcc-1 allocates by LHV, so the same physical relationship is carried on
+      (hierarchy step 2). Two of the three are refinery streams (LPG pool, alkylation feed) without
+      an open price. LHVs are in the study (processes/propylene-fcc-1/lca/lca.yaml, DESIGN.md
+      D-004): about 22 % to the propylene, within 1 percentage point of mass.
   fcc-1:
     method: energy
     rule: physical-energy

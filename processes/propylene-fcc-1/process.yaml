@@ -1,0 +1,91 @@
+schema: cheme-as-code/process/v1
+id: propylene-fcc-1
+title: Polymer-grade propylene from FCC LPG
+summary: Amine and caustic polishing, depropanisation and heat-pumped C3 splitting of the entire olefinic LPG cut
+  from fcc-1 yield 66.17 kt/a of 99.6 mol% propylene, propane and a mixed C4 cut for alkylation.
+description: Amine and caustic polishing, depropanisation and heat-pumped C3 splitting of the entire olefinic LPG
+  cut from fcc-1 yield 66.17 kt/a of 99.6 mol% propylene, propane and a mixed C4 cut for alkylation. Energy allocation
+  follows the supplying refinery. Trace impurities and treating consumables remain open. See DESIGN.md for the separation
+  and utility assumptions.
+families:
+- olefins
+keywords:
+- FCC
+- propylene
+- LPG
+- heat pump
+- fractionation
+facets:
+  feedstock_basis:
+  - fossil
+  product_classes:
+  - chemicals
+  - fuels
+  unit_operations:
+  - distillation
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: Tier 2 concept. Component splits and utility duties ASSUMED. Trace specifications unverified.
+chemistry:
+  inputs:
+  - chemical: liquefied-petroleum-gas
+    role: feedstock
+    inventory_key: feed:LPG
+    note: fcc-1 S23, olefinic C3/C4
+  outputs:
+  - chemical: propylene
+    role: main-product
+    inventory_key: product:PG
+    note: 99.6 mol% propylene
+  - chemical: liquefied-petroleum-gas
+    role: co-product
+    inventory_key: product:PA
+    note: 96.43 mol% propane to LPG pool, not a propane supply for other entries (DESIGN.md D-004)
+  - chemical: liquefied-petroleum-gas
+    role: co-product
+    inventory_key: product:C4
+    note: Mixed C4 to alkylation
+  utilities:
+  - chemical: steam
+    role: utility
+    inventory_key: feed:LPS
+    note: Depropaniser reboiler
+  - chemical: electricity
+    role: utility
+    inventory_key: feed:POWER
+    note: Overhead compressor
+  - chemical: cooling-water
+    role: utility
+    inventory_key: product:CW
+    note: Condenser and trim cooling
+basis:
+  capacity: 66.17 kt/a propylene product from fcc-1 S23
+  operating_hours_per_year: 8000
+  location: Generic refinery
+references:
+- title: "Jechura, J. (2019) Fluidized Catalytic Cracking, CBEN 409 Petroleum Refining Processes course notes, Colorado\
+    \ School of Mines (updated 1 July 2019), slides 15, 16 and 23 to 27; \xA9 Jechura, no open licence; facts only"
+  url: https://people.mines.edu/jjechura/wp-content/uploads/sites/120/2019/02/CBEN409_07_Catalytic_Cracking.pdf
+- title: IEA (2018) The Future of Petrochemicals, Figure 2.11
+  url: https://www.iea.org/reports/the-future-of-petrochemicals
+- title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas, EUR 27140 EN, sections 2.12, 2.18, 2.20, 3.12 and 3.20"
+  url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
+- title: "Olujić, Ž., Sun, L., Gadalla, M., de Rijke, A., Jansens, P.J. (2008) Enhancing Thermodynamic Efficiency of Energy Intensive Distillation Columns via Internal Heat Integration, Chem. Biochem. Eng. Q. 22(4), 383-392, Table 1; facts only"
+  url: https://hrcak.srce.hr/file/48521
+- title: "Hugill, J.A., van Dorst, E.M., de Jong, G. (2007) Design of a commercial-scale heat-integrated distillation column based on plate-fin heat exchangers, ECN-M--07-118, Table 1; facts only"
+  url: https://publications.tno.nl/publication/34630969/cz971p/m07118.pdf
+- title: ChemE-as-Code propylene-pdh-1, DESIGN D-009 and D-014, C3 splitter
+  url: https://github.com/ChemE-as-Code/process-library/tree/main/processes/propylene-pdh-1
+lca:
+  source: auto
+maintainers:
+- name: Artur Schweidtmann
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-fcc-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
