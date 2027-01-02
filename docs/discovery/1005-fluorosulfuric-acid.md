@@ -77,13 +77,13 @@ acceptance:
         from the route as written.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers come from [3] (US 3,957,959, example feed rates, circulation and the
-        19/34 C cooling duty), [2] (the Hefei TNJ commercial listing for 99 % in 50 kg drums), [4] (Kaiser,
-        the technical-grade limits) and [10] (EPA CDR national volumes and the single reporting site).
-        The brief records that the Claymont site volume is confidential business information, that neither
-        CDR filing shows the plant uses the patent route, and that the supplier listing establishes no
-        location, method or throughput.
+      evidence: 'Confirmed in the text: [2] the Hefei TNJ listing at 99% in 50 kg drums; [5] the atomic
+        weights behind the molar masses; [6] hydrogen fluoride and sulfur trioxide as listed toxic substances;
+        [7] the bar on corrosive discharges; [8] UN 1777, class 8, packing group I. Not read: [1] returned
+        a browser check; [3] and [9] are scanned patents without a text layer; [4] the repository could
+        not be reached; [10] the page describes the data files but holds no record for this acid. The
+        patent feed rates, cooler temperatures, excess SO3, the technical grade limits and the US volumes
+        are therefore unverified.'
     open:
     - The feed figures are stated per tonne of patent draw while the functional unit is a tonne of filled
       99 % product; either the functional unit is restated as the draw or the finishing step (yield, vent
@@ -91,6 +91,12 @@ acceptance:
     - The selected route's only quantitative basis leaves 3.5-9.0 kg/t of excess SO3 against the 2 kg/t
       implied by the assumed grade; a reconciliation, or an explicit decision that the grade is not the
       patent's product, is needed.
+    - 'The sources that define the scope could not be read: [3] the patent example with 290 g/s SO3, 72
+      g/s HF, the 19 and 34 °C cooler temperatures and the excess SO3 (scan without text); [9] the oleum
+      route (scan without text); [4] the technical grade limits and the reaction (repository not reachable);
+      [10] the US volumes and the single reporting site (the page holds no record for this acid); [1]
+      identity (browser check). Needed: a readable copy of both patents and of the grade table, and the
+      data rows for CAS 7789-21-1.'
     deferred:
     - Reaction enthalpy, measured cooling duty, electricity and scrubber consumption are later sizing
       and utility work.

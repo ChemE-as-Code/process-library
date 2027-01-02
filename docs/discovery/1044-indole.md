@@ -54,8 +54,8 @@ acceptance:
           and no quantity on a common basis against the selected case.
       target:
         state: present
-        evidence: Wastes and open points asks for a continuous run record with phase flows, vent analysis,
-          aniline assays and catalyst activity.
+        evidence: 'Thin: only a record to obtain. Wastes and open points asks for a continuous run record
+          with phase flows, vent analysis, aniline assays and catalyst activity.'
     consistency:
       confirmed: true
       evidence: Recomputed the finishing balance (76.2% recovery, 1,966 kg bottoms, 313 kg indole lost),
@@ -63,10 +63,16 @@ acceptance:
         about 70%, so the assumed organic flow is physically possible.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Label [1], Examples 1 and 4, carries every
-        scope-defining number; start there. For [2] the register lists only the abstract, background,
-        results and conclusions, and [3] was read in machine translation.
-    open: []
+      evidence: 'No external source could be read. [1], the patent behind the selected route, all charges,
+        assays, reflux ratios and the 99.3 wt% cut, returned HTTP 429 (host rate limit), as did [3], the
+        coal-tar example with 4.81 % feed and the 95.4 % cut. [2], the microbial titres of 0.2 and 5.7
+        g/L, returned only a cookie notice. Nothing in the brief that rests on these sources is confirmed.
+        Checked in our own files: the named aniline process exists.'
+    open:
+    - 'No cited source could be read: [1] (HTTP 429, host rate limit) carries the route, the operating
+      conditions, every charge and the finishing balance; [3] (HTTP 429) carries the coal-tar comparison;
+      [2] (cookie notice only) carries the microbial titres. Needed: a person reads Examples 1 and 4 of
+      [1] against the balance, then [2] and [3].'
     deferred:
     - Actual organic phase flow, single-pass conversion, selectivity and catalyst life.
     - Aniline recycle purge, net aniline demand and impurity build-up.

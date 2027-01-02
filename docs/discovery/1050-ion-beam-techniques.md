@@ -76,14 +76,19 @@ acceptance:
         says explicitly that beam energy alone cannot establish wall consumption.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in GB2347786A (the implantation example: BF3 arc source, 11B+ selection,
-        80 keV, 5 x 10^15 ions/cm2, 7 degree tilt on 8-inch wafers); the Nissin and Applied Materials
-        pages carry the deployment evidence and the BIPM mole definition and NIST eV conversion the constants.
-        The brief records that the wafers-per-hour figure is OPEN for every route, that deployment of
-        this recipe-and-diameter combination is OPEN, and that abatement removal fractions and all stream
-        quantities are unsourced.'
-    open: []
+      evidence: 'Confirmed by reading: the Nissin page (contract implantation service, 300 mm silicon
+        wafers), the BIPM mole definition (6.022 × 10²³) and the NIST electronvolt value (1.602 × 10⁻¹⁹
+        J). Unreachable: GB2347786A (host rate limit), which carries the whole recipe of BF3 source, 80
+        keV, 5 × 10¹⁵ ions/cm², 7° tilt and 8-inch wafers, and the Applied Materials release (robots rule),
+        which carries tool adoption in logic manufacturing. The neighbouring briefs for semiconductor
+        fabrication and ultrapure water exist in the library.'
+    open:
+    - 'Sources not reached: GB2347786A (host rate limit; carries the recipe that fixes dose, energy and
+      wafer size) and the Applied Materials release (robots rule; carries commercial tool adoption). Needed:
+      read the patent example first, because the whole balance rests on its dose and energy.'
+    - The brief asks for a production run record with matching recipe and diameter, metered electricity,
+      and abatement and residue analyses before a folder is opened. Obtain that record, or decide to start
+      with stated assumptions.
     deferred:
     - Gas utilisation eta, dopant retention and electrical activation are measurement work for a later
       phase.

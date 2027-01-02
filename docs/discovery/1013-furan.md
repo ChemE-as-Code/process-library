@@ -63,14 +63,23 @@ acceptance:
         with the reference case. The furfural brief now offers 99.0%, which meets the 98.5% bought here.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [3] Table 4 for temperature,
-        conversion and selectivity, [6] for the only statement on industrial use of the gas phase, and
-        [14] for recovery. The brief could not open the text of the PennAKem air permit and declares the
-        Green Chemistry review, Ullmann and Kirk-Othmer unread.
+      evidence: 'Confirmed: [3] (389.2 h row: 290 °C, 97.1% conversion, 96.8% selectivity and by-products;
+        2.0 hydrogen ratio, 98.5% furfural, regeneration, 99.42 kg/g Pd); [6] (gas phase over palladium
+        in the former USSR and US, above 80%); [14] (furan losses of 2.2% and 0.4 ppm); [1], [2], [4],
+        [7], [9], [10], [12], [13], [16] for the figures checked. [12] also reports 68% yield without
+        hydrogen in another example, which the brief omits. [5]: 90% and 420-425 °C located; the lower
+        85% is lost in the scanned text. [8] gives 1-5 million lb in each year from 2020 to 2023. Unread:
+        [11] (JavaScript notice), [17] (captcha), [18] (robots.txt excludes it), the PennAKem permit (title
+        only). [15]: molar masses and gas-phase formation enthalpies reproduced by running that package
+        version.'
     open:
     - The brief makes the process folder wait for phase, catalyst and yield at a named operating plant,
       and would revisit the route if Memphis runs in the liquid phase. Obtain the permit or an operator
       statement, or decide to start on the gas phase without it.
+    - 'Sources that could not be read: [11] AIChE abstract (page needs JavaScript), the furfural feed
+      and pilot plant at Qidong; [17] PubChem (captcha) and [18] 49 CFR 172.101 (excluded by robots.txt),
+      the hazard and transport classes; and the lower 85% yield in [5], illegible in the scanned text.
+      Needed: a person opens these and confirms the cited values, [8] first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

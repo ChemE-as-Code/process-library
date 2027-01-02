@@ -76,13 +76,17 @@ acceptance:
         difference.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers rest on source
-        1 (60% waste share and the almost-half solid return), source 2 (the wafer specification), source
-        5 (the 20 kg VGF charge and 6N feed) and source 8 (the producer's process chain and pressures);
-        source 3 supplies the market and purity-in-use figures. The brief records the Ullmann gallium
-        and semiconductor chapters as pointers only and says the ECHA-style dossier behind the REACH listing
-        was not opened.
+      evidence: 'Confirmed: [1] 60% waste, almost half returned, arsine and lime; [2] the wafer specification;
+        [3] 2.4 million wafers, trichloride plants, 98% at 7N-8N; [4] density and specific heat; [5] 20
+        kg charge, 159.9 mm crucible, 6N feed, 965 g boron oxide, 70 µm polish, 20 mm tail cut; [6] 200
+        mm scale; [7] 14.5 and 15.5 kg synthesis charge, 300 g boron oxide, 25 cm crystal, 50% yield;
+        [8] synthesis conditions, 12 µm etch; [9] growth and cooling rates; [10] saw loss; [11] 30-70%
+        recycled; [12] 95% recovery; [13] arsenic in slurries; [14] 2,000 L/day; [16] and [17] the exposure
+        and arsine statements. Unreachable: [15], excluded by robots.txt. No mismatch found.'
     open:
+    - 'Source not read: [15] Commission Regulation (EU) 2015/1221 (robots.txt), which carries the EU hazard
+      classes of gallium arsenide. No balance or scope figure depends on it. Needed: a reader who confirms
+      the classes in entry 031-001-00-4.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

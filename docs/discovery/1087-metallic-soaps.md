@@ -82,14 +82,19 @@ acceptance:
         it and nothing in the result moves.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers are source
-        N, the patent, whose Examples 1-6 and Comparison Example A supply the recipe ratios, the lime
-        specification, the free acid and ash results and the 13-17 lime range, with source S and A for
-        the product and feed specifications, source B for the route survey and the AV process, source
-        L for the 10,000 t/a plant size behind the assumed capacity and source P for the precipitation
-        comparison. The brief says the Ullmann article linked in the issue was not read, and records source
-        B as reached only through an archived copy after the original link failed.
+      evidence: 'Confirmed: [L] a 10,000 t/a metal stearate line at Seremban, with no route named; [S]
+        moisture at most 4.0%, free fatty acid at most 3.0%, ash 9.2-12.0%; [A] acid value 206-210 and
+        2% C14, 45% C16, 52% C18; [R] the US food definition uses precipitation from calcium chloride
+        and sodium stearate. Hydrated-lime-1 (96.9% Ca(OH)2, 1.1% CaCO3) matches the repository. Unreachable:
+        [N], [P], [M], [F] and [D] (HTTP 429, host rate limit); [B] returned only the archive''s frame
+        page, without the brochure. [N] carries the selected low-water recipe, lime fineness and excess,
+        so the route evidence is unverified.'
     open:
+    - 'Sources not read: [N] US 5,783,714 (HTTP 429, host rate limit) carries the selected recipe: lime
+      at 22 µm, water and surfactant doses, free acid and ash results; [B] the Baerlocher brochure (only
+      the archive''s frame page) the commercial use of the four routes and the crystal water; [P], [M],
+      [F] (HTTP 429) the precipitation and fusion comparisons; [D] (HTTP 429) the 15 mJ ignition energy.
+      Needed: a person''s reading, first [N] and [B].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

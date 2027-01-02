@@ -80,15 +80,22 @@ acceptance:
         more evaporation.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers come from [3] (US 5,210,182: the acid conditioning, eight-stage extraction,
-        12.2 t batch and the 72/88 % recovery table), [1] (the 2024 EU slaughterhouse BREF: process steps,
-        the three named plants and their energy and water points) and [2] (the 2005 BREF, used only for
-        the skin composition); [6] supplies the waste-water range and discharge limits and [5] the plant
-        scale. The brief states the Ullmann and Kirk-Othmer gelatin chapters are pointers only, read as
-        scope notes in the issue, and that the GELITA page linked in the issue is a careers page with
-        no process data.'
+      evidence: 'Confirmed: [3] (27,000 lb of skins, 0.8% and 1.5% acid, 9:1 water over eight extractions
+        in 16 h, 72/88% and 62.5/75% recovery with no basis defined, 2:1 conditioning water, 4.1-6.7%
+        loss); [4] (4,000 lb batches, 680 and 740 lb located, the 650 lb not located); [5] (565-631 t/month,
+        1,175 kWh, 22.4 GJ, 19.0 m³ per tonne); [8] (256-273 Bloom corrected to 11.5% moisture); [9] (17
+        gal/min at 3-6% gelatin); [10] (cow bone preferred); [12] (285 to 50 Bloom). Heat of evaporation
+        [11] reproduced with that package version. Unread: [1] (catalogue page and an archive frame without
+        the document), [2] (service-unavailable page), [6] and [7] (empty responses). The Ullmann and
+        Kirk-Othmer articles are declared unread.'
     open:
+    - 'Four sources could not be read. [1] 2024 EU slaughterhouse reference document (catalogue page and
+      empty archive frame only) carries the route conditions, three named pig-skin plants and their energy
+      and water points; [2] its 2005 edition (service-unavailable page) carries the skin composition of
+      56% water, 25% fat and 18% protein that sets the 6.9 t feed; [6] Decision 2023/2749 (empty response)
+      carries the 1,380-2,500 kWh, 16.5-27 m³ and discharge ranges; [7] Regulation 853/2004 (empty response)
+      carries the residue limits and storage rules. Needed: a person opens them and confirms these values,
+      [2] and [1] first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

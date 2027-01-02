@@ -76,14 +76,20 @@ acceptance:
         838 kg) and the 11,000 and 3,750 t/a library draws.
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers are source 1 (the die-casting standard: the F3N.20S composition, 20 vol%
-        SiC and the 2.71 density), source 2 (the 16,000 t/a Dubuc capacity) and source 3 (the vacuum stir-casting
-        description with the 6.35 t batch and its 60-75 min addition), with source 16 behind every enthalpy
-        and source 14 behind the assumed losses. The brief itself records the Ullmann and Kirk-Othmer
-        chapters and the ScienceDirect review as not read, source 7''s energy table as unreadable and
-        unused, and source 15 as read in abstract only.'
+      evidence: 'Confirmed in the text: [1] the F3N.20S ranges, 20 vol% SiC, 2.71 density and Dubuc Works;
+        [2] 16,000 t/a in 1992 and 27,000 in 2005; [4] 30-63% and thousands of parts a week; [5, 6] the
+        powder route and 15 vol% grade; [7] 10-20 µm; [8] the SiC density and exposure limits; [9] the
+        five molar volumes; [14] 96% yield, 1-8% melt loss, induction above 90% and 2.5 kWh/kg; [15] the
+        recycling abstract; [17] the wet scrap hazard; [20] -1,154 J/mol. Not read: [3, 10, 11, 12, 13]
+        (host rate limit), [16] (page shell without the data; its manual''s host not reachable), [18]
+        (robots rule), [19] (abstract page only). No mismatch found.'
     open:
+    - 'Sources that could not be read: [3] the vacuum stir-casting description with the 6.35 t batch,
+      1-5 torr and 60-75 min addition, [11] the 8.5 and 9.5 wt% silicon limits, [10] mixing temperature,
+      SiC drying and argon, [12] scrap treatment and [13] pre-oxidation (all host rate limit); [16] the
+      enthalpy records behind the 1,199 MJ heat (page without the data); [18] the fibre classification
+      (robots rule); [19] the measured silicon alloys (abstract page only). [3] and [11] carry the selected
+      process conditions. Needed: readable copies of the five patents and the data records.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -64,14 +64,25 @@ acceptance:
         t/a), alumina-1 and lime-1. Zhongke's non-closing record is disclosed and used only as a ratio.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [3], the patent carrying composition,
-        firing and magnetic properties, then [1] for plant size, recycle, water and power, and [4] for
-        calciner fuel. The brief says [14] and the supplier page were not read and the PASSENGER D4.3
-        report could not be downloaded.
+      evidence: 'Confirmed: [1] capacity, 2019 test rates, material and water balances, power, steel balls,
+        kiln and grade data; [2] inputs, 1,900 t/a of sold sludge, slurry and part moisture, kiln conditions;
+        [4] output, calcine, iron oxide, coal, gas and power for 2017–2019, grades, plant types; [5] 50,000
+        t/a; [6] gas-fired rotary calciner and the 3.5 and 1.9 lb per ton limits; [10] strontium carbonate
+        data; [13] milling figures. Not read: [3] and [7] (HTTP 429, host rate limit), [9] (HTTP 403),
+        [11] and [12] (robots.txt). For [8] only the project page was read. The PASSENGER record page
+        carries no claim. Our briefs 1599 and 802 and the two named processes agree with the links.'
     open:
     - A reviewer must accept the patent composition as the reference grade and confirm that calcining
       stays inside the boundary. The brief reserves both decisions.
     - 'A maintainer must decide whether #1075 or #1340 owns the calcine.'
+    - 'The brief says that no process folder should follow before its block flow diagram with stream table
+      for steps 1 to 8 has been reviewed. Needed: that diagram and its review, or a recorded decision
+      to start without it.'
+    - 'Unread sources: [3] (HTTP 429, host rate limit) carries the reference composition, additives, firing
+      conditions, magnetic properties and the 5.0–6.2 ratio range; [7] (HTTP 429) carries the wet against
+      dry pressing argument and the general calcining range; [9] (HTTP 403), [11] and [12] (excluded by
+      robots.txt) carry a cross-check and two dust limits. Needed: a person reads them, first Example
+      1 and Table 4 of [3], because the product grade rests on it.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

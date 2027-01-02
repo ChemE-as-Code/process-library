@@ -85,15 +85,19 @@ acceptance:
         11.0 against 11.9) is disclosed rather than hidden.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers come from (2) US 7,842,657 Example 1, which carries the whole recipe,
-        the slurry and tower conditions and the reported tower-powder composition, (3) Francia et al.
-        for the full-scale tower efficiencies of 0.50/0.51/0.43 and the 87.5 % usable fraction, (1) the
-        Environment Agency permit for the named site and the 50 mg/m3 dust limit, and (5) the JRC consumer-footprint
-        report for the 85 g dose and the packaging weight; (11) supplies the comparison-only plant energy.
-        The brief states that the Ullmann laundry-detergent chapter (16) was not read and that no number
-        is taken from (13) because of its non-commercial licence.
+      evidence: 'Confirmed by reading: 1 (spray tower route, about 500,000 t/a, emission limits, yearly
+        energy reports), 2 (slurry, tower powder and finished recipes, every quoted condition), 3 (efficiencies
+        0.50, 0.51 and 0.43, 30–60% solids, 87.5% usable), 6 (2,800 kg/h, 750 g/l, 22.8% minors), 7 (air
+        temperature, 7 and 0.54 kg dust factors, half the towers closed), 8 (bleach kept out of the tower),
+        11 (output, electricity and gas), 12 (subtilisin limit), 13 (encapsulated enzymes, not powders),
+        15 in the Spanish journal (0.5 g phosphorus) and 17 (nearly 45,000 t/a). Unreachable: 4, 5, 10
+        and 14 (robots rules). Source 9 has no link, so the latent heat is unchecked.'
     open:
+    - 'Sources not reached: 5 (JRC household goods report, robots rule; carries the 85 g dose, the packaging
+      weight, the market split and the liquid recipes), 10 (EU 2018/2066, robots rule; carries 56.1 t
+      CO2/TJ), 14 (EU 259/2012, robots rule; carries the phosphorus limit now in force) and 4 (Amiens
+      presentation, robots rule; carries the liquid plant). Needed: read 5 first, because the number of
+      washes and the cardboard demand rest on it. The mass balance does not depend on these sources.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

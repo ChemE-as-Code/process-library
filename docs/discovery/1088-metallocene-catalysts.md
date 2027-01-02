@@ -66,11 +66,18 @@ acceptance:
         (aluminoxanes left out) match.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 2 (US 6,140,432, Example 21) carries
-        the batch and assays, 4 (US 6,046,346) the metallocene step and 1 (Brockmeier) the plant size,
-        so start with 2. The brief declares the Ullmann and Kirk-Othmer articles unread and that source
-        12 was read only in machine translation.
+      evidence: 'Source 1 confirmed through its record page: 15,000 lb/a of zirconocene, 735,000 lb/a
+        of supported system, the 18:1 MAO ratio, $1,800 of $2,915 per lb, 75,000 lb of polymer per lb
+        and the plus or minus 50% range, and that it assumes a silylene-bridged zirconocene for propylene.
+        Source 7 confirms the 2013 Yeosu start-up with MAO and no capacity; source 8 the toluene latent
+        heat, liquid heat capacity and vapour-pressure table and ZrCl4''s reaction with water; source
+        9 the CAS number. Unreachable: sources 2, 3, 4, 5, 6 (robots rule), 12 (rate limit) and 10 and
+        11 (robots rule), which carry both balances, the metal assays, the yields and every hazard class.'
     open:
+    - Both balances rest on patent examples that could not be read, so the reference batch charges, the
+      0.40% zirconium and 12.0% aluminium assays, the 75% metallocene yield and the productivity figure
+      are unverified; readable copies of those patents are needed before the catalyst balance is built
+      on.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

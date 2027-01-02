@@ -64,11 +64,19 @@ acceptance:
         The full-yield basis is kept apart from the patent-yield case.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [7] for the route, the
-        2 mol sodium charge and 7,000 t/a, [1] for product forms and strength, and [17] and [10] for yields.
-        Source [15], one of two behind the 20,000 t/a, was seen only as a search extract. Ullmann and
-        BIOS report 986 are declared unread.
+      evidence: 'Source 1 confirmed for 94-98% powder, the paste strengths, 98% denim use and both producers''
+        feed lists; source 7 for the route history, 1913 tonnages, about 7,000 t/a and the 380/220/80-90
+        C steps; sources 2, 3, 4, 5, 9, 13, 14, 16 and 25 for aniline content, the liquid grades, hydrogenation
+        conditions, the iron-route problems, 20,000 t/a and the missing inventory; sources 26-28 for every
+        transport, exposure and threshold value. Unreachable: sources 6, 10, 11, 17, 18, 20, 21, 22 and
+        24 (host rate limit), 19 (robots rule), 8 (file would not open) and 12 (no content), which carry
+        the melt and nitrile data, both yields, the sodium charges, caustic recovery and the Buffalo plant
+        description.'
     open:
+    - Neither the nitrile and hydrolysis patent nor the continuous-melt patent could be read, so the 94.4%
+      salt yield, the 85.5% melt yield and the 2.19 mol sodium charge that carry the whole separate calculation,
+      and the 1930 sodium recipe, are unverified; readable copies, or another source for a melt yield,
+      are needed.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

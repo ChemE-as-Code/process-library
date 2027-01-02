@@ -75,18 +75,22 @@ acceptance:
         on this basis.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers come from [A] (the Verila product sheet: the grade and the 265-295 penetration
-        band) and [B] (US3015624A Example I: the selected open-kettle charge, thermal cycle and the 351
-        penetration), with [D] supplying the continuous feed rate and [C] the contactor description. The
-        brief itself records [B]''s fractional hours as only partly legible and pending scan verification,
-        and takes no credit from the ABB brochure linked in the issue.'
+      evidence: 'Confirmed: [A] lithium 12-hydroxystearate in ISO VG 220 mineral oil and 265-295 worked
+        penetration for HD 2; [E] lithium hydroxide monohydrate is corrosive to skin, eyes and airways.
+        The library''s lithium hydroxide estimate is on an anhydrous basis, as stated. Unreachable: [B]
+        US3015624A and [D] US4392967A (HTTP 429, host rate limit) and [C] the STLE paper (HTTP 404). [B]
+        carries the selected open-kettle route, its thermal cycle and the 351 penetration, so the route
+        evidence is unverified. The ABB brochure carries no claim.'
     open:
     - 'The selected route''s only demonstration does not reach the selected product grade: the open-kettle
       run gives worked penetration 351 against the 265-295 target, and the screening charge is a different,
       ASSUMED composition that the brief says does not predict penetration. A demonstrated charge and
       cycle that reach the target consistency are needed before the product and route statements hold
       together.'
+    - 'Sources not reachable: [B] US3015624A (HTTP 429, host rate limit) carries the selected open-kettle
+      charge, its temperatures and times and the 351 penetration; [D] US4392967A (same reason) the 38
+      lb/h continuous feed; [C] the STLE paper (HTTP 404) the pressurised contactor route. Needed: a person''s
+      reading of [B] with its partly legible hours, then [D], and a working link for [C].'
     deferred:
     - Acid value, alkali assay, residual moisture and free alkalinity of the real feeds, and the supplier
       additive package's temperature limits.

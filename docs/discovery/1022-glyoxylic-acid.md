@@ -82,14 +82,20 @@ acceptance:
         acids are counted, which does not change the conclusion.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers are source
-        1 (40,000 t/a capacity, output, step order and the nitric acid and nitroimidazole purchases),
-        source 5 (the 97.5% conversion and 78% yield, and the oxygen variant) and source 6 (the nitric
-        acid route with hydrochloric acid, and Example 2), with the N2O factors from sources 2 and 3 and
-        the producer and product scope from source 4. The brief says Hongyuan's off-gas patent could not
-        be read, that source 12 was seen only as a search excerpt, and that the Ullmann glyoxylic acid
-        chapter is a pointer with no value taken.
+      evidence: 'Confirmed in the prospectus: 40,000 t/a of 50% solution designed for 2020 and 2021 (37,708
+        in 2019), output 41,630 t in 2019 and 27,194 t in 2021, the 37.26% share, global output rising
+        to 111,700 t by 2019, the nitroimidazole outputs and the nitric acid purchases of 18,667, 14,465
+        and 12,390 t. The Japanese inventory gives the measured 99 kg N2O per tonne produced, used to
+        2011 only. The reseller limits (0.5% glyoxal, 1% oxalate) and the preparation hazard are confirmed.
+        The step order is on a flow diagram that carries no readable text, so it is unchecked.'
     open:
+    - 'Sources that could not be retrieved carry the reaction numbers and the product definition. The
+      five US patents (5), (6), (8), (11) and (13), which carry the 97.5% conversion and 78% yield of
+      the reference case, the hydrochloric acid effect and the under-0.1% residual nitric acid, the electrodialysis
+      recovery, the electrochemical cell and the ozone yields, returned empty documents. The EU implementing
+      regulations (4), carrying the product definition of at least 95% purity, the producers, their routes
+      and the WeylChem capacity, returned no text, and the US reporting rule (3) with the 100 kg default
+      factor is excluded by robots rules. Needed: a reading of (5) and (6) first, then (4).'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

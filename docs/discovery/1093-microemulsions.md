@@ -79,15 +79,18 @@ acceptance:
         and leaves the mass unchanged.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in [1] (US 5,334,585 Example 1: the entire recipe, the co-surfactant
-        flash-point preference and the -5 to +45 C stability) and [6] (the Zhejiang Aisen environmental
-        impact report: tank sizes, the 0.7 t/h line rate, rinse water, filter waste, off-spec rate and
-        the 200,000 kWh/a), with [2] supplying the 930 g/kg technical grade and [3] the ME definition
-        and storage tests; [4] and [5] carry the deployment evidence. The brief records that the Ullmann
-        and Kirk-Othmer chapters were not read, that [3] is CC BY-NC-SA so only facts are restated, and
-        that no sold 10 % ME was found.'
+      evidence: 'Confirmed in the text: [2] the 930 g/kg minimum and viscous liquid; [3] the microemulsion
+        definition and both storage tests; [5] the 2.0% product, 2.08% active and the November 2013 letter;
+        [6] 1,000 and 4,000 t/a, the 3,000 and 6,300 L tanks, 0.5 m3 filters, 0.7 t/h, the recipe inputs,
+        430 t/a of water with 240 returned, 300 t/a of wash water, the 0.6 and 0.05 t/a wastes, 0.1% off-spec
+        and 200,000 kWh/a. Not read: [1], [7] and [8] (host rate limit), [4] (robots rule), [9] and [10]
+        (browser check). The recipe rests only on [1], so it is unverified. No mismatch found.'
     open:
+    - 'Sources that could not be read: [1] the patent that carries the whole recipe, its temperature cycle
+      and the co-surfactant naming, [7] the mixing order, times and density and [8] the water-free variant
+      (all host rate limit); [4] the 2008 approval of a 5% product (robots rule); [9] and [10] the 28
+      and 68 °C flash points (browser check). Needed: readable copies, first of [1], since no other source
+      supports the feeds.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -64,14 +64,24 @@ acceptance:
         2,136.0 out, 845.8 residual), 65% yield, sensitivity rows and proxy ratios agree.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [4] for the 70% oxidation
-        yield, [5] Table 1 for cleavage and recovery, and [1] for Bayport output. The brief could not
-        open Goodyear's filing and website and uses the Ullmann articles only as pointers.
+      evidence: 'Confirmed by reading: 2 (closure plan, Bayport products), 3 (15–25 kt peroxide, 30–40%
+        share), 4 (about 70% to dihydroperoxide, oxidation conditions, strip steam), 5 (cake analysis,
+        conditions, every Table 1 stream used, 88.3 g as analysed, 99% and colour 35), 6 (Eastman route,
+        incineration), 7 (500 kg aniline to 475 kg), 9 (75:25 isomers), 10, 11, 12, 13 (yields and ratios),
+        14 (99%), 15 (98 mol%), 16 (120 parts per 100) and 17 (99.5% acetone). The 2 mg/m³ limit of 19
+        matches an official copy of that table. The pages linked for 1 and 8 are entry pages without the
+        data. Unreachable: 18, 19 and 20 as linked (robots rules).'
     open:
     - Decide whether alkylation from cumene, propylene and benzene is inside the boundary, then align
       feeds, balance and target.
     - The brief requires a modern para oxidation yield, heat and power data and the alkylation selectivity
       (open points 1, 2 and 5) before an ID is proposed. Supply them, or decide to start with stated assumptions.
+    - 'Sources not reached: 1 (EPA reporting data, the linked page only offers the download; carries Bayport''s
+      yearly output, the capacity basis and the US total), 8 (EPA release inventory, the linked page only
+      describes the service; carries the site releases), 18 (49 CFR 173.225, robots rule; carries the
+      82% transport limit) and 20 (40 CFR 355, robots rule; carries the reporting quantities). Needed:
+      open the data rows for 1 and 8 and an accessible official copy of 18 and 20, with 1 first because
+      it carries the scale.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

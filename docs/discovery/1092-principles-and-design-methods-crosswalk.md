@@ -62,12 +62,18 @@ acceptance:
         duplicates make 34, and the row lists match the table.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The page has no scope-defining process
-        numbers. Its lead evidence rests on [1] for nanotube output, [2] for the 10 t/d capture pilot
-        and [4] for nitration scale. It says [3] and all encyclopedia chapters were not opened.
+      evidence: 'The library links were checked in the working tree and hold: the urea prilling decision,
+        the MTBE note that core has no reactive-distillation model, the named analyser, weigh and batch-weight
+        tags, the thiamine micro-reactor remark and the UN 3109 comparison, and every brief the table
+        cites exists. Source 2 confirms the 10 t/d rotating-bed pilot as constructed with a commercial
+        solvent; source 4 confirms scale-ups reported up to 50 kg/d; the CORDIS legal notice confirms
+        CC BY 4.0. Unreachable: source 1 (403), which carries the nanotube output above 116 kg/h and the
+        3,000 t/a line. Source 3 and the encyclopedia chapters are declared unread and carry no claim.'
     open:
     - 'The page describes no process and waits on #306 and #174. A maintainer must decide whether it stays
       a reference page outside this gate or a lead is taken up as its own brief.'
+    - The nanotube lead's scale evidence could not be read, so the 116 kg/h and 3,000 t/a figures are
+      unverified; they would need a readable source before that lead is filed as a candidate.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

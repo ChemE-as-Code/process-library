@@ -78,15 +78,23 @@ acceptance:
         baths and keeps as the reference. The eight items agree with each other.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers rest on [1] (the 1982 EPA development document: 78.5 m3 and 7.4 kg
-        Cr per tonne of the 80/20 mixed feed at tannery 500, and the effluent loads) and [4] (US 5,300,121:
-        the bath volumes, salt strengths and chromium charge of a 140-skin batch); [2] (the EU tanning
-        BREF) supplies the comparison ranges and drying energy and [8] the 150,000 skins/a scale. The
-        brief records that the 1946 Canadian statistics page linked in the issue returned no PDF and was
-        not read, that the Ullmann ''Furs'' chapter is a pointer only, and that the water figures in [3]
-        come from an earlier work that was not read.'
+      evidence: 'Confirmed in the text: [1] tannery 500''s 80/20 feed, 78.5 l/kg, the full raw load table
+        (COD 184.6, chromium 7.4 kg/t), eight known shearling plants with one usable and chrome tanning
+        as prevalent; [2] 275-410 l per skin and the wool-on loads, 5.83 and 1.62 MJ/kg drying, below
+        6 GJ/t, 30-50% chromium loss; [3] 9, 17 and 25 m3/t; [4] the 140-skin bath volumes, salt strengths
+        and 60 kg of chromium sulfate; [5] and [6] the shrinkage temperatures; [7] the Australian decline;
+        [8] 150,000 and [9] 40,000 skins/a; [10] 11.9 gal/lb and 6.8 kg/t BOD5. Not read: [11] to [15],
+        whose sites exclude automated reading, and [16], which returned an empty page. No mismatch found.'
     open:
+    - 'The brief says not to start a process folder until a plant record replaces the assumed feed composition
+      and settles the salt load (837 kg/t calculated against about 330 kg/t from European loads). Needed:
+      that plant record, or a decision to start on the assumed composition with single-use baths.'
+    - 'Six sources could not be read, so their claims are unverified. Excluded by the sites'' robots rules:
+      [11] the US shearling discharge limits (19 and 12 mg/l chromium, 1.3 kg BOD5/t), [12] the 3 mg/kg
+      chromium(VI) limit, [13] the nonylphenol ethoxylate restriction, [14] the fur farming ban in England
+      and Wales, [15] the cat and dog fur ban. Empty page: [16] the Commission''s fur farming statement
+      of December 2026. Needed: readable copies. The 87% chromium removal figure rests on [11]; the balance
+      does not.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

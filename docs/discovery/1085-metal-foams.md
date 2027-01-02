@@ -64,10 +64,17 @@ acceptance:
         kJ of melting heat. Closure is by construction because scrap is the remainder, as the brief says.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Sources [A] and [C] carry the calcium
-        and hydride doses, foaming temperature and block size and [B] the 0.20 Mg/m3 density, so start
-        with these. The brief declares no source of its register unread or unreachable.
-    open: []
+      evidence: 'Confirmed in the text: only [D], that water brought in with wet scrap can cause molten
+        metal explosions. Not read: [A] (the link gave only a redirect notice), [B] (the site reported
+        itself unavailable), [C] and [E] (robots rule), [F] (host not reachable). The 1.5% calcium and
+        1.6% hydride doses, the 680 °C foaming temperature, the 450 x 650 x 2,050 mm block, the 0.20 Mg/m3
+        density and the 900 kg/h of the competing route are therefore unverified.'
+    open:
+    - 'Every source that defines the scope is unread: [A] the calcium and titanium hydride doses, 680
+      °C and block size (redirect notice only), [B] the 0.20 Mg/m3 low end of the density range (site
+      unavailable), [C] the three routes, the doses and the 900 kg/h rate (robots rule). Also unread:
+      [E] combustible dust (robots rule) and [F] the hydride classification (host not reachable). Needed:
+      readable copies, first of [C], which is openly licensed, and of [B].'
     deferred:
     - Actual metal yield, dross and cutting loss, which are trial values here.
     - Saleable panel dimensions, density tolerance and surface acceptance from a supplier.

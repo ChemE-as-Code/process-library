@@ -63,10 +63,25 @@ acceptance:
         does not alter the chosen alloy. Library grades for steel, silicon and ferroboron match.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [1a] (purchases and electricity),
-        [2] (alloy), [3] (feed assays) and [1b] (casting) carry the scope-defining numbers; start with
-        [1a] and [2]. Ullmann and the references behind the NASA data were not read.
+      evidence: 'Confirmed: [1a] (theoretical feeds 0.81 iron and scrap, 0.15 ferroboron, 0.04 ferrosilicon
+        and silicon per tonne; the purchase and output tables giving 61,177/57,776, 53,981/52,001 and
+        48,890/50,675 t; the electricity table giving 47,213 t against 6,287.48, and the core shop''s
+        14,032 t against 584.90); [4] (45,000 t installed at the US producer, 150,000-250,000 t worldwide);
+        [7] (industrial-scale production being established, with no composition, method or tonnage); [8]
+        (20 million pieces a year of zirconium-based alloy); [10] (bought ingot melted at 1,400 °C, held
+        near 1,300 °C, about 30 µm ribbon, rejects remelted). Atomic masses reproduced from that package
+        version.'
     open:
+    - 'Many sources could not be read. [1b], the producer''s prospectus, was excluded by robots rules,
+      and it carries the casting description, the 25 µm thickness, the 25 m/s wheel speed, the 60,000
+      t over four lines behind the strand check, the above-95% good-ribbon rate and the water and wear-part
+      figures. The patents [2] (alloy 92.1/5.4/2.5 and the power schedules), [3] (feed assays and slag
+      former), [11] (casting temperature and nozzle gas) and [14] returned a host rate limit; the two
+      open articles [5] and [6] (quench rate, annealing, the bulk route) and the regulations [15] and
+      the dust notice [12] were excluded by robots rules. [13], the NASA data file, returned only the
+      repository page, so the melting heat and the wheel duty are unchecked. Needed: a person reads [1b],
+      [2] and [3] at the cited places first, then [13], and confirms the alloy, the feed assays and the
+      casting basis.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

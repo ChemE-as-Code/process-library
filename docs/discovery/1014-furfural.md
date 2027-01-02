@@ -64,15 +64,23 @@ acceptance:
         water, so the scope is unaffected.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Label [6] carries the yield and distillation
-        basis, [16] the steam ratio, [13] the feed composition, [2] and [3] the Sezela plant, and [14]
-        the returned steam; start with [6]. The brief did not read Zeitsch's monograph or the Ullmann
-        chapter, and read [16] only in part.
+      evidence: 'Confirmed: [1] and [4] grades; [5] Sappi capacity, steam and hazard data; [6] Rosenlew
+        reactor, 10 bar and 265 °C steam, and the printed 0.595 kg per kg xylan and 30 kg steam per kg
+        solids that the brief reinterprets; [7], [8] and [10] scales; [12] yields below 60 % and 30 to
+        50 t of steam; [14] older bagasse case; [15] 34 t/t and 95 %; [16] steam ratio 1.7, Sezela residue
+        and the acid remark. [9] supports furfural sales without tonnage. Not read: [2] and [3] (host
+        not reachable), [11] (HTTP 403), [18] (robots.txt; the heating value agrees with our ethanol process).
+        [13] was read without its composition table. For [17] only the project page was read.'
     open:
     - 'The selected yield (59.5% of the limit) is a reinterpretation of a source that literally gives
       82%, which moves bagasse from 19.3 to 14.0 t/t. The brief makes its next deliverable conditional
       on points 1 to 4 (returned steam, yield and residue data, yield basis, acid use) being settled or
       accepted as ASSUMED by a reviewer. Needed: that decision.'
+    - 'Unread sources: [2] and [3] (host not reachable) carry the whole Sezela plant structure, the 19,500
+      t/a output, season, mill steam and effluent; the composition table of [13] was missing from the
+      text obtained and carries the 23.75 % pentosan feed; [11] (HTTP 403) carries the typical 50 % industrial
+      yield; [18] (excluded by robots.txt) carries the bagasse heating value. Needed: a person reads these,
+      first the two mill documents and Table 3 of [13].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

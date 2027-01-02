@@ -75,11 +75,11 @@ acceptance:
         agree with each other.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers are the structure
-        and identity from sources A and E (the CAS number and the 1:2 complex) and source B, the patent,
-        from which the family statement behind the selected route and the rejected 1:1 examples 1-10 are
-        taken. The balance itself is all the brief's own arithmetic on that structure. Source C is cited
-        only as application context and D only for hexavalent chromium hazards.
+      evidence: 'Confirmed in the statute: the two tariff headings, CAS 57693-14-8 and the chromate(3-)
+        bis-ligand name with the nitro-naphthalenesulfonato and naphthalenylazo groups, assigned to Acid
+        Black 194 in one section and Acid Black 172 in the other, which is the identity and the open Colour
+        Index question the brief states. Unchecked: the patent, the compound records and the other two
+        sources, none of which could be retrieved.'
     open:
     - 'The selected route rests on an associative statement rather than a worked example: the brief says
       the patent only associates salicylic acid and Cr(III) with the 1:2 black family, calls the specific
@@ -87,10 +87,16 @@ acceptance:
       family reference cannot establish selectivity for this structure, while every example read gives
       a 1:1 complex. Needed: a source or a trial that makes this 1:2 complex, since the whole balance
       and the chromium partition hang on it.'
-    - 'The feed identity is not settled: the brief requires a positional-isomer check against source A
-      before the Mordant Black 1 ligand suggested by the patent may be accepted as the metal-free dye.
-      Needed: that check, or a supplier specification for the required substituted aminonaphthol-based
+    - 'The feed identity is not settled: the brief requires a positional-isomer check against the tariff
+      statute before the Mordant Black 1 ligand suggested by the patent may be accepted as the metal-free
+      dye. Needed: that check, or a supplier specification for the required substituted aminonaphthol-based
       ligand.'
+    - 'Three sources could not be read. The patent, which is the sole evidence for the selected route
+      (the salicylic acid and Cr(III) family statement) and for rejecting the dichromate route (its 1:1
+      examples), returned a rate-limit response. The compound records carrying the CAS numbers and the
+      metal-free ligand structure returned no content, the reference document cited for the excluded dyeing
+      stages was served an outage page, and the occupational-hazard page is excluded by a robots rule.
+      Needed: the patent first.'
     deferred:
     - Total and dissolved chromium assays on the coloured saline filtrate, and tests of whether treatment
       removes the intact chelate, belong to effluent work.

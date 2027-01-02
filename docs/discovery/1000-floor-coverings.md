@@ -72,12 +72,18 @@ acceptance:
         it to Open points rather than hiding it, so the eight items do not contradict each other.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers sit in the
-        producer's declaration, source A (product mass, layer recipes, fresh charges, waste, utilities
-        on pp. 5-7 and PDF pp. 32-33); source B carries the output range and curing time and source D
-        the PVC plant capacities. The brief records the Ullmann floor-coverings chapter as a discovery
-        pointer only, not read.
-    open: []
+      evidence: 'Confirmed: A (EPD) gives the 3,000 g/m2 mass, the composition shares, every fresh charge
+        in its Tables 4-7, the 2.110/0.610/0.240/0.035 kg/m2 layers, 0.364 kg/m2 waste, 7.33 and 13.55
+        MJ/m2, the packaging masses, about 14 days of curing and the reuse of trimmings and rejects. C
+        names Assendelft as a linoleum factory. D gives 30 million m2/year for the heterogeneous-only
+        Serbian plant, and 114 million m2/year with four heterogeneous lines, one homogeneous and one
+        modular line at Otradny. Unreachable: B (HTTP 403) and E (robots.txt excludes the page). The Ullmann
+        chapter is a pointer and carries no claim.'
+    open:
+    - 'Sources not reachable: B, the 2006 factory visit (HTTP 403), carries the annual output range that
+      demonstrates the selected route''s scale and the 2-4 week curing range behind the sensitivity case;
+      E, the OSHA wood dust page (excluded by robots.txt), carries the 15 and 5 mg/m3 dust limits. Needed:
+      a person''s reading of both, or another citable source for the linoleum output and curing range.'
     deferred:
     - Allocating the declared electricity and gas between oxidiser, curing rooms and finishing needs submetered
       plant data.

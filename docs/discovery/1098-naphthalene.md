@@ -77,14 +77,19 @@ acceptance:
         0.85 GJ upstream burden and the vent vapour 24 g/m3 and 42 m3/kg.
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers sit in [P] (CN 101311150 B: the 95% cut with 2.1-2.5% benzothiophene, the
-        64-66% residue assay, the 91-92% yield and the crystalliser outputs), [M] (the 82.5% oil analysis
-        and the melting points behind the product grade) and [C] (the grade definitions and the tar shares),
-        with [N] supplying the phase-change heats. The brief itself records [O] as read in abstract only,
-        [M]''s table decimals as garbled online and read by sense, the Ullmann and Kirk-Othmer articles
-        as not read, and Indian tar distillers'' project filings as unopenable.'
+      evidence: '[B] confirmed for 7,000-11,000 t/a, 80-85% feed and the four grades; [D] for 7,000 t/a
+        up to 99.9%; [S] for the 12,000 and 10,000 t/a plants; [I] for the 50 mg/Nm3 VOC and 20 ug/L limits
+        and creosote blending; [L] for 0.025 kg of natural gas per 2 kg of tar; [N] for 19.05 and 45.4
+        kJ/mol; [O] for 80-83% single-stage and 90% achievable; [E] for the health effects and Group C.
+        Unreachable: [C] (robots rule), which carries the grade definitions, the roughly 10% naphthalene
+        in tar and the 10-12% oil share, and [P], [M], [H], [T] and [V] (host rate limit), which carry
+        the 95% cut, the 64-66% residue, the 91-92% yield, the crystalliser outputs, the 82.5% oil analysis
+        and the melting points.'
     open:
+    - The balance's defining numbers - the 95% cut with its benzothiophene, the 64-66% residue assay,
+      the 91-92% yield and the 82.5% oil analysis - all sit in patents that could not be read, and the
+      grade definitions come from a report excluded by a robots rule; readable sources for the cut, the
+      residue and the refined-grade definition are needed.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

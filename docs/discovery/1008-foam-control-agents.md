@@ -65,11 +65,19 @@ acceptance:
         are disclosed and concern the patent''s measurements.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 1 (US 4,039,469) carries the emulsion
-        recipe and conditions and source 2 (US 4,145,308) the compound recipe, so start with these two.
-        The brief declares the Ullmann chapter unread, the licensed silicone antifoam dataset unused and
-        trade-page capacities uncheckable.
+      evidence: 'Confirmed by reading: 1 (every Example 2 charge, temperatures, mill gap, laboratory and
+        pilot tests, 10–70% market range), 2 (compound charges, 150 °C, 8,000 psi, the 31.5% recipe, both
+        silica foam tests), 3 (195 parts of water under a 30% label), 4 (ammonia release), 5 (oil defoamer
+        charges), 6 (20,000 and 5,000 t/a acceptances, the emulsion flow chart) and 7 (Waterford products).
+        The page linked for 8 holds no water enthalpy, so that value is unchecked. Library entries for
+        silicone fluid, CMC and silica, and the lubricant and methionine defoamer figures, match. Unreachable:
+        9 and 11 (robots rules exclude the page) and 10 (empty response).'
     open:
+    - 'Sources not reached: 9 (21 CFR 173.340, excluded by the site''s robots rule; carries the 300–1,050
+      cSt and 10 ppm food limits), 10 (EU 2024/1328, empty response; carries the 0.1% D4, D5 and D6 limit
+      and its date) and 11 (29 CFR 1910.1000, excluded by the robots rule; carries the silica dust limit).
+      Needed: read the three rules from an accessible official copy and confirm these limits. The recipe
+      and balance do not depend on them.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

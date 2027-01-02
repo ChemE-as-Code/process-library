@@ -62,17 +62,28 @@ acceptance:
         At the 92% yield case the solution would exceed the 40% NaOH limit, which the brief reports.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [13] for the 97% yield
-        and conditions, [2] for the solution limits, and [9] for commercial use of the route. Source [6]
-        was seen only as a search extract, [10] only as an abstract, and the Ullmann and Kirk-Othmer chapters
-        are declared unread.
+      evidence: 'Confirmed by reading: 2 (UN3320 at 12% and 40%, all transport classes), 3 (dithionite
+        reaction, 1–2% borate), 4 (commercial outline), 5 (95.6% yield, quench hazard), 7, 8, 9 (commercial
+        since 1955, Dow on two continents), 12, 13 (over 97%, 896 parts ester to 300 parts product, oil
+        charge), 14 (1:1 azeotrope), 15 (NaOH ratio), 17 (chart readings, NaOH as waste), 18, 19 (all
+        six formation enthalpies), 20 (10 kWh/kg, 6–7 V, 80%) and 21 to 24. The linked pages for 16 carry
+        no property values, so the methanol heat is unchecked. Unreachable: 1 (robots rule), 6 (empty
+        page), 11 (browser check). The page for 10 shows only the citation, not the abstract.'
     open:
+    - 'Sources not reached: 1 (USGS yearbook, excluded by a robots rule; carries the 12% in 40% product
+      strength and the Elma and Delfzijl sites), 6 (ICIS, empty page; carries the 1998 sodium hydride
+      expansion), 10 (only the citation is shown; carries the cost claim for sodium aluminium hydride)
+      and 11 (PubChem, browser check; carries the US volume ranges for 2020 to 2023). Needed: read each
+      from an accessible copy, 1 first because it defines the sold solution. The 12% and 40% limits themselves
+      are confirmed in source 2.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:
+    - Model sodium metal (#1241) first, as the brief recommends, so that the largest input does not rest
+      on an estimate.
     - Yield and sodium excess in a current plant. A 92% yield would push the solution past the UN3320
-      limit, so carry it as a case.
-    - Sodium metal and boric acid datasets, and the rule for the 3.3 t of NaOH, before an inventory.
+      limit, so carry it as a case. The boric acid dataset and the rule for the 3.3 t of NaOH are needed
+      before an inventory.
     - Ester and methanol separation duty, plant capacity and the quench hazard review.
 ---
 # Hydrides: sodium borohydride in caustic soda solution

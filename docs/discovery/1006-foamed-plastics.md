@@ -70,15 +70,20 @@ acceptance:
         HBCD figure prints 12,700 mg/kg where 12.75 kg/t gives 12,750, which is rounding only.
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers sit in source 1 (US 9,228,070, Example 1: recipe, 4.3 wt% charge, 855 kg/h,
-        49 kg/m3, 75 mm) and source 2 (ETA-17/0912) for the density comparison. The brief itself records
-        source 7''s trial result as not found, rejects source 6''s 0.007% blowing-agent figure as a probable
-        unit error, and reads the source 12 output units as assumed board feet.'
+      evidence: 'Source 1 confirmed for the whole recipe, the 4.3 wt% charge of 93/7 CO2 and isobutane,
+        0.10 mol per 100 g, 855 kg/h and Table 1''s 687 mm, 75 mm and 49 kg/m3, and the 8 mm skins; source
+        2 for 46-51 kg/m3 at 60-80 mm; sources 3 and 5 for the alternative charges and rates; source 6
+        for 261 kg of blowing agent on 3,740 t; source 11 for the 7% and 100% factors; source 12 for both
+        audit lines. Unreachable: sources 8, 9 and 10 (no content returned) carrying the F-gas, ozone
+        and HBCD screen including the 75 mg/kg limit, source 4 (robots rule) for the CO2-only row and
+        source 7 (robots rule), already declared not found.'
     open:
     - The recipe's flame retardant may not be used in the EU above 75 mg/kg and the brief carries HBCD
       at about 12,750 mg/kg only to close the balance; a permitted retardant with a sourced dose is needed
       before the feed list is buildable.
+    - The EU restriction that forces the flame retardant out of the recipe rests on three legislative
+      texts that could not be read, so the 75 mg/kg limit behind the open feed question is unverified;
+      a readable copy of the persistent organic pollutants regulation is needed.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

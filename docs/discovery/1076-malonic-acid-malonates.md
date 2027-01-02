@@ -80,19 +80,25 @@ acceptance:
         agree.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in [4] (US 2,459,144: the production-size batch, its charges and
-        the 79.2 % recomputed yield) and [5] (US 2,337,858: the three-batch recycle series and its charge
-        ratios), with [1] (the OECD SIDS report) supplying the product grades and the 8,000 t/a and 20,000
-        t/a capacity estimates and [6] (EPA CDR) the 2023 volume bands; [3], [11] and [12] carry the alternatives.
-        The brief records that the Ullmann malonic-acid chapter named in the issue was not read and no
-        value taken from it, and that the recovery-step reagents in [5] are not stated by the patent.'
+      evidence: 'Confirmed: [1] grades above 99%, solubilities of 142 and 20 g/L, 8,000 t/a at the German
+        producer, more than 20,000 t/a worldwide with China at 12,000 (regions add to 26,600), transesterification,
+        the 90 °C cyanide route and the 30/50/20% uses; [8] the 1,500 and 9,000 L fermenters. Unread:
+        [2]-[5], [7], [11], [12] (HTTP 429, host rate limit), [9], [10], [14] (robots.txt). [6]''s page
+        describes access to the data and holds none of the volume bands. [13]''s values are unchecked.
+        The selected route''s yield, charges and cycle rest on [4] and [5] and are therefore unverified.
+        Chloroacetic-acid-1 (30 kt/a) and sodium-cyanide-1 (50 kt/a) match the repository.'
     open:
     - 'The closing paragraph states that a person still has to confirm the reference product, the capacity,
       toluene as the solvent and the hand-over with #1648; the capacity and solvent choice therefore await
       a person''s agreement.'
     - 'The shared cyanoacetate block conflicts with #1648 on cyanide excess (5 % there against the 9.7
       % of the batch used here); one excess has to be agreed before the shared block can be built.'
+    - 'Sources not read: [4] US 2,459,144 (HTTP 429, host rate limit) carries the production-size batch
+      behind the 79.2% yield and every charge; [5] US 2,337,858 (same) the cyanation conditions and the
+      three-batch series; [2], [3], [7], [11], [12] (same) distillation, the free acid, the HCl variant
+      and carbonylation; [6] EPA CDR (only the access page) the 2023 volume bands behind the product choice;
+      [9], [10], [14] (robots.txt) the fermentation design and the benzene and HCN limits; [13] the property
+      values. Needed: a person''s reading, first [4], [5] and [6].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

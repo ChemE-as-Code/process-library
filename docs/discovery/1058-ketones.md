@@ -76,12 +76,17 @@ acceptance:
         yield is OPEN.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers are all from
-        source 2, patent example 2 (44 g/h acid with 6 g/h water and 3 L/h nitrogen, anatase with 2 wt%
-        K2O at 360 C, 100% conversion and 99% selectivity); source 1 supplies the product assay and flammability
-        and source 3 only the rejected route's apparatus. The brief claims no unread source of its own,
-        but notes that the coverage index and issue cross-references it searched for overlap are incomplete.
-    open: []
+      evidence: 'Confirmed by reading: 4 (propionic acid causes skin burns and eye irritation). Library
+        links also hold: the thiamine process lists 3-pentanone make-up under the stated feed key, and
+        the propionic acid brief names the same demand and reaction. Unreachable: 1 (TCI page, robots
+        rule), 2 (US4950763A, host rate limit) and 3 (WO2016091058A1, host rate limit). Source 2 carries
+        the whole reference case: acid, water and nitrogen feeds, catalyst, 360 °C, 100% conversion and
+        99% selectivity. None of these figures could be checked.'
+    open:
+    - 'Sources not reached: 2 (US4950763A, host rate limit; carries the feeds, catalyst, temperature,
+      conversion and selectivity on which the route and balance rest), 1 (TCI page, robots rule; carries
+      the 98.0% assay and flammability) and 3 (WO2016091058A1, host rate limit; carries the rejected pentene
+      route). Needed: read example 2 of source 2 first, then the other two.'
     deferred:
     - A named installation with sustained throughput and catalyst life is still missing; the case rests
       on one bench test.

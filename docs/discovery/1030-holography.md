@@ -64,10 +64,16 @@ acceptance:
         solvent split and the 21.98175 kg closure. All agree with the product gauge and boundary.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [1], the supplier sheet carrying
-        carrier gauge and reel size, which the brief read only as indexed text, then [2] for the converting
-        steps. No source is claimed for the lacquer, metal or recovery figures.
-    open: []
+      evidence: 'Confirmed in the converter''s presentation: PET among the holography raw materials, the
+        sequence of coating, UV embossing, metallising, lacquer coating and slitting, and 20,600 t/a of
+        Indian holography capacity as of June 2024. The patent confirms the alternative of coating a uniaxially
+        oriented film, stretching it again and metallising afterwards, with no continuous output stated.
+        Unchecked: the supplier sheet, which alone carries the product definition, could not be read.'
+    open:
+    - 'The supplier technical sheet could not be read (excluded by a robots rule). It carries the whole
+      product definition the brief adopts: the cold-transfer grade, the 12 micron carrier gauge that sets
+      the 16.8 g/m2 in the balance, and the reel format. Needed: that sheet, or another public specification
+      of the same grade.'
     deferred:
     - Solvent identity, recovery and fugitive split come with the dryer and recovery design.
     - Vacuum, dryer and chilled drum utilities, and cleaning wastes, need converter readings.

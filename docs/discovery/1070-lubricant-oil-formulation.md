@@ -76,13 +76,12 @@ acceptance:
         functions'' are declared as unsupported and unallocated rather than asserted.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in P (US20150111797A1, the formulation discussion before Table
-        2 and comparative example 6: every mass percentage) and D (US20130005622A1, the active-matter
-        convention); A (the ABB case study) carries the 30 t batch and 85 m3/h equipment ratings, M the
-        market and API SP class, and L the lubricants-1 and lube-base-oils-1 design decisions. The brief
-        records that P establishes a viscosity grade only and that its API SP qualification, commercial
-        production and link to any marketed formula are OPEN.'
+      evidence: No source could be read. (M) is excluded by a robots rule and carries the API SP market
+        claim; (P) and (D) returned a host rate limit and carry the entire formulation - every mass percentage
+        of comparative example 6 and the active-matter convention; (A) returned a site error page instead
+        of the case study and carries the 30 t batch and 85 m3/h ratings that the route choice is screened
+        on. Nothing in the recipe, the route comparison or the product class is therefore verified here;
+        the library decisions under (L) were checked in the working tree and do say what the brief reports.
     open:
     - The product is defined as API SP service oil but no source supports that qualification for the selected
       blend; either an evidenced formulation or a product restated as a 5W-30 viscosity grade without
@@ -90,6 +89,9 @@ acceptance:
     - 19 kg/t is booked as 'remaining functions combined' (antioxidant, pour-point depressant, antifoam,
       seal swell agent) with individual shares OPEN, and the brief notes the disclosure prevents independent
       dosing; the split has to be settled before the recipe can be built against.
+    - None of the external sources could be read, so the formulation taken from the patent disclosure,
+      the two blender ratings behind the route choice and the API SP claim all stand unverified; readable
+      copies of the patent tables and the blending case study are needed.
     deferred:
     - Supplier concentrate strengths and the oil deduction per active mass are procurement work for a
       later phase.

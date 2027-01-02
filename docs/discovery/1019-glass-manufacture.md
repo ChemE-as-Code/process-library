@@ -65,11 +65,18 @@ acceptance:
         All agree within rounding, and the glass-container figures match lci/open/glass.yaml.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [1], the EU glass reference
-        document carrying yield, furnace size, cullet share and melting energy, then [2] for glass composition
-        and [5] for energy by step. The brief says the Ullmann, Kirk-Othmer and British Glass items were
-        not opened and the EU benchmark regulations could not be.
+      evidence: 'Confirmed: [1] gives the 300–350 t/d range, 0.91 yield, about 50% average cullet with
+        a 33% flint mean (5–74), the furnace counts and pulls, 4.3 GJ/t for end-fired furnaces of 250–400
+        t/d, 6.9 GJ/t whole-plant energy, and the emission means and EU levels. [3] gives the 2025 tonnages;
+        [4] gives 350 t/d, 60% electric and the 80% aim. Not read: [2], repository record only (the journal
+        returned HTTP 403); [5], landing page only, which confirms scope and publication number but none
+        of the values; [6], excluded by robots.txt. No mismatch found in the sources read.'
     open:
+    - 'Three sources could not be read. [2] carries the glass composition on which the oxide balance rests
+      (F01–F08, Table 3; journal HTTP 403, repository record without the paper). [5] carries the energy
+      of every step after melting, the 56.6 kg/GJ gas factor and the comparison batch (landing page only).
+      [6] carries the UK benchmark of 0.290 (robots.txt exclusion). Needed: a check of these values in
+      the full texts, [2] and [5] first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

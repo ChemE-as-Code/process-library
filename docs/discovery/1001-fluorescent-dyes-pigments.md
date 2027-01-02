@@ -63,10 +63,20 @@ acceptance:
         and the energy parts. All agree, and the 95% assay matches paraformaldehyde-1.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [1], the extruder patent carrying
-        recipe, conditions, throughput and particle size, then [3] for the yield check. The brief says
-        the producer's own site behind [4] could not be opened.
+      evidence: 'Confirmed in the text: [1] the 57/25/15/3 charge, 30 kg/h feed, 175 °C, 2.5 min, 25 kg/h
+        air jet milling at 7 bar, 5.3 µm yellow pigment and the pink recipe; [2] the sulfonamide-melamine
+        resin grade at 5 µm and 1.4 g/ml; [3] the Example 7 charge, 95% paraformaldehyde, 87.4% yield
+        and the 17 to 50 mol% melamine range; [4] 8,000 t/a; [5] production since 1967 and €37 million
+        sales; [6] the standard melamine type and a formaldehyde-free series; [8] the three feeds, 300
+        days and 117 t/a of waste; [9] the 3 h cure at 160 °C and wet milling. Not read: [7] opens only
+        the data service description, not the DayGlo records. [11], [12] and [13] are regulations whose
+        site excludes automated reading. No mismatch found.'
     open:
+    - 'Four sources could not be read, so their claims are unverified: [7] the DayGlo formaldehyde reports
+      for 2024 and 2025 (the link opens only the data service description); and, because the site''s robots
+      rule excludes them, [11] the workplace limits, [12] the effluent limits for thermosetting resins
+      and [13] the amino resin air rule. Needed: the facility records for [7], and a readable copy of
+      the three regulations. None of them sets the recipe, route or balance.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

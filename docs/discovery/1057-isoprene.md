@@ -78,14 +78,20 @@ acceptance:
         unexplained organics are named as OPEN by the brief itself.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run, so no claimed source was verified. Source
-        1 (US 4,511,751) carries every scope-defining number, since the brief states the mass and heat
-        balances use it alone (Example 1 molar data, Examples 49-53, corrosion); source 5 carries the
-        product specification, source 8 the only public tonnage and source 13 the assumed 30 kt/a. The
-        brief itself records the Ullmann chapter as not opened, source 10 as a web copy without page numbers,
-        source 16 as read through PubChem rather than the regulation, and sources marked with a dagger
-        as without a confirmed open licence.
+      evidence: 'Confirmed: the producer''s 2006 patent supports the by-product organic layer going to
+        fuel and the 71.0-71.9% yields of its table; the company pages support isoprene from isobutene
+        since 1972 and the one-stage plant starting early in 1987; the Japanese company history supports
+        the 30 kt/a rubber line of December 1972; the Russian sources support one-stage synthesis fully
+        adopted in 2006, the 120 kt/a design and the titanium column, and 333 kt/a in 2018; the buyer''s
+        page supports the specification (99.5 wt% minimum, 10 ppm carbonyls, 25 ppm acetylenes, 1 ppm
+        cyclopentadiene). Unchecked: the main patent and the reported tonnage, neither reachable.'
     open:
+    - 'The patent that the brief says carries the mass and heat balances on its own could not be retrieved
+      (the host returned a rate-limit response), so Example 1''s molar data, the Examples 49 to 53 yields,
+      the steam figures and the corrosion rates are unchecked; the C5 composition patent behind the 12.0%
+      isoprene failed the same way. The reporting database (8) was reached only as its download page,
+      so the one public tonnage for the extraction route is unchecked, and the hazard classification (16)
+      returned no text. Needed: the main patent first, then the tonnage record.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

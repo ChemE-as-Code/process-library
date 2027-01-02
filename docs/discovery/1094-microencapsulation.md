@@ -64,13 +64,20 @@ acceptance:
         steam-table enthalpies were taken as stated.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 1 (US 5,124,162) carries the recipe,
-        product data and dryer temperatures and source 8 the retention range and industrial dryer, so
-        start there. The brief declares the Ullmann and Kirk-Othmer chapters and the underlying steam
-        formulation paper unread.
+      evidence: 'Confirmed: [2] product 66.167SD, gum arabic as the only declared carrier, loss on drying
+        2.76-6.76% and the microbial limits; [9] about 65% more capacity, 433 products in 2019 and up
+        to four changes a day; [10] the IAPWS-95 function exists, though the enthalpies used are not printed
+        there. [8] was available as an abstract only, which confirms industrial orange aroma drying but
+        not the dryer size, feed rate or retention. Unreachable: patents [1] and [4]-[7] (HTTP 429, rate
+        limit; the scan of [1] is excluded by robots.txt) and [3] (robots.txt).'
     open:
     - 'Open point 6 leaves to a maintainer whether this is built as one process or first as a reusable
       spray-drying step shared with #715 and #728. Needed: that decision.'
+    - 'Sources not read: [1] US 5,124,162 (HTTP 429; scan excluded by robots.txt), which carries the recipe,
+      batch masses, product targets and dryer temperatures, so the whole balance rests on it; [8] abstract
+      only (limonene retention behind the assumed 90%, dryer size and feed); [3] (robots.txt) and [4]-[7]
+      (HTTP 429), the route comparison; [10] enthalpy values not shown. Needed: a reader who checks columns
+      10-12 of [1] first, then Table 1 and page 398 of [8], then the rest.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

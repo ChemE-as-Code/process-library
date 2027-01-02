@@ -63,11 +63,23 @@ acceptance:
         The sensitivity rows were not rerun.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [1] (plant design, capacity and
-        feeds) and [2] (yield) carry the scope-defining numbers, with [3] for the grade; start with [1].
-        The brief notes that the mass balance in [1] is withheld, and that DE 752750, CN 1247536 C and
-        the Ullmann chapter were not read.
+      evidence: 'Confirmed in the text: [1] only the public notice, which gives the planned 2,500 t/a
+        line; [2] the 764 parts charged, 98% recovery at 96% purity and the 91% case; [3] the grades above
+        98.0, 99.5 and 99.7%; [4] 30,000 t/a guanidine nitrate; [6] commercial use of the melt route,
+        the carbonate limit and 200 g solubility at 20 °C; [8] 1,196 g/h and 98%; [9] 65 kg/h of carbonate;
+        [11] the 92 parts of hydrochloride and the rise to about 220 °C. Not read: the impact report attached
+        to [1]; [5] and [13] (site excludes automated reading); [7] the page holds no record for this
+        substance; [10] and [14] returned nothing usable. [12] and [15] were not checked for values. No
+        mismatch found.'
     open:
+    - 'The impact report attached to [1] was not readable, only its public notice. It carries the annual
+      feeds (1,105.8 t dicyandiamide, 1,410 t ammonium chloride), the 170-200 °C melt, the 98.6% conversion,
+      the steam, the solubility and the scrubber loads, so the design case is unverified beyond its 2,500
+      t/a. Needed: the report itself.'
+    - 'Other unread sources: [5] transport entries and [13] workplace limits (robots rule), [7] US volumes
+      for 2022 and 2023 (page without the data rows), [10] the Ningxia project with 3,000 t/a of guanidine
+      salts (empty response), [14] hazard classes (empty response and browser check). The latent heat
+      [12] and atomic masses [15] are unchecked. Needed: readable copies and the data rows.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

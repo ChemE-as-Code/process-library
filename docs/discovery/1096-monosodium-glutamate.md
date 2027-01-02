@@ -90,17 +90,20 @@ acceptance:
         changes an item, so the eight agree.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        Essentially every scope-defining number comes from [2] (Yu et al. 2021, Table 1, Scenario 1: the
-        complete plant inventory, and sections 2.1-2.3 for the route variants, extraction yields and the
-        tail-liquid line), with [1] (Regulation (EU) 231/2012, entry E 621) carrying every product limit,
-        [3] the regional capacities, [4] the named US plant and its 230,000 L fermenters and [10] the
-        independent titre and yield. The brief itself records that [2] is a preprint, not peer reviewed,
-        covering one surveyed producer in 2019, and that its impact results rest on licensed databases
-        and are deliberately not used; it also records GB 2 095 232 A and JP 4 126 842 B2 as read but
-        unused for want of an established licence, and the Ullmann cross-references and the Chinese survey
-        documents behind brief 845 as pointers only.'
+      evidence: 'Source 2 confirmed line by line: every Table 1 row used (glucose 1.42 t, water, 206 kWh,
+        1.88 t steam, 238 kg ammonia, 22.1 kg caustic, broth 0.928 t, 2.54 t water, 146 kWh, 3.10 t steam,
+        329 kg acid, 219 kg caustic, tail liquid 2.27 t with its steam, coal, electricity, CO2 and VOC),
+        the route variants with 78-80%, 94-95%, 88-90%, 120 kg ammonia, 850 kg acid, pH 3.22 and 500-600
+        C, the 2019 survey basis, the preprint status and CC BY 4.0. Sources 5, 10, 13 and 14 confirmed.
+        Unreachable: source 1 (only metadata returned) for every E 621 limit, source 3 (no content) for
+        the capacities, source 4 (403) for the named plant and fermenter ratings, and sources 6, 7, 8,
+        9 and 12 (host rate limit) for the crystal habits, the 41.7 wt% solubility and the 45-50% working
+        range.'
     open:
+    - The product definition rests entirely on a specification text that returned no content, and the
+      refining crystalliser and its purge rest on patents that could not be read, so the E 621 limits,
+      the 41.7 wt% saturation and the 47 wt% feed are unverified; readable copies of the specification
+      and of one crystallisation source are needed.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

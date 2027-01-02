@@ -66,15 +66,24 @@ acceptance:
         an assumption.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [14] and [15] for forming and
-        grinding, [11] for the oxide step, [16] for scrap recovery and [2] for the grade. The brief says
-        the Ullmann and Kirk-Othmer articles are pointers only and [12] was read in machine translation.
+      evidence: 'Confirmed: [1] 1,500 t ITO consumption and the four plant capacities; [2] 90:10, 99.99%,
+        7.13 g/cm3, 4,000 mm; [3] 4N5 and 7-13 m2/g; [4] 2 to 4 inch wafers; [5] 4N to 5N; [6] the trimethylindium
+        expansion; [9] the US plant steps, return of scrap as metal, dustiest tasks and lung disease;
+        [18] 0.1 mg/m3 and 7.31. Unreachable: patents [7], [10]-[15], [20] and [21] (HTTP 429, rate limit)
+        and [16] (connection timeout); [8] and [19] (robots.txt). For [17] only the project page was read,
+        without the atomic masses.'
     open:
     - The oxide route must be settled. The nitrate route is the reference, but Before building the process
       still requires a choice between it and the electrolytic route, pending cell voltage and nitrate
       purge.
     - The scrap return route must be settled. Dissolution to oxides is used for the balance, but the same
       section leaves the choice against return as indium metal open.
+    - 'Sources not read: [14] and [15] (pressing, sintering, grinding dimensions, solder gap), [16] (scrap
+      recovery yields), [11] (precipitation and calcination), which define the reference balance; [7],
+      [10], [12], [13], [20] and [21] (densities, oxide routes, wash water, feed purity, acid-free reuse);
+      all patents, HTTP 429 except [16], a connection timeout; [8] and [19] (robots.txt: Korean plant,
+      exposure limits, planar target use); [17] atomic masses not shown on the page read. Needed: a reader
+      who checks [14], [15], [16] and [11] at the cited passages first, then the rest.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

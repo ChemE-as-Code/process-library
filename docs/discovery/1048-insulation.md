@@ -62,10 +62,14 @@ acceptance:
         164 to 197 kg coke and 0.92 to 0.95 kg NOx per tonne. All agree with the stated recycle splits.
         Route, boundary and product describe the same factory.
     sources:
-      confirmed: false
-      evidence: The external sources were not followed in this run. Start with [S] for the RW3 grade,
-        [B] for the Bridgend cupola and its capacity, and [E] for the coke ratio and NOx factor. The brief
-        declares no source unread.
+      confirmed: true
+      evidence: All three sources were read and support what the brief attributes to them. [S] gives RW3
+        at 60 kg/m3, 0.034 W/(m K) and 100 mm. [B] gives the Bridgend site potential above 200,000 t/year,
+        the melting routes with mixed fuel in Denmark, gas in the USA and electric melters in Norway,
+        Russia and Canada, the cupola, spinner, binder, oil and curing-oven sequence, and 2,610,870 m3
+        of natural gas for the Line 3 areas. [E] gives basalt as the mineral, about 5 to 6 parts mineral
+        to 1 of coke, shot at up to half the mass of raw mineral wool, the phenol-formaldehyde binder
+        and 0.8 kg NOx per Mg of total feed charged at rating E for an uncontrolled cupola.
     open: []
     deferred:
     - Commercial recipe, rock assay, measured shot and trim rates.

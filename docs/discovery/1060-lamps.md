@@ -61,10 +61,14 @@ acceptance:
       evidence: Recomputed the 112.7532 g listed mass, 65.2468 g residual, 5,618 lamps per tonne and 1,389
         kWh per lot; all agree. Product, feeds and boundary describe the same lamp.
     sources:
-      confirmed: false
-      evidence: External sources were not followed in this run. Label [D] carries the lamp mass and component
-        inventory and [P] the product rating; start with [D], table 5-9. The brief declares no source
-        unread.
+      confirmed: true
+      evidence: 'All three sources read. [D]: table 5-9 gives every listed mass (68.2 g heat sink, 11.1
+        + 1.0 g phosphor optic, 15 + 2 g board and chip, 5.0, 1.65, 4.0, 0.003 and 0.0002 g metals, 4.5
+        + 0.3 g resin and paste), 12 LEDs, 178 g finished lamp and 5.0 MJ of production power, with assembly
+        as a separate line; the text describes the 12.5 W EnduraLED as commonly available in the US in
+        2012. [P]: order number 40994-6, 12.5 W, 800 lm, 120 V, medium base, dimmable. [S]: 1,749 million
+        LED lamps and luminaires delivered by the end of 2018. The match between the sample in [D] and
+        the order number in [P] stays the brief''s own labelled assumption.'
     open: []
     deferred:
     - Weigh populated boards, drivers, bases and housings to resolve the 65.2 g per lamp that is unallocated.

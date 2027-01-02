@@ -73,12 +73,20 @@ acceptance:
         kWh/t, and the 50%-feed water saving of 401 + 355 = 756 kg.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run, so no claimed source was verified. Source
-        1, the Jiangxi Gan'an safety assessment for Jiangxi Selon, carries nearly every scope-defining
-        number (the 10,000 t/a balance, the product limits, the step conditions, the utilities and both
-        plant scales); source 2 supplies only the theoretical acid number. The brief itself records source
-        4 as read in abstract only and the Ullmann and Kirk-Othmer chapters as unread pointers.
+      evidence: 'Confirmed: [1] the 2,000 t/a plant accepted in November 2020, the expansion, the full
+        10,000 t/a balance table, feed strengths, product limits, step conditions, steam, electricity,
+        cooling water and hazard class; [2] acid number 418; [3] 63.4% yield at 92% purity; [4] 53.5%
+        in the abstract, as the brief declares; [5] 85.88% molar yield; [6] the nitric acid route; [7]
+        the other routes, only the propionaldehyde one being industrial; [9] the purchase of GEO''s business
+        in December 2021; [10] the side reactions. Mismatch: [7] reports current efficiencies of 25-34%
+        over its examples, not 27-33%. Unreachable: [8], excluded by robots.txt.'
     open:
+    - 'Source [7] contradicts the brief on a rejected route: the brief gives 27-33% current efficiency
+      for electrochemical oxidation, while the patent''s examples run from 25% to 34%. Needed: correct
+      the range, or name the examples it refers to.'
+    - 'Source not read: [8] the GEO Form S-1/A (robots.txt), which carries the 69,500 combined capacity
+      and the 1999 claim to be the only producer. The selected route and balance do not depend on it.
+      Needed: a reader who opens the filing and confirms the figure and its unit.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

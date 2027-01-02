@@ -79,12 +79,13 @@ acceptance:
         support the grade the product item states.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in G (US 4,855,070 A, Table 1 formulation 1 and claim 9: the whole
-        recipe, the two amine inhibitors and the 12 mg/100 h vane-pump result) and B (the Castrol Anvol
-        WG 46 data sheet: the commercial class, application and viscosity grade); A supplies the 46 mm2/s
-        example and the 100 g test portion, and L the lubricants-1 D-006 agitation basis. The brief records
-        the batch size of A as OPEN and that neither patent example establishes the commercial recipe.'
+      evidence: 'Confirmed: G (formulation 1: every charge, benzoic acid below 0.01%, polymer composition,
+        12 mg/100 h as the mean of six pump runs); it gives only a general 10-200 cSt range at 40 °C and
+        does not mention fire. A (46 mm²/s at 40 °C, 100 g test portion); C (HFA for longwall shields
+        and rolling, HFDu polyol esters for casting and forging; phosphate esters appear only as an alternative,
+        not as fire-resistant); D (mining loaders, water-in-oil); H (formaldehyde-releasing bactericide
+        for HFA); I (below 50 ppm PCB); J (tri-ortho-cresyl phosphate neuropathy); F (fluid types). L:
+        the named library folders and the DEG co-product exist. Unread: B (host not reachable).'
     open:
     - The product is stated as ISO VG 46 fire-resistant HFC but the selected formulation's viscosity,
       VG classification and fire-resistance qualification are all OPEN; either a formulation with evidenced
@@ -93,6 +94,10 @@ acceptance:
     - No supply is identified for UCON 75H 380,000, isopropylaminoethanol, decanoic acid or tolyltriazole,
       and the exact benzoic-acid dose is unknown; supplier grades and carrier corrections are needed because
       they change the water charge and the closure as written.
+    - 'Source B, the Castrol Anvol WG 46 sheet, could not be read (host not reachable). It alone carries
+      the commercial HFC class, the forging application and ISO VG 46 viscosity of the reference product,
+      and the statement that water loss affects viscosity and fire protection. Needed: a person opens
+      the sheet and confirms these, or another readable supplier sheet replaces it.'
     deferred:
     - Charge order, blend temperature, residence time, shear limits, filter rating and release tolerances
       are later process-development work.

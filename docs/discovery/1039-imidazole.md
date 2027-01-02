@@ -66,11 +66,16 @@ acceptance:
         connecting.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source [2] (US 4,719,309, Example 1) carries
-        the charge, conditions, yield and residue and [1] the grade limits, so start there. The brief
-        declares that [3] was seen only in indexed excerpts and that the Ullmann chapter and a drug synthesis
-        review were not read.
-    open: []
+      evidence: 'Confirmed: [1] flakes, GC at least 98.5%, water at most 0.2% by Karl Fischer; [3] calcium
+        oxide cyclisation of the diformyl diamine and a 1.0 g imidazoline charge with copper oxide in
+        nitrobenzene. Unreachable: [2] US 4,719,309 (HTTP 429, rate limit), which carries the whole reference
+        case; [4] Regulation (EU) 2015/1221 (empty response), which carries the hazard classes. The Ullmann
+        chapter and the drug synthesis review are declared unread and carry no claim.'
+    open:
+    - 'Sources not read: [2] US 4,719,309 Examples 1 and 2 (HTTP 429), which carries the selected route,
+      feed strengths, 69% yield, ammonia ratio, conditions and the 0.38 residue ratio, so the whole balance
+      rests on it; [4] Regulation (EU) 2015/1221 (empty response), the hazard classes. Needed: a reader
+      who checks Example 1 of [2] against the charge table and balance first, then the classes in [4].'
     deferred:
     - Evidence that product of this workup meets the purchased-flake specification, including colour and
       assay.

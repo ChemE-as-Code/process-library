@@ -63,10 +63,18 @@ acceptance:
         the declared 400 t of reuse about sevenfold, which the brief states and which leaves new PET unchanged.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [1] for the preform and
-        its steps, [3] record MU0063 for electricity and output, and [12] for the 4% loss. Ullmann and
-        Kirk-Othmer are declared as pointers only.
+      evidence: 'Source 1''s page confirms only the product identity (23.5 g, 112 mm, W29/25 water preform,
+        Novapet, Spain); its per-preform figures on pp. 15-18 sit in the declaration file, which was not
+        read. Source 3 confirmed for every audit line used (MU0063, MS0409, NC0412, LE0465, AM0724, MA0752,
+        CO0582) and its CC BY 4.0 terms; sources 2, 4, 5, 6, 7, 8, 10 and 11 confirmed for bottle weights,
+        70,000 t/a on 14 lines, drying and regrind, film capacity and speed, 20 ppm and 0.55/0.26 kWh/kg,
+        2,500 million units and the resin limits. Unreachable: source 12 (robots rule), which carries
+        the 4% moulding loss, source 13 (no content) for the migration limits, and the two encyclopedia
+        entries (403), declared pointers.'
     open:
+    - The 4% moulding loss that sizes the regrind loop and the upper-case feed comes from a source that
+      could not be read, and the reference plant's own reuse figure is about seven times smaller; a readable
+      loss figure, or the reference plant's reject rate, is needed before the loop is built on.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

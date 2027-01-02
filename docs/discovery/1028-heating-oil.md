@@ -66,10 +66,19 @@ acceptance:
         meet the grade.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [A] for the legal limits, [D]
-        and [E] for the standard's limits and [H] for the component properties behind the recipe. The
-        brief says DIN 51603-1 and -6, EN 590, ASTM D396 and the Ullmann chapter were not consulted.
+      evidence: 'Confirmed: [A], [B] and [C] legal limits, dye, marker and the 20 % tolerance; [D] 2024
+        limits and grades; [E] remaining limits, heating value formula, viscosity pairs, flow improver
+        practice; [F] US grade; [G] production and deliveries for 2023 and 2024; [H] every component value
+        used in the recipe; [K] and [M] equations and constants; [L] kerosene data; [P] hazard classes
+        and UN number. Not read: [I] (excluded by robots.txt); [J] (host not reachable); [N], only the
+        landing page, without the two factors; [O] and [Q], where metadata and no legal text came back.
+        Paid standards and the Ullmann chapter are declared unread.'
     open:
+    - 'Unread sources: [J] (host not reachable) carries the viscosity and flash point blending indices;
+      [I] (excluded by robots.txt) carries the flow improver dose and the cold-filter response used as
+      an analogue; [N] (landing page only) carries the two emission factors; [O] and [Q] (no legal text
+      returned) carry the carcinogenicity class and the 2,500 and 25,000 t thresholds. Needed: a person
+      reads the cited locators.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

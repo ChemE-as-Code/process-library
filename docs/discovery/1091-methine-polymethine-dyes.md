@@ -80,18 +80,25 @@ acceptance:
         and the 660 kg solvent circulation and 52 kWh/t of evaporation. All agree.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers are source
-        1, the Bayer patent, whose Examples 13, 20 and 24 carry every charge, the coupling yield and the
-        acetate sequence, and source 2, the Hoechst patent, which fixes the sold composition of 40% dye
-        acetate, 15% acetic acid and 45% water; source 3 supplies the independent methylation check and
-        source 15 a present supplier's account of the route. The brief records the two encyclopedia articles
-        named in the issue as not opened.
+      evidence: 'Confirmed by reading: 8 (density 1.158, latent heat 122 Btu/lb), 9 (powder, and liquid
+        in 1,000 kg tanks), 11 (anisidine 0.5 mg/m³; dimethyl sulfate 1 ppm and 5 mg/m³, both with skin
+        notation), 13 (likely carcinogenic; draft finding of unreasonable risk under 11 conditions of
+        use) and 15 (diazo coupling with Fischer''s base, then dimethyl sulfate; methyl sulfate salt,
+        433.52 g/mol). Unreachable: 1, 2 and 3 (host rate limit), 4, 5, 10 and 12 (browser check) and
+        14 (robots rule). For 6 and 7 only the catalogue pages opened, not the cited pages. Recipe, yield
+        and sold composition are therefore unverified.'
     open:
     - 'The solvent of the only recipe that ends in the acetate liquid is 1,2-dichloropropane, which the
       brief itself calls a gate: EPA''s 2026 draft evaluation finds unreasonable risk to workers under
       eleven conditions of use, and the documented alternative, chlorobenzene, has no worked example for
       the acetate step, which the brief marks OPEN. Needed: a solvent that passes a substitution review
       and still allows the caustic wash and phase separation, or an acetate-step example in chlorobenzene.'
+    - 'Sources not reached: 1 (US 4,376,728, rate limit; carries all charges, the coupling yield and the
+      acetate step), 2 (US 4,765,797, rate limit; carries the 40% dye, 15% acid, 45% water product), 3
+      (US 4,281,112, rate limit; carries the methylation check), 4, 5, 10 and 12 (PubChem, browser check;
+      identities and hazard classes), 6 and 7 (trade statistics, catalogue page only; US makers) and 14
+      (40 CFR 261, robots rule; waste codes). Needed: read 1 and 2 first, since they define the route,
+      the balance and the product.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

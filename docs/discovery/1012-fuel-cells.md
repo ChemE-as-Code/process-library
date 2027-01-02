@@ -64,15 +64,23 @@ acceptance:
         51.8 g H2/kW and the three platinum cases.'
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [1] for the stack design,
-        areas and yields, [6] for the ink, and [2] and [5] for the conflicting conditioning loads. The
-        brief declares the originals behind [10] unread and uses Ullmann and Kirk-Othmer only as pointers.
+      evidence: 'Confirmed: [1] stack design, areas, yields and rounded annual demand; [2] Mirai platinum,
+        output and patch coating, both sets of coater powers, hot press, sub-gasket and conditioning figures;
+        [5] coater, plate masses, hydrogen flows, 90 % platinum return and 34 kW for 3 h; [6] ink recipe,
+        loadings and decal transfer; [7] truck loading, 56.4 m², 20 µm membrane and 0.5 kg/m² plates,
+        without saying per plate or pair. Not read: [3] and [4], where only the repository record page
+        was obtained; [8] (HTTP 403); [9] (excluded by robots.txt). For [10] only the project page was
+        read, so its water and hydrogen values are unchecked.'
     open:
     - Choose the lifetime and duty of the stack. It decides whether platinum is near 0.37 or 0.92 g/kW
       and whether the reason for graphite plates holds (open point 8).
     - The brief holds the process folder until a named plant with this membrane and plate combination
       and metered plant energy are found. Supply both, or decide to start on the modelled design without
       them.
+    - 'Unread sources: [4] (record page only) carries the 25,000 h life that decides the choice of graphite
+      plates; [3] (record page only) carries the scale of the rejected coated-substrate route; [8] (HTTP
+      403) and [9] (excluded by robots.txt) carry the two alternative inks. Needed: a person reads the
+      cited pages, first [4, p. 24].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

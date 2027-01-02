@@ -79,14 +79,20 @@ acceptance:
         corresponds to 25.6 rather than the printed 26 mol/mol). Everything agrees.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run. The scope-defining numbers are the Chinese
-        filings: source 1 for capacity, output and the 0.58 t/t glycol use, source 2 for the composite-silver
-        route and step order, source 5 for the bed, electricity and claimed yield, with source 3 for the
-        product specification, source 6 for the measured silver gas analysis and source 10 for the by-product
-        split. The brief records the Ullmann glyoxal chapter as a pointer only, the Menet market study
-        behind source 4 as not read, and the Russian patent behind the recycle yields as read only through
-        BASF''s report of it.'
+      evidence: 'Confirmed: [1] 0.58 t/t, the 2016 values, 120,000 t/a and the 2019-2021 outputs; [2]
+        silver route and Ag-P-Se catalyst; [3] specification, 60,000 t/a; [4] 24.23% of 288,900 t; [5]
+        600 °C, 25 mm bed, 85.5% yield, over 180 days; [6] gas analysis, 60% yield, quench; [7] 502 °C,
+        80.1%; [8] 66 and 61% yields, 105 °C; [9] recycle yields, CO effect; [10] by-products, 77.3%;
+        [11] feeds and 35-45 °C; [13], [14] in full; [17] amine route only. [15] gives 10-25 million lb
+        for 2023. Unread: [12] (site closed for holidays), [16] (robots.txt), [19] (captcha). [5]''s electricity
+        tables are images, so 1,200, 650 and 260 kWh/t are unchecked. [18]''s page names the package only;
+        its property values are unchecked.'
     open:
+    - 'Sources not read: [12] the French inspection report (site closed for the holidays) carries the
+      acetaldehyde unit in use in 2024; [16] 40 CFR 98 subpart YY (excluded by robots.txt) the 520 kg/t
+      nitrous oxide default and the exclusion of the glycol route; [19] PubChem (captcha) the hazard classes;
+      [5] Tables 1 and 2 (images) the 260 kWh/t the model is to be compared with; [18] the package''s
+      property values. Needed: a person''s reading of these, first the two tables in [5].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

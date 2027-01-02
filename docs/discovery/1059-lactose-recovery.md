@@ -81,13 +81,21 @@ acceptance:
         on how cake moisture is credited, which does not change its use as a ceiling.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers come from source
-        1 (the refined edible grade limits and 100 mesh), source 5 (solids contents, temperatures, solubility
-        and the 60-65% yield range) and source 4 (process steps, industrial yield, energy model), with
-        the capacities from sources 6 and 8 and the mother liquor analysis from source 15. The brief says
-        the Paterson and Wong-Hartel papers cited inside source 4, the infant-formula dry-blend standard
-        and the Ullmann lactose chapter were not read.
+      evidence: 'Confirmed: the thesis supports the 60-65% industrial recovery, 2,256 kJ/kg, the 55 kJ/kg
+        crystallisation heat, the 16 kg/h pilot and the 83% ceiling at 20 C; the membrane paper supports
+        94.1% lactose on dry matter, the 5 L/h dryer feed and its own call for a full mass balance; the
+        two announcements support 80,000 and 25,000 t/a of dry-blend lactose; the decanter supplier supports
+        90% dry solids and three counter-current washes; the trade listing supports an edible 100-mesh
+        alpha-monohydrate made by single crystallisation. Unchecked: the grade standard and the crystallisation
+        patents, none reachable.'
     open:
+    - 'Several sources carrying defining numbers could not be read. The grade standard (1), which sets
+      the refined edible limits, the 6.0% moisture and the 100-mesh sieve, was not found at its address.
+      The crystallisation patent (5), which carries the 18-20% and 58-62% solids, the cooling range, the
+      solubility at 12 C, the 80% lactose in permeate solids and the 60-65% range, and the patents (2),
+      (13) and (16) behind the moisture, the wash ratio, the plant run and the fines loss, returned rate-limit
+      responses. The food-industry reference document (14) was served an outage page and the mother-liquor
+      analysis (15) did not load. Needed: (1) and (5) first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

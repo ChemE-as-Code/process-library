@@ -64,12 +64,20 @@ acceptance:
         route and boundary describe the same flake plant.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [A] for the grade and impurity
-        limits, [B] for the Fujioka route, and [F], a teaching page, for the electrolyte and energy range.
-        The brief declares no source unread.
+      evidence: 'Confirmed by reading: A (99.95% purity, every SHG-1 limit quoted, magnets as a use),
+        B history and questions page (electrolytic refining since 1967, electrolysis of raw iron), C (carbonyl
+        powder since 1924), D (about 1 t/day pilot on natural gas, 10,000 t/yr in 2027, 500,000 t/yr in
+        2030, October 2026 groundbreaking headline), F (iron-ammonium sulfate, 1,000–1,600 kWh per tonne),
+        G (55.845) and H (Faraday constant). The production diagram of B opens without readable content,
+        so the crushing, grinding and packing sequence is unchecked. Unreachable: E (empty page) and I
+        (HTTP 403). The magnet brief does name electrolytic iron as a feed.'
     open:
     - Set an anode iron grade with its impurities, measured or ASSUMED. The purification duty and the
       bleed cannot be defined without it.
+    - 'Sources not reached: the production diagram of B (no readable content; carries the finishing sequence
+      of the flake branch and the absence of an anneal, so it shapes the boundary), E (empty page; carries
+      the 2028 first output and the 300,000–500,000 tons/year goal) and I (HTTP 403; carries the commissioning
+      dates). Needed: view the diagram first. E and I concern a route that was not selected.'
     deferred:
     - Cell design, bath composition, current density and measured recovery.
     - Need for a hydrogen anneal after drying.

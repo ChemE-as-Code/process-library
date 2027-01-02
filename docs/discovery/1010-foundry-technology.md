@@ -74,13 +74,21 @@ acceptance:
         pure aluminium.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers come from source 4 (Brevick: 67% casting yield, 7.5% rejects, 3% metal
-        loss, holding furnace power, plant totals), source 3 (EU BREF: route shares, shaft furnace 540-900
-        kWh/t, dross metal content, release agent and water) and source 1 (the melt analysis). The brief
-        itself declares the Ullmann chapter licensed and not opened, the USLCI entry not opened, the issue''s
-        trade-directory entry not opened, and source 7''s underlying Liu et al. energy data not read.'
+      evidence: 'Confirmed: source 4 (DC1 and DC2 tonnages and energy, 68% and 67% yield, 7% and 7.5%
+        rejects, 4.75% and 3% loss with no basis given, holding furnaces at 39.8 and 32.6 kW, 198% melted
+        per sale); source 2 (four plants'' tonnage and energy, six tabulated machines giving 525 kWh/t,
+        1.99 million kWh); source 6 (2.1 million wheels); source 7 (45-55% trimming yield, 875, 531 and
+        121 kWh/t); source 8 (861 Btu/lb, 556 kWh/t); source 5 (20,000 t/a company claim). Unreachable:
+        source 1 (robots.txt excludes the page); source 3 (the DOI gives only a catalogue page and robots.txt
+        excludes the Czech copy). No mismatch in what was read. The brief itself leaves the Ullmann chapter
+        and the USLCI entry unread.'
     open:
+    - 'Two sources could not be read. Source 3 (EU foundry reference document: catalogue page only, copy
+      excluded by robots.txt) carries the 59% route share, metal cores, the 540-900 kWh/t shaft-furnace
+      range, the 40.3 kg dross at 35-40% metal, release agent, water, and the 60.8% median yield. Source
+      1 (Metals 8, 348: excluded by robots.txt) carries the alloy limits and the melt analysis behind
+      the feed and product. Needed: someone reads both at the cited pages and confirms the figures, source
+      3 and source 1 first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -83,12 +83,13 @@ acceptance:
         in conflict.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run. The scope-defining numbers are source
-        G, the patent, whose Example 6 supplies the recipe, the component analyses and the certified blend
-        analysis (Tables X-XVI, cols. 29-32), with the limits from F (an excerpt of the paid standard)
-        and B and C for the legal sulfur cap, and H for the openly licensed component and sediment data
-        behind case (b). The brief records as not read: any edition of ISO 8217 and ISO 10307-2, the MARPOL
-        and SOLAS texts, the Dutch judgment and the Ullmann chapters named in the issue.'
+      evidence: 'Confirmed: [B] the 0.50 % rule and stability duties; [D] 60 °C flash point and control
+        areas; [E] Rotterdam volumes, waste-oil fractions, sample findings and the court case; [F] every
+        RMG 380 limit used; [I] 240,000 m³, heating, blending and a separate low-sulfur jetty; [J] the
+        viscosity index; [K] and [L] equations and constants; [M] and [N] the Singapore case; [P] and
+        [Q] hydrogen sulfide warnings. Not read: [G], the patent behind the recipe, and [H] (both excluded
+        by robots.txt); [A], where the page showed no sales figures; [C], [O], [R] and [S], where metadata
+        and no legal text came back. The library sulfur figures agree with our own files.'
     open:
     - 'The recipe is not settled: the brief ends by asking a person to choose between keeping the patent
       recipe, which needs a low-sulfur VGO the library cannot make and residue and slurry oil below its
@@ -98,6 +99,11 @@ acceptance:
       it uses predicts stability; the one measured result is an accelerated test on a different blend.
       Needed: an aged-sediment figure for the chosen recipe, since stability is a release requirement
       that the calculated properties cannot stand in for.'
+    - 'Unread sources: [G] (excluded by robots.txt) carries the whole recipe, the component properties
+      and the certified blend analysis; [H] (excluded by robots.txt) carries the sediment data behind
+      case (b) and the 60 °C blending temperature; [A] (page without figures) carries the 28.83 of 56.77
+      Mt; [C], [O], [R] and [S] (no legal text returned) carry EU sulfur, waste, hazard and threshold
+      rules. Needed: a person reads them, first Tables XII and XIII of [G].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -84,19 +84,27 @@ acceptance:
         not build the reference balance on it.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers sit in source 2 (the Dhanuka filing: the 6,772 kg/t balance and the 3,600
-        t/a proposed capacity), source 3 (the Heranba filing: the second 6,580 kg/t balance and the only
-        plant conditions) and source 1 (WHO 332/TC: 930 g/kg, the isomer band and the impurity clauses),
-        with source 18 for the EU purity and hexane limits. The brief itself records that EUR-Lex returned
-        empty responses so source 18 was read from the Publications Office file, that the encyclopedia
-        article behind the issue was not read, that the renewal report behind the purity footnote was
-        not read, and that TABLE I of source 5 carries no printed line numbers so its temperatures and
-        times are unusable.'
+      evidence: 'Confirmed: [1] (930 g/kg declared minimum, cis 40-60%, hexane and permethrin 6 g/kg,
+        nitrile 13 g/kg, yellow to brown viscous liquid, five batches made in 2020-2021 by the named maker,
+        process held confidential, and the transposed CAS on the identity page); [7] (1984 first registration
+        by FMC, the four technical registrants, about 1.0 million lb a.i. a year applied); [8] (cyanide
+        ceiling 5 mg/m3 as CN, IDLH 25 mg/m3, incompatibility with acids); [10] 950 g/kg and the named
+        Indian producer; [11] 985 g/kg; [12] 970 g/kg with no relevant impurity. Nothing read contradicts
+        the brief.'
     open:
     - 'The brief withholds the product choice from the gate itself: its closing item says not to start
       a process folder on this brief alone because a person has to accept the selection of technical cypermethrin
       out of the class first. That acceptance is needed before phase-2 scope can begin.'
+    - 'Most sources with quantitative claims could not be read. The two plant filings [2] and [3], which
+      carry both per-tonne balances, the reagent bills, the proposed 3,600 t/a and the only stated reaction
+      conditions, and the third filing [9], were unreachable because the host could not be resolved. The
+      patents [4], [5], [6], [13] and [15] (route envelope, the kilogram-scale example and its residue,
+      the cyanide window) returned a host rate limit. The Indian production statistics [19], [20], [21]
+      (the whole production and capacity series), the EU register download [22] (the nine registrations)
+      and the amending act [14] were excluded by robots rules or refused. For [18] only the act''s title
+      and metadata came back, not Annex I or II, so the 920 g/kg purity, the 5 g/kg hexane limit, the
+      dates and the drift thresholds are unread. Needed: a person reads [2], [3], [5], [19] and [18] at
+      the cited places and confirms those figures before this brief''s balances are relied on.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

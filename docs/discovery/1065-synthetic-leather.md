@@ -64,10 +64,17 @@ acceptance:
         sides, 56.25 phr and 33.3% DINP; all agree. Pvc-1 makes suspension resin, as the brief warns.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Label [G] carries the roll mass and composition
-        and [V] the coating sequence; start with [G]. The PVC and additive recipe has no source and is
-        assumed. The brief declares no source unread.
-    open: []
+      evidence: '[G] confirmed for 655 +/- 85 g/m2, 81% PVC compound and 19% polyester, 140 cm and the
+        M2 rating; [H] for the wet DMF and dry release-paper plants, [C] for 350,000 m/month, [Z] for
+        the 3,000 m order, the 2022 factory and over 10 million m, [M] and [J] for release-paper transfer
+        coating and the 1.70 plus 1.80 million linear m/month with Jaitpura fully utilised. Unreachable:
+        [V] (robots rule), which carries the selected route''s coating sequence from plastisol preparation
+        to backing attachment and the face and foam thicknesses, and [R] with its legal notice (no content
+        returned), which carries the REACH entry 52 limit on DINP.'
+    open:
+    - The selected PVC transfer route and its step sequence rest on a supplier brochure that could not
+      be read, so the route description and the 0.1 mm face and 1 mm foam have no verified source; a readable
+      description of plastisol transfer coating is needed.
     deferred:
     - Flame retardant choice and loading with a fire test of the composite.
     - Measured layer masses, paste viscosity, bond strength and plasticiser loss.

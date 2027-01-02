@@ -63,10 +63,19 @@ acceptance:
         purchased preforms.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [1] for the Volvic water
-        split, [2] for bottle mass and 14 Wh per bottle, and [3] for the permitted treatment. The brief
-        declares Ullmann unread and could not open the French food safety agency's page.
+      evidence: 'Confirmed by reading: 6 (no regulatory pore size, 0.8 µm accepted after an agency opinion,
+        finer filters now common) and 9 (spring water at 1.25 L/L in the latest year; 0.21 energy ratio
+        for small packs). The soft drink brief does cover blowing, filling and capping. Unreachable: 1,
+        8 and 10 (the site shows a holiday closure notice), 2 (robots rule), 3, 4, 5 and 11 (empty responses)
+        and 7 (host not reachable). The water split, bottle mass, electricity and permitted treatments
+        are therefore unverified.'
     open:
+    - 'Sources not reached: 1 (Volvic report, site closed for the holidays; carries the 72.5, 19.5 and
+      6.5% water split), 2 (robots rule; carries bottle mass and 14 Wh per bottle), 3, 4 and 5 (EU texts,
+      empty responses; carry the permitted treatments), 7 (host not reachable; carries the abstraction
+      permit), 8 and 10 (site closed for the holidays; carry the 2.85 and 3.06 ratios) and 11 (empty response;
+      named only to say its ranges are not used). Needed: read 1, 2 and 3 first, since they define the
+      balance, the package and the process.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

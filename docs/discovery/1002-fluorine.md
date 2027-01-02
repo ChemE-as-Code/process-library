@@ -79,13 +79,19 @@ acceptance:
         and cooling 78 MJ all reproduce. The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers sit in [1] (the Solvay application: reference plant, six cells, 100
-        t/a, operating steps), [2] (the product brochure: purity, supply form, 2 t HF tanks), [11] (26-anode
-        cell at 5,382 A) and [13] (the 1955 K-25 voltages and current efficiencies); molar masses and
-        heat data come from [12]. The brief states the Ullmann and Kirk-Othmer chapters named in the issue
-        were not read and the issue thread''s Ullmann summary was used only as a pointer.'
+      evidence: 'Confirmed: [1] six cells of 26 anodes, 100 t/a at 12 and 20 kg/h peak, 415 kg/day, the
+        150 t/a footprint, 8-12 V, trap, towers and delivery; [3] cylinder limits; [4] Onsan test; [5]
+        installed base and 1-5% HF; [6] Tricastin capacities; [7] cell sizes; [8] about 20 cells and the
+        F2 price; [9] 6-8 vol% HF, 10 V, 90%; [10] second building in 2020; [11] 5,382 A and the voltage
+        range; [13] voltages and efficiencies; [14]-[20] and [22] the listed limits, thresholds, classes
+        and codes. Unreachable: [2] and [21], excluded by robots.txt. For [12] only the project page was
+        read, which shows the licence but not the property values.'
     open:
+    - 'Sources not read: [2] the Solvay brochure (robots.txt), which carries the reference purity of 99.0
+      vol% F2 and 0.2 vol% HF, the supply model, the 28 bar cylinders and the 2 t HF tanks; [21] 40 CFR
+      415 subpart AN (robots.txt), the discharge ban; [12] the chemicals package, whose page does not
+      show the molar masses, formation enthalpy and heat capacity used. Needed: a reader who opens [2]
+      and [21] and checks the [12] values in the package.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

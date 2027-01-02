@@ -63,14 +63,24 @@ acceptance:
         the text. The iron-steel-1 and asu-1 figures are confirmed.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [B] Table 10.3 for Pretoria,
-        [M] with its supplement for the C-3000 streams, and [K] for Toranagallu. Only the abstract was
-        read for [E], [M] prints several inconsistent values, and the Ullmann chapters were not opened.
+      evidence: 'Confirmed in the text: [B] every Pretoria value used (both burdens), the site table,
+        the 1998 dismantling and the 0.8 Mt/a Kwinana design; [X] Saldanha idled in January 2020 and Hazira
+        off-gas use; [Y] and [P] No. 3 restart, 2 and 1.5 Mt/a, planned closure of No. 2; [E] 6 t/h and
+        near 18 h; [A] the 2009 stop; [T] the 1 Mt/a plan; [V] the end-2027 start and the Donawitz pilot.
+        [H] Kwinana operation 2005-2008, the Molong start in August 2016 and its output and operating
+        days for 2016 to 2018. Not read: [M], [S], [R] (robots rule), [J] (host not reachable), [G] (HTTP
+        403), [K] and [D] (abstract pages only), [I] (site reported itself unavailable). No mismatch found.'
     open:
     - Choose one reference case. Fix lump ore or pellets, coke rate and flux identity, because the brief
       forbids combining its three plant sets and selects none of them.
     - Obtain one matched set of burden, coal, flux, slag and gas, or state how the C-3000 iron and flux
       mismatches are to be corrected.
+    - 'Sources that could not be read: [M] and its supplement (robots rule), which carry the whole C-3000
+      stream set and both balances; [K] (abstract page only), the Toranagallu inputs with 250 kg coke;
+      [D] (abstract page only), the 31 and 36 MW design power; [J] (host not reachable), COREX in use
+      in 2024-25; [S] and [R] (robots rule), the Luojing, Bayi and HIsmelt status; [G] (HTTP 403), the
+      HIsarna pilot; [I] (site reported itself unavailable), the 3 t/h Linz capacity. Needed: readable
+      copies, first of [M] and [K].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

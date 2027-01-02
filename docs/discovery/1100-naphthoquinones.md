@@ -66,14 +66,24 @@ acceptance:
         step of phthalic-anhydride-1 match.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Sources [1] to [4], four Kawasaki Kasei
-        patents, carry the reactor yields, gas, extraction recovery and still recovery, so start with
-        [1] and [3]. The brief declares the Ullmann chapter not accessed and the water property paper
-        behind [16] unread.
+      evidence: 'Confirmed: [12] (industrial production from 1973 with the producer''s own high-selectivity
+        catalyst, CAS 130-15-4, and a sold grade of at least 95.0%, which is indeed below the 96.7% crude);
+        [13] (naphthalene oxidation named as the source of its naphthoquinone, April 2021); [16] (water
+        vapour pressure of 16.53 kPa at 56 °C reproduced with that package version); the USPTO page supports
+        the copyright statement. Nothing read contradicts the brief.'
     open:
     - 'The brief asks that the unexplained naphthalene, the gas composition, the reactor and wash heat
       balance and the naphthalene source be settled before a process ID is proposed. Needed: those results,
       or a person''s decision to open the process with them as stated assumptions.'
+    - 'Almost every quantitative source could not be read. The twelve patents [1] to [11] and [14] all
+      returned a host rate limit, and they carry essentially the whole brief: the reactor test (97.8%
+      conversion, 33.1 and 59.5 mol%, 40 g/Nm3, 2,500/h, 400 C) from [1], the gas composition and washing
+      run from [2], the wash and extraction recovery of 96.7% and the liquor recycle from [3], the distillation
+      recovery and grades from [4], and the variant, cerium and dichromate routes from [5] to [11]. The
+      EPA reporting link [15] returned only its landing page, not the data, so the 40.0, 16.0, 49.0 and
+      24.0 t figures are unread, and the two regulations [17] and [18] (waste codes and workplace limits)
+      are excluded by robots rules. Needed: a person reads [1], [2], [3] and [4] at the cited columns
+      and confirms the yields and recoveries the balance is built on, then [15].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -67,15 +67,23 @@ acceptance:
         grade.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 1 (US 3,850,614) carries the matched
-        batch, grade and temperatures, and sources 3, 5 and 7 the plant route and checks, so start with
-        1. The brief declares that its BAT document is superseded and the 2017 edition could not be downloaded,
-        that two open articles refused access, and that the Ullmann chapter is known only through issue
-        notes.
+      evidence: 'Confirmed: [1] (815 lb paratungstate, 699.4 lb oxide, 558 lb tungsten, 36.5 lb carbon
+        black, temperatures, 10% Co, 0.3% VC, 6.11% C, 1.25 µm); [2] (180 mL heptane, 7 g paraffin, 1,435
+        °C); [4] (60%, seven companies); [6] (1,121 and 1,250 °C, 1.3-2.0 against 0.2-0.3 kg/h); [7] (APT
+        formula, 50 and 267 L/t, 208-1,043 L/t, scrubber ranges); [8] (route from APT, 94% ammonia control,
+        permit dates). The 70 h milling time in [1] is illegible in the scan. The 959.79 kg in brief 1609
+        was checked. Unread: [3], [5], [10], [11], [12] (robots.txt excludes them) and [9] (only the repository
+        page frame, no coefficients). The Ullmann chapter and two articles are set aside by the brief.'
     open:
     - 'Three scope choices are put to the reviewer: paratungstate or purchased blue oxide as feed, the
       10% Co heptane grade or the 6% Co ethanol grade of #1609, and one process for powder and parts or
       two meeting at screened WC. Needed: a person''s answer, or confirmation of the reference case.'
+    - 'Six sources could not be read. Excluded by robots.txt: [3] Kennametal review (the named plant''s
+      route, 311.5 lb/h furnace behind the capacity check, 16.27 lb/h ammonia, solvent losses); [5] 2001
+      EU non-ferrous reference document (normal route, 3,500-12,000 kWh/t, dust); [10] cutting-tool article
+      (2.00 kWh/kg milling); [11] draft permit (boiler ratings); [12] 40 CFR 421.104 (ammonia limit).
+      [9] NASA thermodynamic file returned only the page frame, so the equilibrium and heat inputs are
+      unchecked. Needed: a person opens these and confirms the values, [3] and [5] first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

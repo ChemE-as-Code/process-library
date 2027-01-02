@@ -82,13 +82,22 @@ acceptance:
         the brief itself says each closure is by construction.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. The scope-defining numbers come from source
-        1 (200 m3 vessel, 20 h batch, 20 g/L/h, 0.90-0.94 mol/mol, medium recipe) and source 4 (the industrial
-        flowsheet order with the cation-exchange branch), with the grade from source 7 (E 574) and the
-        resin figures from source 3's column example. The brief records Ramachandran 2006, the TU Delft
-        design report and the Ullmann gluconic acid chapter as set aside with no values taken, and says
-        the Joback and IAPWS-95 underlying papers were not read.
+      evidence: 'Confirmed: the 2022 review supports the 5% lactone content of the commercial 50% solution,
+        the US$50-80 million market and the 1.2 x 10^5 t projection, the fed-batch figures (9-15 g/L/h,
+        0.97-1 g/g, pH 6.0-6.5, about 34 C, mycelia reused up to five times), the purification chain to
+        98% technical sodium gluconate with the cation exchanger for the free acid, and electrodialysis
+        among the options. The producer''s pages support the 50% technical and food grade, the about 5%
+        lactone and gluconate manufacture. Unchecked: every other cited source, none of which could be
+        retrieved.'
     open:
+    - 'Most sources carrying the design values could not be retrieved. The industrial study (1), which
+      alone carries the 200 m3 vessel, the roughly 20 h batch, 20 g/L/h, the 0.90-0.94 mol/mol yield on
+      which the reference case rests and the medium recipe that fixes the water and the biomass, returned
+      an empty response. The patents (3), (4) and (5), carrying the flowsheet order, the resin capacity
+      and first-cut recovery and the medium mass recipe, and the membrane study (6) are excluded by robots
+      rules or their host did not answer. The food-additive specification (7) and the caustic density
+      (11) returned only document metadata, the CDR package (8) was not found, and the property-package
+      documentation (10) was not found. Needed: a reading of (1) first, then (3), (4), (5) and (7).'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

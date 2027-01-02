@@ -64,11 +64,19 @@ acceptance:
         printed 9.9). sulfuric-acid-1 does reject smelter gas.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [P2], the patent carrying the
-        chemical section, [P1] for feed assay and roasting, [H] for the 99.2% recovery and [D] for the
-        product grade. The brief says the Ullmann and Kirk-Othmer entries and RIVM report 2023-0450 were
-        not read.
+      evidence: 'Confirmed in the text: [A] the atomic weights; [D] 56.45% Mo, the copper and alkali limits
+        and both production sites; [H] the 99.2% combined leach and roaster recovery, 0.79 and 0.015%
+        copper, and the cyclone, precipitator and lime scrubber design; [M] 58 kt/a of acid at Rotterdam;
+        [R] the rise from 5,452 to 9,072 t/a and the plant description; [T] 57% Mo minimum and 0.10% sulfur
+        maximum. Not read: [P1], [P2] and [P3] (host rate limit), [F] (robots rule), [I] (HTTP 403). The
+        feed assay, laboratory tests, chemical section and Iowa ratings are therefore unverified. No mismatch
+        found.'
     open:
+    - 'Sources that could not be read: [P1] the concentrate assay (91.3% MoS2), roasting range and both
+      laboratory tests, [P2] the whole oxide-to-dimolybdate sequence and [P3] the evaporation range (all
+      host rate limit); [I] the Iowa roaster, acid plant and SO2 ratings that set the tail gas cases (HTTP
+      403); [F] the 2025 facility list (robots rule). Needed: readable copies, first of [P1] and [P2],
+      which carry the feed and the route.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -63,13 +63,22 @@ acceptance:
         match hydrated-lime-1 and the open inventory entry.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Label [N] carries production, yield, reagents
-        and energy, [S] the steps and [W] the assay; start with [N]. The Ullmann and Kirk-Othmer chapters,
-        the Nordic Expert Group report and the original water property papers were not read.
+      evidence: '[Q] confirms 40,000 t/a of hydroxide in Chile, the start at the end of 2005, the 20,000
+        t/a Chinese plant and Kwinana at 50,000 t/a in ramp-up; [S] the seven process steps and the 8,000
+        t module; [C] Tables 2C and 3B exactly as quoted; [W] the 54.8-56.5% market range, min 56.5% measured
+        and the 500 and 100 t/y phases below nameplate; [A], [V], [G] and [U] the plant statuses and the
+        88% battery share. Unreachable: [N] (robots rule), which carries the whole plant record (28,700
+        t, 86% yield, lime, water, acid, 30 GWh, 615,000 MMBtu), [L] (robots rule) for 4.5 V and 75%,
+        [M], [F], [B], [K] (403 or rate limit) for the conversion equilibrium and liquor strength, and
+        [I] and [T].'
     open:
     - 'The brief does not show that the selected single crystallisation reaches its battery grade: recrystallisation
       is an open question (point 6) and the grade of the Chilean product is not stated. Needed: evidence
       for the grade, or a decision to add a purification step or take a technical grade.'
+    - Every figure of the reference plant record - output, 86% lithium yield, lime, water, sulfuric acid,
+      electricity and fuel - comes from one filing that could not be read, and the 2024 report that was
+      read gives a different capacity and lime tonnage; a readable copy, or a second source for the reagent
+      and energy ratios, is needed before the balance rests on them.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

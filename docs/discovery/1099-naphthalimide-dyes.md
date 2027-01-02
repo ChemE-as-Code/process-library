@@ -83,22 +83,25 @@ acceptance:
         49 kg residual, is not a measured stream.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers are in [1] (the EPA risk evaluation: the producer and site, the 2012-2015
-        volumes, the reaction and the assay and impurity figures) and [2] (US4588814A Example 1, which
-        carries the entire fusion balance and the 92.4 % crude), with [3] supplying the precursor batch,
-        [5] the continuous alkali ratios and [6] the 2020 volume band and the shift, site-use and proposed-rule
-        figures. The brief records that the Ullmann chapters named in the issue were not opened, that
-        the third-party reaction figure inside [1] is not covered by its public-domain status and is not
-        used, that the machine-read dashes in [4] are its own reading, and that EPA does not know the
-        plant''s unit operations.'
+      evidence: 'Confirmed in the risk evaluation: the sole US manufacturer and its named site, the production
+        volumes of 517,980 to 603,420 lb for 2012 to 2015, the reaction from naphthalimide, 98% purity
+        before purification and at least 99.6% after, the impurity list, about 0.8 lb/day to water, and
+        the particle range from a 0.043 micron median to a 10.4 micron mean; the determination confirms
+        the unreasonable-risk finding. Unchecked: the five patents and the proposed rule, none of which
+        could be retrieved.'
     open:
     - The recommended next step begins with a reviewer confirming PV29, the active-content functional
       unit and the imide-to-dry-crude boundary, so the product, basis and boundary are explicitly held
       for a person's agreement.
-    - The two EPA sources disagree on how much of the output is a site-limited intermediate (about 90
-      % against about 80 %) and the brief leaves them unreconciled; since the functional unit is the merchant
-      crude, that share has to be settled before the entry's scope is fixed.
+    - The two regulatory sources disagree on how much of the output is a site-limited intermediate (about
+      90 % against about 80 %) and the brief leaves them unreconciled; since the functional unit is the
+      merchant crude, that share has to be settled before the entry's scope is fixed.
+    - 'Six sources could not be read. The five patents returned rate-limit responses, and they carry nearly
+      every quantity in the brief: the fusion balance and the 92.4% crude, the seven examples and their
+      alkali range, the precursor batch, the acenaphthene oxidation conditions, the continuous ratios
+      and the finishing example. The proposed rule, which carries the 2020 volume band, the shift figure
+      and the 80/20 split that one open entry turns on, is excluded by a robots rule. Needed: the fusion
+      patent first, then the precursor patent and the rule.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

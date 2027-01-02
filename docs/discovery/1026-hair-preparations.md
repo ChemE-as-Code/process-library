@@ -66,14 +66,23 @@ acceptance:
         per kg of active matter, as stated.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 1 (JRC report, table 42) carries
-        the recipe and bottle, source 2 the 2.5% loss and site energy, source 6 the cold route and source
-        10 the cleaning-water ratio, so start there. The brief declares the Ullmann chapter (16) unread
-        and later amendments to the cosmetics regulation (13) unchecked.
+      evidence: 'Confirmed: the cold-route pilot (100 kg tank, 30 min at 20-25 C, 11.2 plus 2.40 kg/min,
+        static mixer at 10-10,000 J/kg, dilution to about 25% active), the paste data (68-73% active,
+        382 g/mol, liquid only to 28%, 80 C water, salt as solution), the betaine specification, the hot
+        premix at about 74 C cooled to about 35 C, the 65 C batch example, the 35% cleaning and 30% product
+        water shares, 249 kWh/t and 2.61 m3/t, the Polish plant''s 9.4-13.6 g/L and 3.0-4.5 g/L with 80-92%
+        removal, the 1,000 CFU limit, 300 million units at Rambouillet and 170 million at Florence, and
+        the 4,000 L vessel with the 100,000 t quote.'
     open:
     - 'The brief''s own recommendation is to hold the process entry until a plant figure for energy and
       cleaning water is found. Needed: that figure, or a person''s decision to start with the assumed
       values.'
+    - 'Four sources could not be read. The JRC report (1) carries the recipe and the 42 g bottle, which
+      define the product, and the shampoo life-cycle study (2) carries the 2.5% loss used for the batch
+      size and the whole-site energy figures; both are excluded by robots rules, as is the OECD test guideline
+      (18) behind the oxygen-demand formula. The cosmetics regulation (13), carrying the 2.5% and 0.6%
+      preservative limits, returned no text, and the recall report (15) broke off. Needed: a reading of
+      (1) and (2) first.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

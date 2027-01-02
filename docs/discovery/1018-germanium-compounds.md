@@ -63,16 +63,24 @@ acceptance:
         kg at the #790 gate matches that brief.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [5] (feed grade), [7] (distillation
-        yield), [10] (column flows), [4] (plant water) and [11] (acid limits) carry the scope-defining
-        numbers; start with [5] and [7]. The Ullmann and Kirk-Othmer articles were not opened, and several
-        sources were read only in part.
+      evidence: 'Confirmed: [1] chain and 760 °C; [2] 2025 price and 99.999 % basis; [3] Chihong and Lincang
+        output; [4] feed grade, plant counts, the three water flows and the 470, 950 and 454 mg/L analyses;
+        [5] 45 % GeO₂ residue; [7] 97 % distillation at 100 °C and 7.15 N, 99.1 % dissolution, 200 °C
+        drying; [8] four washes; [9] filter-cake route; [10] 6.1 N acid, flows and nearly 3 L/h; [15]
+        weights. Text recognition damaged the acid rate in [10], so 200 mL/min is unchecked. For [12]
+        only the abstract and for [13] only the project page were read. Not read: [6] (HTTP 403), [11]
+        and [14] (robots.txt). Checked in our files: the gate figures of #790 and the 170 kg CO₂e background
+        record.'
     open:
     - 'The brief forbids opening a process folder until the concentrate has a full analysis (point 1)
       and still liquor strength, volume and acid recovery (point 3) have a source or measurement. Needed:
       those data, or a recorded decision to proceed on assumptions.'
     - 'The gate with #790 is not agreed. That brief still includes distillation and hydrolysis, ends at
       GeO2 and says to settle the gate first. Needed: one boundary adopted in both briefs.'
+    - 'Unread sources: [11] (excluded by robots.txt) carries the 5.5 and 8 mol/L acid limits that size
+      the still acid and rule out returning the filtrate; [6] (HTTP 403), the full text of [12] (abstract
+      only), [13] (project page only) and [14] (excluded by robots.txt) carry side figures. Needed: a
+      person reads [11, §4.1] and the acid rate on the page scan of [10].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

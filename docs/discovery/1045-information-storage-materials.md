@@ -74,17 +74,24 @@ acceptance:
         three audit kWh-per-piece figures.
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was verified. The
-        scope-defining numbers are source 2 (US 9,704,525: the three mix recipes, layer thicknesses and
-        process steps), source 1 (the LTO cartridge dimensions) and source 9 (the 1985 EPA model line,
-        which carries the capacity basis and every utility); source 13 supplies the property ranges and
-        source 14 the 93% recovery rule. The brief itself marks source 9 as over 40 years old and the
-        Ullmann articles named in the issue as unread.'
+      evidence: 'Confirmed by reading: 1 (12.65 mm, 960 m, 5.6 µm, and the newer formats), 3 (about 10
+        billion yen, five times capacity), 4 (second Japanese maker), 7 (output and electricity of all
+        six audit records), 8 (recordable discs, second-hand), 13 (15–50% solids, 2.8–4.0 kg/L, 83% and
+        95% control) and 18 (200 and 50 ppm). Unreachable: 2, 6, 10 and 12 (host rate limit), 5 and 9
+        (the page shows only a viewer title), 11, 14, 16 and 17 (robots rules). For 15 only the abstract
+        page opened, without the cartridge figures. Recipe, layer stack and every utility figure therefore
+        remain unverified.'
     open:
     - 'The number of coater passes is not chosen: the selected patent coats and dries three times, while
       the reference capacity of 2.6 million reels a year assumes one pass and the brief notes three passes
       would give a third of it, with coating electricity and oven steam differing threefold. A line configuration
       is needed before the capacity basis is single-valued.'
+    - 'Sources not reached: 2 (US 9,704,525, rate limit; carries the recipe, layers and process steps),
+      9 (EPA 1985, viewer page only; carries the capacity basis and all utilities), 5 (EPA 1994, viewer
+      page only; plants, wastes and carbon beds), 6, 10 and 12 (patents, rate limit; sputter speed, slitting
+      and film density), 11 (robots rule; ferrite density), 14, 16 and 17 (robots rules; 93% and 95% control
+      rules and the status of MEK) and 15 (abstract page only; 4.58 and 2.12 kg per cartridge). Needed:
+      read 2 and 9 first, since they define the scope, then the others.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

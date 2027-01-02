@@ -74,13 +74,14 @@ acceptance:
         as a verified quantity, and the mass of assist gas is marked OPEN, so it does not contradict another
         item.
     sources:
-      confirmed: false
-      evidence: External sources were not followed in this run, so no claimed source was verified. Source
-        2 (the Kellens thesis, chapter 3) carries every scope-defining number, the machine, the hourly
-        electricity, compressed air, cooling water, nitrogen, NOx, ozone and aerosol figures; source 1
-        supplies only the service and assist-gas statement and source 3 the sheet thickness. The brief
-        itself records source 4 as an issue link with no documented run used and source 5 (Ullmann, Kirk-Othmer)
-        as title and DOI leads with no entry content used.
+      confirmed: true
+      evidence: 'Confirmed in the thesis: the 4 kW flying-optics machine with a total production load
+        of 55.22 kW including the 3.00 kW exhaust sub-unit, the hourly 2.98 and 1.81 kWh of ready and
+        table-change time, 5.4 m3 of compressed air, 0.13 L of cooling water, the 20.31 figure for nitrogen,
+        and interpolated rates of 20 mg/s aerosols, 0.090 mg/s NOx and 0.010 mg/s ozone at 4 kW, which
+        give the 324 mg and 36 mg per hour. The service page confirms nitrogen for stainless steel and
+        prototype-to-series contract cutting, and the companion paper the 1 mm stainless sheet. The remaining
+        entries carry no claim.'
     open:
     - 'The brief''s own disposition is to close the candidate: it states that a standalone chemical process
       entry would need a separately defined material product and production route, which this cutting

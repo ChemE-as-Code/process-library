@@ -64,10 +64,17 @@ acceptance:
         uses pure oxides instead.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [P], the patent carrying charge,
-        firing, washing and classification, then [S] for the commercial particle size. The brief used
-        only the open abstract of [W].
-    open: []
+      evidence: 'Confirmed: [S] (LMY-4652H-B at D50 15 ± 1 µm and a 548 nm peak, 450-470 nm excitation);
+        [A] (Y 88.906, Ce 140.12, Al 26.982, O 15.999, H 1.0080, Cl 35.45, so the garnet mass used here
+        follows); [F] (3 kW, 1,600 °C continuous, 5 °C/min recommended); [H] (hydrogen fluoride inhalation
+        and skin effects). [W] is excluded by robots rules, which matches the brief treating it as an
+        abstract, and the market listing it declares as no evidence of scale was refused.'
+    open:
+    - 'The patent [P] could not be read: the host returned a rate limit. It carries every process-defining
+      figure of this brief - the 13-15 µm size range, the 1,500 °C firing for 2 h in diluted hydrogen,
+      the flux-to-oxide ratio behind the 31 kg of barium fluoride, the 0.1 mol/L pickle, the 7 and 22
+      µm classification cuts and the 555 nm emission. Needed: a person opens it and confirms the charge,
+      the firing and the washing and classification steps, since the balance and the route rest on them.'
     deferred:
     - Yield by size cut, batch size and milling, settling and drying times belong to equipment design.
     - Metered furnace power, gas use, cooling and dryer duty are needed before an inventory.

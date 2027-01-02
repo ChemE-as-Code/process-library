@@ -61,10 +61,15 @@ acceptance:
         ceiling, 47.6% water and both totals near 6,695.6 g. All agree. The library confirms the 54/42%
         cross-linker and the 1.0 kg/kg styrene proxy.
     sources:
-      confirmed: false
-      evidence: The external sources were not followed in this run. Start with [P] examples 1 and 3 for
-        charges, yield and loading, and [A] for the grade, then [F] for commercial solvent-free practice.
-        The issue's certificate under [C] returned a missing-resource message and is declared unverified.
+      confirmed: true
+      evidence: 'All sources with a claim were read and support it. [P], read on the page images: example
+        1 charges, 93.4 % yield and 470 µm beads; example 3 acid charges, 230 mL H form, 185 to 168 mL
+        conversion with 800 mL of 4 % caustic, 98 % whole beads and 2.02 mol/L. [A]: capacity, water retention,
+        diameter, uniformity, 95 % uncracked beads and 850 g/L. [F]: solvent-free sulfonation of S 1567.
+        [B]: acrylonitrile-based CNP P and production at Bitterfeld. [C]: resin manufacture at IAB in
+        Greppin. [D]: the manufacturing alternatives. [L]: the 54/42 % cross-linker, 50 wt% caustic and
+        1.0 kg/kg styrene proxy. The second certificate link is dead, as the brief itself says, and carries
+        no claim.'
     open: []
     deferred:
     - Test of the 54% DVB grade in place of the patent's 55% grade.

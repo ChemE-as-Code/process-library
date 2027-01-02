@@ -80,19 +80,24 @@ acceptance:
         kilogram as the feed it came from.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run. The scope-defining numbers are sources
-        1 and 2 only, as the brief says: source 1 carries the weighed charges and isolated masses of steps
-        1-4 and the phase transitions, source 2 the purification, purity and resistivity of step 5. Source
-        4 is used for the rejected route C and source 5 for the halon-1202 prohibition. The brief records
-        that the Ullmann chapter was not opened (one qualitative statement comes from its summary in the
-        issue), that the REACH dossier behind source 6 was not opened, and that the OECD report behind
-        source 7 and the regulation behind source 11 were read only second-hand.'
+      evidence: 'Confirmed: the regulatory annex supports the 2021 PFAS definition covering, with noted
+        exceptions, any chemical with at least one saturated and fully fluorinated aliphatic carbon, and
+        the review supports liquid crystal monomers being described as persistent, bioaccumulative and
+        toxic pollutants. Unchecked: every source that carries a number, none of which could be retrieved.'
     open:
     - 'The selected route charges 2.223 kg of halon-1202 per kilogram of product, a substance whose production,
-      sale and use Regulation (EU) 2024/590 prohibits outside the feedstock exemption, and the brief cannot
-      show the exemption is met because neither the conversion nor the emissions are known (1.015 kg/kg
-      is ''charge not accounted for''). Needed: evidence that the charge is entirely converted with insignificant
-      emissions, or a worked example of route C for this compound with its fluoride source stated.'
+      sale and use the ozone-depleting substances regulation prohibits outside the feedstock exemption,
+      and the brief cannot show the exemption is met because neither the conversion nor the emissions
+      are known (1.015 kg/kg is ''charge not accounted for''). Needed: evidence that the charge is entirely
+      converted with insignificant emissions, or a worked example of route C for this compound with its
+      fluoride source stated.'
+    - 'The sources that carry the quantities could not be read. The two patents the brief says the balance
+      rests on alone (the weighed charges and isolated masses of the four synthesis steps and the phase
+      transitions; the purification, 99.92% purity and the resistivity results), and the three further
+      patents behind the alternative routes and the cyanobiphenyl remark, all returned rate-limit responses.
+      The ozone regulation carrying the prohibition and the feedstock exemption, the compound record carrying
+      the identity and CAS number, the dust study behind the 12.0 ng/g median, and the hazard classifications
+      returned no text. Needed: the two main patents first, then the regulation.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

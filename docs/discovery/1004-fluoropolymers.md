@@ -62,13 +62,20 @@ acceptance:
         the exclusion made here.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [3] (batch charges and deposits),
-        [4] (grade) and [2] with [5] (PFOA limit) carry the scope-defining numbers; start there. The Henry
-        review, Ullmann and inventory pointers supply no values.
+      evidence: 'Confirmed: [1] gives 16,200 t PTFE capacity, sales of 10,257 and 12,478 t for FY2017
+        and FY2018, Dahej set up in 2007, and suspension, fine powder and dispersion products at that
+        plant. [4] gives granular 7A X with specific gravity 2.16 and 38 µm mean size, for skived sheet.
+        Unread: [3], the patent behind the whole batch balance (robots.txt excludes the page), and [2]
+        and [5], the PFOA limit (the EU server returned an empty response). The review, Ullmann and inventory
+        pointers supply no values.'
     open:
     - 'The batch recipe doses APFO, a PFOA salt, and the brief states that the EU trace exception cannot
       justify deliberate dosing. Needed: a permitted dispersant system for the granular grade, which the
       brief itself calls a prerequisite for design.'
+    - 'Unreachable sources: [3] US 4,189,551 (excluded by robots.txt) carries every charge, the 65 °C
+      and 1.722 MPa conditions, the wet resin mass and the deposits; [2] and [5] (EU server returned no
+      text) carry the 0.025 mg/kg PFOA limit. Needed: a person reads Example 1 and Annex I, point 1 against
+      the brief.'
     deferred:
     - Measured TFE conversion, dry solids, recovery purge and milling yield.
     - Dryer, steam, cooling and power duties, then vessel count and annual schedule.

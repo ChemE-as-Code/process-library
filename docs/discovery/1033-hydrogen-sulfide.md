@@ -65,11 +65,19 @@ acceptance:
         and acid-gas-removal-1, and 112 t/d follows from the methanethiol-1 rate.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [1] and [7], the patents carrying
-        purity, conversion and conditions, and [3], the brochure behind the 48 t/d size. The brief says
-        the Ullmann chapter and the IAPWS-95 paper were not read, and [8] was reached only through an
-        archive.
+      evidence: 'Confirmed: [1] plant example with 451 and 28.2 kg/h in, 480 kg/h out at 99.5 vol% for
+        half a year, 137 °C and sulfur return; [2] over 12 units, 2.5–64 and 368 long tons per day, 99
+        % grade; [5] pipe supply at Lacq; [6] tank car rule; [7] pilot plant at 12 bar, 430 °C, 99.86
+        % conversion and 99.8 vol%; [9] distillation to 97 %; [12] enthalpies; [14] above 99 wt%; [15],
+        [17] to [20] limits and listings. For [10] only mention of carbon disulfide was located. Not read:
+        [3] (HTTP 403), [8] (host not reachable), [16] (empty response), [21] (robots.txt). For [4] only
+        the download page and for [11] and [13] only the project page were obtained.'
     open:
+    - 'Unread sources: [3] (HTTP 403) is the only basis for the 48 t/d size and also carries the 98 %
+      conversion, 10 % blowdown and 10 kWh/t; [4] (download page only) carries the US volume and the 291
+      t liquid import; [8] (host not reachable) carries the liquefaction permit; [16] (empty response)
+      and [21] (excluded by robots.txt) carry a limit and a materials rule. Needed: a person reads them,
+      first [3]. The units in [2] already bracket 48 t/d.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

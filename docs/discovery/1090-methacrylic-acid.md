@@ -63,10 +63,19 @@ acceptance:
         supplies 100 kt/a against 37.6 needed.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [4] (stream balance), [5] (glacial
-        column) and [6] (grade) carry the scope-defining numbers, with [1] for capacity; start with [4].
-        The Ullmann and Kirk-Othmer chapters were not opened, and patents were read as machine text.
+      evidence: 'Confirmed: [1] 25,000 metric tons and added glacial acid in Shanghai; [2] the C4 plant,
+        isobutene by pipeline and an acid unit on site; [3] C4 in China, acetone and hydrogen cyanide
+        at Worms and Wesseling; [6] the grade, inhibitor and storage limits; [7] crude above 98% and glacial
+        above 99.5%, over 35 years at Ludwigshafen; [8] 1982 start, the 1989 C2 plant, 0.86 t isobutene
+        per t MMA, 65% yield and the isobutane figures; [14] melting point, flash point, explosive limit
+        and polymerisation. Unreachable: patents [4], [5], [9]-[12] and [15] (HTTP 429, rate limit). For
+        [13] only the project page was read, without the enthalpies.'
     open:
+    - 'Sources not read: patents [4] (stream tables behind the whole balance and the 60.2% yield), [5]
+      (glacial column and 99.9% acid), [9] (one-pass yield and reactor temperatures), [10] (ACH yield
+      and acid ratio), [11] and [12] (C2 yields) and [15] (oxygen to inhibitor ratio), all HTTP 429; [13]
+      formation enthalpies, not shown on the page read. Needed: a reader who checks Example 1 and Tables
+      1-3 of [4] first, then [5] Example 1, then the rest.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

@@ -65,16 +65,25 @@ acceptance:
         entry does exclude anodising.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Start with [1], the BREF carrying bath,
-        etch, rinse and recovery ranges, then [5] and [6] for etch liquor, time and current, and [8] for
-        film mass. The brief says the 2025 draft of the revised BREF and the European product standards
-        were not read.
+      evidence: 'Confirmed by reading: 4 (Architectural Class I is a film of 17.5 µm or more, advised
+        for severe environments). The library extrusion entry does leave anodising out, as the brief says.
+        Unreachable: 1 (the site returned a notice of temporary unavailability), 2 and 3 (robots rule),
+        5, 6, 8 and 10 (host rate limit), 7, 11, 12 and 13 (robots rules) and 9 (host not reachable).
+        The page linked for 14 holds no atomic masses. Bath conditions, etch loss, drag-out, film mass,
+        charge, voltage and both permit descriptions therefore remain unverified.'
     open:
+    - 'Sources not reached: 1 (BREF, site unavailable; carries bath, etch, rinse, sealing and recovery
+      ranges), 2 and 3 (Malvé and Protec permits, robots rule; carry deployment, water reuse and neutralisation),
+      5, 6, 8 and 10 (patents, rate limit; carry etch liquor, time, current and voltage, film mass and
+      the high-charge case), 9 (host not reachable; carries sulfate in the film), 7 (robots rule; rinse
+      analysis) and 11 to 13 (robots rules; US limits and waste rules). Needed: read 1, 5, 6 and 8 first,
+      since the balance and the energy figure rest on them.'
+    - The brief holds back the open activity until metered energy, film mass on the real alloy and surface
+      area per tonne are known (open points 1 to 3). Supply these, or decide to start from the assumed
+      reference case.
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:
-    - Metered energy, film mass and charge on 6060 or 6063, and surface area per tonne. The brief wants
-      these before the open activity, but its assumed case is already defined.
     - Water recovery rate, retardation performance and etch stabiliser effects need plant data for the
       two recovery loops.
     - Hot bath heat loss, nitrogen and sulfate compliance, and ventilation belong to later design.

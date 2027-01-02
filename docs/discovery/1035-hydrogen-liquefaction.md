@@ -66,11 +66,22 @@ acceptance:
         and the 12,510 and 470 kg/h nitrogen streams of asu-1 match.'
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Source 1 (US 12,181,215, Table 1) carries
-        the capacity, streams and power, so start there, then 3, 4 and 5 for the auxiliaries, seal losses
-        and Leuna. The brief declares the Ullmann chapter, the ProBas data set and the underlying hydrogen
-        equation-of-state paper unread, and a later revision of the propellant specification unchecked.
+      evidence: 'Confirmed: [1] 305 K and 31 bar feed, product state at 21.4 K and 1.38 bar, 3,256 + 6,184
+        = 9,440 kW, 30 t/d largest plants, 70% boil-off; [7] 90 and 30 t/d plants, cycles to 60 and 30
+        t/d; [10] 10.3 kWh/kg at Leuna without feed compression, 12.5-15 for Praxair, regional capacities
+        adding to 348 t/d; [11] 10-20 and 2.88 kWh/kg; [14] UN 1966; [16] 10,000 lb; [17] insulation and
+        asphalt rules. [2] is only a listing page, so the purity limits are unread. Unreachable: [3],
+        [5], [6], [15] (robots.txt), [4] (HTTP 429), [8] (HTTP 403), [9], [13] (host or its robots.txt
+        not reachable). [12]''s page names the package only; its calculated properties are unchecked.
+        Library figures match the repository.'
     open:
+    - 'Sources not read: [2] propellant specification (only its listing page) carries the 99.995 vol%
+      purity grade; [3] IDEALHY D3.16 and [5] D1.1 (robots.txt) the auxiliaries, adsorber loss, Leuna
+      at 11.9 kWh/kg and the IDEALHY comparison; [4] the TU Munich dissertation (HTTP 429) the feed purity,
+      motor efficiency and nitrogen seal loss; [6] (robots.txt) cycle use by plant size; [8] (HTTP 403)
+      the plant list and boil-off rate; [9] and [13] (host not reachable) the Ogishima plant and the 99.5%
+      mass efficiency; [15] (robots.txt) the EU thresholds. Needed: a person''s reading, first [2], [3],
+      [4], [5] and [13].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

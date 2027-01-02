@@ -62,10 +62,19 @@ acceptance:
         and 12,485.0 kg, the 5.9 kg residual and 13.5 GJ flame heat; all agree.
     sources:
       confirmed: false
-      evidence: External sources were not followed in this run. Labels [2] (burner example), [1] (chlorine,
-        HCl recovery, consumption) and [4] (grade) carry the scope-defining numbers; start with [2], example
-        6. Ullmann was not read, only the cited pages of [1] were read, and its official link failed.
+      evidence: 'Confirmed: [1], in the ministry copy: six EU plants with 72 kt/a, purity, 2,500-2,900
+        kg silane, about 1,000 Nm3 hydrogen, 15-18 GJ/t, 6-10% of chlorine as Cl2, 99% conversion with
+        10 kg hydrogen and 50 kg nitrogen, 97% HCl recovery, emission limits; [3] 13,000 t/a from tetrachlorosilane;
+        [4] V15 data; [5] products and HCl by-product; [6] 5,000 to 15,000 t/a; [7] 1,200 and 2,900 t/a;
+        [8] 0.5-50 nm; [10] the closure denial. Unread: [2] and [11] (HTTP 429, host rate limit; scans
+        excluded by robots.txt) and [9] (empty response). [12]''s values are unchecked. [2] example 6
+        is the basis of the whole balance, so that stays unverified.'
     open:
+    - 'Sources not read: [2] US 9,139,444 (HTTP 429, host rate limit; scan excluded by robots.txt) carries
+      the burner feed of 1,405 m3/h, the 161 kg/h output and the 150 m2/g product behind the whole balance;
+      [11] US 5,855,860 (same reasons) the deacidification conditions; [9] the EU nanomaterial definition
+      (empty response) the classification; [12] the atomic weights and formation enthalpies. Needed: a
+      person''s reading, first examples 4 and 6 of [2].'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

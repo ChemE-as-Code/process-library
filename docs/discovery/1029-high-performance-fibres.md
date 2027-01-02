@@ -64,10 +64,18 @@ acceptance:
         oleum entry at 32% free SO3.
     sources:
       confirmed: false
-      evidence: The external sources were not followed in this run. Start with [1], a draft permit, for
-        capacity, acid strengths and site energy, [2] for the dope and yarn, and [4] for acid recovery.
-        Ullmann is declared unread, and the waste PET aramid paper is set aside without values.
+      evidence: 'Confirmed: [1] 40,000 and 4,200 t/a, oleum limits, acid strengths, 2019 energy including
+        the steam figure as printed, sulfate and ethanol limits, NMP content; [2] 19.4% dope in 100.1%
+        acid, spinning conditions and the Example XI yarn row; [3] yarn classes and moisture; [4] the
+        acid recovery stages, oleum and surplus; [5] decalin ratio and recycle; [7] 258 t of sulfate in
+        2019; [11] 20% dope and 0.8% caustic; [12] steam at 160 °C; [14] 8.7 kg CO2e; and the capacities
+        in [6], [8]-[10], [13], [16]-[21] and [23]-[27]. [22] supports commercial production. Patents
+        [2], [4], [5], [11] and [12] were read from page images at the cited passages. Unreachable: [15],
+        excluded by robots.txt.'
     open:
+    - 'Source not read: [15] Directive 2009/161/EU (robots.txt), which carries the workplace limits for
+      sulfuric acid mist, NMP and hydrogen sulfide. No balance or scope figure depends on it. Needed:
+      a reader who confirms the three limits in the annex.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:

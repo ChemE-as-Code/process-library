@@ -61,10 +61,15 @@ acceptance:
         sells an ethane-propane NGL and that refinery-distillation-1 sells stabiliser LPG, as the interfaces
         state.
     sources:
-      confirmed: false
-      evidence: The external sources were not followed in this run. Start with [G] for the volumes behind
-        the assumed feed blend, [F] for the Y-grade families and [E] for the 90% propane limit. Only the
-        abstract of [D] is cited, and no design input is taken from it.
+      confirmed: true
+      evidence: 'Confirmed every source with a quantitative or scope-defining claim: [G] (2024 volumes
+        for ethane, propane, both butanes, natural gasoline and the 2,577,038 total); [A] (99,800 thousand
+        barrels of refinery propane in 2024); [B] (ninth Mont Belvieu fractionator, May 2018); [E] (HD-5,
+        at least 90% propane by volume); [F] (Y-grade as ethane, propane, butane and natural gasolines,
+        with free-water and hydrogen sulfide tests); [C] (ethane-propane NGL from natural-gas-processing-1,
+        fractionation outside its boundary under D-001, and stabiliser LPG from refinery-distillation-1).
+        [D], the adsorption abstract, is excluded by robots.txt and unread; the brief takes no value from
+        it and leaves that route''s scale open.'
     open: []
     deferred:
     - Measured inlet assay with contaminants, and heavier cuts in the upstream library NGL stream.

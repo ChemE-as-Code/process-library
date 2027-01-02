@@ -81,14 +81,13 @@ acceptance:
         are consistent with each other.'
     sources:
       confirmed: false
-      evidence: 'External sources were not followed in this run, so no claimed source was opened or verified.
-        The scope-defining numbers come from [2] (the Framatome Jarrie notice: the chlorination stoichiometry,
-        2-2.5 % Hf in the purified tetrachloride and the site permits), [12] (the 2012 ATI sponge data
-        sheet: the grade limits) and [3] (the EU factsheet: about 71 t world and 35 t French output);
-        [4] supplies the distillation examples and the MIBK column is taken over from the #792 brief.
-        The brief states that the Ullmann and Kirk-Othmer hafnium chapters were not read, that #792''s
-        sources were not re-read except [1], [2], [6] and page 101 of [14], and that the factsheet''s
-        output figures trace to a company presentation (Alkane 2017) that was not read.'
+      evidence: 'Confirmed: [1] imports, prices and exporters; [3] about 71 t world, 35 t France, 3 %
+        China, 61 % and 11 % uses, from a cited company presentation; [5] industrial methods and about
+        90 stages; [6] the 50:1 ratio and MIBK–thiocyanate at Albany; [7], [8], [12] and [13] grades;
+        [9] extraction as the only US method and distillation in France; [10] below 100 ppm Hf; [11] 320
+        kg/a. [4] supports the 4.5 % limit and examples 4 and 5, but differs on one rate in example 2.
+        Not read: [2] (host not reachable), behind the whole Jarrie column. For [14] only the catalogue
+        page was read, not page 101. The MIBK column matches the #792 figures checked there.'
     open:
     - 'The brief recommends against a separate hafnium process and leaves the decision to a person (''close
       #1025 in favour of #792, and draw one plant for zirconium and hafnium under #1270''). Until that
@@ -97,6 +96,13 @@ acceptance:
     - 'Allocation between zirconium, hafnium, SiCl4 and MgCl2 is deliberately not chosen here, and the
       brief requires whatever is chosen to be the same for #792 and #1270 or the joint burden is double-counted
       or lost; that common basis has to be agreed before either entry is built.'
+    - '[2], the Jarrie notice, could not be read (host not reachable) and carries the site permits, the
+      2–2.5 % Hf in the tetrachloride, the zirconia feed and the chlorination stoichiometry, so the Jarrie
+      inventory column is unverified; page 101 of [14] (only the catalogue page obtained) carries the
+      older sponge analysis. Needed: a person reads both.'
+    - '[4], example 2: the brief''s script uses 6.6 kg/h of zirconium stream; the patent text gives 6.5
+      kg/h. The feed recomputed from the products becomes 2.22 % instead of 2.19 %, still close to the
+      stated 2.2 %. Needed: correct the input and the table value, or confirm the rate on the page scan.'
     - The author and this findings run are both Claude. Obtain independent review from another agent kind
       before acceptance.
     deferred:
