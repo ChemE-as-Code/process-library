@@ -1207,7 +1207,7 @@ activities:
       forcing (see the long-haul activity). Aircraft and airport infrastructure are not counted.'
 
   - id: rail-freight-diesel
-    name: freight transport, rail, diesel, US Class I average (EPA hub 2025)
+    name: freight transport, rail, diesel
     reference_product: freight transport, rail, diesel traction
     unit: ton kilometer
     location: GLO
@@ -1285,7 +1285,7 @@ activities:
       tonne-km, about 0.022 kg CO2 per tonne-km) is 1.5 times higher: European loads are smaller.'
 
   - id: inland-barge-freight
-    name: freight transport, inland waterway and coastal barge, US waterborne average (EPA hub 2025, ASSUMED proxy)
+    name: freight transport, inland waterway, barge
     reference_product: freight transport, inland waterway, barge
     unit: ton kilometer
     location: GLO
@@ -1912,7 +1912,7 @@ activities:
 
 
   - id: freight-pipeline-gas
-    name: freight transport, natural gas pipeline recompression, electric operation (ASSUMED 2026 scenario)
+    name: freight transport, natural gas pipeline recompression
     reference_product: freight transport, natural gas pipeline recompression
     unit: ton kilometer
     location: GLO
@@ -2249,3 +2249,234 @@ activities:
         licence: cited-facts
         terms: Individual engineering facts cited for our own scenario, no text or table reproduced.
         url: https://rail-research.europa.eu/wp-content/uploads/2025/06/250617_NZL_Final-Report-final-version.pdf
+
+# US freight (#3166). Single federal estimates, no SmartWay carrier submissions.
+# 1 short ton-mile = 0.90718474 tonnes x 1.609344 km.
+
+  - id: lorry-freight
+    name: freight transport, lorry, heavy goods vehicle
+    reference_product: "freight transport, lorry, average HGV"
+    unit: ton kilometer
+    location: US
+    inputs:
+    - use: freight-diesel-us
+      amount: 0.0343488938
+      source: >-
+        EPA 36530 million US gal distillate (A-68, medium and heavy trucks) times 3.2 kg/gal (MOVES3),
+        divided by 2331 billion short ton-miles times 1.4599723 tonne-km per short ton-mile.
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.109594439
+      source: >-
+        36530 million US gal times 10.21 kg CO2/gal (EPA Hub Table 2)
+        divided by the same 2331 billion short ton-miles converted to tonne-km.
+    source: >-
+      ASSUMED national ratio of EPA fuel use to BTS/FHWA FAF 5.4 Truck work in 2022.
+      Combination truck at fleet-average load. The diesel total includes single-unit trucks.
+    data_quality:
+      status: screening
+      reference_year: 2022
+      geography: United States
+      sources:
+      - citation: BTS, Pocket Guide to Transportation 2024, section 3-1, FAF 5.4, 2022 ton-miles
+        url: https://rosap.ntl.bts.gov/view/dot/73054/dot_73054_DS1.pdf
+        licence: public-domain
+        terms: US DOT federal statistics, US government work.
+      - citation: EPA, Inventory of US Greenhouse Gas Emissions and Sinks 1990-2022, 2024 edition, Annex 3, A-68, 2022
+        url: https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-annex-3-additional-source-or-sink-categories-part-a.pdf
+        licence: public-domain
+        terms: US government work, EPA national estimates.
+      - citation: EPA, MOVES3 Fuel Consumption Evaluation, September 2021, slide 8, diesel density
+        url: https://www.epa.gov/system/files/documents/2021-12/02-moves3-fuel-consumption-validation-2021-09-14.pdf
+        licence: public-domain
+        terms: US government work, EPA conversion factor.
+      - citation: EPA, GHG Emission Factors Hub, September 2023, Table 2, diesel
+        url: https://www.epa.gov/system/files/documents/2023-03/ghg_emission_factors_hub.pdf
+        licence: public-domain
+        terms: US government work, EPA mobile combustion factor.
+      notes: >-
+        ASSUMED mode proxy. EPA fuel boundaries differ from FAF single-mode shipments, which
+        exclude multimodal legs. Upstream supply through the fuel input. Direct CO2 only.
+        Equipment and infrastructure excluded.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+
+  - id: rail-freight-diesel
+    name: freight transport, rail, diesel
+    reference_product: freight transport, rail, diesel traction
+    unit: ton kilometer
+    location: US
+    inputs:
+    - use: freight-diesel-us
+      amount: 0.00694662744
+      source: >-
+        EPA 3163 million US gal distillate (A-68, rail) times 3.2 kg/gal (MOVES3),
+        divided by 998 billion short ton-miles times 1.4599723 tonne-km per short ton-mile.
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0221640832
+      source: >-
+        3163 million US gal times 10.21 kg CO2/gal (EPA Hub Table 2)
+        divided by the same 998 billion short ton-miles converted to tonne-km.
+    source: >-
+      ASSUMED national ratio of EPA fuel use to BTS/FHWA FAF 5.4 Rail work in 2022.
+      Freight traction. The diesel total includes passenger service.
+    data_quality:
+      status: screening
+      reference_year: 2022
+      geography: United States
+      sources:
+      - citation: BTS, Pocket Guide to Transportation 2024, section 3-1, FAF 5.4, 2022 ton-miles
+        url: https://rosap.ntl.bts.gov/view/dot/73054/dot_73054_DS1.pdf
+        licence: public-domain
+        terms: US DOT federal statistics, US government work.
+      - citation: EPA, Inventory of US Greenhouse Gas Emissions and Sinks 1990-2022, 2024 edition, Annex 3, A-68, 2022
+        url: https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-annex-3-additional-source-or-sink-categories-part-a.pdf
+        licence: public-domain
+        terms: US government work, EPA national estimates.
+      - citation: EPA, MOVES3 Fuel Consumption Evaluation, September 2021, slide 8, diesel density
+        url: https://www.epa.gov/system/files/documents/2021-12/02-moves3-fuel-consumption-validation-2021-09-14.pdf
+        licence: public-domain
+        terms: US government work, EPA conversion factor.
+      - citation: EPA, GHG Emission Factors Hub, September 2023, Table 2, diesel
+        url: https://www.epa.gov/system/files/documents/2023-03/ghg_emission_factors_hub.pdf
+        licence: public-domain
+        terms: US government work, EPA mobile combustion factor.
+      notes: >-
+        ASSUMED mode proxy. EPA fuel boundaries differ from FAF single-mode shipments, which
+        exclude multimodal legs. Upstream supply through the fuel input. Direct CO2 only.
+        Equipment and infrastructure excluded.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+
+  - id: inland-barge-freight
+    name: freight transport, inland waterway, barge
+    reference_product: freight transport, inland waterway, barge
+    unit: ton kilometer
+    location: US
+    inputs:
+    - use: freight-diesel-us
+      amount: 0.00444845671
+      source: >-
+        EPA 755 million US gal distillate (A-68, ships and non-recreational boats) times 3.2 kg/gal (MOVES3),
+        divided by 372 billion short ton-miles times 1.4599723 tonne-km per short ton-mile.
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0141933572
+      source: >-
+        755 million US gal times 10.21 kg CO2/gal (EPA Hub Table 2)
+        divided by the same 372 billion short ton-miles converted to tonne-km.
+    source: >-
+      ASSUMED national ratio of EPA fuel use to BTS/FHWA FAF 5.4 Water work in 2022.
+      Inland barge. Domestic marine distillate includes other vessels and excludes residual oil.
+    data_quality:
+      status: screening
+      reference_year: 2022
+      geography: United States
+      sources:
+      - citation: BTS, Pocket Guide to Transportation 2024, section 3-1, FAF 5.4, 2022 ton-miles
+        url: https://rosap.ntl.bts.gov/view/dot/73054/dot_73054_DS1.pdf
+        licence: public-domain
+        terms: US DOT federal statistics, US government work.
+      - citation: EPA, Inventory of US Greenhouse Gas Emissions and Sinks 1990-2022, 2024 edition, Annex 3, A-68, 2022
+        url: https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-annex-3-additional-source-or-sink-categories-part-a.pdf
+        licence: public-domain
+        terms: US government work, EPA national estimates.
+      - citation: EPA, MOVES3 Fuel Consumption Evaluation, September 2021, slide 8, diesel density
+        url: https://www.epa.gov/system/files/documents/2021-12/02-moves3-fuel-consumption-validation-2021-09-14.pdf
+        licence: public-domain
+        terms: US government work, EPA conversion factor.
+      - citation: EPA, GHG Emission Factors Hub, September 2023, Table 2, diesel
+        url: https://www.epa.gov/system/files/documents/2023-03/ghg_emission_factors_hub.pdf
+        licence: public-domain
+        terms: US government work, EPA mobile combustion factor.
+      notes: >-
+        ASSUMED mode proxy. EPA fuel boundaries differ from FAF single-mode shipments, which
+        exclude multimodal legs. Upstream supply through the fuel input. Direct CO2 only.
+        Equipment and infrastructure excluded.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).
+
+  - id: freight-pipeline-gas
+    name: freight transport, natural gas pipeline recompression
+    reference_product: freight transport, natural gas pipeline recompression
+    unit: ton kilometer
+    location: US
+    inputs:
+    - use: natural-gas-m3
+      amount: 0.0239450224
+      source: >-
+        EPA 1.3 trillion standard cubic feet (A-68, pipelines) times 0.028316846592 m3/ft3,
+        divided by 1053 billion short ton-miles times 1.4599723 tonne-km per short ton-mile.
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.0450775436
+      source: >-
+        69.3 billion kg pipeline CO2 (A-93, footnote c)
+        divided by the same 1053 billion short ton-miles converted to tonne-km.
+    source: >-
+      ASSUMED national ratio of EPA fuel use to BTS/FHWA FAF 5.4 Pipeline work in 2022.
+      Gas-fired compressor drive. FAF includes liquid pipelines, diluting gas intensity. No fugitive losses.
+    data_quality:
+      status: screening
+      reference_year: 2022
+      geography: United States
+      sources:
+      - citation: BTS, Pocket Guide to Transportation 2024, section 3-1, FAF 5.4, 2022 ton-miles
+        url: https://rosap.ntl.bts.gov/view/dot/73054/dot_73054_DS1.pdf
+        licence: public-domain
+        terms: US DOT federal statistics, US government work.
+      - citation: EPA, Inventory of US Greenhouse Gas Emissions and Sinks 1990-2022, 2024 edition, Annex 3, A-68 and A-93, 2022
+        url: https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-annex-3-additional-source-or-sink-categories-part-a.pdf
+        licence: public-domain
+        terms: US government work, EPA national estimates.
+      notes: >-
+        ASSUMED mode proxy. EPA fuel boundaries differ from FAF single-mode shipments, which
+        exclude multimodal legs. Upstream supply through the fuel input. Direct CO2 only.
+        Equipment and infrastructure excluded.
+        Impact categories beyond climate change. Energy resources through the inputs only, as far as each
+        carries it. Water through the inputs only, as far as each carries it; own process and cooling water
+        not modelled. Particulate matter and precursors through the inputs only, as far as each carries it;
+        own process dust and gases not modelled. Acidification through the inputs only, as far as each carries
+        it; own acid gases not modelled. Photochemical ozone formation through the inputs only, as far as each
+        carries it; own NMVOC, CO and NOx not modelled. Freshwater eutrophication through the inputs only, as
+        far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs
+        only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the
+        inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not
+        modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising
+        radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity
+        through the inputs only where available. Freshwater ecotoxicity through the inputs only where
+        available (rules in lci/open/sources/category-factors.yaml).

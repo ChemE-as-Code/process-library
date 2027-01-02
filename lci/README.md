@@ -501,6 +501,14 @@ refused); the default build does not change with anything below.
   - `wastewater-treatment.yaml`: wastewater treatment per m3 through processes/utility-wwtp;
   - `lorry.yaml`: road diesel well-to-tank and the average HGV per tonne-kilometre (DESNZ 2026,
     OGL v3.0; attribution in `lci/open/NOTICE.md`);
+  - `transport.yaml` and `lorry.yaml` share the site-dependent road freight id. With
+    `install(location="US")`, use `lorry` for combination truck, `freight-rail` for diesel rail,
+    `freight-inland-barge` for inland barge and `freight-pipeline-gas` for gas recompression.
+    Each falls back to GLO. US screening intensities divide EPA national fuel totals by
+    BTS/FHWA FAF 5.4 work for 2022. These are broad mode proxies, particularly for trucks
+    and barges. Direct emissions cover CO2 only. The inputs link to global diesel supply
+    or site-specific natural gas supply. SmartWay carrier data are excluded because their
+    public-domain status was unconfirmed.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; the country
     versions are in `natural-gas-country.yaml`), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
     used as a proxy of production) and inert landfill (DESNZ 2026);
