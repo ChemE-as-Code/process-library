@@ -28,6 +28,18 @@ interval in [Lüngen and Schmöle 2022, PDF p. 5](https://vdeh.de/media/luengen_
 ASSUMED pure methane at rounded 50 MJ/kg LHV for consistency with the
 library gas proxy. The rate includes firing.
 
+Both the [DRI discovery note](../../docs/discovery/1054-direct-reduced-iron.md)
+and the [open steel inventory](../../lci/open/steel-routes.yaml) use
+10.5 GJ/t DRI for reduction and firing. This case keeps IEAGHG's
+9.5 GJ/t with its 110 kWh/t so both inputs describe the same plant case.
+At 0.88 t DRI/t steel, the higher rate would add 17.6 kg methane and
+about 48 kg direct CO2 per tonne of steel (17.6 × 44/16), holding
+carbon retention fixed.
+
+[Remus et al., JRC Iron and Steel Production BREF, §10.1, Table 10.2, p. 524](https://mepr.gov.ua/wp-content/uploads/2024/04/IS_Adopted_03_2012-2.pdf)
+lists a natural gas shaft and reformer for Midrex. Its 10.5 GJ/t product
+is labelled energy input without a separate gas breakdown.
+
 [Kirschen, Hay and Echterhof 2021](https://www.mdpi.com/2227-9717/9/2/402),
 Table 1, sites B and D, motivates an ASSUMED round DRI assay of 2% C,
 3% gangue as silica and 88% metallic Fe by mass. Close with 7% FeO to
@@ -93,6 +105,5 @@ that subtotal limit comparison. Direct CO2 of 0.497 t/t reflects the
 modelled carbon inputs and steel retention. Neither comparison validates
 the design.
 
-OPEN [JRC BREF](https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/IS_Adopted_03_2012.pdf)
-redirected to service unavailability. The [Midrex brochure](https://www.midrex.com/wp-content/uploads/MIDREX_NG_Brochure_4-12-18.pdf)
+The [Midrex brochure](https://www.midrex.com/wp-content/uploads/MIDREX_NG_Brochure_4-12-18.pdf)
 returned HTTP 404. Licensor confirmation remains OPEN.
