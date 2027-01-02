@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1165
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Unsaturated polyester resin: orthophthalic, batch melt condensation, cut in styrene
 
 Discovery brief for [#1165](https://github.com/ChemE-as-Code/process-library/issues/1165), under [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306). Priority P3. The brief is unreviewed and calculation maturity is **not assessed**. No process ID is reserved, and no process folder or dataset is created. Sources were read on 2026-12-30. Numbers in brackets refer to the [source register](#sources-and-reuse). A value without a source is marked **ASSUMED**, *calculated* or **OPEN**.

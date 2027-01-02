@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1170
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Acaricides: technical amitraz from 2,4-xylidine, trimethyl orthoformate and methylamine
 
 Discovery brief for [#1170](https://github.com/ChemE-as-Code/process-library/issues/1170), under coverage tracker

@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1194
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Refined nickel cathode from matte, and where alloys begin
 
 [Issue #1194](https://github.com/ChemE-as-Code/process-library/issues/1194) ·

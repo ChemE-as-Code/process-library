@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1205
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # 1-Pentanol from mixed butenes
 
 **Proposed brief, unreviewed** · Library priority **P3**. Maturity and review status are not assessed. Discovery priority awaits qualification. Integrated deployment is unverified.

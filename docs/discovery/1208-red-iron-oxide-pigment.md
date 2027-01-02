@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1208
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Red iron oxide pigment from copperas (inorganic pigments)
 
 **Unreviewed discovery brief for [#1208](https://github.com/ChemE-as-Code/process-library/issues/1208)** under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and [#306](https://github.com/ChemE-as-Code/process-library/issues/306). Priority P3. No process ID is reserved. Calculation maturity: **not assessed**.

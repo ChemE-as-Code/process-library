@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1180
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Carbonylation of ethylene to methyl propionate
 
 **P3 · Unreviewed discovery brief** for [#1180](https://github.com/ChemE-as-Code/process-library/issues/1180)
