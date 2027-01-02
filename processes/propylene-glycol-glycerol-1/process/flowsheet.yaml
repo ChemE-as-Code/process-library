@@ -9,8 +9,8 @@ units:
   enthalpy: kJ/kmol
 cases:
 - id: design
-  description: Continuous glycerol dehydration to acetol and copper-catalysed hydrogenation with hydrogen recovery
-    and vacuum glycol fractionation. ASSUMED concept for industrial MPG.
+  description: Continuous glycerol dehydration to acetol and copper-catalysed hydrogenation with hydrogen
+    recovery and vacuum glycol fractionation. ASSUMED concept for industrial MPG.
   default: true
 feeds:
 - id: GLY
@@ -109,9 +109,6 @@ products:
   - id: q5
     direction: in
     kind: energy
-  - id: q6
-    direction: in
-    kind: energy
 blocks:
 - id: BR101
   title: Glycerol dehydration
@@ -127,9 +124,7 @@ blocks:
 - id: BR102
   title: Copper hydrogenation
   ports:
-  - id: s2
-    direction: in
-  - id: s3
+  - id: s14
     direction: in
   - id: s4
     direction: in
@@ -144,7 +139,7 @@ blocks:
   ports:
   - id: s3
     direction: out
-  - id: s5
+  - id: s15
     direction: in
   - id: s6
     direction: out
@@ -195,7 +190,34 @@ blocks:
   - id: q4
     direction: in
     kind: energy
+  - id: q7
+    direction: in
+    kind: energy
   class: Distilling
+- id: BE101
+  title: Hydrogen feed-effluent exchanger
+  ports:
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s5
+    direction: in
+  - id: s14
+    direction: out
+  - id: s15
+    direction: out
+  class: ExchangingThermalEnergy
+- id: BE102
+  title: R102 shell LP steam raiser
+  ports:
+  - id: q6
+    direction: in
+    kind: energy
+  - id: q7
+    direction: out
+    kind: energy
+  class: ExchangingThermalEnergy
 steps:
 - id: R101
   title: Glycerol dehydration
@@ -218,12 +240,9 @@ steps:
   title: Copper hydrogenation
   block: BR102
   ports:
-  - id: s2
+  - id: s14
     direction: in
-    delegates: s2
-  - id: s3
-    direction: in
-    delegates: s3
+    delegates: s14
   - id: s4
     direction: in
     delegates: s4
@@ -246,9 +265,9 @@ steps:
   - id: s3
     direction: out
     delegates: s3
-  - id: s5
+  - id: s15
     direction: in
-    delegates: s5
+    delegates: s15
   - id: s6
     direction: out
     delegates: s6
@@ -317,7 +336,44 @@ steps:
     direction: in
     kind: energy
     delegates: q4
+  - id: q7
+    direction: in
+    kind: energy
+    delegates: q7
   class: Distilling
+- id: E101
+  title: Hydrogen feed-effluent exchanger
+  block: BE101
+  ports:
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s5
+    direction: in
+    delegates: s5
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: s15
+    direction: out
+    delegates: s15
+  class: ExchangingThermalEnergy
+- id: E102
+  title: R102 shell LP steam raiser
+  block: BE102
+  ports:
+  - id: q6
+    direction: in
+    kind: energy
+    delegates: q6
+  - id: q7
+    direction: out
+    kind: energy
+    delegates: q7
+  class: ExchangingThermalEnergy
 streams:
 - id: S1
   title: Refined glycerol to Glycerol dehydration
@@ -350,9 +406,9 @@ streams:
         provenance: assumed
         source: D-001
 - id: S2
-  title: Hydrogen to Copper hydrogenation
+  title: Hydrogen to feed-effluent exchanger
   from: HYD.s2
-  to: R102.s2
+  to: E101.s2
   template: mix
   state:
     design:
@@ -379,9 +435,9 @@ streams:
         provenance: assumed
         source: D-001
 - id: S3
-  title: Gas recovery, purge and compression to Copper hydrogenation
+  title: Gas recovery, purge and compression to feed-effluent exchanger
   from: V101.s3
-  to: R102.s3
+  to: E101.s3
   template: mix
   state:
     design:
@@ -439,9 +495,9 @@ streams:
         provenance: assumed
         source: D-002
 - id: S5
-  title: Copper hydrogenation to Gas recovery, purge and compression
+  title: Copper hydrogenation to feed-effluent exchanger
   from: R102.s5
-  to: V101.s5
+  to: E101.s5
   template: mix
   state:
     design:
@@ -711,6 +767,66 @@ streams:
         value: liquid
         provenance: assumed
         source: D-003
+- id: S14
+  title: Preheated hydrogen
+  from: E101.s14
+  to: R102.s14
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 443
+        provenance: assumed
+        source: D-005
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-005
+      flow:
+        value: 60.480000000000004
+        provenance: assumed
+        source: D-005
+      composition:
+        values:
+          H: 1.0
+        basis: mass_fraction
+        provenance: assumed
+        source: D-005
+      phase:
+        value: vapor
+        provenance: assumed
+        source: D-005
+- id: S15
+  title: Partly cooled reactor effluent
+  from: E101.s15
+  to: V101.s15
+  template: mix
+  state:
+    design:
+      temperature:
+        value: 417.02189152050437
+        provenance: assumed
+        source: D-005
+      pressure:
+        value: 5000
+        provenance: assumed
+        source: D-005
+      flow:
+        value: 984.1911334002006
+        provenance: assumed
+        source: D-005
+      composition:
+        values:
+          H: 0.04076281388697158
+          G: 0.01871465752426199
+          PG: 0.695855689772322
+          EG: 0.0315324929750009
+          W: 0.17853761067033483
+          M: 0.01627834213934683
+          I: 0.018318393031761814
+        basis: mass_fraction
+        provenance: assumed
+        source: D-005
 - id: Q1
   title: MP steam 1500 kPa(a) to Glycerol dehydration
   from: MPS.q1
@@ -752,9 +868,9 @@ streams:
   state:
     design:
       duty:
-        value: 817.6666666666666
+        value: 586.763449605706
         provenance: assumed
-        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+        source: 'scripts/balance.py: ASSUMED D-005'
 - id: P1
   title: Electric power to Gas recovery, purge and compression
   from: POWER.p1
@@ -774,17 +890,28 @@ streams:
   state:
     design:
       duty:
-        value: 1405
+        value: 1373.8772066738381
         provenance: assumed
-        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+        source: 'scripts/balance.py: ASSUMED D-005'
 - id: Q6
-  title: Copper hydrogenation to Cooling water return
+  title: R102 heat to steam raiser
   from: R102.q6
-  to: CW.q6
+  to: E102.q6
   kind: energy
   state:
     design:
       duty:
-        value: 200
+        value: 230.9032170609606
         provenance: assumed
-        source: 'scripts/balance.py: ASSUMED D-002 to D-004'
+        source: 'scripts/balance.py: ASSUMED D-005'
+- id: Q7
+  title: LP steam 600 kPa(a) to MPG finishing
+  from: E102.q7
+  to: C203.q7
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 230.9032170609606
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED D-005'

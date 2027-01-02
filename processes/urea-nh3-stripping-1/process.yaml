@@ -1,0 +1,49 @@
+schema: cheme-as-code/process/v1
+id: urea-nh3-stripping-1
+title: Urea by NH3 stripping, total recycle, prilling (2000 t/d, concept)
+summary: Ammonia self-stripping with MP and LP recovery and wet-scrubbed prilling.
+description: At 150 bar the reactor receives 3.5 mol ammonia per mol CO2. Excess ammonia strips the effluent. Both decomposition stages return volatile reactants through common recovery. The plant treats its own condensate.
+families: [fertilizers]
+keywords: [urea, NH3 stripping, total recycle, carbamate, prilling, biuret, hydrolyser, fertiliser]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fertilizers]
+  unit_operations: [compression, reaction, stripping, absorption, evaporation, prilling]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Assumed feeds and capacity, a
+# conversion reactor model and specified separations: see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept balance with ASSUMED conversion, separations and utility allocation. No independent review.
+chemistry:
+  inputs:
+    - {chemical: ammonia, role: feedstock, note: "feed:NH3: liquid ammonia from the ammonia plant; no inventory_key, its background link is the override in lca/mappings.yaml"}
+    - {chemical: carbon-dioxide, role: feedstock, inventory_key: "feed:CO2", note: "CO2 from the ammonia plant's CO2 removal (98.5 mol%, ASSUMED)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient prilling air (cooling medium); passivation air feed:PAIR"}
+  outputs:
+    - {chemical: urea, role: main-product, inventory_key: "product:UREA", note: "Prilled urea to storage"}
+    - {chemical: water, role: by-product, inventory_key: "product:WATER", note: "Treated process condensate, 1 ppm(wt) NH3 and urea, re-used as boiler feed water"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "CO2 compressor (electric drive ASSUMED), HP pumps, condensate pump, prilling fan"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 2400 kPa(a): HP stripper, 2nd evaporator, hydrolyser (0.85 t/t urea, BREF Table 8.5)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED)"}
+basis:
+  capacity: "2000 t/d prilled urea (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+lca:
+  source: auto
+references:
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF BREF), chapter 8 Urea and UAN", url: "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf"}
+  - {title: "US8129565B2, Description, 2. Prior Art (thermal stripping)", url: "https://patents.google.com/patent/US8129565B2/en"}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/urea-nh3-stripping-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -1,0 +1,509 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Liquid steel by gas direct reduction and electric arc furnace
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Cold DRI with 20% scrap
+  default: true
+  capacity: 250 t/h DRI
+  provenance: assumed
+  source: ASSUMED scale D-001
+feeds:
+- id: PEL
+  title: DR pellets
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: NG
+  title: Natural gas
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: AIR
+  title: Combustion air
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: SCRAP
+  title: Steel scrap
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: ELD
+  title: Graphite electrodes
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: COAL
+  title: Injection carbon
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: LIME
+  title: Quicklime
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: OXY
+  title: Oxygen
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: HOOD
+  title: Hood air
+  category: raw_material
+  ports:
+  - id: out
+    direction: out
+- id: POWER
+  title: Arc electricity
+  category: utility
+  ports:
+  - id: out
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+- id: AUX
+  title: Shaft electricity
+  category: utility
+  ports:
+  - id: out
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: FLUE
+  title: Reformer exhaust
+  category: emission
+  ports:
+  - id: in
+    direction: in
+- id: STEEL
+  title: Liquid crude steel
+  category: product
+  ports:
+  - id: in
+    direction: in
+- id: SLAG
+  title: Furnace slag
+  category: solid_waste
+  ports:
+  - id: in
+    direction: in
+- id: STACK
+  title: EAF exhaust
+  category: emission
+  ports:
+  - id: in
+    direction: in
+blocks:
+- id: DR
+  title: Reformer and reduction shaft
+  ports:
+  - id: pel
+    direction: in
+  - id: ng
+    direction: in
+  - id: air
+    direction: in
+  - id: dri
+    direction: out
+  - id: flue
+    direction: out
+  - id: aux
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: EAF
+  title: Arc melting and postcombustion
+  ports:
+  - id: dri
+    direction: in
+  - id: scrap
+    direction: in
+  - id: eld
+    direction: in
+  - id: coal
+    direction: in
+  - id: lime
+    direction: in
+  - id: oxy
+    direction: in
+  - id: hood
+    direction: in
+  - id: steel
+    direction: out
+  - id: slag
+    direction: out
+  - id: stack
+    direction: out
+  - id: power
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+steps:
+- id: DR1
+  title: Reformer and reduction shaft
+  ports:
+  - id: pel
+    direction: in
+    delegates: pel
+  - id: ng
+    direction: in
+    delegates: ng
+  - id: air
+    direction: in
+    delegates: air
+  - id: dri
+    direction: out
+    delegates: dri
+  - id: flue
+    direction: out
+    delegates: flue
+  - id: aux
+    direction: in
+    kind: energy
+    delegates: aux
+  class: ReactingChemicals
+  block: DR
+  reactions:
+  - R1
+  - R2
+  - R3
+  - R4
+- id: EAF1
+  title: Arc melting and postcombustion
+  ports:
+  - id: dri
+    direction: in
+    delegates: dri
+  - id: scrap
+    direction: in
+    delegates: scrap
+  - id: eld
+    direction: in
+    delegates: eld
+  - id: coal
+    direction: in
+    delegates: coal
+  - id: lime
+    direction: in
+    delegates: lime
+  - id: oxy
+    direction: in
+    delegates: oxy
+  - id: hood
+    direction: in
+    delegates: hood
+  - id: steel
+    direction: out
+    delegates: steel
+  - id: slag
+    direction: out
+    delegates: slag
+  - id: stack
+    direction: out
+    delegates: stack
+  - id: power
+    direction: in
+    kind: energy
+    delegates: power
+  class: ReactingChemicals
+  block: EAF
+  reactions:
+  - R5
+  - R6
+streams:
+- id: S1
+  title: DR pellets
+  from: PEL.out
+  to: DR1.pel
+  state:
+    design:
+      flow:
+        value: 341490.043554952
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          FE2O3: 0.9780374270303048
+          SIO2: 0.021962572969695126
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S2
+  title: Natural gas
+  from: NG.out
+  to: DR1.ng
+  state:
+    design:
+      flow:
+        value: 47500.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          CH4: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S3
+  title: Combustion air
+  from: AIR.out
+  to: DR1.air
+  state:
+    design:
+      flow:
+        value: 342058.4546374064
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          O2: 0.2329092179584231
+          N2: 0.7670907820415768
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S4
+  title: Cold DRI
+  from: DR1.dri
+  to: EAF1.dri
+  state:
+    design:
+      flow:
+        value: 250000.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          FE: 0.88
+          FEO: 0.07
+          C: 0.02
+          SIO2: 0.03
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S5
+  title: Reformer exhaust
+  from: DR1.flue
+  to: FLUE.in
+  state:
+    design:
+      flow:
+        value: 481048.4981923583
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          CO2: 0.23278576705971843
+          H2O: 0.22176010834010734
+          N2: 0.5454541246001743
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: gas
+- id: S6
+  title: Steel scrap
+  from: SCRAP.out
+  to: EAF1.scrap
+  state:
+    design:
+      flow:
+        value: 62500.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          FE: 0.939
+          C: 0.0046
+          SIO2: 0.0564
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S7
+  title: Graphite electrodes
+  from: ELD.out
+  to: EAF1.eld
+  state:
+    design:
+      flow:
+        value: 710.224694785847
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          C: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S8
+  title: Injection carbon
+  from: COAL.out
+  to: EAF1.coal
+  state:
+    design:
+      flow:
+        value: 2556.808901229049
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          C: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S9
+  title: Quicklime
+  from: LIME.out
+  to: EAF1.lime
+  state:
+    design:
+      flow:
+        value: 16761.302796945987
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          CAO: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S10
+  title: Oxygen
+  from: OXY.out
+  to: EAF1.oxy
+  state:
+    design:
+      flow:
+        value: 9253.108224371841
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          O2: 1.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S11
+  title: Hood air
+  from: HOOD.out
+  to: EAF1.hood
+  state:
+    design:
+      flow:
+        value: 45674.68303971956
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          O2: 0.23290921795842312
+          N2: 0.767090782041577
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S12
+  title: Liquid crude steel
+  from: EAF1.steel
+  to: STEEL.in
+  state:
+    design:
+      flow:
+        value: 284089.8779143388
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          FE: 0.998
+          C: 0.002
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S13
+  title: Furnace slag
+  from: EAF1.slag
+  to: SLAG.in
+  state:
+    design:
+      flow:
+        value: 39067.15815552783
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          FEO: 0.2887554634425247
+          CAO: 0.42903818932051846
+          SIO2: 0.2822063472369569
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: shop
+- id: S14
+  title: EAF exhaust
+  from: EAF1.stack
+  to: STACK.in
+  state:
+    design:
+      flow:
+        value: 64299.091587185714
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.54490082935203
+          CO2: 0.45509917064797006
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  template: gas
+- id: S15
+  title: Arc electricity
+  from: POWER.out
+  to: EAF1.power
+  state:
+    design:
+      duty:
+        value: 170453.92674860326
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  kind: energy
+- id: S16
+  title: Shaft electricity
+  from: AUX.out
+  to: DR1.aux
+  state:
+    design:
+      duty:
+        value: 27500.0
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 and D-003 net balances'
+  kind: energy
+layout:
+  bfd: {}
+  pfd: {}

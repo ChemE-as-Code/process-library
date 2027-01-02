@@ -1,0 +1,47 @@
+schema: cheme-as-code/process/v1
+id: titanium-dioxide-sulfate-1
+title: Titanium dioxide by the sulfate process
+summary: Ilmenite digestion, copperas recovery and hydrolysis for 100 kt/a of micronised anatase with lime neutralisation of spent acid.
+description: >-
+  Continuous equivalent of sulfate pigment manufacture. Iron leaves as copperas before
+  hydrolysis. A gas-fired kiln dehydrates the precipitate, followed by steam milling and
+  bag collection. Gypsum goes to landfill. Ideal recovery limit with BREF utility proxies.
+families: [inorganic-chemicals]
+keywords: [titanium dioxide, sulfate process, ilmenite, anatase, copperas, pigment]
+facets:
+  feedstock_basis: [mineral, fossil, electricity]
+  product_classes: [chemicals, materials]
+  unit_operations: [reaction, crystallization, filtration]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: ASSUMED ideal mineral and complete recovery. Preliminary inventory with open ore supply.
+chemistry:
+  inputs:
+    - {chemical: ilmenite-concentrate, role: feedstock, inventory_key: "feed:ORE"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:ACID", note: "98.5 wt% solution from sulfuric-acid-1"}
+    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:LIME"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW"}
+  outputs:
+    - {chemical: titanium-dioxide, role: main-product, inventory_key: "product:PIG"}
+    - {chemical: copperas, role: co-product, inventory_key: "product:COP"}
+    - {chemical: gypsum, role: waste, inventory_key: "product:GYP"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis:
+  capacity: "100 kt/a uncoated anatase at 12.5 t/h (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "European Commission LVIC-S BREF (2007), sections 3.3.2 and 3.3.3, Tables 3.35, 3.36 and 3.39", url: "https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf"}
+  - {title: "USGS Mineral Commodity Summaries 2025, Titanium and Titanium Dioxide, Domestic Production and Use", url: "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-titanium.pdf"}
+lca: {source: auto}
+maintainers: [{name: Artur Schweidtmann}]
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/titanium-dioxide-sulfate-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}

@@ -206,6 +206,8 @@ NO_REGISTRY_IDENTITY = {
     "propylene-pdh-1/consumable:phosphate": "a phosphate, compound not named in the dataset",
     "polypropylene-1/consumable:catalyst-system": "a supported Ziegler-Natta catalyst with triethylaluminium and an alkoxysilane donor, counted together, not one substance",
     "polypropylene-1/consumable:additives": "stabilisers and processing additives (antioxidants, acid scavenger), not named in the source, not one substance",
+    "polypropylene-gas-phase-1/consumable:catalyst-system": "supported catalyst, aluminium alkyl and donor combined in one allowance",
+    "polypropylene-gas-phase-1/consumable:additives": "unspecified stabiliser and processing aid blend",
     "refinery-distillation-1/consumable:demulsifier": "a desalter demulsifier, a surfactant blend whose composition the source does not state, not one substance",
     "pvc-1/feed:STOPF":"the short-stop, a hindered-phenol antioxidant as a 30 wt% aqueous dispersion, compound not named in the dataset",
     "sodium-chlorate-1/consumable:sodium-dichromate": "sodium dichromate, Na2Cr2O7: the registry's atomic weights have no chromium, so it cannot carry the entry yet (the LCI keeps it a gap)",

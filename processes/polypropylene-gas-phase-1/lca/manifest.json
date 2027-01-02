@@ -1,0 +1,176 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PELLETS",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:2feb0a57c006a0991017cc99fce9a341f237083e2728fe38e6ea7f27be79109d",
+    "process/materials.yaml": "sha256:905c3d3285a7b834b925a9c6fe0e1424e611d90fe8f6cb683170b337e373a3ad",
+    "process/flowsheet.yaml": "sha256:b0c279f49db1fa2898e6174e97b0069c8834b98a47b81ac88e1fe1a1f4fcba74",
+    "lca/lca.yaml": "sha256:3fb40b4281a03ae50b97f7725a2135717e20af4464769477cdc32c8ce0c05671",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:9a279c87ae3134e11ac920860dfdbe3800eb2e31c4f937f6ed458ea5d7f51a6b",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.18"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 9,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:C3F": "gap",
+      "feed:H2F": "gap",
+      "feed:NIT": "gap",
+      "feed:POWER": "gap",
+      "feed:LPS": "gap",
+      "product:PELLETS": "none",
+      "product:VENT": "gap",
+      "product:CW": "gap",
+      "consumable:catalyst-system": "gap",
+      "consumable:additives": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "isotactic-polypropylene-by-gas-phase-polymerisation-in-a-fluidised-bed-300-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:catalyst-system (no composition), consumable:additives (no composition)",
+      "carbon balance not assessable: no composition for consumable:catalyst-system (no composition), consumable:additives (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 39136.33106,
+      "out": 39015.28106,
+      "residual": 121.05,
+      "relative": 0.003093,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 32763.1373,
+        "out": 32763.13731,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 5502.143759,
+        "out": 5502.143748,
+        "residual": 1.1793e-05,
+        "relative": 0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 750.0,
+        "out": 750.0000005,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:additives": "no composition",
+      "consumable:catalyst-system": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 32763.1373,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 32109.36873,
+        "outputs": 653.7685792
+      },
+      "declared_outputs": {},
+      "in": 32763.1373,
+      "out": 32763.13731,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 8906.72816,
+        "steam": 5751.561421,
+        "heat rejected": 32780.92973
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:flare": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitives": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}
