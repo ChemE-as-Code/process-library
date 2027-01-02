@@ -165,7 +165,7 @@ Nine issues were recreated on 2026-11-01. Run records (`processes/*/runs/`) and 
 
 ## Design brief acceptance
 
-An independent agent may accept a design brief for phase 2 under [ADR 0081](adr/0081-design-brief-acceptance.md).
+An independent agent may accept a design brief for phase 2 under [ADR 0082](adr/0082-design-brief-acceptance.md).
 This means the scope is clear enough to start work. It makes no claim about design quality,
 numerical correctness or human review. Review status remains people-only.
 
