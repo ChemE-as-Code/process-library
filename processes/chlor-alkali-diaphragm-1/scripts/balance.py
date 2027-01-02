@@ -1,5 +1,6 @@
 """Design flows in kg/h and duties in kW. See DESIGN.md D1–D3."""
 import json
+import os
 
 chlorine = 12500
 extent = chlorine / 70.906
@@ -44,5 +45,65 @@ flows = {
     "Steam heat": base * 2.627 * 2000 / 3600,
     "Hydrogen blower": 10 * chlorine / 1000,
 }
+
+# Design temperature (K) and absolute pressure (kPa) at non-ambient conditions.
+conditions = {
+    "Cell liquor": (363, 105),
+    "Wet chlorine": (363, 105),
+    "Liquid chlorine": (263, 400),
+    "Noncondensables": (308, 400),
+    "Wet hydrogen": (363, 105),
+    "Hydrogen": (308, 140),
+}
+
+
+def design_state(name, value):
+    if not isinstance(value, dict):
+        return {"duty": value}
+    temperature, pressure = conditions.get(name, (308, 105))
+    total = sum(value.values())
+    return {
+        "temperature": temperature,
+        "pressure": pressure,
+        "flow": total,
+        "composition": {species: mass / total for species, mass in value.items()},
+    }
+
+
 if __name__ == "__main__":
     print(json.dumps(flows, indent=2))
+    if output := os.environ.get("BALANCE_OUTPUT"):
+        design = {
+            "S1": "Fresh salt",
+            "S2": "Makeup",
+            "S3": "Soda ash",
+            "S4": "Cake",
+            "S5": "Sulfate bleed",
+            "S6": "Brine",
+            "S7": "Cell liquor",
+            "S8": "Recovered crystals",
+            "S9": "Condensate",
+            "S10": "Caustic",
+            "S11": "Wet chlorine",
+            "S12": "Cooler return",
+            "S13": "Dry gas",
+            "S14": "Drying acid",
+            "S15": "Spent acid",
+            "S16": "Liquid chlorine",
+            "S17": "Noncondensables",
+            "S18": "Wet hydrogen",
+            "S19": "Hydrogen return",
+            "S20": "Hydrogen",
+            "S21": "Rectifier AC",
+            "S22": "Auxiliary power",
+            "S23": "Refrigeration",
+            "S24": "Steam heat",
+            "S25": "Hydrogen blower",
+        }
+        states = {sid: design_state(name, flows[name]) for sid, name in design.items()}
+        with open(output, "w", encoding="utf-8") as file:
+            json.dump({
+                "contract": "balance-output/1",
+                "script": "scripts/balance.py",
+                "cases": {"design": states},
+            }, file)
