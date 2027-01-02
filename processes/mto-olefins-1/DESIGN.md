@@ -112,6 +112,32 @@ Rejected: kinetics (none read openly that suits a fluidised bed), and a yield fi
 E/P ratio of choice (the patent's measured slate is the evidence; DMTO-type operation shifts
 it towards ethylene, an alternative case for later).
 
+**Regenerator coke review (#3083, 2027-01-02) — OPEN.** Retain SRC-1's 2.85 % of
+reactor feed carbon to coke before conversion normalisation. This keeps the carbon balance
+of the published product slate. The patent's coke loadings on circulating and regenerated
+catalyst are inventories. Inferring a burn rate from their difference would also require
+the dry catalyst circulation rate on a consistent basis.
+
+- [Liang et al. (2024), Chinese Journal of Chemical Engineering 66, 94–103](https://dmto.dicp.ac.cn/4.pdf),
+  §2.3 and Table 2, report 1.30 mass-% coke in the product distribution including water
+  for pilot tests with air-regenerated SAPO-34. As a cross-check, the coke to ethylene
+  plus propylene mass ratio is 1.30 / (16.92 + 16.53) or about 39 kg/t. D-005 gives
+  about 31 kg/t at the reactor outlet (2.85 × 12 / (78 × 14), treating coke as pure
+  carbon, ASSUMED). The pilot ratio gives no indication of a lower yield. Coke composition
+  and commercial equilibrium operation remain unverified. The paper's plant flows
+  (Table 4) are simulations.
+- [Yuan et al., MP-PIC study](https://dmto.dicp.ac.cn/dnl12eng/5.Study.pdf)
+  (abstract and introduction) discuss the distribution of coke on catalyst particles.
+  No commercial coke production rate identified there.
+- China Science Daily's DMTO-III report ([CAS](https://www.cas.cn/cm/202601/t20260106_5095307.shtml),
+  [DICP](https://www.dicp.cas.cn/xwdt/mtcf/202601/t20260107_8096385.html), search excerpts)
+  describes reduced coking qualitatively. The reported emissions comparison covers
+  a broader economic boundary than regenerator CO2 per tonne of light olefins.
+
+No commercial equilibrium-catalyst yield or plant/review range for regenerator CO2
+per tonne of ethylene plus propylene was established. Leave the benchmark unset.
+UNRAVEL MO1 remains an independent comparison only (ADR 0080).
+
 ## D-006 Oxygenate recycle and the DME model step R100 (2026-11-19)
 Decision: the unconverted methanol and the DME are recovered (T201, T203) and recycled to the
 reactor (SRC-1). Core's `selectivity:` has one key (L-2), so the recycled DME is counted as the

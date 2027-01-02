@@ -1,4 +1,4 @@
-# Benchmarks of the chlor-alkali family: for now chlorine from by-product hydrogen chloride by
+# Benchmarks of the chlor-alkali family: diaphragm electrolysis and chlorine from by-product hydrogen chloride by
 # catalytic oxidation. Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Values are
 # facts from the cited source, in our own form.
 #
@@ -47,6 +47,37 @@ kpis:
         conditions: *conditions
         source: *sumitomo
 
+  diaphragm-cell:
+    title: Cell AC per tonne of chlorine
+    unit: kWh/t
+    references:
+      - id: cak-diaphragm-cell
+        range: [2621, 3134]
+        basis: unallocated
+        note: European diaphragm fleet including legacy cells. Median used for design, so agreement is by construction.
+        conditions: {technology: diaphragm electrolysis, product: chlorine and 50% caustic}
+        source:
+          citation: EU JRC Production of Chlor-alkali BREF (2014)
+          url: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf
+          locator: Table 3.9, diaphragm cells
+          kind: bref
+          accessed: "2027-01-01"
+  diaphragm-steam:
+    title: Evaporation steam per tonne of contained NaOH
+    unit: t/t
+    references:
+      - id: cak-diaphragm-steam
+        range: [2.350, 4.690]
+        basis: unallocated
+        note: European diaphragm fleet including legacy cells. Median used for design, so agreement is by construction.
+        conditions: {technology: diaphragm electrolysis, product: chlorine and 50% caustic}
+        source:
+          citation: EU JRC Production of Chlor-alkali BREF (2014)
+          url: https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf
+          locator: Table 3.11, diaphragm cells
+          kind: bref
+          accessed: "2027-01-01"
+
 datasets:
   - process: chlorine-from-hcl-1
     dataset: chlorine-from-hydrogen-chloride-by-catalytic-oxidation-with-oxygen-86-kt-a
@@ -83,3 +114,13 @@ datasets:
         per: product:CL2P
         reference: sumitomo-2004-hcl-oxidation-power
         out_of_range_reason: "D-010 in processes/chlorine-from-hcl-1/DESIGN.md: about 102 kWh/t against 165: the design counts the compressors, the acid pumps and the refrigeration, not the salt and acid circulation pumps, vacuum set and cooling-water system; optimistic, and the source does not state its boundary"
+
+  - process: chlor-alkali-diaphragm-1
+    dataset: chlor-alkali-by-non-asbestos-diaphragm-cells-100-kt-a-cl2
+    conditions: {technology: non-asbestos diaphragm, capacity: 100 kt/a chlorine}
+    constants:
+      other-power: {value: 0.237, unit: kWh/kg, provenance: assumed, source: "DESIGN.md D2, auxiliaries plus liquefaction per kg chlorine"}
+      steam-heat: {value: 0.55555556, unit: kWh/kg, provenance: assumed, source: "DESIGN.md D1, condensation heat at 10 bar"}
+    kpis:
+      diaphragm-cell: {expression: feed:POWER / product:CL2 - const:other-power, per: product:CL2, reference: cak-diaphragm-cell}
+      diaphragm-steam: {expression: feed:MPS / const:steam-heat / (product:NAOH * 0.5), per: product:NAOH, reference: cak-diaphragm-steam}

@@ -1,0 +1,59 @@
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+- id: GASIFY
+  equation: FUEL + 39.5 O2 + 21 H2O -> 90 CO + 10 CO2 + 60 H2 + H2S + N2
+  stoichiometry:
+    FUEL: -1
+    O2: -39.5
+    H2O: -21
+    CO: 90
+    CO2: 10
+    H2: 60
+    H2S: 1
+    N2: 1
+  reversible: false
+  conversion:
+    key: FUEL
+    value: 1
+    provenance: assumed
+    source: D-002 and D-003
+- id: WGS
+  equation: CO + H2O -> H2 + CO2
+  stoichiometry:
+    CO: -1
+    H2O: -1
+    H2: 1
+    CO2: 1
+  reversible: false
+  conversion:
+    key: CO
+    value: 0.4444444444444444
+    provenance: assumed
+    source: D-002 and D-003
+- id: SYN
+  equation: CO + 2 H2 -> MEOH
+  stoichiometry:
+    CO: -1
+    H2: -2
+    MEOH: 1
+  reversible: false
+  conversion:
+    key: CO
+    value: 0.6
+    provenance: assumed
+    source: D-002 and D-003
+- id: OX
+  equation: CO + 2 H2 + 1.5 O2 -> CO2 + 2 H2O
+  stoichiometry:
+    CO: -1
+    H2: -2
+    O2: -1.5
+    CO2: 1
+    H2O: 2
+  reversible: false
+  conversion:
+    key: CO
+    value: 1
+    provenance: assumed
+    source: D-002 and D-003
