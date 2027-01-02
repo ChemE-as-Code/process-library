@@ -6,6 +6,8 @@
 # chapters (first-order decay, MCF, DOC, fossil carbon fractions) could not be read: the IPCC site refuses
 # automated access (HTTP 403), so no first-order-decay model is built; the EPA typical-practice figures stand in.
 
+# The #3170 additions use the EPA WARM v16 no-recovery scenario, EPA Hub sorting factors and the
+# library's plastic-pyrolysis-1 design per kg of incoming waste.
 # Energy resources, water and particulate matter (#1813) are added by scripts/open_categories.py, between its
 # marker comments; the notes of each activity end with what is carried here and what is not modelled.
 schema: cheme-as-code/lci-open-background/v1
@@ -581,3 +583,114 @@ activities:
     source: 'Open burning of agricultural residue per kg dry matter: methane and N2O of the IPCC default; the CO2 is biogenic
       and left out. ASSUMED factors.'
 
+  - id: msw-landfill-no-recovery
+    name: Municipal waste landfilled without gas collection
+    reference_product: municipal solid waste, for landfill without gas capture
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.02204623
+      source: 'WARM Exhibit 6-17 transport and equipment, ASSUMED unchanged without recovery. Carry 0.02 t CO2e per short ton / 0.90718474 as fossil CO2.'
+    - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: 'Methane, non-fossil', categories: [air], unit: kilogram}
+      amount: 0.06437498
+      source: 'Exhibit 6-18 mixed MSW without recovery. Reverse the carbon storage credit and remove transport (Exhibit 6-17), then undo the WARM methane GWP. (1.27 + 0.21 - 0.02) / 25 / 0.90718474 kg CH4 per kg.'
+    data_quality:
+      status: screening
+      reference_year: 2023
+      geography: US mixed waste composition and landfill conditions as a global proxy.
+      sources:
+      - citation: US EPA, WARM version 16, Management Practices, December 2023, Landfilling, Exhibits 6-17 and 6-18
+        licence: public-domain
+        terms: US federal government work, EPA Office of Resource Conservation and Recovery.
+        url: https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf
+      - citation: US EPA, WARM version 16, Background, December 2023, global warming potentials
+        licence: public-domain
+        terms: US federal government work, EPA Office of Resource Conservation and Recovery.
+        url: https://www.epa.gov/system/files/documents/2023-12/warm-background_v16_dec.pdf
+      notes: 'Rounded scenario totals limit precision. No energy recovery or carbon storage credit. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone formation carried here, methane. Freshwater eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).'
+    source: Disposal of mixed municipal waste without gas capture, including haulage and methane escaping after cover oxidation. Excludes leachate and infrastructure.
+
+  - id: weee-recycling-sorting
+    name: Collection and sorting of mixed electronics for recycling
+    reference_product: mixed electronics, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.02204623
+      source: 'EPA Hub Table 9, mixed electronics recycled. Carry 0.02 metric tonnes CO2e per short ton / 0.90718474 as kg fossil CO2 per kg.'
+    data_quality:
+      status: screening
+      reference_year: 2023
+      geography: US WARM recycling routes as a global proxy.
+      sources:
+      - citation: US EPA, GHG Emission Factors Hub, 15 January 2025, Table 9, mixed electronics, recycling, note A (WARM 2023)
+        licence: public-domain
+        terms: US federal government work, EPA adjustment of its WARM factors.
+        url: https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf
+      notes: 'Cut-off at sorting. No displacement credit or separate fuel inventory. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).'
+    source: Transport and sorting of waste electronics per kg received. Excludes depollution, dismantling and metal recovery.
+
+  - id: metal-scrap-recycling-sorting
+    name: Collection and sorting of mixed metals for recycling
+    reference_product: mixed metals, for recycling
+    unit: kilogram
+    location: GLO
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.25353160
+      source: 'EPA Hub Table 9, mixed metals recycled. Carry 0.23 metric tonnes CO2e per short ton / 0.90718474 as kg fossil CO2 per kg.'
+    data_quality:
+      status: screening
+      reference_year: 2023
+      geography: US WARM recycling routes as a global proxy.
+      sources:
+      - citation: US EPA, GHG Emission Factors Hub, 15 January 2025, Table 9, mixed metals, recycling, note A (WARM 2023)
+        licence: public-domain
+        terms: US federal government work, EPA adjustment of its WARM factors.
+        url: https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf
+      notes: 'Cut-off at sorting. No displacement credit or separate fuel inventory. Impact categories beyond climate change. Energy resources not modelled, no inputs, and the source gives greenhouse gases only. Water not modelled, no inputs, and the source gives greenhouse gases only. Particulate matter and precursors not modelled, no inputs, and the source gives greenhouse gases only. Acidification not modelled, no inputs, and the source gives greenhouse gases only. Photochemical ozone formation not modelled, no inputs, and the source gives greenhouse gases only. Freshwater eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Marine eutrophication not modelled, no inputs, and the source gives greenhouse gases only. Mineral resources not modelled, no inputs, and the source gives greenhouse gases only. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity not modelled, no trace factor applied. Freshwater ecotoxicity not modelled, no trace factor applied (rules in lci/open/sources/category-factors.yaml).'
+    source: Transport and sorting of waste metals per kg received. Excludes remelting and refining.
+
+  - id: waste-polyolefin-pyrolysis
+    name: Pyrolysis of sorted polyolefin bales
+    reference_product: waste plastic, for chemical recycling
+    unit: kilogram
+    location: GLO
+    inputs:
+    - use: electricity
+      amount: 0.34404
+      source: ASSUMED design power of 1720.2 kWh/h for 5000 kg/h of bales (Q1 to Q3).
+    - dataset: {path: processes/asu-1/lca/dataset.yaml, product: 'product:GANP'}
+      amount: 0.01
+      source: ASSUMED inerting nitrogen, 50 / 5000 kg per kg (S8).
+    - use: sodium-hydroxide
+      amount: 0.0063974
+      source: ASSUMED scrubber make-up, 63.974 kg/h of 50 wt% solution x 0.5 / 5000 on a dry basis (S21).
+    - use: water
+      amount: 0.0911554
+      source: ASSUMED process water, 455.777 / 5000 kg per kg (S22).
+    - use: cooling-water
+      amount: 0.43188
+      source: ASSUMED heat rejection, 2159.4 / 5000 kWh per kg (Q8 to Q10).
+    emissions:
+    - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: 'Carbon dioxide, fossil', categories: [air], unit: kilogram}
+      amount: 0.248782
+      source: Kiln fuel gas from the plastic, 1243.91 kg/h stack CO2 / 5000 kg/h (S32).
+    - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: 'Methane, fossil', categories: [air], unit: kilogram}
+      amount: 4.1326e-6
+      source: ASSUMED furnace methane slip, 0.020663 / 5000 kg per kg (S32).
+    - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: Dinitrogen monoxide, categories: [air], unit: kilogram}
+      amount: 4.1326e-7
+      source: ASSUMED furnace N2O, 0.0020663 / 5000 kg per kg (S32).
+    data_quality:
+      status: screening
+      reference_year: 2027
+      geography: Atlas concept design with site electricity, used globally.
+      sources:
+      - citation: ChemE as Code, processes/plastic-pyrolysis-1/lca/inventory.csv, operating rates before allocation, and lca/mappings.yaml
+        licence: own-work
+        terms: Library design and mass balance, CC BY 4.0.
+      notes: 'ASSUMED mixed polyolefin route. Charge all operations to treatment. Do not combine with the allocated oil and gas inventories. Impact categories beyond climate change. Energy resources through the inputs only, as far as each carries it. Water through the inputs only, as far as each carries it; own process and cooling water not modelled. Particulate matter and precursors through the inputs only, as far as each carries it; own process dust and gases not modelled. Acidification through the inputs only, as far as each carries it; own acid gases not modelled. Photochemical ozone formation carried here, methane; the rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity through the inputs only where available. Freshwater ecotoxicity through the inputs only where available (rules in lci/open/sources/category-factors.yaml).'
+    source: Per kg of sorted bales at the gate through raw oil separation. No credit for oil or surplus gas. Excludes sorting, upgrading, char and brine disposal and trace stack pollutants.
