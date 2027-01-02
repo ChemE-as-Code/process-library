@@ -118,13 +118,25 @@ def test_utilities_as_stated(duties, streams):
 
 
 def test_simulation_scope():
-    """D-012: the polymer-bearing steps stay outside DWSIM; the recovery column is a shortcut model."""
+    """D-012 and D-014 keep polymer outside the rigorous recovery model."""
     sim = _load("process/simulation.yaml")
     assert sim["simulator"] == "dwsim"
     assert set(sim["exclude"]) == {"R101", "M201", "X201", "V301", "X301", "B401", "M301"}
     for step in ("P101", "E201", "V202", "P201", "E202", "C301", "E301", "V302"):
         assert step in sim["specs"], step
-    assert (PROCESS / "process" / "simulation-run.json").is_file()
+    column = sim["specs"]["C301"]
+    assert column["unit"] == "distillation_column"
+    assert (column["stages"], column["feed_stage"]) == (24, 12)
+    assert column["condenser_spec"]["reflux_ratio"] == 32
+    run = _load("process/simulation-run.json")["cases"]["design"]
+    x = {s["id"]: s["values"]["composition"]["values"] for s in run["streams"]
+         if s["id"] in {"S3", "S20", "S21"}}
+    assert x["S3"]["HEX"] <= 0.10
+    assert x["S21"]["BD"] <= 0.0002
+    z = x["S20"]["BD"]
+    distillate_fraction = (z - x["S21"]["BD"]) / (x["S3"]["BD"] - x["S21"]["BD"])
+    assert distillate_fraction == pytest.approx(0.00603, rel=0.001)
+    assert distillate_fraction * x["S3"]["BD"] / z >= 0.96445
 
 
 def test_lci_cradle_to_gate_and_links():

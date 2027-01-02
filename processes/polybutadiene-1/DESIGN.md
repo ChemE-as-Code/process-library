@@ -207,6 +207,65 @@ site capacities, comparable single-line rates, the CB 24 process medium and conf
 of n-hexane, the reactor cascade and the stripping and drying train at any recorded site.
 The commercial evidence supplies no stream or utility measurements to revise the balance.
 
+## D-017 C-301 reflux and recovery check (#3097, 2027-01-02)
+
+**Keep D-014.** The old R = 5.6 fails. The current rigorous column already
+corrects it. The equipment note and scope descriptions still described D-012.
+
+S20 leaves E-202 at 373.15 K and 500 kPa(a). At the stage 12 pressure
+459.6 kPa(a) (ASSUMED linear profile), an isenthalpic flash gives 373.16 K,
+zero vapour and a 398.42 K bubble point. The enthalpy quality
+q = (Hdew − Hfeed)/(Hdew − Hbubble) is 1.235. The model uses Hfeed directly.
+
+The 173 kg/h in S3 divided by 43,315 kg/h in S20 is a **mass** fraction.
+At D/F = 0.004 mol/mol even pure BD could recover only 71.5%. D-009's
+96.445% recovery at 90 mol% BD calls for D/F = 0.96445 × 0.00559264 / 0.90
+= 0.005993. The rigorous run has D/F = (z − xB)/(xD − xB) = 0.006026
+from the S20, S21 and S3 BD fractions in process/simulation-run.json.
+With B = 500.653 kmol/h this gives D = 3.035 kmol/h and recovery 97.1%.
+This corrects the use of the shortcut's 3.019 in D-014 for the final run.
+The propagated split remains the nominal target. Its rounded fractions
+give 0.899953 and 0.000200017 BD. Check compliance on simulator outlets.
+
+Run `cheme run scripts/c301_column.py` (ADR 0118). DWSIM was unavailable
+locally. The independent binary MESH calculation omits 0.24 mol ppm water
+and uses thermo's Peng-Robinson bubble equilibria and enthalpies. ChemSep PR
+in thermo has no specific BD/n-hexane pair. Its zero interaction fallback is
+ASSUMED for these two nonpolar hydrocarbons, checked here against D-014.
+Hold the above molar split and solve for the least reflux satisfying both
+purities and recovery, with the feed halfway down each column.
+
+| Stages including condenser and reboiler | Feed | Required R |
+|---:|---:|---:|
+| 24 | 12 | 31.70 |
+| 48 | 24 | 20.46 |
+| 96 | 48 | 16.72 |
+| 144 | 72 | 16.32 |
+| 192 | 96 | 16.30 |
+| 288 | 144 | 16.32 |
+
+At 24 stages R = 5.6 gives xD = 0.414 and xB = 0.00312. At R = 32
+these are 0.90089 and 0.000165, with 1,507 kW reboiling and 626 kW
+condensing. Keep the recorded DWSIM duties Q6/Q7 (1,500/626 kW) and
+utilities. The long-column limit is about 16.3 for this feed location.
+R = 32 is 1.96 times that limit and only 1% above the 24-stage threshold.
+An ASSUMED 48-stage alternative at R = 21 (1.29 times the limit) gives
+0.90366 and 0.000148 with 1,298/416 kW. Adopting it would change both
+simulator designs and double the stage count to save about 210 kW per
+duty. No such change is needed to meet the specifications.
+
+D-012's 4.31 was an Underwood estimate for key fractions. To see the
+sensitivity to feed state, intersect the binary constant-overflow lines
+z = qx + (1 − q)y and (R + 1)y = Rx + 0.90. At R = 4.31 and q = 1.235
+the implied pinch is x = 0.0435, y = 0.2048 (effective relative volatility
+5.66). At q = 1 it would require x = z and relative volatility about 38.
+Subcooling can therefore explain a low shortcut estimate without changing
+the keys. A single q and relative volatility cannot represent the changing internal
+flows and equilibrium of this subcooled feed across an 82 K column span.
+The same feed and keys fail at 5.6 even with the feasible split. The old
+shortcut's intermediate K values, quality and root are unavailable, so
+the exact numerical origin of 4.31 remains OPEN.
+
 ## Limitations
 
 - L-1 No kinetics, molar mass distribution, cis content, Mooney viscosity or branching: the
@@ -220,7 +279,7 @@ The commercial evidence supplies no stream or utility measurements to revise the
   and the waste water.
 - L-6 No fugitive, tank, flare or off-spec losses; the dryer vent has no abatement. The 2 g/kg of
   hexane it carries is the plant's VOC and is large against real plants.
-- L-7 The S3 mole fractions sum to 1.0000605 (the shortcut column's output, kept as returned).
+- L-7 The nominal recovery split approximates the purity limits at flowsheet precision (D-017).
 
 ## Sources
 
