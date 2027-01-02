@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1085
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,70 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1085-metal-foams.md
+    issue: 1085
+    author: codex
+  sha256: 3123c05a1e368a617e8c055a85e8898756176b3acf0548b67df17b4f006172da
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Screening balance: an assumed basis of 1,000 kg of accepted panels, equal to 5 m3.
+          Annual output is left open.'
+      feeds:
+        state: present
+        evidence: 'Screening balance: 1,020 kg of primary aluminium ingot, 15 kg of calcium and 16 kg
+          of titanium hydride per tonne of panels.'
+      product_grade_state:
+        state: present
+        evidence: 'Product and route choice: bare closed-cell aluminium panels of the ALPORAS family at
+          200 kg/m3. Panel dimensions, tolerances and surface criteria stay open.'
+      route:
+        state: present
+        evidence: Product and route choice selects the calcium-thickened melt foamed with titanium hydride
+          in batch-cast blocks over gas injection and powder compaction.
+      boundary:
+        state: present
+        evidence: 'Gate and overlap: melting and skimming to sawing and inspection of bare panels. Feed
+          manufacture, facing, bonding, packaging and use are outside.'
+      assumptions:
+        state: present
+        evidence: Screening balance and Gas and heat checks label as assumed the additive denominators,
+          trial losses, complete hydride decomposition, 2,700 kg/m3 matrix density and aluminium heat
+          data.
+      comparison:
+        state: absent
+        evidence: Checked and not found. The route table gives 900 kg/h for gas injection only and marks
+          throughput open for the other two, so no quantity can be compared with the selected route.
+      target:
+        state: present
+        evidence: 'Hazards and qualification: a reconciled batch record combining weigh sheet, oxide pickup,
+          off-gas, density, cut dimensions, rejects and utility meters of one run.'
+    consistency:
+      confirmed: true
+      evidence: 'The items that are stated agree. Recomputed: 1,051 kg in and out, 0.64 kg of hydrogen,
+        30.36 kg of scrap, 92.6% void fraction, 4.77 m3 of pores against 25.35 m3 of gas (19%), and 987,870
+        kJ of melting heat. Closure is by construction because scrap is the remainder, as the brief says.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the text: only [D], that water brought in with wet scrap can cause molten
+        metal explosions. Not read: [A] (the link gave only a redirect notice), [B] (the site reported
+        itself unavailable), [C] and [E] (robots rule), [F] (host not reachable). The 1.5% calcium and
+        1.6% hydride doses, the 680 °C foaming temperature, the 450 x 650 x 2,050 mm block, the 0.20 Mg/m3
+        density and the 900 kg/h of the competing route are therefore unverified.'
+    open:
+    - 'Every source that defines the scope is unread: [A] the calcium and titanium hydride doses, 680
+      °C and block size (redirect notice only), [B] the 0.20 Mg/m3 low end of the density range (site
+      unavailable), [C] the three routes, the doses and the 900 kg/h rate (robots rule). Also unread:
+      [E] combustible dust (robots rule) and [F] the hydride classification (host not reachable). Needed:
+      readable copies, first of [C], which is openly licensed, and of [B].'
+    deferred:
+    - Actual metal yield, dross and cutting loss, which are trial values here.
+    - Saleable panel dimensions, density tolerance and surface acceptance from a supplier.
+    - Hydrogen release profile and metered fuel and electricity, before equipment sizing and hazard review.
 ---
 # Metal foams — closed-cell aluminium panels
 

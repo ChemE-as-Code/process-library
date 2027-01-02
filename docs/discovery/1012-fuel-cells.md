@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1012
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,78 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1012-fuel-cells.md
+    issue: 1012
+    author: claude
+  sha256: cf06d44e5b187e4b52f4225d3f7c476b5dc75ae9362fdc7630b2cb7f66ba6a7e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and functional unit sets 1 kW net of a 150 kW stack at the plant gate. Checks
+          use the 20,000 stacks per year assumed in [1].
+      feeds:
+        state: present
+        evidence: Boundary lists Pt/C catalyst, ionomer, alcohols, bought membrane, diffusion layer and
+          plates. Bill of materials quantifies them, such as 0.430 g Pt and 0.126 m² membrane per kW.
+      product_grade_state:
+        state: present
+        evidence: Product is a conditioned, tested hydrogen/air PEM stack of 400 cells with 400 cm² active
+          area, rated 150 kW net at end of life.
+      route:
+        state: present
+        evidence: Routes selects a catalyst-coated membrane with flexible graphite plates. Use of the
+          pair at one site is declared unverified.
+      boundary:
+        state: present
+        evidence: Boundary runs from ink mixing to the power test. Membrane and plate manufacture, platinum
+          refining and system assembly are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include the membrane density, the plate mass per assembly, use of the
+          patent ink and linear scaling of conditioning power.
+      comparison:
+        state: present
+        evidence: Platinum table compares 0.373 g/kW with 0.376 for the Mirai stack and 0.923 for a truck
+          system sized for 25,000 h.
+      target:
+        state: absent
+        evidence: No next work output is named. Open points lists data to find and decisions to take,
+          and the opening says what is missing before a folder.
+    consistency:
+      confirmed: false
+      evidence: 'Product duty and platinum basis disagree. Graphite plates are chosen for service beyond
+        25,000 h in heavy-duty or stationary use, while the 0.373 g/kW loading is said not to suit a 25,000
+        h stack without a check. Recomputed arithmetic agrees: bill of materials, ink table (6.873 g/kW),
+        51.8 g H2/kW and the three platinum cases.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] stack design, areas, yields and rounded annual demand; [2] Mirai platinum,
+        output and patch coating, both sets of coater powers, hot press, sub-gasket and conditioning figures;
+        [5] coater, plate masses, hydrogen flows, 90 % platinum return and 34 kW for 3 h; [6] ink recipe,
+        loadings and decal transfer; [7] truck loading, 56.4 m², 20 µm membrane and 0.5 kg/m² plates,
+        without saying per plate or pair. Not read: [3] and [4], where only the repository record page
+        was obtained; [8] (HTTP 403); [9] (excluded by robots.txt). For [10] only the project page was
+        read, so its water and hydrogen values are unchecked.'
+    open:
+    - Choose the lifetime and duty of the stack. It decides whether platinum is near 0.37 or 0.92 g/kW
+      and whether the reason for graphite plates holds (open point 8).
+    - The brief holds the process folder until a named plant with this membrane and plate combination
+      and metered plant energy are found. Supply both, or decide to start on the modelled design without
+      them.
+    - 'Unread sources: [4] (record page only) carries the 25,000 h life that decides the choice of graphite
+      plates; [3] (record page only) carries the scale of the rejected coated-substrate route; [8] (HTTP
+      403) and [9] (excluded by robots.txt) carry the two alternative inks. Needed: a person reads the
+      cited pages, first [4, p. 24].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Solvent abatement, cleaning solvent and conditioning hydrogen measurements.
+    - Mass of diffusion layer, seals and end hardware for the inventory.
+    - Explosion, hydrogen and platinum dust hazard review.
 ---
 # PEM fuel-cell stack, 150 kW, from bought-in components
 

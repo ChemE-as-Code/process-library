@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1042
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1042-indigo-dyes.md
+    issue: 1042
+    author: claude
+  sha256: c0ba13a2cfbb7176cc07480d75d9e0c6d1db1e45077b819447f5776991453a81
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of contained indigo in 1,042 kg of powder. Plants proposes 20,000
+          t/a for the first flowsheet (ASSUMED).
+      feeds:
+        state: present
+        evidence: Boundary and the reference balance give 710 kg aniline, 229 kg formaldehyde, 206 kg
+          hydrogen cyanide and 351 kg sodium per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product is dry C.I. Vat Blue 1 powder with 94 to 98% dye, 96% assumed for the powder
+          mass.
+      route:
+        state: present
+        evidence: Routes selects phenylglycine from aniline, formaldehyde and cyanide with a sodium amide
+          melt.
+      boundary:
+        state: present
+        evidence: Boundary includes nitrile, hydrolysis, amide, melt, oxidation, drying and caustic recovery.
+          Feed production, leucoindigo and dyeing are outside.
+      assumptions:
+        state: present
+        evidence: The reference takes full yield in every step because the batch melt yield is OPEN. The
+          salt mix and the 20,000 t/a are ASSUMED.
+      comparison:
+        state: present
+        evidence: How the result moves compares 351 kg sodium at theoretical demand with 449 kg from a
+          continuous process patent and 531 kg from a 1930 recipe.
+      target:
+        state: present
+        evidence: Next deliverable is a block flow diagram with a stream register and a caustic loop parameter
+          study at 10 to 17% strength.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the theoretical balance (1,953.5 kg), the whole-plant equation by element,
+        the separate case (85.5% melt yield, 449 kg sodium, 2,471.8 kg), powder mass, 41.7 GJ caustic
+        evaporation and 277 kg potassium hydroxide. All agree. The sodium amide brief confirms 78.2 kJ/mol.
+        The full-yield basis is kept apart from the patent-yield case.
+    sources:
+      confirmed: false
+      evidence: 'Source 1 confirmed for 94-98% powder, the paste strengths, 98% denim use and both producers''
+        feed lists; source 7 for the route history, 1913 tonnages, about 7,000 t/a and the 380/220/80-90
+        C steps; sources 2, 3, 4, 5, 9, 13, 14, 16 and 25 for aniline content, the liquid grades, hydrogenation
+        conditions, the iron-route problems, 20,000 t/a and the missing inventory; sources 26-28 for every
+        transport, exposure and threshold value. Unreachable: sources 6, 10, 11, 17, 18, 20, 21, 22 and
+        24 (host rate limit), 19 (robots rule), 8 (file would not open) and 12 (no content), which carry
+        the melt and nitrile data, both yields, the sodium charges, caustic recovery and the Buffalo plant
+        description.'
+    open:
+    - Neither the nitrile and hydrolysis patent nor the continuous-melt patent could be read, so the 94.4%
+      salt yield, the 85.5% melt yield and the 2.19 mol sodium charge that carry the whole separate calculation,
+      and the 1930 sodium recipe, are unverified; readable copies, or another source for a melt yield,
+      are needed.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Yield, batch time and pressure of the classic melt stay open parameters until the plant balance.
+    - Liquor strength, evaporation stages and measured utilities.
+    - Sodium metal dataset, by-product rule for the carbonate and the cyanide and sodium hazard review.
 ---
 # Indigo dyes: synthetic indigo powder by the sodium amide melt
 

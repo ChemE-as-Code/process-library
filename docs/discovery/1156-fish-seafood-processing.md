@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1156
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1156-fish-seafood-processing.md
+    issue: 1156
+    author: claude
+  sha256: 646b9179f61e62f4d5e4b11b4cfb210b5c1e0117ca59eeaa9788439a7cb2c5f3
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 kg of whole fishmeal at 8.5% moisture with 481 kg of oil. Evidence
+          of commercial scale proposes 740 t/d of raw fish over a 196-day season.
+      feeds:
+        state: present
+        evidence: Mass balance takes 3,834.8 kg of whole Gulf menhaden (16.11% protein, 15.40% fat, 63.98%
+          water, 4.51% ash) with unloading water, cleaning water and 12.7 kg of acid.
+      product_grade_state:
+        state: present
+        evidence: Meal property table sets 8.5% moisture, 61.8% protein, 10.9% fat and 18.8% ash in bulk.
+          Crude oil quality is OPEN and the oil is treated as pure fat.
+      route:
+        state: present
+        evidence: Route choice selects cooking, pressing, centrifuging, stickwater evaporation and direct-fired
+          drying to whole meal. Filleting, freezing and canning are deferred.
+      boundary:
+        state: present
+        evidence: Boundary runs from pumping the fish ashore to stored meal and oil, with odour scrubbing
+          and steam raising inside. Fishing, vessel ice, oil refining and feed mixing are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include equal sharing of landings among three plants, 87% boiler efficiency,
+          dryer temperatures and losses, pure-fat oil and a yield uncertainty of about 10%.
+      comparison:
+        state: present
+        evidence: Independent checks set 26.1% meal beside 28.7% and 27.8% on a whole-meal basis. Fuel
+          of 7.5 GJ per tonne of meal is set beside 8.1 GJ from a US audit.
+      target:
+        state: present
+        evidence: Open points names one plant record over a season (fish, meal, oil, fuel, power) as the
+          most useful next step, and Priority points to a concept flowsheet.
+    consistency:
+      confirmed: true
+      evidence: Ran the calculation in the brief. It returns the reference row, all nine other cases and
+        a zero mass residual. Also recomputed 738 t/d, the annual outputs, the fish-only split, both whole-meal
+        yields, the audit at 8.1 GJ and 173 kWh, and the allocation shares. All agree. The 36% against
+        40% dry matter gap is stated openly. Six-sample means match the published composition.
+    sources:
+      confirmed: false
+      evidence: '[2] supports cooker, press, dryer and evaporator conditions, acid use, product balance,
+        effluent loads and the deferred operations. [3] supports the six samples. [6] supports both audits,
+        [7] the rendering inventory, yields and filleting energy, and [11] the emission factors. [12]
+        documents the property functions. The library links hold. Not read: [1], [4], [8] and [9] (404),
+        [5] (a catalogue page and an archive banner only) and [10] (robots rule).'
+    open:
+    - '[1] the 1983 fishery plan was not reachable (404). Its flowsheet carries all splits of protein,
+      fat and ash, the added water and acid, cooker steam and evaporator economy, so the whole balance
+      rests on it. Needed: a reading of section 8.3.4 and figure 8.3.'
+    - 'Other unreachable sources: [5] the EU reference document (catalogue page and archive banner only)
+      carries the 47 kWh/t electricity, named European plants and energy and water ranges; [9] (404) the
+      434,118 t landed that sets capacity; [4] (404) season length, whole-meal practice and Gulf yields;
+      [8] (404) the three running plants; [10] (robots rule) the US effluent limits. Needed: a reading
+      of each, with [5] and [9] first.'
+    - 'Open point 8 asks a maintainer to confirm that facts from the Gulf States commission''s reports
+      [1], [4] and [8] may be published, as no licence statement was found. Needed: that confirmation,
+      because [1] supplies the balance.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Allocation between meal and oil, and the wild-catch dataset with boat fuel.
+    - Evaporator steam economy, dryer type at the Gulf plants and vapour reuse.
+    - Oil quality, emissions after controls, and the deferred fillet, frozen and canned products as separate
+      issues.
 ---
 # Fish and seafood processing: fishmeal and fish oil from Gulf menhaden
 

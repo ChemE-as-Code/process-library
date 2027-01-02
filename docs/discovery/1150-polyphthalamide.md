@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1150
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1150-polyphthalamide.md
+    issue: 1150
+    author: codex
+  sha256: d9b59c6626dba85c7036488f4f01688bf0b2c52ec489a270638130b2c3891885
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Gate and proposed sequence sets 1 t of dry, neat PA 6T/6I pellets at silo entry. No
+          plant capacity is given.
+      feeds:
+        state: present
+        evidence: Screening balance scales a laboratory charge to 469.7 kg terephthalic acid, 201.3 kg
+          isophthalic acid, 473.9 kg hexamethylenediamine, 2.8 kg acetic acid, 0.4 kg catalyst and 379.1
+          kg water.
+      product_grade_state:
+        state: present
+        evidence: The opening and Gate and proposed sequence fix neat, dry PA 6T/6I pellets at a 70/30
+          molar repeat ratio; final viscosity and residual moisture are OPEN.
+      route:
+        state: present
+        evidence: Gate and proposed sequence takes aqueous salt and prepolymer at up to 243 °C and 23
+          bar, pressure spray discharge, solid-state finishing at 250 °C and a short remelt at 330 °C.
+          The finishing steps are ASSUMED.
+      boundary:
+        state: present
+        evidence: Gate and proposed sequence includes vapour collection, effluent handling, pelletising
+          and drying. Monomer production, packaging, compounding and moulding are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: full conversion of acid groups, retained catalyst, zero polymer waste, 0.081
+          mol diamine loss as closure, and the finishing and remelt conditions.'
+      comparison:
+        state: present
+        evidence: Which resin? sets the 320 °C melting point of the reference beside Grivory HT 1 at 325
+          °C, HT 2 at 310 °C and Genestar G1302F at 306 °C.
+      target:
+        state: absent
+        evidence: Read the whole file. Evidence needed for a process entry lists missing utility, emission
+          and pilot data, and no section names a next output such as a diagram or a model.
+    consistency:
+      confirmed: true
+      evidence: 'The items present agree. Recomputed: 21.307 mol diacid, 42.864 mol water, 5,275.39 g
+        dry polymer, every stream per tonne, totals of 1,527.280 kg in and out, the nitrogen line 114.241
+        = 113.811 + 0.430, the 70.0/30.0 acid ratio, and the 70 and 10 °C margins to the 320 °C melting
+        point. The four named monomer processes exist, and polyamide-66-1 is a batch salt process as described.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [K] PA9T with 30% glass fibre and a melting point of 306 °C; the library entries.
+        Unreachable: patent [P], HTTP 429, and the review [R], HTTP 405. [P] is the only source for the
+        charge, conditions, viscosity and 320 °C melting point, so the scope-defining numbers are not
+        confirmed. No mismatch found in what was read.'
+    open:
+    - 'Sources not read: patent [P] (HTTP 429), which alone carries the 70/30 charge, the 180 and 243
+      °C steps, the spray discharge, the viscosity and the 320 °C melting point; review [R] (HTTP 405),
+      which carries the commercial grades, their melting points and the degradation limit near 340 °C.
+      Needed: a check of paragraphs 0042, 0045 and 0081 of [P], then of [R].'
+    deferred:
+    - 'A validated finishing cycle: bed time, sticking, final viscosity and degradation in the 10 °C remelt
+      window.'
+    - Heat, electricity, nitrogen sweep and diamine in vapour and wastewater.
+    - Commercial use of the combined route and composition is unverified.
 ---
 # Polyphthalamide from aromatic diacids · [#1150](https://github.com/ChemE-as-Code/process-library/issues/1150)
 

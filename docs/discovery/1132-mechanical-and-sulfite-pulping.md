@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1132
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1132-mechanical-and-sulfite-pulping.md
+    issue: 1132
+    author: claude
+  sha256: 8f8d147a7915a490942e2b99413b024d30ebeaad74b7e864941f75c242433e5e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table sets 1 air-dry tonne (900 kg dry). Evidence of commercial scale proposes
+          280,000 ADt/a at 8,400 h/a, 33.3 ADt/h.
+      feeds:
+        state: present
+        evidence: Wood balance takes 2,100 kg of dry spruce under bark. Chemicals lists sulfur dioxide
+          (30 kg as sulfur), 16.75 kg of magnesium oxide, caustic soda, peroxide, oxygen, chelating agent
+          and sulfuric acid.
+      product_grade_state:
+        state: present
+        evidence: Product table sets bleached softwood sulfite pulp for paper, dried and baled at 90%
+          solids. Brightness, strength and viscosity are OPEN.
+      route:
+        state: present
+        evidence: Route choice selects acid magnesium bisulfite cooking at pH 1 to 2.5 in batch digesters,
+          chlorine-free bleaching and magnesium and sulfur recovery. Thermomechanical pulp is the comparator.
+      boundary:
+        state: present
+        evidence: Boundary and steps runs from debarking to baled pulp, with liquor burning, acid preparation
+          and effluent treatment inside. Forestry, purchased chemicals and sludge disposal are outside.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include dry debarking, spruce basic density of 400 kg/m³, 1.4 kg COD per
+          kg dissolved, 100% active chemicals and 80% boiler efficiency.
+      comparison:
+        state: present
+        evidence: Contrast with kraft-pulp-1 sets 43.7% against 44% yield on chips, 11.0 against 11.6
+          GJ of heat and 902 against 650 kWh on a common boundary.
+      target:
+        state: present
+        evidence: 'The opening recommends modelling this pulp, and Open points closes by saying the data
+          support a concept-level model. Thin: no diagram or stream table is named.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the wood balance (+40 kg, 1.9%) and its sensitivity rows, liquor solids (932
+        to 1,139 kg), sulfur balance (30.4 kg unexplained), sulfate load, cooking charge (182 kg sulfur,
+        115 kg MgO), heat (10.99 GJ, 3,052 kWh), electricity (831, 902 and 928 kWh) and the thermomechanical
+        balance (-13 kg). All agree. The sulfur gap is large but openly reported. Kraft yield, heat, power
+        and export match that folder.
+    sources:
+      confirmed: false
+      evidence: '[1] was read at the cited pages and supports the route table, Paskov output and effluent,
+        wood, chemical and energy figures and the thermomechanical data. [3] supports about 90% and 94%
+        magnesium recycling. [4] supports the 17.7% sulfur dioxide charge and the 12.1 to 20.7% span,
+        but its pine density table is not legible in the copy read. [5] supports better than 95% recovery
+        and the magnesium recovery factor. Mismatch: [1] gives two chlorine dioxide maxima for Paskov,
+        not one. Not read: [2] FAOSTAT and [6] US limits (robots rules). In the library, kraft data match,
+        but mechanical-pulp-1 now exists and the wood pulp market uses it, so mechanical pulp is no longer
+        a gap there.'
+    open:
+    - 'Paskov bleaching: the brief says up to 4.2 kg/t of chlorine dioxide, while Table 4.2 of [1] gives
+      4.2 kg/t (as active chlorine) for its near chlorine-free mode and 8.5 kg/t for its conventional
+      mode. Needed: a corrected figure, and confirmation that a fully chlorine-free sequence still represents
+      this market pulp.'
+    - 'Sources not reachable or not legible: [2] FAOSTAT (robots rule) carries the 269,000 t check on
+      Paskov, its move to dissolving pulp and the world and EU tonnages; [6] 40 CFR 430 subpart E (robots
+      rule) the US limits; [4] the 458 to 460 kg/m³ pine density. Needed: a reading of these values, with
+      [2] first because it supports the deployment claim.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Sulfur leaving in effluent, sludge and ash, to be measured at a magnesium mill.
+    - Cooking acid composition, digester schedule, bleaching dose per stage and pulp quality limits.
+    - Steam pressures, turbine output, support fuel and a market mill running today.
 ---
 # Mechanical and sulfite pulping: bleached magnesium-sulfite market pulp
 

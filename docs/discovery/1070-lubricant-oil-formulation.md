@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1070
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,89 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1070-lubricant-oil-formulation.md
+    issue: 1070
+    author: codex
+  sha256: b4ba01c822cfbf4cc7aa5a39afab55fb04ccec933483c3ad63798820cb7e2c77
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: All quantities are per 1,000 kg of finished oil and per 1,000 kg shipped; the two candidate
+          blenders are given as 30 t per batch and 85 m3/h, with sustained output and demonstrated lot
+          size OPEN for both.
+      feeds:
+        state: present
+        evidence: 'Purchased feeds table gives the full charge per tonne: base stock 807.4 kg (Group II
+          260.9, III 100, IV 374.6, V 71.9), viscosity modifier 61.2 as concentrate, detergent 35.2, dispersant
+          61, antiwear 8.5, friction control 7.7 and 19 kg of remaining functions combined, with concentrate
+          strengths OPEN.'
+      product_grade_state:
+        state: present
+        evidence: Bulk SAE 5W-30 for API SP gasoline service, released after viscosity, cold cranking
+          and pumping, shear retention, foam and additive-fingerprint checks; the brief states the patent
+          blend establishes a viscosity grade only and that its API SP qualification is OPEN.
+      route:
+        state: present
+        evidence: Two commissioned routes at one named site are screened and batch blending is selected
+          (ASSUMED) to allow sampling and correction of the polymer blend before transfer; in-line metering
+          is rejected pending low-flow dosing and transition-cut evidence.
+      boundary:
+        state: present
+        evidence: 'Batch boundary: receive oils and additives, warm the base charge, meter concentrates,
+          recirculate, sample, filter and transfer to bulk storage; additive production and packaging
+          excluded, used-oil collection and processing outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: batch blending, the blending sequence, 1 kg vessel heel and 1 kg filter retention
+          at blend composition, 2 kg of separate base oil to displace the line, and whole-charge heating
+          from 20 to 50 C at 2 kJ/(kg K).'
+      comparison:
+        state: absent
+        evidence: Header agrees. Mobil 1 Advanced Clean is named only to demonstrate the market, and the
+          two blending routes are quoted in incomparable units (30 t per batch against 85 m3/h); no comparable
+          quantity is put against the selected recipe or its duty.
+      target:
+        state: absent
+        evidence: Header agrees. The brief closes with 'Keep P3 until a qualified formula, supplier dilutions,
+          measured mixing duty and grade-specific loss records are available', which is a list of what
+          is missing; no next work output is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: the base stocks sum to 807.4 kg, the additive lines to 192.6 kg and the recipe
+        to exactly 1,000 kg with no unassigned mass; the loss case gives a charge of each mass x 1.002,
+        inlet 1,002+2 = 1,004 kg and outlet 1,000+1+1+2 = 1,004 kg, residual 0; sensible heat 1,002x2x30
+        = 60,120 kJ. The cited library decision checks out: processes/lubricants-1/DESIGN.md D-001 does
+        select ISO VG 46 hydraulic oil and reject an engine oil for want of an open detergent and viscosity-modifier
+        formulation. The eight items agree; the API SP service claim and the 19 kg of combined ''remaining
+        functions'' are declared as unsupported and unallocated rather than asserted.'
+    sources:
+      confirmed: false
+      evidence: No source could be read. (M) is excluded by a robots rule and carries the API SP market
+        claim; (P) and (D) returned a host rate limit and carry the entire formulation - every mass percentage
+        of comparative example 6 and the active-matter convention; (A) returned a site error page instead
+        of the case study and carries the 30 t batch and 85 m3/h ratings that the route choice is screened
+        on. Nothing in the recipe, the route comparison or the product class is therefore verified here;
+        the library decisions under (L) were checked in the working tree and do say what the brief reports.
+    open:
+    - The product is defined as API SP service oil but no source supports that qualification for the selected
+      blend; either an evidenced formulation or a product restated as a 5W-30 viscosity grade without
+      the API SP claim is needed.
+    - 19 kg/t is booked as 'remaining functions combined' (antioxidant, pour-point depressant, antifoam,
+      seal swell agent) with individual shares OPEN, and the brief notes the disclosure prevents independent
+      dosing; the split has to be settled before the recipe can be built against.
+    - None of the external sources could be read, so the formulation taken from the patent disclosure,
+      the two blender ratings behind the route choice and the API SP claim all stand unverified; readable
+      copies of the patent tables and the blending case study are needed.
+    deferred:
+    - Supplier concentrate strengths and the oil deduction per active mass are procurement work for a
+      later phase.
+    - Measured mixing electricity, heating duty and grade-specific drain and changeover losses belong
+      to a later inventory.
+    - Engine performance qualification, release limits and waste classification are deferred.
 ---
 # Lubricant oil formulation for gasoline engines
 

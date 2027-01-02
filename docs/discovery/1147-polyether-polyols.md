@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1147
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,81 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1147-polyether-polyols.md
+    issue: 1147
+    author: claude
+  sha256: 9f578f1a94678d8057ee4cb56bf5e620abcce02ff0a92305868c509751d9f6a6
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of filtered polyol in the plant tank and an assumed 30 kt/a on
+          one line, 3.75 t/h at 8,000 h/a, close to the 29 kt/a average per line at Pernis.
+      feeds:
+        state: present
+        evidence: Reference case lists 864.3 kg propylene oxide, 110.5 kg ethylene oxide (50.2 mixed,
+          60.3 as end cap), 29.9 kg glycerol, 2.4 kg potassium hydroxide flakes and the work-up chemicals;
+          filter aid and nitrogen are OPEN.
+      product_grade_state:
+        state: present
+        evidence: Product specifies a glycerol-started flexible-foam triol with hydroxyl number 56, 11%
+          ethylene oxide, real functionality 2.84, 0.016% water and 0.028 meq/g unsaturation, without
+          antioxidant.
+      route:
+        state: present
+        evidence: Routes selects batch alkoxylation with potassium hydroxide, a mixed block, an ethylene
+          oxide cap, acid neutralisation, drying and filtration; double-metal-cyanide catalysis and a
+          rigid grade are variants.
+      boundary:
+        state: present
+        evidence: Boundary puts oxide day tanks, starter drying, reaction, neutralisation, drying, filtration,
+          vent scrubber and product tank inside; feeds, antioxidant, blending, foaming and cake disposal
+          outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: capacity, unsaturation taken from a similar triol, conditions moved
+          from propylene-oxide-only feeding, polyol held in the cake, 90 t batches and heat capacities.
+          Propylene oxide is found by difference.'
+      comparison:
+        state: present
+        evidence: Cross-check with USLCI compares 864.3, 110.5 and 29.9 kg/t with US averages of 857,
+          107 and 28.2; Comparison with the screening datasets covers two library activities.
+      target:
+        state: present
+        evidence: Next tier names a concept batch flowsheet built from fatty-alcohol-ethoxylates-1, with
+          oxide loss as a visible input and cooling calculated first.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the hydroxyl-number steps, all reference-case rows (1,025.7 kg both sides),
+        both patent charge checks (1.6 and 3.4% oxide unexplained), 1,517 MJ/t heat, the 4.9, 1.3 and
+        1.34 MW loads, the rigid variant at 382 and 4.6, US electricity of 0.31 GJ/t and supplier demands.
+        All agree. The library activities match. The source patent's 11 against 13.3% ethylene oxide is
+        stated and covered by a sensitivity row.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: (1) 200 kt/a, seven lines, the 1.29 and 0.13 GJ/t estimate and 172 kt/a; (1b)
+        570 and 650 kt/a, 13 batch lines, 0.80 and 0.07 PJ/a, 10 kt/a losses; (9) the 3,000 g/mol slabstock
+        triol; (10) the 56-3 grade; (11) 1,500 kJ/kg, density and hazards; (12b), (12c); (17) 88 ± 4 kJ/mol,
+        abstract only; (18) recipe, energy, emissions and work-up; (21) the Freeport content. Both (1)
+        and (1b) call potassium hydroxide most common, yet the polyol processes they describe use double-metal
+        cyanide. Unread: patents (2) to (8), (13), (15) (rate limit); (12), (14), (19) (robots.txt); (20)
+        unreachable; (22) a cover page; (16) project pages only.'
+    open:
+    - 'Sources not confirmed. Patents (2) to (8), (13) and (15) hit the host''s rate limit: (2) carries
+      the recipe, work-up and unsaturation, (3) the reference grade and ethylene oxide split, (4) the
+      operating conditions, the others route and check values. (12), (14) and (19) are excluded by robots.txt
+      and carry the plant count, reporting rule and older inventory; (20) was unreachable and (22) gave
+      only a cover page. (17) was seen as an abstract, so 92 and 103.8 kJ/mol are unchecked, and for (16)
+      only project pages were seen. Needed: a reading of (2), (3) and (4) first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Batch size, number of stages, cycle and kinetics belong to the reactor design.
+    - Metered steam and electricity, filter aid, nitrogen and plant oxide losses refine the inventory.
+    - Evidence of the catalyst at a named plant, and a slabstock grade's oxide split, can be added later.
 ---
 # Polyether polyols (flexible and rigid foam grades)
 

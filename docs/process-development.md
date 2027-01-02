@@ -218,3 +218,12 @@ zero establishes a current pass. It reads without writing. Any brief edit invali
 record even when the header still shows the last decision. Reset the header gate to
 `unaccepted` and affected items to `unchecked` when revising. Recheck before writing again.
 The public catalog shows the effective gate and names the accepting agent on a pass.
+
+A discovery brief in `docs/discovery/` has no process folder. Add `author` to its front matter and
+pass the file instead. The record goes into `acceptance` in the same front matter, and the hash
+covers only the text below it ([ADR 0085](adr/0085-standalone-brief-acceptance.md)).
+
+```sh
+cheme run scripts/brief.py write docs/discovery/<issue>-<slug>.md findings.json
+cheme run scripts/brief.py check docs/discovery/<issue>-<slug>.md
+```

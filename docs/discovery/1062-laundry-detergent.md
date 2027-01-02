@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1062
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,98 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1062-laundry-detergent.md
+    issue: 1062
+    author: claude
+  sha256: e73db427dbebee18a5bb013fdb5c0b9e849537b96140530d0e43534f673c14ec
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 kg of net powder packed in cartons at the factory gate, equal
+          to 11,765 washes at 85 g; plant capacity and site are explicitly OPEN, and the named site's
+          500,000 t/a covers all its products.
+      feeds:
+        state: present
+        evidence: 'Balance per tonne lists every feed: 741.7 kg of slurry (silicate 63.0, copolymer 23.7,
+          phosphonate 4.5, carbonate 65.3, sulfate 318.2, magnesium sulfate 12.6, water 146.1, HLAS 84.6,
+          50 % caustic 23.7) and 406.2 kg of dry-added ingredients, plus 58.8 kg of cardboard.'
+      product_grade_state:
+        state: present
+        evidence: Heavy-duty laundry powder with percarbonate bleach, TAED activator and enzyme granules,
+          no phosphate builder and no zeolite, 2.5 % moisture at 510 g/l out of the tower, packed in cartons;
+          the finished recipe sums to 100.00 %.
+      route:
+        state: present
+        evidence: Four forms are screened (spray-dried powder, liquid, agglomerated compact powder, tablet)
+          and spray drying with in-line neutralisation and dry addition is selected as the only route
+          with a named plant, a closed recipe and measured tower data together; the counter-argument (agglomeration
+          needs less water, US towers halved) is stated.
+      boundary:
+        state: present
+        evidence: 'Boundary table and step list: in-line neutralisation, slurry making, spray drying,
+          cyclones, cooling, sieving, dry addition and packing inside, with the hot-air burner and slurry
+          steam inside as fuel and steam demand; sulfonation, ingredient and carton manufacture, distribution,
+          washing and wastewater treatment outside.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: HLAS as pure dodecylbenzenesulfonic acid, fines and oversize returning unwetted,
+          net dust loss at the permit limit of 50 mg/m3, zero packing, reject and cleaning losses, a lossless
+          burner, 1,500 kg/m3 slurry and 1.05 kJ/(kg K) air.'
+      comparison:
+        state: present
+        evidence: An audited US plant is compared at 27 kWh and 0.56 GJ per tonne (recomputed from 292,327,620
+          lb, 3,612,777 kWh and 70,154 MMBtu) with an explicit statement that it cannot fill the electricity
+          gap; tower air temperature is set against the EPA's 315-400 C and the test tower's 270 C, and
+          dust against the EPA factors of 7 and 0.54 kg/t.
+      target:
+        state: present
+        evidence: 'Next deliverable is named: the annual energy and water reports the West Thurrock permit
+          requires, or a similar plant record with powder tonnage, after which a process entry with slurry
+          mixer, tower, cyclones and dry mixer is justified; sulfonation is to be its own entry.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: 11.4 parts HLAS at 326.49 g/mol = 0.03492 mol against 1.6 parts NaOH = 0.0400
+        mol, a 15 % excess giving 12.17 parts of sodium salt and 0.63 parts of water; total water 19.7+1.6+0.63
+        = 21.93 parts leaves 78.07 parts of solids, i.e. 80.07 parts of 2.5 % powder, exactly as stated.
+        Scaling: slurry 741.7 kg gives 593.9 kg of tower powder, +406.2 kg dry = 1,000.1 kg, evaporation
+        147.8 kg, and both halves of the balance total 1,147.9 kg; the water sub-balance closes at 162.7/162.6
+        kg. Energy: 147.8x2.282 = 337 MJ, /0.50 = 675 MJ (187 kWh), /0.51 and /0.43 = 661-784 MJ, 0.675x56.1
+        = 38 kg CO2, slurry steam 22 MJ on 146.1 kg water plus 487.3 kg of pre-neutralisation solids,
+        pump 4 MJ, air 2,600 kg and about 2,200 m3 carrying 0.11 kg of dust. Recycle case 147.8/0.875
+        = 168.9 kg; EPA dust 4.2 and 0.3 kg/t on 593.8 kg of tower powder; 1,640 kg/h slurry gives 1.3
+        t/h tower and 2.2 t/h finished powder; cardboard 58.8 kg/t; 11,765 washes; phosphorus 0.114 g
+        per wash at 30.1 % P in HEDP, leaving less than 1.53 g of tripolyphosphate (1.8 % of the dose);
+        protease 240 g/t; 84.6 kg HLAS needs 63.9 kg alkylbenzene. The eight items agree, and the independent
+        composition check against the patent''s reported tower powder (silicate 10.6 against 10.0, carbonate
+        11.0 against 11.9) is disclosed rather than hidden.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed by reading: 1 (spray tower route, about 500,000 t/a, emission limits, yearly
+        energy reports), 2 (slurry, tower powder and finished recipes, every quoted condition), 3 (efficiencies
+        0.50, 0.51 and 0.43, 30–60% solids, 87.5% usable), 6 (2,800 kg/h, 750 g/l, 22.8% minors), 7 (air
+        temperature, 7 and 0.54 kg dust factors, half the towers closed), 8 (bleach kept out of the tower),
+        11 (output, electricity and gas), 12 (subtilisin limit), 13 (encapsulated enzymes, not powders),
+        15 in the Spanish journal (0.5 g phosphorus) and 17 (nearly 45,000 t/a). Unreachable: 4, 5, 10
+        and 14 (robots rules). Source 9 has no link, so the latent heat is unchecked.'
+    open:
+    - 'Sources not reached: 5 (JRC household goods report, robots rule; carries the 85 g dose, the packaging
+      weight, the market split and the liquid recipes), 10 (EU 2018/2066, robots rule; carries 56.1 t
+      CO2/TJ), 14 (EU 259/2012, robots rule; carries the phosphorus limit now in force) and 4 (Amiens
+      presentation, robots rule; carries the liquid plant). Needed: read 5 first, because the number of
+      washes and the cardboard demand rest on it. The mass balance does not depend on these sources.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Plant electricity per tonne, tower efficiency at 78 % solids and the preheat of the liquid feeds
+      are the main inventory gaps and belong to a later phase.
+    - Rejects, packing loss and cleaning water, and the delivered strengths of the silicate, polymer and
+      phosphonate solutions, are later measurement work.
+    - Dust explosion, self-heating in the tower, percarbonate decomposition and enzyme-dust containment
+      are explicitly not assessed and belong to a later safety review.
 ---
 # Laundry detergent: spray-dried heavy-duty powder
 
