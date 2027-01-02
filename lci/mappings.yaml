@@ -72,7 +72,7 @@ technosphere:
         US eGRID sites (e.g. US-ERCT) use EPA eGRID2023 rev2 and open fuel inputs (lci/open/egrid.yaml).
         The open profile (ADR 0052): grid electricity at medium voltage of the site's country, the
         generation mix from Ember with IPCC factors and the grid loss (lci/open/electricity.yaml,
-        #1758); a country without a version takes GLO (the world mix).
+        #1758), for Germany the fuel burned by its energy balance (Eurostat 2024, #3162); a country without a version takes GLO (the world mix).
     source: >-
       The library default for industrial power whose supply voltage the design does not state:
       grid supply at medium voltage (ecoinvent: 1 to 24 kV; coordinator decision, process-library#52).
@@ -121,6 +121,28 @@ technosphere:
       Commission Delegated Regulation (EU) 2023/1184, set when such a supply counts as renewable). The
       reference product is the crosswalk name of the registry grade electricity/high-voltage; no
       grid loss is counted. The country is the site's.
+  electricity-solar-pv:
+    activity: {name: "electricity production, photovoltaic, 570kWp open ground installation, multi-Si", reference_product: "electricity, low voltage", unit: kilowatt hour, location: DE}
+    open:
+      activity: electricity-solar-pv-utility
+      source: >-
+        The open profile: photovoltaic electricity per kWh generated, the IPCC AR5 WGIII Annex III life
+        cycle median (lci/open/electricity.yaml).
+    source: >-
+      Photovoltaic electricity as a share of an open grid mix built from a national energy balance
+      (lci/open/electricity.yaml, Germany, #3162). No dataset of the library buys it.
+    notes: "not checked: no ecoinvent licence"
+  electricity-hydropower:
+    activity: {name: "electricity production, hydro, run-of-river", reference_product: "electricity, high voltage", unit: kilowatt hour, location: DE}
+    open:
+      activity: electricity-hydro
+      source: >-
+        The open profile: hydropower per kWh generated, the IPCC AR5 WGIII Annex III life cycle median
+        (lci/open/electricity.yaml).
+    source: >-
+      Hydropower as a share of an open grid mix built from a national energy balance
+      (lci/open/electricity.yaml, Germany, #3162). No dataset of the library buys it.
+    notes: "not checked: no ecoinvent licence"
   cooling-water:
     proxy: cooling-water
     treatment: true
@@ -304,9 +326,9 @@ technosphere:
     open:
       activity: heat-natural-gas-furnace
       source: >-
-        The open profile (ADR 0052): heat per MJ from natural gas (natural-gas-m3 at an ASSUMED
-        furnace efficiency of 0.87) with the combustion CO2, CH4 and N2O of the UK Government GHG
-        conversion factors 2026 (OGL v3.0), lci/open/fuels-waste.yaml (#1759).
+        The open profile (ADR 0052): heat per MJ from natural gas (natural-gas-m3 at the EU
+        reference efficiency of 84 % for direct heat) with the combustion CO2 of Regulation (EU) 2018/2066
+        and the CH4 and N2O of 40 CFR 98, lci/open/fuels-waste.yaml (#1759, #3162).
     source: >-
       Heat from natural gas in an industrial furnace, combustion emissions included in the
       background activity; used by the heat-natural-gas-kwh proxy only.
@@ -626,6 +648,15 @@ technosphere:
         The open profile (ADR 0052): Tier-0 pellets from the open iron ore with ASSUMED induration heat and electricity, no transport (lci/open/steel-feeds.yaml, #1755, #309).
     source: >-
       Indurated iron ore pellets (iron-steel-1 feed:PEL). TODO check the name in a recorded check.
+    notes: "not checked: no ecoinvent licence"
+  lignite:
+    activity: {name: "market for lignite", reference_product: "lignite", unit: kilogram, location: RER}
+    open:
+      activity: lignite-supply
+      source: "The open profile: lignite at the mine (lci/open/fuels-supply.yaml); the combustion is the user's."
+    source: >-
+      Lignite burned at the mine mouth, for an open grid mix built from a national energy balance
+      (lci/open/electricity.yaml, Germany, #3162). No dataset of the library buys it.
     notes: "not checked: no ecoinvent licence"
   hard-coal:
     activity: {name: "market for hard coal", reference_product: "hard coal", unit: kilogram, location: GLO}

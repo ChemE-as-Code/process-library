@@ -455,7 +455,9 @@ refused); the default build does not change with anything below.
   (every factor with its source: IPCC 2006 Table 2.2 combustion factors times the fuel input,
   AR5 Annex III upstream and life cycle medians, losses from Eurostat (EU members) and the US EIA international
   electricity data (all other locations, 2024, public domain), one third of the loss at
-  transmission, ASSUMED). Net imports are ignored in phase 1.
+  transmission, ASSUMED). Net imports are ignored in phase 1. Germany is built from its 2024 energy
+  balance instead (`scripts/open_electricity_balance.py`, `lci/open/sources/electricity-balance-2024.csv`,
+  Eurostat, CC BY 4.0; `electricity-mv` and `-lv` are `sourced`, #3162).
 - **Energy, water, air pollutants, nutrients and minerals** (#1813, #1818): `scripts/open_categories.py` with `lci/open/sources/category-factors.yaml`.
   It adds energy resources, water withdrawal and evaporation, PM, SO2, NOx, NH3, NMVOC and CO,
   nitrate and phosphate to water, and the metals and minerals of the mines to every activity, in the hand-written files between marker comments (`--check` fails when one is stale; run it after changing an input or

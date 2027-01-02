@@ -163,12 +163,12 @@ def test_french_grid_energy_by_hand(activities, factors) -> None:
 
 
 def test_gas_furnace_energy_comes_through_the_gas_and_its_nox_from_the_same_amount(activities, factors) -> None:
-    """1 MJ of heat at 87 %: 0.031826 m3, whose supply carries 1.1494 MJ; the CO2 at 56 kg per GJ agrees."""
+    """1 MJ of heat at 84 %: 0.0329623 m3, whose supply carries 1.1905 MJ; the CO2 is that of 56.1 kg per GJ."""
     act = activities[("heat-natural-gas-furnace", "GLO")]
     [gas] = act["inputs"]
     fuel = gas["amount"] * _mj(activities[("natural-gas-supply", "DE")], factors)["gas"]
-    assert fuel == pytest.approx(1 / 0.87, rel=1e-4) and not _mj(act, factors)
-    assert act["emissions"][0]["amount"] / 0.0561 == pytest.approx(fuel, rel=5e-3)
+    assert fuel == pytest.approx(1 / 0.84, rel=1e-4) and not _mj(act, factors)
+    assert act["emissions"][0]["amount"] / 0.0561 == pytest.approx(fuel, rel=1e-4)
     found = _amounts(act, factors)
     assert found["nox"] == pytest.approx(74e-6 * fuel, rel=1e-4) and found["pm25"] == pytest.approx(0.78e-6 * fuel, rel=1e-4)
     assert "pm10" not in found and "tsp" not in found  # gaseous fuel: all below 2.5 um

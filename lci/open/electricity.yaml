@@ -17,6 +17,8 @@
 # (1 - loss), the loss total from Eurostat (EU members and aggregate) or US EIA (all others), one third of it
 # at transmission (ASSUMED): high voltage carries the transmission loss, medium and low voltage the
 # total. Infrastructure, SF6 and transformers are excluded.
+# Germany (#3162) is not modelled this way: scripts/open_electricity_balance.py takes the fuel its power
+# plants burned from the national energy balance (Eurostat 2024, CC BY 4.0), with the fuels' supply as inputs.
 # Technology activities (#1811): one technology per kWh generated at the plant (GLO, no grid loss),
 # with the same factors as the mixes (and extra technologies that are no Ember share: open-cycle gas,
 # biogas engines, offshore wind, rooftop PV, CSP).
@@ -16153,6 +16155,31 @@ activities:
   reference_product: electricity, medium voltage
   unit: kilowatt hour
   location: DE
+  inputs:
+  - use: hard-coal
+    amount: 0.0200938
+    source: 'hard coal: 63917 GWh net charged to electricity (Eurostat 2024), 25.8 MJ per kg, Regulation (EU) 2018/2066 Annex VI, other bituminous coal, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: lignite
+    amount: 0.138739
+    source: 'lignite: 203554 GWh net charged to electricity (Eurostat 2024), 11.9 MJ per kg, Regulation (EU) 2018/2066 Annex VI, lignite, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: natural-gas-m3
+    amount: 0.0374102
+    source: 'natural gas: 166580 GWh net charged to electricity (Eurostat 2024), 36.116 MJ per m3, the cubic metre the supply activity is defined for, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: fuel-oil
+    amount: 0.0020503
+    source: 'oil products: 10213 GWh net charged to electricity (Eurostat 2024), 40.4 MJ per kg, Regulation (EU) 2018/2066 Annex VI, residual fuel oil; ASSUMED supply of fuel oil for every oil product, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: wood-chips
+    amount: 0.0146979
+    source: 'solid biofuels: 28269 GWh net charged to electricity (Eurostat 2024), 15.6 MJ per kg, Regulation (EU) 2018/2066 Annex VI, wood; ASSUMED all wood chips, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-wind-onshore
+    amount: 0.315
+    source: 'wind: 139813 GWh generated (Eurostat 2024); ASSUMED offshore counted as onshore, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-solar-pv
+    amount: 0.170086
+    source: 'photovoltaic: 75493 GWh generated (Eurostat 2024); ASSUMED rooftop counted as utility scale, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-hydropower
+    amount: 0.0506476
+    source: 'hydro without pumped storage: 22480 GWh generated (Eurostat 2024), over 468559 GWh of net generation and (1 - loss 0.0527).'
   emissions:
   - flow:
       uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
@@ -16160,32 +16187,176 @@ activities:
       categories:
       - air
       unit: kilogram
-    amount: 0.369451
-    source: fossil CO2 of combustion (IPCC 2006 Table 2.2) plus upstream and life cycle medians (AR5 Annex III Table A.III.2); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 0.362661
+    source: 'Stack CO2, 0.35102 kg: fuel charged to electricity times the factors of Regulation (EU) 2018/2066 Annex VI Table 1, biogenic CO2 left out. Biogas chain, 0.01164 kg CO2e carried as fossil CO2: 24.1 g per MJ, Directive (EU) 2018/2001 Annex VI; over 468559 GWh of net generation and (1 - loss 0.0527).'
   - flow:
       uuid: 0795345f-c7ae-410c-ad25-1845784c75f5
       name: Methane, fossil
       categories:
       - air
       unit: kilogram
-    amount: 4.54986e-06
-    source: combustion CH4 (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 8.89488e-06
+    source: Combustion CH4 of the fossil fuels and wastes, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
+  - flow:
+      uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8
+      name: Methane, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 6.2044e-06
+    source: Combustion CH4 of solid biofuels and renewable waste, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
   - flow:
       uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
       name: Dinitrogen monoxide
       categories:
       - air
       unit: kilogram
-    amount: 3.45588e-06
-    source: combustion N2O (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 5.75707e-06
+    source: Combustion N2O, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
+  - flow:
+      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
+      name: Particulate Matter, < 2.5 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.94315e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
+      name: Particulate Matter, > 2.5 um and < 10um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.47837e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
+      name: Particulate Matter, > 10 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.26351e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
+      name: Sulfur dioxide
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.00182152
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: c1b91234-6f24-417b-8309-46111d09c457
+      name: Nitrogen oxides
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.000714858
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014
+      name: Ammonia
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.11089e-07
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
+      name: Carbon monoxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 8.0115e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
+      name: Carbon monoxide, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 9.59833e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
+      name: NMVOC, non-methane volatile organic compounds
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.28483e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
+      name: Mercury II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.48432e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
+      name: Cadmium II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.43998e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
+      name: Lead II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.08799e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
+      name: Arsenic ion
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.80343e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: e142b577-e934-4085-9a07-3983d4d92afb
+      name: Chromium III
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.20116e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
+      name: Nickel II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.16463e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
+      name: Benzo(a)pyrene
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.58321e-10
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 082903e4-45d8-4078-94cb-736b15279277
+      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.33326e-14
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
   - flow:
       uuid: 075e433b-4be4-448e-9510-9a5029c1ce94
       name: Water
       categories:
       - air
       unit: cubic meter
-    amount: 0.00107646
-    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.000865169
+    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   - flow:
       uuid: db4566b1-bd88-427d-92da-2d25879063b9
       name: Water
@@ -16193,136 +16364,8 @@ activities:
       - water
       - surface water
       unit: cubic meter
-    amount: 0.000491966
-    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
-      name: Particulate Matter, < 2.5 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.000185842
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
-      name: Particulate Matter, > 2.5 um and < 10um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.95764e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
-      name: Particulate Matter, > 10 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.38723e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
-      name: Sulfur dioxide
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00191433
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: c1b91234-6f24-417b-8309-46111d09c457
-      name: Nitrogen oxides
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00069848
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
-      name: Carbon monoxide, fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 6.99102e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
-      name: Carbon monoxide, non-fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.000115107
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
-      name: NMVOC, non-methane volatile organic compounds
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.54473e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
-      name: Mercury II
-      categories:
-      - air
-      unit: kilogram
-    amount: 5.00858e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
-      name: Cadmium II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.62996e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
-      name: Lead II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.33331e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
-      name: Arsenic ion
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.85548e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: e142b577-e934-4085-9a07-3983d4d92afb
-      name: Chromium III
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.19035e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
-      name: Nickel II
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.42019e-07
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
-      name: Benzo(a)pyrene
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.43387e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 082903e4-45d8-4078-94cb-736b15279277
-      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
-      categories:
-      - air
-      unit: kilogram
-    amount: 8.55425e-14
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.000372074
+    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   resources:
   - flow:
       uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f
@@ -16331,71 +16374,8 @@ activities:
       - natural resource
       - biotic
       unit: megajoule
-    amount: 1.27896
-    source: 'Energy: 1.27896 MJ net. bioenergy 0.1008 of the generation, 3.6 MJ / 0.3 (ASSUMED 30 % net, a dedicated solid biomass steam plant), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750
-      name: Coal, hard, unspecified
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.079374
-    source: 'Energy: 2.04785 MJ net / 25.8 MJ per kilogram (IPCC 2006 Table 1.2, other bituminous coal). coal 0.2098 of the generation, 3.6 MJ / 0.39 (efficiency 0.39 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba
-      name: Gas, natural
-      categories:
-      - natural resource
-      - in ground
-      unit: standard cubic meter
-    amount: 0.0321996
-    source: 'Energy: 1.16292 MJ net / 36.116 MJ per standard cubic meter (the cubic metre of DESNZ 2026, as heat-natural-gas-furnace). gas 0.1680 of the generation, 3.6 MJ / 0.55 (efficiency 0.55 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: c0dd7ccd-9e7a-42b3-b899-dfd18c2150ca
-      name: Energy, potential (in hydropower reservoir), converted
-      categories:
-      - natural resource
-      - in water
-      unit: megajoule
-    amount: 0.140012
-    source: 'Energy: 0.140012 MJ net. hydro 0.0368 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a
-      name: Oil, crude
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.0105523
-    source: 'Energy: 0.446364 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). oil 0.0376 of the generation, 3.6 MJ / 0.321 (efficiency 0.321 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 8bc09c04-2190-4ee2-9ee2-ae988ccd4e0c
-      name: Energy, geothermal, converted
-      categories:
-      - natural resource
-      - in ground
-      unit: megajoule
-    amount: 0.0173885
-    source: 'Energy: 0.0173885 MJ net. other-renewables 0.0005 of the generation, 3.6 MJ / 0.1 (10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember''s class, counted alike), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: a7ff17d4-d3fe-4a70-9f2e-392b34630772
-      name: Energy, solar, converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 0.687145
-    source: 'Energy: 0.687145 MJ net. solar 0.1805 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 57c71b25-4663-4fad-9167-7ce5be3e8268
-      name: Energy, kinetic (in wind), converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 1.01322
-    source: 'Energy: 1.01322 MJ net. wind 0.2661 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.482996
+    source: 'Energy: 0.482996 MJ net. Biogas burnt, net; the crop''s own energy and its farming not counted.'
   - flow:
       uuid: fc1c42ce-a759-49fa-b987-f1ec5e503db1
       name: Water, cooling, unspecified natural origin
@@ -16403,72 +16383,91 @@ activities:
       - natural resource
       - in water
       unit: cubic meter
-    amount: 0.00156843
-    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.00123724
+    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   data_quality:
-    status: screening
+    status: sourced
     sources:
-    - citation: Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12
+    - citation: Eurostat, Complete energy balances (nrg_bal_c) and Electricity and derived heat production by type of fuel (nrg_bal_peh), Germany, 2024, GWh (net calorific basis)
       licence: CC-BY-4.0
-      terms: Ember publishes all its content under CC BY 4.0 (ember-energy.org/creative-commons); credit Ember in text, the Ember logo needs permission. Ember's fossil split for some countries (Canada, Mexico, China) uses third-party monthly ratios; its licence statement has no carve-out.
-      url: https://ember-energy.org/data/yearly-electricity-data/
-    - citation: IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)
-      licence: cited-facts
-      terms: IPCC's reuse terms were not readable when this file was made (the copyright pages refused automated access); secondary summaries say a limited number of figures or short excerpts may be reused with acknowledgment and other use needs permission. Only single emission factors are used, each with its table cited; no table is copied.
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters: Table A.III.1 (efficiency) and Table A.III.2 (life cycle emissions, g CO2eq/kWh)'
-      licence: cited-facts
-      terms: 'As for the 2006 Guidelines: only single efficiency and life cycle median values are used, each with its table cited; no table is copied.'
-      url: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf
-    - citation: 'US EIA, Electric Power Annual, Table 8.1 Average Operating Heat Rate for Selected Energy Sources, 2024: petroleum 11,200 Btu per kWh (coal 10,777, natural gas 7,754; coal and gas not used); electric power plants of the utility and independent power producer sectors, combined heat and power plants excluded; efficiency = 3,412 Btu per kWh divided by the heat rate (EIA FAQ 107). EIA states fuel heat contents on the gross (higher) basis (Monthly Energy Review, Appendix A), so the net-basis efficiency used here is the gross-basis one divided by 0.95, the 5 % gross-to-net difference for oils (IPCC glossary; IPCC 2006 Vol 2 Ch 1 Box 1.1 was not readable when this was made)'
+      terms: 'Eurostat''s copyright notice (ec.europa.eu/eurostat/help/copyright-notice, read 2027-01-02): CC BY 4.0, reuse of statistical data is authorised for any purpose with the source acknowledged and changes stated. Changes: fuel inputs are allocated between electricity and heat and divided by the net supply here.'
+      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
+    - citation: Commission Implementing Regulation (EU) 2018/2066, consolidated text of 2024-07-01, Annex VI, Table 1 (CO2 emission factors and net calorific values of fuels)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single factors are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20240701
+    - citation: Directive (EU) 2018/2001, consolidated text of 2024-07-16, Annex VI, part B (Carnot efficiency 0.3546 of heat at 150 degC) and part C (disaggregated typical values, biogas for electricity, maize whole plant, case 1, closed digestate)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single values are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018L2001-20240716
+    - citation: US EPA, 40 CFR Part 98, Subpart C, Table C-2 (default CH4 and N2O emission factors by fuel, gross calorific basis) and its note (coal in the energy industry, 1 g CH4 per mmBtu), edition of 2023-07-01
       licence: public-domain
-      terms: 'US government work (eia.gov/about/copyrights_reuse.php): public domain, attribution requested. One single figure is used, with its table cited.'
-      url: https://www.eia.gov/electricity/annual/html/epa_08_01.html
-    - citation: Eurostat, Complete energy balances (nrg_bal_c), electricity (E7000), Distribution losses (DL) and Final energy consumption (FC_E), GWh, 2024
-      licence: CC-BY-4.0
-      terms: Eurostat's reuse policy (commercial reuse allowed with the source, the dataset code and the access date stated, and a note of changes) is equivalent to CC BY 4.0; losses are computed from the published values here.
-      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table
+      terms: US government work (a federal regulation, govinfo.gov). Single factors are used.
+      url: https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98.xml
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     - citation: 'Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)'
       licence: own-work
       terms: Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052).
-    - citation: IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)
-      licence: cited-facts
-      terms: IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31).
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix (primary energy of electricity: 33 % for nuclear and solar thermal, 10 % for geothermal; hydro, wind and photovoltaic at the electricity itself)'
-      licence: cited-facts
-      terms: UN publication; the convention and its three single figures are used in our own form.
-      url: https://unstats.un.org/unsd/energystats/pubs/balance/2016/03.pdf
     - citation: Macknick J., Newmark R., Heath G., Hallett K.C. (2011), A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies, NREL/TP-6A20-50900, Tables 1 to 3 (medians)
       licence: cited-facts
       terms: Report of the US National Renewable Energy Laboratory (contract DE-AC36-08GO28308); single medians are used, each with its table cited; no table is copied.
       url: https://www.osti.gov/servlets/purl/1009674
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    reference_year: 2025
-    geography: Germany (Ember area), national generation mix; DE
-    notes: 'Ember 2025 generation shares: bioenergy 0.1008, coal 0.2098, gas 0.1680, hydro 0.0368, oil 0.0376, other-renewables 0.0005, solar 0.1805, wind 0.2661. Grid loss 5.45 % at this voltage (total 5.45 %: Eurostat nrg_bal_c 2024 (DE): L = DL / (DL + FC_E): Eurostat distribution losses over losses plus final energy consumption of electricity, 2024; the energy sector''s own use is not in the denominator). net imports 3.8 % of demand (ignored). The supply chain and construction count for climate change only. Impact categories beyond climate change. Energy resources carried here, the energy generated from; that of building plants and supplying fuel not modelled. Water carried here, plant operation with tower cooling (ASSUMED); reservoir evaporation not modelled. Particulate matter and precursors carried here, combustion at the plant, none for the other technologies; fuel supply and construction not modelled. Acidification carried here, SO2 and NOx. Photochemical ozone formation carried
-      here, NOx, NMVOC, CO and methane. Freshwater eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Marine eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Mineral resources not modelled, no such flow at the plant; construction and fuel supply left out. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate). Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate) (rules in lci/open/sources/category-factors.yaml).'
-  source: 'Grid electricity at medium voltage per kWh delivered: the 2025 generation mix of Germany (imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third to transmission and the oil and other fossil upstream are ASSUMED where electricity-factors.yaml says so).'
+    reference_year: 2024
+    geography: Germany, all main activity producers and autoproducers of the national energy balance; DE
+    notes: 'Fuel charged to electricity, GWh net, 2024: anthracite 547, coking coal 2502, other bituminous coal 60851, coke oven coke 17, lignite 202520, brown coal briquettes 1034, coke oven gas 4126, blast furnace gas 16103, other recovered gases 1844, natural gas 166580, refinery gas 1099, liquefied petroleum gases 526, gas oil 1972, fuel oil 1757, petroleum coke 249, other oil products 4608, industrial waste 1853, non-renewable municipal waste 17599, renewable municipal waste 17599, solid biofuels 28269, biogas 59550. Combined heat and power by exergy, Carnot factor 0.3546 of heat at 150 degC, an upper bound for district heat, which leaves electricity slightly too little of the fuel. Gross production 504584 GWh less the power plants'' own use, pumping and battery charging = 468559 GWh net. Grid loss 5.27 % at this voltage (distribution losses over the electricity the grid takes in, 5.27 % for all voltages; the statistic gives no split, so medium voltage carries the low-voltage loss too,
+      an upper bound). Net imports 5.3 % of the supply, taken as the national generation. Generation counted without burden: 8456 GWh (pumped storage and batteries, whose charging is taken off; geothermal, hydrogen, liquid biofuels and other fuels the balance gives no fuel input for). ASSUMED: briquettes as lignite, other recovered gases as oxygen steel furnace gas, all biogas from maize silage with closed digestate storage, solid biofuels as wood chips, every oil product supplied as fuel oil, the net to gross ratios for CH4 and N2O. Blast furnace and coke oven gas and waste arrive without supply burden, their combustion counts here. The EMEP/EEA guidebook is published under CC BY (EEA legal notice, read 2027-01-02). The supply activities are screening. The plants and the grid, and SF6, are not counted. Impact categories beyond climate change. Energy resources carried here, biogas; the rest through the inputs; waste and recovered gases carry none. Water carried here, plant operation with
+      tower cooling (ASSUMED); the rest through the inputs; reservoir evaporation not modelled. Particulate matter and precursors carried here, combustion at the plant, that of waste not estimated; the rest through the inputs. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10
+      times estimate); the rest through the inputs. Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs (rules in lci/open/sources/category-factors.yaml).'
+  source: 'Grid electricity at medium voltage per kWh delivered, Germany 2024: the fuel of the national energy balance burned in its power plants, with the supply chains of the fuels and wind, photovoltaic and hydro power as inputs, per kWh of net supply after the grid loss.'
 - id: electricity-hv
   name: grid electricity, high voltage, national generation mix (open)
   reference_product: electricity, high voltage
   unit: kilowatt hour
   location: DE
+  inputs:
+  - use: hard-coal
+    amount: 0.0193748
+    source: 'hard coal: 63917 GWh net charged to electricity (Eurostat 2024), 25.8 MJ per kg, Regulation (EU) 2018/2066 Annex VI, other bituminous coal, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: lignite
+    amount: 0.133774
+    source: 'lignite: 203554 GWh net charged to electricity (Eurostat 2024), 11.9 MJ per kg, Regulation (EU) 2018/2066 Annex VI, lignite, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: natural-gas-m3
+    amount: 0.0360715
+    source: 'natural gas: 166580 GWh net charged to electricity (Eurostat 2024), 36.116 MJ per m3, the cubic metre the supply activity is defined for, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: fuel-oil
+    amount: 0.00197694
+    source: 'oil products: 10213 GWh net charged to electricity (Eurostat 2024), 40.4 MJ per kg, Regulation (EU) 2018/2066 Annex VI, residual fuel oil; ASSUMED supply of fuel oil for every oil product, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: wood-chips
+    amount: 0.014172
+    source: 'solid biofuels: 28269 GWh net charged to electricity (Eurostat 2024), 15.6 MJ per kg, Regulation (EU) 2018/2066 Annex VI, wood; ASSUMED all wood chips, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: electricity-wind-onshore
+    amount: 0.303728
+    source: 'wind: 139813 GWh generated (Eurostat 2024); ASSUMED offshore counted as onshore, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: electricity-solar-pv
+    amount: 0.164
+    source: 'photovoltaic: 75493 GWh generated (Eurostat 2024); ASSUMED rooftop counted as utility scale, over 468559 GWh of net generation and (1 - loss 0.0176).'
+  - use: electricity-hydropower
+    amount: 0.0488353
+    source: 'hydro without pumped storage: 22480 GWh generated (Eurostat 2024), over 468559 GWh of net generation and (1 - loss 0.0176).'
   emissions:
   - flow:
       uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
@@ -16476,32 +16475,176 @@ activities:
       categories:
       - air
       unit: kilogram
-    amount: 0.355789
-    source: fossil CO2 of combustion (IPCC 2006 Table 2.2) plus upstream and life cycle medians (AR5 Annex III Table A.III.2); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0185
+    amount: 0.349684
+    source: 'Stack CO2, 0.33846 kg: fuel charged to electricity times the factors of Regulation (EU) 2018/2066 Annex VI Table 1, biogenic CO2 left out. Biogas chain, 0.011224 kg CO2e carried as fossil CO2: 24.1 g per MJ, Directive (EU) 2018/2001 Annex VI; over 468559 GWh of net generation and (1 - loss 0.0176).'
   - flow:
       uuid: 0795345f-c7ae-410c-ad25-1845784c75f5
       name: Methane, fossil
       categories:
       - air
       unit: kilogram
-    amount: 4.38161e-06
-    source: combustion CH4 (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0185
+    amount: 8.57659e-06
+    source: Combustion CH4 of the fossil fuels and wastes, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0176).
+  - flow:
+      uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8
+      name: Methane, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 5.98239e-06
+    source: Combustion CH4 of solid biofuels and renewable waste, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0176).
   - flow:
       uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
       name: Dinitrogen monoxide
       categories:
       - air
       unit: kilogram
-    amount: 3.32809e-06
-    source: combustion N2O (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0185
+    amount: 5.55106e-06
+    source: Combustion N2O, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0176).
+  - flow:
+      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
+      name: Particulate Matter, < 2.5 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.80205e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
+      name: Particulate Matter, > 2.5 um and < 10um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.42547e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
+      name: Particulate Matter, > 10 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.2183e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
+      name: Sulfur dioxide
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.00175634
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: c1b91234-6f24-417b-8309-46111d09c457
+      name: Nitrogen oxides
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.000689278
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014
+      name: Ammonia
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.07114e-07
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
+      name: Carbon monoxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 7.72483e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
+      name: Carbon monoxide, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 9.25487e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
+      name: NMVOC, non-methane volatile organic compounds
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.23885e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
+      name: Mercury II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.35964e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
+      name: Cadmium II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.35267e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
+      name: Lead II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.01328e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
+      name: Arsenic ion
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.7389e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: e142b577-e934-4085-9a07-3983d4d92afb
+      name: Chromium III
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.15818e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
+      name: Nickel II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.05139e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
+      name: Benzo(a)pyrene
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.49077e-10
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 082903e4-45d8-4078-94cb-736b15279277
+      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.21399e-14
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0020918 GJ; power-gas 0.0014881 GJ; power-oil 6.7153e-05 GJ; power-biomass 0.00022108 GJ; power-biogas 0.00046571 GJ, fuel charged to electricity.'
   - flow:
       uuid: 075e433b-4be4-448e-9510-9a5029c1ce94
       name: Water
       categories:
       - air
       unit: cubic meter
-    amount: 0.00103666
-    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0185.'
+    amount: 0.00083421
+    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2298 kWh; gas 253/198 x 0.2084 kWh; oil 1203/826 x 0.0080 kWh; bioenergy 878/553 x 0.0223 kWh; biogas-engine 35/35 x 0.0673 kWh.'
   - flow:
       uuid: db4566b1-bd88-427d-92da-2d25879063b9
       name: Water
@@ -16509,136 +16652,8 @@ activities:
       - water
       - surface water
       unit: cubic meter
-    amount: 0.000473773
-    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
-      name: Particulate Matter, < 2.5 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00017897
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
-      name: Particulate Matter, > 2.5 um and < 10um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.81129e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
-      name: Particulate Matter, > 10 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.26197e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
-      name: Sulfur dioxide
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00184354
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: c1b91234-6f24-417b-8309-46111d09c457
-      name: Nitrogen oxides
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.000672651
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
-      name: Carbon monoxide, fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 6.7325e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
-      name: Carbon monoxide, non-fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00011085
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
-      name: NMVOC, non-methane volatile organic compounds
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.48761e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
-      name: Mercury II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.82336e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
-      name: Cadmium II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.45875e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
-      name: Lead II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.17306e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
-      name: Arsenic ion
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.74988e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: e142b577-e934-4085-9a07-3983d4d92afb
-      name: Chromium III
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.10935e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
-      name: Nickel II
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.36767e-07
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
-      name: Benzo(a)pyrene
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.38085e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 082903e4-45d8-4078-94cb-736b15279277
-      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
-      categories:
-      - air
-      unit: kilogram
-    amount: 8.23792e-14
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.0012317 GJ; power-coal 0.0019721 GJ; power-gas 0.0011199 GJ; power-oil 0.00042986 GJ, times the share and 1 / (1 - loss) 1.0185.'
+    amount: 0.00035876
+    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2298 kWh; gas 253/198 x 0.2084 kWh; oil 1203/826 x 0.0080 kWh; bioenergy 878/553 x 0.0223 kWh; biogas-engine 35/35 x 0.0673 kWh.'
   resources:
   - flow:
       uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f
@@ -16647,71 +16662,8 @@ activities:
       - natural resource
       - biotic
       unit: megajoule
-    amount: 1.23167
-    source: 'Energy: 1.23167 MJ net. bioenergy 0.1008 of the generation, 3.6 MJ / 0.3 (ASSUMED 30 % net, a dedicated solid biomass steam plant), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750
-      name: Coal, hard, unspecified
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.0764388
-    source: 'Energy: 1.97212 MJ net / 25.8 MJ per kilogram (IPCC 2006 Table 1.2, other bituminous coal). coal 0.2098 of the generation, 3.6 MJ / 0.39 (efficiency 0.39 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba
-      name: Gas, natural
-      categories:
-      - natural resource
-      - in ground
-      unit: standard cubic meter
-    amount: 0.0310089
-    source: 'Energy: 1.11992 MJ net / 36.116 MJ per standard cubic meter (the cubic metre of DESNZ 2026, as heat-natural-gas-furnace). gas 0.1680 of the generation, 3.6 MJ / 0.55 (efficiency 0.55 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: c0dd7ccd-9e7a-42b3-b899-dfd18c2150ca
-      name: Energy, potential (in hydropower reservoir), converted
-      categories:
-      - natural resource
-      - in water
-      unit: megajoule
-    amount: 0.134834
-    source: 'Energy: 0.134834 MJ net. hydro 0.0368 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a
-      name: Oil, crude
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.0101621
-    source: 'Energy: 0.429858 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). oil 0.0376 of the generation, 3.6 MJ / 0.321 (efficiency 0.321 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 8bc09c04-2190-4ee2-9ee2-ae988ccd4e0c
-      name: Energy, geothermal, converted
-      categories:
-      - natural resource
-      - in ground
-      unit: megajoule
-    amount: 0.0167455
-    source: 'Energy: 0.0167455 MJ net. other-renewables 0.0005 of the generation, 3.6 MJ / 0.1 (10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember''s class, counted alike), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: a7ff17d4-d3fe-4a70-9f2e-392b34630772
-      name: Energy, solar, converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 0.661735
-    source: 'Energy: 0.661735 MJ net. solar 0.1805 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0185.'
-  - flow:
-      uuid: 57c71b25-4663-4fad-9167-7ce5be3e8268
-      name: Energy, kinetic (in wind), converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 0.975753
-    source: 'Energy: 0.975753 MJ net. wind 0.2661 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0185.'
+    amount: 0.465713
+    source: 'Energy: 0.465713 MJ net. Biogas burnt, net; the crop''s own energy and its farming not counted.'
   - flow:
       uuid: fc1c42ce-a759-49fa-b987-f1ec5e503db1
       name: Water, cooling, unspecified natural origin
@@ -16719,72 +16671,91 @@ activities:
       - natural resource
       - in water
       unit: cubic meter
-    amount: 0.00151043
-    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0185.'
+    amount: 0.00119297
+    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2298 kWh; gas 253/198 x 0.2084 kWh; oil 1203/826 x 0.0080 kWh; bioenergy 878/553 x 0.0223 kWh; biogas-engine 35/35 x 0.0673 kWh.'
   data_quality:
     status: screening
     sources:
-    - citation: Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12
+    - citation: Eurostat, Complete energy balances (nrg_bal_c) and Electricity and derived heat production by type of fuel (nrg_bal_peh), Germany, 2024, GWh (net calorific basis)
       licence: CC-BY-4.0
-      terms: Ember publishes all its content under CC BY 4.0 (ember-energy.org/creative-commons); credit Ember in text, the Ember logo needs permission. Ember's fossil split for some countries (Canada, Mexico, China) uses third-party monthly ratios; its licence statement has no carve-out.
-      url: https://ember-energy.org/data/yearly-electricity-data/
-    - citation: IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)
-      licence: cited-facts
-      terms: IPCC's reuse terms were not readable when this file was made (the copyright pages refused automated access); secondary summaries say a limited number of figures or short excerpts may be reused with acknowledgment and other use needs permission. Only single emission factors are used, each with its table cited; no table is copied.
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters: Table A.III.1 (efficiency) and Table A.III.2 (life cycle emissions, g CO2eq/kWh)'
-      licence: cited-facts
-      terms: 'As for the 2006 Guidelines: only single efficiency and life cycle median values are used, each with its table cited; no table is copied.'
-      url: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf
-    - citation: 'US EIA, Electric Power Annual, Table 8.1 Average Operating Heat Rate for Selected Energy Sources, 2024: petroleum 11,200 Btu per kWh (coal 10,777, natural gas 7,754; coal and gas not used); electric power plants of the utility and independent power producer sectors, combined heat and power plants excluded; efficiency = 3,412 Btu per kWh divided by the heat rate (EIA FAQ 107). EIA states fuel heat contents on the gross (higher) basis (Monthly Energy Review, Appendix A), so the net-basis efficiency used here is the gross-basis one divided by 0.95, the 5 % gross-to-net difference for oils (IPCC glossary; IPCC 2006 Vol 2 Ch 1 Box 1.1 was not readable when this was made)'
+      terms: 'Eurostat''s copyright notice (ec.europa.eu/eurostat/help/copyright-notice, read 2027-01-02): CC BY 4.0, reuse of statistical data is authorised for any purpose with the source acknowledged and changes stated. Changes: fuel inputs are allocated between electricity and heat and divided by the net supply here.'
+      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
+    - citation: Commission Implementing Regulation (EU) 2018/2066, consolidated text of 2024-07-01, Annex VI, Table 1 (CO2 emission factors and net calorific values of fuels)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single factors are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20240701
+    - citation: Directive (EU) 2018/2001, consolidated text of 2024-07-16, Annex VI, part B (Carnot efficiency 0.3546 of heat at 150 degC) and part C (disaggregated typical values, biogas for electricity, maize whole plant, case 1, closed digestate)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single values are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018L2001-20240716
+    - citation: US EPA, 40 CFR Part 98, Subpart C, Table C-2 (default CH4 and N2O emission factors by fuel, gross calorific basis) and its note (coal in the energy industry, 1 g CH4 per mmBtu), edition of 2023-07-01
       licence: public-domain
-      terms: 'US government work (eia.gov/about/copyrights_reuse.php): public domain, attribution requested. One single figure is used, with its table cited.'
-      url: https://www.eia.gov/electricity/annual/html/epa_08_01.html
-    - citation: Eurostat, Complete energy balances (nrg_bal_c), electricity (E7000), Distribution losses (DL) and Final energy consumption (FC_E), GWh, 2024
-      licence: CC-BY-4.0
-      terms: Eurostat's reuse policy (commercial reuse allowed with the source, the dataset code and the access date stated, and a note of changes) is equivalent to CC BY 4.0; losses are computed from the published values here.
-      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table
+      terms: US government work (a federal regulation, govinfo.gov). Single factors are used.
+      url: https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98.xml
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     - citation: 'Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)'
       licence: own-work
       terms: Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052).
-    - citation: IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)
-      licence: cited-facts
-      terms: IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31).
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix (primary energy of electricity: 33 % for nuclear and solar thermal, 10 % for geothermal; hydro, wind and photovoltaic at the electricity itself)'
-      licence: cited-facts
-      terms: UN publication; the convention and its three single figures are used in our own form.
-      url: https://unstats.un.org/unsd/energystats/pubs/balance/2016/03.pdf
     - citation: Macknick J., Newmark R., Heath G., Hallett K.C. (2011), A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies, NREL/TP-6A20-50900, Tables 1 to 3 (medians)
       licence: cited-facts
       terms: Report of the US National Renewable Energy Laboratory (contract DE-AC36-08GO28308); single medians are used, each with its table cited; no table is copied.
       url: https://www.osti.gov/servlets/purl/1009674
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    reference_year: 2025
-    geography: Germany (Ember area), national generation mix; DE
-    notes: 'Ember 2025 generation shares: bioenergy 0.1008, coal 0.2098, gas 0.1680, hydro 0.0368, oil 0.0376, other-renewables 0.0005, solar 0.1805, wind 0.2661. Grid loss 1.82 % at this voltage (total 5.45 %: Eurostat nrg_bal_c 2024 (DE): L = DL / (DL + FC_E): Eurostat distribution losses over losses plus final energy consumption of electricity, 2024; the energy sector''s own use is not in the denominator). net imports 3.8 % of demand (ignored). The supply chain and construction count for climate change only. Impact categories beyond climate change. Energy resources carried here, the energy generated from; that of building plants and supplying fuel not modelled. Water carried here, plant operation with tower cooling (ASSUMED); reservoir evaporation not modelled. Particulate matter and precursors carried here, combustion at the plant, none for the other technologies; fuel supply and construction not modelled. Acidification carried here, SO2 and NOx. Photochemical ozone formation carried
-      here, NOx, NMVOC, CO and methane. Freshwater eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Marine eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Mineral resources not modelled, no such flow at the plant; construction and fuel supply left out. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate). Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate) (rules in lci/open/sources/category-factors.yaml).'
-  source: 'Grid electricity at high voltage per kWh delivered: the 2025 generation mix of Germany (imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third to transmission and the oil and other fossil upstream are ASSUMED where electricity-factors.yaml says so).'
+    reference_year: 2024
+    geography: Germany, all main activity producers and autoproducers of the national energy balance; DE
+    notes: 'Fuel charged to electricity, GWh net, 2024: anthracite 547, coking coal 2502, other bituminous coal 60851, coke oven coke 17, lignite 202520, brown coal briquettes 1034, coke oven gas 4126, blast furnace gas 16103, other recovered gases 1844, natural gas 166580, refinery gas 1099, liquefied petroleum gases 526, gas oil 1972, fuel oil 1757, petroleum coke 249, other oil products 4608, industrial waste 1853, non-renewable municipal waste 17599, renewable municipal waste 17599, solid biofuels 28269, biogas 59550. Combined heat and power by exergy, Carnot factor 0.3546 of heat at 150 degC, an upper bound for district heat, which leaves electricity slightly too little of the fuel. Gross production 504584 GWh less the power plants'' own use, pumping and battery charging = 468559 GWh net. Grid loss 1.76 % at this voltage (distribution losses over the electricity the grid takes in, 5.27 % for all voltages; ASSUMED one third of it at transmission, so this level stays screening). Net imports
+      5.3 % of the supply, taken as the national generation. Generation counted without burden: 8456 GWh (pumped storage and batteries, whose charging is taken off; geothermal, hydrogen, liquid biofuels and other fuels the balance gives no fuel input for). ASSUMED: briquettes as lignite, other recovered gases as oxygen steel furnace gas, all biogas from maize silage with closed digestate storage, solid biofuels as wood chips, every oil product supplied as fuel oil, the net to gross ratios for CH4 and N2O. Blast furnace and coke oven gas and waste arrive without supply burden, their combustion counts here. The EMEP/EEA guidebook is published under CC BY (EEA legal notice, read 2027-01-02). The supply activities are screening. The plants and the grid, and SF6, are not counted. Impact categories beyond climate change. Energy resources carried here, biogas; the rest through the inputs; waste and recovered gases carry none. Water carried here, plant operation with tower cooling (ASSUMED); the
+      rest through the inputs; reservoir evaporation not modelled. Particulate matter and precursors carried here, combustion at the plant, that of waste not estimated; the rest through the inputs. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through
+      the inputs. Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs (rules in lci/open/sources/category-factors.yaml).'
+  source: 'Grid electricity at high voltage per kWh delivered, Germany 2024: the fuel of the national energy balance burned in its power plants, with the supply chains of the fuels and wind, photovoltaic and hydro power as inputs, per kWh of net supply after the grid loss.'
 - id: electricity-lv
   name: grid electricity, low voltage, national generation mix (open)
   reference_product: electricity, low voltage
   unit: kilowatt hour
   location: DE
+  inputs:
+  - use: hard-coal
+    amount: 0.0200938
+    source: 'hard coal: 63917 GWh net charged to electricity (Eurostat 2024), 25.8 MJ per kg, Regulation (EU) 2018/2066 Annex VI, other bituminous coal, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: lignite
+    amount: 0.138739
+    source: 'lignite: 203554 GWh net charged to electricity (Eurostat 2024), 11.9 MJ per kg, Regulation (EU) 2018/2066 Annex VI, lignite, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: natural-gas-m3
+    amount: 0.0374102
+    source: 'natural gas: 166580 GWh net charged to electricity (Eurostat 2024), 36.116 MJ per m3, the cubic metre the supply activity is defined for, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: fuel-oil
+    amount: 0.0020503
+    source: 'oil products: 10213 GWh net charged to electricity (Eurostat 2024), 40.4 MJ per kg, Regulation (EU) 2018/2066 Annex VI, residual fuel oil; ASSUMED supply of fuel oil for every oil product, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: wood-chips
+    amount: 0.0146979
+    source: 'solid biofuels: 28269 GWh net charged to electricity (Eurostat 2024), 15.6 MJ per kg, Regulation (EU) 2018/2066 Annex VI, wood; ASSUMED all wood chips, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-wind-onshore
+    amount: 0.315
+    source: 'wind: 139813 GWh generated (Eurostat 2024); ASSUMED offshore counted as onshore, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-solar-pv
+    amount: 0.170086
+    source: 'photovoltaic: 75493 GWh generated (Eurostat 2024); ASSUMED rooftop counted as utility scale, over 468559 GWh of net generation and (1 - loss 0.0527).'
+  - use: electricity-hydropower
+    amount: 0.0506476
+    source: 'hydro without pumped storage: 22480 GWh generated (Eurostat 2024), over 468559 GWh of net generation and (1 - loss 0.0527).'
   emissions:
   - flow:
       uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
@@ -16792,32 +16763,176 @@ activities:
       categories:
       - air
       unit: kilogram
-    amount: 0.369451
-    source: fossil CO2 of combustion (IPCC 2006 Table 2.2) plus upstream and life cycle medians (AR5 Annex III Table A.III.2); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 0.362661
+    source: 'Stack CO2, 0.35102 kg: fuel charged to electricity times the factors of Regulation (EU) 2018/2066 Annex VI Table 1, biogenic CO2 left out. Biogas chain, 0.01164 kg CO2e carried as fossil CO2: 24.1 g per MJ, Directive (EU) 2018/2001 Annex VI; over 468559 GWh of net generation and (1 - loss 0.0527).'
   - flow:
       uuid: 0795345f-c7ae-410c-ad25-1845784c75f5
       name: Methane, fossil
       categories:
       - air
       unit: kilogram
-    amount: 4.54986e-06
-    source: combustion CH4 (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 8.89488e-06
+    source: Combustion CH4 of the fossil fuels and wastes, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
+  - flow:
+      uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8
+      name: Methane, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 6.2044e-06
+    source: Combustion CH4 of solid biofuels and renewable waste, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
   - flow:
       uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
       name: Dinitrogen monoxide
       categories:
       - air
       unit: kilogram
-    amount: 3.45588e-06
-    source: combustion N2O (IPCC 2006 Table 2.2 Tier 1); mix of 2025 generation shares times per-technology factors per kWh, divided by (1 - loss) 1.0576
+    amount: 5.75707e-06
+    source: Combustion N2O, 40 CFR 98 Table C-2; over 468559 GWh of net generation and (1 - loss 0.0527).
+  - flow:
+      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
+      name: Particulate Matter, < 2.5 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.94315e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
+      name: Particulate Matter, > 2.5 um and < 10um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.47837e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
+      name: Particulate Matter, > 10 um
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.26351e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
+      name: Sulfur dioxide
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.00182152
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: c1b91234-6f24-417b-8309-46111d09c457
+      name: Nitrogen oxides
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.000714858
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 87883a4e-1e3e-4c9d-90c0-f1bea36f8014
+      name: Ammonia
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.11089e-07
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
+      name: Carbon monoxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 8.0115e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
+      name: Carbon monoxide, non-fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 9.59833e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
+      name: NMVOC, non-methane volatile organic compounds
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.28483e-05
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
+      name: Mercury II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.48432e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
+      name: Cadmium II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.43998e-09
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
+      name: Lead II
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.08799e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
+      name: Arsenic ion
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.80343e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: e142b577-e934-4085-9a07-3983d4d92afb
+      name: Chromium III
+      categories:
+      - air
+      unit: kilogram
+    amount: 1.20116e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
+      name: Nickel II
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.16463e-08
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
+      name: Benzo(a)pyrene
+      categories:
+      - air
+      unit: kilogram
+    amount: 2.58321e-10
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
+  - flow:
+      uuid: 082903e4-45d8-4078-94cb-736b15279277
+      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
+      categories:
+      - air
+      unit: kilogram
+    amount: 3.33326e-14
+    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-coal 0.0021694 GJ; power-gas 0.0015433 GJ; power-oil 6.9645e-05 GJ; power-biomass 0.00022929 GJ; power-biogas 0.000483 GJ, fuel charged to electricity.'
   - flow:
       uuid: 075e433b-4be4-448e-9510-9a5029c1ce94
       name: Water
       categories:
       - air
       unit: cubic meter
-    amount: 0.00107646
-    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.000865169
+    source: 'Water consumption (evaporation). NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   - flow:
       uuid: db4566b1-bd88-427d-92da-2d25879063b9
       name: Water
@@ -16825,136 +16940,8 @@ activities:
       - water
       - surface water
       unit: cubic meter
-    amount: 0.000491966
-    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498
-      name: Particulate Matter, < 2.5 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.000185842
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: b967e1bf-f09b-4c89-8740-ace21db47bba
-      name: Particulate Matter, > 2.5 um and < 10um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.95764e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a
-      name: Particulate Matter, > 10 um
-      categories:
-      - air
-      unit: kilogram
-    amount: 3.38723e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: fd7aa71c-508c-480d-81a6-8052aad92646
-      name: Sulfur dioxide
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00191433
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: c1b91234-6f24-417b-8309-46111d09c457
-      name: Nitrogen oxides
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.00069848
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: ba2f3f82-c93a-47a5-822a-37ec97495275
-      name: Carbon monoxide, fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 6.99102e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 2cb2333c-1599-46cf-8435-3dffce627524
-      name: Carbon monoxide, non-fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.000115107
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108
-      name: NMVOC, non-methane volatile organic compounds
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.54473e-05
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 71234253-b3a7-4dfe-b166-a484ad15bee7
-      name: Mercury II
-      categories:
-      - air
-      unit: kilogram
-    amount: 5.00858e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 1c5a7322-9261-4d59-a692-adde6c12de92
-      name: Cadmium II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.62996e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 8e123669-94d3-41d8-9480-a79211fe7c43
-      name: Lead II
-      categories:
-      - air
-      unit: kilogram
-    amount: 4.33331e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: dc6dbdaa-9f13-43a8-8af5-6603688c6ad0
-      name: Arsenic ion
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.85548e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: e142b577-e934-4085-9a07-3983d4d92afb
-      name: Chromium III
-      categories:
-      - air
-      unit: kilogram
-    amount: 2.19035e-08
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: a5506f4b-113f-4713-95c3-c819dde6e48b
-      name: Nickel II
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.42019e-07
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 5e13c2ab-5466-4ff5-816d-702dfdf25f76
-      name: Benzo(a)pyrene
-      categories:
-      - air
-      unit: kilogram
-    amount: 1.43387e-09
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 082903e4-45d8-4078-94cb-736b15279277
-      name: Dioxins, measured as 2,3,7,8-tetrachlorodibenzo-p-dioxin
-      categories:
-      - air
-      unit: kilogram
-    amount: 8.55425e-14
-    source: 'Combustion at the plant: EMEP/EEA 2023, 1.A.1.a Tier 1 (sets of category-factors.yaml), power-biomass 0.001279 GJ; power-coal 0.0020478 GJ; power-gas 0.0011629 GJ; power-oil 0.00044636 GJ, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.000372074
+    source: 'Water returned, withdrawal less consumption. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   resources:
   - flow:
       uuid: 01c12fca-ad8b-4902-8b48-2d5afe3d3a0f
@@ -16963,71 +16950,8 @@ activities:
       - natural resource
       - biotic
       unit: megajoule
-    amount: 1.27896
-    source: 'Energy: 1.27896 MJ net. bioenergy 0.1008 of the generation, 3.6 MJ / 0.3 (ASSUMED 30 % net, a dedicated solid biomass steam plant), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: b6d0042d-0ef8-49ed-9162-a07ff1ccf750
-      name: Coal, hard, unspecified
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.079374
-    source: 'Energy: 2.04785 MJ net / 25.8 MJ per kilogram (IPCC 2006 Table 1.2, other bituminous coal). coal 0.2098 of the generation, 3.6 MJ / 0.39 (efficiency 0.39 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 7c337428-fb1b-45c7-bbb2-2ee4d29e17ba
-      name: Gas, natural
-      categories:
-      - natural resource
-      - in ground
-      unit: standard cubic meter
-    amount: 0.0321996
-    source: 'Energy: 1.16292 MJ net / 36.116 MJ per standard cubic meter (the cubic metre of DESNZ 2026, as heat-natural-gas-furnace). gas 0.1680 of the generation, 3.6 MJ / 0.55 (efficiency 0.55 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: c0dd7ccd-9e7a-42b3-b899-dfd18c2150ca
-      name: Energy, potential (in hydropower reservoir), converted
-      categories:
-      - natural resource
-      - in water
-      unit: megajoule
-    amount: 0.140012
-    source: 'Energy: 0.140012 MJ net. hydro 0.0368 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 88d06db9-59a1-4719-9174-afeb1fa4026a
-      name: Oil, crude
-      categories:
-      - natural resource
-      - in ground
-      unit: kilogram
-    amount: 0.0105523
-    source: 'Energy: 0.446364 MJ net / 42.3 MJ per kilogram (IPCC 2006 Table 1.2, crude oil). oil 0.0376 of the generation, 3.6 MJ / 0.321 (efficiency 0.321 of electricity-factors.yaml), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 8bc09c04-2190-4ee2-9ee2-ae988ccd4e0c
-      name: Energy, geothermal, converted
-      categories:
-      - natural resource
-      - in ground
-      unit: megajoule
-    amount: 0.0173885
-    source: 'Energy: 0.0173885 MJ net. other-renewables 0.0005 of the generation, 3.6 MJ / 0.1 (10 %, UN energy balances, geothermal; tidal and wave power, a small part of Ember''s class, counted alike), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: a7ff17d4-d3fe-4a70-9f2e-392b34630772
-      name: Energy, solar, converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 0.687145
-    source: 'Energy: 0.687145 MJ net. solar 0.1805 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
-  - flow:
-      uuid: 57c71b25-4663-4fad-9167-7ce5be3e8268
-      name: Energy, kinetic (in wind), converted
-      categories:
-      - natural resource
-      - in air
-      unit: megajoule
-    amount: 1.01322
-    source: 'Energy: 1.01322 MJ net. wind 0.2661 of the generation, 3.6 MJ / 1 (the electricity itself), times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.482996
+    source: 'Energy: 0.482996 MJ net. Biogas burnt, net; the crop''s own energy and its farming not counted.'
   - flow:
       uuid: fc1c42ce-a759-49fa-b987-f1ec5e503db1
       name: Water, cooling, unspecified natural origin
@@ -17035,68 +16959,61 @@ activities:
       - natural resource
       - in water
       unit: cubic meter
-    amount: 0.00156843
-    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: bioenergy 878/553; coal 1005/687; gas 253/198; oil 1203/826; other-renewables 10/10; solar 26/26, times the share and 1 / (1 - loss) 1.0576.'
+    amount: 0.00123724
+    source: 'Water withdrawal. NREL/TP-6A20-50900 medians, gal per MWh withdrawn/consumed, tower cooling ASSUMED: coal 1005/687 x 0.2383 kWh; gas 253/198 x 0.2161 kWh; oil 1203/826 x 0.0083 kWh; bioenergy 878/553 x 0.0231 kWh; biogas-engine 35/35 x 0.0698 kWh.'
   data_quality:
-    status: screening
+    status: sourced
     sources:
-    - citation: Ember, Yearly Electricity Data, CC BY 4.0, https://ember-energy.org/data/yearly-electricity-data/, accessed 2026-12-12
+    - citation: Eurostat, Complete energy balances (nrg_bal_c) and Electricity and derived heat production by type of fuel (nrg_bal_peh), Germany, 2024, GWh (net calorific basis)
       licence: CC-BY-4.0
-      terms: Ember publishes all its content under CC BY 4.0 (ember-energy.org/creative-commons); credit Ember in text, the Ember logo needs permission. Ember's fossil split for some countries (Canada, Mexico, China) uses third-party monthly ratios; its licence statement has no carve-out.
-      url: https://ember-energy.org/data/yearly-electricity-data/
-    - citation: IPCC 2006 Guidelines for National Greenhouse Gas Inventories, Vol 2 Energy, Ch 2 Stationary Combustion, Table 2.2 (default emission factors, energy industries)
-      licence: cited-facts
-      terms: IPCC's reuse terms were not readable when this file was made (the copyright pages refused automated access); secondary summaries say a limited number of figures or short excerpts may be reused with acknowledgment and other use needs permission. Only single emission factors are used, each with its table cited; no table is copied.
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters: Table A.III.1 (efficiency) and Table A.III.2 (life cycle emissions, g CO2eq/kWh)'
-      licence: cited-facts
-      terms: 'As for the 2006 Guidelines: only single efficiency and life cycle median values are used, each with its table cited; no table is copied.'
-      url: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf
-    - citation: 'US EIA, Electric Power Annual, Table 8.1 Average Operating Heat Rate for Selected Energy Sources, 2024: petroleum 11,200 Btu per kWh (coal 10,777, natural gas 7,754; coal and gas not used); electric power plants of the utility and independent power producer sectors, combined heat and power plants excluded; efficiency = 3,412 Btu per kWh divided by the heat rate (EIA FAQ 107). EIA states fuel heat contents on the gross (higher) basis (Monthly Energy Review, Appendix A), so the net-basis efficiency used here is the gross-basis one divided by 0.95, the 5 % gross-to-net difference for oils (IPCC glossary; IPCC 2006 Vol 2 Ch 1 Box 1.1 was not readable when this was made)'
+      terms: 'Eurostat''s copyright notice (ec.europa.eu/eurostat/help/copyright-notice, read 2027-01-02): CC BY 4.0, reuse of statistical data is authorised for any purpose with the source acknowledged and changes stated. Changes: fuel inputs are allocated between electricity and heat and divided by the net supply here.'
+      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_peh/default/table
+    - citation: Commission Implementing Regulation (EU) 2018/2066, consolidated text of 2024-07-01, Annex VI, Table 1 (CO2 emission factors and net calorific values of fuels)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single factors are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20240701
+    - citation: Directive (EU) 2018/2001, consolidated text of 2024-07-16, Annex VI, part B (Carnot efficiency 0.3546 of heat at 150 degC) and part C (disaggregated typical values, biogas for electricity, maize whole plant, case 1, closed digestate)
+      licence: CC-BY-4.0
+      terms: 'EUR-Lex legal notice (read 2027-01-02): consolidated texts are licensed under CC BY 4.0. Single values are used, in our own form.'
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018L2001-20240716
+    - citation: US EPA, 40 CFR Part 98, Subpart C, Table C-2 (default CH4 and N2O emission factors by fuel, gross calorific basis) and its note (coal in the energy industry, 1 g CH4 per mmBtu), edition of 2023-07-01
       licence: public-domain
-      terms: 'US government work (eia.gov/about/copyrights_reuse.php): public domain, attribution requested. One single figure is used, with its table cited.'
-      url: https://www.eia.gov/electricity/annual/html/epa_08_01.html
-    - citation: Eurostat, Complete energy balances (nrg_bal_c), electricity (E7000), Distribution losses (DL) and Final energy consumption (FC_E), GWh, 2024
-      licence: CC-BY-4.0
-      terms: Eurostat's reuse policy (commercial reuse allowed with the source, the dataset code and the access date stated, and a note of changes) is equivalent to CC BY 4.0; losses are computed from the published values here.
-      url: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table
+      terms: US government work (a federal regulation, govinfo.gov). Single factors are used.
+      url: https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol23/xml/CFR-2023-title40-vol23-part98.xml
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
+    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
+      licence: cited-facts
+      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
+      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
     - citation: 'Library estimate: the rules and ASSUMED values of lci/open/sources/category-factors.yaml (energy, water, particulate, nutrient and mineral flows)'
       licence: own-work
       terms: Computed by this library from stated figures and assumptions; published under the library's CC BY 4.0 (ADR 0052).
-    - citation: IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1, Table 1.2 (default net calorific values) and Table 1.4 (default CO2 emission factors)
-      licence: cited-facts
-      terms: IPCC report; single default values are used, each with its table cited; no table is copied. The values this library had not cited before are recalled, not re-read (the IPCC site refused the download on 2026-12-31).
-      url: https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html
-    - citation: 'United Nations Statistics Division, 2016 Energy Balances, Concepts and definitions, p. ix (primary energy of electricity: 33 % for nuclear and solar thermal, 10 % for geothermal; hydro, wind and photovoltaic at the electricity itself)'
-      licence: cited-facts
-      terms: UN publication; the convention and its three single figures are used in our own form.
-      url: https://unstats.un.org/unsd/energystats/pubs/balance/2016/03.pdf
     - citation: Macknick J., Newmark R., Heath G., Hallett K.C. (2011), A Review of Operational Water Consumption and Withdrawal Factors for Electricity Generating Technologies, NREL/TP-6A20-50900, Tables 1 to 3 (medians)
       licence: cited-facts
       terms: Report of the US National Renewable Energy Laboratory (contract DE-AC36-08GO28308); single medians are used, each with its table cited; no table is copied.
       url: https://www.osti.gov/servlets/purl/1009674
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    - citation: EMEP/EEA air pollutant emission inventory guidebook 2023, chapter 1.A.1 Energy industries, Tables 3-2 to 3-9 (Tier 1, public electricity and heat)
-      licence: cited-facts
-      terms: European Environment Agency guidebook; single default factors are used, each with its table cited; no table is copied.
-      url: https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023
-    reference_year: 2025
-    geography: Germany (Ember area), national generation mix; DE
-    notes: 'Ember 2025 generation shares: bioenergy 0.1008, coal 0.2098, gas 0.1680, hydro 0.0368, oil 0.0376, other-renewables 0.0005, solar 0.1805, wind 0.2661. Grid loss 5.45 % at this voltage (total 5.45 %: Eurostat nrg_bal_c 2024 (DE): L = DL / (DL + FC_E): Eurostat distribution losses over losses plus final energy consumption of electricity, 2024; the energy sector''s own use is not in the denominator). net imports 3.8 % of demand (ignored). The supply chain and construction count for climate change only. Low voltage: low voltage carries the total loss, as medium voltage does (the national statistics give one total; medium voltage keeps it as a conservative bound, #1758), so the two levels have the same result per kWh until a sourced split of the distribution loss exists (#1811). Impact categories beyond climate change. Energy resources carried here, the energy generated from; that of building plants and supplying fuel not modelled. Water carried here, plant operation with tower cooling
-      (ASSUMED); reservoir evaporation not modelled. Particulate matter and precursors carried here, combustion at the plant, none for the other technologies; fuel supply and construction not modelled. Acidification carried here, SO2 and NOx. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane. Freshwater eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Marine eutrophication not modelled, no such flow at the plant; construction and fuel supply left out. Mineral resources not modelled, no such flow at the plant; construction and fuel supply left out. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate). Freshwater ecotoxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate) (rules
-      in lci/open/sources/category-factors.yaml).'
-  source: 'Grid electricity at low voltage per kWh delivered: the 2025 generation mix of Germany (imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third to transmission and the oil and other fossil upstream are ASSUMED where electricity-factors.yaml says so).'
+    reference_year: 2024
+    geography: Germany, all main activity producers and autoproducers of the national energy balance; DE
+    notes: 'Fuel charged to electricity, GWh net, 2024: anthracite 547, coking coal 2502, other bituminous coal 60851, coke oven coke 17, lignite 202520, brown coal briquettes 1034, coke oven gas 4126, blast furnace gas 16103, other recovered gases 1844, natural gas 166580, refinery gas 1099, liquefied petroleum gases 526, gas oil 1972, fuel oil 1757, petroleum coke 249, other oil products 4608, industrial waste 1853, non-renewable municipal waste 17599, renewable municipal waste 17599, solid biofuels 28269, biogas 59550. Combined heat and power by exergy, Carnot factor 0.3546 of heat at 150 degC, an upper bound for district heat, which leaves electricity slightly too little of the fuel. Gross production 504584 GWh less the power plants'' own use, pumping and battery charging = 468559 GWh net. Grid loss 5.27 % at this voltage (distribution losses over the electricity the grid takes in, 5.27 % for all voltages; the statistic gives no split). Net imports 5.3 % of the supply, taken as the national
+      generation. Generation counted without burden: 8456 GWh (pumped storage and batteries, whose charging is taken off; geothermal, hydrogen, liquid biofuels and other fuels the balance gives no fuel input for). ASSUMED: briquettes as lignite, other recovered gases as oxygen steel furnace gas, all biogas from maize silage with closed digestate storage, solid biofuels as wood chips, every oil product supplied as fuel oil, the net to gross ratios for CH4 and N2O. Blast furnace and coke oven gas and waste arrive without supply burden, their combustion counts here. The EMEP/EEA guidebook is published under CC BY (EEA legal notice, read 2027-01-02). The supply activities are screening. The plants and the grid, and SF6, are not counted. Impact categories beyond climate change. Energy resources carried here, biogas; the rest through the inputs; waste and recovered gases carry none. Water carried here, plant operation with tower cooling (ASSUMED); the rest through the inputs; reservoir evaporation
+      not modelled. Particulate matter and precursors carried here, combustion at the plant, that of waste not estimated; the rest through the inputs. Acidification carried here, SO2, NOx and NH3; the rest through the inputs. Photochemical ozone formation carried here, NOx, NMVOC, CO and methane; the rest through the inputs. Freshwater eutrophication through the inputs only, as far as each carries it; own phosphorus to water not modelled. Marine eutrophication through the inputs only, as far as each carries it; own nitrogen to water not modelled. Mineral resources through the inputs only, as far as each carries it; any ore or rock taken here not modelled. Ozone depletion not modelled, no loss of an ozone-depleting substance is counted in the open activities. Ionising radiation not modelled, the open flow list of the library holds no radionuclide. Human toxicity carried here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs. Freshwater ecotoxicity carried
+      here, coarse air inventory (ASSUMED 0.1 to 10 times estimate); the rest through the inputs (rules in lci/open/sources/category-factors.yaml).'
+  source: 'Grid electricity at low voltage per kWh delivered, Germany 2024: the fuel of the national energy balance burned in its power plants, with the supply chains of the fuels and wind, photovoltaic and hydro power as inputs, per kWh of net supply after the grid loss.'
 - id: electricity-mv
   name: grid electricity, medium voltage, national generation mix (open)
   reference_product: electricity, medium voltage

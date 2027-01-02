@@ -1393,7 +1393,7 @@ Spot checks by hand (each is a test):
 |---|---|---:|---:|
 | `electricity-coal`, 1 kWh | efficiency 0.39 | 3.6 / 0.39 = 9.231 MJ | 0.35778 kg x 25.8 = 9.231 MJ |
 | `electricity-mv` FR, 1 kWh | nuclear share and grid loss of its notes | share x 3.6 / 0.33 / (1 - loss) | uranium, 8.07 MJ |
-| `heat-natural-gas-furnace`, 1 MJ | 0.031826 m3 of gas; 0.064361 kg CO2 | 1.149 MJ; over 56.1 g per MJ: 1.147 MJ | through `natural-gas-supply`, 1.149 MJ |
+| `heat-natural-gas-furnace`, 1 MJ | 0.0329623 m3 of gas; 0.0667857 kg CO2 | 1.190 MJ; over 56.1 g per MJ: 1.190 MJ | through `natural-gas-supply`, 1.190 MJ |
 | `container-ship-freight`, 1 t km | direct CO2 0.01592 kg | over 77.4 g per MJ: 0.2057 MJ | 0.0048626 kg x 42.3 = 0.2057 MJ |
 
 Results of the open build for the default site (DE), per unit, over the whole chain:

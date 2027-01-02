@@ -11,7 +11,8 @@ gross generation; net imports ignored), per technology the emissions per kWh gen
 IPCC 2006 Table 2.2 Tier 1 combustion factors times the fuel input 3.6 / efficiency, plus the AR5
 upstream as fossil CO2; others: the AR5 Annex III life cycle median as fossil CO2), summed by the
 shares, then divided by (1 - loss) for the grid loss to the voltage level (high voltage:
-transmission loss only, medium and low voltage: transmission and distribution). A technology
+transmission loss only, medium and low voltage: transmission and distribution). A location
+under ``balances`` of the factors file (Germany, #3162) comes from ``open_electricity_balance.py``. A technology
 activity is one technology's factors per kWh generated, without grid loss.
 
     python3 scripts/open_electricity.py --library .            # write lci/open/electricity.yaml
@@ -77,6 +78,8 @@ HEADER = """\
 # (1 - loss), the loss total from Eurostat (EU members and aggregate) or US EIA (all others), one third of it
 # at transmission (ASSUMED): high voltage carries the transmission loss, medium and low voltage the
 # total. Infrastructure, SF6 and transformers are excluded.
+# Germany (#3162) is not modelled this way: scripts/open_electricity_balance.py takes the fuel its power
+# plants burned from the national energy balance (Eurostat 2024, CC BY 4.0), with the fuels' supply as inputs.
 # Technology activities (#1811): one technology per kWh generated at the plant (GLO, no grid loss),
 # with the same factors as the mixes (and extra technologies that are no Ember share: open-cycle gas,
 # biogas engines, offshore wind, rooftop PV, CSP).
@@ -191,6 +194,8 @@ def mix_emissions(shares: dict[str, float], technologies: dict) -> dict[str, flo
 
 
 def build(library: Path) -> str:
+    import open_electricity_balance as balance  # it imports this module
+
     factors = load_factors(library)
     categories = open_categories.load_factors(library)
     technologies = factors["technologies"]
@@ -207,6 +212,9 @@ def build(library: Path) -> str:
     ]
     activities = []
     for code in sorted(factors["locations"]):
+        if code in factors.get("balances", {}):
+            activities += balance.activities(library, code, factors, categories)
+            continue
         loc = factors["locations"][code]
         year = generation_year(factors, code)
         gen = generation(rows, code, loc, year)

@@ -152,8 +152,8 @@ EXACT = [
     ("lube-oil", "GLO", 1.1168, 1e-9, "DESNZ 2026 WTT lubricants, per kg"),
     # lorry per tkm: tank-to-wheel CO2 0.10205 + CH4 7e-7 x 29.8 + N2O 5.6e-6 x 273 + diesel 0.03225 kg x 0.752
     ("lorry-freight", "GLO", 0.10205 + 7e-7 * 29.8 + 5.6e-6 * 273 + 0.03225 * 0.752, 1e-9, "DESNZ 2026 average HGV, tank-to-wheel plus the diesel's well-to-tank"),
-    # furnace per MJ heat: CO2 0.064361 + CH4 3.5e-6 x 29.8 + N2O 1.1e-7 x 273 + gas 0.031826 m3 x the site's gas supply
-    ("heat-natural-gas-furnace", "GLO", None, 1e-9, "DESNZ 2026 natural gas, 0.87 efficiency, the site's gas supply chain included"),
+    # furnace per MJ heat at 84 %: 56.1 g CO2 per MJ gas, CH4 1 g and N2O 0.1 g per mmBtu gross, the gas at 36.116 MJ per m3
+    ("heat-natural-gas-furnace", "GLO", None, 1e-5, "Regulation (EU) 2018/2066 natural gas, 0.84 efficiency, the site's gas supply chain included"),
     # limestone: the quarry diesel's CO2 + DE grid electricity + diesel supply (a derived value through the chain)
     ("limestone", "GLO", None, 1e-9, "own CO2 0.0028062 + 0.0029845 kWh x grid DE + 0.00088683 kg x diesel supply"),
 ]
@@ -166,7 +166,8 @@ def test_per_unit_result_matches_the_figure_of_the_source(gwp, open_id, location
         assert SKIPPED[f"{open_id}:{location}"] == []
         expected = 0.0028062 + 0.0029845 * _score("electricity-mv", SITE) + 0.00088683 * 0.752
     if open_id == "heat-natural-gas-furnace":
-        expected = 0.064361 + 3.5e-6 * 29.8 + 1.1e-7 * 273 + 0.031826 * _score("natural-gas-supply", SITE)
+        trace = (1.0e-6 * 29.8 + 1.0e-7 * 273) / 1.055056 / 0.90  # kg CO2e per MJ net
+        expected = (0.0561 + trace + _score("natural-gas-supply", SITE) / 36.116) / 0.84
     assert SKIPPED[f"{open_id}:{location}"] == [], "a closed chain is asserted here"
     assert got == pytest.approx(expected, rel=rel), what
 
