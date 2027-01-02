@@ -345,3 +345,9 @@ form (`sources/category-factors.yaml` names the table of each). No table is copi
 European Environment Agency, [EMEP/EEA air pollutant emission inventory guidebook 2023](https://www.eea.europa.eu/en/analysis/publications/emep-eea-guidebook-2023),
 chapters 1.A.1, 1.B.1.b, 2.C.1, 2.C.5 and 5.C.1.a. Individual cited facts in our
 screening model, converted to mg/GJ or mg/kg in category-factors.yaml.
+
+### On-site ozone generation (#3171)
+
+T. Sh. Ustabaev et al., [Membranes 16 (2026), 331, Ozonation](https://www.mdpi.com/2077-0375/16/10/331),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The library selects the upper end
+of the reported generator electricity range for an assumed air-fed case.
