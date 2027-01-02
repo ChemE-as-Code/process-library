@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-02 | C-301, PFD and LCA | D-018 sets reflux and stages from binary stage balances and updates heat and power | #3098 confirmed the stripping shortfall |
 | 2026-12-12 | lca/mappings.yaml | comment: the chilled water (5 degC) links the shared chilled-water entry at its 1 degC level, utility-ice-water (library ADR 0049) | library cold levels; no exchange changes here |
 | 2026-12-12 | lca/mappings.yaml | comment: the shared vocabulary now has a chilled-water entry (library ADR 0048), but it serves 6 degC or warmer, so this plant's 5 degC chilled water stays a gap | library-wide chilled-water link; no exchange changes |
 | 2026-11-12 | DESIGN.md | source register SRC-6 no longer calls the package values open data: it names chemicals 1.5.2 and thermo 0.6.1 and the table or method of each value (the packaged CRC tables, ATcT, the NIST WebBook data, Poling's polynomials, WEBBOOK_SHOMATE, and thermo's VDI_PPDS correlation, VDI Heat Atlas 2nd ed., behind PCl3's vapour pressure and heat of vaporisation), the underlying works not read | issue #426: ADR 0037 sweep of the older source registers; text only, no number changes |
