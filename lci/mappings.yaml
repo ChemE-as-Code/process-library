@@ -1133,11 +1133,37 @@ technosphere:
     activity: {name: "market for transport, freight, lorry, unspecified", reference_product: "transport, freight, lorry, unspecified", unit: ton kilometer, location: RER}
     open:
       activity: lorry-freight
+      site: true
+      fallback: GLO
       source: >-
-        The open profile (ADR 0052): the average heavy goods vehicle of the UK Government GHG
+        US average across all medium and heavy trucks as a proxy for combination trucks (EPA and FAF 2022, transport.yaml). Else the average heavy goods vehicle of the UK Government GHG
         conversion factors 2026 (OGL v3.0), per tonne-kilometre at the fleet's average load, location
         GLO as a screening proxy (lci/open/lorry.yaml, #1761).
     source: Road transport of construction materials, spares and consumables.
+  freight-rail:
+    activity: {name: "market for transport, freight, rail", reference_product: "transport, freight, rail", unit: ton kilometer, location: RER}
+    open:
+      activity: rail-freight-diesel
+      site: true
+      fallback: GLO
+      source: US EPA Hub 2025 Table 8 freight rail factor for 2022 in transport.yaml, otherwise the global proxy.
+    source: Freight by rail, diesel. Default background market name ASSUMED, unverified.
+  freight-inland-barge:
+    activity: {name: "market for transport, freight, inland waterways, barge", reference_product: "transport, freight, inland waterways, barge", unit: ton kilometer, location: RER}
+    open:
+      activity: inland-barge-freight
+      site: true
+      fallback: GLO
+      source: US EPA and FAF 2022 screening estimate in transport.yaml, otherwise the global proxy.
+    source: Freight by inland waterway, barge. Default background market name ASSUMED, unverified.
+  freight-pipeline-gas:
+    activity: {name: "market for transport, freight, pipeline, natural gas", reference_product: "transport, freight, pipeline, natural gas", unit: ton kilometer, location: RER}
+    open:
+      activity: freight-pipeline-gas
+      site: true
+      fallback: GLO
+      source: US EPA and FAF 2022 screening estimate in transport.yaml, otherwise the global proxy.
+    source: Freight by natural gas pipeline recompression. Default background market name ASSUMED, unverified.
   diesel:
     activity: {name: "market for diesel", reference_product: "diesel", unit: kilogram, location: RER}
     open:
@@ -1146,7 +1172,7 @@ technosphere:
         The open profile (ADR 0052): well-to-tank of road diesel per kg from the UK Government GHG
         conversion factors 2026 (OGL v3.0), a CO2e figure carried as fossil CO2 (lci/open/lorry.yaml, #1761).
     source: >-
-      Road diesel bought as the fuel of a vehicle; used by the open lorry activity (lorry-freight) only.
+      Road diesel, also used as a supply proxy for diesel rail and marine freight.
     notes: "not checked: no ecoinvent licence"
   platinum:
     activity: {name: "market for platinum", reference_product: "platinum", unit: kilogram, location: GLO}
@@ -4704,7 +4730,7 @@ proxies:
     inputs:
       - {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}, amount: 0.710365, content: {component: BZ, fraction: 0.998648}, source: "78.114 / 110.112 = 0.709405 kg benzene per kg hydroquinone by the reaction (registry molar masses, IUPAC 2021), counted by the benzene of the library's btx-1 (99.86 wt%): 0.709405 / 0.998648 kg"}
       - {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, amount: 0.767465, content: {component: C3H6, fraction: 0.995916}, source: "2 x 42.081 / 110.112 = 0.764331 kg propylene per kg hydroquinone by the reaction (registry molar masses), counted by the propylene of the library's propylene-pdh-1 (99.59 wt%): 0.764331 / 0.995916 kg"}
-      - {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, amount: 0.583289, content: {component: O2, fraction: 0.996401}, source: "2 x 31.998 / 110.112 = 0.581190 kg O2 per kg hydroquinone by the reaction (registry molar masses), counted by the O2 of the library's asu-1 gaseous oxygen (99.64 wt%): 0.581190 / 0.996401 kg. US 4,801,758 A oxidises with oxygen; ASSUMED from an air separation unit (a plant oxidising with air takes it free, so this counts the ASU's power on top)"}
+      - {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, amount: 0.584024, content: {component: O2, fraction: 0.995147}, source: "2 x 31.998 / 110.112 = 0.581190 kg O2 per kg hydroquinone by the reaction (registry molar masses), counted by the O2 of the library's asu-1 gaseous oxygen (99.51 wt%, asu-1 D-125): 0.581190 / 0.995147 kg. US 4,801,758 A oxidises with oxygen; ASSUMED from an air separation unit (a plant oxidising with air takes it free, so this counts the ASU's power on top)"}
     coproducts:
       - {chemical: acetone, amount: 1.054926, source: "2 x 58.080 / 110.112 kg acetone per kg hydroquinone by the reaction (registry molar masses): the acid cleavage of the dihydroperoxide gives two acetone per hydroquinone (US 4,801,758 A)"}
     allocation:

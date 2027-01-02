@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1183
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Bioceramics: zirconia-toughened alumina femoral heads
 
 **Unreviewed discovery brief for [#1183](https://github.com/ChemE-as-Code/process-library/issues/1183) under [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** No process ID is reserved. Calculation maturity and review are **not assessed**.

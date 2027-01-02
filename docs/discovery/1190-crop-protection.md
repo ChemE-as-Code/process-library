@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1190
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Crop protection: technical glyphosate acid by oxidation of PMIDA
 
 [Issue #1190](https://github.com/ChemE-as-Code/process-library/issues/1190) ·

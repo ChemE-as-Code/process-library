@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1201
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # n-Valeraldehyde by low-pressure hydroformylation of 1-butene
 
 [Issue #1201](https://github.com/ChemE-as-Code/process-library/issues/1201) · P3 ·
