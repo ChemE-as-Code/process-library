@@ -114,6 +114,7 @@ TOOLING_SCRIPTS = (
     "open_egrid",
     "open_electricity",
     "open_gas",
+    "open_gas_us",
     "open_input_output",
     "open_steam",
     "publication",

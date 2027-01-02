@@ -1,0 +1,82 @@
+# Factors and provenance of lci/open/natural-gas-us.yaml (generator: scripts/open_gas_us.py, #3164).
+# Every number carries its source. Values marked ASSUMED are modelling choices without a source.
+# Extracts: natural-gas-us-states.csv, natural-gas-us-flows.csv, egrid-2023-gas-by-state.csv.
+schema: cheme-as-code/lci-open-natural-gas-us-factors/v1
+intensity_year: 2022   # EPA state inventory (latest edition) over EIA volumes of the same year
+supply_year: 2023      # EIA production and movements, the year of eGRID2023
+
+sources:
+  eia:
+    citation: "US EIA, Natural Gas bulk file NG.zip (edition 2026-12-31), annual 2022 and 2023: dry production, plant liquids, lease, plant, and pipeline and distribution fuel, interstate and international receipts, deliveries to consumers, LNG exports by terminal"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105 (eia.gov/about/copyrights_reuse.php, attribution requested)"
+    url: "https://www.eia.gov/opendata/bulk/NG.zip"
+    accessed: "2027-01-02"
+    sha256: f1a216643a3c3e35a1bc16096819e567264cd461d1337e2d51171ff6f21b717c
+  eia-crude:
+    citation: "US EIA, Crude Oil Production, annual, by state (edition 2026-12-31), 2022"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105 (attribution requested)"
+    url: "https://www.eia.gov/dnav/pet/pet_crd_crpdn_adc_mbbl_a.htm"
+    accessed: "2027-01-02"
+    sha256: 00024429de93ff39b90612fe7dfc00f6758592d8d7ecaf006799bbcfaa00ac69
+  eia-mer:
+    citation: "US EIA, Monthly Energy Review (edition December 2026), primary energy production by source, 2022"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105 (attribution requested)"
+    url: "https://www.eia.gov/opendata/bulk/TOTAL.zip"
+    accessed: "2027-01-02"
+  eia-co2:
+    citation: "US EIA, Carbon Dioxide Emissions Coefficients (release 2024-09-18), natural gas"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105 (attribution requested)"
+    url: "https://www.eia.gov/environment/emissions/co2_vol_mass.php"
+    accessed: "2027-01-02"
+  epa:
+    citation: "US EPA, Inventory of U.S. Greenhouse Gas Emissions and Sinks by State: 1990-2022 (August 2024 data, method report EPA-430-R-24-006), natural gas and petroleum systems, 2022; its production and exploration estimates partly use GHGRP Subpart W data by basin"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105"
+    url: "https://www.epa.gov/system/files/other-files/2024-09/allstateghgdata90-22_v082924.zip"
+    accessed: "2027-01-02"
+    sha256: 2f12c30eadd5ea663ccce47802c382131a3777410998c44d320fcb5fcfb39cf4
+  egrid:
+    citation: "US EPA eGRID2023 revision 2, PLNT23 (annual gas net generation of each plant, by subregion and state)"
+    licence: public-domain
+    terms: "US government work, public domain under 17 U.S.C. 105"
+    url: "https://www.epa.gov/system/files/documents/2025-06/egrid2023_data_rev2.xlsx"
+    accessed: "2027-01-02"
+    sha256: 895cd81dd8662406189ad8adf5a2578dcb362cdb5cff7cca81b10ee6bd2447c6
+
+gwp100_ch4_epa: 28          # AR5, the factor the EPA workbook states its CH4 in (its README)
+gwp100_ch4_fossil: 29.8     # AR6, only for the CO2e that notes print
+m3_per_cubic_foot: 0.028316846592   # exact, 0.3048 m cubed
+# Heat contents (higher heating value), US 2022, from the MER energy over the volume of the same year:
+dry_gas_btu_per_cf: 1036.0          # 37560.120 trillion Btu / 36254942 million cubic feet
+plant_liquids_btu_per_cf: 2518.1    # 7741.902 trillion Btu / 3074515 million cubic feet (gaseous equivalent)
+crude_mmbtu_per_barrel: 5.684       # 24950.896 trillion Btu / 4389672 thousand barrels
+fuel_co2_kg_per_mcf: 54.81          # eia-co2, kg CO2 per thousand cubic feet of natural gas burned
+
+# EIA's pipeline and distribution use includes the fuel of LNG liquefaction (table notes). Louisiana's rose
+# from 36412 (2015) to 281001 million cubic feet (2022) as its LNG exports rose from 0 to 2453266: 0.0997 per
+# unit exported. ASSUMED all of that rise is liquefaction fuel; taken off for the terminals below.
+liquefaction_fuel_share: 0.0997
+# LNG terminals ASSUMED to burn gas for liquefaction. Left out: Freeport TX and Elba Island GA (ASSUMED
+# electric drives; Georgia's pipeline use is below a tenth of Elba Island's exports).
+liquefaction_terminals: {YSPL: LA, YCAM: LA, YCCPL: LA, YCRP: TX, YCPT: MD}
+
+# A state with less net pipeline gas takes the US mean intensity: its ratio is not meaningful (ASSUMED).
+min_net_production_mmcf: 10000
+
+# EIA's weekly storage regions (ir.eia.gov/ngs/notes.html, accessed 2027-01-02). Alaska and Hawaii are in none.
+regions:
+  US-EIA-EAST: {name: East, states: [CT, DC, DE, FL, GA, MA, MD, ME, NC, NH, NJ, NY, OH, PA, RI, SC, VA, VT, WV]}
+  US-EIA-MIDWEST: {name: Midwest, states: [IA, IL, IN, KY, MI, MN, MO, TN, WI]}
+  US-EIA-MOUNTAIN: {name: Mountain, states: [AZ, CO, ID, MT, ND, NE, NM, NV, SD, UT, WY]}
+  US-EIA-PACIFIC: {name: Pacific, states: [CA, OR, WA]}
+  US-EIA-SOUTHCENTRAL: {name: South Central, states: [AL, AR, KS, LA, MS, OK, TX]}
+
+# eGRID subregions without a version: they fall back to US.
+omitted_subregions:
+  AKGD: "Alaska: the state's lease and plant fuel is mostly the North Slope's, which no pipeline joins to the users' market; EIA does not split the fuel (OPEN)"
+  AKMS: "Alaska, as AKGD (OPEN)"
+  PRMS: "Puerto Rico: supplied by LNG, outside EIA's state movements (OPEN)"

@@ -3326,6 +3326,19 @@ def _open_input_target(linker: Linker, item: dict, where: str) -> dict:
     return target
 
 
+def _at_own_location(linker: Linker, target: dict, location: str) -> None:
+    """Point a site input of an open activity's version at *location* to that location's version
+    (ADR 0085): the grid of US-ERCT burns the gas of US-ERCT, not of the default site. Up the
+    hierarchy, then the entry's fallback, as the installer's ``_site_version`` does; an install
+    with a location still moves every site input there (ADR 0059)."""
+    fallback = target.get("atlas open fallback")
+    if not fallback:
+        return
+    oid = target["atlas code"].split(":")[1]
+    chosen, _ = rg.resolve({a["location"] for a in linker.open_activities[oid]}, location, linker.hierarchy, fallback, last=None)
+    target.update({"location": chosen, "atlas code": f"open:{oid}:{chosen}"})
+
+
 def open_standalone(linker: Linker) -> list[tuple[str, str, bool]]:
     """ADR 0063: every activity of lci/open is exported in the open variant, also one that no
     exchange of the build reaches (a standalone screening product of #1811, published for studies
@@ -3370,7 +3383,8 @@ def open_closure(linker: Linker) -> None:
 def open_background_activities(linker: Linker, version: str, commit: str | None) -> list[Activity]:
     """The open background activities an exported exchange reaches (ADR 0052), every location of
     one that follows the site, as activities of the database: code ``open:<id>``, or
-    ``open:<id>:<location>``; inputs resolved under the open profile; emissions and resources by
+    ``open:<id>:<location>``; inputs resolved under the open profile, the site inputs of a version at
+    its own location (ADR 0085); emissions and resources by
     their biosphere3 UUID (an entry of ``biosphere:`` keyed by it corrects name and categories);
     the data-quality block in the metadata."""
     built: list[Activity] = []
@@ -3382,6 +3396,8 @@ def open_background_activities(linker: Linker, version: str, commit: str | None)
             exchanges = [{"name": row["name"], "amount": 1.0, "unit": row["unit"], "type": "production", "database": linker.db_name, "reference product": row["reference product"], "location": row["location"]}]
             for item in activity.get("inputs") or []:
                 target = _open_input_target(linker, item, where)
+                if oid in linker.open_site:
+                    _at_own_location(linker, target, activity["location"])
                 factor = target.pop("amount factor", 1.0)
                 if target.get("_estimate"):
                     target["atlas proxy"] = target.pop("_estimate")

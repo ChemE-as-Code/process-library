@@ -17,7 +17,7 @@ follow the region, while the foreground of a process stays one design.
 | driver | example | today | planned |
 |---|---|---|---|
 | grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (78 countries, 27 US eGRID subregions, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
-| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
+| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, 27 US regions, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
 | steam and heat | coal-fired versus gas-fired industrial steam | open variant: **follows the site** (per-country fuel mix, 49 locations, `GLO`, ADR 0058); default build: fixed to `RER` | default build per country (not planned, section 3) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
 | origin of the inputs | imports of a feedstock from other regions | production taken as consumption; consumption mixes for five products in five EU countries each are recorded, not built | their use as default markets, section 6 (#1753) |
@@ -56,7 +56,27 @@ suppliers. The national grid uses Ember generation and life cycle proxies. A com
 therefore includes differences in year and modelling as well as geography.
 In the open cut-off build for #3163, relinking site inputs throughout the chain while
 holding Atlas market links fixed gave 3.758 kg CO₂e per kg epichlorohydrin for US-ERCT
-and 3.695 for US (GWP100, screening).
+and 3.695 for US (GWP100, screening). Both used the national gas supply; US-ERCT now has its own.
+
+**Natural gas in US regions** (#3164, [ADR 0085](adr/0085-us-regional-gas-and-site-inputs-at-a-version-s-own-location.md)).
+`lci/open/natural-gas-us.yaml` has gas for 22 eGRID subregions, at the same location codes as the
+grids, so `location="US-ERCT"` takes both and the US-ERCT grid burns US-ERCT gas, as built too. It
+also has EIA's five storage regions of the lower 48 states: `US-EIA-EAST`, `US-EIA-MIDWEST`,
+`US-EIA-SOUTHCENTRAL`, `US-EIA-MOUNTAIN` and `US-EIA-PACIFIC` (their electricity is the US grid).
+
+eGRID subregions follow the power system and cross state lines; gas statistics are per state, and no
+set of gas regions fits them. The mapping is therefore computed, not drawn: gas is traced state by
+state, and a subregion takes the mean of its states weighted by the gas-fired generation of its
+plants in each (eGRID2023, PLNT23). US-SPNO, for example, is 57 % Missouri, 42 % Kansas and 2 %
+Oklahoma. A subregion that holds part of a state (US-SPSO and the Texas Panhandle) gets that state's
+average gas. Alaska (US-AKGD, US-AKMS) and Puerto Rico (US-PRMS) have no version and take US: EIA
+does not separate the fuel used on the North Slope, and its state movements leave Puerto Rico out
+(OPEN). The two Hawaiian grids burn no gas.
+
+The results range from 0.19 (US-RFCE, mostly Pennsylvania gas) to 0.41 kg CO₂e per m³ (US-SPNO), with
+a mean of 0.28 for the lower 48 states, against 0.37 for the US version. That last difference comes
+from the sources (EPA inventory and EIA here, Climate TRACE there; 4.5 against 7.5 g methane per m³),
+so compare US regions with each other, not with US.
 
 A regional result today is therefore "this design, at a plant in country X, with country X's
 grid and gas, the markets of X (or of its regions) for its Atlas inputs, every plant of the

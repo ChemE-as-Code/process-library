@@ -1257,6 +1257,29 @@ def test_a_fixed_entry_follows_the_site_when_its_open_target_says_so(library: Pa
     assert any("name the `fallback` location of water-deionised" in e for e in _build_open(library, tmp_path / "nofallback").errors)
 
 
+def test_an_open_version_takes_its_site_inputs_at_its_own_location(library: Path, tmp_path: Path) -> None:
+    """ADR 0085: a located version links the site inputs of its own location, up the hierarchy, not the default site's."""
+    _open_library(library)
+
+    def edit_mappings(m: dict) -> None:
+        m["technosphere"]["water"]["open"] = {"activity": "water-deionised", "site": True, "fallback": "GLO", "source": "fixture"}
+
+    def add_versions(o: dict) -> None:
+        water = next(a for a in o["activities"] if a["id"] == "water-deionised")
+        water["inputs"] = [{"use": "electricity", "amount": 0.001, "source": "fixture"}]
+        grid = next(a for a in o["activities"] if a["id"] == GRID.split(":")[1])
+        o["activities"] += [{**water, "location": "DE"}, {**water, "location": "US-ERCT"}, {**water, "location": "US-AKGD"}, {**grid, "location": "US"}, {**grid, "location": "US-ERCT"}]
+
+    _edit_yaml(library / "lci" / "mappings.yaml", edit_mappings)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", add_versions)
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [], report.errors
+    found = _activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")
+    for location, used in (("DE", "DE"), ("GLO", "GLO"), ("US-ERCT", "US-ERCT"), ("US-AKGD", "US")):
+        power = _exchange(found[f"open:water-deionised:{location}"], "open:electricity")
+        assert (power["location"], power["atlas code"], power["atlas open fallback"]) == (used, f"{GRID}:{used}", "GLO"), location
+
+
 def test_a_gap_on_a_cycle_of_open_activities_is_a_gap_of_every_entry_on_it(library: Path, tmp_path: Path) -> None:
     """water -> open:water-deionised takes wastewater and steel (no target); wastewater ->
     open:wastewater-treatment takes water: a cycle with a gap on it. Whichever exchange is resolved

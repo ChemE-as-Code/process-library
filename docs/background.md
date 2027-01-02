@@ -85,7 +85,7 @@ dependency.
 | | `limestone` | market for limestone, crushed, washed | RoW | Tier-0 quarry | #1757 |
 | | `concrete` | market for concrete, normal strength | RoW | C25/30 from cement and aggregate | #1757 |
 | electricity | `electricity-low-voltage`, `electricity`, `electricity-high-voltage` | market for electricity, low / medium / high voltage | site | grid mix of the site's country, 78 countries, EU and GLO. Others take their region's, else GLO (ADR 0059) | #1758 |
-| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
+| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, 27 US regions, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
 | | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
@@ -293,6 +293,9 @@ factors across countries. Compare Ember with the last column to isolate the effe
   EIA production and trade (public domain) and Eurostat import origins (CC BY 4.0). Not used:
   the IEA Methane Tracker and energy balances (licensed), and NETL reports, UNFCCC CRF tables
   and World Bank loss data (maintainer decision of 2026-12-13, their terms of reuse unclear).
+  US regions (#3164, `scripts/open_gas_us.py`, generated `lci/open/natural-gas-us.yaml`): EIA's five
+  storage regions and 22 eGRID subregions, from EPA's state inventory and EIA's fuel use and movements
+  between states ([Regionalisation](regionalisation.md), section 2).
 - **Heat from a gas furnace** is a screening activity from the UK conversion factors with an
   ASSUMED efficiency; a library utility with its own combustion emissions can replace it.
 - **Steam** follows the site in the open profile (ADR 0058, #1750): the steam market of the site's
