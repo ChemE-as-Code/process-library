@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1075
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,82 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1075-magnetic-materials.md
+    issue: 1075
+    author: claude
+  sha256: 781eb03d333993d847af5e4018b170763927304e3f3fd255fa3007bbb03f2fb6
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Choices sets a reference size of 4,000 t/a over 300 days. Product and functional unit
+          uses 1 t of finished, unmagnetised segments.
+      feeds:
+        state: present
+        evidence: Mass balance gives 887.9 kg of iron oxide at 99% Fe₂O₃, 138.2 kg of strontium carbonate
+          at 98% and 14.3 kg of silica, alumina, cobalt and calcium oxides per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product table defines dry SrFe₁₂O₁₉ arc segments with four additives, 0.400 T remanence,
+          321 kA/m intrinsic coercivity and 30.2 kJ/m³. Dimensions are open.
+      route:
+        state: present
+        evidence: Choices selects by-product iron oxide, calcining on site, wet pressing in a field and
+          electric sintering. Purchased calcine, dry pressing and mill scale are variants.
+      boundary:
+        state: present
+        evidence: Battery limits runs from wet mixing to inspected ground parts, including sludge recycle.
+          Feed production, magnetising, packing and motor assembly are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: feed purities, full sludge return, additive basis, regenerated oxide giving
+          the patent''s properties, and kiln feed at 35% water.'
+      comparison:
+        state: present
+        evidence: Energy compares 2,160 kWh/t at Tianyuan with 4,125-4,490 at Sinomag, noting their wider
+          scope. When the sludge is sold compares feed demand under two plants' loss ratios.
+      target:
+        state: present
+        evidence: Recommendation names a block flow diagram with a stream table for steps 1 to 8 at 4,000
+          t/a, closing Fe, Sr, CO₂ and water.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 0.91744 kmol ferrite, both feeds, CO₂ of 40.4 kg, the 329.7 kg recycle, sold-sludge
+        cases, ball-wear correction, water balance, milling and sintering heat, 8.3 GJ/t calciner fuel
+        and 458 kg fuel CO₂. All agree. Feed links match briefs 1599 (157.49 kg) and 802 (98%, 10,000
+        t/a), alumina-1 and lime-1. Zhongke's non-closing record is disclosed and used only as a ratio.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] capacity, 2019 test rates, material and water balances, power, steel balls,
+        kiln and grade data; [2] inputs, 1,900 t/a of sold sludge, slurry and part moisture, kiln conditions;
+        [4] output, calcine, iron oxide, coal, gas and power for 2017–2019, grades, plant types; [5] 50,000
+        t/a; [6] gas-fired rotary calciner and the 3.5 and 1.9 lb per ton limits; [10] strontium carbonate
+        data; [13] milling figures. Not read: [3] and [7] (HTTP 429, host rate limit), [9] (HTTP 403),
+        [11] and [12] (robots.txt). For [8] only the project page was read. The PASSENGER record page
+        carries no claim. Our briefs 1599 and 802 and the two named processes agree with the links.'
+    open:
+    - A reviewer must accept the patent composition as the reference grade and confirm that calcining
+      stays inside the boundary. The brief reserves both decisions.
+    - 'A maintainer must decide whether #1075 or #1340 owns the calcine.'
+    - 'The brief says that no process folder should follow before its block flow diagram with stream table
+      for steps 1 to 8 has been reviewed. Needed: that diagram and its review, or a recorded decision
+      to start without it.'
+    - 'Unread sources: [3] (HTTP 429, host rate limit) carries the reference composition, additives, firing
+      conditions, magnetic properties and the 5.0–6.2 ratio range; [7] (HTTP 429) carries the wet against
+      dry pressing argument and the general calcining range; [9] (HTTP 403), [11] and [12] (excluded by
+      robots.txt) carry a cross-check and two dust limits. Needed: a person reads them, first Example
+      1 and Table 4 of [3], because the product grade rests on it.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Kiln feed solids, metered calciner fuel and electricity by step refine the energy balance.
+    - Steel ball make-up, sludge moisture and part geometry can be tracked as streams with the stated
+      illustrations.
+    - Iron oxide chloride and impurity limits, and the hazard review, belong to specification and HAZOP
+      work.
 ---
 # Magnetic materials: sintered strontium ferrite magnet
 

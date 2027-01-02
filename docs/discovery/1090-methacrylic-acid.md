@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1090
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,74 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1090-methacrylic-acid.md
+    issue: 1090
+    author: claude
+  sha256: bb163b7739b4992858fd7664f4d0b175a69f18849e01a8a466c37dd16624b518
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of glacial acid and a chosen capacity of 25 kt/a, matching the
+          size announced for Shanghai.
+      feeds:
+        state: present
+        evidence: Result table gives 1,504.5 kg tert-butanol, fed at 85 wt% with 265.5 kg water, and 1,593.9
+          kg oxygen consumed per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product sets inhibited glacial acid of at least 99.5% with at most 0.1% water and 200
+          ppm MEHQ, held in the storage tank.
+      route:
+        state: present
+        evidence: Routes selects two-stage oxidation of tert-butanol through methacrolein, then heptane
+          extraction and vacuum distillation.
+      boundary:
+        state: present
+        evidence: Boundary covers both oxidations, quench, methacrolein recovery, purification and off-gas
+          treatment. Feed and catalyst making and esterification are out.
+      assumptions:
+        state: present
+        evidence: Basis for 1,000 kg assumes a 5% purification loss. Boundary assumes heptane recovers
+          as much acid as the xylene mixture in the patent balance.
+      comparison:
+        state: present
+        evidence: Sensitivity cross-checks the 60.2 mol% yield against a producer article's 0.86 t isobutene
+          per t MMA, equal to 65.2 mol%.
+      target:
+        state: present
+        evidence: Priority points to a concept-level model as the use of this balance, after open points
+          1 to 3. The wording is thin and names no diagram or stream table.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 98.2% carbon closure, 57.2 mol% isolated yield, every balance line, heat
+        of 18.8 GJ, treated CO2, sensitivity cases and ACH acid demand; all agree within rounding. Tert-butanol-1
+        supplies 100 kt/a against 37.6 needed.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] 25,000 metric tons and added glacial acid in Shanghai; [2] the C4 plant,
+        isobutene by pipeline and an acid unit on site; [3] C4 in China, acetone and hydrogen cyanide
+        at Worms and Wesseling; [6] the grade, inhibitor and storage limits; [7] crude above 98% and glacial
+        above 99.5%, over 35 years at Ludwigshafen; [8] 1982 start, the 1989 C2 plant, 0.86 t isobutene
+        per t MMA, 65% yield and the isobutane figures; [14] melting point, flash point, explosive limit
+        and polymerisation. Unreachable: patents [4], [5], [9]-[12] and [15] (HTTP 429, rate limit). For
+        [13] only the project page was read, without the enthalpies.'
+    open:
+    - 'Sources not read: patents [4] (stream tables behind the whole balance and the 60.2% yield), [5]
+      (glacial column and 99.9% acid), [9] (one-pass yield and reactor temperatures), [10] (ACH yield
+      and acid ratio), [11] and [12] (C2 yields) and [15] (oxygen to inhibitor ratio), all HTTP 429; [13]
+      formation enthalpies, not shown on the page read. Needed: a reader who checks Example 1 and Tables
+      1-3 of [4] first, then [5] Example 1, then the rest.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Current catalyst yield with recycle, glacial column recovery and heptane extraction data, which
+      the brief wants before the model.
+    - Steam, power and refrigeration of an acid-only plant.
+    - Flammability limits, column inhibition and polymerisation safeguards.
 ---
 # Methacrylic acid by two-stage oxidation of tert-butanol
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1096
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,104 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1096-monosodium-glutamate.md
+    issue: 1096
+    author: claude
+  sha256: 096ff83df171819a088de4bee757fc811e9e164309f7454bfaa6a2c5bc62fc1e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1,000 kg of dried crystals and the reference capacity is 100,000
+          t/a (ASSUMED), placed inside the Union producer's 61,600-100,320 t/a band and far below the
+          1.33 Mt/a of the largest Chinese group; fermenter volume per tonne is OPEN.
+      feeds:
+        state: present
+        evidence: 'Per tonne of product: 1,318 kg dry glucose (plus 879 kg of syrup water at an ASSUMED
+          60 wt%), 220.9 kg ammonia, 329 kg sulfuric acid, 239.5 kg caustic soda, 4,201 kg process water,
+          342.3 kg oxygen, 5,357 kg steam and 432 kWh, each traced to a row of the surveyed plant''s inventory.'
+      product_grade_state:
+        state: present
+        evidence: 'Crystalline monosodium L-glutamate monohydrate to E 621: assay 99.0-101.0 % anhydrous,
+          loss on drying at most 0.5 %, pH 6.7-7.2, chloride and pyrrolidone carboxylic acid at most 0.2
+          % each, specific rotation +24.8 to +25.3 degrees, which excludes a racemic synthetic product;
+          crystal size and bulk density are OPEN.'
+      route:
+        state: present
+        evidence: Six routes are screened and submerged aerobic fermentation with isoelectric recovery
+          is selected, with variant A (concentrate then continuous isoelectric crystallisation at pH 3.22,
+          88-90 % extraction) chosen over variant B (plus ion exchange, 94-95 % but 120 kg ammonia and
+          850 kg acid per tonne of acid) for reagent and effluent load.
+      boundary:
+        state: present
+        evidence: In/Inside/Leaving separately/Outside paragraph names three separate outlets as the issue
+          requires (MSG crystals, ammonium sulfate, tail liquid, plus the refining purge) and puts the
+          tail-liquid fertiliser line deliberately outside, with its 2.27 t, 0.512 t steam, 0.219 t coal
+          and 95 kWh quoted so a later allocation has the numbers.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED and labelled as load-bearing: cell mass 113 kg dry on the CH1.8O0.5N0.2 formula,
+          from which carbon dioxide, oxygen, residual ammonium and the acid excess all follow; 60 wt%
+          syrup; 95 % refining yield; the ammonium sulfate dry, glutamate-free and fully recovered; broth
+          density 1.05 kg/L.'
+      comparison:
+        state: present
+        evidence: The plant's 0.704 g/g sugar conversion is compared with the 0.8167 g/g maximum (86.2
+          %) and with an independent CC BY paper's 69-71 g/100 g industrial range (84-87 % of theory);
+          the derived refining yield, the sodium and sulfur checks and the l-lysine-1 entry are each set
+          against a named reference quantity.
+      target:
+        state: present
+        evidence: 'Next deliverable is named: a block flow diagram with this balance split per unit, carrying
+          water, glutamate, sodium, nitrogen and sulfur, with the mother-liquor loop and purge drawn,
+          conditional on open points 1, 3 and 4.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the chain and it closes: 147.129/187.126 = 786.3 kg of glutamic acid per tonne
+        of product; x0.928 converts every fermentation row (glucose 1,318, ammonia 220.9, caustic 20.5
+        kg, 191 kWh, 1,745 kg steam). The fermentation balance closes on C, H and O independently at the
+        assumed 113 kg of cells (C 43.888 kmol in and out, H 126.7, O 65.3), giving CO2 342.0, oxygen
+        342.3 and water 400.3 kg, and the nitrogen account leaves 5.745 kmol of ammonium, i.e. 379.5 kg
+        of ammonium sulfate against a 443 kg ceiling from the acid. 786.3/928 = 84.7 %, which with 88-90
+        % extraction gives the stated 94-96 % refining yield; the reference 95 % splits the loss into
+        100.4 kg to the tail liquid and 41.4 kg to the purge (52.6 kg as monohydrate, 126 kg of liquor
+        at 41.7 wt%). The overall account sums to 7,529.0 kg in and 4,311.2 kg out, leaving the published
+        3,217.8 kg open residual; the crystalliser cases (1,505 and 2,383 kg evaporated, 3.40 and 5.38
+        GJ) and the 19.3 % single-pass yield from 47 to 41.7 wt% all reproduce, as does the 1,145 Nm3
+        of air that refutes the inventory''s air line. Two things to name: the brief''s own sodium check,
+        where neutralising all 827.6 kg of glutamic acid entering refining needs 225.0 kg of caustic against
+        the inventory''s 219 kg, so 0.15 kmol of sodium in the purge has no source (2.7 %, flagged OPEN
+        by the brief); and the cell formula CH1.8O0.5N0.2 is attributed to l-lysine-1 D-002, which actually
+        covers capacity, boundary and the 60 wt% syrup - the formula sits in that file''s SRC-2 row. Neither
+        changes an item, so the eight agree.'
+    sources:
+      confirmed: false
+      evidence: 'Source 2 confirmed line by line: every Table 1 row used (glucose 1.42 t, water, 206 kWh,
+        1.88 t steam, 238 kg ammonia, 22.1 kg caustic, broth 0.928 t, 2.54 t water, 146 kWh, 3.10 t steam,
+        329 kg acid, 219 kg caustic, tail liquid 2.27 t with its steam, coal, electricity, CO2 and VOC),
+        the route variants with 78-80%, 94-95%, 88-90%, 120 kg ammonia, 850 kg acid, pH 3.22 and 500-600
+        C, the 2019 survey basis, the preprint status and CC BY 4.0. Sources 5, 10, 13 and 14 confirmed.
+        Unreachable: source 1 (only metadata returned) for every E 621 limit, source 3 (no content) for
+        the capacities, source 4 (403) for the named plant and fermenter ratings, and sources 6, 7, 8,
+        9 and 12 (host rate limit) for the crystal habits, the 41.7 wt% solubility and the 45-50% working
+        range.'
+    open:
+    - The product definition rests entirely on a specification text that returned no content, and the
+      refining crystalliser and its purge rest on patents that could not be read, so the E 621 limits,
+      the 41.7 wt% saturation and the 47 wt% feed are unverified; readable copies of the specification
+      and of one crystallisation source are needed.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - The unit-by-unit split of steam and electricity is the brief's own first open point and is the gap
+      that keeps the entry at P2; it is measurement work for a later phase.
+    - Aeration, oxygen transfer, agitator power and fermenter cooling have no plant-scale source and belong
+      to a later energy balance, as with l-lysine-1 D-009.
+    - A measured cell yield and the ammonium and free acidity of the acidified broth would replace the
+      assumed 113 kg of cells on which CO2, oxygen, ammonium sulfate and the acid excess all depend.
 ---
 # Monosodium glutamate (crystalline E 621 monohydrate from a carbohydrate ferment)
 

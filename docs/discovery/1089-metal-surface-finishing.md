@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1089
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,78 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1089-metal-surface-finishing.md
+    issue: 1089
+    author: claude
+  sha256: 6cb2a81809e47f38f8440b69849bcdbcf645853a1192110464556cfdf67834ba
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Summary sets 1 m² of finished surface at 20 µm as the functional unit, with balances
+          per 1,000 m². No annual area is proposed because plant area is open.
+      feeds:
+        state: present
+        evidence: Boundary treats the extruded profile as a pass-through carrier. Balance gives 172 kg
+          H₂SO₄, 25 kg HNO₃, 12 kg NaOH and 40 m³ of rinse water per 1,000 m². The alloy is not fixed.
+      product_grade_state:
+        state: present
+        evidence: Selection and Specification define matt-etched extrusions with a clear 20 µm oxide film
+          sealed in hot water, which meets a cited 17.5 µm architectural class.
+      route:
+        state: present
+        evidence: Selection picks sulfuric acid anodising, with caustic etching, acid retardation and
+          etch crystallisation. Neither cited permit shows the etch crystalliser.
+      boundary:
+        state: present
+        evidence: Boundary covers degreasing to sealing, rinses, both recovery units, effluent treatment
+          and sludge dewatering. Alloy, extrusion, colouring and packing are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled: 1.25 A/dm², 90% rectifier efficiency, half the aluminium removed and 10%
+          acid lost per retardation pass, and once-through water.'
+      comparison:
+        state: present
+        evidence: Solid and neutralisation tables compare the line with and without etch recovery (21.6
+          against 81.6 kg Al to sludge). The reject share of 68% is set against a 35-70% reference range.
+      target:
+        state: present
+        evidence: Priority recommendation names a small open activity per m² that adds to aluminium-extrusion
+          as the first output, conditional on energy, film and area data.
+    consistency:
+      confirmed: true
+      evidence: Recomputed film mass (43.1 kg), Faraday oxidation (35.0 kg), the 102 kg aluminium balance,
+        sludge, 171.7 kg acid make-up, all four neutralisation cases, sulfate, water residual, hydrogen,
+        2.98 kWh/m² and five sensitivity cases. All agree. Treated-water reuse is inside the boundary
+        but zero in the reference balance, which the brief states and covers with cases. The library extrusion
+        entry does exclude anodising.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed by reading: 4 (Architectural Class I is a film of 17.5 µm or more, advised
+        for severe environments). The library extrusion entry does leave anodising out, as the brief says.
+        Unreachable: 1 (the site returned a notice of temporary unavailability), 2 and 3 (robots rule),
+        5, 6, 8 and 10 (host rate limit), 7, 11, 12 and 13 (robots rules) and 9 (host not reachable).
+        The page linked for 14 holds no atomic masses. Bath conditions, etch loss, drag-out, film mass,
+        charge, voltage and both permit descriptions therefore remain unverified.'
+    open:
+    - 'Sources not reached: 1 (BREF, site unavailable; carries bath, etch, rinse, sealing and recovery
+      ranges), 2 and 3 (Malvé and Protec permits, robots rule; carry deployment, water reuse and neutralisation),
+      5, 6, 8 and 10 (patents, rate limit; carry etch liquor, time, current and voltage, film mass and
+      the high-charge case), 9 (host not reachable; carries sulfate in the film), 7 (robots rule; rinse
+      analysis) and 11 to 13 (robots rules; US limits and waste rules). Needed: read 1, 5, 6 and 8 first,
+      since the balance and the energy figure rest on them.'
+    - The brief holds back the open activity until metered energy, film mass on the real alloy and surface
+      area per tonne are known (open points 1 to 3). Supply these, or decide to start from the assumed
+      reference case.
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Water recovery rate, retardation performance and etch stabiliser effects need plant data for the
+      two recovery loops.
+    - Hot bath heat loss, nitrogen and sulfate compliance, and ventilation belong to later design.
 ---
 # Metal surface finishing — sulfuric acid anodised aluminium profiles, 20 µm
 

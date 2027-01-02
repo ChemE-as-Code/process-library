@@ -1,4 +1,4 @@
-"""Measure discovery front matter without evaluating the acceptance gate (ADR 0083)."""
+"""Measure discovery front matter (ADR 0083). The acceptance gate is brief.py (ADR 0085)."""
 
 import argparse
 import csv
@@ -10,12 +10,14 @@ from pathlib import Path
 
 import yaml
 
-from brief import ITEMS, STAGE, require
+from brief import ITEMS, NO, STAGE, HeaderLoader, evaluate_standalone, require
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/discovery.csv"
 STATES = ("present", "absent", "unchecked")
 BATCH_SIZE = 50
+# Last file of the last finished acceptance batch (ADR 0085): every brief up to it has a record.
+RECORDED_THROUGH = "1157-sodium-chloride.md"
 ALIASES = {
     "Source register": ("Sources", "Open source register"),
     "Open points": ("Open questions",),
@@ -28,15 +30,6 @@ ALIASES = {
     ITEMS["target"]: ("Next deliverable", "Next bounded deliverable"),
 }
 HEADINGS = {alias.casefold(): title for title, aliases in ALIASES.items() for alias in aliases}
-
-
-class HeaderLoader(yaml.SafeLoader):
-    """Reject conflicting declarations instead of silently keeping the last."""
-
-    def construct_mapping(self, node, deep=False):
-        fields = super().construct_mapping(node, deep)
-        require(len(fields) == len(node.value), "duplicate header key")
-        return fields
 
 
 def number(path):
@@ -65,9 +58,13 @@ def inspect(path):
     header, separator, body = text[4:].partition("\n---\n")
     require(separator, "unterminated front matter")
     meta = yaml.load(header, Loader=HeaderLoader)
-    require(isinstance(meta, dict) and meta.keys() == initial(path).keys(), "invalid fields")
+    require(isinstance(meta, dict) and meta.keys() - {"author", "acceptance"} == initial(path).keys(),
+            "invalid fields")
     require(type(meta["issue"]) is int and meta["issue"] == number(path), "wrong issue")
-    require(meta["stage"] == STAGE and meta["gate"] == "unaccepted", "invalid stage or gate")
+    require(meta["stage"] == STAGE and meta["gate"] in ("unaccepted", "accepted"),
+            "invalid stage or gate")
+    if meta["gate"] == "accepted":
+        require(evaluate_standalone(path)[0] != NO, "accepted without a passing record")
     require(meta["reviewed"] is False, "expected reviewed: false")
     reserved, pid = meta["process_id_reserved"], meta["process_id"]
     require(reserved is None or type(reserved) is bool, "invalid reservation")
@@ -90,6 +87,30 @@ def aliases(body):
         title = HEADINGS.get(heading.strip().casefold())
         if title:
             yield f"{heading} -> {title}"
+
+
+def gates(paths):
+    """Split recorded briefs into accepted and held, count the hold reasons, list what has no record."""
+    split = {"accepted": [], "held": [], "no record": []}
+    reasons = Counter()
+    for path in sorted(paths):
+        meta, _ = inspect(path)
+        if not meta or "acceptance" not in meta:
+            split["no record"].append(path.name)
+            continue
+        passed = evaluate_standalone(path)[0] != NO
+        split["accepted" if passed else "held"].append(path.name)
+        findings = meta["acceptance"]["findings"]
+        reasons.update(f"{key} {state}" for key, state in meta["items"].items() if state != "present")
+        reasons.update(f"{key} unconfirmed" for key in ("consistency", "sources")
+                       if not findings[key]["confirmed"])
+        reasons["open entry"] += bool(findings["open"])
+    return split, +reasons
+
+
+def unrecorded(paths):
+    """Briefs of a finished acceptance batch without a record."""
+    return gates(path for path in paths if path.name <= RECORDED_THROUGH)[0]["no record"]
 
 
 RESERVATION = {None: "unknown", False: "no", True: "yes"}
@@ -139,6 +160,7 @@ def main():
     args = parser.parse_args()
     try:
         rows = measure(paths, args.batch)
+        split, reasons = gates(paths)
     except ValueError as exc:
         parser.error(str(exc))
     REPORT.write_text(table(rows), encoding="utf-8")
@@ -146,6 +168,9 @@ def main():
     for key in ITEMS:
         counts = Counter(row[key] for row in rows)
         print(key, *(counts[state] for state in STATES))
+    print("gate:", ", ".join(f"{len(names)} {name}" for name, names in split.items()))
+    for reason, count in reasons.most_common():
+        print(" ", reason, count)
 
 
 if __name__ == "__main__":
