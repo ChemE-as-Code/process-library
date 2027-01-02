@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1138
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Phosphorus trichloride by direct chlorination
 
 **Unreviewed discovery brief** for [#1138](https://github.com/ChemE-as-Code/process-library/issues/1138), coverage tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174). Priority P3. Calculation maturity not assessed. No process ID reserved.

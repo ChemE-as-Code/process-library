@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1109
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Bio-SNG from wood by dual fluidised bed gasification and methanation
 
 **Unreviewed discovery brief · P3** for [#1109](https://github.com/ChemE-as-Code/process-library/issues/1109)

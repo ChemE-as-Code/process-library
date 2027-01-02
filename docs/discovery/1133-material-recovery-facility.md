@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1133
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Material recovery facility for mixed household recyclables
 
 Issue #1133 · P3 discovery brief. The service is dry sorting of commingled

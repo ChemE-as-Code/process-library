@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1124
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Graphite electrodes for electric arc furnaces
 
 **Unreviewed discovery brief for [#1124](https://github.com/ChemE-as-Code/process-library/issues/1124) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Library priority P3. No process ID is reserved. Calculation maturity: **not assessed**.

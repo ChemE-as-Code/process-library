@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1123
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Ground calcium carbonate for fillers
 
 Discovery brief for [#1123](https://github.com/ChemE-as-Code/process-library/issues/1123), under [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and #306. Priority P3. Unreviewed, calculation maturity not assessed, no process ID reserved.

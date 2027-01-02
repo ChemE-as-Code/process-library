@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1106
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Prebaked carbon anodes: calcined petroleum coke
 
 **Unreviewed discovery brief for [#1106](https://github.com/ChemE-as-Code/process-library/issues/1106) under trackers [#174](https://github.com/ChemE-as-Code/process-library/issues/174) and #306.** Library priority P3. No process ID, tier or maturity is assigned.

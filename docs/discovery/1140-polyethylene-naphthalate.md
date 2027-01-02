@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1140
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: present
+---
 # Polyethylene naphthalate (PEN) for film
 
 Issue #1140 · Coverage tracker #174 · **Proposed, unreviewed · P3**
