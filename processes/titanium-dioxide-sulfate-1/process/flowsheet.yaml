@@ -1,0 +1,631 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Titanium dioxide by the sulfate process
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Design case
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: ORE
+  title: Ilmenite concentrate
+  ports:
+  - id: s1
+    direction: out
+  category: raw_material
+- id: ACID
+  title: Sulfuric acid 98.5%
+  ports:
+  - id: s2
+    direction: out
+  category: raw_material
+- id: PW
+  title: Dilution and dissolution water
+  ports:
+  - id: s3
+    direction: out
+  category: raw_material
+- id: LIME
+  title: Quicklime
+  ports:
+  - id: s12
+    direction: out
+  category: raw_material
+- id: POWER
+  title: Electricity
+  ports:
+  - id: p1
+    direction: out
+    kind: energy
+  - id: p2
+    direction: out
+    kind: energy
+  - id: p3
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: electricity
+- id: HPS
+  title: Steam heat
+  ports:
+  - id: q1
+    direction: out
+    kind: energy
+  - id: q2
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: steam
+- id: GAS
+  title: Natural gas heat
+  ports:
+  - id: q3
+    direction: out
+    kind: energy
+  category: utility
+  utility:
+    kind: fired_heat
+products:
+- id: COP
+  title: Copperas
+  ports:
+  - id: s5
+    direction: in
+  category: product
+- id: GYP
+  title: Gypsum to landfill
+  ports:
+  - id: s13
+    direction: in
+  category: solid_waste
+- id: EFF
+  title: Neutral filtrate
+  ports:
+  - id: s14
+    direction: in
+  category: wastewater
+- id: VAP
+  title: Kiln water vapour
+  ports:
+  - id: s9
+    direction: in
+  category: off_gas
+- id: PIG
+  title: Anatase pigment
+  ports:
+  - id: s11
+    direction: in
+  category: product
+blocks:
+- id: BR101
+  title: Digestion and dissolution
+  ports:
+  - id: s1
+    direction: in
+  - id: s2
+    direction: in
+  - id: s3
+    direction: in
+  - id: s4
+    direction: out
+  - id: p1
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BC101
+  title: Cooling crystallisation and centrifugation
+  ports:
+  - id: s4
+    direction: in
+  - id: s5
+    direction: out
+  - id: s6
+    direction: out
+  class: SeparatingMechanically
+- id: BR201
+  title: Hydrolysis and filtration
+  ports:
+  - id: s6
+    direction: in
+  - id: s7
+    direction: out
+  - id: s8
+    direction: out
+  - id: q1
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+- id: BF201
+  title: Rotary calcination
+  ports:
+  - id: s7
+    direction: in
+  - id: s9
+    direction: out
+  - id: s10
+    direction: out
+  - id: q3
+    direction: in
+    kind: energy
+  class: HeatingInFurnace
+- id: BM201
+  title: Milling and bag collection
+  ports:
+  - id: s10
+    direction: in
+  - id: s11
+    direction: out
+  - id: p2
+    direction: in
+    kind: energy
+  - id: q2
+    direction: in
+    kind: energy
+  class: SeparatingMechanically
+- id: BR301
+  title: Neutralisation and filtration
+  ports:
+  - id: s8
+    direction: in
+  - id: s12
+    direction: in
+  - id: s13
+    direction: out
+  - id: s14
+    direction: out
+  - id: p3
+    direction: in
+    kind: energy
+  class: ReactingChemicals
+steps:
+- id: R101
+  title: Digestion and dissolution
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: s2
+    direction: in
+    delegates: s2
+  - id: s3
+    direction: in
+    delegates: s3
+  - id: s4
+    direction: out
+    delegates: s4
+  - id: p1
+    direction: in
+    kind: energy
+    delegates: p1
+  class: ReactingChemicals
+  block: BR101
+  reactions:
+  - RXR101
+  reactor: conversion
+- id: C101
+  title: Cooling crystallisation and centrifugation
+  ports:
+  - id: s4
+    direction: in
+    delegates: s4
+  - id: s5
+    direction: out
+    delegates: s5
+  - id: s6
+    direction: out
+    delegates: s6
+  class: SeparatingMechanically
+  block: BC101
+  reactions:
+  - RXC101
+  reactor: conversion
+- id: R201
+  title: Hydrolysis and filtration
+  ports:
+  - id: s6
+    direction: in
+    delegates: s6
+  - id: s7
+    direction: out
+    delegates: s7
+  - id: s8
+    direction: out
+    delegates: s8
+  - id: q1
+    direction: in
+    kind: energy
+    delegates: q1
+  class: ReactingChemicals
+  block: BR201
+  reactions:
+  - RXR201
+  reactor: conversion
+- id: F201
+  title: Rotary calcination
+  ports:
+  - id: s7
+    direction: in
+    delegates: s7
+  - id: s9
+    direction: out
+    delegates: s9
+  - id: s10
+    direction: out
+    delegates: s10
+  - id: q3
+    direction: in
+    kind: energy
+    delegates: q3
+  class: HeatingInFurnace
+  block: BF201
+  reactions:
+  - RXF201
+  reactor: conversion
+- id: M201
+  title: Milling and bag collection
+  ports:
+  - id: s10
+    direction: in
+    delegates: s10
+  - id: s11
+    direction: out
+    delegates: s11
+  - id: p2
+    direction: in
+    kind: energy
+    delegates: p2
+  - id: q2
+    direction: in
+    kind: energy
+    delegates: q2
+  class: SeparatingMechanically
+  block: BM201
+- id: R301
+  title: Neutralisation and filtration
+  ports:
+  - id: s8
+    direction: in
+    delegates: s8
+  - id: s12
+    direction: in
+    delegates: s12
+  - id: s13
+    direction: out
+    delegates: s13
+  - id: s14
+    direction: out
+    delegates: s14
+  - id: p3
+    direction: in
+    kind: energy
+    delegates: p3
+  class: ReactingChemicals
+  block: BR301
+  reactions:
+  - RXR301
+  reactor: conversion
+streams:
+- id: S1
+  title: Ilmenite
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 23744.60026294372
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          ORE: 1.0
+  from: ORE.s1
+  to: R101.s1
+  template: mixS1
+- id: S2
+  title: Acid
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 38958.508981367995
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          ACID: 0.985
+          H2O: 0.014999999999999937
+  from: ACID.s2
+  to: R101.s2
+  template: mixS2
+- id: S3
+  title: Process water
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 100785.07820837839
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: PW.s3
+  to: R101.s3
+  template: mixS3
+- id: S4
+  title: Digest liquor
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 163488.1874526901
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          TIT: 0.15310005634393156
+          FER: 0.14542121570953057
+          ACID: 0.04694422507773182
+          H2O: 0.6545345028688061
+  from: R101.s4
+  to: C101.s4
+  template: mixS4
+- id: S5
+  title: Copperas
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 43511.86377011207
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          COP: 1.0
+  from: C101.s5
+  to: COP.s5
+  template: mixS5
+- id: S6
+  title: Iron depleted liquor
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 119976.32368257803
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          TIT: 0.20862491816965678
+          ACID: 0.06396950693067427
+          H2O: 0.727405574899669
+  from: C101.s6
+  to: R201.s6
+  template: mixS6
+- id: S7
+  title: Hydrate
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 15319.601828084895
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          HYD: 1.0
+  from: R201.s7
+  to: F201.s7
+  template: mixS7
+- id: S8
+  title: Spent acid
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 104656.72185449314
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          ACID: 0.21999999999999995
+          H2O: 0.78
+  from: R201.s8
+  to: R301.s8
+  template: mixS8
+- id: S9
+  title: Steam
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 2819.601828084894
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: F201.s9
+  to: VAP.s9
+  template: mixS9
+- id: S10
+  title: Calcined oxide
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 12500.000000000002
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          TIO2: 1.0
+  from: F201.s10
+  to: M201.s10
+  template: mixS10
+- id: S11
+  title: Micronised anatase
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 12500.000000000002
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          TIO2: 1.0
+  from: M201.s11
+  to: PIG.s11
+  template: mixS11
+- id: S12
+  title: Lime
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 13165.26325674576
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          CAO: 1.0
+  from: LIME.s12
+  to: R301.s12
+  template: mixS12
+- id: S13
+  title: Gypsum
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 40419.14480686158
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          GYP: 1.0
+  from: R301.s13
+  to: GYP.s13
+  template: mixS13
+- id: S14
+  title: Filtrate
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 77402.84030437731
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+  from: R301.s14
+  to: EFF.s14
+  template: mixS14
+- id: P1
+  title: Front end power
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 6597.222222222222
+  kind: energy
+  from: POWER.p1
+  to: R101.p1
+- id: P2
+  title: Finishing power
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 4513.888888888889
+  kind: energy
+  from: POWER.p2
+  to: M201.p2
+- id: P3
+  title: Treatment power
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 3472.222222222222
+  kind: energy
+  from: POWER.p3
+  to: R301.p3
+- id: Q1
+  title: Hydrolysis heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 19097.222222222223
+  kind: energy
+  from: HPS.q1
+  to: R201.q1
+- id: Q2
+  title: Milling steam
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 29513.888888888887
+  kind: energy
+  from: HPS.q2
+  to: M201.q2
+- id: Q3
+  title: Kiln heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: D-002 material basis and D-003 energy intensities'
+        value: 33680.55555555555
+  kind: energy
+  from: GAS.q3
+  to: F201.q3
+layout:
+  bfd: {}
+  pfd: {}
