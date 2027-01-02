@@ -1,0 +1,1102 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Metallurgical sulfuric acid
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference:
+    state: ideal_gas
+    temperature: 298.15
+cases:
+- id: design
+  description: Copper smelter gas, 4 dry mol% SO2
+  default: true
+tolerance:
+  abs: 0.001
+  rel: 1.0e-07
+feeds:
+- id: GAS
+  title: Copper smelter off-gas
+  category: raw_material
+  ports:
+  - id: raw
+    direction: out
+- id: PW
+  title: Process water
+  category: raw_material
+  ports:
+  - id: wash
+    direction: out
+  - id: makeup
+    direction: out
+- id: POWER
+  title: Electricity
+  category: utility
+  ports:
+  - id: drive
+    direction: out
+    kind: energy
+  - id: aux
+    direction: out
+    kind: energy
+  - id: trim1
+    direction: out
+    kind: energy
+  - id: trim2
+    direction: out
+    kind: energy
+  utility:
+    kind: electricity
+products:
+- id: ACID
+  title: Sulfuric acid 98 wt%
+  category: product
+  ports:
+  - id: product
+    direction: in
+- id: STACK
+  title: Tail gas
+  category: off_gas
+  ports:
+  - id: tail
+    direction: in
+- id: SLUDGE
+  title: Cleaning sludge
+  category: solid_waste
+  ports:
+  - id: cake
+    direction: in
+- id: LIQUOR
+  title: Weak acid
+  category: wastewater
+  ports:
+  - id: weak
+    direction: in
+blocks:
+- id: PREP
+  title: Wet gas cleaning and drying
+  class: Absorbing
+  ports:
+  - id: raw
+    direction: in
+  - id: wash
+    direction: in
+  - id: cake
+    direction: out
+  - id: weak
+    direction: out
+  - id: comp
+    direction: out
+  - id: moist
+    direction: out
+  - id: drive
+    direction: in
+    kind: energy
+  - id: aux
+    direction: in
+    kind: energy
+- id: CONTACT
+  title: Double contact and absorption
+  class: ReactingChemicals
+  ports:
+  - id: comp
+    direction: in
+  - id: tail
+    direction: out
+  - id: water1
+    direction: in
+  - id: water2
+    direction: in
+  - id: acid1
+    direction: out
+  - id: acid2
+    direction: out
+  - id: trim1
+    direction: in
+    kind: energy
+  - id: trim2
+    direction: in
+    kind: energy
+- id: LOOP
+  title: Net acid circuit
+  class: Mixing
+  ports:
+  - id: moist
+    direction: in
+  - id: makeup
+    direction: in
+  - id: water1
+    direction: out
+  - id: water2
+    direction: out
+  - id: acid1
+    direction: in
+  - id: acid2
+    direction: in
+  - id: product
+    direction: out
+steps:
+- id: T101
+  title: Quench and wet scrubber
+  block: PREP
+  class: Absorbing
+  ports:
+  - id: raw
+    direction: in
+    delegates: raw
+  - id: wash
+    direction: in
+    delegates: wash
+  - id: cake
+    direction: out
+    delegates: cake
+  - id: bleed
+    direction: out
+  - id: scrubbed
+    direction: out
+- id: W101
+  title: Wet electrostatic precipitator
+  block: PREP
+  class: Absorbing
+  ports:
+  - id: scrubbed
+    direction: in
+  - id: mist
+    direction: out
+  - id: clean
+    direction: out
+  - id: aux
+    direction: in
+    kind: energy
+    delegates: aux
+- id: M101
+  title: Weak acid collection
+  block: PREP
+  class: Mixing
+  ports:
+  - id: bleed
+    direction: in
+  - id: mist
+    direction: in
+  - id: weak
+    direction: out
+    delegates: weak
+- id: T102
+  title: Acid dryer
+  block: PREP
+  class: Absorbing
+  ports:
+  - id: clean
+    direction: in
+  - id: dry
+    direction: out
+  - id: moist
+    direction: out
+    delegates: moist
+- id: K101
+  title: Main blower
+  block: PREP
+  class: Compressing
+  ports:
+  - id: dry
+    direction: in
+  - id: comp
+    direction: out
+    delegates: comp
+  - id: drive
+    direction: in
+    kind: energy
+    delegates: drive
+- id: E201
+  title: Recuperation and trim
+  block: CONTACT
+  class: ExchangingThermalEnergy
+  ports:
+  - id: comp
+    direction: in
+    delegates: comp
+  - id: hot
+    direction: out
+  - id: trim1
+    direction: in
+    kind: energy
+    delegates: trim1
+- id: R201
+  title: Beds 1 to 3 with cooling
+  block: CONTACT
+  class: ReactingChemicals
+  ports:
+  - id: hot
+    direction: in
+  - id: pass3
+    direction: out
+  reactions:
+  - SO2_OX
+- id: T301
+  title: Intermediate absorption
+  block: CONTACT
+  class: Absorbing
+  ports:
+  - id: pass3
+    direction: in
+  - id: inter
+    direction: out
+  - id: water1
+    direction: in
+    delegates: water1
+  - id: acid1
+    direction: out
+    delegates: acid1
+  reactions:
+  - SO3_ABS
+- id: E202
+  title: Interpass reheat
+  block: CONTACT
+  class: ExchangingThermalEnergy
+  ports:
+  - id: inter
+    direction: in
+  - id: reheat
+    direction: out
+  - id: trim2
+    direction: in
+    kind: energy
+    delegates: trim2
+- id: R202
+  title: Bed 4 and cooling
+  block: CONTACT
+  class: ReactingChemicals
+  ports:
+  - id: reheat
+    direction: in
+  - id: pass4
+    direction: out
+  reactions:
+  - SO2_OX
+- id: T302
+  title: Final absorption
+  block: CONTACT
+  class: Absorbing
+  ports:
+  - id: pass4
+    direction: in
+  - id: tail
+    direction: out
+    delegates: tail
+  - id: water2
+    direction: in
+    delegates: water2
+  - id: acid2
+    direction: out
+    delegates: acid2
+  reactions:
+  - SO3_ABS
+- id: M301
+  title: Water distribution in acid loop
+  block: LOOP
+  class: Mixing
+  ports:
+  - id: moist
+    direction: in
+    delegates: moist
+  - id: makeup
+    direction: in
+    delegates: makeup
+  - id: water1
+    direction: out
+    delegates: water1
+  - id: water2
+    direction: out
+    delegates: water2
+- id: M302
+  title: Acid rundown
+  block: LOOP
+  class: Mixing
+  ports:
+  - id: acid1
+    direction: in
+    delegates: acid1
+  - id: acid2
+    direction: in
+    delegates: acid2
+  - id: product
+    direction: out
+    delegates: product
+streams:
+- id: RAW
+  title: Raw
+  from: GAS.raw
+  to: T101.raw
+  template: raw
+  state:
+    design:
+      temperature:
+        value: 473
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 103
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 321321.9495472767
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8073275667416765
+          O2: 0.09539393165707846
+          SO2: 0.08487675582625488
+          H2O: 0.011934924257781868
+          H2SO4: 0.00031121434480555713
+          SiO2: 0.00015560717240277857
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: WASH
+  title: Wash
+  from: PW.wash
+  to: T101.wash
+  template: wash
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 2867.4765651047774
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: CAKE
+  title: Cake
+  from: T101.cake
+  to: SLUDGE.cake
+  template: cake
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 100
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          SiO2: 0.5
+          H2O: 0.5
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: BLEED
+  title: Bleed
+  from: T101.bleed
+  to: M101.bleed
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 900
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.1
+          H2O: 0.9
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: SCRUBBED
+  title: Scrubbed
+  from: T101.scrubbed
+  to: W101.scrubbed
+  template: scrubbed
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 323189.4261123815
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8026626080844929
+          O2: 0.09484271952750571
+          SO2: 0.08438631480429974
+          H2O: 0.018077415977349347
+          H2SO4: 3.09416063523153e-05
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: MIST
+  title: Mist
+  from: W101.mist
+  to: M101.mist
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 100
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.1
+          H2O: 0.9
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: WEAK
+  title: Weak
+  from: M101.weak
+  to: LIQUOR.weak
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 1000
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.1
+          H2O: 0.9
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: CLEAN
+  title: Clean
+  from: W101.clean
+  to: T102.clean
+  template: clean
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 100
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 323089.4261123815
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8029110416583621
+          O2: 0.09487207447132691
+          SO2: 0.08441243336714462
+          H2O: 0.01780445050316639
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: DRY
+  title: Dry
+  from: T102.dry
+  to: K101.dry
+  template: dry
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 98
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 317336.9964170672
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8174655668819547
+          O2: 0.09659183908940401
+          SO2: 0.08594259402864128
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: COMP
+  title: Comp
+  from: K101.comp
+  to: E201.comp
+  template: dry
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 130
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 317336.9964170672
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8174655668819547
+          O2: 0.09659183908940401
+          SO2: 0.08594259402864128
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: HOT
+  title: Hot
+  from: E201.hot
+  to: R201.hot
+  template: dry
+  state:
+    design:
+      temperature:
+        value: 693
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 128
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 317336.9964170672
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8174655668819547
+          O2: 0.09659183908940401
+          SO2: 0.08594259402864128
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: PASS3
+  title: Pass3
+  from: R201.pass3
+  to: T301.pass3
+  template: pass3
+  state:
+    design:
+      temperature:
+        value: 453
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 117
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 317336.9964170672
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.8174655668819547
+          O2: 0.07620022861497429
+          SO2: 0.004297129701432067
+          SO3: 0.10203707480163893
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: INTER
+  title: Inter
+  from: T301.inter
+  to: E202.inter
+  template: pass3
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 113
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 284989.23771517223
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.9102521546022722
+          O2: 0.08484935034331803
+          SO2: 0.004784876241642102
+          SO3: 0.0001136188127675815
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: REHEAT
+  title: Reheat
+  from: E202.reheat
+  to: R202.reheat
+  template: pass3
+  state:
+    design:
+      temperature:
+        value: 693
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 284989.23771517223
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.9102521546022722
+          O2: 0.08484935034331803
+          SO2: 0.004784876241642102
+          SO3: 0.0001136188127675815
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: PASS4
+  title: Pass4
+  from: R202.pass4
+  to: T302.pass4
+  template: pass3
+  state:
+    design:
+      temperature:
+        value: 453
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 105
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 284989.23771517223
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.9102521546022722
+          O2: 0.08370209152177459
+          SO2: 0.00019139504966568407
+          SO3: 0.005854358826287456
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: TAIL
+  title: Tail
+  from: T302.tail
+  to: STACK.tail
+  template: pass3
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: vapor
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 283324.14531447587
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          N2: 0.9156016949447073
+          O2: 0.08419400764971562
+          SO2: 0.0001925198759397579
+          SO3: 1.1777529637401695e-05
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: MOIST
+  title: Moist
+  from: T102.moist
+  to: M301.moist
+  template: wash
+  state:
+    design:
+      temperature:
+        value: 323
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 5752.429695314331
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: MAKEUP
+  title: Makeup
+  from: PW.makeup
+  to: M301.makeup
+  template: wash
+  state:
+    design:
+      temperature:
+        value: 298
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 110
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 2751.726004815464
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: WATER1
+  title: Water1
+  from: M301.water1
+  to: T301.water1
+  template: wash
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 120
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 8087.836439274136
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: WATER2
+  title: Water2
+  from: M301.water2
+  to: T302.water2
+  template: wash
+  state:
+    design:
+      temperature:
+        value: 313
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 120
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 416.31926085565914
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: ACID1
+  title: Acid1
+  from: T301.acid1
+  to: M302.acid1
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 40435.595141169106
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.9800000000000001
+          H2O: 0.02
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: ACID2
+  title: Acid2
+  from: T302.acid2
+  to: M302.acid2
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 2081.411661551977
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.98
+          H2O: 0.02
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: PRODUCT
+  title: Product
+  from: M302.product
+  to: ACID.product
+  template: bleed
+  state:
+    design:
+      temperature:
+        value: 353
+        provenance: assumed
+        source: DESIGN.md D-003
+      pressure:
+        value: 101
+        provenance: assumed
+        source: DESIGN.md D-003
+      phase:
+        value: liquid
+        provenance: assumed
+        source: DESIGN.md D-003
+      flow:
+        value: 42517.00680272109
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.98
+          H2O: 0.02
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: DRIVE
+  title: Drive
+  from: POWER.drive
+  to: K101.drive
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 3205.008587274232
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: AUX
+  title: Aux
+  from: POWER.aux
+  to: W101.aux
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 320.50085872742324
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: TRIM1
+  title: Trim1
+  from: POWER.trim1
+  to: E201.trim1
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 1330.4722211384797
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
+- id: TRIM2
+  title: Trim2
+  from: POWER.trim2
+  to: E202.trim2
+  kind: energy
+  state:
+    design:
+      duty:
+        value: 418.2286208259965
+        provenance: assumed
+        source: scripts/balance.py (DESIGN.md D-002 to D-004)
