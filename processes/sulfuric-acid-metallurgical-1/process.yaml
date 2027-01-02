@@ -1,0 +1,46 @@
+schema: cheme-as-code/process/v1
+id: sulfuric-acid-metallurgical-1
+title: Sulfuric acid from copper smelter gas
+summary: Wet cleaning, drying and double contact with electric trim heating produce 98 wt% sulfuric acid from lean smelter off-gas.
+description: |
+  A copper smelter sends waste gas to a quench, scrubber and wet electrostatic
+  precipitator. The dried gas passes through three vanadium catalyst beds,
+  intermediate absorption, reheating, a fourth bed and final absorption.
+  One steady case at 4 dry mol% SO2. No steam export.
+families: [sulfuric-acid]
+keywords: [metallurgical, copper, SO2, DCDA, smelter]
+facets:
+  feedstock_basis: [recycled]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: ASSUMED gas assay, tower splits and electric trim. Net mass balance only.
+chemistry:
+  inputs:
+    - {chemical: sulfur-dioxide, role: feedstock, inventory_key: "feed:GAS", note: "Whole waste gas including inerts, free at recovery"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Wash and dilution"}
+  outputs:
+    - {chemical: sulfuric-acid/liquid-98, role: main-product, inventory_key: "product:ACID", note: "98 wt% solution"}
+    - {chemical: sulfuric-acid, role: waste, inventory_key: "product:LIQUOR", note: "10 wt% weak acid"}
+    - {chemical: silicon-dioxide, role: waste, inventory_key: "product:SLUDGE", note: "Wet sludge as silica and water"}
+    - {chemical: nitrogen, role: emission, inventory_key: "product:STACK", note: "Whole tail gas including SO2 and SO3"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Blower, auxiliaries and trim heaters"}
+basis:
+  capacity: "1000 t/d as pure H2SO4 (D-001)"
+  operating_hours_per_year: 8000
+  location: generic copper smelter
+references:
+  - {title: "EC LVIC-AAF BREF (2007), chapter 4, Tables 4.4, 4.20 and 4.24–25", url: "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf"}
+  - {title: "USGS Mineral Commodity Summaries 2024, Sulfur, Domestic Production and Use", url: "https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-sulfur.pdf"}
+lca: {source: auto}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sulfuric-acid-metallurgical-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
