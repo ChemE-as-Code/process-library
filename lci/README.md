@@ -1007,3 +1007,21 @@ Omit both output paths to print Markdown. Findings are advisory (exit 0, or 1 wi
 `--strict`). Invalid inputs are errors. See [background, section 6](../docs/background.md)
 for coverage and assumptions. A screening dataset with no findings is still unreviewed
 and still `screening`.
+
+## Open background GWP100 contributions
+
+After a public open build (`build_lci.py --public --background open`), regenerate
+[the ranking](open/coverage/contributions.json) from its output directory:
+
+```sh
+uv run scripts/open_contributions.py --build dist-open --json lci/open/coverage/contributions.json --markdown contributions.md
+```
+
+The library test rebuilds and checks the JSON. Omit both output paths to print Markdown.
+The report demands one functional unit of each Atlas dataset output, including allocated
+co-products. It follows all linked inputs and credits through the workbook, counting
+each open activity's own GWP100 at its net required amount. Locations rank separately.
+Reach counts distinct process IDs across nonzero paths, even when credits cancel purchases.
+The cumulative share divides the running sum by the full signed GWP100, including plant
+and proxy emissions, so it need not end at 100%. This sum across different functional
+units prioritises review and does not represent a production mix.
