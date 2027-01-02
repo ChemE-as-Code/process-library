@@ -27,6 +27,10 @@ record only.
   Base capture would also require salt handling. No comparable plant benchmark
   was identified for either route.
 
+Compare EO with purchased DEG per tonne of pure dioxane at the grade below.
+Track fresh reactant, water removal and purge treatment on the same standalone
+boundary, with upstream feed production excluded.
+
 ## Proposed basis and battery limits
 
 **ASSUMED for discussion** — generic European site, 1,000 t/year on a pure

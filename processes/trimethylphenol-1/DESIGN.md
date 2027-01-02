@@ -60,8 +60,11 @@ over-hydrogenated ketone. Quantify that loop and base waste before comparison.
 
 ## 3. Material basis
 
-ASSUMED continuous, site-neutral plant. Capacity, operating hours and
-geography remain open. Normalise to 1,000 kg of contained target in
+ASSUMED continuous, site-neutral screening case. Run one material-balance
+basis per hour (1,000 kg/h contained product) over an ASSUMED 8,000 h/y,
+using the continuous operating calendar in [PA12](../polyamide-12-1/DESIGN.md#screening-case)
+for comparability. This gives 8,000 t/y for scaling recycle flows without
+implying demand or a commercial plant size. Normalise to 1,000 kg of contained target in
 purified solid flakes (ASSUMED screening target at least 99 wt%, customer
 limits pending). Receive separate liquid m-cresol and methanol, heat-traced
 as needed, and clean steam. Count each as pure for arithmetic only
@@ -104,11 +107,14 @@ before recycling any liquor. Include flaking. Export wastewater, organic
 purges and spent catalyst for external treatment. Exclude feed production,
 utility generation, transport and downstream conversion.
 
+Compare routes B and C with A per tonne of contained product at the same
+flake purity, tracking fresh organics, recycle and rejected isomers.
+
 Next deliverable after human review is a block flow diagram with recycle
 and purge boundaries. There is no achieved tier, independent benchmark, inventory
 or approval for detailed design or 3D modelling.
 
-1. Agree capacity, location, feed assays, product form and individual
+1. Agree commercial capacity, location, feed assays, product form and individual
    isomer limits with the intended buyer.
 2. Obtain pressure, space velocity basis, inert rate, kinetics, gas analysis,
    per-pass and overall selectivities and catalyst life from pilot data.
