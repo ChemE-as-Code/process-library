@@ -515,3 +515,17 @@ def test_coal_ammonia_direct_emissions_and_power():
         "coal-power": 0.6 * 3.6,
     })
     assert all(r["status"] == "explained" for r in results)
+
+
+def test_coal_hydrogen_dry_feed_per_product():
+    registry, problems = bm.load(KIT / "benchmarks", SCHEMA, FAMILIES)
+    assert problems == []
+    path = KIT / "processes" / "hydrogen-coal-1" / "lca" / "dataset.yaml"
+    results, warnings = bm.evaluate(registry, "hydrogen-coal-1", yaml.safe_load(path.read_text(encoding="utf-8")))
+    assert warnings == []
+    product = 264 + 28 * 132 / 999
+    assert {r["kpi"]: r["value"] for r in results} == pytest.approx({
+        "dry-coal-per-hydrogen": 1650 / product,
+        "coal-direct-co2": 4400 / product,
+    })
+    assert all(r["status"] == "explained" for r in results)

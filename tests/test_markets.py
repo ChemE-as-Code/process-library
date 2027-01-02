@@ -118,6 +118,16 @@ def test_library_markets_load_without_problems() -> None:
                 assert "ASSUMED" in fact["source"], (market.code, fact["what"])
 
 
+def test_coal_hydrogen_supplies_existing_route_shares():
+    data = yaml.safe_load((KIT / "markets" / "hydrogen.yaml").read_text(encoding="utf-8"))
+    shares = {
+        market["region"]: supplier["share"]["value"]
+        for market in data["markets"] for supplier in market["suppliers"]
+        if supplier.get("process") == "hydrogen-coal-1"
+    }
+    assert shares == {"GLO": 0.22, "CN": 0.60, "RAF": 0.03}
+
+
 def test_titanium_dioxide_sulfate_suppliers() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []

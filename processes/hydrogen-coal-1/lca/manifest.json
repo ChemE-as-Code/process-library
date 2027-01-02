@@ -1,0 +1,179 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg H2",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:bc93bfc3af33fcb686ce8133ac2c963bedab161e758b9bbc2ddd6e9990191cc4",
+    "process/materials.yaml": "sha256:912aec208daabb393e46ac03dd40d1b3be85f92e397dc5ecfa96bfa3e60013e2",
+    "process/flowsheet.yaml": "sha256:7ec1450fc7f5d31b21c8543b7595de57a6a8dfe597135cc567da58c3a35ef2d1",
+    "lca/lca.yaml": "sha256:a3ad8376ebc09e143f11e13160fafc451a5a670f1781507bbca07e4db77e6670",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
+  },
+  "results": "sha256:b387aada00a51e292e6a6639fa969b99c0ca4eff82e10cf4e1e28b892c9a22d4",
+  "mapping": "sha256:f57d14b13f8002ab986ee9618ebc7653594dcd148368e89454aaccaecd06684c",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.18"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 8,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:COAL": "gap",
+      "feed:GOX": "gap",
+      "feed:WATER": "gap",
+      "feed:POWER": "gap",
+      "product:SLAG": "gap",
+      "product:SOUR": "gap",
+      "product:VENT": "none",
+      "product:ACID": "gap",
+      "product:H2": "none",
+      "product:TAIL": "gap",
+      "emission:CO2": "PUBLISHED"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "hydrogen-from-coal-gasification",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 171325.7542,
+      "out": 171325.7542,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 40506.93272,
+        "out": 40547.35529,
+        "residual": -40.42256459,
+        "relative": -0.000997,
+        "closed": true
+      },
+      "H": {
+        "in": 10881.30253,
+        "out": 10809.67576,
+        "residual": 71.62676421,
+        "relative": 0.006583,
+        "closed": true
+      },
+      "N": {
+        "in": 944.7683068,
+        "out": 945.4318361,
+        "residual": -0.663529202,
+        "relative": -0.000702,
+        "closed": true
+      },
+      "O": {
+        "in": 115544.0518,
+        "out": 115575.7065,
+        "residual": -31.65467907,
+        "relative": -0.000274,
+        "closed": true
+      },
+      "S": {
+        "in": 1081.219102,
+        "out": 1080.105096,
+        "residual": 1.114006285,
+        "relative": 0.00103,
+        "closed": true
+      },
+      "Si": {
+        "in": 2367.479722,
+        "out": 2367.47972,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 40506.93272,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "emissions": 40547.35529
+      },
+      "declared_outputs": {
+        "fossil": 40547.35529
+      },
+      "in": 40506.93272,
+      "out": 40547.35529,
+      "residual": -40.42256459,
+      "relative": -0.000997,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 10000.0
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:VENT": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {}
+  }
+}
