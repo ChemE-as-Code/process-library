@@ -84,10 +84,10 @@ by the simulated double column). Nm3 at 0 C, 1.013 bar.
 | 6 Lachmann air | KT-3101 -> C-3102 | 11,500 | 14,870 | 1.35 | -178 | air |
 | 13 crude oxygen (rich liquid) | C-3101 -> E-3102 -> C-3102 | | 53,740 | 5.5 | -174 / -180 | N2 59.9, O2 38.5, Ar 1.7 % (simulated, D-066) |
 | 18 LN reflux | C-3101 -> E-3102 -> C-3102 | | 29,280 | 5.3 | -178 / -185 | N2, Ar 0.04 %, O2 0.5 ppm (simulated, D-066) |
-| 7 GOX product | E-3101 -> K-4101 | 14,600 | 20,860 | 1.15 | 13 (D-061) | O2 99.71 % (simulated, D-066; spec >= 99.5 %) |
-| 8 GOX to pipeline | K-4101 -> BL | 14,600 | 20,860 | 31.0 | 40 | O2 99.71 % |
+| 7 GOX product | E-3101 -> K-4101 | 14,600 | 20,860 | 1.15 | 13 (D-061) | O2 99.61 % (simulated, D-066, D-125; spec >= 99.5 %) |
+| 8 GOX to pipeline | K-4101 -> BL | 14,600 | 20,860 | 31.0 | 40 | O2 99.61 % |
 | 9 GAN product | E-3101 -> K-4102 -> BL | 10,000 | 12,510 | 5.2 / 9.0 | 13 / 40 (D-061) | N2, O2 0.2 ppm (simulated; spec <= 10 ppm) |
-| 10 LOX to storage | C-3102 -> T-4101 | 330 | 470 | 1.3 | -183 | O2 99.81 % (simulated) |
+| 10 LOX to storage | C-3102 -> T-4101 | 330 | 470 | 1.3 | -183 | O2 99.75 % (simulated, D-125) |
 | 11 LIN to storage | C-3101 -> T-4102 | 375 | 470 | 5.2 | -181 | N2 |
 | 12 waste N2 | C-3102 -> E-3102 -> E-3101 | 60,500 | 76,560 | 1.15 | 13 (D-061) | N2 93.6, O2 5.1, Ar 1.2 % (simulated, D-066) |
 | 12a regeneration | -> E-2101 -> V-2101 | 14,600 | 18,486 | 1.1 | 200 (heating) | waste N2 (D-066) |
@@ -6101,3 +6101,59 @@ Decision:
   D-110 (the other is the turndown range); neither is renumbered, because both are cited.
 
 Reason: the manifest must not claim more than the current checks show.
+
+## D-125 LP column solved at its 59 stages: re-solve with core 1.18.0 (2027-01-02)
+Decided by an agent for process-library#3102, after the pin moved to core v1.18.0 (#3101).
+core #576 settles the convention D-123 left open: a DWSIM column without a condenser is now solved
+at the stated stage count, so C-3102 has 59 theoretical stages, no longer 60 (the full-reflux
+condenser the worker used to add on top).
+
+Decision:
+- (1) **Re-solved.** `cheme process simulate --fill` (DWSIM 9.0.5, linux, the CI container) moved
+  argon from the waste into the oxygen products:
+
+  | stream | before (60 stages) | now (59 stages) |
+  |---|---|---|
+  | GOX S15 / S7 / S8 | O2 99.71 %, Ar 0.29 % | O2 99.61 %, Ar 0.39 % |
+  | LOX S10 | O2 99.81 %, Ar 0.19 % | O2 99.75 %, Ar 0.25 % |
+  | waste N2 S16 / S16B | Ar 1.249 %, O2 5.111 % | Ar 1.226 %, O2 5.139 % |
+
+  Temperatures move by less than 0.01 K, the GOX compressor by 0.5 kW (E4 2262.0 kW, Q3 2041.6 kW),
+  flows not at all.
+- (2) **The assumed copies follow the simulation.** S7 (and S8, "= stream 7") remain D-066's
+  copy of the simulated cold GOX S15, and S17 its copy of the simulated waste S16B, both
+  transcribed again. `propagate --fill` carried S17 through X3101 into S12A..D. That closes the
+  argon balances of PUR and M2101 again: they had failed by 11 and 5 kg/h with the old copy of
+  S17. S17's flow by difference (D-027) is unchanged at 76,560 kg/h.
+- (3) **GOX still meets the specification, with half the margin.** 99.61 % against 99.5 % leaves
+  0.11 points, against 0.21 before. D-066's HP-air margin (1,700 kg/h, 1.8 %) was set on the
+  60-stage solve and is not derived again here. The Aspen draft gives 99.49 % (D-123), so the
+  two simulators now differ by 0.12 points, not 0.22. D-123 put the extra stage at 0.11 points
+  (emulated in Aspen), and DWSIM moved by 0.10. What remains is about D-123's unattributed
+  0.11 points. The audit finding on the purity margin (2026-12-31-basic-package-audit#3) stays
+  open: the margin still rests on one simulator, and it is now smaller.
+- (4) **Documents.** Section 3 (streams 7, 8, 10), the equipment list (C-3102, K-4101), the
+  instrument list (AIA on GOX-4001) and the datasheets are updated:
+  - C-3102: purities, and Fenske Nmin 10.13 (was 10.92) from `scripts/datasheet_sizing.py`;
+  - E-3103: sump 93.263 K;
+  - K-4101, P-4101A/B: purities.
+
+  The sizing script now accepts a run record without a commit (a record made in a container).
+  Its other outputs move in the fourth significant digit or less. Dated entries (D-066, D-123)
+  and review records keep the values of their date.
+- (5) **HAZOP.** H-01 to H-04 are reassessed against the flowsheet change:
+  - no node's design intent, deviation, cause or safeguard depends on the 0.1-point purity
+    shift or on the sub-0.01 K temperature changes;
+  - the purity quoted in the H-03 (E-3103 / GOX draw) and H-04 (GOX product) intents is
+    updated;
+  - `cheme safety hazop stamp` records the new revisions.
+- (6) **Regenerated with the pinned core**: BFD, PFD, `pac/`, the layout model, five datasheet
+  drawings, `lca/` and `checks/maturity.json`. LCA climate change is 66.71 kg CO2-eq per
+  functional unit, was 66.72. The maturity level stays balanced: the predictive requirements fail
+  on coverage, model basis and property regime, as in D-124, not on the run record.
+
+Open: the Aspen cross-check record (`process/simulation-run.aspen-plus.json`) names the DWSIM
+run before this one, so `cheme process crosscheck aspen-plus --check` reports it stale until it
+is recorded again where Aspen runs. The Aspen model already solves 59 stages.
+Reason: a stale run record and failing balances do not describe the design. The column is
+specified with 59 stages, so the 59-stage solve is the design's simulation.

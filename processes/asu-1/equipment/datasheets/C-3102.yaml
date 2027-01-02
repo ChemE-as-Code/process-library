@@ -42,16 +42,17 @@ operating:
       the top vapour about 20 % more than before'
     assumed: true
   gox_purity_simulated:
-    value: 99.71
+    value: 99.61
     unit: mol% O2
-    source: '`cheme process simulate` (DESIGN.md D-066): S15 O2 99.71, Ar 0.29 %, against the 99.5 % of
-      the design basis (process/design-basis.yaml): met with a 1,700 kg/h (1.8 %) HP-air margin on the
-      fitted Ar/O2 kij; was 97.0 % (D-059)'
+    source: '`cheme process simulate` (DESIGN.md D-066, D-125): S15 O2 99.61, Ar 0.39 %, against the
+      99.5 % of the design basis (process/design-basis.yaml), with the 59 stages solved as specified
+      (core 1.18.0; 99.71 % on the 60 stages solved before, with which D-066 set the 1,700 kg/h (1.8 %)
+      HP-air margin on the fitted Ar/O2 kij); was 97.0 % (D-059)'
     assumed: true
   lox_purity_simulated:
-    value: 99.81
+    value: 99.75
     unit: mol% O2
-    source: '`cheme process simulate` (DESIGN.md D-066): S10 O2 99.81 %, Ar 0.19 %'
+    source: '`cheme process simulate` (DESIGN.md D-066, D-125): S10 O2 99.75 %, Ar 0.25 %'
     assumed: true
 design:
   pressure_barg:
@@ -216,19 +217,19 @@ type_specific:
       skirt: an upper bound)'
     assumed: true
   minimum_stages:
-    value: 10.92
+    value: 10.13
     unit: ''
-    source: 'scripts/datasheet_sizing.py section 7 (DESIGN.md D-068 (6)): Fenske between the waste N2
-      top S16 (130 kPa(a), dew 80.87 K) and the simulated GOX S15 (99.71 % O2, 140 kPa(a), bubble 93.27
+    source: 'scripts/datasheet_sizing.py section 7 (DESIGN.md D-068 (6), D-125): Fenske between the waste
+      N2 top S16 (130 kPa(a), dew 80.87 K) and the simulated GOX S15 (99.61 % O2, 140 kPa(a), bubble 93.27
       K), keys Ar/O2, alpha 1.500 (geometric mean, property adapter thermo 0.6.1, PR); a lower bound only.
-      The keys N2/O2 give 32.1 on the simulated GOX''s numerically-zero N2 (1e-17) and are not used; Fenske,
+      The keys N2/O2 give 31.8 on the simulated GOX''s numerically-zero N2 (1e-17) and are not used; Fenske,
       Ind. Eng. Chem. 24 (1932) 482'
     assumed: true
   theoretical_stages:
     value: 59
     unit: ''
     source: 'process/simulation.yaml C3102 stages 59, solved by `cheme process simulate` (DWSIM, Peng-Robinson,
-      fitted Ar/O2 kij, DESIGN.md D-066): no condenser, reboiled by E-3103 (4,166 kW); GOX 99.71 % O2'
+      fitted Ar/O2 kij, DESIGN.md D-066, D-125): no condenser, reboiled by E-3103 (4,166 kW); GOX 99.61 % O2'
     assumed: true
   feed_stages:
     value: LN reflux S18B on 1, crude S13B on 14, Lachmann air S6 on 16
@@ -253,7 +254,7 @@ type_specific:
     unit: ''
     reason: 'the packed heights of the sections follow from the cold box supplier''s HETP for the chosen
       structured packing; enquiry basis (D-066): 59 theoretical stages, feeds on 1 / 14 / 16, GOX vapour
-      from the sump at 99.71 % O2'
+      from the sump at 99.61 % O2 (D-125)'
   packing_height_m:
     value: supplier
     unit: m
@@ -303,5 +304,5 @@ sizing_basis:
 notes: 'Structured packing, top 1.3 bara (ASSUMED; held by the waste-N2 path, D-071). O2 service in the
   lower section. Stands on C-3101 (stacked double column), E-3103 in its sump. ASSUMED. DESIGN.md D-066,
   D-068 (6): 59 theoretical stages with LN on 1, crude on 14 and Lachmann air on 16; top -192.3 C, sump
-  -179.9 C; GOX 99.71 % O2, LOX 99.81 %, waste N2 76,560 kg/h (+20 % top vapour). Packing heights and
+  -179.9 C; GOX 99.61 % O2, LOX 99.75 % (D-125), waste N2 76,560 kg/h (+20 % top vapour). Packing heights and
   diameter are the cold box supplier''s (markers).'
