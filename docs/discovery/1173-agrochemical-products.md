@@ -13,7 +13,7 @@ items:
   boundary: present
   assumptions: present
   comparison: present
-  target: present
+  target: absent
 ---
 # Agrochemical products · mancozeb suspension concentrate
 
