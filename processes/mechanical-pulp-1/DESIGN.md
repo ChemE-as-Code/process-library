@@ -90,3 +90,10 @@ mass lump. For any common carbon fraction c, 950c kg biogenic carbon enter,
 direct fossil combustion is claimed. Electricity and chip supply carry
 upstream impacts separately. Carbon uptake and eventual oxidation are
 unresolved in this screening inventory.
+
+## Family (2027-01-02)
+
+`process.yaml` `families: [pulp]` (NACE Rev. 2 17.11, mechanical pulp; ISIC Rev.4 1701),
+replacing the placeholder `bio-based-chemicals` (20.14) that made the Atlas count the mill as a
+chemical plant (ADR 0084, ChemE-as-Code/website#187). Its two KPIs moved unchanged from
+`benchmarks/bio-based-chemicals.yaml` to `benchmarks/pulp.yaml`.

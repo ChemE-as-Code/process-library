@@ -6,13 +6,13 @@ Source keys refer to the reading record below.
 
 ## Product and overlap
 
-Propose a future [registry](../../chemicals/chemicals.yaml) mixture
+The product is the [registry](../../chemicals/chemicals.yaml) mixture
 `mtg-gasoline` for stabilised synthetic gasoline blendstock. Its origin and
 heavy aromatic treatment distinguish it from `fcc-gasoline`, pyrolysis gasoline
 and the olefin plant's `c5-plus-cut`. Leave composition unset pending assays.
-Propose [coverage](../../coverage.yaml) item `methanol-to-gasoline`, family
-`synthetic-fuels`, chemical `mtg-gasoline`, variant `fixed-bed`. The folder name
-is provisional. No coverage or registration is requested in this change.
+The [coverage](../../coverage.yaml) item is `methanol-to-gasoline`, family
+`synthetic-fuels`, chemical `mtg-gasoline`, variant `fixed-bed`. The folder is
+registered as a brief only (#3158) and covers nothing.
 
 Overlap check against local coverage and the related work identified in #1563:
 

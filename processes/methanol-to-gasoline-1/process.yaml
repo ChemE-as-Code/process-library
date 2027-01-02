@@ -1,0 +1,44 @@
+# Manifest-only design brief (issue #1563): no flowsheet, simulation or inventory.
+schema: cheme-as-code/process/v1
+id: methanol-to-gasoline-1
+brief: {issue: 1563, author: codex}   # inferred: the commit that added DESIGN.md names no agent
+title: Methanol to gasoline (MTG) in adiabatic fixed beds (design brief)
+summary: >-
+  Design brief. Purchased methanol is dehydrated and converted over ZSM-5 in fixed beds to a
+  stabilised gasoline blendstock, with LPG, fuel gas and a large aqueous effluent. Worked per tonne
+  of methanol only: capacity and product grade are open. No flowsheet and no inventory.
+families: [synthetic-fuels]
+keywords: [methanol to gasoline, MTG, ZSM-5, fixed bed, synthetic gasoline, durene, design brief]
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/methanol-to-gasoline-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
+maturity: concept               # the schema's lowest value, not an evidenced level
+validation:
+  status: unreviewed
+  notes: Design brief only, without a flowsheet or dataset. Capacity, site and product specification are open.
+lca:
+  source: none   # design brief: no inventory exists yet
+# No `basis`: DESIGN.md works per 1 t of dry methanol equivalent (ASSUMED) and leaves the annual
+# capacity, the availability and the site open.
+chemistry:
+  inputs:
+    - {chemical: methanol, role: feedstock, note: "Purchased liquid methanol; grade open"}
+    - {chemical: hydrogen, role: feedstock, note: "Purchased, for hydrotreating the heavy gasoline cut; demand open"}
+    - {chemical: air, role: feedstock, note: "Oxidative coke removal from the catalyst beds; supply open"}
+  outputs:
+    - {chemical: mtg-gasoline, role: main-product, note: "product:GASOLINE: stabilised blendstock, specification open. No dataset exists yet."}
+    - {chemical: liquefied-petroleum-gas, role: co-product, note: "Recovered as pressurised liquid"}
+    - {chemical: mtg-fuel-gas, role: co-product, note: "Net export after light-end recovery"}
+    - {chemical: wastewater, role: waste, note: "Reaction water with oxygenates; the largest stream by mass"}
+    - {chemical: carbon-dioxide, role: emission, note: "Stack gas of the coke burn; amount open"}
+  utilities:
+    - {chemical: electricity, role: utility, note: "Recycle gas compression; supply open"}
+    - {chemical: cooling-water, role: utility}
+    - {chemical: steam, role: utility, note: "Net import or export open"}
+references:
+  - {title: "US DOE COGARN (1987) Coal Gasification: Direct Applications and Syntheses of Chemicals and Fuels", url: "https://www.fischer-tropsch.org/DOE/DOE_reports/30076/30076-1/30076-1_sec2.pdf", note: "section 5.2-2B with Table 5.2-1 read; pilot yields"}
+  - {title: "ExxonMobil (2021) Fluidized bed Methanol to Gasoline (MTG)", url: "https://www.exxonmobilchemical.com/-/media/media-assets/media-library-assets/15/fluidized_bed_methanol_to_gasoline_mtg_v6.pdf", note: "timeline and process descriptions; facts only"}
+  - {title: "US 9 169 166 B2 (2015) Single loop multistage fuel production", url: "https://patents.google.com/patent/US9169166B2/en", note: "description of the prior MTG scheme only"}
+  - {title: "US 4 851 606 A (1989) Control of waste water chemical oxygen demand in an oxygenate to hydrocarbon conversion process", url: "https://patents.google.com/patent/US4851606A/en", note: "separator discussion and claim 1"}
