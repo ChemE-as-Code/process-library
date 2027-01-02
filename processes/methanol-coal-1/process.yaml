@@ -1,0 +1,46 @@
+schema: cheme-as-code/process/v1
+id: methanol-coal-1
+title: Methanol from coal gasification
+summary: >-
+  Oxygen-blown slurry gasification, sour shift and cold methanol washing supply
+  a recycle synthesis loop and distillation for 1.8 Mt/a of Grade AA methanol.
+  Separated CO2 is vented.
+families: [methanol]
+keywords: [methanol, bituminous coal, gasification, Rectisol, syngas, distillation]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, fuels]
+  unit_operations: [reaction, absorption, compression, distillation]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: "Screening atom balance. Assumed assay, complete cleanup, ideal product recovery and estimated power. Thermal integration and grade qualification open."
+chemistry:
+  inputs:
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL"}
+    - {chemical: oxygen/gox-30barg-99.5, role: feedstock, inventory_key: "feed:OXY", note: "Idealised as pure oxygen"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:QUENCH"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR"}
+  outputs:
+    - {chemical: methanol/aa, role: main-product, inventory_key: "product:AA"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+    - {chemical: hydrogen-sulfide, role: waste, inventory_key: "product:ACID", note: "Sent to sulfur-recovery-1"}
+    - {chemical: water, role: waste, inventory_key: "product:SOUR"}
+    - {chemical: water, role: waste, inventory_key: "product:WW"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER"}
+basis:
+  capacity: "1.8 Mt/a Grade AA methanol (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic
+references:
+  - {title: "DOE/NETL-341/101514, Baseline Analysis of Crude Methanol Production from Coal and Natural Gas, pp. 25–26", url: "https://www.netl.doe.gov/projects/files/BaselineAnalysisofCrudeMethanolProductionfromCoalandNaturalGas_101514.pdf"}
+  - {title: "Air Products, Kingsport Site, PDF p. 6", url: "https://www.netl.doe.gov/sites/default/files/netl-file/lpmeoh-oct1998.pdf"}
+lca: {source: auto}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/methanol-coal-1
+  access: public
+publication: {status: public, license: CC-BY-4.0}
