@@ -19,6 +19,14 @@ sources:
     url: "https://www.eia.gov/consumption/manufacturing/data/2018/"
     sha256: 772e63a6b0333858cab3ec3e7771d738ef768767178f18a131265d9d00cc13ba
     sha256_note: "sha256 of Table3_2.xlsx; the single values are copied to lci/open/sources/steam-mecs-2018.csv"
+  eia-mecs-2022:
+    citation: "US EIA, Manufacturing Energy Consumption Survey 2022, regional chemicals (NAICS 325), Table 3.2 fuel consumption (March 2026) and Table 3.5 wood chips and bark (August 2025)"
+    licence: public-domain
+    terms: "US government work, attribution requested. Checked 2027-01-02. Next survey fielded in 2027."
+    url: "https://www.eia.gov/consumption/manufacturing/data/2022/"
+    workbook_sha256:
+      Table3_2.xlsx: bf0682d6ffb8d30c69d878fd1f130eb5fb16e4603b8e395d10a09ae78cfa93c7
+      Table3_5.xlsx: 92728cc4802b57edfea60eb0c3ac939397a331e7d4d20289aa63eb5f01266e3b
   eia-ieo:
     citation: "US EIA, International Energy Outlook 2023 (released October 2023), Reference case, Tables F1 and F4 to F21: delivered energy consumption by end-use sector and fuel, Industrial sector, 2022 (history), quadrillion Btu"
     licence: public-domain
@@ -128,6 +136,20 @@ locations:
   SE: {eurostat: SE, name: Sweden}
   EU: {eurostat: EU27_2020, name: "European Union (27 members, 2020 composition)"}
   US: {mecs: true, name: United States}
+  # MECS 2022 trillion Btu grouped as for US. Coke is zero throughout.
+  # Oil = residual + distillate + HGL. Omit * and Q (ASSUMED negligible).
+  US-NORTHEAST:  # oil * + Q + 3
+    name: US Northeast
+    mecs_2022: {gas: 75, coal: 0, oil: 3, biomass: 0}
+  US-MIDWEST:  # oil * + 1 + 2
+    name: US Midwest
+    mecs_2022: {gas: 675, coal: 20, oil: 3, biomass: 2}
+  US-SOUTH:  # oil 0 + 6 + 11
+    name: US South
+    mecs_2022: {gas: 1762, coal: 20, oil: 17, biomass: 7}
+  US-WEST:  # oil 0 + * + *
+    name: US West
+    mecs_2022: {gas: 73, coal: 24, oil: 0, biomass: 11}
   CA: {ieo: F4, name: Canada}
   MX: {ieo: F5, name: Mexico}
   BR: {ieo: F6, name: Brazil}

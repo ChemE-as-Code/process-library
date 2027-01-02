@@ -51,7 +51,7 @@ def test_check_fails_when_stale(library: Path, capsys: pytest.CaptureFixture[str
 def test_every_location_has_a_market_with_shares_summing_to_one(library: Path) -> None:
     factors = os_.load_factors(library)
     acts = _acts(library / os_.OUT_MARKETS)
-    assert len(factors["locations"]) == 49 and "GLO" in factors["locations"]
+    assert len(factors["locations"]) == 53 and "GLO" in factors["locations"]
     for code in factors["locations"]:
         market = acts[("heat-from-steam", code)]
         assert market["unit"] == "megajoule" and market["data_quality"]["status"] == "screening" and market["data_quality"]["sources"]
@@ -123,3 +123,19 @@ def test_markets_use_known_mapping_entries_with_open_targets() -> None:
     for item in _acts(ROOT / os_.OUT_MARKETS)[("heat-from-steam", "CN")]["inputs"]:
         if "use" in item:
             assert item["use"] in mappings and mappings[item["use"]]["open"]["activity"] == item["use"]
+
+
+@pytest.mark.parametrize("region,gas,coal,oil,wood", [
+    ("NORTHEAST", 75, 0, 3, 0),
+    ("MIDWEST", 675, 20, 1 + 2, 2),
+    ("SOUTH", 1762, 20, 6 + 11, 7),
+    ("WEST", 73, 24, 0, 11),
+])
+def test_us_regional_steam(region, gas, coal, oil, wood):
+    market = _acts(ROOT / os_.OUT_MARKETS)[("heat-from-steam", f"US-{region}")]
+    quality = market["data_quality"]
+    assert quality["reference_year"] == 2022
+    assert quality["sources"][0]["licence"] == "public-domain"
+    total = gas * .87 + coal * .83 + oil * .80 + wood * .81
+    [boiler] = [item for item in market["inputs"] if "dataset" in item]
+    assert boiler["amount"] == pytest.approx(gas * .87 / total / 2.717571, rel=1e-5)
