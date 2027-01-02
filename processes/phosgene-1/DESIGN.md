@@ -271,14 +271,17 @@ of a different type would be needed). To be filed as a plant-repo issue.
    no equipment-list or flowsheet change.
 2. **OPEN — missing phosgene binary parameters.** Aspen's EOS-LIT databank lacks
    Peng-Robinson interaction parameters for every phosgene pair (D-014). The model therefore
-   uses `kij = 0` for COCl2 paired with CO, Cl2, N2 or O2. These defaults leave the V-101
-   vapour-liquid split and E-103 condensation duty uncertain. We retain the more demanding
-   hand duty of **481.95 kW** for E-103 over Aspen's 447.3 kW (D-015). ADR 0037 forbids
-   copying a coefficient set. We have no measured VLE data and have fitted no parameters.
-3. **Product purity.** Aspen predicts 843 ppmwt dissolved CO in S7 (D-015), contradicting
-   the hand balance's assumption that CO is insoluble. At **99.904 wt% COCl2**, S7 meets
-   the > 99.9 wt% specification **with essentially no margin**. The missing parameters in
-   point 2 make the dissolved CO prediction uncertain.
+   uses `kij = 0` for COCl2 paired with CO, Cl2, N2 or O2. We accept these defaults
+   without fitting or copying coefficients (ADR 0037, #2141). The equation of state
+   is unparameterised for these pairs, leaving the V-101 split uncertain. The model
+   cannot tell whether it overstates or understates the duties of V-101 and E-103.
+   The hand balance governs E-103 at **481.95 kW**, the more demanding estimate
+   compared with Aspen's 447.3 kW (D-015).
+3. **OPEN — dissolved CO in S7.** Aspen predicts **843 ppmwt CO** in the liquid
+   product and **99.904 wt% COCl2** (D-015). Both models meet the > 99.9 wt% COCl2
+   specification. The hand balance assumes CO is insoluble and shows a comfortable
+   margin. Aspen shows essentially none. The missing parameters in point 2 leave
+   the predicted solubility and hence the margin uncertain.
 4. Core limits met: the mapped model cannot hold ions (core#615); `specs` is not allowed for
    aspen-plus; `simulate --fill` writes the stream `design:` mapping as one-line JSON, which
    `propagate --fill` then refuses, so those six `design:` blocks were reformatted by hand.
