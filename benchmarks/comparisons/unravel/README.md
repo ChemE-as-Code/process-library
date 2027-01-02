@@ -1,14 +1,14 @@
 # Comparison with the UNRAVEL process datasheets
 
-The library's designs are AI-generated and not independently reviewed. This folder sets nine of
-them beside independent Aspen Plus models of the same products, from the TU Delft UNRAVEL
+The library's designs are AI-generated and not independently reviewed. This folder sets
+fourteen of them beside independent Aspen Plus models of the same products, from the TU Delft UNRAVEL
 project (Zenodo community [`vici_unravel`](https://zenodo.org/communities/vici_unravel), CC BY
 4.0, `NOTICE.md`), per tonne of product: main feeds, co-products, steam, electricity, cooling
 and direct CO2. The structure and rules are those of
 [ADR 0080](../../../docs/adr/0080-comparisons-with-external-process-model-datasets.md). It also
 provides the per-tonne comparison of tracker #1887 for the Rotterdam nodes with an open
-datasheet and a library dataset to pair (O1, P1, P3, P31, M6); the open nodes P4 and U6 have
-none and are listed as unpaired in `pairs.yaml`.
+datasheet and a library dataset to pair (O1, P1, P3, P31, M6, U6); the open node P4 has none.
+Of the 15 open records 13 are paired and 2 are not (see "Records not paired").
 
 A comparison between two models is not validation against a plant. Agreement means that two
 independent models reach the same number. A difference means that one side, or the convention
@@ -61,9 +61,44 @@ External values are whole-stream totals (see the header of `pairs.yaml`): a KPI 
   frozen before its result; it is counted because the route is the same and the value is the
   library's own.
 
+- Five more pairs (BM61 twice, BP32, CO1, U6) were added on 2027-01-02 (#3157) by a session that
+  had read both sides' values, and the four workbooks again (same checksums), before writing
+  them. Their route differs, so none of their 16 KPIs is counted and the counts did not move.
+
+## Current result (2027-01-02, #3157)
+
+58 KPIs on 15 pairs, 32 counted: **14 agree, 7 differ, 11 are large**, all 11 explained.
+
+The five pairs added with #3157 make the same product by another route:
+
+| record | product | library process | what the difference shows |
+|---|---|---|---|
+| BM61 | isobutene from biomass, via isobutanol | `isobutene-tba-1`, `isobutene-1` | 344 GJ/t of net steam against 7.3 and 2.5: most of it separates ethanol from water after the biomass pretreatment, upstream of anything the library models |
+| BP32 | propylene oxide from bio-based propylene glycol | `propylene-oxide-1` | 2.6 GJ/t of steam against 6.4: no methanol solvent to distil, but a gas-fired reactor outside the KPI |
+| CO1 | ethylene from CO2 by electrolysis | `mto-olefins-1` | 64 MWh/t of electricity against 0.7, nearly all of it the electrolyser |
+| U6 | steam at 3.9 bar | `utility-steam-ng-boiler` | twice the combustion air per kg of steam and twelve times the electricity, which compresses that air |
+
+"LLPs" in U6's title is low-low-pressure steam: two equal boilers burn residues of the PO/TBA node
+P1 with natural gas and make 1671 kt/a together. Its workbook gives the mass balance of one
+boiler and the energy balance of both.
+
+None of these differences points at a gap in a library process; each follows from the route or
+from the datasheet's own design choice. This run also refreshed two m6-mtbe values (not counted)
+that had gone stale when mtbe-1 changed (#3137).
+
+## Records not paired
+
+| record | product | why no pair |
+|---|---|---|
+| P4 | polyether polyol, 70 kt/a: propylene oxide added to glycerol and propylene glycol | the library's only polyol process, `polyester-polyols-1`, makes an adipate polyester from adipic acid, ethylene glycol and butanediol: another product with other feeds and uses, not another route |
+| CP4 | polyether carbonate polyol, 70 kt/a: as P4 with CO2 built into the chain (cases of 23 % and 42 %) | as P4 |
+
+A polyether polyol process would pair with P4 on the same route; its discovery brief is
+`docs/discovery/1147-polyether-polyols.md` (#1147).
+
 ## Heat recovery update (#3082)
 
-The current comparison includes R102 heat recovery. BP31 steam and cooling now differ
+The comparison includes R102 heat recovery. BP31 steam and cooling now differ
 by +12% and +18%. This moves two KPIs from large to differs, giving 14 agreements,
 7 differences and 11 large differences. The first-run discussion below records the
 original design.

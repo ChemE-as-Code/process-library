@@ -82,6 +82,34 @@ def test_pairs_name_open_workbooks_and_every_open_record_is_accounted_for():
         assert set(kpis) <= set(kpi_ids), pid
 
 
+def table_labels(text: str) -> set[str]:
+    return {line.split("|")[1].strip() for line in text.splitlines() if line.startswith("| ")} - {"label", "record"}
+
+
+def test_notice_and_readme_say_which_records_are_compared():
+    label = {r["id"]: r["label"] for r in load("source.yaml")["records"]}
+    protocol = load("pairs.yaml")
+    compared = {label[p["record"]] for p in protocol["pairs"]}
+    unpaired = {label[i] for i in protocol["unpaired"]}
+    used, others = (FOLDER / "NOTICE.md").read_text(encoding="utf-8").split("`reference.json` also carries")
+    assert table_labels(used) == compared
+    assert table_labels(others) == unpaired
+    section = (FOLDER / "README.md").read_text(encoding="utf-8").split("## Records not paired")[1].split("\n## ")[0]
+    assert table_labels(section) == unpaired
+
+
+def test_readme_counts_are_those_of_the_stored_result():
+    import json
+
+    stored = json.loads((FOLDER / "comparison.json").read_text(encoding="utf-8"))
+    s, pairs = stored["summary"], len({r["pair"] for r in stored["rows"]})
+    section = (FOLDER / "README.md").read_text(encoding="utf-8").split("## Current result")[1].split("\n## ")[0]
+    assert f"{s['kpis']} KPIs on {pairs} pairs, {s['counted']} counted" in section
+    bands = s["bands"]
+    assert f"{bands['agrees']} agree, {bands['differs']} differ, {bands['large']} are large" in section
+    assert s["unexplained"] == 0
+
+
 def test_fossee_candidates_are_listed_once_and_name_existing_processes():
     data = yaml.safe_load((ROOT / "benchmarks" / "comparisons" / "fossee-dwsim" / "candidates.yaml").read_text(encoding="utf-8"))
     numbers = [c["fossee"] for c in data["candidates"]]
