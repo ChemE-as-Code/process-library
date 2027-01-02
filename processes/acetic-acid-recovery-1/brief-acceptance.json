@@ -1,0 +1,65 @@
+{
+  "brief": {
+    "process": "acetic-acid-recovery-1",
+    "issue": 1459,
+    "author": "claude"
+  },
+  "sha256": "4f9c427bce78cd02e673535e2b5d7f7a85f9e65cd75973bb0a2c22c40c392ae1",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-004 sets a 10 000 kg/h feed over 8 000 h/a, ASSUMED, as one case that consumers scale."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-004 specifies liquid, solids-free water with 30 % acetic acid at 25 \u00b0C, range 10 to 40 %, plus MTBE make-up."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-004 specifies glacial acid of 99.8 %, rest mainly water. Section 5 has products leaving at 40 \u00b0C, so the acid is liquid."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-002 selects extraction, a heteroazeotropic solvent column, decanter and raffinate stripper. D-003 chooses MTBE provisionally, with ethyl acetate as fallback."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-001 lists feed, make-up, acid, stripped water and vent, the units inside, and solids removal, biological treatment and utilities outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "ASSUMED marks feed, hours, location, product purity, make-up, MTBE limit and azeotrope activities (sections 4 and 5)."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 3 compares five schemes in MJ per kg of acid for one feed and purity. Section 5 compares MTBE with ethyl acetate and with two library processes on the same unit."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 6 names a balanced PFD of the design case with solved extractor, columns and decanter."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The feed, product and stripped-water balance, the stage count of 3.6, reflux rates, duties and the 5.1, 6.6 and 10.7 MJ/kg results reproduce. Stream rates and compositions in section 1 match the committed flowsheets. process.yaml agrees on feed range, solvent, purity and steam demand."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1459, DESIGN.md added in 12b4f6813. Confirmed: S1 feed, duties, azeotropes, solvent ratio and trays; S4 to S9; S10 concentration and eluent; S11 taste and odour range; S12 recomputed with the named package versions. S3: the ThermoML page confirms the system, 52 points and the temperature range but does not show the tie-line values. Not seen: S2 (403 challenge). The comparison data of Zhang and Wang are likewise listed without values. The Ullmann pointer carries no value."
+    },
+    "open": [
+      "S2 (Ind. Eng. Chem. Res. 65, 2250) returned a challenge page; the repository copy the brief read has no link. It carries the duties at 10 % acid, the 2.2 % azeotrope, the 99.5 % recovery, the diisopropyl ether coefficient and the 5 % economic limit.",
+      "S3 tie-line values were not seen: the linked ThermoML page lists the data set only, and the article was refused. Points A to C in section 5, which set the stage count and solvent rate, rest on them.",
+      "The statement in section 2 that the salt-free points of Zhang and Wang repeat those of S3 could not be checked, because neither page shows values.",
+      "The solvent choice is provisional. Section 5 finds that MTBE loses its energy advantage over ethyl acetate below about 2.6 % water in the azeotrope, and the sources cited give 4.0 and 2.2 %. Section 6 wants this settled before D-003 is confirmed.",
+      "Section 6 asks a person to accept the boundary, solvent and basis.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Property parameters, impurity fate, MTBE limits in water and vent, extractor type and efficiency, heat recovery, materials and peroxide hazards.",
+      "3 - Develop BFD. Show extractor, solvent column, decanter and raffinate stripper with the solvent loop, the decanter water to the stripper and the vent. Measured water and MTBE azeotrope data are needed before the overhead and reflux rates can be fixed."
+    ]
+  }
+}

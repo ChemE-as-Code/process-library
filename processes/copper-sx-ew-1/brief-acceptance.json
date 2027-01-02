@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "copper-sx-ew-1",
+    "issue": 1570,
+    "author": "claude"
+  },
+  "sha256": "ace7def6fa582992340a821c51cc3155360a7b29031504555b4ab6744e7ec1c2",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "present",
+        "evidence": "D-005 and section 7 set 20 000 t/a cathode (ASSUMED), with leaching over 8 760 h/a and SX-EW over 8 410 h/a."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Section 7 gives crushed oxide ore of 0.52 % Cu, 80 % below 19 mm, already stacked on the pad. Make-up sulfuric acid, water, extractant and diluent are in sections 4, 5 and 7."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "Section 7 targets LME Grade A with limits for total impurities, lead and sulfur. D-003 delivers stripped, bundled solid cathode."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects acid heap leaching of oxide ore, solvent extraction and electrowinning. D-002 keeps chalcocite ore as a later variant."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-003 and the section 3 table run from stacked ore to cathode at the gate. Mining, crushing, stacking, acid manufacture and heap closure are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "ASSUMED marks scale, ore grade for the oxide case, single-cycle recovery and sensitivity points (sections 1, 5 and 7)."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Section 6 compares electricity per tonne of copper with design, general and Chilean figures and states each scope. Section 5 compares acid make-up per tonne of copper over ore cases."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Section 10 names a balanced block flow diagram with a stream table for 1 t of cathode."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Acid return of 1.543 t, ore of 246.5 t, make-up of 0.98 t and the sensitivity table reproduce. So do the 843.5 kAh/t, the energy cases, irrigated area, solution flow, copper tenor, cathode area and 4.4 MW. process.yaml agrees on scale, route and product."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Parent #1570, DESIGN.md added in ab34f145c. Confirmed: S1 recoveries, acid use, Table 17-2 criteria, reagents, make-up water and connected power; S2 Tables 17-1 to 17-3, 20-5 and 21-30; S3; S4; S5 Tables 13 and 14; S6 unit electricity; S7 flow and the printed 0.119 m3 per tonne of fine copper; S8; S11; S13 BAT 34, 50 and 53; S14; S15; S16 copper potential of 0.339 V, read from the page image. Not fetched because the patent host refused automated requests: S9, S10 and S12. The two Ullmann pointers carry no value."
+    },
+    "open": [
+      "S9 (US 7 368 049 B2) was not reachable. It carries the 2.0 V cell voltage of the design case and the 1.23 V oxygen potential in section 6. S8 independently gives 1.9 to 2.3 V for the cell.",
+      "S10 (US 5 024 821 A) was not reachable. The oxime extraction, entrainment and crud statements citing it in section 4 were checked only against S3 and S4.",
+      "S12 (US 6 139 705 A) was not reachable. The 36 to 45 kg of lead sludge per cell cleaning in section 8 was not seen.",
+      "Section 10 asks a person to accept the oxide base case, the boundary and 20 000 t/a, and to choose the site that sets water, power and acid supply.",
+      "The author and this findings run are both Claude. Obtain independent review from another agent kind before acceptance."
+    ],
+    "deferred": [
+      "Extraction isotherm, iron build-up and bleed, heap kinetics, cobalt dose, mist and organic losses, and a Cochilco query on the unit water figure.",
+      "3 - Develop BFD. Show the leach solution, organic and electrolyte loops with copper, acid, water and iron. Fix the acid dosing first: adding make-up acid at agglomeration, which section 7 leaves possible, would bring a step excluded by section 3 into the boundary."
+    ]
+  }
+}
