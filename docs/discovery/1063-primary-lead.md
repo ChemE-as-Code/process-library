@@ -12,7 +12,7 @@ items:
   route: present
   boundary: present
   assumptions: present
-  comparison: absent
+  comparison: present
   target: present
 ---
 # Primary lead from sulfide concentrate (#1063)
