@@ -106,6 +106,14 @@ def fuel_energy(code: str, loc: dict, factors: dict, library: Path) -> tuple[dic
         if sum(industry.values()) <= 0:
             raise SystemExit(f"{code}: no Eurostat fuel data")
         return industry, f"Eurostat nrg_bal_c {factors['eurostat']['year']} ({key}), final energy consumption of industry (FC_IND_E; the chemical sector burns under {factors['eurostat']['min_chemical_tj']} TJ), TJ: " + _fmt(industry)
+    if "mecs_2022" in loc:
+        energy = loc["mecs_2022"]
+        return energy, (
+            "US EIA MECS 2022, regional chemicals (NAICS 325), Tables 3.2 and 3.5, trillion Btu: "
+            + _fmt(energy)
+            + ". Oil includes HGL and both fuel oils. Biomass covers wood chips and bark only. "
+            "ASSUMED negligible contributions from * and Q cells. Excludes electricity and remaining Other"
+        )
     if loc.get("mecs"):
         v = {r["fuel"]: float(r["trillion_btu"]) for r in _rows(library / MECS)}
         energy = {
@@ -237,9 +245,15 @@ def market_activities(library: Path, factors: dict) -> tuple[list[dict], dict[st
             if shares[key] > 0:
                 inputs.append({"use": f"steam-boiler-{key}", "amount": sig(shares[key] / MJ_PER_KWH), "source": f"share {shares[key]:.4f} of the heat from the {key} boiler, per MJ: share / 3.6 kWh per MJ"})
         share_text = ", ".join(f"{b} {shares[b]:.4f}" for b in BOILERS if shares.get(b, 0) > 0)
-        used = ["eurostat"] if "eurostat" in loc else ["eia-mecs"] if loc.get("mecs") else ["eia-ieo"]
-        sources = [src_entry(src[u]) for u in used] + [src_entry(src["eu-2015-2402"])]
-        year = factors["eurostat"]["year"] if "eurostat" in loc else 2018 if loc.get("mecs") else 2022
+        if "eurostat" in loc:
+            survey, year = "eurostat", factors["eurostat"]["year"]
+        elif "mecs_2022" in loc:
+            survey, year = "eia-mecs-2022", 2022
+        elif loc.get("mecs"):
+            survey, year = "eia-mecs", 2018
+        else:
+            survey, year = "eia-ieo", 2022
+        sources = [src_entry(src[survey]), src_entry(src["eu-2015-2402"])]
         activities.append(
             {
                 "id": "heat-from-steam",
