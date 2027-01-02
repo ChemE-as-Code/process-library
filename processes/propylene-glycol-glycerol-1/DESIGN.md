@@ -93,18 +93,13 @@ by 2.58 kW per kJ/mol.
 Assume constant heat capacities of 2.7 kJ/kg/K for liquids and 14.4
 for all hydrogen. Neglect mixing, pressure effects, vapor carryover
 and losses. R101 releases 90.34 kW against 105.30 kW sensible heating,
-giving Q1 ≈ 15 kW with internal heat recovery. Check startup and heat
-integration separately. R102 releases 225.14 kW. Heating S4 and fresh
-and recycled hydrogen to 453 K leaves Q6 ≈ 200 kW cooling.
-Solve for remaining condensation and cooling on V101's lumped header
-(298 to 308 K), Q5 ≈ 1405 kW. The scripts/balance.py residual after
-whole-kW rounding of Q1/Q5/Q6 is 1222.67 steam + 80 power + 315.48
-reaction − 1605 cooling − 13.33 sensible exports = −0.18 kW.
+giving Q1 ≈ 15 kW with internal heat recovery. R102 releases 225.14 kW
+on the 298 K basis. See D-005 for temperature correction and recovery.
 Verify heat capacities, compressor staging and exchanger duties before sizing.
 
 Per kg gate MPG before allocation, this case uses 1.361 kg refined feed,
-0.03268 kg hydrogen, 1.802 kWh steam and 0.118 kWh electricity.
-Cooling water removes 2.365 kWh/kg.
+0.03268 kg hydrogen, 1.461 kWh steam and 0.118 kWh electricity.
+Cooling water removes 2.024 kWh/kg.
 It forms 0.0457 kg EG and 0.0266 kg IPA. The oxide case
 (../propylene-glycol-1/process.yaml, #678) uses 0.854 kg oxide,
 0.270 kg makeup water, no direct hydrogen and 1.241 kWh steam,
@@ -117,3 +112,64 @@ separately. Review hydrogen ignition, runaway, reduced catalyst handling,
 vacuum air ingress and toxic lights before sizing relief or protection.
 No DWSIM or Aspen run. Next verify catalyst selectivity, VLE and utility
 duties before design review. No detailed piping or control design yet.
+
+## D-005 — Recover hydrogenation heat (2027-01-02)
+
+Adopt E101 and E102 for normal operation (#3082). The comparison
+prompted this check. All loads come from this design, using D-004
+properties and the design states in process/flowsheet.yaml.
+
+| Process stream or duty | K | kW |
+| --- | --- | ---: |
+| Hot R102 reaction at operating temperature | 453 | 235.40 |
+| Hot S5 to V101 separation temperature | 453 → 313 | 121.59 |
+| Cold fresh H2 S2 | 298 → 453 | 13.75 |
+| Cold recycle H2 S3 | 323 → 453 | 19.92 |
+| Cold acetol solution S4 | 450 → 453 | 2.08 |
+| Cold R101 net Q1 after local recovery | 450 | 15 |
+| Cold C201, C202, C203 reboilers | 420, 450, 410 | 200, 190, 817.67 |
+
+Correct R102 release by adding reactant sensible enthalpy and
+subtracting product sensible enthalpy, both at 453 K. Keep R101's
+local match fixed. ASSUMED isothermal loads at the highest required
+temperatures conservatively represent lumped heating. The remaining
+1283.53 kW of header cooling includes condensation and compression.
+It follows from S5 at 313 K plus gross reboil and power less S3 and
+gate exports. Its temperature distribution is OPEN, so hold it fixed
+and give no recovery credit.
+
+**Targets.** ASSUMED 10 K minimum for direct process exchange,
+including gas preheat, to screen finite driving force before area
+rating. In scripts/balance.py shift cold temperatures up 10 K,
+cascade hot minus cold duty down the intervals including point loads,
+and offset the largest deficit (420 K on the hot scale). Minimum
+heating is 971.09 kW and cooling 1353.20 kW including fixed cooling.
+These are direct-exchange bounds. For steam generation allow 20 K
+ASSUMED for reactor temperature control and boiling resistance.
+
+**Network.** E101 combines the two 5 MPa hydrogen feeds and uses
+31.25 kW from S5 to reach 443 K (S14). S15 leaves at 417.02 K,
+well above even the warmer inlet plus 10 K. S4 already enters at
+450 K, above the 443 K limit. R102 supplies the final 4.50 kW for
+S4 and hydrogen internally. Heating either feed to 453 K with S5
+would violate the approach.
+
+E102 takes the remaining 230.90 kW (Q6) at the reactor shell.
+Purchased 1500 kPa(a) steam boils above reactor temperature.
+Choose a separate 600 kPa(a) saturated loop at about 432 K
+(ASSUMED level following ../cyclohexane-1/DESIGN.md). The 21 K
+raising and 22 K condensing differences allow Q7 to replace part
+of C203 steam, leaving Q4 at 586.76 kW. Assume saturated condensate
+return and negligible losses. No export. After E101 the effluent is
+below the 452 K raising threshold. The two matches save 230.90 of
+251.58 kW possible against gross steam of 1222.67 kW. Pursuing the
+last 20.68 kW would require additional matches near the pinch.
+
+Purchased steam 991.76 plus power 80 plus reaction 315.48 less
+Q5 cooling 1373.88 and sensible exports 13.33 leaves 0.036 kW
+before display rounding (Q1 rounded to whole kW). Cooling water
+remains at 298.15–308.15 K. Keep full MP backup for C203, independent
+startup heating and emergency cooling provision. Bypass E101 on
+startup and feed trips. Verify gas-side area, two-phase distribution,
+shell pressure control, tube leaks into steam and loss of the C203
+sink before sizing. No U-value assumed.
