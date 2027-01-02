@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-02 | DESIGN.md D-005, D-008 | Retained four effects and the assumed economy, calculated two and three effects and reconciled P1 and P2 by consumer | #3081 |
 | 2026-12-22 | lca/ (generated) | lca/dataset.yaml was stale after the rigorous-column and Aspen commits of 19 to 21 Dec (an input changed since it was written); rewritten with `cheme assess lca --write` on the pinned core | main's failing validate job |
 | 2026-12-16 | process/flowsheet.yaml (VAC301), process/design-basis.yaml, BFD/PFD, pac/, lca/ | the vacuum power P2 moved off the PUR block port onto its own step VAC301 (Compressing, power port only; duty unchanged, bookkeeping host for the evaporator's share stated in the comment); the design basis now also names the open E-301 and E-302 differences with both values; four files put back to LF line endings; lca/ and pac/ regenerated | review: a block port with no step left `process-refine-pending`, ADR 0113 asks the design basis to name every open critical-unit difference, and the CRLF flip made the diff unreadable |
 | 2026-12-16 | DESIGN.md D-013, process/design-basis.yaml | ADR 0113 classification of the duty differences (property data: latent heat; UNIQUAC run isolates C-301), assumed temperatures marked off, TPG surrogate limit stated, design basis names both duty values | coordinator review |
