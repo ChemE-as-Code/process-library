@@ -12,7 +12,7 @@ equipment:
     TagName: R-101
     type: StirredTankReactor
     EquipmentDescription: 'Hydroformylation reactor: stirred, aqueous Rh/TPPTS catalyst phase, synthesis gas and propylene at 5 MPa and 393 K, internal cooling register'
-    note: 'As US 4 684 750 A''s example (SRC-1): about 400 mg Rh per litre of the aqueous catalyst solution with TPPTS, 50 bar CO/H2, 115-125 C, about 30 min, 8.75 volumes of catalyst solution per volume of liquid propylene and hour. At 9.4 t/h of propylene (18.7 m3/h at 506 kg/m3, thermo''s HEOS fit) that is about 163 m3/h of catalyst solution and about 82 m3 of liquid in the reactor (ASSUMED one or two vessels, D-004), so about 33 kg of rhodium in the reactor''s catalyst phase. Its heat, 7.68 MW, goes through the cooling register to C-102''s whole reboiler (4.83 MW, Q1; US 4 523 036 A, SRC-2) and the rest, 2.85 MW, to a trim cooler on cooling water (Q17, Q18; D-007). R-101 holds the heavies-forming step R102 too. Stainless steel (to be confirmed).'
+    note: 'As US 4 684 750 A''s example (SRC-1): about 400 mg Rh per litre of the aqueous catalyst solution with TPPTS, 50 bar CO/H2, 115-125 C, about 30 min, 8.75 volumes of catalyst solution per volume of liquid propylene and hour. At 9.4 t/h of propylene (18.7 m3/h at 506 kg/m3, thermo''s HEOS fit) that is about 163 m3/h of catalyst solution and about 82 m3 of liquid in the reactor (ASSUMED one or two vessels, D-004), so about 33 kg of rhodium in the reactor''s catalyst phase. Its heat, 7.68 MW, goes through the cooling register to C-102''s reboiler E-104 (Q1, Q17; US 4 523 036 A, SRC-2), which takes all of it; the trim cooler on cooling water (Q18) has no duty in the design case (D-007, D-014). R-101 holds the heavies-forming step R102 too. Stainless steel (to be confirmed).'
   - id: eq_v101
     TagName: V-101
     type: Vessel
@@ -36,13 +36,18 @@ equipment:
   - id: eq_c102
     TagName: C-102
     type: Column
-    EquipmentDescription: 'n/iso-Butanal column with overhead decanter, 100 theoretical plates, head about 100 kPa(a)'
-    note: 'As US 4 684 750 A''s example (SRC-1): head 60-70 C, bottom 90-100 C, overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. DWSIM shortcut column (NRTL, D-008): minimum reflux 63.6, minimum stages 36.5, at reflux 70 (1.1 x the minimum, ASSUMED) 84 theoretical stages, within the source''s 100; head 100 kPa(a) at 337 K, bottom 170 kPa(a) at 366 K (D-005). Reboiler 4.83 MW, all from R-101 (Q1); condenser 6.56 MW to cooling water (Q5). The dissolved gases leave through its vent to the fuel gas and the water, carried overhead, is decanted from its reflux drum (C102V, L-5). The bottoms are the n-butanal product (S20).'
+    EquipmentDescription: 'n/iso-Butanal column with overhead decanter, 94 stages (RADFRAC design, D-012), head 100 kPa(a), bottom 170 kPa(a)'
+    note: 'As US 4 684 750 A''s example (SRC-1): head 60-70 C, bottom 90-100 C, overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. Rigorous design in Aspen Plus RADFRAC (D-012 to D-014): 94 stages (within the source''s 100), feed stage 78, reflux ratio 110, total condenser; head 100 kPa(a) at 337 K, bottom 170 kPa(a) at 366 K (D-005). The feed is the stripper''s liquid, let down across a valve (VLV102) from 5080 to 200 kPa(a), two-phase at 371 K (S17). Reboiler 9.92 MW (Q8, E-104); condenser 10.03 MW to cooling water (Q5). DWSIM''s shortcut column at the same reflux gives 10.15 and 10.26 MW (D-014). The dissolved gases leave through its vent to the fuel gas and the water, carried overhead, is decanted from its reflux drum (C102V, L-5). The bottoms are the n-butanal product (S20).'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'C-102''s reboiler: R-101''s heat, topped up with MP steam'
+    note: '9.92 MW at 366 K (Q8, D-014): R-101''s heat, 7.68 MW from its cooling register at up to 393 K (Q1, Q17), and the rest, 2.25 MW, on MP steam at 1500 kPa(a) (Q19). Two heating services, so two shells or bundles (to be settled in basic engineering).'
   - id: eq_e102
     TagName: E-102
     type: HeatExchanger
     EquipmentDescription: Isobutanal product cooler to 313 K
-    note: 35 kW to cooling water (Q6, DWSIM).
+    note: 12 kW to cooling water (Q6, DWSIM).
   - id: eq_e103
     TagName: E-103
     type: HeatExchanger
