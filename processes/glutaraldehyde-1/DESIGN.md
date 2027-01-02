@@ -51,6 +51,10 @@ Ideal reactions derived by atom conservation.
   because the upstream grade, intermediate preparation and alcohol removal
   each have a checkable reference. Market share remains unknown.
 
+Compare the two routes per tonne of 50 wt% solution at the tank. Track fresh
+organic feed, methanol or combustion products leaving the gate and water removed
+or added. Exclude manufacture of cyclopentene, acrolein and the ether.
+
 ASSUMED generic site, 8,000 operating h/a and 8,000 t/a of liquid
 50 wt% aqueous glutaraldehyde for a simple 1 t/h comparison. ASSUMED
 pressurised pure liquid methyl vinyl ether, demineralised liquid water

@@ -1,0 +1,61 @@
+{
+  "brief": {
+    "process": "nitrous-oxide-1",
+    "issue": 1553,
+    "author": "codex"
+  },
+  "sha256": "20a504b207352ea348cb4f0fdd0bc18da2fd8b8e43a43ae09ec6bea64aa3a4b0",
+  "findings": {
+    "agent": "claude-issue-3109",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "D-002 works per tonne of liquid and declares annual capacity and hours open."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-003 takes high-purity solid ammonium nitrate with chloride and additive controls. Limits await the supplier."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-002 targets liquid food propellant E 942 with at least 99% N2O and named impurity limits."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-001 selects thermal decomposition of molten ammonium nitrate."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-003 includes melting through refrigerated liquefaction. Nitrate manufacture, filling and use are outside."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-001 to D-003 mark route, site and scope ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-004 compares with the library's Tier 0 activity per kg of N2O."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "D-005 names a block flow diagram with sampling points, purges and utilities."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The 0.5499 kg/kg ratio and the Tier 0 comparator figures agree. D-004 flags that the comparator's prills do not meet the D-003 feed."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "P1 supports melt decomposition at 250\u2013260 \u00b0C, the chloride restriction and scrubbing. P2 supports the explosion risk and in situ formation. P3 supports ammonia oxidation with oxygen. G1 supports the warming impact. EUR-Lex returned no document (HTTP 202), so the E 942 limits in S1 are unconfirmed. Ullmann is an unread pointer."
+    },
+    "open": [
+      "A person must set annual capacity and operating hours. The brief leaves them open and no supplier or consumer rate in the library gives a basis for an assumption.",
+      "Verify the E 942 purity and impurity limits in Regulation (EU) No 231/2012 (EUR-Lex returned no document)."
+    ],
+    "deferred": [
+      "Defer nitrate supplier qualification, runaway review, scrubber chemistry and vent N2O.",
+      "3 - Develop BFD. Show decomposition, scrubbing, drying, liquefaction and the vent. Capacity blocks it."
+    ]
+  }
+}
