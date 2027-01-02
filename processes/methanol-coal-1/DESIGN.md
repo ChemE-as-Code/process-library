@@ -102,8 +102,10 @@ preclude treating the comparison as validation.
 pp. 33 and 50, discusses Chinese coal economics and reports nearly
 fivefold CO2 intensity relative to gas-based methanol. That comparison
 cannot be made directly against methanol-1, which omits reforming.
-The share on p. 70 describes MTO demand. The production share from
-coal remains **OPEN** and no mix weight is assigned.
+The share on p. 70 describes MTO demand. The production mixes in
+[markets/methanol.yaml](../../markets/methanol.yaml) assign methanol-coal-1
+shares of 0.838662 (CN), 0.35 (GLO) and 1.0 (ZA). The global share
+includes minor routes that the source does not quantify separately.
 
 **OPEN** on 2027-01-01.
 [IPCC 2006 Vol. 3 Ch. 3](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf)
