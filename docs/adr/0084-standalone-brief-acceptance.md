@@ -38,7 +38,8 @@ holds the brief for another agent kind, as in #3109.
 
 An accepted brief whose text changes fails `tests/test_discovery.py` until its gate is reset or it
 is checked again. A held one fails `tests/test_discovery_acceptance.py` until its `acceptance` is
-removed or written again. The header is not rendered on the site, which shows no acceptance.
+removed or written again. The site shows no
+acceptance: of the header, only `author` reaches a page, as an HTML meta tag.
 When phase 4 creates a process folder, its `DESIGN.md` needs its own record.
 
 ## Evidence
