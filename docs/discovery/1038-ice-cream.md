@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 8aa8537bf68e801383baad526d3a7a6fe2ed8a47ce133580ff1af041c7867202
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,36 +58,23 @@ acceptance:
           that adds the missing loads and is checked against 261 to 362 kWh/m3.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: the cream and powder equations, 1,030.93 kg on both
-        sides, density, 104% overrun limit, freezing-point results at -6 and -18 °C, the 311.2 MJ/t duty,
-        42.3 kWh/t, pasteurisation heat, unit conversions of the audit values and the 8.9 kg/t BOD load.
-        The COP values of utility-ice-water (4.41) and utility-brine-minus-30 (1.954, 59% of Carnot) fit
-        the factors used.'
+      evidence: 'The eight items agree. Earlier calculation check covered: the cream and powder equations,
+        1,030.93 kg on both sides, density, 104% overrun limit, freezing-point results at -6 and -18 °C,
+        the 311.2 MJ/t duty, 42.3 kWh/t, pasteurisation heat, unit conversions of the audit values and
+        the 8.9 kg/t BOD load. The COP values of utility-ice-water (4.41) and utility-brine-minus-30 (1.954,
+        59% of Carnot) fit the factors used.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [3] overrun 75-120%; [4] fat, solids and weight limits, 175 °F for 25 s; [5]
-        plant UD1018 only; [6] line ratings; [7] brine temperatures, 5,000-10,000 L/h layout; [8] 45-63%
-        frozen; [9] 438,000 t/a and 1,200 t/d; [10] 13 lines, 90 t/d; [12] 140 bar, 4 °C, 2 h at -35 °C;
-        [13] 13.45% and 14.8% means, 7,427 L; [14] 334 kJ/kg, 6,003 J/mol, freezing equation; [16] ammonia,
-        energy benchmark not applicable; [18] ammonia. The [5] database, recounted with the stated selection,
-        gives 19 plants, a median of 282 kWh/m3 and a middle half of 259-357. Unread: [1] (service outage
-        page), [2a-c] (HTTP 404), [11] and [17] (robots.txt). [15]''s figure values are not in the text;
-        only its frozen-juice basis was located. [13]''s 1.33-40.5% range was not located in its poorly
-        scanned text.'
+      evidence: Source check incomplete. https://fdc.nal.usda.gov/food-details/167575/nutrients — HTTP
+        404.
     open:
     - 'The brief says it should not become a process folder until refrigeration power per step and the
       drive, fan, defrost and cold-store loads have a source or an agreed assumption. Needed: that source,
       or a person''s agreement to assumed loads.'
-    - 'Sources not read: [1] the JRC food and dairy document (service outage page) carries the composition
-      and process ranges; [2a-c] USDA records (HTTP 404) the cream and milk powder compositions behind
-      the mass balance; [11] (robots.txt) the commercial status; [17] 40 CFR 405 (robots.txt) the BOD5
-      factors; [15] Fig. 4.6 (values only in a chart) 659, 37 and 92 Btu/lb; [13] the 1.33-40.5% range
-      (not located in the scan text). Needed: a person''s reading, first [1] and [2].'
     - 'Source [5] nearly reproduces the energy check but not exactly: the brief gives 20 plants and a
       median of 287 kWh/m3, a recount of the database file of 1 January 2027 gives 19 and 282. Needed:
       the list of audit records used.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://fdc.nal.usda.gov/food-details/167575/nutrients — HTTP 404.
     deferred:
     - Measured freezing curve for this recipe and the tunnel residence time.
     - Tub format, packaging mass, cleaning water and chemicals.

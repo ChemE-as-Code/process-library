@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: c9a3603ea480978aa4cbe4dea0b0b0c9c6470fbb62f1a05ffe531e7edcc456f6
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,31 +59,17 @@ acceptance:
           flows, temperatures and power with its Table 1.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 10.28 kWh/kg, 9,938 kJ/kg of ideal work from the stated
-        enthalpy and entropy sums, the efficiencies, IDEALHY conversions, isothermal nitrogen compressor
-        powers, 1,005 and 1,016.5 kg feeds, 21 kg/t boil-off, 38.5 GJ/t and 15.8 t of water. The CoolProp
-        state values were not rerun. In the library, 2,070.5 kg/h and 57.31 kWh/kg of hydrogen-pem-electrolysis-1
-        and the 12,510 and 470 kg/h nitrogen streams of asu-1 match.'
+      evidence: 'The eight items agree. Earlier calculation check covered: 10.28 kWh/kg, 9,938 kJ/kg of
+        ideal work from the stated enthalpy and entropy sums, the efficiencies, IDEALHY conversions, isothermal
+        nitrogen compressor powers, 1,005 and 1,016.5 kg feeds, 21 kg/t boil-off, 38.5 GJ/t and 15.8 t
+        of water. The CoolProp state values were not rerun. In the library, 2,070.5 kg/h and 57.31 kWh/kg
+        of hydrogen-pem-electrolysis-1 and the 12,510 and 470 kg/h nitrogen streams of asu-1 match.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] 305 K and 31 bar feed, product state at 21.4 K and 1.38 bar, 3,256 + 6,184
-        = 9,440 kW, 30 t/d largest plants, 70% boil-off; [7] 90 and 30 t/d plants, cycles to 60 and 30
-        t/d; [10] 10.3 kWh/kg at Leuna without feed compression, 12.5-15 for Praxair, regional capacities
-        adding to 348 t/d; [11] 10-20 and 2.88 kWh/kg; [14] UN 1966; [16] 10,000 lb; [17] insulation and
-        asphalt rules. [2] is only a listing page, so the purity limits are unread. Unreachable: [3],
-        [5], [6], [15] (robots.txt), [4] (HTTP 429), [8] (HTTP 403), [9], [13] (host or its robots.txt
-        not reachable). [12]''s page names the package only; its calculated properties are unchecked.
-        Library figures match the repository.'
+      evidence: Source check incomplete. https://doi.org/10.1039/D2EE00099G — host stopped after HTTP
+        403.
     open:
-    - 'Sources not read: [2] propellant specification (only its listing page) carries the 99.995 vol%
-      purity grade; [3] IDEALHY D3.16 and [5] D1.1 (robots.txt) the auxiliaries, adsorber loss, Leuna
-      at 11.9 kWh/kg and the IDEALHY comparison; [4] the TU Munich dissertation (HTTP 429) the feed purity,
-      motor efficiency and nitrogen seal loss; [6] (robots.txt) cycle use by plant size; [8] (HTTP 403)
-      the plant list and boil-off rate; [9] and [13] (host not reachable) the Ogishima plant and the 99.5%
-      mass efficiency; [15] (robots.txt) the EU thresholds. Needed: a person''s reading, first [2], [3],
-      [4], [5] and [13].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1039/D2EE00099G — host stopped after HTTP 403.
     deferred:
     - Whether the 3,256 kW of the nitrogen cycle is net of the expanders, to be tested in the first model.
     - Metered electricity and hydrogen losses of an operating plant, which the brief wants settled before

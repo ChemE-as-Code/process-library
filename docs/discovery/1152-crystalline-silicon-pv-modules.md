@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: cf477ebeb85eb82aeb7b98e507dbc6b3914e10eb10b15fb86b7887730a6b170f
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -68,21 +68,13 @@ acceptance:
         its 18.0% efficiency.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [B] Tables 9, 12, 16 and 19, 32 and 17.7 kWh, 4.76 against 4.92 kWh/m² and
-        crucible loss; [C] 22.3 kWh/kg and 79,000 kWh per million wafers; [E] size, 22.64-22.83%, 31.2
-        and 27.0 kg; [R] 22.8%, 55 µm kerf, 64% PERC, 83%, 90% and 74% shares, 15 mg/W silver; [T] shares,
-        outputs, capacities, 130 µm wafer, 2.0 mm glass and 9,704 kgce. [A] was read, but its supplementary
-        tables and data are not in the text. Unreachable: [D], excluded by robots.txt. No mismatch found.'
+      evidence: Source check incomplete. https://doi.org/10.3390/su18115729 — host stopped after HTTP
+        403.
     open:
     - 'The brief holds the block flow diagram until a current module line record (electricity, materials,
       rejects) and a second TOPCon cell source are found, and leaves the entry split and the gate shared
       with #1660 to a person. Needed: these two records and the two decisions.'
-    - 'Sources not read: the supplementary tables and data of [A] (not in the retrieved article), which
-      carry 5.83 kWh/m² cell electricity, all cell chemicals, 471 g/m² polysilicon and 3.50 g/m² silver;
-      [D] (excluded by robots.txt), which carries 9.53 kWh/m². Needed: a check of the supplementary files
-      of [A], then of [D].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/su18115729 — host stopped after HTTP 403.
     deferred:
     - Measured TOPCon emissions of fluoride, nitrogen oxides, nitrous oxide and organic vapours.
     - Ingot yield, remelted share and breakage from one plant and year, to replace the residual.

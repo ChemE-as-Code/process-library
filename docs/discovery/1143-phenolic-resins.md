@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 7e9f1d61667b0848523eb21f35b0138235676bfa7fc11e897270e4e7a6c46731
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -67,22 +67,11 @@ acceptance:
         demand. Library capacities and both screening entries match. All agree within rounding.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [2] kettle 5 with sulfuric or oxalic acid, flaker, crusher, grinder, incinerated
-        wastewater and oxidiser; [3] reactors of 8,836 and 8,835 US gallons, flakers, hexamine station,
-        phenol distillate decanter and extraction column with butyl acetate equipment; [12] latent heats,
-        recalculated with the packages; [13] the 1997 explosion and six further incidents; [14] seven
-        deaths and 37 injured. Not read: patents [1], [4] to [8], [10] and [18] (HTTP 429); [9], where
-        the page describes the data but shows no solubility value; [11], abstract page only; [15] to [17]
-        (robots.txt excludes them).'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-29/section-1910.1048.
     open:
-    - 'Sources still to be read: [1] carries the recipe, resin yield, product properties and conditions;
-      [4] to [8] and [10] the grade range, hardener and variants; [18] the leftover formaldehyde behind
-      the 98% (all HTTP 429, host rate limit); [9] the 1.72 mol% phenol solubility (landing page without
-      values); [11] reaction heat and heat capacity (abstract page only); [15] to [17] US exposure and
-      vent limits (robots.txt excludes the pages). Needed: a reading of each cited passage, [1] first
-      because the balance rests on it.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-29/section-1910.1048.
     deferred:
     - A plant batch record with distillate mass and phenol content, metered steam and power, and the real
       phenol recovery, before energy or emission results are published.

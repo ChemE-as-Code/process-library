@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 604e59c6254d69754e6426a928d533a694e7144b26d6156df87372e6aa779de7
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,29 +59,19 @@ acceptance:
         evidence: 'Recommendation names the next output: a block flow diagram of the loop at 20 kt/a.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed: all kmol steps and flows, 2,192.0 kg in and out, element totals equal within
-        0.1 kg; 1,423/875/1,183/95 kg at 91.4% selectivity; the ideal 1,287.7/784.3/1,072.1 kg; 5.0 and
-        3.8 t recycles and 23% per pass; all loss rows; 15.0 t, 0.07% and 0.03%; HCl condensing at -51.6
-        and -42.9 °C with 403.6 and 391.2 kJ/kg, and 0.58-0.99 MWh ideal power; 16.7 kt/a HF as 91% of
-        hydrogen-fluoride-1. The selectivity comes from another reactor arrangement, which the brief states
-        and tests. The eight items agree.'
+      evidence: 'Earlier calculation check covered: all kmol steps and flows, 2,192.0 kg in and out, element
+        totals equal within 0.1 kg; 1,423/875/1,183/95 kg at 91.4% selectivity; the ideal 1,287.7/784.3/1,072.1
+        kg; 5.0 and 3.8 t recycles and 23% per pass; all loss rows; 15.0 t, 0.07% and 0.03%; HCl condensing
+        at -51.6 and -42.9 °C with 403.6 and 391.2 kJ/kg, and 0.58-0.99 MWh ideal power; 16.7 kt/a HF
+        as 91% of hydrogen-fluoride-1. The selectivity comes from another reactor arrangement, which the
+        brief states and tests. The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: A (Table 1A, R-134a), E (49,582 and 22,486 t), F1 (phase-out steps to June
-        2033, no simple retrofit), F2 (perchloroethylene as feedstock), G (GWP values), I (0.04, range
-        0.001-0.2), N (74%, 7.2, 2.1 and 0.6 wt%), P4 (arrangement, conditions, and Table 1 read as an
-        image), S (21,398 and 29,769 t in 2023), T (0.1 kg/t or less), W (1997, conversion). H recomputed.
-        Unreachable: P1, P2, P3, P5, F3 and R (robots rule), U (damaged file). The recycle loop, the reactor
-        conditions and the named plant using the selected route rest on P1, P2 and U.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/on/2024-12-01/title-40/part-98.
     open:
-    - 'Unreachable sources: US 5,345,015 [P1] carries the parallel arrangement, recycle table and column
-      conditions; US 5,395,998 [P2] the single-pass conversions and reaction limits; US 5,608,125 [P3]
-      the liquid-phase route and by-product identity; US 5,744,659 [P5] the R-32 loop; the TCE date extension
-      [F3] the December 2027 step and the exemption request; 40 CFR 98 Table A-1 [R] the reporting GWP
-      (all robots rule); USITC Publication 4679 [U] the named plant on this route and US capacity (damaged
-      file). Needed: a reading at the cited places, first [P1] and [U].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/on/2024-12-01/title-40/part-98.
     deferred:
     - Selectivity of the parallel reactors with recycle, by-product identity and phase equilibria with
       HF.

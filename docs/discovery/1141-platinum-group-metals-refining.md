@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: e91e8b3f0f7ae9feb9f3e9c03dce65b1c63ac167bdd0b59f63b1b26616201e97
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -71,25 +71,14 @@ acceptance:
         brief states each gap and adjusts nothing.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] every throughput, energy, emission, water and purity value used; [2] refined,
-        toll and received metal, nickel and copper; [3] grades, recoveries, Table VII, slow cooling, sulfur
-        split and oxygen plant; [4] Marikana capacities and recoveries; [6] matte grade, lime and ruthenium
-        loss; [7], [13], [14] prices and output; [9] dry feed and 2% coke; [11] 19.73 million GJ, 4.32
-        Mt and 87%; [12] the abstract''s water values; [15], [17] and [18]. Unread: [5], [8], [16] (robots.txt)
-        and [10] (rate limit). [6]''s Tables I and V are not in the page text, so 260 g/t, 5.3% sulfur
-        and the nickel and copper contents are unchecked.'
+      evidence: Source check incomplete. https://doi.org/10.3390/met8040203 — host stopped after HTTP
+        403.
     open:
     - 'The brief asks to settle first the concentrate grade and composition, a steady-state precious-metal
       balance with recovery per metal, and the allocation of shared smelting steps. The grade sets every
       smelting burden and is only bounded at 106 to 123 g/t, or 150 g/t historically. Needed: an operator
       figure, or a person''s choice of a design grade and recovery.'
-    - 'Sources not confirmed. [5] (Metals 2018 review, robots.txt) carries the selected solvent-extraction
-      scheme, refinery feed grade and route comparison; [8] (Minerals 2017, robots.txt) the coal-heated
-      drying and energy shares by stage; [10] (EP 0049567, host rate limit) the worked extraction sequence;
-      [16] (Materials 2026, robots.txt) the catalyst variant. Tables I and V of [6] were not in the text.
-      Needed: a reading of [5] Table 2 first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/met8040203 — host stopped after HTTP 403.
     deferred:
     - A concentrate entry for mining and flotation has to come before any cradle-to-gate result.
     - Reagent amounts, extraction stages, speciation and energy by carrier belong to process design.

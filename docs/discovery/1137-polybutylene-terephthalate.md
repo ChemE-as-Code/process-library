@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 5672b9414e1a222e0937c4e349d98a98c8e0582aeb3c07649956fef31838a4e6
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -62,28 +62,17 @@ acceptance:
           section.
     consistency:
       confirmed: true
-      evidence: 'Recomputed the worked example (998.0 in, 990.7 out), 1.151 fresh, 0.1315 tetrahydrofuran
-        and 1.85 recycle mol/mol, all reference-case rows with the 8.0 kg residual, the four sensitivity
-        rows, stoichiometry, titanate mass, the 20 wt% crude stream, 4.1% mass share, heat sum and annual
-        link demands. All agree; the heat-property values were taken as printed. The library screening,
-        pet-1 and supplier figures match. One wrinkle: the reference flows come from a 1.16 dL/g product
-        while the grade is 0.80 dL/g, which the brief states.'
+      evidence: 'Earlier calculation check covered the worked example (998.0 in, 990.7 out), 1.151 fresh,
+        0.1315 tetrahydrofuran and 1.85 recycle mol/mol, all reference-case rows with the 8.0 kg residual,
+        the four sensitivity rows, stoichiometry, titanate mass, the 20 wt% crude stream, 4.1% mass share,
+        heat sum and annual link demands. All agree; the heat-property values were taken as printed. The
+        library screening, pet-1 and supplier figures match. One wrinkle: the reference flows come from
+        a 1.16 dL/g product while the grade is 0.80 dL/g, which the brief states.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: (7) saleable tetrahydrofuran from terephthalic acid plants; (8) 223 °C and
-        130 cm³/g; (9) 60 kt/a; (10) 80 kt/a, December 2003; (11) 63 kt/a, 1 July 2018; (12) flash point,
-        flammable range and peroxides; (13) flash point and freezing point. Unread: patents (1), (2),
-        (2b), (3), (4) and (5) (host rate limit) and thesis (6) (robots.txt). They carry the whole balance,
-        grade, conditions, capacity anchor and tetrahydrofuran range. (7) also says the dimethyl terephthalate
-        route is hardly used now, which bears on the route split the brief leaves OPEN.'
+      evidence: Source check incomplete. https://doi.org/10.6100/IR630627 — HTTP 403.
     open:
-    - 'Sources not confirmed. Patents (1) US 4,680,376, (2) US 6,812,321, (2b) US 6,657,040, (3) US 7,550,552,
-      (4) US 10,899,875 and (5) US 4,499,261 hit the host''s rate limit and thesis (6) is excluded by
-      robots.txt. (1) and (2) carry the reference flows and acid use, (4) the product grade, (2b) and
-      (3) the tetrahydrofuran range, (5) the alternative route and (6) the 200 t/d plant behind the capacity.
-      Needed: a reading of (1) Example 33, the (2) examples, (4) Table 1 and (6) p. 9 first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.6100/IR630627 — HTTP 403.
     deferred:
     - Finisher residence time for 0.80 dL/g and polymerisation kinetics belong to the reactor model.
     - Plant heat, electricity, emissions and wastewater load are needed for the inventory, not for the

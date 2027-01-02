@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 349945c28fdbbbf571782ecda3d9f2d75b30d301a2e6e5ba287ae43fe3f4d141
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -63,34 +63,20 @@ acceptance:
           as separate streams.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the whole loop: 1,081.1 trimmed, 1,613.6 shot, 1,663.5 charged, 613.6 returns,
-        1,049.9 fresh ingot; dross 40.3 kg at 37.5% gives 15.1 metal, 25.2 oxide, 13.3 burnt Al and 11.9
-        O, and 49.9 - 15.1 - 13.3 = 21.5 by difference, closing both sides at 1,061.8 kg. Also 62.0%,
-        1.66 kg melted per kg sold, 1.7% loss in furnace dross, melting 720 x 1,635 = 1,177 kWh, holding
-        28 x 36.2 kW over 24,983 t = 355, machines 525 x 1.081 = 568, 937 kWh/t molten, CO2 232 kg, dilution
-        1:113, water 0.58 m3/t liquid, 13% spray to waste water, the Btu/lb factor 0.646, facility 2''s
-        1,991 vs 2,133 kWh/t, the #841 feed 1,502 kg and all four sensitivity rows at a constant 57% furnace
-        share. The element gap of 1.1 kg Si and 0.4 kg Cu is named in the brief and follows from burning
-        pure aluminium.'
+      evidence: 'Earlier calculation check covered the whole loop: 1,081.1 trimmed, 1,613.6 shot, 1,663.5
+        charged, 613.6 returns, 1,049.9 fresh ingot; dross 40.3 kg at 37.5% gives 15.1 metal, 25.2 oxide,
+        13.3 burnt Al and 11.9 O, and 49.9 - 15.1 - 13.3 = 21.5 by difference, closing both sides at 1,061.8
+        kg. Also 62.0%, 1.66 kg melted per kg sold, 1.7% loss in furnace dross, melting 720 x 1,635 =
+        1,177 kWh, holding 28 x 36.2 kW over 24,983 t = 355, machines 525 x 1.081 = 568, 937 kWh/t molten,
+        CO2 232 kg, dilution 1:113, water 0.58 m3/t liquid, 13% spray to waste water, the Btu/lb factor
+        0.646, facility 2''s 1,991 vs 2,133 kWh/t, the #841 feed 1,502 kg and all four sensitivity rows
+        at a constant 57% furnace share. The element gap of 1.1 kg Si and 0.4 kg Cu is named in the brief
+        and follows from burning pure aluminium.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: source 4 (DC1 and DC2 tonnages and energy, 68% and 67% yield, 7% and 7.5%
-        rejects, 4.75% and 3% loss with no basis given, holding furnaces at 39.8 and 32.6 kW, 198% melted
-        per sale); source 2 (four plants'' tonnage and energy, six tabulated machines giving 525 kWh/t,
-        1.99 million kWh); source 6 (2.1 million wheels); source 7 (45-55% trimming yield, 875, 531 and
-        121 kWh/t); source 8 (861 Btu/lb, 556 kWh/t); source 5 (20,000 t/a company claim). Unreachable:
-        source 1 (robots.txt excludes the page); source 3 (the DOI gives only a catalogue page and robots.txt
-        excludes the Czech copy). No mismatch in what was read. The brief itself leaves the Ullmann chapter
-        and the USLCI entry unread.'
+      evidence: Source check incomplete. https://doi.org/10.3390/met8050348 — HTTP 403.
     open:
-    - 'Two sources could not be read. Source 3 (EU foundry reference document: catalogue page only, copy
-      excluded by robots.txt) carries the 59% route share, metal cores, the 540-900 kWh/t shaft-furnace
-      range, the 40.3 kg dross at 35-40% metal, release agent, water, and the 60.8% median yield. Source
-      1 (Metals 8, 348: excluded by robots.txt) carries the alloy limits and the melt analysis behind
-      the feed and product. Needed: someone reads both at the cited pages and confirms the figures, source
-      3 and source 1 first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/met8050348 — HTTP 403.
     deferred:
     - A weighed split of the 3% metal loss into furnace dross, holding dross and spills, and one named
       casting with shot weight, cycle time and machine size (open points 1 and 2, which the brief itself

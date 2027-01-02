@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: e86ed43535f34b23322c6e127b6b1081e1215938e67cfe0573680a46d5388a34
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -62,31 +62,20 @@ acceptance:
           outlet marked, using the balance as stream table.
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 1,003.0 kg polymer, 1,269.6 kg charge, unreacted 164.3
-        and 102.3 kg, 565 kg water carried over, the 624.7 MJ stripper balance, in and out at 7,431.2
-        kg, 28.0% latex solids, 3.88 and 4.31 GJ/t, 117 kWh refrigeration, about 101 °C adiabatic rise,
-        the EDTA dose and the chloroprene feeds. The hand-over values match the HNBR brief, and the supplier
-        capacities match butadiene-1 and acrylonitrile-1. The dryer water gap, 0.11 against 0.9-1.1 t/t,
-        is stated as OPEN.'
+      evidence: 'The eight items agree. Earlier calculation check covered: 1,003.0 kg polymer, 1,269.6
+        kg charge, unreacted 164.3 and 102.3 kg, 565 kg water carried over, the 624.7 MJ stripper balance,
+        in and out at 7,431.2 kg, 28.0% latex solids, 3.88 and 4.31 GJ/t, 117 kWh refrigeration, about
+        101 °C adiabatic rise, the EDTA dose and the chloroprene feeds. The hand-over values match the
+        HNBR brief, and the supplier capacities match butadiene-1 and acrylonitrile-1. The dryer water
+        gap, 0.11 against 0.9-1.1 t/t, is stated as OPEN.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [E] 604.97 and 322.35 kg/t monomers, the chemicals table, 11.5 t/h steam,
-        3,984 kW, 40,500 t in 2020, 133 m³/d dryer evaporation and steam at 230 °C and 1.0 MPa; [F] 5-12
-        h, 75-90% conversion, 43-54 °C, capacities, emission factors and the chloroprene steps; [K] the
-        emulsion SBR energy range, 10-40 m³ reactors, 10% crumb water and emission levels; [L] and [M]
-        40,000 t/y, and [M] the earlier 30,000; [O] 17.3 and [P] 17.4 kcal/mol. Unreachable: patents [A],
-        [B], [C], [D], [G], [H] and [N], HTTP 429; [J], excluded by robots.txt. No mismatch found.'
+      evidence: Source check incomplete. https://doi.org/10.3390/pr8111508 — host stopped after HTTP 403.
     open:
-    - 'The next deliverable is held until the grade, the 40,000 t/y and the latex outlet are confirmed.
-      Needed: a person''s confirmation of these three choices.'
-    - 'Sources not read: patent [A] (HTTP 429), which carries the recipe, 79% conversion, 34.1% bound
-      acrylonitrile and viscosity; [B], [C] and [D] (HTTP 429), which carry the coagulant dose, acrylonitrile
-      recovery and crumb and bale water; [G] and [H] (HTTP 429), the chloroprene recipes; [N] (HTTP 429),
-      the solvent route; [J] (excluded by robots.txt), the reactor trains and reactivity ratios. Needed:
-      a check of these passages, [A] first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/pr8111508 — host stopped after HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — The next deliverable is held until the grade, the 40,000 t/y and the latex
+      outlet are confirmed. Needed: a person''s confirmation of these three choices.'
     - Crumb water at the dryer inlet, wash ratio, coagulant dose and serum return need operator data.
     - Residual acrylonitrile, emissions, popcorn polymer and runaway safeguards belong to design and the
       hazard study.

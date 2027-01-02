@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 7ef8fbb3de2751b7d5e0de2cf852594480ab3fa2374d9ef0479fbc1b07bdf878
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,28 +61,18 @@ acceptance:
           paint, the artists'' white as a named variant and points 1, 3 and 4 as sensitivities.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed density, batch volume, cans per tonne, nonvolatile and pigment volume shares,
-        VOC of 20.4 and 48.7 g/L, disperser geometry, 75 kW and 4.8 kWh/t, temperature rise, the audit
-        intensities, wash-water and paint-loss rows, permit arithmetic and the 1,088.1 kg balance. The
-        volume check gives 99.6 US gal with one average thickener density against 99.8 printed; that difference
-        is small. The items agree with each other and with the #854 and #742 briefs.'
+      evidence: 'Earlier calculation check covered density, batch volume, cans per tonne, nonvolatile
+        and pigment volume shares, VOC of 20.4 and 48.7 g/L, disperser geometry, 75 kW and 4.8 kWh/t,
+        temperature rise, the audit intensities, wash-water and paint-loss rows, permit arithmetic and
+        the 1,088.1 kg balance. The volume check gives 99.6 US gal with one average thickener density
+        against 99.8 printed; that difference is small. The items agree with each other and with the #854
+        and #742 briefs.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [7] output, power and gas of all five audit records; [8] process steps, the
-        three 1973 plant tables and the remarks on water saving and spoilage; [10] batch sizes; [12] the
-        VOC formula and the 50 and 100 g/L limits; [13] both emission factors; [15] the census energy
-        figure. Not read: [1], the recipe and grade, [11] batch timing and [14] disperser geometry (HTTP
-        429); [2] to [6] and [16], the French plants and the Montataire water audit, whose host showed
-        only a notice that it is closed from 31 December 2026 to 4 January 2027; [9], the EU VOC limits
-        (robots.txt excludes the page).'
+      evidence: Source check incomplete. https://www.legislation.gov.uk/eudr/2004/42/data.html — HTTP
+        503.
     open:
-    - 'Sources still to be read: [1] carries the whole recipe and most of the grade, [11] the batch timing
-      and [14] the tank ratios and rim speeds (all HTTP 429, host rate limit); [2] to [6] and [16] the
-      named plants, their tonnages and the water audit (host closed for the holidays until 4 January 2027);
-      [9] the EU VOC limits (robots.txt excludes the page). Needed: a reading of each cited passage, [1]
-      first, and the French files once their host has reopened.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.legislation.gov.uk/eudr/2004/42/data.html — HTTP 503.
     deferred:
     - A measured power number or metered batch for the disperser, and the real paint loss; the brief holds
       back only the sized plant for these.

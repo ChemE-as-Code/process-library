@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a093bdbc1db003f34090e3a0acda985c94b901d7bcf286c39c2308d955e9a93c
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,30 +61,19 @@ acceptance:
           sifting, purification with aspiration, blending with loadout), shared with #902.'
     consistency:
       confirmed: true
-      evidence: Recomputed the balance (wheat 1,307.7 kg, water 61.7 kg, vapour 26.2 kg, extraction 78.5%),
-        all six sensitivity rows, 417 and 998 t of flour per 24 h, 85.4 and 80.8 kWh/t, 87.7 kWh per functional
-        unit, the 1.5 MW mean load, the heat conversions and both allocation shares. All agree. Product,
-        moistures and capacity match across the sections.
+      evidence: Earlier calculation check covered the balance (wheat 1,307.7 kg, water 61.7 kg, vapour
+        26.2 kg, extraction 78.5%), all six sensitivity rows, 417 and 998 t of flour per 24 h, 85.4 and
+        80.8 kWh/t, 87.7 kWh per functional unit, the 1.5 MW mean load, the heat conversions and both
+        allocation shares. All agree. Product, moistures and capacity match across the sections.
     sources:
       confirmed: false
-      evidence: 'Read and supporting: [1] yields, ash and moistures, [4], [5] and [16] output and energy,
-        [6] steps and dust factors, [7] rest time, [8] roll numbers, [9] tempering range, [10], [11] and
-        [14] UK figures, [15] energy split, [19] prices, and the CC BY 4.0 licence of the assessment database.
-        [20] carries no value. Only the abstract page of [3] was read, and it shows CC BY 4.0 where the
-        brief lists a non-commercial licence. Not read: [2], [17] and [18] (robots rule), [12] (rate limit),
-        [13] (robots rule). The library now holds wheat-grain activities for nine countries, so wheat
-        is no longer uncovered as the overlap table says.'
+      evidence: Source check incomplete. https://doi.org/10.3390/foods15244568 — host stopped after HTTP
+        403.
     open:
-    - 'Sources not reachable or not read in full: [3] (only the abstract page) carries the 12.0% wheat
-      moisture, the Cuban capacity and electricity; [12] (rate limit) the 0.45% germ yield; [13] (robots
-      rule) the screenings range and the sector allocation; [2] (robots rule) the 15% moisture limit;
-      [17] and [18] (robots rule) the dust rules and exposure limit. Needed: a reading of each cited passage,
-      with [3] and [12] first because they enter the balance.'
     - 'The overlap table calls wheat supply an uncovered background gap, and the recommendation holds
       work at concept level partly for that reason. The library now has open wheat-grain activities for
       nine countries. Needed: an updated statement of which one supplies this mill.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/foods15244568 — host stopped after HTTP 403.
     deferred:
     - A matched mill record of wheat, water, products, moistures and metered energy, which the brief wants
       before going beyond concept level.

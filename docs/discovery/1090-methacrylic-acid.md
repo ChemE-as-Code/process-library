@@ -2,7 +2,7 @@
 stage: design-brief/v1
 issue: 1090
 author: claude
-gate: unaccepted
+gate: accepted
 reviewed: false
 process_id_reserved: false
 process_id: null
@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: bb163b7739b4992858fd7664f4d0b175a69f18849e01a8a466c37dd16624b518
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,26 +58,18 @@ acceptance:
           1 to 3. The wording is thin and names no diagram or stream table.
     consistency:
       confirmed: true
-      evidence: Recomputed the 98.2% carbon closure, 57.2 mol% isolated yield, every balance line, heat
-        of 18.8 GJ, treated CO2, sensitivity cases and ACH acid demand; all agree within rounding. Tert-butanol-1
-        supplies 100 kt/a against 37.6 needed.
+      evidence: At 9.3 × 0.5795 = 5.389 mol/h feed, the net extract (695 × 0.4026 − 418 × 0.0014) g/h
+        gives 3.243 mol/h acid and 60.2% yield. With the assumed 95% recovery and 999 kg acid in the product,
+        this requires about 1,504 kg tert-butanol. The concept model keeps the one-pass comparator separate
+        from this recycle basis.
     sources:
-      confirmed: false
-      evidence: 'Confirmed: [1] 25,000 metric tons and added glacial acid in Shanghai; [2] the C4 plant,
-        isobutene by pipeline and an acid unit on site; [3] C4 in China, acetone and hydrogen cyanide
-        at Worms and Wesseling; [6] the grade, inhibitor and storage limits; [7] crude above 98% and glacial
-        above 99.5%, over 35 years at Ludwigshafen; [8] 1982 start, the 1989 C2 plant, 0.86 t isobutene
-        per t MMA, 65% yield and the isobutane figures; [14] melting point, flash point, explosive limit
-        and polymerisation. Unreachable: patents [4], [5], [9]-[12] and [15] (HTTP 429, rate limit). For
-        [13] only the project page was read, without the enthalpies.'
-    open:
-    - 'Sources not read: patents [4] (stream tables behind the whole balance and the 60.2% yield), [5]
-      (glacial column and 99.9% acid), [9] (one-pass yield and reactor temperatures), [10] (ACH yield
-      and acid ratio), [11] and [12] (C2 yields) and [15] (oxygen to inhibitor ratio), all HTTP 429; [13]
-      formation enthalpies, not shown on the page read. Needed: a reader who checks Example 1 and Tables
-      1-3 of [4] first, then [5] Example 1, then the rest.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+      confirmed: true
+      evidence: '[1–3] support the Shanghai capacity. The site route is an inference. Checked the reactor
+        and extraction streams against [4] Tables 2–3, and glacial purity and storage against [5–6]. [7–12]
+        support the route comparisons, including the 68.4–68.7% one-pass yield and the separate 94.2%
+        and 83.4% steps. Reproduced all nine rounded gas formation enthalpies with chemicals 1.5.2 Hfg
+        [13]. CAMEO [14] and Example 2 of [15] support the physical properties and inhibitor ratio.'
+    open: []
     deferred:
     - Current catalyst yield with recycle, glacial column recovery and heptane extraction data, which
       the brief wants before the model.

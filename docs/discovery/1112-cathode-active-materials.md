@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 648aad8238d6e0d8ad3f43b5c01b918e8cb1eb4ab5727a53e3d2618d38d7d444
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,32 +61,23 @@ acceptance:
           t/a case, with evaporator choice and power, heat and fresh water per tonne.
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: molar masses and composition, 10.279, 10.383 and 10.488
-        kmol metal, every inlet and outlet line to 14,182.3 kg, the 0.71 and 1.80 mol/mol feed ratios,
-        1.46 and 1.49 kg/kg sodium sulfate, the energy split to 17.0 kWh/kg, kiln heat of 1.34 and 1.37
-        kWh/kg, 6,930 kWh/t evaporation, 86 m³ tank volume and the yearly flows. Library fit says no entry
-        makes nickel sulfate, but the nickel compounds brief (#1195) now covers it and names this chain
-        as consumer; the balance is unaffected.'
+      evidence: 'The eight items agree. Earlier calculation check covered: molar masses and composition,
+        10.279, 10.383 and 10.488 kmol metal, every inlet and outlet line to 14,182.3 kg, the 0.71 and
+        1.80 mol/mol feed ratios, 1.46 and 1.49 kg/kg sodium sulfate, the energy split to 17.0 kWh/kg,
+        kiln heat of 1.34 and 1.37 kWh/kg, 6,930 kWh/t evaporation, 86 m³ tank volume and the yearly flows.
+        Library fit says no entry makes nickel sulfate, but the nickel compounds brief (#1195) now covers
+        it and names this chain as consumer; the balance is unaffected.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [2] Tables 1, 4, 6 and 10 (1,020 GWh, 98.3 kt, 90.4 kt), the 27.6% loss and
-        the unbalanced firing reaction; [3] about 4 kWh/kg, 12,500 gal/d and 10 wt% cake water; [6] project
-        purpose; [7] 2,500 t/a; [8] kiln change and grades; [9] two lines with ammonia return, electric
-        dryers and sodium sulfate dryers; [10] reliance on Chinese plants. The cells of [3] Table 8 (4.04)
-        are missing from the text. Unreachable: patents [1], [5] and [11], HTTP 429; [12], excluded by
-        robots.txt. The publisher page of [2] gave only a redirect; the manuscript was read.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-29/section-1910.1000.
     open:
-    - 'The brief asks that a process folder wait for metered energy by step, the sodium sulfate evaporator,
-      purity and outlet, and the kiln oxygen flow, purity and recycle. Needed: these three inputs, or
-      a decision to start with the model values marked as such.'
-    - 'Sources not read: patent [1] (HTTP 429), which carries the matched feeds, precipitation, firing
-      and product analysis; patents [5] and [11] (HTTP 429), which carry the industrial precursor evidence,
-      the NMC622 firing and the continuous seed run; [12] (excluded by robots.txt), which carries the
-      workplace limits; and the cells of [3] Table 8, which carry 4.04 kWh/kg. Needed: a check of these
-      passages on the originals.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-29/section-1910.1000.
     deferred:
+    - 'Artur Schweidtmann — The brief asks that a process folder wait for metered energy by step, the
+      sodium sulfate evaporator, purity and outlet, and the kiln oxygen flow, purity and recycle. Needed:
+      these three inputs, or a decision to start with the model values marked as such.'
     - Buyer specification, residual lithium limits and the coated, single-crystal and NCA variants.
     - Wash ratio, dissolved metals, lithium loss and saggar life need plant or pilot data.
     - 'Allocation waits for the status of the sodium sulfate; the nickel sulfate link should point to

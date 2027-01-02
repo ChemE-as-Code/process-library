@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: ca13d9b739c50c54e1e238aad29d89433cfa3983388de427a4812e6e885a8818
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -57,23 +57,21 @@ acceptance:
         evidence: Not found. The brief closes with a list of six data gaps and names no next output to
           be produced from this scope.
     consistency:
-      confirmed: true
-      evidence: 'The items that are stated agree. Recomputed: 101.54 kg of concentrate and 448.46 kg of
-        evaporation per tonne of fruit, the residue split, 9,857.3 kg on both sides, 79% residue moisture,
-        the USDA cross-check, steam of 736 and 1,008 kg/t with their heat, and the 41% allocation share.
-        The feed-mill water is a closing term, as the brief says.'
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
-      confirmed: true
-      evidence: All nine sources were read and support the brief. [1] box mass, Matão intake, evaporator
-        size, seven effects at 6 kg water per kg steam, 65-66 °Brix, -10 °C, lime, peel oil and the 40
-        and 42 °Brix limits; [2] the product name rule; [3] about 35 plants, 100,000 boxes a day, 50%
-        juice, 12 to 65 °Brix; [4] and [5] 300 and 30 million litres, by the end of 2023; [6] 10.737 and
-        1.0001 Mt at 66 °Brix including converted NFC; [7] three dryers, two pellet coolers, 30 million
-        boxes and the dryer ratings; [8] 55% juice yield, 4.0 kg pellets and 0.3 kg oil per box; [9] steam
-        economy 4.38, 180 kW at 36 tons/h and the March 1979 site energy. No mismatch found.
+      confirmed: false
+      evidence: Source review stopped at the missing checklist items. Earlier source notes follow. All
+        nine sources were read and support the brief. [1] box mass, Matão intake, evaporator size, seven
+        effects at 6 kg water per kg steam, 65-66 °Brix, -10 °C, lime, peel oil and the 40 and 42 °Brix
+        limits; [2] the product name rule; [3] about 35 plants, 100,000 boxes a day, 50% juice, 12 to
+        65 °Brix; [4] and [5] 300 and 30 million litres, by the end of 2023; [6] 10.737 and 1.0001 Mt
+        at 66 °Brix including converted NFC; [7] three dryers, two pellet coolers, 30 million boxes and
+        the dryer ratings; [8] 55% juice yield, 4.0 kg pellets and 0.3 kg oil per box; [9] steam economy
+        4.38, 180 kW at 36 tons/h and the March 1979 site energy. No mismatch found.
     open:
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Target — Not found. The brief closes with a list of six data gaps and names no next output to be
+      produced from this scope.
     deferred:
     - Metered season balance with juice-solids losses at a named concentrate plant.
     - Peel-dryer fuel, chilling and cold-storage electricity, and wastewater load.

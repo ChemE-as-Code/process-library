@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 2d2324c7c818a531e90278e104e8c2e9f0ab293c1c5647f36ef6a7bcb857f077
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,33 +59,21 @@ acceptance:
           reactor test and the washing-run gas, then a heat balance of reactor and wash.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 96.08% still recovery, 1,038.7 and 1,074.1 kg of NQ,
-        2,630 kg of naphthalene, 1,808 kg of phthalic anhydride, the 136.8 kg residual and its maleic
-        share, the reactor table, air and oxygen use, water in the washed gas, the three gas ratios and
-        all sensitivity rows. The disagreement of the third gas is disclosed. The 40 kt/a and crude dehydration
-        step of phthalic-anhydride-1 match.'
+      evidence: 'The eight items agree. Earlier calculation check covered: 96.08% still recovery, 1,038.7
+        and 1,074.1 kg of NQ, 2,630 kg of naphthalene, 1,808 kg of phthalic anhydride, the 136.8 kg residual
+        and its maleic share, the reactor table, air and oxygen use, water in the washed gas, the three
+        gas ratios and all sensitivity rows. The disagreement of the third gas is disclosed. The 40 kt/a
+        and crude dehydration step of phthalic-anhydride-1 match.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [12] (industrial production from 1973 with the producer''s own high-selectivity
-        catalyst, CAS 130-15-4, and a sold grade of at least 95.0%, which is indeed below the 96.7% crude);
-        [13] (naphthalene oxidation named as the source of its naphthoquinone, April 2021); [16] (water
-        vapour pressure of 16.53 kPa at 56 °C reproduced with that package version); the USPTO page supports
-        the copyright statement. Nothing read contradicts the brief.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/section-261.33.
     open:
     - 'The brief asks that the unexplained naphthalene, the gas composition, the reactor and wash heat
       balance and the naphthalene source be settled before a process ID is proposed. Needed: those results,
       or a person''s decision to open the process with them as stated assumptions.'
-    - 'Almost every quantitative source could not be read. The twelve patents [1] to [11] and [14] all
-      returned a host rate limit, and they carry essentially the whole brief: the reactor test (97.8%
-      conversion, 33.1 and 59.5 mol%, 40 g/Nm3, 2,500/h, 400 C) from [1], the gas composition and washing
-      run from [2], the wash and extraction recovery of 96.7% and the liquor recycle from [3], the distillation
-      recovery and grades from [4], and the variant, cerium and dichromate routes from [5] to [11]. The
-      EPA reporting link [15] returned only its landing page, not the data, so the 40.0, 16.0, 49.0 and
-      24.0 t figures are unread, and the two regulations [17] and [18] (waste codes and workplace limits)
-      are excluded by robots rules. Needed: a person reads [1], [2], [3] and [4] at the cited columns
-      and confirms the yields and recoveries the balance is built on, then [15].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/section-261.33.
     deferred:
     - Plant capacity and present operating data of the Japanese producer.
     - Explosive limits of the 0.70 vol% naphthalene feed gas and the nitric acid step, for the hazard

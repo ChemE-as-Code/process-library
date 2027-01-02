@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: ba58777b1dfd390b5c339a81d9e53379468c85f00a581f7c4b0df79f59ed8491
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -71,22 +71,14 @@ acceptance:
         HF and so gives route B. The balance, yield and energy are then those of a different route.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [1] to [3] feeds, output, capacities, fuel, power, product analyses, effluent
-        loads and the misprinted chart; [4] two-bed yield of about 95%, 430-620 °C and the 400 °C start;
-        [5] cryolite market; [6] over 100,000 t/a and the 2022 changes; [7] route shares, 94-98% yield,
-        consumption, emission and wet-route figures; [8] to [12] capacities, announced cut, product data
-        and the 1973 founding; [13] enthalpies, recalculated with the package, whose cited link fails
-        (HTTP 404); [15] gibbsite. Not read: [14], the CO2 factor, whose page returned empty, and [16],
-        the US effluent limits, excluded by robots.txt.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-415/subpart-W.
     open:
     - 'Route and HF supply disagree: the reference is raw kiln gas, while the recommended unit takes condensed
       HF from hydrogen-fluoride-1, which the brief calls route B. Needed: choose one, either an integrated
       kiln for route A or route B with HF evaporation and a stated yield adjustment to the 2006 balance.'
-    - 'Two sources could not be read: [14] carries the 77.4 kg CO2/GJ factor behind every fuel CO2 figure
-      (the page returned no content), and [16] the US limits of 0.63 and 1.3 kg F per tonne (robots.txt
-      excludes the page). Needed: a reading of both passages.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-415/subpart-W.
     deferred:
     - Amount and destination of the recovered weak acid once cryolite is left out, which the brief requires
       before promotion beyond concept.

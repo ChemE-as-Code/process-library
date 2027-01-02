@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: fd144e63c5b8d8e05b372c0af660f59d461605f94697f119876d155e1f3f1955
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -62,32 +62,19 @@ acceptance:
           only next output named; no diagram or stream table is specified.
     consistency:
       confirmed: true
-      evidence: 'Reran the printed script: all six sensitivity cases, both balance tables, the heat duties
-        (0.95, 0.87 and 2.17 GJ) and the 209 + 71 kWh/t minimum work reproduce. Hand checks: 22.1 kg isoprene
-        in 986 kg polymer is 1.85 mol%; 65% and 88% monomer uptake; 147.3 kg of hydrocarbon in the unreacted
-        stream is 5.0 wt%; 606 Mg/a at 64% implies about 950 Mg/a. The purity and capacity figures quoted
-        for isobutene-tba-1, isobutene-1, chloromethane-1 and the isoprene brief match those files. The
-        eight items agree.'
+      evidence: 'Earlier calculation check covered the printed script: all six sensitivity cases, both
+        balance tables, the heat duties (0.95, 0.87 and 2.17 GJ) and the 209 + 71 kWh/t minimum work reproduce.
+        Hand checks: 22.1 kg isoprene in 986 kg polymer is 1.85 mol%; 65% and 88% monomer uptake; 147.3
+        kg of hydrocarbon in the unreacted stream is 5.0 wt%; 606 Mg/a at 64% implies about 950 Mg/a.
+        The purity and capacity figures quoted for isobutene-tba-1, isobutene-1, chloromethane-1 and the
+        isoprene brief match those files. The eight items agree.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: 4 (6 GJ plus about nine tonnes of steam per tonne, no basis given), 6 (RB
-        301 figures), 7 (120 kt/a, 2019 and 2021 start-ups, R1675 ranges, stearate limit), 10 (150, 100
-        and 150 kt/a; it says output at Zwijndrecht had already stopped in 2023), 16 (one butyl and one
-        halobutyl source, 606 Mg/a, 64%). Unreachable: patents 1, 2, 3, 8, 9, 11, 12 and 13 (HTTP 429),
-        5, 15 and 17 (robots rule). Source 14 was seen only as repository pages, which do not show the
-        property values. The selected route, reactor balance and operating conditions rest on the unread
-        patents.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-U.
     open:
-    - 'Unreachable sources: US 4,252,710 [1] carries the reactor balance, conversion and slurry strength;
-      US 5,035,794 [2] the route, flash and isoprene practice; US 3,005,808 [3] the recycle gas and poisons;
-      US 7,960,491 [8] the commercial sequence; EP 0 209 253 [9] the extruder route and refrigeration
-      share; US 2,995,544 [11], US 2,844,569 [12] and US 5,527,870 [13] the columns, crumb moisture and
-      heat of polymerisation (all HTTP 429); the RFF paper [5], 40 CFR 63 subpart U [15] and 29 CFR 1910.1000
-      [17] (robots rule) the lack of energy data and the US limits. The property values from the packages
-      in [14] were not checked either. Needed: a reading of these at the cited columns, first [1], [2]
-      and [8].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-U.
     deferred:
     - Measured methyl chloride loss, metered electricity and steam, and the ethylene refrigeration cascade,
       which the brief wants closed before any emission or energy result is published.

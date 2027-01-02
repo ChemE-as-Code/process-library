@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 096ff83df171819a088de4bee757fc811e9e164309f7454bfaa6a2c5bc62fc1e
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -71,41 +71,29 @@ acceptance:
           conditional on open points 1, 3 and 4.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the chain and it closes: 147.129/187.126 = 786.3 kg of glutamic acid per tonne
-        of product; x0.928 converts every fermentation row (glucose 1,318, ammonia 220.9, caustic 20.5
-        kg, 191 kWh, 1,745 kg steam). The fermentation balance closes on C, H and O independently at the
-        assumed 113 kg of cells (C 43.888 kmol in and out, H 126.7, O 65.3), giving CO2 342.0, oxygen
-        342.3 and water 400.3 kg, and the nitrogen account leaves 5.745 kmol of ammonium, i.e. 379.5 kg
-        of ammonium sulfate against a 443 kg ceiling from the acid. 786.3/928 = 84.7 %, which with 88-90
-        % extraction gives the stated 94-96 % refining yield; the reference 95 % splits the loss into
-        100.4 kg to the tail liquid and 41.4 kg to the purge (52.6 kg as monohydrate, 126 kg of liquor
-        at 41.7 wt%). The overall account sums to 7,529.0 kg in and 4,311.2 kg out, leaving the published
-        3,217.8 kg open residual; the crystalliser cases (1,505 and 2,383 kg evaporated, 3.40 and 5.38
-        GJ) and the 19.3 % single-pass yield from 47 to 41.7 wt% all reproduce, as does the 1,145 Nm3
-        of air that refutes the inventory''s air line. Two things to name: the brief''s own sodium check,
-        where neutralising all 827.6 kg of glutamic acid entering refining needs 225.0 kg of caustic against
-        the inventory''s 219 kg, so 0.15 kmol of sodium in the purge has no source (2.7 %, flagged OPEN
-        by the brief); and the cell formula CH1.8O0.5N0.2 is attributed to l-lysine-1 D-002, which actually
-        covers capacity, boundary and the 60 wt% syrup - the formula sits in that file''s SRC-2 row. Neither
-        changes an item, so the eight agree.'
+      evidence: 'Earlier calculation check covered the chain and it closes: 147.129/187.126 = 786.3 kg
+        of glutamic acid per tonne of product; x0.928 converts every fermentation row (glucose 1,318,
+        ammonia 220.9, caustic 20.5 kg, 191 kWh, 1,745 kg steam). The fermentation balance closes on C,
+        H and O independently at the assumed 113 kg of cells (C 43.888 kmol in and out, H 126.7, O 65.3),
+        giving CO2 342.0, oxygen 342.3 and water 400.3 kg, and the nitrogen account leaves 5.745 kmol
+        of ammonium, i.e. 379.5 kg of ammonium sulfate against a 443 kg ceiling from the acid. 786.3/928
+        = 84.7 %, which with 88-90 % extraction gives the stated 94-96 % refining yield; the reference
+        95 % splits the loss into 100.4 kg to the tail liquid and 41.4 kg to the purge (52.6 kg as monohydrate,
+        126 kg of liquor at 41.7 wt%). The overall account sums to 7,529.0 kg in and 4,311.2 kg out, leaving
+        the published 3,217.8 kg open residual; the crystalliser cases (1,505 and 2,383 kg evaporated,
+        3.40 and 5.38 GJ) and the 19.3 % single-pass yield from 47 to 41.7 wt% all reproduce, as does
+        the 1,145 Nm3 of air that refutes the inventory''s air line. Two things to name: the brief''s
+        own sodium check, where neutralising all 827.6 kg of glutamic acid entering refining needs 225.0
+        kg of caustic against the inventory''s 219 kg, so 0.15 kmol of sodium in the purge has no source
+        (2.7 %, flagged OPEN by the brief); and the cell formula CH1.8O0.5N0.2 is attributed to l-lysine-1
+        D-002, which actually covers capacity, boundary and the 60 wt% syrup - the formula sits in that
+        file''s SRC-2 row. Neither changes an item, so the eight agree.'
     sources:
       confirmed: false
-      evidence: 'Source 2 confirmed line by line: every Table 1 row used (glucose 1.42 t, water, 206 kWh,
-        1.88 t steam, 238 kg ammonia, 22.1 kg caustic, broth 0.928 t, 2.54 t water, 146 kWh, 3.10 t steam,
-        329 kg acid, 219 kg caustic, tail liquid 2.27 t with its steam, coal, electricity, CO2 and VOC),
-        the route variants with 78-80%, 94-95%, 88-90%, 120 kg ammonia, 850 kg acid, pH 3.22 and 500-600
-        C, the 2019 survey basis, the preprint status and CC BY 4.0. Sources 5, 10, 13 and 14 confirmed.
-        Unreachable: source 1 (only metadata returned) for every E 621 limit, source 3 (no content) for
-        the capacities, source 4 (403) for the named plant and fermenter ratings, and sources 6, 7, 8,
-        9 and 12 (host rate limit) for the crystal habits, the 41.7 wt% solubility and the 45-50% working
-        range.'
+      evidence: Source check incomplete. https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R0633
+        — empty response.
     open:
-    - The product definition rests entirely on a specification text that returned no content, and the
-      refining crystalliser and its purge rest on patents that could not be read, so the E 621 limits,
-      the 41.7 wt% saturation and the 47 wt% feed are unverified; readable copies of the specification
-      and of one crystallisation source are needed.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32021R0633 — empty response.
     deferred:
     - The unit-by-unit split of steam and electricity is the brief's own first open point and is the gap
       that keeps the entry at P2; it is measurement work for a later phase.

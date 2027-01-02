@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 42ccdf68e13c4087c983e6a8e8d8263373fea7c88294a98696a850fcb5e8ce3d
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -55,23 +55,23 @@ acceptance:
           of 32-40% and 28-41%, and against the same mill in 2023.
       target:
         state: absent
-        evidence: Header agrees. Open points lists six data gaps and keeps P3. A purchase record is mentioned
-          only as a test of the feed figure; no next diagram, balance or model is named.
+        evidence: Open points lists six data gaps and keeps P3. A purchase record is mentioned only as
+          a test of the feed figure; no next diagram, balance or model is named.
     consistency:
-      confirmed: true
-      evidence: Recomputed sludge (802.4 kg) and rejects (63.9 kg) per tonne, the 1,556.2 kg feed, the
-        mineral and organic split, water and effluent (4,740 kg), the 2023 check, heat load and every
-        sensitivity row. All reproduce. The dry balance closes by construction, as the brief says. Product,
-        feed, route and boundary agree.
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'No external source with a claim could be read. [1]: the publication page gives only a
-        summary and the archived link returned the archive''s frame without the document. [2]: host not
-        reachable. [3] to [6] and [8] to [11], and the legal notice: the Géorisques site answered with
-        a notice of a planned holiday closure. [7] atomic masses were not checked against the page. In
-        our own files, the open deinked pulp activity does assume an 80% yield, as the brief says, and
-        the named process folders exist.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. No
+        external source with a claim could be read. [1]: the publication page gives only a summary and
+        the archived link returned the archive''s frame without the document. [2]: host not reachable.
+        [3] to [6] and [8] to [11], and the legal notice: the Géorisques site answered with a notice of
+        a planned holiday closure. [7] atomic masses were not checked against the page. In our own files,
+        the open deinked pulp activity does assume an 80% yield, as the brief says, and the named process
+        folders exist.'
     open:
+    - Target — Open points lists six data gaps and keeps P3. A purchase record is mentioned only as a
+      test of the feed figure; no next diagram, balance or model is named.
     - 'No scope-defining source was readable: [1] (summary page and empty archive frame) carries the loss
       ranges, chemical doses, energy and step conditions; [2] (host not reachable) the mill''s steps,
       paper grades and sludge dryness of 57.6%; [4] and [5] (site closed for the holidays until after
@@ -79,8 +79,6 @@ acceptance:
       [6], [8], [9], [10] and [11] (same closure) the permit limits, 2023 sludge, chemicals, combustion
       capacity and fire. Needed: a reading of the cited pages once the site reopens, first [1], [2], [4]
       and [5].'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - The mill's own paper purchases, chemical doses, steam, gas and power.
     - Fine-screen set-up, ink removal and loss per loop.

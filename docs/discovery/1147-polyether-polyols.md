@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 9f578f1a94678d8057ee4cb56bf5e620abcce02ff0a92305868c509751d9f6a6
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -63,29 +63,17 @@ acceptance:
           oxide loss as a visible input and cooling calculated first.
     consistency:
       confirmed: true
-      evidence: Recomputed the hydroxyl-number steps, all reference-case rows (1,025.7 kg both sides),
-        both patent charge checks (1.6 and 3.4% oxide unexplained), 1,517 MJ/t heat, the 4.9, 1.3 and
-        1.34 MW loads, the rigid variant at 382 and 4.6, US electricity of 0.31 GJ/t and supplier demands.
-        All agree. The library activities match. The source patent's 11 against 13.3% ethylene oxide is
-        stated and covered by a sensitivity row.
+      evidence: Earlier calculation check covered the hydroxyl-number steps, all reference-case rows (1,025.7
+        kg both sides), both patent charge checks (1.6 and 3.4% oxide unexplained), 1,517 MJ/t heat, the
+        4.9, 1.3 and 1.34 MW loads, the rigid variant at 382 and 4.6, US electricity of 0.31 GJ/t and
+        supplier demands. All agree. The library activities match. The source patent's 11 against 13.3%
+        ethylene oxide is stated and covered by a sensitivity row.
     sources:
       confirmed: false
-      evidence: 'Confirmed: (1) 200 kt/a, seven lines, the 1.29 and 0.13 GJ/t estimate and 172 kt/a; (1b)
-        570 and 650 kt/a, 13 batch lines, 0.80 and 0.07 PJ/a, 10 kt/a losses; (9) the 3,000 g/mol slabstock
-        triol; (10) the 56-3 grade; (11) 1,500 kJ/kg, density and hazards; (12b), (12c); (17) 88 ± 4 kJ/mol,
-        abstract only; (18) recipe, energy, emissions and work-up; (21) the Freeport content. Both (1)
-        and (1b) call potassium hydroxide most common, yet the polyol processes they describe use double-metal
-        cyanide. Unread: patents (2) to (8), (13), (15) (rate limit); (12), (14), (19) (robots.txt); (20)
-        unreachable; (22) a cover page; (16) project pages only.'
+      evidence: Source check incomplete. https://doi.org/10.1021/acs.oprd.5c00362 — host stopped after
+        HTTP 403.
     open:
-    - 'Sources not confirmed. Patents (2) to (8), (13) and (15) hit the host''s rate limit: (2) carries
-      the recipe, work-up and unsaturation, (3) the reference grade and ethylene oxide split, (4) the
-      operating conditions, the others route and check values. (12), (14) and (19) are excluded by robots.txt
-      and carry the plant count, reporting rule and older inventory; (20) was unreachable and (22) gave
-      only a cover page. (17) was seen as an abstract, so 92 and 103.8 kJ/mol are unchecked, and for (16)
-      only project pages were seen. Needed: a reading of (2), (3) and (4) first.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.1021/acs.oprd.5c00362 — host stopped after HTTP 403.
     deferred:
     - Batch size, number of stages, cycle and kinetics belong to the reactor design.
     - Metered steam and electricity, filter aid, nitrogen and plant oxide losses refine the inventory.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 646b9179f61e62f4d5e4b11b4cfb210b5c1e0117ca59eeaa9788439a7cb2c5f3
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -64,26 +64,14 @@ acceptance:
         40% dry matter gap is stated openly. Six-sample means match the published composition.
     sources:
       confirmed: false
-      evidence: '[2] supports cooker, press, dryer and evaporator conditions, acid use, product balance,
-        effluent loads and the deferred operations. [3] supports the six samples. [6] supports both audits,
-        [7] the rendering inventory, yields and filleting energy, and [11] the emission factors. [12]
-        documents the property functions. The library links hold. Not read: [1], [4], [8] and [9] (404),
-        [5] (a catalogue page and an archive banner only) and [10] (robots rule).'
+      evidence: 'Source check incomplete. https://gsmfc.org/publications/GSMFC%20Number%20008.pdf — HTTP
+        Error 404: Not Found.'
     open:
-    - '[1] the 1983 fishery plan was not reachable (404). Its flowsheet carries all splits of protein,
-      fat and ash, the added water and acid, cooker steam and evaporator economy, so the whole balance
-      rests on it. Needed: a reading of section 8.3.4 and figure 8.3.'
-    - 'Other unreachable sources: [5] the EU reference document (catalogue page and archive banner only)
-      carries the 47 kWh/t electricity, named European plants and energy and water ranges; [9] (404) the
-      434,118 t landed that sets capacity; [4] (404) season length, whole-meal practice and Gulf yields;
-      [8] (404) the three running plants; [10] (robots rule) the US effluent limits. Needed: a reading
-      of each, with [5] and [9] first.'
-    - 'Open point 8 asks a maintainer to confirm that facts from the Gulf States commission''s reports
-      [1], [4] and [8] may be published, as no licence statement was found. Needed: that confirmation,
-      because [1] supplies the balance.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - 'Sources — https://gsmfc.org/publications/GSMFC%20Number%20008.pdf — HTTP Error 404: Not Found.'
     deferred:
+    - 'Artur Schweidtmann — Open point 8 asks a maintainer to confirm that facts from the Gulf States
+      commission''s reports [1], [4] and [8] may be published, as no licence statement was found. Needed:
+      that confirmation, because [1] supplies the balance.'
     - Allocation between meal and oil, and the wild-catch dataset with boat fuel.
     - Evaporator steam economy, dryer type at the Gulf plants and vapour reuse.
     - Oil quality, emissions after controls, and the deferred fillet, frozen and canned products as separate

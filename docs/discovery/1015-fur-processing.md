@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 29c4ac741a0ae2984f85817314064abd0b6f19b55034cc9deb5c0df9a8c36591
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -65,38 +65,27 @@ acceptance:
           replaces the assumed feed composition.'
     consistency:
       confirmed: true
-      evidence: 'Recomputed the whole screening balance: every solids row closes on its by-difference
-        outlet and the table sums to 1,577.3 kg in and out; the water table closes at 78,920 kg; 1 t of
-        feed = 222 skins = 156 m2 and 1.76 kg product per skin; the five baths total 195 l/skin = 43.3
-        m3/t, leaving the stated 35.2 m3/t unexplained; 429 g of 26 % chrome sulfate = 111 g Cr2O3 per
-        skin = 24.8 kg/t and 10.8 kg Cr2O3 in the effluent is 44 % (39 % corrected); chloride from 837.3
-        kg salt = 508 kg/t and 10.7 g/l at 78 m3; the 0.644 dried-to-wet ratio gives 1.11 t per tonne
-        of mix, i.e. the stated 10 % correction; heat sums to 6.33 GJ/t (2.93+0.60+0.75+2.06); 12 mg/l
-        over 78.5 m3 = 0.94 kg Cr, so 87 % must be removed. Two disclosed disagreements remain with the
-        sources, not between the items: the brief''s own COD check is 16 % (corrected 24 %) above the
-        published load, and its 508 kg/t chloride is 2.5 times the EU figure, which it attributes to single-use
-        baths and keeps as the reference. The eight items agree with each other.'
+      evidence: 'Earlier calculation check covered the whole screening balance: every solids row closes
+        on its by-difference outlet and the table sums to 1,577.3 kg in and out; the water table closes
+        at 78,920 kg; 1 t of feed = 222 skins = 156 m2 and 1.76 kg product per skin; the five baths total
+        195 l/skin = 43.3 m3/t, leaving the stated 35.2 m3/t unexplained; 429 g of 26 % chrome sulfate
+        = 111 g Cr2O3 per skin = 24.8 kg/t and 10.8 kg Cr2O3 in the effluent is 44 % (39 % corrected);
+        chloride from 837.3 kg salt = 508 kg/t and 10.7 g/l at 78 m3; the 0.644 dried-to-wet ratio gives
+        1.11 t per tonne of mix, i.e. the stated 10 % correction; heat sums to 6.33 GJ/t (2.93+0.60+0.75+2.06);
+        12 mg/l over 78.5 m3 = 0.94 kg Cr, so 87 % must be removed. Two disclosed disagreements remain
+        with the sources, not between the items: the brief''s own COD check is 16 % (corrected 24 %) above
+        the published load, and its 508 kg/t chloride is 2.5 times the EU figure, which it attributes
+        to single-use baths and keeps as the reference. The eight items agree with each other.'
     sources:
       confirmed: false
-      evidence: 'Confirmed in the text: [1] tannery 500''s 80/20 feed, 78.5 l/kg, the full raw load table
-        (COD 184.6, chromium 7.4 kg/t), eight known shearling plants with one usable and chrome tanning
-        as prevalent; [2] 275-410 l per skin and the wool-on loads, 5.83 and 1.62 MJ/kg drying, below
-        6 GJ/t, 30-50% chromium loss; [3] 9, 17 and 25 m3/t; [4] the 140-skin bath volumes, salt strengths
-        and 60 kg of chromium sulfate; [5] and [6] the shrinkage temperatures; [7] the Australian decline;
-        [8] 150,000 and [9] 40,000 skins/a; [10] 11.9 gal/lb and 6.8 kg/t BOD5. Not read: [11] to [15],
-        whose sites exclude automated reading, and [16], which returned an empty page. No mismatch found.'
+      evidence: Source check incomplete. The eCFR service limits automated access. Its request-access
+        page does not establish the cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-425/subpart-G.
     open:
     - 'The brief says not to start a process folder until a plant record replaces the assumed feed composition
       and settles the salt load (837 kg/t calculated against about 330 kg/t from European loads). Needed:
       that plant record, or a decision to start on the assumed composition with single-use baths.'
-    - 'Six sources could not be read, so their claims are unverified. Excluded by the sites'' robots rules:
-      [11] the US shearling discharge limits (19 and 12 mg/l chromium, 1.3 kg BOD5/t), [12] the 3 mg/kg
-      chromium(VI) limit, [13] the nonylphenol ethoxylate restriction, [14] the fur farming ban in England
-      and Wales, [15] the cat and dog fur ban. Empty page: [16] the Commission''s fur farming statement
-      of December 2026. Needed: readable copies. The 87% chromium removal figure rests on [11]; the balance
-      does not.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The eCFR service limits automated access. Its request-access page does not establish the
+      cited rule at https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-425/subpart-G.
     deferred:
     - Reuse of the pickle and tanning baths, which swings the salt load from 837 to about 334 kg/t, is
       left to a plant record; the reference case fixes single use, so the scope is defined without it.

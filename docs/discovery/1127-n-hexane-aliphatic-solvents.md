@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 6d9279032033fd591211e0e6dfeb6ff47095753d1f0782d062582af3068e6552
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -59,30 +59,20 @@ acceptance:
         evidence: Recommendation and missing evidence calls for a block flow diagram of the selected route.
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: feed 2,071 kg and the three cuts, the Fenske splits
-        of both columns, 10.8 kg hydrogen, 150.5 kg cyclohexane, bubble and dew points of 68.1 and 69.3
-        °C, the 26.7 Nm³/m³ hydrogen check, 367 MJ/t and about 170 K adiabatic rise, 2.07, 1.50, 0.39
-        and 0.28 kWh/kg, and the 705-1,172 kWh/t estimate. Library values match: 0.56 wt% C6 paraffins
-        in the reformate non-aromatics, the open LCI inputs and the four solvent make-ups.'
+      evidence: 'The eight items agree. Earlier calculation check covered: feed 2,071 kg and the three
+        cuts, the Fenske splits of both columns, 10.8 kg hydrogen, 150.5 kg cyclohexane, bubble and dew
+        points of 68.1 and 69.3 °C, the 26.7 Nm³/m³ hydrogen check, 367 MJ/t and about 170 K adiabatic
+        rise, 2.07, 1.50, 0.39 and 0.28 kWh/kg, and the 705-1,172 kWh/t estimate. Library values match:
+        0.56 wt% C6 paraffins in the reformate non-aromatics, the open LCI inputs and the four solvent
+        make-ups.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [C] production only at Chennai, 25 thousand t/a; [I] 28,000 t/a since 2001,
-        20,000 t/a since 2012, straight-run or hydrotreater side stream, 2-3 wt% benzene; [J] 64-70 °C,
-        5 mg/kg sulfur, 0.05% benzene; [K] 5,000 t/a; [S] 46% n-hexane, 20% naphthenes, 333 kJ/kg, 2.2
-        kJ/(kg K). [T] was used for the recalculation. Unreachable: patents [B], [G], [H] and [X], HTTP
-        429; [E], excluded by robots.txt; [P], not fetched because its address contains a space. No mismatch
-        found.'
+      evidence: Source check incomplete. https://www.legislation.gov.uk/eudr/2009/32/annex/I — HTTP 503.
     open:
-    - 'Sources not read: [H] (HTTP 429), which carries the raffinate analysis, reactor conditions and
-      the matched run; [B] (HTTP 429), the column duties; [G] (HTTP 429), the cut points and the azeotrope
-      argument for fractionating first; [X] (HTTP 429), the high-purity variant; [E] (excluded by robots.txt),
-      the EU boiling range; [P] (address not fetched), one sales specification. Needed: a check of these
-      passages, [H] first.'
     - 'The technology leaflet [I] is marked proprietary and the brief asks for its use to be confirmed.
       It carries two plant capacities, start years and the usual benzene content. Needed: a person''s
       decision to keep these facts or replace the source.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.legislation.gov.uk/eudr/2009/32/annex/I — HTTP 503.
     deferred:
     - A feed assay from a named plant, and straight-run naphtha from refinery-distillation-1 as later
       library feed.

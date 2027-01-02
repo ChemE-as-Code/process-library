@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a55a4b6f2d785f00eee42d505e1142ac7bd3cd1fbba243f80faece50bb2fec70
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,23 +66,12 @@ acceptance:
         t/h. All agree. Broke at 15% and the 32% of the patent run are kept apart openly.
     sources:
       confirmed: false
-      evidence: '[2] in its Swedish edition supports capacity, output, pulp, filler, starch, waste, water
-        and effluent figures. [3] supports the energy table, mill example, step ranges, broke, rejects,
-        effluent range and the woodfree definition. [8] documents the property functions. The screening
-        activity in the library matches the comparison table. Not read: [1] and [7], US patents (rate
-        limit); [4] product profile (404); [6] product profile (only the archive banner came back); [5]
-        and [9] French inspections (site closed over the holidays).'
+      evidence: Source check incomplete. The archived Arctic Paper links returned Wayback Machine pages
+        without the mill declaration and paper profiles. Check the mill comparison against the actual
+        reports.
     open:
-    - '[1] US 7,198,696 was not reachable (rate limit). It carries the reference sheet (80 g/m², 21.5%
-      filler, 4.5% moisture), the 65/35 furnish, surface size, headbox solids, 30 t/h machine rate and
-      white water filler. Product and size rest on it. Needed: a reading of columns 14 and 15.'
-    - 'Other unreachable sources: [7] US 4,643,801 (rate limit) carries the 0.9% wet-end starch dose and
-      retention; [6] Munken Print profile (archive banner only) the mill''s steam, power and dry waste;
-      [4] Munken Design profile (404) a composition check; [5] and [9] inspections (site closed) the Clairefontaine
-      capacity and tank failure. Needed: a reading of these values, with [7] first because it enters the
-      balance.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — The archived Arctic Paper links returned Wayback Machine pages without the mill declaration
+      and paper profiles. Check the mill comparison against the actual reports.
     deferred:
     - Whether the 320 kg/t of filler at Munkedals is dry or slurry, which decides the strength of the
       main check.

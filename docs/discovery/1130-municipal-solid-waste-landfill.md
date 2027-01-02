@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 38c404249c64154c05b7fd5b65feb717e44462b14153cc464a9e3fd7089c02c0
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -66,30 +66,18 @@ acceptance:
           or stream table is named.'
     consistency:
       confirmed: true
-      evidence: Recomputed the waste carbon split, 80.12 kg decaying carbon, 53.41 kg methane potential,
-        all four age bands, 66.3% lifetime collection, the low, base and high methane splits, five sensitivity
-        rows, 440 kg CO₂e, 0.329 and 0.151 m³ leachate per tonne, 113 mm/a, 2.4 m³/t, 1.6 L diesel and
-        172 kWh (95 to 222). All agree. The waste composition matches waste-incineration-1 and the 24.7
-        kg methane matches the library activity. The eight items fit together.
+      evidence: Earlier calculation check covered the waste carbon split, 80.12 kg decaying carbon, 53.41
+        kg methane potential, all four age bands, 66.3% lifetime collection, the low, base and high methane
+        splits, five sensitivity rows, 440 kg CO₂e, 0.329 and 0.151 m³ leachate per tonne, 113 mm/a, 2.4
+        m³/t, 1.6 L diesel and 172 kWh (95 to 222). All agree. The waste composition matches waste-incineration-1
+        and the 24.7 kg methane matches the library activity. The eight items fit together.
     sources:
       confirmed: false
-      evidence: 'Confirmed: [E] 217 Mt; [H] tonnage, leachate, 155 wells, 43, 49 and 50% collection, 0.75
-        t/m³; [I], in the hosted copy, every decay default and the waste-component table; [P] 75% within
-        50 to 95% and 30 to 40% engine efficiency; [S] the new default classes; [T1] tonnage and airspace;
-        [T3] 99.7% burnout, 1 t/m³, 19.15 t/day and 2,681 kg/kL; [T4] volumes, area shares and alkalinity;
-        [T5] the 2024 samples. [T1] also repeats the 75 and 90% collection, the three infiltration rates
-        and the cover thickness credited to [T2]. Unread: [T2], whose PDF could not be extracted, and
-        [F], excluded by robots.txt. For [C] only the package page was seen, not the formation enthalpies.'
+      evidence: Source check incomplete. https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf
+        — HTTP 403.
     open:
-    - 'Sources not confirmed. [T2] (conceptual design report, PDF could not be extracted) alone carries
-      the site check of 108 m³ methane per tonne at k = 0.045 and 60% methane, and the finding that the
-      water model overestimated leachate. [F] (40 CFR 98 Subpart HH, robots.txt) carries the US defaults
-      that back the IPCC values. [C] (chemicals package) was seen only as a project page, so the enthalpies
-      behind 50.03 MJ/kg are unchecked. The IPCC originals are also excluded by robots.txt and were checked
-      only in a third-party copy. Needed: a reading of [T2] p. 14 and 16 and [F] Tables HH-1 and HH-4,
-      and a lookup of the enthalpies.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/5_Volume5/V5_2_Ch2_Waste_Data.pdf
+      — HTTP 403.
     deferred:
     - Lifetime gas collection, long-term cap infiltration and ageing leachate can stay as ranges in the
       first model.

@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: 622b91ce45dfce140b9027f66e755b235f987c08c48c9662731ee9d615feeb5d
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -61,31 +61,28 @@ acceptance:
           dose, retained gas, line electricity, resin stand-in, trim rate). No next output such as a diagram,
           stream table or model is named anywhere.
     consistency:
-      confirmed: true
-      evidence: Recomputed the 1000/102 = 9.804 kg/t conversion and every formulation row, the 5.375-part
-        charge and its 93/7 split (49.01 and 3.69 kg/t), the 1,052.70 kg/t closure, the gas check 4.00/44.01
-        + 0.30/58.12 = 0.096 mol, the throughput 0.687 x 0.091 x 4.6 x 60 x 49 = 845 kg/h against 820
-        kg/h of solids (3%), the trim shares 16/91 and 25/127, the 28% width case, net output 659 kg/h,
-        the isobutane split 0.26/0.68/2.75 and both audit conversions (24 and 42 kWh/m3). All agree; the
-        HBCD figure prints 12,700 mg/kg where 12.75 kg/t gives 12,750, which is rounding only.
+      confirmed: false
+      evidence: Cannot reconcile the full scope without target.
     sources:
       confirmed: false
-      evidence: 'Source 1 confirmed for the whole recipe, the 4.3 wt% charge of 93/7 CO2 and isobutane,
-        0.10 mol per 100 g, 855 kg/h and Table 1''s 687 mm, 75 mm and 49 kg/m3, and the 8 mm skins; source
-        2 for 46-51 kg/m3 at 60-80 mm; sources 3 and 5 for the alternative charges and rates; source 6
-        for 261 kg of blowing agent on 3,740 t; source 11 for the 7% and 100% factors; source 12 for both
-        audit lines. Unreachable: sources 8, 9 and 10 (no content returned) carrying the F-gas, ozone
-        and HBCD screen including the 75 mg/kg limit, source 4 (robots rule) for the CO2-only row and
-        source 7 (robots rule), already declared not found.'
+      evidence: 'Source review stopped at the missing checklist items. Earlier source notes follow. Source
+        1 confirmed for the whole recipe, the 4.3 wt% charge of 93/7 CO2 and isobutane, 0.10 mol per 100
+        g, 855 kg/h and Table 1''s 687 mm, 75 mm and 49 kg/m3, and the 8 mm skins; source 2 for 46-51
+        kg/m3 at 60-80 mm; sources 3 and 5 for the alternative charges and rates; source 6 for 261 kg
+        of blowing agent on 3,740 t; source 11 for the 7% and 100% factors; source 12 for both audit lines.
+        Unreachable: sources 8, 9 and 10 (no content returned) carrying the F-gas, ozone and HBCD screen
+        including the 75 mg/kg limit, source 4 (robots rule) for the CO2-only row and source 7 (robots
+        rule), already declared not found.'
     open:
+    - Target — The closing section 'Before building the process' lists five things to find (retardant
+      dose, retained gas, line electricity, resin stand-in, trim rate). No next output such as a diagram,
+      stream table or model is named anywhere.
     - The recipe's flame retardant may not be used in the EU above 75 mg/kg and the brief carries HBCD
       at about 12,750 mg/kg only to close the balance; a permitted retardant with a sourced dose is needed
       before the feed list is buildable.
     - The EU restriction that forces the flame retardant out of the recipe rests on three legislative
       texts that could not be read, so the 75 mg/kg limit behind the open feed question is unverified;
       a readable copy of the persistent organic pollutants regulation is needed.
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
     deferred:
     - Measured gas retention at dispatch, for CO2 and isobutane separately, and the emission split behind
       it (LCI work).

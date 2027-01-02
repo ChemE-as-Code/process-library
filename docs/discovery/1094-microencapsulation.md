@@ -22,7 +22,7 @@ acceptance:
     author: claude
   sha256: a80fcbb88cffd0d1d78d88d4c9e8d77417821ff483fe76c2704a41222cb58e1b
   findings:
-    agent: claude-issue-3148
+    agent: codex
     items:
       capacity_basis:
         state: present
@@ -58,29 +58,19 @@ acceptance:
           piece of work. Borderline, because it is worded as conditional on a model being built.'
     consistency:
       confirmed: true
-      evidence: 'The eight items agree. Recomputed: 45.9% feed solids from the patent batch, the carrier
-        split, 2,151.6 kg of feed, 1,118.2 kg of evaporation, 18.1 kg of oil vapour, 2,156.6 kg on both
-        sides, 5.97 and 7.26 GJ/t, 37.7 t of air, all sensitivity rows and the 247 kg/h batch rate. The
-        steam-table enthalpies were taken as stated.'
+      evidence: 'The eight items agree. Earlier calculation check covered: 45.9% feed solids from the
+        patent batch, the carrier split, 2,151.6 kg of feed, 1,118.2 kg of evaporation, 18.1 kg of oil
+        vapour, 2,156.6 kg on both sides, 5.97 and 7.26 GJ/t, 37.7 t of air, all sensitivity rows and
+        the 247 kg/h batch rate. The steam-table enthalpies were taken as stated.'
     sources:
       confirmed: false
-      evidence: 'Confirmed: [2] product 66.167SD, gum arabic as the only declared carrier, loss on drying
-        2.76-6.76% and the microbial limits; [9] about 65% more capacity, 433 products in 2019 and up
-        to four changes a day; [10] the IAPWS-95 function exists, though the enthalpies used are not printed
-        there. [8] was available as an abstract only, which confirms industrial orange aroma drying but
-        not the dryer size, feed rate or retention. Unreachable: patents [1] and [4]-[7] (HTTP 429, rate
-        limit; the scan of [1] is excluded by robots.txt) and [3] (robots.txt).'
+      evidence: Source check incomplete. https://doi.org/10.3390/molecules27061854 — host stopped after
+        HTTP 403.
     open:
-    - 'Open point 6 leaves to a maintainer whether this is built as one process or first as a reusable
-      spray-drying step shared with #715 and #728. Needed: that decision.'
-    - 'Sources not read: [1] US 5,124,162 (HTTP 429; scan excluded by robots.txt), which carries the recipe,
-      batch masses, product targets and dryer temperatures, so the whole balance rests on it; [8] abstract
-      only (limonene retention behind the assumed 90%, dryer size and feed); [3] (robots.txt) and [4]-[7]
-      (HTTP 429), the route comparison; [10] enthalpy values not shown. Needed: a reader who checks columns
-      10-12 of [1] first, then Table 1 and page 398 of [8], then the rest.'
-    - The author and this findings run are both Claude. Obtain independent review from another agent kind
-      before acceptance.
+    - Sources — https://doi.org/10.3390/molecules27061854 — host stopped after HTTP 403.
     deferred:
+    - 'Artur Schweidtmann — Open point 6 leaves to a maintainer whether this is built as one process or
+      first as a reusable spray-drying step shared with #715 and #728. Needed: that decision.'
     - Measured oil retention and powder yield over a production run.
     - Dryer fan power, exhaust treatment and cleaning load.
     - Dust explosion and self-heating study of the dryer and filter.

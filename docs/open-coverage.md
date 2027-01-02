@@ -51,8 +51,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **572 have an open activity**,
-**192 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **579 have an open activity**,
+**185 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -74,7 +74,7 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
 | transport | 35 | 0 | 35 | 0 |
-| waste-treatment | 48 | 0 | 28 | 20 |
+| waste-treatment | 48 | 0 | 35 | 13 |
 | water | 20 | 3 | 8 | 9 |
 <!-- coverage:counts:end -->
 
@@ -96,7 +96,6 @@ the batches.
 | 42 | `pork` | crops-food | 115 Mt/a | 7.2 | 828 | 8 |
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
 | 59 | `poultry-chicken-meat` | crops-food | 100 Mt/a | 6.1 | 610 | 8 |
-| 61 | `waste-municipal-landfill-no-recovery` | waste-treatment | 400 Mt/a | 1.5 | 600 | 2 |
 | 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
 | 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
 | 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
@@ -118,6 +117,7 @@ the batches.
 | 127 | `processed-meat-sausage` | crops-food | 25 Mt/a | 8 | 200 | 8 |
 | 135 | `coffee-green` | crops-food | 11 Mt/a | 17 | 187 | 8 |
 | 152 | `beer` | crops-food | 190 Mt/a | 0.8 | 152 | 8 |
+| 157 | `soybean-meal` | crops-food | 250 Mt/a | 0.6 | 150 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -1593,3 +1593,46 @@ captcha and remains OPEN. Access to [the boron treatment study](https://www.mdpi
 also remains OPEN. Unbleached kraft and semi-chemical pulp need grade-specific
 utility and recovery balances. Black liquor, kraft lignin and tall oil pitch need
 export, recovery and allocation data before assigning any mill burdens.
+
+### Batch 2 follow-up, waste treatment (#3170, 2027-01-02)
+
+Of 20 outstanding services, four have new screening inventories in `waste-screening.yaml`, three use
+existing proxies and 13 remain open. No Atlas product was counted as a treatment service.
+
+| Service | Boundary | kg CO2e/kg, AR6 GWP100, DE site |
+|---|---|---:|
+| Municipal landfill without collection | US EPA WARM v16, exhibits 6-17 and 6-18, methane after oxidation plus transport, no storage credit | 1.76 |
+| Waste electronics | US EPA Hub 2025, Table 9, mixed electronics through sorting | 0.022 |
+| Scrap metal | Same table, mixed metals through sorting | 0.254 |
+| Chemical recycling | `plastic-pyrolysis-1` operating rates per incoming bale mass before allocation to oil and gas | 0.382 |
+| Mine tailings | ASSUMED dry placement as in the `potash-tailings` mapping to `inert-waste-landfill` | 0.00127 |
+| Slag utilisation | ASSUMED ground cement addition route from granulated slag, `slag-ggbs` | 0.0649 |
+| Phosphogypsum | Existing `phosphogypsum-stack` proxy for wet cake, including pumping | 0.00238 |
+
+The pyrolysis result includes grid electricity, cooling, nitrogen, caustic and water.
+The build flags upstream mapping gaps and incomplete market coverage for this route.
+Its unallocated burdens would be counted twice if combined with the design's allocated
+oil or gas inventory.
+
+The [EPA data terms](https://pasteur.epa.gov/license/sciencehub-license.html) cover EPA-produced data
+as public domain. The landfill calculation removes the storage credit from the no-recovery scenario
+and converts the methane contribution back to mass with WARM's GWP of 25. As a cross-check, WARM's
+gross methane potential of 1.62 tonnes CO2e per short ton (exhibit 6-16) after 10% oxidation gives
+1.46, the same methane contribution to rounding.
+
+Differences over a factor of two from the ASSUMED ranking intensities concern electronics (sorting
+only), metals (EPA mixed scrap), slag (drying and fine grinding) and pyrolysis (sorted feed through
+raw oil separation). The ranking estimates are not independent benchmarks. No ranking estimate
+was used as an inventory flow.
+
+The remaining gaps are recorded per candidate. Manure storage, open dumping and burning, and the
+three sludge routes lack verified feed properties and route-specific emissions. Both battery
+routes, oil regeneration, solvent recovery, kiln co-processing and red mud disposal lack verified
+inputs or emissions per kg received. Geological storage needs an injection and monitoring inventory.
+Avoided N2O requires a counterfactual outside the cut-off model.
+
+**OPEN** on the ranking sources. The IPCC Volume 5 page returned an access challenge.
+The UNEP global total does not verify the assumed route splits. Neither e-waste generation
+nor capture capacity establishes the mass treated or permanently stored. The original
+ranking figures remain ASSUMED. The open build exports 1,072 activities with zero missing
+open targets beyond the default build's 96 mapping gaps.
