@@ -8,8 +8,9 @@ statements the folder makes in DESIGN.md, process.yaml and lca/ are checked agai
   the isobutanal carry the purities of DESIGN.md D-005;
 - the specific consumptions stated in process.yaml and the README follow from the streams;
 - 99.3 % of the propylene fed becomes aldehyde (D-004), n/iso 18.8 : 1 by mole;
-- DESIGN.md D-007's duty table matches every energy stream, and the cooling water and power
-  per kg are as stated;
+- DESIGN.md D-007's duty table matches every energy stream, and the steam, cooling water and
+  power per kg are as stated;
+- C-102's feed is let down across a valve and two-phase, and the column is sized for it (D-014);
 - the LCI's energy allocation (with the off-gas as a co-product) follows from the streams, the
   synthesis gas links to the shared stoichiometric estimate proxy, and the consumer
   trimethylolpropane-1 links to the product with its n-butanal content (ADR 0043);
@@ -117,14 +118,44 @@ def test_design_table_matches_energy_streams(duties):
 
 
 def test_cooling_water_and_power_as_stated(sheet, streams, duties):
-    """D-007: no steam, 0.656 kWh/kg to cooling water, 0.0050 kWh/kg of electricity."""
+    """D-007, D-014: 0.148 kWh/kg of MP steam, 0.695 kWh/kg to cooling water, 0.0050 kWh/kg of
+    electricity."""
     energy = {s["id"]: s for s in sheet["streams"] if s.get("kind") == "energy"}
     to_cw = sum(duties[i] for i, s in energy.items() if s["to"].startswith("CW."))
     power = sum(duties[i] for i, s in energy.items() if s["from"].startswith("POWER."))
     product = _flow(streams, "S21")
-    assert to_cw / product == pytest.approx(0.656, abs=0.001)
+    steam = sum(duties[i] for i, s in energy.items() if s["from"].startswith("MPS."))
+    assert to_cw / product == pytest.approx(0.695, abs=0.001)
     assert power / product == pytest.approx(0.0050, abs=0.0001)
-    assert not any("STEAM" in s["from"] or "MPS" in s["from"] for s in energy.values())
+    assert steam / product == pytest.approx(0.148, abs=0.001)
+
+
+def test_c102_feed_is_let_down_and_two_phase(sheet, streams):
+    """D-014: the stripper's liquid S23 passes the let-down valve and enters C-102 two-phase, colder
+    than it left the stripper."""
+    ends = {s["id"]: (s["from"], s["to"]) for s in sheet["streams"]}
+    assert ends["S23"] == ("C102V.org", "VLV102.in") and ends["S17"] == ("VLV102.out", "C102.feed")
+    before, after = streams["S23"], streams["S17"]
+    assert before["phase"]["value"] == "liquid" and after["phase"]["value"] == "two-phase"
+    assert before["pressure"]["value"] == streams["S14"]["pressure"]["value"]
+    assert after["pressure"]["value"] == 200
+    assert after["temperature"]["origin"] == "simulated"
+    assert after["temperature"]["value"] == pytest.approx(370.7, abs=0.5)
+    assert after["flow"]["value"] == pytest.approx(before["flow"]["value"])
+
+
+def test_c102_is_sized_for_the_true_feed(duties):
+    """D-014: the RADFRAC duties with the liquid feed; R-101's heat and MP steam make up the
+    reboiler; DWSIM's shortcut column at the design reflux is within the 5 % of a cross-check."""
+    assert duties["Q8"] == 9921 and duties["Q5"] == 10025
+    assert duties["Q1"] + duties["Q17"] + duties["Q19"] == pytest.approx(duties["Q8"], abs=0.2)
+    assert duties["Q18"] == 0
+    assert _load("process/simulation.yaml")["specs"]["C102"]["reflux_ratio"] == 110
+    run = _load("process/simulation-run.json")["cases"]["design"]
+    column = next(u for u in run["units"] if u["id"] == "C102")["results"]
+    assert run["converged"]
+    assert column["reboiler_kW"] == pytest.approx(duties["Q8"], rel=0.05)
+    assert column["condenser_kW"] == pytest.approx(duties["Q5"], rel=0.05)
 
 
 def _balance():
