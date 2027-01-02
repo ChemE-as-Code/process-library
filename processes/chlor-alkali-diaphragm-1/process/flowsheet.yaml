@@ -1,0 +1,951 @@
+schema: cheme/process/v1
+kind: flowsheet
+title: Chlor-alkali by non-asbestos diaphragm cells (100 kt/a Cl2)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+- id: design
+  description: Chlor-alkali by non-asbestos diaphragm cells (100 kt/a Cl2)
+  default: true
+tolerance:
+  abs: 1.0
+  rel: 0.005
+feeds:
+- id: SALT
+  title: Salt with calcium sulfate
+  category: raw_material
+  ports:
+  - id: p1
+    direction: out
+- id: WATER
+  title: Make-up process water
+  category: raw_material
+  ports:
+  - id: p2
+    direction: out
+- id: NA2CO3
+  title: Soda ash
+  category: raw_material
+  ports:
+  - id: p3
+    direction: out
+- id: H2SO4
+  title: Sulfuric acid 98 wt-%
+  category: raw_material
+  ports:
+  - id: p14
+    direction: out
+- id: POWER
+  title: Electric power (AC, grid)
+  category: utility
+  utility:
+    kind: electricity
+  ports:
+  - id: p21
+    direction: out
+    kind: energy
+  - id: p22
+    direction: out
+    kind: energy
+  - id: p23
+    direction: out
+    kind: energy
+  - id: p25
+    direction: out
+    kind: energy
+- id: MPS
+  title: MP steam 1000 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure:
+      value: 1000
+      provenance: assumed
+      source: D1
+    supply_temperature:
+      value: 453.0
+      provenance: assumed
+      source: D1
+    min_approach:
+      value: 10
+      provenance: assumed
+      source: D1
+  ports:
+  - id: p24
+    direction: out
+    kind: energy
+products:
+- id: CL2
+  title: Liquid chlorine
+  category: product
+  ports:
+  - id: p16
+    direction: in
+- id: NAOH
+  title: Caustic soda 50 wt-% to storage
+  category: product
+  ports:
+  - id: p10
+    direction: in
+- id: H2
+  title: Hydrogen to the consumer or fuel (140 kPa(a))
+  category: product
+  ports:
+  - id: p20
+    direction: in
+- id: SPENT
+  title: Spent drying acid
+  category: by_product
+  ports:
+  - id: p15
+    direction: in
+- id: SLUDGE
+  title: Filter cake and sulfate solids
+  category: solid_waste
+  ports:
+  - id: p4
+    direction: in
+  - id: p5
+    direction: in
+- id: VENT
+  title: Oxygen vent
+  category: emission
+  ports:
+  - id: p17
+    direction: in
+blocks:
+- id: BR101
+  title: Saturation, precipitation and filtration
+  ports:
+  - id: p1
+    direction: in
+  - id: p2
+    direction: in
+  - id: p3
+    direction: in
+  - id: p4
+    direction: out
+  - id: p6
+    direction: out
+  - id: p8
+    direction: in
+  - id: p9
+    direction: in
+  - id: p12
+    direction: in
+  - id: p19
+    direction: in
+  - id: p22
+    direction: in
+    kind: energy
+  class: ProcessStep
+- id: BEL301
+  title: Diaphragm electrolysis
+  ports:
+  - id: p6
+    direction: in
+  - id: p7
+    direction: out
+  - id: p11
+    direction: out
+  - id: p18
+    direction: out
+  - id: p21
+    direction: in
+    kind: energy
+  class: ProcessStep
+- id: BEV701
+  title: Triple effect and salt separation
+  ports:
+  - id: p5
+    direction: out
+  - id: p7
+    direction: in
+  - id: p8
+    direction: out
+  - id: p9
+    direction: out
+  - id: p10
+    direction: out
+  - id: p24
+    direction: in
+    kind: energy
+  class: ProcessStep
+- id: BC501
+  title: Chlorine cooling and acid drying
+  ports:
+  - id: p11
+    direction: in
+  - id: p12
+    direction: out
+  - id: p13
+    direction: out
+  - id: p14
+    direction: in
+  - id: p15
+    direction: out
+  class: ProcessStep
+- id: BK503
+  title: Compression and liquefaction
+  ports:
+  - id: p13
+    direction: in
+  - id: p16
+    direction: out
+  - id: p17
+    direction: out
+  - id: p23
+    direction: in
+    kind: energy
+  class: ProcessStep
+- id: BK602
+  title: Hydrogen cooling and compression
+  ports:
+  - id: p18
+    direction: in
+  - id: p19
+    direction: out
+  - id: p20
+    direction: out
+  - id: p25
+    direction: in
+    kind: energy
+  class: ProcessStep
+steps:
+- id: R101
+  title: Saturation, precipitation and filtration
+  block: BR101
+  ports:
+  - id: p1
+    direction: in
+    delegates: p1
+  - id: p2
+    direction: in
+    delegates: p2
+  - id: p3
+    direction: in
+    delegates: p3
+  - id: p4
+    direction: out
+    delegates: p4
+  - id: p6
+    direction: out
+    delegates: p6
+  - id: p8
+    direction: in
+    delegates: p8
+  - id: p9
+    direction: in
+    delegates: p9
+  - id: p12
+    direction: in
+    delegates: p12
+  - id: p19
+    direction: in
+    delegates: p19
+  - id: p22
+    direction: in
+    kind: energy
+    delegates: p22
+  class: ReactingChemicals
+  reactions:
+  - CA_PRECIP
+- id: EL301
+  title: Diaphragm electrolysis
+  block: BEL301
+  ports:
+  - id: p6
+    direction: in
+    delegates: p6
+  - id: p7
+    direction: out
+    delegates: p7
+  - id: p11
+    direction: out
+    delegates: p11
+  - id: p18
+    direction: out
+    delegates: p18
+  - id: p21
+    direction: in
+    kind: energy
+    delegates: p21
+  class: ReactingChemicals
+  reactions:
+  - CHLORALKALI
+  - WATER_SPLIT
+- id: EV701
+  title: Triple effect and salt separation
+  block: BEV701
+  ports:
+  - id: p5
+    direction: out
+    delegates: p5
+  - id: p7
+    direction: in
+    delegates: p7
+  - id: p8
+    direction: out
+    delegates: p8
+  - id: p9
+    direction: out
+    delegates: p9
+  - id: p10
+    direction: out
+    delegates: p10
+  - id: p24
+    direction: in
+    kind: energy
+    delegates: p24
+  class: Evaporating
+- id: C501
+  title: Chlorine cooling and acid drying
+  block: BC501
+  ports:
+  - id: p11
+    direction: in
+    delegates: p11
+  - id: p12
+    direction: out
+    delegates: p12
+  - id: p13
+    direction: out
+    delegates: p13
+  - id: p14
+    direction: in
+    delegates: p14
+  - id: p15
+    direction: out
+    delegates: p15
+  class: Absorbing
+- id: K503
+  title: Compression and liquefaction
+  block: BK503
+  ports:
+  - id: p13
+    direction: in
+    delegates: p13
+  - id: p16
+    direction: out
+    delegates: p16
+  - id: p17
+    direction: out
+    delegates: p17
+  - id: p23
+    direction: in
+    kind: energy
+    delegates: p23
+  class: Compressing
+- id: K602
+  title: Hydrogen cooling and compression
+  block: BK602
+  ports:
+  - id: p18
+    direction: in
+    delegates: p18
+  - id: p19
+    direction: out
+    delegates: p19
+  - id: p20
+    direction: out
+    delegates: p20
+  - id: p25
+    direction: in
+    kind: energy
+    delegates: p25
+  class: Compressing
+streams:
+- id: S1
+  title: Fresh salt
+  from: SALT.p1
+  to: R101.p1
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 20950.508003553998
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          NaCl: 0.9970089730807576
+          CaSO4: 0.002991026919242273
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p1
+- id: S2
+  title: Makeup
+  from: WATER.p2
+  to: R101.p2
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 20470.020334748406
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p2
+- id: S3
+  title: Soda ash
+  from: NA2CO3.p3
+  to: R101.p3
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 48.7858668001436
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          Na2CO3: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p3
+- id: S4
+  title: Cake
+  from: R101.p4
+  to: SLUDGE.p4
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 46.07017084655509
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          CaCO3: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p4
+- id: S5
+  title: Sulfate bleed
+  from: EV701.p5
+  to: SLUDGE.p5
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 65.37922936401922
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          Na2SO4: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p5
+- id: S6
+  title: Brine
+  from: R101.p6
+  to: EL301.p6
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 154324.9172085323
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          NaCl: 0.2640642230462829
+          H2O: 0.7355121303349688
+          Na2SO4: 0.0004236466187483854
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p6
+- id: S7
+  title: Cell liquor
+  from: EL301.p7
+  to: EV701.p7
+  state:
+    design:
+      temperature:
+        value: 363
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 134371.29463984037
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          NaCl: 0.14992701652216056
+          NaOH: 0.1049489115655124
+          H2O: 0.7446375153933976
+          Na2SO4: 0.00048655651892956183
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p7
+- id: S8
+  title: Recovered crystals
+  from: EV701.p8
+  to: R101.p8
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 19863.844889209453
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          NaCl: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p8
+- id: S9
+  title: Condensate
+  from: EV701.p9
+  to: R101.p9
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 86237.82828506688
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p9
+- id: S10
+  title: Caustic
+  from: EV701.p10
+  to: NAOH.p10
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 28204.242236200036
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          NaOH: 0.5
+          NaCl: 0.01
+          H2O: 0.49
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p10
+- id: S11
+  title: Wet chlorine
+  from: EL301.p11
+  to: C501.p11
+  state:
+    design:
+      temperature:
+        value: 363
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 16587.23070561548
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          Cl2: 0.7535917370322837
+          O2: 0.005258907117385649
+          H2O: 0.24114935585033076
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p11
+- id: S12
+  title: Cooler return
+  from: C501.p12
+  to: R101.p12
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 3800
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p12
+- id: S13
+  title: Dry gas
+  from: C501.p13
+  to: K503.p13
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 12587.230705615479
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          Cl2: 0.9930699049174841
+          O2: 0.0069300950825159045
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p13
+- id: S14
+  title: Drying acid
+  from: H2SO4.p14
+  to: C501.p14
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 200.0
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.98
+          H2O: 0.02
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p14
+- id: S15
+  title: Spent acid
+  from: C501.p15
+  to: SPENT.p15
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 400.0
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2SO4: 0.49
+          H2O: 0.51
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p15
+- id: S16
+  title: Liquid chlorine
+  from: K503.p16
+  to: CL2.p16
+  state:
+    design:
+      temperature:
+        value: 263
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 400
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 12500
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          Cl2: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p16
+- id: S17
+  title: Noncondensables
+  from: K503.p17
+  to: VENT.p17
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 400
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 87.23070561547902
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          O2: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p17
+- id: S18
+  title: Wet hydrogen
+  from: EL301.p18
+  to: K602.p18
+  state:
+    design:
+      temperature:
+        value: 363
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 3366.391863076453
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2: 0.10883815015570335
+          H2O: 0.8911618498442967
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p18
+- id: S19
+  title: Hydrogen return
+  from: K602.p19
+  to: R101.p19
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 105
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 3000
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2O: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p19
+- id: S20
+  title: Hydrogen
+  from: K602.p20
+  to: H2.p20
+  state:
+    design:
+      temperature:
+        value: 308
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      pressure:
+        value: 140
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+      flow:
+        value: 366.3918630764529
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+        basis: mass
+      composition:
+        basis: mass_fraction
+        values:
+          H2: 1.0
+        source: scripts/balance.py D1-D3
+        provenance: assumed
+  template: p20
+- id: S21
+  title: Rectifier AC
+  from: POWER.p21
+  to: EL301.p21
+  state:
+    design:
+      duty:
+        value: 34625.0
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+  kind: energy
+- id: S22
+  title: Auxiliary power
+  from: POWER.p22
+  to: R101.p22
+  state:
+    design:
+      duty:
+        value: 2087.5
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+  kind: energy
+- id: S23
+  title: Refrigeration
+  from: POWER.p23
+  to: K503.p23
+  state:
+    design:
+      duty:
+        value: 750.0
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+  kind: energy
+- id: S24
+  title: Steam heat
+  from: MPS.p24
+  to: EV701.p24
+  state:
+    design:
+      duty:
+        value: 20581.262320693742
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+  kind: energy
+- id: S25
+  title: Hydrogen blower
+  from: POWER.p25
+  to: K602.p25
+  state:
+    design:
+      duty:
+        value: 125.0
+        provenance: assumed
+        source: scripts/balance.py (D1-D3)
+  kind: energy

@@ -88,6 +88,7 @@ NO_PLANT = (
 TOOLING_SCRIPTS = (
     "annual_sources",
     "benchmarks",
+    "brief",
     "build_catalog",
     "build_lci",
     "check_mappings",
