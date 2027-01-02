@@ -52,7 +52,7 @@ crude steel and its two routes) is not additive.
 
 <!-- coverage:counts:start -->
 951 candidates: **187 are Atlas products**, **569 have an open activity**,
-**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 19 are
+**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -1092,7 +1092,7 @@ product of a shared plant), so chlorinations and alkoxylations are high for thei
 Skipped, with the reason: `natural-rubber` (a plantation crop; no open per-kg figure read, belongs with batch 8's land-use
 decisions); `vitamin-e` (the isophytol and trimethylhydroquinone chains have no open source and no Atlas intermediate);
 `vanillin` (the guaiacol or lignin routes have no Atlas feed and no open source); `rosin-gum` (pine tapping, forestry);
-`isopentane`, `cyclopentane` (no C5 cut among the Atlas products: the NGL of `natural-gas-processing-1` holds ethane and
+`cyclopentane` (no resolved cyclopentane feed: the NGL of `natural-gas-processing-1` holds ethane and
 propane only, the naphtha has no resolved C5 fraction).
 
 Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets CN, where it differs by more than 30 %), kg
@@ -1259,8 +1259,8 @@ products and perennial crops; maps instead of national statistics; characterisat
 
 ### Input-output backstop: products without a process dataset (2026-12-31, #1812)
 
-**These are not process data.** 18 estimates cover 19 candidates that neither an Atlas process nor a process-based open
-activity supplies ([ADR 0062](adr/0062-an-input-output-backstop-for-the-open-background.md)). Each is the average of
+**These are not process data.** 18 estimates were built for 19 candidates originally without a process-based
+supply route ([ADR 0062](adr/0062-an-input-output-backstop-for-the-open-background.md)). Each is the average of
 a US sector per USD, turned into a value per kg with a price. Use one to see whether an input matters, never to compare
 two products. The ids end in `-io`, and every exchange linked to one says that it is a low-resolution estimate.
 
@@ -1321,9 +1321,16 @@ cement, of which it is a part). They stay `uncovered` with their batch, for a pr
 
 The other uncovered rows were not examined.
 
-Every estimate has an entry in `lci/mappings.yaml` (`open: {io: <id>}`). One exchange of the library uses one today: the
-isopentane of expandable-polystyrene-1, a gap before, which now carries 3 % of that product's GWP100 (flag
-`input-output estimate 3%` in the results table). The other estimates wait for a consumer.
+The 17 unused mappings retain their `io:` targets. The one consuming exchange, isopentane for
+`expandable-polystyrene-1`, now uses `isopentane-c5-distillation` (#3167). The C5 drag of
+`butane-isomerisation-1` contains 77.2 % isopentane by mass. The screening estimate adds an
+ASSUMED separation of the remaining n-butane and retains the full burden of the feed.
+`isopentane-io` remains available for comparison. No exchange uses a sector estimate.
+
+In the default-site open build for #3167, IPCC AR6 GWP100 was 1.060 kg CO2e/kg for recovered
+isopentane versus 0.922 for the backstop (+15.0 % relative to USEEIO). Expandable polystyrene
+was the only Atlas product to change, from 2.282 to 2.291 kg CO2e/kg (+0.40 %). The comparison
+is between two screening estimates, with no measured plant result to establish the actual error.
 
 Not reachable, left **OPEN**: the US export file of December 2022 (HTTP 404 at the address the Census page lists), so the
 prices are import prices only; the UN Comtrade terms of use (the page returned no text), so no Comtrade value is used.

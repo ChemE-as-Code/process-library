@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1151
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,66 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1151-polyphenylene-sulfide.md
+    issue: 1151
+    author: codex
+  sha256: 247cd669e413c01426ded4a8008d7482a5604abb32b94f1db4091b73546477c9
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The opening paragraph proposes 1 t of dry, neat linear PPS powder at dryer discharge.
+          No annual capacity is set.
+      feeds:
+        state: present
+        evidence: Screening balance gives 634 kg NaSH, 476 kg NaOH and 1,698 kg p-dichlorobenzene per
+          tonne before recovery, plus water, acetate, acid and NMP charges.
+      product_grade_state:
+        state: present
+        evidence: Neat linear PPS powder, uncured and unfilled. The laboratory product had 125 Pa·s at
+          300 °C; melt flow and molar mass are open.
+      route:
+        state: present
+        evidence: Route and evidence selects sodium sulfide made from NaSH and caustic in NMP, then polymerisation
+          with p-dichlorobenzene. Flake sulfide, melt and ring-opening routes are set aside.
+      boundary:
+        state: present
+        evidence: Sulfide preparation, solvent and monomer recovery and waste collection are inside. Feed
+          making, off-site treatment, curing, pelletising and compounding are outside.
+      assumptions:
+        state: present
+        evidence: 'Assumed: the gate, rounded atomic masses, all unisolated sulfur as oligomers, unchanged
+          auxiliary streams and the recovery routing.'
+      comparison:
+        state: absent
+        evidence: Header agrees. Three alternative polymerisations are described by scale and conditions,
+          but none is paired with the selected case on a comparable quantity such as yield or energy.
+      target:
+        state: absent
+        evidence: Header agrees. Recovery and entry conditions lists data to obtain and properties to
+          verify before sizing, and names no next diagram, balance or run record.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 11.326 kmol NaSH per tonne, the 81.75% and 80.15% yields and every row. Inputs
+        and outputs both sum to 5,407.4 kg, and sulfur, chlorine and sodium close. Feeds, route, product
+        and gate agree with each other.
+    sources:
+      confirmed: false
+      evidence: 'No external source could be read. All four are patents on a host that answered with a
+        rate limit: [A] US7115704B2, [B] JP3598510B2, [C] EP3381968B1 and [D] JP2009270118A. The brief
+        declares none of them unread, so every route, charge, yield and viscosity value is unchecked.'
+    open:
+    - 'All four sources were unreadable (rate limit). [A] carries the selected route, all charges, dehydration
+      losses, the 82% yield and the melt viscosity; [B] the flake sulfide case in a 400 L autoclave; [C]
+      the melt route charge; [D] the ring-opening test. Needed: a reading of the cited paragraphs, first
+      [A, 108-120].'
+    deferred:
+    - Recovery fractions for NMP and p-dichlorobenzene, and wash optimisation.
+    - Steam, electricity, reactor pressure and cycle times.
+    - Hydrogen sulfide scrubbing, saline effluent and impurity build-up in recycles.
 ---
 # Polyphenylene sulfide (PPS)
 

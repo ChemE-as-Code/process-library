@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1084
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,93 @@ items:
   assumptions: present
   comparison: absent
   target: absent
+acceptance:
+  brief:
+    document: 1084-metal-complex-dyes.md
+    issue: 1084
+    author: codex
+  sha256: 2107bd20ee3329bde9f1a9fcff00083c86b2a8ae738388bc250a906f004aa6f0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Calculated screening balance states the basis as 1,000 kg of pure anhydrous salt and
+          carries every stream in kg on it. No capacity and no rate: plant scale is OPEN throughout the
+          route table.'
+      feeds:
+        state: present
+        evidence: Product and gate and the balance name the purchased metal-free monosodium azo dye NaH2L
+          (931.220 kg), chromium(III) chloride (160.085), caustic (161.600) and 10,600 kg of water, sodium
+          salicylate and salting-out salt.
+      product_grade_state:
+        state: present
+        evidence: Product and gate fixes CAS 57693-14-8, the trisodium 1:2 chromium complex Na3[Cr(C20H10N3O7S)2],
+          as an isolated dry salt, with the Colour Index name 172 against 194 recorded as OPEN and no
+          stereoisomer specified.
+      route:
+        state: present
+        evidence: Route decision selects a heated stirred batch with chromium(III) chloride, sodium salicylate
+          and caustic, and rejects the dichromate route because the patent's examples give 1:1 complexes
+          while the target needs two ligands per chromium.
+      boundary:
+        state: present
+        evidence: 'Product and gate starts at aqueous complexation and ends at isolated dry salt: diazotisation
+          and coupling belong to the ligand supplier, and blending, dyeing, rinsing and spent-bath treatment
+          are excluded.'
+      assumptions:
+        state: present
+        evidence: 'Marked: the rounded atomic masses, the specific reagent combination, complete conversion
+          at 1.01 kmol to illustrate a small isolation loss, and the filtration, washing and drying splits,
+          which the brief says need solubility and cake tests.'
+      comparison:
+        state: absent
+        evidence: Checked the whole file. The route table weighs 1:1 against 1:2 complexes qualitatively
+          and the library links are about division of scope; no calculated quantity here is set against
+          a named reference process, plant, dataset or measurement.
+      target:
+        state: absent
+        evidence: Read the whole file. 'Engineering gaps and priority' asks for assays, tests and a batch
+          record and keeps P3; no next output such as a BFD, stream table or run record is named.
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed with the brief''s own rounded masses: NaH2L = 461 and Na3[CrL2] = 993 follow
+        from C20H10N3O7S, so the equation 2 NaH2L + CrCl3 + 4 NaOH -> Na3[CrL2] + 3 NaCl + 4 H2O balances
+        at 1,240.5 on both sides; every table row at 1.01 kmol (931.220, 160.085, 161.600, 10,600 in;
+        1,000 dry dye, 2.930 dissolved, 777.255 liquor salts, 9,072.720 liquor water, 1,000 dryer vapour
+        out) and both totals at 11,852.905 kg with a zero residual; and the chromium balance, 52.520 kg
+        fed, 52.367 in the product and 0.153 in the liquor. The charge count also holds: two triply negative
+        ligands with Cr(III) give the specified minus three, matching the trisodium salt. The eight items
+        agree with each other.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the statute: the two tariff headings, CAS 57693-14-8 and the chromate(3-)
+        bis-ligand name with the nitro-naphthalenesulfonato and naphthalenylazo groups, assigned to Acid
+        Black 194 in one section and Acid Black 172 in the other, which is the identity and the open Colour
+        Index question the brief states. Unchecked: the patent, the compound records and the other two
+        sources, none of which could be retrieved.'
+    open:
+    - 'The selected route rests on an associative statement rather than a worked example: the brief says
+      the patent only associates salicylic acid and Cr(III) with the 1:2 black family, calls the specific
+      combination of chromium(III) chloride, sodium salicylate and caustic ASSUMED, and notes that the
+      family reference cannot establish selectivity for this structure, while every example read gives
+      a 1:1 complex. Needed: a source or a trial that makes this 1:2 complex, since the whole balance
+      and the chromium partition hang on it.'
+    - 'The feed identity is not settled: the brief requires a positional-isomer check against the tariff
+      statute before the Mordant Black 1 ligand suggested by the patent may be accepted as the metal-free
+      dye. Needed: that check, or a supplier specification for the required substituted aminonaphthol-based
+      ligand.'
+    - 'Three sources could not be read. The patent, which is the sole evidence for the selected route
+      (the salicylic acid and Cr(III) family statement) and for rejecting the dichromate route (its 1:1
+      examples), returned a rate-limit response. The compound records carrying the CAS numbers and the
+      metal-free ligand structure returned no content, the reference document cited for the excluded dyeing
+      stages was served an outage page, and the occupational-hazard page is excluded by a robots rule.
+      Needed: the patent first.'
+    deferred:
+    - Total and dissolved chromium assays on the coloured saline filtrate, and tests of whether treatment
+      removes the intact chelate, belong to effluent work.
+    - Steam, cooling and power duties wait on temperature, hold time and cake moisture data.
+    - Ligand and chromium chloride supply inventories are later upstream work.
 ---
 # Metal-complex dyes — C.I. Acid Black 172
 
