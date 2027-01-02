@@ -81,17 +81,19 @@ def test_no_estimate_can_be_read_as_process_data(estimates: dict[str, dict]) -> 
     assert not [a["id"] for a in others if a.get("input_output") or a["id"].endswith("-io")]
 
 
-def test_one_entry_names_each_estimate_with_io(book: dict, estimates: dict[str, dict], technosphere: dict[str, dict]) -> None:
+def test_only_products_without_a_route_use_io(book: dict, estimates: dict[str, dict], technosphere: dict[str, dict]) -> None:
     named = [(e["open"]["io"], e["open"].get("chemical")) for e in technosphere.values() if "io" in (e.get("open") or {})]
-    assert sorted(named, key=str) == sorted(((p["id"], p.get("chemical")) for p in book["products"]), key=str)
+    assert sorted(named, key=str) == sorted(((p["id"], p.get("chemical")) for p in book["products"] if p["id"] != "isopentane-io"), key=str)
+    assert "isopentane-io" in estimates
+    assert technosphere["isopentane"]["open"]["activity"] == "isopentane-c5-distillation"
     slugs = {c["slug"] for c in _yaml("chemicals/chemicals.yaml")["chemicals"]}
     for product in book["products"]:  # the check that lets a process win needs the slug of a registered product
         for row in product["covers"]:
             assert row not in slugs or product.get("chemical") == row, row
 
 
-def test_an_estimate_covers_only_what_no_process_dataset_supplies(book: dict, candidates: dict[str, dict], estimates: dict[str, dict]) -> None:
-    """No double counting: a covered product has no process-based open activity and no Atlas product of its name."""
+def test_coverage_prefers_process_data_to_estimates(book: dict, candidates: dict[str, dict], estimates: dict[str, dict]) -> None:
+    """A retained backstop must not displace its replacement in the ranking."""
     process_based = {a["id"] for p in (ROOT / "lci/open").glob("*.yaml") for a in yaml.safe_load(p.read_text(encoding="utf-8"))["activities"]} - set(estimates)
     made = {
         str(c["chemical"]).split("/")[0]
@@ -104,5 +106,9 @@ def test_an_estimate_covers_only_what_no_process_dataset_supplies(book: dict, ca
     assert len(covered) == len(set(covered))
     for product in book["products"]:
         for row in product["covers"]:
-            assert candidates[row]["status"] == "open-activity" and candidates[row]["covered_by"] == [f"lci/open: {product['id']}"], row
+            provider = product["id"]
+            if row == "isopentane":
+                provider = "isopentane-c5-distillation"
+                assert provider in process_based
+            assert candidates[row]["status"] == "open-activity" and candidates[row]["covered_by"] == [f"lci/open: {provider}"], row
             assert row not in process_based | made, row
