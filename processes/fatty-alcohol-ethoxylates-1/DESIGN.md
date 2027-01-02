@@ -2,8 +2,8 @@
 
 One entry per decision: what was decided, why, what was rejected, and what it assumes.
 Issue ChemE-as-Code/process-library#1534, milestones 1 and 2 of `docs/process-development.md`.
-**This is a brief, not a process entry**: there is no flowsheet, plant balance, dataset, P&ID or
-`process.yaml`, and calculation maturity and review are not assessed. It is a proposal until a
+**This is a brief, not a process entry**: there is no flowsheet, plant balance, dataset or P&ID,
+`process.yaml` only registers the brief (#3158), and calculation maturity and review are not assessed. It is a proposal until a
 person accepts it. The issue points to an encyclopedia article (Ullmann, Surfactants); it was not
 opened and nothing here comes from it.
 

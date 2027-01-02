@@ -355,6 +355,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `biphenyl` | Biphenyl by thermal benzene coupling | aromatics | n/a, to be sourced | n/a | - | - | 2 | biphenyl-1 (T2) |
 | - | `butanone` | Butanone (methyl ethyl ketone) from n-butenes via 2-butanol | oxygenates | n/a, to be sourced | low; VOC emissions | - | hydrazine | 2 | butanone-1 (T2) |
 | - | `carbon-disulfide` | Carbon disulfide | sulfur-organics | n/a, to be sourced | low | - | thiamine | 2 | carbon-disulfide-1 (T2) |
+| - | `cement` | Cement (common hydraulic cements) | cement-lime | 1000-10000 (usgs-mcs-2024) | n/a | cem-i-ball-mill | - | 0 | - |
 | - | `chloronitrobenzenes` | Chloronitrobenzenes (nitration of chlorobenzene) | chlorinated-organics | n/a, to be sourced | low | - | - | 2 | chloronitrobenzenes-1 (T2) |
 | - | `cyclohexanedimethanol` | 1,4-Cyclohexanedimethanol | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclohexanedimethanol-1 (T2) |
 | - | `cyclopentanone` | Cyclopentanone | oxygenates | n/a, to be sourced | low | - | - | 2 | cyclopentanone-1 (T2) |
@@ -379,6 +380,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `malononitrile` | Malononitrile (propanedinitrile) | nitrogen-organics | n/a, to be sourced | n/a; toxic nitriles | acetonitrile-cyanogen-chloride | - | 2 | - |
 | - | `mechanical-pulp` | Thermomechanical market pulp | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | mechanical-pulp-1 (T2) |
 | - | `metallurgical-coke` | Metallurgical coke and coke oven gas (by-product coke ovens) | iron-steel | n/a, to be sourced | high | - | iron-steel, soda-ash | 2 | coke-oven-1 (T2) |
+| - | `methanol-to-gasoline` | Methanol to gasoline | synthetic-fuels | n/a, to be sourced | n/a | fixed-bed, fluidised-bed | - | 0 | - |
 | - | `morpholine` | Morpholine | nitrogen-organics | n/a, to be sourced | n/a | - | - | 2 | morpholine-1 (T2) |
 | - | `n-n-dimethylaniline` | N,N-Dimethylaniline | nitrogen-organics | n/a, to be sourced | n/a | - | aniline, methanol | 1 | - |
 | - | `neodymium-oxide` | Separated neodymium oxide | inorganic-chemicals | n/a, to be sourced | n/a | chloride-extraction | - | 0 | - |
