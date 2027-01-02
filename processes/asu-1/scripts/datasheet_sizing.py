@@ -54,7 +54,7 @@ RUN = json.loads((ROOT / "process/simulation-run.json").read_text(encoding="utf-
 _stale = [f for f, fp in RUN["inputs"]["fingerprints"].items()
           if fp != "sha256:" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()]
 print(f"simulation run record: {RUN['simulator']['name']} {RUN['simulator']['version']}, {RUN['property_package']}, "
-      f"run {RUN['run_at']} at {RUN['inputs']['commit'][:7]}; "
+      f"run {RUN['run_at']} at {(RUN['inputs']['commit'] or '')[:7] or 'no recorded commit'}; "
       + (f"STALE against {', '.join(_stale)}" if _stale else "current with process/*.yaml"))
 
 
