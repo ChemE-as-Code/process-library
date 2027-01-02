@@ -1,0 +1,90 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screen purchased inputs and direct emissions per tonne of liquid crude steel
+functional_unit:
+  product: STEEL
+  amount: 1
+  unit: t
+  source: Liquid crude steel at tap D-001
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: Liquid steel by gas direct reduction and electric arc furnace
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+system_model: cutoff
+flows:
+- key: feed:PEL
+  source: DR pellets D-004
+  missing: Atlas mapping in lca/mappings.yaml for DR pellets
+- key: feed:NG
+  source: Natural gas D-004
+  missing: Atlas mapping in lca/mappings.yaml for Natural gas
+- key: feed:AIR
+  source: Combustion air D-004
+  free: true
+- key: product:FLUE
+  source: Reformer exhaust D-004
+  emission: true
+- key: feed:SCRAP
+  source: Steel scrap D-004
+  missing: Atlas mapping in lca/mappings.yaml for Steel scrap
+- key: feed:LIME
+  source: Quicklime D-004
+  missing: Atlas mapping in lca/mappings.yaml for Quicklime
+- key: feed:OXY
+  source: Oxygen D-004
+  missing: Atlas mapping in lca/mappings.yaml for Oxygen
+- key: feed:ELD
+  source: Graphite electrodes D-004
+  missing: Atlas mapping in lca/mappings.yaml for Graphite electrodes
+- key: feed:COAL
+  source: Injection carbon D-004
+  missing: Atlas mapping in lca/mappings.yaml for Injection carbon
+- key: feed:HOOD
+  source: Hood air D-004
+  free: true
+- key: product:STACK
+  source: EAF exhaust D-004
+  emission: true
+- key: product:SLAG
+  source: Furnace slag D-004
+  missing: Atlas mapping in lca/mappings.yaml for Furnace slag
+  treatment:
+    kind: waste
+    route: Inert landfill ASSUMED
+- key: feed:POWER
+  source: Arc electricity D-004
+  missing: Atlas mapping in lca/mappings.yaml for Arc electricity
+- key: feed:AUX
+  source: Shaft electricity D-004
+  missing: Atlas mapping in lca/mappings.yaml for Shaft electricity
+- key: emission:CO2
+  elementary:
+    compartment: air
+    subcompartment: non-urban-high-stack
+    origin: fossil
+  source: Combined stacks D-004
+- key: emission:H2O
+  free: true
+  source: Combined stacks D-004
+- key: emission:N2
+  free: true
+  source: Combined stacks D-004
+operation:
+  hours_per_year: 8000
+  life_years: 30
+  source: design basis operating_hours_per_year 8000 (ASSUMED); 30 a service life ASSUMED; no construction
+    inventory at this stage
+dataset:
+  version: 1.0.0
+  classification:
+    isic: '2410'
+  technology_level: current
+  review: unreviewed
+  data_generator: ChemE-as-Code process library
+  modelling:
+    principle: attributional
+  geography:
+    description: ASSUMED European grid scenario for comparison to scrap EAF
+  system_model: cutoff

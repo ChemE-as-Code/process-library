@@ -265,7 +265,76 @@ kpis:
           kind: bref
           accessed: "2026-12-23"
 
+  dri-oxygen:
+    title: Lance oxygen per tonne of liquid steel
+    unit: kg/t
+    references:
+      - id: kirschen-oxygen
+        range: [28.55, 49.97]
+        basis: unallocated
+        note: "20–35 m³/t converted with 31.998 kg/kmol and 22.414 m³/kmol (ASSUMED normal volumes). Excludes postcombustion air."
+        conditions: {technology: "80–95% DRI, low alloy steel"}
+        source:
+          citation: "Kirschen, Hay and Echterhof (2021), Processes 9, 402"
+          url: https://www.mdpi.com/2227-9717/9/2/402
+          locator: Table 2
+          kind: peer-reviewed
+          accessed: "2027-01-01"
+  dri-power:
+    title: Arc electricity per tonne of liquid steel
+    unit: kWh/t
+    references:
+      - id: kirschen-power
+        range: [530, 680]
+        basis: unallocated
+        note: Design input selected within this interval. Consistency check only.
+        conditions: {technology: "80–95% DRI, low alloy steel"}
+        source:
+          citation: "Kirschen, Hay and Echterhof (2021), Processes 9, 402"
+          url: https://www.mdpi.com/2227-9717/9/2/402
+          locator: Table 2
+          kind: peer-reviewed
+          accessed: "2027-01-01"
+  dri-lime:
+    title: Slag formers per tonne of liquid steel
+    unit: kg/t
+    references:
+      - id: kirschen-lime
+        range: [27, 60]
+        basis: unallocated
+        note: Design input selected within this interval. Consistency check only.
+        conditions: {technology: "80–95% DRI, low alloy steel"}
+        source:
+          citation: "Kirschen, Hay and Echterhof (2021), Processes 9, 402"
+          url: https://www.mdpi.com/2227-9717/9/2/402
+          locator: Table 2
+          kind: peer-reviewed
+          accessed: "2027-01-01"
+  dri-coal:
+    title: Injected carbon per tonne of liquid steel
+    unit: kg/t
+    references:
+      - id: kirschen-coal
+        range: [8, 17]
+        basis: unallocated
+        note: Design input selected within this interval. Consistency check only.
+        conditions: {technology: "80–95% DRI, low alloy steel"}
+        source:
+          citation: "Kirschen, Hay and Echterhof (2021), Processes 9, 402"
+          url: https://www.mdpi.com/2227-9717/9/2/402
+          locator: Table 2
+          kind: peer-reviewed
+          accessed: "2027-01-01"
+
 datasets:
+  - process: dri-eaf-steel-1
+    dataset: liquid-steel-by-gas-direct-reduction-and-electric-arc-furnace
+    conditions: {technology: "80% cold DRI, 20% scrap"}
+    kpis:
+      dri-oxygen: {expression: feed:OXY / product:STEEL, per: product:STEEL, reference: kirschen-oxygen}
+      dri-power: {expression: feed:POWER / product:STEEL, per: product:STEEL, reference: kirschen-power}
+      dri-lime: {expression: feed:LIME / product:STEEL, per: product:STEEL, reference: kirschen-lime}
+      dri-coal: {expression: feed:COAL / product:STEEL, per: product:STEEL, reference: kirschen-coal}
   - process: coke-oven-1
     dataset: metallurgical-coke-from-coking-coal-in-a-by-product-coke-oven-battery-with-gas-treatment-160-t-h-concept
     conditions: {technology: "by-product slot ovens fired with their own clean coke oven gas, wet quenching, gas treatment with Claus plant and benzole wash", basis: concept design (flowsheet), region: EU, year: 2005}
