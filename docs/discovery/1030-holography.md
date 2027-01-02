@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1030
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: present
+---
 # Holography on silver PET transfer film
 
 **Unreviewed discovery brief for [#1030](https://github.com/ChemE-as-Code/process-library/issues/1030) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Priority P3. No process ID is reserved. Calculation maturity is **not assessed**.

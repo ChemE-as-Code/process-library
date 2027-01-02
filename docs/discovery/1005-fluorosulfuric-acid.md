@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1005
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Fluorosulfuric acid · merchant grade
 
 **#1005 · Coverage #174 · Keep P3.** A seller offers fluorosulfuric acid

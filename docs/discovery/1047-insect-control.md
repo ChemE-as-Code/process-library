@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1047
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Insect control: technical cypermethrin from 3-phenoxybenzaldehyde, sodium cyanide and DV acid chloride
 
 Discovery brief for [#1047](https://github.com/ChemE-as-Code/process-library/issues/1047), under coverage tracker

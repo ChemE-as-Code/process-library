@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1000
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Floor coverings — 2.5 mm linoleum sheet
 
 **Keep P3.** Commercial production is documented. The missing evidence for a
