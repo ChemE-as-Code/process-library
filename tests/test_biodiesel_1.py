@@ -324,7 +324,7 @@ def test_every_vessel_with_methanol_has_an_emission_exclusion(sheet, kg):
 
 
 def test_the_crude_glycerol_benchmark_follows_from_the_plant_model():
-    data = yaml.safe_load((KIT / "benchmarks" / "bio-based-chemicals.yaml").read_text(encoding="utf-8"))
+    data = yaml.safe_load((KIT / "benchmarks" / "biodiesel.yaml").read_text(encoding="utf-8"))
     ref = data["kpis"]["biodiesel-crude-glycerol"]["references"][0]
     biodiesel_t = 9.8e6 * 3.785412 * 0.8739 / 1000
     lo, hi = ref["range"]

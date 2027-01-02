@@ -302,6 +302,17 @@ Decision:
 - Rejected: scaling every duty to SRC-2 (its plant also differs in heat recovery, which the
   source does not state); adding a centrifuge (the dataset decants by gravity, D-006).
 
+## D-015 Family: biodiesel (2027-01-02)
+
+- Decision: `process.yaml` `families: [biodiesel]`, NACE Rev. 2 20.59 (other chemical products
+  n.e.c., which names chemically modified oils and fats) and ISIC Rev.4 2029, the class
+  `lca/lca.yaml` already gives the dataset (ADR 0084). The KPIs moved unchanged from
+  `benchmarks/bio-based-chemicals.yaml` to `benchmarks/biodiesel.yaml`.
+- Rejected: `fuels` (19.20 and 20.14): FAME is not made from crude petroleum, so the Atlas's
+  Refineries match was wrong (ChemE-as-Code/website#187); `bio-based-chemicals` (20.14): FAME is
+  a mixture of esters, not a chemically defined basic chemical, and crude glycerol, the
+  co-product, is 20.41 by the 20.14 exclusions.
+
 ## Method and dependency table
 
 | step | status | basis |

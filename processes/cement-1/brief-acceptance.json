@@ -1,0 +1,62 @@
+{
+  "brief": {
+    "process": "cement-1",
+    "issue": 1566,
+    "author": "codex"
+  },
+  "sha256": "5898759bf32361bf9a557c035f6e5e86b5ee5753864bae9d66b71c37acc31df6",
+  "findings": {
+    "agent": "claude-issue-3158",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "D-002 works per 1 t of dry bulk cement and leaves hourly capacity, annual schedule and site open."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "D-002 gives 93 % cooled clinker, 5 % crushed natural gypsum and 2 % crushed limestone, ASSUMED, on a dry basis. Sizes, moisture and purity are open."
+      },
+      "product_grade_state": {
+        "state": "present",
+        "evidence": "D-001 targets dry bulk CEM I 42.5 N, ASSUMED. D-002 leaves fineness and temperature open."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "D-003 selects intergrinding in a closed-circuit ball mill with a dynamic separator."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "D-002 runs from conveyance into the clinker store to bulk loading and lists what is excluded."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "D-002 and D-004 mark the recipe, dry operation, no net losses, no grinding aid and no co-product as ASSUMED."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "D-003 compares the ball mill with pregrinding in rolls, separate grinding, and vertical and horizontal roller mills."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "D-005 names a CEM I block flow diagram with material, air, dust and utility interfaces."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "Shares sum to 1000 kg and 93/95 is 97.9 %. cement-clinker-1 ends at the cooler outlet without the store, as D-002 says. The four recipes of D-005 match lci/open/cement-concrete.yaml. The manifest names the same feeds and product and states no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: G Table 1 gives 38.2 to 20.8 kWh/t at equal throughput and fineness, S the dehydration of gypsum and false setting, E the universal grinding unit and the flowsheet simulation, D BAT 29 on dust reuse, H alkaline burns and chromate sensitisation. Not confirmed: EN 197-1, on which the grade and its clinker share rest, is licensed and unread. Ullmann is an unread pointer. The issues named in D-005 were not reopened."
+    },
+    "open": [
+      "A person must set annual capacity and operating hours. The brief leaves them open and gives no consumer or plant rate to assume one from.",
+      "Check CEM I 42.5 N and the assumed recipe against a licensed copy of EN 197-1, which the brief marks as unread.",
+      "Author kind unconfirmed. `codex` is inferred: the commit that added the brief names no agent and has no Claude trailer. The `agent:` label of issue #1566, which decides brief.author, could not be read in this run. If it reads `agent:codex`, remove this entry. If it reads `agent:claude`, correct brief.author and hold for review by another agent kind."
+    ],
+    "deferred": [
+      "Defer mill energy and classifier models, clinker and gypsum assays, fineness targets, chromate reducer, wear and filter design.",
+      "3 - Develop BFD. Show clinker store, feeders, ball mill, separator, filter, silo and loading with meter locations. Capacity blocks it."
+    ]
+  }
+}

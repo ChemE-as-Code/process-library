@@ -6,6 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import jsonschema
 import pytest
 import yaml
 
@@ -114,3 +115,21 @@ def test_source_confirmation_with_deferred_design_work(case):
     assert brief.label(folder, manifest) != brief.NO
     saved = json.loads((folder / brief.RECORD).read_text())
     assert saved["findings"]["deferred"] == data["deferred"]
+
+
+def test_every_process_folder_with_a_design_has_a_manifest() -> None:
+    """Without process.yaml a brief has no carrier for its issue and author, so the gate cannot
+    reach it (#3158)."""
+    missing = [p.parent.name for p in (ROOT / "processes").glob("*/DESIGN.md") if not (p.parent / "process.yaml").exists()]
+    assert missing == []
+
+
+@pytest.mark.parametrize("name", ["cement-1", "fatty-alcohol-ethoxylates-1", "methanol-to-gasoline-1"])
+def test_the_briefs_of_issue_3158_validate_and_have_a_current_record(name: str) -> None:
+    folder = ROOT / "processes" / name
+    manifest = yaml.safe_load((folder / "process.yaml").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schemas" / "process.schema.json").read_text(encoding="utf-8"))
+    assert list(jsonschema.Draft202012Validator(schema).iter_errors(manifest)) == []
+    assert manifest["id"] == name
+    assert (folder / brief.RECORD).exists()
+    brief.evaluate(folder, manifest)  # raises when DESIGN.md or the identity changed since the record

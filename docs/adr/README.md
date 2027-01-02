@@ -43,7 +43,7 @@ with an ADR in the same pull request.
 | [0002](0002-one-folder-per-process-single-source.md) | One folder per process; the library is the single source of the Atlas and its LCI database | Accepted, 2026-10-23 |
 | [0003](0003-move-example-asu-into-processes-asu-1.md) | Turn example-asu into the library by moving the ASU to processes/asu-1 with its history | Accepted, 2026-10-23 |
 | [0004](0004-process-manifest-and-entry-kinds.md) | process.yaml: an Atlas manifest with honest maturity, review and publication status | Accepted, 2026-10-23; partly superseded by 0036 (the default publication status) |
-| [0005](0005-chemicals-registry-and-family-taxonomy.md) | Chemicals registry with slugs and grades; family taxonomy mapped to ISIC/NACE | Accepted, 2026-10-25 |
+| [0005](0005-chemicals-registry-and-family-taxonomy.md) | Chemicals registry with slugs and grades; family taxonomy mapped to ISIC/NACE | Accepted, 2026-10-25; extended by 0084 (a family names only classes its members are in) |
 | [0006](0006-unallocated-datasets-allocated-at-build.md) | LCI data enters as unallocated datasets; the build allocates per co-product | Accepted, 2026-10-23 |
 | [0007](0007-cut-off-system-model-and-allocation-hierarchy.md) | Attributional cut-off system model, substitution as a separate database, allocation hierarchy | **Proposed**, 2026-10-25 |
 | [0008](0008-brightway-workbook-linked-by-name.md) | Brightway Excel workbook and installer, background linked by name, no licensed data | Accepted, 2026-10-23 |
@@ -121,3 +121,4 @@ with an ADR in the same pull request.
 | [0081](0081-a-kwh-of-steam-heat-is-the-condensing-duty-delivered.md) | A kWh of `steam-heat` is the condensing duty delivered to the consumer; the `steam-heat-kwh` proxy takes 1.80 kg of 11 bar(a) steam per kWh from the latent heat and 4.44 MJ of heat from steam with an ASSUMED 80 % condensate return at 90 °C, in both builds | **Proposed**, 2027-01-01 |
 | [0082](0082-design-brief-acceptance.md) | Record design brief acceptance as a phase-2 planning gate | **Accepted**, 2027-01-01 |
 | [0083](0083-discovery-brief-measurement.md) | Measure discovery briefs independently of process folders | **Proposed**, 2027-01-02 |
+| [0084](0084-a-family-names-only-classes-its-members-are-in.md) | A product or sector family of `taxonomy/families.yaml` names only NACE/ISIC classes every member is in, from the NACE Rev. 2 and ISIC Rev.4 explanatory notes; new families `pulp` (17.11, group `pulp-and-paper`), `coal-preparation` (05.10), `natural-gas-processing` (06.20), `lng-terminals` (52.10, 52.22) and `biodiesel` (20.59); `fuels` removed | **Proposed**, 2027-01-02 |

@@ -36,8 +36,8 @@ END = "<!-- /counts -->"
 def manifests(processes: Path = PROCESSES) -> list[Path]:
     """The process folders that are processes: a folder under processes/ with a process.yaml.
 
-    Some folders hold only a README and a DESIGN.md -- a brief in a process slot, with no
-    manifest (cement-1, fatty-alcohol-ethoxylates-1 and methanol-to-gasoline-1 on 2026-12-28).
+    A folder may hold only a README and a DESIGN.md -- a brief in a process slot, with no
+    manifest (three did on 2026-12-28; they got one in #3158).
     Counting folders would overstate the library by those; counting manifests is what every
     other tool here means by a process.
     """
