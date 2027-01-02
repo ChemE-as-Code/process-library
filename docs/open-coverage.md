@@ -51,8 +51,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **573 have an open activity**,
-**191 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **570 have an open activity**,
+**194 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -67,7 +67,7 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | fibres-textiles | 13 | 0 | 7 | 6 |
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 13 | 5 |
-| industrial-gases | 23 | 10 | 12 | 1 |
+| industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 2 | 16 | 6 |
 | plastics | 64 | 12 | 47 | 5 |
@@ -372,15 +372,13 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
 
 ### Batch 4 follow-up (#3171, 2027-01-02)
 
-Four new screening activities, no existing links. With German medium-voltage electricity,
+One new screening activity for ozone, no existing links. With German medium-voltage electricity,
 the Brightway AR6 GWP100 check gives **7.41 kg CO₂e/kg ozone** at the upper end of
 [Ustabaev et al.'s generator range](https://www.mdpi.com/2077-0375/16/10/331).
-Xenon, krypton and neon each carry **0.113 kg CO₂e/kg** for shared air separation.
-The Tier-0 calculation spreads the design power of `asu-1` by mass over its four
-saleable gases. This omits potentially dominant trace recovery and purification loads.
-No comparable open benchmark was verified for those partial inventories.
 
-Ten products remain open. Manure needs wet-basis field emission data, both pesticide
+Thirteen products remain open. Xenon, krypton and neon lack verified recovery and
+purification energy figures and an economic allocation key for shared air separation.
+Manure needs wet-basis field emission data, both pesticide
 classes need representative synthesis mixes, compost needs a product yield and digestate
 needs an allocation including storage. [USGS rare earth](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf)
 and [helium](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-helium.pdf) production
@@ -546,7 +544,7 @@ residues and field emissions, belong to the agriculture batch #1815, no product 
 the oxides of Nuss and Eckelman are per element, none mapped to a market of mixed oxides); `manganese-dioxide` (electrolytic
 or chemical grade, no open energy figure read); `uranium-hexafluoride` (the conversion and enrichment chain, no open
 figure read); `helium`, `neon`, `krypton`, `xenon` (co-products of natural gas and of air separation: no allocation
-without an economic key, no open figure read); `heavy-water-deuterium-oxide`, `ozone` (no open energy figure read),
+without an economic key, no open figure read); `heavy-water-deuterium-oxide` (no open energy figure read),
 `refrigerant-r1234yf` (a four-step route from a chlorinated propene, no open figure read) and `sodium-borohydride`.
 
 Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets for CN where the grid matters), kg CO2e per
@@ -908,7 +906,7 @@ residues and field emissions, belong to the agriculture batch #1815, no product 
 the oxides of Nuss and Eckelman are per element, none mapped to a market of mixed oxides); `manganese-dioxide` (electrolytic
 or chemical grade, no open energy figure read); `uranium-hexafluoride` (the conversion and enrichment chain, no open
 figure read); `helium`, `neon`, `krypton`, `xenon` (co-products of natural gas and of air separation: no allocation
-without an economic key, no open figure read); `heavy-water-deuterium-oxide`, `ozone` (no open energy figure read),
+without an economic key, no open figure read); `heavy-water-deuterium-oxide` (no open energy figure read),
 `refrigerant-r1234yf` (a four-step route from a chlorinated propene, no open figure read) and `sodium-borohydride`.
 
 Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets for CN where the grid matters), kg CO2e per
