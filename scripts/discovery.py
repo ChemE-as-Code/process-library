@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/discovery.csv"
 STATES = ("present", "absent", "unchecked")
 BATCH_SIZE = 50
+# Last file of the last finished acceptance batch (ADR 0084): every brief up to it has a record.
+RECORDED_THROUGH = "1157-sodium-chloride.md"
 ALIASES = {
     "Source register": ("Sources", "Open source register"),
     "Open points": ("Open questions",),
@@ -87,6 +89,30 @@ def aliases(body):
             yield f"{heading} -> {title}"
 
 
+def gates(paths):
+    """Split recorded briefs into accepted and held, count the hold reasons, list what has no record."""
+    split = {"accepted": [], "held": [], "no record": []}
+    reasons = Counter()
+    for path in sorted(paths):
+        meta, _ = inspect(path)
+        if not meta or "acceptance" not in meta:
+            split["no record"].append(path.name)
+            continue
+        passed = evaluate_standalone(path)[0] != NO
+        split["accepted" if passed else "held"].append(path.name)
+        findings = meta["acceptance"]["findings"]
+        reasons.update(f"{key} {state}" for key, state in meta["items"].items() if state != "present")
+        reasons.update(f"{key} unconfirmed" for key in ("consistency", "sources")
+                       if not findings[key]["confirmed"])
+        reasons["open entry"] += bool(findings["open"])
+    return split, +reasons
+
+
+def unrecorded(paths):
+    """Briefs of a finished acceptance batch without a record."""
+    return gates(path for path in paths if path.name <= RECORDED_THROUGH)[0]["no record"]
+
+
 RESERVATION = {None: "unknown", False: "no", True: "yes"}
 COLUMNS = ["filename", "batch", "issue", "carrier", "reserved", "process_id",
            *ITEMS, "deprecated_headings"]
@@ -134,6 +160,7 @@ def main():
     args = parser.parse_args()
     try:
         rows = measure(paths, args.batch)
+        split, reasons = gates(paths)
     except ValueError as exc:
         parser.error(str(exc))
     REPORT.write_text(table(rows), encoding="utf-8")
@@ -141,6 +168,9 @@ def main():
     for key in ITEMS:
         counts = Counter(row[key] for row in rows)
         print(key, *(counts[state] for state in STATES))
+    print("gate:", ", ".join(f"{len(names)} {name}" for name, names in split.items()))
+    for reason, count in reasons.most_common():
+        print(" ", reason, count)
 
 
 if __name__ == "__main__":

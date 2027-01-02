@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1152
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,78 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1152-crystalline-silicon-pv-modules.md
+    issue: 1152
+    author: claude
+  sha256: cf477ebeb85eb82aeb7b98e507dbc6b3914e10eb10b15fb86b7887730a6b170f
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference case sets 1 m² of module, also per kWp at 228 Wp/m², and an ASSUMED 5 GWp/y
+          on one site, or 21.9 million m²/y.
+      feeds:
+        state: present
+        evidence: Silicon balance and Bill of materials give 452 g polysilicon, 10.0 kg glass, 0.875 kg
+          encapsulant and 2.13 kg aluminium per m². Chemicals, water, emissions and waste lists the cell
+          chemicals.
+      product_grade_state:
+        state: present
+        evidence: Reference case defines a packed, framed glass-glass module with n-type TOPCon cells,
+          2.279 m × 1.134 m with 144 half cells and 22.8% efficiency.
+      route:
+        state: present
+        evidence: Decision and Options select TOPCon cells on Czochralski n-type wafers over PERC, heterojunction,
+          back contact, cast wafers and glass-backsheet modules.
+      boundary:
+        state: present
+        evidence: Boundary runs from purchased polysilicon through ingot, wafer and cell to the packed
+          module, with wastewater and exhaust treatment inside. Polysilicon, glass, films, pastes, profiles
+          and use are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: capacity, site, glass density, remelting of crop ends, use of the wafer format
+          in this module, and a residual of 30.5 g/m² that closes the silicon balance.'
+      comparison:
+        state: present
+        evidence: Silicon balance compares 1.98 g/Wp with an industry figure of 2.1 and 2.0. Electricity
+          sets 31.8 beside 53.5 kWh/m² in an older inventory, and the mass is 13.8 against 12.1 kg/m²
+          on a data sheet.
+      target:
+        state: present
+        evidence: Missing before a process entry names a block flow diagram with this balance as its stream
+          table, after two data points are settled.
+    consistency:
+      confirmed: true
+      evidence: 'The eight items agree. Running the printed script gives the stated values: 452.5, 7.9,
+        123.1, 30.5, 8.5 and 282.5 g/m² silicon, 31.8 and 53.5 kWh/m², 139 and 274 kWh/kWp, 11.7 and 13.8
+        kg/m², 9,900 t/y polysilicon, 700 GWh/y, 72 t/y silver and 25 g/m² calcium fluoride. The 1.75
+        kg/m² excess over the data sheet is stated, not hidden. The gate matches the thin-film brief with
+        its 18.0% efficiency.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [B] Tables 9, 12, 16 and 19, 32 and 17.7 kWh, 4.76 against 4.92 kWh/m² and
+        crucible loss; [C] 22.3 kWh/kg and 79,000 kWh per million wafers; [E] size, 22.64-22.83%, 31.2
+        and 27.0 kg; [R] 22.8%, 55 µm kerf, 64% PERC, 83%, 90% and 74% shares, 15 mg/W silver; [T] shares,
+        outputs, capacities, 130 µm wafer, 2.0 mm glass and 9,704 kgce. [A] was read, but its supplementary
+        tables and data are not in the text. Unreachable: [D], excluded by robots.txt. No mismatch found.'
+    open:
+    - 'The brief holds the block flow diagram until a current module line record (electricity, materials,
+      rejects) and a second TOPCon cell source are found, and leaves the entry split and the gate shared
+      with #1660 to a person. Needed: these two records and the two decisions.'
+    - 'Sources not read: the supplementary tables and data of [A] (not in the retrieved article), which
+      carry 5.83 kWh/m² cell electricity, all cell chemicals, 471 g/m² polysilicon and 3.50 g/m² silver;
+      [D] (excluded by robots.txt), which carries 9.53 kWh/m². Needed: a check of the supplementary files
+      of [A], then of [D].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured TOPCon emissions of fluoride, nitrogen oxides, nitrous oxide and organic vapours.
+    - Ingot yield, remelted share and breakage from one plant and year, to replace the residual.
+    - 'Polysilicon specification from #1148.'
 ---
 # Crystalline-silicon photovoltaic modules
 

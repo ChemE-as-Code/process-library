@@ -29,6 +29,11 @@ allows `gate: accepted` only with a current, passing record. This replaces the s
 that keeps the gate unaccepted, which holds for a brief without a record. `reviewed`,
 `process_id_reserved` and `process_id` are not touched.
 
+Acceptance runs in the batches of ADR 0083. `RECORDED_THROUGH` in `scripts/discovery.py` names the
+last file of the last finished batch, and every brief up to it must have a record. Move it in the
+pull request that completes a batch. Phase 1 may add headers after it without records.
+`python3 scripts/discovery.py` prints the accepted and held counts with the hold reasons.
+
 The author is taken from the commit that added the brief: `claude` with a Claude trailer, `codex`
 where the unattended runner committed the work and no Claude trailer exists. The identity is
 declared, not authenticated (ADR 0082). A reviewer of the author's own kind records findings and

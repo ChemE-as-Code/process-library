@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1139
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1139-polyetheretherketone.md
+    issue: 1139
+    author: codex
+  sha256: 80b89b767986358eb781ce141c90e31fd63530d817641f9af7c8a5d7ec41d14d
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and scale sets 1,000 kg of dry powder and an assumed 1,000 t/a, about 14% of
+          the producer's stated 7,150 t.
+      feeds:
+        state: present
+        evidence: The screen lists 756.94 kg difluorobenzophenone, 381.94 kg hydroquinone and 368.06 kg
+          sodium carbonate. Diphenyl sulfone, acetone, methanol and water follow under recovery.
+      product_grade_state:
+        state: present
+        evidence: Unfilled coarse PEEK powder at the factory gate, with Victrex 450P at 350 Pa·s and 400
+          °C as the benchmark grade.
+      route:
+        state: present
+        evidence: Route evidence and boundary selects nucleophilic substitution with the mixed-carbonate
+          recipe of Example 19. The electrophilic route is the alternative.
+      boundary:
+        state: present
+        evidence: Charging to vacuum drying is inside, with solvent recovery from filtrates and vapours.
+          Monomer making, compounding and spinning are out, and the balance ends at treatment inlet.
+      assumptions:
+        state: present
+        evidence: 'Assumed: sodium carbonate only, complete conversion, full dry recovery, wash loads
+          of 3,000, 1,000 and 5,000 kg and recovery fractions of 95 or 99%.'
+      comparison:
+        state: present
+        evidence: 'Examples 17 to 19 are compared: reduced viscosity 0.60 with sodium carbonate alone
+          against 1.55 with the mixed carbonates.'
+      target:
+        state: absent
+        evidence: Header agrees. The closing section stops at discovery and lists yield, cycle time, recycle
+          purity and purge data to obtain, but names no balance, diagram or model as next output.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the feed and product masses per 288 kg repeat (434 kg each way), fluorine at
+        131.94 kg, gross diphenyl sulfone of 2,083.33 kg, the four recovery cases, 6,567.78 kg fresh input
+        and the 5,291.67 kg effluent. All agree. The balance drops potassium although the recipe uses
+        it, and says so.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: the Victrex 450P sheet (coarse unreinforced powder, 350 Pa·s at 400 °C), the
+        purchasing page (7,150 tonnes for PEEK and PAEK) and the NIOSH pages for acetone and methanol.
+        Not read because of a rate limit: US4176222A, which carries the recipe, and EP1170318A1, which
+        carries the alternative route. In our files no process or open dataset for difluorobenzophenone
+        or diphenyl sulfone was found, as the brief says.'
+    open:
+    - 'The brief says to stop at discovery and, before a first inventory, to obtain a grade-qualified
+      batch yield, cycle time, recycle purities and purge rates. Needed: these data, or a recorded decision
+      to start on the stated assumptions.'
+    - 'Two sources were not readable (rate limit): US4176222A carries the charges of Examples 17 to 19,
+      temperatures, washes and viscosities, so the whole selected recipe; EP1170318A1 carries the 87 kg
+      batch of the alternative route. Needed: a reading of the cited examples and claim.'
+    deferred:
+    - Ramp and drying times, and the link from reduced viscosity to the melt viscosity of the grade.
+    - Heating, milling, drying and solvent recovery duties.
+    - Fluoride removal, potassium salts and solvent vapour hazards.
 ---
 # Polyetheretherketone (PEEK) powder by nucleophilic substitution
 

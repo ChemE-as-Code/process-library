@@ -132,3 +132,34 @@ def test_library_records_are_current():
     for path in sorted((ROOT / "docs/discovery").glob("*.md")):
         if path.read_bytes().startswith(b"---\n") and "acceptance" in header(path):
             brief.evaluate_standalone(path)
+
+
+def test_finished_batches_have_records():
+    paths = list((ROOT / "docs/discovery").glob("*.md"))
+    assert (ROOT / "docs/discovery" / discovery.RECORDED_THROUGH) in paths
+    assert discovery.unrecorded(paths) == []
+
+
+def test_missing_record_is_detected(case, monkeypatch):
+    path, data = case
+    later = path.with_name("43-later.md")
+    later.write_bytes(path.read_bytes().replace(b"issue: 42", b"issue: 43"))
+    monkeypatch.setattr(discovery, "RECORDED_THROUGH", path.name)
+    assert discovery.unrecorded([later, path]) == [path.name]  # header but no record
+    brief.evaluate_standalone(path, data)
+    assert discovery.unrecorded([later, path]) == []
+    assert discovery.gates([path, later]) == (
+        {"accepted": [path.name], "held": [], "no record": [later.name]}, {})
+    _, body = brief.split_standalone(path.read_bytes())
+    path.write_bytes(body.replace(b"---\n", b""))  # header and record gone
+    assert discovery.unrecorded([path]) == [path.name]
+
+
+def test_hold_reasons_are_counted(case):
+    path, data = case
+    data["open"] = ["Capacity needs a decision"]
+    data["sources"]["confirmed"] = False
+    brief.evaluate_standalone(path, data)
+    assert discovery.gates([path]) == (
+        {"accepted": [], "held": [path.name], "no record": []},
+        {"open entry": 1, "sources unconfirmed": 1})

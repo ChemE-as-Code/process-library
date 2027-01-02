@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1128
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,78 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1128-hydrofluorocarbon-refrigerants.md
+    issue: 1128
+    author: claude
+  sha256: 604e59c6254d69754e6426a928d533a694e7144b26d6156df87372e6aa779de7
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product decision sets 1 t of R-134a in bulk storage at the plant gate; Evidence of scale
+          proposes an ASSUMED 20 kt/a.
+      feeds:
+        state: present
+        evidence: 'Screening balance per tonne: 1,357.7 kg trichloroethylene and 834.3 kg HF; caustic,
+          water, catalyst, air and utilities are named in the boundary.'
+      product_grade_state:
+        state: present
+        evidence: 'R-134a liquefied under pressure, refrigerant grade of AHRI 700-2016: at most 0.5 wt%
+          other volatiles, 10 ppm water, 1 ppm acidity.'
+      route:
+        state: present
+        evidence: Route decision selects trichloroethylene and HF to R-133a, then R-134a, in the gas phase
+          over chromium catalyst with two parallel reactors; the perchloroethylene route is a later variant
+          and the liquid-phase first step is not pursued.
+      boundary:
+        state: present
+        evidence: Boundary and operations lists in, out and outside (feed making, HCl marketing, cylinder
+          filling, use) with ten numbered operations from vaporising to catalyst regeneration.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: transfer of the 95.8% selectivity from a series reactor test to the
+          parallel loop, equal by-product moles, 0.5% product loss, 1% HF loss and 20 kt/a.'
+      comparison:
+        state: present
+        evidence: 'Library fit compares with the library''s own R-134a estimate: HF 0.834 against 0.784
+          kg/kg and trichloroethylene 1.358 against 1.288 kg/kg. Product decision also compares R-134a
+          with R-32.'
+      target:
+        state: present
+        evidence: 'Recommendation names the next output: a block flow diagram of the loop at 20 kt/a.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: all kmol steps and flows, 2,192.0 kg in and out, element totals equal within
+        0.1 kg; 1,423/875/1,183/95 kg at 91.4% selectivity; the ideal 1,287.7/784.3/1,072.1 kg; 5.0 and
+        3.8 t recycles and 23% per pass; all loss rows; 15.0 t, 0.07% and 0.03%; HCl condensing at -51.6
+        and -42.9 °C with 403.6 and 391.2 kJ/kg, and 0.58-0.99 MWh ideal power; 16.7 kt/a HF as 91% of
+        hydrogen-fluoride-1. The selectivity comes from another reactor arrangement, which the brief states
+        and tests. The eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: A (Table 1A, R-134a), E (49,582 and 22,486 t), F1 (phase-out steps to June
+        2033, no simple retrofit), F2 (perchloroethylene as feedstock), G (GWP values), I (0.04, range
+        0.001-0.2), N (74%, 7.2, 2.1 and 0.6 wt%), P4 (arrangement, conditions, and Table 1 read as an
+        image), S (21,398 and 29,769 t in 2023), T (0.1 kg/t or less), W (1997, conversion). H recomputed.
+        Unreachable: P1, P2, P3, P5, F3 and R (robots rule), U (damaged file). The recycle loop, the reactor
+        conditions and the named plant using the selected route rest on P1, P2 and U.'
+    open:
+    - 'Unreachable sources: US 5,345,015 [P1] carries the parallel arrangement, recycle table and column
+      conditions; US 5,395,998 [P2] the single-pass conversions and reaction limits; US 5,608,125 [P3]
+      the liquid-phase route and by-product identity; US 5,744,659 [P5] the R-32 loop; the TCE date extension
+      [F3] the December 2027 step and the exemption request; 40 CFR 98 Table A-1 [R] the reporting GWP
+      (all robots rule); USITC Publication 4679 [U] the named plant on this route and US capacity (damaged
+      file). Needed: a reading at the cited places, first [P1] and [U].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Selectivity of the parallel reactors with recycle, by-product identity and phase equilibria with
+      HF.
+    - Steam, power and refrigeration use, fluorinated gas losses and the HCl allocation, before an inventory.
+    - The perchloroethylene route, needed for US production after 2033, and the hazard review.
 ---
 # Hydrofluorocarbon refrigerants: R-134a from trichloroethylene and hydrogen fluoride
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1145
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,73 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1145-mechanical-plastics-recycling.md
+    issue: 1145
+    author: codex
+  sha256: 145bf1c20bddf4f4a1ba1712f871b4b63eeafe3445dd94d9c819c4df2364ba6c
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Reference product sets 1,000 kg of melt-filtered recycled PET pellets at the silo as
+          the rate basis. No plant capacity is given.
+      feeds:
+        state: present
+        evidence: Sorted PET bottle bales, 1,250 kg per tonne, ASSUMED as APR Grade A with 2-10% thermoforms
+          and at least 94% PET fraction, plus 23.8 kg of caustic, small wash chemicals, 0.395 m³ of water,
+          939 kWh and 75.4 m³ of gas.
+      product_grade_state:
+        state: present
+        evidence: Recycled PET pellets for non-food fibre extrusion, without virgin blending or solid-state
+          treatment, at the pellet silo. Viscosity, moisture, colour and PVC limits are left OPEN for
+          a buyer.
+      route:
+        state: present
+        evidence: Bale opening, metal and colour sorting, shredding, hot caustic wash, float separation,
+          rinse and dry, then extrusion with venting, melt filtration and pelletising; HDPE and PP are
+          separate variants.
+      boundary:
+        state: present
+        evidence: Starts at receipt of sorted bales and ends at the pellet silo; collection, baling, inbound
+          freight, off-site waste treatment and fibre spinning are excluded.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED: one tonne of flake gives one tonne of pellets, the survey''s mixed intake
+          stands for the bale grade, its utilities are 98% PET shares, and finishing needs no extra gas.'
+      comparison:
+        state: present
+        evidence: 'Screening balance tests the survey against itself: coproducts of 12.5 kg from the intake
+          share against about 20 kg from the 98% output share, and landfill of 220 kg against 228.75 kg
+          of contaminants.'
+      target:
+        state: present
+        evidence: 'Next deliverable names a permit and operating records of one plant for a common period,
+          to close the stage balances. Thin: these are records to obtain.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 80% recovery, 12.5 and 228.75 kg with 8.75 kg left over, 224.5 kg of gate
+        landfill and the 25.5 kg remainder, the 20 kg cross-check, 0.395 m³ of water, 75.4 m³ of gas,
+        459, 481 and 939 kWh, and 468 kWh after the 98% correction. All agree within rounding. Feed, product,
+        route and boundary describe one PET line, and the unresolved allocation is stated.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] four reclaimers, 1,250 lb of intake, every chemical, water, effluent,
+        landfill and energy figure, 80% recovery, 18.3% contaminants, just over 1% coproducts, the 98%
+        allocation, 218 kWh for pelletising and sale as food or non-food resin; bale breaking, sorting,
+        flaking and caustic washing are also described there. [2] Grade A at 94% or above, 2-10% thermoforms,
+        caps and labels counted in the PET fraction, and PVC not allowed. Not read: [3], whose host returned
+        only a temporary unavailability notice; the brief uses it for the process sequence.'
+    open:
+    - 'Source [3] could not be read (the host returned only a temporary unavailability notice). With [1]
+      it carries the flake-to-pellet sequence, and [1] does not describe float separation, venting or
+      melt filtration. Needed: a reading of its section 2.1.7.2, or another source for these steps.'
+    deferred:
+    - Buyer limits for viscosity, moisture, colour and foreign polymers.
+    - Stage yields for sorting, washing and melt filtration, and weighed rejects.
+    - Allocation of collection and sorting burdens and of coproducts at the inventory stage.
 ---
 # Mechanical recycling of post-consumer PET bottles
 
