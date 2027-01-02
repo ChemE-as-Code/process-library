@@ -1,4 +1,4 @@
-"""Measure discovery front matter without evaluating the acceptance gate (ADR 0083)."""
+"""Measure discovery front matter (ADR 0083). The acceptance gate is brief.py (ADR 0084)."""
 
 import argparse
 import csv
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from brief import ITEMS, STAGE, require
+from brief import ITEMS, NO, STAGE, HeaderLoader, evaluate_standalone, require
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/discovery.csv"
@@ -28,15 +28,6 @@ ALIASES = {
     ITEMS["target"]: ("Next deliverable", "Next bounded deliverable"),
 }
 HEADINGS = {alias.casefold(): title for title, aliases in ALIASES.items() for alias in aliases}
-
-
-class HeaderLoader(yaml.SafeLoader):
-    """Reject conflicting declarations instead of silently keeping the last."""
-
-    def construct_mapping(self, node, deep=False):
-        fields = super().construct_mapping(node, deep)
-        require(len(fields) == len(node.value), "duplicate header key")
-        return fields
 
 
 def number(path):
@@ -65,9 +56,13 @@ def inspect(path):
     header, separator, body = text[4:].partition("\n---\n")
     require(separator, "unterminated front matter")
     meta = yaml.load(header, Loader=HeaderLoader)
-    require(isinstance(meta, dict) and meta.keys() == initial(path).keys(), "invalid fields")
+    require(isinstance(meta, dict) and meta.keys() - {"author", "acceptance"} == initial(path).keys(),
+            "invalid fields")
     require(type(meta["issue"]) is int and meta["issue"] == number(path), "wrong issue")
-    require(meta["stage"] == STAGE and meta["gate"] == "unaccepted", "invalid stage or gate")
+    require(meta["stage"] == STAGE and meta["gate"] in ("unaccepted", "accepted"),
+            "invalid stage or gate")
+    if meta["gate"] == "accepted":
+        require(evaluate_standalone(path)[0] != NO, "accepted without a passing record")
     require(meta["reviewed"] is False, "expected reviewed: false")
     reserved, pid = meta["process_id_reserved"], meta["process_id"]
     require(reserved is None or type(reserved) is bool, "invalid reservation")

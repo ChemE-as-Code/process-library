@@ -121,3 +121,4 @@ with an ADR in the same pull request.
 | [0081](0081-a-kwh-of-steam-heat-is-the-condensing-duty-delivered.md) | A kWh of `steam-heat` is the condensing duty delivered to the consumer; the `steam-heat-kwh` proxy takes 1.80 kg of 11 bar(a) steam per kWh from the latent heat and 4.44 MJ of heat from steam with an ASSUMED 80 % condensate return at 90 °C, in both builds | **Proposed**, 2027-01-01 |
 | [0082](0082-design-brief-acceptance.md) | Record design brief acceptance as a phase-2 planning gate | **Accepted**, 2027-01-01 |
 | [0083](0083-discovery-brief-measurement.md) | Measure discovery briefs independently of process folders | **Proposed**, 2027-01-02 |
+| [0084](0084-standalone-brief-acceptance.md) | Keep a discovery brief's phase-2 acceptance record in its front matter | **Proposed**, 2027-01-02 |
