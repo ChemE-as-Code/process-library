@@ -1,0 +1,94 @@
+# Process Atlas manifest of ammonium-nitrate-granulated-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ammonium-nitrate-granulated-1
+title: Granulated ammonium nitrate, fertiliser grade, by pressure neutralisation and rotary drum granulation (500 kt/a)
+summary: >-
+  Continuous plant for fertiliser-grade ammonium nitrate granules (34.5 % N): pressure neutraliser
+  and vacuum evaporator as ammonium-nitrate-1, then a rotary drum granulator on dry recycle, drying
+  on the cooler's warm air, screening, cooling, coating and an acidified scrubber. Concept stage,
+  balance solved by core, preliminary LCI.
+description: |
+  The granulated counterpart of ammonium-nitrate-1's prills, at the same capacity. Neutralisation
+  (400 kPa(a), 453 K, 76 wt% solution, 104 MJ/kmol), the two-stage vacuum evaporator on the heat of
+  reaction and the condensate treatment are taken over from it. The solution leaves at 95 wt% and
+  goes straight to a rotary drum granulator at 388 K, so there is no final concentrator and no
+  imported steam. The drum runs on 1.75 kg of screened dry recycle per kg of product (the middle of
+  the 1.5 to 2 a licensor gives for high recycle processes), with 1.0 wt% magnesium sulfate as
+  granulation aid and stabiliser. The granules dry on the warm air of the fluidised-bed product
+  cooler; the heat of the solution and of crystallisation suffices. Oversize is crushed and returned
+  with the fines; on-size granules are cooled and coated with clay. Cyclones return 95 % of the
+  dust (154 kg per t before them, US EPA's drum granulator and cooler factors), and a scrubber
+  acidified with nitric acid brings the off-gas to EFMA's levels for new plants (30 mg/Nm3 dust,
+  50 mg/Nm3 ammonia). Its liquor returns to the evaporator.
+
+  The material balance is solved by cheme-as-code with ten design specifications and three tears;
+  the duties come from core and a balance script whose energy balance closes within 0.1 % of the
+  heat of reaction. Per kg of granules: 0.210 kg ammonia, 1.292 kg of 60 wt% nitric acid (0.775 kg
+  HNO3), 0.0115 kg magnesium sulfate monohydrate, 0.002 kg clay, 0.0358 kWh electricity, no steam,
+  0.205 kWh to cooling water; 0.372 kg of clean condensate to treatment; 97 mg of dust and 162 mg
+  of ammonia to air. The recycle ratio is a literature range, not plant data, and the drives of the
+  solids handling are ASSUMED. See DESIGN.md for every assumption and D-009 for the hazards.
+families: [fertilizers]
+keywords: [ammonium nitrate, AN, NH4NO3, nitrogen fertiliser, fertiliser grade, granules, granulation, rotary drum granulator, recycle ratio, magnesium sulfate, drying drum, screening, fluidised bed cooler, coating, scrubber, pressure neutraliser, nitric acid, ammonia, oxidiser, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [fertilizers]
+  unit_operations: [reaction, evaporation, granulation, drying, absorption, membrane-separation]
+  region: EU
+# Honest claim: concept is the lowest level of the manifest. The granulation loop rests on ranges
+# of a conference paper, one patent's screen analyses and AP-42 factors (DESIGN.md D-007).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme
+    process streams: 5 blocks and 28 steps within tolerance). cheme process propagate solves ten
+    design specifications with three tears. The water shares of the separator, the evaporator and
+    the dryer, the scrubber's shares and the air ratio are set by hand from scripts/balance.py
+    (DESIGN.md L-1). The screens are a splitter, not a particle size balance (L-4). Recycle ratio,
+    oversize share, dust factors and emission levels are the sources'; capacity, the amounts of
+    magnesium sulfate and clay, granule moisture, temperatures of the dryer and cooler, pressure
+    drops and the drives are ASSUMED. No plant data of an ammonium nitrate drum granulation loop
+    were found in the open (OPEN inputs). Preliminary gate-to-gate LCI: ammonia linked to ammonia-1,
+    nitric acid to nitric-acid-1; magnesium sulfate is a gap. Not reviewed. Needs cheme-as-code
+    1.18.0.
+chemistry:
+  inputs:
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NHF", note: "Refrigerated liquid ammonia (ammonia-1), 0.210 kg/kg, vaporised on the evaporator's waste heat; 0.05 % excess at the neutraliser and 0.4 kg/t dosed into the solution"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:HNF", note: "Nitric acid 60 wt% (nitric-acid-1), 1.292 kg of solution per kg (0.775 kg HNO3), counted by mass of the solution"}
+    - {chemical: magnesium-sulfate, role: feedstock, inventory_key: "feed:MGF", note: "Granulation aid and stabiliser, 0.0115 kg/kg counted as the monohydrate MgSO4.H2O; 1.0 wt% MgSO4 in the product, ASSUMED"}
+    - {chemical: clay, role: feedstock, inventory_key: "feed:CLF", note: "Coating clay, 0.002 kg/kg, ASSUMED amount; taken as kaolinite in the balance"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Cooling and drying air, 4.18 kg/kg (203 000 Nm3/h), returned to atmosphere after the scrubber; free in the LCI"}
+  outputs:
+    - {chemical: ammonium-nitrate/solid, role: main-product, inventory_key: "product:GRAN", note: "Fertiliser-grade granules, 98.5 wt% NH4NO3 (34.5 % N) with 1.0 wt% magnesium sulfate, 0.2 wt% clay coating and 0.3 wt% water, 62.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "RO permeate to biological treatment, 0.372 kg/kg with about 11 mg/kg ammonium nitrate (1.6 g N per t)"}
+    - {chemical: air, role: emission, inventory_key: "product:EXH", note: "Cleaned off-gas: 97 mg of dust and 162 mg of ammonia per kg of granules (30 and 50 mg/Nm3, dry)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0358 kWh/kg: fans 0.0143, pumps 0.0043, solids drives 0.0173 (ASSUMED allowances)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.205 kWh/kg removed by cooling water: the surplus process steam, the vacuum condenser, the condensate cooler and the two small neutralisations"}
+basis:
+  capacity: "500 kt/a of ammonium nitrate granules (62.5 t/h in 8000 h, 1500 t/d), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside an ammonia plant and a nitric acid plant, not chosen
+references:
+  - {title: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 6 of 8: Production of Ammonium Nitrate and Calcium Ammonium Nitrate, sections 2.2 to 2.5, 4.1, 4.3 and 8.1", url: "https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_6_final.pdf"}
+  - {title: "European Commission, JRC (2007) LVIC-AAF BREF, chapter 9 (AN and CAN), read in the Spanish ministry's edition: sections 9.2.5.2, 9.2.6, 9.4.3, 9.4.5, 9.5, Tables 9.3, 9.4 and 9.10", url: "https://ca.prtr-es.miteco.gob.es/Data/images//LVIC-AAF-FINAL.pdf"}
+  - {title: "Pacific Environmental Services for US EPA (1996) Background Report, AP-42 Section 8.3, Ammonium Nitrate Fertilizer: section 2.2 and Table 2.3-1, rotary drum granulators and coolers", url: "https://www.epa.gov/sites/default/files/2020-09/documents/final_background_document_for_ammonium_nitrate_section_8.3_pdf.pdf"}
+  - {title: "Franzrahe and Niehues (Uhde, 2002), IFA Technical Conference, Chennai: recycle ratios and solution strengths of granulation processes, off-gas routing and scrubbing", url: "https://www.fertilizer.org/wp-content/uploads/2023/01/2002_tech_franzrahe.pdf"}
+  - {title: "Kamermann and Erben (Uhde, 2006), IFA Technical Symposium, Vilnius, slides: recycle ratio, melt and granulation temperature limits, air conditioning on LP steam", url: "https://www.fertilizer.org/wp-content/uploads/2023/01/2006_tech_vilnius_kamermann_slides.pdf"}
+  - {title: "US 5,154,752 A: granulation of ammonium nitrate with iron or magnesium sulfate, bed temperature, screen analyses, product analysis", url: "https://patents.google.com/patent/US5154752A/en"}
+  - {title: "US 4,645,656 A (1987): heat of neutralisation of 54 to 60 wt% acid (as used by ammonium-nitrate-1)", url: "https://patents.google.com/patent/US4645656A/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): heat capacities, heat of fusion, heats of vaporization, vapour pressures; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ammonium-nitrate-granulated-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

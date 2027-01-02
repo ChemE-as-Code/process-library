@@ -1,0 +1,54 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ammonium nitrate granules, fertiliser grade, issue ChemE-as-Code/process-library#3133. The wet
+# section follows ammonium-nitrate-1; values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data (DESIGN.md).
+schema: cheme/design_basis/v1
+provenance: specified  # the issue's requirements; a value marked otherwise says so
+capacity:
+  basis: coated ammonium nitrate granules from the coating drum CO-401 to storage
+  product: {value: 1500, unit: t/d, provenance: assumed}                 # 62.5 t/h
+  product_kg_per_h: 62500               # 500 kt/a, ASSUMED, the size of ammonium-nitrate-1 (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Liquid ammonia
+    terminal: NHF
+    source_of_values: "ammonia-1's refrigerated liquid product (240 K), taken as pure ammonia (D-003)"
+    composition: {basis: mole, unit: "%", values: {ammonia: 100}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 240.15, unit: K, provenance: assumed}}
+  - name: Nitric acid 60 wt%
+    terminal: HNF
+    source_of_values: "nitric-acid-1's 60 wt% product (313 K, D-003)"
+    composition_wt: {nitric acid: {value: 60, unit: "%"}, water: {value: 40, unit: "%"}}
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+  - name: Magnesium sulfate monohydrate
+    terminal: MGF
+    source_of_values: "granulation aid and stabiliser for 1.0 wt% MgSO4 in the product, ASSUMED at the upper end of US 5,154,752 A's 0.1 to 1.0 wt% (D-001)"
+  - name: Coating clay
+    terminal: CLF
+    source_of_values: "2 kg per t of product, ASSUMED amount (D-001)"
+  - name: Cooling and drying air
+    terminal: AIR
+    source_of_values: "ambient air at 298 K, the flow from the granulation loop's heat balance (D-008)"
+    composition: {basis: mole, unit: "%", values: {nitrogen: 79, oxygen: 21}}
+products:
+  - name: Ammonium nitrate granules
+    terminal: GRAN
+    purity: "98.5 wt% NH4NO3 (34.5 % N), 1.0 wt% magnesium sulfate, 0.2 wt% clay coating, 0.3 wt% water, at 313 K (D-001)"
+  - name: Process condensate (RO permeate)
+    terminal: WW
+    use: "0.37 t per t of granules with about 11 mg/kg ammonium nitrate to biological treatment (D-006)"
+  - name: Cleaned granulation off-gas
+    terminal: EXH
+    use: "203 000 Nm3/h (dry) to the stack with 30 mg/Nm3 dust and 50 mg/Nm3 ammonia (EFMA Booklet No. 6 section 8.1.1, D-007)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); the condensers E-203 and E-204, the condensate cooler E-206 and the two small neutralisations"}
+  - {name: Electric power, use: "fans, pumps, the neutraliser loop, reverse osmosis, vacuum pumps and solids drives (D-008)"}
+site:
+  location: ASSUMED generic site beside an ammonia plant and a nitric acid plant, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 298.15, unit: K}
+assumptions:
+  - "No imported steam: the heat of neutralisation concentrates the solution to 95 wt%, and the solution's heat and heat of crystallisation dry the granules (D-005, D-008)."
+  - "The water splits of D-101, E-201 and DR-401, the scrubber's shares and the air ratio are set by hand from scripts/balance.py (L-1)."
+  - "The screens are a splitter with a sourced oversize share, not a particle size balance (D-007, L-4)."
