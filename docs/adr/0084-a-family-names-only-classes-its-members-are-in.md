@@ -72,9 +72,9 @@ lng-terminal-1 and mechanical-pulp-1, which have no classification of their own.
   and hard-coal-preparation-1, lng-terminal-1 and natural-gas-processing-1 get no sites section,
   because Hotmaps has no mining or transport subsector.
 - The LCI datapackage classifies mechanical-pulp-1 as ISIC 1701 and lng-terminal-1 as 5210 and
-  5222 where it gave 2011 and 1920 before. Datasets with their own classification are unchanged:
-  natural-gas-processing-1's `lca/lca.yaml` says 0910, not the family's 0620, with no reason
-  recorded; its D-018 records this as open.
+  5222. Previously mechanical-pulp-1 gave only 2011 and lng-terminal-1 gave 2011 and 1920.
+  The original change left natural-gas-processing-1's explicit 0910 in place. See D-018
+  for the subsequent decision to use 0620.
 - More families with one member each. That is the price of classes that hold for every member;
   a later process of the same activity joins the family instead of adding one.
 - Other families may still reach classes some members are not in (for example

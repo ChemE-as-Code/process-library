@@ -279,7 +279,17 @@ Nitrogen is 185 kg per batch, ASSUMED: 148 Nm3, of which 48 Nm3 purge R-101 befo
 are not counted.
 No market is added: no entry of the library consumes ESBO yet.
 Benchmarks: peroxide and formic acid per kg of oil against SRC-3's examples
-(`benchmarks/bio-based-chemicals.yaml`). Both lie above the reference.
+(`benchmarks/biodiesel.yaml`). Both lie above the reference.
+
+## D-013 Family and inventory classification (2027-01-02)
+
+Use the `biodiesel` family for chemically modified oils and fats and ISIC 2029 for the
+dataset. Epoxidation modifies a mixture of triglycerides (D-005). The resulting oil
+remains a mixture, so the former basic chemicals family (20.14) and dataset class
+(2011) were a poor fit. Commission Regulation (EU) 2016/1872, Annex, places chemically
+modified vegetable oils under PRODCOM 20.59.20.00. This supports NACE Rev. 2 20.59
+irrespective of the oil's use as a plasticizer. We use the corresponding ISIC Rev.4
+2029 (ADR 0084, sources in `taxonomy/families.yaml`).
 
 ## Model gaps and limits
 

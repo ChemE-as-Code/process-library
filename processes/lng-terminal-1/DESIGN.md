@@ -3573,9 +3573,11 @@ records the line list's new fingerprint (`cheme layout build`, one line).
 **D-043 Family: lng-terminals.** (2027-01-02) `process.yaml` `families: [lng-terminals]`, NACE Rev. 2
 52.10 (operation of storage tanks) and 52.22 (operation of harbour and pier terminal facilities), ISIC
 Rev.4 5210 and 5222 (ADR 0084). The earlier family `fuels` (19.20, 20.14) made the Atlas count the
-terminal as a refinery and a chemical plant (ChemE-as-Code/website#187). The terminal stores and loads
-LNG; the liquefaction trains are outside the boundary (D-001), so 52.21 (liquefaction for transport off
-the gas field) does not apply to it.
+terminal as a refinery and a chemical plant (ChemE-as-Code/website#187). Although D-001 locates the terminal
+at an export plant, we classify the modelled terminal as a stand-alone operator. We reject the
+host site's 52.21 because the liquefaction trains that would justify it are outside the boundary.
+Both classes describe operations within this same process. The tank farm stores LNG (52.10)
+and the marine terminal loads it onto ships at the berth (52.22).
 
 ## 3. Results (concept)
 

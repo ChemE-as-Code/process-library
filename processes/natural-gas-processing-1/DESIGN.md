@@ -263,10 +263,9 @@ Decision: `process.yaml` `families: [natural-gas-processing]`, NACE Rev. 2 06.20
 desulphurisation, which is what the plant does (CO2 removal, dehydration, NGL recovery).
 Rejected: the earlier family `fuels` (19.20, 20.14), which made the Atlas count the plant as a
 refinery and a chemical plant (ChemE-as-Code/website#187); 19.20, which NACE keeps for LPG
-recovered in refining. Open: `lca/lca.yaml` classifies the dataset as ISIC 0910 (support
-activities for petroleum and natural gas extraction, a service on a fee or contract basis) with
-no reason recorded; it is left unchanged here, and 0620 is the class of the activity unless the
-plant is defined as a contract operation.
+recovered in refining. The dataset also takes ISIC 0620. We reject the former 0910 because
+the model describes production of pipeline gas and NGLs and specifies no fee or contract
+operation (UN, ISIC Rev.4, explanatory notes to 0620 and 0910).
 
 ## 5. Results of this stage
 

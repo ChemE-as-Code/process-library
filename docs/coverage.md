@@ -364,7 +364,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | - | `dioxane` | 1,4-Dioxane | oxygenates | n/a, to be sourced | n/a; wastewater | deg-cyclodehydration, eo-dimerisation, halogenated | - | 2 | - |
 | - | `divinylbenzene` | Technical divinylbenzene | aromatics | n/a, to be sourced | n/a | - | - | 2 | divinylbenzene-1 (T2) |
 | - | `dodecanedioic-acid` | 1,12-Dodecanedioic acid (DDDA) | oxygenates | <1 (epa-gcc-2016-ddda) | high; N2O, NOx | nitric-acid-oxidation, cyclododecene-ozonolysis, biooxidation | - | 2 | - |
-| - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
+| - | `epoxidized-soybean-oil` | Epoxidized soybean oil (ESBO, PVC plasticizer and stabilizer) | biodiesel | n/a, to be sourced | n/a | - | - | 2 | epoxidized-soybean-oil-1 (T2) |
 | - | `ethylene-dibromide` | Ethylene dibromide (1,2-dibromoethane) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | - |
 | - | `expandable-polystyrene` | Expandable polystyrene beads | polymers | n/a, to be sourced | low | - | - | 2 | expandable-polystyrene-1 (T2) |
 | - | `fatty-alcohol-ethoxylates` | Fatty alcohol ethoxylates (nonionic surfactants) | oxygenates | n/a, to be sourced | n/a | base-catalysed-semi-batch, narrow-range, lewis-acid, continuous | - | 2 | - |
