@@ -87,7 +87,7 @@ dependency.
 | electricity | `electricity-low-voltage`, `electricity`, `electricity-high-voltage` | market for electricity, low / medium / high voltage | site | grid mix of the site's country, 78 countries, EU and GLO. Others take their region's, else GLO (ADR 0059) | #1758 |
 | fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
-| | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
+| | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country or US census region: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 53 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
 | water and waste | `water` | market for water, deionised | RoW | Atlas market of demineralised water | #1760 |
 | | `wastewater-treatment` | treatment of wastewater, average, wastewater treatment | RoW | utility-wwtp | #1760 |
