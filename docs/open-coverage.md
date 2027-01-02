@@ -51,14 +51,14 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **569 have an open activity**,
-**195 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **187 are Atlas products**, **588 have an open activity**,
+**176 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
-| building-materials | 53 | 0 | 34 | 19 |
-| cement-lime | 27 | 2 | 24 | 1 |
+| building-materials | 53 | 0 | 50 | 3 |
+| cement-lime | 27 | 2 | 25 | 0 |
 | chemicals-inorganic | 108 | 35 | 68 | 5 |
 | chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
@@ -66,7 +66,7 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | fertilisers | 23 | 2 | 16 | 5 |
 | fibres-textiles | 13 | 0 | 7 | 6 |
 | fuels | 41 | 15 | 19 | 7 |
-| glass | 18 | 0 | 13 | 5 |
+| glass | 18 | 0 | 15 | 3 |
 | industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 2 | 16 | 6 |
@@ -103,7 +103,6 @@ the batches.
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
 | 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
 | 84 | `cattle-beef-dairy-herd` | crops-food | 15 Mt/a | 25 | 375 | 8 |
-| 95 | `steel-structural-fabricated` | building-materials | 150 Mt/a | 2 | 300 | 6 |
 | 96 | `waste-manure-storage` | waste-treatment | 3000 Mt/a | 0.1 | 300 | 2 |
 | 101 | `fish-wild-capture` | crops-food | 92 Mt/a | 3 | 276 | 8 |
 | 103 | `tomatoes` | crops-food | 190 Mt/a | 1.4 | 266 | 8 |
@@ -118,6 +117,7 @@ the batches.
 | 127 | `processed-meat-sausage` | crops-food | 25 Mt/a | 8 | 200 | 8 |
 | 135 | `coffee-green` | crops-food | 11 Mt/a | 17 | 187 | 8 |
 | 152 | `beer` | crops-food | 190 Mt/a | 0.8 | 152 | 8 |
+| 157 | `soybean-meal` | crops-food | 250 Mt/a | 0.6 | 150 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -976,6 +976,63 @@ biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatmen
 92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
 and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
 tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
+
+### Batch 6 follow-up, building components (2027-01-02, #3172)
+
+Of 23 remaining candidates, 15 have new Tier-0 balances in `building-components.yaml` and
+four use existing activities. The four OPEN rows record the missing evidence for LCD glass
+(batch and polishing yield), glass ceramic (composition and crystal growth cycle), optical
+fibre (preform yield and drawing power) and carbon fibre (PAN conversion and off-gas balance).
+Ordinary float glass and textile fibre would miss those operations.
+
+All 23 volumes and 23 intensities were already ASSUMED. Of these, 44 cite only the ranking
+estimate. For fibre cement board, the [USGS MCS 2025 overview](https://pubs.usgs.gov/publication/mcs2025)
+did not report board output. The [GCCA GNR link](https://gccassociation.org/gnr-gcca-in-numbers/) returned a page-not-found response. We could not verify
+a board output or board footprint. Both figures remain ASSUMED. The
+[DOE plastics study](https://www.energy.gov/sites/prod/files/2017/12/f46/Plastics_and_rubber_bandwidth_study_2017.pdf)
+credits a contractor for the analysis and writing. We could not verify public-domain terms
+for that work. No figures from those pages or the ranking enter these balances.
+
+The library's own CC BY 4.0 scenarios use net mass fractions, equipment power divided by
+throughput and heat demand divided by efficiency. For purchased heat, efficiency covers
+transfer from the heat service to the material. The supplier accounts for fuel conversion. All equipment sizes, operating conditions
+and recipes are ASSUMED. A profile line processes less resin per hour than a pipe line at
+the same power. The equipment assumptions can be replaced independently of resin production.
+Energy and material inputs carry their upstream releases and resource use. The results omit
+unquantified direct releases, including any loss of blowing agent before shipment.
+
+The open workbook at the default DE site gives the following screening results per kg
+(IPCC AR6 GWP100, kg CO₂e). No independent open product benchmarks were verified.
+All new chains except copper tube inherit upstream mapping gaps and cut-off market routes.
+The scores exclude those missing exchanges.
+
+| Product | GWP100 | Main assumption |
+|---|---:|---|
+| Galvanised structural steel | 2.01 | Zinc is 2% of mass |
+| Aluminium frame | 9.65 | Primary metal, no glazing |
+| Copper tube | 3.06 | Seamless, from cathode |
+| PVC pipe | 2.15 | Unfilled resin |
+| HDPE pipe | 2.47 | Unfilled resin |
+| PVC window profile | 2.22 | No reinforcement |
+| Fibre cement board | 0.80 | Air cured, 10% cellulose |
+| Fibre cement pipe | 0.79 | Air cured, 15% cellulose |
+| Laminated glass | 0.98 | EVA resin for interlayer |
+| Pharmaceutical vial | 1.88 | Reheat drawn tubing |
+| Wood fibre insulation | 1.50 | Mechanical pulp and steam drying |
+| XPS | 2.51 | Pentane retained at gate |
+| Epoxy adhesive | 3.98 | Uncured kit |
+| Powder coating | 3.21 | Liquid resin proxy for solid binder |
+| Coated rebar | 1.25 | 1% coating by mass |
+| Cast iron pipe | 0.52 | Existing foundry casting |
+| EPS insulation | 2.82 | Existing moulded packaging foam |
+| PUR insulation | 2.52 | Existing rigid foam |
+| Acrylic adhesive | 1.35 | Existing 50% solids dispersion |
+
+Three results differ by more than a factor of two from the ASSUMED ranking intensities.
+The casting proxy (ranking 1.8) includes scrap and omits pipe finishing and lining.
+The dispersion (3.0) includes water in the delivered mass. Wood fibre (0.5) carries
+mechanical refining and drying of wet press cake. These differences warrant review
+when product-specific inventories become available.
 
 ### Batch 9: wood, paper, pulp, fibres and textiles (2026-12-13)
 
