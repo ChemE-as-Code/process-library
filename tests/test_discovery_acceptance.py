@@ -1,4 +1,4 @@
-"""The phase-2 gate on a standalone discovery brief (ADR 0084)."""
+"""The phase-2 gate on a standalone discovery brief (ADR 0085)."""
 
 import json
 import subprocess

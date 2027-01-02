@@ -1,4 +1,4 @@
-"""Measure discovery front matter (ADR 0083). The acceptance gate is brief.py (ADR 0084)."""
+"""Measure discovery front matter (ADR 0083). The acceptance gate is brief.py (ADR 0085)."""
 
 import argparse
 import csv
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "reports/discovery.csv"
 STATES = ("present", "absent", "unchecked")
 BATCH_SIZE = 50
-# Last file of the last finished acceptance batch (ADR 0084): every brief up to it has a record.
+# Last file of the last finished acceptance batch (ADR 0085): every brief up to it has a record.
 RECORDED_THROUGH = "1157-sodium-chloride.md"
 ALIASES = {
     "Source register": ("Sources", "Open source register"),

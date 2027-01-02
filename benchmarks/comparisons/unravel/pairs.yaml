@@ -205,12 +205,105 @@ pairs:
       net-steam: {title: Net steam heat per t of PGME, unit: GJ/t, library: ( feed:LPS + feed:MPS ) / product:PGMEP, external: ( utility:Very_low_pressure_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PGME}
       electricity: {title: Electricity per t of PGME, unit: kWh/t, library: feed:POWER / product:PGMEP, external: utility:Electricity / product:PS-PGME}
 
-# Records with no library dataset on the same route (ADR 0080: listed, not compared):
-#   P4 and CP4 polyether polyols (the library's polyester-polyols-1 is an adipate polyester),
-#   BP32 propylene oxide from propylene glycol, BM61 isobutene by fermentation (isobutene-1
-#   cracks MTBE), CO1 CO2 to olefins, BO1 biomass FT and MTO, U6 boilers on cluster residues,
-#   the PO1 electrolysis (the BO1 one is compared), the BP31 small case.
-unpaired: [14906619, 14910447, 14910579, 14826089, 14894342, 14825977]
+  # The five pairs below were added 2027-01-02 (#3157), by a session that had read both sides'
+  # values first (README.md, disclosure). The route differs in all five, so none of their KPIs is
+  # counted. The feeds are different substances and are not compared; the KPIs are utilities.
+  - id: bm61-isobutene-tba
+    record: 14826089
+    workbook: ACS_BM61_Biomass_Isobutene_360kt_y.xlsx
+    process: isobutene-tba-1
+    dataset: high-purity-isobutene-by-dehydration-of-tert-butanol-over-acidic-resin-100-kt-a
+    independence: shared-basis
+    route: differs
+    note: >-
+      The datasheet starts from lignocellulosic biomass: organosolv pretreatment, enzymatic
+      hydrolysis, fermentation of the glucose to isobutanol, and dehydration of the isobutanol. The
+      library only dehydrates bought tert-butanol, so the datasheet's utilities cover the alcohol
+      as well. The isobutene is the sum of the streams PS-IC4E and PS-M6 (the part sent to the MTBE
+      node M6), both 99.99 wt% isobutene in the workbook. shared-basis: the library takes the order
+      of its capacity and its delivery pressure from the Rotterdam node M6 (processes/isobutene-tba-1/DESIGN.md
+      D-002), not from BM61.
+    kpis: &isobutene-external
+      net-steam: {title: Net steam heat per t of isobutene, unit: GJ/t, library: ( feed:LPS + feed:MPS ) / product:IBP, external: ( utility:Very_Low_Pressure_Steam + utility:Low_pressure_steam + utility:Medium_pressure_steam + utility:High_pressure_steam ) / ( product:PS-IC4E + product:PS-M6 )}
+      electricity: {title: Electricity per t of isobutene, unit: kWh/t, library: feed:POWER / product:IBP, external: utility:Electricity / ( product:PS-IC4E + product:PS-M6 )}
+      cooling: {title: Heat to cooling water per t of isobutene, unit: GJ/t, library: product:CW / product:IBP, external: utility:Cooling_water / ( product:PS-IC4E + product:PS-M6 )}
+
+  - id: bm61-isobutene-mtbe
+    record: 14826089
+    workbook: ACS_BM61_Biomass_Isobutene_360kt_y.xlsx
+    process: isobutene-1
+    dataset: isobutene-by-mtbe-cracking-50-kt-a-gas-phase-cleavage
+    independence: blind
+    route: differs
+    note: >-
+      As bm61-isobutene-tba, but the library cracks bought MTBE and returns its methanol as a
+      co-product. Its fired heat (feed:FUEL, 0.35 kWh per kg of isobutene) is in no KPI.
+    kpis: *isobutene-external
+
+  - id: bp32-propylene-oxide
+    record: 14910579
+    workbook: ACS_BP32L_Biomass_PO_60kt.xlsx
+    process: propylene-oxide-1
+    dataset: propylene-oxide-by-hppo-propylene-and-hydrogen-peroxide-over-ts-1-in-methanol-100-kt-a
+    independence: blind
+    route: differs
+    note: >-
+      The datasheet dehydrates bio-based propylene glycol to propylene oxide over a catalyst at
+      400 C; the library oxidises propylene with hydrogen peroxide. propylene-oxide-1 is the
+      library's propylene oxide process without a co-product; propylene-oxide-tba-1 and
+      propylene-oxide-sm-1 would charge the propylene oxide with more than twice its mass of
+      tert-butanol or styrene and are not paired. The large (60 kt/a) case is used. Its reactor is
+      heated by a natural-gas furnace (0.105 kg of gas per kg of product), which is in no KPI, as
+      is the cold below cooling water on both sides.
+    kpis:
+      net-steam: {title: Net steam heat per t of propylene oxide, unit: GJ/t, library: feed:MPS / product:POP, external: ( utility:LLP_steam + utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-PO}
+      electricity: {title: Electricity per t of propylene oxide, unit: kWh/t, library: feed:POWER / product:POP, external: utility:Electricity / product:PS-PO}
+      cooling: {title: Heat to cooling water per t of propylene oxide, unit: GJ/t, library: product:CW / product:POP, external: utility:Cooling_water / product:PS-PO}
+
+  - id: co1-ethylene
+    record: 14894342
+    workbook: ACS_CO1_CO2 to Olefin_329kt_Ethylene.xlsx
+    process: mto-olefins-1
+    dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
+    independence: blind
+    route: differs
+    note: >-
+      The datasheet reduces CO2 to ethylene directly in an electrolyser, with a little ethanol and
+      no propylene; the library converts methanol and makes 1.31 kg of propylene per kg of
+      ethylene. Per tonne of ethylene, as in mo1-methanol-to-olefins, the library's whole
+      consumption is charged to the ethylene. The datasheet's CO2 feed (4.6 kg per kg of ethylene)
+      is an input, not netted against its direct emission.
+    kpis:
+      net-steam: {title: Net steam heat per t of ethylene, unit: GJ/t, library: ( feed:MPS + feed:LPS - product:HPS ) / product:ETHYLENE, external: ( utility:Low_pressure_steam + utility:Mid_pressure_steam + utility:High_pressure_steam ) / product:PS-C2}
+      electricity: {title: Electricity per t of ethylene, unit: kWh/t, library: feed:POWER / product:ETHYLENE, external: utility:Electricity / product:PS-C2}
+      direct-co2: {title: Direct CO2 per t of ethylene, unit: t/t, library: emission:CO2 / product:ETHYLENE, external: indicator:direct-co2 / product:PS-C2}
+      cooling: {title: Heat to cooling water per t of ethylene, unit: GJ/t, library: product:CW / product:ETHYLENE, external: utility:Cooling_water / product:PS-C2}
+
+  - id: u6-steam
+    record: 14825977
+    workbook: Fossil_U6_I1_I2_WF boilers_1671kt_LLPS.xlsx
+    process: utility-steam-ng-boiler
+    dataset: steam-mp-11bara-natural-gas-boiler
+    independence: blind
+    route: differs
+    note: >-
+      "LLPS" is low-low-pressure steam: 1671 kt/a at 3.9 bar from two equal boilers that burn
+      residues of the PO/TBA node P1 with natural gas. The library's boiler burns natural gas only and makes
+      steam at 11 bar(a), a higher grade whose stated operating range covers let-down to lower
+      pressures. The feedwater differs too (80 C against 15 C). The workbook's mass balance is for
+      one boiler and its energy balance for both, hence the factor 2 in the electricity KPI.
+    kpis:
+      water-per-steam: {title: Feedwater per kg of steam, unit: kg/kg, library: feed:DMW / product:steam, external: raw:FS-WATER / product:PS-LLPS}
+      air-per-steam: {title: Combustion air per kg of steam, unit: kg/kg, library: feed:AIR / product:steam, external: raw:FS-AIR / product:PS-LLPS}
+      electricity: {title: Electricity per t of steam, unit: kWh/t, library: feed:POWER / product:steam, external: utility:Electricity / ( 2 * product:PS-LLPS )}
+
+# Open records no library process makes the product of (ADR 0080: listed, not compared; reasons in
+# README.md, "Records not paired"):
+#   P4  polyether polyol (propylene oxide on glycerol and propylene glycol)
+#   CP4 polyether carbonate polyol (the same with CO2 in the chain, 23 % and 42 % cases)
+# Workbooks of paired records that are not compared: the BO1 biomass FT and MTO, the PO1
+# electrolysis (the BO1 one is compared), the small cases of BP31 and BP32.
+unpaired: [14906619, 14910447]
 # Explanations of KPIs in the `large` band, added after the first stored result (ADR 0080). Each
 # says which of route, boundary, convention or error it is, and where the evidence is.
 explanations:
@@ -291,3 +384,48 @@ explanations:
       library's 2.97 GJ/t is the steam bought; with the steam raised on site it uses 6.96 GJ/t,
       still a third of the datasheet's 22.85. D-012 calls it a lower estimate, not evidence of a
       better plant.
+  # Pairs whose route differs are not counted and need no explanation; the widest differences of
+  # the #3157 pairs are given one anyway.
+  bm61-isobutene-tba:
+    net-steam: &bm61-steam >-
+      Route and boundary. 92 % of the datasheet's very-low-pressure steam input reboils the two
+      columns that separate ethanol from water after the organosolv pretreatment (63.9 PJ/a each of
+      139.2), a step the library's route does not have.
+    cooling: &bm61-cooling >-
+      Follows the steam: 87 % of the datasheet's cooling water duty is the condensers of the same
+      two ethanol-water columns.
+    electricity: &bm61-electricity >-
+      Route: 77 % of the datasheet's electricity compresses the fermentation CO2 to 80 bar. The
+      library's figures are liquid pumps, and on isobutene-1 a fan and hot-oil circulation.
+  bm61-isobutene-mtbe:
+    net-steam: *bm61-steam
+    cooling: *bm61-cooling
+    electricity: *bm61-electricity
+  bp32-propylene-oxide:
+    net-steam: >-
+      Route: the library's steam all goes to distilling the methanol solvent of the peroxide
+      route, whose vapour then heats the other columns (processes/propylene-oxide-1/DESIGN.md D-011); the datasheet has no solvent, and heats its
+      reactor with a gas furnace that this KPI leaves out.
+    cooling: >-
+      Route: the library rejects the heat of the exothermic epoxidation and the methanol columns'
+      condensing duty; the datasheet's dehydration takes up heat.
+    electricity: >-
+      External side close to zero: its only electricity is one feed pump of 0.24 kW. The combustion
+      air of its furnace and its chilled water carry no electricity there.
+  co1-ethylene:
+    net-steam: >-
+      Route: the datasheet raises more steam in its steam generators than its columns use, so it is
+      a net exporter; the library vaporises methanol and reboils its columns on bought steam.
+    electricity: >-
+      Route: 99 % of the datasheet's electricity is the CO2 electrolyser (75.0 of 76.0 PJ/a, at a
+      cell voltage of 3.65 V); the library's is compression.
+    cooling: >-
+      Route: the library quenches the hot reactor gas against cooling water. The datasheet also
+      lists 4151 TJ/a on three refrigerants, as much again as its cooling water, outside this KPI.
+  u6-steam:
+    air-per-steam: >-
+      Design: the datasheet sets its air for 12 mol% oxygen in the flue gas, the library 15 % excess
+      air (3.0 mol% oxygen, dry).
+    electricity: >-
+      The datasheet compresses its combustion air from 1.02 to 1.4 bar, 99 % of its electricity;
+      the library has a forced-draught fan on half the air per kg of steam.

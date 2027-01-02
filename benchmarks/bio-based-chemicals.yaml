@@ -1,4 +1,4 @@
-# Benchmarks of bio-based chemicals: bio-ethylene by ethanol dehydration, biodiesel by transesterification, epoxidized soybean oil and lactic acid by fermentation. Schema:
+# Benchmarks of bio-based chemicals: bio-ethylene by ethanol dehydration, epoxidized soybean oil and lactic acid by fermentation. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
@@ -21,42 +21,10 @@
 # bound either: its ethylene per ethanol (20.5/33.8 = 0.607 kg/kg) is near the stoichiometric 0.609
 # and above what Table 4's 96.5 % carbon selectivity allows. The ethanol ratio of cases 3 and 4 is
 # the dehydration plant's own feed and is not affected.
-#
-# biodiesel-1's electricity is not an independent check: since its DESIGN.md D-014 a
-# plant-services allowance (P7) closes the dataset's power to pradhan-2009-electricity, so that KPI
-# is met by construction (its out_of_range_reason says so).
 schema: cheme-as-code/benchmarks/v1
 family: bio-based-chemicals
 
 kpis:
-  tmp-power:
-    title: Purchased electricity per tonne of baled TMP
-    unit: kWh/t
-    references:
-      - id: bref-2015-ctmp-power
-        range: [1800, 1800]
-        basis: unallocated
-        conditions: {technology: "Non-integrated Finnish CTMP mill with pulp dryer"}
-        note: "External electricity including drying. Chemical pretreatment differs from the unbleached TMP route."
-        source:
-          citation: "Suhr et al. (2015), European Commission JRC, Pulp, Paper and Board BREF"
-          url: https://doi.org/10.2791/370629
-          locator: Table 5.15, p. 518
-          kind: bref
-  tmp-wood:
-    title: Dry chips per air-dry tonne of TMP
-    unit: t/t
-    references:
-      - id: bref-2015-tmp-wood
-        range: [0.923, 0.968]
-        basis: unallocated
-        conditions: {technology: "Thermomechanical pulping"}
-        note: "0.9 t dry fibre divided by 97.5% and 93% yields. Feed was chosen from this same table, so this checks consistency only."
-        source:
-          citation: "Suhr et al. (2015), European Commission JRC, Pulp, Paper and Board BREF"
-          url: https://doi.org/10.2791/370629
-          locator: Table 5.1, p. 487
-          kind: bref
   mpg-specific-glycerol:
     title: Refined glycerol per tonne of industrial MPG
     unit: t/t
@@ -111,57 +79,6 @@ kpis:
         note: "Our ratios of Table 10, case studies 3 and 4 (6 MW for 8.5 t/h and 11 MW for 15.1 t/h, HHV); the recovered hydrocarbons are fired in the plant first (section 2.1.5), as in the dataset. Cases 3 and 4 are integrated plants with the ethanol synthesis inside their boundary, so the figure may include more than the dehydration; the dehydration-only case 2 gives 718 to 732 kWh/t (see the file header)."
         conditions: {technology: "ethanol dehydration, by-products fired in a gas combustor", region: generic, year: 2013}
         source: *haro
-
-  biodiesel-specific-methanol:
-    title: Methanol consumed per kg of biodiesel (fresh and in the catalyst solution)
-    unit: kg/kg
-    references:
-      - id: nrel-2004-methanol-stoichiometric
-        range: [0.1080, 0.1080]
-        basis: unallocated
-        note: "Our ratio of the source's mass balance of triolein with methanol at full conversion: (21.71 - 10.86) lb of methanol consumed for 100.45 lb of methyl esters. A stoichiometric value, recorded as a zero-width range; it is the dataset's own basis, so it checks the balance, not the design."
-        conditions: {technology: "transesterification of triolein with methanol, full conversion, no losses", region: generic, year: 2004}
-        source: &nrel-2004
-          citation: "Van Gerpen, J.; Shanks, B.; Pruszko, R.; Clements, D.; Knothe, G. (2004) Biodiesel Production Technology, August 2002-January 2004. NREL/SR-510-36244, National Renewable Energy Laboratory"
-          url: https://fischer-tropsch.org/DOE/DOE_reports/510/510-36244/510-36244%207-01-04.pdf
-          locator: p. 4 (the mass balance of the basics chapter)
-          kind: government
-          accessed: "2026-11-19"
-  biodiesel-specific-electricity:
-    title: Electricity per kg of biodiesel (conversion plant)
-    unit: kWh/kg
-    references:
-      - id: pradhan-2009-electricity
-        range: [0.0389, 0.0389]
-        basis: unallocated
-        note: "Our conversion of the USDA-ARS plant model's 439 Btu of electricity per gallon of biodiesel (before the fossil-share and generation adjustments of the table's second column) at 0.8739 kg/L (methyl oleate, NREL/SR-510-36244 p. 4): 0.0389 kWh/kg. One modelled plant (9.8 Mgal/a, crushing and conversion together, conversion counted apart), recorded as a zero-width range; it covers the conversion, methanol recovery and glycerin treatment. Not independent of biodiesel-1 since its DESIGN.md D-014: the plant-services allowance P7 closes the dataset's power to this figure."
-        conditions: {technology: "base-catalysed transesterification of soybean oil in large reactors, centrifuges, acid water wash, drying, methanol distillation; the Haas et al. (2006) process model", region: US, year: 2009}
-        source: &pradhan-2009
-          citation: "Pradhan, A.; Shrestha, D. (2009) Life Cycle Analysis of Soybean Biodiesel Production. ASABE Annual International Meeting, Reno, Paper No. 096669 (meeting paper)"
-          url: https://biodieseleducation.org/Literature/Journal/2009_Anup_Life_Cycle_Analysis_.pdf
-          locator: "p. 10, Table 4 (biodiesel conversion inputs); p. 9 (the plant model)"
-          kind: other
-          accessed: "2026-11-19"
-  biodiesel-specific-fuel:
-    title: Natural gas for steam per kg of biodiesel (fuel energy, conversion plant)
-    unit: kWh/kg
-    references:
-      - id: pradhan-2009-natural-gas
-        range: [0.3145, 0.3145]
-        basis: unallocated
-        note: "Our conversion of the plant model's 3,550 Btu of natural gas and steam per gallon of biodiesel (unadjusted column; the model raises its steam in an 80 % efficient boiler, p. 9) at 0.8739 kg/L: 0.3145 kWh/kg of fuel energy, 0.252 kWh/kg as steam heat. One modelled plant, recorded as a zero-width range."
-        conditions: {technology: "as pradhan-2009-electricity; heat for the reaction, methanol recovery and drying", region: US, year: 2009}
-        source: *pradhan-2009
-  biodiesel-crude-glycerol:
-    title: Crude glycerol per kg of biodiesel
-    unit: kg/kg
-    references:
-      - id: pradhan-2009-crude-glycerin
-        range: [0.1226, 0.1351]
-        basis: unallocated
-        note: "Our ratio of the plant model's 4,380 tons of crude glycerin to its 9.8 million gallons of biodiesel a year (32 420 t at 0.8739 kg/L): 0.1226 kg/kg if the tons are short tons, 0.1351 if metric; the crude is about 80 % glycerol (p. 7)."
-        conditions: {technology: "as pradhan-2009-electricity; crude glycerin of about 80 % purity", region: US, year: 2009}
-        source: *pradhan-2009
 
   lactic-acid-specific-glucose:
     title: Glucose (fermentable sugar) per kg of lactic acid (as 100 %)
@@ -240,30 +157,6 @@ datasets:
         per: product:ETHP
         reference: haro-2013-natural-gas
         out_of_range_reason: "303 kWh/t (the natural gas at methane's HHV, the constant ng-hhv), far below Haro et al.'s 706 and not comparable alone: Haro et al.'s plant imports no steam and raises all its heat with natural gas, while this dataset's plant also takes 1.55 MWh/t of MP steam (feed:MPS: the dilution steam generator and the ethanol vaporiser) and fires 0.30 MWh/t of its own by-products. Counting that steam at a boiler efficiency of 90 % (ASSUMED) the plant's heat is about 2.0 MWh/t, about 2.8 times Haro et al.'s figure: Arvidsson and Lundin's adiabatic design dilutes with 2.56 mol of water per mol of ethanol, Haro et al.'s with 1 (DESIGN.md D-008, D-015)."
-  - process: biodiesel-1
-    dataset: biodiesel-fame-from-soybean-oil-by-base-catalysed-transesterification-32-420-t-a
-    conditions: {technology: "two CSTRs at 333 K with glycerol decanters, 6:1 methanol, sodium methoxide 0.25 wt% of the oil, ester methanol flash (one stage), one acid water wash, vacuum dryer, glycerol neutraliser and vacuum methanol column on MP steam, no heat integration", basis: "concept balance on Van Gerpen et al. (2004) ratios and conditions, ASSUMED conversions and separator recoveries, hand duties for the separations (DESIGN.md D-005 to D-009)"}
-    kpis:
-      biodiesel-specific-methanol:
-        expression: (feed:MEOHF + 0.75 * feed:CATF) / product:BD
-        per: product:BD
-        reference: nrel-2004-methanol-stoichiometric
-        out_of_range_reason: "0.1118 against the stoichiometric 0.1080 kg/kg, 3.5 % above it: the dataset converts 99.7 % of the oil (0.1088 consumed per kg of product, whose 0.30 wt% unreacted glycerides count as product mass), gets 0.0015 back from the neutralised methoxide and loses 0.0046, mostly the methanol that one flash stage leaves in the esters and the wash sends to the wastewater (DESIGN.md D-005, D-007, L-7); the reference assumes full conversion and no losses."
-      biodiesel-specific-electricity:
-        expression: feed:POWER / product:BD
-        per: product:BD
-        reference: pradhan-2009-electricity
-        out_of_range_reason: "0.03889 kWh/kg by construction: the dataset closes its power to this plant model's unrounded 439 Btu/gal with a plant-services allowance (P7, D-014); the reference is the same figure rounded to 0.0389."
-      biodiesel-specific-fuel:
-        expression: (feed:LPS + feed:MPS) / 0.8 / product:BD
-        per: product:BD
-        reference: pradhan-2009-natural-gas
-        out_of_range_reason: "The dataset counts LP and MP steam heat delivered (the wash water warmed from 298 K included); the expression divides by the plant model's 80 % boiler efficiency to compare fuel energy. 0.195 kWh/kg is about 62 % of the model's 0.3145: the dataset's separation duties are hand estimates at reflux 1 and without heat losses (D-009, L-4), and it heats no oil storage or tracing. Whether the model plant recovers heat is not stated in the source read (Pradhan and Shrestha 2009 describe its inputs, pp. 9-10); the dataset recovers none apart from the hot esters warming the wash water (L-6). The dataset states its steam as a lower bound; the LCI's pedigree uncertainty (gsd2 2.09) reaches the model's 1.62 times (D-014)."
-      biodiesel-crude-glycerol:
-        expression: product:CGLY / product:BD
-        per: product:BD
-        reference: pradhan-2009-crude-glycerin
-        out_of_range_reason: "The dataset's crude glycerol, 0.120 kg/kg, holds 86.8 wt% glycerol and its methanol stripped (D-008), against the model's crude of about 80 %: on the glycerol it carries, 0.104 kg/kg, it equals the model's 0.098 to 0.108 at 80 %, and the stoichiometric 0.104 of NREL/SR-510-36244 p. 4."
   - process: lactic-acid-1
     dataset: lactic-acid-by-fermentation-of-glucose-100-000-t-a
     conditions: {technology: "glucose syrup fermented in batches at 323 K with lime (0.76 to lactic acid, 130 g/L), gypsum route with 93 % sulfuric acid, four-effect evaporation, esterification with ethanol by reactive distillation, ester column, hydrolysis, 88 wt% product", basis: "concept balance on the BioSTEAM lactic model's conversions and splits, ASSUMED recoveries and esterification conversion, hand duties for the separations (DESIGN.md D-005 to D-009)"}
@@ -298,13 +191,3 @@ datasets:
     kpis:
       mpg-specific-glycerol: {expression: feed:GLY / product:MPGP, per: product:MPGP}
       mpg-specific-hydrogen: {expression: feed:HYD / product:MPGP, per: product:MPGP}
-  - process: mechanical-pulp-1
-    dataset: thermomechanical-pulp
-    conditions: {technology: Softwood TMP, basis: Bales at 90% solids}
-    kpis:
-      tmp-power:
-        reference: bref-2015-ctmp-power
-        expression: feed:POWER / product:PULP
-        per: product:PULP
-        out_of_range_reason: "TMP refining alone uses 2110 kWh/t, exceeding the Finnish CTMP mill's entire 1800 kWh/t external supply. Auxiliary loads add 250 kWh/t. CTMP uses chemical pretreatment before refining."
-      tmp-wood: {reference: bref-2015-tmp-wood, expression: feed:CHIPS / product:PULP, per: product:PULP}

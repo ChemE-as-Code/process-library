@@ -1,4 +1,4 @@
-# 0084. Keep a discovery brief's acceptance record in its front matter
+# 0085. Keep a discovery brief's acceptance record in its front matter
 
 - **Status:** Proposed, 2027-01-02
 - **Deciders:** Artur Schweidtmann (#3148)

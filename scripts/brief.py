@@ -1,6 +1,6 @@
 """Phase-2 planning gate. Run with cheme run scripts/brief.py.
 
-The target is a process folder (ADR 0082) or a standalone docs/discovery/*.md (ADR 0084).
+The target is a process folder (ADR 0082) or a standalone docs/discovery/*.md (ADR 0085).
 """
 
 import argparse

@@ -1,0 +1,64 @@
+{
+  "brief": {
+    "process": "methanol-to-gasoline-1",
+    "issue": 1563,
+    "author": "codex"
+  },
+  "sha256": "79e04c60ce2c3022650bd5217ad0ac4b8fe6d72e88e5123cb99b0e8372ae1323",
+  "findings": {
+    "agent": "claude-issue-3158",
+    "items": {
+      "capacity_basis": {
+        "state": "absent",
+        "evidence": "Route decision uses 1 t of dry methanol equivalent, ASSUMED, and leaves annual capacity, availability and site open."
+      },
+      "feeds": {
+        "state": "present",
+        "evidence": "Purchased liquid methanol, purchased hydrogen for finishing and regeneration air are named. Methanol grade and inlet conditions are open."
+      },
+      "product_grade_state": {
+        "state": "absent",
+        "evidence": "Product is a stabilised gasoline blendstock. Durene maximum, octane, vapour pressure, distillation curve and aromatics await a market and buyer, and composition is unset."
+      },
+      "route": {
+        "state": "present",
+        "evidence": "Route decision chooses adiabatic fixed beds: dehydration, then ZSM-5 conversion with light gas recycle."
+      },
+      "boundary": {
+        "state": "present",
+        "evidence": "Steps 1 to 4 run from vaporised purchased methanol to stabilised gasoline, LPG, fuel gas and treated water. Methanol synthesis is excluded."
+      },
+      "assumptions": {
+        "state": "present",
+        "evidence": "The calculation basis is marked ASSUMED, and the mass check says it is no gasoline yield."
+      },
+      "comparison": {
+        "state": "present",
+        "evidence": "Route decision sets fluidised conversion against fixed beds by regeneration, temperature uniformity, solids handling and gasoline yield."
+      },
+      "target": {
+        "state": "present",
+        "evidence": "Dependencies and review gate names a block flow diagram with recycle, regeneration and effluent interfaces."
+      }
+    },
+    "consistency": {
+      "confirmed": true,
+      "evidence": "The ideal split recomputes to 562.23 kg water and 437.77 kg hydrocarbon, and the pilot yields sum to 1000 kg. Feeds, route, outputs and manifest agree, and the manifest states no capacity."
+    },
+    "sources": {
+      "confirmed": false,
+      "evidence": "Confirmed: A Table 5.2-1 gives 360 to 415 C, 2170 kPa, 9 mol recycle per mol charge and the 43.4/56.0/0.4/0.2 wt% yields, and its text the New Zealand plant, periodic oxidative regeneration and the fluidised pilot work. C describes hydrotreating the heavy cut against durene and recombining it. D ties oxygenates in the water to separator temperature and pressure. Not confirmed: B, whose host refused the request (HTTP 403), and with it the demonstration in Germany. Ullmann is an unread pointer."
+    },
+    "open": [
+      "A person must set annual capacity, availability and site. The brief leaves them open and gives no rate to assume one from.",
+      "Product grade missing. State limits for durene, octane, vapour pressure, distillation and aromatics, and acceptance limits for LPG and fuel gas.",
+      "State the methanol grade and inlet conditions.",
+      "Verify source B (ExxonMobil slides, HTTP 403) for the fluidised demonstration in Germany.",
+      "Author kind unconfirmed. `codex` is inferred: the commit that added the brief names no agent and has no Claude trailer. The `agent:` label of issue #1563, which decides brief.author, could not be read in this run. If it reads `agent:codex`, remove this entry. If it reads `agent:claude`, correct brief.author and hold for review by another agent kind."
+    ],
+    "deferred": [
+      "Defer kinetics, catalyst life, coke analysis, hydrogen demand, property data, water treatment performance, materials and HAZOP.",
+      "3 - Develop BFD. Show dehydration, conversion, recycle and purge, product recovery, heavy cut hydrotreating, bed regeneration and water treatment. Capacity and grade block it."
+    ]
+  }
+}
