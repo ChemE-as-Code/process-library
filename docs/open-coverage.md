@@ -51,8 +51,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **187 are Atlas products**, **582 have an open activity**,
-**182 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
+951 candidates: **189 are Atlas products**, **583 have an open activity**,
+**179 are not covered** (all open activities are at `screening`, #1791). Of the open activities, 18 are
 input-output estimates of low resolution, not process data (ADR 0062). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
@@ -62,10 +62,10 @@ input-output estimates of low resolution, not process data (ADR 0062). By catego
 | chemicals-inorganic | 108 | 35 | 68 | 5 |
 | chemicals-organic | 189 | 94 | 91 | 4 |
 | crops-food | 102 | 0 | 12 | 90 |
-| electricity | 23 | 1 | 20 | 2 |
+| electricity | 23 | 2 | 21 | 0 |
 | fertilisers | 23 | 2 | 16 | 5 |
 | fibres-textiles | 13 | 0 | 7 | 6 |
-| fuels | 41 | 15 | 20 | 6 |
+| fuels | 41 | 16 | 20 | 5 |
 | glass | 18 | 0 | 13 | 5 |
 | industrial-gases | 23 | 10 | 9 | 4 |
 | metals | 91 | 1 | 89 | 1 |
@@ -376,6 +376,8 @@ Thirteen new screening scenarios in `utilities.yaml` cover eight water services,
 electricity services, coal briquettes and recovered heat. No existing product links changed.
 The grid and storage scenarios count the extra electricity per kWh delivered. The battery
 scenario leaves pack production OPEN. Do not add grid losses to a grid mix that includes them.
+The loss service applies the full 5% grid loss to high-voltage electricity that already
+includes the transmission share, so it counts that share twice.
 The AC socket supplies electricity before conversion in the vehicle.
 
 The US EIA figures in [FAQ 105](https://www.eia.gov/tools/faqs/faq.php?id=105&t=3)
@@ -390,12 +392,19 @@ uranium production does not measure finished fuel, and combustion factors do not
 peat extraction. Sector withdrawals, energy totals and technology averages cannot establish
 the individual water, heat and generation scenarios.
 
-Eleven rows remain OPEN. Tight oil and upgraded bitumen need route-specific extraction
-and processing data. The two steelworks gases and incinerator power need allocation and
-export yields. Peat needs drainage emissions and nuclear fuel needs a fabrication chain.
-Solar heat and run-of-river power need construction burdens per lifetime output.
-Geothermal heat needs well and gas data. Semiconductor water needs polishing and
-recirculation loads.
+Three rows use existing inventories. `processes/coke-oven-1` exports 84.6 kg of clean
+`product:COG` per tonne of coke after underfiring, with energy allocation (D-011).
+`processes/waste-incineration-1` uses 3.20 kg of waste per net kWh, applies a cut-off
+to incoming waste and allocates burdens between electricity and heat by exergy (D-002).
+The missing `inventory_key` prevents default linking. For run-of-river power,
+`electricity-hydro` uses the combined AR5 median, which includes reservoir methane.
+
+Eight rows remain OPEN. Tight oil and upgraded bitumen need route-specific extraction
+and processing data. Blast furnace gas needs allocation of ironmaking burdens and a
+net export yield by mass. Peat needs drainage emissions and nuclear fuel needs
+enrichment and fabrication data. Solar heat needs collector materials per unit of
+lifetime heat. Geothermal heat needs well productivity, pumping and gas release data.
+Semiconductor water needs polishing and recirculation loads.
 
 The open build gives these IPCC AR6 GWP100 results with Germany as the electricity site.
 
