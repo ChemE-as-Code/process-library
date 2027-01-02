@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1125
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,76 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1125-gypsum-plasterboard.md
+    issue: 1125
+    author: codex
+  sha256: 663e9b93c0dc18c2b95ed40f5d240f92b76156fa3c560dbcb2f428c00c44e00a
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and scale takes 43 million m²/a as ASSUMED saleable capacity, equal to 331,100
+          t/a at 7.7 kg/m²; the functional unit is 1,000 kg of board.
+      feeds:
+        state: present
+        evidence: 'Feed choice: 960 kg of natural rock per tonne at 97.70% dry purity and 20 kg free water,
+          with flue-gas gypsum at 1,044.44 kg wet as the alternative; the board line adds 500 kg water,
+          50 kg liners and 10 kg additives.'
+      product_grade_state:
+        state: present
+        evidence: Standard paper-faced wallboard, nominal 12.5 mm at the specified minimum of 7.7 kg/m²,
+          unpacked at the factory gate, taken as free of residual moisture. The actual average weight
+          is OPEN.
+      route:
+        state: present
+        evidence: Natural rock, dried while ground, calcined in an indirectly heated kettle to beta-hemihydrate,
+          then formed between paper webs, set, cut and tunnel dried.
+      boundary:
+        state: present
+        evidence: Feed choice and boundary starts at receipt and covers crushing to inspection with fines
+          return; quarrying, power, liner and additive making, packaging, installation and disposal are
+          excluded.
+      assumptions:
+        state: present
+        evidence: 'ASSUMED throughout: assays and moistures, complete conversion both ways, zero scrap
+          and dust loss, gauging water, liner and additive masses, 2.4 MJ/kg latent heat, and all gas
+          and power draws.'
+      comparison:
+        state: present
+        evidence: 'Comparison sets the balance against the library''s plaster-gypsum and plasterboard
+          estimates: 796 against 940 kg of stucco, 356 against 500 kg evaporated, and 2,455 against 3,704
+          MJ per tonne.'
+      target:
+        state: absent
+        evidence: Header agrees. The closing section lists Tier 1 and Tier 2 gaps to confirm or obtain;
+          no diagram, stream table, run record or model is named as the next output.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 129.87 m² per tonne, 331,100 t/a, the purity and moisture figures, 796 kg of
+        stucco, the 1,520 kg in and out, the intermediate gate values, 481.44 and 854.4 MJ with their
+        50.4% and 57.0% shares, the 203 MJ penalty for flue-gas gypsum, 123.1 kg of CO2 and the library
+        comparison figures, which match the two entries. All agree, and the items share one product and
+        boundary.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: USGS, 22 million t of crude gypsum in 2024 and synthetic gypsum at about 34%
+        of supply; EPA AP-42, the drying, grinding, kettle, board forming and dryer sequence and the use
+        of fabric filters; NIST, molar masses 172.2 and 145.2 and 3.01 kJ/g of water at 150 °C; EIA, 52.91
+        kg CO2 per million Btu. Not read: the British Gypsum data sheet (HTTP 403), which carries the
+        board and its 7.7 kg/m², and the Knauf plant page (robots.txt excludes it), which carries the
+        43 million m²/a.'
+    open:
+    - 'Two scope-setting sources could not be read: the British Gypsum data sheet carries the product
+      and its 7.7 kg/m² (HTTP 403), and the Knauf Tanzania page the 43 million m²/a behind the capacity
+      (robots.txt excludes the page). Needed: a reading of both, or another source for board weight and
+      plant size.'
+    deferred:
+    - Producer recipe, delivered assays, average board weight and moisture, and metered utilities.
+    - Reject rate, fines return, dust losses and paper recovery.
+    - Kettle residence time, set time, dryer airflows and heat recovery.
 ---
 # Gypsum and plasterboard — kettle stucco to paper-faced board
 

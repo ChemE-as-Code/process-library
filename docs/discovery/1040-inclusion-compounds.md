@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1040
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,77 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1040-inclusion-compounds.md
+    issue: 1040
+    author: codex
+  sha256: ed1f748f8eff18e6cfc450e80883cc1c7a9932ca270118361959d09fd1c57ad9
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets a functional unit of 1,000 kg dry beta-cyclodextrin at dryer discharge.
+      feeds:
+        state: present
+        evidence: Material balance gives 3,989 kg dry soluble starch, enzyme, water and trichloroethylene
+          per tonne for the historical batch. The preferred membrane route has only 2.38 t starch per
+          tonne (Recommendation).
+      product_grade_state:
+        state: present
+        evidence: Product specifies bulk crystalline E 459 with at least 98% beta, at most 14% water and
+          at most 1 mg/kg each of trichloroethylene and toluene.
+      route:
+        state: present
+        evidence: Recommendation prefers solvent-free membrane conversion at 60 °C with aqueous crystallisation
+          and keeps the trichloroethylene route as a historical yield source only.
+      boundary:
+        state: present
+        evidence: Historical TCE batch boundary runs from purchased soluble starch to bulk crystals and
+          segregated side streams, excluding packaging, guest loading and off-site waste treatment. It
+          is drawn for the rejected route, none is drawn for the preferred one.
+      assumptions:
+        state: present
+        evidence: Material balance and Energy label as assumed dry reported solids, zero solvent recovery,
+          full mother liquor purge, 0.5 kg water per kg cake solids and 85% boiler efficiency.
+      comparison:
+        state: present
+        evidence: 'Routes compares crystalline beta on starch: 42% solvent-free (US 4,477,568), 25.07%
+          with trichloroethylene and 24% on hydrolysate with limonene.'
+      target:
+        state: present
+        evidence: 'Open points asks for a plant batch record with feed hydrolysis, enzyme assay, cake
+          moisture and liquor analyses, and for a solvent capture balance. Thin: the record must come
+          from a producer.'
+    consistency:
+      confirmed: false
+      evidence: 'Recomputed without error: scale factors, solvent and enzyme charges, 35.67, 70.28 and
+        25.07% yields, 74% crystallisation recovery, zero closure, and heat duties of 20.87, 2.24 and
+        3.76 GJ. Mismatch: the route chosen is solvent-free membrane conversion, but the boundary, feed
+        table, material balance and energy all describe the trichloroethylene batch that the brief says
+        cannot serve as a present-day reference.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: US 4,477,568 example I (58.5% rings, 42% beta, 48 h, 60 °C), US 4,738,923
+        (24%), US 4,384,898 (45 g from 240 g, 92.5%), US 5,658,390 (about 90 g, 98.97%), WACKER p. 95
+        (7,500 t/a), the cancer hazard, and the US rule with its postponement and the move to 31 December
+        2027, which names beta-cyclodextrin. Unreachable: source 2, WO 2001/068809 (robots rule), and
+        source 1, the E 459 specification, and Regulation 348/2013 (both EUR-Lex, HTTP 202 with empty
+        body).'
+    open:
+    - 'Route and scope disagree. Needed: a boundary, feed list and balance basis for the preferred membrane
+      route, or an explicit decision to model another route.'
+    - 'Source 1 (Regulation 231/2012, E 459) returned an empty page. It defines the product grade: 98%
+      beta, 14% water, 1 mg/kg solvent residues. Needed: a reading of p. 167.'
+    - 'Source 2 (WO 2001/068809) is excluded by a robots rule. It carries the whole trichloroethylene
+      batch balance and its conversion data. Needed: a reading of pp. 14 to 16, or a balance that does
+      not rest on it.'
+    - 'Regulation (EU) 348/2013 returned an empty page. It carries the Annex XIV entry and the 21 April
+      2016 sunset date. Needed: a reading of the annex entry.'
+    deferred:
+    - Membrane flux, permeate concentration duty and enzyme life for the solvent-free route.
+    - Plant batch assays, cake moisture and mother liquor recycle limits.
 ---
 # Inclusion compounds — beta-cyclodextrin from starch
 

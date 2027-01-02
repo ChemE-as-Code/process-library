@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1138
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1138-phosphorus-trichloride.md
+    issue: 1138
+    author: codex
+  sha256: 1b5d6d1b8be4b22933d16fc649f18c1d704d3dd2c86ac7368a23b889abd817de
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product and route choice sets 1,000 kg of contained PCl3 and an assumed model capacity
+          of 50,000 t/a.
+      feeds:
+        state: present
+        evidence: Battery limits receives solid white phosphorus by rail and dry gaseous chlorine. The
+          balance needs 225.5 kg of phosphorus and 774.5 kg of chlorine.
+      product_grade_state:
+        state: present
+        evidence: Liquid PCl3 at the storage tank, aimed at the PF grade with at least 99.50% assay. Compliance
+          with the other PF limits is open.
+      route:
+        state: present
+        evidence: Product and route choice selects continuous chlorination in boiling PCl3 with an integrated
+          still, over the gas-phase combustion route.
+      boundary:
+        state: present
+        evidence: Battery limits runs from phosphorus melting and chlorine receipt to product storage
+          and waste handoff, with vent scrubbing inside. Phosphorus and chlorine making are outside.
+      assumptions:
+        state: present
+        evidence: 'Assumed: 50,000 t/a, water cover in transport, steady inventory and complete selective
+          conversion. Losses to wastewater are added only as an indicative adjustment.'
+      comparison:
+        state: present
+        evidence: 'The library''s Tier-0 estimate is the reference: 0.22554 kg P and 0.77446 kg chlorine
+          per kg, and its 0.3 kWh/kg of steam heat is challenged.'
+      target:
+        state: present
+        evidence: Library overlap and next tier names a Tier-1 engineering balance as the next output,
+          held until site evidence on recovery, purge, scrubber losses and utilities exists.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the element balance, gross shipment of 1,005.03 kg, the scaled waste ranges,
+        adjusted phosphorus and chlorine feeds and the reaction heat of -2,102 MJ. All agree. The chlorine
+        loss above the reported yield allowance is a conflict the brief states itself and leaves out of
+        its base balance, so the eight items agree.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: the PCC specification (99.50% and the water reaction), both NIOSH pages and
+        the NIST formation enthalpy of -288.70 kJ/mol. In our files: the Tier-0 inputs with 0.03 kWh electricity
+        and 0.3 kWh steam, 0.629 and 2.652 kg/kg demand in the two chloride folders, and the oxychloride
+        plant''s internal PCl3. Not read: the Speciality Inorganic Chemicals BREF (its link returned a
+        service notice, the archived copy only an empty frame) and CN115259114B (rate limit).'
+    open:
+    - 'The brief holds its Tier-1 balance until site evidence resolves product recovery, purge and scrubber
+      losses and metered utilities. Needed: that evidence, or a recorded decision to start on the stated
+      assumptions.'
+    - 'Two sources were not readable. The BREF (service notice and empty archive frame) carries the choice
+      of the boiling process, the yield above 99.9%, process steps, waste ranges, reflux heat and the
+      site capacities. CN115259114B (rate limit) carries the scale behind 50,000 t/a. Needed: a reading
+      of BREF pp. 186-194 and of Example 1 of the patent.'
+    deferred:
+    - Phosphorus excess, PCl5 and POCl3 slip, and caustic use.
+    - Condenser, melting and start-up duties.
+    - Hazard review of water-covered phosphorus next to dry chloride equipment.
 ---
 # Phosphorus trichloride by direct chlorination
 

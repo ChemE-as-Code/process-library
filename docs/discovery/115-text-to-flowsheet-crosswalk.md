@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 115
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,76 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 115-text-to-flowsheet-crosswalk.md
+    issue: 115
+    author: claude
+  sha256: 6e664f95717fb6640894b2c9ce1f5479793c563182c74d683b7c809f5c4aacbe
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: absent
+        evidence: Checked the whole page. It sorts 30 published process names and sets no throughput or
+          functional unit. The 250,000 t/a hexene plant is only evidence of relevance.
+      feeds:
+        state: absent
+        evidence: Checked the Crosswalk and Candidates. Feeds are named per list entry, but no feed stream
+          is defined for a selected process.
+      product_grade_state:
+        state: absent
+        evidence: Checked the Crosswalk and Issues ready to file. Many products are listed and none is
+          selected with a grade and state.
+      route:
+        state: absent
+        evidence: Checked Candidates. Four processes are proposed for new issues, with 1-hexene first,
+          but the page chooses no single route for design.
+      boundary:
+        state: absent
+        evidence: Checked Issues ready to file. Each draft scope lists sections to include, but the page
+          sets no battery limits for one process.
+      assumptions:
+        state: present
+        evidence: 'Source and limits of use and Crosswalk state the working rules: names only, status
+          definitions, no issue search. Core support is called a judgement without a model run.'
+      comparison:
+        state: absent
+        evidence: Checked the tables. List names are matched to library entries, but no reference is paired
+          with a comparable quantity.
+      target:
+        state: present
+        evidence: 'Issues ready to file drafts four candidate issues as the next output. Thin: it is a
+          filing step, not a process deliverable.'
+    consistency:
+      confirmed: false
+      evidence: 'Seven of the eight items are absent, so they cannot be checked against each other. The
+        page''s own count does hold: 16 covered, 5 by another route, 6 planned and 3 new make 30, the
+        row lists match the table, and five repeated products leave 25 distinct ones.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: all 30 names and routes in the supplement''s Table SI 3, and the high-pressure
+        acetic acid example; the non-commercial licence; the 250,000 t/a hexene plant and its named peers;
+        the phenol-to-aniline survey; the thesis record with three routes; the Houdry years and stop reason.
+        Coverage entries and variants match our files, with one mismatch: row 27 lists `cumene-1` for
+        phenol, but the coverage file says it does not cover that entry and credits `acetone-1` only.
+        Not read: the article text (request timed out; publisher HTTP 403), which carries the 101 drawings
+        and the origin of the descriptions; the heliyon paper (redirect page only); all US patents cited
+        as leads (rate limit).'
+    open:
+    - 'The page is a crosswalk and describes no single process. Needed: a maintainer''s decision whether
+      it stays a reference page outside this gate, or which of the four candidates is taken up in its
+      own brief.'
+    - 'Sources not read: the article text (timeout and HTTP 403) for the 101 drawings and the source of
+      the descriptions; the heliyon design study (redirect page only) as aniline benchmark; the US patents
+      cited as leads (rate limit), which carry catalyst, separation and use statements. Needed: a reading
+      before a candidate brief relies on them.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Catalyst, equilibrium and recycle data for each candidate.
+    - Oxidative or non-oxidative operation for acetaldehyde from ethanol.
+    - Coverage entries, which the page leaves to separate pull requests.
 ---
 # Text-to-flowsheet: crosswalk of process names
 

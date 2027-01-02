@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1036
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1036-hydroquinone.md
+    issue: 1036
+    author: claude
+  sha256: 9a1a7568d36d0f9c5577a6fee08989e0815e32aca27fbfdcfd44f72918949d91
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Capacity assumes 2,500 t/a, or 0.31 t/h over 8,000 h/a, near the output reported for
+          Bayport.
+      feeds:
+        state: present
+        evidence: Boundary lists p-DIPB, air or oxygen, hydrogen peroxide, acid, ammonia and caustic.
+          The reference case needs 2,236.5 kg DIPB per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product is dry technical-grade crystals with 99.0% assay and a colour number of about
+          35.
+      route:
+        state: present
+        evidence: Routes selects DIPB oxidation and acid cleavage with acetone. The phenol route is kept
+          as second case.
+      boundary:
+        state: present
+        evidence: Boundary runs from oxidation to dried crystals and vent treatment. Alkylation of benzene
+          to DIPB, tar incineration and packing are outside.
+      assumptions:
+        state: present
+        evidence: Assumptions include a molar reading of the 70% oxidation yield, 99.0% assay, 8,000 h/a
+          and theoretical acetone.
+      comparison:
+        state: present
+        evidence: Comparison with the library proxy gives 1.077 against 0.709 kg benzene per kg product,
+          a ratio of 1.52.
+      target:
+        state: present
+        evidence: Next deliverable is a block flow diagram and steady-state balance for 2,500 t/a that
+          reproduces the patent recovery table.
+    consistency:
+      confirmed: false
+      evidence: Boundary and target disagree. The boundary buys p-DIPB and leaves alkylation outside,
+        but the next balance starts from cumene, propylene and benzene. Library links also gives 0.00076
+        kg per kg acrylic acid where acrylic-acid-1 states 0.91 g/kg. Recomputed balance (2,981.8 in,
+        2,136.0 out, 845.8 residual), 65% yield, sensitivity rows and proxy ratios agree.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed by reading: 2 (closure plan, Bayport products), 3 (15–25 kt peroxide, 30–40%
+        share), 4 (about 70% to dihydroperoxide, oxidation conditions, strip steam), 5 (cake analysis,
+        conditions, every Table 1 stream used, 88.3 g as analysed, 99% and colour 35), 6 (Eastman route,
+        incineration), 7 (500 kg aniline to 475 kg), 9 (75:25 isomers), 10, 11, 12, 13 (yields and ratios),
+        14 (99%), 15 (98 mol%), 16 (120 parts per 100) and 17 (99.5% acetone). The 2 mg/m³ limit of 19
+        matches an official copy of that table. The pages linked for 1 and 8 are entry pages without the
+        data. Unreachable: 18, 19 and 20 as linked (robots rules).'
+    open:
+    - Decide whether alkylation from cumene, propylene and benzene is inside the boundary, then align
+      feeds, balance and target.
+    - The brief requires a modern para oxidation yield, heat and power data and the alkylation selectivity
+      (open points 1, 2 and 5) before an ID is proposed. Supply them, or decide to start with stated assumptions.
+    - 'Sources not reached: 1 (EPA reporting data, the linked page only offers the download; carries Bayport''s
+      yearly output, the capacity basis and the US total), 8 (EPA release inventory, the linked page only
+      describes the service; carries the site releases), 18 (49 CFR 173.225, robots rule; carries the
+      82% transport limit) and 20 (40 CFR 355, robots rule; carries the reporting quantities). Needed:
+      open the data rows for 1 and 8 and an accessible official copy of 18 and 20, with 1 first because
+      it carries the scale.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Review the phenol route as reference if Bayport closes by the end of 2027.
+    - Solvent make-up, acetone recovery and allocation for the inventory.
+    - Peroxide hazard study and purchaser specification.
 ---
 # Hydroquinone (technical grade) from *p*-diisopropylbenzene, with acetone
 

@@ -1,7 +1,8 @@
 ---
 stage: design-brief/v1
 issue: 1080
-gate: unaccepted
+author: codex
+gate: accepted
 reviewed: false
 process_id_reserved: false
 process_id: null
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1080-melamine-guanamines.md
+    issue: 1080
+    author: codex
+  sha256: a17dd3c52c1ddd65465cc6273426f8787bfd37a34fb5b2028197a33bfaa94c91
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: First flowsheet sets one tonne of contained melamine as functional unit and assumes
+          60,000 t/a over 8,000 h/a, or 7.5 t/h.
+      feeds:
+        state: present
+        evidence: Proposed battery limits take urea melt, ammonia, water, power, cooling and heat. Reaction
+          balance gives 2,867.96 kg urea and 195.15 kg added ammonia per tonne from patent example P.
+      product_grade_state:
+        state: present
+        evidence: 'First flowsheet specifies bulk powder to OCI GPH-LD: at least 99.8% melamine and at
+          most 0.1% moisture.'
+      route:
+        state: present
+        evidence: High-pressure non-catalytic synthesis beside a urea plant is selected over low-pressure
+          catalysis. Stages run at 385 °C and 8 MPa, then 420 °C and 7.5 MPa. Finishing by dissolution
+          and crystallisation is assumed.
+      boundary:
+        state: present
+        evidence: Proposed battery limits run from urea melt to dry bulk powder, with ammonia recovery
+          and purge pretreatment inside. Urea and ammonia manufacture, final site treatment, packaging,
+          resins and guanamines are outside.
+      assumptions:
+        state: present
+        evidence: Marked assumptions are the design rate and hours, lossless finishing for comparison,
+          the crystallisation train and full off-gas return in the integration case.
+      comparison:
+        state: present
+        evidence: Reaction balance compares the ideal reaction with example P per tonne, 2,857.02 against
+          2,867.96 kg urea. Urea integration also sets demand of 21.67 t/h prill equivalent against urea-1's
+          83.33 t/h.
+      target:
+        state: present
+        evidence: Open points and next step names a publishable stream and utility schedule for one integrated
+          train, reconciled on four elements and for grade, before tie-in sizing.
+    consistency:
+      confirmed: true
+      evidence: Recomputed 7.5 t/h, both balance columns, the 156.25 and 152.63 kg/t gaps, elemental residuals
+        (1.40, 5.75, 16.87, 2.62 kmol), 1.429 t/t fresh urea, 21.67 t/h and 26% of urea-1. All agree.
+        Urea-1 states 2,000 t/d, 8,000 h/a and a 140 bar synthesis example, and the melamine record in
+        I matches. The 99.64% intermediate misses the grade, which the brief states and covers with finishing.
+    sources:
+      confirmed: true
+      evidence: M confirms 99.8% and 0.1%, H the accepted 60,000 t/a Longhua plant, L the 10 and 20 kt/a
+        closures. P Example 1 confirms feeds, pressures, temperatures, 5,700 kg/h off-gas composition,
+        220 and 75 kg/h, 2,880 kg/h and 99.64%. W, S, G, B and F support their qualitative claims; I and
+        U were checked locally. VNCI, declared unread, is readable and consistent. Ullmann and the soft-SAFT
+        paper gave HTTP 403 but are unread pointers with no claim.
+    open: []
+    deferred:
+    - The 152.63 kg/t unassigned mass, second-stage gas, liquor purge and real ammonia makeup need integrated
+      stream data.
+    - Carbamate return, pressure lift, biuret limits and the added urea-loop duty are integration design
+      work.
+    - Electricity, steam and salt-heater fuel, and the allocation or credit choice, belong to utilities
+      and inventory work.
 ---
 # Melamine from urea and the separate guanamine feeds
 

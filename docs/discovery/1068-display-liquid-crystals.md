@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1068
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,96 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1068-display-liquid-crystals.md
+    issue: 1068
+    author: claude
+  sha256: 7329aac15f0bc9bcedee90ef4ace911af20a17738a58cc96dd94cef852b6c754
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product sets the functional unit at 1 kg of dry crystals packed under argon, and the
+          balance is carried per kilogram. No capacity: industrial scale, tonnage and batch size are OPEN
+          throughout.'
+      feeds:
+        state: present
+        evidence: Product names the bought-in ketone 4-(trans-4-propylcyclohexyl)cyclohexanone and the
+          balance fixes 1.566 kg of it with 2.223 kg halon-1202, 5.233 kg tris(diethylamino)phosphine,
+          0.930 kg bromine, 1.028 kg 3,4,5-trifluorophenol, 1.578 kg potassium carbonate and hydrogen
+          per kg.
+      product_grade_state:
+        state: present
+        evidence: Product fixes CAS 208338-50-5, C22H29F5O, trans,trans, at an ASSUMED 99.9% GC purity
+          against the 99.92% reached, with the phase transitions 43.5 and 103.0 C and one measured mixture
+          resistivity; commercial saleability at that purity is OPEN.
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects route A (ketone, difluoromethylene compound, dibromide,
+          ether, hydrogenation) as the basis of the balance, with the thioester route not selected and
+          the dithianylium route kept as the best alternative.
+      boundary:
+        state: present
+        evidence: Boundary tabulates the four synthesis steps, all chromatography, recrystallisation,
+          the final silica and argon-dried crystallisation, and solvent and halon recovery as inside;
+          feed manufacture, blending into a mixture, panel filling and end of life are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked: the 99.9% specification, joining step 5 of one company''s patent to step 4
+          of another''s, equal solvent volume in step 1 of Example 24''s predecessor, no purity correction
+          of the gross yields, and the reading of step 1''s stoichiometry.'
+      comparison:
+        state: present
+        evidence: Routes compares the three overall yields it recalculates (42.8, 14.2 and 27.4%) while
+          saying they start from different feeds, and the step-5 table compares three purification variants
+          on recovery, purity, mixture resistivity and total reagent use (12.6, 12.4 and 11.4 kg/kg).
+      target:
+        state: present
+        evidence: '''Next deliverable'' is a short source search for questions 1 and 2, with an explicit
+          rule: a kilogram-scale recipe leads to a batch block flow diagram with solvent recovery, otherwise
+          the issue is closed with this brief as the record. It is a bounded next step, though the unconditional
+          part of it is a source search rather than an engineering output.'
+    consistency:
+      confirmed: true
+      evidence: 'Ran the brief''s own script arithmetic independently: the four step yields 81.8, 99.8,
+        75.5 and 69.5% from the printed masses and the formula weights, giving 42.8% over steps 1-4 and
+        35.1% with step 5; every line of the mass balance per kilogram (ketone 1.566, halon 2.223, phosphine
+        5.233, bromine 0.930, phenol 1.028, K2CO3 1.578 in; the four by-products, the five ''charge not
+        accounted for'' lines, the four organic losses and the 0.220 kg step-5 loss out) and both totals
+        at 12.564 and 12.563 kg; every solvent volume and the 263.3 L total, the 311.0 L of water, 0.61
+        kg of silica and 0.14 kg of catalyst; the two sensitivity rows at 83 and 90% recovery; the 54%
+        of the halon charge accounted for in the isolated step-1 product; and the 4.8 kg of library gaps
+        per kilogram. All agree, and the brief states that the closure follows from booking every unisolated
+        kilogram as the feed it came from.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: the regulatory annex supports the 2021 PFAS definition covering, with noted
+        exceptions, any chemical with at least one saturated and fully fluorinated aliphatic carbon, and
+        the review supports liquid crystal monomers being described as persistent, bioaccumulative and
+        toxic pollutants. Unchecked: every source that carries a number, none of which could be retrieved.'
+    open:
+    - 'The selected route charges 2.223 kg of halon-1202 per kilogram of product, a substance whose production,
+      sale and use the ozone-depleting substances regulation prohibits outside the feedstock exemption,
+      and the brief cannot show the exemption is met because neither the conversion nor the emissions
+      are known (1.015 kg/kg is ''charge not accounted for''). Needed: evidence that the charge is entirely
+      converted with insignificant emissions, or a worked example of route C for this compound with its
+      fluoride source stated.'
+    - 'The sources that carry the quantities could not be read. The two patents the brief says the balance
+      rests on alone (the weighed charges and isolated masses of the four synthesis steps and the phase
+      transitions; the purification, 99.92% purity and the resistivity results), and the three further
+      patents behind the alternative routes and the cyanobiphenyl remark, all returned rate-limit responses.
+      The ozone regulation carrying the prohibition and the feedstock exemption, the compound record carrying
+      the identity and CAS number, the dust study behind the 12.0 ng/g median, and the hazard classifications
+      returned no text. Needed: the two main patents first, then the regulation.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Electricity, heating and cooling per kilogram are OPEN, and no energy data exist in either patent.
+    - Persistence, PFAS status and the hazards of the phosphorus waste need a study before any design.
+    - Solvent and palladium recovery rates, and whether distillation or crystallisation can replace the
+      columns, are later process questions.
 ---
 # Display liquid crystals: one fluorinated mesogen for active-matrix panels
 

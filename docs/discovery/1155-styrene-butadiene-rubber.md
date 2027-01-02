@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1155
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1155-styrene-butadiene-rubber.md
+    issue: 1155
+    author: codex
+  sha256: 26ed8c6d5e5aa6e56631aa75b7fa758552ded6ea4c2e46b2c37ec92513a4b6d8
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is 1 t of dry rubber in packed bales. Scale is 60,000 t/y, half the
+          historical Ravenna nameplate, taken as one line.
+      feeds:
+        state: present
+        evidence: Dry bale balance buys 220.07 kg of styrene and 716.24 kg of butadiene per tonne. Soap,
+          initiator, modifier, short-stop, antioxidant, acid, salt and 5,000 kg of water are listed.
+      product_grade_state:
+        state: present
+        evidence: Target is Indiapol SBR-1502 with 23.5 ± 1.0 wt% bound styrene, Mooney viscosity 52 ±
+          6 and no extender oil, as wrapped bales.
+      route:
+        state: present
+        evidence: Cold emulsion polymerisation at 5 °C and 60% conversion, with monomer recovery, acid
+          and salt coagulation, washing, drying and baling. Solution rubber is a separate case.
+      boundary:
+        state: present
+        evidence: Reference case and boundary runs from purchased monomers to packed bales. Monomer production,
+          compounding, vulcanisation and tyres are outside, and vents and aqueous residues leave to treatment.
+      assumptions:
+        state: present
+        evidence: ASSUMED items include the bale composition (936 polymer, 54 acids, 10 antioxidant),
+          99.95% monomer recovery, 5,000 kg of water and zero residual moisture.
+      comparison:
+        state: present
+        evidence: Steam of 5.5 GJ/t and 0.033% monomer loss are set beside the library's Tier-0 estimate
+          of 10.8 GJ/t and about 3%. Table 7.3 of [A] gives 3 to 8 GJ.
+      target:
+        state: present
+        evidence: 'Open points asks to reconcile the library''s Tier-0 estimate with this balance, checking
+          monomer loss and drying heat. Thin: it follows a list of data to obtain.'
+    consistency:
+      confirmed: true
+      evidence: Recomputed the monomer table, 936.312 kg of purchases, the recipe rows, 2,192 kg of additional
+        water, 111.1 kg of dryer vapour, 6,139.632 kg on both sides, 1.06 GJ/t of reaction heat and the
+        two comparisons with the library estimate. All agree. The library entry has the 97% yield and
+        3 kWh/kg quoted.
+    sources:
+      confirmed: false
+      evidence: '[A] supports the Ravenna nameplate, line range, process steps, about 5.5% organic acid,
+        0.5 to 2.0% antioxidant, about 10% water after the dewaterer and the steam, electricity and water
+        ranges. [C] supports bound styrene, Mooney viscosity and the organic acid range. [D] supports
+        both heats of polymerisation. The library links hold. Not read: [B], because the EPA link returned
+        only a viewer title page. It carries the recipe and the 60% conversion.'
+    open:
+    - '[B] the EPA report was not readable (viewer title page only). It carries the cold recipe: 60% conversion
+      at 5 °C, 28% styrene in the charge, 1.8 kg of water per kg of monomer, and the soap, initiator,
+      activator and modifier doses. Every gross and recycle flow rests on it. Needed: a reading of printed
+      page 39.'
+    - 'Open points asks to verify one line''s grade, conversion and recycle purity together before the
+      route is promoted. Needed: that matched evidence, or a decision that a concept entry may start on
+      the combined sources.'
+    deferred:
+    - Short-stop and coagulation recipe, additive retention, fines and bale moisture.
+    - Monomer split between purge, condensate, bale and vent, and wash water reuse.
+    - Separate metering of refrigeration, stripping and drying.
 ---
 # Styrene-butadiene rubber by cold emulsion polymerisation
 

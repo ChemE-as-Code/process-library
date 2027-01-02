@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1059
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,96 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1059-lactose-recovery.md
+    issue: 1059
+    author: claude
+  sha256: 1b62e36d3eb9a3c4fbf2cef064b7098542d2173a7034ec6987caccdb29d5ae17
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The head sets the functional unit at 1,000 kg of powder with 5.2% total moisture, and
+          Routes adds an ASSUMED reference capacity of 25,000 t/a needing about 1.06 Mt/a of permeate,
+          132 t/h over 8,000 h.
+      feeds:
+        state: present
+        evidence: Boundary and the balance fix 42,228 kg of sweet-whey UF permeate at 4.3% solids with
+          lactose 80% of solids, plus 994 kg of wash water, per tonne of product; electricity, steam,
+          cooling, cleaning chemicals and packaging are listed as well.
+      product_grade_state:
+        state: present
+        evidence: 'Product sets refined edible grade at 100 mesh: at least 99.5% lactose on dry matter,
+          protein at most 0.15%, ash at most 0.20%, with 99.6% lactose and 5.2% total moisture (4.97%
+          of it crystal water) ASSUMED inside the limits.'
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects UF permeate, reverse osmosis, evaporation, cooling
+          crystallisation, washing and fluid-bed drying, and rejects the membrane-plus-spray-drying route
+          of the paper named in the issue as not reaching edible purity.
+      boundary:
+        state: present
+        evidence: 'Boundary and process chain starts at liquid UF permeate, explicitly leaving ultrafiltration,
+          cheese making, mother liquor drying and effluent treatment outside, and records that reverse
+          osmosis is counted here and only here, not in #750.'
+      assumptions:
+        state: present
+        evidence: 'Marked: 5.2% moisture and 99.6% lactose, 1 kg of wash water per kg of crystals as the
+          total, no solids through the reverse-osmosis membrane, spent wash saturated and not recycled,
+          impurities leaving with the mother liquor, and the dryer feed read as 10% free water.'
+      comparison:
+        state: present
+        evidence: Checks against the sources put the modelled 85% crystallisation against the thesis's
+          83%, the 18% lactose mother liquor against a reported 20% (and 49% of dry matter against 54
+          and 58%), and the 10% fines loss against a patent's 17%.
+      target:
+        state: present
+        evidence: '''Open points and next deliverable'' names a block flow diagram with a balance on lactose,
+          salts, protein and water including the wash recycle and its purge, with points 1-4 to be settled
+          first and the crystalliser to track both anomers.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed the whole balance: dry matter 948.0 and lactose 944.2 kg; crystal water 49.7
+        kg (4.97%) from the monohydrate; permeate lactose 1,452.6, solids 1,815.8 and permeate 42,228
+        kg; reverse osmosis to 20% removing 33,149 and evaporation to 60% removing 6,053 kg; the crystallisation
+        solving to 1,235.0 kg crystallised and 217.7 kg dissolved at 0.19 kg/kg water, i.e. 85% of the
+        feed lactose; the wash step, where 169.5 kg dissolves and the spent liquor (892.0 kg water) is
+        exactly saturated, leaving 944.2 kg of anhydrous lactose and 49.7 kg of crystal water in the cake;
+        the 121.3 kg of fines as the difference to 65%; the dryer removing about 108 kg from a 90%-solids
+        cake; both balance totals at 43,221.5 kg with each column closing; the mother liquor at 18.3%
+        lactose and 37.7% solids; all six sensitivity rows; the energy table (13.7 GJ, 190 kWh with MVR,
+        4.6 GJ and 2.0 t of steam in three effects, 1.9 GJ preheat, 67 kWh for reverse osmosis at 40 bar,
+        0.6 GJ cooling, 0.3 GJ drying); 190 kg of COD; and the 3.2 t of product per tonne of WPC80 from
+        #750. All agree within rounding. The washing ceiling of 73% recomputes to about 71-73% depending
+        on how cake moisture is credited, which does not change its use as a ceiling.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: the thesis supports the 60-65% industrial recovery, 2,256 kJ/kg, the 55 kJ/kg
+        crystallisation heat, the 16 kg/h pilot and the 83% ceiling at 20 C; the membrane paper supports
+        94.1% lactose on dry matter, the 5 L/h dryer feed and its own call for a full mass balance; the
+        two announcements support 80,000 and 25,000 t/a of dry-blend lactose; the decanter supplier supports
+        90% dry solids and three counter-current washes; the trade listing supports an edible 100-mesh
+        alpha-monohydrate made by single crystallisation. Unchecked: the grade standard and the crystallisation
+        patents, none reachable.'
+    open:
+    - 'Several sources carrying defining numbers could not be read. The grade standard (1), which sets
+      the refined edible limits, the 6.0% moisture and the 100-mesh sieve, was not found at its address.
+      The crystallisation patent (5), which carries the 18-20% and 58-62% solids, the cooling range, the
+      solubility at 12 C, the 80% lactose in permeate solids and the 60-65% range, and the patents (2),
+      (13) and (16) behind the moisture, the wash ratio, the plant run and the fines loss, returned rate-limit
+      responses. The food-industry reference document (14) was served an outage page and the mother-liquor
+      analysis (15) did not load. Needed: (1) and (5) first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A plant recovery for the refined grade, with matched permeate analysis and product moisture, is
+      the most important missing number; the 65% used is for lactose in general.
+    - Wash water per stage, the spent-wash recycle and its purge, and salt and protein carried by the
+      crystals, need measurement before the diagram's recycle can be closed.
+    - Whether the mother liquor is a co-product or a waste needs a price and an allocation decision under
+      docs/system-model.md, which is LCI work, not brief work.
 ---
 # Lactose recovery: refined edible lactose from sweet-whey permeate
 

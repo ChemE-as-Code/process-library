@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1124
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,69 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1124-graphite-electrodes.md
+    issue: 1124
+    author: codex
+  sha256: 90837468609420747ff43c7039a86daaa9a9d6aa869bb1eed89a408502c86d05
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Recommended product fixes 1,000 kg of finished electrode bodies. Route and boundary
+          quotes 100,000 t/year for the HEG site as scale, not as a design capacity.
+      feeds:
+        state: present
+        evidence: Screening mass balance takes 915 kg of calcined petroleum needle coke, 200 kg of binder
+          pitch, 60 kg of retained impregnation pitch and 15 kg of packing coke per tonne.
+      product_grade_state:
+        state: present
+        evidence: Ultra-high-power bodies of 700 mm nominal diameter, machined with sockets, at the factory
+          gate. Nipples and packaging are not counted.
+      route:
+        state: present
+        evidence: Lengthwise graphitisation is selected after extrusion, baking, one pitch impregnation
+          and rebaking, and is followed by machining. Acheson furnaces are the alternative.
+      boundary:
+        state: present
+        evidence: Boundary table keeps sizing, mixing, baking, impregnation, graphitisation and machining
+          inside. Needle coke calcining, pitch production and furnace use are outside.
+      assumptions:
+        state: present
+        evidence: All stage flows are ASSUMED, as are 8 GJ of baking gas, 3,500 kWh for graphitisation,
+          1.8 kJ/(kg K) and 80% carbon in the pitch vapour.
+      comparison:
+        state: present
+        evidence: Energy sets 12.6 GJ of graphitisation power inside the 9 to 20 GJ/t quoted from [2],
+          and packing makeup of 15 kg inside 12 to 18 kg/t.
+      target:
+        state: absent
+        evidence: 'Library links and qualification lists plant and trial data in two tiers, without choosing
+          one as the next output. Close call: the first tier names a grade-specific plant campaign.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed every stage mass, the 1,190 kg total on both sides, the 12.6 GJ and 5.81 GJ
+        figures and the CO2 rows (440, 381.3 and 55, total 876.3 kg). All agree. The three named library
+        entries exist and match their descriptions: the silicon feed accepts prebaked carbon or graphite,
+        both steel routes use the generic electrode, and the baked entry has no graphitisation.'
+    sources:
+      confirmed: false
+      evidence: No external source could be read. [1] HEG's plant page and [3] the GrafTech filing were
+        excluded by robots rules. The link for [2], the non-ferrous metals BREF, returned a temporary
+        unavailability notice instead of the document. The library links were checked in the repository
+        and hold.
+    open:
+    - 'None of the three sources was readable: [1] HEG (robots rule) carries the 700 mm grade, the lengthwise
+      furnaces at Mandideep and 100,000 t/year; [2] the JRC reference document (service unavailable) carries
+      the baking and graphitisation energy, packing consumption, furnace comparison and abatement; [3]
+      GrafTech (robots rule) carries the process sequence. The product grade and route rest on [1]. Needed:
+      a reading of the cited passages.'
+    deferred:
+    - Plant yields, scrap return and stage metering for this grade and diameter.
+    - Carbon in the graphitisation off-gas, sulfur split and fume release rates.
+    - Coke and pitch assays, pore uptake, repeat impregnation and furnace schedules.
 ---
 # Graphite electrodes for electric arc furnaces
 

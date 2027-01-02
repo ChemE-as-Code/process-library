@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1120
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1120-ethylene-vinyl-acetate.md
+    issue: 1120
+    author: claude
+  sha256: 1dca84a5c64b5b35236dcb09d50d0a64c5a52a22434021180d9b5b220c9c78d4
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of pellets at the plant gate; Plants notes that the 24.4 t/h reference
+          run equals 195 kt/a at an ASSUMED 8,000 h/a.
+      feeds:
+        state: present
+        evidence: 'Plant balance: 836.4 kg ethylene and 183.6 kg vinyl acetate fresh per tonne, 2,914
+          kg returned; Other feeds lists propene 0.5-2 kg, peroxides 0.2-0.5 kg and 2.8 m³ water.'
+      product_grade_state:
+        state: present
+        evidence: 'Product table: pellets with 18 wt% vinyl acetate and melt flow rate 2.6 g/10 min, matched
+          to a sold grade. Residual monomer and gel limits are OPEN.'
+      route:
+        state: present
+        evidence: Routes table selects the high-pressure tubular reactor at 270 MPa with four peroxide
+          injections; autoclave is a variant, solution and emulsion routes are not selected.
+      boundary:
+        state: present
+        evidence: Boundary lists inside units from booster compressor to degassing and vent treatment,
+          including vinyl acetate distillation and drying, plus what enters, leaves and stays outside.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED: loss with the product''s composition, 15% of gas staying in the melt,
+          LDPE peroxide use as stand-in, compressor efficiencies and 8,000 h/a.'
+      comparison:
+        state: present
+        evidence: Energy compares 688-738 kWh/t calculated compression with 1,250 kWh/t total power reported
+          for European EVA lines; Library links compares conversion, peak temperature and chain-transfer
+          agent with ldpe-1.
+      target:
+        state: present
+        evidence: 'Priority recommendation names the next work: extend the ldpe-1 flowsheet with vinyl
+          acetate at one conversion of 25.4%, two columns and a dryer, and test it against 1,020 kg/t
+          and 1,250 kWh/t.'
+    consistency:
+      confirmed: true
+      evidence: 'Reran the printed script: conversions of 25.4, 23.0, 28.4 and 25.5%, every plant balance
+        row, 9.2 kg/t unlocated loss, 195 kt/a, all compressor figures at three recycle splits, the sensitivity
+        table, 3.3 GJ/t reaction heat and the 28% illustrations reproduce. Compression 688-738 plus 70
+        kWh leaves 442-492 of 1,250. The recycle split, efficiencies and heat of polymerisation match
+        ldpe-1, the 90 ppm water and 200 kt/a match vinyl-acetate-1, and the library EVA activity uses
+        the same monomer and power figures. The eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 2 (Tables 3.4, 3.10, 12.7, 12.8 and 13.3, adiabatic conversion rule, line
+        sizes, degassing time, relief to air), 8 (density, heat of polymerisation, flash point, flammable
+        limits, UN1301), 9 (18% vinyl acetate, 0.941 g/cm³), 10 (up to 40% vinyl acetate and 100 kt/a
+        by autoclave, tubular and autoclave offers), 11 (200 kt/a of EVA and LDPE), 12 (200 kt/a), 13
+        (300 and 100 kt/a, mainly EVA). Unreachable: patents 1, 3, 4, 4b, 5, 6 and 7 (HTTP 429). Patent
+        1 alone carries the reference run, reactor conditions and vinyl acetate purification, so the scope-defining
+        evidence is unread.'
+    open:
+    - 'Unreachable sources, all HTTP 429: US 10,005,862 [1] carries the reference run, its monomer flows,
+      reactor conditions and the purification scheme; US 11,591,421 [3] the 28% tubular grade; US 11,584,814
+      [4] the autoclave data and US 4,091,200 [4b] the decomposition trials; US 5,135,988 [5], US 3,325,460
+      [6] and US 6,245,851 [7] the limits of the other routes. Needed: a reading at the cited columns,
+      first [1], columns 7 to 11.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Vinyl acetate flow in the low-pressure recycle, column duties and the purge, which the later flowsheet
+      has to settle.
+    - A mixture equation of state for ethylene, vinyl acetate and copolymer up to 270 MPa.
+    - Safety review of runaway decomposition and relief, acetic acid corrosion, and the 28% grade as second
+      case.
 ---
 # Ethylene-vinyl acetate copolymer (EVA)
 
