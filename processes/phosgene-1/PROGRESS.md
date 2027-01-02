@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2027-01-02 | DESIGN.md, README.md | Clarified the unknown direction of duty errors and the disagreement on S7 purity margin in D-016 and the README | library#3156 |
 | 2026-12-30 | DESIGN.md | Clarified the uncertainty from missing phosgene binary parameters, the retained E-103 duty and the effect of dissolved CO on S7 purity (D-015, D-016) | library#2878 |
 | 2026-12-27 | DESIGN.md | D-014 (Aspen primary, model choices, diagnostics), D-015 (comparison with the hand balance, classified), D-016 (open: scrubber needs about 115 kW cooling, missing phosgene binary parameters, dissolved CO against the purity spec) | ADR 0122, library#1941 and #2120 |
 | 2026-12-27 | process/flowsheet.yaml | Mass flows of S3-S6, S31, S32 now Aspen's (17 700.8 -> 17 700.807996, 2526.298 -> 2526.2979984, 2795.68 -> 2795.6800008 kg/h; origin simulated); their stream `design:` blocks reformatted to block style after `simulate --fill` | the simulator publishes flows only; compositions stay propagate's |
