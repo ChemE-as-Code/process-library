@@ -1,4 +1,4 @@
-"""Synthetic briefs only. No library process acquires a gate."""
+"""Phase-2 gate tests using synthetic process folders."""
 
 import json
 import re
@@ -100,3 +100,17 @@ def test_template(case):
     brief.evaluate(folder, manifest, data)
     assert "gate: unaccepted" in path.read_text()
     assert brief.label(folder, manifest) == brief.NO
+
+
+def test_source_confirmation_with_deferred_design_work(case):
+    folder, manifest, data = case
+    data["deferred"] = ["Select metallurgy", "3 - Develop BFD. Map the recycle."]
+    data["sources"] = {"confirmed": False, "evidence": "Capacity reference inaccessible"}
+    brief.evaluate(folder, manifest, data)
+    assert brief.label(folder, manifest) == brief.NO
+
+    data["sources"] = {"confirmed": True, "evidence": "Archived reference confirms capacity"}
+    brief.evaluate(folder, manifest, data)
+    assert brief.label(folder, manifest) != brief.NO
+    saved = json.loads((folder / brief.RECORD).read_text())
+    assert saved["findings"]["deferred"] == data["deferred"]

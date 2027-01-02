@@ -20,6 +20,10 @@ All following site and grade choices are **ASSUMED** for comparison.
 - Pressurised liquid isobutene and compressed gaseous CO treated as pure for stoichiometry, liquid demineralised water and aqueous sulfuric acid from [sulfuric-acid-1](../sulfuric-acid-1/) after strength adjustment. Delivery pressures, temperatures, actual assays and tolerable moisture, inerts and oxygenates remain open.
 - Distilled liquid at 50 °C near atmospheric pressure in heated storage, at least 99 wt% pivalic acid. Confirm freezing margin, colour, water, sulfate and higher-acid limits before defining a registry grade.
 
+Compare direct tert-butanol feed with purified isobutene per tonne of finished
+acid at the proposed grade. Track water entering the acid loop and the need
+for reconcentration, excluding manufacture of either purchased feed.
+
 ## Chemistry and evidence
 
 Select aqueous sulfuric acid for the measured mixing sensitivity [B], local supply option and potential recovery by settling and reconcentration. Dilution creates a corrosion and evaporation burden. BF3 with water [P] requires tracking volatile catalyst and fluoride losses. A phosphoric acid carrier would add another acid to the recovery balance. HF would require dedicated vapour recovery and fluoride-compatible containment [H]. No comparable recycle efficiencies or corrosion rates established.
