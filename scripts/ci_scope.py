@@ -113,6 +113,7 @@ TOOLING_SCRIPTS = (
     "open_electricity",
     "open_gas",
     "open_input_output",
+    "open_long_tail",
     "open_steam",
     "publication",
     "reactions",

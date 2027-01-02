@@ -1558,3 +1558,50 @@ of components. We could not verify permission to republish those factors under C
 through TRACI or directly. EF 3.1 redistribution is also unresolved (see [background](background.md)).
 An explicit grant or independently redistributable factors are needed before method installation
 and non-zero toxicity score tests.
+
+## 9. Chemical long tail (#3168, part of #3152)
+
+The [long-tail worksheet](https://github.com/ChemE-as-Code/process-library/blob/main/lci/open/coverage/long-tail.yaml)
+ranks 35 specialty chemicals separately from the volume-weighted climate list. It is a curated
+queue for this batch. The climate ranking and its coverage totals stay unchanged.
+
+1. At revision `8f6b1efc1`, read each `processes/*/process.yaml` once. Count each distinct
+   `chemical` in that file's `chemistry.inputs` once, across all roles, using exact registry
+   slugs. Exclude climate candidates, main products and co-products, and existing open supplies
+   for the same product. For example, methyl acetate already leaves polyvinyl-alcohol-1.
+   Potassium acetate on a dry basis is distinct from the existing 5% solution proxy.
+2. Select families from the open references keyed in the worksheet. The CHEM21 guide motivates
+   ester solvents, FDA ingredient descriptions motivate preservative and buffer salts, and
+   the NIOSH entry motivates solid fluorides. Include related acids' esters and salts by
+   chemical analogy. Supported catalyst studies motivate metal sources and carriers, including
+   [cobalt nitrate on alumina](https://pmc.ncbi.nlm.nih.gov/articles/PMC7701272/).
+   Family references establish a use case and need not mention every analogue. No licensed
+   product list or inventory was consulted.
+3. Sort by decreasing process count. Two processes use potassium acetate and one uses
+   magnesium nitrate. Among zero-count ties put examples from the literature and catalyst
+   components first, then related compounds with a balance from available feeds, then
+   follow-ups needing route or feed review. Order within these groups is editorial.
+   The last five rows have no reaction yet. Counts are a snapshot, not a live build input.
+
+### Batch 1
+
+Run `python3 scripts/open_long_tail.py` to regenerate the first 30 activities or add
+`--check` to verify them. Each reaction row gives one mole of product and two
+formula/coefficient pairs for feeds. The generator balances remaining H and O as water
+and converts molar ratios to mass per kg using
+[CIAAW atomic weights](https://www.ciaaw.org/abridged-atomic-weights.htm).
+For instance, magnesium nitrate needs two moles of nitric acid, so each kg takes
+2 × 63.012 / 148.313 / 0.60 = 1.416 kg of the Atlas acid solution.
+The formula for a salt denotes dry equivalent even where the commercial product is hydrated.
+
+These are global Tier-0 screening estimates. Routes, ideal recycle and utilities are ASSUMED.
+The common separation duty is especially uncertain for dilute feeds and distillations.
+Activated alumina covers dehydration only, without shaping or pore control. The model
+omits process losses, including fluoride releases. No independent product-specific open
+climate benchmarks were established for this batch.
+
+In the default-site open build, all 30 have IPCC AR6 GWP100 results, from 1.15
+(activated alumina) to 8.53 (dimethyl adipate) kg CO2e/kg. These screening results
+exclude any unlinked upstream exchanges. The plausibility screen flags the purchased
+mass for nickel oxide. The 0.786 kg nickel input plus 0.214 kg oxygen from ambient
+air closes one kg of NiO. Air is outside the purchased inputs.
