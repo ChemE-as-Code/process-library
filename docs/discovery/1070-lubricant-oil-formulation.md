@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1070
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: absent
+  target: absent
+---
 # Lubricant oil formulation for gasoline engines
 
 [Issue #1070](https://github.com/ChemE-as-Code/process-library/issues/1070) · P3 ·

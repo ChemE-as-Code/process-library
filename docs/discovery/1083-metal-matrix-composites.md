@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1083
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Metal matrix composites: stir-cast aluminium with silicon carbide particles
 
 **Unreviewed discovery brief for [#1083](https://github.com/ChemE-as-Code/process-library/issues/1083) under tracker [#174](https://github.com/ChemE-as-Code/process-library/issues/174).** Priority P3. No process ID is reserved. Calculation maturity and review: **not assessed**.

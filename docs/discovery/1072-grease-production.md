@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1072
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: absent
+---
 # Grease production with lithium 12-hydroxystearate
 
 **Proposed · unreviewed · P3** · [Issue #1072](https://github.com/ChemE-as-Code/process-library/issues/1072) · [Coverage #174](https://github.com/ChemE-as-Code/process-library/issues/174)
