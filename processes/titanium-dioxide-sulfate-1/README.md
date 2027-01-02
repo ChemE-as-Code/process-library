@@ -11,9 +11,11 @@ and 3.23 t of gypsum waste on a dry crystal basis.
 
 Run `cheme run scripts/balance.py` for the continuous equivalent.
 ASSUMED pure feed and complete recovery make titanium demand optimistic.
-Utilities use historical EU proxies. The open mining proxy covers electricity only. The [chloride route](../titanium-dioxide-1/)
+Utilities use historical EU proxies. The open mining proxy covers electricity use and
+particulate emissions. The [chloride route](../titanium-dioxide-1/)
 ends before finishing, so compare boundaries before comparing energy.
 
-**OPEN** site-specific ore supply inventory, iron solubility, wash and evaporation loads,
+**OPEN** site-specific ore supply inventory, iron solubility, crystalliser (C101) cooling duty,
+wash and evaporation loads,
 kiln and scrubber emissions, grade qualification, copperas market and waste
 characterisation. All burdens stay with pigment. The LCA is incomplete.

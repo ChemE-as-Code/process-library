@@ -42,6 +42,7 @@ cake dissolution. Set net water by ASSUMED 22% acid after hydrolysis
 is an ASSUMED bookkeeping basis for variable precipitate hydration.
 These are ideal splits, particularly iron removal from dilute liquor.
 Solubility, intermediate concentration and evaporation duties are OPEN.
+The cooling duty for crystalliser C101 is also OPEN.
 
 Neutralise all 1.5 mol residual acid per mol Ti with quicklime to avoid an
 acid recycle and expose the gypsum burden. Count active CaO only and
@@ -72,4 +73,4 @@ Real dissolved salts, leaching, scrubber losses, dust and acid mist are OPEN.
 The local inventory defers background links to Atlas. For ilmenite use
 the Atlas ilmenite-ore mining proxy kg for kg (ASSUMED similar grade,
 52.6% oxide equivalent versus about 50%). The open proxy covers electricity
-only. Site-specific mining and beneficiation inventories remain OPEN.
+and particulate emissions. Site-specific mining and beneficiation inventories remain OPEN.
