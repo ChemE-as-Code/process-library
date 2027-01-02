@@ -1,0 +1,88 @@
+# Process Atlas manifest of mtbe-tba-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+# New Tier 2 concept entry for process-library#1887 (the MTBE half of #1909).
+schema: cheme-as-code/process/v1
+id: mtbe-tba-1
+title: Methyl tert-butyl ether from the isobutene of tert-butanol dehydration and methanol (150 kt/a)
+summary: >-
+  Isobutene from tert-butanol dehydration and methanol react over acidic ion-exchange resin in two
+  cooled beds; one column at 7 bar returns the unreacted feeds and yields 99.66 wt% MTBE, without a
+  water wash. 150 kt/a, concept stage, balance solved by core, preliminary LCI.
+description: |
+  The last step of the chain propylene oxide/tert-butanol, isobutene, MTBE. Isobutene and methanol
+  react to MTBE, C4H8 + CH3OH <=> (CH3)3COCH3, in the liquid over a strongly acidic ion-exchange
+  resin, at 343 K in a first cooled bed and at 318 K in a second. With 10 % methanol excess the two
+  beds convert 94.5 % of the isobutene, a little below the calculated equilibrium. A little
+  isobutene dimerises, and the water traces of the feeds form tert-butanol.
+
+  The isobutene comes from isobutene-tba-1 and holds no inert C4, so nothing but MTBE has to leave.
+  At 7 bar the methanol/MTBE azeotrope is rich enough in methanol for one column to take all the
+  methanol overhead with the unreacted isobutene and some MTBE. This distillate returns to the
+  reactor, with a 0.5 % purge; MTBE leaves at the bottom. The pressure column follows
+  US 4,198,530 A. There is no water wash and no methanol column, unlike in mtbe-1, which works on a
+  C4 raffinate.
+
+  cheme-as-code solves the balance with two design specifications (the product rate, the methanol
+  ratio) and one tear. A check script compares the conversions with the equilibrium and the column
+  split with a 30-stage calculation. Per kg of MTBE product: 0.638 kg isobutene, 0.363 kg methanol,
+  0.129 kWh LP steam, 0.256 kWh to cooling water, 0.0009 kWh electricity (process pumps only).
+  Steam and electricity are lower estimates. See DESIGN.md for every assumption.
+families: [oxygenates]
+keywords: [MTBE, methyl tert-butyl ether, tert-butyl methyl ether, etherification, isobutene, isobutylene, methanol, tert-butanol, PO/TBA, ion-exchange resin, azeotrope, pressure distillation, recycle, fuel oxygenate, design specification]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, fuels]
+  unit_operations: [reaction, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Conversions, selectivity and the
+# column split are assumed (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process propagate --check): two design specifications and one tear. The conversions
+    (88 % and 54 %) are ASSUMED at 96 to 98 % of the equilibrium that scripts/limits_check.py
+    calculates from a published constant and modified UNIFAC (Dortmund); the selectivity of 99.5 mol%
+    is a licensor figure quoted by a public report. The column split is ASSUMED and agrees with the
+    same script's 30-stage calculation (constant molar overflow); its azeotrope matches a patent's
+    measured 14 wt% methanol at atmospheric pressure, but is unchecked at 7 bar. The reactor duties
+    are core's; scripts/balance.py gives the others. Preliminary gate-to-gate LCI: isobutene linked
+    to isobutene-tba-1, whose tert-butanol comes from isobutene hydration and not from a PO/TBA
+    plant, so the linked footprint is not that of the PO/TBA chain (DESIGN.md D-008); methanol linked
+    to methanol-1; the resin is cut off. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: isobutene, role: feedstock, inventory_key: "feed:IBF", note: "High-purity isobutene (99.997 wt%) from isobutene-tba-1, 0.638 kg/kg, D-003"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOF", note: "Grade AA methanol (500 ppm(wt) water) from methanol-1, 0.363 kg/kg, D-003"}
+  outputs:
+    - {chemical: methyl-tert-butyl-ether, role: main-product, inventory_key: "product:MTBEP", note: "99.66 wt% MTBE with 0.26 wt% diisobutene and 0.08 wt% tert-butanol, liquid, 18.75 t/h"}
+    - {chemical: methyl-tert-butyl-ether, role: waste, inventory_key: "product:PUR", note: "Recycle purge: about 66 wt% MTBE, 21 wt% methanol, 13 wt% isobutene, 1.4 g/kg, to incineration (D-006)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.129 kWh/kg of LP steam 450 kPa(a): reboiler of C-101 (2.42 MW), a lower estimate (D-009)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0009 kWh/kg: process pumps only, a lower bound (I-05)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.256 kWh/kg removed: both reactors, the intercooler, C-101's condenser and the product cooler"}
+basis:
+  capacity: "150 kt/a of MTBE product (18.75 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside a tert-butanol dehydration plant, not chosen
+references:
+  - {title: "process-library#1887: tracker of the Rotterdam cluster processes", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "process-library#1909: isobutene and MTBE from tert-butanol", url: "https://github.com/ChemE-as-Code/process-library/issues/1909"}
+  - {title: "US 4,198,530 A (1980) Production of tertiary butyl methyl ether (Atlantic Richfield): methanol excess, reactor temperatures, the pressure column that takes the methanol overhead with the C4", url: "https://patents.google.com/patent/US4198530A/en"}
+  - {title: "Murat, M.N.; Mohamed, A.R.; Bhatia, S. (2003) Modeling of a reactive distillation column: methyl tertiary butyl ether (MTBE) simulation studies. IIUM Engineering Journal 4(2), 13-30 (open access): equilibrium constant and rate law", url: "https://journals.iium.edu.my/ejournal/index.php/iiumej/article/download/371/319/1573"}
+  - {title: "Yong, W.X.T. and Keys, A.J. (2021) Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam (PBL and TNO, MIDDEN): reactor arrangement and selectivity, as read for the library's brief on #1909", url: "https://publications.tno.nl/publication/34638347/XNBvJD/yong-2021-decarbonisation.pdf"}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0: node M6, comparison only (NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): property values, modified UNIFAC (Dortmund) read at run time (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/mtbe-tba-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

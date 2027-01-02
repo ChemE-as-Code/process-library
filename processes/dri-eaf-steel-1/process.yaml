@@ -1,0 +1,31 @@
+schema: cheme-as-code/process/v1
+id: dri-eaf-steel-1
+title: Liquid steel by gas direct reduction and electric arc furnace
+summary: Cold iron from a natural gas reduction shaft supplies 80% of the metallic charge. The arc shop taps 284 t/h of liquid crude steel.
+families: [iron-steel]
+keywords: [DRI, MIDREX, EAF, natural gas, steel]
+maturity: concept
+validation: {status: unreviewed}
+chemistry:
+  inputs:
+    - {chemical: iron-ore-pellets, role: feedstock, inventory_key: "feed:PEL"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG"}
+    - {chemical: steel-scrap, role: feedstock, inventory_key: "feed:SCRAP"}
+    - {chemical: hard-coal, role: feedstock, inventory_key: "feed:COAL"}
+    - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:LIME"}
+    - {chemical: carbon-electrode, role: feedstock, inventory_key: "feed:ELD"}
+    - {chemical: oxygen, role: reactant, inventory_key: "feed:OXY"}
+    - {chemical: air, role: reactant, inventory_key: "feed:AIR", note: "Also feed:HOOD"}
+  outputs:
+    - {chemical: crude-steel, role: main-product, inventory_key: "product:STEEL"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Arc power plus feed:AUX for reduction"}
+basis: {capacity: "2 Mt/a cold DRI (ASSUMED)"}
+publication: {status: public, license: CC-BY-4.0}
+references:
+  - {title: "Lüngen and Schmöle (2022), History, developments and processes of direct reduction of iron ores, pp. 4–6", url: "https://vdeh.de/media/luengen_dri_ecic_2022.pdf"}
+  - {title: "IEAGHG 2024-02 Clean Steel, PDF p. 63, NG-DRI+EAF", url: "https://publications.ieaghg.org/technicalreports/2024-02%20Clean%20Steel%20An%20environmental%20and%20technoeconomic%20outlook%20of%20a%20disruptive%20technology.pdf"}
+  - {title: "IEA (2020), Iron and Steel Technology Roadmap, pp. 42–43", url: "https://www.iea.org/reports/iron-and-steel-technology-roadmap"}
+  - {title: "Kirschen, Hay and Echterhof (2021), Processes 9, 402, Tables 1 and 2", doi: 10.3390/pr9020402}
+repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/dri-eaf-steel-1, access: public}

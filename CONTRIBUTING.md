@@ -31,6 +31,9 @@ process's URL in the Atlas.
 
 ### 2. Fill in `process.yaml`
 
+For a new design brief, fill in the eight sections of the copied `DESIGN.md` and declare
+`brief` in the manifest. Follow the [phase-2 procedure](docs/process-development.md#design-brief-acceptance).
+
 Keep the template's `publication: {status: public, license: CC-BY-4.0}`: a new entry is public
 ([Publishing a process](#publishing-a-process)), so write its `README.md` and `DESIGN.md` for the
 public.
@@ -230,6 +233,13 @@ uv run scripts/build_lci.py ... --strict   # with an LCI dataset
 ```
 
 CI runs the same, and the public build (`--public`, see [Publishing a process](#publishing-a-process)).
+
+CI also fails a plant whose LCA files are not current (`cheme assess lca --check`,
+[ADR 0038](docs/adr/0038-ci-checks-each-plants-lca-files.md)). After a change to an LCA input
+(`process.yaml`, the flowsheet, `lca/lca.yaml`, ...), run `cheme assess lca --write` in the process
+folder with the pinned core. After a core pin bump, run `cheme assess lca --write` in every plant
+with an `lca/lca.yaml`, in the same pull request. Never edit `lca/manifest.json` by hand, and read
+the diff before committing: a changed result is a design change.
 
 CI installs core and pyDEXPI anonymously (both are public), so a pull request from a fork runs
 every job too. Run the commands above yourself as well and say so in the pull request.

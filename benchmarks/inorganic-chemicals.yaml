@@ -185,6 +185,86 @@ kpis:
     title: Dichlorodimethylsilane consumption per kg of tert-butyldimethylsilyl chloride
     unit: kg/kg
     no_open_reference: "No open source with a plant's silane use per kg of TBSCl found (searched 2026-11-12 as for tbscl-specific-tert-butyl-chloride). Only the stoichiometric floor, 0.856 kg/kg, is known."
+  tio2-sulfate-ore:
+    title: Ilmenite concentrate per unit of sulfate pigment
+    unit: kg/kg
+    description: Ilmenite concentrate relative to dry pigment production.
+    references:
+      - id: lvic-s-2007-table-3-35-ore
+        range: [0.22, 2.54]
+        basis: unallocated
+        conditions:
+          technology: sulfate process
+          product: titanium dioxide pigment
+          region: EU
+          year: 1999
+        source:
+          citation: "European Commission (2007), LVIC-S BREF, titanium dioxide"
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: "Table 3.35, site extremes"
+          kind: bref
+          accessed: "2027-01-02"
+        note: "Inside at 1.90. Some sites blend slag."
+  tio2-sulfate-oxide:
+    title: TiO2 equivalent in feed per unit of sulfate pigment
+    unit: kg/kg
+    description: TiO2 equivalent in feed relative to dry pigment production.
+    references:
+      - id: lvic-s-2007-table-3-35-oxide
+        range: [1.057, 1.222]
+        basis: unallocated
+        conditions:
+          technology: sulfate process
+          product: titanium dioxide pigment
+          region: EU
+          year: 1999
+        source:
+          citation: "European Commission (2007), LVIC-S BREF, titanium dioxide"
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: "Table 3.35, site extremes"
+          kind: bref
+          accessed: "2027-01-02"
+        note: "Outside below at 1.00 because the ideal model loses no titanium."
+  tio2-sulfate-acid:
+    title: Fresh sulfuric acid as pure acid per unit of sulfate pigment
+    unit: kg/kg
+    description: Fresh sulfuric acid as pure acid relative to dry pigment production.
+    references:
+      - id: lvic-s-2007-table-3-36-acid
+        range: [0.956, 3.74]
+        basis: unallocated
+        conditions:
+          technology: sulfate process
+          product: titanium dioxide pigment
+          region: EU
+          year: 1999
+        source:
+          citation: "European Commission (2007), LVIC-S BREF, titanium dioxide"
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: "Table 3.36, site extremes"
+          kind: bref
+          accessed: "2027-01-02"
+        note: "Inside at 3.07 with no spent acid recycle."
+  tio2-sulfate-energy:
+    title: Site energy per unit of sulfate pigment
+    unit: GJ/t
+    description: Site energy relative to dry pigment production.
+    references:
+      - id: lvic-s-2007-table-3-39-energy
+        range: [23.7, 45.3]
+        basis: unallocated
+        conditions:
+          technology: sulfate process
+          product: titanium dioxide pigment
+          region: EU
+          year: 1999
+        source:
+          citation: "European Commission (2007), LVIC-S BREF, titanium dioxide"
+          url: https://eipie.eu/wp-content/uploads/2025/06/lvic-s_bref_0907.pdf
+          locator: "Table 3.39, site extremes"
+          kind: bref
+          accessed: "2027-01-02"
+        note: "Inside at 27.9 by construction from selected section means. Cooling and coating remain open."
   tio2-specific-coke:
     title: Coke per kg of titanium dioxide (chloride process)
     unit: kg/kg
@@ -907,6 +987,14 @@ datasets:
     kpis:
       tbscl-specific-tert-butyl-chloride: {expression: feed:TBUCLF / product:TBSCLP, per: product:TBSCLP}
       tbscl-specific-dichlorodimethylsilane: {expression: feed:SILF / product:TBSCLP, per: product:TBSCLP}
+  - process: titanium-dioxide-sulfate-1
+    dataset: titanium-dioxide-by-the-sulfate-process
+    conditions: {technology: "ilmenite digestion and lime neutralisation", basis: "ideal recovery, uncoated anatase, ASSUMED utility proxies per DESIGN.md D-003"}
+    kpis:
+      tio2-sulfate-ore: {expression: feed:ORE / product:PIG, per: product:PIG, reference: lvic-s-2007-table-3-35-ore}
+      tio2-sulfate-oxide: {expression: feed:ORE * 79.865 / 151.709 / product:PIG, per: product:PIG, reference: lvic-s-2007-table-3-35-oxide, out_of_range_reason: "Below the site range because D-002 assumes complete titanium recovery with no residue or finishing loss."}
+      tio2-sulfate-acid: {expression: feed:ACID * 0.985 / product:PIG, per: product:PIG, reference: lvic-s-2007-table-3-36-acid}
+      tio2-sulfate-energy: {expression: ( feed:POWER + feed:HPS + feed:GAS ) / product:PIG, per: product:PIG, reference: lvic-s-2007-table-3-39-energy}
   - process: titanium-dioxide-1
     dataset: titanium-dioxide-by-the-chloride-process-100-kt-a-raw-rutile-tio2
     conditions: {technology: "fluidised-bed carbochlorination at 1273 K of an 88 wt% TiO2 slag and synthetic rutile blend with calcined petroleum coke, TiCl4 condensation and distillation, oxidation with 15 % excess oxygen, direct chlorine recycle, lime neutralisation of the wastes", basis: "concept balance by core with ASSUMED conversions and excesses (DESIGN.md D-003 to D-010)"}

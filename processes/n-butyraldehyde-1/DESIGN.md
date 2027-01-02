@@ -126,7 +126,8 @@ inconsistent by the same vapour pressures, which is a point for its own review.)
 
 Reflux: DWSIM's shortcut gives a minimum reflux of 63.6 and 36.5 minimum stages for these
 purities (D-008); at 1.1 times the minimum, 70 (ASSUMED factor, as 2-ethylhexanol-1), it needs
-84 theoretical stages, inside SRC-1's 100. (2-ethylhexanol-1's Underwood estimate at a constant
+84 theoretical stages, inside SRC-1's 100. **Superseded: the design reflux is 110 at 94 stages, from
+the rigorous column (D-012 to D-014).** (2-ethylhexanol-1's Underwood estimate at a constant
 relative volatility of 1.43 at 338 K gives 45.5; DWSIM's volatility over the column's 337-366 K
 is lower.)
 
@@ -158,23 +159,38 @@ column and the coolers come from DWSIM (D-008).
 
 | stream | duty, kW | what |
 |---|---|---|
-| Q1 | 4829.8 | C-102's reboiler (DWSIM), covered by R-101's heat through its cooling register (SRC-2), so no steam |
-| Q18, Q17 | 2814.9, 30.8 | the rest of R-101's heat (7675.5 kW: hydroformylation 7644.7, heavies 30.8) to the trim cooler on cooling water |
-| Q5 | 6564.8 | C-102's condenser (DWSIM) |
+| Q8 | 9921.0 | C-102's reboiler E-104 (Aspen RADFRAC, D-014; 4802.0 from DWSIM's shortcut column before D-014) |
+| Q1, Q17 | 7644.7, 30.8 | all of R-101's heat (hydroformylation, heavies) to that reboiler through its cooling register (SRC-2) |
+| Q19 | 2245.5 | the part of the reboiler that R-101's heat does not cover, on MP steam (D-014) |
+| Q18 | 0.0 | the rest of R-101's heat to its trim cooler on cooling water: none in the design case (2842.7 before D-014) |
+| Q5 | 10025.0 | C-102's condenser (Aspen RADFRAC, D-014; 6564.8 from DWSIM's shortcut column before D-014) |
 | Q4 | 12.4 | C-102's vent and decanted water cooled to 313 K in its overhead |
-| Q6, Q7 | 35.0, 511.0 | the isobutanal and n-butanal coolers (DWSIM) |
+| Q6, Q7 | 11.9, 506.4 | the isobutanal and n-butanal coolers (DWSIM) |
 | P1 | 17.8 | K-101 (isentropic 0.75, drive 0.95, ASSUMED) |
 | P6 | 2.4 | the crude pump P-101, 4950 to 5100 kPa(a) (efficiency 0.60, ASSUMED) |
 | P3 | 55.9 | the propylene feed pump from 1800 kPa(a) at the battery limit (ASSUMED) to 5200 kPa(a), 30.9 kW, and 25 kW for the reflux, product and effluent pumps (ASSUMED allowance) |
 
-Per kg of n-butanal product: no steam, 0.656 kWh to cooling water, 0.0050 kWh of electricity.
-R-101's heat at 393 K exceeds C-102's reboiler need at 366 K: the surplus goes to cooling water
-(raising low-pressure steam from it is an option of the next stage, as in 2-ethylhexanol-1).
-The water's boil-up and condensation in C-102 (about 0.1 MW, L-5) is not in DWSIM's column: it
-would move that heat from the trim cooler to the condenser, both on cooling water, so the
-plant's cooling water and steam are unchanged.
+Per kg of n-butanal product: 0.148 kWh of MP steam, 0.695 kWh to cooling water, 0.0050 kWh of
+electricity (no steam and 0.656 kWh to cooling water until 2027-01-01, D-014). R-101's heat, 7.68
+MW at 393 K, is below C-102's reboiler need of 9.92 MW at 366 K: all of it goes there and MP steam
+covers the rest. The water's boil-up and condensation in C-102 (about 0.1 MW, L-5) is in neither
+simulator's column: it would add about 0.1 MW to the steam (0.007 kWh/kg) and to the cooling
+water, not counted.
+
+Update 2027-01-01 (core v1.18.0 pin): the DWSIM run was recorded again with unchanged inputs. Q1
+4829.8 became 4802.0 kW, Q6 35.0 became 11.9 kW and Q7 511.0 became 506.4 kW, and
+scripts/balance.py's Q18 (R-101's heat less Q1) 2814.9 became 2842.7 kW; cooling water stays
+0.656 kWh/kg. The core pin before (c84e4d2) gives the same values: the record of
+2026-12-12 predates DWSIM worker changes that left its fingerprint unchanged. Q6 is now 2 % below
+Aspen's 12.2 kW (the -65 % of D-010's cross-check is gone) and Q7 1.4 % above Aspen's 499.3 kW.
+This is the model before D-014 (the feed at 200 kPa(a), reflux 70, no steam), whose Q1 was the whole
+reboiler duty; the table above is the design since.
 
 ## D-008 The DWSIM model (2026-12-12)
+
+**Amended by D-014 (2027-01-01):** the simulated part now begins with the liquid S23 at the
+stripper's pressure and the let-down valve VLV102, and the shortcut column runs at reflux 110; the
+text below is the first model (feed S17 at 200 kPa(a), reflux 70).
 
 `process/simulation.yaml`: DWSIM 9.0.5 simulates C-102 as a shortcut column (keys isobutanal and
 n-butanal, the product purities of D-005 as mole fractions, reflux 70, total condenser) and the
@@ -396,9 +412,58 @@ The reflux the separation needs at 94 stages is between 94 and 100 on Aspen's NR
 
 **Item 1 of #1945 is settled by this and by D-012:** the volatility to trust is Aspen's (vapour pressures corroborated, NRTL pair a data-based refinement that does not worsen the design); the reflux is 110.
 
-**A finding that is not about the volatility: S17's feed state.** The flowsheet declares S17 a liquid at 373.4 K and 200 kPa(a), "let down to C-102's feed plate". At that state the dry crude is a vapour (superheated by about 5 K) in both simulators, so the feed brings the latent heat of the whole stream into the column and the reboiler of D-012 (8 115 kW) is 1.8 MW smaller than for the liquid the stripper delivers. With the feed as the liquid it is (373.4 K at 5 MPa, flashed adiabatically at the feed stage), RADFRAC needs a reboiler of **9 921 kW** at reflux 110 (9 920 on the ideal liquid), the condenser stays 10 025 kW, both keys hold (n-butanal in the distillate 1.8e-9, isobutanal in the bottoms 0.00194), and the ideal liquid already holds at reflux 100 (reboiler 9 017 kW, n-butanal in the distillate 5e-10). The flowsheet's S17 (temperature and pressure) feeds the DWSIM shortcut and the Aspen cross-check mapping, so correcting it is a change of the plant's model that this entry does not make: **OPEN for the owner: S17's state (a two-phase stream at about 368 K and 200 kPa(a), or the liquid at the stripper's pressure with a valve step), and with it the sizing value of the reboiler (9.9 MW against D-012's 8.1 MW).** Reflux 110 stays valid for either feed state (it holds on both).
+**A finding that is not about the volatility: S17's feed state.** The flowsheet declares S17 a liquid at 373.4 K and 200 kPa(a), "let down to C-102's feed plate". At that state the dry crude is a vapour (superheated by about 5 K) in both simulators, so the feed brings the latent heat of the whole stream into the column and the reboiler of D-012 (8 115 kW) is 1.8 MW smaller than for the liquid the stripper delivers. With the feed as the liquid it is (373.4 K at 5 MPa, flashed adiabatically at the feed stage), RADFRAC needs a reboiler of **9 921 kW** at reflux 110 (9 920 on the ideal liquid), the condenser stays 10 025 kW, both keys hold (n-butanal in the distillate 1.8e-9, isobutanal in the bottoms 0.00194), and the ideal liquid already holds at reflux 100 (reboiler 9 017 kW, n-butanal in the distillate 5e-10). The flowsheet's S17 (temperature and pressure) feeds the DWSIM shortcut and the Aspen cross-check mapping, so correcting it is a change of the plant's model that this entry does not make. **Decided 2027-01-01 (D-014): the liquid at the stripper's pressure, let down across a valve, so S17 enters two-phase; C-102 is sized for a reboiler of 9 921 kW at reflux 110, condenser unchanged, which takes 0.148 kWh of MP steam per kg of product where there was none.** As it stood on 2026-12-24: **OPEN for the owner: S17's state (a two-phase stream at about 368 K and 200 kPa(a), or the liquid at the stripper's pressure with a valve step), and with it the sizing value of the reboiler (9.9 MW against D-012's 8.1 MW).** Reflux 110 stays valid for either feed state (it holds on both).
 
 The Aspen runs of this entry are batch-engine runs of committed inputs (not COM runs of the `.bkp`); the plant's `.inp`/`.bkp` and its cross-check record are unchanged.
+
+## D-014 C-102's feed is let down from the stripper's pressure; the column is sized for it, with a steam top-up (2027-01-01, issue #2025)
+
+**Decision (on the owner's instruction in #2025): the dried crude leaves the stripper's section as a
+liquid at 373.4 K and 5080 kPa(a) (new stream S23) and is let down across a valve (new step VLV102)
+to C-102's feed plate at 200 kPa(a), so the column feed S17 is two-phase. C-102 is sized for that
+feed: 94 stages, feed stage 78, reflux ratio 110 (D-012, unchanged), reboiler 9 921 kW, condenser
+10 025 kW. The flowsheet, `scripts/balance.py`, the equipment list and the LCI take these duties.**
+2-ethylhexanol-1 D-015 designs the same column for the same liquid feed.
+
+- **S17's state.** DWSIM's isenthalpic valve gives **370.7 K** at 200 kPa(a). Checked with an ideal
+  liquid on `thermo`'s vapour pressures (`process/aspen/volatility-study/feed_flash.py`): bubble
+  point 370.3 K, dew point 373.2 K, after the let-down 370.3 K with 1.6 mol% vapour. The estimate of
+  about 368 K in D-013 and in the issue lies below this bubble point and is not used; likewise the
+  old S17 (373.4 K) was only about 0.2 K above this dew point, not 5 K. The finding stands either
+  way: it was declared a liquid and calculated as a vapour.
+- **Duties.** Q8 (reboiler) and Q5 (condenser) are the results of the RADFRAC study input with the
+  liquid feed (`process/aspen/volatility-study/c102-nrtl-liquid-feed-r110.inp`, run 2026-12-24,
+  D-013), entered as ASSUMED design values with that source, since DWSIM fills the flowsheet and its
+  column is only a shortcut. That input has the feed at 5000 kPa(a), the flowsheet 5080 kPa(a): a
+  liquid's enthalpy hardly changes over 80 kPa.
+- **Steam.** R-101's heat (7 675.5 kW, Q1 and Q17) no longer covers the reboiler: MP steam supplies
+  **2 245.5 kW (Q19)** and the trim cooler (Q18) has no duty. Per kg of n-butanal product (15 193.9
+  kg/h), before allocation: **MP steam from 0 to 0.148 kWh**, cooling water from 0.656 to 0.695 kWh.
+  Both changes are measured from the flowsheet as it stood, which still carried DWSIM's shortcut
+  duties at reflux 70 (4 802 and 6 565 kW), so they hold the reflux of D-012 as well as the feed
+  state: the vapour feed at reflux 110 (8 115 kW) would already have needed about 440 kW of steam.
+  The level of 1500 kPa(a) is 2-ethylhexanol-1's, ASSUMED; the bottoms at 366 K would do with
+  low-pressure steam.
+- **Flowsheet form.** Core takes one reboiler stream per column, so the reboiler is its own step
+  (E104, equipment E-104) that collects Q1, Q17 and Q19 and gives Q8. The reactor's heavies-step
+  heat (Q17) now goes to it too, as in 2-ethylhexanol-1.
+- **DWSIM, run again on the new feed** (2027-01-01, `process/simulation-run.json`, converged, plant
+  energy closure 9e-7 kW): the shortcut column at reflux 110 gives a reboiler of 10 154 kW (+2.3 %
+  on Aspen's) and a condenser of 10 263 kW (+2.4 %). Its minimum reflux falls from 63.6 to 45.7 with
+  the liquid feed, and its Gilliland stage count at 110 is 46; neither is a design value, because
+  the rigorous column sets the stages and the reflux (D-012). `cheme process simulate` reports the
+  two duties as deviations from the design values: understood, **model choice** and property data
+  (D-013), inside the 5 % of the cross-check. The sizing value is the one the owner decided.
+- **Aspen cross-check: OPEN.** No Aspen Plus on the machine of this change. The inputs are updated:
+  `process/simulation.aspen-plus.yaml` writes S23's temperature and pressure to the model's feed
+  (RADFRAC lets it down itself, so VLV102 is left out there) and compares the reboiler with Q8, and
+  the `.inp` has the same pressure. The `.bkp` was not rebuilt; it still stores 200 kPa(a), which the
+  mapping overwrites. The record `process/simulation-run.aspen-plus.json` and `.md` is still the run of
+  2026-12-20 with the vapour feed, and `cheme process crosscheck aspen-plus --check` reports it as
+  stale. To close: `cheme process crosscheck aspen-plus --record` on a machine with Aspen Plus V14.
+- **Not optimised.** Reflux 110 was set for the vapour feed; with the liquid feed the keys hold at 100
+  even on the ideal liquid (reboiler 9 017 kW, D-013), which would save about 0.9 MW of steam. Kept
+  at 110 as decided; the margin is an item for the next stage.
 
 ## Core features used and limits
 
@@ -419,5 +484,6 @@ excluded steps, `process build`, `assess lca`.
   isobutanal's and n-butanal's aldols, the butanols and the acetals are not modelled.
 - **L-5** C-102's vent and its decanter are a component split ahead of the simulated column
   (C102V), since the shortcut column has no decanter and NRTL here no liquid-liquid split; the
-  water's boil-up in the column is not in its duties (D-007). The column is a shortcut model,
-  not a rigorous 100-plate column.
+  water's boil-up in the column is not in its duties (D-007). The DWSIM column is a shortcut
+  model; the design duties are the Aspen RADFRAC column's (D-012, D-014). The gases and the water
+  are taken out ahead of the let-down valve, so their flashing across it is not modelled.

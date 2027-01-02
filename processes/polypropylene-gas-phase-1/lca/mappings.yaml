@@ -1,0 +1,29 @@
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  feed:C3F:
+    dataset:
+      path: processes/propylene-pdh-1/lca/dataset.yaml
+      product: product:propylene
+    source: ASSUMED purchased supply for Propylene, polymer grade, from propylene-pdh-1 (fresh), DESIGN.md D-004
+  feed:H2F:
+    dataset:
+      path: processes/hydrogen-1/lca/dataset.yaml
+      product: product:H2
+    source: ASSUMED purchased supply for Hydrogen from hydrogen-1 (chain transfer agent), DESIGN.md D-004
+  feed:NIT:
+    dataset:
+      path: processes/asu-1/lca/dataset.yaml
+      product: product:GANP
+    source: ASSUMED purchased supply for Nitrogen sweep, DESIGN.md D-004
+  feed:LPS:
+    use: steam-heat
+    source: ASSUMED purchased supply for LP steam 450 kPa(a), DESIGN.md D-004
+  product:VENT:
+    use: thermal-oxidation-c45
+    source: ASSUMED thermal oxidation proxy for flare, about 43 mass % fossil carbon from S8, nearest carbon bin
+  consumable:catalyst-system:
+    use: polypropylene-catalyst-system
+    source: Ziegler-Natta catalyst, TEAL and donor counted together (ASSUMED half and half)
+  consumable:additives:
+    use: specialty-organic-additive
+    source: 'stabilisers and processing additives: ASSUMED the generic organic chemical'

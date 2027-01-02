@@ -67,6 +67,51 @@ schema: cheme-as-code/benchmarks/v1
 family: fertilizers
 
 kpis:
+  urea-nh3-power:
+    title: Electricity including compression per t of urea
+    unit: kWh/t
+    references:
+      - id: bref-urea-nh3-power
+        range: [115, 115]
+        basis: unallocated
+        note: "Includes CO2 compression."
+        conditions: {technology: "Snamprogetti NH3 stripping, Yara Brunsbuettel", region: DE}
+        source:
+          citation: European Commission JRC (2007) LVIC-AAF BREF
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+          locator: Chapter 8 Table 8.6
+          kind: bref
+          accessed: "2027-01-02"
+  urea-nh3-steam:
+    title: Steam import per t of urea
+    unit: kg/t
+    references:
+      - id: bref-urea-nh3-steam
+        range: [850, 850]
+        basis: unallocated
+        note: "Plant value sets the design. Grade ASSUMED for heat conversion."
+        conditions: {technology: "Snamprogetti NH3 stripping, Yara Brunsbuettel", region: DE}
+        source:
+          citation: European Commission JRC (2007) LVIC-AAF BREF
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+          locator: Chapter 8 Table 8.5
+          kind: bref
+          accessed: "2027-01-02"
+  urea-nh3-cooling:
+    title: Cooling duty per t of urea
+    unit: kWh/t
+    references:
+      - id: bref-urea-nh3-cooling
+        range: [870.8333, 870.8333]
+        basis: unallocated
+        note: "75 m3/t converted at ASSUMED 10 K and 4.18 MJ per m3 K."
+        conditions: {technology: "Snamprogetti NH3 stripping, Yara Brunsbuettel", region: DE}
+        source:
+          citation: European Commission JRC (2007) LVIC-AAF BREF
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf
+          locator: Chapter 8 Table 8.4
+          kind: bref
+          accessed: "2027-01-02"
   an-specific-ammonia:
     title: Ammonia consumption per t of ammonium nitrate
     unit: t/t
@@ -681,3 +726,25 @@ datasets:
         per: product:DAPP
         reference: efma-2000-npk-dust-bat
         out_of_range_reason: "0.34 kg/t, above EFMA's 0.2 kg/t BAT value for NPK plants: the dataset takes US EPA AP-42 Table 8.5.3-1's controlled total for ammonium phosphate plants (0.34 kg/t), a US emission factor of older plants, not a BAT level (diammonium-phosphate-1 DESIGN.md D-009)."
+
+  - process: urea-nh3-stripping-1
+    dataset: urea-by-nh3-stripping-total-recycle-prilling-2000-t-d
+    conditions: {technology: "NH3 self-stripping with electric compression and prilling", product: "urea prills", basis: "Concept, estimated drives and cooling, steam set from BREF (D-010)"}
+    constants:
+      steam-latent: {value: 1836, unit: kJ/kg, provenance: assumed, source: "D-010 saturated MP steam at 24 bar"}
+    kpis:
+      urea-nh3-power:
+        expression: feed:POWER / product:UREA
+        per: product:UREA
+        reference: bref-urea-nh3-power
+        out_of_range_reason: "98.8 kWh/t excludes vacuum and scrubber drives and motor losses (D-010)."
+      urea-nh3-steam:
+        expression: feed:MPS / const:steam-latent / product:UREA
+        per: product:UREA
+        reference: bref-urea-nh3-steam
+        out_of_range_reason: "850.00034 kg/t versus 850 by design. The product rate is rounded to 83333.3 kg/h while the steam duty uses the full 2000 t/d (D-010)."
+      urea-nh3-cooling:
+        expression: product:CW / product:UREA
+        per: product:UREA
+        reference: bref-urea-nh3-cooling
+        out_of_range_reason: "831 kWh/t from the boundary heat balance. A 9.54 K rise would give the reported circulation (D-016)."

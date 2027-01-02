@@ -235,13 +235,14 @@ def test_a_content_on_a_product_not_in_kilogram_is_refused(library: Path, tmp_pa
                for e in report.errors), report.errors
 
 
-#: the six consumers of lime-1 that count pure CaO (issue #631) and their exchange
+#: the consumers of lime-1 that count pure CaO (issue #631) and their exchange
 CAO_CONSUMERS = {
     "alumina-1": "feed:LIME",
     "hydrogen-fluoride-1": "feed:LIME",
     "kraft-pulp-1": "feed:CAO",
     "lactic-acid-1": "feed:LIMEF",
     "titanium-dioxide-1": "feed:LIME",
+    "titanium-dioxide-sulfate-1": "feed:LIME",
     "waste-incineration-1": "feed:CAO",
 }
 

@@ -54,8 +54,7 @@ EU averages and ranges of the Iron and Steel BREF (EUR 25521 EN, 2013). Issue #6
 - **Allocation is a deviation.** The exported electricity carries 8.05 % of the burdens by exergy
   (the steel's exergy is its iron's Gibbs energy of oxidation, our choice); the slags carry none
   (no open prices; D-013).
-- **Gaps.** No background for ore, pellets, injection coal, ferroalloys and argon; the coke comes
-  from the shared coke background (the coke ovens are outside the boundary). Heavy metals, PAH,
+- **Gaps.** Heavy metals, PAH,
   PCDD/F and PCB, the power plant's NOx and SO2, diffuse dust and the process residues are not
   counted (declared in lca/lca.yaml).
 - **Midpoints.** Many rates are midpoints of BREF min-max ranges across EU plants of 2004, which
@@ -63,7 +62,7 @@ EU averages and ranges of the Iron and Steel BREF (EUR 25521 EN, 2013). Issue #6
 
 ## Linking
 
-Oxygen and nitrogen link the Atlas producer asu-1 (GOX, GAN), quicklime links lime-1, coke and
-coke breeze the shared coke entry, limestone and natural gas their shared entries
-(`lca/mappings.yaml`). No library plant consumes crude steel yet; the product keeps its registry
-slug `crude-steel`, apart from fabricated steel (`steel-sections`).
+Oxygen and nitrogen link the Atlas producer asu-1 (GOX, GAN), quicklime links lime-1 and
+blast furnace coke links coke-oven-1. The open build links breeze, limestone, gas, ore, pellets,
+injection coal, scrap processing, ferroalloys and argon through the shared background.
+See DESIGN.md D-014 for the comparison with worldsteel and the effect on crude-steel-world.
