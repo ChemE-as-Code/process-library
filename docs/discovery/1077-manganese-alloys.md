@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1077
+gate: unaccepted
+reviewed: false
+process_id_reserved: null
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: present
+---
 # Manganese alloys
 
 Unreviewed discovery brief for [#1077](https://github.com/ChemE-as-Code/process-library/issues/1077) under [#174](https://github.com/ChemE-as-Code/process-library/issues/174). Calculation maturity is not assessed.

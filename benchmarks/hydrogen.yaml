@@ -9,6 +9,35 @@ schema: cheme-as-code/benchmarks/v1
 family: hydrogen
 
 kpis:
+  coal-direct-co2:
+    title: Direct fossil CO2 per tonne of PSA hydrogen product
+    unit: t/t
+    references:
+      - id: netl-stack
+        range: [17.9, 17.9]
+        basis: unallocated
+        conditions: {technology: "Case 4 coal gasification without capture, direct plant emissions"}
+        source:
+          citation: DOE/NETL-2022/3241
+          url: https://www.osti.gov/servlets/purl/1862910
+          locator: "p. 175 Exhibit 4-21, plant stack CO2"
+          kind: government
+          accessed: "2027-01-02"
+  dry-coal-per-hydrogen:
+    title: Dry coal per tonne of PSA hydrogen product
+    unit: t/t
+    references:
+      - id: netl-case-four
+        range: [6.85, 6.85]
+        basis: unallocated
+        conditions: {technology: "Shell gasification without capture, NETL design Case 4"}
+        note: "Dry basis from 211967 × (1 − 0.1112) / 27498. Model point, not operating data."
+        source:
+          citation: DOE/NETL-2022/3241
+          url: https://www.osti.gov/servlets/purl/1862910
+          locator: "p. 24 coal analysis and p. 173 Exhibit 4-19"
+          kind: government
+          accessed: "2027-01-02"
   methanol-per-hydrogen:
     title: Methanol per tonne of PSA hydrogen
     unit: t/t
@@ -185,3 +214,17 @@ datasets:
         reference: aspen-methanol-4026
         out_of_range_reason: "D-002 reserves hydrogen for firing at 70% PSA recovery. Consumption reaches 7.57 t/t versus 5.96 at 90% PSA yield and approximately 7.23 for caloric-methanol."
       makeup-water-per-hydrogen: {expression: "feed:W / product:H2P", per: "product:H2P"}
+  - process: hydrogen-coal-1
+    dataset: hydrogen-from-coal-gasification
+    conditions: {technology: "Slurry gasification, full shift and PSA", product: "99.9 mol% H2", capacity: "100000 Nm3/h", basis: "Concept design"}
+    kpis:
+      dry-coal-per-hydrogen:
+        expression: "feed:COAL / product:H2"
+        per: "product:H2"
+        reference: netl-case-four
+        out_of_range_reason: "Below the NETL point. The surrogate coal, complete conversion and ideal shift in D-2 give a higher yield. The denominator includes residual nitrogen."
+      coal-direct-co2:
+        expression: "product:VENT / product:H2"
+        per: "product:H2"
+        reference: netl-stack
+        out_of_range_reason: "Below the design point at 16.44 because of lower specific coal use, ideal shift and higher PSA recovery. All coal carbon vents at the wash."

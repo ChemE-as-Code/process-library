@@ -18,8 +18,9 @@ chloride loop at the tear S2 (ADR 0060). This script gives, from the streams pro
   its outlet temperature, checked against the column's vent split (D-007);
 - the four columns' reboilers and condensers (Q4 to Q11), each column's heat balance closed
   from its feed to its outlets at their stated temperatures, the condensers from the overhead's
-  dew point to its bubble point (Raoult); the superfractionator's minimum reflux (Underwood)
-  and stages (Fenske, Gilliland after Eduljee) at the relative volatility of SRC-3;
+  dew point to its bubble point (Raoult); the lights column's and the superfractionator's reflux
+  from the stage-by-stage model scripts/silane_columns.py (D-013), with Underwood's minimum
+  reflux of the superfractionator as a cross-check;
 - the bubble points the flowsheet states (S12, S14, S16) and the mixed S3;
 - the powers P1 to P3; as cross-checks only, the spent contact mass's cooling (D-006).
 
@@ -76,9 +77,12 @@ T_LIGHTS = 308.15  # K, the lights cut subcooled below its bubble point at 200 k
 ETA_K303, ETA_MOTOR, ETA_PUMP = 0.75, 0.95, 0.60
 P_DIST = 200.0  # kPa(a), C-401 to C-403 tops
 T_STORE = 313.15  # K, products and residue cooled to storage
-REFLUX = {"C302": 1.0, "C401": 0.5, "C402": 15.0}  # external reflux ratios, ASSUMED
-ALPHA_TD = 1.17  # MeSiCl3/Me2SiCl2 relative volatility, 10/90 mol% mixture (SRC-3, Example 2)
-R_OVER_RMIN = 1.2
+# external reflux ratios: C-302's and C-401's ASSUMED; C-402's and C-403's 1.2 times the
+# stage-by-stage minimum (32.3 and 120.4) of scripts/silane_columns.py, which shows that they
+# reach the splits on the stages below (D-013)
+REFLUX = {"C302": 1.0, "C401": 0.5, "C402": 38.8, "C403": 144.5}
+# (equilibrium stages with the total condenser and the reboiler, feed stage from the condenser)
+STAGES = {"C402": (80, 26), "C403": (180, 70)}
 SI_HANDLING_KWH_PER_T = 50.0  # silicon milling, conveying and lock hoppers, ASSUMED allowance
 DP_PUMP = 400.0  # kPa, every liquid transfer, ASSUMED
 RHO_LIQ = 1000.0  # kg/m3, every pumped liquid, ASSUMED
@@ -371,7 +375,7 @@ def main() -> None:
                 [(s["S13"], T_STORE, liquid(s["S13"])), (s["S14"], t14, liquid(s["S14"]))], q7)
     out["Q6"], out["Q7"] = {"duty": round(q6, 1)}, {"duty": round(q7, 1)}
 
-    # C-402 (Q8, Q9): lights at reflux 15, condensed from dew to bubble point, subcooled
+    # C-402 (Q8, Q9): lights at D-013's reflux, condensed from dew to bubble point, subcooled
     qc402, td15, tb15 = condense_kw(s["S15"], P_DIST, REFLUX["C402"])
     q9 = qc402 + enthalpy_kw(s["S15"], tb15, liquid(s["S15"])) - enthalpy_kw(s["S15"], T_LIGHTS, liquid(s["S15"]))
     print(f"C-401 top: dew {td14:.1f} K, bubble {t14:.1f} K; C-402 top (S15): dew {td15:.1f} K, "
@@ -381,26 +385,25 @@ def main() -> None:
                 [(s["S15"], T_LIGHTS, liquid(s["S15"])), (s["S16"], t16, liquid(s["S16"]))], q9)
     out["Q8"], out["Q9"] = {"duty": round(q8, 1)}, {"duty": round(q9, 1)}
 
-    # C-403 (Q10, Q11): Underwood minimum reflux and Fenske-Gilliland stages, MeSiCl3 light key
+    # C-403 (Q10, Q11) at D-013's reflux; as a cross-check Underwood's minimum reflux and
+    # Fenske's stages, MeSiCl3 light key, at the vapour-pressure ratio of the feed's temperature
     def x_light(flows: dict) -> float:
         n = mol_s(flows)
         return n.get("MTCS", 0.0) / (n.get("MTCS", 0.0) + n.get("DMDCS", 0.0))
 
     xf, xd, xb = x_light(s["S16"]), x_light(s["S17"]), x_light(s["S18"])
-    a = ALPHA_TD
+    a = psat_kpa("MTCS", t16) / psat_kpa("DMDCS", t16)
     r_min = (xd / xf - a * (1 - xd) / (1 - xf)) / (a - 1)  # saturated-liquid feed
-    r403 = R_OVER_RMIN * r_min
+    r403 = REFLUX["C403"]
     n_min = math.log(xd / (1 - xd) * (1 - xb) / xb) / math.log(a)
-    xg = (r403 - r_min) / (r403 + 1)
-    yg = 0.75 * (1 - xg ** 0.5668)
-    n_stages = (n_min + yg) / (1 - yg)
     d17 = sum(mol_s(s["S17"]).values())
     q11c, td17, tb17 = condense_kw(s["S17"], P_DIST, r403)
     q_cool = (enthalpy_kw(s["S17"], tb17, liquid(s["S17"])) - enthalpy_kw(s["S17"], T_STORE, liquid(s["S17"]))
               + enthalpy_kw(s["S18"], t18, liquid(s["S18"])) - enthalpy_kw(s["S18"], T_STORE, liquid(s["S18"])))
     q11 = q11c + q_cool
-    print(f"C-403: x_F {xf:.4f}, x_D {xd:.4f}, x_B {xb:.5f} (mol MeSiCl3); R_min {r_min:.1f}, R {r403:.1f}; "
-          f"N_min {n_min:.1f}, N {n_stages:.0f} theoretical stages; boil-up {(r403 + 1) * d17 * 3.6:.0f} kmol/h; "
+    print(f"C-403: x_F {xf:.4f}, x_D {xd:.4f}, x_B {xb:.5f} (mol MeSiCl3); alpha {a:.3f} at {t16:.1f} K, "
+          f"Underwood R_min {r_min:.1f}, Fenske N_min {n_min:.1f}; "
+          f"R {r403:.1f} on {STAGES['C403'][0]} stages; overhead {(r403 + 1) * d17 * 3.6:.0f} kmol/h; "
           f"top dew {td17:.1f} K, bubble {tb17:.1f} K")
     q10 = column("C-403", s["S16"], t16, liquid(s["S16"]),
                  [(s["S17"], T_STORE, liquid(s["S17"])), (s["S18"], T_STORE, liquid(s["S18"]))], q11)
