@@ -1,0 +1,44 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of uncoated sulfate pigment for comparison of acid and mineral requirements.
+functional_unit: {product: PIG, amount: 1, unit: kg, source: "D-001 dry micronised anatase S11"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: Ilmenite digestion with sulfuric acid, copperas recovery, hydrolysis, gas calcination, milling and spent acid neutralisation
+rights: CC-BY-4.0
+flows:
+  - {key: feed:ORE, missing: "Atlas ilmenite-ore proxy D-004", source: "S1 D-002"}
+  - {key: feed:ACID, missing: "Atlas sulfuric-acid-1 solution", source: "S2 D-002"}
+  - {key: feed:PW, missing: "Atlas water background", source: "S3 D-002"}
+  - {key: feed:LIME, missing: "Atlas lime-1 on CaO content", source: "S12 D-002"}
+  - {key: feed:POWER, missing: "Atlas grid electricity", source: "P1 to P3 D-003"}
+  - {key: feed:HPS, missing: "Atlas steam heat", source: "Q1 and Q2 D-003"}
+  - {key: feed:GAS, missing: "Atlas heat from natural gas", source: "Q3 D-003"}
+  - {key: product:VAP, emission: true, source: "S9 hydrate water D-002"}
+  - {key: emission:H2O, free: true, source: "Water vapour to air from calcination, D-002"}
+  - key: product:GYP
+    treatment: {kind: waste, route: "Landfill as inert mineral waste"}
+    missing: Atlas inert landfill
+    source: S13 D-004
+  - key: product:EFF
+    treatment: {kind: waste, route: "Wastewater treatment before discharge"}
+    missing: Atlas wastewater treatment
+    source: S14 D-004
+allocation:
+  method: shares
+  deviation: No verified copperas price or offtake. Assign all burdens to pigment as an upper allocation bound pending market evidence.
+  coproducts: [PIG, COP]
+  shares: {PIG: 1.0, COP: 0.0}
+  source: D-004 ASSUMED all burdens on pigment without a copperas credit pending market evidence
+operation: {hours_per_year: 8000, life_years: 25, source: "ASSUMED continuous service D-001"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic location with historical EU utility proxies"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session for issue #3095, unreviewed"
