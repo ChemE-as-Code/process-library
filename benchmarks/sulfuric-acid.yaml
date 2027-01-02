@@ -1,4 +1,4 @@
-# Benchmarks of the sulfuric acid and sulfur family: for now sulfur recovery (Claus) and oleum /
+# Benchmarks of the sulfuric acid and sulfur family: metallurgical acid, sulfur recovery (Claus) and oleum /
 # liquid SO3 (two KPIs without an open reference, bound to oleum-1).
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
@@ -157,6 +157,21 @@ kpis:
       2026-12-17, the same sources as so3-distillation-specific-steam; US 9,849,419 B2 gives the
       gas inlet range, 160 to 240 C, but no duty).
 
+  metallurgical-specific-electricity:
+    title: Electricity per tonne of pure H2SO4 from metallurgical gas
+    unit: kWh/t
+    references:
+      - id: lvic-met-electricity
+        range: [35, 50]
+        basis: unallocated
+        conditions: {technology: "Sulfuric acid production, general operational data", region: EU, year: 2007}
+        source:
+          citation: European Commission LVIC-AAF BREF (2007)
+          url: https://aida.ineris.fr/sites/aida/files/documents-bref/lvic_bref_1206.pdf
+          locator: Section 4.4.15, Operational data, printed p. 195
+          kind: bref
+          accessed: "2027-01-02"
+
   metallurgical-so2:
     title: SO2 in metallurgical acid tail gas
     unit: mg/m^3
@@ -293,3 +308,12 @@ datasets:
         expression: emission:SO3 * 98.072 / 80.057 / ( product:ACID * const:stack-volume )
         per: product:ACID
         reference: lvic-met-mist
+      metallurgical-specific-electricity:
+        expression: feed:POWER / (product:ACID * 0.98)
+        per: product:ACID
+        reference: lvic-met-electricity
+        out_of_range_reason: >-
+          At 4% SO2 more gas must be moved per tonne of pure H2SO4. ASSUMED compression
+          from 98 to 130 kPa at 70% efficiency takes 77 kWh/t, plus 8 for auxiliaries.
+          Even this 85 exceeds the range. ASSUMED electric trim adds 42 for a total of
+          about 127 kWh/t on the pure acid basis (98 wt% solution, DESIGN.md D-005).

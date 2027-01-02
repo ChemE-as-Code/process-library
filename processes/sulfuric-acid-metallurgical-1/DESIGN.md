@@ -81,6 +81,26 @@ annual performance. For example, a 0.3 percentage point conversion penalty
 as in Table 4.4 for strong hourly fluctuations would raise SO2 roughly
 2.5-fold at unchanged inlet rate and similar tail volume.
 
+Electricity per tonne of pure H2SO4 (POWER divided by 0.98 times the
+ACID solution rate) is about 127 kWh/t, above the 35–50 kWh/t in
+[LVIC-AAF §4.4.15](https://aida.ineris.fr/sites/aida/files/documents-bref/lvic_bref_1206.pdf)
+(Operational data, printed p. 195). Lean gas increases gas volume per tonne.
+ASSUMED compression from 98 to 130 kPa at 70% efficiency consumes 77 kWh/t.
+With 8 for auxiliaries the plant already uses 85 before the ASSUMED
+electric trim adds 42 (D-004).
+
+At 4% SO2 the feed falls below the LVIC-AAF §4.4.2 double-contact
+applicability range of 5–12% (or above 4.5%). Below 4.5% the process
+is not autothermal and needs external heat. This lean case
+probably overstates electricity for typical smelter acid in the five
+[markets](../../markets/sulfuric-acid.yaml) it supplies. **OPEN** Run
+a typical-strength case at 8.5% SO2 (Table 4.20).
+
+The LCI uses ASSUMED treatment proxies by wet mass for both residues.
+Generic wastewater treatment for weak acid omits neutralisation reagents
+and metal removal. Hazardous landfill for sludge allows for possible metal
+contamination despite the silica surrogate. Actual routes remain OPEN.
+
 ASSUMED 90% of mist mass and corresponding bleed leaves the scrubber and
 10% the wet ESP to represent polishing. RAW and SCRUBBED use the carrier
 phase for entrained particles and droplets, CAKE the liquid phase for wet
