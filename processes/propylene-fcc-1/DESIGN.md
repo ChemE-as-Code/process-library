@@ -2,9 +2,21 @@
 
 Tier 2 concept, issue #3132, unreviewed. The [IEA report](https://www.iea.org/reports/the-future-of-petrochemicals)
 (2018, Figure 2.11, read) identifies refining as a source of propylene. No market share
-is inferred. The REF BREF (2015) [PDF link](https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/REF_BREF_2015.pdf)
-returned a service outage. Its treating and consumption sections remain OPEN, as does
-independent verification against an open recovery plant or splitter paper.
+is inferred.
+
+Other sources read on 2027-01-02, facts only:
+
+- REF BREF: Barthe et al. (2015), Refining of Mineral Oil and Gas, EUR 27140 EN, in the
+  [INERIS copy](https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf)
+  (the JRC site was out of service). Sections 2.12 (pp. 76 to 77), 2.18 (p. 99), 2.20
+  (pp. 104 to 105), 3.12 (p. 191) and 3.20 (p. 209).
+- Olujić et al. (2008), Chem. Biochem. Eng. Q. 22(4), 383 to 392,
+  [open PDF](https://hrcak.srce.hr/file/48521), Table 1 and pp. 386 to 387.
+- Hugill, van Dorst and de Jong (2007), ECN-M--07-118,
+  [open PDF](https://publications.tno.nl/publication/34630969/cz971p/m07118.pdf), Table 1.
+
+OPEN: no open paper or plant figure was found that gives reflux, stages and compressor power
+together for a recovery unit on FCC LPG.
 
 ## D-001 • Capacity and boundary
 
@@ -20,8 +32,12 @@ The script divides the feed mass by the sum of mole weights times molar masses.
 
 ## D-002 • Product cuts and separation checks
 
-A101 is an ASSUMED amine wash for residual H2S followed by caustic extraction for
-mercaptans to protect the product. The upstream model already puts all H2S and C2
+A101 is an amine wash for residual H2S followed by caustic extraction of mercaptans with
+regeneration of the caustic by air (Merox type). The REF BREF names this order for a gas plant
+without enough upstream treatment (section 2.12, p. 77). Extraction takes the sulfur out, while
+sweetening would leave it in the product as disulphides (section 2.20, p. 104). For FCC propene
+and butene going to a catalyst it lists caustic, amine, a water wash and a dryer
+(section 2.18, p. 99), so a real unit needs the last two as well. The upstream model already puts all H2S and C2
 in dry gas and has no mercaptans. Hence no deethaniser, no reaction and unchanged
 hydrocarbons. Actual sulfur removal, solvent regeneration, spent caustic, drying,
 diolefins and trace catalyst poisons are OPEN. Revisit the train on a real assay.
@@ -50,6 +66,10 @@ the rectifying and stripping lines to the bottoms. At constant relative volatili
 1.10 (PDH top) minimum reflux is 13.88 and 155 contacts suffice. At 1.19
 (PDH feed) these fall to 7.30 and 64. This is a feasibility screen. Feed enthalpy,
 pressure-dependent equilibrium and actual tray efficiency remain OPEN.
+The base case of Olujić et al. is close to this column: 182 ideal stages for a saturated liquid
+feed of 50 mol% propylene, split into 99.5 mol% overhead and 4 mol% propylene in the bottoms
+(3.6 mol% here). They state that commercial splitters take 40 to 95 mol% feeds and usually
+recover more than 98% of the propylene, which covers the ASSUMED 98.5%.
 
 ## D-003 • Utilities
 
@@ -70,6 +90,11 @@ as proxy). Internal condensation supplies boilup. With no net sensible change
 trim cooling rejects the work. Heat exchange approach, pump loads and losses
 are OPEN. Electricity is a compressor-only estimate.
 
+Checks. The PDH splitter's compressor takes 12,555 kW for 60.0 t/h, 209 kWh/t, against 203 here
+at the same reflux. The compression ratio matters more: Hugill et al. use 1.62, as here, but the
+plant behind Olujić's base case compresses from 9.15 to 18.34 bar, a ratio of 2.0. With that
+ratio the same formula gives 2,480 kW, or 300 kWh/t of product. Treat 203 as the low end.
+
 ## D-004 • Inventory
 
 Use energy allocation consistent with fcc-1 for refinery products with fuel value,
@@ -79,5 +104,26 @@ product (D-011) and parent LPG proxy 47.3 MJ/kg for both remaining cuts
 22.1% of common burdens. Atlas links S1 kg for kg to fcc-1, steam as heat,
 electricity and cooling via shared mappings. ASSUMED 20 years as in mtbe-tba-1
 for generic service life. Construction, leaks and polishing supplies are excluded.
-The unallocated yield is 0.227 kg/kg LPG and compressor use 203 kWh/t product.
-Both benchmarks lack a comparable open range. No inside/outside claim is possible.
+
+The propane cut is registered as LPG, not as propane. Registered as propane it became the only
+Atlas propane supplier, and the library fed it to propylene-pdh-1, which buys field propane.
+
+The Atlas takes this entry as the fluid catalytic cracking route of the propylene production
+mixes of China and the United States (markets/propylene.yaml), where the route was a gap.
+
+## D-005 • Benchmarks and treating wastes
+
+The nearest open range is REF BREF section 3.12 (p. 191), gas separation processes per tonne of
+feed: 300 to 400 kg steam and 15 to 20 kWh. Both values here fall **outside**:
+
+- Steam about 203 kg/t, below. Only the depropaniser is heated by steam. Light ends and C5+ are
+  already removed in fcc-1, and the regeneration of the amine is not counted (OPEN).
+- Electricity about 46 kWh/t, above. All of it drives the splitter's heat pump, which the BREF
+  does not name among these processes.
+
+The yield, 0.227 kg product per kg LPG, has no open plant figure. It follows from the feed's
+propylene and the ASSUMED recovery.
+
+Spent caustic from product treating is 0.05 to 1.0 kg per tonne of feed (section 3.20, p. 209),
+at most about 36 kg/h here. Amounts for this LPG, and for the amine and caustic make-up, need a
+sulfur assay, so they stay OPEN and outside the inventory.

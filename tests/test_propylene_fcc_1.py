@@ -35,3 +35,18 @@ def test_recovery_conserves_each_component_and_meets_spec():
     minimum, stages = model["stages"](*fractions, 1.10, 20.5)
     assert minimum < 20.5
     assert stages <= 175
+
+
+def test_propane_cut_is_lpg_and_not_a_propane_supplier():
+    """As `propane` it would be the only Atlas supplier and feed propylene-pdh-1 (D-004)."""
+    manifest = yaml.safe_load((PROCESSES / "propylene-fcc-1/process.yaml").read_text())
+    slugs = {o["inventory_key"]: o["chemical"] for o in manifest["chemistry"]["outputs"]}
+    assert slugs == {"product:PG": "propylene", "product:PA": "liquefied-petroleum-gas",
+                     "product:C4": "liquefied-petroleum-gas"}
+
+
+def test_propylene_markets_take_the_fcc_route_from_this_entry():
+    markets = yaml.safe_load((PROCESSES.parent / "markets/propylene.yaml").read_text())["markets"]
+    linked = {m["region"] for m in markets for s in m["suppliers"]
+              if s["technology"] == "fluid-catalytic-cracking" and s.get("process") == "propylene-fcc-1"}
+    assert linked == {"CN", "US"}

@@ -77,5 +77,5 @@ It does not check:
 - construction (infrastructure, equipment) not included
 - end of life of the plant not included
 - transport of supplies not included
-- cut off by the study's criteria: cutoff:polishing (No sulfur species in FCC S23. Makeup and spent wash quantities OPEN.)
+- cut off by the study's criteria: cutoff:polishing (No sulfur species in FCC S23, so make-up is OPEN. Spent caustic at most 1 kg/t of LPG (REF BREF section 3.20).)
 - cut off by the study's criteria: emission-excluded:fugitive-losses (Hydrocarbon leaks remain OPEN pending equipment and seal counts.)

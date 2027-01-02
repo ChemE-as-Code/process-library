@@ -13,7 +13,10 @@ of propane-rich LPG and 24.518 t/h of C4 for alkylation.
 **ASSUMED** sharp C3/C4 cut, 98.5% propylene recovery, ideal stages, compressor
 efficiency and approximate heat duties. Energy allocation follows the refinery.
 **OPEN** trace quality, treating chemicals and waste, column performance on
-real feed, auxiliary loads, fugitive emissions and independent utility benchmarks.
+real feed, auxiliary loads and fugitive emissions.
+Electricity (203 kWh/t) is a low estimate: at the compression ratio of one published plant it
+would be about 300 (D-003). Steam and electricity per tonne of LPG both lie outside the
+refining BREF's range for gas separation, with the reasons in D-005.
 The binary purity alone cannot certify polymer feed for a particular catalyst.
 
 Run `python3 scripts/balance.py` for component splits and reflux checks,

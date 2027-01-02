@@ -10,6 +10,11 @@
 # electricity KPI. The licensor's general yield (0.85) stays a second yield reference, not bound:
 # the dataset's 0.842 is 0.008 below it (DESIGN.md D-013). Direct CO2 has no open reference.
 #
+# propylene-fcc-1:
+# The utilities are checked against REF BREF section 3.12 (gas separation processes, per t of feed),
+# the nearest open range. Its units have other columns than this one, so both values fall outside,
+# each with its reason. The yield has no open plant figure.
+#
 # butadiene-1:
 # Since #615 the dataset is the Tier 2 flowsheet's (NMP extractive distillation, duties from the
 # entry's balance script and one patent's conventional solvent loop), independent of every
@@ -44,11 +49,33 @@ kpis:
   fcc-pg-yield:
     title: Polymer-grade stream per mass of FCC LPG
     unit: kg/kg
-    no_open_reference: Jechura slide 16 stops at the FCC yields and gives no recovery unit product yield.
+    no_open_reference: >-
+      No open plant figure found (searched 2027-01-02). The FCC example the feed comes from (Jechura
+      2019, slide 16) stops at the FCC yields, and REF BREF section 3.12 gives utilities only. The
+      value is the propylene content of the feed times an ASSUMED recovery.
+  fcc-pg-steam:
+    title: Steam per t of LPG fed to the recovery unit
+    unit: kg/t
+    references:
+      - id: bref-ref-gas-separation-steam
+        range: [300, 400]
+        basis: unallocated
+        conditions: {technology: refinery gas separation processes (at least a deethaniser and further columns), region: EU}
+        source: &bref-ref-gas-separation
+          citation: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas. JRC Science and Policy Report EUR 27140 EN, doi:10.2791/010758"
+          url: https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf
+          locator: Section 3.12, p. 191
+          kind: bref
+          accessed: "2027-01-02"
   fcc-pg-electricity:
-    title: Heat pump electricity per tonne of polymer-grade product
+    title: Electricity per t of LPG fed to the recovery unit
     unit: kWh/t
-    no_open_reference: No matching open FCC recovery compressor measurement found. PDH plant totals include reaction and gas compression.
+    references:
+      - id: bref-ref-gas-separation-electricity
+        range: [15, 20]
+        basis: unallocated
+        conditions: {technology: refinery gas separation processes (no heat-pumped C3 splitter stated), region: EU}
+        source: *bref-ref-gas-separation
   dimer-ethylene:
     title: Fresh ethylene per kg of comonomer
     unit: kg/kg
@@ -441,6 +468,24 @@ datasets:
   - process: propylene-fcc-1
     dataset: polymer-grade-propylene-from-fcc-lpg
     conditions: {technology: "FCC LPG polishing, depropanisation and heat-pumped C3 splitting", basis: "Unallocated product at 99.6 mol%, ASSUMED recovery and duties"}
+    constants:
+      lp-steam-latent-heat:
+        value: 2.1203
+        unit: MJ/kg
+        provenance: calculated
+        source: "heat of vaporization of water at 421.05 K, the saturation temperature of the 450 kPa(a) steam (thermo 0.6.1, Chemical.Hvap); the dataset counts the steam as heat delivered"
     kpis:
       fcc-pg-yield: {expression: product:PG / feed:LPG}
-      fcc-pg-electricity: {expression: feed:POWER / product:PG, per: product:PG}
+      fcc-pg-steam:
+        expression: feed:LPS / (feed:LPG * const:lp-steam-latent-heat)
+        reference: bref-ref-gas-separation-steam
+        out_of_range_reason: >-
+          About 203 kg/t, below the range: D-005 in processes/propylene-fcc-1/DESIGN.md. One
+          steam-heated column only; the deethaniser and the debutaniser of a refinery gas plant are
+          upstream, in fcc-1, and amine regeneration is not counted (OPEN).
+      fcc-pg-electricity:
+        expression: feed:POWER / feed:LPG
+        reference: bref-ref-gas-separation-electricity
+        out_of_range_reason: >-
+          About 46 kWh/t, above the range: D-005 in processes/propylene-fcc-1/DESIGN.md. All of it is
+          the vapour recompression of the C3 splitter, which the BREF's figure does not name.
