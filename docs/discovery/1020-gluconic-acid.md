@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1020
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: unchecked
+  target: present
+---
 # Gluconic acid: 50 wt% D-gluconic acid solution from glucose
 
 **Proposed first flowsheet for [#1020](https://github.com/ChemE-as-Code/process-library/issues/1020)** (P2, [tracker #174](https://github.com/ChemE-as-Code/process-library/issues/174)): submerged *Aspergillus niger* oxidation of glucose with caustic soda dosing to sodium gluconate, then mycelium removal, decolourisation, clarification, evaporation, an assumed separation of the unconverted syrup sugars and cation exchange to the free acid. Candidate name `gluconic-acid-1`; **no process ID is reserved**.

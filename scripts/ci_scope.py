@@ -96,6 +96,7 @@ TOOLING_SCRIPTS = (
     "check_open_plausibility",
     "coverage_report",
     "deployments",
+    "discovery",
     "export_ecospold2",
     "export_formats",
     "export_snapshots",

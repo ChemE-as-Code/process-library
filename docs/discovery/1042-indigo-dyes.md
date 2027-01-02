@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1042
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: unchecked
+  target: present
+---
 # Indigo dyes: synthetic indigo powder by the sodium amide melt
 
 [Issue #1042](https://github.com/ChemE-as-Code/process-library/issues/1042) ·

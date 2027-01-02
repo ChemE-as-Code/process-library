@@ -1,3 +1,20 @@
+---
+stage: design-brief/v1
+issue: 1022
+gate: unaccepted
+reviewed: false
+process_id_reserved: false
+process_id: null
+items:
+  capacity_basis: present
+  feeds: present
+  product_grade_state: present
+  route: present
+  boundary: present
+  assumptions: present
+  comparison: present
+  target: unchecked
+---
 # Glyoxylic acid (50% aqueous solution) by nitric acid oxidation of glyoxal
 
 [Issue #1022](https://github.com/ChemE-as-Code/process-library/issues/1022) ·
