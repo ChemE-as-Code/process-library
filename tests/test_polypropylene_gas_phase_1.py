@@ -20,6 +20,11 @@ def test_gas_phase_pp():
 
     assert mass("S10") * 8000 == pytest.approx(300e6)
     assert mass("S10", "PP") / 42.081 == pytest.approx(1500 * mass("S10", "HEND") / 2.016)
+    for component in ("PROP", "PRPN"):
+        assert mass("S11", component) == pytest.approx(mass("S1", component))
+    assert streams["Q4"]["duty"]["value"] == pytest.approx(mass("S1") * 400 / 3600)
+    steam = sum(streams[q]["duty"]["value"] for q in ("Q2", "Q4"))
+    assert steam / mass("S10") == pytest.approx(0.1534, abs=0.00005)
     assert mass("S1", "PROP") == pytest.approx(mass("S10", "PP") + mass("S8", "PROP"))
     assert mass("S1", "PRPN") == pytest.approx(mass("S8", "PRPN"))
     assert mass("S2") == pytest.approx(mass("S10", "HEND") + mass("S8", "H2"))

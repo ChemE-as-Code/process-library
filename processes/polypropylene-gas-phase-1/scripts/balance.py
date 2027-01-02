@@ -24,7 +24,8 @@ def balance():
     gas = dict(PROP=propylene, PRPN=propane, H2=hydrogen)
     trapped = {k: v * loss for k, v in gas.items()}
     solid = dict(PP=repeat, HEND=bound)
-    stream("S1", PROP=fresh * 0.999, PRPN=fresh * 0.001)
+    for name in ("S1", "S11"):
+        stream(name, PROP=fresh * 0.999, PRPN=fresh * 0.001)
     stream("S2", H2=bound + trapped["H2"])
     for name in ("S3", "S4", "S5"):
         stream(name, **{k: v * recycle for k, v in gas.items()})
@@ -37,7 +38,7 @@ def balance():
     power = volume * 70 / (3600 * 0.75)
     for name, duty in dict(P1=power, Q1=power + repeat * 2400 / 3600,
                            Q2=40 * pellets / 1000, P2=190 * pellets / 1000,
-                           Q3=160 * pellets / 1000).items():
+                           Q3=160 * pellets / 1000, Q4=fresh * 400 / 3600).items():
         result[name] = dict(duty=duty)
     return result
 

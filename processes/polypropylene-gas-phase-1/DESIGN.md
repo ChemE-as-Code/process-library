@@ -29,7 +29,7 @@ rounded screening allowances from that entry's D-010 to hold formulation
 comparable. Both enter only the inventory. Ignore residues and additives
 in the pellet denominator. No prediction of tacticity or melt flow.
 
-ASSUMED purchased vapour containing 0.1 mass % propane, a high purity
+ASSUMED liquid feed containing 0.1 mass % propane, a high purity
 grade to limit inert buildup. Set 5 mass % propane in circulating gas
 to retain high monomer partial pressure and 40 ppm by mass hydrogen
 as a starting point for chain control by analogy to the bulk design.
@@ -53,7 +53,11 @@ heat. Ignore fresh feed sensible heat and chain-end heat. Use water
 298–308 K for a nominal 10 K tower range. Bed velocity, pressure loss,
 dew point and real-gas duty require verification.
 
-Assume 450 kPa LP steam for the purge jacket at 40 kWh/t to offset
+S1 matches liquid S23 from propylene-pdh-1 at 313 K and 1.8 MPa.
+After pressure letdown, E102 supplies vapour S11 at 318 K and 1.6 MPa.
+Assign the same ASSUMED 400 kJ/kg to the entire fresh C3 stream,
+treating trace propane like propylene and neglecting sensible heat.
+Use 450 kPa(a) LP steam for E102 and for the purge jacket at 40 kWh/t to offset
 letdown and desorption and warm the sweep. Allow 160 kWh/t extrusion
 and 30 kWh/t cutting and conveying by analogy to the same pellet finish
 in polypropylene-1 D-009. Assign extrusion work to pellet cooling,
@@ -67,7 +71,8 @@ and declining pressure to the flare header. No rigorous energy closure.
 PDF pp. 6 and 9, motivates a kg of resin at the factory gate with upstream
 supply included. Use only its boundary guidance. The foreground ends at
 pellet discharge and flare transfer. Atlas links PDH propylene, hydrogen,
-ASU nitrogen and shared services. Assume vaporisation is supplied upstream.
+ASU nitrogen and shared services. Include feed vaporisation here.
+The LPS exchange combines E102 (Q4) and V201 (Q2).
 No credits. Flare treatment is a screening proxy. Construction, packaging,
 fugitives, abatement performance and auxiliary loads remain OPEN.
 
@@ -88,7 +93,11 @@ description paragraph 0162, gives 2009 kJ/kg for propylene in its
 polymerisation discussion. Its rounded imperial figure converts to
 2093 kJ/kg. Treat 2 MJ/kg as an approximate condensed-feed baseline
 only. D-003 adds an ASSUMED latent heat allowance on the scale of a
-light liquefied gas. This uncertainty carries into cooler and circulation
+light liquefied gas. At 38,264 kg/h, E102 requires 4.25 MW, or
+113.4 kWh/t of pellets. E101 still rejects the full gas-feed reaction
+heat plus compressor work. The latent contribution to reaction heat
+uses reacted propylene mass, while E102 heats even the C3 lost to flare.
+The uncertainty in latent heat carries into cooler and circulation
 sizing. The calculated compressor work of 1.78 MW raises the cycle gas
 by roughly 2 K on the same constant heat capacity basis.
 

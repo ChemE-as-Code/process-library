@@ -60,6 +60,9 @@ feeds:
       provenance: assumed
       source: ASSUMED D-003
   ports:
+  - id: q4
+    direction: out
+    kind: energy
   - id: q2
     direction: out
     kind: energy
@@ -102,8 +105,11 @@ products:
     kind: energy
 blocks:
 - id: BED
-  title: Polymerisation and monomer recovery
+  title: Feed vaporisation, polymerisation and monomer recovery
   ports:
+  - id: q4
+    direction: in
+    kind: energy
   - id: s1
     direction: in
   - id: s2
@@ -139,12 +145,25 @@ blocks:
     kind: energy
   class: Pelletizing
 steps:
+- id: E102
+  title: Propylene feed vaporiser
+  ports:
+  - id: s1
+    direction: in
+    delegates: s1
+  - id: q4
+    direction: in
+    kind: energy
+    delegates: q4
+  - id: s11
+    direction: out
+  class: Evaporating
+  block: BED
 - id: R101
   title: Fluidised bed and powder discharge
   ports:
   - id: s1
     direction: in
-    delegates: s1
   - id: s2
     direction: in
     delegates: s2
@@ -226,7 +245,33 @@ steps:
   block: FIN
 streams:
 - id: S1
-  title: Fresh propylene
+  title: Liquid propylene
+  state:
+    design:
+      flow:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 38264.05279269378
+      composition:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        basis: mass_fraction
+        values:
+          PROP: 0.999
+          PRPN: 0.001
+      temperature:
+        value: 313
+        provenance: assumed
+        source: ASSUMED D-003
+      pressure:
+        value: 1800
+        provenance: assumed
+        source: ASSUMED D-003
+  from: C3F.s1
+  to: E102.s1
+  template: mix
+- id: S11
+  title: Propylene vapour
   state:
     design:
       flow:
@@ -248,7 +293,7 @@ streams:
         value: 1600
         provenance: assumed
         source: ASSUMED D-003
-  from: C3F.s1
+  from: E102.s11
   to: R101.s1
   template: mix
 - id: S2
@@ -545,6 +590,17 @@ streams:
         value: 6000.0
   from: X201.q3
   to: CW.q3
+  kind: energy
+- id: Q4
+  title: Feed vaporisation heat
+  state:
+    design:
+      duty:
+        provenance: assumed
+        source: 'scripts/balance.py: ASSUMED design case D-002 and D-003'
+        value: 4251.56142141042
+  from: LPS.q4
+  to: E102.q4
   kind: energy
 layout:
   bfd: {}

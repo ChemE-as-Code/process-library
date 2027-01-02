@@ -7,16 +7,18 @@ See the [BFD](process/BFD.xml), [PFD](process/PFD.xml) and
 [foreground inventory](lca/inventory.csv).
 
 At an ASSUMED 300 kt/a over 8000 hours, output is 37.5 t/h.
-Per tonne of dry resin, 1020.4 kg of purchased C3 feed and 32.8 g
+Per tonne of dry resin, 1020.4 kg of liquid C3 feed and 32.8 g
 hydrogen enter. The purge bin uses 20 kg nitrogen and sends 40.4 kg
 mixed gas to flare. Cooling removes 874 kWh including pellet cooling.
 
+LP steam supplies 113.4 kWh/t to the feed vaporiser and 40 kWh/t to
+the purge-bin jacket, totalling 153.4 kWh/t.
+
 Against the [family benchmarks](../../benchmarks/polyolefins.yaml),
-feed falls inside the LLDPE proxy and steam (0.144 GJ/t) inside the IEA
+feed falls inside the LLDPE proxy and steam (0.552 GJ/t) inside the IEA
 PP range. Electricity (237.5 kWh/t) falls below the IEA range. Delivered
-energy (277.5 kWh/t) falls below the HDPE proxy. The design counts
-circulation and finishing drives and bin heating, omitting site auxiliaries
-and feed vaporisation. Neither PE range establishes PP performance.
+energy (390.9 kWh/t) falls below the HDPE proxy. The design counts
+circulation and finishing drives for electricity and excludes site auxiliaries. Neither PE range establishes PP performance.
 
 **ASSUMED** feed purity, hydrogen uptake, circulation, stripping, catalyst
 and additives, and utility loads. The material balance excludes inventory-only

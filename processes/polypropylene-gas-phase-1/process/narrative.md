@@ -9,7 +9,8 @@ unresolved:
 
 ## BED Gas-phase polymerisation
 
-Feed propylene and hydrogen to the fluidised powder in R101. The
+Vaporise liquid propylene in E102 with LP steam. Feed the vapour
+and hydrogen to the fluidised powder in R101. The
 Ziegler-Natta donor system supplies stereoselectivity. Separate overhead
 gas from the bed solids and return it through K101 and E101. Gas held
 with the powder leaves the loop through the pressure letdown in S6.
