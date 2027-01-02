@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1051
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,66 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1051-ion-exchange-resins.md
+    issue: 1051
+    author: codex
+  sha256: 88fa06f7c2db7f4dca41d8c1fb5be2e469c11b70070f22fa7eed516a3960de60
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Functional unit is one litre of screened, drained sodium-form beads at packing, equal
+          to 0.850 kg. Plant capacity is left open.
+      feeds:
+        state: present
+        evidence: Screening balance gives 208.27 g styrene, 40.34 g technical cross-linker at 54% DVB,
+          7.69 g methyl acrylate, 1,419.58 g sulfonation liquor and dilute caustic per litre.
+      product_grade_state:
+        state: present
+        evidence: Product is moist AmberLite HPR1100 Na type gel bead, at least 2.0 eq/L, 42 to 48% water
+          and 585 ± 50 µm.
+      route:
+        state: present
+        evidence: Route evidence selects sulfonation without swelling solvent after suspension polymerisation.
+      boundary:
+        state: present
+        evidence: Proposed gate boundary runs from suspension polymerisation to wet packing. Acid reconcentration,
+          waste treatment and resin regeneration are outside.
+      assumptions:
+        state: present
+        evidence: Assumptions cover the aliquot scaling, one site per aromatic ring, replacement of 55%
+          by 54% DVB grade and a shipping weight at bed volume.
+      comparison:
+        state: present
+        evidence: Capacity check sets 2.02 eq/L against the 2.0 minimum. Library interfaces compares 0.468
+          kg styrene per kg dry resin with 1.0 in the proxy.
+      target:
+        state: absent
+        evidence: No next work output is named. The section before modelling lists gaps, and only an undated
+          later inventory is mentioned.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the 239.39 g bead basis, scale factor 0.205044, every input row, the 2.15 eq/L
+        ceiling, 47.6% water and both totals near 6,695.6 g. All agree. The library confirms the 54/42%
+        cross-linker and the 1.0 kg/kg styrene proxy.
+    sources:
+      confirmed: true
+      evidence: 'All sources with a claim were read and support it. [P], read on the page images: example
+        1 charges, 93.4 % yield and 470 µm beads; example 3 acid charges, 230 mL H form, 185 to 168 mL
+        conversion with 800 mL of 4 % caustic, 98 % whole beads and 2.02 mol/L. [A]: capacity, water retention,
+        diameter, uniformity, 95 % uncracked beads and 850 g/L. [F]: solvent-free sulfonation of S 1567.
+        [B]: acrylonitrile-based CNP P and production at Bitterfeld. [C]: resin manufacture at IAB in
+        Greppin. [D]: the manufacturing alternatives. [L]: the 54/42 % cross-linker, 50 wt% caustic and
+        1.0 kg/kg styrene proxy. The second certificate link is dead, as the brief itself says, and carries
+        no claim.'
+    open: []
+    deferred:
+    - Test of the 54% DVB grade in place of the patent's 55% grade.
+    - Acid recovery, rinse volumes, heat duties, batch cycle and plant capacity.
+    - Final bead size and uniformity, runaway assessment and waste treatment.
 ---
 # Ion exchange resins for industrial softening
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1031
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,96 @@ items:
   assumptions: present
   comparison: absent
   target: present
+acceptance:
+  brief:
+    document: 1031-hydraulic-fluids.md
+    issue: 1031
+    author: codex
+  sha256: e42e69eb0b8d277df6d2b88a97014b8fa6a6c95eb7b8f982608a935a8d3c8992
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: ASSUMED functional unit of one tonne (1,000 kg) of released bulk fluid at the blending
+          plant outlet; no capacity is claimed and demonstrated manufacturing throughput is stated OPEN
+          for every family in the route table.
+      feeds:
+        state: present
+        evidence: 'Recipe table gives the full charge per tonne: 360 kg deionized water, 488 kg diethylene
+          glycol, 120 kg UCON 75H 380,000 thickener, 8 kg morpholine, 10 kg isopropylaminoethanol, 13
+          kg decanoic acid, 1 kg tolyltriazole, plus benzoic acid below 0.1 kg/t deducted from the water.'
+      product_grade_state:
+        state: present
+        evidence: Reference product is an HFC water-glycol fire-resistant fluid, ISO VG 46, for forging
+          hydraulics, released as bulk liquid; the brief states that the viscosity at 40 C, the VG 46
+          classification and the fire-resistance qualification of the selected formulation are all OPEN.
+      route:
+        state: present
+        evidence: Five fluid families (mineral anti-wear, HFA, HFB, HFC, water-free HFD) are screened
+          with service evidence and a manufacturing distinction each, and HFC is selected; a separate
+          entry from lubricants-1 is recommended because of polymer dissolution and water control.
+      boundary:
+        state: present
+        evidence: 'Proposed boundary and batch: start at receipt of purchased ingredients; exclude upstream
+          synthesis and water treatment, packaging, transport, customer flushing, service replenishment
+          and spent-fluid management; vessel rinsing, line flushing, filtration and waste collection through
+          handoff are included.'
+      assumptions:
+        state: present
+        evidence: 'ASSUMED throughout: the HFC ISO VG 46 selection, the functional unit, the blending
+          sequence, deduction of the benzoic acid from the water, demineralised-water-1 as the deionized
+          water supply, and the screening agitation and heating case.'
+      comparison:
+        state: absent
+        evidence: Header agrees. Castrol Anvol WG 46 is named, but only for the commercial class, application
+          and viscosity grade, and the selected formulation's own viscosity and VG classification are
+          OPEN, so no comparable quantity is put against it; the family table records throughput as OPEN
+          in every row and the 12 mg/100 h vane-pump wear has no comparator.
+      target:
+        state: present
+        evidence: 'Closing section names the next deliverable: a reviewed batch record with supplier grades,
+          measured utilities and losses, rinse analyses and release results including fire resistance,
+          pump wear and corrosion.'
+    consistency:
+      confirmed: false
+      evidence: 'The arithmetic is right: the mass percentages sum to 100.0 and x10 gives the kg/t column
+        summing to 1,000; the benzoic-acid substitution leaves a 0 kg residual as written; 1 kW/m3 for
+        1.25 h at 1,000 kg/m3 is 1.25 kWh/t and 1,000x3.5x10 = 35 MJ/t, and processes/lubricants-1/DESIGN.md
+        D-006 does specify 1 kW/m3 of agitation for 1.25 h per batch, so the borrowed basis checks out.
+        The mismatch is between product_grade_state and feeds/route: the product is defined as HFC ISO
+        VG 46 with fire resistance, while the selected recipe (G, Table 1, formulation 1) has no viscosity,
+        no VG classification and no fire-resistance result, and the one example that measures 46 mm2/s
+        at 40 C (A) leaves the thickener and additive package unspecified. The recipe therefore does not
+        support the grade the product item states.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: G (formulation 1: every charge, benzoic acid below 0.01%, polymer composition,
+        12 mg/100 h as the mean of six pump runs); it gives only a general 10-200 cSt range at 40 °C and
+        does not mention fire. A (46 mm²/s at 40 °C, 100 g test portion); C (HFA for longwall shields
+        and rolling, HFDu polyol esters for casting and forging; phosphate esters appear only as an alternative,
+        not as fire-resistant); D (mining loaders, water-in-oil); H (formaldehyde-releasing bactericide
+        for HFA); I (below 50 ppm PCB); J (tri-ortho-cresyl phosphate neuropathy); F (fluid types). L:
+        the named library folders and the DEG co-product exist. Unread: B (host not reachable).'
+    open:
+    - The product is stated as ISO VG 46 fire-resistant HFC but the selected formulation's viscosity,
+      VG classification and fire-resistance qualification are all OPEN; either a formulation with evidenced
+      grade and fire resistance, or the product restated as the patent formulation without the grade claim,
+      is needed before the scope is defined.
+    - No supply is identified for UCON 75H 380,000, isopropylaminoethanol, decanoic acid or tolyltriazole,
+      and the exact benzoic-acid dose is unknown; supplier grades and carrier corrections are needed because
+      they change the water charge and the closure as written.
+    - 'Source B, the Castrol Anvol WG 46 sheet, could not be read (host not reachable). It alone carries
+      the commercial HFC class, the forging application and ISO VG 46 viscosity of the reference product,
+      and the statement that water loss affects viscosity and fire protection. Needed: a person opens
+      the sheet and confirms these, or another readable supplier sheet replaces it.'
+    deferred:
+    - Charge order, blend temperature, residence time, shear limits, filter rating and release tolerances
+      are later process-development work.
+    - Measured heating duty, mixing electricity and actual losses (rinses, filters, retained blend) belong
+      to a later inventory.
+    - Waste classification, treatment acceptance and discharge limits, and the supplier safety review
+      of DEG and amine exposure, are deferred.
 ---
 # Fire-resistant water-glycol hydraulic fluid
 

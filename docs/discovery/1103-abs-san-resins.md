@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1103
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,85 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1103-abs-san-resins.md
+    issue: 1103
+    author: claude
+  sha256: 72f976556714b68c31a3a01b03f0c76d161acb7e489616e01abfbf578fb14342
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Routes section sets a model capacity of 100 kt/a (ASSUMED), below the 136 kt/a of the
+          Ottawa plant in 1991; the balance is drawn per 1,000 kg of pellets.
+      feeds:
+        state: present
+        evidence: 'Feeds table: 0.610 kg styrene, 0.208 kg acrylonitrile and 0.185 kg butadiene per kg
+          ABS, 61.0, 20.8 and 18.5 kt/a at capacity, each mapped to a library producer; auxiliaries are
+          0.028 kg/kg. The sulfuric acid share of the coagulant is OPEN.'
+      product_grade_state:
+        state: present
+        evidence: 'Product: 1,000 kg of unfilled, uncoloured ABS pellets at the gate, 30 parts graft rubber
+          to 70 parts SAN, 17.4 wt% polybutadiene, notched Izod 38 kg·cm/cm. A matching commercial grade
+          and the flow test conditions are OPEN.'
+      route:
+        state: present
+        evidence: Routes table selects batch emulsion graft rubber, coagulated and dried, then compounded
+          with continuous mass SAN; mass ABS is a variant, and mass-suspension and all-emulsion routes
+          are not taken.
+      boundary:
+        state: present
+        evidence: Boundary lists eight inside steps from butadiene inhibitor removal to pelletising and
+          collection of vents and wastewater; monomers, additives, colouring, moulding and the treatment
+          units are outside.
+      assumptions:
+        state: present
+        evidence: '''Choices that the recipe leaves open'' marks as ASSUMED the solids reading of 60 parts
+          latex, 97.5% conversion on graft monomer, 25% acrylonitrile in SAN, 1% losses of powder and
+          of SAN monomer, and no butadiene recycle.'
+      comparison:
+        state: present
+        evidence: 'Library overlap compares with the abs-resin estimate: 0.589 styrene, 0.223 acrylonitrile
+          and 0.203 butadiene per kg there against 0.610, 0.208 and 0.185 here, the gap explained by rubber
+          content.'
+      target:
+        state: present
+        evidence: 'The recommendation is one entry modelling general-purpose ABS, and Priority calls the
+          recipe fit for a concept-level mass balance. Thin: no diagram or stream table is named, and
+          the open points are otherwise data requests.'
+    consistency:
+      confirmed: true
+      evidence: 'Rebuilt the balance from the recipe: 102.7 parts of graft powder, 300.3 kg powder, styrene
+        609.8, acrylonitrile 207.9, butadiene 184.7 kg, 17.4% rubber, 474.8 kg water, losses 9.2, 2.9,
+        3.0 and 7.0 kg, and all five sensitivity cases. Mercaptan and hydroperoxide come to 3.08 kg against
+        3.0 printed, within the stated rounding. Also recomputed the slurry and cake water, the 76% SAN
+        conversion, 374 kg of volatiles, the audit intensities (381, 166, 385, 352 kWh/t), the 581-614
+        kWh/t illustration and 2,333 kJ/kg for water. Library figures agree with the entries named.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [5] captive SAN and 136 kt/a at Ottawa; [7] facility counts, though the table
+        says batch suspension, not mass-suspension, and also lists one batch latex facility; [8] the graft,
+        coagulate, dry and blend route, about 20% mass SAN conversion and vent treatment; [10] 600,000
+        t/a at Ningbo; [11] all four audit records; [12] the latent heat, recalculated with the package.
+        Not read: patents [1], [2], [3], [4] and [6] (HTTP 429); [9], where only the docket index page
+        loaded, which confirms party, place and date but no paragraph; [13], an archive redirect page
+        without the chapter; [14] to [17], excluded by robots.txt.'
+    open:
+    - 'Sources still to be read: [1] carries the whole recipe, conversions and product properties; [2]
+      the SAN reactor and loop; [3] cake moisture; [4] slurry strength; [6] the solids basis and the flow
+      comparison (all HTTP 429, host rate limit); [9] the Ottawa process paragraphs (only the docket index
+      loaded); [13] the VOC factors (archive redirect page only); [14] to [17] the US air, water and exposure
+      limits (robots.txt excludes the pages). Needed: a reading of each cited passage, [1] and [2] first
+      because the balance rests on them.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Metered electricity, steam and water of an emulsion ABS plant, and the wash-water and salt load
+      of coagulation.
+    - Butadiene recovery from the latex, the SAN purge and the residual monomer in the pellets.
+    - Batch schedule, reactor count, reaction heat removal and the hazard study.
 ---
 # ABS resin by the emulsion route, with its SAN matrix
 

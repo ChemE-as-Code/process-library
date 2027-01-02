@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1066
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,72 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1066-lignin-recovery.md
+    issue: 1066
+    author: codex
+  sha256: 3d9dc0031e3ba7c84e715dcb37b2d6610808170d403a2911a6db7ae9bf70feb0
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Grade and mill boundary sets the functional unit at one tonne of dry product solids
+          in saleable powder at the packer inlet. Plant capacities are evidence of scale only.
+      feeds:
+        state: present
+        evidence: Screening balance gives 10,416.67 kg of partly concentrated softwood black liquor at
+          40% solids, 220 kg CO2, 175 kg H2SO4 equivalent and 2,538.46 kg water per functional unit.
+      product_grade_state:
+        state: present
+        evidence: Grade and mill boundary gives dried softwood kraft lignin powder, taken at 96% solids,
+          with screening ranges of 0.2 to 1.4% ash and 1.8 to 3.2% sulfur.
+      route:
+        state: present
+        evidence: 'Route selection chooses LignoBoost: CO2 precipitation, filtration, acid reslurry to
+          pH 2 to about 4, second filtration and wash, then ring drying.'
+      boundary:
+        state: present
+        evidence: Grade and mill boundary runs from the liquor draw at the evaporators to nitrogen conveying
+          to the packaging line, with filtrates returned. Packaging, pulping, evaporation, recovery boiler
+          and kiln operation are outside.
+      assumptions:
+        state: present
+        evidence: Screening balance marks the transfer of developer averages and unchanged dry carrier
+          gas as ASSUMED, and takes neat chemicals, no drying loss and 65% cake solids. Return routing
+          is also ASSUMED.
+      comparison:
+        state: present
+        evidence: Integration and next deliverable compares the 240 kg/t liquor solids yield with about
+          315 kg/t of lignin available in kraft-pulp-1, or about 76%.
+      target:
+        state: present
+        evidence: Next deliverable names a paired mill balance with and without extraction, reporting
+          changes in fuel, steam, power and make-up per functional unit.
+    consistency:
+      confirmed: true
+      evidence: 'Product, feed, route and boundary agree. Recomputed: 4,166.67 kg liquor solids, 13,350.13
+        kg in, 12,955.13 kg accounted out and a 395 kg residual equal to the two reagents, which the brief
+        declares as unassigned. The 315 kg/t and 76% follow from kraft-pulp-1 D-003 to D-005 (27 kg lignin,
+        1 kg retained, 2,045 kg wood, 1,689 kg solids), and D-007 gives the 15 and 80% solids endpoints.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: V start years, 25,000 and 50,000 t/y, 65% cake, powder above 95% solids, kiln
+        exhaust drying and nitrogen conveying. H Charleston since 1942 at 20,000 t/y, LignoForce at 10,500
+        t/y from 2016, pilot status of the liquid lignin route, pH range and 40% feed solids. T yields,
+        CO2, acid, ash, sulfur and 2 m³/t. D, K and M in the local files. Unreachable: S, HTTP 403, which
+        alone carries the May 2023 standstill and the September 2023 closure decision for Sunila. No figure
+        mismatched.'
+    open:
+    - 'Source S (Stora Enso release, HTTP 403) could not be read. It carries the May 2023 standstill and
+      the September 2023 closure decision for Sunila, the reference plant for the chosen route. Needed:
+      a permitted source for both dates.'
+    deferred:
+    - Fate of the 395 kg of reagents, filtrate split, wash demand and dissolved salts await campaign measurements.
+    - Drying heat, electricity, boiler and steam effects, and the sodium and sulfur balance belong to
+      the integration model with kraft-pulp-1.
+    - Buyer limits for ash, sulfur, sodium, molar mass and solubility are set when a grade is qualified.
 ---
 # Lignin recovery
 

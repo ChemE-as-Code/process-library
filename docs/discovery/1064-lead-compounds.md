@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1064
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: null
@@ -14,6 +15,80 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1064-lead-compounds.md
+    issue: 1064
+    author: codex
+  sha256: 38dae63636ac03aaa4991957f348a9fbefe86938af9862cc4b637297f204bb65
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Which product can leave the plant sets the functional unit at one tonne of dry powder
+          packed at the factory gate, without container mass. The 8 t/day mill rating is evidence of scale
+          only.
+      feeds:
+        state: present
+        evidence: Gate and material balance takes refined lead ingots, 949.82 kg of pure Pb per tonne
+          before losses, and 50.18 kg of oxygen taken up from air.
+      product_grade_state:
+        state: present
+        evidence: Which product can leave the plant gives dry battery grey oxide at 70 wt% PbO and 30
+          wt% metallic Pb, ASSUMED within the range the producer offers. Acid uptake and particle size
+          await a buyer.
+      route:
+        state: present
+        evidence: Evidence before selection chooses the ball mill, with ingot melting and casting of mill
+          feed, over the Barton pot.
+      boundary:
+        state: present
+        evidence: Gate and material balance runs from ingot receipt through melting, casting, milling,
+          classification and dust collection to packing. Lead smelting and refining, battery recycling
+          and paste mixing are outside.
+      assumptions:
+        state: present
+        evidence: Gate and material balance marks as ASSUMED pure dry feed, no losses or other oxides,
+          and return of conforming collected powder to product.
+      comparison:
+        state: present
+        evidence: 'Screening comparison sets the mixture against the library activity lead-oxide-lead-metal-oxidation:
+          949.82 against 928.32 kg Pb per tonne, a difference of 21.50 kg.'
+      target:
+        state: present
+        evidence: Decision and next deliverable names a matched mill campaign balance with buyer-approved
+          assay, weighed feed and shipments, metered utilities and stack tests.
+    consistency:
+      confirmed: true
+      evidence: 'Product, feed, route and boundary agree. Recomputed: 300 + 649.8237 kg Pb and 50.1763
+        kg O close to 1,000 kg, 949.8237 kg feed at 5.0 mg/kg gives 4.75 g Pb, and the Pb difference is
+        21.50 kg. The stored inputs of 0.92832 kg Pb, 0.38525 kWh gas and 0.19031 kWh power per kg match
+        lci/open/inorganics-gases-fertilisers.yaml.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [A] merchant grey oxide, adjustable free lead, 60 to 80% PbO and a ball mill
+        of 8 t/day. [D] refined ingots, melting, ball casting, milling and heat release. [E] in the local
+        file. [J] separate thresholds for lead and lead compounds. Unreachable: [B], [C], [F] and [I],
+        excluded by robots rules, and [G] and [H], HTTP 202 with no text. These carry the Barton rating,
+        mill process and control details, exposure limits, the battery lead limit and the US emission
+        ceiling. No figure read was mismatched.'
+    open:
+    - 'Source [B] (Materials, robots rule) could not be read. It carries the Barton pot rating of 1,200
+      kg PbO/h and supports the route comparison. Needed: a permitted copy of the article.'
+    - 'Source [C] (OSHA oxide production page, robots rule) could not be read. It supports air classification,
+      coarse return, dust collection and the exposure controls inside the boundary. Needed: a permitted
+      source for these steps.'
+    - 'Sources [F] and [I] (29 CFR 1910.1025 and 40 CFR 63 subpart PPPPPP, robots rules) could not be
+      read. They carry the 30 and 50 µg/m³ limits, the 5.0 mg Pb/kg feed ceiling and the applicability
+      to a merchant mill. Needed: the regulation text from a permitted official copy.'
+    - 'Sources [G] and [H] (Directive (EU) 2024/869 and Regulation (EU) 2023/1542, HTTP 202 without text)
+      could not be read. They carry the 0.03 mg/m³ limit and the 0.01% portable battery limit. Needed:
+      the official texts.'
+    deferred:
+    - Cooling duty, holding fuel, electricity, airflow, and stack and fugitive lead per tonne packed await
+      mill measurements.
+    - Acid uptake and particle size limits await a buyer specification.
 ---
 # Lead compounds — battery grey oxide
 

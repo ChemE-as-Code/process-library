@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1141
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,85 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1141-platinum-group-metals-refining.md
+    issue: 1141
+    author: claude
+  sha256: e91e8b3f0f7ae9feb9f3e9c03dce65b1c63ac167bdd0b59f63b1b26616201e97
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1 kg of refined six-metal basket; Reference balance uses one operator's
+          2025 year, 1.20 Mt concentrate smelted and 4.1 million oz (127.5 t) refined, toll work included.
+      feeds:
+        state: present
+        evidence: Reference balance gives 9,410 kg concentrate and 1,647 kg furnace matte per kg of basket;
+          Boundary lists flux, coal, coke, oxygen, acids, chlorine and extractants. Concentrate grade
+          (106 g/t estimated) and reagent amounts are OPEN.
+      product_grade_state:
+        state: present
+        evidence: Product table gives the basket as 45.6% platinum, 31.2% palladium, 6.1% rhodium and
+          17.1% other metals, with platinum and palladium at 99.99% and rhodium at least 99.95%; other
+          purities are OPEN.
+      route:
+        state: present
+        evidence: Routes selects matte smelting, continuous converting, slow cooling with magnetic separation,
+          base-metal leaching and solvent extraction; four other primary routes and spent catalysts are
+          set aside.
+      boundary:
+        state: present
+        evidence: Boundary runs in eight steps from drying wet concentrate to the precious metals refinery,
+          with slag treatment and effluent inside; mining, flotation, concentrate transport and making
+          salts or catalysts are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked in place: recoveries combined from different companies, toll metal treated as
+          smelted in the same concentrate, limestone at 10%, plant figures read as Scope 1 and 2, and
+          all burdens charged to the basket.'
+      comparison:
+        state: present
+        evidence: Cross-check and Energy compare with Marikana's monthly flows (gap of 26 to 36%), furnace
+          energy of 700 to 850 kWh/t and a thesis water footprint of 1.20 m³/kg against 1.3; Existing
+          screening data quotes 12,500 and 36,828 kg CO₂e/kg platinum.
+      target:
+        state: present
+        evidence: Thin. Priority says the stage data allow a screening model of the chain and asks for
+          a concentrate entry; Open points adds a steady-state precious-metal balance to produce.
+    consistency:
+      confirmed: true
+      evidence: 'Ran the brief''s own script: basket shares, 211,400 oz surplus, 4.6% output gap, all
+        per-kilogram flows, 67.5 GJ, 14.6 t CO₂e and 16.2 m³, the grade cases, 17.5% matte fall, the Marikana
+        chain, sulfur, prices and the mass and value shares all reproduce the text. Product, chain, boundary
+        and balance describe the same operator. The figures do not close on metal in against out; the
+        brief states each gap and adjusts nothing.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [1] every throughput, energy, emission, water and purity value used; [2] refined,
+        toll and received metal, nickel and copper; [3] grades, recoveries, Table VII, slow cooling, sulfur
+        split and oxygen plant; [4] Marikana capacities and recoveries; [6] matte grade, lime and ruthenium
+        loss; [7], [13], [14] prices and output; [9] dry feed and 2% coke; [11] 19.73 million GJ, 4.32
+        Mt and 87%; [12] the abstract''s water values; [15], [17] and [18]. Unread: [5], [8], [16] (robots.txt)
+        and [10] (rate limit). [6]''s Tables I and V are not in the page text, so 260 g/t, 5.3% sulfur
+        and the nickel and copper contents are unchecked.'
+    open:
+    - 'The brief asks to settle first the concentrate grade and composition, a steady-state precious-metal
+      balance with recovery per metal, and the allocation of shared smelting steps. The grade sets every
+      smelting burden and is only bounded at 106 to 123 g/t, or 150 g/t historically. Needed: an operator
+      figure, or a person''s choice of a design grade and recovery.'
+    - 'Sources not confirmed. [5] (Metals 2018 review, robots.txt) carries the selected solvent-extraction
+      scheme, refinery feed grade and route comparison; [8] (Minerals 2017, robots.txt) the coal-heated
+      drying and energy shares by stage; [10] (EP 0049567, host rate limit) the worked extraction sequence;
+      [16] (Materials 2026, robots.txt) the catalyst variant. Tables I and V of [6] were not in the text.
+      Needed: a reading of [5] Table 2 first.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - A concentrate entry for mining and flotation has to come before any cradle-to-gate result.
+    - Reagent amounts, extraction stages, speciation and energy by carrier belong to process design.
+    - Sulfur capture, slag, effluent and the hazard study for chlorine and volatile oxides follow later.
 ---
 # Platinum group metals from flotation concentrate
 

@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1082
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,79 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1082-mercury.md
+    issue: 1082
+    author: claude
+  sha256: 88ec3b8587d401dfc6635465aa0978b5f4a96c3d8b9c3fe67f63f14afd190fa7
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Boundary and basis uses 1 kg of refined mercury, with treated waste reported beside
+          it, and assumes 177 t/a of waste over 6,500 h/a.
+      feeds:
+        state: present
+        evidence: Boundary and basis takes drummed inorganic D009 waste at or above 260 mg/kg Hg, assumed
+          at 44 kg Hg per tonne as received. Lamps are excluded.
+      product_grade_state:
+        state: present
+        evidence: Product decision selects liquid mercury of at least 99.9 wt%, with that purity assumed
+          for recovered metal.
+      route:
+        state: present
+        evidence: Retort conditions takes an indirectly heated batch oven under vacuum (about 538 °C for
+          24 to 48 h), with scrubber, condenser, carbon bed and one distillation.
+      boundary:
+        state: present
+        evidence: Boundary and basis runs from waste receipt to filling, with spent carbon returned. Collection,
+          residue landfill, sulfide conversion and storage are out.
+      assumptions:
+        state: present
+        evidence: Screening balance assumes 750 kg/t residue at 250 mg/kg, dry vent flow and no net carbon
+          outlet. The chlor-alkali sludge is only a composition proxy.
+      comparison:
+        state: present
+        evidence: The balance sets the by-difference case (99.1%) against laboratory recoveries of 69.0
+          and 62.0%. Condenser carry-over is also compared with the 23 mg/dscm limit.
+      target:
+        state: present
+        evidence: Next step requests two state permit files and, if they hold feed assay and fuel use,
+          a concept-level entry for the oven, condenser and carbon train. The output is conditional.
+    consistency:
+      confirmed: true
+      evidence: Recomputed four saturation concentrations, the 43.63 kg/t balance, the three recovery
+        scenarios, both filing totals, the 1,112 MJ/t heat and reagent minima; all agree. The selected
+        US site, product and legal position are compatible.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the text: [1] Almadén, 700 °C retort and 99.9% purity; [2, 3] purity claims;
+        [4, 5, 6, 7] mine output estimates; [8] over 900 t/a of waste and Goldstrike; [9] every filing
+        line; [11] the oven and kiln envelope, 24-48 h, 26.4 mg/m3 and 473 MWh; [13] the 2024 quantities;
+        [14, 34] the bar on new primary mines, the 15-year limit and US party status; [16, 18, 31] the
+        export ban, federal sale ban, storage duty and mining law; [19] 4.4% mercury; [20] 14.1 mg/m3
+        at 20 °C; [22, 23, 26] the demonstration, 0.85 kg/Mg and gold retort conditions. Not read: [10]
+        (host rate limit), [12, 17, 27, 29, 32, 33] (robots rule), [15, 21, 30, 35] (empty responses),
+        [28] (browser check). Unchecked: [24, 25] and the other treaty articles. No mismatch found.'
+    open:
+    - 'The brief recommends against opening a process entry until a matched plant balance or the retort
+      energy is found. Needed: the Bethlehem Apparatus permit files or equivalent plant data, or a recorded
+      decision to proceed on the assumed case.'
+    - 'Sources that could not be read: [10] the laboratory patent (host rate limit), which carries the
+      whole four-outlet balance and the 69.0 and 62.0% recoveries; [17] the 260 mg/kg threshold and waste
+      standards, [12] the 23 and 4 mg/dscm limits and the 2025 prohibition, [27] gold mine limits, [29]
+      workplace limits, [32] and [33] mine discharge and air limits, and 43 CFR 3830.11 in [31] (all robots
+      rule); [15] the EU mercury regulation, [21] the 0.01-0.05 mg/Nm3 level, [30] the EU workplace value
+      and [35] the landfill rules (empty responses); [28] the classification (browser check). Needed:
+      readable copies, first of [10], [17] and [15].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Assay, moisture and mercury form of merchant D009 waste.
+    - Merchant plant air limit, carbon loading and caustic use.
+    - Allocation between waste treatment service and metal.
 ---
 # Mercury (recovered from waste by retorting)
 

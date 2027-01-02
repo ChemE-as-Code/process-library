@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1108
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,76 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1108-lithium-ion-battery-recycling.md
+    issue: 1108
+    author: claude
+  sha256: d485fb841ca40e46cfa35a0e33fce096f64f735285b653423979998382980909
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: 'Product and gate sets the functional unit: 1,000 kg of dry NMC black mass treated.
+          No plant capacity is chosen; the Scale table only lists other plants.'
+      feeds:
+        state: present
+        evidence: Product and gate gives the black mass assay (16.8% Ni, 6.7% Co, 6.5% Mn, 3.8% Li, rest
+          listed). Streams gives acid, peroxide, caustic, soda ash, water and solvent make-up per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product and gate names nickel sulfate hexahydrate, cobalt sulfate heptahydrate and lithium
+          carbonate. Battery-grade impurity limits are left open and the balance takes the salts as pure.
+      route:
+        state: present
+        evidence: Route decision selects sulfuric acid leaching with solvent extraction and rejects smelting
+          as reference. Flowsheet orders nine steps from leach to bleed.
+      boundary:
+        state: present
+        evidence: Product and gate runs from black mass receipt to salts, sodium sulfate recovery and
+          vent scrubbing. Shredding, pyrolysis, cathode making and graphite upgrading are outside.
+      assumptions:
+        state: present
+        evidence: 'Inputs to the calculation marks the assumed values: recipe transfer to this feed, recoveries
+          of 95% Ni and Co and 92% Li, loss split, solvent loading and a 0.7% loss per pass.'
+      comparison:
+        state: present
+        evidence: Route decision compares smelting at Hoboken (7,000 t/a) and its metal split, and the
+          solvent table sets 274 kg/t make-up against two design studies at 244 and 475 kg/t.
+      target:
+        state: present
+        evidence: Open points names a water and sodium sulfate balance with liquor strength per extraction
+          step, wash and condensate reuse, and evaporation per tonne.
+    consistency:
+      confirmed: true
+      evidence: Recomputed all reagent amounts from the assay, every output stream, the four solvent circuits,
+        the recovery cases, the smelter flux ratio and the scale ratios. Inputs and outputs both come
+        to 6,626 kg and the printed values reproduce within rounding. Feed, route, products and boundary
+        describe the same plant.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: [4] 95% Ni and Co and 92% Li recovery; [7] 35,000 t/a plan, 12% moisture,
+        bleed solids, crud and air emissions; [8] construction pause; [9] 15,000 tons a year, both electricity
+        figures, water demand and reagents; [15] 30% extractant, 99.5% and 99.8% efficiencies, 0.1% oxime
+        loss and Table 13 make-up. [1]: only the landing page was read. [18]: only the abstract, whose
+        60 °C and 3 h belong to a case without peroxide. Not read: [2], [6], [11] (HTTP 403); [3], [10]
+        (rate limit); [5], [13] (empty response); [14], [16], [17] (robots rule). The latent heat from
+        [12] is unchecked.'
+    open:
+    - 'Sources not read: [2] (HTTP 403) carries the whole feed assay; [3] (rate limit) the leach recipe;
+      [11] (HTTP 403) the extraction order and pH values; [1] (landing page only) the route shares above
+      90% and about 5%; [17] (robots rule) the 40 t trial; [10] (rate limit) and [6] (HTTP 403) the smelting
+      case; [5] and [13] (empty responses) the legal status and recovery targets; [14] and [16] (robots
+      rule) the simulated yields and a make-up check; [18] (abstract only) the 30 kg batch and the use
+      of peroxide; [12] the latent heat. Needed: a reading of each cited passage, first [2], [3] and [11],
+      which define the balance and flowsheet.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Leach tests on a nickel-rich feed, which set acid and peroxide dose.
+    - Fluorine and phosphorus balance, product impurity limits and solvent clean-up.
+    - Metered steam and electricity, and allocation between the salts.
 ---
 # Lithium-ion battery recycling: battery salts from NMC black mass
 

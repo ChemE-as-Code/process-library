@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1123
+author: codex
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,71 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1123-ground-calcium-carbonate.md
+    issue: 1123
+    author: codex
+  sha256: 02806f0b95fb75ace8feec1c98785fae37e1691797dee41f2a9cd360e0957bdd
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: The opening sets 1,000 kg of dry mineral in saleable powder at the bulk silo outlet;
+          Route and scale adds a single line at 5.7 t/h.
+      feeds:
+        state: present
+        evidence: Screening balance takes 1,005 kg dry limestone with 2 kg water per functional unit (ASSUMED),
+          bought crushed, washed and dry; no water, dispersant or grinding aid is used.
+      product_grade_state:
+        state: present
+        evidence: 'Uncoated powder to the EAMC-05 sheet: d97 20 ± 2 µm, d50 at most 4.5 µm, brightness
+          at least 96%, moisture at most 0.20%; the 98.98% CaCO3 minimum applies to the stone.'
+      route:
+        state: present
+        evidence: Dry ball milling with air classification is chosen as the screening case. A table roller
+          mill remains a candidate for the final selection after trials, and wet milling is set aside
+          for this grade.
+      boundary:
+        state: present
+        evidence: Purchased stone to silo runs from receiving screen to silo with mill, classifier, filter
+          and fan; quarrying, crushing, washing, supplier drying, coating, packing and delivery are excluded.
+      assumptions:
+        state: present
+        evidence: Screening balance marks all streams except the functional unit as ASSUMED (4.9 kg discard,
+          0.1 kg dust, 1 kg vapour); external drying heat is ASSUMED zero.
+      comparison:
+        state: present
+        evidence: Utilities and releases compares 95-100 kWh/t from the vendor curve with 80 kWh/t in
+          the library's ground limestone activity and about 73 kWh/t from the drive ratings of a roller
+          mill.
+      target:
+        state: absent
+        evidence: 'Evidence needed lists plant data and trials in two tiers, without choosing one as the
+          next output. Close call: the second tier mentions closing the fan, filter and humidity balances.'
+    consistency:
+      confirmed: true
+      evidence: 'Recomputed: solids 1,005 - 1,000 - 4.9 - 0.1 = 0 and water 2 - 1 - 1 = 0; moisture 0.10%,
+        within the 0.20% limit; 315 + 132 + 355 = 802 kW over 11 t/h gives 73 kWh/t; 80 kWh/t is 16-20%
+        below 95-100. The limestone and ground limestone activities exist in the library with the stated
+        0.08 kWh/kg. Leaving the final choice between two dry mills open does not conflict with the ball
+        mill screening case. The items present agree.'
+    sources:
+      confirmed: true
+      evidence: 'Both linked sources were read. EAMC sheet: all EAMC-05 limits, the 98.98% minimum listed
+        for the raw material, and Alpine equipment named in the grade text. Hosokawa Alpine brochure:
+        5.7 t/h at 20 µm for the stated mill and classifier, the 8-40 µm range, drive ratings, 11 t/h
+        and up to 25% saving claimed for the roller mill. The energy chart on page 3 was checked as an
+        image: the ball mill curve ends just below 100 kWh/t at 20 µm and the wet mill curve stops at
+        5 µm. The two library activities cited match. The Ullmann chapters are declared unread and carry
+        no value.'
+    open: []
+    deferred:
+    - Trials on one stone to choose between the ball mill and the roller mill at both size limits.
+    - Metered site electricity, its split among mill, classifier and fan, and measured dust and reject
+      rates.
+    - Air humidity balance and dryer need, silica exposure and noise.
 ---
 # Ground calcium carbonate for fillers
 

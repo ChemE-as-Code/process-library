@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1110
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,85 @@ items:
   assumptions: present
   comparison: present
   target: present
+acceptance:
+  brief:
+    document: 1110-butyl-rubber.md
+    issue: 1110
+    author: claude
+  sha256: fd144e63c5b8d8e05b372c0af660f59d461605f94697f119876d155e1f3f1955
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product sets 1,000 kg of regular butyl rubber in dried bales as functional unit; Routes
+          and industrial evidence adds an ASSUMED 50 kt/a over 8,000 h/a, 6.25 t/h.
+      feeds:
+        state: present
+        evidence: 'Plant balance per tonne of bales: 966.6 kg isobutene, 34.0 kg isoprene, 5.6 kg methyl
+          chloride make-up, 0.8 kg AlCl3, 0.7 kg NaOH, 10 kg calcium stearate, 1 kg antioxidant and 1,169
+          kg strip steam, with library producers mapped for most of them.'
+      product_grade_state:
+        state: present
+        evidence: 'Product table: 1.85 mol% isoprene units, Mooney 51 at 125 °C, at most 0.3 wt% volatiles
+          and ash, the ARLANXEO RB 301 grade, as dried bales. Halobutyl is excluded.'
+      route:
+        state: present
+        evidence: Routes table selects cationic slurry polymerisation in methyl chloride with AlCl3 at
+          -96 °C; solution and extruder routes are rejected with reasons.
+      boundary:
+        state: present
+        evidence: Boundary lists nine inside steps from feed drying to baling and vent collection, including
+          refrigeration and reactor washing; monomer, methyl chloride and additive making, steam raising
+          and treatment units are outside.
+      assumptions:
+        state: present
+        evidence: 'Marked ASSUMED in Reactor basis and Plant balance: pilot conversion of 87% paired with
+          25 wt% slurry, 2% purge of unreacted isobutene, 0.2% methyl chloride loss, no isoprene recycle,
+          stoichiometric caustic, 50% and 10% crumb moisture.'
+      comparison:
+        state: present
+        evidence: Reactor basis compares with Exxon pilot Example 11A (3 wt% isoprene feed, 87% conversion,
+          14 against 25 wt% slurry), and the recycle gas check sets 5.0 wt% hydrocarbons against a published
+          1-9 wt%.
+      target:
+        state: present
+        evidence: Thin. Priority calls the reactor balance good enough for a concept model, which is the
+          only next output named; no diagram or stream table is specified.
+    consistency:
+      confirmed: true
+      evidence: 'Reran the printed script: all six sensitivity cases, both balance tables, the heat duties
+        (0.95, 0.87 and 2.17 GJ) and the 209 + 71 kWh/t minimum work reproduce. Hand checks: 22.1 kg isoprene
+        in 986 kg polymer is 1.85 mol%; 65% and 88% monomer uptake; 147.3 kg of hydrocarbon in the unreacted
+        stream is 5.0 wt%; 606 Mg/a at 64% implies about 950 Mg/a. The purity and capacity figures quoted
+        for isobutene-tba-1, isobutene-1, chloromethane-1 and the isoprene brief match those files. The
+        eight items agree.'
+    sources:
+      confirmed: false
+      evidence: 'Confirmed: 4 (6 GJ plus about nine tonnes of steam per tonne, no basis given), 6 (RB
+        301 figures), 7 (120 kt/a, 2019 and 2021 start-ups, R1675 ranges, stearate limit), 10 (150, 100
+        and 150 kt/a; it says output at Zwijndrecht had already stopped in 2023), 16 (one butyl and one
+        halobutyl source, 606 Mg/a, 64%). Unreachable: patents 1, 2, 3, 8, 9, 11, 12 and 13 (HTTP 429),
+        5, 15 and 17 (robots rule). Source 14 was seen only as repository pages, which do not show the
+        property values. The selected route, reactor balance and operating conditions rest on the unread
+        patents.'
+    open:
+    - 'Unreachable sources: US 4,252,710 [1] carries the reactor balance, conversion and slurry strength;
+      US 5,035,794 [2] the route, flash and isoprene practice; US 3,005,808 [3] the recycle gas and poisons;
+      US 7,960,491 [8] the commercial sequence; EP 0 209 253 [9] the extruder route and refrigeration
+      share; US 2,995,544 [11], US 2,844,569 [12] and US 5,527,870 [13] the columns, crumb moisture and
+      heat of polymerisation (all HTTP 429); the RFF paper [5], 40 CFR 63 subpart U [15] and 29 CFR 1910.1000
+      [17] (robots rule) the lack of energy data and the US limits. The property values from the packages
+      in [14] were not checked either. Needed: a reading of these at the cited columns, first [1], [2]
+      and [8].'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured methyl chloride loss, metered electricity and steam, and the ethylene refrigeration cascade,
+      which the brief wants closed before any emission or energy result is published.
+    - Poison limits for water, methanol and ethers in the feeds, flash pressure, stripping stages and
+      reactor washing cycle.
+    - Hazard study, including loss of cooling, fouling and relief.
 ---
 # Butyl rubber by cationic slurry polymerisation
 

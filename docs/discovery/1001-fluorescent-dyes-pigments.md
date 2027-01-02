@@ -1,6 +1,7 @@
 ---
 stage: design-brief/v1
 issue: 1001
+author: claude
 gate: unaccepted
 reviewed: false
 process_id_reserved: false
@@ -14,6 +15,75 @@ items:
   assumptions: present
   comparison: present
   target: absent
+acceptance:
+  brief:
+    document: 1001-fluorescent-dyes-pigments.md
+    issue: 1001
+    author: claude
+  sha256: 4a760ff569f99c372da59f215bac8e36ea18e4842a289963856063b0e25f5c4e
+  findings:
+    agent: claude-issue-3148
+    items:
+      capacity_basis:
+        state: present
+        evidence: Product table sets 1,000 kg of milled pigment at the plant gate, packaging excluded.
+          Size of one line adds 25 kg/h of flakes over 7,200 h/a, or 176 t/a.
+      feeds:
+        state: present
+        evidence: Charge table gives 57% p-toluenesulfonamide, 15% melamine, 25% paraformaldehyde (95%
+          assay assumed) and 3% dye, scaled to 1,225 kg per tonne.
+      product_grade_state:
+        state: present
+        evidence: Product table defines a yellow dye in sulfonamide-melamine-formaldehyde resin as dry
+          powder, mean size 5.3 µm and over 99% between 0.9 and 14 µm. The dye's structure is unidentified.
+      route:
+        state: present
+        evidence: Routes and demonstrated scale selects continuous condensation in an extruder (175 °C,
+          2.5 min, 30 kg/h feed) followed by air jet milling. Batch curing is a variant.
+      boundary:
+        state: present
+        evidence: Boundary and process chain runs from dosing the purchased solids to collected milled
+          pigment with vapour treatment. Monomer and dye production and ink making are outside.
+      assumptions:
+        state: present
+        evidence: 'Labelled throughout: complete N-H reaction, all excess formaldehyde vented, 2% dust
+          loss, inert dye, 95% paraformaldehyde.'
+      comparison:
+        state: present
+        evidence: 'Reaction and mass loss applies the same yield method to a related patent resin: 86.3%
+          gross or 87.1% active calculated against 87.4% reported.'
+      target:
+        state: absent
+        evidence: Checked the whole brief. Open points lists eight data gaps and the closing priority
+          note only ranks the topic, so no next output such as a BFD or stream table is named.
+    consistency:
+      confirmed: true
+      evidence: Recomputed the N-H count (1.379 kmol), water (12.42 kg), excess formaldehyde (3.04 kg),
+        flakes (83.28 kg), the 1,225 kg charge, the related resin check, all sensitivity totals, 176 t/a
+        and the energy parts. All agree, and the 95% assay matches paraformaldehyde-1.
+    sources:
+      confirmed: false
+      evidence: 'Confirmed in the text: [1] the 57/25/15/3 charge, 30 kg/h feed, 175 °C, 2.5 min, 25 kg/h
+        air jet milling at 7 bar, 5.3 µm yellow pigment and the pink recipe; [2] the sulfonamide-melamine
+        resin grade at 5 µm and 1.4 g/ml; [3] the Example 7 charge, 95% paraformaldehyde, 87.4% yield
+        and the 17 to 50 mol% melamine range; [4] 8,000 t/a; [5] production since 1967 and €37 million
+        sales; [6] the standard melamine type and a formaldehyde-free series; [8] the three feeds, 300
+        days and 117 t/a of waste; [9] the 3 h cure at 160 °C and wet milling. Not read: [7] opens only
+        the data service description, not the DayGlo records. [11], [12] and [13] are regulations whose
+        site excludes automated reading. No mismatch found.'
+    open:
+    - 'Four sources could not be read, so their claims are unverified: [7] the DayGlo formaldehyde reports
+      for 2024 and 2025 (the link opens only the data service description); and, because the site''s robots
+      rule excludes them, [11] the workplace limits, [12] the effluent limits for thermosetting resins
+      and [13] the amino resin air rule. Needed: the facility records for [7], and a readable copy of
+      the three regulations. None of them sets the recipe, route or balance.'
+    - The author and this findings run are both Claude. Obtain independent review from another agent kind
+      before acceptance.
+    deferred:
+    - Measured flake yield, vapour composition and extruder venting belong to the balance and equipment
+      phases.
+    - Jet mill air use, heat of reaction and dust explosion data come with utilities, sizing and HAZOP.
+    - Dye structure and supplier assay can follow, since the balance treats the dye as inert.
 ---
 # Fluorescent dyes and pigments: yellow daylight fluorescent pigment
 
